@@ -24,14 +24,14 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
   { id: 'font.display', label: 'Display font', group: 'font', value: "'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif" },
 
   // Text styles
-  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.6rem, 1.4rem + 4.4vw, 4.9rem)', lineHeight: '1.03', weight: 480, tracking: '-0.025em' } },
+  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.6rem, 1.4rem + 4.4vw, 4.5rem)', lineHeight: '1.03', weight: 480, tracking: '-0.025em' } },
   { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.5rem + 2.8vw, 3.6rem)', lineHeight: '1.08', weight: 480, tracking: '-0.02em' } },
   { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.85rem, 1.35rem + 1.7vw, 2.7rem)', lineHeight: '1.12', weight: 480, tracking: '-0.015em' } },
   { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: body, size: '1.2rem', lineHeight: '1.35', weight: 600, tracking: '-0.01em' } },
   { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.08rem, 1rem + 0.35vw, 1.25rem)', lineHeight: '1.6', weight: 400, tracking: '-0.005em' } },
   { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1rem', lineHeight: '1.65', weight: 400, tracking: '0em' } },
   { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '0.875rem', lineHeight: '1.5', weight: 400, tracking: '0em' } },
-  { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: body, size: '0.78rem', lineHeight: '1.4', weight: 600, tracking: '0.12em', transform: 'uppercase' } },
+  { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: body, size: '0.75rem', lineHeight: '1.35', weight: 560, tracking: '0.08em', transform: 'uppercase' } },
   { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2.4rem, 1.8rem + 2vw, 3.4rem)', lineHeight: '1', weight: 460, tracking: '-0.03em' } },
 
   // Spacing

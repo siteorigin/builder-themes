@@ -46,11 +46,15 @@ if (!themes.length) throw new Error(`No theme has the ID "${opt('theme')}".`);
 interface Fixture {
   props?: Record<string, unknown>;
   variants?: Record<string, string>;
+  /** The page's language, such as `ar` or `ja`; right-to-left languages also set `dir="rtl"`. */
+  lang?: string;
 }
 interface Case {
   name: string;
   pageId: string;
+  lang?: string;
 }
+const RTL = new Set(['ar', 'he', 'fa', 'ur', 'yi']);
 
 function loadFixtures(id: string): Record<string, Fixture> {
   const file = join(root, 'catalogue', 'fixtures', `${id}.json`);
@@ -75,7 +79,7 @@ async function componentProject(themeId: string, id: string): Promise<{ state: P
     const node = makeInstance(def, f.props ?? {}, f.variants);
     state.pages[pageId] = { ...structuredClone(template), id: pageId, title: def.name, route: `/capture-${cases.length}/`, rootIds: [node.id], nodes: { [node.id]: node } };
     state.site.pageOrder.push(pageId);
-    cases.push({ name, pageId });
+    cases.push({ name, pageId, lang: f.lang });
   }
   return { state, cases };
 }
@@ -188,7 +192,9 @@ try {
     });
     for (const [i, c] of cases.entries()) {
       const { body, head } = module.render(module.pages[i], { props: {} });
-      current = `<!doctype html><html lang="en" class="so-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style>${head}</head><body><main id="main">${body}</main></body></html>`;
+      const lang = c.lang ?? 'en';
+      const dir = RTL.has(lang.split('-')[0]) ? ' dir="rtl"' : '';
+      current = `<!doctype html><html lang="${lang}"${dir} class="so-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style>${head}</head><body><main id="main">${body}</main></body></html>`;
       for (const w of widths) {
         await page.setViewportSize({ width: w, height: 900 });
         await page.goto(`${ORIGIN}/page.html`, { waitUntil: 'load' });

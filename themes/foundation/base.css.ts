@@ -1,3 +1,5 @@
+/** Every text style the themes define, whose metrics the base stylesheet adjusts for other scripts. */
+const TEXT_STYLES = ['display', 'h1', 'h2', 'h3', 'lead', 'body', 'small', 'eyebrow', 'stat'];
 /** A class ending in `suffix` anywhere in an element's class list (a component's scoped class may follow it). */
 const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '])`;
 
@@ -89,6 +91,19 @@ body {
 h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
 h1, h2, h3, h4, h5, h6 { font-weight: inherit; font-size: inherit; text-wrap: balance; }
 p { text-wrap: pretty; }
+/* Arabic, Hebrew and other right-to-left scripts join their letters: tracking pulls them apart and capitals mean
+   nothing, so every text style drops both. Chinese, Japanese and Korean take no Latin tracking either, and their
+   eyebrows step up a size, since those glyphs are small at 12px. Set on the text tokens, so every component follows. */
+:root:is(:dir(rtl), :lang(zh), :lang(ja), :lang(ko)) {
+  ${TEXT_STYLES.map((t) => `--so-text-${t}-tracking: 0;`).join(' ')}
+}
+:root:dir(rtl) { ${TEXT_STYLES.map((t) => `--so-text-${t}-transform: none;`).join(' ')} }
+:root:is(:dir(rtl), :lang(zh), :lang(ja), :lang(ko)) { --so-text-eyebrow-size: 0.8125rem; }
+/* Headings in Chinese, Japanese and Korean break only where a line may; Korean keeps its words whole. */
+:is(:lang(zh), :lang(ja), :lang(ko)) :is(h1, h2, h3, h4, h5, h6) { line-break: strict; }
+:lang(ko) :is(h1, h2, h3, h4, h5, h6, p) { word-break: keep-all; }
+/* Japanese headings break between phrases where the browser can find them, so a particle never starts a line. */
+:lang(ja) :is(h1, h2, h3, h4, h5, h6) { word-break: auto-phrase; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }

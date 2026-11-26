@@ -5,10 +5,19 @@
       "heading": "Calm, considered spaces for everyday life",
       "lead": "We design homes and small workplaces that feel good to live and work in, with clear plans, honest materials and no surprises.",
       "primaryLabel": "Start a project",
-      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
       "secondaryLabel": "About the studio",
-      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
-      "image": { "assetId": "a_hero", "alt": "A bright living room with oak furniture and linen curtains" }
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "a_hero",
+        "alt": "A bright living room with oak furniture and linen curtains"
+      }
     }
   },
   "photo-media-start": {
@@ -17,12 +26,23 @@
       "heading": "Bread from the oven at seven, every morning",
       "lead": "Sourdough, pastries and good coffee on the corner of Mill Lane. Order a loaf the night before and it will be waiting.",
       "primaryLabel": "Order for tomorrow",
-      "primaryLink": { "type": "url", "target": "https://example.com/order" },
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/order"
+      },
       "secondaryLabel": "Opening hours",
-      "secondaryLink": { "type": "url", "target": "https://example.com/hours" },
-      "image": { "assetId": "a_kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" }
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/hours"
+      },
+      "image": {
+        "assetId": "a_kitchen",
+        "alt": "A calm kitchen with timber cabinets and a stone worktop"
+      }
     },
-    "variants": { "layout": "media-start" }
+    "variants": {
+      "layout": "media-start"
+    }
   },
   "long-copy": {
     "props": {
@@ -30,10 +50,19 @@
       "heading": "Family doctors, physiotherapy and mental-health support under one roof in Northfield",
       "lead": "Book a same-week appointment online or by phone. We see new patients of every age, with interpreters for twelve languages and step-free access throughout the building.",
       "primaryLabel": "Book an appointment online",
-      "primaryLink": { "type": "url", "target": "https://example.com/book" },
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      },
       "secondaryLabel": "Register as a new patient",
-      "secondaryLink": { "type": "url", "target": "https://example.com/register" },
-      "image": { "assetId": "a_reading", "alt": "A reading corner with an armchair and shelves of books" }
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/register"
+      },
+      "image": {
+        "assetId": "a_reading",
+        "alt": "A reading corner with an armchair and shelves of books"
+      }
     }
   },
   "single-action": {
@@ -42,9 +71,59 @@
       "heading": "Portraits for people who hate having their photo taken",
       "lead": "Relaxed sessions in a quiet studio, with time to warm up and no pressure to perform.",
       "primaryLabel": "See available dates",
-      "primaryLink": { "type": "url", "target": "https://example.com/dates" },
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/dates"
+      },
       "secondaryLabel": "",
-      "image": { "assetId": "a_studio", "alt": "Material samples and drawings spread across a studio table" }
+      "image": {
+        "assetId": "a_studio",
+        "alt": "Material samples and drawings spread across a studio table"
+      }
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "استوديو تصميم داخلي",
+      "heading": "مساحات هادئة ومدروسة للحياة اليومية",
+      "lead": "نصمّم منازل وأماكن عمل صغيرة مريحة للعيش والعمل، بخطط واضحة ومواد صادقة ومن دون مفاجآت.",
+      "primaryLabel": "ابدأ مشروعاً",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "عن الاستوديو",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "a_hero",
+        "alt": "غرفة معيشة مشرقة بأثاث من خشب البلوط"
+      }
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "インテリアデザインスタジオ",
+      "heading": "毎日の暮らしに、穏やかで考え抜かれた空間を",
+      "lead": "住まいと小さな職場を、明快な計画と誠実な素材で設計します。最初の打ち合わせから引き渡しまで、驚きのない進め方で。",
+      "primaryLabel": "相談を申し込む",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "スタジオについて",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "a_hero",
+        "alt": "オーク材の家具とリネンのカーテンがある明るいリビング"
+      }
     }
   }
 }
