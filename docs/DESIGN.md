@@ -1,0 +1,682 @@
+# Component design language
+
+This is the standard every component in this repository is built to and scored against. It is
+adapted from PageSugar's `catalogue/DESIGN.md` (`reference/pagesugar/`), whose craft we are
+porting, translated from hand-written Svelte and Tailwind into Builder's world: managed
+definitions authored with the DSL, structured styles, and a theme's `--so-*` tokens.
+
+It is read in three places:
+
+- **Before a component is built or ported.** `docs/PLAYBOOK.md` reads it before the first node
+  is written. The build gets a component to _good_; it does not have to get it to excellent.
+- **During the design review.** The reviewer receives this document as the standard, its brief
+  is written from §7, and it scores against §7, never against whatever components happen to
+  ship already.
+- **When two rules collide.** This document outranks sibling precedent. If Foundation's
+  existing components disagree with a rule here, the rule wins and they get refined.
+
+`docs/THEMES.md` covers making a theme and reviewing whole pages; this document covers one
+component.
+
+### Theme-level and component-level rules
+
+A component here is one contract (ID, properties, parts, slots, variant axes, UI state) with
+one design per theme. So every rule below is one of two kinds, and is marked:
+
+- **[Theme]** rules are kept by a theme's `tokens.ts`, `contrast.ts`, `fonts.ts` and baseCss.
+  A component cannot fix them and must not try (no hex colours, no literal type sizes to dodge
+  a token).
+- **[Component]** rules are kept by a definition's tree, its node styles, its variant options
+  and its states: structure, hierarchy, spacing choices, which token each node reads.
+
+A component is judged inside each shipped theme. A structure that only works with Foundation's
+serif display face or Signal's corners has failed the component rules, whatever its score in
+one theme.
+
+---
+
+## 1. What we are doing here
+
+SiteOrigin Builder makes portable websites for people who are not designers: a bakery, a
+clinic, a charity, a studio, a trade. They pick a theme, insert sections, type their own copy
+and publish. What they cannot do on their own is make the page look like a designer made it.
+The themes in this repository supply that, and a section that looks like the default render of
+a page builder is a broken promise.
+
+**The component is the product.** People choose a section from the Insert panel, and the
+assistant chooses one from its catalogue. Neither sees the code. If the section is bland,
+nothing else about the theme matters.
+
+**The thumbnail is the pitch.** The Insert panel shows a thumbnail the build photographs of
+each component with its default properties, once per variant option (`npm run build`). That
+image has to make the case that the section was designed with care. The defaults are therefore
+the component's best state, not its simplest.
+
+**Structured styles raise the bar rather than lowering it.** An author restyles a placement
+through the parts a definition exposes, and a theme restyles the definition node by node. A
+design that looks good only because of a lucky pile of literal values breaks on the first
+change of theme. It has to be legible in the definition: a few deliberate space tokens, one
+radius scale, every colour a token.
+
+**A starting point for most kinds of site.** The clinic and the bakery should reach for the
+same pricing or FAQ section and end up with something that looks designed _for that site_.
+So the component takes its character from craft, not from a narrow look: a conventional
+structure the visitor recognises, refined until it is clearly better than a generic builder's,
+with every colour, surface and piece of copy replaceable. The test is the one the owner applies
+at a glance: "that looks nice, and I can make it mine."
+
+The bar, in one sentence: **a senior product designer at a company known for craft would look
+at the section, in every shipped theme, and not find a change worth making.** That is a 10 in
+§7. Merely correct is a 6.
+
+### What "placeholder" means here
+
+A white card with a one-pixel border. A heading, a paragraph and a button. Everything centred,
+everything the same weight, every gap the same token. Nothing wrong, nothing chosen. It looks
+like the first render of the tree with the copy filled in, because that is what it is. §6 lists
+the tells in full.
+
+### Where the design happens
+
+The build produces a definition that keeps the contract, uses these foundations and has a
+compositional idea. The design review then runs rounds of capture, adversarial review against
+§7, fix and re-score, in every shipped theme, until the score stops moving. That loop is where
+the quality comes from. Nobody should expect a first build to be excellent, and nobody should
+let a review end while it is merely fine.
+
+---
+
+## 2. The aesthetic
+
+### Quiet foundations, expressive moments
+
+The position is centre-left on the axis from restrained to expressive, and mid-way on the axis
+from flat to layered. The foundations are quiet: one neutral family, hairline boundaries, a
+disciplined type scale, generous space. On top of that, each component makes **one strong,
+structural move**: an oversized numeral, an editorial split, an asymmetric grid, a dark band, a
+framed picture, a dense hairline list. Personality comes from layout, typography and rhythm,
+not from colour, because colour belongs to the theme and then to the site owner's Site styles.
+
+This is not 2020 flat minimalism and it is not effects everywhere. Deliberate scale, shape,
+containment and motion make the important thing easier to find, provided the interaction stays
+familiar; depth and translucency are allowed where a surface genuinely floats.
+
+### Principles
+
+1. **Hierarchy first.** Every state of every component has one thing the eye lands on first,
+   and it is the thing that matters most. If two elements compete, one of them is wrong.
+2. **One strong move.** Each component has a single compositional idea you can name in a
+   sentence. A section without one is a placeholder. A section with three is noise.
+3. **Structure over chroma.** The move is made with layout, scale, weight and rhythm. Colour
+   is reserved for the brand colour's jobs and for meaning.
+4. **Whitespace is material.** Space is the first tool for grouping and separation. Borders,
+   dividers and cards come after it, and cards come last.
+5. **Hairlines over shadows.** Boundaries are one-pixel hairlines. Elevation is rare and
+   layered, and appears only on the one surface that genuinely floats or is featured.
+6. **Type carries the personality.** Weight contrast, tight display tracking, a real scale and
+   a bounded measure do more for a section than any decoration.
+7. **Details are the design.** Nested radii that share a centre, optical alignment, tabular
+   numerals, a pressed state, a focus ring that fits the shape. Thorough down to the last
+   detail, in Rams' phrase.
+8. **Honest content.** Defaults read like a real business. No fabricated proof, no hype, no
+   lorem ipsum, no "John Doe".
+9. **Theme-neutral, never bland.** The structure survives every shipped theme's tokens. Within
+   each, the component is unmistakably designed.
+
+### Moods
+
+PageSugar lets a component choose a mood. Here the **theme** chooses it [Theme], and a
+component keeps its structure mood-neutral so that every theme can carry it.
+
+| Mood          | Character                                                                         | Themes now                          |
+| ------------- | --------------------------------------------------------------------------------- | ----------------------------------- |
+| **Precision** | restrained, typographic, hairlines, one featured elevation, 6 to 12 px radii      | Foundation's structure              |
+| **Editorial** | large display type, asymmetric introductions, fewer containers, generous vertical space | Editorial; Foundation's serif headings |
+| **Soft**      | larger radii (16 to 24 px), roomier padding, gentle layered shadow on the featured surface | Signal                              |
+| **Material**  | translucent floating surface with blur and a luminous hairline                     | the sticky header only, in any theme |
+
+"Glass" as a blanket treatment and full neumorphism are not moods. Low-contrast shadows may
+never be the only thing marking a boundary or a state.
+
+### House taste
+
+These come from the owner watching design reviews live, and they outrank a reviewer's score.
+Each one was learned by shipping the opposite and having it rejected.
+
+- **Nice, generic, customisable.** Conventional structures, polished by craft. When a reviewer
+  asks for a more distinctive _structure_ (a full-width sheet instead of a dropdown, an
+  unusual grid), decline and improve type, spacing, states and copy instead. The full-width
+  header sheet that scored higher was "ugly … I'm not using that".
+- **Keep presence.** Removing an element to raise a score reads as losing personality. Fix what
+  is wrong with the eyebrow, badge or mark; do not delete it.
+- **Open with air.** Do not tighten vertical space because a reviewer priced it. Heroes and
+  section introductions keep their padding.
+- **Quiet over heavy.** Faint layered shadows, soft selected edges and calm text tones over
+  outlines, thick rules and borders on everything. Each new horizontal line is a cost: no
+  resting underlines outside prose, no rules between things space already separates.
+- **Hover only where a click lands**, keyed off the link node or the card's interaction group
+  (`groupHover`), and proved with a real hover-and-click test, not by reading the styles.
+- **Rows, not grey blocks.** A collection reads better as one bordered panel of aligned rows
+  than as a grid of grey cards.
+- **No stranded column.** A narrow column alone on the left of a wide frame reads as broken.
+  Use a rail (a title, metadata or description column) beside a wide column instead.
+- **Rows of values stay left-aligned** and near-equal in length; every item in an icon row
+  carries a mark (including a trailing "N more").
+- **Voice: a wink, not a comedy.** Plain and specific, allowed one light turn; headlines that
+  are two parts with a turn beat flat statements.
+- **The owner's words beat the reviewer's lists.** If a reviewer's "must not change" item
+  contradicts something the owner said, the owner wins; record the override in a comment on
+  the definition so the next review does not file it as drift.
+
+---
+
+## 3. Foundations
+
+The numbers below are the defaults. A component or theme departs from them only for a reason
+it can state, and the review will ask for it. Token IDs are Foundation's
+(`themes/foundation/tokens.ts`); every shipped theme uses the same IDs with its own values, so
+a component that reads a token reads the right value in every theme.
+
+### 3.1 Typography
+
+**[Theme]** A theme ships its faces (`fonts.ts`) and sets the scale as text style tokens, each
+carrying family, size, leading, weight, tracking and capitals. **[Component]** A node takes its
+type from a token (`textStyle: tok('text.h2')`) and nothing else.
+
+| Role             | Token          | At 1280 px  | Leading     | Tracking   |
+| ---------------- | -------------- | ----------- | ----------- | ---------- |
+| Display          | `text.display` | 48 to 72 px | 1.05 – 1.10 | −0.03 em   |
+| Page title       | `text.h1`      | 40 to 60 px | 1.08 – 1.12 | −0.02 em   |
+| Section title    | `text.h2`      | 30 to 44 px | 1.12 – 1.20 | −0.02 em   |
+| Card / row title | `text.h3`      | 18 to 20 px | 1.3         | −0.015 em  |
+| Lead             | `text.lead`    | 18 to 20 px | 1.5 – 1.6   | −0.01 em   |
+| Body             | `text.body`    | 16 px       | 1.5 – 1.65  | 0          |
+| Caption / meta   | `text.small`   | 13 to 14 px | 1.4 – 1.5   | 0          |
+| Eyebrow          | `text.eyebrow` | 12 to 13 px, 500–600, caps | 1 – 1.4 | +0.06 to +0.12 em |
+| Statistic        | `text.stat`    | 40 to 56 px | 1           | −0.03 em   |
+
+Sizes above `text.body` are fluid (`clamp()`), stepping down so a 360 px phone keeps the
+hierarchy without a display line of one word.
+
+- **Weights [Theme, Component].** Skip adjacent weights. Body 400, interactive labels 500,
+  titles 600; a variable display face may sit between (Foundation's 480). Never more than three
+  weights in one component. A literal `fontWeight` beside a token adds a weight and needs a
+  reason: `faq.list` sets its questions at 550 beside `text.h3`'s 600.
+- **Tracking tightens as size grows [Theme].** Tracking lives in the tokens, never in a
+  component. A literal `letterSpacing` on a node cannot be reset for right-to-left text
+  (`docs/builder-gaps.md` §5).
+- **Measure [Component].** Paragraphs sit inside 45 to 70 characters. `ch` is the width of the
+  "0", so `65ch` holds about 84 average Inter characters and `faq.list`'s `68ch` about 88.
+  Bound paragraphs in `em` (about `30em` for body, `34em` for a lead) and count rendered lines,
+  not the value. A paragraph across a 1200 px container fails.
+- **Wrap [Theme].** The shared baseCss balances headings, sets paragraphs `text-wrap: pretty`
+  and lets long words break (`overflow-wrap: anywhere`). Keep it.
+- **Numbers [Component].** Prices, statistics, times and counts that sit in a column or are
+  compared take tabular numerals. Until text tokens can carry them, that is a Custom CSS
+  declaration (`docs/builder-gaps.md`, Custom CSS table).
+- **Eyebrows [Component].** `text.eyebrow`, small, uppercase, tracked, in `color.brand` (or
+  `color.accent` on the dark tone). They introduce a title from directly above it, 6 to 8 px
+  away, and are never a floating badge over a centred hero.
+- **Other scripts [Theme].** Arabic and Hebrew join letters, so the theme's baseCss resets the
+  text tokens' tracking to 0 and their capitals to none under `:root:dir(rtl)`. CJK has no
+  spaces: headings and paragraphs take `word-break: auto-phrase` under `:lang(ja)` and
+  `keep-all` under `:lang(ko)`, and are checked for mid-word breaks. A component's part is to
+  set none of this itself and to read type only from tokens.
+
+### 3.2 Colour
+
+Foundation's colour tokens: `color.background`, `color.surface`, `color.surface-alt`,
+`color.text`, `color.muted`, `color.border`, `color.brand`, `color.brand-strong`,
+`color.on-brand`, `color.accent`, `color.inverse`, `color.on-inverse` and `color.focus`.
+
+- **One neutral family [Theme].** Background, surfaces, text, muted text and border come from
+  one hue family, warm or cool, never mixed.
+- **Two text tones, three at most [Theme, Component].** `color.text` and `color.muted`.
+  Metadata is `text.small` in `color.muted`, not a paler grey. A third tone exists only as a
+  token that the theme lists in its contrast pairs. Never make a tone with `opacity`: the
+  shared tone axis currently lightens muted nodes on the dark tone with `opacity: 0.78`
+  (`themes/foundation/common.ts:62`), which no contrast pair checks, and is to be replaced.
+- **The brand colour's jobs [Component].** `color.brand` is PageSugar's accent: the primary
+  action, the selected or active state, links, check marks and eyebrows. It never washes a
+  surface except as a deliberate brand tone (a `brand` hero, a Call to action panel), and never
+  appears on secondary actions. `color.accent` is a second voice for small marks, chiefly where
+  the brand colour would fail on `color.inverse`. Focus is `color.focus` [Theme].
+- **Every colour through a token [Component].** `tok('color.brand')`, a token at part strength
+  (`{ token: 'color.brand', alpha: 0.12 }`) for a tint, or a `color-mix()` of token variables
+  for a hover tone (`color-mix(in oklch, var(--so-color-brand) 88%, black)`). Never a hex value
+  in a definition.
+- **Contrast pairs [Theme].** `contrast.ts` lists every pairing the theme sets, at rest and on
+  hover, and Site styles warns the owner when one fails. A component that introduces a new
+  pairing (text on a tinted pill, a badge on a card) adds it to every shipped theme's pairs in
+  the same pull request.
+- **Meaning colours** are semantic, contrast-checked and always paired with text or an icon.
+  Colour is never the only signal.
+- **Dark bands [Component].** The `inverse` tone (`color.inverse` with `color.on-inverse`) is
+  the one place a section goes bold without the brand colour. Inside it, parts that drew in
+  the brand colour switch to the ground's ink, which the shared baseCss sets
+  (`--so-surface-ink`); hairlines become `color-mix(in srgb, currentColor 14%, transparent)`.
+- **Gradients** are quiet or absent: a few percent of lightness, no hue swings, no blurred blobs
+  behind anything.
+- **Dark palettes [Theme]** are a separate design, not an inversion, and a theme declares one
+  only when every component has been reviewed in it.
+
+### 3.3 Spacing and rhythm
+
+Foundation's space tokens: `space.2xs` 4, `space.xs` 8, `space.sm` 12, `space.md` 16,
+`space.lg` 24, `space.xl` 32, `space.2xl` 48, `space.3xl` 72 px, and `space.section`
+(64 px on phones to 120 px on desktop).
+
+- **A four-pixel grid [Theme], five values a component [Component].** Count the distinct space
+  tokens and literal lengths used for padding, margin and gap inside the section, per size.
+  `space.section` and `container.gutter` on the root are fixed by the theme and do not count.
+  A sixth value is named and justified in the pull request.
+- **Proximity is hierarchy [Component]**, at a ratio of at least 1:3. Eyebrow to title
+  `space.xs`. Title to lead `space.sm` or `space.md`. Text block to action `space.lg` or
+  `space.xl`. Heading group to content `space.2xl`. Label to input `space.xs`, field to field
+  `space.lg`. The shared `headingBlock` stacks eyebrow, heading and lead at one `space.md`
+  (`themes/foundation/common.ts`), which is uniform stacking; fix it there once.
+- **Section padding [Theme]** is `space.section`. A component never sets its own except for a
+  deliberately compact option (a logo strip, a page introduction), and never below 80 px on
+  desktop for a section that stands alone.
+- **Containers [Theme].** `container.content` (1200 px) for sections, `container.reading`
+  (720 px) for prose, `container.gutter` at the edges. Every element inside a section starts
+  on the same start edge.
+- **Density.** Marketing controls are 44 to 48 px tall (the shared `.so-btn` is 46).
+
+### 3.4 Shape
+
+| Token         | Foundation | Use                                                    |
+| ------------- | ---------- | ------------------------------------------------------ |
+| `radius.sm`   | 6 px       | badges, tags, inputs, small media                      |
+| `radius.md`   | 12 px      | panels, menus, cards, framed pictures                  |
+| `radius.lg`   | 22 px      | featured surfaces and large media; Soft themes' cards  |
+| `radius.pill` | 999 px     | buttons (Foundation), eyebrow pills, toggles, avatars  |
+
+- **Nested radii share a centre [Component].** Inner radius equals outer radius minus the
+  padding between them, with a 2 px floor. With tokens, write it so it holds in every theme:
+  `radius: 'calc(var(--so-radius-lg) - var(--so-space-xs))'`. Equal radii nested inside each
+  other, or an inner radius larger than its container, fail.
+- **One scale per component.** At most three radius tokens, never a literal.
+
+### 3.5 Surfaces and depth
+
+- **Hairlines** are one pixel: `border.default` (`color.border`) on known light grounds, or
+  `color-mix(in srgb, currentColor 12–16%, transparent)` on parts that must read on every tone.
+  Never two pixels, never a coloured strip down one edge of a card.
+- **Order of separation [Component]:** whitespace, then a single divider, then a grid with
+  hairline cell borders, and only then a bordered card. Most feature lists, FAQ lists and
+  contact rows want dividers, not cards. Three identical bordered cards in a row is the single
+  most recognisable placeholder pattern.
+- **Elevation is rare [Component].** At most one resting elevation, on the one surface that is
+  featured or floats: the recommended plan, the open menu, the dialog. Ordinary cards sit flat
+  on their hairline.
+- **Shadows are layered and lit from above [Theme].** The shadow tokens are each two layers
+  with offsets pointing down. Featured card `shadow.md`; menu or popover `shadow.md`; dialog or
+  drawer `shadow.lg` (the shared `.so-overlay`). On a dark ground black shadows vanish: use a
+  ring and an inset highlight, `0 0 0 1px rgb(255 255 255 / .1), inset 0 1px 0 rgb(255 255 255 / .08)`.
+  A component whose shadows disagree about the light source fails.
+- **Raised fills** are one step: `color.surface` on `color.background`, or `color.surface-alt`.
+  A raised fill and a hairline is the standard quiet container; a raised fill and a shadow is a
+  featured object.
+- **Material** (the sticky header only) is a token at part strength with `backdropBlur`, and
+  must stay legible where `backdrop-filter` is unsupported.
+
+### 3.6 Motion
+
+- Motion marks a change of state or place. Nothing moves at rest, and nothing moves because the
+  page scrolled except an entrance preset an author chose.
+- **[Component]** Durations: hover and focus 120 to 150 ms, press 80 ms, open 200 to 250 ms,
+  close 150 to 180 ms. Never 500 ms on a hover. Easing `smooth` (`cubic-bezier(0.2, 0, 0, 1)`)
+  for state changes; the enter curve `cubic-bezier(0.16, 1, 0.3, 1)` needs Custom CSS for now.
+  Never `linear`.
+- **[Component]** Transition the narrowest preset that covers the change: `colors` for a tone,
+  `shadow` for an elevation. `common` only when several really change together.
+- **[Theme]** Reduced motion is handled for every component: the generator and the shared
+  baseCss cut transitions and animations under `prefers-reduced-motion: reduce`. A theme's own
+  movement in baseCss sits inside `prefers-reduced-motion: no-preference`.
+- **Nothing moves the page when state changes [Component].** Switching a tab or a step, or
+  opening an answer, must not push the content below more than the content itself requires.
+  Give tab and step media a fixed aspect ratio so panels share one height whatever their copy.
+
+### 3.7 Iconography
+
+- Builder's icon set, drawn in `currentColor`, sized by the node's `fontSize` (the shared
+  `.so-icon` is 1.25em). Icon size matches or slightly exceeds its label's.
+- Icons are never sat in a pastel rounded square as a card ornament. An icon earns its place by
+  labelling something.
+- Decorative icons have no accessible name; meaningful ones get an `ariaLabel`.
+
+### 3.8 Controls
+
+**Buttons [Theme].** A button is a link node with an appearance (`primary`, `secondary`,
+`text`, `light`, `link`, `plain`), drawn by the theme's `.so-btn` rules in baseCss: height,
+padding, weight, tone-change hover (`color.brand-strong`, never an opacity fade), press, and
+the colours on dark and brand grounds.
+
+- **[Component]** Exactly one primary per state. Secondary actions are `secondary` or `text`.
+- Touch targets are at least 24 px by WCAG 2.2 and 44 px wherever a coarse pointer is likely;
+  links in running prose are the exception.
+
+**Focus [Theme].** One rule for every focusable thing: a two-pixel outline in `color.focus`
+(or the ground's ink on dark and brand grounds) with an offset, on `:focus-visible` only,
+clearing 3:1 against everything it touches (the `focus-*` contrast pairs).
+
+**Forms.** `contact.form` and `block.signup` are code components Builder ships; their fields
+are restyled through their source in Foundation and through baseCss in other themes. Labels
+above, 6 to 8 px from the input; help and error 4 to 6 px below; input borders stronger than a
+decorative hairline; the field and its button in a one-row signup are one shape on one
+baseline.
+
+**Hover [Component]** exists only where a click lands: on a link node, on an element with a
+link, or on the parts of a linked card through its interaction group. Hover on a static card,
+a resting underline on a link outside prose, and rules that separate nothing are findings.
+
+### 3.9 Content
+
+- **The defaults are the fixture.** A definition's property defaults are what the Insert
+  thumbnail shows and what a new placement starts with, so they read like a real business
+  with a name, a concrete offer and specific numbers. Never "Card title", "Lorem ipsum",
+  "Transform your workflow", "99.9% efficiency" or "10x output".
+- **One house business.** Foundation's defaults read as a small interior design studio
+  (fixed-fee consultations, site visits, six-to-ten-week projects). Keep new defaults
+  consistent with the facts already shipped so a reviewer can check every claim.
+- **Other kinds of site.** The component's `examples` and the theme's assistant examples
+  (`ai-examples.ts`) carry other businesses: a trade, a garden service, a clinic, a charity.
+  Every section is reviewed with at least one of them. If the layout only looks right with the
+  studio's copy, that is a finding.
+- **No fabricated proof.** No invented ratings, customer counts, press quotes or scarcity.
+  Testimonial defaults are clearly illustrative and structured so real provenance fits; logo
+  defaults are fictional wordmarks.
+- **Stress cases.** Every section has fixtures (`catalogue/fixtures/<componentId>.json`) for
+  long copy, one item, the list's maximum, a missing image and right-to-left text. Stress
+  fixtures can be blunt; the defaults cannot.
+- **Imagery** is the owner's. Defaults use Builder's empty-image placeholder or the starter's
+  sample photographs; never stock clichés, clay figures or gradient blobs. The placeholder is
+  the theme's to restyle, and stays quiet.
+
+### 3.10 Where styles live
+
+In order of preference:
+
+1. **Tokens [Theme].** Anything that should change with the theme or with Site styles.
+2. **Node styles in the definition [Component]**, with sizes (`phone`, `tablet`, `desktop`),
+   container ranges (`cq-narrow`, `cq-medium`, `cq-wide`) and states (`base:hover`,
+   `base:focus`, `base:active`, `base:groupHover`, `base:groupFocus`). The generator puts hover rules
+   inside `@media (hover: hover)`, so a tap never leaves one stuck.
+3. **Variant options [Component]** for the alternatives an author picks (tone, layout). Each
+   option is part of the contract.
+4. **Parts [Component].** What a placement may restyle, and with which controls. A part is
+   contract: adding or removing one changes every theme.
+5. **Custom CSS on a node [Component]**, only for an allowlisted declaration the vocabulary
+   lacks (the table in `docs/builder-gaps.md`), named in the pull request.
+6. **The theme's baseCss [Theme]** for primitives every component shares: buttons, links, rich
+   text, focus, dialogs, carousels, filters, print, reduced motion, and the right-to-left and
+   CJK resets. A rule that reaches into one component by class ending (Signal's bento) is a
+   last resort: it bypasses the contract, breaks when a node is renamed, and must say why in a
+   comment.
+
+Never: a hex colour or a literal type size in a definition; a code component in a paid theme;
+a workaround in code for something the vocabulary cannot say (`docs/PLAYBOOK.md`, "When the
+style system can't express it").
+
+---
+
+## 4. Composition
+
+### The strong move
+
+Every component has one [Component]. Before writing nodes, the build names it in a sentence,
+and the review checks that a viewer would name the same thing. The move is structural, from
+this list or a better one:
+
+| Device                                                                                      | Where it fits                                   |
+| ------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Editorial split: short title at the start, explanatory paragraph beside it, at 3:2 or 2:1  | section introductions, feature stories          |
+| Oversized numeral or price as the anchor                                                    | stats, pricing                                  |
+| Asymmetric grid: one cell at 2/3 and one at 1/3, with a real picture in the large cell      | features, bento, overviews                      |
+| Dark band on a light page (the `inverse` tone)                                              | call to action, signup, featured plan, footer   |
+| Framed picture with hairline chrome                                                         | feature sections, tabs, product tours           |
+| Dense hairline list with a strong first column                                              | FAQ, contact details, timetables, comparisons   |
+| Numbered steps with a rule running through them                                             | how it works, processes                         |
+| Offset media crossing a column boundary                                                     | editorial features, testimonials, team          |
+| One wide control row treated as a single object                                             | search, signup                                  |
+| Heading in a start rail beside a wide column                                                | FAQ, long lists, text sections                  |
+
+A section that is "a heading, a paragraph and a card" has not made a move. A section with a
+bento grid, a gradient, a marquee and a badge has made four and reads as noise.
+
+### Alignment
+
+- Start-aligned by default. Centring is for a single short column: a hero with two lines, a
+  call to action band, a confirmation. Never centre a three-line paragraph, a feature list, a
+  form or a checklist.
+- Every element in a section shares one start edge. Titles, paragraphs, fields and buttons
+  start at the same x. Nothing is indented inside a sub-box to look nested.
+- Optical, not mathematical: icons sit optically centred in their controls, a play glyph shifts
+  towards the end.
+- **Marks centre on the first line**, not on the text block: a check or icon beside text that
+  may wrap sits in a box one line tall, so it stays level with the first line.
+- **Rows that compare line up across columns.** Cards or plans in one row share their internal
+  rows (a subgrid) so prices, lists and actions sit on the same lines whatever the copy length.
+
+### Responsive behaviour
+
+Builder's sizes are `phone` (below 768 px), `tablet` (768 to 1023 px) and `desktop` (1024 px
+and up). A block that lives in unknown columns uses the container ranges instead
+(`cq-narrow` below 480 px, `cq-medium` to 720 px, `cq-wide` above).
+
+- Reflow, don't scale. Three columns at 1280 px become two at 768 px and one at 360 px, and the
+  spacing steps down with them. A layout that keeps desktop margins with tiny type at 360 px,
+  or lets a grid squash, is capped at 6.
+- At 360 px: no horizontal overflow with any content, buttons span the width when their labels
+  are long, touch targets clear 44 px, the strong move survives in some form.
+- At 1280 px: no paragraph past 70 characters, no control stretched to a width it does not
+  need, the composition uses the width rather than centring a phone layout in it.
+
+### Family notes
+
+**Pricing:** a hairline grid or well-spaced cards with the recommended plan lifted by a dark
+surface or the single elevation, prices set large in tabular numerals, the billing switch a
+segmented control. **Features:** an asymmetric grid with a real picture in the large cell, or a
+split with dividers, never three icon cards. **Signup and call to action bands:** a dark band or
+a strong split, one control row as a single object, microcopy that says what happens next.
+**Header:** a bar that stays quiet, one primary action, compact dropdowns with the popover
+elevation (never a full-width sheet), and a phone menu that is opaque, because navigation text
+over a blurred page fails contrast. **FAQ:** a hairline list with the question spanning the row
+and a single glyph at the end. **Stats:** numerals at 48 px and above, labels small and muted
+below. **Logos:** monochrome marks at one optical size, a static wrap. **Team:** one aspect
+ratio, names flush below. **Footer:** columns hung from a strong top rule, one small-print row.
+**Testimonials:** structured for real provenance, quotes set large, never stars. **Forms:**
+labels above, one column unless fields are genuinely paired, one primary action.
+
+---
+
+## 5. Judged inside each theme
+
+PageSugar's components are brand-neutral so that a consumer can make one theirs. Ours are
+theme-neutral for the same reason: the site owner switches theme and keeps every placement, and
+a paid theme restyles the same contract.
+
+**Shared across themes.** The contract, and the craft in §3 and §4: hierarchy, one strong move,
+proximity, bounded measure, one elevation, hover only where a click lands. A component should
+feel made by the same hands in every theme.
+
+**Not shared.** Faces, colours, radii, shadows and the theme's own movement. A component
+never names a theme's identity (no "Fraunces" in a definition, no hex colour), so a new theme
+can change all of it from tokens and a small set of restyles.
+
+**What that means for a review.** A component review captures every shipped theme. A finding
+that only one theme shows is usually a theme finding (fix the token or the restyle); a finding
+every theme shows is a component finding. A structure that depends on one theme's look (a
+layout that only balances with a serif display, a card that only separates because of Signal's
+tint) fails §7 dimension 2.
+
+---
+
+## 6. Anti-patterns: the placeholder look
+
+Each of these is a finding in the review, and several together cap the score at 5.
+
+1. **The surface card.** `color.surface`, `border.default` and `radius.lg` around a heading, a
+   paragraph and a button, with nothing else chosen.
+2. **The rule of three.** Three identical bordered cards in a row, each with an icon in a
+   pastel rounded square, a two-line title and three lines of filler.
+3. **Centred everything.** Paragraphs, lists, forms and checklists all centred.
+4. **Uniform stacking.** Every gap the same token, so nothing groups with anything.
+5. **Equal weight.** Bold title, semibold subtitle, bold button, bold badge. No hierarchy.
+6. **Card in card in card.** A framed section holding framed cards holding framed rows.
+7. **The floating badge.** A pill saying "Introducing…" centred above a centred hero.
+8. **Gradient blobs.** Blurred saturated circles behind content, or a violet-to-cyan wash.
+9. **Rainbow actions.** A green button, a purple badge and a blue link in one section.
+10. **The single shadow.** The same shadow on every card, or a coloured glow.
+11. **The accent strip.** A thick coloured border down the start of a card.
+12. **Reverse nesting.** An inner element with a larger radius than its container.
+13. **Unbounded measure.** Paragraphs running 120 characters across a wide container.
+14. **Copy vacuum.** "Transform your workflow", "99.9% efficiency", "Card title", "John Doe".
+15. **Fake proof.** Stars, invented testimonials, real companies' logos, counts or "only 3 left".
+16. **Scaled, not reflowed.** A desktop layout squashed into 360 px.
+17. **Placeholder imagery.** Stock photos, clay figures, grey boxes with a mountain icon.
+18. **Decoration without a click.** Hover on static cards, underlines on navigation labels,
+    rules between things already separated by space.
+19. **Opacity hover.** A filled button that fades on hover instead of changing tone.
+20. **Icons as ornaments.** Icons that label nothing, sat in boxes to fill a card.
+21. **A theme in the definition.** A hex colour, a literal font size or literal tracking that
+    makes the component right in one theme and wrong in the others.
+
+---
+
+## 7. Measuring it: the review rubric
+
+This section is written to be pasted into the design review's brief. The reviewer is
+adversarial, sees real pixels at 360, 768 and 1280 px in every shipped theme, and commits to a
+number.
+
+### Dimensions
+
+Eight dimensions, each scored 0 to 10, averaged into the round score. The first five carry
+most of the weight because they are where placeholders fail.
+
+| #   | Dimension                  | The question                                                                                                                                         |
+| --- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Hierarchy and focus        | Blur the capture. Is exactly one thing dominant, and is it the right thing? Is there exactly one primary action per state?                           |
+| 2   | Composition and the move   | Can you name the one structural move in a sentence? Does it survive at 360 px, and in every theme? Does the layout use the width at 1280 px?        |
+| 3   | Typography                 | Is every node on a text token, with weight contrast, tracking that tightens with size, bounded measure, balanced headings, tabular numerals?         |
+| 4   | Spacing and rhythm         | Five or fewer space values? Do gaps group by proximity at 1:3 or better? Does everything share one start edge?                                      |
+| 5   | Colour, surfaces and depth | Every colour a token, two text tones, the brand colour only where §3.2 allows, hairlines not shadows, at most one elevation, lit from above?        |
+| 6   | Detail and states          | Nested radii concentric, optical alignment, focus fits the shape, hover only where a click lands, every state designed, nothing jumps?             |
+| 7   | Responsiveness             | Reflowed, not scaled. No overflow at 360 px. Buttons full width when labels are long. Touch targets clear 44 px.                                   |
+| 8   | Content and honesty        | Defaults read like a real business, no fabricated proof, no copy vacuum, imagery per §3.9, the defaults are the best state?                         |
+
+Accessibility and the contract are **gates, not dimensions**. A contrast failure, a missing
+name, a broken keyboard path, or a contract that differs between shipped themes is a finding
+the round does not close without, and it does not trade against a beautiful composition.
+
+### Score bands
+
+| Score | Meaning                                                                                                                                         |
+| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1–3   | Broken: hierarchy absent, contrast failing, spacing random, overflow at 360 px.                                                                 |
+| 4–5   | Placeholder: works, but carries the §6 tells. Unopinionated. Could be any page builder's section.                                              |
+| 6–7   | Competent: tokens respected, contrast fine, reflows cleanly, no technical flaw. No compositional idea, no typographic refinement, no optical adjustment. |
+| 8–9   | Crafted: a clear strong move, refined type and rhythm, dialled-in details, reads well at every width and in every theme. One or two nits remain. |
+| 10    | A senior designer at Linear, Stripe or Apple could not name a change worth making. Every value chosen, zero visual noise.                       |
+
+### Calibration rules
+
+The reviewer applies these before writing the number.
+
+1. **Correct is a 6.** No technical flaw, no accessibility flaw and no compositional idea
+   scores at most 6.
+2. **Conventional is not generic.** A familiar structure is the brief (§1), and fitting an
+   unrelated business without friction is a strength. What caps at 6 is an _unrefined_
+   default. Never recommend a less conventional structure to lift a score; recommend the
+   craft that is missing (§2 House taste).
+3. **Copy vacuum caps at 5.** Placeholder headlines, meaningless metrics or lorem ipsum in the
+   defaults or examples cap the score at 5, regardless of the layout.
+4. **Scaled, not reflowed, caps at 6.**
+5. **Three §6 tells cap at 5**, counted in the defaults in any one theme.
+6. **The weakest theme sets the score.** A component that is an 8 in one theme and a 5 in
+   another scores 5, and the review says which theme dragged it down and whether the fix is
+   the component's or the theme's.
+7. **Sibling consistency is not a virtue.** Matching the other components earns nothing.
+   Matching this document does.
+8. **The one-change test for a 10.** Before awarding 10, the reviewer must try to name one
+   change to a token choice, a border alpha, a size, a space value, a weight, a radius or the
+   focal point that would improve it. If one can be named, the score is 9.
+9. **Deltas must be earned by pixels.** A round that changed the definition but not the
+   rendered result does not move the score.
+
+### Measurable checks
+
+Each of these can be done to a capture or the definition, so a claim can be checked rather than
+believed. There is no mechanical lint in this repository yet; until there is, the builder runs
+these by hand before the review and the reviewer does not spend a round rediscovering them.
+`npm run capture` writes `measurements.json` beside the captures: read it before claiming
+overflow, small targets or a height change from a screenshot.
+
+- **Squint test.** Blur the 1280 px default capture by 8 px. One element must remain dominant.
+- **Primary count.** Count `primary` link nodes per state. The answer is one.
+- **Spacing entropy.** List every space token and literal length in padding, margin and gap
+  inside the root. More than five distinct values, or a literal off the 4 px grid, is a finding.
+- **Weight count.** The weights of the text tokens used, plus any literal `fontWeight`. More
+  than three, or adjacent weights paired, is a finding.
+- **Literal scan.** Any hex colour, literal font size or literal `letterSpacing` in the
+  definition is a finding (§6.21).
+- **Measure.** Measure the longest paragraph line at 1280 px in characters. Over 70 fails.
+- **Radius nesting.** For every element inside a rounded container, inner ≤ outer − padding.
+- **Shadow audit.** Every shadow is a shadow token, or a literal with two or more layers whose
+  offsets all point down.
+- **Edge lines.** Draw a vertical line at the section's start content edge. Title, paragraph,
+  field and button must all touch it.
+- **Contrast.** Text under 18 px at 4.5:1, larger text and control boundaries at 3:1, focus at
+  3:1 against everything adjacent, in every theme and tone; every pairing is in `contrast.ts`.
+- **State completeness.** Rest, hover, focus and pressed on every link; every tab, step and
+  disclosure open; every tone and layout option; long copy, one item, the maximum, a missing
+  image, right-to-left.
+- **Stability.** Measure the section's height before and after each state change. A change
+  larger than the revealed content is a finding.
+- **Copy scan.** Read the defaults and examples for the §6 phrases, stars, counts and invented
+  testimonials.
+- **Thumbnail check.** The Insert thumbnail (photographed at 1280 px by `npm run build`) shows
+  the strong move in every option.
+- **Overflow and targets.** `measurements.json` reports no horizontal overflow at 360 px and no
+  touch target under 44 px in any fixture.
+- **Other business.** Render one of the component's examples from outside the house business.
+  If the layout only works with the studio's copy, that is a composition finding.
+
+### What the reviewer is told
+
+The brief always includes: this document as the standard; the component's stated strong move;
+the issue's requirements as commitments rather than the rubric; the §6 list as a checklist; the
+calibration rules; the captures for every shipped theme; and the instruction that existing
+components are not the reference. It is told to rank findings by what they would move the
+score, to write each as a change with a predicted delta, to say whether each is a theme or a
+component finding, and to run the one-change test before awarding a 10. It receives §2 House
+taste as constraints it prices around rather than against. The last round of fixes is always
+re-scored: a review that ends with changes nobody scored has not ended.
+
+---
+
+## 8. A worked example
+
+Foundation's `faq.list` at 0.1.0 (`themes/foundation/conversion.ts`) against this document is
+a 6:
+
+- Hierarchy: the heading dominates, and the plus glyphs give each row a clear end. Fine.
+- Composition: no move beyond a list. The section is a 720 px reading column centred in the
+  page, so at 1280 px the questions float in the middle of a wide band.
+- Typography: questions at `text.h3` with a literal weight of 550 beside the token's 600; the
+  answers bounded at `68ch`, about 88 characters a line.
+- Spacing: eyebrow, heading and lead all sit `space.md` apart, so the eyebrow does not belong to
+  the heading any more than the lead does.
+- Surfaces: hairline dividers between rows, the right separation. Good.
+- Detail: on the dark tone the answers are lightened with opacity, which no contrast pair
+  checks.
+- Content: real questions a studio is asked, with specific answers. Good.
+
+What an 8 or 9 looks like under the same contract: from 1024 px, the heading group in a start
+rail and the questions in the wide column beside it, hung from one hairline; the eyebrow
+`space.xs` above the heading; questions at the token's weight; answers at about 60 characters;
+the open state growing only by the answer's own height; the dark tone using a muted ink token;
+at 360 px the rail stacking above the list with every question's tap target at 44 px or more.
+Same properties, same parts, same tokens. Different taste.
