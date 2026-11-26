@@ -94,8 +94,10 @@ const PATCHES: Record<string, (def: ComponentDefinition) => void> = {
     restyle(def, 'value', { base: { paddingBlockStart: tok('space.md'), borderBlockStart: RULE } });
   },
   'testimonials.grid': (def) => {
-    restyle(def, 'card', { base: { shadow: null, border: tok('border.default') } });
-    restyle(def, 'quote', { base: { fontFamily: tok('font.display'), fontSize: '1.3rem', lineHeight: '1.45' } });
+    // Entries hang from the full-strength rule Editorial draws everywhere, and every quote is set in the display face.
+    restyle(def, 'card', { base: { borderBlockStart: RULE } });
+    restyle(def, 'card-featured', { base: { borderBlockStart: RULE } });
+    restyle(def, 'quote', { base: { fontFamily: tok('font.display') } });
   },
   'team.grid': (def) => {
     restyle(def, 'portrait', { base: { aspectRatio: '3/4' } });

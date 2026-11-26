@@ -140,7 +140,27 @@ export const SIGNAL_RESTYLES: Record<string, Restyle> = {
     },
     variants: onSoft(['card'])
   },
-  'testimonials.grid': { nodes: { card: tile() }, variants: onSoft(['card']) },
+  'testimonials.grid': {
+    // Each entry is a soft tile instead of an open entry under a hairline; the subgrid still lines up the attributions.
+    nodes: {
+      card: both(tile(), { base: { borderBlockStart: null, paddingBlock: tok('space.lg'), paddingInline: tok('space.lg') }, desktop: { paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') } }),
+      'card-featured': both(tile(), { base: { borderBlockStart: null, paddingBlock: tok('space.lg'), paddingInline: tok('space.lg') }, desktop: { paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') } }),
+      // Tiles separate themselves, so they sit closer than open entries do.
+      grid: { base: { rowGap: tok('space.lg'), columnGap: tok('space.lg') } },
+      // Signal's headings are semibold; the large quote is set a step lighter so the section heading stays the title.
+      'quote-featured': { base: { fontWeight: '500' } }
+    },
+    variants: {
+      tone: {
+        ...onSoft(['card', 'card-featured']).tone,
+        // On the dark ground a tile is a faint step of the ground's own ink, so its text keeps the ground's colours.
+        inverse: {
+          card: { base: { background: 'color-mix(in srgb, currentColor 7%, transparent)' } },
+          'card-featured': { base: { background: 'color-mix(in srgb, currentColor 7%, transparent)' } }
+        }
+      }
+    }
+  },
   'pricing.plans': {
     nodes: {
       plan: rises({ border: '1px solid color-mix(in srgb, var(--so-color-brand) 45%, var(--so-color-border))' }),

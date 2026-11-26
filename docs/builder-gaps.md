@@ -104,6 +104,40 @@ as variables on `:root` (`builder/src/generator/index.ts:619-643`), so the theme
 paragraph breaking under `:lang(ja)`, `:lang(zh)` and `:lang(ko)`. The rule for components that
 follows: set tracking and caps through a text token, never as a literal on a node.
 
+### 6. No text derived from a property, and no generated quotation marks
+
+**Missing.** A text node shows a property or a list item's field as it is: a binding reads one value and nothing
+transforms it (`builder/src/shared/types.ts:146`). So a component cannot show a person's initials where their portrait
+is missing. Nor can it draw the language's own quotation marks around a quote: there is no pseudo-element content in
+the style vocabulary, and Custom CSS takes declarations for the element itself only
+(`builder/src/shared/styles.ts:821-837`).
+
+**Evidence.** `testimonial-grid-01` sets a monogram disc of the author's initials when there is no portrait, choosing
+one initial for scripts without case
+(`reference/pagesugar/catalogue/components/social-proof/testimonial-grid-01/source/TestimonialGrid.svelte:125-136`,
+`:229-233`), and hangs the opening mark (`content: open-quote`, so `quotes: auto` picks „“, « » or 「」 by language)
+outside the text edge so the words start on the column's edge (`TestimonialGrid.svelte:279-297`).
+
+**Meanwhile.** `testimonials.grid` shows no disc when a portrait is missing (the name and role stand alone), and marks
+each quote with the theme's quote icon above it instead of hanging punctuation.
+
+### 7. No style keyed to an item's place in a list or to the list's length
+
+**Missing.** A repeated item's nodes all take the same styles; a node can be shown or hidden by an item's own field
+(`when`/`unless`), but no scope or condition reads the item's position or how many items the list has
+(`builder/src/shared/types.ts:33`, `:42`). So a grid cannot choose two columns for four items and three for six, and
+cannot set the first item large without the author marking it.
+
+**Evidence.** `testimonial-grid-01` moves its featured quote to the front and falls back from three columns to two when
+the cells would strand one quote on the last row
+(`reference/pagesugar/catalogue/components/social-proof/testimonial-grid-01/source/TestimonialGrid.svelte:69-95`);
+`customer-logo-strip-01` gives each logo an equal cell sized by the list's length, so no row strands one logo
+(`reference/pagesugar/catalogue/components/social-proof/customer-logo-strip-01/source/CustomerLogoStrip.svelte:86-111`).
+
+**Meanwhile.** `testimonials.grid` lays its quotes on an auto-fit grid, so two quotes share the row, and offers a
+per-item "Set large" switch shown through a second entry node; its help says to use it on the first quote, once.
+`logos.strip` wraps its logos in equal cells and centres the last row.
+
 ---
 
 ## Expressible only through Custom CSS
