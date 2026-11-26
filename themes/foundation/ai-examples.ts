@@ -443,5 +443,19 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
         { title: 'Allergens for every dish', format: 'PDF', size: '95 KB', description: '' }
       ]
     }
+  },
+  {
+    id: 'block-facts-hours',
+    componentId: 'block.facts',
+    keywords: ['hours', 'opening', 'times', 'facts', 'details', 'specification', 'at a glance', 'summary', 'key', 'info'],
+    description: 'A block of labels and values, such as opening hours or a course’s details; a value can link (a phone number, a map)',
+    props: {
+      heading: 'Opening hours',
+      items: [
+        { label: 'Monday to Friday', value: '8am – 6pm' },
+        { label: 'Saturday', value: '9am – 1pm' },
+        { label: 'Sunday', value: 'Closed' }
+      ]
+    }
   }
 ];

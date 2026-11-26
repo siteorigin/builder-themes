@@ -21,6 +21,7 @@ import { siteSearch } from './foundation/search';
 import { video, videoBlock } from './foundation/video';
 import { calloutBox, featureCard, statCard, testimonialCard } from './foundation/blocks';
 import { downloadList } from './foundation/download';
+import { factList } from './foundation/facts';
 import { makeAltPack } from './foundation-alt';
 
 export const FOUNDATION_PACK: AuthoredPack = FOUNDATION.define([
@@ -68,6 +69,7 @@ export const FOUNDATION_PACK: AuthoredPack = FOUNDATION.define([
   testimonialCard,
   calloutBox,
   downloadList,
+  factList,
   signupForm,
   videoBlock
 ]);
