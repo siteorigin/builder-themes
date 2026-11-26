@@ -1089,12 +1089,19 @@ export const articleHeader = managed({
     )
 });
 
+/**
+ * PageSugar's section wrapper (`section-wrapper-01`): an empty band of the page, on the same gutters, section padding
+ * and content width as every other section, so what an author builds in it lines up with the sections around it. Its
+ * choices are the band's: a tone (the page, one step off it, a dark band or the brand colour), how much room it keeps
+ * above and below, and how wide its content runs. Two neighbours on the same tone read as one band (base CSS).
+ */
 export const container = managed({
   componentId: 'layout.section',
   name: 'Section',
-  description: 'A flexible empty section with a content area. Add headings, text, images and buttons inside it.',
+  description:
+    'A flexible empty section with a content area. Add headings, text, images, buttons and components inside it. Choose its tone, its spacing (standard, compact, spacious or none) and its width (content, reading or full).',
   category: 'layout',
-  tags: ['section', 'container', 'empty', 'blank', 'layout', 'custom'],
+  tags: ['section', 'container', 'empty', 'blank', 'layout', 'custom', 'band', 'wrapper'],
   icon: 'square-dashed',
   properties: {},
   slots: { content: { label: 'Content', description: 'Headings, text, images, buttons and components placed inside the section.' } },
@@ -1102,7 +1109,34 @@ export const container = managed({
     root: { nodeId: 'root', label: 'Section', styleControls: ['paddingBlock', 'paddingInline', 'background', 'color', 'minHeight'] },
     container: { nodeId: 'inner', label: 'Container', styleControls: ['maxWidth', 'layout', 'columns', 'gridTemplate', 'gridAutoFlow', 'gridAutoRows', 'gap', 'rowGap', 'columnGap', 'align', 'justify', 'textAlign'] }
   },
-  variantAxes: { tone: toneAxis([]) },
+  variantAxes: {
+    tone: toneAxis([], { brand: { label: 'Brand', styles: { root: { base: { background: tok('color.brand'), color: tok('color.on-brand') } } } } }),
+    spacing: {
+      label: 'Spacing',
+      default: 'default',
+      options: {
+        default: { label: 'Standard' },
+        // For a band that belongs with its neighbours (a strip of facts, a short note, a row of buttons): two thirds of a
+        // section's padding, growing with it from 48px on a phone to about 80px on a desktop.
+        compact: { label: 'Compact', styles: { root: { base: { paddingBlock: `max(var(${tokenVar('space.2xl')}), calc(var(${tokenVar('space.section')}) * 0.66))` } } } },
+        // A third more than a section's own padding, for a statement that should stand apart.
+        spacious: { label: 'Spacious', styles: { root: { base: { paddingBlock: `calc(var(${tokenVar('space.section')}) * 1.33)` } } } },
+        // For content that brings its own padding: a picture that runs to the band's edges, another section.
+        none: { label: 'None', styles: { root: { base: { paddingBlock: '0' } } } }
+      }
+    },
+    width: {
+      label: 'Width',
+      default: 'default',
+      options: {
+        default: { label: 'Content' },
+        // A centred reading column for a letter, a statement or a short form.
+        reading: { label: 'Reading', styles: { inner: { base: { maxWidth: tok('container.reading') } } } },
+        // The whole width with no gutters, for a picture or a band of content that brings its own.
+        full: { label: 'Full width', styles: { root: { base: { paddingInline: '0' } }, inner: { base: { maxWidth: '100%' } } } }
+      }
+    }
+  },
   build: (b) => sectionShell(b, [b.slot('content-slot', 'content', { name: 'Content' })], { inner: { base: { gap: tok('space.lg') } } })
 });
 
