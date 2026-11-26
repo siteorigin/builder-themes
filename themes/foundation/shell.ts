@@ -2,7 +2,6 @@ import type { ComponentDefinition } from '@shared/types';
 import { SCHEMA_VERSION } from '@shared/types';
 import { P, tok } from '@catalogue/dsl';
 import { FOUNDATION } from './pack';
-import { mutedStyles } from './common';
 import { SAMPLE_CONTACT } from '@shared/sample-contact';
 
 const { managed } = FOUNDATION;
@@ -926,12 +925,33 @@ export const header: ComponentDefinition = {
   license: FOUNDATION.meta.license
 };
 
+/**
+ * The footer's two text tones on whatever ground it has (the dark band, the light tone, or a colour an author sets on
+ * the root): the ground's own ink for the brand, the group headings and a hovered link, and the same ink at 72% for
+ * the tagline, the links and the small print, which clears 4.5:1 on both tones in every shipped theme.
+ */
+const FOOTER_MUTED = 'color-mix(in srgb, currentColor 72%, transparent)';
+/** The rule every group hangs from, in the ground's ink, and the quieter hairline over the small print. */
+const FOOTER_RULE = '1px solid currentColor';
+const FOOTER_HAIRLINE = '1px solid color-mix(in srgb, currentColor 16%, transparent)';
+
+/**
+ * A footer link, muted. Its hover is the theme's plain-link underline, which only a real link gets: a hover colour
+ * here would also reach a detail with nowhere to go (an address), which renders from the same node as text. On a
+ * phone or tablet each is a row padded to at least 44 px, so a finger lands on one link and an entry that wraps keeps
+ * its distance from the next; on a desktop the rows close to their text and the list's gap spaces them.
+ */
+const touchRow = { layout: 'row', align: 'center', minWidth: '44px', paddingBlock: tok('space.sm') };
+const footerLinkStyles = { base: { textStyle: tok('text.small'), color: FOOTER_MUTED }, phone: touchRow, tablet: touchRow };
+/** A list item sets the link's own line height, so the rows are as tall as the text and the list's gap spaces them. */
+const footerItemStyles = { textStyle: tok('text.small') };
+
 export const footer = managed({
   componentId: 'shell.footer',
   name: 'Footer',
-  description: 'Site identity, link groups and copyright.',
+  description: 'Site name and tagline, a column of page links and one of contact details, each hung from one rule, over a small-print row with the copyright and policy links.',
   category: 'shell',
-  tags: ['footer', 'links', 'copyright', 'bottom'],
+  tags: ['footer', 'links', 'contact', 'copyright', 'privacy', 'legal', 'bottom'],
   icon: 'panel-bottom',
   properties: {
     siteName: P.str('Site name', 'Studio'),
@@ -939,11 +959,15 @@ export const footer = managed({
     linksHeading: P.str('Links heading', 'Explore'),
     links: P.list('Links', 'Link', { label: P.str('Label', 'Page'), link: P.link('Destination') }, [], { titleField: 'label', max: 12 }),
     contactHeading: P.str('Contact heading', 'Contact'),
-    contact: P.list('Contact links', 'Contact link', { label: P.str('Label', SAMPLE_CONTACT.email), link: P.link('Destination') }, [
+    // A detail with no destination (a street address, opening hours) shows as plain text.
+    contact: P.list('Contact details', 'Contact detail', { label: P.str('Label', SAMPLE_CONTACT.email), link: P.link('Destination') }, [
       { label: SAMPLE_CONTACT.email, link: { type: 'email', target: SAMPLE_CONTACT.email } },
-      { label: SAMPLE_CONTACT.phone, link: { type: 'tel', target: SAMPLE_CONTACT.phoneDial } }
+      { label: SAMPLE_CONTACT.phone, link: { type: 'tel', target: SAMPLE_CONTACT.phoneDial } },
+      { label: SAMPLE_CONTACT.address, link: { type: 'none', target: '' } }
     ], { titleField: 'label', max: 8 }),
-    copyright: P.str('Copyright', '© {year} Studio. All rights reserved.', { description: '{year} after the © shows the year the site is built in.' })
+    copyright: P.str('Copyright', '© {year} Studio. All rights reserved.', { description: '{year} after the © shows the year the site is built in.' }),
+    // Empty by default: a policy link only belongs in the footer once the site has the page it goes to.
+    legal: { ...P.list('Policy links', 'Policy link', { label: P.str('Label', 'Privacy'), link: P.link('Destination') }, [], { titleField: 'label', max: 6 }), description: 'Privacy, terms, cookies and the like, in the small print beside the copyright.' }
   },
   parts: {
     root: { nodeId: 'root', label: 'Footer', styleControls: ['paddingBlock', 'background', 'color'] },
@@ -961,34 +985,97 @@ export const footer = managed({
     }
   },
   build: (b) => {
-    const linkGroup = (id: string, headingProp: string, listProp: string) =>
-      // A group without links would be an empty landmark: it is left out.
-      b.el(`${id}-group`, 'nav', { name: 'Link group', when: { $prop: listProp }, styles: { layout: 'stack', gap: tok('space.md') } }, [
-        b.text(`${id}-heading`, 'h2', { $prop: headingProp }, { name: 'Group heading', when: { $prop: headingProp }, styles: { textStyle: tok('text.eyebrow'), opacity: 0.7 } }),
-        b.el(`${id}-list`, 'ul', { name: 'Links', styles: { layout: 'stack', gap: tok('space.sm') } }, [
-          b.repeat(`${id}-items`, listProp, [
-            b.el(`${id}-item`, 'li', { name: 'Link item' }, [
-              b.link(`${id}-link`, { $item: 'link' }, { $item: 'label' }, 'plain', { name: 'Link', styles: { color: 'inherit', opacity: 0.85 } })
+    /**
+     * A headed group hung from the rule. Its heading is the ground's ink at the small size and the title weight; the
+     * links under it are muted, so the headings read as the row they share. A group with nothing in it is left out.
+     */
+    const group = (id: string, tag: 'nav' | 'div', headingProp: string, listProp: string) =>
+      b.el(
+        `${id}-group`,
+        tag,
+        {
+          name: 'Link group',
+          when: { $prop: listProp },
+          styles: {
+            // Below desktop the 44 px rows carry their own air, so the heading sits closer to the first.
+            base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0', borderBlockStart: FOOTER_RULE, paddingBlockStart: tok('space.md') },
+            desktop: { gap: tok('space.md') }
+          }
+        },
+        [
+          b.text(`${id}-heading`, 'h2', { $prop: headingProp }, { name: 'Group heading', when: { $prop: headingProp }, styles: { textStyle: tok('text.small'), fontWeight: '600' } }),
+          b.el(`${id}-list`, 'ul', { name: 'Links', styles: { base: { layout: 'stack' }, desktop: { gap: tok('space.sm') } } }, [
+            b.repeat(`${id}-items`, listProp, [
+              b.el(`${id}-item`, 'li', { name: 'Link item', styles: footerItemStyles }, [b.link(`${id}-link`, { $item: 'link' }, { $item: 'label' }, 'plain', { name: 'Link', styles: footerLinkStyles })])
             ])
           ])
+        ]
+      );
+    // Columns hung from one rule at desktop: the brand, then the links and the contact details, so columns of
+    // different lengths still start on one line. The columns are as many as there are groups to fill them, so a
+    // footer without links splits in two and one with only its brand spans the width. On a tablet the brand takes
+    // the full width and the two groups pair up; a phone stacks them, so an email address keeps a full line.
+    const top = b.el(
+      'top',
+      'div',
+      {
+        name: 'Top row',
+        styles: {
+          base: { layout: 'grid', columns: 2, columnGap: tok('space.xl'), rowGap: tok('space.2xl'), align: 'start' },
+          phone: { columns: 1 },
+          desktop: { gridTemplate: 'repeat(auto-fit, minmax(14rem, 1fr))' }
+        }
+      },
+      [
+        b.el(
+          'brand',
+          'div',
+          {
+            name: 'Brand',
+            styles: {
+              base: { layout: 'stack', gap: tok('space.sm'), minWidth: '0', borderBlockStart: FOOTER_RULE, paddingBlockStart: tok('space.md'), columnSpan: 'full' },
+              phone: { columnSpan: '1' },
+              desktop: { columnSpan: '1' }
+            }
+          },
+          [
+            // The display face, as in the header's wordmark, at the card-title size.
+            b.text('brand-name', 'p', { $prop: 'siteName' }, { name: 'Site name', styles: { textStyle: tok('text.h3'), fontFamily: tok('font.display') } }),
+            b.text('tagline', 'p', { $prop: 'tagline' }, { name: 'Tagline', when: { $prop: 'tagline' }, styles: { textStyle: tok('text.body'), color: FOOTER_MUTED, maxWidth: '22em' } })
+          ]
+        ),
+        group('explore', 'nav', 'linksHeading', 'links'),
+        group('contact', 'div', 'contactHeading', 'contact')
+      ]
+    );
+    // The small print under a quieter hairline: the copyright at the start, the policy links at the end. A phone
+    // stacks them, the links in 44 px rows.
+    const bottom = b.el(
+      'bottom',
+      'div',
+      {
+        name: 'Bottom row',
+        styles: {
+          base: { layout: 'row', wrap: true, justify: 'space-between', align: 'start', columnGap: tok('space.xl'), rowGap: tok('space.xs'), marginBlockStart: tok('space.2xl'), paddingBlockStart: tok('space.xl'), borderBlockStart: FOOTER_HAIRLINE },
+          phone: { layout: 'stack', align: 'start' },
+          // The policy links' touch rows are taller than the copyright's line: they share a centre instead.
+          tablet: { align: 'center' }
+        }
+      },
+      [
+        b.text('copyright', 'p', { $prop: 'copyright' }, { name: 'Copyright', styles: { textStyle: tok('text.small'), color: FOOTER_MUTED, maxWidth: '36em' } }),
+        b.el('legal-list', 'ul', { name: 'Policy links', when: { $prop: 'legal' }, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.xl'), rowGap: tok('space.sm') }, phone: { columnGap: tok('space.xl'), rowGap: '0' } } }, [
+          b.repeat('legal-items', 'legal', [b.el('legal-item', 'li', { name: 'Policy link item', styles: footerItemStyles }, [b.link('legal-link', { $item: 'link' }, { $item: 'label' }, 'plain', { name: 'Policy link', styles: footerLinkStyles })])])
         ])
-      ]);
-    const top = b.el('top', 'div', { name: 'Top row', styles: { base: { layout: 'grid', columns: 1, gap: tok('space.2xl') }, tablet: { columns: 3 }, desktop: { columns: 4 } } }, [
-      b.el('brand', 'div', { name: 'Brand', styles: { base: { layout: 'stack', gap: tok('space.sm'), maxWidth: '340px' }, desktop: { marginBlockEnd: '0' } } }, [
-        b.text('brand-name', 'p', { $prop: 'siteName' }, { name: 'Site name', styles: { fontFamily: tok('font.display'), fontSize: '1.5rem', fontWeight: '500', letterSpacing: '-0.02em' } }),
-        b.text('tagline', 'p', { $prop: 'tagline' }, { name: 'Tagline', when: { $prop: 'tagline' }, styles: { opacity: 0.7, textStyle: tok('text.small') } })
-      ]),
-      b.el('spacer', 'div', { name: 'Spacer', styles: { base: { hidden: true }, desktop: { hidden: false } } }, []),
-      linkGroup('explore', 'linksHeading', 'links'),
-      linkGroup('contact', 'contactHeading', 'contact')
-    ]);
-    const bottom = b.el('bottom', 'div', { name: 'Bottom row', styles: { layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.md'), paddingBlock: tok('space.lg'), border: '0', marginBlockStart: tok('space.2xl') } }, [
-      b.text('copyright', 'p', { $prop: 'copyright' }, { name: 'Copyright', styles: { textStyle: tok('text.small'), opacity: 0.7 } })
-    ]);
-    const inner = b.el('inner', 'div', { name: 'Container', styles: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } }, [top, b.divider('rule', { name: 'Divider', styles: { opacity: 0.18, marginBlockStart: tok('space.2xl') } }), bottom]);
-    return b.el('root', 'footer', { name: 'Footer', styles: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.inverse'), color: tok('color.on-inverse') } }, [inner]);
+      ]
+    );
+    const inner = b.el('inner', 'div', { name: 'Container', styles: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } }, [top, bottom]);
+    // Open air above the first rule, and less below the small print, which ends the page.
+    return b.el(
+      'root',
+      'footer',
+      { name: 'Footer', styles: { paddingBlockStart: tok('space.section'), paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter'), background: tok('color.inverse'), color: tok('color.on-inverse') } },
+      [inner]
+    );
   }
 });
-// The bottom row sits directly under the divider.
-footer.tree!.nodes['bottom'].styles = { base: { layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.md'), paddingBlock: '0', marginBlockStart: tok('space.lg') } };
-void mutedStyles;
