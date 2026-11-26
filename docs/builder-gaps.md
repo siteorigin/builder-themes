@@ -104,6 +104,22 @@ as variables on `:root` (`builder/src/generator/index.ts:619-643`), so the theme
 paragraph breaking under `:lang(ja)`, `:lang(zh)` and `:lang(ko)`. The rule for components that
 follows: set tracking and caps through a text token, never as a literal on a node.
 
+### 6. A link's hover reaches it when it has nowhere to go
+
+**Missing.** A link node with no destination renders as a `<span>` carrying the node's class
+(`builder/src/generator/runtime-files.ts:70`), and the node's rules, its `base:hover` ones included, are written
+against that class alone (`builder/src/generator/index.ts:1239`). So a hover tone set on a link in a list whose items
+may or may not have a destination (a footer's contact details: an email, a phone number, a street address) also
+lights up the plain-text items, which nothing can click.
+
+**Evidence.** PageSugar's footers turn links from muted to ink on hover and leave the address as text
+(`reference/pagesugar/catalogue/components/footers/footer-multi-column-01/source/FooterMultiColumn.svelte:123-124`,
+`:209-215`).
+
+**Meanwhile.** `shell.footer` sets no hover tone on its links and leaves hover to the theme's plain-link underline,
+which only a real link gets (`themes/foundation/base.css.ts:138`). A hover state that applies only while the link
+resolves (or a `link:hover` scope) would let it port the tone change.
+
 ---
 
 ## Expressible only through Custom CSS
