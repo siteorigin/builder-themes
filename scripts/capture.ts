@@ -3,8 +3,8 @@
  * generator and photograph them at phone, tablet and desktop widths. Writes PNGs and a measurements.json (horizontal
  * overflow, undersized touch targets, page height) to `.tmp/captures/<theme>/<subject>/`.
  *
- *   npm run capture -- --component hero.split                     every theme, default + each variant option + fixtures
- *   npm run capture -- --component hero.split --theme signal      one theme
+ *   npm run capture -- --component hero.split                     Foundation: default + each variant option + fixtures
+ *   npm run capture -- --component hero.split --theme foundation-alt   the switching fixture instead
  *   npm run capture -- --starter business --theme foundation      every page of a starter site
  *   npm run capture -- ... --widths 360,1280                      other widths
  *   npm run capture -- ... --states                               also hover and focus of the first link or button

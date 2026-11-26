@@ -12,4 +12,4 @@ npm run build
 npm test
 ```
 
-Built releases land in `dist/packs/<id>/` (shipped themes) and `dist/packs-dev/<id>/` (development fixtures).
+Built releases land in `dist/packs/foundation/` and `dist/packs-dev/foundation-alt/` (the development fixture).

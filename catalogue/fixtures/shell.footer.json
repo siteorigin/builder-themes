@@ -1,0 +1,818 @@
+{
+  "studio": {
+    "props": {
+      "siteName": "Studio",
+      "tagline": "Calm, considered interiors for homes and small workplaces.",
+      "links": [
+        {
+          "id": "i1",
+          "label": "Services",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Projects",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/projects"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "About",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/about"
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Journal",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/journal"
+          }
+        },
+        {
+          "id": "i5",
+          "label": "Contact",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/contact"
+          }
+        }
+      ],
+      "contact": [
+        {
+          "id": "i1",
+          "label": "hello@example.com",
+          "link": {
+            "type": "email",
+            "target": "hello@example.com"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "+1 555 0134",
+          "link": {
+            "type": "tel",
+            "target": "+15550134"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "12 Harbor Lane, Millbrook",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Monday to Friday, 9am – 5pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ],
+      "copyright": "© {year} Studio. All rights reserved.",
+      "legal": [
+        {
+          "id": "i1",
+          "label": "Privacy",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/privacy"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Terms",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/terms"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "Accessibility",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/accessibility"
+          }
+        }
+      ]
+    }
+  },
+  "studio-light": {
+    "props": {
+      "siteName": "Studio",
+      "tagline": "Calm, considered interiors for homes and small workplaces.",
+      "links": [
+        {
+          "id": "i1",
+          "label": "Services",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Projects",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/projects"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "About",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/about"
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Journal",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/journal"
+          }
+        },
+        {
+          "id": "i5",
+          "label": "Contact",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/contact"
+          }
+        }
+      ],
+      "contact": [
+        {
+          "id": "i1",
+          "label": "hello@example.com",
+          "link": {
+            "type": "email",
+            "target": "hello@example.com"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "+1 555 0134",
+          "link": {
+            "type": "tel",
+            "target": "+15550134"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "12 Harbor Lane, Millbrook",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Monday to Friday, 9am – 5pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ],
+      "copyright": "© {year} Studio. All rights reserved.",
+      "legal": [
+        {
+          "id": "i1",
+          "label": "Privacy",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/privacy"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Terms",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/terms"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "Accessibility",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/accessibility"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "light"
+    }
+  },
+  "bakery": {
+    "props": {
+      "siteName": "Mill Lane Bakery",
+      "tagline": "Sourdough, pastries and coffee on the corner of Mill Lane. Order a loaf by 8pm and it will be waiting in the morning.",
+      "linksHeading": "Visit",
+      "links": [
+        {
+          "id": "i1",
+          "label": "Today’s bake",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/todays-bake"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Order for tomorrow",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/order-for-tomorrow"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "Cakes for occasions",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/cakes-for-occasions"
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Wholesale",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/wholesale"
+          }
+        },
+        {
+          "id": "i5",
+          "label": "Our story",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/our-story"
+          }
+        }
+      ],
+      "contactHeading": "Find us",
+      "contact": [
+        {
+          "id": "i1",
+          "label": "orders@milllanebakery.example",
+          "link": {
+            "type": "email",
+            "target": "orders@milllanebakery.example"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "+44 20 7946 0321",
+          "link": {
+            "type": "tel",
+            "target": "+442079460321"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "4 Mill Lane, Hebden",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Tuesday to Sunday, 7am – 3pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ],
+      "copyright": "© {year} Mill Lane Bakery Ltd. Registered in England and Wales, no. 09876543.",
+      "legal": [
+        {
+          "id": "i1",
+          "label": "Privacy",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/privacy"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Allergen information",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/allergen-information"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "Terms of sale",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/terms-of-sale"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "light"
+    }
+  },
+  "clinic": {
+    "props": {
+      "siteName": "Northside Physiotherapy",
+      "tagline": "Assessment, treatment and rehabilitation for sports injuries, back pain and recovery after surgery.",
+      "linksHeading": "The clinic",
+      "links": [
+        {
+          "id": "i1",
+          "label": "Treatments",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/treatments"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Our physiotherapists",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/our-physiotherapists"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "Prices and insurance",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/prices-and-insurance"
+          }
+        },
+        {
+          "id": "i4",
+          "label": "First appointment",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/first-appointment"
+          }
+        },
+        {
+          "id": "i5",
+          "label": "Book online",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/book-online"
+          }
+        }
+      ],
+      "contactHeading": "Contact",
+      "contact": [
+        {
+          "id": "i1",
+          "label": "reception@northsidephysio.example",
+          "link": {
+            "type": "email",
+            "target": "reception@northsidephysio.example"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "(02) 9876 5432",
+          "link": {
+            "type": "tel",
+            "target": "+61298765432"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "Level 2, 88 Albert Street, Northside",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ],
+      "copyright": "© {year} Northside Physiotherapy Pty Ltd.",
+      "legal": [
+        {
+          "id": "i1",
+          "label": "Privacy",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/privacy"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Complaints procedure",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/complaints-procedure"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "Accessibility",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/accessibility"
+          }
+        }
+      ]
+    }
+  },
+  "long-copy": {
+    "props": {
+      "siteName": "The Riverside Community Swimming Pool and Leisure Trust",
+      "tagline": "A charity-run heated outdoor pool open from May to September, with lane swimming before work, lessons for every age and a café that serves the best chips in the valley.",
+      "linksHeading": "Swimming, lessons, memberships and everything else",
+      "links": [
+        {
+          "id": "i1",
+          "label": "Timetable for lane swimming and family sessions",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/timetable-for-lane-swimming-and-family-sessions"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Swimming lessons for children and adults",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/swimming-lessons-for-children-and-adults"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "Memberships and season tickets",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/memberships-and-season-tickets"
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Volunteering with the trust",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/volunteering-with-the-trust"
+          }
+        },
+        {
+          "id": "i5",
+          "label": "Hire the pool for a private party",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/hire-the-pool-for-a-private-party"
+          }
+        },
+        {
+          "id": "i6",
+          "label": "News",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/news"
+          }
+        }
+      ],
+      "contactHeading": "Getting in touch with the trust",
+      "contact": [
+        {
+          "id": "i1",
+          "label": "membership-enquiries@riversidecommunitypooltrust.example",
+          "link": {
+            "type": "email",
+            "target": "membership-enquiries@riversidecommunitypooltrust.example"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "+44 1632 960 841 ext. 12",
+          "link": {
+            "type": "tel",
+            "target": "+441632960841"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "The Lido, Riverside Gardens, Upper Hollingworth, Westshire",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ],
+      "copyright": "© {year} The Riverside Community Swimming Pool and Leisure Trust. Registered charity no. 1187654. Company limited by guarantee, registered in England and Wales.",
+      "legal": [
+        {
+          "id": "i1",
+          "label": "Privacy notice",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/privacy-notice"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Safeguarding policy",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/safeguarding-policy"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "Terms and conditions of entry",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/terms-and-conditions-of-entry"
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Cookie settings",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/cookie-settings"
+          }
+        },
+        {
+          "id": "i5",
+          "label": "Accessibility statement",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/accessibility-statement"
+          }
+        },
+        {
+          "id": "i6",
+          "label": "Modern slavery statement",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/modern-slavery-statement"
+          }
+        }
+      ]
+    }
+  },
+  "sparse": {
+    "props": {
+      "siteName": "Ana Ruiz",
+      "tagline": "",
+      "links": [],
+      "contact": [],
+      "copyright": "© {year} Ana Ruiz."
+    }
+  },
+  "links-only": {
+    "props": {
+      "siteName": "Harbor Joinery",
+      "tagline": "Fitted kitchens, wardrobes and stairs, made in our workshop.",
+      "links": [
+        {
+          "id": "i1",
+          "label": "Kitchens",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/kitchens"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Wardrobes",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/wardrobes"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "Stairs",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/stairs"
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Workshop",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/workshop"
+          }
+        }
+      ],
+      "contact": [],
+      "copyright": "© {year} Harbor Joinery."
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "siteName": "استوديو",
+      "tagline": "تصميم داخلي هادئ ومدروس للمنازل وأماكن العمل الصغيرة.",
+      "linksHeading": "استكشف",
+      "links": [
+        {
+          "id": "i1",
+          "label": "الخدمات",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/الخدمات"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "المشاريع",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/المشاريع"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "من نحن",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/من-نحن"
+          }
+        },
+        {
+          "id": "i4",
+          "label": "المدونة",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/المدونة"
+          }
+        },
+        {
+          "id": "i5",
+          "label": "تواصل معنا",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/تواصل-معنا"
+          }
+        }
+      ],
+      "contactHeading": "تواصل",
+      "contact": [
+        {
+          "id": "i1",
+          "label": "hello@example.com",
+          "link": {
+            "type": "email",
+            "target": "hello@example.com"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "+1 555 0134",
+          "link": {
+            "type": "tel",
+            "target": "+15550134"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "١٢ شارع الميناء، ميلبروك",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ],
+      "copyright": "© {year} استوديو. جميع الحقوق محفوظة.",
+      "legal": [
+        {
+          "id": "i1",
+          "label": "الخصوصية",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/الخصوصية"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "الشروط",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/الشروط"
+          }
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "siteName": "スタジオ",
+      "tagline": "住まいと小さな職場のための、穏やかで考え抜かれたインテリアデザイン。",
+      "linksHeading": "サイト案内",
+      "links": [
+        {
+          "id": "i1",
+          "label": "サービス",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/サービス"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "施工事例",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/施工事例"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "スタジオについて",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/スタジオについて"
+          }
+        },
+        {
+          "id": "i4",
+          "label": "ジャーナル",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/ジャーナル"
+          }
+        },
+        {
+          "id": "i5",
+          "label": "お問い合わせ",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/お問い合わせ"
+          }
+        }
+      ],
+      "contactHeading": "連絡先",
+      "contact": [
+        {
+          "id": "i1",
+          "label": "hello@example.com",
+          "link": {
+            "type": "email",
+            "target": "hello@example.com"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "03-1234-5678",
+          "link": {
+            "type": "tel",
+            "target": "+81312345678"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "東京都目黒区中町1-2-3",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ],
+      "copyright": "© {year} スタジオ. All rights reserved.",
+      "legal": [
+        {
+          "id": "i1",
+          "label": "プライバシーポリシー",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/プライバシーポリシー"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "利用規約",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/利用規約"
+          }
+        }
+      ]
+    }
+  }
+}

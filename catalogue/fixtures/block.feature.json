@@ -1,0 +1,78 @@
+{
+  "with-link": {
+    "props": {
+      "linkLabel": "What the visit covers",
+      "link": { "type": "url", "target": "https://example.com/site-visit" }
+    }
+  },
+  "picture": {
+    "props": {
+      "image": { "assetId": "a_studio", "alt": "" },
+      "title": "Samples you can hold",
+      "badge": "",
+      "description": "Fabric, timber and tile samples arrive in a box for each room, so you choose them in your own light rather than ours.",
+      "linkLabel": "How sampling works",
+      "link": { "type": "url", "target": "https://example.com/samples" }
+    }
+  },
+  "bakery": {
+    "props": {
+      "icon": "clock",
+      "title": "Order by 2pm, collect tomorrow",
+      "badge": "",
+      "description": "Choose loaves and pastries online before 2pm and we bake them overnight. Collect from Market Street from 7am.",
+      "linkLabel": "Start an order",
+      "link": { "type": "url", "target": "https://example.com/order" }
+    }
+  },
+  "long-copy": {
+    "props": {
+      "icon": "stethoscope",
+      "title": "Same-week appointments with a family doctor, a nurse or a physiotherapist",
+      "badge": "New patients welcome",
+      "description": "Book online or by phone and we will offer you a time within five working days, with interpreters available for twelve languages. If you need to be seen today, call before 10am and the duty doctor will ring you back before lunch to talk it through.",
+      "linkLabel": "See every service at the Northfield clinic",
+      "link": { "type": "url", "target": "https://example.com/services" }
+    }
+  },
+  "sparse": {
+    "props": {
+      "icon": "",
+      "title": "Weekly site reports",
+      "badge": "",
+      "description": "",
+      "linkLabel": ""
+    }
+  },
+  "dark-picture": {
+    "props": {
+      "image": { "assetId": "a_kitchen", "alt": "" },
+      "title": "Kitchens planned around how you cook",
+      "badge": "Lighting plan",
+      "description": "Worktop heights, storage and lighting are drawn to your routine before a single cabinet is ordered.",
+      "linkLabel": "See kitchen projects",
+      "link": { "type": "url", "target": "https://example.com/kitchens" }
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "title": "زيارة ميدانية لمدة ساعتين",
+      "badge": "رسوم ثابتة",
+      "description": "نقيس كل غرفة ونصوّر ما فيها ونتحدث عن طريقة استخدامك للمكان، ثم نرسل إليك ملخصًا مكتوبًا خلال الأسبوع.",
+      "linkLabel": "ما الذي تشمله الزيارة",
+      "link": { "type": "url", "target": "https://example.com/site-visit" }
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "title": "二時間の現地調査",
+      "badge": "定額",
+      "description": "すべての部屋を採寸し、現状を撮影しながら暮らし方をうかがいます。一週間以内に、まとめた報告書をお送りします。",
+      "linkLabel": "調査の内容を見る",
+      "link": { "type": "url", "target": "https://example.com/site-visit" }
+    }
+  }
+}

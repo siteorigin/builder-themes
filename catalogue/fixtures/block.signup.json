@@ -1,0 +1,76 @@
+{
+  "connected": {
+    "props": {
+      "eyebrow": "Studio notes",
+      "heading": "A letter from the studio, four times a year",
+      "lead": "Finished projects, the materials we keep coming back to, and the odd sample sale. We use your address for this and nothing else.",
+      "endpoint": "https://formspree.io/f/example"
+    }
+  },
+  "bakery-inverse": {
+    "props": {
+      "eyebrow": "Mill Lane Bakery",
+      "heading": "Join the Saturday bread list",
+      "lead": "One email on Thursday with the weekend's loaves, so you can reserve yours before we open.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [{ "label": "Email address", "name": "email", "type": "email", "required": true, "placeholder": "you@example.com" }],
+      "submitLabel": "Join the list"
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "charity-two-fields": {
+    "props": {
+      "eyebrow": "Riverside Food Bank",
+      "heading": "Volunteer on a Saturday morning",
+      "lead": "Leave your name and email and our coordinator will send you the next month's shifts.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        { "label": "Name", "name": "name", "type": "text", "required": true, "placeholder": "" },
+        { "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
+        { "label": "I can also drive the van", "name": "driver", "type": "checkbox", "required": false, "placeholder": "" }
+      ],
+      "submitLabel": "Send me the shifts"
+    },
+    "variants": { "tone": "muted" }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Residential and small commercial interiors",
+      "heading": "Finished projects, the materials we keep coming back to, and the occasional sample sale, by email",
+      "lead": "A considered letter four times a year with photographs of finished rooms, notes on the suppliers we trust, and first notice of our sample sales. We use your address for this letter and nothing else, and every email has a link to leave.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [{ "label": "The email address you would like the letter sent to", "name": "email", "type": "email", "required": true, "placeholder": "" }],
+      "submitLabel": "Send me the studio letter"
+    }
+  },
+  "sparse": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "endpoint": "https://formspree.io/f/example"
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "",
+      "heading": "اشترك في نشرتنا",
+      "lead": "رسالة قصيرة عندما يكون لدينا جديد. لا رسائل مزعجة، ويمكنك إلغاء الاشتراك في أي وقت.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [{ "label": "البريد الإلكتروني", "name": "email", "type": "email", "required": true, "placeholder": "name@example.com" }],
+      "submitLabel": "اشترك"
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "スタジオ便り",
+      "heading": "季節ごとのお便りをお届けします",
+      "lead": "完成したお部屋の写真や、私たちが選ぶ素材、サンプルセールのお知らせを年に四回お送りします。",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [{ "label": "メールアドレス", "name": "email", "type": "email", "required": true, "placeholder": "" }],
+      "submitLabel": "登録する"
+    }
+  }
+}

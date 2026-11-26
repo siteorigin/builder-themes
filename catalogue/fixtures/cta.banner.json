@@ -1,0 +1,107 @@
+{
+  "studio": {
+    "props": {
+      "eyebrow": "Consultations",
+      "heading": "Bring us the room that isn’t working",
+      "lead": "A two-hour visit, a written summary and honest budget guidance, for a fixed $350. We reply within two working days.",
+      "primaryLabel": "Book a consultation",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See our packages",
+      "secondaryLink": { "type": "url", "target": "https://example.com/pricing" }
+    }
+  },
+  "bakery-dark": {
+    "props": {
+      "eyebrow": "Harbour Street Bakery",
+      "heading": "Order a celebration cake five days ahead",
+      "lead": "Choose the sponge, filling and lettering online, then collect it from the shop from 8am.",
+      "primaryLabel": "Order a cake for collection",
+      "primaryLink": { "type": "url", "target": "https://example.com/cakes" },
+      "secondaryLabel": "",
+      "secondaryLink": { "type": "none", "target": "" }
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "clinic-start": {
+    "props": {
+      "eyebrow": "Northfield Dental",
+      "heading": "Book your next check-up without the phone queue",
+      "lead": "Pick a 45-minute check-up and clean online. We are open until 7pm on Thursdays, and new patients are welcome.",
+      "primaryLabel": "Book a check-up online",
+      "primaryLink": { "type": "url", "target": "https://example.com/book" },
+      "secondaryLabel": "New patient information",
+      "secondaryLink": { "type": "url", "target": "https://example.com/new-patients" }
+    },
+    "variants": { "layout": "start" }
+  },
+  "pool-soft": {
+    "props": {
+      "eyebrow": "Riverside Community Pool",
+      "heading": "Swim lessons for every age, every weekend",
+      "lead": "Classes run in groups of six, from first splashes to lengths. The autumn term starts on 4 October.",
+      "primaryLabel": "See lesson times",
+      "primaryLink": { "type": "url", "target": "https://example.com/lessons" },
+      "secondaryLabel": "Ask about private lessons",
+      "secondaryLink": { "type": "url", "target": "https://example.com/contact" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Moving your practice to a new building",
+      "heading": "Bring your whole team into the new studio this spring: desks, storage, meeting rooms and the kitchen",
+      "lead": "We plan the move room by room, order the furniture in good time and stay on site for the first week, so the day you open the doors everything has a place and everyone knows where to find it. Fixed fees are agreed before work begins.",
+      "primaryLabel": "Plan a workplace move with us",
+      "primaryLink": { "type": "url", "target": "https://example.com/workplaces" },
+      "secondaryLabel": "Read how a workplace project runs",
+      "secondaryLink": { "type": "url", "target": "https://example.com/process" }
+    },
+    "variants": { "layout": "start" }
+  },
+  "unbroken-label": {
+    "props": {
+      "eyebrow": "Downloads",
+      "heading": "Start from our room-planning sheet",
+      "lead": "",
+      "primaryLabel": "Download studio-room-planning-sheet-2026.pdf",
+      "primaryLink": { "type": "url", "target": "https://example.com/sheet.pdf" },
+      "secondaryLabel": "Open studio-room-planning-sheet-2026 online",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sheet" }
+    }
+  },
+  "title-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Talk to the studio",
+      "lead": "",
+      "primaryLabel": "Email the studio",
+      "primaryLink": { "type": "email", "target": "hello@example.com" },
+      "secondaryLabel": ""
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "استشارات",
+      "heading": "أحضر لنا الغرفة التي لا تعمل كما ينبغي",
+      "lead": "زيارة لمدة ساعتين، وملخص مكتوب، وإرشاد صادق بشأن الميزانية، مقابل رسم ثابت قدره ٣٥٠ دولارًا.",
+      "primaryLabel": "احجز استشارة",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "اطّلع على باقاتنا",
+      "secondaryLink": { "type": "url", "target": "https://example.com/pricing" }
+    },
+    "variants": { "layout": "start" }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "ご相談",
+      "heading": "うまく使えていない部屋のこと、ご相談ください",
+      "lead": "2時間の訪問、書面でのまとめ、率直な予算のアドバイスを、固定料金350ドルでお届けします。",
+      "primaryLabel": "相談を予約する",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "料金プランを見る",
+      "secondaryLink": { "type": "url", "target": "https://example.com/pricing" }
+    }
+  }
+}

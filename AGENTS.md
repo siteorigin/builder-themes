@@ -1,8 +1,12 @@
 # SiteOrigin Builder components
 
 The themes and components for [SiteOrigin Builder](https://github.com/siteorigin/builder), authored here and built
-into the theme packs the app loads. Private repository: the free themes' built releases are synced into the public
-Builder repository; paid themes are sold as release files.
+into the theme packs the app loads. Private repository: the built releases are synced into the public Builder
+repository.
+
+**One theme for now.** The product ships with a single theme, Foundation, while the whole system is proven. Don't
+plan, scaffold or restyle for other themes, and don't build anything for selling or installing themes; that comes
+later. `foundation-alt` is a development fixture that exists only so theme switching stays tested.
 
 ## How this repository relates to the Builder
 
@@ -21,19 +25,21 @@ Builder repository; paid themes are sold as release files.
 
 ## Where things live
 
-- `themes/<id>/`: one theme. `pack.ts` (tokens, fonts, contrast pairs, base CSS, AI profile, licence), and either
-  the component definitions themselves (Foundation) or restyles of Foundation's (Editorial, Signal).
-- `themes/index.ts`: the list of themes, shipped ones first, then development fixtures (`foundation-alt`).
+- `themes/foundation/`: the theme. `pack.ts` (tokens, fonts, contrast pairs, base CSS, AI profile, licence) and the
+  component definitions.
+- `themes/foundation-alt/`: the development fixture, an alternate implementation of Foundation's contracts.
+- `themes/index.ts`: Foundation, then the fixture.
 - `catalogue/port-plan.json`: every PageSugar component and what becomes of it here (upgrade a Foundation
   component, add a new one, add a block, or skip).
 - `docs/DESIGN.md`: the design language and review rubric. `docs/PLAYBOOK.md`: how to port or refine one
-  component. `docs/THEMES.md`: how to make a new theme. `docs/builder-gaps.md`: what the Builder can't express yet.
+  component. `docs/builder-gaps.md`: what the Builder can't express yet.
 - `scripts/build.ts`: builds every theme into `dist/packs/<id>/` (`dist/packs-dev/` for fixtures).
 - `scripts/capture.ts`: renders a component's defaults, variant options and fixtures (`catalogue/fixtures/<componentId>.json`,
   which can use the Builder's sample photos by asset ID), or a whole starter site, through the Builder's generator, and
   photographs them to `.tmp/captures/<theme>/<subject>/` with a `measurements.json` of overflow and small touch targets.
   These captures are what a design review scores.
-- `tests/`: every theme builds and loads; shipped themes share every contract; dependencies stay inside a theme.
+- `tests/`: every theme builds and loads; the fixture shares every Foundation contract; dependencies stay inside a
+  theme.
 
 ## Commands
 
@@ -43,22 +49,20 @@ npx playwright install chromium        # once, for preview thumbnails
 npm run build                          # every theme, with thumbnails drawn by the Builder's real generator
 npm run build -- --only foundation     # one theme
 npm run build:fast                     # no thumbnails: format and validation only
-npm run capture -- --component hero.split            # review captures at 360/768/1280, every shipped theme
-npm run capture -- --starter business --theme signal # every page of a starter site in one theme
-npm run package                        # dist/archives/<id>-<version>.sotheme, checked as an installed pack
+npm run capture -- --component hero.split            # review captures at 360/768/1280
+npm run capture -- --starter business               # every page of the starter site
 npm run typecheck
 npm test
 ```
 
 ## Rules that are easy to break
 
-- **Contracts are shared.** Every shipped theme implements the same component IDs, properties, parts, slots and
-  variant options, so a site can switch themes without losing content. A contract change lands in every shipped
-  theme in the same PR. `tests/themes.test.ts` enforces it.
-- **Managed definitions only.** Installed (paid) packs may not bring Svelte code of their own; code components are
-  limited to the reviewed ones the Builder already ships, unchanged. Don't reach for a code component to get a
-  look the style system can't express: record the gap and get it into the Builder.
-- **This repository is the source of truth** for the free themes. The Builder still carries an older copy until
+- **Contracts are shared.** `foundation-alt` adopts Foundation's definitions, so it implements the same component
+  IDs, properties, parts, slots and variant options and keeps theme switching tested. `tests/themes.test.ts` enforces
+  it; if a Foundation change renames or removes a node the fixture restyles, update the fixture in the same commit.
+- **Managed definitions first.** Every part of a managed component stays visually editable. Don't reach for a code
+  component to get a look the style system can't express: record the gap and get it into the Builder.
+- **This repository is the source of truth** for Foundation. The Builder still carries an older copy until
   siteorigin/builder#998 deletes it; never copy design changes back into it.
 - **No fabricated proof.** No invented testimonials, ratings, client logos, counts or scarcity in defaults,
   fixtures or starter pages.

@@ -10,7 +10,7 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     componentId: 'hero.centered',
     keywords: ['home', 'homepage', 'hero', 'landing', 'banner', 'headline', 'site', 'website'],
     description: 'Home page opening for a local trade business',
-    props: { eyebrow: 'Family-run since 1998', heading: 'Plumbing you can set your watch by', lead: 'Same-day repairs and honest quotes across the Harbor district.', primaryLabel: 'Book a visit', primaryLink: '/contact/', secondaryLabel: 'See services', secondaryLink: '/services/' }
+    props: { eyebrow: 'Family-run since 1998', heading: 'Plumbing you can set your watch by', lead: 'Same-day repairs and honest quotes across the Harbor district.', primaryLabel: 'Book a visit', primaryLink: '/contact/', secondaryLabel: 'See services', secondaryLink: '/services/', note: 'Call-outs from 7 am, six days a week. The quote is the price.' }
   },
   {
     id: 'hero-split-studio',
@@ -19,6 +19,24 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     description: 'Opening section with an image beside the headline',
     variant: 'muted',
     props: { eyebrow: 'Interior design', heading: 'Rooms that work as well as they look', lead: 'We plan, source and install calm, durable interiors.', primaryLabel: 'Start a project', primaryLink: '/contact/', image: NO_IMAGE }
+  },
+  {
+    id: 'hero-screenshot-booking',
+    componentId: 'hero.screenshot',
+    keywords: ['hero', 'screenshot', 'product', 'app', 'software', 'booking', 'online', 'dashboard', 'tool', 'demo', 'landing'],
+    description: 'Opening section with a large framed screenshot of an online tool under the headline',
+    props: {
+      eyebrow: 'Online booking',
+      heading: 'Book a class, change it or cancel it, all from your phone',
+      lead: 'See every class for the week, how many places are left and who is teaching, then book in two taps.',
+      primaryLabel: 'See this week’s classes',
+      primaryLink: '/timetable/',
+      secondaryLabel: 'How booking works',
+      secondaryLink: '/booking/',
+      image: NO_IMAGE,
+      frameTitle: 'Timetable · This week',
+      caption: 'The timetable as members see it.'
+    }
   },
   {
     id: 'intro-page-services',
@@ -47,6 +65,25 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
         { icon: 'leaf', title: 'Garden care', description: 'Weekly or monthly visits to keep beds, lawns and hedges in shape.' },
         { icon: 'compass', title: 'Landscape design', description: 'A clear plan and planting scheme drawn for your site.' },
         { icon: 'sparkles', title: 'Seasonal refresh', description: 'A one-day reset before spring or after a long winter.' }
+      ]
+    }
+  },
+  {
+    id: 'features-bento-cafe',
+    componentId: 'features.bento',
+    keywords: ['bento', 'features', 'highlights', 'services', 'facilities', 'offer', 'menu', 'mosaic', 'picture', 'photo'],
+    description: 'One offer leading with a large picture, the rest in smaller cards around it',
+    props: {
+      eyebrow: 'Fernhill Garden Centre',
+      heading: 'More than plants, and open every day',
+      lead: 'Free parking, a café and help from people who grow what they sell.',
+      featured: { title: 'The glasshouse café', description: 'Breakfast from 9, lunch until 3, and cakes baked in our own kitchen each morning.', image: NO_IMAGE },
+      items: [
+        { title: 'Plant clinic', description: 'Bring a sick plant to the help desk on Saturday mornings.' },
+        { title: 'Local delivery', description: 'Most days of the week, within eight miles.' },
+        { title: 'Workshops', description: 'Pruning, potting and seed sowing, all tools provided.', linkLabel: 'See dates', link: '/workshops/' },
+        { title: 'Children’s corner', description: 'A covered play area beside the café, in sight of the tables.' },
+        { title: 'Parking', description: 'Free, with spaces by the door for blue badge holders.' }
       ]
     }
   },
@@ -82,6 +119,24 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
         { title: 'Design and quote', description: 'A drawn plan, planting list and fixed quote, revised until it is right.', image: NO_IMAGE },
         { title: 'Build and planting', description: 'Our own team builds it, then plants in the right season so it thrives.', image: NO_IMAGE }
       ]
+    }
+  },
+  {
+    id: 'content-steps-clinic',
+    componentId: 'content.steps',
+    keywords: ['process', 'steps', 'how', 'works', 'first', 'visit', 'next', 'booking', 'stages', 'timeline', 'sequence'],
+    description: 'How it works: numbered steps a visitor takes in at a glance, no pictures needed',
+    props: {
+      eyebrow: 'New patients',
+      heading: 'Your first visit, step by step',
+      lead: 'No referral needed. Most first visits are booked within the week.',
+      steps: [
+        { icon: 'calendar', title: 'Book online or call', description: 'Choose a time that suits you. Early and evening slots on weekdays.' },
+        { icon: 'mail', title: 'Fill in a short form', description: 'We email it the day before, so your appointment starts with you, not paperwork.' },
+        { icon: 'stethoscope', title: 'Assessment and treatment', description: 'Forty-five minutes: we find the cause, start treatment and agree a plan.' }
+      ],
+      actionLabel: 'Book a first visit',
+      actionLink: '/contact/'
     }
   },
   {
@@ -174,6 +229,27 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
       plans: [
         { name: 'Starter', description: 'For one person getting organized.', monthlyPrice: '$12', monthlyNote: 'per month', annualPrice: '$120', annualNote: 'per year, billed once', features: 'Unlimited projects\nEmail support', actionLabel: 'Start free trial', actionLink: '/contact/' },
         { name: 'Team', description: 'For teams of up to twenty.', badge: 'Most popular', monthlyPrice: '$39', monthlyNote: 'per month', annualPrice: '$390', annualNote: 'per year, billed once', features: 'Everything in Starter\nShared workspaces\nPriority support', actionLabel: 'Start free trial', actionLink: '/contact/' }
+      ]
+    }
+  },
+  {
+    id: 'pricing-compare-cleaning',
+    componentId: 'pricing.compare',
+    keywords: ['compare', 'comparison', 'pricing', 'plans', 'packages', 'features', 'included', 'table', 'matrix', 'tiers'],
+    description: 'Three cleaning packages compared feature by feature, the middle one recommended',
+    variants: { highlight: 'two' },
+    props: {
+      eyebrow: 'Home cleaning',
+      heading: 'What each visit includes',
+      lead: 'Every visit is the same two cleaners, with our own products and equipment.',
+      planOne: { name: 'Regular', price: '$95', period: 'Per visit, fortnightly', actionLabel: 'Book regular cleans', actionLink: '/book/' },
+      planTwo: { name: 'Deep clean', price: '$240', period: 'One visit, about five hours', actionLabel: 'Book a deep clean', actionLink: '/book/' },
+      planThree: { name: 'Moving out', price: '$320', period: 'Empty homes, up to three bedrooms', actionLabel: 'Ask for a quote', actionLink: '/contact/' },
+      features: [
+        { feature: 'Kitchen and bathrooms', one: 'included', two: 'included', three: 'included' },
+        { feature: 'Inside the oven and fridge', one: 'excluded', two: 'included', three: 'included' },
+        { feature: 'Windows', one: 'text', oneNote: 'Inside only', two: 'text', twoNote: 'Inside and sills', three: 'included' },
+        { feature: 'Carpets steam-cleaned', one: 'excluded', two: 'excluded', twoNote: 'Add $60', three: 'included' }
       ]
     }
   },

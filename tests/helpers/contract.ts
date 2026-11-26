@@ -3,7 +3,7 @@ import type { ComponentDefinition } from '@shared/types';
 /**
  * What a placement relies on: everything about a definition except how it looks and who made it. Two themes are
  * compatible when every component's contract is equal, which is what lets a site switch between them without
- * losing content (Builder spec §9.3). Mirrors the projection in Builder's tests/unit/signal-pack.test.ts.
+ * losing content (Builder spec §9.3). Mirrors the projection in the Builder's theme-pack tests.
  */
 export function contract(d: ComponentDefinition) {
   const repeats = Object.values(d.tree?.nodes ?? {}).flatMap((n) => (n.kind === 'repeat' ? [[n.id, n.list, n.children]] : []));

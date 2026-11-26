@@ -1,0 +1,61 @@
+{
+  "bakery-currency": {
+    "props": {
+      "value": "£1,240",
+      "unit": "",
+      "label": "Raised for the Eastgate Food Bank at our summer bake sale",
+      "footnote": "Every penny from 112 cakes, counted on 14 July 2026."
+    }
+  },
+  "clinic-wait": {
+    "props": {
+      "value": "6",
+      "unit": "minutes",
+      "label": "Average wait in reception",
+      "footnote": "Harbour Street Dental, check-in to chair, September 2026."
+    }
+  },
+  "long-copy": {
+    "props": {
+      "value": "48,210",
+      "unit": "swims",
+      "label": "Lengths, lessons and family sessions at Riverside Pool between the first of June and the last day of August",
+      "footnote": "Counted at the front desk from 1 June to 31 August 2026, including school holiday sessions and the free Saturday morning swims for under-fives."
+    }
+  },
+  "sparse": {
+    "props": {
+      "value": "12",
+      "unit": "",
+      "label": "Rooms",
+      "footnote": ""
+    }
+  },
+  "dark": {
+    "props": {
+      "value": "2",
+      "unit": "hours",
+      "label": "On site at the first visit",
+      "footnote": "Measuring, photographs and a walk through how you use each room."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "value": "6–10",
+      "unit": "أسابيع",
+      "label": "من أول لقاء حتى الرسومات النهائية",
+      "footnote": "لمعظم مشاريع الغرفتين أو الثلاث، ونتفق على جدولك في البداية."
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "value": "6〜10",
+      "unit": "週間",
+      "label": "初回のご相談から最終図面まで",
+      "footnote": "二〜三部屋のプロジェクトの多くの場合。スケジュールは最初にご相談して決めます。"
+    }
+  }
+}
