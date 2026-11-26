@@ -1132,10 +1132,19 @@ const footerRowLinkStyles = { ...footerLinkStyles, phone: { ...touchRow, justify
 /** A list item sets the link's own line height, so the rows are as tall as the text and the list's gap spaces them. */
 const footerItemStyles = { textStyle: tok('text.small') };
 
+/*
+ * A newsletter signup is not part of the footer (PageSugar's footer-newsletter-01 leads with one). The footer is the
+ * site's index and is shown on every page, the contact page and a signup page among them, so a form in it would be
+ * on every page too, twice on some; and a form is a code component (block.signup) that the managed footer could only
+ * take through a slot, a contract every theme would carry for one arrangement. A site that wants one places a section
+ * holding block.signup directly above the footer, where it reads as the page's last invitation and the footer stays
+ * a quiet index. What the reference's rhythm adds is here: everything hangs from one rule, the small print sets the
+ * copyright and the policy links as two sides, and the copyright takes tabular figures.
+ */
 export const footer = managed({
   componentId: 'shell.footer',
   name: 'Footer',
-  description: 'Site name, tagline and social links, a column of page links and one of contact details, each hung from one rule, over a small-print row with the copyright and policy links; or, as one row, the name and page links over the small print.',
+  description: 'Site name, tagline and social links, a column of page links and one of contact details, each hung from one rule, over a small-print row with the copyright and policy links; or, as one row, the name and page links over the small print. For a newsletter signup, place a section with a signup block directly above the footer.',
   category: 'shell',
   tags: ['footer', 'links', 'contact', 'copyright', 'privacy', 'legal', 'social', 'bottom'],
   icon: 'panel-bottom',
@@ -1158,8 +1167,9 @@ export const footer = managed({
     // is left out.
     social: {
       ...P.list('Social links', 'Social link', {
-        icon: P.icon('Mark', 'instagram'),
-        label: { ...P.str('Name', 'Instagram'), description: 'What screen readers say for the mark, such as “Studio on Instagram”.' },
+        // Both required: a mark with no name is a link screen readers cannot name.
+        icon: P.required(P.icon('Mark', 'instagram')),
+        label: P.required({ ...P.str('Name', 'Instagram'), description: 'What screen readers say for the mark, such as “Studio on Instagram”.' }),
         link: P.link('Profile')
       }, [], { titleField: 'label', max: 6 }),
       description: 'Your profiles, as one-colour marks under the tagline.'
@@ -1195,11 +1205,17 @@ export const footer = managed({
               base: { layout: 'row', wrap: true, justify: 'space-between', align: 'baseline', columnGap: tok('space.2xl'), rowGap: tok('space.xl') },
               phone: { layout: 'stack', align: 'start', gap: tok('space.xl') }
             },
-            brand: { base: { borderBlockStart: 'none', paddingBlockStart: '0' } },
-            'explore-group': { base: { borderBlockStart: 'none', paddingBlockStart: '0' } },
+            // On a desktop the links take the end side and wrap inside it, flush to its end, so a long list keeps its
+            // first line on the name's baseline. A tablet has no room for two sides: links that do not fit beside the
+            // name go under it from the start edge, as the policy links do.
+            brand: { base: { borderBlockStart: 'none', paddingBlockStart: '0', maxWidth: '28em' }, phone: { maxWidth: 'none' } },
+            'explore-group': {
+              base: { borderBlockStart: 'none', paddingBlockStart: '0' },
+              desktop: { width: '0', minWidth: '16rem', flexGrow: 1 }
+            },
             'explore-heading': { base: { hidden: true } },
             // One row of links spaced as the policy links below them are.
-            'explore-list': { base: { layout: 'row', wrap: true, columnGap: tok('space.xl'), rowGap: tok('space.xs') }, phone: { columnGap: tok('space.xl'), rowGap: '0' }, tablet: { columnGap: tok('space.xl'), rowGap: '0' } },
+            'explore-list': { base: { layout: 'row', wrap: true, justify: 'end', columnGap: tok('space.xl'), rowGap: tok('space.xs') }, phone: { justify: 'start', columnGap: tok('space.xl'), rowGap: '0' }, tablet: { justify: 'start', columnGap: tok('space.xl'), rowGap: '0' } },
             'explore-link': { phone: footerRowLinkStyles.phone, tablet: footerRowLinkStyles.tablet },
             'contact-group': { base: { hidden: true } },
             bottom: { base: { marginBlockStart: tok('space.xl') } }
@@ -1269,7 +1285,8 @@ export const footer = managed({
       {
         name: 'Top row',
         styles: {
-          base: { layout: 'grid', columns: 2, columnGap: tok('space.xl'), rowGap: tok('space.2xl'), align: 'start' },
+          // Below desktop the groups' 44 px rows carry their own air, so the groups stand a step closer.
+          base: { layout: 'grid', columns: 2, columnGap: tok('space.xl'), rowGap: tok('space.xl'), align: 'start' },
           phone: { columns: 1 },
           desktop: { gridTemplate: 'repeat(auto-fit, minmax(14rem, 1fr))' }
         }
@@ -1329,17 +1346,27 @@ export const footer = managed({
       {
         name: 'Bottom row',
         styles: {
-          base: { layout: 'row', wrap: true, justify: 'space-between', align: 'start', columnGap: tok('space.xl'), rowGap: tok('space.xs'), marginBlockStart: tok('space.2xl'), paddingBlockStart: tok('space.xl'), borderBlockStart: FOOTER_HAIRLINE },
-          phone: { layout: 'stack', align: 'start' },
-          // The policy links' touch rows are taller than the copyright's line: they share a centre instead.
-          tablet: { align: 'center' }
+          base: { layout: 'row', justify: 'space-between', align: 'start', columnGap: tok('space.xl'), rowGap: tok('space.xs'), marginBlockStart: tok('space.2xl'), paddingBlockStart: tok('space.xl'), borderBlockStart: FOOTER_HAIRLINE },
+          phone: { layout: 'stack', align: 'start', marginBlockStart: tok('space.xl') },
+          tablet: { wrap: true, marginBlockStart: tok('space.xl') }
         }
       },
       [
-        // The year in tabular figures, as PageSugar's small print sets it. On a phone the policy links come first and the
-        // copyright ends the page.
-        b.text('copyright', 'p', { $prop: 'copyright' }, { name: 'Copyright', styles: { base: { textStyle: tok('text.small'), color: FOOTER_MUTED, maxWidth: '36em', customCss: 'font-variant-numeric: tabular-nums' }, phone: { order: 1 } } }),
-        b.el('legal-list', 'ul', { name: 'Policy links', when: { $prop: 'legal' }, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.xl'), rowGap: tok('space.sm') }, phone: { columnGap: tok('space.xl'), rowGap: '0' } } }, [
+        // The small print is two sides, as PageSugar's newsletter footer sets it: the copyright at the start, held to
+        // 30em and never squeezed, and the policy links taking the rest, wrapping inside their side and flush to its
+        // end, so a long list never drops under the copyright's last line. The year is in tabular figures. A tablet
+        // has no room for two sides: links that do not fit beside the copyright go under it from the start edge, their
+        // 44 px rows carrying the air, and the copyright stands as far down as those rows hold their words, so first
+        // lines sit level. On a phone the policy links come first and the copyright ends the page.
+        b.text('copyright', 'p', { $prop: 'copyright' }, {
+          name: 'Copyright',
+          styles: {
+            base: { textStyle: tok('text.small'), color: FOOTER_MUTED, maxWidth: '30em', flexShrink: 0, customCss: 'font-variant-numeric: tabular-nums' },
+            phone: { order: 1, flexShrink: 1 },
+            tablet: { paddingBlockStart: tok('space.sm') }
+          }
+        }),
+        b.el('legal-list', 'ul', { name: 'Policy links', when: { $prop: 'legal' }, styles: { base: { layout: 'row', wrap: true, justify: 'end', minWidth: '0', columnGap: tok('space.xl'), rowGap: tok('space.sm') }, phone: { justify: 'start', columnGap: tok('space.xl'), rowGap: '0' }, tablet: { justify: 'start', rowGap: '0' } } }, [
           b.repeat('legal-items', 'legal', [b.el('legal-item', 'li', { name: 'Policy link item', styles: footerItemStyles }, [b.link('legal-link', { $item: 'link' }, { $item: 'label' }, 'plain', { name: 'Policy link', styles: footerRowLinkStyles })])])
         ])
       ]
