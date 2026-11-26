@@ -1,0 +1,45 @@
+/**
+ * Build every theme in this repository into the release folders SiteOrigin Builder loads: `dist/packs/<id>/` for
+ * shipped themes and `dist/packs-dev/<id>/` for development fixtures. Building, preview rendering and validation
+ * all run through the pinned Builder's own code (`builder/`), so a release that passes here loads in the app.
+ *
+ *   npm run build                         build every theme, drawing any thumbnail whose source changed
+ *   npm run build -- --only foundation    build one theme
+ *   npm run build -- --require-previews   fail rather than build without thumbnails (for releases)
+ *   npm run build:fast                    skip thumbnails (format and validation checks only)
+ */
+import { renameSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import { buildPack, writeRelease } from '@builder/main/packs/build';
+import { loadPackDir } from '@builder/main/packs/loader';
+import { renderPreviews } from '@builder-scripts/packs/previews';
+import { THEMES } from '../themes/index';
+
+const root = process.cwd();
+const args = process.argv.slice(2);
+const requirePreviews = args.includes('--require-previews');
+const noPreviews = args.includes('--no-previews');
+const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : undefined;
+const started = Date.now();
+const selected = THEMES.filter((t) => !only || t.id === only);
+if (!selected.length) throw new Error(`No theme has the ID "${only}".`);
+for (const authored of selected) {
+  const { pack, files } = buildPack(authored, root);
+  const { previews, bytes, drawn } = noPreviews
+    ? { previews: undefined, bytes: new Map<string, Buffer>(), drawn: 0 }
+    : await renderPreviews(pack, files, join(root, '.tmp', 'pack-previews'), { require: requirePreviews });
+  const dir = join(root, 'dist', authored.devOnly ? 'packs-dev' : 'packs');
+  // Named after the pack, as the loader requires, inside a folder the app skips.
+  const stage = join(dir, '.staging', pack.id);
+  const digest = writeRelease(stage, { ...pack, ...(previews ? { previews } : {}) }, files, bytes);
+  // The release must load exactly as the app will load it, or it is not put in place.
+  await loadPackDir(stage, { dir, source: 'bundled' }).catch((e: Error) => {
+    rmSync(stage, { recursive: true, force: true });
+    throw new Error(`The ${pack.id} release does not load: ${e.message}`);
+  });
+  rmSync(join(dir, pack.id), { recursive: true, force: true });
+  renameSync(stage, join(dir, pack.id));
+  rmSync(join(dir, '.staging'), { recursive: true, force: true });
+  console.log(`${pack.id} ${pack.version}: ${files.size} font files, ${bytes.size} previews (${drawn} drawn), digest ${digest.slice(0, 12)}`);
+}
+console.log(`Themes built in ${((Date.now() - started) / 1000).toFixed(1)}s.`);

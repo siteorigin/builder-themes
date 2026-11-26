@@ -1,0 +1,40 @@
+{
+  "name": "siteorigin-builder-components",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Theme packs and component authoring for SiteOrigin Builder.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "setup": "git submodule update --init && npm ci",
+    "build": "tsx --tsconfig tsconfig.json scripts/build.ts",
+    "build:fast": "tsx --tsconfig tsconfig.json scripts/build.ts --no-previews",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "5.3.0",
+    "@fontsource-variable/fraunces": "5.3.0",
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
+    "@fontsource-variable/lora": "5.3.0",
+    "@fontsource-variable/playfair-display": "5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "5.3.0",
+    "@fontsource-variable/sora": "5.3.0",
+    "@fontsource-variable/space-grotesk": "5.3.0",
+    "@types/node": "24.19.2",
+    "acorn": "8.19.0",
+    "ajv": "8.20.0",
+    "playwright": "1.65.1",
+    "sharp": "0.35.5",
+    "svelte": "5.59.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.1",
+    "zod": "4.6.7"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

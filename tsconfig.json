@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "types": ["node"],
+    "lib": ["ES2023", "DOM"],
+    "paths": {
+      "@shared/*": ["./builder/src/shared/*"],
+      "@engine/*": ["./builder/src/engine/*"],
+      "@generator/*": ["./builder/src/generator/*"],
+      "@catalogue/*": ["./builder/src/catalogue/*"],
+      "@agent/*": ["./builder/src/agent/*"],
+      "@runtime/*": ["./builder/src/runtime/*"],
+      "@builder/*": ["./builder/src/*"],
+      "@builder-scripts/*": ["./builder/scripts/*"],
+      "@themes/*": ["./themes/*"]
+    }
+  },
+  "include": ["themes", "scripts", "tests"]
+}
