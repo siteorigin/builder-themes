@@ -15,8 +15,8 @@ It is read in three places:
 - **When two rules collide.** This document outranks sibling precedent. If Foundation's
   existing components disagree with a rule here, the rule wins and they get refined.
 
-`docs/THEMES.md` covers making a theme and reviewing whole pages; this document covers one
-component.
+The product ships one theme, Foundation; this document covers one component in it, and
+`npm run showcase` shows every component together as a site.
 
 ### Theme-level and component-level rules
 
@@ -29,9 +29,9 @@ one design per theme. So every rule below is one of two kinds, and is marked:
 - **[Component]** rules are kept by a definition's tree, its node styles, its variant options
   and its states: structure, hierarchy, spacing choices, which token each node reads.
 
-A component is judged inside each shipped theme. A structure that only works with Foundation's
-serif display face or Signal's corners has failed the component rules, whatever its score in
-one theme.
+A component is judged in Foundation, but its structure must not depend on Foundation's look: a
+structure that only works with Foundation's serif display face has failed the component rules,
+so that later themes can carry it.
 
 ---
 
@@ -128,12 +128,12 @@ familiar; depth and translucency are allowed where a surface genuinely floats.
 PageSugar lets a component choose a mood. Here the **theme** chooses it [Theme], and a
 component keeps its structure mood-neutral so that every theme can carry it.
 
-| Mood          | Character                                                                         | Themes now                          |
+| Mood          | Character                                                                         | In Foundation                       |
 | ------------- | --------------------------------------------------------------------------------- | ----------------------------------- |
-| **Precision** | restrained, typographic, hairlines, one featured elevation, 6 to 12 px radii      | Foundation's structure              |
-| **Editorial** | large display type, asymmetric introductions, fewer containers, generous vertical space | Editorial; Foundation's serif headings |
-| **Soft**      | larger radii (16 to 24 px), roomier padding, gentle layered shadow on the featured surface | Signal                              |
-| **Material**  | translucent floating surface with blur and a luminous hairline                     | the sticky header only, in any theme |
+| **Precision** | restrained, typographic, hairlines, one featured elevation, 6 to 12 px radii      | its structure                       |
+| **Editorial** | large display type, asymmetric introductions, fewer containers, generous vertical space | its serif headings               |
+| **Soft**      | larger radii (16 to 24 px), roomier padding, gentle layered shadow on the featured surface | not used                          |
+| **Material**  | translucent floating surface with blur and a luminous hairline                     | the sticky header only              |
 
 "Glass" as a blanket treatment and full neumorphism are not moods. Low-contrast shadows may
 never be the only thing marking a boundary or a state.
@@ -411,11 +411,11 @@ In order of preference:
    lacks (the table in `docs/builder-gaps.md`), named in the pull request.
 6. **The theme's baseCss [Theme]** for primitives every component shares: buttons, links, rich
    text, focus, dialogs, carousels, filters, print, reduced motion, and the right-to-left and
-   CJK resets. A rule that reaches into one component by class ending (Signal's bento) is a
+   CJK resets. A rule that reaches into one component by class ending is a
    last resort: it bypasses the contract, breaks when a node is renamed, and must say why in a
    comment.
 
-Never: a hex colour or a literal type size in a definition; a code component in a paid theme;
+Never: a hex colour or a literal type size in a definition; a new code component where a managed one would do;
 a workaround in code for something the vocabulary cannot say (`docs/PLAYBOOK.md`, "When the
 style system can't express it").
 
@@ -494,8 +494,8 @@ labels above, one column unless fields are genuinely paired, one primary action.
 ## 5. Judged inside each theme
 
 PageSugar's components are brand-neutral so that a consumer can make one theirs. Ours are
-theme-neutral for the same reason: the site owner switches theme and keeps every placement, and
-a paid theme restyles the same contract.
+theme-neutral for the same reason: one theme ships now, but later themes will restyle the same
+contracts and a site owner who switches will keep every placement.
 
 **Shared across themes.** The contract, and the craft in §3 and §4: hierarchy, one strong move,
 proximity, bounded measure, one elevation, hover only where a click lands. A component should
@@ -505,11 +505,11 @@ feel made by the same hands in every theme.
 never names a theme's identity (no "Fraunces" in a definition, no hex colour), so a new theme
 can change all of it from tokens and a small set of restyles.
 
-**What that means for a review.** A component review captures every shipped theme. A finding
-that only one theme shows is usually a theme finding (fix the token or the restyle); a finding
-every theme shows is a component finding. A structure that depends on one theme's look (a
-layout that only balances with a serif display, a card that only separates because of Signal's
-tint) fails §7 dimension 2.
+**What that means for a review.** A component review captures Foundation. A finding that comes
+from a token (a colour, a face, a radius) is a theme finding, fixed in the token; one that comes
+from the structure is a component finding. A structure that depends on Foundation's look (a
+layout that only balances with a serif display, a card that only separates because of a tint)
+fails §7 dimension 2.
 
 ---
 

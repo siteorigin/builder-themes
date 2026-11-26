@@ -66,9 +66,9 @@ The port plan has a decision; confirm it against the code before building.
   column or slot is `block.*` with `insertAs: 'element'`.
 - **Contract.** Prefer a port that keeps the contract (IDs, properties, parts, slots, variant
   axes and options, UI state, examples) exactly as it is, so it is a restyle of Foundation's
-  tree that Editorial and Signal inherit by adoption. When the port needs a contract change (a
-  new property, part or layout option), make it in every shipped theme in the same pull
-  request: `tests/themes.test.ts` fails otherwise. Nothing has shipped, so change the contract
+  tree that the `foundation-alt` fixture inherits by adoption. When the port needs a contract change (a
+  new property, part or layout option), make it directly; if it renames or removes a node the fixture
+  restyles, update the fixture in the same commit: `tests/themes.test.ts` fails otherwise. Nothing has shipped, so change the contract
   directly, with no migration or compatibility shim, but say why in the pull request.
 - **Code components.** `shell.header`, `contact.form`, `block.signup`, `site.search`,
   `data.table`, `media.video` and `block.video` are `kind: 'code'`. Their craft goes into
@@ -150,8 +150,7 @@ reduced motion; four components shipped a layout shift to review.
 ## Step 7: Make it work in other languages
 
 - Read type only from text tokens, so the theme's right-to-left reset (no tracking, no capitals)
-  reaches every node. If the theme has no such reset yet, add it to its baseCss in the same
-  pull request (`docs/THEMES.md`).
+  reaches every node. Foundation's baseCss already has it.
 - Check a right-to-left page: the start edge flips, directional icons point the way the text
   runs (the theme's baseCss flips `.so-btn--text` arrows and carousel steps), and phone numbers
   and emails keep their own order.
@@ -176,11 +175,10 @@ fixes on its FAQ and pricing grid.
 ## Step 9: Tests
 
 - `npm run typecheck` and `npm test` pass: every theme builds into a release Builder loads, and
-  every shipped theme implements the same contracts both ways.
-- A new component is registered in `themes/index.ts` in Foundation's catalogue order and in
-  every shipped theme. An Editorial or Signal restyle names nodes that exist; a renamed node
-  stops their build, which is the point.
-- Add a test for behaviour that can break: a contract change carried into every theme, a
+  the fixture implements Foundation's contracts both ways.
+- A new component is registered in `themes/index.ts` in Foundation's catalogue order. A fixture
+  restyle names nodes that exist; a renamed node stops its build, which is the point.
+- Add a test for behaviour that can break: a contract change, a
   dependency between components, a property default that another part of the theme reads.
 - `npm run build -- --only <theme>` for each shipped theme draws the Insert thumbnails; look at
   every one.
@@ -205,9 +203,8 @@ fixes on its FAQ and pricing grid.
 ## When the style system can't express it
 
 Some PageSugar techniques have no Builder spelling yet. The rule is simple: **record it, file
-it, ship without it.** Never work around a gap with code: an installed pack may not bring code
-(`builder/src/main/packs/loader.ts:323`), so a free theme that does is one a paid theme can
-never match, and the workaround outlives the fix.
+it, ship without it.** Never work around a gap with code: a code component's internals stop being visually editable,
+and the workaround outlives the fix.
 
 1. **Check it is really missing.** Read the style properties (`builder/src/shared/styles.ts`,
    `STYLE_PROPS`), the scopes and states (`builder/src/shared/types.ts`), the Custom CSS
@@ -228,7 +225,7 @@ never match, and the workaround outlives the fix.
    effect in its own pull request.
 
 Not a workaround either: a class-suffix selector in a theme's baseCss that reaches into one
-component. It is a last resort for a theme's own look (Signal's bento), never for porting a
+component. It is a last resort for a theme's own look, never for porting a
 technique, and it must say why in a comment.
 
 ## When a reviewer and the owner disagree
