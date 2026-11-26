@@ -7,24 +7,42 @@ const { managed } = FOUNDATION;
 
 const img = { assetId: null, alt: '' };
 
+/** The shared tone axis, with every logo image drawn as a light silhouette on the dark ground. */
+function logoTone() {
+  const axis = toneAxis(['heading', 'wordmark']);
+  const inverse = axis.options.inverse;
+  // PageSugar's dark retone: the image's own colours dropped for a light silhouette. A mark with a knocked-out detail
+  // loses it; an author can upload a light version instead.
+  inverse.styles = { ...(inverse.styles ?? {}), 'logo-image': { base: { customCss: 'filter: brightness(0) invert(1) opacity(0.72)' } } };
+  return axis;
+}
+
+/**
+ * The logo strip (PageSugar's customer-logo-strip-01, static wrap only: the marquee is a Builder gap, see
+ * docs/builder-gaps.md §1). Its one move is an even row of quiet marks at one optical size under a short label.
+ * Every mark sits in a box of one height with a width cap of three heights, so a square or 3:1 mark takes the full
+ * height and a longer wordmark is held to its width and sits lower, close to PageSugar's ratio-based sizing; marks are
+ * drawn in one grey (white on the dark tone) so no logo's own colour outshouts the rest. On a phone and tablet each
+ * mark takes an equal cell, two or three to a row, and the last row centres.
+ */
 export const logoStrip = managed({
   componentId: 'logos.strip',
   name: 'Logo strip',
-  description: 'A row of client or partner logos. Logos without an image show the name as a wordmark.',
+  description: 'A row of client, partner or stockist logos under a short label, in one grey at one optical size. Logos without an image show the name as a wordmark.',
   category: 'social-proof',
-  tags: ['logos', 'clients', 'partners', 'brands', 'trusted by', 'press'],
+  tags: ['logos', 'clients', 'partners', 'brands', 'trusted by', 'press', 'stockists'],
   icon: 'gallery-horizontal',
   properties: {
-    heading: P.str('Heading', 'Trusted by local businesses and families'),
+    heading: P.str('Heading', 'Cafés, clinics and homes we have designed for'),
     logos: P.list(
       'Logos',
       'Logo',
       { name: P.str('Name', 'Company'), logo: P.image('Logo image') },
       [
-        { name: 'Fernhill', logo: img },
+        { name: 'Fernhill Yoga', logo: img },
         { name: 'Copperline', logo: img },
         { name: 'Marlow & Co', logo: img },
-        { name: 'Bright Harbor', logo: img },
+        { name: 'Old Mill Physio', logo: img },
         { name: 'Oakhurst', logo: img }
       ],
       { titleField: 'name', max: 12 }
@@ -36,23 +54,74 @@ export const logoStrip = managed({
     row: { nodeId: 'row', label: 'Logo row', styleControls: ['gap', 'justify'] },
     wordmark: { nodeId: 'wordmark', label: 'Wordmark', styleControls: ['textStyle', 'color', 'fontFamily'] }
   },
-  variantAxes: { tone: toneAxis(['heading', 'wordmark']) },
+  variantAxes: { tone: logoTone() },
   build: (b) =>
     sectionShell(
       b,
       [
-        b.text('heading', 'p', { $prop: 'heading' }, { name: 'Heading', when: { $prop: 'heading' }, styles: { textStyle: tok('text.small'), ...mutedStyles, textAlign: 'center' } }),
-        b.el('row', 'ul', { name: 'Logo row', styles: { base: { layout: 'row', wrap: true, justify: 'center', align: 'center', gap: tok('space.xl') }, desktop: { justify: 'space-between' } } }, [
-          b.repeat('logo-items', 'logos', [
-            b.el('logo-item', 'li', { name: 'Logo', styles: { layout: 'row', align: 'center' } }, [
-              // A logo without alternative text is named by the company name its wordmark would show.
-              b.image('logo-image', { $item: 'logo' }, { name: 'Logo image', when: { $item: 'logo' }, fallbackAlt: { $item: 'name' }, styles: { width: 'auto', maxWidth: '140px', maxHeight: '48px', minHeight: '0', objectFit: 'contain', opacity: 0.75 } }),
-              b.text('wordmark', 'span', { $item: 'name' }, { name: 'Wordmark', unless: { $item: 'logo' }, styles: { fontFamily: tok('font.display'), fontSize: '1.4rem', fontWeight: '500', letterSpacing: '-0.02em', color: tok('color.muted') } })
+        b.text('heading', 'p', { $prop: 'heading' }, { name: 'Heading', when: { $prop: 'heading' }, styles: { textStyle: tok('text.small'), ...mutedStyles, textAlign: 'center', maxWidth: '36em', marginInline: 'auto' } }),
+        b.el(
+          'row',
+          'ul',
+          {
+            name: 'Logo row',
+            styles: {
+              // Equal cells (below) and no column gap, so two or three marks share each row evenly and the last row centres.
+              base: { layout: 'row', wrap: true, justify: 'center', align: 'center', rowGap: tok('space.lg'), columnGap: '0' },
+              // Held narrower than the container and centred, so three cells stay together on a tablet and a long list
+              // wraps into two even rows on a desktop instead of one row from gutter to gutter.
+              tablet: { maxWidth: '640px', marginInline: 'auto' },
+              // From desktop the marks sit at their own widths, clustered with a generous gap rather than spread edge to edge.
+              desktop: { maxWidth: '1000px', marginInline: 'auto', rowGap: tok('space.xl'), columnGap: tok('space.2xl') }
+            }
+          },
+          [
+            b.repeat('logo-items', 'logos', [
+              b.el(
+                'logo-item',
+                'li',
+                {
+                  name: 'Logo',
+                  styles: {
+                    base: { layout: 'row', align: 'center', justify: 'center', width: '50%', minWidth: '0', paddingInline: tok('space.2xs'), minHeight: '44px' },
+                    tablet: { width: '33.333%' },
+                    desktop: { width: 'auto', paddingInline: '0' }
+                  }
+                },
+                [
+                  // A logo without alternative text is named by the company name its wordmark would show.
+                  b.image('logo-image', { $item: 'logo' }, {
+                    name: 'Logo image',
+                    when: { $item: 'logo' },
+                    fallbackAlt: { $item: 'name' },
+                    styles: {
+                      base: { width: 'auto', height: '32px', maxWidth: '96px', minHeight: '0', objectFit: 'contain', customCss: 'filter: grayscale(1) contrast(1.15) opacity(0.7)' },
+                      tablet: { height: '36px', maxWidth: '108px' },
+                      desktop: { height: '40px', maxWidth: '120px' }
+                    }
+                  }),
+                  // A name without an image, set as a wordmark in the display face at its book weight and a little
+                  // above the card-title size (scaled from that token, so it follows every theme), so it reads as a
+                  // mark of about a logo's height rather than as a heading.
+                  b.text('wordmark', 'span', { $item: 'name' }, {
+                    name: 'Wordmark',
+                    unless: { $item: 'logo' },
+                    styles: {
+                      base: { textStyle: tok('text.h3'), fontFamily: tok('font.display'), fontWeight: '500', fontSize: `calc(var(${tokenVar('text.h3')}-size) * 1.1)`, lineHeight: '1.2', ...mutedStyles, textAlign: 'center' },
+                      desktop: { fontSize: `calc(var(${tokenVar('text.h3')}-size) * 1.25)` }
+                    }
+                  })
+                ]
+              )
             ])
-          ])
-        ])
+          ]
+        )
       ],
-      { root: { base: { paddingBlock: tok('space.2xl') } }, inner: { base: { gap: tok('space.lg') } } }
+      {
+        // A deliberately compact band: it usually sits straight under a hero.
+        root: { base: { paddingBlock: tok('space.2xl') }, desktop: { paddingBlock: tok('space.3xl') } },
+        inner: { base: { gap: tok('space.lg') }, desktop: { gap: tok('space.xl') } }
+      }
     )
 });
 
