@@ -1,0 +1,123 @@
+{
+  "connected": {
+    "props": {
+      "endpoint": "https://formspree.io/f/example"
+    }
+  },
+  "clinic-choices": {
+    "props": {
+      "eyebrow": "Northfield Physiotherapy",
+      "heading": "Ask for an appointment",
+      "lead": "Tell us what is troubling you and when suits you. A physiotherapist reads every request and replies the same working day.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        { "label": "Full name", "name": "name", "type": "text", "required": true, "placeholder": "" },
+        { "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
+        { "label": "Phone", "name": "phone", "type": "tel", "required": false, "placeholder": "" },
+        {
+          "label": "Which clinic is easiest for you?",
+          "name": "clinic",
+          "type": "choice",
+          "required": true,
+          "placeholder": "",
+          "options": [
+            { "id": "c1", "label": "Mill Lane, next to the library", "value": "Mill Lane" },
+            { "id": "c2", "label": "Station Road, with step-free parking", "value": "Station Road" },
+            { "id": "c3", "label": "Either is fine", "value": "Either" }
+          ]
+        },
+        { "label": "What would you like help with?", "name": "message", "type": "textarea", "required": true, "placeholder": "" },
+        { "label": "I am happy to be called back on the number above", "name": "callback", "type": "checkbox", "required": false, "placeholder": "" }
+      ],
+      "submitLabel": "Request an appointment"
+    },
+    "variants": { "tone": "muted" }
+  },
+  "bakery-inverse": {
+    "props": {
+      "eyebrow": "Mill Lane Bakery",
+      "heading": "Order a celebration cake",
+      "lead": "Give us a week's notice and we will bake it the morning you collect it.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        { "label": "Name", "name": "name", "type": "text", "required": true, "placeholder": "" },
+        { "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
+        {
+          "label": "Size",
+          "name": "size",
+          "type": "choice",
+          "required": true,
+          "placeholder": "",
+          "options": [
+            { "id": "s1", "label": "Six inches, serves 8", "value": "6in" },
+            { "id": "s2", "label": "Eight inches, serves 14", "value": "8in" }
+          ]
+        },
+        { "label": "Message on the cake, and any allergies", "name": "message", "type": "textarea", "required": false, "placeholder": "Happy birthday, Ada! No nuts, please." },
+        { "label": "Box it with candles", "name": "candles", "type": "checkbox", "required": false, "placeholder": "" }
+      ],
+      "submitLabel": "Send the order"
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Residential and small commercial projects across the county",
+      "heading": "Tell us about the rooms you would like to change, and when you would like to start",
+      "lead": "Share as much or as little as you like: the rooms, the budget you have in mind, any drawings or photographs, and the dates that work. We read every message ourselves and reply within two working days with the next step, usually a short call or a site visit.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        { "label": "Your full name as you would like us to address you", "name": "name", "type": "text", "required": true, "placeholder": "" },
+        { "label": "The email address we should reply to", "name": "email", "type": "email", "required": true, "placeholder": "" },
+        { "label": "A phone number, if you would rather talk", "name": "phone", "type": "tel", "required": false, "placeholder": "" },
+        { "label": "Company or organisation, for workplace projects", "name": "company", "type": "text", "required": false, "placeholder": "" },
+        { "label": "The rooms, the budget and anything else we should know before we reply", "name": "message", "type": "textarea", "required": true, "placeholder": "" }
+      ],
+      "submitLabel": "Send the project details to the studio"
+    }
+  },
+  "sparse": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        { "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
+        { "label": "Message", "name": "message", "type": "textarea", "required": true, "placeholder": "" }
+      ]
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "تواصل معنا",
+      "heading": "أرسل لنا رسالة",
+      "lead": "أخبرنا قليلًا عمّا تحتاجه وسنرد عليك خلال يومي عمل.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        { "label": "الاسم", "name": "name", "type": "text", "required": true, "placeholder": "" },
+        { "label": "البريد الإلكتروني", "name": "email", "type": "email", "required": true, "placeholder": "name@example.com" },
+        { "label": "الهاتف", "name": "phone", "type": "tel", "required": false, "placeholder": "" },
+        { "label": "الرسالة", "name": "message", "type": "textarea", "required": true, "placeholder": "" }
+      ],
+      "submitLabel": "إرسال الرسالة"
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "お問い合わせ",
+      "heading": "リフォームのご相談はこちらから",
+      "lead": "ご希望のお部屋やご予算、時期などをお知らせください。二営業日以内に担当者よりご連絡いたします。",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        { "label": "お名前", "name": "name", "type": "text", "required": true, "placeholder": "" },
+        { "label": "メールアドレス", "name": "email", "type": "email", "required": true, "placeholder": "" },
+        { "label": "電話番号", "name": "phone", "type": "tel", "required": false, "placeholder": "" },
+        { "label": "ご相談内容", "name": "message", "type": "textarea", "required": true, "placeholder": "" }
+      ],
+      "submitLabel": "送信する"
+    }
+  }
+}
