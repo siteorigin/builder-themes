@@ -146,6 +146,7 @@ theme restyle replaces the whole string rather than patching one declaration of 
 | Tabular numerals on prices and stats | A text style token has family, size, leading, weight, tracking and transform only (`builder/src/shared/types.ts:863-870`) | `font-variant-numeric: tabular-nums` |
 | A mark one line tall beside wrapping text | Lengths take px, rem, em, %, vw, vh, svh, dvh, ch and ex, not `lh` (`builder/src/shared/styles.ts:409`) | `height: 1lh` |
 | Rows that line up across cards (pricing, features) | Column sizes set columns only; there is no row template, so no subgrid (`builder/src/shared/styles.ts:82`, `:90`) | `grid-template-rows: subgrid; grid-row: span 4` |
+| An answer or note that keeps the line breaks its author typed | No style property sets `white-space` (`builder/src/shared/styles.ts:836` allows it in Custom CSS only) | `white-space: pre-line` |
 
 ---
 
