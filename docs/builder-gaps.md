@@ -212,7 +212,7 @@ of their own, with a retone for dark bands
 **Meanwhile.** `contact.form` and `block.signup` mark a field that is wrong with a two-pixel edge in
 the ink, a mark and the browser's own message in the ink at the label's weight, so the error never
 rests on colour and reads on every tone. Once the palette has an error role (with its contrast
-pairs), the edge, the mark and the message take it.
+pairs), the edge, the mark and the message take it. Filed as siteorigin/builder#1016.
 
 ---
 
