@@ -6,6 +6,9 @@ import { SAMPLE_CONTACT } from '@shared/sample-contact';
 
 const { managed } = FOUNDATION;
 
+/** A hairline in the ink of whatever ground it sits on, so it reads on every tone. */
+const HAIRLINE = '1px solid color-mix(in srgb, currentColor 14%, transparent)';
+
 /**
  * A plan card, shared by both pricing sections, ported from PageSugar's `pricing-grid-01`. Four rows: the name (with the
  * recommended plan's badge) and its description, the price, the features and the button. Each card is a subgrid of
@@ -76,8 +79,8 @@ function planCard(b: TreeBuilder, prices: string[]): string {
 }
 
 /**
- * The plans' list. One column of cards up to 28rem wide on a phone and tablet, on the heading's start edge, so three
- * plans never leave one alone on a tablet row; from desktop up as many columns as fit, three at most in the content width, so two plans share the
+ * The plans' list. One column of full-width cards on a phone and tablet, so three plans never leave one alone on a
+ * tablet row and no narrow column is stranded at the start of a wide frame; from desktop up as many columns as fit, three at most in the content width, so two plans share the
  * row instead of leaving a third column empty.
  */
 function planGrid(b: TreeBuilder, cards: string[]): string {
@@ -87,7 +90,7 @@ function planGrid(b: TreeBuilder, cards: string[]): string {
     {
       name: 'Grid',
       styles: {
-        base: { layout: 'grid', gridTemplate: 'minmax(0, 28rem)', gap: tok('space.lg') },
+        base: { layout: 'grid', columns: 1, gap: tok('space.lg') },
         desktop: { gridTemplate: 'repeat(auto-fit, minmax(18rem, 1fr))' }
       }
     },
@@ -164,15 +167,22 @@ export const pricing = managed({
  */
 function periodPrice(b: TreeBuilder, period: 'monthly' | 'annual') {
   return b.el(`${period}-price-row`, 'p', { name: period === 'monthly' ? 'Monthly price' : 'Annual price', when: eq(uiState('billing'), period), collapseEmpty: true, styles: { layout: 'row', align: 'baseline', gap: tok('space.xs'), wrap: true } }, [
-    b.text(`${period}-price`, 'span', item(`${period}Price`), { name: 'Price', when: item(`${period}Price`), styles: { textStyle: tok('text.stat') } }),
+    b.text(`${period}-price`, 'span', item(`${period}Price`), { name: 'Price', when: item(`${period}Price`), styles: { textStyle: tok('text.stat'), customCss: 'font-variant-numeric: tabular-nums' } }),
     b.text(`${period}-note`, 'span', item(`${period}Note`), { name: 'Billing note', when: item(`${period}Note`), styles: { ...mutedStyles, textStyle: tok('text.small') } })
   ]);
 }
 
+/**
+ * Pricing with a billing switch, ported from PageSugar's `pricing-billing-toggle-01` onto the same plan cards as Pricing:
+ * prices on one line across the cards, the recommended plan lifted. The move: the switch is one control, a quiet track
+ * holding both periods, set on the heading's start edge where the eye goes next, with the period that is on marked by
+ * the theme's chosen state. Switching changes only the prices and their notes, which share one row of the card, so
+ * nothing below them moves.
+ */
 export const pricingToggle = managed({
   componentId: 'pricing.toggle',
   name: 'Pricing with billing switch',
-  description: 'Subscription plans with a Monthly and Annual switch that changes every plan’s price and billing note. There is no checkout.',
+  description: 'Subscription plans with a Monthly and Annual switch that changes every plan’s price and billing note, the recommended plan lifted. There is no checkout.',
   category: 'conversion',
   tags: ['pricing', 'plans', 'subscription', 'monthly', 'annual', 'yearly', 'billing', 'toggle', 'switch', 'membership'],
   icon: 'toggle-right',
@@ -197,7 +207,7 @@ export const pricingToggle = managed({
       {
         name: P.str('Name', 'Plan'),
         description: P.text('Description', ''),
-        badge: P.str('Badge', ''),
+        badge: BADGE,
         monthlyPrice: P.str('Monthly price', ''),
         monthlyNote: P.str('Monthly billing note', 'per month'),
         annualPrice: P.str('Annual price', ''),
@@ -207,9 +217,9 @@ export const pricingToggle = managed({
         actionLink: P.link('Action link')
       },
       [
-        { name: 'Off-peak', description: 'Weekday daytime access for flexible schedules.', badge: '', monthlyPrice: '$29', monthlyNote: 'per month', annualPrice: '$290', annualNote: 'per year, billed once', features: ['Gym floor 9am – 4pm', 'Two classes a week', 'Locker and towel'], actionLabel: 'Join off-peak', actionLink: { type: 'none', target: '' } },
-        { name: 'Anytime', description: 'Every class and every hour we are open.', badge: 'Most popular', monthlyPrice: '$49', monthlyNote: 'per month', annualPrice: '$490', annualNote: 'per year, billed once', features: ['Open 5am – 11pm', 'Unlimited classes', 'One guest pass a month', 'Locker and towel'], actionLabel: 'Join anytime', actionLink: { type: 'none', target: '' } },
-        { name: 'Coached', description: 'Anytime access with a coach in your corner.', badge: '', monthlyPrice: '$119', monthlyNote: 'per month', annualPrice: '$1,190', annualNote: 'per year, billed once', features: ['Everything in Anytime', 'Two personal sessions a month', 'A training plan reviewed monthly'], actionLabel: 'Meet a coach', actionLink: { type: 'none', target: '' } }
+        { name: 'Off-peak', description: 'Weekday daytime access for flexible schedules.', badge: '', monthlyPrice: '$29', monthlyNote: 'per month', annualPrice: '$290', annualNote: 'per year, billed once', features: ['Gym floor 9am – 4pm', 'Two classes a week', 'Locker and towel'], actionLabel: 'Join off-peak', actionLink: { type: 'email', target: SAMPLE_CONTACT.email } },
+        { name: 'Anytime', description: 'Every class and every hour we are open.', badge: 'Recommended', monthlyPrice: '$49', monthlyNote: 'per month', annualPrice: '$490', annualNote: 'per year, billed once', features: ['Open 5am – 11pm', 'Unlimited classes', 'One guest pass a month', 'Locker and towel'], actionLabel: 'Join anytime', actionLink: { type: 'email', target: SAMPLE_CONTACT.email } },
+        { name: 'Coached', description: 'Anytime access with a coach in your corner.', badge: '', monthlyPrice: '$119', monthlyNote: 'per month', annualPrice: '$1,190', annualNote: 'per year, billed once', features: ['Everything in Anytime', 'Two personal sessions a month', 'A training plan reviewed monthly'], actionLabel: 'Meet a coach', actionLink: { type: 'email', target: SAMPLE_CONTACT.email } }
       ],
       { titleField: 'name', max: 6 }
     )
@@ -225,40 +235,43 @@ export const pricingToggle = managed({
     billing: { type: 'enum', label: 'Billing period', options: [{ value: 'monthly', label: 'Monthly' }, { value: 'annual', label: 'Annual' }], initial: 'monthly' }
   },
   variantAxes: { tone: toneAxis(['lead']) },
+  examples: [
+    { description: 'Pool memberships paid monthly or yearly', props: { eyebrow: 'Memberships', heading: 'Swim all year', monthlyLabel: 'Monthly', annualLabel: 'Yearly', plans: [{ name: 'Junior', monthlyPrice: '$19', monthlyNote: 'a month', annualPrice: '$190', annualNote: 'a year, paid once', features: ['Every public session'], actionLabel: 'Join as a junior' }, { name: 'Adult', badge: 'Recommended', monthlyPrice: '$38', monthlyNote: 'a month', annualPrice: '$380', annualNote: 'a year, paid once', features: ['Every public session', 'Lane swimming'], actionLabel: 'Join as an adult' }] } }
+  ],
   build: (b) =>
     sectionShell(b, [
+      // The switch a step below the heading group, on its start edge: what the visitor reads, then what they choose.
       b.el('top', 'div', { name: 'Heading and switch', styles: { layout: 'stack', gap: tok('space.xl'), align: 'start' } }, [
         headingBlock(b),
-        // Two buttons that say which period is on, grouped and named for screen readers. Printed, the switch is left
-        // out: each price says which period it is for.
-        b.el('switch', 'div', { name: 'Billing switch', ariaLabel: prop('switchLabel'), styles: { layout: 'row', wrap: true, gap: tok('space.xs') } }, [
-          b.link('monthly-button', NO_LINK, prop('monthlyLabel'), 'secondary', { name: 'Monthly button', stateAction: { state: 'billing', op: 'set', value: 'monthly' } }),
-          b.link('annual-button', NO_LINK, prop('annualLabel'), 'secondary', { name: 'Annual button', stateAction: { state: 'billing', op: 'set', value: 'annual' } })
+        // Two buttons that say which period is on, grouped and named for screen readers, in one quiet track: a fill
+        // mixed from the ink, so it reads on every tone, with no outline of its own beside the buttons' edges. The
+        // period that is on is filled, by the theme's segmented-control rule (base CSS: there is no selected-state
+        // scope). Printed, the switch is left out: each price says which period it is for.
+        b.el('switch', 'div', {
+          name: 'Billing switch',
+          ariaLabel: prop('switchLabel'),
+          styles: {
+            layout: 'row',
+            wrap: true,
+            gap: tok('space.2xs'),
+            paddingBlock: tok('space.2xs'),
+            paddingInline: tok('space.2xs'),
+            radius: tok('radius.pill'),
+            background: 'color-mix(in srgb, currentColor 5%, transparent)'
+          }
+        }, [
+          // Each grows into the track's width when long labels wrap the pair onto two lines.
+          b.link('monthly-button', NO_LINK, prop('monthlyLabel'), 'secondary', { name: 'Monthly button', stateAction: { state: 'billing', op: 'set', value: 'monthly' }, styles: { flexGrow: 1 } }),
+          b.link('annual-button', NO_LINK, prop('annualLabel'), 'secondary', { name: 'Annual button', stateAction: { state: 'billing', op: 'set', value: 'annual' }, styles: { flexGrow: 1 } })
         ])
       ]),
-      b.el('grid', 'ul', { name: 'Grid', styles: { base: { layout: 'grid', columns: 1, gap: tok('space.lg'), align: 'stretch' }, desktop: { columns: 3 } } }, [
-        b.repeat('plan-items', 'plans', [
-          b.el('plan', 'li', { name: 'Plan card', styles: { layout: 'stack', gap: tok('space.lg'), paddingBlock: tok('space.xl'), paddingInline: tok('space.xl'), background: tok('color.surface'), color: tok('color.text'), border: tok('border.default'), radius: tok('radius.lg') } }, [
-            b.el('plan-head', 'div', { name: 'Plan header', styles: { layout: 'stack', gap: tok('space.xs') } }, [
-              b.el('plan-title-row', 'div', { name: 'Title row', styles: { layout: 'row', justify: 'space-between', align: 'center', gap: tok('space.sm') } }, [
-                b.text('plan-name', 'h3', item('name'), { name: 'Name', styles: { textStyle: tok('text.h3') } }),
-                b.text('badge', 'span', item('badge'), { name: 'Badge', when: item('badge'), styles: { fontSize: '0.75rem', fontWeight: '600', paddingBlock: '4px', paddingInline: '10px', radius: tok('radius.pill'), background: tok('color.brand'), color: tok('color.on-brand') } })
-              ]),
-              b.text('plan-text', 'p', item('description'), { name: 'Description', when: item('description'), styles: { ...mutedStyles, textStyle: tok('text.small') } })
-            ]),
-            periodPrice(b, 'monthly'),
-            periodPrice(b, 'annual'),
-            b.divider('plan-divider', { name: 'Divider' }),
-            b.rich('features', item('features'), { name: 'Features', styles: { textStyle: tok('text.small') } }),
-            b.link('plan-action', item('actionLink'), item('actionLabel'), 'primary', { name: 'Action', when: item('actionLabel'), styles: { marginBlockStart: 'auto', width: 'fill' } })
-          ])
-        ])
+      planGrid(b, [
+        // Both periods' prices in one row of the card, so the card keeps four rows whichever shows (and both, where
+        // no script runs).
+        planCard(b, [b.el('prices', 'div', { name: 'Prices', styles: { layout: 'stack', gap: tok('space.xs') } }, [periodPrice(b, 'monthly'), periodPrice(b, 'annual')])])
       ])
     ])
 });
-
-/** A hairline in the ink of whatever ground the list sits on, so it reads on every tone. */
-const HAIRLINE = '1px solid color-mix(in srgb, currentColor 14%, transparent)';
 
 /**
  * Questions and answers as one hairline list, ported from PageSugar's `faq-accordion-01`. The move: from desktop up the
