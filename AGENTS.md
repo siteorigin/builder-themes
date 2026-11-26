@@ -29,6 +29,10 @@ Builder repository; paid themes are sold as release files.
 - `docs/DESIGN.md`: the design language and review rubric. `docs/PLAYBOOK.md`: how to port or refine one
   component. `docs/THEMES.md`: how to make a new theme. `docs/builder-gaps.md`: what the Builder can't express yet.
 - `scripts/build.ts`: builds every theme into `dist/packs/<id>/` (`dist/packs-dev/` for fixtures).
+- `scripts/capture.ts`: renders a component's defaults, variant options and fixtures (`catalogue/fixtures/<componentId>.json`,
+  which can use the Builder's sample photos by asset ID), or a whole starter site, through the Builder's generator, and
+  photographs them to `.tmp/captures/<theme>/<subject>/` with a `measurements.json` of overflow and small touch targets.
+  These captures are what a design review scores.
 - `tests/`: every theme builds and loads; shipped themes share every contract; dependencies stay inside a theme.
 
 ## Commands
@@ -39,6 +43,8 @@ npx playwright install chromium        # once, for preview thumbnails
 npm run build                          # every theme, with thumbnails drawn by the Builder's real generator
 npm run build -- --only foundation     # one theme
 npm run build:fast                     # no thumbnails: format and validation only
+npm run capture -- --component hero.split            # review captures at 360/768/1280, every shipped theme
+npm run capture -- --starter business --theme signal # every page of a starter site in one theme
 npm run typecheck
 npm test
 ```
@@ -51,9 +57,8 @@ npm test
 - **Managed definitions only.** Installed (paid) packs may not bring Svelte code of their own; code components are
   limited to the reviewed ones the Builder already ships, unchanged. Don't reach for a code component to get a
   look the style system can't express: record the gap and get it into the Builder.
-- **Parity, for now.** Until the Builder stops authoring its own copy of the free themes (siteorigin/builder#163),
-  `tests/builder-parity.test.ts` keeps the copy here identical to the pinned Builder's. The first change that makes a
-  theme differ on purpose deletes that test, and from then on this repository is the source of truth.
+- **This repository is the source of truth** for the free themes. The Builder still carries an older copy until
+  siteorigin/builder#998 deletes it; never copy design changes back into it.
 - **No fabricated proof.** No invented testimonials, ratings, client logos, counts or scarcity in defaults,
   fixtures or starter pages.
 - **No AI attribution** in commits, PRs, code comments or docs.
