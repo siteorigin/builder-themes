@@ -104,7 +104,7 @@ as variables on `:root` (`builder/src/generator/index.ts:619-643`), so the theme
 paragraph breaking under `:lang(ja)`, `:lang(zh)` and `:lang(ko)`. The rule for components that
 follows: set tracking and caps through a text token, never as a literal on a node.
 
-### 6. Hidden tab panels cannot keep their place
+### 6. Content a state hides cannot keep its place (tab panels, billing periods)
 
 **Missing.** A panel that another tab hides is taken out of the layout with `display: none !important`
 (`builder/src/generator/index.ts:1373`), and no style lets panels share one grid cell while the hidden ones keep
@@ -120,6 +120,12 @@ so the section keeps the height of its tallest panel and switching never moves t
 picture sits beside the copy (from desktop). On a phone, where the copy stacks above the picture, the page below
 moves by the difference in copy length. Best solved with siteorigin/builder#1001, which changes how revealed content
 is shown.
+
+The same holds for any content a UI state shows or hides. `pricing-billing-toggle-01` stacks every period's
+commitment line in one grid cell and hides the others with `visibility`, so nothing below moves when the period changes
+(`reference/pagesugar/catalogue/components/pricing/pricing-billing-toggle-01/source/BillingPeriodSwitcher.svelte:132-147`);
+`pricing.toggle` keeps both periods' prices in one row of each card instead, so only that row can move. siteorigin/builder#1001
+asks for a tab set to keep the height of its tallest panel.
 
 ### 7. The built-in fonts have no italic faces
 
@@ -166,19 +172,6 @@ two, never three and one), and three or more three a row
 
 **Meanwhile.** `pricing.plans` and `pricing.toggle` lay plans out as many as fit from desktop up, three at most: two
 plans share the row, but four leave one on a second row and a single plan spans the content width.
-
-### 7. Content a state hides cannot keep its place
-
-**Missing.** A node shown by a UI state's condition is hidden with `display: none !important`
-(`builder/src/generator/index.ts:1374`), so while it is hidden it takes no room. There is no option to hide it
-and keep its size, so two states' content cannot share one cell sized to the larger of them.
-
-**Evidence.** `pricing-billing-toggle-01` stacks every period's commitment line in one grid cell and hides the others
-with `visibility`, so the line holds the height of the longest and nothing below moves when the period changes
-(`reference/pagesugar/catalogue/components/pricing/pricing-billing-toggle-01/source/BillingPeriodSwitcher.svelte:132-147`).
-
-**Meanwhile.** `pricing.toggle` keeps both periods' prices in one row of each card, so a change of period moves only
-that row, and only when one period's billing note wraps to more lines than the other's.
 
 Filed as siteorigin/builder#1008.
 
