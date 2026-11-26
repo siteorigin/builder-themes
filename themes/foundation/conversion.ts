@@ -1,6 +1,6 @@
 import { NO_LINK, P, TreeBuilder, eq, item, prop, tok, uiState } from '@catalogue/dsl';
 import { FOUNDATION } from './pack';
-import { headingBlock, headingLevel, mutedStyles, sectionShell, toneAxis } from './common';
+import { headingBlock, headingLevel, layoutAxis, mutedStyles, sectionShell, toneAxis } from './common';
 import { SAMPLE_CONTACT } from '@shared/sample-contact';
 
 const { managed } = FOUNDATION;
@@ -228,24 +228,39 @@ export const faq = managed({
 // The toggle icon switches to the accent colour on the dark tone for contrast.
 faq.variantAxes!.tone.options.inverse.styles!['toggle-icon'] = { base: { color: tok('color.accent') } };
 
+/**
+ * The call to action is the band a page closes on: one proposition, one thing to press. Ported from PageSugar's
+ * `cta-section-01`. The move: a coloured band (the brand colour, or the dark tone) with the headline set a step above a
+ * section title, one light-filled button as the only bright object on it, and the second action a text link with an
+ * arrow, never a second filled button.
+ *
+ * Centred from tablet up; on a phone the copy keeps one start edge, because a centred lead runs to four lines there
+ * (DESIGN §4: never centre a paragraph that long), and the buttons stack full width. The start-aligned layout sets
+ * the copy on the start edge and the actions opposite it from desktop up, level with the copy's last line, so a wide
+ * band never strands a narrow column at its start (DESIGN §2).
+ *
+ * Spacing inside the band: 8 (eyebrow to heading, heading to lead with the lead's own 8, between stacked buttons),
+ * 32 (copy to actions, and between buttons in a row) and the band's padding: five values a size at most.
+ */
 export const cta = managed({
   componentId: 'cta.banner',
   name: 'Call to action',
-  description: 'A prominent banner with a heading, short copy and one or two actions.',
+  description: 'A closing band with a large heading, a short line of copy, one button and an optional text link.',
   category: 'conversion',
-  tags: ['cta', 'call to action', 'banner', 'contact', 'sign up', 'book', 'conversion'],
+  tags: ['cta', 'call to action', 'banner', 'contact', 'sign up', 'book', 'conversion', 'closing'],
   icon: 'megaphone',
   properties: {
     ...P.group('Text', {
-      heading: P.str('Heading', 'Ready to start your project?'),
+      eyebrow: P.str('Eyebrow', 'Consultations'),
+      heading: P.str('Heading', 'Bring us the room that isn’t working'),
       headingLevel: headingLevel('h2'),
-      lead: P.text('Supporting text', 'Tell us a little about what you have in mind and we will be in touch within two working days.')
+      lead: P.text('Supporting text', 'A two-hour visit, a written summary and honest budget guidance, for a fixed $350. We reply within two working days.')
     }),
     ...P.group('Actions', {
-      primaryLabel: P.str('Primary button label', 'Get in touch'),
-      primaryLink: P.link('Primary button link'),
-      secondaryLabel: P.str('Secondary button label', ''),
-      secondaryLink: P.link('Secondary button link')
+      primaryLabel: P.str('Button label', 'Book a consultation'),
+      primaryLink: P.link('Button link', { type: 'email', target: SAMPLE_CONTACT.email }),
+      secondaryLabel: { ...P.str('Text link label', 'See our packages'), description: 'A quieter second action, shown as a text link with an arrow.' },
+      secondaryLink: P.link('Text link destination')
     })
   },
   parts: {
@@ -260,21 +275,103 @@ export const cta = managed({
       default: 'default',
       options: {
         default: { label: 'Brand panel' },
-        muted: { label: 'Soft panel', styles: { panel: { base: { background: tok('color.surface-alt'), color: tok('color.text') } }, lead: { base: { color: tok('color.muted'), opacity: 1 } }, primary: { base: { background: tok('color.brand'), color: tok('color.on-brand') } } } },
-        inverse: { label: 'Dark panel', styles: { panel: { base: { background: tok('color.inverse'), color: tok('color.on-inverse') } } } }
+        // A light panel: the page's own inks, the brand colour back on the eyebrow and the button.
+        muted: {
+          label: 'Soft panel',
+          styles: {
+            panel: { base: { background: tok('color.surface-alt'), color: tok('color.text') } },
+            eyebrow: { base: { color: tok('color.brand') } },
+            lead: { base: { color: tok('color.muted') } },
+            // The filled button hovers to the strong brand colour (a checked pair), and the text link stays in the
+            // text colour: the brand colour is the one action's, never the second's.
+            primary: { base: { background: tok('color.brand'), color: tok('color.on-brand') }, 'base:hover': { background: tok('color.brand-strong') } },
+            secondary: { base: { color: tok('color.text') } }
+          }
+        },
+        // The dark band; the eyebrow takes the accent, which the theme keeps readable on the dark ground.
+        inverse: { label: 'Dark panel', styles: { panel: { base: { background: tok('color.inverse'), color: tok('color.on-inverse') } }, eyebrow: { base: { color: tok('color.accent') } } } }
       }
-    }
+    },
+    layout: layoutAxis({
+      default: { label: 'Centred' },
+      // From desktop up the copy holds the start edge and the actions sit opposite it, level with its last line; they
+      // drop below the copy when both cannot fit. Tablet keeps one start-aligned column.
+      start: {
+        label: 'Start-aligned',
+        styles: {
+          panel: {
+            tablet: { align: 'start', textAlign: 'start' },
+            // A step less inline padding than the centred band, so the actions have room beside a long copy block.
+            desktop: { layout: 'row', wrap: true, justify: 'space-between', align: 'end', textAlign: 'start', paddingInline: tok('space.2xl') }
+          },
+          // The copy starts at 28rem and grows to 38rem, so actions that fit beside it stay there.
+          copy: { tablet: { align: 'start' }, desktop: { align: 'start', width: '28rem', flexGrow: 1, maxWidth: '38rem' } },
+          actions: { tablet: { justify: 'start' }, desktop: { justify: 'start', flexShrink: 0 } }
+        }
+      }
+    })
   },
+  examples: [
+    { description: 'Closing band for a bakery taking cake orders', props: { eyebrow: 'Celebration cakes', heading: 'Order a cake five days ahead', lead: 'Choose the sponge, filling and lettering online, then collect it from the shop from 8am.', primaryLabel: 'Order a cake', secondaryLabel: 'See this week’s flavours' } }
+  ],
   build: (b) =>
     sectionShell(b, [
-      b.el('panel', 'div', { name: 'Panel', styles: { base: { layout: 'stack', align: 'center', textAlign: 'center', gap: tok('space.lg'), paddingBlock: 'clamp(3rem, 2rem + 4vw, 5.5rem)', paddingInline: tok('space.xl'), background: tok('color.brand'), color: tok('color.on-brand'), radius: tok('radius.lg') } } }, [
-        b.text('heading', { $prop: 'headingLevel' }, { $prop: 'heading' }, { name: 'Heading', when: { $prop: 'heading' }, styles: { textStyle: tok('text.h2'), maxWidth: '760px' } }),
-        b.text('lead', 'p', { $prop: 'lead' }, { name: 'Supporting text', when: { $prop: 'lead' }, styles: { textStyle: tok('text.lead'), maxWidth: '620px', opacity: 0.85 } }),
-        b.el('actions', 'div', { name: 'Actions', collapseEmpty: true, styles: { layout: 'row', wrap: true, justify: 'center', gap: tok('space.sm'), marginBlockStart: tok('space.xs') } }, [
-          b.link('primary', { $prop: 'primaryLink' }, { $prop: 'primaryLabel' }, 'light', { name: 'Primary button', when: { $prop: 'primaryLabel' } }),
-          b.link('secondary', { $prop: 'secondaryLink' }, { $prop: 'secondaryLabel' }, 'secondary', { name: 'Secondary button', when: { $prop: 'secondaryLabel' } })
-        ])
-      ])
+      b.el(
+        'panel',
+        'div',
+        {
+          name: 'Panel',
+          styles: {
+            // The panel's ink colours everything on it: the eyebrow, the heading, the lead, the text link and its arrow.
+            // A hairline in that ink and a lit top edge mark the band's edge on a ground close to its own, with no drop
+            // shadow (it sits on the page, it does not float).
+            base: {
+              layout: 'stack',
+              align: 'stretch',
+              textAlign: 'start',
+              gap: tok('space.xl'),
+              paddingBlock: tok('space.2xl'),
+              paddingInline: tok('space.lg'),
+              background: tok('color.brand'),
+              color: tok('color.on-brand'),
+              radius: tok('radius.lg'),
+              shadow: 'inset 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent), inset 0 1px 0 color-mix(in srgb, currentColor 8%, transparent)'
+            },
+            tablet: { align: 'center', textAlign: 'center', paddingBlock: tok('space.3xl'), paddingInline: tok('space.2xl') },
+            desktop: { align: 'center', textAlign: 'center', paddingBlock: tok('space.3xl'), paddingInline: tok('space.3xl') }
+          }
+        },
+        [
+          // Spacing groups by proximity: the eyebrow sits on the heading, the lead a step further (its own margin).
+          b.el('copy', 'div', { name: 'Copy', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.xs'), align: 'start' }, tablet: { align: 'center' }, desktop: { align: 'center' } } }, [
+            b.text('eyebrow', 'p', prop('eyebrow'), { name: 'Eyebrow', when: prop('eyebrow'), styles: { textStyle: tok('text.eyebrow') } }),
+            // A step above a section title: the band is the page's last word. Held to about two lines.
+            b.text('heading', prop('headingLevel'), prop('heading'), { name: 'Heading', when: prop('heading'), styles: { textStyle: tok('text.h1'), maxWidth: '15em' } }),
+            // In the panel's own ink at full strength: a lighter tone made with opacity or a mix is one no contrast pair
+            // checks, and the type size already sets the lead below the heading.
+            b.text('lead', 'p', prop('lead'), { name: 'Supporting text', when: prop('lead'), styles: { textStyle: tok('text.lead'), maxWidth: '30em', marginBlockStart: tok('space.xs') } })
+          ]),
+          // One button and a text link. On a phone both span the band, stacked; from tablet up they sit in a row sized
+          // to their labels. The text link keeps a 44px target and starts on the copy's edge (it has no inline padding).
+          b.el(
+            'actions',
+            'div',
+            {
+              name: 'Actions',
+              collapseEmpty: true,
+              styles: {
+                base: { layout: 'stack', align: 'stretch', gap: tok('space.xs') },
+                tablet: { layout: 'row', wrap: true, align: 'center', justify: 'center', gap: tok('space.xl') },
+                desktop: { layout: 'row', wrap: true, align: 'center', justify: 'center', gap: tok('space.xl') }
+              }
+            },
+            [
+              b.link('primary', prop('primaryLink'), prop('primaryLabel'), 'light', { name: 'Button', when: prop('primaryLabel'), styles: { base: { width: 'fill' }, tablet: { width: 'fit' }, desktop: { width: 'fit' } } }),
+              b.link('secondary', prop('secondaryLink'), prop('secondaryLabel'), 'text', { name: 'Text link', when: prop('secondaryLabel'), styles: { base: { width: 'fill', minHeight: '44px' }, tablet: { width: 'fit' }, desktop: { width: 'fit' } } })
+            ]
+          )
+        ]
+      )
     ])
 });
 

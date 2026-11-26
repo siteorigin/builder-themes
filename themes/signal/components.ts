@@ -163,7 +163,7 @@ export const SIGNAL_RESTYLES: Record<string, Restyle> = {
     }
   },
   'contact.details': { nodes: { method: tile('radius.md') }, variants: onSoft(['method']) },
-  'cta.banner': { nodes: { panel: { base: { shadow: tok('shadow.lg') } } } }
+  'cta.banner': { nodes: { panel: { base: { shadow: tok('shadow.md') } } } }
 };
 
 /**
