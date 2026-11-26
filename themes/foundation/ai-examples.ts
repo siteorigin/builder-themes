@@ -51,6 +51,25 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     }
   },
   {
+    id: 'features-bento-cafe',
+    componentId: 'features.bento',
+    keywords: ['bento', 'features', 'highlights', 'services', 'facilities', 'offer', 'menu', 'mosaic', 'picture', 'photo'],
+    description: 'One offer leading with a large picture, the rest in smaller cards around it',
+    props: {
+      eyebrow: 'Fernhill Garden Centre',
+      heading: 'More than plants, and open every day',
+      lead: 'Free parking, a café and help from people who grow what they sell.',
+      featured: { title: 'The glasshouse café', description: 'Breakfast from 9, lunch until 3, and cakes baked in our own kitchen each morning.', image: NO_IMAGE },
+      items: [
+        { title: 'Plant clinic', description: 'Bring a sick plant to the help desk on Saturday mornings.' },
+        { title: 'Local delivery', description: 'Most days of the week, within eight miles.' },
+        { title: 'Workshops', description: 'Pruning, potting and seed sowing, all tools provided.', linkLabel: 'See dates', link: '/workshops/' },
+        { title: 'Children’s corner', description: 'A covered play area beside the café, in sight of the tables.' },
+        { title: 'Parking', description: 'Free, with spaces by the door for blue badge holders.' }
+      ]
+    }
+  },
+  {
     id: 'content-media-story',
     componentId: 'content.media',
     keywords: ['about', 'story', 'history', 'mission', 'image', 'photo', 'approach'],
@@ -72,6 +91,24 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
         { title: 'Design and quote', description: 'A drawn plan, planting list and fixed quote, revised until it is right.', image: NO_IMAGE },
         { title: 'Build and planting', description: 'Our own team builds it, then plants in the right season so it thrives.', image: NO_IMAGE }
       ]
+    }
+  },
+  {
+    id: 'content-steps-clinic',
+    componentId: 'content.steps',
+    keywords: ['process', 'steps', 'how', 'works', 'first', 'visit', 'next', 'booking', 'stages', 'timeline', 'sequence'],
+    description: 'How it works: numbered steps a visitor takes in at a glance, no pictures needed',
+    props: {
+      eyebrow: 'New patients',
+      heading: 'Your first visit, step by step',
+      lead: 'No referral needed. Most first visits are booked within the week.',
+      steps: [
+        { icon: 'calendar', title: 'Book online or call', description: 'Choose a time that suits you. Early and evening slots on weekdays.' },
+        { icon: 'mail', title: 'Fill in a short form', description: 'We email it the day before, so your appointment starts with you, not paperwork.' },
+        { icon: 'stethoscope', title: 'Assessment and treatment', description: 'Forty-five minutes: we find the cause, start treatment and agree a plan.' }
+      ],
+      actionLabel: 'Book a first visit',
+      actionLink: '/contact/'
     }
   },
   {
