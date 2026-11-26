@@ -18,6 +18,7 @@ import { calloutBox, featureCard, statCard, testimonialCard } from './foundation
 import { makeAltPack } from './foundation-alt';
 import { makeEditorialPack } from './editorial';
 import { makeSignalPack } from './signal/pack';
+import { makeMeadowPack } from './meadow/pack';
 
 export const FOUNDATION_PACK: AuthoredPack = FOUNDATION.define([
   header,
@@ -68,8 +69,11 @@ export const EDITORIAL_PACK: AuthoredPack = makeEditorialPack(FOUNDATION_PACK);
 /** Signal: Foundation's contracts in a contemporary geometric design (see ./signal). */
 export const SIGNAL_PACK: AuthoredPack = makeSignalPack(FOUNDATION_PACK);
 
+/** Meadow: Foundation's contracts, warm and calm for small local businesses (see ./meadow). */
+export const MEADOW_PACK: AuthoredPack = makeMeadowPack(FOUNDATION_PACK);
+
 /** Development-only: an alternate implementation of the same contracts, for exercising theme switches. */
 export const FOUNDATION_ALT_PACK: AuthoredPack = makeAltPack(FOUNDATION_PACK);
 
 /** Shipped themes, then development fixtures. */
-export const THEMES: AuthoredPack[] = [FOUNDATION_PACK, EDITORIAL_PACK, SIGNAL_PACK, FOUNDATION_ALT_PACK];
+export const THEMES: AuthoredPack[] = [FOUNDATION_PACK, EDITORIAL_PACK, SIGNAL_PACK, MEADOW_PACK, FOUNDATION_ALT_PACK];
