@@ -333,6 +333,25 @@ figures of one width, with the words before and after it on its baseline. A pric
 a locale, formatted by the generator into a symbol and a number a design can style apart) would carry the raised symbol
 and the isolation; the authors' free text ("Custom", "Quoted") would need to stay possible beside it.
 
+### 18. A scrim cannot take the theme's colours
+
+**Missing.** A background image's scrim is a colour or one gradient of colours spelled out in full (hex, `rgb()`,
+`hsl()` or a keyword), never a token or a `var(--so-*)` (`builder/src/shared/styles.ts:954`, `:973-977`), and it lives
+inside the image value, which only a placement sets. So a scrim cannot follow the theme or the owner's Site styles (a
+light wash towards the page's own warm ground, a dark one in the dark sections' colour), and a definition cannot offer
+overlays as a variant option, since an option cannot set half of an image value. The inspector's presets are black or
+white (`builder/src/renderer/src/panels/BackgroundImageControl.tsx:16-22`).
+
+**Evidence.** `full-bleed-section-01` mixes its overlays from its own surface and overlay colours: a light wash 82%
+towards the surface, a dark tint at 72% and an eased scrim darkest where the content sits, with stronger stops on a
+phone (`reference/pagesugar/catalogue/components/layout/full-bleed-section-01/source/FullBleedSection.svelte:150-191`).
+
+**Meanwhile.** `layout.section` offers the band's minimum heights and where its content sits, and leaves the picture
+and its scrim to the root's Background image in the inspector; its fixtures spell the eased scrim out in the dark
+sections' colour and set a stronger one for phones. A scrim that accepts colour tokens (resolved by the generator, so
+the browser never drops the picture over a missing variable) would let a theme ship overlay presets that follow Site
+styles.
+
 ---
 
 ## Expressible only through Custom CSS

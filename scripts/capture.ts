@@ -11,8 +11,9 @@
  *
  * Fixtures can use the Builder's sample photos by asset ID (`a_hero`, `a_studio`, ...: STARTER_ASSETS in
  * builder/src/catalogue/starters.ts). Fixtures for a component live in `catalogue/fixtures/<componentId>.json`: `{ "<name>": { "props": {...},
- * "variants": {"<axis>": "<option>"} } }`, with optional `slots` (content for the component's slots) and `after` (sections
- * placed after it on the page), each a list of component placements or element nodes (see PageEntry). Every shipped
+ * "variants": {"<axis>": "<option>"} } }`, with optional `overrides` (the placement's own styles by part, such as a
+ * background image on `root`), `slots` (content for the component's slots) and `after` (sections placed after it on the
+ * page), each a list of component placements or element nodes (see PageEntry). Every shipped
  * theme shares the contract, so fixtures are theme-independent.
  *
  * The page bundling mirrors `bundlePages` in the Builder's scripts/packs/previews.ts, which is not exported.
@@ -24,7 +25,7 @@ import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { compile } from 'svelte/compiler';
 import { build, type Rolldown } from 'vite';
-import type { GraphNode, ProjectState } from '@shared/types';
+import type { GraphNode, ProjectState, ResponsiveStyles } from '@shared/types';
 import { registerPacks } from '@catalogue/index';
 import { createStarterState, STARTER_ASSETS, type StarterId } from '@catalogue/starters';
 import { installComponent, makeInstance } from '@engine/install';
@@ -50,10 +51,12 @@ if (!themes.length) throw new Error(`No theme has the ID "${opt('theme')}".`);
  * node as a page holds it (`{ "kind": "text", "tag": "h2", "text": "...", "styles": {...} }`), whose `children` are more
  * of the same. IDs are given here.
  */
-type PageEntry = { component: string; props?: Record<string, unknown>; variants?: Record<string, string>; slots?: Record<string, PageEntry[]> } | ({ kind: string; children?: PageEntry[] } & Record<string, unknown>);
+type PageEntry = { component: string; props?: Record<string, unknown>; variants?: Record<string, string>; overrides?: Record<string, ResponsiveStyles>; slots?: Record<string, PageEntry[]> } | ({ kind: string; children?: PageEntry[] } & Record<string, unknown>);
 interface Fixture {
   props?: Record<string, unknown>;
   variants?: Record<string, string>;
+  /** The placement's own styles, by part ID, as an author sets them in the inspector (a background image on `root`). */
+  overrides?: Record<string, ResponsiveStyles>;
   /** Content for the component's slots, by slot name. */
   slots?: Record<string, PageEntry[]>;
   /** Sections placed after the component on the same page, such as a neighbour on the same tone. */
@@ -94,9 +97,9 @@ async function componentProject(themeId: string, id: string): Promise<{ state: P
     const add = (entry: PageEntry): string => {
       const id = `n_fx${cases.length}x${n++}`;
       if ('component' in entry && typeof entry.component === 'string') {
-        const placed = entry as { component: string; props?: Record<string, unknown>; variants?: Record<string, string>; slots?: Record<string, PageEntry[]> };
+        const placed = entry as { component: string; props?: Record<string, unknown>; variants?: Record<string, string>; overrides?: Record<string, ResponsiveStyles>; slots?: Record<string, PageEntry[]> };
         const child = makeInstance(state.components[installComponent(state, placed.component)], placed.props ?? {}, placed.variants);
-        nodes[id] = { ...child, id, ...(placed.slots ? { slots: Object.fromEntries(Object.entries(placed.slots).map(([k, v]) => [k, v.map(add)])) } : {}) };
+        nodes[id] = { ...child, id, ...(placed.overrides ? { overrides: placed.overrides } : {}), ...(placed.slots ? { slots: Object.fromEntries(Object.entries(placed.slots).map(([k, v]) => [k, v.map(add)])) } : {}) };
       } else {
         const { children, ...rest } = entry as { children?: PageEntry[] } & Record<string, unknown>;
         nodes[id] = { ...rest, id, ...(children ? { children: children.map(add) } : {}) } as unknown as GraphNode;
@@ -104,6 +107,7 @@ async function componentProject(themeId: string, id: string): Promise<{ state: P
       return id;
     };
     const node = makeInstance(def, f.props ?? {}, f.variants);
+    if (f.overrides) node.overrides = f.overrides;
     if (f.slots) node.slots = Object.fromEntries(Object.entries(f.slots).map(([k, v]) => [k, v.map(add)]));
     nodes[node.id] = node;
     const rootIds = [node.id, ...(f.after ?? []).map(add)];

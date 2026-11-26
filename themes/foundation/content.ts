@@ -429,7 +429,9 @@ function showcaseTone() {
   const axis = toneAxis(['lead', ...SHOWCASE_TABS.map((n) => `copy-${n}`)]);
   const inverse = axis.options.inverse;
   const actions = Object.fromEntries(SHOWCASE_TABS.map((n) => [`action-${n}`, { base: { color: tok('color.on-inverse') } }]));
-  return { ...axis, options: { ...axis.options, inverse: { ...inverse, styles: { ...inverse.styles, ...actions } } } };
+  // Resting tabs in the dark tone's quieter ink: a solid mix, not an opacity, so the chosen tab's bar stays whole.
+  const tabs = Object.fromEntries(SHOWCASE_TABS.map((n) => [`tab-${n}`, { base: { color: 'color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse))' } }]));
+  return { ...axis, options: { ...axis.options, inverse: { ...inverse, styles: { ...inverse.styles, ...actions, ...tabs } } } };
 }
 
 export const tabsShowcase = managed({
@@ -489,17 +491,20 @@ export const tabsShowcase = managed({
     // Tabs 3 to 6 are there while their labels are; each one's panel is the only child of a wrapper shown on the same
     // condition, so a placement has both or neither.
     const shownIf = (n: ShowcaseTab) => (n > 2 ? { when: field(n, 'label') } : {});
-    // PageSugar's feature tabs (`feature-tabs-01`): a row of underlined text tabs on a hairline, over a panel that sets
-    // its copy in the narrower column beside a framed picture in the wider one. The tabs take the section's own ink (so
-    // they read on every tone) at the interactive label weight; the one chosen is underlined by the theme, the others
-    // underline on hover, both at one offset so the chosen tab's line does not jump under the pointer.
+    // PageSugar's feature tabs (`feature-tabs-01`): a row of text tabs on a hairline, over a panel that sets its copy
+    // in the narrower column beside a framed picture in the wider one. From its content tabs (`content-tabs-01`), the
+    // row's craft: the tabs rest in the quieter text tone at the interactive label weight, and the one chosen takes the
+    // ground's ink and a 2px bar in the brand colour standing on the hairline, so it is marked by more than colour; the
+    // others answer the pointer with ink and a faint bar, so nothing moves under it. The theme's base stylesheet draws
+    // the bar, pads each tab by `space.xs` (the bar spans its label) and keeps the focus ring inside the tab, where the
+    // scrolling row cannot clip it.
     const tabs = SHOWCASE_TABS.map((n) =>
       b.link(`tab-${n}`, NO_LINK, field(n, 'label'), 'plain', {
         name: `Tab ${n}`,
         icon: field(n, 'icon'),
         stateAction: { state: 'tab', op: 'set', value: `tab${n}` },
         ...shownIf(n),
-        styles: { layout: 'row', align: 'center', minHeight: '44px', flexShrink: 0, textStyle: tok('text.body'), fontWeight: '500', customCss: 'white-space: nowrap; text-underline-offset: 0.35em' }
+        styles: { layout: 'row', align: 'center', minHeight: '44px', flexShrink: 0, textStyle: tok('text.body'), fontWeight: '500', ...mutedStyles, customCss: 'white-space: nowrap' }
       })
     );
     const panels = SHOWCASE_TABS.map((n) =>
@@ -515,12 +520,12 @@ export const tabsShowcase = managed({
             styles: {
               base: { layout: 'grid', columns: 1, gap: tok('space.xl'), align: 'start' },
               tablet: { gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)' },
-              desktop: { gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', gap: tok('space.3xl') }
+              desktop: { gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', gap: tok('space.2xl') }
             }
           },
           [
-            // The copy starts a little below the frame's top edge, level with the picture inside it.
-            b.el(`content-${n}`, 'div', { name: 'Content', styles: { base: { layout: 'stack', align: 'start' }, tablet: { paddingBlockStart: tok('space.xl') }, desktop: { paddingBlockStart: tok('space.xl') } } }, [
+            // The copy starts by the frame's padding below its top edge, level with the picture inside it.
+            b.el(`content-${n}`, 'div', { name: 'Content', styles: { base: { layout: 'stack', align: 'start' }, tablet: { paddingBlockStart: tok('space.xs') }, desktop: { paddingBlockStart: tok('space.xs') } } }, [
               b.text(`heading-${n}`, 'h3', field(n, 'heading'), { name: 'Heading', when: field(n, 'heading'), styles: { textStyle: tok('text.h3'), marginBlockEnd: tok('space.md') } }),
               b.rich(`copy-${n}`, field(n, 'copy'), { name: 'Text', styles: { ...mutedStyles, textStyle: tok('text.body'), maxWidth: '30em' } }),
               // A thumb-sized target: its label centred in 44px, so the step above it reads as the larger one.
@@ -560,32 +565,34 @@ export const tabsShowcase = managed({
       // The panel a step closer to its tabs on a phone, where the picture stacks under the copy.
       b.el('showcase', 'div', { name: 'Showcase', styles: { base: { layout: 'stack', gap: tok('space.xl') }, tablet: { gap: tok('space.2xl') }, desktop: { gap: tok('space.2xl') } } }, [
         // The tabs stay on one line and scroll sideways when they outgrow the row (a fade at the scrolling edge waits
-        // for masks, docs/builder-gaps.md §2). The hairline under them runs the full width; the padding keeps a tab's
-        // focus ring (2px, 3px out) inside the scrolling row. Closer together on a phone, so more of the next label shows.
-        b.el(
-          'tab-list',
-          'div',
-          {
-            name: 'Tab list',
-            ariaLabel: prop('heading'),
-            styles: {
-              base: {
-                layout: 'row',
-                wrap: false,
-                gap: tok('space.md'),
-                align: 'center',
-                paddingBlock: tok('space.xs'),
-                paddingInline: tok('space.xs'),
-                marginInline: `calc(-1 * var(${tokenVar('space.xs')}))`,
-                borderBlockEnd: '1px solid color-mix(in srgb, currentColor 14%, transparent)',
-                customCss: 'overflow-x: auto'
-              },
-              tablet: { gap: tok('space.xl') },
-              desktop: { gap: tok('space.xl') }
-            }
-          },
-          tabs
-        ),
+        // for masks, docs/builder-gaps.md §2). The hairline is the rail's, at the content width; the row inside it
+        // reaches out by a tab's padding on each side so the first label starts on the content edge, and down by a
+        // pixel so the chosen tab's bar stands on the hairline rather than above it. Closer together on a phone, so
+        // more of the next label shows.
+        b.el('tab-rail', 'div', { name: 'Tab rail', styles: { borderBlockEnd: '1px solid color-mix(in srgb, currentColor 14%, transparent)' } }, [
+          b.el(
+            'tab-list',
+            'div',
+            {
+              name: 'Tab list',
+              ariaLabel: prop('heading'),
+              styles: {
+                base: {
+                  layout: 'row',
+                  wrap: false,
+                  gap: '0px',
+                  align: 'stretch',
+                  marginInline: `calc(-1 * var(${tokenVar('space.xs')}))`,
+                  marginBlockEnd: '-1px',
+                  customCss: 'overflow-x: auto'
+                },
+                tablet: { gap: tok('space.md') },
+                desktop: { gap: tok('space.md') }
+              }
+            },
+            tabs
+          )
+        ]),
         b.el('panels', 'div', { name: 'Panels', styles: { layout: 'stack', gap: tok('space.2xl') } }, panels)
       ])
     ]);
@@ -1094,12 +1101,17 @@ export const articleHeader = managed({
  * and content width as every other section, so what an author builds in it lines up with the sections around it. Its
  * choices are the band's: a tone (the page, one step off it, a dark band or the brand colour), how much room it keeps
  * above and below, and how wide its content runs. Two neighbours on the same tone read as one band (base CSS).
+ *
+ * From PageSugar's full-bleed section (`full-bleed-section-01`), a band that can stand taller than its content, for a
+ * picture behind a heading (the root's Background image, with a scrim, in the inspector): minimum heights only, never a
+ * height, so a long title or a translation still grows the band rather than being clipped, with the content anchored
+ * to the foot of the band (where a scrim darkest at the bottom keeps it readable) or held in the middle.
  */
 export const container = managed({
   componentId: 'layout.section',
   name: 'Section',
   description:
-    'A flexible empty section with a content area. Add headings, text, images, buttons and components inside it. Choose its tone, its spacing (standard, compact, spacious or none) and its width (content, reading or full).',
+    'A flexible empty section with a content area. Add headings, text, images, buttons and components inside it. Choose its tone, its spacing (standard, compact, spacious or none), its width (content, reading or full) and its height (its content, medium, tall or the screen, with the content at the bottom or in the middle). Give it a background picture with a scrim in its styles.',
   category: 'layout',
   tags: ['section', 'container', 'empty', 'blank', 'layout', 'custom', 'band', 'wrapper'],
   icon: 'square-dashed',
@@ -1135,6 +1147,30 @@ export const container = managed({
         // The whole width with no gutters, for a picture or a band of content that brings its own.
         full: { label: 'Full width', styles: { root: { base: { paddingInline: '0' } }, inner: { base: { maxWidth: '100%' } } } }
       }
+    },
+    // Minimum heights, padding included: the band is at least this tall and grows past it with its content.
+    height: {
+      label: 'Height',
+      default: 'default',
+      options: {
+        default: { label: 'Fits its content' },
+        // About half a laptop screen: a picture with a heading over it.
+        medium: { label: 'Medium', styles: { root: { base: { layout: 'stack', minHeight: '28rem' } } } },
+        // A little taller on a phone than Medium, and most of a laptop screen from desktop.
+        tall: { label: 'Tall', styles: { root: { base: { layout: 'stack', minHeight: '32rem' }, desktop: { minHeight: '40rem' } } } },
+        // What the screen shows below the site's sticky header (the header publishes its height; 72px until it has).
+        // The small viewport height, so a phone's browser bars never leave the content below the fold.
+        screen: { label: 'Fills the screen', styles: { root: { base: { layout: 'stack', minHeight: 'calc(100svh - var(--so-header-offset, 4.5rem))' } } } }
+      }
+    },
+    // Where the content sits in a band taller than it (a Height other than "Fits its content").
+    position: {
+      label: 'Content position',
+      default: 'end',
+      options: {
+        end: { label: 'Bottom', styles: { root: { base: { justify: 'end' } } } },
+        center: { label: 'Middle', styles: { root: { base: { justify: 'center' } } } }
+      }
     }
   },
   build: (b) => sectionShell(b, [b.slot('content-slot', 'content', { name: 'Content' })], { inner: { base: { gap: tok('space.lg') } } })
@@ -1142,17 +1178,26 @@ export const container = managed({
 
 /** One of a Split layout's two columns: a stack of whatever the placement puts in its slot. */
 const splitColumn = { layout: 'stack', gap: tok('space.md'), minWidth: '0px' } as const;
+/** The Split layout's divider: a hairline in the ground's own ink. */
+const SPLIT_HAIRLINE = '1px solid color-mix(in srgb, currentColor 14%, transparent)';
 
 /**
  * Two named slots side by side, from tablet up; phones show Primary above Secondary. Both columns stay in the grid
  * while empty, so what is in Secondary keeps its side (base.css drops an empty column on phones, where it would
  * only add a gap).
+ *
+ * From PageSugar's split layout (`split-layout-01`): five proportions on `minmax(0, fr)` tracks, so a long word or a
+ * wide picture never pushes a column past its share, and a gutter between the columns wider than the gap between them
+ * once they stack. From its sidebar layout (`sidebar-layout-01`): an optional hairline parting the columns, running the
+ * full height of the row beside a pinned Secondary and turning across the page when they stack. PageSugar's
+ * secondary-first phone order is left out: Primary is first in reading order and on a phone alike, so an author puts
+ * what should lead (a picture, a heading) in Primary.
  */
 export const splitLayout = managed({
   componentId: 'layout.split',
   name: 'Split layout',
   description:
-    'A section with two side-by-side areas, Primary and Secondary, in a choice of proportions. Add headings, text, images, buttons and components to each, such as an article beside a newsletter sign-up or callout. Phones show Primary above Secondary.',
+    'A section with two side-by-side areas, Primary and Secondary, in a choice of proportions (1:1, 2:1, 1:2, 3:2 or 2:3), optionally parted by a hairline. Add headings, text, images, buttons and components to each, such as an article beside a newsletter sign-up or callout. Secondary can stay in view while a longer Primary scrolls. Phones show Primary above Secondary.',
   category: 'layout',
   tags: ['split', 'side by side', 'aside', 'layout', 'container', 'slots'],
   icon: 'columns-2',
@@ -1173,11 +1218,36 @@ export const splitLayout = managed({
       default: 'equal',
       options: {
         equal: { label: 'Equal (1:1)' },
-        'wide-left': { label: 'Wide left (2:1)', styles: { inner: { base: { gridTemplate: '2fr 1fr' } } } },
-        'wide-right': { label: 'Wide right (1:2)', styles: { inner: { base: { gridTemplate: '1fr 2fr' } } } }
+        'wide-left': { label: 'Wide left (2:1)', styles: { inner: { base: { gridTemplate: 'minmax(0, 2fr) minmax(0, 1fr)' } } } },
+        'wide-right': { label: 'Wide right (1:2)', styles: { inner: { base: { gridTemplate: 'minmax(0, 1fr) minmax(0, 2fr)' } } } },
+        // A text column beside a picture, a little wider than the picture.
+        'wider-left': { label: 'Wider left (3:2)', styles: { inner: { base: { gridTemplate: 'minmax(0, 3fr) minmax(0, 2fr)' } } } },
+        'wider-right': { label: 'Wider right (2:3)', styles: { inner: { base: { gridTemplate: 'minmax(0, 2fr) minmax(0, 3fr)' } } } }
       }
     },
     tone: toneAxis([]),
+    // One hairline between the columns, in the ground's own ink so it reads on every tone. Side by side it is Primary's
+    // end edge, which the row stretches to its full height (a pinned Secondary keeps its own height, so it can stick),
+    // with the gutter split evenly either side of it; stacked, it runs across under Primary, a step closer either side so
+    // what follows it does not drift away.
+    divider: {
+      label: 'Divider',
+      default: 'none',
+      options: {
+        none: { label: 'None' },
+        line: {
+          label: 'Hairline between',
+          styles: {
+            inner: { phone: { rowGap: tok('space.lg') }, tablet: { align: 'stretch', columnGap: tok('space.xl') }, desktop: { align: 'stretch', columnGap: tok('space.xl') } },
+            'split-primary': {
+              phone: { borderBlockEnd: SPLIT_HAIRLINE, paddingBlockEnd: tok('space.lg') },
+              tablet: { borderInlineEnd: SPLIT_HAIRLINE, paddingInlineEnd: tok('space.xl') },
+              desktop: { borderInlineEnd: SPLIT_HAIRLINE, paddingInlineEnd: tok('space.xl') }
+            }
+          }
+        }
+      }
+    },
     sticky: {
       label: 'Secondary column',
       default: 'flow',
@@ -1197,7 +1267,8 @@ export const splitLayout = managed({
         b.el('split-primary', 'div', { name: 'Primary column', styles: splitColumn }, [b.slot('primary-slot', 'primary', { name: 'Primary' })]),
         b.el('split-secondary', 'div', { name: 'Secondary column', styles: splitColumn }, [b.slot('secondary-slot', 'secondary', { name: 'Secondary' })])
       ],
-      // Column sizes set for all sizes apply from tablet up; the one column is the phone's.
-      { inner: { base: { layout: 'grid', columns: 1, gridTemplate: '1fr 1fr', align: 'start', rowGap: tok('space.lg'), columnGap: tok('space.2xl') } } }
+      // Column sizes set for all sizes apply from tablet up; the one column is the phone's. Stacked columns sit a step
+      // closer than the gutter between them side by side.
+      { inner: { base: { layout: 'grid', columns: 1, gridTemplate: 'minmax(0, 1fr) minmax(0, 1fr)', align: 'start', rowGap: tok('space.xl'), columnGap: tok('space.2xl') } } }
     )
 });

@@ -54,9 +54,16 @@ const PINNED_SECONDARY = `${ends('--sticky-pin-secondary')}${ends('__split-secon
  * never taken for a neighbour on the same ground.
  */
 const SECTION_ROOT = `section${ends('__root')}:not([class*='so-o-'], ${ends('-cta-banner__root')})`;
-/** Two neighbouring sections on the same tone, the second of which joins the first one's band (unless the first keeps no padding). */
+/**
+ * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
+ * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
+ * Compact, Spacious, Medium, Tall or Fills the screen, whose content is placed within that room), or padding of its own
+ * (any style the placement sets on its root gives it an `so-o-` class, which SECTION_ROOT leaves out). The author's
+ * choice is the one a reader of the inspector sees, so it is the one that holds.
+ */
+const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
-  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}`)
+  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
 
 /**
@@ -388,10 +395,32 @@ ${ALL_PANELS()}
 /* Japanese prose, like its headings, breaks between phrases where the browser can find them. */
 :lang(ja) .so-rich :is(p, li, blockquote) { word-break: auto-phrase; }
 
+/* A row of tabs that look like links (from PageSugar's content tabs, with the Tabbed showcase). Each tab is padded by
+   the small space on both sides, and a 2px bar spans its label at its foot, where a component sets the row's hairline.
+   The tab chosen takes the ground's ink (whatever quieter tone its component rests it in) and its bar in the brand
+   colour, or the ground's ink on dark and brand grounds, so it is marked by more than colour; under the pointer the
+   others take the ink and a faint bar, and darker while pressed, instead of an underline, so nothing moves. The focus
+   ring sits inside the tab, clear of the bar, where a row that scrolls sideways cannot clip it. */
+.so-tablist > .so-plain-link[role='tab'] { position: relative; padding-inline: var(--so-space-xs); text-decoration: none; }
+.so-tablist > .so-plain-link[role='tab']::after {
+  content: ''; position: absolute; inset-inline: var(--so-space-xs); inset-block-end: 0; border-block-end: 2px solid transparent;
+  pointer-events: none; transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+@media (hover: hover) {
+  .so-tablist > .so-plain-link[role='tab']:hover { color: inherit; }
+  .so-tablist > .so-plain-link[role='tab']:hover::after { border-color: color-mix(in srgb, currentColor 22%, transparent); }
+}
+.so-tablist > .so-plain-link[role='tab']:active::after { border-color: color-mix(in srgb, currentColor 40%, transparent); transition-duration: 80ms; }
+.so-tablist > .so-plain-link[role='tab'][aria-selected='true'] { color: inherit; text-decoration: none; }
+.so-tablist > .so-plain-link[role='tab'][aria-selected='true']::after { border-color: var(--so-surface-ink, var(--so-color-brand)); }
+.so-tablist > .so-plain-link[role='tab'][aria-selected='true']:active::after { border-color: var(--so-surface-ink-hover, var(--so-color-brand-strong)); }
+.so-tablist > .so-plain-link[role='tab']:focus-visible { outline-offset: -4px; }
+
 /* Two neighbouring sections on the same tone read as one band (from PageSugar's section wrapper, with the Section
    component): the second drops its top padding, so the space between their content is one section's padding rather
    than two. A jump to the second stops a little further below the sticky header, since its heading now sits at its
-   top edge. Neighbours on different tones, and a section whose ground the page has restyled, keep both paddings. */
+   top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
+   author chose its spacing, keep both paddings. */
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 `;
 
