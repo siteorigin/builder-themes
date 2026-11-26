@@ -104,7 +104,24 @@ as variables on `:root` (`builder/src/generator/index.ts:619-643`), so the theme
 paragraph breaking under `:lang(ja)`, `:lang(zh)` and `:lang(ko)`. The rule for components that
 follows: set tracking and caps through a text token, never as a literal on a node.
 
-### 6. The built-in fonts have no italic faces
+### 6. Hidden tab panels cannot keep their place
+
+**Missing.** A panel that another tab hides is taken out of the layout with `display: none !important`
+(`builder/src/generator/index.ts:1373`), and no style lets panels share one grid cell while the hidden ones keep
+their size. So a set of panels is as tall as the one showing, and choosing a tab with shorter copy moves the page
+below it.
+
+**Evidence.** `feature-tabs-01` stacks every panel in one grid cell and hides the others with `visibility: hidden`,
+so the section keeps the height of its tallest panel and switching never moves the page
+(`reference/pagesugar/catalogue/components/features/feature-tabs-01/source/FeatureTabs.svelte:231-239`). DESIGN.md
+§3.6 asks for the same.
+
+**Meanwhile.** `tabs.showcase` gives each panel's picture a fixed ratio, which sets the panel's height wherever the
+picture sits beside the copy (from desktop). On a phone, where the copy stacks above the picture, the page below
+moves by the difference in copy length. Best solved with siteorigin/builder#1001, which changes how revealed content
+is shown.
+
+### 7. The built-in fonts have no italic faces
 
 **Missing.** Each built-in font ships the stylesheet `@fontsource-variable/<font>/index.css`
 (`builder/src/catalogue/builtin-fonts.ts:8`), which declares upright faces only; the italics are in
