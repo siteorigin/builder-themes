@@ -120,7 +120,7 @@ const onSoft = (nodeIds: string[]): Record<string, Record<string, Record<string,
 export const SIGNAL_RESTYLES: Record<string, Restyle> = {
   'hero.split': {
     // Copy a little wider than the picture, and the picture lifted off the page.
-    nodes: { grid: { desktop: { gridTemplate: '1.15fr 1fr' } }, media: { base: { shadow: tok('shadow.lg') } } },
+    nodes: { grid: { desktop: { gridTemplate: '1.15fr 1fr' } }, media: { base: { shadow: tok('shadow.md') } } },
     // The copy keeps the wider column when the picture moves first.
     variants: { layout: { 'media-start': { grid: { desktop: { gridTemplate: '1fr 1.15fr' } } } } }
   },

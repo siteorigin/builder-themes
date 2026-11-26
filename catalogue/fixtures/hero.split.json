@@ -46,15 +46,15 @@
   },
   "long-copy": {
     "props": {
-      "eyebrow": "Community health clinic, open six days a week",
-      "heading": "Family doctors, physiotherapy and mental-health support under one roof in Northfield",
-      "lead": "Book a same-week appointment online or by phone. We see new patients of every age, with interpreters for twelve languages and step-free access throughout the building.",
-      "primaryLabel": "Book an appointment online",
+      "eyebrow": "Secondhand bookshop and reading room, open late on Thursdays",
+      "heading": "Thirty thousand secondhand books, a quiet reading room and coffee that's better than it needs to be",
+      "lead": "Browse three floors of fiction, history and poetry, settle into an armchair for as long as you like, or ask us to find the out-of-print title you've been looking for. We buy collections too, and we'll come to you.",
+      "primaryLabel": "Search the catalogue online",
       "primaryLink": {
         "type": "url",
         "target": "https://example.com/book"
       },
-      "secondaryLabel": "Register as a new patient",
+      "secondaryLabel": "Sell us your books",
       "secondaryLink": {
         "type": "url",
         "target": "https://example.com/register"

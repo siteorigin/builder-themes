@@ -1,3 +1,4 @@
+import type { PropSchema } from '@shared/types';
 import { P, tok } from '@catalogue/dsl';
 import { FOUNDATION } from './pack';
 import { eyebrowStyles, headingLevel, layoutAxis, mutedStyles, sectionShell, toneAxis } from './common';
@@ -49,6 +50,9 @@ const heroProps = {
   })
 };
 
+/** A shared property with a default of the component's own. */
+const withDefault = (prop: PropSchema, value: string): PropSchema => ({ ...prop, default: value } as PropSchema);
+
 const heroParts = {
   root: { nodeId: 'root', label: 'Section', styleControls: ['paddingBlock', 'background', 'color', 'minHeight'] },
   container: { nodeId: 'inner', label: 'Container', styleControls: ['maxWidth', 'gap', 'align'] },
@@ -93,7 +97,17 @@ export const heroSplit = managed({
   category: 'hero',
   tags: ['hero', 'banner', 'image', 'media', 'split', 'intro', 'photo'],
   icon: 'panel-right',
-  properties: { ...heroProps, ...P.group('Media', { image: P.image('Image', 'A calm, light-filled studio workspace') }) },
+  // Its own defaults: a split hero is placed first on a home page, so what it says before anyone edits it names an
+  // offer and a next step rather than a sentiment.
+  properties: {
+    ...heroProps,
+    eyebrow: withDefault(heroProps.eyebrow, 'Interior design studio'),
+    heading: withDefault(heroProps.heading, 'Calm, considered rooms for the way you actually live'),
+    lead: withDefault(heroProps.lead, 'We plan, design and furnish homes and small workplaces, from the first measured drawing to the last cushion.'),
+    primaryLabel: withDefault(heroProps.primaryLabel, 'Book a consultation'),
+    secondaryLabel: withDefault(heroProps.secondaryLabel, 'See recent projects'),
+    ...P.group('Media', { image: P.image('Image', 'A calm, light-filled studio workspace') })
+  },
   parts: {
     ...heroParts,
     media: { nodeId: 'media', label: 'Image', styleControls: ['aspectRatio', 'radius', 'shadow'] }
@@ -125,7 +139,7 @@ export const heroSplit = managed({
           b.el('content', 'div', { name: 'Content', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.xs'), align: 'start' } } }, [
             b.text('eyebrow', 'p', { $prop: 'eyebrow' }, { name: 'Eyebrow', when: { $prop: 'eyebrow' }, styles: eyebrowStyles }),
             b.text('heading', { $prop: 'headingLevel' }, { $prop: 'heading' }, { name: 'Heading', when: { $prop: 'heading' }, styles: { textStyle: tok('text.h1') } }),
-            b.text('lead', 'p', { $prop: 'lead' }, { name: 'Supporting text', when: { $prop: 'lead' }, styles: { base: { textStyle: tok('text.lead'), ...mutedStyles, maxWidth: '560px', marginBlockStart: tok('space.xs') }, desktop: { marginBlockStart: tok('space.md') } } }),
+            b.text('lead', 'p', { $prop: 'lead' }, { name: 'Supporting text', when: { $prop: 'lead' }, styles: { base: { textStyle: tok('text.lead'), ...mutedStyles, maxWidth: '560px', marginBlockStart: tok('space.xs') }, desktop: { marginBlockStart: tok('space.sm') } } }),
             splitActions(b)
           ]),
           b.el('media-wrap', 'figure', { name: 'Media' }, [
