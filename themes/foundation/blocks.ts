@@ -136,34 +136,46 @@ export const featureCard = managed({
     ])
 });
 
+/*
+ * Ported from PageSugar's metric-display-01, without its signed trend. The figure leads, set in the statistic style in
+ * the text colour with tabular numerals; its unit sits beside it on the same baseline, smaller and muted; the label
+ * follows close under it so the pair reads as one, and a footnote for the source or date stands a full step off at the
+ * card's foot. The card grows to its grid cell, so a row of figures shares one line of footnotes.
+ */
 export const statCard = managed({
   componentId: 'block.stat',
   name: 'Stat card',
-  description: 'One large figure with a short label and an optional note. A block: it goes inside a column, a grid cell or a component’s slot.',
+  description: 'One large figure with an optional unit, a short label and a footnote for its source or date. A block: it goes inside a column, a grid cell or a component’s slot.',
   category: 'social-proof',
   tags: ['stat', 'statistic', 'number', 'figure', 'metric', 'result', 'fact', 'card', 'block'],
   icon: 'chart-no-axes-column',
   insertAs: 'element',
   properties: {
-    value: P.str('Value', '98%'),
-    label: P.str('Label', 'Clients who return'),
-    note: P.text('Note', '')
+    value: P.str('Value', '6–10'),
+    unit: P.str('Unit', 'weeks'),
+    label: P.str('Label', 'First meeting to final drawings'),
+    footnote: P.text('Footnote', 'For most projects. We agree your schedule with you at the start.')
   },
   parts: {
     root: { nodeId: 'root', label: 'Card', styleControls: CARD_CONTROLS },
     value: { nodeId: 'value', label: 'Value', styleControls: ['textStyle', 'color'] },
+    unit: { nodeId: 'unit', label: 'Unit', styleControls: ['textStyle', 'color'] },
     label: { nodeId: 'label', label: 'Label', styleControls: ['textStyle', 'color'] },
-    note: { nodeId: 'note', label: 'Note', styleControls: ['textStyle', 'color'] }
+    footnote: { nodeId: 'footnote', label: 'Footnote', styleControls: ['textStyle', 'color'] }
   },
-  variantAxes: { tone: blockTone(['label', 'note'], ['value']) },
+  variantAxes: { tone: blockTone(['label', 'unit', 'footnote'], []) },
+  examples: [{ description: 'A dental clinic’s average wait', props: { value: '6', unit: 'minutes', label: 'Average wait in reception', footnote: 'Check-in to chair, September 2026.' } }],
   build: (b) =>
-    b.el('root', 'div', { name: 'Card', styles: { ...card, gap: tok('space.sm') } }, [
+    b.el('root', 'div', { name: 'Card', styles: { ...card, gap: tok('space.lg'), flexGrow: 1 } }, [
       b.el('figure', 'dl', { name: 'Figure', styles: { layout: 'stack', gap: tok('space.xs') } }, [
         // A term comes before its description in a <dl>; `order` still shows the figure above its label.
-        b.text('label', 'dt', { $prop: 'label' }, { name: 'Label', styles: { ...mutedStyles, textStyle: tok('text.small') } }),
-        b.text('value', 'dd', { $prop: 'value' }, { name: 'Value', styles: { textStyle: tok('text.stat'), color: tok('color.brand'), order: -1 } })
+        b.text('label', 'dt', { $prop: 'label' }, { name: 'Label', styles: { textStyle: tok('text.body'), ...mutedStyles, maxWidth: '28em', customCss: 'text-wrap: pretty' } }),
+        b.el('figure-value', 'dd', { name: 'Value and unit', styles: { layout: 'row', wrap: true, align: 'baseline', columnGap: tok('space.xs'), order: -1 } }, [
+          b.text('value', 'span', { $prop: 'value' }, { name: 'Value', styles: { textStyle: tok('text.stat'), customCss: 'font-variant-numeric: tabular-nums' } }),
+          b.text('unit', 'span', { $prop: 'unit' }, { name: 'Unit', when: { $prop: 'unit' }, styles: { textStyle: tok('text.lead'), ...mutedStyles } })
+        ])
       ]),
-      b.text('note', 'p', { $prop: 'note' }, { name: 'Note', when: { $prop: 'note' }, styles: { ...mutedStyles, textStyle: tok('text.small') } })
+      b.text('footnote', 'p', { $prop: 'footnote' }, { name: 'Footnote', when: { $prop: 'footnote' }, styles: { textStyle: tok('text.small'), ...mutedStyles, maxWidth: '34em', marginBlockStart: 'auto' } })
     ])
 });
 
