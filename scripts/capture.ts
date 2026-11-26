@@ -238,7 +238,7 @@ try {
         await page.screenshot({ path: join(out, `${c.name}--${w}.png`), fullPage: true });
         measurements[`${c.name}--${w}`] = await page.evaluate(MEASURE);
         if (withStates) {
-          const target = page.locator('#main a[href], #main button').first();
+          const target = page.locator('#main a[href]:visible, #main button:visible').first();
           if (await target.count()) {
             await target.hover();
             await page.screenshot({ path: join(out, `${c.name}--${w}--hover.png`), fullPage: true });

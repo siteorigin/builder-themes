@@ -216,6 +216,15 @@ const HEADER_SOURCE = `<script>
 	// (link and all); its link follows them once it has both a label and somewhere to go.
 	const noticeText = $derived(typeof notice === 'string' ? notice.trim() : '');
 	const noticeLinkText = $derived(noticeText && typeof noticeLabel === 'string' && noticeLink?.href ? noticeLabel.trim() : '');
+	// A notice too long for one line is set as a short paragraph, its lines starting on one edge so the eye finds each.
+	const noticeLong = $derived(noticeText.length + noticeLinkText.length > 110);
+	// The last word carries the dot before the link, so when the link wraps the dot ends the line like punctuation. A
+	// "word" too long to hold together (a phrase in a script without spaces) is left free to break.
+	const noticeWords = $derived.by(() => {
+		const at = noticeText.lastIndexOf(' ');
+		const last = noticeText.slice(at + 1);
+		return { head: noticeText.slice(0, at + 1), last, keep: last.length <= 24 };
+	});
 
 	/**
 	 * Wider than a phone, the brand, the links and the action share one row while it holds them on one line, and fold
@@ -549,22 +558,30 @@ const HEADER_SOURCE = `<script>
 <header class={['so-header', \`so-header--\${surface}\`, sticky && 'so-header--sticky', compact && 'so-header--compact', className]} bind:this={header}>
 	{#if noticeText}
 		<div class="so-header__notice">
-			<p class="so-header__notice-inner">
-				<span>{noticeText}</span>
-				{#if noticeLinkText}
-					<a
-						href={href(noticeLink)}
-						target={noticeLink.newTab ? '_blank' : undefined}
-						rel={relOf(noticeLink)}
-						onclick={chose}>{noticeLinkText}</a
-					>
-				{/if}
-			</p>
+			<div class="so-header__notice-inner">
+				<p class={['so-header__notice-text', noticeLong && 'so-header__notice-text--long']}>
+					<span>{noticeWords.head}<span class={noticeWords.keep ? 'so-header__notice-last' : undefined}
+							>{noticeWords.last}{#if noticeLinkText}<span class="so-header__notice-dot" aria-hidden="true">·</span>{/if}</span
+						></span
+					>{#if noticeLinkText}<wbr /><a
+							href={href(noticeLink)}
+							target={noticeLink.newTab ? '_blank' : undefined}
+							rel={relOf(noticeLink)}
+							onclick={chose}
+							><span class="so-header__notice-link"
+								><span>{noticeLinkText}</span>&#8288;<svg class="so-header__notice-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+									><path d="M3 8h10M9 4l4 4-4 4" /></svg
+								></span
+							></a
+						>{/if}
+				</p>
+			</div>
 		</div>
 	{/if}
 	<div class="so-header__inner">
 		<!-- Without the visible name, the link is still named for screen readers. -->
-		<a class="so-header__brand" href={resolve('/')} aria-label={nameShown || logoAlt ? undefined : name || text().home}>
+		<!-- The logo and the name are one lockup, the mark level with the name's first line. -->
+		<a class={['so-header__brand', \`so-header__brand--\${logoBox}\`, logo?.src && nameShown && 'so-header__brand--lockup']} href={resolve('/')} aria-label={nameShown || logoAlt ? undefined : name || text().home}>
 			{#if logo?.src}
 				<SoImage image={nameShown ? { ...logo, decorative: true } : logo} class={\`so-header__logo so-header__logo--\${logoBox}\`} sizes={logoSizes} eager />
 			{/if}
@@ -642,7 +659,7 @@ const HEADER_SOURCE = `<script>
 		target={item.link?.newTab ? '_blank' : undefined}
 		rel={relOf(item.link)}
 		aria-current={isCurrent(item.link) ? 'page' : undefined}
-		onclick={href(item.link) ? chose : undefined}>{item.label}</a
+		onclick={href(item.link) ? chose : undefined}><span class="so-header__label" data-label={item.label}><span>{item.label}</span></span></a
 	>
 {/snippet}
 
@@ -695,34 +712,95 @@ const HEADER_SOURCE = `<script>
 		color: var(--so-color-on-brand);
 	}
 	.so-header__notice-inner {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		align-items: baseline;
-		gap: 0.25em 0.75em;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin: 0 auto;
 		padding: 12px var(--so-container-gutter);
+	}
+	/* PageSugar's announcement bar: one sentence, then a dot and the link with its arrow, centred on the band and
+	   balanced when it wraps. A notice too long for one line is a short paragraph instead, its lines starting on one
+	   edge, held to 32em and centred as a block, with the link on a line of its own. */
+	.so-header__notice-text {
+		margin-inline: auto;
 		overflow-wrap: anywhere;
 		font-size: 0.9rem;
 		font-weight: 500;
 		line-height: 1.4;
 		text-align: center;
+		text-wrap: balance;
 	}
-	/* Its link keeps the line's height but takes a 44 px target, which the band's padding holds. */
+	.so-header__notice-text--long {
+		max-width: 32em;
+		text-align: start;
+		text-wrap: pretty;
+	}
+	.so-header__notice-text:lang(ja) {
+		word-break: auto-phrase;
+	}
+	.so-header__notice-last {
+		white-space: nowrap;
+	}
+	/* The link's own inline padding (for its focus ring) makes up the space after the dot. */
+	.so-header__notice-dot {
+		margin-inline: 0.5em calc(0.5em - 12px);
+	}
+	/* The link, in the band's ink at the title weight with an arrow that leans forward under the pointer, needs no
+	   resting underline: the underline comes with the hover. It keeps its line's height, and the band's padding
+	   holds a 44 px target. The arrow is joined to the last word, so it never starts a line alone. */
 	.so-header__notice a {
-		padding-block: 12px;
+		padding: 14px 12px;
+		margin-inline-end: -12px;
 		color: inherit;
 		font-weight: 600;
-		text-decoration: underline;
-		text-underline-offset: 0.18em;
+		text-decoration: none;
+		text-underline-offset: 0.22em;
 	}
-	.so-header__notice a:hover {
-		text-decoration-thickness: 2px;
+	.so-header__notice a:hover .so-header__notice-link > span {
+		text-decoration: underline;
+	}
+	.so-header__notice-arrow {
+		display: inline-block;
+		width: 0.875rem;
+		height: 0.875rem;
+		margin-inline-start: 0.25rem;
+		vertical-align: -0.125em;
+	}
+	.so-header__notice-arrow:dir(rtl) {
+		scale: -1 1;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.so-header__notice-arrow {
+			transition: translate 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		.so-header__notice a:hover .so-header__notice-arrow {
+			translate: 2px 0;
+		}
+		.so-header__notice a:hover .so-header__notice-arrow:dir(rtl) {
+			translate: -2px 0;
+		}
+	}
+	/* Long, or on a phone, the link takes a row of its own under the words, 44 px tall, and the dot goes. */
+	.so-header__notice-text--long .so-header__notice-dot {
+		display: none;
+	}
+	.so-header__notice-text--long a {
+		display: flex;
+		width: fit-content;
+		align-items: center;
+		min-height: 44px;
+		margin-block-end: -12px;
+		margin-inline-start: -12px;
+		padding-block: 0;
 	}
 	/* The theme's focus colour can match the band (or nearly): the outline takes the band's text colour instead. */
+	/* The link's box reaches the band's edges, so its ring is drawn round its words and arrow instead, and stays on the
+	   band. */
 	.so-header__notice a:focus-visible {
-		outline-color: currentColor;
+		outline: none;
+	}
+	.so-header__notice a:focus-visible > .so-header__notice-link {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
+		border-radius: 2px;
 	}
 
 	.so-header__inner {
@@ -733,12 +811,16 @@ const HEADER_SOURCE = `<script>
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		min-height: 72px;
 		margin-inline: auto;
+		/* Air above and below a brand that wraps past the row's height; a one-line row is the 72 px it was. */
+		padding-block: var(--so-space-sm);
 		padding-inline: var(--so-container-gutter);
 	}
 	.so-header__brand {
+		/* The logo's height at its size; the gap between it and the name is about a third of it (brand-lockup-01). */
+		--so-header-mark: 34px;
 		display: inline-flex;
 		align-items: center;
-		gap: 10px;
+		gap: 12px;
 		min-width: 0;
 		/* A whole 44 px target however short the name, inside the 72 px row. */
 		min-height: 44px;
@@ -747,9 +829,52 @@ const HEADER_SOURCE = `<script>
 		font-family: var(--so-font-display);
 		font-size: 1.35rem;
 		font-weight: 520;
+		line-height: 1.2;
 		/* A heading's tracking, which the theme resets for right-to-left and East Asian scripts. */
 		letter-spacing: var(--so-text-h2-tracking);
 		text-decoration: none;
+	}
+	.so-header__brand--small {
+		--so-header-mark: 26px;
+		gap: 8px;
+	}
+	.so-header__brand--large {
+		--so-header-mark: 46px;
+		gap: 16px;
+	}
+	/* With a logo and the name, one line of the name is padded to the logo's height, so the two centre on each other
+	   and the logo stays level with the first line when a long name wraps. The link's own padding makes up the 44 px
+	   target a small logo leaves. */
+	.so-header__brand--lockup {
+		align-items: flex-start;
+		min-height: 0;
+		padding-block: max(0px, calc((44px - var(--so-header-mark)) / 2));
+	}
+	.so-header__brand--lockup > span {
+		padding-block: max(0px, calc((var(--so-header-mark) - 1.2em) / 2));
+	}
+	/* Under the pointer the name softens a step, the logo as it is; pressed, the lockup gives a little. */
+	.so-header__brand > span {
+		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	.so-header__brand:hover > span {
+		color: color-mix(in srgb, currentColor 72%, transparent);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.so-header__brand {
+			transition: scale 80ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		.so-header__brand:active {
+			scale: 0.98;
+		}
+	}
+	/* A name in Chinese, Japanese or Korean breaks between phrases, never inside a word. */
+	.so-header__brand > span:is(:lang(zh), :lang(ja), :lang(ko)) {
+		line-break: strict;
+		word-break: keep-all;
+	}
+	.so-header__brand > span:lang(ja) {
+		word-break: auto-phrase;
 	}
 	/* On a narrow phone a logo shrinks, letterboxed, to leave the menu and the switch their room: only once the name
 	   beside it has wrapped as far as it can (it gives up its room first), so a logo that fits keeps its size. */
@@ -865,12 +990,29 @@ const HEADER_SOURCE = `<script>
 		background: color-mix(in srgb, currentColor 6%, transparent);
 		color: inherit;
 	}
-	.so-header__nav ul a[aria-current='page'] {
-		color: inherit;
-	}
-	/* A link with a submenu is marked while one of the pages under it is open. */
+	/* The current page, or the section holding it, is set in the ink at the title weight. Every label reserves its
+	   heavier width (an invisible copy at that weight sharing its cell), so marking another page never moves the
+	   links after it. */
+	.so-header__nav ul a[aria-current='page'],
 	.so-header__nav .so-header__group--current > a {
 		color: inherit;
+		font-weight: 600;
+	}
+	.so-header__label {
+		display: grid;
+		justify-items: start;
+		min-width: 0;
+	}
+	.so-header__label > span,
+	.so-header__label::before {
+		grid-area: 1 / 1;
+	}
+	.so-header__label::before {
+		content: attr(data-label);
+		height: 0;
+		overflow: hidden;
+		visibility: hidden;
+		font-weight: 600;
 	}
 	/* The current page (or the section holding it) is a 2 px rule standing on the header's bottom hairline, under the
 	   link's words. A border, so forced colours keep it. */
@@ -1044,6 +1186,26 @@ const HEADER_SOURCE = `<script>
 		flex-wrap: nowrap;
 	}
 
+	/* A phone's notice starts on the page's edge, where a centred paragraph is hard to read. */
+	@media (max-width: 767.98px) {
+		.so-header__notice-text {
+			text-align: start;
+			text-wrap: pretty;
+		}
+		.so-header__notice-dot {
+			display: none;
+		}
+		.so-header__notice a {
+			display: flex;
+			width: fit-content;
+			align-items: center;
+			min-height: 44px;
+			margin-block-end: -12px;
+			margin-inline-start: -12px;
+			padding-block: 0;
+		}
+	}
+
 	/* Matches the phone breakpoint used by every other component (MEDIA_QUERIES.phone). */
 	@media (max-width: 767.98px) {${compactRules('phone')}	}
 	/* Wider, while the row cannot hold everything on one line (see measureFit). */
@@ -1126,15 +1288,27 @@ const FOOTER_HAIRLINE = '1px solid color-mix(in srgb, currentColor 16%, transpar
  */
 const touchRow = { layout: 'row', align: 'center', minWidth: '44px', paddingBlock: tok('space.sm') };
 const footerLinkStyles = { base: { textStyle: tok('text.small'), color: FOOTER_MUTED }, phone: touchRow, tablet: touchRow };
+/** In a row of links (the policy links, the one-row layout's page links) a word shorter than its 44 px row is centred in it,
+ *  so the words keep even gaps. */
+const footerRowLinkStyles = { ...footerLinkStyles, phone: { ...touchRow, justify: 'center' }, tablet: { ...touchRow, justify: 'center' } };
 /** A list item sets the link's own line height, so the rows are as tall as the text and the list's gap spaces them. */
 const footerItemStyles = { textStyle: tok('text.small') };
 
+/*
+ * A newsletter signup is not part of the footer (PageSugar's footer-newsletter-01 leads with one). The footer is the
+ * site's index and is shown on every page, the contact page and a signup page among them, so a form in it would be
+ * on every page too, twice on some; and a form is a code component (block.signup) that the managed footer could only
+ * take through a slot, a contract every theme would carry for one arrangement. A site that wants one places a section
+ * holding block.signup directly above the footer, where it reads as the page's last invitation and the footer stays
+ * a quiet index. What the reference's rhythm adds is here: everything hangs from one rule, the small print sets the
+ * copyright and the policy links as two sides, and the copyright takes tabular figures.
+ */
 export const footer = managed({
   componentId: 'shell.footer',
   name: 'Footer',
-  description: 'Site name and tagline, a column of page links and one of contact details, each hung from one rule, over a small-print row with the copyright and policy links.',
+  description: 'Site name, tagline and social links, a column of page links and one of contact details, each hung from one rule, over a small-print row with the copyright and policy links; or, as one row, the name and page links over the small print. For a newsletter signup, place a section with a signup block directly above the footer.',
   category: 'shell',
-  tags: ['footer', 'links', 'contact', 'copyright', 'privacy', 'legal', 'bottom'],
+  tags: ['footer', 'links', 'contact', 'copyright', 'privacy', 'legal', 'social', 'bottom'],
   icon: 'panel-bottom',
   properties: {
     siteName: P.str('Site name', 'Studio'),
@@ -1150,7 +1324,18 @@ export const footer = managed({
     ], { titleField: 'label', max: 8 }),
     copyright: P.str('Copyright', '© {year} Studio. All rights reserved.', { description: '{year} after the © shows the year the site is built in.' }),
     // Empty by default: a policy link only belongs in the footer once the site has the page it goes to.
-    legal: { ...P.list('Policy links', 'Policy link', { label: P.str('Label', 'Privacy'), link: P.link('Destination') }, [], { titleField: 'label', max: 6 }), description: 'Privacy, terms, cookies and the like, in the small print beside the copyright.' }
+    legal: { ...P.list('Policy links', 'Policy link', { label: P.str('Label', 'Privacy'), link: P.link('Destination') }, [], { titleField: 'label', max: 6 }), description: 'Privacy, terms, cookies and the like, in the small print beside the copyright.' },
+    // Empty by default too: there is no profile to link to until the owner adds their own. A mark with nowhere to go
+    // is left out.
+    social: {
+      ...P.list('Social links', 'Social link', {
+        // Both required: a mark with no name is a link screen readers cannot name.
+        icon: P.required(P.icon('Mark', 'instagram')),
+        label: P.required({ ...P.str('Name', 'Instagram'), description: 'What screen readers say for the mark, such as “Studio on Instagram”.' }),
+        link: P.link('Profile')
+      }, [], { titleField: 'label', max: 6 }),
+      description: 'Your profiles, as one-colour marks under the tagline.'
+    }
   },
   parts: {
     root: { nodeId: 'root', label: 'Footer', styleControls: ['paddingBlock', 'background', 'color'] },
@@ -1165,8 +1350,64 @@ export const footer = managed({
         default: { label: 'Dark' },
         light: { label: 'Light', styles: { root: { base: { background: tok('color.surface-alt'), color: tok('color.text') } } } }
       }
+    },
+    layout: {
+      label: 'Layout',
+      default: 'default',
+      options: {
+        default: { label: 'Columns' },
+        // PageSugar's minimal footer: a compact band for a small site, the name at the start and the page links at
+        // the end on the name's line, over the same small print. Nothing hangs from a rule and the groups' headings
+        // go; the contact details are left to the site's contact page (switch back to Columns to show them).
+        minimal: {
+          label: 'One row',
+          styles: {
+            root: { base: { paddingBlockStart: tok('space.3xl') }, phone: { paddingBlockStart: tok('space.2xl') } },
+            top: {
+              base: { layout: 'row', wrap: true, justify: 'space-between', align: 'baseline', columnGap: tok('space.2xl'), rowGap: tok('space.xl') },
+              phone: { layout: 'stack', align: 'start', gap: tok('space.xl') }
+            },
+            // On a desktop the links take the end side and wrap inside it, flush to its end, so a long list keeps its
+            // first line on the name's baseline. A tablet has no room for two sides: links that do not fit beside the
+            // name go under it from the start edge, as the policy links do.
+            brand: { base: { borderBlockStart: 'none', paddingBlockStart: '0', maxWidth: '28em' }, phone: { maxWidth: 'none' } },
+            'explore-group': {
+              base: { borderBlockStart: 'none', paddingBlockStart: '0' },
+              desktop: { width: '0', minWidth: '16rem', flexGrow: 1 }
+            },
+            'explore-heading': { base: { hidden: true } },
+            // One row of links spaced as the policy links below them are.
+            'explore-list': { base: { layout: 'row', wrap: true, justify: 'end', columnGap: tok('space.xl'), rowGap: tok('space.xs') }, phone: { justify: 'start', columnGap: tok('space.xl'), rowGap: '0' }, tablet: { justify: 'start', columnGap: tok('space.xl'), rowGap: '0' } },
+            'explore-link': { phone: footerRowLinkStyles.phone, tablet: footerRowLinkStyles.tablet },
+            'contact-group': { base: { hidden: true } },
+            bottom: { base: { marginBlockStart: tok('space.xl') } }
+          }
+        }
+      }
     }
   },
+  examples: [
+    {
+      description: 'A bakery’s footer with its opening hours and an Instagram profile',
+      props: {
+        siteName: 'Hartley’s Bakery',
+        tagline: 'Sourdough, rye and seeded loaves, baked overnight on Market Street.',
+        linksHeading: 'Visit',
+        links: [
+          { label: 'Order for tomorrow', link: { type: 'url', target: '/order/' } },
+          { label: 'This week’s bakes', link: { type: 'url', target: '/bakes/' } },
+          { label: 'Wholesale', link: { type: 'url', target: '/wholesale/' } }
+        ],
+        contactHeading: 'Find us',
+        contact: [
+          { label: '14 Market Street', link: { type: 'none', target: '' } },
+          { label: 'Tuesday to Saturday, 7am – 2pm', link: { type: 'none', target: '' } }
+        ],
+        copyright: '© {year} Hartley’s Bakery.',
+        social: [{ icon: 'instagram', label: 'Hartley’s Bakery on Instagram', link: { type: 'url', target: 'https://www.instagram.com/' } }]
+      }
+    }
+  ],
   build: (b) => {
     /**
      * A headed group hung from the rule. Its heading is the ground's ink at the small size and the title weight; the
@@ -1206,7 +1447,8 @@ export const footer = managed({
       {
         name: 'Top row',
         styles: {
-          base: { layout: 'grid', columns: 2, columnGap: tok('space.xl'), rowGap: tok('space.2xl'), align: 'start' },
+          // Below desktop the groups' 44 px rows carry their own air, so the groups stand a step closer.
+          base: { layout: 'grid', columns: 2, columnGap: tok('space.xl'), rowGap: tok('space.xl'), align: 'start' },
           phone: { columns: 1 },
           desktop: { gridTemplate: 'repeat(auto-fit, minmax(14rem, 1fr))' }
         }
@@ -1226,7 +1468,32 @@ export const footer = managed({
           [
             // The display face, as in the header's wordmark, at the card-title size.
             b.text('brand-name', 'p', { $prop: 'siteName' }, { name: 'Site name', styles: { textStyle: tok('text.h3'), fontFamily: tok('font.display') } }),
-            b.text('tagline', 'p', { $prop: 'tagline' }, { name: 'Tagline', when: { $prop: 'tagline' }, styles: { textStyle: tok('text.body'), color: FOOTER_MUTED, maxWidth: '22em' } })
+            b.text('tagline', 'p', { $prop: 'tagline' }, { name: 'Tagline', when: { $prop: 'tagline' }, styles: { textStyle: tok('text.body'), color: FOOTER_MUTED, maxWidth: '22em' } }),
+            // PageSugar's social links: one-colour marks on even 44 px squares, muted at rest, the ground's ink and a
+            // faint fill under the pointer. The list is pulled back by a square's inset, so the first mark starts on
+            // the brand's edge and the fill hangs into the gutter.
+            // (12 px: the square's inset around a 20 px mark.) The squares touch, so the marks sit 24 px apart.
+            b.el('social-list', 'ul', { name: 'Social links', when: { $prop: 'social' }, styles: { layout: 'row', wrap: true, marginInline: '-12px' } }, [
+              b.repeat('social-items', 'social', [
+                b.el('social-item', 'li', { name: 'Social link item', when: { $item: 'link' }, styles: { layout: 'row' } }, [
+                  b.el(
+                    'social-link',
+                    'span',
+                    {
+                      name: 'Social link',
+                      link: { $item: 'link' },
+                      ariaLabel: { $item: 'label' },
+                      styles: {
+                        base: { layout: 'row', align: 'center', justify: 'center', width: '44px', height: '44px', radius: tok('radius.sm'), color: FOOTER_MUTED, transition: 'colors', transitionDuration: 150, transitionEasing: 'smooth' },
+                        'base:hover': { color: 'currentColor', background: 'color-mix(in srgb, currentColor 8%, transparent)' },
+                        'base:active': { color: 'currentColor', background: 'color-mix(in srgb, currentColor 14%, transparent)' }
+                      }
+                    },
+                    [b.icon('social-icon', { $item: 'icon' }, { name: 'Mark', styles: { width: '20px', height: '20px' } })]
+                  )
+                ])
+              ])
+            ])
           ]
         ),
         group('explore', 'nav', 'linksHeading', 'links'),
@@ -1241,16 +1508,28 @@ export const footer = managed({
       {
         name: 'Bottom row',
         styles: {
-          base: { layout: 'row', wrap: true, justify: 'space-between', align: 'start', columnGap: tok('space.xl'), rowGap: tok('space.xs'), marginBlockStart: tok('space.2xl'), paddingBlockStart: tok('space.xl'), borderBlockStart: FOOTER_HAIRLINE },
-          phone: { layout: 'stack', align: 'start' },
-          // The policy links' touch rows are taller than the copyright's line: they share a centre instead.
-          tablet: { align: 'center' }
+          base: { layout: 'row', justify: 'space-between', align: 'start', columnGap: tok('space.xl'), rowGap: tok('space.xs'), marginBlockStart: tok('space.2xl'), paddingBlockStart: tok('space.xl'), borderBlockStart: FOOTER_HAIRLINE },
+          phone: { layout: 'stack', align: 'start', marginBlockStart: tok('space.xl') },
+          tablet: { wrap: true, marginBlockStart: tok('space.xl') }
         }
       },
       [
-        b.text('copyright', 'p', { $prop: 'copyright' }, { name: 'Copyright', styles: { textStyle: tok('text.small'), color: FOOTER_MUTED, maxWidth: '36em' } }),
-        b.el('legal-list', 'ul', { name: 'Policy links', when: { $prop: 'legal' }, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.xl'), rowGap: tok('space.sm') }, phone: { columnGap: tok('space.xl'), rowGap: '0' } } }, [
-          b.repeat('legal-items', 'legal', [b.el('legal-item', 'li', { name: 'Policy link item', styles: footerItemStyles }, [b.link('legal-link', { $item: 'link' }, { $item: 'label' }, 'plain', { name: 'Policy link', styles: footerLinkStyles })])])
+        // The small print is two sides, as PageSugar's newsletter footer sets it: the copyright at the start, held to
+        // 30em and never squeezed, and the policy links taking the rest, wrapping inside their side and flush to its
+        // end, so a long list never drops under the copyright's last line. The year is in tabular figures. A tablet
+        // has no room for two sides: links that do not fit beside the copyright go under it from the start edge, their
+        // 44 px rows carrying the air, and the copyright stands as far down as those rows hold their words, so first
+        // lines sit level. On a phone the policy links come first and the copyright ends the page.
+        b.text('copyright', 'p', { $prop: 'copyright' }, {
+          name: 'Copyright',
+          styles: {
+            base: { textStyle: tok('text.small'), color: FOOTER_MUTED, maxWidth: '30em', flexShrink: 0, customCss: 'font-variant-numeric: tabular-nums' },
+            phone: { order: 1, flexShrink: 1 },
+            tablet: { paddingBlockStart: tok('space.sm') }
+          }
+        }),
+        b.el('legal-list', 'ul', { name: 'Policy links', when: { $prop: 'legal' }, styles: { base: { layout: 'row', wrap: true, justify: 'end', minWidth: '0', columnGap: tok('space.xl'), rowGap: tok('space.sm') }, phone: { justify: 'start', columnGap: tok('space.xl'), rowGap: '0' }, tablet: { justify: 'start', rowGap: '0' } } }, [
+          b.repeat('legal-items', 'legal', [b.el('legal-item', 'li', { name: 'Policy link item', styles: footerItemStyles }, [b.link('legal-link', { $item: 'link' }, { $item: 'label' }, 'plain', { name: 'Policy link', styles: footerRowLinkStyles })])])
         ])
       ]
     );
