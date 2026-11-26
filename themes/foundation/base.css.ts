@@ -222,7 +222,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   font-family: var(--so-font-body); font-size: 0.97rem; font-weight: 550; line-height: 1.2; letter-spacing: -0.005em;
   text-align: center; text-decoration: none; cursor: pointer;
   background: var(--so-btn-bg, transparent); color: var(--so-btn-fg, currentColor);
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  /* Tone changes settle quickly and decelerate; a press (below) is quicker still. */
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1), transform 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 /* A button is as wide as its label and padding. Left to stretch, a button placed straight into a stack, a section or a
    grid fills the whole row. Only the width is set, so a parent's centring or end alignment still places it. Zero
@@ -231,14 +232,17 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 :where(.so-btn:not(.so-header__cta)) { width: fit-content; }
 /* Colours come from --so-btn-bg / --so-btn-fg, which the generator sets wherever a button's colours are styled
    (resetting --so-btn-bg-hover), so the hover state follows the colour actually shown. */
-:is(a, button).so-btn:active { transform: translateY(1px); }
+:is(a, button).so-btn:active { transform: scale(0.98); transition-duration: 80ms; }
+/* Pressing still answers with its colour, without the movement. */
+@media (prefers-reduced-motion: reduce) { :is(a, button).so-btn:active { transform: none; } }
 .so-btn--primary {
   --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
   --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong)); box-shadow: var(--so-shadow-sm);
 }
 :is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
 .so-btn--secondary { border-color: color-mix(in srgb, currentColor 28%, transparent); }
-:is(a, button).so-btn--secondary:hover { border-color: currentColor; }
+/* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. */
+:is(a, button).so-btn--secondary:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 .so-btn--text::after { content: '→'; transition: transform 160ms ease; }
 :is(a, button).so-btn--text:hover::after { transform: translateX(3px); }
