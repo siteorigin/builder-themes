@@ -1126,15 +1126,18 @@ const FOOTER_HAIRLINE = '1px solid color-mix(in srgb, currentColor 16%, transpar
  */
 const touchRow = { layout: 'row', align: 'center', minWidth: '44px', paddingBlock: tok('space.sm') };
 const footerLinkStyles = { base: { textStyle: tok('text.small'), color: FOOTER_MUTED }, phone: touchRow, tablet: touchRow };
+/** In a row of links (the policy links, the one-row layout's page links) a word shorter than its 44 px row is centred in it,
+ *  so the words keep even gaps. */
+const footerRowLinkStyles = { ...footerLinkStyles, phone: { ...touchRow, justify: 'center' }, tablet: { ...touchRow, justify: 'center' } };
 /** A list item sets the link's own line height, so the rows are as tall as the text and the list's gap spaces them. */
 const footerItemStyles = { textStyle: tok('text.small') };
 
 export const footer = managed({
   componentId: 'shell.footer',
   name: 'Footer',
-  description: 'Site name and tagline, a column of page links and one of contact details, each hung from one rule, over a small-print row with the copyright and policy links.',
+  description: 'Site name, tagline and social links, a column of page links and one of contact details, each hung from one rule, over a small-print row with the copyright and policy links; or, as one row, the name and page links over the small print.',
   category: 'shell',
-  tags: ['footer', 'links', 'contact', 'copyright', 'privacy', 'legal', 'bottom'],
+  tags: ['footer', 'links', 'contact', 'copyright', 'privacy', 'legal', 'social', 'bottom'],
   icon: 'panel-bottom',
   properties: {
     siteName: P.str('Site name', 'Studio'),
@@ -1150,7 +1153,17 @@ export const footer = managed({
     ], { titleField: 'label', max: 8 }),
     copyright: P.str('Copyright', '© {year} Studio. All rights reserved.', { description: '{year} after the © shows the year the site is built in.' }),
     // Empty by default: a policy link only belongs in the footer once the site has the page it goes to.
-    legal: { ...P.list('Policy links', 'Policy link', { label: P.str('Label', 'Privacy'), link: P.link('Destination') }, [], { titleField: 'label', max: 6 }), description: 'Privacy, terms, cookies and the like, in the small print beside the copyright.' }
+    legal: { ...P.list('Policy links', 'Policy link', { label: P.str('Label', 'Privacy'), link: P.link('Destination') }, [], { titleField: 'label', max: 6 }), description: 'Privacy, terms, cookies and the like, in the small print beside the copyright.' },
+    // Empty by default too: there is no profile to link to until the owner adds their own. A mark with nowhere to go
+    // is left out.
+    social: {
+      ...P.list('Social links', 'Social link', {
+        icon: P.icon('Mark', 'instagram'),
+        label: { ...P.str('Name', 'Instagram'), description: 'What screen readers say for the mark, such as “Studio on Instagram”.' },
+        link: P.link('Profile')
+      }, [], { titleField: 'label', max: 6 }),
+      description: 'Your profiles, as one-colour marks under the tagline.'
+    }
   },
   parts: {
     root: { nodeId: 'root', label: 'Footer', styleControls: ['paddingBlock', 'background', 'color'] },
@@ -1165,8 +1178,58 @@ export const footer = managed({
         default: { label: 'Dark' },
         light: { label: 'Light', styles: { root: { base: { background: tok('color.surface-alt'), color: tok('color.text') } } } }
       }
+    },
+    layout: {
+      label: 'Layout',
+      default: 'default',
+      options: {
+        default: { label: 'Columns' },
+        // PageSugar's minimal footer: a compact band for a small site, the name at the start and the page links at
+        // the end on the name's line, over the same small print. Nothing hangs from a rule and the groups' headings
+        // go; the contact details are left to the site's contact page (switch back to Columns to show them).
+        minimal: {
+          label: 'One row',
+          styles: {
+            root: { base: { paddingBlockStart: tok('space.3xl') }, phone: { paddingBlockStart: tok('space.2xl') } },
+            top: {
+              base: { layout: 'row', wrap: true, justify: 'space-between', align: 'baseline', columnGap: tok('space.2xl'), rowGap: tok('space.xl') },
+              phone: { layout: 'stack', align: 'start', gap: tok('space.xl') }
+            },
+            brand: { base: { borderBlockStart: 'none', paddingBlockStart: '0' } },
+            'explore-group': { base: { borderBlockStart: 'none', paddingBlockStart: '0' } },
+            'explore-heading': { base: { hidden: true } },
+            // One row of links spaced as the policy links below them are.
+            'explore-list': { base: { layout: 'row', wrap: true, columnGap: tok('space.xl'), rowGap: tok('space.xs') }, phone: { columnGap: tok('space.xl'), rowGap: '0' }, tablet: { columnGap: tok('space.xl'), rowGap: '0' } },
+            'explore-link': { phone: footerRowLinkStyles.phone, tablet: footerRowLinkStyles.tablet },
+            'contact-group': { base: { hidden: true } },
+            bottom: { base: { marginBlockStart: tok('space.xl') } }
+          }
+        }
+      }
     }
   },
+  examples: [
+    {
+      description: 'A bakery’s footer with its opening hours and an Instagram profile',
+      props: {
+        siteName: 'Hartley’s Bakery',
+        tagline: 'Sourdough, rye and seeded loaves, baked overnight on Market Street.',
+        linksHeading: 'Visit',
+        links: [
+          { label: 'Order for tomorrow', link: { type: 'url', target: '/order/' } },
+          { label: 'This week’s bakes', link: { type: 'url', target: '/bakes/' } },
+          { label: 'Wholesale', link: { type: 'url', target: '/wholesale/' } }
+        ],
+        contactHeading: 'Find us',
+        contact: [
+          { label: '14 Market Street', link: { type: 'none', target: '' } },
+          { label: 'Tuesday to Saturday, 7am – 2pm', link: { type: 'none', target: '' } }
+        ],
+        copyright: '© {year} Hartley’s Bakery.',
+        social: [{ icon: 'instagram', label: 'Hartley’s Bakery on Instagram', link: { type: 'url', target: 'https://www.instagram.com/' } }]
+      }
+    }
+  ],
   build: (b) => {
     /**
      * A headed group hung from the rule. Its heading is the ground's ink at the small size and the title weight; the
@@ -1226,7 +1289,32 @@ export const footer = managed({
           [
             // The display face, as in the header's wordmark, at the card-title size.
             b.text('brand-name', 'p', { $prop: 'siteName' }, { name: 'Site name', styles: { textStyle: tok('text.h3'), fontFamily: tok('font.display') } }),
-            b.text('tagline', 'p', { $prop: 'tagline' }, { name: 'Tagline', when: { $prop: 'tagline' }, styles: { textStyle: tok('text.body'), color: FOOTER_MUTED, maxWidth: '22em' } })
+            b.text('tagline', 'p', { $prop: 'tagline' }, { name: 'Tagline', when: { $prop: 'tagline' }, styles: { textStyle: tok('text.body'), color: FOOTER_MUTED, maxWidth: '22em' } }),
+            // PageSugar's social links: one-colour marks on even 44 px squares, muted at rest, the ground's ink and a
+            // faint fill under the pointer. The list is pulled back by a square's inset, so the first mark starts on
+            // the brand's edge and the fill hangs into the gutter.
+            // (12 px: the square's inset around a 20 px mark.) The squares touch, so the marks sit 24 px apart.
+            b.el('social-list', 'ul', { name: 'Social links', when: { $prop: 'social' }, styles: { layout: 'row', wrap: true, marginInline: '-12px' } }, [
+              b.repeat('social-items', 'social', [
+                b.el('social-item', 'li', { name: 'Social link item', when: { $item: 'link' }, styles: { layout: 'row' } }, [
+                  b.el(
+                    'social-link',
+                    'span',
+                    {
+                      name: 'Social link',
+                      link: { $item: 'link' },
+                      ariaLabel: { $item: 'label' },
+                      styles: {
+                        base: { layout: 'row', align: 'center', justify: 'center', width: '44px', height: '44px', radius: tok('radius.sm'), color: FOOTER_MUTED, transition: 'colors', transitionDuration: 150, transitionEasing: 'smooth' },
+                        'base:hover': { color: 'currentColor', background: 'color-mix(in srgb, currentColor 8%, transparent)' },
+                        'base:active': { color: 'currentColor', background: 'color-mix(in srgb, currentColor 14%, transparent)' }
+                      }
+                    },
+                    [b.icon('social-icon', { $item: 'icon' }, { name: 'Mark', styles: { width: '20px', height: '20px' } })]
+                  )
+                ])
+              ])
+            ])
           ]
         ),
         group('explore', 'nav', 'linksHeading', 'links'),
@@ -1248,9 +1336,11 @@ export const footer = managed({
         }
       },
       [
-        b.text('copyright', 'p', { $prop: 'copyright' }, { name: 'Copyright', styles: { textStyle: tok('text.small'), color: FOOTER_MUTED, maxWidth: '36em' } }),
+        // The year in tabular figures, as PageSugar's small print sets it. On a phone the policy links come first and the
+        // copyright ends the page.
+        b.text('copyright', 'p', { $prop: 'copyright' }, { name: 'Copyright', styles: { base: { textStyle: tok('text.small'), color: FOOTER_MUTED, maxWidth: '36em', customCss: 'font-variant-numeric: tabular-nums' }, phone: { order: 1 } } }),
         b.el('legal-list', 'ul', { name: 'Policy links', when: { $prop: 'legal' }, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.xl'), rowGap: tok('space.sm') }, phone: { columnGap: tok('space.xl'), rowGap: '0' } } }, [
-          b.repeat('legal-items', 'legal', [b.el('legal-item', 'li', { name: 'Policy link item', styles: footerItemStyles }, [b.link('legal-link', { $item: 'link' }, { $item: 'label' }, 'plain', { name: 'Policy link', styles: footerLinkStyles })])])
+          b.repeat('legal-items', 'legal', [b.el('legal-item', 'li', { name: 'Policy link item', styles: footerItemStyles }, [b.link('legal-link', { $item: 'link' }, { $item: 'label' }, 'plain', { name: 'Policy link', styles: footerRowLinkStyles })])])
         ])
       ]
     );
