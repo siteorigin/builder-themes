@@ -404,7 +404,7 @@ ${FIELD_NAME_SOURCE}
 			</form>
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced. Empty, they take no room. -->
 			<div class="so-form__messages">
-				<p class={['so-form__status', 'so-form__status--' + noticeKind]} role="status">{#if notice}{@render mark(noticeKind)}<span>{notice}</span>{/if}</p>
+				<p class={['so-form__status', 'so-form__status--' + noticeKind]} role="status">{#if notice}{#if noticeKind === 'setup' || noticeKind === 'sent'}{@render mark(noticeKind)}{/if}<span>{notice}</span>{/if}</p>
 				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{@render mark('error')}<span>{errorMessage || text().formFailed}</span>{/if}</p>
 			</div>
 		</div>
@@ -961,7 +961,7 @@ const BLOCK_CSS = `
 			box-shadow: none;
 		}
 		@media (hover: hover) {
-			.so-form__row:hover:not(:has([readonly], [aria-invalid='true'])) {
+			.so-form__row:has(.so-form__control:hover:not([readonly], [aria-invalid='true'])) {
 				border-color: var(--so-form-edge-hover);
 			}
 		}
@@ -997,13 +997,26 @@ const BLOCK_CSS = `
 			text-transform: var(--so-text-h2-transform, none);
 		}
 		.so-form--block .so-form__lead {
-			max-width: 34em;
+			max-width: 32em;
 			margin-block-start: var(--so-space-xs);
 		}
-		/* The form is centred on the offer, so the line under it keeps two lines' room: a message that appears never
-		   moves the row the visitor is typing in. */
-		.so-form--block .so-form__inner--split .so-form__messages {
+		/*
+		 * The one-row form is centred on the offer, so the space under the row keeps two lines' room, and the row's
+		 * own problem and the form's messages both appear in it: neither moves the row the visitor is typing in. (A
+		 * problem and a message never show together: checking the fields clears the last attempt's message.)
+		 */
+		.so-form--block .so-form__inner--split .so-form__body:has(.so-form__row) .so-form__messages {
+			display: flow-root;
 			min-height: calc(var(--so-space-xs) + 2lh);
+		}
+		.so-form--block .so-form__inner--split .so-form__field:has(> .so-form__row) {
+			position: relative;
+		}
+		.so-form--block .so-form__inner--split .so-form__field:has(> .so-form__row) > .so-form__error {
+			position: absolute;
+			inset-block-start: 100%;
+			inset-inline: 0;
+			margin-block-start: var(--so-space-xs);
 		}
 		/* With nothing beside it, the form keeps a width it needs, in the middle of the band, rather than an email
 		   field a page wide. */
