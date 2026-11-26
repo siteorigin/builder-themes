@@ -13,7 +13,9 @@ const MEADOW_RULES = `
 :root:is(:dir(rtl), :lang(zh), :lang(ja), :lang(ko)) { --so-text-eyebrow-size: 1rem; }
 
 /* Meadow: friendly buttons and a tonal secondary action */
-.so-btn { min-height: 48px; padding: 0.75em 1.5em; font-weight: 600; letter-spacing: -0.01em; }
+/* Text-style buttons keep Foundation's bare link metrics. */
+.so-btn:where(:not(.so-btn--text)) { min-height: 48px; padding: 0.75em 1.5em; }
+.so-btn { font-weight: 600; letter-spacing: -0.01em; }
 /* The secondary button's fill is a tint of its own text colour, so it is quiet on the page, the soft tone, a card and
    a dark band alike. Set as the button's fill variable, so a fill the site gives the button replaces it. */
 .so-btn--secondary { --so-btn-bg: color-mix(in srgb, currentColor 8%, transparent); border-color: transparent; }

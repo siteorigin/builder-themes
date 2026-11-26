@@ -38,8 +38,7 @@ const SIGNAL_RULES = `
   .so-btn--primary:where(:is(a, button):hover:not([aria-selected='true'], [aria-pressed='true'])) { box-shadow: var(--so-shadow-md); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  :is(a, button).so-btn--text:hover::after { transform: translateX(5px); }
-  :is(a, button).so-btn--text:dir(rtl):hover::after { transform: translateX(-5px); }
+  :is(a, button).so-btn--text:hover::after { inset-inline-start: 5px; }
 }
 
 :where(.so-form__eyebrow, .so-search__eyebrow, .so-table__eyebrow, .so-video-section__eyebrow) {
