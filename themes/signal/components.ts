@@ -170,14 +170,14 @@ export const SIGNAL_RESTYLES: Record<string, Restyle> = {
   'testimonials.grid': { nodes: { card: tile() }, variants: onSoft(['card']) },
   'pricing.plans': {
     nodes: {
-      plan: rises({ border: '1px solid color-mix(in srgb, var(--so-color-brand) 45%, var(--so-color-border))' }),
+      // No hover: a plan card is not a link (its button is), and the recommended plan is the one that stands out.
       badge: { base: { textStyle: tok('text.eyebrow'), fontSize: null, fontWeight: null } }
     }
   },
   'faq.list': {
     // Each question is its own tile instead of a row between hairlines.
     nodes: {
-      list: { base: { gap: tok('space.sm') } },
+      list: { base: { gap: tok('space.sm'), borderBlockStart: null } },
       item: { base: { paddingInline: tok('space.lg'), background: tok('color.surface-alt'), radius: tok('radius.md') } },
       'item-divider': { base: { hidden: true } }
     },
@@ -190,7 +190,7 @@ export const SIGNAL_RESTYLES: Record<string, Restyle> = {
     }
   },
   'contact.details': { nodes: { method: tile('radius.md') }, variants: onSoft(['method']) },
-  'cta.banner': { nodes: { panel: { base: { shadow: tok('shadow.lg') } } } }
+  'cta.banner': { nodes: { panel: { base: { shadow: tok('shadow.md') } } } }
 };
 
 /**

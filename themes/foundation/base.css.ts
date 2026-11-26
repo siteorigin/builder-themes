@@ -356,6 +356,16 @@ ${ALL_PANELS()}
 /* On a phone, where a Split layout's columns stack, one left empty takes no gap. From tablet up it stays, so what is
    in the other column keeps its side. (The editor's variant puts a drop target in an empty column.) */
 @media (max-width: 767.98px) { ${SPLIT_COLUMNS}:empty { display: none; } }
+
+/* A group of choice buttons (Pricing's billing switch) is one segmented control: inside the group's own track its
+   secondary buttons drop their resting edge, so the track is the one outline, and the one that is on is filled like a
+   primary button in the ground's colours (the selected state is the brand colour's job), on hover too. An edge still
+   arrives under the pointer on the others. */
+.so-choice-group > .so-btn--secondary { border-color: transparent; }
+.so-choice-group > .so-btn--secondary[aria-pressed='true'] {
+  --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
+  border-color: transparent; background: var(--so-btn-bg); color: var(--so-btn-fg);
+}
 `;
 
 /** Foundation base stylesheet: reset, document defaults and shared primitive styles. */

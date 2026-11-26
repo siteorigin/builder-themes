@@ -153,6 +153,35 @@ lights up the plain-text items, which nothing can click.
 which only a real link gets (`themes/foundation/base.css.ts:138`). A hover state that applies only while the link
 resolves (or a `link:hover` scope) would let it port the tone change.
 
+### 9. No layout that follows how many items a list has
+
+**Missing.** A grid's columns are set per screen size or container range (`builder/src/shared/types.ts:33`), and the
+only count-free option is "as many as fit" (`repeat(auto-fit, …)`, `builder/src/shared/styles.ts:582-583`). Nothing
+lays a list out by how many items it holds: no scope or condition reads a list's length, and Custom CSS cannot hold a
+selector (`builder/src/shared/styles.ts:821-837`), so `:has(> :nth-child(4))` is out of reach too.
+
+**Evidence.** `pricing-grid-01` sets one plan at a single card's width, two or four plans two a row (so four sit two by
+two, never three and one), and three or more three a row
+(`reference/pagesugar/catalogue/components/pricing/pricing-grid-01/source/PricingGrid.svelte:48-57`).
+
+**Meanwhile.** `pricing.plans` and `pricing.toggle` lay plans out as many as fit from desktop up, three at most: two
+plans share the row, but four leave one on a second row and a single plan spans the content width.
+
+### 7. Content a state hides cannot keep its place
+
+**Missing.** A node shown by a UI state's condition is hidden with `display: none !important`
+(`builder/src/generator/index.ts:1374`), so while it is hidden it takes no room. There is no option to hide it
+and keep its size, so two states' content cannot share one cell sized to the larger of them.
+
+**Evidence.** `pricing-billing-toggle-01` stacks every period's commitment line in one grid cell and hides the others
+with `visibility`, so the line holds the height of the longest and nothing below moves when the period changes
+(`reference/pagesugar/catalogue/components/pricing/pricing-billing-toggle-01/source/BillingPeriodSwitcher.svelte:132-147`).
+
+**Meanwhile.** `pricing.toggle` keeps both periods' prices in one row of each card, so a change of period moves only
+that row, and only when one period's billing note wraps to more lines than the other's.
+
+Filed as siteorigin/builder#1008.
+
 ---
 
 ## Expressible only through Custom CSS
@@ -168,6 +197,7 @@ theme restyle replaces the whole string rather than patching one declaration of 
 | Tabular numerals on prices and stats | A text style token has family, size, leading, weight, tracking and transform only (`builder/src/shared/types.ts:863-870`) | `font-variant-numeric: tabular-nums` |
 | A mark one line tall beside wrapping text | Lengths take px, rem, em, %, vw, vh, svh, dvh, ch and ex, not `lh` (`builder/src/shared/styles.ts:409`) | `height: 1lh` |
 | Rows that line up across cards (pricing, features) | Column sizes set columns only; there is no row template, so no subgrid (`builder/src/shared/styles.ts:82`, `:90`) | `grid-template-rows: subgrid; grid-row: span 4` |
+| An answer or note that keeps the line breaks its author typed | No style property sets `white-space` (`builder/src/shared/styles.ts:836` allows it in Custom CSS only) | `white-space: pre-line` |
 
 ---
 
