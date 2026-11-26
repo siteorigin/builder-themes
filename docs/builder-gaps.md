@@ -104,6 +104,23 @@ as variables on `:root` (`builder/src/generator/index.ts:619-643`), so the theme
 paragraph breaking under `:lang(ja)`, `:lang(zh)` and `:lang(ko)`. The rule for components that
 follows: set tracking and caps through a text token, never as a literal on a node.
 
+### 6. A contrast pair cannot check a mixed text tone
+
+**Missing.** A theme's contrast pair names its text colour as one token (`fg: string`,
+`builder/src/shared/contrast.ts:64-65`); only the ground may be a mix (`bg: PairColor`). So a quieter ink made
+from two tokens, such as the dark tone's muted text (`color-mix()` of `color.on-inverse` towards `color.inverse`), has
+no pair, and Site styles cannot warn an owner whose colours make it fail. There is no muted-on-dark token to name
+instead (`themes/foundation/tokens.ts:8-20`).
+
+**Evidence.** PageSugar sets muted text on dark grounds as its own colour, checked at 4.5:1
+(`reference/pagesugar/catalogue/components/features/feature-card-01/component.json`, accessibility notes: muted
+`#a1a1aa` on `#18181b`); DESIGN.md §3.2 asks that a third text tone exist only as a token in the contrast pairs.
+
+**Meanwhile.** The blocks (`themes/foundation/blocks.ts`, `blockTone`) mix the dark tone's text 78% towards its ground,
+a solid colour rather than an opacity. It measures 9.2:1 (Foundation), 10.4:1 (Editorial) and 10.2:1 (Signal) on
+the shipped colours, but nothing checks it when an owner changes them. A Builder fix is either a mixed `fg`, or a
+`color.on-inverse-muted` token every theme declares.
+
 ---
 
 ## Expressible only through Custom CSS

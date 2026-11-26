@@ -19,14 +19,15 @@ const card = { layout: 'stack', gap: tok('space.md'), width: 'fill', paddingBloc
 const CARD_CONTROLS = ['background', 'color', 'border', 'radius', 'shadow', 'paddingBlock', 'paddingInline'];
 
 /**
- * A block's tone: as the theme draws it, on the soft background, or dark. `muted` nodes are lightened on the dark
- * tone, and `accent` ones (an eyebrow, an icon) take the accent colour there, which stays readable. A filled tone drops
+ * A block's tone: as the theme draws it, on the soft background, or dark. `muted` nodes take a quieter ink on the dark
+ * tone (the dark tone's text mixed a little towards its ground: a solid colour, not an opacity, so nothing inside
+ * them fades with it), and `accent` ones (an eyebrow, an icon) take the accent colour there, which stays readable. A filled tone drops
  * the card's outline, unless the block keeps its own edge (`keepBorder`, a callout's bar).
  */
 function blockTone(muted: string[], accent: string[], opts: { defaultLabel?: string; keepBorder?: boolean } = {}): VariantAxis {
   const fill = (background: StyleValue, color?: StyleValue): ResponsiveStyles => ({ base: { background, ...(color ? { color } : {}), ...(opts.keepBorder ? {} : { border: '0' }) } });
   const inverse: Record<string, ResponsiveStyles> = { root: fill(tok('color.inverse'), tok('color.on-inverse')) };
-  for (const id of muted) inverse[id] = { base: { color: tok('color.on-inverse'), opacity: 0.78 } };
+  for (const id of muted) inverse[id] = { base: { color: 'color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse))' } };
   for (const id of accent) inverse[id] = { base: { color: tok('color.accent') } };
   return {
     label: 'Tone',
@@ -39,39 +40,99 @@ function blockTone(muted: string[], accent: string[], opts: { defaultLabel?: str
   };
 }
 
-/** The badge an icon sits in, tinted with the brand colour. */
-const iconBadge = { layout: 'row', align: 'center', justify: 'center', width: '48px', minHeight: '48px', radius: tok('radius.md'), background: 'color-mix(in srgb, var(--so-color-brand) 10%, transparent)', color: tok('color.brand'), fontSize: '1.3rem' } as const;
+/** A hairline in the ink of whatever ground the block sits on, for a picture's edge or a badge's outline. */
+const hairline = (strength: number) => `1px solid color-mix(in srgb, currentColor ${strength}%, transparent)`;
 
+/** A box one line of `text` tall, so a mark or badge inside it stays level with that text's first line. */
+const oneLine = (text: string) => ({ textStyle: tok(text), customCss: 'height: 1lh', layout: 'row', align: 'center', flexShrink: 0 }) as const;
+
+/**
+ * A text button that keeps its visible spacing but gives a coarse pointer a 44px target: padding makes the target and
+ * equal negative margins take it back, so the label sits where the spacing around it says. A label long enough to
+ * wrap stays on the start edge, its arrow level with its last line. (Laid out as running text instead, the arrow
+ * would follow the last word, but with no space before it: the theme draws it as the button's ::after, spaced by the
+ * button's flex gap.)
+ */
+const textLinkTarget = { justify: 'start', textAlign: 'start', minHeight: '44px', paddingBlock: tok('space.sm'), marginBlockStart: 'calc(-1 * var(--so-space-sm))', marginBlockEnd: 'calc(-1 * var(--so-space-sm))', customCss: 'align-items: last baseline' } as const;
+
+/*
+ * Ported from PageSugar's feature-card-01. The icon is drawn plain at 24px in the ink, labelling the title rather than
+ * sitting in a tinted tile (DESIGN §3.7); a picture, when there is one, takes its place in a frame inset 8px from the
+ * card's edge, its corners sharing the card's centre. A badge sits level with the title's first line and drops below
+ * a title too long to share the row. The card grows to fill its grid cell and the link is pinned to its foot, so the
+ * links in a row of cards line up whatever each description runs to.
+ */
 export const featureCard = managed({
   componentId: 'block.feature',
   name: 'Feature card',
-  description: 'One card with an icon, a title, a short description and an optional link. A block: it goes inside a column, a grid cell or a component’s slot.',
+  description: 'One card with an icon or a picture, a title with an optional badge, a short description and an optional link pinned to its foot, so the links in a row of cards line up. A block: it goes inside a column, a grid cell or a component’s slot.',
   category: 'content',
-  tags: ['feature', 'service', 'benefit', 'card', 'icon', 'block', 'column'],
+  tags: ['feature', 'service', 'benefit', 'card', 'icon', 'image', 'badge', 'block', 'column'],
   icon: 'square-star',
   insertAs: 'element',
   properties: {
-    icon: P.icon('Icon', 'sparkles'),
-    title: P.str('Title', 'Thoughtful planning'),
+    icon: P.icon('Icon', 'ruler'),
+    image: P.image('Picture'),
+    title: P.str('Title', 'Two-hour site visit'),
     headingLevel: headingLevel('h3'),
-    description: P.text('Description', 'Clear priorities, a realistic budget and a schedule everyone understands before work begins.'),
-    linkLabel: P.str('Link label', ''),
+    badge: P.str('Badge', 'Fixed fee'),
+    description: P.text('Description', 'We measure every room, photograph what is there and talk through how you use the space, then send a written summary within the week.'),
+    linkLabel: P.str('Link label', 'What the visit covers'),
     link: P.link('Link')
   },
   parts: {
     root: { nodeId: 'root', label: 'Card', styleControls: CARD_CONTROLS },
-    icon: { nodeId: 'icon-badge', label: 'Icon', styleControls: ['color', 'background', 'radius'] },
+    icon: { nodeId: 'icon', label: 'Icon', styleControls: ['color'] },
+    image: { nodeId: 'image', label: 'Picture', styleControls: ['aspectRatio', 'objectPosition'] },
     title: { nodeId: 'title', label: 'Title', styleControls: ['textStyle', 'color'] },
+    badge: { nodeId: 'badge', label: 'Badge', styleControls: ['color', 'background', 'border'] },
     description: { nodeId: 'description', label: 'Description', styleControls: ['textStyle', 'color'] },
     link: { nodeId: 'link', label: 'Link' }
   },
-  variantAxes: { tone: blockTone(['description'], ['icon-badge', 'link']) },
+  variantAxes: { tone: blockTone(['description'], ['badge']) },
+  examples: [
+    { description: 'A bakery explaining next-day collection, in a row of three services', props: { icon: 'clock', title: 'Order by 2pm, collect tomorrow', badge: '', description: 'Choose loaves and pastries online before 2pm and we bake them overnight. Collect from Market Street from 7am.', linkLabel: 'Start an order' } }
+  ],
   build: (b) =>
-    b.el('root', 'div', { name: 'Card', styles: card }, [
-      b.el('icon-badge', 'div', { name: 'Icon badge', when: { $prop: 'icon' }, styles: iconBadge }, [b.icon('icon', { $prop: 'icon' }, { name: 'Icon' })]),
-      b.text('title', { $prop: 'headingLevel' }, { $prop: 'title' }, { name: 'Title', when: { $prop: 'title' }, styles: { textStyle: tok('text.h3') } }),
-      b.text('description', 'p', { $prop: 'description' }, { name: 'Description', when: { $prop: 'description' }, styles: mutedStyles }),
-      b.link('link', { $prop: 'link' }, { $prop: 'linkLabel' }, 'text', { name: 'Link', when: { $prop: 'linkLabel' }, styles: { marginBlockStart: 'auto' } })
+    // Grows to its grid cell's height (and its column's, in a stack), so a row of cards shares one foot.
+    b.el('root', 'div', { name: 'Card', styles: { ...card, gap: tok('space.sm'), flexGrow: 1 } }, [
+      b.el(
+        'media',
+        'div',
+        {
+          name: 'Picture frame',
+          when: { $prop: 'image' },
+          styles: {
+            // The picture reads this frame's width: a wide card takes a shallower crop, so the picture does not crowd out
+            // the text.
+            containerType: 'inline-size',
+            // Pulled out to 8px from the card's edge on three sides; the corners share the card's centre.
+            marginBlockStart: 'calc(var(--so-space-xs) - var(--so-space-lg))',
+            marginInlineStart: 'calc(var(--so-space-xs) - var(--so-space-lg))',
+            marginInlineEnd: 'calc(var(--so-space-xs) - var(--so-space-lg))',
+            marginBlockEnd: tok('space.sm'),
+            radius: 'calc(var(--so-radius-lg) - var(--so-space-xs))',
+            overflow: 'clip',
+            // A pale photograph keeps its edge, and a faint fill holds the frame while it loads.
+            border: hairline(9),
+            background: 'color-mix(in srgb, currentColor 4%, transparent)'
+          }
+        },
+        [b.image('image', { $prop: 'image' }, { name: 'Picture', fallbackAlt: '', styles: { base: { aspectRatio: '3/2', objectFit: 'cover', width: 'fill' }, 'cq-wide': { aspectRatio: '21/9' } } })]
+      ),
+      b.icon('icon', { $prop: 'icon' }, { name: 'Icon', when: { $prop: 'icon' }, unless: { $prop: 'image' }, styles: { width: '24px', height: '24px', marginBlockEnd: tok('space.2xs') } }),
+      b.el('title-row', 'div', { name: 'Title and badge', collapseEmpty: true, styles: { layout: 'row', wrap: true, align: 'start', justify: 'start', columnGap: tok('space.sm'), rowGap: tok('space.xs') } }, [
+        b.text('title', { $prop: 'headingLevel' }, { $prop: 'title' }, { name: 'Title', when: { $prop: 'title' }, styles: { textStyle: tok('text.h3'), minWidth: '0' } }),
+        // The badge's box is one title line tall, so it stays level with the title's first line.
+        b.el('badge-line', 'p', { name: 'Badge line', when: { $prop: 'badge' }, styles: oneLine('text.h3') }, [
+          b.text('badge', 'span', { $prop: 'badge' }, { name: 'Badge', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand'), border: hairline(35), radius: tok('radius.pill'), paddingBlock: tok('space.2xs'), paddingInline: tok('space.xs') } })
+        ])
+      ]),
+      b.text('description', 'p', { $prop: 'description' }, { name: 'Description', when: { $prop: 'description' }, styles: { ...mutedStyles, maxWidth: '34em' } }),
+      // Pinned to the card's foot, a full step below the description however short it is.
+      b.el('foot', 'div', { name: 'Link row', when: { $prop: 'link' }, collapseEmpty: true, styles: { marginBlockStart: 'auto', paddingBlockStart: tok('space.sm') } }, [
+        b.link('link', { $prop: 'link' }, { $prop: 'linkLabel' }, 'text', { name: 'Link', when: { $prop: 'linkLabel' }, styles: textLinkTarget })
+      ])
     ])
 });
 
