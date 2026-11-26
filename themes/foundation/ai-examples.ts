@@ -51,6 +51,25 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     }
   },
   {
+    id: 'features-bento-cafe',
+    componentId: 'features.bento',
+    keywords: ['bento', 'features', 'highlights', 'services', 'facilities', 'offer', 'menu', 'mosaic', 'picture', 'photo'],
+    description: 'One offer leading with a large picture, the rest in smaller cards around it',
+    props: {
+      eyebrow: 'Fernhill Garden Centre',
+      heading: 'More than plants, and open every day',
+      lead: 'Free parking, a café and help from people who grow what they sell.',
+      featured: { title: 'The glasshouse café', description: 'Breakfast from 9, lunch until 3, and cakes baked in our own kitchen each morning.', image: NO_IMAGE },
+      items: [
+        { title: 'Plant clinic', description: 'Bring a sick plant to the help desk on Saturday mornings.' },
+        { title: 'Local delivery', description: 'Most days of the week, within eight miles.' },
+        { title: 'Workshops', description: 'Pruning, potting and seed sowing, all tools provided.', linkLabel: 'See dates', link: '/workshops/' },
+        { title: 'Children’s corner', description: 'A covered play area beside the café, in sight of the tables.' },
+        { title: 'Parking', description: 'Free, with spaces by the door for blue badge holders.' }
+      ]
+    }
+  },
+  {
     id: 'content-media-story',
     componentId: 'content.media',
     keywords: ['about', 'story', 'history', 'mission', 'image', 'photo', 'approach'],
