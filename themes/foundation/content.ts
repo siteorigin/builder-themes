@@ -429,7 +429,9 @@ function showcaseTone() {
   const axis = toneAxis(['lead', ...SHOWCASE_TABS.map((n) => `copy-${n}`)]);
   const inverse = axis.options.inverse;
   const actions = Object.fromEntries(SHOWCASE_TABS.map((n) => [`action-${n}`, { base: { color: tok('color.on-inverse') } }]));
-  return { ...axis, options: { ...axis.options, inverse: { ...inverse, styles: { ...inverse.styles, ...actions } } } };
+  // Resting tabs in the dark tone's quieter ink: a solid mix, not an opacity, so the chosen tab's bar stays whole.
+  const tabs = Object.fromEntries(SHOWCASE_TABS.map((n) => [`tab-${n}`, { base: { color: 'color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse))' } }]));
+  return { ...axis, options: { ...axis.options, inverse: { ...inverse, styles: { ...inverse.styles, ...actions, ...tabs } } } };
 }
 
 export const tabsShowcase = managed({
@@ -489,17 +491,20 @@ export const tabsShowcase = managed({
     // Tabs 3 to 6 are there while their labels are; each one's panel is the only child of a wrapper shown on the same
     // condition, so a placement has both or neither.
     const shownIf = (n: ShowcaseTab) => (n > 2 ? { when: field(n, 'label') } : {});
-    // PageSugar's feature tabs (`feature-tabs-01`): a row of underlined text tabs on a hairline, over a panel that sets
-    // its copy in the narrower column beside a framed picture in the wider one. The tabs take the section's own ink (so
-    // they read on every tone) at the interactive label weight; the one chosen is underlined by the theme, the others
-    // underline on hover, both at one offset so the chosen tab's line does not jump under the pointer.
+    // PageSugar's feature tabs (`feature-tabs-01`): a row of text tabs on a hairline, over a panel that sets its copy
+    // in the narrower column beside a framed picture in the wider one. From its content tabs (`content-tabs-01`), the
+    // row's craft: the tabs rest in the quieter text tone at the interactive label weight, and the one chosen takes the
+    // ground's ink and a 2px bar in the brand colour standing on the hairline, so it is marked by more than colour; the
+    // others answer the pointer with ink and a faint bar, so nothing moves under it. The theme's base stylesheet draws
+    // the bar, pads each tab by `space.xs` (the bar spans its label) and keeps the focus ring inside the tab, where the
+    // scrolling row cannot clip it.
     const tabs = SHOWCASE_TABS.map((n) =>
       b.link(`tab-${n}`, NO_LINK, field(n, 'label'), 'plain', {
         name: `Tab ${n}`,
         icon: field(n, 'icon'),
         stateAction: { state: 'tab', op: 'set', value: `tab${n}` },
         ...shownIf(n),
-        styles: { layout: 'row', align: 'center', minHeight: '44px', flexShrink: 0, textStyle: tok('text.body'), fontWeight: '500', customCss: 'white-space: nowrap; text-underline-offset: 0.35em' }
+        styles: { layout: 'row', align: 'center', minHeight: '44px', flexShrink: 0, textStyle: tok('text.body'), fontWeight: '500', ...mutedStyles, customCss: 'white-space: nowrap' }
       })
     );
     const panels = SHOWCASE_TABS.map((n) =>
@@ -515,12 +520,12 @@ export const tabsShowcase = managed({
             styles: {
               base: { layout: 'grid', columns: 1, gap: tok('space.xl'), align: 'start' },
               tablet: { gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)' },
-              desktop: { gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', gap: tok('space.3xl') }
+              desktop: { gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', gap: tok('space.2xl') }
             }
           },
           [
-            // The copy starts a little below the frame's top edge, level with the picture inside it.
-            b.el(`content-${n}`, 'div', { name: 'Content', styles: { base: { layout: 'stack', align: 'start' }, tablet: { paddingBlockStart: tok('space.xl') }, desktop: { paddingBlockStart: tok('space.xl') } } }, [
+            // The copy starts by the frame's padding below its top edge, level with the picture inside it.
+            b.el(`content-${n}`, 'div', { name: 'Content', styles: { base: { layout: 'stack', align: 'start' }, tablet: { paddingBlockStart: tok('space.xs') }, desktop: { paddingBlockStart: tok('space.xs') } } }, [
               b.text(`heading-${n}`, 'h3', field(n, 'heading'), { name: 'Heading', when: field(n, 'heading'), styles: { textStyle: tok('text.h3'), marginBlockEnd: tok('space.md') } }),
               b.rich(`copy-${n}`, field(n, 'copy'), { name: 'Text', styles: { ...mutedStyles, textStyle: tok('text.body'), maxWidth: '30em' } }),
               // A thumb-sized target: its label centred in 44px, so the step above it reads as the larger one.
@@ -560,32 +565,34 @@ export const tabsShowcase = managed({
       // The panel a step closer to its tabs on a phone, where the picture stacks under the copy.
       b.el('showcase', 'div', { name: 'Showcase', styles: { base: { layout: 'stack', gap: tok('space.xl') }, tablet: { gap: tok('space.2xl') }, desktop: { gap: tok('space.2xl') } } }, [
         // The tabs stay on one line and scroll sideways when they outgrow the row (a fade at the scrolling edge waits
-        // for masks, docs/builder-gaps.md §2). The hairline under them runs the full width; the padding keeps a tab's
-        // focus ring (2px, 3px out) inside the scrolling row. Closer together on a phone, so more of the next label shows.
-        b.el(
-          'tab-list',
-          'div',
-          {
-            name: 'Tab list',
-            ariaLabel: prop('heading'),
-            styles: {
-              base: {
-                layout: 'row',
-                wrap: false,
-                gap: tok('space.md'),
-                align: 'center',
-                paddingBlock: tok('space.xs'),
-                paddingInline: tok('space.xs'),
-                marginInline: `calc(-1 * var(${tokenVar('space.xs')}))`,
-                borderBlockEnd: '1px solid color-mix(in srgb, currentColor 14%, transparent)',
-                customCss: 'overflow-x: auto'
-              },
-              tablet: { gap: tok('space.xl') },
-              desktop: { gap: tok('space.xl') }
-            }
-          },
-          tabs
-        ),
+        // for masks, docs/builder-gaps.md §2). The hairline is the rail's, at the content width; the row inside it
+        // reaches out by a tab's padding on each side so the first label starts on the content edge, and down by a
+        // pixel so the chosen tab's bar stands on the hairline rather than above it. Closer together on a phone, so
+        // more of the next label shows.
+        b.el('tab-rail', 'div', { name: 'Tab rail', styles: { borderBlockEnd: '1px solid color-mix(in srgb, currentColor 14%, transparent)' } }, [
+          b.el(
+            'tab-list',
+            'div',
+            {
+              name: 'Tab list',
+              ariaLabel: prop('heading'),
+              styles: {
+                base: {
+                  layout: 'row',
+                  wrap: false,
+                  gap: '0px',
+                  align: 'stretch',
+                  marginInline: `calc(-1 * var(${tokenVar('space.xs')}))`,
+                  marginBlockEnd: '-1px',
+                  customCss: 'overflow-x: auto'
+                },
+                tablet: { gap: tok('space.md') },
+                desktop: { gap: tok('space.md') }
+              }
+            },
+            tabs
+          )
+        ]),
         b.el('panels', 'div', { name: 'Panels', styles: { layout: 'stack', gap: tok('space.2xl') } }, panels)
       ])
     ]);
