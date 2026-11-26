@@ -1,3 +1,6 @@
 [submodule "builder"]
 	path = builder
 	url = https://github.com/siteorigin/builder.git
+[submodule "reference/pagesugar"]
+	path = reference/pagesugar
+	url = https://github.com/gregpriday/pagesugar.git
