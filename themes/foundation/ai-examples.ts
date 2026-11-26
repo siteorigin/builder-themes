@@ -186,6 +186,27 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     }
   },
   {
+    id: 'pricing-compare-cleaning',
+    componentId: 'pricing.compare',
+    keywords: ['compare', 'comparison', 'pricing', 'plans', 'packages', 'features', 'included', 'table', 'matrix', 'tiers'],
+    description: 'Three cleaning packages compared feature by feature, the middle one recommended',
+    variants: { highlight: 'two' },
+    props: {
+      eyebrow: 'Home cleaning',
+      heading: 'What each visit includes',
+      lead: 'Every visit is the same two cleaners, with our own products and equipment.',
+      planOne: { name: 'Regular', price: '$95', period: 'Per visit, fortnightly', actionLabel: 'Book regular cleans', actionLink: '/book/' },
+      planTwo: { name: 'Deep clean', price: '$240', period: 'One visit, about five hours', actionLabel: 'Book a deep clean', actionLink: '/book/' },
+      planThree: { name: 'Moving out', price: '$320', period: 'Empty homes, up to three bedrooms', actionLabel: 'Ask for a quote', actionLink: '/contact/' },
+      features: [
+        { feature: 'Kitchen and bathrooms', one: 'included', two: 'included', three: 'included' },
+        { feature: 'Inside the oven and fridge', one: 'excluded', two: 'included', three: 'included' },
+        { feature: 'Windows', one: 'text', oneNote: 'Inside only', two: 'text', twoNote: 'Inside and sills', three: 'included' },
+        { feature: 'Carpets steam-cleaned', one: 'excluded', two: 'excluded', twoNote: 'Add $60', three: 'included' }
+      ]
+    }
+  },
+  {
     id: 'faq-common',
     componentId: 'faq.list',
     keywords: ['faq', 'faqs', 'questions', 'answers', 'help'],

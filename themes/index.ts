@@ -13,6 +13,7 @@ import { contact, cta, faq, pricing, pricingToggle } from './foundation/conversi
 import { footer, header } from './foundation/shell';
 import { contactForm, signupForm } from './foundation/form';
 import { dataTable } from './foundation/table';
+import { pricingCompare } from './foundation/pricing-compare';
 import { siteSearch } from './foundation/search';
 import { video, videoBlock } from './foundation/video';
 import { calloutBox, featureCard, statCard, testimonialCard } from './foundation/blocks';
@@ -40,6 +41,7 @@ export const FOUNDATION_PACK: AuthoredPack = FOUNDATION.define([
   team,
   pricing,
   pricingToggle,
+  pricingCompare,
   dataTable,
   faq,
   pageList,

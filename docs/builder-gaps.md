@@ -153,6 +153,28 @@ a desktop screenshot shrunk to a 360 px screen is unreadable
 shows a larger part of it around the author's Image focus. A real crop per size wants an optional second image (or a
 crop per size) on an image value, written as a `<source media>` in the generated `<picture>`.
 
+### 9. No table in a managed definition
+
+**Missing.** A managed element's tag is one of `ELEMENT_TAGS` and a text node's one of `TEXT_TAGS`
+(`builder/src/shared/types.ts:400-405`): there is no `table`, `thead`, `tbody`, `tr`, `th` or `td`, and no `scope`
+attribute, so a definition cannot give its cells column and row headers. Only the `data.table` code component writes a
+real table (`themes/foundation/table.ts`), and it holds plain text. Nor can a definition hide text visually while
+keeping it for screen readers (no visually-hidden option; Builder's own `.so-visually-hidden` class is for its generated
+controls). And a list item's fields are single values (`builder/src/shared/types.ts:325-331`), so a row cannot hold
+one value per item of another list.
+
+**Evidence.** `pricing-comparison-table-01` is a native table with a caption, a column header per plan, a row header
+per feature and a row group per section, every mark with a text equivalent
+(`reference/pagesugar/catalogue/components/pricing/pricing-comparison-table-01/source/PricingComparisonTable.svelte:201-438`).
+
+**Meanwhile.** `pricing.compare` lays each row out as the same grid (the feature in a start column, one equal column per
+plan) and writes its values as a description list: each value's term is its plan's name, shown on a phone where the
+values stack and kept for screen readers from tablet up by a visually-hidden recipe from allowlisted declarations
+(`position: absolute`, a 1 px box, `clip-path: inset(50%)`). The marks are icons named by the section's Included and
+Not included labels. Its plans are three fixed columns (the third shown while it has a name), each row holding one value
+per plan; PageSugar's row groups and sticky plan row are left out. A managed table (table tags with header scopes, a
+row list bound to a column list) would let it become a real table with no change to what an author edits.
+
 ---
 
 ## Expressible only through Custom CSS
