@@ -75,6 +75,24 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     }
   },
   {
+    id: 'content-steps-clinic',
+    componentId: 'content.steps',
+    keywords: ['process', 'steps', 'how', 'works', 'first', 'visit', 'next', 'booking', 'stages', 'timeline', 'sequence'],
+    description: 'How it works: numbered steps a visitor takes in at a glance, no pictures needed',
+    props: {
+      eyebrow: 'New patients',
+      heading: 'Your first visit, step by step',
+      lead: 'No referral needed. Most first visits are booked within the week.',
+      steps: [
+        { icon: 'calendar', title: 'Book online or call', description: 'Choose a time that suits you. Early and evening slots on weekdays.' },
+        { icon: 'mail', title: 'Fill in a short form', description: 'We email it the day before, so your appointment starts with you, not paperwork.' },
+        { icon: 'stethoscope', title: 'Assessment and treatment', description: 'Forty-five minutes: we find the cause, start treatment and agree a plan.' }
+      ],
+      actionLabel: 'Book a first visit',
+      actionLink: '/contact/'
+    }
+  },
+  {
     id: 'tabs-showcase-services',
     componentId: 'tabs.showcase',
     keywords: ['tabs', 'tabbed', 'showcase', 'services', 'process', 'stages', 'steps', 'compare', 'options', 'features', 'tour'],

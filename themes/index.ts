@@ -7,6 +7,7 @@ import { FOUNDATION } from './foundation/pack';
 import { heroCentered, heroSplit, pageIntro } from './foundation/heroes';
 import { articleHeader, carousel, container, featuresGrid, gallery, mediaSplit, newsList, pageList, splitLayout, stats, stepsMedia, tabsShowcase, textSection } from './foundation/content';
 import { blogFeatured, blogGrid, blogList } from './foundation/blog';
+import { processSteps } from './foundation/process-steps';
 import { logoStrip, team, testimonials } from './foundation/people';
 import { contact, cta, faq, pricing, pricingToggle } from './foundation/conversion';
 import { footer, header } from './foundation/shell';
@@ -32,6 +33,7 @@ export const FOUNDATION_PACK: AuthoredPack = FOUNDATION.define([
   mediaSplit,
   tabsShowcase,
   stepsMedia,
+  processSteps,
   textSection,
   stats,
   testimonials,

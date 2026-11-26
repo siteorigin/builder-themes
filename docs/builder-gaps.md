@@ -137,6 +137,25 @@ the same way today.
 a list of stylesheets (or the built-in list could name both), so a pack ships the italic faces with
 the upright ones and a site only gets them when it uses the font.
 
+### 8. A repeated item cannot show its own position
+
+**Missing.** Nothing a design can bind reads an item's place in its list: a binding names a property, an item field or
+an entry field (`builder/src/shared/types.ts:146`), never the index. The CSS route is closed as well: no style property
+sets `counter-reset`, `counter-increment` or `content`, Custom CSS allows `list-style-type` but not
+`list-style-position` or `counter()` (`builder/src/shared/styles.ts:811-838`), and the shared reset takes the markers
+off every list (`themes/foundation/base.css.ts`, `ul, ol { list-style: none }`), so even a native `::marker` cannot be
+drawn inside a marker element.
+
+**Evidence.** `process-steps-01` numbers each step in a ringed marker and hides the numeral from assistive technology,
+since the ordered list already announces it
+(`reference/pagesugar/catalogue/components/features/process-steps-01/source/ProcessSteps.svelte:138-148`). DESIGN.md §4
+lists "numbered steps with a rule running through them" among the strong moves.
+
+**Meanwhile.** `content.steps` shows each step's icon in its marker (PageSugar's own `numbering="icons"` mode) inside an
+`<ol>`, so the order is still announced. An item index binding (`{ $item: '$index' }`, one-based, with a two-digit
+option) would let the marker show the number and keep it right when steps are reordered; authors typing their own
+numbers would not.
+
 ---
 
 ## Expressible only through Custom CSS
