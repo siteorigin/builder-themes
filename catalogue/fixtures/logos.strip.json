@@ -1,0 +1,230 @@
+{
+  "six": {
+    "props": {
+      "heading": "Studio clients include",
+      "logos": [
+        {
+          "name": "Fernhill Yoga"
+        },
+        {
+          "name": "Copperline Café"
+        },
+        {
+          "name": "Marlow & Co"
+        },
+        {
+          "name": "Old Mill Physio"
+        },
+        {
+          "name": "Bright Harbor"
+        },
+        {
+          "name": "Oakhurst"
+        }
+      ]
+    }
+  },
+  "bakery-stockists": {
+    "props": {
+      "heading": "Sample bakery stockists",
+      "logos": [
+        {
+          "name": "Kiln Coffee"
+        },
+        {
+          "name": "The Corner Larder"
+        },
+        {
+          "name": "Mill Lane Deli"
+        },
+        {
+          "name": "Hartley's"
+        }
+      ]
+    },
+    "variants": {
+      "tone": "muted"
+    }
+  },
+  "dark": {
+    "props": {
+      "heading": "Charities and councils we have run food drives with",
+      "logos": [
+        {
+          "name": "Northfield Food Bank"
+        },
+        {
+          "name": "Westbury Council"
+        },
+        {
+          "name": "Harbour Trust"
+        },
+        {
+          "name": "St Anne's"
+        },
+        {
+          "name": "Riverside Pantry"
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "two": {
+    "props": {
+      "heading": "Launch partners",
+      "logos": [
+        {
+          "name": "Fernhill"
+        },
+        {
+          "name": "Copperline"
+        }
+      ]
+    }
+  },
+  "single": {
+    "props": {
+      "heading": "Built with",
+      "logos": [
+        {
+          "name": "Oakhurst Joinery"
+        }
+      ]
+    }
+  },
+  "max": {
+    "props": {
+      "heading": "Homes, cafés, clinics and studios we have designed for",
+      "logos": [
+        {
+          "name": "Fernhill"
+        },
+        {
+          "name": "Copperline"
+        },
+        {
+          "name": "Marlow & Co"
+        },
+        {
+          "name": "Bright Harbor"
+        },
+        {
+          "name": "Oakhurst"
+        },
+        {
+          "name": "Kiln"
+        },
+        {
+          "name": "Old Mill"
+        },
+        {
+          "name": "Westbury"
+        },
+        {
+          "name": "Hartley's"
+        },
+        {
+          "name": "Tidewater"
+        },
+        {
+          "name": "Alder & Co"
+        },
+        {
+          "name": "Northwind"
+        }
+      ]
+    }
+  },
+  "long-content": {
+    "props": {
+      "heading": "Product, design and facilities teams at studios, clinics, publishers, cafés and public services across the county have trusted us with their rooms",
+      "logos": [
+        {
+          "name": "Coldharbour Energy Transition Partners"
+        },
+        {
+          "name": "Northfield Community Health Clinic"
+        },
+        {
+          "name": "Westbury-upon-Severn Parish Council"
+        },
+        {
+          "name": "Copperline"
+        },
+        {
+          "name": "Marlow & Co"
+        }
+      ]
+    }
+  },
+  "no-heading": {
+    "props": {
+      "heading": "",
+      "logos": [
+        {
+          "name": "Fernhill"
+        },
+        {
+          "name": "Copperline"
+        },
+        {
+          "name": "Marlow & Co"
+        },
+        {
+          "name": "Bright Harbor"
+        },
+        {
+          "name": "Oakhurst"
+        }
+      ]
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "heading": "من عملاء الاستوديو",
+      "logos": [
+        {
+          "name": "فيرنهيل يوغا"
+        },
+        {
+          "name": "مقهى كوبرلاين"
+        },
+        {
+          "name": "مارلو وشركاه"
+        },
+        {
+          "name": "عيادة أولد ميل"
+        },
+        {
+          "name": "برايت هاربر"
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "heading": "スタジオのお客様",
+      "logos": [
+        {
+          "name": "ファーンヒル・ヨガ"
+        },
+        {
+          "name": "カッパーライン・カフェ"
+        },
+        {
+          "name": "マーロウ商会"
+        },
+        {
+          "name": "オールドミル整骨院"
+        },
+        {
+          "name": "オークハースト"
+        }
+      ]
+    }
+  }
+}
