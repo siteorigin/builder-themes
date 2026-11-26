@@ -1179,6 +1179,8 @@ export const footer = managed({
         {
           name: 'Link group',
           when: { $prop: listProp },
+          // The page links are a navigation landmark, named by their heading so it is told apart from the header's.
+          ...(tag === 'nav' ? { ariaLabel: { $prop: headingProp } } : {}),
           styles: {
             // Below desktop the 44 px rows carry their own air, so the heading sits closer to the first.
             base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0', borderBlockStart: FOOTER_RULE, paddingBlockStart: tok('space.md') },
