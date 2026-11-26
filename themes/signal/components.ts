@@ -143,7 +143,7 @@ export const SIGNAL_RESTYLES: Record<string, Restyle> = {
   'testimonials.grid': { nodes: { card: tile() }, variants: onSoft(['card']) },
   'pricing.plans': {
     nodes: {
-      plan: rises({ border: '1px solid color-mix(in srgb, var(--so-color-brand) 45%, var(--so-color-border))' }),
+      // No hover: a plan card is not a link (its button is), and the recommended plan is the one that stands out.
       badge: { base: { textStyle: tok('text.eyebrow'), fontSize: null, fontWeight: null } }
     }
   },

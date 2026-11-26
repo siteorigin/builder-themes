@@ -6,18 +6,110 @@ import { SAMPLE_CONTACT } from '@shared/sample-contact';
 
 const { managed } = FOUNDATION;
 
+/**
+ * A plan card, shared by both pricing sections, ported from PageSugar's `pricing-grid-01`. Four rows: the name (with the
+ * recommended plan's badge) and its description, the price, the features and the button. Each card is a subgrid of
+ * the list's rows (Custom CSS: there is no row template in the vocabulary, docs/builder-gaps.md), so across one row of
+ * cards the prices start on one line and the buttons share a baseline however long the descriptions and lists run.
+ *
+ * The recommended plan, the one with a badge, is the section's one elevation: a brand hairline and the medium shadow
+ * drawn by a layer behind its content, which is there only while it has a badge, and its button is the only filled one.
+ * Every other plan's button is a secondary. So exactly one primary shows when exactly one plan carries a badge.
+ *
+ * Spacing inside a card: 8 (name to description), 24 (the rows), 32 (the card's padding from tablet up, and the
+ * features' and button's distance from what is above, with their own 8).
+ */
+function planCard(b: TreeBuilder, prices: string[]): string {
+  return b.el(
+    'plan',
+    'li',
+    {
+      name: 'Plan card',
+      styles: {
+        base: {
+          layout: 'grid',
+          columns: 1,
+          gap: tok('space.lg'),
+          paddingBlock: tok('space.lg'),
+          paddingInline: tok('space.lg'),
+          position: 'relative',
+          background: tok('color.surface'),
+          color: tok('color.text'),
+          border: tok('border.default'),
+          radius: tok('radius.lg'),
+          // Four rows of the list's grid, so the rows line up across cards; isolated, so the recommended plan's lift
+          // (below, at the back) sits behind the card's content and never covers its button.
+          customCss: 'grid-row: span 4; grid-template-rows: subgrid; isolation: isolate'
+        },
+        tablet: { paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') },
+        desktop: { paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') }
+      }
+    },
+    [
+      // Out of the flow, so it takes no row. It lies over the card's own border, at the back: its brand hairline
+      // replaces the card's, and its shadow (none in a theme without shadows) lies outside the card.
+      b.el('plan-lift', 'span', {
+        name: 'Recommended outline',
+        when: item('badge'),
+        styles: { position: 'absolute', inset: '-1px', zIndex: -1, radius: tok('radius.lg'), border: `1px solid var(${tokenVar('color.brand')})`, shadow: tok('shadow.md') }
+      }, []),
+      b.el('plan-head', 'div', { name: 'Plan header', styles: { layout: 'stack', gap: tok('space.xs') } }, [
+        b.el('plan-title-row', 'div', { name: 'Title row', styles: { layout: 'row', wrap: true, justify: 'space-between', align: 'center', gap: tok('space.xs') } }, [
+          b.text('plan-name', 'h3', item('name'), { name: 'Name', styles: { textStyle: tok('text.h3') } }),
+          // A quiet outlined label: the lift and the filled button already single the plan out.
+          b.text('badge', 'span', item('badge'), {
+            name: 'Badge',
+            when: item('badge'),
+            styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand'), paddingBlock: tok('space.2xs'), paddingInline: tok('space.xs'), radius: tok('radius.pill'), border: '1px solid color-mix(in srgb, currentColor 28%, transparent)' }
+          })
+        ]),
+        b.text('plan-text', 'p', item('description'), { name: 'Description', when: item('description'), styles: { ...mutedStyles, textStyle: tok('text.small') } })
+      ]),
+      ...prices,
+      b.rich('features', item('features'), { name: 'Features', styles: { textStyle: tok('text.small'), marginBlockStart: tok('space.xs') } }),
+      b.el('plan-actions', 'div', { name: 'Action', when: item('actionLabel'), styles: { layout: 'stack', align: 'stretch', marginBlockStart: tok('space.xs') } }, [
+        b.link('plan-action', item('actionLink'), item('actionLabel'), 'primary', { name: 'Recommended plan’s button', when: item('badge'), styles: { width: 'fill' } }),
+        b.link('plan-action-secondary', item('actionLink'), item('actionLabel'), 'secondary', { name: 'Button', unless: item('badge'), styles: { width: 'fill' } })
+      ])
+    ]
+  );
+}
+
+/**
+ * The plans' list. One column of cards up to 28rem wide on a phone and tablet, on the heading's start edge, so three
+ * plans never leave one alone on a tablet row; from desktop up as many columns as fit, three at most in the content width, so two plans share the
+ * row instead of leaving a third column empty.
+ */
+function planGrid(b: TreeBuilder, cards: string[]): string {
+  return b.el(
+    'grid',
+    'ul',
+    {
+      name: 'Grid',
+      styles: {
+        base: { layout: 'grid', gridTemplate: 'minmax(0, 28rem)', gap: tok('space.lg') },
+        desktop: { gridTemplate: 'repeat(auto-fit, minmax(18rem, 1fr))' }
+      }
+    },
+    [b.repeat('plan-items', 'plans', cards)]
+  );
+}
+
+/** What the badge does, said where an author types it. */
+const BADGE = { ...P.str('Badge', ''), description: 'A short label such as Recommended. The plan with one is lifted and gets the filled button: give it to one plan.' };
+
 export const pricing = managed({
   componentId: 'pricing.plans',
   name: 'Pricing',
-  description: 'Simple static pricing plans with features and a call to action. There is no checkout.',
+  description: 'Simple static pricing plans with features and a call to action, the recommended plan lifted. There is no checkout.',
   category: 'conversion',
   tags: ['pricing', 'plans', 'packages', 'rates', 'fees', 'cost'],
   icon: 'tag',
   properties: {
     eyebrow: P.str('Eyebrow', 'Packages'),
-    heading: P.str('Heading', 'Clear packages, no surprises'),
+    heading: P.str('Heading', 'Clear packages, fixed fees'),
     headingLevel: headingLevel('h2'),
-    lead: P.text('Supporting text', 'Every project starts with a free consultation. Fixed fees are agreed before work begins.'),
+    lead: P.text('Supporting text', 'Every fee is agreed in writing before work begins, and nothing is added without your say-so.'),
     plans: P.list(
       'Plans',
       'Plan',
@@ -26,15 +118,15 @@ export const pricing = managed({
         price: P.str('Price', '$0'),
         period: P.str('Period', ''),
         description: P.text('Description', ''),
-        badge: P.str('Badge', ''),
+        badge: BADGE,
         features: P.rich('Features', ['A feature'], { plainAs: 'check' }),
         actionLabel: P.str('Action label', 'Get started'),
         actionLink: P.link('Action link')
       },
       [
-        { name: 'Consultation', price: '$350', period: 'one session', description: 'A focused session to explore ideas and priorities.', badge: '', features: ['Two-hour site visit', 'Written summary', 'Budget guidance'], actionLabel: 'Book a session', actionLink: { type: 'none', target: '' } },
-        { name: 'Design', price: '$4,800', period: 'from', description: 'A complete design package ready for builders to quote.', badge: 'Most popular', features: ['Concept and detailed design', 'Materials and finishes', 'Drawings for tender', 'Three review meetings'], actionLabel: 'Start a project', actionLink: { type: 'none', target: '' } },
-        { name: 'Full service', price: 'Custom', period: '', description: 'Design plus coordination through to handover.', badge: '', features: ['Everything in Design', 'Contractor coordination', 'Weekly site reports'], actionLabel: 'Talk to us', actionLink: { type: 'none', target: '' } }
+        { name: 'Consultation', price: '$350', period: 'one visit', description: 'Two hours in your home to explore ideas and priorities.', badge: '', features: ['Two-hour site visit', 'Written summary', 'Budget guidance'], actionLabel: 'Book a visit', actionLink: { type: 'email', target: SAMPLE_CONTACT.email } },
+        { name: 'Design', price: '$4,800', period: 'fixed fee', description: 'A complete design package, ready for builders to quote.', badge: 'Recommended', features: ['Concept and detailed design', 'Materials and finishes', 'Drawings for tender', 'Three review meetings'], actionLabel: 'Start a project', actionLink: { type: 'email', target: SAMPLE_CONTACT.email } },
+        { name: 'Full service', price: 'Custom', period: 'quoted after a visit', description: 'Design plus coordination through to handover.', badge: '', features: ['Everything in Design', 'Contractor coordination', 'Weekly site reports'], actionLabel: 'Talk to us', actionLink: { type: 'email', target: SAMPLE_CONTACT.email } }
       ],
       { titleField: 'name', max: 6 }
     )
@@ -47,26 +139,19 @@ export const pricing = managed({
     price: { nodeId: 'price', label: 'Price', styleControls: ['textStyle', 'color'] }
   },
   variantAxes: { tone: toneAxis(['lead']) },
+  examples: [
+    { description: 'Two lawn-care plans for a garden service', props: { eyebrow: 'Garden care', heading: 'A tidy garden, every fortnight', plans: [{ name: 'Lawn', price: '$45', period: 'per visit', description: 'Mowing, edging and clippings taken away.', features: ['Fortnightly visits', 'Edges trimmed'], actionLabel: 'Book a first visit' }, { name: 'Lawn and beds', price: '$70', period: 'per visit', description: 'The lawn, plus weeding and pruning.', badge: 'Recommended', features: ['Everything in Lawn', 'Beds weeded', 'Seasonal pruning'], actionLabel: 'Book a first visit' }] } }
+  ],
   build: (b) =>
     sectionShell(b, [
       headingBlock(b),
-      b.el('grid', 'ul', { name: 'Grid', styles: { base: { layout: 'grid', columns: 1, gap: tok('space.lg'), align: 'stretch' }, desktop: { columns: 3 } } }, [
-        b.repeat('plan-items', 'plans', [
-          b.el('plan', 'li', { name: 'Plan card', styles: { layout: 'stack', gap: tok('space.lg'), paddingBlock: tok('space.xl'), paddingInline: tok('space.xl'), background: tok('color.surface'), color: tok('color.text'), border: tok('border.default'), radius: tok('radius.lg') } }, [
-            b.el('plan-head', 'div', { name: 'Plan header', styles: { layout: 'stack', gap: tok('space.xs') } }, [
-              b.el('plan-title-row', 'div', { name: 'Title row', styles: { layout: 'row', justify: 'space-between', align: 'center', gap: tok('space.sm') } }, [
-                b.text('plan-name', 'h3', { $item: 'name' }, { name: 'Name', styles: { textStyle: tok('text.h3') } }),
-                b.text('badge', 'span', { $item: 'badge' }, { name: 'Badge', when: { $item: 'badge' }, styles: { fontSize: '0.75rem', fontWeight: '600', paddingBlock: '4px', paddingInline: '10px', radius: tok('radius.pill'), background: tok('color.brand'), color: tok('color.on-brand') } })
-              ]),
-              b.text('plan-text', 'p', { $item: 'description' }, { name: 'Description', when: { $item: 'description' }, styles: { ...mutedStyles, textStyle: tok('text.small') } })
-            ]),
-            b.el('price-row', 'p', { name: 'Price row', styles: { layout: 'row', align: 'baseline', gap: tok('space.xs'), wrap: true } }, [
-              b.text('price', 'span', { $item: 'price' }, { name: 'Price', styles: { textStyle: tok('text.stat') } }),
-              b.text('period', 'span', { $item: 'period' }, { name: 'Period', when: { $item: 'period' }, styles: { ...mutedStyles, textStyle: tok('text.small') } })
-            ]),
-            b.divider('plan-divider', { name: 'Divider' }),
-            b.rich('features', { $item: 'features' }, { name: 'Features', styles: { textStyle: tok('text.small') } }),
-            b.link('plan-action', { $item: 'actionLink' }, { $item: 'actionLabel' }, 'primary', { name: 'Action', when: { $item: 'actionLabel' }, styles: { marginBlockStart: 'auto', width: 'fill' } })
+      planGrid(b, [
+        planCard(b, [
+          // The price set large on the card's shared line, in figures of one width so prices compare (Custom CSS:
+          // text tokens carry no numeral style yet, docs/builder-gaps.md).
+          b.el('price-row', 'p', { name: 'Price row', styles: { layout: 'row', align: 'baseline', gap: tok('space.xs'), wrap: true } }, [
+            b.text('price', 'span', item('price'), { name: 'Price', styles: { textStyle: tok('text.stat'), customCss: 'font-variant-numeric: tabular-nums' } }),
+            b.text('period', 'span', item('period'), { name: 'Period', when: item('period'), styles: { ...mutedStyles, textStyle: tok('text.small') } })
           ])
         ])
       ])

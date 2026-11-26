@@ -104,6 +104,20 @@ as variables on `:root` (`builder/src/generator/index.ts:619-643`), so the theme
 paragraph breaking under `:lang(ja)`, `:lang(zh)` and `:lang(ko)`. The rule for components that
 follows: set tracking and caps through a text token, never as a literal on a node.
 
+### 6. No layout that follows how many items a list has
+
+**Missing.** A grid's columns are set per screen size or container range (`builder/src/shared/types.ts:33`), and the
+only count-free option is "as many as fit" (`repeat(auto-fit, …)`, `builder/src/shared/styles.ts:582-583`). Nothing
+lays a list out by how many items it holds: no scope or condition reads a list's length, and Custom CSS cannot hold a
+selector (`builder/src/shared/styles.ts:821-837`), so `:has(> :nth-child(4))` is out of reach too.
+
+**Evidence.** `pricing-grid-01` sets one plan at a single card's width, two or four plans two a row (so four sit two by
+two, never three and one), and three or more three a row
+(`reference/pagesugar/catalogue/components/pricing/pricing-grid-01/source/PricingGrid.svelte:48-57`).
+
+**Meanwhile.** `pricing.plans` and `pricing.toggle` lay plans out as many as fit from desktop up, three at most: two
+plans share the row, but four leave one on a second row and a single plan spans the content width.
+
 ---
 
 ## Expressible only through Custom CSS
