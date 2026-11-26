@@ -21,6 +21,24 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     props: { eyebrow: 'Interior design', heading: 'Rooms that work as well as they look', lead: 'We plan, source and install calm, durable interiors.', primaryLabel: 'Start a project', primaryLink: '/contact/', image: NO_IMAGE }
   },
   {
+    id: 'hero-screenshot-booking',
+    componentId: 'hero.screenshot',
+    keywords: ['hero', 'screenshot', 'product', 'app', 'software', 'booking', 'online', 'dashboard', 'tool', 'demo', 'landing'],
+    description: 'Opening section with a large framed screenshot of an online tool under the headline',
+    props: {
+      eyebrow: 'Online booking',
+      heading: 'Book a class, change it or cancel it, all from your phone',
+      lead: 'See every class for the week, how many places are left and who is teaching, then book in two taps.',
+      primaryLabel: 'See this week’s classes',
+      primaryLink: '/timetable/',
+      secondaryLabel: 'How booking works',
+      secondaryLink: '/booking/',
+      image: NO_IMAGE,
+      frameTitle: 'Timetable · This week',
+      caption: 'The timetable as members see it.'
+    }
+  },
+  {
     id: 'intro-page-services',
     componentId: 'intro.page',
     keywords: ['intro', 'about', 'services', 'pricing', 'inner', 'contact'],
@@ -201,6 +219,27 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
       plans: [
         { name: 'Starter', description: 'For one person getting organized.', monthlyPrice: '$12', monthlyNote: 'per month', annualPrice: '$120', annualNote: 'per year, billed once', features: 'Unlimited projects\nEmail support', actionLabel: 'Start free trial', actionLink: '/contact/' },
         { name: 'Team', description: 'For teams of up to twenty.', badge: 'Most popular', monthlyPrice: '$39', monthlyNote: 'per month', annualPrice: '$390', annualNote: 'per year, billed once', features: 'Everything in Starter\nShared workspaces\nPriority support', actionLabel: 'Start free trial', actionLink: '/contact/' }
+      ]
+    }
+  },
+  {
+    id: 'pricing-compare-cleaning',
+    componentId: 'pricing.compare',
+    keywords: ['compare', 'comparison', 'pricing', 'plans', 'packages', 'features', 'included', 'table', 'matrix', 'tiers'],
+    description: 'Three cleaning packages compared feature by feature, the middle one recommended',
+    variants: { highlight: 'two' },
+    props: {
+      eyebrow: 'Home cleaning',
+      heading: 'What each visit includes',
+      lead: 'Every visit is the same two cleaners, with our own products and equipment.',
+      planOne: { name: 'Regular', price: '$95', period: 'Per visit, fortnightly', actionLabel: 'Book regular cleans', actionLink: '/book/' },
+      planTwo: { name: 'Deep clean', price: '$240', period: 'One visit, about five hours', actionLabel: 'Book a deep clean', actionLink: '/book/' },
+      planThree: { name: 'Moving out', price: '$320', period: 'Empty homes, up to three bedrooms', actionLabel: 'Ask for a quote', actionLink: '/contact/' },
+      features: [
+        { feature: 'Kitchen and bathrooms', one: 'included', two: 'included', three: 'included' },
+        { feature: 'Inside the oven and fridge', one: 'excluded', two: 'included', three: 'included' },
+        { feature: 'Windows', one: 'text', oneNote: 'Inside only', two: 'text', twoNote: 'Inside and sills', three: 'included' },
+        { feature: 'Carpets steam-cleaned', one: 'excluded', two: 'excluded', twoNote: 'Add $60', three: 'included' }
       ]
     }
   },

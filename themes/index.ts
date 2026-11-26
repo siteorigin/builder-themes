@@ -5,6 +5,7 @@
 import type { AuthoredPack } from '@catalogue/pack';
 import { FOUNDATION } from './foundation/pack';
 import { heroCentered, heroSplit, pageIntro } from './foundation/heroes';
+import { heroScreenshot } from './foundation/screenshot-hero';
 import { articleHeader, carousel, container, featuresGrid, gallery, mediaSplit, newsList, pageList, splitLayout, stats, stepsMedia, tabsShowcase, textSection } from './foundation/content';
 import { blogFeatured, blogGrid, blogList } from './foundation/blog';
 import { processSteps } from './foundation/process-steps';
@@ -14,6 +15,7 @@ import { contact, cta, faq, pricing, pricingToggle } from './foundation/conversi
 import { footer, header } from './foundation/shell';
 import { contactForm, signupForm } from './foundation/form';
 import { dataTable } from './foundation/table';
+import { pricingCompare } from './foundation/pricing-compare';
 import { siteSearch } from './foundation/search';
 import { video, videoBlock } from './foundation/video';
 import { calloutBox, featureCard, statCard, testimonialCard } from './foundation/blocks';
@@ -24,6 +26,7 @@ export const FOUNDATION_PACK: AuthoredPack = FOUNDATION.define([
   footer,
   heroCentered,
   heroSplit,
+  heroScreenshot,
   pageIntro,
   articleHeader,
   logoStrip,
@@ -39,6 +42,7 @@ export const FOUNDATION_PACK: AuthoredPack = FOUNDATION.define([
   team,
   pricing,
   pricingToggle,
+  pricingCompare,
   dataTable,
   faq,
   pageList,

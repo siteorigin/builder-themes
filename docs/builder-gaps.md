@@ -273,6 +273,46 @@ numbers would not.
 
 Filed with §12 as siteorigin/builder#1017.
 
+### 15. No art direction for an image
+
+**Missing.** An image value is one library asset, its alternative text and a decorative flag
+(`builder/src/shared/types.ts:110-114`). The generated `<picture>` offers only format copies of that one asset
+(WebP, AVIF: `builder/src/generator/runtime-files.ts:84-104`), never a different crop or file for a size. So a
+section cannot show a phone a different picture from a laptop.
+
+**Evidence.** `hero-product-screenshot-01` takes a `narrow` crop under 640 px and a `medium` view under 1024 px, because
+a desktop screenshot shrunk to a 360 px screen is unreadable
+(`reference/pagesugar/catalogue/components/heroes/hero-product-screenshot-01/source/ProductScreenshotHero.svelte:21-26`,
+`:196-212`).
+
+**Meanwhile.** `hero.screenshot` gives its picture a taller ratio on a phone (4:3 against 16:10), so `object-fit: cover`
+shows a larger part of it around the author's Image focus. A real crop per size wants an optional second image (or a
+crop per size) on an image value, written as a `<source media>` in the generated `<picture>`.
+
+### 16. No table in a managed definition
+
+**Missing.** A managed element's tag is one of `ELEMENT_TAGS` and a text node's one of `TEXT_TAGS`
+(`builder/src/shared/types.ts:400-405`): there is no `table`, `thead`, `tbody`, `tr`, `th` or `td`, and no `scope`
+attribute, so a definition cannot give its cells column and row headers. Only the `data.table` code component writes a
+real table (`themes/foundation/table.ts`), and it holds plain text. Nor can a definition hide text visually while
+keeping it for screen readers (no visually-hidden option; Builder's own `.so-visually-hidden` class is for its generated
+controls). And a list item's fields are single values (`builder/src/shared/types.ts:325-331`), so a row cannot hold
+one value per item of another list.
+
+**Evidence.** `pricing-comparison-table-01` is a native table with a caption, a column header per plan, a row header
+per feature and a row group per section, every mark with a text equivalent
+(`reference/pagesugar/catalogue/components/pricing/pricing-comparison-table-01/source/PricingComparisonTable.svelte:201-438`).
+
+**Meanwhile.** `pricing.compare` lays each row out as the same grid (the feature in a start column, one equal column per
+plan) and writes its values as a description list: each value's term is its plan's name, shown on a phone where the
+values stack and kept for screen readers from tablet up by a visually-hidden recipe from allowlisted declarations
+(`position: absolute`, a 1 px box, `clip-path: inset(50%)`). The marks are icons named by the section's Included and
+Not included labels. Its plans are three fixed columns (the third shown while it has a name), each row holding one value
+per plan; PageSugar's row groups and sticky plan row are left out. A managed table (table tags with header scopes, a
+row list bound to a column list) would let it become a real table with no change to what an author edits.
+
+Filed as siteorigin/builder#1019.
+
 ---
 
 ## Expressible only through Custom CSS
