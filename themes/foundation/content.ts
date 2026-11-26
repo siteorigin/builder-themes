@@ -380,39 +380,100 @@ export const tabsShowcase = managed({
     // Tabs 3 to 6 are there while their labels are; each one's panel is the only child of a wrapper shown on the same
     // condition, so a placement has both or neither.
     const shownIf = (n: ShowcaseTab) => (n > 2 ? { when: field(n, 'label') } : {});
+    // PageSugar's feature tabs (`feature-tabs-01`): a row of underlined text tabs on a hairline, over a panel that sets
+    // its copy in the narrower column beside a framed picture in the wider one. The tabs take the section's own ink (so
+    // they read on every tone) at the interactive label weight; the one chosen is underlined by the theme, the others
+    // underline on hover, both at one offset so the chosen tab's line does not jump under the pointer.
     const tabs = SHOWCASE_TABS.map((n) =>
-      b.link(`tab-${n}`, NO_LINK, field(n, 'label'), 'secondary', {
+      b.link(`tab-${n}`, NO_LINK, field(n, 'label'), 'plain', {
         name: `Tab ${n}`,
         icon: field(n, 'icon'),
         stateAction: { state: 'tab', op: 'set', value: `tab${n}` },
         ...shownIf(n),
-        styles: { flexShrink: 0 }
+        styles: { layout: 'row', align: 'center', minHeight: '44px', flexShrink: 0, textStyle: tok('text.body'), fontWeight: '500', customCss: 'white-space: nowrap; text-underline-offset: 0.35em' }
       })
     );
     const panels = SHOWCASE_TABS.map((n) =>
       b.el(`panel-wrap-${n}`, 'div', { name: `Tab ${n}`, collapseEmpty: true, ...shownIf(n) }, [
-        b.el(`panel-${n}`, 'div', { name: `Tab ${n} panel`, when: eq(uiState('tab'), `tab${n}`), styles: { base: { layout: 'grid', columns: 1, gap: tok('space.2xl'), align: 'center' }, desktop: { columns: 2, gap: tok('space.3xl') } } }, [
-          b.el(`media-${n}`, 'figure', { name: 'Media' }, [b.image(`image-${n}`, field(n, 'image'), { name: 'Image', styles: { aspectRatio: '4/3', radius: tok('radius.lg'), objectFit: 'cover' } })]),
-          b.el(`content-${n}`, 'div', { name: 'Content', styles: { layout: 'stack', gap: tok('space.lg'), align: 'start' } }, [
-            b.text(`heading-${n}`, 'h3', field(n, 'heading'), { name: 'Heading', when: field(n, 'heading'), styles: { textStyle: tok('text.h3') } }),
-            b.rich(`copy-${n}`, field(n, 'copy'), { name: 'Text', styles: { ...mutedStyles, textStyle: tok('text.body') } }),
-            b.link(`action-${n}`, field(n, 'actionLink'), field(n, 'actionLabel'), 'text', { name: 'Action', when: field(n, 'actionLabel') })
-          ])
-        ])
+        b.el(
+          `panel-${n}`,
+          'div',
+          {
+            name: `Tab ${n} panel`,
+            when: eq(uiState('tab'), `tab${n}`),
+            // From a tablet up, copy in five parts and the picture in seven, so the copy's measure sets its width and the
+            // picture leads; a phone stacks the copy above the picture.
+            styles: {
+              base: { layout: 'grid', columns: 1, gap: tok('space.xl'), align: 'start' },
+              tablet: { gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)' },
+              desktop: { gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', gap: tok('space.3xl') }
+            }
+          },
+          [
+            // The copy starts a little below the frame's top edge, level with the picture inside it.
+            b.el(`content-${n}`, 'div', { name: 'Content', styles: { base: { layout: 'stack', align: 'start' }, tablet: { paddingBlockStart: tok('space.xl') }, desktop: { paddingBlockStart: tok('space.xl') } } }, [
+              b.text(`heading-${n}`, 'h3', field(n, 'heading'), { name: 'Heading', when: field(n, 'heading'), styles: { textStyle: tok('text.h3'), marginBlockEnd: tok('space.md') } }),
+              b.rich(`copy-${n}`, field(n, 'copy'), { name: 'Text', styles: { ...mutedStyles, textStyle: tok('text.body'), maxWidth: '30em' } }),
+              // A thumb-sized target: its label centred in 44px, so the step above it reads as the larger one.
+              b.link(`action-${n}`, field(n, 'actionLink'), field(n, 'actionLabel'), 'text', { name: 'Action', when: field(n, 'actionLabel'), styles: { minHeight: '44px', marginBlockStart: tok('space.md') } })
+            ]),
+            // The framed picture: a hairline frame with the section's one elevation, holding the picture at a fixed ratio
+            // (so tabs share a height) with corners that share the frame's centre.
+            b.el(
+              `media-${n}`,
+              'figure',
+              {
+                name: 'Media',
+                styles: {
+                  paddingBlock: tok('space.xs'),
+                  paddingInline: tok('space.xs'),
+                  radius: tok('radius.lg'),
+                  // A lift of the ground's own ink, so the frame reads on every tone.
+                  background: 'color-mix(in srgb, currentColor 4%, transparent)',
+                  border: '1px solid color-mix(in srgb, currentColor 12%, transparent)',
+                  shadow: tok('shadow.md'),
+                  minWidth: '0px'
+                }
+              },
+              [
+                b.image(`image-${n}`, field(n, 'image'), {
+                  name: 'Image',
+                  styles: { aspectRatio: '4/3', radius: `calc(var(${tokenVar('radius.lg')}) - var(${tokenVar('space.xs')}))`, objectFit: 'cover' }
+                })
+              ]
+            )
+          ]
+        )
       ])
     );
     return sectionShell(b, [
       headingBlock(b),
-      b.el('showcase', 'div', { name: 'Showcase', styles: { layout: 'stack', gap: tok('space.xl') } }, [
-        // On a phone the tabs stay on one line and scroll sideways; from a tablet up they wrap. The padding keeps the
-        // focus ring of a tab inside the scrolling row.
+      // The panel a step closer to its tabs on a phone, where the picture stacks under the copy.
+      b.el('showcase', 'div', { name: 'Showcase', styles: { base: { layout: 'stack', gap: tok('space.xl') }, tablet: { gap: tok('space.2xl') }, desktop: { gap: tok('space.2xl') } } }, [
+        // The tabs stay on one line and scroll sideways when they outgrow the row (a fade at the scrolling edge waits
+        // for masks, docs/builder-gaps.md §2). The hairline under them runs the full width; the padding keeps a tab's
+        // focus ring (2px, 3px out) inside the scrolling row. Closer together on a phone, so more of the next label shows.
         b.el(
           'tab-list',
           'div',
           {
             name: 'Tab list',
             ariaLabel: prop('heading'),
-            styles: { base: { layout: 'row', wrap: false, gap: tok('space.xs'), align: 'center', paddingBlock: tok('space.2xs'), paddingInline: tok('space.2xs'), marginInline: `calc(-1 * var(${tokenVar('space.2xs')}))`, customCss: 'overflow-x: auto' }, tablet: { wrap: true }, desktop: { wrap: true } }
+            styles: {
+              base: {
+                layout: 'row',
+                wrap: false,
+                gap: tok('space.md'),
+                align: 'center',
+                paddingBlock: tok('space.xs'),
+                paddingInline: tok('space.xs'),
+                marginInline: `calc(-1 * var(${tokenVar('space.xs')}))`,
+                borderBlockEnd: '1px solid color-mix(in srgb, currentColor 14%, transparent)',
+                customCss: 'overflow-x: auto'
+              },
+              tablet: { gap: tok('space.xl') },
+              desktop: { gap: tok('space.xl') }
+            }
           },
           tabs
         ),
