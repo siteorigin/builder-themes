@@ -333,6 +333,8 @@ figures of one width, with the words before and after it on its baseline. A pric
 a locale, formatted by the generator into a symbol and a number a design can style apart) would carry the raised symbol
 and the isolation; the authors' free text ("Custom", "Quoted") would need to stay possible beside it.
 
+The isolation half is siteorigin/builder#1007.
+
 ### 18. A scrim cannot take the theme's colours
 
 **Missing.** A background image's scrim is a colour or one gradient of colours spelled out in full (hex, `rgb()`,
@@ -351,6 +353,8 @@ and its scrim to the root's Background image in the inspector; its fixtures spel
 sections' colour and set a stronger one for phones. A scrim that accepts colour tokens (resolved by the generator, so
 the browser never drops the picture over a missing variable) would let a theme ship overlay presets that follow Site
 styles.
+
+Filed as siteorigin/builder#1021.
 
 ---
 
