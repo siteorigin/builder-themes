@@ -10,6 +10,7 @@ import { articleHeader, carousel, container, featuresGrid, gallery, mediaSplit, 
 import { blogFeatured, blogGrid, blogList } from './foundation/blog';
 import { processSteps } from './foundation/process-steps';
 import { featuresBento } from './foundation/bento';
+import { featuresAlternating } from './foundation/alternating-features';
 import { logoStrip, team, testimonials } from './foundation/people';
 import { contact, cta, faq, pricing, pricingToggle } from './foundation/conversion';
 import { footer, header } from './foundation/shell';
@@ -19,6 +20,8 @@ import { pricingCompare } from './foundation/pricing-compare';
 import { siteSearch } from './foundation/search';
 import { video, videoBlock } from './foundation/video';
 import { calloutBox, featureCard, statCard, testimonialCard } from './foundation/blocks';
+import { downloadList } from './foundation/download';
+import { factList } from './foundation/facts';
 import { makeAltPack } from './foundation-alt';
 
 export const FOUNDATION_PACK: AuthoredPack = FOUNDATION.define([
@@ -33,6 +36,7 @@ export const FOUNDATION_PACK: AuthoredPack = FOUNDATION.define([
   featuresGrid,
   featuresBento,
   mediaSplit,
+  featuresAlternating,
   tabsShowcase,
   stepsMedia,
   processSteps,
@@ -64,6 +68,8 @@ export const FOUNDATION_PACK: AuthoredPack = FOUNDATION.define([
   statCard,
   testimonialCard,
   calloutBox,
+  downloadList,
+  factList,
   signupForm,
   videoBlock
 ]);

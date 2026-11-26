@@ -106,6 +106,22 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     }
   },
   {
+    id: 'features-alternating-garden',
+    componentId: 'features.alternating',
+    keywords: ['features', 'services', 'tour', 'alternating', 'zigzag', 'rows', 'image', 'photo', 'what', 'offer', 'how', 'works'],
+    description: 'A tour of two to six services or features, each a title and text beside a large picture; each row says which side its picture takes ("end" or "start"), alternating from row to row',
+    props: {
+      eyebrow: 'Garden care',
+      heading: 'A garden looked after through the year',
+      lead: 'One team visits every fortnight from March to October and once a month through winter.',
+      items: [
+        { eyebrow: 'Spring', title: 'Beds cleared and fed', text: 'We cut back last year’s growth, mulch every bed and plant out anything you have started indoors.', image: NO_IMAGE, side: 'end' },
+        { eyebrow: 'Summer', title: 'Lawns, hedges and watering', text: 'Mowing on every visit, hedges cut twice and a watering plan for the weeks you are away.', image: NO_IMAGE, side: 'start' },
+        { eyebrow: 'Autumn and winter', title: 'Ready for next year', text: 'Leaves cleared, tender plants lifted and a short list of what we would change in spring.', image: NO_IMAGE, side: 'end', linkLabel: 'Ask for a quote', link: '/contact/' }
+      ]
+    }
+  },
+  {
     id: 'steps-media-process',
     componentId: 'content.steps-media',
     keywords: ['process', 'steps', 'how', 'works', 'stages', 'tour', 'journey', 'approach'],
@@ -413,5 +429,33 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     keywords: ['search', 'find', 'look up', 'lookup', 'portfolio', 'projects', 'archive', 'directory'],
     description: 'A search box visitors use to find a page by its name or the words on it',
     props: { eyebrow: 'Portfolio', heading: 'Find a project', lead: 'Search every project by name, place or material.', label: 'Search projects', placeholder: 'For example: walnut table', buttonLabel: 'Search' }
+  },
+  {
+    id: 'block-download-menus',
+    componentId: 'block.download',
+    keywords: ['download', 'downloads', 'file', 'files', 'pdf', 'menu', 'menus', 'brochure', 'price list', 'form', 'document'],
+    description: 'A block listing files to download (menus, price lists, forms), each with its format and size; link each to a document',
+    props: {
+      heading: 'Menus',
+      files: [
+        { title: 'Lunch, Tuesday to Saturday', format: 'PDF', size: '220 KB', description: '' },
+        { title: 'Dinner', format: 'PDF', size: '310 KB', description: 'Changes with the season.' },
+        { title: 'Allergens for every dish', format: 'PDF', size: '95 KB', description: '' }
+      ]
+    }
+  },
+  {
+    id: 'block-facts-hours',
+    componentId: 'block.facts',
+    keywords: ['hours', 'opening', 'times', 'facts', 'details', 'specification', 'at a glance', 'summary', 'key', 'info'],
+    description: 'A block of labels and values, such as opening hours or a course’s details; a value can link (a phone number, a map)',
+    props: {
+      heading: 'Opening hours',
+      items: [
+        { label: 'Monday to Friday', value: '8am – 6pm' },
+        { label: 'Saturday', value: '9am – 1pm' },
+        { label: 'Sunday', value: 'Closed' }
+      ]
+    }
   }
 ];

@@ -1,0 +1,301 @@
+{
+  "dental-hours": {
+    "props": {
+      "heading": "Opening hours",
+      "items": [
+        {
+          "label": "Monday to Thursday",
+          "value": "8am – 8pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Friday",
+          "value": "8am – 5pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Saturday",
+          "value": "9am – 1pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Sunday",
+          "value": "Closed",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Emergencies",
+          "value": "+1 555 0177",
+          "link": {
+            "type": "tel",
+            "target": "+15550177"
+          }
+        }
+      ]
+    }
+  },
+  "course-stacked": {
+    "props": {
+      "heading": "Beginners’ pottery, autumn term",
+      "items": [
+        {
+          "label": "When",
+          "value": "Thursday evenings, 7pm – 9pm\n2 October to 4 December",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Where",
+          "value": "The Kiln Room, 4 Mill Yard",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/map"
+          }
+        },
+        {
+          "label": "Cost",
+          "value": "£180 for ten sessions, clay and firing included",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "stacked",
+      "tone": "muted"
+    }
+  },
+  "property-grid": {
+    "props": {
+      "heading": "The flat",
+      "items": [
+        {
+          "label": "Bedrooms",
+          "value": "2",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Floor area",
+          "value": "68 m²",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Floor, and how you reach it",
+          "value": "Third, with a lift",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Heating",
+          "value": "Gas central heating",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Parking",
+          "value": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Available",
+          "value": "From 1 March",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "grid"
+    }
+  },
+  "long-copy": {
+    "props": {
+      "heading": "Everything you need to know before your child’s first swimming lesson at Riverside Community Pool",
+      "items": [
+        {
+          "label": "What to bring on the first day of term",
+          "value": "A swimming costume, a towel, goggles if they like them and a bottle of water. Long hair tied back or under a cap.",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Changing",
+          "value": "Family changing rooms by the main entrance; parents of children under eight may come in to help.",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Booking reference format",
+          "value": "RCP-2026-AUTUMN-THURSDAY-0471-STAGE3",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "sparse": {
+    "props": {
+      "heading": "",
+      "items": [
+        {
+          "label": "Open",
+          "value": "Every day",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "dark": {
+    "props": {
+      "items": [
+        {
+          "label": "Fee",
+          "value": "$350, fixed",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Time in your home",
+          "value": "Two hours",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Studio",
+          "value": "hello@example.com",
+          "link": {
+            "type": "email",
+            "target": "hello@example.com"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "heading": "الاستشارة باختصار",
+      "items": [
+        {
+          "label": "الرسوم",
+          "value": "350 دولارًا، ثابتة",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "المدة في منزلك",
+          "value": "ساعتان",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "ما تحصل عليه",
+          "value": "ملخص مكتوب وتوجيه بشأن الميزانية خلال أسبوع",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "الهاتف",
+          "value": "+1 555 0134",
+          "link": {
+            "type": "tel",
+            "target": "+15550134"
+          }
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "heading": "ご相談の概要",
+      "items": [
+        {
+          "label": "料金",
+          "value": "350ドル（定額）",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "ご自宅での時間",
+          "value": "二時間",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "お届けするもの",
+          "value": "一週間以内に、書面のまとめとご予算の目安",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "営業時間",
+          "value": "月曜〜金曜、午前9時〜午後5時",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  }
+}
