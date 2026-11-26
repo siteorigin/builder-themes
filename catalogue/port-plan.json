@@ -1,0 +1,1107 @@
+{
+  "notes": [
+    "One entry per PageSugar component (reference/pagesugar/catalogue/components/<category>/<slug>). We port the design craft, never the code: every port is a managed definition authored with the DSL, or a change to a code component Foundation already ships.",
+    "decision: upgrade = refine an existing Foundation component (target is its componentId); new = a new section every shipped theme must implement (target is the proposed componentId); block = a new compact insertAs: \"element\" block; skip = does not belong in a brochure-site builder, or Builder already does it.",
+    "Two targets are not components: theme.tokens means the theme's text, space and radius tokens (themes/<id>/tokens.ts), and theme.base means the theme's baseCss primitives (.so-btn, .so-link, .so-rich, focus). Port those first: every component reads them.",
+    "Several PageSugar components land on one target (see sharedTargets). Port them together as one issue per target, read as one brief, so the target gets one coherent design rather than five patches.",
+    "shell.header, contact.form, block.signup and site.search are kind: \"code\" in Foundation. Their craft goes into Foundation's source, and other themes restyle them through baseCss, because an installed pack may not bring code of its own (builder/src/main/packs/loader.ts:323).",
+    "Upgrades that add a property, part, slot or variant option (footer social and legal links, a footer layout option, a hero note) change the contract, so they land in every shipped theme in the same pull request (tests/themes.test.ts).",
+    "priority: 1 = port first (tokens, base primitives and the sections nearly every site places), 2 = next, 3 = when there is time. Skips carry priority 3 and need no work.",
+    "Gaps found while planning (marquee, edge masks, entry motion for revealed content, pressed-state movement) are in docs/builder-gaps.md; the logo strip ports its static layout only."
+  ],
+  "summary": {
+    "total": 111,
+    "byDecision": {
+      "upgrade": 48,
+      "skip": 55,
+      "block": 2,
+      "new": 6
+    },
+    "byPriority": {
+      "1": 18,
+      "2": 25,
+      "3": 68
+    },
+    "portFirst": [
+      "action-button-01 -> theme.base",
+      "cta-section-01 -> cta.banner",
+      "feature-grid-01 -> features.grid",
+      "feature-tabs-01 -> tabs.showcase",
+      "footer-multi-column-01 -> shell.footer",
+      "faq-accordion-01 -> faq.list",
+      "hero-split-media-01 -> hero.split",
+      "hero-text-first-01 -> hero.centered",
+      "section-heading-01 -> intro.page",
+      "dropdown-nav-01 -> shell.header",
+      "mobile-nav-drawer-01 -> shell.header",
+      "site-header-01 -> shell.header",
+      "pricing-billing-toggle-01 -> pricing.toggle",
+      "pricing-grid-01 -> pricing.plans",
+      "customer-logo-strip-01 -> logos.strip",
+      "results-statistics-01 -> stats.row",
+      "testimonial-grid-01 -> testimonials.grid",
+      "heading-01 -> theme.tokens"
+    ],
+    "newComponents": [
+      "block.download",
+      "features.alternating",
+      "content.steps",
+      "faq.grouped",
+      "hero.screenshot",
+      "features.bento",
+      "pricing.compare",
+      "block.facts"
+    ],
+    "sharedTargets": {
+      "theme.base": [
+        "action-button-01",
+        "text-link-01"
+      ],
+      "tabs.showcase": [
+        "feature-tabs-01",
+        "content-tabs-01"
+      ],
+      "shell.footer": [
+        "footer-legal-links-01",
+        "footer-minimal-01",
+        "footer-multi-column-01",
+        "footer-newsletter-01",
+        "footer-social-links-01"
+      ],
+      "contact.form": [
+        "form-field-01",
+        "checkbox-01",
+        "radio-group-01",
+        "email-field-01",
+        "text-field-01",
+        "textarea-field-01"
+      ],
+      "layout.section": [
+        "full-bleed-section-01",
+        "section-wrapper-01"
+      ],
+      "layout.split": [
+        "sidebar-layout-01",
+        "split-layout-01"
+      ],
+      "shell.header": [
+        "announcement-bar-01",
+        "dropdown-nav-01",
+        "mobile-nav-drawer-01",
+        "primary-nav-01",
+        "site-header-01",
+        "brand-lockup-01"
+      ],
+      "pricing.plans": [
+        "price-display-01",
+        "pricing-grid-01"
+      ],
+      "theme.tokens": [
+        "body-text-01",
+        "heading-01",
+        "lead-paragraph-01"
+      ]
+    }
+  },
+  "components": [
+    {
+      "slug": "action-button-01",
+      "category": "buttons",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "theme.base",
+      "priority": 1,
+      "reason": "Every section's buttons are the theme's .so-btn primitives in baseCss; its sizes, tone-change hover, press and pending rules set them."
+    },
+    {
+      "slug": "button-group-01",
+      "category": "buttons",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Builder places buttons in a row or stack element; an attached segmented strip is app UI."
+    },
+    {
+      "slug": "copy-button-01",
+      "category": "buttons",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Clipboard control for app UI and docs; nothing a brochure section needs, and it needs code."
+    },
+    {
+      "slug": "download-link-01",
+      "category": "buttons",
+      "kind": "control",
+      "decision": "block",
+      "target": "block.download",
+      "priority": 3,
+      "reason": "Brochure sites share menus, price lists and forms as files; a row showing name, format and size suits a document link."
+    },
+    {
+      "slug": "floating-action-01",
+      "category": "buttons",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "A fixed corner action covers content on phones; the style vocabulary has no fixed position, and a sticky header already holds the one action."
+    },
+    {
+      "slug": "icon-button-01",
+      "category": "buttons",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Icon-only buttons are Builder runtime chrome (carousel, viewer, menu toggle), styled in baseCss."
+    },
+    {
+      "slug": "load-more-button-01",
+      "category": "buttons",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Builder paginates collection lists itself; there is no client-side paging to drive."
+    },
+    {
+      "slug": "print-button-01",
+      "category": "buttons",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Needs script and a print-prepared page; base CSS already makes every page print as a handout."
+    },
+    {
+      "slug": "share-button-01",
+      "category": "buttons",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Web Share and clipboard need code; a plain link list in the footer covers sharing."
+    },
+    {
+      "slug": "split-button-01",
+      "category": "buttons",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "App control (default action plus menu); a brochure section has one primary action."
+    },
+    {
+      "slug": "text-link-01",
+      "category": "buttons",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "theme.base",
+      "priority": 2,
+      "reason": "Its drawn underline, hover thickening and wrapped focus ring belong to .so-link, .so-plain-link and .so-rich a in baseCss."
+    },
+    {
+      "slug": "toggle-button-01",
+      "category": "buttons",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Pressed-state control for app UI; pricing.toggle and tabs already cover the brochure uses."
+    },
+    {
+      "slug": "toggle-group-01",
+      "category": "buttons",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Segmented app control; the billing switch craft comes from pricing-billing-toggle-01 instead."
+    },
+    {
+      "slug": "cta-section-01",
+      "category": "calls-to-action",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "cta.banner",
+      "priority": 1,
+      "reason": "Dark band, display headline, one filled action and a text-link secondary: the closing section most pages end on."
+    },
+    {
+      "slug": "newsletter-signup-01",
+      "category": "calls-to-action",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "block.signup",
+      "priority": 2,
+      "reason": "Field and button as one control row and the band treatment; block.signup is code, so craft lands in its source and theme baseCss."
+    },
+    {
+      "slug": "alternating-features-01",
+      "category": "features",
+      "kind": "section",
+      "decision": "new",
+      "target": "features.alternating",
+      "priority": 3,
+      "reason": "A list-driven product tour that swaps the media side row by row; today authors stack content.media and alternate it by hand."
+    },
+    {
+      "slug": "feature-card-01",
+      "category": "features",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "block.feature",
+      "priority": 2,
+      "reason": "Optional framed image, title badge and a detail link pinned to the foot so a row of cards lines up."
+    },
+    {
+      "slug": "feature-grid-01",
+      "category": "features",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "features.grid",
+      "priority": 1,
+      "reason": "Hairline-ruled panel of cells instead of three bordered cards, rows aligned by subgrid; the most placed content section."
+    },
+    {
+      "slug": "feature-spotlight-01",
+      "category": "features",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "content.media",
+      "priority": 2,
+      "reason": "One capability beside a large framed image with check-marked points: content.media's structure with better framing and list craft."
+    },
+    {
+      "slug": "feature-tabs-01",
+      "category": "features",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "tabs.showcase",
+      "priority": 1,
+      "reason": "Underline tab row over a framed product surface; same anatomy as tabs.showcase."
+    },
+    {
+      "slug": "process-steps-01",
+      "category": "features",
+      "kind": "section",
+      "decision": "new",
+      "target": "content.steps",
+      "priority": 2,
+      "reason": "Numbered \"How it works\" steps with a rule between markers; content.steps-media is interactive and needs a picture per step."
+    },
+    {
+      "slug": "footer-legal-links-01",
+      "category": "footers",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "shell.footer",
+      "priority": 2,
+      "reason": "Small-print row of policy links beside the copyright; adds a legal links list to shell.footer in every theme."
+    },
+    {
+      "slug": "footer-minimal-01",
+      "category": "footers",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "shell.footer",
+      "priority": 2,
+      "reason": "One-band footer as a layout option of shell.footer, beside the multi-column default."
+    },
+    {
+      "slug": "footer-multi-column-01",
+      "category": "footers",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "shell.footer",
+      "priority": 1,
+      "reason": "Brand block and headed link columns hung from one rule over a small-print row; the default footer structure."
+    },
+    {
+      "slug": "footer-newsletter-01",
+      "category": "footers",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "shell.footer",
+      "priority": 3,
+      "reason": "A signup led footer would need a form inside the shell (a slot or a code change); port its rhythm only for now."
+    },
+    {
+      "slug": "footer-social-links-01",
+      "category": "footers",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "shell.footer",
+      "priority": 2,
+      "reason": "Monochrome social marks on even square targets; adds a social links list to shell.footer in every theme."
+    },
+    {
+      "slug": "form-field-01",
+      "category": "form-structure",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "contact.form",
+      "priority": 2,
+      "reason": "Label, hint, error, control order and the error rule; contact.form is code, so the craft goes into its field styles."
+    },
+    {
+      "slug": "faq-accordion-01",
+      "category": "help",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "faq.list",
+      "priority": 1,
+      "reason": "Hairline list with the heading in a start rail on wide screens; same contract as faq.list."
+    },
+    {
+      "slug": "grouped-faq-01",
+      "category": "help",
+      "kind": "section",
+      "decision": "new",
+      "target": "faq.grouped",
+      "priority": 3,
+      "reason": "Questions under named topics with a jump index; faq.list holds one flat list and long help pages need groups."
+    },
+    {
+      "slug": "hero-product-screenshot-01",
+      "category": "heroes",
+      "kind": "section",
+      "decision": "new",
+      "target": "hero.screenshot",
+      "priority": 2,
+      "reason": "Headline above a large framed screenshot wider than the copy; hero.centered has no image and hero.split puts it beside."
+    },
+    {
+      "slug": "hero-split-media-01",
+      "category": "heroes",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "hero.split",
+      "priority": 1,
+      "reason": "Copy beside media that reserves its ratio and swaps sides; same contract as hero.split (video aside)."
+    },
+    {
+      "slug": "hero-text-first-01",
+      "category": "heroes",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "hero.centered",
+      "priority": 1,
+      "reason": "Type-only opener with a note under the actions; its scale, measure and start alignment refine hero.centered."
+    },
+    {
+      "slug": "aspect-ratio-frame-01",
+      "category": "layout",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Builder images already take an aspect ratio, fit and focus point; the crop-marked placeholder is Builder's own."
+    },
+    {
+      "slug": "bento-grid-01",
+      "category": "layout",
+      "kind": "section",
+      "decision": "new",
+      "target": "features.bento",
+      "priority": 2,
+      "reason": "Asymmetric grid with authored spans and media in each cell; Signal fakes one span in baseCss, which should be a contract."
+    },
+    {
+      "slug": "card-shell-01",
+      "category": "layout",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "A generic card primitive; in Builder a card is a part of each component, styled by the theme."
+    },
+    {
+      "slug": "cluster-layout-01",
+      "category": "layout",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "A wrapping row is a layout style (layout row, wrap, gap) on any element."
+    },
+    {
+      "slug": "full-bleed-section-01",
+      "category": "layout",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "layout.section",
+      "priority": 3,
+      "reason": "Edge-to-edge colour or image with an overlay and safe minimum heights; layout.section has background image and scrim already."
+    },
+    {
+      "slug": "inset-panel-01",
+      "category": "layout",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "block.callout",
+      "priority": 2,
+      "reason": "Tinted note or warning with an icon hung on the first line; refines block.callout, minus the accent strip."
+    },
+    {
+      "slug": "page-container-01",
+      "category": "layout",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "The section shell's container and the container.* tokens already do this."
+    },
+    {
+      "slug": "responsive-grid-01",
+      "category": "layout",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Grid layout, auto-fit column sizes and container ranges are style properties."
+    },
+    {
+      "slug": "section-divider-01",
+      "category": "layout",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Builder has divider nodes and its own wave and slant band shapes between sections."
+    },
+    {
+      "slug": "section-heading-01",
+      "category": "layout",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "intro.page",
+      "priority": 1,
+      "reason": "Eyebrow, heading, bounded description and trailing action; its craft goes into headingBlock in common.ts, which every section and intro.page share."
+    },
+    {
+      "slug": "section-wrapper-01",
+      "category": "layout",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "layout.section",
+      "priority": 2,
+      "reason": "Tones, spacing presets and same-tone neighbours merging into one band; sets the rhythm rules for sectionShell."
+    },
+    {
+      "slug": "sidebar-layout-01",
+      "category": "layout",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "layout.split",
+      "priority": 3,
+      "reason": "Main column beside a sticky sidebar parted by one hairline; layout.split's wide ratio and pinned secondary."
+    },
+    {
+      "slug": "site-shell-01",
+      "category": "layout",
+      "kind": "section",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Builder generates the page shell (skip link, landmarks, header offset) itself."
+    },
+    {
+      "slug": "split-layout-01",
+      "category": "layout",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "layout.split",
+      "priority": 3,
+      "reason": "Proportional columns with a chosen stacking order; checks layout.split's ratios and phone order."
+    },
+    {
+      "slug": "stack-layout-01",
+      "category": "layout",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "A vertical stack with a gap is a layout style."
+    },
+    {
+      "slug": "sticky-region-01",
+      "category": "layout",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Sticky below the header is a style Builder already has (STICKY_BELOW_HEADER)."
+    },
+    {
+      "slug": "announcement-bar-01",
+      "category": "navigation",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "shell.header",
+      "priority": 2,
+      "reason": "Thin notice band above the header; shell.header already has the notice, which takes this craft."
+    },
+    {
+      "slug": "dropdown-nav-01",
+      "category": "navigation",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "shell.header",
+      "priority": 1,
+      "reason": "Compact dropdown panels with descriptions and the popover elevation; shell.header links already have sub-links."
+    },
+    {
+      "slug": "mobile-nav-drawer-01",
+      "category": "navigation",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "shell.header",
+      "priority": 1,
+      "reason": "Opaque drawer with large primary links and the action pinned to the foot; the header's phone menu."
+    },
+    {
+      "slug": "primary-nav-01",
+      "category": "navigation",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "shell.header",
+      "priority": 2,
+      "reason": "Current-page marker and overflow into More; refines the header's link row."
+    },
+    {
+      "slug": "site-header-01",
+      "category": "navigation",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "shell.header",
+      "priority": 1,
+      "reason": "The reference header: quiet bar, one primary action, dropdowns and drawer. shell.header is code, so craft goes into its source and baseCss."
+    },
+    {
+      "slug": "accordion-group-01",
+      "category": "overlays",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "A general accordion control; the brochure use is the FAQ, which faq-accordion-01 covers."
+    },
+    {
+      "slug": "content-tabs-01",
+      "category": "overlays",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "tabs.showcase",
+      "priority": 2,
+      "reason": "Underline and segmented tab rows with overflow; the tab row craft for tabs.showcase and the .so-tablist base styles."
+    },
+    {
+      "slug": "modal-dialog-01",
+      "category": "overlays",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Builder owns dialogs and drawers (overlay elements, .so-overlay in baseCss); take its elevation and footer rules into DESIGN.md only."
+    },
+    {
+      "slug": "price-display-01",
+      "category": "pricing",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "pricing.plans",
+      "priority": 2,
+      "reason": "Large price with unit and tax note on one baseline; the price typography for both pricing sections."
+    },
+    {
+      "slug": "pricing-billing-toggle-01",
+      "category": "pricing",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "pricing.toggle",
+      "priority": 1,
+      "reason": "Pill track switch with a saving note and the commitment line beneath; pricing.toggle's billing switch."
+    },
+    {
+      "slug": "pricing-comparison-table-01",
+      "category": "pricing",
+      "kind": "section",
+      "decision": "new",
+      "target": "pricing.compare",
+      "priority": 2,
+      "reason": "Feature matrix with included, limited and excluded marks and a highlighted plan column; data.table holds plain text only."
+    },
+    {
+      "slug": "pricing-grid-01",
+      "category": "pricing",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "pricing.plans",
+      "priority": 1,
+      "reason": "Up to three plans with the recommended one lifted and prices, lists and buttons aligned across cards."
+    },
+    {
+      "slug": "checkbox-01",
+      "category": "selection",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "contact.form",
+      "priority": 3,
+      "reason": "Drawn box level with the label's first line; the form's checkbox field."
+    },
+    {
+      "slug": "choice-cards-01",
+      "category": "selection",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Card-style choices with prices belong to booking and checkout flows, not a contact form."
+    },
+    {
+      "slug": "combobox-01",
+      "category": "selection",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Filtering combobox is app UI and needs code."
+    },
+    {
+      "slug": "custom-select-01",
+      "category": "selection",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Scripted select is app UI; the contact form has no select field."
+    },
+    {
+      "slug": "native-select-01",
+      "category": "selection",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "The contact form offers single choice as radios, not a select; revisit if a select field type is added."
+    },
+    {
+      "slug": "radio-group-01",
+      "category": "selection",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "contact.form",
+      "priority": 3,
+      "reason": "Legend, per-option layout and group error for the form's single-choice field."
+    },
+    {
+      "slug": "switch-01",
+      "category": "selection",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "An instant on/off setting is app UI."
+    },
+    {
+      "slug": "customer-logo-strip-01",
+      "category": "social-proof",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "logos.strip",
+      "priority": 1,
+      "reason": "Logos sized by proportion so wordmarks and square marks carry equal weight; the static wrap only (marquee is a Builder gap)."
+    },
+    {
+      "slug": "results-statistics-01",
+      "category": "social-proof",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "stats.row",
+      "priority": 1,
+      "reason": "Large figures with what they measure and when, and an optional source note; refines stats.row."
+    },
+    {
+      "slug": "testimonial-card-01",
+      "category": "social-proof",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "block.testimonial",
+      "priority": 2,
+      "reason": "Quote with full provenance and initials fallback, or a large featured quote; refines block.testimonial."
+    },
+    {
+      "slug": "testimonial-grid-01",
+      "category": "social-proof",
+      "kind": "section",
+      "decision": "upgrade",
+      "target": "testimonials.grid",
+      "priority": 1,
+      "reason": "Quotes with attributions aligned across a row and one optionally set large; refines testimonials.grid."
+    },
+    {
+      "slug": "autosize-textarea-01",
+      "category": "text-inputs",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Needs script; the form's message field is a fixed textarea."
+    },
+    {
+      "slug": "character-counter-01",
+      "category": "text-inputs",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "App field furniture; contact messages have no limit."
+    },
+    {
+      "slug": "currency-amount-field-01",
+      "category": "text-inputs",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Money input for app and checkout flows."
+    },
+    {
+      "slug": "email-field-01",
+      "category": "text-inputs",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "contact.form",
+      "priority": 3,
+      "reason": "Email field states and keyboard; the typo suggestion needs code and is left out."
+    },
+    {
+      "slug": "inline-edit-text-01",
+      "category": "text-inputs",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Edit-in-place is app UI."
+    },
+    {
+      "slug": "masked-field-01",
+      "category": "text-inputs",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Formatted input needs code; not part of a contact form."
+    },
+    {
+      "slug": "measurement-field-01",
+      "category": "text-inputs",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "App input."
+    },
+    {
+      "slug": "number-field-01",
+      "category": "text-inputs",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "The contact form has no number field."
+    },
+    {
+      "slug": "password-field-01",
+      "category": "text-inputs",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Brochure sites have no sign-in."
+    },
+    {
+      "slug": "password-requirements-01",
+      "category": "text-inputs",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Brochure sites have no sign-up passwords."
+    },
+    {
+      "slug": "percentage-field-01",
+      "category": "text-inputs",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "App input."
+    },
+    {
+      "slug": "quantity-stepper-01",
+      "category": "text-inputs",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Shop and app input."
+    },
+    {
+      "slug": "search-query-field-01",
+      "category": "text-inputs",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "site.search",
+      "priority": 3,
+      "reason": "Magnifier, query, clear and inset submit as one shape; site.search is code, so craft goes into its source."
+    },
+    {
+      "slug": "slug-field-01",
+      "category": "text-inputs",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "CMS input."
+    },
+    {
+      "slug": "tag-field-01",
+      "category": "text-inputs",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "App input."
+    },
+    {
+      "slug": "text-field-01",
+      "category": "text-inputs",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "contact.form",
+      "priority": 2,
+      "reason": "Always-visible label, hint, error and adornments in one border; the form's text and telephone fields."
+    },
+    {
+      "slug": "textarea-field-01",
+      "category": "text-inputs",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "contact.form",
+      "priority": 3,
+      "reason": "Labelled multi-line field with footer row; the form's message field."
+    },
+    {
+      "slug": "url-field-01",
+      "category": "text-inputs",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "The contact form has no URL field."
+    },
+    {
+      "slug": "avatar-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Portraits are image parts of team and testimonial components; the initials fallback belongs in block.testimonial."
+    },
+    {
+      "slug": "avatar-group-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Stacked avatars imply counts and social proof the site rarely has."
+    },
+    {
+      "slug": "badge-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Static labels are a part of pricing.plans and the post lists, styled there."
+    },
+    {
+      "slug": "body-text-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "theme.tokens",
+      "priority": 2,
+      "reason": "Size steps with their own leading and tracking: the text.body and text.small tokens."
+    },
+    {
+      "slug": "bounded-meter-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "A meter is app UI."
+    },
+    {
+      "slug": "brand-lockup-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "shell.header",
+      "priority": 2,
+      "reason": "Mark and name set as one unit at fixed sizes; the header's and footer's site identity."
+    },
+    {
+      "slug": "copyable-value-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "App UI."
+    },
+    {
+      "slug": "formatted-number-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Numbers in sections are typed text; formatting needs code."
+    },
+    {
+      "slug": "heading-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "theme.tokens",
+      "priority": 1,
+      "reason": "An eight-step scale whose leading and tracking tighten as size grows: the text.display to text.h3 tokens every component reads."
+    },
+    {
+      "slug": "icon-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Builder ships its own icon set and sizing (.so-icon)."
+    },
+    {
+      "slug": "key-value-display-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "block",
+      "target": "block.facts",
+      "priority": 3,
+      "reason": "Label and value pairs (opening hours, specifications, key facts) as a description list block."
+    },
+    {
+      "slug": "keyboard-shortcut-hint-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "App UI."
+    },
+    {
+      "slug": "lead-paragraph-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "theme.tokens",
+      "priority": 2,
+      "reason": "A lead a step above body on an em measure: the text.lead token and the lead width in headingBlock."
+    },
+    {
+      "slug": "metric-display-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "block.stat",
+      "priority": 2,
+      "reason": "One headline number with label, unit and source footnote; refines block.stat without the signed trend."
+    },
+    {
+      "slug": "qr-code-display-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Needs code to encode; rarely needed on a brochure page."
+    },
+    {
+      "slug": "rating-display-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Stars are the fake-proof pattern DESIGN.md rejects."
+    },
+    {
+      "slug": "rich-text-display-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "upgrade",
+      "target": "content.text",
+      "priority": 2,
+      "reason": "A bounded reading column for headings, lists, quotes and images: content.text and the .so-rich rules in baseCss."
+    },
+    {
+      "slug": "status-badge-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "App UI."
+    },
+    {
+      "slug": "tag-chip-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Category pills on post lists are Builder's .so-filter, styled in baseCss."
+    },
+    {
+      "slug": "timestamp-01",
+      "category": "typography",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Builder formats article dates itself."
+    },
+    {
+      "slug": "celebration-burst-01",
+      "category": "visual-effects",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Canvas effect for app actions; needs code."
+    },
+    {
+      "slug": "text-reveal-01",
+      "category": "visual-effects",
+      "kind": "control",
+      "decision": "skip",
+      "target": null,
+      "priority": 3,
+      "reason": "Word-by-word reveal needs code; Builder's entrance presets cover quiet motion."
+    }
+  ]
+}
