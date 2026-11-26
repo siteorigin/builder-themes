@@ -835,13 +835,16 @@ ${FIELD_NAME_SOURCE}
 `;
 }
 
-/** The Signup form's card: the section's padding and width give way to a card that fills its column. */
+/**
+ * The Signup form's card: the section's padding and width give way to a card that fills its column, measured by its
+ * own width rather than the screen's, since a block can sit in a narrow column of a wide page.
+ */
 const BLOCK_CSS = `
 	.so-form--block {
+		container: so-form / inline-size;
 		width: 100%;
 		min-width: 0;
-		padding-block: var(--so-space-lg);
-		padding-inline: var(--so-space-lg);
+		padding: 0;
 		background: var(--so-color-surface);
 		border: var(--so-border-default);
 		border-radius: var(--so-radius-lg);
@@ -850,16 +853,27 @@ const BLOCK_CSS = `
 		background: var(--so-color-surface-alt);
 		border: 0;
 	}
+	/* A dark card on a light page: a lit top edge in place of a shadow, which would vanish on the dark ground. */
 	.so-form--block.so-form--inverse {
 		background: var(--so-color-inverse);
 		border: 0;
+		box-shadow: inset 0 1px 0 color-mix(in srgb, var(--so-color-on-inverse) 10%, transparent);
 	}
-	.so-form--block .so-form__inner {
+	/* Measured by the card, not the screen: the section's desktop rail never applies to a block in a narrow column. */
+	.so-form--block .so-form__inner,
+	.so-form--block .so-form__inner--split {
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
 		max-width: none;
+		margin: 0;
+		padding: var(--so-space-lg);
 	}
-	.so-form--block .so-form__intro {
-		gap: var(--so-space-sm);
+	/* The one-row field ends the form, so the line under it sits close: 16px from the row, not a field's 24px and more. */
+	.so-form--block .so-form__field:has(> .so-form__row) {
+		margin-block-end: 0;
+	}
+	.so-form--block .so-form__status:not(:empty) {
+		margin-block-start: var(--so-space-xs);
 	}
 	.so-form--block .so-form__heading {
 		font-family: var(--so-text-h3-family);
@@ -867,20 +881,137 @@ const BLOCK_CSS = `
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		line-height: var(--so-text-h3-line-height);
+		text-transform: var(--so-text-h3-transform, none);
 	}
 	.so-form--block .so-form__lead {
+		margin-block-start: 0;
+		font-family: inherit;
 		font-size: inherit;
 		line-height: inherit;
+		letter-spacing: inherit;
 	}
-	.so-form--block .so-form__form {
-		gap: var(--so-space-md);
+	/* An email field needs no more than this, however wide the card: past it the form keeps to the start edge. */
+	.so-form--block .so-form__body {
+		max-width: 34rem;
 	}
 	/* One column whatever the screen: a block is as narrow as the column it sits in. */
 	.so-form--block .so-form__field--paired {
 		grid-column: 1 / -1;
 	}
-	.so-form--block .so-form__messages {
-		margin-top: calc(-1 * var(--so-space-sm));
+	.so-form--block .so-form__actions .so-form__send {
+		width: 100%;
+	}
+	/* Narrow, the field and its button stack, each full width; the button sits close under the field it sends. */
+	.so-form__row {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+	}
+	.so-form__row .so-form__send {
+		width: 100%;
+	}
+	@container so-form (min-width: 26rem) {
+		.so-form--block .so-form__inner {
+			padding: var(--so-space-xl);
+		}
+		.so-form--block .so-form__actions .so-form__send {
+			width: fit-content;
+		}
+		/*
+		 * Wide enough, the field and the button are one shape: the row carries the edge, the fill and the focus ring,
+		 * the field inside it is clear, and the button is seated against the row's inner edge, its corners the row's
+		 * less the inset so they share a centre.
+		 */
+		.so-form__row {
+			flex-direction: row;
+			align-items: center;
+			gap: var(--so-space-2xs);
+			padding: var(--so-space-2xs);
+			border: 1px solid var(--so-form-edge);
+			border-radius: var(--so-radius-pill);
+			background: var(--so-form-field);
+			transition:
+				border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+				box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		/* The field keeps room to type in; a long button label wraps before the field gives that up. */
+		.so-form__row .so-form__control {
+			flex: 1 1 9rem;
+			min-width: 9rem;
+			min-height: 46px;
+			padding-inline: var(--so-space-md) var(--so-space-xs);
+			border-color: transparent;
+			background: transparent;
+		}
+		.so-form__row .so-form__control:focus-visible {
+			outline: none;
+		}
+		.so-form__row .so-form__control[aria-invalid='true'] {
+			border-color: transparent;
+			box-shadow: none;
+		}
+		/* Seated in the row, the button changes tone under the pointer but does not lift out of it. */
+		.so-form__row .so-form__send,
+		.so-form__row .so-form__send:hover {
+			flex: 0 1 auto;
+			min-width: 0;
+			width: auto;
+			border-radius: max(0px, calc(var(--so-radius-pill) - var(--so-space-2xs) - 1px));
+			translate: none;
+			box-shadow: none;
+		}
+		@media (hover: hover) {
+			.so-form__row:hover:not(:has([readonly], [aria-invalid='true'])) {
+				border-color: var(--so-form-edge-hover);
+			}
+		}
+		.so-form__row:has(.so-form__control:focus-visible) {
+			outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+			outline-offset: 2px;
+		}
+		.so-form__row:has(.so-form__control[readonly]) {
+			background: var(--so-form-raised);
+		}
+		.so-form__row:has(.so-form__control[aria-invalid='true']) {
+			border-color: var(--so-form-ink);
+			box-shadow: inset 0 0 0 1px var(--so-form-ink);
+		}
+	}
+	/* Wide, as in a full-width row of a page: the offer at the start and the form beside it, centred on each other. */
+	@container so-form (min-width: 56rem) {
+		.so-form--block .so-form__inner {
+			padding: var(--so-space-2xl);
+		}
+		.so-form--block .so-form__inner--split {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+			align-items: center;
+			column-gap: var(--so-space-2xl);
+		}
+		/* A block this wide is a band across the page, so its heading takes a section title's size. */
+		.so-form--block .so-form__heading {
+			font-family: var(--so-text-h2-family);
+			font-size: var(--so-text-h2-size);
+			font-weight: var(--so-text-h2-weight);
+			letter-spacing: var(--so-text-h2-tracking);
+			line-height: var(--so-text-h2-line-height);
+			text-transform: var(--so-text-h2-transform, none);
+		}
+		.so-form--block .so-form__lead {
+			max-width: 34em;
+			margin-block-start: var(--so-space-xs);
+		}
+		/* The form is centred on the offer, so the line under it keeps two lines' room: a message that appears never
+		   moves the row the visitor is typing in. */
+		.so-form--block .so-form__inner--split .so-form__messages {
+			min-height: calc(var(--so-space-xs) + 2lh);
+		}
+		/* With nothing beside it, the form keeps a width it needs, in the middle of the band, rather than an email
+		   field a page wide. */
+		.so-form--block .so-form__inner:not(.so-form__inner--split) .so-form__body {
+			width: 100%;
+			max-width: 34rem;
+			margin-inline: auto;
+		}
 	}`;
 
 const FORM_SOURCE = formSource('section');
