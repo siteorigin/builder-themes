@@ -200,6 +200,15 @@ ${FIELD_NAME_SOURCE}
 		else delete problems[i];
 	}
 
+	// An email address pasted with a space at either end would fail the browser's check, so the field drops it when
+	// the visitor moves on. Only the ends: the address's own case and characters are left as typed.
+	function trimmed(i, event) {
+		const input = event.currentTarget;
+		if (input.value === input.value.trim()) return;
+		input.value = input.value.trim();
+		edited(i, event);
+	}
+
 	async function submit(event) {
 		event.preventDefault();
 		if (!ready || status === 'sending') return;
@@ -283,8 +292,11 @@ ${FIELD_NAME_SOURCE}
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={problems[i] ? uid + '-' + i + '-error' : undefined}
 			autocomplete={AUTOCOMPLETE[field.type] ?? (names[i] === 'name' ? 'name' : undefined)}
+			spellcheck={field.type === 'email' ? 'false' : undefined}
+			autocapitalize={field.type === 'email' ? 'none' : undefined}
 			placeholder={field.placeholder || undefined}
 			oninput={(event) => edited(i, event)}
+			onblur={field.type === 'email' ? (event) => trimmed(i, event) : undefined}
 		/>
 	{/if}
 {/snippet}
@@ -493,7 +505,7 @@ ${FIELD_NAME_SOURCE}
 		text-transform: var(--so-text-h2-transform, none);
 	}
 	.so-form__lead {
-		max-width: 34em;
+		max-width: 30em;
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -570,8 +582,12 @@ ${FIELD_NAME_SOURCE}
 		color: var(--so-form-muted);
 		opacity: 0.85;
 	}
+	/* Opens five lines tall and is never dragged shorter than that (the lines, the padding and the edge); longer text
+	   scrolls under a scrollbar in the muted tone rather than the browser's grey. */
 	textarea.so-form__control {
+		min-height: calc(5lh + 2 * var(--so-space-xs) + 2px);
 		resize: vertical;
+		scrollbar-color: color-mix(in srgb, var(--so-form-muted) 70%, transparent) transparent;
 	}
 	/* Hover only where typing is possible: the edge one step darker. */
 	@media (hover: hover) {
@@ -626,8 +642,10 @@ ${FIELD_NAME_SOURCE}
 		height: 1.05em;
 		margin-block-start: calc((1lh - 1.05em) / 2);
 	}
-	/* The options' own rows carry the space under the question, so the group adds none. */
+	/* The options' own rows carry the space under the question, so the group adds none, and its last row's padding
+	   stands in for half the space below it. */
 	.so-form__choices {
+		margin-block-end: var(--so-space-xs);
 		row-gap: 0;
 		min-inline-size: 0;
 		margin-inline: 0;
@@ -650,7 +668,7 @@ ${FIELD_NAME_SOURCE}
 		position: relative;
 		display: flex;
 		align-items: flex-start;
-		gap: var(--so-space-xs);
+		gap: var(--so-space-sm);
 		min-height: 44px;
 		padding-block: var(--so-space-xs);
 		cursor: pointer;
@@ -679,19 +697,49 @@ ${FIELD_NAME_SOURCE}
 		transition:
 			border-color 150ms cubic-bezier(0.2, 0, 0, 1),
 			background-color 150ms cubic-bezier(0.2, 0, 0, 1),
-			box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
+			box-shadow 150ms cubic-bezier(0.2, 0, 0, 1),
+			scale 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	.so-form__box--radio {
 		border-radius: 50%;
 	}
+	/* The tick grows in from half size as it appears (it only fades under reduced motion). */
 	.so-form__box svg {
 		width: 0.8rem;
 		height: 0.8rem;
 		opacity: 0;
+		scale: 0.5;
+		transition:
+			opacity 150ms cubic-bezier(0.2, 0, 0, 1),
+			scale 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
-	@media (hover: hover) {
+	/* Hover anywhere on the row: an empty box's edge a step darker and its fill raised, a ticked one's fill a step
+	   lighter, so the pointer always shows what a click would change. In forced colours the system's colours stay. */
+	@media (hover: hover) and (forced-colors: none) {
 		.so-form__option:hover .so-form__toggle:not(:checked, :disabled, [aria-invalid='true']) + .so-form__box {
 			border-color: var(--so-form-edge-hover);
+			background: var(--so-form-raised);
+		}
+		.so-form__option:hover .so-form__toggle:checked:not(:disabled) + .so-form__box {
+			background: color-mix(in srgb, var(--so-form-tick) 88%, var(--so-form-field));
+			border-color: color-mix(in srgb, var(--so-form-tick) 88%, var(--so-form-field));
+		}
+	}
+	/* Pressed: the box gives a little (in 80ms; the release takes the 150ms tone change), and an empty radio's edge
+	   takes the tick colour it is about to fill with. Under reduced motion only the colour changes. */
+	.so-form__option:active .so-form__toggle:not(:disabled) + .so-form__box {
+		scale: 0.9;
+		transition-duration: 80ms;
+	}
+	@media (forced-colors: none) {
+		.so-form__option:active .so-form__toggle:not(:checked, :disabled) + .so-form__box--radio {
+			border-color: var(--so-form-tick);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.so-form__option:active .so-form__toggle + .so-form__box,
+		.so-form__box svg {
+			scale: none;
 		}
 	}
 	.so-form__toggle:checked + .so-form__box {
@@ -700,6 +748,7 @@ ${FIELD_NAME_SOURCE}
 	}
 	.so-form__toggle:checked + .so-form__box svg {
 		opacity: 1;
+		scale: 1;
 	}
 	/* The chosen radio button: a dot in the field's own fill ringing it. */
 	.so-form__toggle:checked + .so-form__box--radio {
@@ -725,6 +774,10 @@ ${FIELD_NAME_SOURCE}
 	}
 	.so-form__option-text {
 		min-width: 0;
+	}
+	/* A checkbox's row carries its own padding too, so its field keeps the same 24px to what follows as a text field. */
+	.so-form__field:has(> .so-form__check) {
+		margin-block-end: var(--so-space-xs);
 	}
 	.so-form__trap {
 		/* Off the start edge: off the end, a right-to-left page would scroll to it. */
@@ -825,6 +878,15 @@ ${FIELD_NAME_SOURCE}
 		}
 		.so-form__toggle:checked + .so-form__box--radio {
 			box-shadow: inset 0 0 0 0.3rem Canvas;
+		}
+		/* Adjustment is off on the box, so its focus ring needs a system colour of its own, and so does the wrong
+		   box's thicker edge. */
+		.so-form__toggle:focus-visible + .so-form__box {
+			outline-color: CanvasText;
+		}
+		:is(.so-form__toggle[aria-invalid='true'], .so-form__choices[aria-invalid='true'] .so-form__toggle):not(:checked) + .so-form__box {
+			border-color: CanvasText;
+			box-shadow: inset 0 0 0 1px CanvasText;
 		}
 		.so-form__control[aria-invalid='true']:not(:focus-visible) {
 			outline: 1px solid CanvasText;
@@ -1090,7 +1152,7 @@ export const contactForm: ComponentDefinition = {
     ...P.group('Text', {
       eyebrow: P.str('Eyebrow', 'Contact'),
       heading: P.str('Heading', 'Send us a message'),
-      lead: P.text('Supporting text', 'Tell us a little about what you need and we will reply within two working days.')
+      lead: P.text('Supporting text', 'Tell us which rooms you are planning and roughly when, and we will reply within two working days.')
     }),
     ...sendingProps('contact'),
     fields: fieldsProp([
