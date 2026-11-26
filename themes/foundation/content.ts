@@ -1101,12 +1101,17 @@ export const articleHeader = managed({
  * and content width as every other section, so what an author builds in it lines up with the sections around it. Its
  * choices are the band's: a tone (the page, one step off it, a dark band or the brand colour), how much room it keeps
  * above and below, and how wide its content runs. Two neighbours on the same tone read as one band (base CSS).
+ *
+ * From PageSugar's full-bleed section (`full-bleed-section-01`), a band that can stand taller than its content, for a
+ * picture behind a heading (the root's Background image, with a scrim, in the inspector): minimum heights only, never a
+ * height, so a long title or a translation still grows the band rather than being clipped, with the content anchored
+ * to the foot of the band (where a scrim darkest at the bottom keeps it readable) or held in the middle.
  */
 export const container = managed({
   componentId: 'layout.section',
   name: 'Section',
   description:
-    'A flexible empty section with a content area. Add headings, text, images, buttons and components inside it. Choose its tone, its spacing (standard, compact, spacious or none) and its width (content, reading or full).',
+    'A flexible empty section with a content area. Add headings, text, images, buttons and components inside it. Choose its tone, its spacing (standard, compact, spacious or none), its width (content, reading or full) and its height (its content, medium, tall or the screen, with the content at the bottom or in the middle). Give it a background picture with a scrim in its styles.',
   category: 'layout',
   tags: ['section', 'container', 'empty', 'blank', 'layout', 'custom', 'band', 'wrapper'],
   icon: 'square-dashed',
@@ -1141,6 +1146,30 @@ export const container = managed({
         reading: { label: 'Reading', styles: { inner: { base: { maxWidth: tok('container.reading') } } } },
         // The whole width with no gutters, for a picture or a band of content that brings its own.
         full: { label: 'Full width', styles: { root: { base: { paddingInline: '0' } }, inner: { base: { maxWidth: '100%' } } } }
+      }
+    },
+    // Minimum heights, padding included: the band is at least this tall and grows past it with its content.
+    height: {
+      label: 'Height',
+      default: 'default',
+      options: {
+        default: { label: 'Fits its content' },
+        // About half a laptop screen: a picture with a heading over it.
+        medium: { label: 'Medium', styles: { root: { base: { layout: 'stack', minHeight: '28rem' } } } },
+        // A little taller on a phone than Medium, and most of a laptop screen from desktop.
+        tall: { label: 'Tall', styles: { root: { base: { layout: 'stack', minHeight: '32rem' }, desktop: { minHeight: '40rem' } } } },
+        // What the screen shows below the site's sticky header (the header publishes its height; 72px until it has).
+        // The small viewport height, so a phone's browser bars never leave the content below the fold.
+        screen: { label: 'Fills the screen', styles: { root: { base: { layout: 'stack', minHeight: 'calc(100svh - var(--so-header-offset, 4.5rem))' } } } }
+      }
+    },
+    // Where the content sits in a band taller than it (a Height other than "Fits its content").
+    position: {
+      label: 'Content position',
+      default: 'end',
+      options: {
+        end: { label: 'Bottom', styles: { root: { base: { justify: 'end' } } } },
+        center: { label: 'Middle', styles: { root: { base: { justify: 'center' } } } }
       }
     }
   },

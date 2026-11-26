@@ -54,9 +54,16 @@ const PINNED_SECONDARY = `${ends('--sticky-pin-secondary')}${ends('__split-secon
  * never taken for a neighbour on the same ground.
  */
 const SECTION_ROOT = `section${ends('__root')}:not([class*='so-o-'], ${ends('-cta-banner__root')})`;
-/** Two neighbouring sections on the same tone, the second of which joins the first one's band (unless the first keeps no padding). */
+/**
+ * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
+ * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
+ * Compact, Spacious, Medium, Tall or Fills the screen, whose content is placed within that room), or padding of its own
+ * (any style the placement sets on its root gives it an `so-o-` class, which SECTION_ROOT leaves out). The author's
+ * choice is the one a reader of the inspector sees, so it is the one that holds.
+ */
+const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
-  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}`)
+  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
 
 /**
@@ -412,7 +419,8 @@ ${ALL_PANELS()}
 /* Two neighbouring sections on the same tone read as one band (from PageSugar's section wrapper, with the Section
    component): the second drops its top padding, so the space between their content is one section's padding rather
    than two. A jump to the second stops a little further below the sticky header, since its heading now sits at its
-   top edge. Neighbours on different tones, and a section whose ground the page has restyled, keep both paddings. */
+   top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
+   author chose its spacing, keep both paddings. */
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 `;
 
