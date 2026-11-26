@@ -106,6 +106,22 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     }
   },
   {
+    id: 'features-alternating-garden',
+    componentId: 'features.alternating',
+    keywords: ['features', 'services', 'tour', 'alternating', 'zigzag', 'rows', 'image', 'photo', 'what', 'offer', 'how', 'works'],
+    description: 'A tour of two to six services or features, each a title and text beside a large picture; each row says which side its picture takes ("end" or "start"), alternating from row to row',
+    props: {
+      eyebrow: 'Garden care',
+      heading: 'A garden looked after through the year',
+      lead: 'One team visits every fortnight from March to October and once a month through winter.',
+      items: [
+        { eyebrow: 'Spring', title: 'Beds cleared and fed', text: 'We cut back last year’s growth, mulch every bed and plant out anything you have started indoors.', image: NO_IMAGE, side: 'end' },
+        { eyebrow: 'Summer', title: 'Lawns, hedges and watering', text: 'Mowing on every visit, hedges cut twice and a watering plan for the weeks you are away.', image: NO_IMAGE, side: 'start' },
+        { eyebrow: 'Autumn and winter', title: 'Ready for next year', text: 'Leaves cleared, tender plants lifted and a short list of what we would change in spring.', image: NO_IMAGE, side: 'end', linkLabel: 'Ask for a quote', link: '/contact/' }
+      ]
+    }
+  },
+  {
     id: 'steps-media-process',
     componentId: 'content.steps-media',
     keywords: ['process', 'steps', 'how', 'works', 'stages', 'tour', 'journey', 'approach'],

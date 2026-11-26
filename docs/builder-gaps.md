@@ -248,7 +248,10 @@ the cells would strand one quote on the last row
 
 **Meanwhile.** `testimonials.grid` lays its quotes on an auto-fit grid, so two quotes share the row, and offers a
 per-item "Set large" switch shown through a second entry node; its help says to use it on the first quote, once.
-`logos.strip` wraps its logos in equal cells and centres the last row.
+`logos.strip` wraps its logos in equal cells and centres the last row. `features.alternating` cannot swap its pictures'
+side by row position (`alternating-features-01` does it from each row's index,
+`reference/pagesugar/catalogue/components/features/alternating-features-01/source/AlternatingFeatures.svelte:72-79`):
+each row carries a Picture side field, alternating in the defaults, and draws its picture twice, the field showing one.
 
 The same need as §9: siteorigin/builder#1008.
 

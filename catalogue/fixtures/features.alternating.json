@@ -1,0 +1,403 @@
+{
+  "photos": {
+    "props": {
+      "items": [
+        {
+          "eyebrow": "First visit",
+          "title": "Two hours in your home, at a fixed fee",
+          "text": "We measure every room, photograph what is there and talk through how you use the space. Within the week you get a written summary and honest budget guidance, for $350.",
+          "image": {
+            "assetId": "a_studio",
+            "alt": "Fabric and tile samples spread across the studio table"
+          },
+          "side": "end",
+          "linkLabel": "What the visit covers",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/visit"
+          }
+        },
+        {
+          "eyebrow": "Design",
+          "title": "Drawings any builder can price",
+          "text": "Measured plans, elevations and a schedule of finishes, revised with you until they are right. They are yours to keep, whether or not we manage the build.",
+          "image": {
+            "assetId": "a_kitchen",
+            "alt": "A finished kitchen with pale oak units"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "The build",
+          "title": "Samples at home, and a note every Friday",
+          "text": "Take fabrics, tiles and timber home for a week and choose them in your own light. Once work starts, a short note each Friday says what was done and what comes next.",
+          "image": {
+            "assetId": "a_bedroom",
+            "alt": "A bedroom with linen curtains and a low oak bed"
+          },
+          "side": "end",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "bakery": {
+    "props": {
+      "eyebrow": "Hartley’s Bakery",
+      "heading": "What we bake, and when it is ready",
+      "lead": "Everything is made on Market Street, overnight, by four bakers.",
+      "items": [
+        {
+          "eyebrow": "From 7am",
+          "title": "Bread proved overnight",
+          "text": "Sourdough, rye and a seeded tin every day, shaped the evening before so the shop smells of it by the time we open.",
+          "image": {
+            "assetId": "a_dining",
+            "alt": "A long table laid for lunch"
+          },
+          "side": "end",
+          "linkLabel": "Order for tomorrow",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/order"
+          }
+        },
+        {
+          "eyebrow": "From 10am",
+          "title": "Pastries and a short lunch menu",
+          "text": "Croissants until they run out, then soup, two sandwiches and a tart that changes with the week.",
+          "image": {
+            "assetId": "a_kitchen",
+            "alt": "A kitchen with an island and open shelves"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "Two weeks’ notice",
+          "title": "Celebration cakes",
+          "text": "Birthdays, weddings and the odd retirement: tell us the numbers and the flavours and we will draw it up with you.",
+          "image": {
+            "assetId": "a_reading",
+            "alt": "An armchair in a quiet reading corner"
+          },
+          "side": "end",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "After 3pm",
+          "title": "Day-old loaves at half price",
+          "text": "Whatever is left from the morning, on the shelf by the door.",
+          "image": {
+            "assetId": "a_hero",
+            "alt": "A light living room with a low sofa"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "muted"
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Riverside Community Pool and Fitness Centre, Eastgate",
+      "heading": "Everything that happens at the pool between six in the morning and ten at night, every day of the year",
+      "lead": "Lane swimming, lessons for every age, family sessions, the gym and the studio classes, run by a charity that puts every penny back into the building and the people who use it.",
+      "items": [
+        {
+          "eyebrow": "Lessons for children from four months to fourteen years",
+          "title": "Swimming lessons in small groups with the same teacher all term long",
+          "text": "Groups of six at most, sorted by ability rather than age, with a short written note at the end of each term on what your child can do now and what comes next.\n\nBook a free assessment swim first so we can place them in the right group.",
+          "image": {
+            "assetId": "a_hero",
+            "alt": "A light living room with a low sofa"
+          },
+          "side": "end",
+          "linkLabel": "See the lesson timetable and book an assessment swim",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/lessons"
+          }
+        },
+        {
+          "eyebrow": "Adults",
+          "title": "Lane swimming, aqua fitness and a quiet early-morning session for anyone who wants the water to themselves",
+          "text": "Slow, medium and fast lanes from six until nine, then again from six in the evening. Aqua fitness on Tuesday and Thursday mornings, and an adults-only quiet swim on Sunday at seven with the music off and the lights low.",
+          "image": {
+            "assetId": "a_studio",
+            "alt": "Fabric and timber samples on a table"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "max": {
+    "props": {
+      "items": [
+        {
+          "eyebrow": "Kitchens",
+          "title": "Kitchens drawn to the millimetre",
+          "text": "Every run of units drawn and priced with the makers we trust.",
+          "image": {
+            "assetId": "a_kitchen",
+            "alt": "A kitchen with an island and open shelves"
+          },
+          "side": "end",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "Bedrooms",
+          "title": "Bedrooms that stay calm",
+          "text": "Storage planned first, so the room has nothing to hide.",
+          "image": {
+            "assetId": "a_bedroom",
+            "alt": "A bedroom with linen bedding"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "Living rooms",
+          "title": "Rooms for the whole family",
+          "text": "Layouts that work for a film night and for twelve at Christmas.",
+          "image": {
+            "assetId": "a_hero",
+            "alt": "A light living room with a low sofa"
+          },
+          "side": "end",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "Dining",
+          "title": "Tables that seat everyone",
+          "text": "Lighting, chairs and a table sized to the room, not the catalogue.",
+          "image": {
+            "assetId": "a_dining",
+            "alt": "A long table laid for lunch"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "Reading corners",
+          "title": "A chair, a lamp and a shelf",
+          "text": "Small corners planned as carefully as whole rooms.",
+          "image": {
+            "assetId": "a_reading",
+            "alt": "An armchair in a quiet reading corner"
+          },
+          "side": "end",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "Samples",
+          "title": "Finishes chosen at home",
+          "text": "Fabrics, tiles and timber on loan for a week.",
+          "image": {
+            "assetId": "a_studio",
+            "alt": "Fabric and timber samples on a table"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "sparse": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "items": [
+        {
+          "eyebrow": "",
+          "title": "Free parking",
+          "text": "",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "side": "end",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "dark": {
+    "props": {
+      "items": [
+        {
+          "eyebrow": "First visit",
+          "title": "Two hours in your home, at a fixed fee",
+          "text": "We measure every room, photograph what is there and talk through how you use the space.",
+          "image": {
+            "assetId": "a_studio",
+            "alt": "Samples on the studio table"
+          },
+          "side": "end",
+          "linkLabel": "What the visit covers",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/visit"
+          }
+        },
+        {
+          "eyebrow": "Design",
+          "title": "Drawings any builder can price",
+          "text": "Measured plans, elevations and a schedule of finishes, revised with you until they are right.",
+          "image": {
+            "assetId": "a_kitchen",
+            "alt": "A finished kitchen"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "طريقة عملنا",
+      "heading": "من الزيارة الأولى حتى آخر وسادة",
+      "lead": "تستغرق معظم المشاريع من ستة إلى عشرة أسابيع من أول لقاء حتى الرسومات النهائية.",
+      "items": [
+        {
+          "eyebrow": "الزيارة الأولى",
+          "title": "ساعتان في منزلك، بأجر ثابت",
+          "text": "نقيس كل غرفة ونصوّر ما فيها ونتحدث عن طريقة استخدامك للمكان. وخلال أسبوع يصلك ملخص مكتوب وتوجيه صريح بشأن الميزانية.",
+          "image": {
+            "assetId": "a_studio",
+            "alt": "عينات الأقمشة والبلاط على طاولة الاستوديو"
+          },
+          "side": "end",
+          "linkLabel": "ما تشمله الزيارة",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/visit"
+          }
+        },
+        {
+          "eyebrow": "التصميم",
+          "title": "رسومات يستطيع أي مقاول تسعيرها",
+          "text": "مخططات وواجهات مقيسة وجدول بالتشطيبات، نعدّلها معك حتى تصبح كما تريد، وهي لك سواء أدرنا البناء أم لا.",
+          "image": {
+            "assetId": "a_kitchen",
+            "alt": "مطبخ مكتمل بخزائن من خشب البلوط"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "進め方",
+      "heading": "初回の訪問から、最後のクッションまで",
+      "lead": "多くのプロジェクトは、初回のご相談から最終図面まで六〜十週間です。",
+      "items": [
+        {
+          "eyebrow": "初回訪問",
+          "title": "ご自宅で二時間、料金は定額です",
+          "text": "すべての部屋を採寸して写真に収め、空間の使い方をうかがいます。一週間以内に、ご予算の目安を添えた書面のまとめをお送りします。",
+          "image": {
+            "assetId": "a_studio",
+            "alt": "スタジオのテーブルに並んだ生地とタイルのサンプル"
+          },
+          "side": "end",
+          "linkLabel": "訪問の内容",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/visit"
+          }
+        },
+        {
+          "eyebrow": "設計",
+          "title": "どの施工会社でも見積もれる図面",
+          "text": "採寸図、立面図、仕上げ表を、納得いただけるまで一緒に修正します。施工を当社が管理しなくても、図面はお客様のものです。",
+          "image": {
+            "assetId": "a_kitchen",
+            "alt": "オーク材の収納がある完成したキッチン"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  }
+}

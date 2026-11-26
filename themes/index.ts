@@ -10,6 +10,7 @@ import { articleHeader, carousel, container, featuresGrid, gallery, mediaSplit, 
 import { blogFeatured, blogGrid, blogList } from './foundation/blog';
 import { processSteps } from './foundation/process-steps';
 import { featuresBento } from './foundation/bento';
+import { featuresAlternating } from './foundation/alternating-features';
 import { logoStrip, team, testimonials } from './foundation/people';
 import { contact, cta, faq, pricing, pricingToggle } from './foundation/conversion';
 import { footer, header } from './foundation/shell';
@@ -33,6 +34,7 @@ export const FOUNDATION_PACK: AuthoredPack = FOUNDATION.define([
   featuresGrid,
   featuresBento,
   mediaSplit,
+  featuresAlternating,
   tabsShowcase,
   stepsMedia,
   processSteps,
