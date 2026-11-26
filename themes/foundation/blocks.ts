@@ -13,10 +13,10 @@ import { eyebrowStyles, headingLevel, mutedStyles } from './common';
 const { managed } = FOUNDATION;
 
 /** A block's card: padded, on the surface colour, with the theme's border and corners. */
-const card = { layout: 'stack', gap: tok('space.md'), width: 'fill', paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), background: tok('color.surface'), color: tok('color.text'), border: tok('border.default'), radius: tok('radius.lg') } as const;
+export const card = { layout: 'stack', gap: tok('space.md'), width: 'fill', paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), background: tok('color.surface'), color: tok('color.text'), border: tok('border.default'), radius: tok('radius.lg') } as const;
 
 /** The style controls a block's card offers, so a placement can restyle it to suit the layout it sits in. */
-const CARD_CONTROLS = ['background', 'color', 'border', 'radius', 'shadow', 'paddingBlock', 'paddingInline'];
+export const CARD_CONTROLS = ['background', 'color', 'border', 'radius', 'shadow', 'paddingBlock', 'paddingInline'];
 
 /**
  * A block's tone: as the theme draws it, on the soft background, or dark. `muted` nodes take a quieter ink on the dark
@@ -24,7 +24,7 @@ const CARD_CONTROLS = ['background', 'color', 'border', 'radius', 'shadow', 'pad
  * them fades with it), and `accent` ones (an eyebrow, an icon) take the accent colour there, which stays readable. A filled tone drops
  * the card's outline.
  */
-function blockTone(muted: string[], accent: string[], opts: { defaultLabel?: string } = {}): VariantAxis {
+export function blockTone(muted: string[], accent: string[], opts: { defaultLabel?: string } = {}): VariantAxis {
   const fill = (background: StyleValue, color?: StyleValue): ResponsiveStyles => ({ base: { background, ...(color ? { color } : {}), border: '0' } });
   const inverse: Record<string, ResponsiveStyles> = { root: fill(tok('color.inverse'), tok('color.on-inverse')) };
   for (const id of muted) inverse[id] = { base: { color: 'color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse))' } };
@@ -41,10 +41,10 @@ function blockTone(muted: string[], accent: string[], opts: { defaultLabel?: str
 }
 
 /** A hairline in the ink of whatever ground the block sits on, for a picture's edge or a badge's outline. */
-const hairline = (strength: number) => `1px solid color-mix(in srgb, currentColor ${strength}%, transparent)`;
+export const hairline = (strength: number) => `1px solid color-mix(in srgb, currentColor ${strength}%, transparent)`;
 
 /** A box one line of `text` tall, so a mark or badge inside it stays level with that text's first line. */
-const oneLine = (text: string) => ({ textStyle: tok(text), customCss: 'height: 1lh', layout: 'row', align: 'center', flexShrink: 0 }) as const;
+export const oneLine = (text: string) => ({ textStyle: tok(text), customCss: 'height: 1lh', layout: 'row', align: 'center', flexShrink: 0 }) as const;
 
 /**
  * A text button that keeps its visible spacing but gives a coarse pointer a 44px target: padding makes the target and

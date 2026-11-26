@@ -429,5 +429,19 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     keywords: ['search', 'find', 'look up', 'lookup', 'portfolio', 'projects', 'archive', 'directory'],
     description: 'A search box visitors use to find a page by its name or the words on it',
     props: { eyebrow: 'Portfolio', heading: 'Find a project', lead: 'Search every project by name, place or material.', label: 'Search projects', placeholder: 'For example: walnut table', buttonLabel: 'Search' }
+  },
+  {
+    id: 'block-download-menus',
+    componentId: 'block.download',
+    keywords: ['download', 'downloads', 'file', 'files', 'pdf', 'menu', 'menus', 'brochure', 'price list', 'form', 'document'],
+    description: 'A block listing files to download (menus, price lists, forms), each with its format and size; link each to a document',
+    props: {
+      heading: 'Menus',
+      files: [
+        { title: 'Lunch, Tuesday to Saturday', format: 'PDF', size: '220 KB', description: '' },
+        { title: 'Dinner', format: 'PDF', size: '310 KB', description: 'Changes with the season.' },
+        { title: 'Allergens for every dish', format: 'PDF', size: '95 KB', description: '' }
+      ]
+    }
   }
 ];

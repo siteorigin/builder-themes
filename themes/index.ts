@@ -20,6 +20,7 @@ import { pricingCompare } from './foundation/pricing-compare';
 import { siteSearch } from './foundation/search';
 import { video, videoBlock } from './foundation/video';
 import { calloutBox, featureCard, statCard, testimonialCard } from './foundation/blocks';
+import { downloadList } from './foundation/download';
 import { makeAltPack } from './foundation-alt';
 
 export const FOUNDATION_PACK: AuthoredPack = FOUNDATION.define([
@@ -66,6 +67,7 @@ export const FOUNDATION_PACK: AuthoredPack = FOUNDATION.define([
   statCard,
   testimonialCard,
   calloutBox,
+  downloadList,
   signupForm,
   videoBlock
 ]);
