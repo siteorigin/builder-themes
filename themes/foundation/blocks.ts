@@ -167,39 +167,86 @@ export const statCard = managed({
     ])
 });
 
+/*
+ * Ported from PageSugar's testimonial-card-01: the quote set in the lead style in the text colour, under a small mark,
+ * and the attribution pinned to the card's foot so a row of cards shares one line of names. The attribution carries
+ * what real provenance needs (DESIGN §3.9): a portrait, or the initials in a quiet disc when there is none; the name
+ * and what they had done; a link to where the quote first appeared; and a disclosure for anything the speaker
+ * received. The default says in that disclosure line that it is a sample, so an unedited card never passes as a real
+ * endorsement. The featured size sets the quote in the section-title style, for one quote standing between sections.
+ */
 export const testimonialCard = managed({
   componentId: 'block.testimonial',
   name: 'Testimonial card',
-  description: 'One quote from a client with their name, role and an optional portrait. A block: it goes inside a column, a grid cell or a component’s slot.',
+  description: 'One quote from a client with their name, what they had done and a portrait or their initials, plus an optional link to where the quote first appeared and a disclosure. Set as a card for a grid or as a large featured quote. A block: it goes inside a column, a grid cell or a component’s slot.',
   category: 'social-proof',
   tags: ['testimonial', 'quote', 'review', 'client', 'feedback', 'card', 'block'],
   icon: 'message-square-quote',
   insertAs: 'element',
   properties: {
-    quote: P.text('Quote', 'They listened properly, explained every option and delivered exactly what was promised.'),
+    quote: P.text('Quote', 'We had a narrow terrace and no idea what to do with the back room. After the site visit we had a plan and a fixed fee, and ten weeks later a kitchen we actually cook in.'),
     name: P.str('Name', 'Amelia Hart'),
-    role: P.str('Role', 'Homeowner, Ashford'),
-    portrait: P.image('Portrait')
+    role: P.str('Role or project', 'Kitchen and dining room, Ashford'),
+    portrait: P.image('Portrait'),
+    initials: P.str('Initials', 'AH', { description: 'Shown in a disc in place of the portrait when there is none.' }),
+    sourceLabel: P.str('Source link label', '', { description: 'Where the quote first appeared, such as a review or a case study.' }),
+    sourceLink: P.link('Source link'),
+    disclosure: P.text('Disclosure', 'A sample testimonial: replace it with a client’s own words, used with their permission.')
   },
   parts: {
     root: { nodeId: 'root', label: 'Card', styleControls: CARD_CONTROLS },
     quote: { nodeId: 'quote', label: 'Quote', styleControls: ['textStyle', 'color'] },
     attribution: { nodeId: 'attribution', label: 'Attribution', styleControls: ['gap'] },
-    portrait: { nodeId: 'portrait', label: 'Portrait', styleControls: ['width', 'radius'] }
+    portrait: { nodeId: 'portrait', label: 'Portrait', styleControls: ['width', 'radius'] },
+    source: { nodeId: 'source', label: 'Source link' }
   },
-  variantAxes: { tone: blockTone(['role'], ['quote-mark']) },
+  variantAxes: {
+    size: {
+      label: 'Size',
+      default: 'default',
+      options: {
+        default: { label: 'Card' },
+        featured: {
+          label: 'Featured quote',
+          styles: {
+            root: { base: { gap: tok('space.xl') }, tablet: { paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') }, desktop: { paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') } },
+            'quote-mark': { base: { width: '32px', height: '32px' } },
+            // Balanced, so a short quote set large does not leave one or two words on its last line.
+            quote: { base: { textStyle: tok('text.h2'), maxWidth: '24em', customCss: 'text-wrap: balance' } },
+            name: { base: { textStyle: tok('text.body'), fontWeight: '600' } }
+          }
+        }
+      }
+    },
+    tone: blockTone(['role', 'disclosure', 'initials'], ['quote-mark'])
+  },
+  examples: [{ description: 'A bakery customer’s note about a wedding cake', props: { quote: 'The lemon and elderflower cake fed sixty guests, arrived on time and perfectly level, and three people asked for the bakery’s name before the speeches.', name: 'Ellie Marsh', role: 'Wedding cake, June 2026', initials: 'EM' } }],
   build: (b) =>
-    b.el('root', 'figure', { name: 'Card', styles: { ...card, justify: 'space-between', gap: tok('space.lg') } }, [
+    // Grows to its grid cell's height, so a row of cards shares one line of names.
+    b.el('root', 'figure', { name: 'Card', styles: { ...card, gap: tok('space.lg'), flexGrow: 1 } }, [
       b.el('quote-block', 'blockquote', { name: 'Quote block', styles: { layout: 'stack', gap: tok('space.sm') } }, [
-        b.icon('quote-mark', 'quote', { name: 'Quote mark', styles: { color: tok('color.accent'), fontSize: '1.4rem' } }),
-        b.text('quote', 'p', { $prop: 'quote' }, { name: 'Quote', styles: { fontSize: '1.05rem', lineHeight: '1.6' } })
+        // The icon set's quote is a closing mark; turned over, it opens the quote.
+        b.icon('quote-mark', 'quote', { name: 'Quote mark', styles: { width: '24px', height: '24px', color: tok('color.accent'), rotate: 180 } }),
+        b.text('quote', 'p', { $prop: 'quote' }, { name: 'Quote', styles: { textStyle: tok('text.lead'), maxWidth: '31em' } })
       ]),
-      b.el('attribution', 'figcaption', { name: 'Attribution', collapseEmpty: true, styles: { layout: 'row', align: 'center', gap: tok('space.sm') } }, [
-        b.image('portrait', { $prop: 'portrait' }, { name: 'Portrait', when: { $prop: 'portrait' }, fallbackAlt: { $prop: 'name' }, styles: { width: '44px', minHeight: '0', aspectRatio: '1/1', radius: tok('radius.pill'), objectFit: 'cover' } }),
-        b.el('person', 'div', { name: 'Name and role', collapseEmpty: true, styles: { layout: 'stack' } }, [
-          b.text('name', 'cite', { $prop: 'name' }, { name: 'Name', when: { $prop: 'name' }, styles: { fontWeight: '600', fontSize: '0.95rem' } }),
-          b.text('role', 'span', { $prop: 'role' }, { name: 'Role', when: { $prop: 'role' }, styles: { textStyle: tok('text.small'), ...mutedStyles } })
-        ])
+      b.el('attribution', 'figcaption', { name: 'Attribution', collapseEmpty: true, styles: { layout: 'stack', gap: tok('space.xs'), marginBlockStart: 'auto' } }, [
+        b.el('attribution-row', 'div', { name: 'Speaker and source', collapseEmpty: true, styles: { layout: 'row', wrap: true, align: 'center', justify: 'start', columnGap: tok('space.lg'), rowGap: tok('space.md') } }, [
+          // The portrait hangs from the top of a name that wraps, and the text is centred beside it while it is shorter; with
+          // no portrait or initials, the byline takes its own height.
+          b.el('speaker', 'div', { name: 'Speaker', collapseEmpty: true, styles: { layout: 'row', align: 'stretch', gap: tok('space.sm'), minWidth: '0' } }, [
+            // A hairline in the ink keeps a pale portrait's edge on a pale card.
+            b.image('portrait', { $prop: 'portrait' }, { name: 'Portrait', when: { $prop: 'portrait' }, fallbackAlt: '', styles: { width: '48px', minHeight: '0', aspectRatio: '1/1', radius: tok('radius.pill'), objectFit: 'cover', flexShrink: 0, alignSelf: 'start', border: hairline(10) } }),
+            b.el('initials-disc', 'div', { name: 'Initials', when: { $prop: 'initials' }, unless: { $prop: 'portrait' }, styles: { layout: 'row', align: 'center', justify: 'center', width: '48px', height: '48px', flexShrink: 0, alignSelf: 'start', radius: tok('radius.pill'), background: 'color-mix(in srgb, currentColor 7%, transparent)' } }, [
+              b.text('initials', 'span', { $prop: 'initials' }, { name: 'Initials text', styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
+            ]),
+            b.el('person', 'div', { name: 'Name and role', collapseEmpty: true, styles: { layout: 'stack', justify: 'center', minWidth: '0' } }, [
+              b.text('name', 'p', { $prop: 'name' }, { name: 'Name', when: { $prop: 'name' }, styles: { textStyle: tok('text.small'), fontWeight: '600' } }),
+              b.text('role', 'p', { $prop: 'role' }, { name: 'Role', when: { $prop: 'role' }, styles: { textStyle: tok('text.small'), ...mutedStyles } })
+            ])
+          ]),
+          b.link('source', { $prop: 'sourceLink' }, { $prop: 'sourceLabel' }, 'text', { name: 'Source link', when: { $prop: 'sourceLabel' }, styles: textLinkTarget })
+        ]),
+        b.text('disclosure', 'p', { $prop: 'disclosure' }, { name: 'Disclosure', when: { $prop: 'disclosure' }, styles: { textStyle: tok('text.small'), ...mutedStyles, maxWidth: '40em' } })
       ])
     ])
 });
