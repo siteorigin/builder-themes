@@ -2,7 +2,6 @@ import type { ComponentDefinition } from '@shared/types';
 import { SCHEMA_VERSION } from '@shared/types';
 import { P, tok } from '@catalogue/dsl';
 import { FOUNDATION } from './pack';
-import { mutedStyles } from './common';
 import { SAMPLE_CONTACT } from '@shared/sample-contact';
 
 const { managed } = FOUNDATION;
@@ -20,6 +19,9 @@ function compactRules(scope: 'phone' | 'class'): string {
 		${within}.so-header__menu {
 			display: block;
 		}
+		/* An opaque panel (navigation text over a blurred page fails contrast) hanging from the brand row, with the
+		   drawer's craft: large rows the full width, the submenus open in place, and the action at the foot. Its
+		   rows are pulled out by their own padding, so their words start on the brand's edge. */
 		${within}.so-header__nav {
 			position: absolute;
 			top: 100%;
@@ -29,8 +31,8 @@ function compactRules(scope: 'phone' | 'class'): string {
 			flex-wrap: nowrap;
 			justify-content: flex-start;
 			align-items: stretch;
-			gap: var(--so-space-md);
-			padding: var(--so-space-md) var(--so-container-gutter) var(--so-space-xl);
+			gap: var(--so-space-lg);
+			padding: var(--so-space-xs) max(0px, calc(var(--so-container-gutter) - var(--so-space-sm))) var(--so-space-lg);
 			border-bottom: 1px solid var(--so-color-border);
 			box-shadow: var(--so-shadow-md);
 			/* The menu hangs from a sticky header, so the page cannot scroll to it. When enlarged text or a short
@@ -52,33 +54,48 @@ function compactRules(scope: 'phone' | 'class'): string {
 		${within}.so-header__list {
 			flex-direction: column;
 			align-items: stretch;
-			gap: 0;
+			gap: 2px;
+			margin-inline: 0;
 		}
-		${within}.so-header__list > li > a {
+		${within}.so-header__list > li {
 			display: block;
-			padding: 14px 0;
-			font-size: 1.05rem;
-			border-bottom: 1px solid var(--so-color-border);
 		}
-		${within}.so-header__list > li > a[aria-current='page']::after,
-		${within}.so-header__group--current > a::after {
+		/* Top-level pages in the ink at a larger size and medium weight; the pages under them muted and regular, so
+		   the two levels read apart. Each row is at least 44 px tall. */
+		${within}.so-header__list > li > a {
+			display: flex;
+			align-items: center;
+			min-height: 44px;
+			padding: var(--so-space-xs) var(--so-space-sm);
+			color: inherit;
+			font-size: 1.0625rem;
+		}
+		/* The section holding the current page, while its submenu is folded. */
+		${within}.so-header__nav .so-header__group--current > a {
+			font-weight: 600;
+		}
+		${within}.so-header__item--current::after,
+		${within}.so-header__group--current::after {
 			display: none;
 		}
-		/* In the phone menu a submenu opens in place, indented under its link; its button is finger-sized. */
-		${within}.so-header__group {
+		${within}.so-header__nav ul a[aria-current='page'] {
+			background: color-mix(in srgb, currentColor 8%, transparent);
+			font-weight: 600;
+		}
+		/* A submenu opens in place, indented under its link; its button is finger-sized, at the row's end. */
+		${within}.so-header__list > .so-header__group {
+			display: flex;
 			flex-wrap: wrap;
-			gap: 0;
-			border-bottom: 1px solid var(--so-color-border);
+			align-items: center;
 		}
 		${within}.so-header__list > .so-header__group > a {
 			flex: 1;
 			min-width: 0;
-			border-bottom: 0;
+			padding-inline-end: var(--so-space-sm);
 		}
 		${within}.so-header__sub-toggle {
 			width: 44px;
 			height: 44px;
-			margin-inline-end: -10px;
 		}
 		${within}.so-header__sub,
 		${within}.so-header__list > .so-header__group:last-child .so-header__sub {
@@ -88,14 +105,15 @@ function compactRules(scope: 'phone' | 'class'): string {
 			max-width: none;
 			max-height: none;
 			overflow: visible;
-			margin: 0 0 10px;
+			margin: 0 0 var(--so-space-xs);
 			padding: 0;
-			padding-inline-start: var(--so-space-md);
+			padding-inline-start: var(--so-space-sm);
 			background: transparent;
 			border: 0;
-			border-inline-start: 2px solid var(--so-color-border);
 			border-radius: 0;
 			box-shadow: none;
+			/* It opens in place, pushing the rows below down: at once, so they never wait on a fade. */
+			transition: none;
 		}
 		/* There it takes the menu's own background and text colour, like the links above it. */
 		${within}.so-header__sub,
@@ -104,14 +122,29 @@ function compactRules(scope: 'phone' | 'class'): string {
 		.so-header--inverse${on} .so-header__sub {
 			background: transparent;
 			color: inherit;
+			box-shadow: none;
 		}
 		${within}.so-header__nav .so-header__sub a {
-			padding: 11px 0;
-			padding-inline-start: 4px;
+			display: flex;
+			align-items: center;
+			min-height: 44px;
+			padding: var(--so-space-xs) var(--so-space-sm);
+			border-radius: var(--so-radius-sm);
+			color: color-mix(in srgb, currentColor 72%, transparent);
 			font-size: 1rem;
+			font-weight: 400;
 		}
-		${within}.so-header__nav .so-header__sub a[href]:hover {
-			background: none;
+		${within}.so-header__nav .so-header__sub a[href]:hover,
+		${within}.so-header__nav .so-header__sub a[aria-current='page'] {
+			color: inherit;
+		}
+		/* The action at the foot of the menu, the full width, as the drawer has it. */
+		${within}.so-header__cta {
+			align-self: stretch;
+			justify-content: center;
+			min-height: 48px;
+			margin-inline: var(--so-space-sm);
+			font-size: 1rem;
 		}
 `;
 }
@@ -121,7 +154,7 @@ const HEADER_SOURCE = `<script>
 	 * Site header with a working, accessible mobile menu.
 	 * Foundation theme code component. Props are edited in SiteOrigin Builder.
 	 */
-	import { onMount, untrack } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
@@ -202,6 +235,8 @@ const HEADER_SOURCE = `<script>
 	let fits = $state(null);
 	const compact = $derived(fits === null ? crowded : !fits);
 
+	const hasMenu = $derived(groups.length > 0 || !!(ctaLabel && ctaLink?.href));
+
 	/** Site-relative links go through resolve() so the site works under a sub-path. */
 	const href = (link) => (link?.href?.startsWith('/') && !link.href.startsWith('//') ? resolve(link.href) : link?.href);
 	/** A new tab's security tokens, then what the author said about the site the link goes to, each once. */
@@ -224,6 +259,31 @@ const HEADER_SOURCE = `<script>
 	 *  A section's anchor cannot hold a colon, so it never shares an ID with one. */
 	const subId = (id) => \`so-sub:\${groups.findIndex((g) => g.item.id === id)}\`;
 	const subToggle = (id) => header?.querySelector(\`[aria-controls="\${subId(id)}"]\`);
+	/** The links in a submenu that go somewhere, in their order. */
+	const subLinks = (id) => [...(header?.querySelectorAll(\`[id="\${subId(id)}"] a[href]\`) ?? [])];
+
+	/** Down Arrow on a submenu's button opens it and moves to its first link (the disclosure navigation pattern). */
+	async function onSubToggleKeydown(event, id) {
+		if (event.key !== 'ArrowDown') return;
+		event.preventDefault();
+		openSub = id;
+		await tick();
+		subLinks(id)[0]?.focus();
+	}
+
+	// A submenu panel that would cross the window's end edge opens back from its link's end edge instead (leftwards,
+	// or rightwards on a right-to-left page). In the phone menu a submenu opens in place, so nothing is measured.
+	$effect(() => {
+		const id = openSub;
+		const panel = id === null ? null : header?.querySelector(\`[id="\${subId(id)}"]\`);
+		if (!panel) return;
+		panel.classList.remove('so-header__sub--end');
+		const style = getComputedStyle(panel);
+		if (style.position !== 'absolute') return;
+		const box = panel.getBoundingClientRect();
+		const width = header.ownerDocument.documentElement.clientWidth;
+		if (style.direction === 'rtl' ? box.left < 0 : box.right > width) panel.classList.add('so-header__sub--end');
+	});
 
 	/** Choosing a link closes the menus, including links to the current page or an anchor on it. */
 	function chose() {
@@ -438,11 +498,22 @@ const HEADER_SOURCE = `<script>
 		if (active && active !== header.ownerDocument.body && !header.contains(active)) closeMenu();
 	});
 
-	// Escape closes an open submenu first, back to its toggle, and then the phone menu, back to its button. Focus goes
-	// back only from inside the header (or from nowhere), never from the page.
+	// Up and Down Arrow, Home and End move through an open submenu's links. Escape closes an open submenu first, back
+	// to its toggle, and then the phone menu, back to its button. Focus goes back only from inside the header (or from
+	// nowhere), never from the page.
 	function onKeydown(event) {
-		if (event.key !== 'Escape') return;
 		const active = header?.ownerDocument.activeElement;
+		if (openSub !== null && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+			const links = subLinks(openSub);
+			const at = links.indexOf(active);
+			if (at === -1) return;
+			event.preventDefault();
+			const step = event.key === 'ArrowDown' ? 1 : -1;
+			const next = event.key === 'Home' ? 0 : event.key === 'End' ? links.length - 1 : Math.min(Math.max(at + step, 0), links.length - 1);
+			links[next]?.focus();
+			return;
+		}
+		if (event.key !== 'Escape') return;
 		const inside = !active || active === header?.ownerDocument.body || !!header?.contains(active);
 		if (openSub !== null) {
 			const id = openSub;
@@ -502,15 +573,17 @@ const HEADER_SOURCE = `<script>
 			{/if}
 		</a>
 
-		<!-- The browser announces whether the menu is expanded, so the button's name stays the same either way. Opening
+		<!-- Only a header with links or an action has a menu: a phone menu button that opens nothing is left out.
+		     The browser announces whether the menu is expanded, so the button's name stays the same either way. Opening
 		     or closing it folds any open submenu away. -->
+		{#if hasMenu}
 		<details class="so-header__menu" bind:this={menu} ontoggle={() => (openSub = null)}>
 			<summary bind:this={toggle} class="so-header__toggle" aria-controls="so-site-nav">
-				<span class="so-visually-hidden">{text().menu}</span>
 				<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
 					<path class="so-header__icon-open" d="M4 7h16M4 12h16M4 17h16" />
 					<path class="so-header__icon-close" d="M6 6l12 12M18 6L6 18" />
 				</svg>
+				<span class="so-visually-hidden">{text().menu}</span>
 			</summary>
 		</details>
 
@@ -519,7 +592,7 @@ const HEADER_SOURCE = `<script>
 			<ul class="so-header__list">
 				{#each groups as { item, children } (item.id)}
 					{#if children.length}
-						<li class={['so-header__group', children.some((c) => isCurrent(c.link)) && 'so-header__group--current']} onfocusout={(e) => onGroupFocusout(e, item.id)}>
+						<li class={['so-header__group', (isCurrent(item.link) || children.some((c) => isCurrent(c.link))) && 'so-header__group--current']} onfocusout={(e) => onGroupFocusout(e, item.id)}>
 							{@render menuLink(item)}
 							<button
 								type="button"
@@ -527,20 +600,21 @@ const HEADER_SOURCE = `<script>
 								aria-expanded={openSub === item.id}
 								aria-controls={subId(item.id)}
 								onclick={() => (openSub = openSub === item.id ? null : item.id)}
+								onkeydown={(e) => onSubToggleKeydown(e, item.id)}
 							>
 								<span class="so-visually-hidden">{fill(text().submenu, { link: item.label })}</span>
 								<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
 									<path d="M4 6l4 4 4-4" />
 								</svg>
 							</button>
-							<ul id={subId(item.id)} class="so-header__sub" hidden={openSub !== item.id}>
+							<ul id={subId(item.id)} class="so-header__sub" hidden={openSub !== item.id} inert={openSub !== item.id}>
 								{#each children as child (child.id)}
 									<li>{@render menuLink(child)}</li>
 								{/each}
 							</ul>
 						</li>
 					{:else}
-						<li>{@render menuLink(item)}</li>
+						<li class={isCurrent(item.link) ? 'so-header__item--current' : undefined}>{@render menuLink(item)}</li>
 					{/if}
 				{/each}
 			</ul>
@@ -555,6 +629,7 @@ const HEADER_SOURCE = `<script>
 				>
 			{/if}
 		</nav>
+		{/if}
 	</div>
 </header>
 
@@ -573,6 +648,10 @@ const HEADER_SOURCE = `<script>
 
 <style>
 	.so-header {
+		/* The submenu button: small beside a link under a mouse, a whole 44 px target under a finger. */
+		--so-header-sub-toggle: 28px;
+		/* A bar link's inline padding: the room each pill takes beside its words, narrower on a tablet's shorter row. */
+		--so-header-link-x: var(--so-space-sm);
 		position: relative;
 		z-index: 50;
 		background: var(--so-color-background);
@@ -623,14 +702,16 @@ const HEADER_SOURCE = `<script>
 		gap: 0.25em 0.75em;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin: 0 auto;
-		padding: 0.55rem var(--so-container-gutter);
+		padding: 12px var(--so-container-gutter);
 		overflow-wrap: anywhere;
 		font-size: 0.9rem;
 		font-weight: 500;
 		line-height: 1.4;
 		text-align: center;
 	}
+	/* Its link keeps the line's height but takes a 44 px target, which the band's padding holds. */
 	.so-header__notice a {
+		padding-block: 12px;
 		color: inherit;
 		font-weight: 600;
 		text-decoration: underline;
@@ -659,12 +740,15 @@ const HEADER_SOURCE = `<script>
 		align-items: center;
 		gap: 10px;
 		min-width: 0;
+		/* A whole 44 px target however short the name, inside the 72 px row. */
+		min-height: 44px;
 		overflow-wrap: anywhere;
 		color: inherit;
 		font-family: var(--so-font-display);
 		font-size: 1.35rem;
 		font-weight: 520;
-		letter-spacing: -0.02em;
+		/* A heading's tracking, which the theme resets for right-to-left and East Asian scripts. */
+		letter-spacing: var(--so-text-h2-tracking);
 		text-decoration: none;
 	}
 	/* On a narrow phone a logo shrinks, letterboxed, to leave the menu and the switch their room: only once the name
@@ -687,7 +771,8 @@ const HEADER_SOURCE = `<script>
 		max-width: 220px;
 		height: 46px;
 	}
-	/* The menu button keeps its whole 44 × 44 target beside the brand, however long the name: the brand wraps instead. */
+	/* The menu button keeps its whole 44 × 44 target beside the brand, however long the name: the brand wraps instead.
+	   Pulled out by its own padding, so the icon ends on the page's edge. */
 	.so-header__menu {
 		display: none;
 		flex: none;
@@ -699,8 +784,13 @@ const HEADER_SOURCE = `<script>
 		justify-content: center;
 		width: 44px;
 		height: 44px;
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-sm);
 		color: inherit;
+		transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	.so-header__toggle:hover,
+	.so-header__menu[open] .so-header__toggle {
+		background: color-mix(in srgb, currentColor 6%, transparent);
 	}
 	.so-header__toggle svg {
 		width: 24px;
@@ -713,35 +803,68 @@ const HEADER_SOURCE = `<script>
 	.so-header__menu[open] .so-header__icon-close {
 		display: inline;
 	}
+	/* The links stand the full height of the row, so the mark under the current one sits on the header's hairline. */
 	.so-header__nav {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: flex-end;
-		align-items: center;
+		align-items: stretch;
+		align-self: stretch;
 		min-width: 0;
-		gap: var(--so-space-xl);
+		/* With the links' own padding, the action sits a step further from the last link's words than they are apart. */
+		gap: var(--so-space-sm);
 	}
+	/* The pills' padding takes no room of its own at the list's ends: the first link's words keep the row's gap from
+	   the brand, and without an action after them the last link's words end on the page's edge. */
 	.so-header__list {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--so-space-lg);
+		align-items: stretch;
+		gap: 2px;
+		margin-inline-start: calc(-1 * var(--so-header-link-x));
 	}
+	.so-header__list:last-child {
+		margin-inline-end: calc(-1 * var(--so-header-link-x));
+	}
+	.so-header__list > li {
+		position: relative;
+		display: flex;
+		align-items: center;
+	}
+	/* A tablet's row is short: the words sit as far apart as they did without pills, and the brand a step closer. */
 	@media (min-width: 768px) and (max-width: 1023.98px) {
-		.so-header__nav,
-		.so-header__list {
+		.so-header {
+			--so-header-link-x: var(--so-space-xs);
+		}
+		.so-header__inner {
 			gap: var(--so-space-md);
 		}
+		.so-header__nav {
+			gap: var(--so-space-xs);
+		}
+		.so-header__list {
+			gap: 0;
+		}
 	}
+	/* Each link is a quiet pill: muted at rest, the header's ink and a faint fill on hover. The fill shows where the
+	   click lands without drawing a line under a navigation label. */
 	.so-header__nav ul a {
-		position: relative;
+		display: block;
+		padding: var(--so-space-xs) var(--so-header-link-x);
+		border-radius: var(--so-radius-sm);
 		color: color-mix(in srgb, currentColor 72%, transparent);
 		font-size: 0.95rem;
 		font-weight: 500;
+		line-height: 1.35;
 		text-decoration: none;
-		transition: color 150ms ease;
+		transition:
+			color 150ms cubic-bezier(0.2, 0, 0, 1),
+			background-color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
-	.so-header__nav ul a[href]:hover,
+	.so-header__nav ul a[href]:hover {
+		background: color-mix(in srgb, currentColor 6%, transparent);
+		color: inherit;
+	}
 	.so-header__nav ul a[aria-current='page'] {
 		color: inherit;
 	}
@@ -749,98 +872,157 @@ const HEADER_SOURCE = `<script>
 	.so-header__nav .so-header__group--current > a {
 		color: inherit;
 	}
-	.so-header__list > li > a[aria-current='page']::after,
-	.so-header__group--current > a::after {
+	/* The current page (or the section holding it) is a 2 px rule standing on the header's bottom hairline, under the
+	   link's words. A border, so forced colours keep it. */
+	.so-header__item--current::after,
+	.so-header__group--current::after {
 		content: '';
 		position: absolute;
-		inset-inline: 0;
-		bottom: -6px;
-		height: 2px;
-		border-radius: 2px;
-		background: var(--so-surface-ink, var(--so-color-brand));
+		inset-inline: var(--so-header-link-x);
+		bottom: -1px;
+		border-bottom: 2px solid var(--so-surface-ink, var(--so-color-brand));
+	}
+	/* Under a section's link, it ends where the words do, before the submenu button. */
+	.so-header__group--current::after {
+		inset-inline-end: calc(var(--so-header-sub-toggle) + 4px);
 	}
 	/* A link with others under it: the link, then a button that shows them in a panel hanging below it. */
 	.so-header__group {
-		position: relative;
-		display: flex;
-		align-items: center;
-		gap: 2px;
+		gap: 0;
+	}
+	.so-header__list > .so-header__group > a {
+		padding-inline-end: 4px;
 	}
 	.so-header__sub-toggle {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		width: 28px;
-		height: 28px;
-		margin-inline-end: -6px;
+		width: var(--so-header-sub-toggle);
+		height: var(--so-header-sub-toggle);
 		padding: 0;
 		border: 0;
 		border-radius: var(--so-radius-sm);
 		background: transparent;
 		color: color-mix(in srgb, currentColor 72%, transparent);
 		cursor: pointer;
+		transition:
+			color 150ms cubic-bezier(0.2, 0, 0, 1),
+			background-color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	.so-header__sub-toggle:hover,
 	.so-header__sub-toggle[aria-expanded='true'] {
+		background: color-mix(in srgb, currentColor 6%, transparent);
 		color: inherit;
+	}
+	/* Pressed, a step deeper and quicker, over the hover and the open state alike. */
+	.so-header__nav ul a[href]:active,
+	.so-header__nav .so-header__sub-toggle:active,
+	.so-header__menu .so-header__toggle:active {
+		background: color-mix(in srgb, currentColor 11%, transparent);
+		transition-duration: 80ms;
 	}
 	.so-header__sub-toggle svg {
 		width: 16px;
 		height: 16px;
-		transition: transform 150ms ease;
+		transition: transform 150ms cubic-bezier(0.4, 0, 1, 1);
 	}
 	.so-header__sub-toggle[aria-expanded='true'] svg {
 		transform: rotate(180deg);
+		transition-duration: 200ms;
+		transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 	}
+	/* The one raised surface: a compact panel with the popover shadow, 8 px below the header, pulled back by its own
+	   padding so the rows' words start under the link's. Rows round to the panel's corner less its padding. */
 	.so-header__sub {
 		position: absolute;
-		top: calc(100% + 12px);
-		inset-inline-start: -14px;
+		top: calc(100% + var(--so-space-xs));
+		inset-inline-start: calc(var(--so-header-link-x) - var(--so-space-xs) - var(--so-space-sm));
 		z-index: 1;
 		display: flex;
 		flex-direction: column;
-		min-width: 220px;
-		max-width: min(320px, calc(100vw - 2 * var(--so-container-gutter)));
-		padding: 6px;
+		gap: 2px;
+		min-width: 15rem;
+		max-width: min(20rem, calc(100vw - 2 * var(--so-container-gutter)));
+		max-height: min(70vh, 480px);
+		overflow-y: auto;
+		padding: var(--so-space-xs);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 		border: 1px solid var(--so-color-border);
 		border-radius: var(--so-radius-md);
 		box-shadow: var(--so-shadow-md);
 	}
+	/* On the dark header a black shadow vanishes: the panel steps one tone lighter, with a ring and a top highlight. */
 	.so-header--inverse .so-header__sub {
+		background: color-mix(in srgb, var(--so-color-inverse) 94%, var(--so-color-on-inverse));
 		color: var(--so-color-on-inverse);
 		border-color: transparent;
+		box-shadow:
+			0 0 0 1px color-mix(in srgb, var(--so-color-on-inverse) 12%, transparent),
+			inset 0 1px 0 color-mix(in srgb, var(--so-color-on-inverse) 8%, transparent);
 	}
 	/* The last link's panel opens back from its end edge (leftwards, or rightwards on a right-to-left page), so it
 	   stays inside the window; a long one scrolls. */
-	.so-header__list > .so-header__group:last-child .so-header__sub {
+	.so-header__list > .so-header__group:last-child .so-header__sub,
+	.so-header__list > .so-header__group > .so-header__sub--end {
 		inset-inline-start: auto;
-		inset-inline-end: -10px;
-	}
-	.so-header__sub {
-		max-height: min(70vh, 480px);
-		overflow-y: auto;
+		inset-inline-end: calc(-1 * var(--so-space-xs));
 	}
 	.so-header__sub[hidden] {
 		display: none;
 	}
 	.so-header__nav .so-header__sub a {
-		display: block;
-		padding: 9px 12px;
-		border-radius: var(--so-radius-sm);
+		padding: var(--so-space-xs) var(--so-space-sm);
+		border-radius: max(0px, calc(var(--so-radius-md) - var(--so-space-xs)));
+		color: inherit;
 		overflow-wrap: anywhere;
 	}
-	.so-header__nav .so-header__sub a[href]:hover {
-		background: color-mix(in srgb, currentColor 7%, transparent);
-	}
 	.so-header__nav .so-header__sub a[aria-current='page'] {
+		background: color-mix(in srgb, currentColor 8%, transparent);
 		font-weight: 600;
 	}
+	/* Opens over 200 ms from 4 px above on the enter curve, and closes faster on the exit curve. */
+	@media (prefers-reduced-motion: no-preference) {
+		.so-header__sub {
+			transition:
+				opacity 150ms cubic-bezier(0.4, 0, 1, 1),
+				translate 150ms cubic-bezier(0.4, 0, 1, 1),
+				display 150ms allow-discrete;
+		}
+		.so-header__sub:not([hidden]) {
+			transition-duration: 200ms;
+			transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+		}
+		.so-header__sub[hidden] {
+			opacity: 0;
+			translate: 0 -4px;
+		}
+		@starting-style {
+			.so-header__sub:not([hidden]) {
+				opacity: 0;
+				translate: 0 -4px;
+			}
+		}
+	}
 	.so-header__cta {
+		align-self: center;
 		min-height: 40px;
 		padding: 0.55em 1.15em;
 		font-size: 0.92rem;
+	}
+	/* Under a finger (a tablet, a touch laptop) every control in the bar clears 44 px. */
+	@media (pointer: coarse) {
+		.so-header {
+			--so-header-sub-toggle: 44px;
+		}
+		.so-header__list > li > a {
+			display: flex;
+			align-items: center;
+			min-height: 44px;
+		}
+		.so-header__cta {
+			min-height: 44px;
+		}
 	}
 
 	/* For a moment, while the script measures it (measureFit): the row as wide as everything in it needs, on one line. */
@@ -926,12 +1108,33 @@ export const header: ComponentDefinition = {
   license: FOUNDATION.meta.license
 };
 
+/**
+ * The footer's two text tones on whatever ground it has (the dark band, the light tone, or a colour an author sets on
+ * the root): the ground's own ink for the brand, the group headings and a hovered link, and the same ink at 72% for
+ * the tagline, the links and the small print, which clears 4.5:1 on both tones in every shipped theme.
+ */
+const FOOTER_MUTED = 'color-mix(in srgb, currentColor 72%, transparent)';
+/** The rule every group hangs from, in the ground's ink, and the quieter hairline over the small print. */
+const FOOTER_RULE = '1px solid currentColor';
+const FOOTER_HAIRLINE = '1px solid color-mix(in srgb, currentColor 16%, transparent)';
+
+/**
+ * A footer link, muted. Its hover is the theme's plain-link underline, which only a real link gets: a hover colour
+ * here would also reach a detail with nowhere to go (an address), which renders from the same node as text. On a
+ * phone or tablet each is a row padded to at least 44 px, so a finger lands on one link and an entry that wraps keeps
+ * its distance from the next; on a desktop the rows close to their text and the list's gap spaces them.
+ */
+const touchRow = { layout: 'row', align: 'center', minWidth: '44px', paddingBlock: tok('space.sm') };
+const footerLinkStyles = { base: { textStyle: tok('text.small'), color: FOOTER_MUTED }, phone: touchRow, tablet: touchRow };
+/** A list item sets the link's own line height, so the rows are as tall as the text and the list's gap spaces them. */
+const footerItemStyles = { textStyle: tok('text.small') };
+
 export const footer = managed({
   componentId: 'shell.footer',
   name: 'Footer',
-  description: 'Site identity, link groups and copyright.',
+  description: 'Site name and tagline, a column of page links and one of contact details, each hung from one rule, over a small-print row with the copyright and policy links.',
   category: 'shell',
-  tags: ['footer', 'links', 'copyright', 'bottom'],
+  tags: ['footer', 'links', 'contact', 'copyright', 'privacy', 'legal', 'bottom'],
   icon: 'panel-bottom',
   properties: {
     siteName: P.str('Site name', 'Studio'),
@@ -939,11 +1142,15 @@ export const footer = managed({
     linksHeading: P.str('Links heading', 'Explore'),
     links: P.list('Links', 'Link', { label: P.str('Label', 'Page'), link: P.link('Destination') }, [], { titleField: 'label', max: 12 }),
     contactHeading: P.str('Contact heading', 'Contact'),
-    contact: P.list('Contact links', 'Contact link', { label: P.str('Label', SAMPLE_CONTACT.email), link: P.link('Destination') }, [
+    // A detail with no destination (a street address, opening hours) shows as plain text.
+    contact: P.list('Contact details', 'Contact detail', { label: P.str('Label', SAMPLE_CONTACT.email), link: P.link('Destination') }, [
       { label: SAMPLE_CONTACT.email, link: { type: 'email', target: SAMPLE_CONTACT.email } },
-      { label: SAMPLE_CONTACT.phone, link: { type: 'tel', target: SAMPLE_CONTACT.phoneDial } }
+      { label: SAMPLE_CONTACT.phone, link: { type: 'tel', target: SAMPLE_CONTACT.phoneDial } },
+      { label: SAMPLE_CONTACT.address, link: { type: 'none', target: '' } }
     ], { titleField: 'label', max: 8 }),
-    copyright: P.str('Copyright', '© {year} Studio. All rights reserved.', { description: '{year} after the © shows the year the site is built in.' })
+    copyright: P.str('Copyright', '© {year} Studio. All rights reserved.', { description: '{year} after the © shows the year the site is built in.' }),
+    // Empty by default: a policy link only belongs in the footer once the site has the page it goes to.
+    legal: { ...P.list('Policy links', 'Policy link', { label: P.str('Label', 'Privacy'), link: P.link('Destination') }, [], { titleField: 'label', max: 6 }), description: 'Privacy, terms, cookies and the like, in the small print beside the copyright.' }
   },
   parts: {
     root: { nodeId: 'root', label: 'Footer', styleControls: ['paddingBlock', 'background', 'color'] },
@@ -961,34 +1168,99 @@ export const footer = managed({
     }
   },
   build: (b) => {
-    const linkGroup = (id: string, headingProp: string, listProp: string) =>
-      // A group without links would be an empty landmark: it is left out.
-      b.el(`${id}-group`, 'nav', { name: 'Link group', when: { $prop: listProp }, styles: { layout: 'stack', gap: tok('space.md') } }, [
-        b.text(`${id}-heading`, 'h2', { $prop: headingProp }, { name: 'Group heading', when: { $prop: headingProp }, styles: { textStyle: tok('text.eyebrow'), opacity: 0.7 } }),
-        b.el(`${id}-list`, 'ul', { name: 'Links', styles: { layout: 'stack', gap: tok('space.sm') } }, [
-          b.repeat(`${id}-items`, listProp, [
-            b.el(`${id}-item`, 'li', { name: 'Link item' }, [
-              b.link(`${id}-link`, { $item: 'link' }, { $item: 'label' }, 'plain', { name: 'Link', styles: { color: 'inherit', opacity: 0.85 } })
+    /**
+     * A headed group hung from the rule. Its heading is the ground's ink at the small size and the title weight; the
+     * links under it are muted, so the headings read as the row they share. A group with nothing in it is left out.
+     */
+    const group = (id: string, tag: 'nav' | 'div', headingProp: string, listProp: string) =>
+      b.el(
+        `${id}-group`,
+        tag,
+        {
+          name: 'Link group',
+          when: { $prop: listProp },
+          // The page links are a navigation landmark, named by their heading so it is told apart from the header's.
+          ...(tag === 'nav' ? { ariaLabel: { $prop: headingProp } } : {}),
+          styles: {
+            // Below desktop the 44 px rows carry their own air, so the heading sits closer to the first.
+            base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0', borderBlockStart: FOOTER_RULE, paddingBlockStart: tok('space.md') },
+            desktop: { gap: tok('space.md') }
+          }
+        },
+        [
+          b.text(`${id}-heading`, 'h2', { $prop: headingProp }, { name: 'Group heading', when: { $prop: headingProp }, styles: { textStyle: tok('text.small'), fontWeight: '600' } }),
+          b.el(`${id}-list`, 'ul', { name: 'Links', styles: { base: { layout: 'stack' }, desktop: { gap: tok('space.sm') } } }, [
+            b.repeat(`${id}-items`, listProp, [
+              b.el(`${id}-item`, 'li', { name: 'Link item', styles: footerItemStyles }, [b.link(`${id}-link`, { $item: 'link' }, { $item: 'label' }, 'plain', { name: 'Link', styles: footerLinkStyles })])
             ])
           ])
+        ]
+      );
+    // Columns hung from one rule at desktop: the brand, then the links and the contact details, so columns of
+    // different lengths still start on one line. The columns are as many as there are groups to fill them, so a
+    // footer without links splits in two and one with only its brand spans the width. On a tablet the brand takes
+    // the full width and the two groups pair up; a phone stacks them, so an email address keeps a full line.
+    const top = b.el(
+      'top',
+      'div',
+      {
+        name: 'Top row',
+        styles: {
+          base: { layout: 'grid', columns: 2, columnGap: tok('space.xl'), rowGap: tok('space.2xl'), align: 'start' },
+          phone: { columns: 1 },
+          desktop: { gridTemplate: 'repeat(auto-fit, minmax(14rem, 1fr))' }
+        }
+      },
+      [
+        b.el(
+          'brand',
+          'div',
+          {
+            name: 'Brand',
+            styles: {
+              base: { layout: 'stack', gap: tok('space.sm'), minWidth: '0', borderBlockStart: FOOTER_RULE, paddingBlockStart: tok('space.md'), columnSpan: 'full' },
+              phone: { columnSpan: '1' },
+              desktop: { columnSpan: '1' }
+            }
+          },
+          [
+            // The display face, as in the header's wordmark, at the card-title size.
+            b.text('brand-name', 'p', { $prop: 'siteName' }, { name: 'Site name', styles: { textStyle: tok('text.h3'), fontFamily: tok('font.display') } }),
+            b.text('tagline', 'p', { $prop: 'tagline' }, { name: 'Tagline', when: { $prop: 'tagline' }, styles: { textStyle: tok('text.body'), color: FOOTER_MUTED, maxWidth: '22em' } })
+          ]
+        ),
+        group('explore', 'nav', 'linksHeading', 'links'),
+        group('contact', 'div', 'contactHeading', 'contact')
+      ]
+    );
+    // The small print under a quieter hairline: the copyright at the start, the policy links at the end. A phone
+    // stacks them, the links in 44 px rows.
+    const bottom = b.el(
+      'bottom',
+      'div',
+      {
+        name: 'Bottom row',
+        styles: {
+          base: { layout: 'row', wrap: true, justify: 'space-between', align: 'start', columnGap: tok('space.xl'), rowGap: tok('space.xs'), marginBlockStart: tok('space.2xl'), paddingBlockStart: tok('space.xl'), borderBlockStart: FOOTER_HAIRLINE },
+          phone: { layout: 'stack', align: 'start' },
+          // The policy links' touch rows are taller than the copyright's line: they share a centre instead.
+          tablet: { align: 'center' }
+        }
+      },
+      [
+        b.text('copyright', 'p', { $prop: 'copyright' }, { name: 'Copyright', styles: { textStyle: tok('text.small'), color: FOOTER_MUTED, maxWidth: '36em' } }),
+        b.el('legal-list', 'ul', { name: 'Policy links', when: { $prop: 'legal' }, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.xl'), rowGap: tok('space.sm') }, phone: { columnGap: tok('space.xl'), rowGap: '0' } } }, [
+          b.repeat('legal-items', 'legal', [b.el('legal-item', 'li', { name: 'Policy link item', styles: footerItemStyles }, [b.link('legal-link', { $item: 'link' }, { $item: 'label' }, 'plain', { name: 'Policy link', styles: footerLinkStyles })])])
         ])
-      ]);
-    const top = b.el('top', 'div', { name: 'Top row', styles: { base: { layout: 'grid', columns: 1, gap: tok('space.2xl') }, tablet: { columns: 3 }, desktop: { columns: 4 } } }, [
-      b.el('brand', 'div', { name: 'Brand', styles: { base: { layout: 'stack', gap: tok('space.sm'), maxWidth: '340px' }, desktop: { marginBlockEnd: '0' } } }, [
-        b.text('brand-name', 'p', { $prop: 'siteName' }, { name: 'Site name', styles: { fontFamily: tok('font.display'), fontSize: '1.5rem', fontWeight: '500', letterSpacing: '-0.02em' } }),
-        b.text('tagline', 'p', { $prop: 'tagline' }, { name: 'Tagline', when: { $prop: 'tagline' }, styles: { opacity: 0.7, textStyle: tok('text.small') } })
-      ]),
-      b.el('spacer', 'div', { name: 'Spacer', styles: { base: { hidden: true }, desktop: { hidden: false } } }, []),
-      linkGroup('explore', 'linksHeading', 'links'),
-      linkGroup('contact', 'contactHeading', 'contact')
-    ]);
-    const bottom = b.el('bottom', 'div', { name: 'Bottom row', styles: { layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.md'), paddingBlock: tok('space.lg'), border: '0', marginBlockStart: tok('space.2xl') } }, [
-      b.text('copyright', 'p', { $prop: 'copyright' }, { name: 'Copyright', styles: { textStyle: tok('text.small'), opacity: 0.7 } })
-    ]);
-    const inner = b.el('inner', 'div', { name: 'Container', styles: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } }, [top, b.divider('rule', { name: 'Divider', styles: { opacity: 0.18, marginBlockStart: tok('space.2xl') } }), bottom]);
-    return b.el('root', 'footer', { name: 'Footer', styles: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.inverse'), color: tok('color.on-inverse') } }, [inner]);
+      ]
+    );
+    const inner = b.el('inner', 'div', { name: 'Container', styles: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } }, [top, bottom]);
+    // Open air above the first rule, and less below the small print, which ends the page.
+    return b.el(
+      'root',
+      'footer',
+      { name: 'Footer', styles: { paddingBlockStart: tok('space.section'), paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter'), background: tok('color.inverse'), color: tok('color.on-inverse') } },
+      [inner]
+    );
   }
 });
-// The bottom row sits directly under the divider.
-footer.tree!.nodes['bottom'].styles = { base: { layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.md'), paddingBlock: '0', marginBlockStart: tok('space.lg') } };
-void mutedStyles;
