@@ -115,9 +115,8 @@ const PATCHES: Record<string, (def: ComponentDefinition) => void> = {
     restyleOption(def, 'tone', 'inverse', 'card-link', { base: { color: tok('color.on-inverse') } });
   },
   'stats.row': (def) => {
-    // The rule is on the figure's value (shown first, and a part placements can restyle), not on its repeated wrapper.
-    restyle(def, 'figure', { base: { gap: tok('space.sm') } });
-    restyle(def, 'value', { base: { paddingBlockStart: tok('space.md'), borderBlockStart: RULE } });
+    // Each figure hangs from a full rule in the text colour rather than Foundation's faint hairline.
+    restyle(def, 'figure', { base: { borderBlockStart: RULE } });
   },
   'testimonials.grid': (def) => {
     restyle(def, 'card', { base: { shadow: null, border: tok('border.default') } });

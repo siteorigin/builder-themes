@@ -515,47 +515,132 @@ export const textSection = managed({
     )
 });
 
+/** Two figures a row, the heading group in a rail beside them (from desktop). */
+const STATS_SPLIT = { layout: 'grid', gridTemplate: 'minmax(0, 1fr) minmax(0, 2fr)', align: 'start', columnGap: tok('space.3xl') } as const;
+
+/**
+ * PageSugar's results statistics (`results-statistics-01`): each figure hangs from a hairline, its value set large in
+ * the section's own ink on every tone (with an optional unit at half size beside it), then what it measures, then
+ * when and how in a muted small line, so every number says what stands behind it. A figure's value, label and context are three rows it
+ * shares with the figures beside it (a subgrid), so labels and context lines start on one line however the values
+ * wrap. An optional source note under the figures says where they come from.
+ */
 export const stats = managed({
   componentId: 'stats.row',
   name: 'Statistics',
-  description: 'A row of large figures with short labels.',
+  description: 'A row of large figures, each with what it measures and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from.',
   category: 'social-proof',
   tags: ['stats', 'numbers', 'figures', 'metrics', 'results', 'facts'],
   icon: 'chart-line',
   properties: {
-    heading: P.str('Heading', ''),
+    eyebrow: P.str('Eyebrow', 'The studio in numbers'),
+    heading: P.str('Heading', 'A small studio with a long record'),
     headingLevel: headingLevel('h2'),
+    lead: P.text('Supporting text', ''),
     items: P.list(
       'Figures',
       'Figure',
-      { value: P.str('Value', '100+'), label: P.str('Label', 'Projects completed') },
+      {
+        value: P.str('Value', '100'),
+        unit: P.str('Unit', ''),
+        label: P.str('Label', 'What this figure counts'),
+        context: P.str('Context', '')
+      },
       [
-        { value: '15', label: 'Years in practice' },
-        { value: '240+', label: 'Projects completed' },
-        { value: '98%', label: 'Clients who return' },
-        { value: '6', label: 'Industry awards' }
+        { value: '15', unit: 'years', label: 'In practice', context: 'Since the studio opened in 2011' },
+        { value: '2', unit: 'hours', label: 'First site visit', context: 'At a fixed fee, before any design work' },
+        { value: '6–10', unit: 'weeks', label: 'Design phase', context: 'First meeting to final drawings, typically' },
+        { value: '2', unit: 'years', label: 'Workmanship guarantee', context: 'On every build we manage' }
       ],
       { titleField: 'label', max: 8 }
-    )
+    ),
+    note: P.text('Source note', 'Typical figures, not promises: your schedule and fee are agreed in writing before work begins.')
   },
   parts: {
     root: { nodeId: 'root', label: 'Section', styleControls: ['paddingBlock', 'background'] },
+    heading: { nodeId: 'heading', label: 'Heading', styleControls: ['textStyle', 'color'] },
     grid: { nodeId: 'grid', label: 'Grid', styleControls: ['columns', 'gridAutoFlow', 'gridAutoRows', 'gap'] },
     value: { nodeId: 'value', label: 'Value', styleControls: ['textStyle', 'color'] },
     label: { nodeId: 'label', label: 'Label', styleControls: ['textStyle', 'color'] }
   },
-  variantAxes: { tone: toneAxis(['label']) },
+  variantAxes: {
+    tone: toneAxis(['lead', 'context', 'note']),
+    layout: layoutAxis({
+      default: { label: 'Four across' },
+      'three-columns': { label: 'Three across', styles: { grid: { tablet: { columns: 3 }, desktop: { columns: 3 } } } },
+      // From desktop the heading group sits in a rail beside the figures, which pair up.
+      split: { label: 'Heading beside figures', styles: { inner: { desktop: STATS_SPLIT }, grid: { desktop: { columns: 2 } } } }
+    })
+  },
+  examples: [
+    {
+      description: 'What a food bank did in a year',
+      props: {
+        eyebrow: 'Annual report 2025',
+        heading: 'What your donations did last year',
+        items: [
+          { value: '41,300', unit: 'parcels', label: 'Food parcels handed out', context: 'January to December 2025' },
+          { value: '186', unit: '', label: 'Volunteers on the rota', context: 'At the end of December 2025' },
+          { value: '3', unit: 'days', label: 'Longest wait for a parcel', context: 'After a referral, all year' }
+        ],
+        note: 'Counted from our distribution log, January to December 2025.'
+      }
+    }
+  ],
   build: (b) =>
     sectionShell(b, [
-      b.text('heading', { $prop: 'headingLevel' }, { $prop: 'heading' }, { name: 'Heading', when: { $prop: 'heading' }, styles: { textStyle: tok('text.h2') } }),
-      b.el('grid', 'dl', { name: 'Grid', styles: { base: { layout: 'grid', columns: 2, gap: tok('space.xl') }, desktop: { columns: 4 } } }, [
-        b.repeat('figures', 'items', [
-          b.el('figure', 'div', { name: 'Figure', styles: { layout: 'stack', gap: tok('space.xs'), paddingInline: '0', border: '0', marginBlockStart: '0' } }, [
-            // A term comes before its description in a <dl>; `order` still shows the figure above its label.
-            b.text('label', 'dt', { $item: 'label' }, { name: 'Label', styles: { ...mutedStyles, textStyle: tok('text.small') } }),
-            b.text('value', 'dd', { $item: 'value' }, { name: 'Value', styles: { textStyle: tok('text.stat'), color: tok('color.brand'), order: -1 } })
-          ])
-        ])
+      headingBlock(b),
+      b.el('body', 'div', { name: 'Figures', collapseEmpty: true, styles: { layout: 'stack', gap: tok('space.2xl'), minWidth: '0px' } }, [
+        b.el(
+          'grid',
+          'dl',
+          {
+            name: 'Grid',
+            // No row gap: a subgrid shares its parent's row gap out among its own rows, so each figure keeps the next
+            // row off with its own margin instead, and the grid takes the last one back.
+            styles: {
+              base: { layout: 'grid', columns: 1, columnGap: tok('space.lg'), marginBlockEnd: `calc(-1 * var(${tokenVar('space.2xl')}))` },
+              tablet: { columns: 2 },
+              desktop: { columns: 4 }
+            }
+          },
+          [
+            b.repeat('figures', 'items', [
+              b.el(
+                'figure',
+                'div',
+                {
+                  name: 'Figure',
+                  styles: {
+                    layout: 'grid',
+                    columns: 1,
+                    align: 'start',
+                    // Its rows set their own steps (below); the margin parts it from the row of figures below.
+                    rowGap: '0',
+                    paddingBlockStart: tok('space.lg'),
+                    marginBlockEnd: tok('space.2xl'),
+                    borderBlockStart: '1px solid color-mix(in srgb, currentColor 14%, transparent)',
+                    minWidth: '0px',
+                    customCss: 'grid-template-rows: subgrid; grid-row: span 3'
+                  }
+                },
+                [
+                  // A term comes before its description in a <dl>, so a screen reader hears what is measured before
+                  // the number; `order` still shows the figure above its label.
+                  b.text('label', 'dt', { $item: 'label' }, { name: 'Label', styles: { textStyle: tok('text.body'), marginBlockStart: tok('space.md') } }),
+                  // The value and its unit sit on one baseline; the unit at half the figure's size, so it follows the
+                  // theme's statistic style. Tabular numerals, so figures compared across the row keep equal digits.
+                  b.el('value-row', 'dd', { name: 'Value', styles: { layout: 'row', wrap: true, align: 'baseline', columnGap: tok('space.xs'), textStyle: tok('text.stat'), order: -1 } }, [
+                    b.text('value', 'span', { $item: 'value' }, { name: 'Value', styles: { textStyle: tok('text.stat'), customCss: 'font-variant-numeric: tabular-nums' } }),
+                    b.text('unit', 'span', { $item: 'unit' }, { name: 'Unit', when: { $item: 'unit' }, styles: { fontSize: '0.5em', customCss: 'white-space: nowrap' } })
+                  ]),
+                  b.text('context', 'dd', { $item: 'context' }, { name: 'Context', when: { $item: 'context' }, styles: { textStyle: tok('text.small'), ...mutedStyles, marginBlockStart: tok('space.xs') } })
+                ]
+              )
+            ])
+          ]
+        ),
+        b.text('note', 'p', { $prop: 'note' }, { name: 'Source note', when: { $prop: 'note' }, styles: { textStyle: tok('text.small'), ...mutedStyles, maxWidth: '40em' } })
       ])
     ])
 });
@@ -943,6 +1028,3 @@ export const splitLayout = managed({
       { inner: { base: { layout: 'grid', columns: 1, gridTemplate: '1fr 1fr', align: 'start', rowGap: tok('space.lg'), columnGap: tok('space.2xl') } } }
     )
 });
-
-// Figures switch to the accent color on the dark tone for contrast.
-stats.variantAxes!.tone.options.inverse.styles!.value = { base: { color: tok('color.accent') } };
