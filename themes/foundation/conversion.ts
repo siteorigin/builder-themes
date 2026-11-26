@@ -610,7 +610,23 @@ export const contact = managed({
               ]),
               b.el('method-text', 'div', { name: 'Text', styles: { layout: 'stack', gap: '2px' } }, [
                 b.text('method-label', 'span', { $item: 'label' }, { name: 'Label', styles: { textStyle: tok('text.small'), ...mutedStyles } }),
-                b.link('method-value', { $item: 'link' }, { $item: 'value' }, 'plain', { name: 'Value', styles: { fontWeight: '550', color: tok('color.text') } })
+                // The target reaches up over the label (the label's line and its 2px gap, 24px) and 4px below the line,
+                // across the text column: 54px tall, so a thumb finds it, and the focus ring frames the whole method,
+                // label and value, rather than cutting through the label (the link fills the text column, as wide as the label
+                // or the value). Equal negative margins give the room back,
+                // so the card keeps its rhythm and the value still reads as text, not a button.
+                b.link('method-value', { $item: 'link' }, { $item: 'value' }, 'plain', {
+                  name: 'Value',
+                  styles: {
+                    fontWeight: '550',
+                    color: tok('color.text'),
+                    width: 'fill',
+                    paddingBlockStart: tok('space.lg'),
+                    paddingBlockEnd: tok('space.2xs'),
+                    marginBlockStart: `calc(var(${tokenVar('space.lg')}) * -1)`,
+                    marginBlockEnd: `calc(var(${tokenVar('space.2xs')}) * -1)`
+                  }
+                })
               ])
             ])
           ])
