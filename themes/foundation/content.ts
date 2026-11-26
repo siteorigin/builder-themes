@@ -5,10 +5,34 @@ import { eyebrowStyles, headingBlock, headingLevel, layoutAxis, mutedStyles, sec
 
 const { managed } = FOUNDATION;
 
-const card = { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.xl'), paddingInline: tok('space.xl'), background: tok('color.surface'), color: tok('color.text'), border: tok('border.default'), radius: tok('radius.lg') } as const;
-
 /** Two columns side by side, a narrower one for what stays pinned and a wider one for what scrolls. */
 const STICKY_SPLIT_LAYOUT = { layout: 'grid', gridTemplate: '1fr 1.5fr', align: 'start', columnGap: tok('space.2xl') } as const;
+
+/**
+ * The Services grid's cells. PageSugar's feature grid (`feature-grid-01`): the services are cells of one panel, a raised
+ * fill ruled by hairlines, instead of a row of bordered cards, so the section reads as one object. Each cell draws its
+ * end and bottom rules and reaches one pixel past its track, so the panel's clipped edge hides the outer ones whatever
+ * the column count. A cell's mark, title, description and link are four rows it shares with the other cells in its row
+ * (a subgrid), so a long description never pushes one link below its neighbours'. The rows have no gap of their own:
+ * each child sets its distance from the one above, grouped by proximity.
+ */
+const featureCell = {
+  base: {
+    layout: 'grid',
+    columns: 1,
+    align: 'start',
+    paddingBlock: tok('space.lg'),
+    paddingInline: tok('space.lg'),
+    color: tok('color.text'),
+    borderInlineEnd: tok('border.default'),
+    borderBlockEnd: tok('border.default'),
+    marginInlineEnd: '-1px',
+    marginBlockEnd: '-1px',
+    customCss: 'grid-template-rows: subgrid; grid-row: span 4'
+  },
+  tablet: { paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') },
+  desktop: { paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') }
+} as const;
 
 export const featuresGrid = managed({
   componentId: 'features.grid',
@@ -21,7 +45,7 @@ export const featuresGrid = managed({
     eyebrow: P.str('Eyebrow', 'What we do'),
     heading: P.str('Heading', 'Services shaped around your project'),
     headingLevel: headingLevel('h2'),
-    lead: P.text('Supporting text', 'Every engagement is different. These are the ways we most often help.'),
+    lead: P.text('Supporting text', 'Take one service on its own or the whole project from first visit to handover. Every stage has a fixed fee, agreed before work begins.'),
     items: P.list(
       'Cards',
       'Card',
@@ -33,9 +57,12 @@ export const featuresGrid = managed({
         link: P.link('Link')
       },
       [
-        { icon: 'compass', title: 'Planning', description: 'Clear priorities, a realistic budget and a schedule everyone understands before work begins.', linkLabel: '', link: { type: 'none', target: '' } },
-        { icon: 'pen-tool', title: 'Design', description: 'Considered layouts, materials and details developed with you through focused reviews.', linkLabel: '', link: { type: 'none', target: '' } },
-        { icon: 'hammer', title: 'Delivery', description: 'We coordinate trusted specialists and keep you informed at every stage of the build.', linkLabel: '', link: { type: 'none', target: '' } }
+        { icon: 'compass', title: 'Design consultation', description: 'A two-hour visit to your home. We walk each room with you and leave a written list of priorities.', linkLabel: '', link: { type: 'none', target: '' } },
+        { icon: 'ruler', title: 'Space planning', description: 'Measured drawings and furniture layouts, so you can see how a room works before anything is moved.', linkLabel: '', link: { type: 'none', target: '' } },
+        { icon: 'pen-tool', title: 'Interior design', description: 'Materials, colour and lighting chosen with you over focused reviews, then set out in one schedule.', linkLabel: '', link: { type: 'none', target: '' } },
+        { icon: 'house', title: 'Kitchens and bathrooms', description: 'Joinery, tiling and fittings drawn to the millimetre and priced by the trades we work with.', linkLabel: '', link: { type: 'none', target: '' } },
+        { icon: 'sofa', title: 'Sourcing', description: 'Furniture, fabrics and lamps ordered at trade prices, with every delivery tracked for you.', linkLabel: '', link: { type: 'none', target: '' } },
+        { icon: 'hammer', title: 'Project management', description: 'We coordinate the builders and makers and send you a short update every week until handover.', linkLabel: '', link: { type: 'none', target: '' } }
       ],
       { titleField: 'title', max: 12 }
     )
@@ -53,9 +80,9 @@ export const featuresGrid = managed({
     layout: layoutAxis({
       default: { label: 'Three columns' },
       'two-columns': { label: 'Two columns', styles: { grid: { desktop: { columns: 2 } } } },
-      'four-columns': { label: 'Four columns', styles: { grid: { desktop: { columns: 4 } } } },
+      'four-columns': { label: 'Four columns', styles: { grid: { desktop: { columns: 4 } }, card: { desktop: { paddingInline: tok('space.lg') } } } },
       // From tablet width up: the heading group stays in view, below the site's sticky header, while the cards scroll
-      // past beside it. Phones (and print, see base.css) show the heading above the cards as usual.
+      // past beside it as the rows of one ruled panel. Phones (and print, see base.css) show the heading above them.
       'sticky-split': {
         label: 'Heading pinned beside cards',
         // Kept off a small model's page tool, which every layout option of the grid grows.
@@ -68,21 +95,53 @@ export const featuresGrid = managed({
       }
     })
   },
+  examples: [
+    {
+      description: 'Services of a family dental practice',
+      props: {
+        eyebrow: 'Northgate Dental',
+        heading: 'Care for the whole family, on one street',
+        lead: 'Check-ups, hygiene and emergency appointments, open until 7pm on Tuesdays and Thursdays.',
+        items: [
+          { icon: 'stethoscope', title: 'Check-ups', description: 'A thirty-minute examination, with X-rays when you need them and a written plan before any treatment.' },
+          { icon: 'sparkles', title: 'Hygienist visits', description: 'Scale and polish with our hygienist, Monday to Saturday. No referral needed.' },
+          { icon: 'clock', title: 'Emergency appointments', description: 'Slots kept free every weekday morning for pain, swelling or a broken tooth. Call from 8am.' }
+        ]
+      }
+    }
+  ],
   build: (b) =>
     sectionShell(b, [
       headingBlock(b),
-      b.el('grid', 'ul', { name: 'Card grid', styles: { base: { layout: 'grid', columns: 1, gap: tok('space.lg') }, tablet: { columns: 2 }, desktop: { columns: 3 } } }, [
-        b.repeat('cards', 'items', [
-          b.el('card', 'li', { name: 'Card', styles: card }, [
-            b.el('card-icon-wrap', 'div', { name: 'Icon badge', styles: { layout: 'row', align: 'center', justify: 'center', width: '48px', minHeight: '48px', radius: tok('radius.md'), background: 'color-mix(in srgb, var(--so-color-brand) 10%, transparent)', color: tok('color.brand'), fontSize: '1.3rem', marginBlockEnd: tok('space.xs') } }, [
-              b.icon('card-icon', { $item: 'icon' }, { name: 'Icon' })
-            ]),
-            b.text('card-title', 'h3', { $item: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h3') } }),
-            b.text('card-text', 'p', { $item: 'description' }, { name: 'Description', styles: mutedStyles }),
-            b.link('card-link', { $item: 'link' }, { $item: 'linkLabel' }, 'text', { name: 'Link', when: { $item: 'linkLabel' }, styles: { marginBlockStart: 'auto' } })
+      // One panel: the raised fill and its hairline edge, rounded, clipping the cells' outer rules (see featureCell).
+      b.el(
+        'grid',
+        'ul',
+        {
+          name: 'Card grid',
+          collapseEmpty: true,
+          styles: {
+            base: { layout: 'grid', columns: 1, background: tok('color.surface'), border: tok('border.default'), radius: tok('radius.lg'), overflow: 'hidden' },
+            tablet: { columns: 2 },
+            desktop: { columns: 3 }
+          }
+        },
+        [
+          b.repeat('cards', 'items', [
+            b.el('card', 'li', { name: 'Card', styles: featureCell }, [
+              // The icon labels the service at illustration size, in the brand colour, with no tile behind it.
+              b.el('card-icon-wrap', 'div', { name: 'Icon badge', styles: { layout: 'row', align: 'center', color: tok('color.brand'), fontSize: '1.2rem', marginBlockEnd: tok('space.md') } }, [
+                b.icon('card-icon', { $item: 'icon' }, { name: 'Icon' })
+              ]),
+              b.text('card-title', 'h3', { $item: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h3') } }),
+              b.text('card-text', 'p', { $item: 'description' }, { name: 'Description', styles: { ...mutedStyles, maxWidth: '30em', marginBlockStart: tok('space.xs') } }),
+              // A thumb-sized target: the label is centred in 44px, so the step above it reads as the larger one. A label that
+              // wraps keeps the cell's start edge.
+              b.link('card-link', { $item: 'link' }, { $item: 'linkLabel' }, 'text', { name: 'Link', when: { $item: 'linkLabel' }, styles: { width: 'fit', minHeight: '44px', justify: 'start', textAlign: 'start', marginBlockStart: tok('space.md') } })
+            ])
           ])
-        ])
-      ])
+        ]
+      )
     ])
 });
 
@@ -321,39 +380,100 @@ export const tabsShowcase = managed({
     // Tabs 3 to 6 are there while their labels are; each one's panel is the only child of a wrapper shown on the same
     // condition, so a placement has both or neither.
     const shownIf = (n: ShowcaseTab) => (n > 2 ? { when: field(n, 'label') } : {});
+    // PageSugar's feature tabs (`feature-tabs-01`): a row of underlined text tabs on a hairline, over a panel that sets
+    // its copy in the narrower column beside a framed picture in the wider one. The tabs take the section's own ink (so
+    // they read on every tone) at the interactive label weight; the one chosen is underlined by the theme, the others
+    // underline on hover, both at one offset so the chosen tab's line does not jump under the pointer.
     const tabs = SHOWCASE_TABS.map((n) =>
-      b.link(`tab-${n}`, NO_LINK, field(n, 'label'), 'secondary', {
+      b.link(`tab-${n}`, NO_LINK, field(n, 'label'), 'plain', {
         name: `Tab ${n}`,
         icon: field(n, 'icon'),
         stateAction: { state: 'tab', op: 'set', value: `tab${n}` },
         ...shownIf(n),
-        styles: { flexShrink: 0 }
+        styles: { layout: 'row', align: 'center', minHeight: '44px', flexShrink: 0, textStyle: tok('text.body'), fontWeight: '500', customCss: 'white-space: nowrap; text-underline-offset: 0.35em' }
       })
     );
     const panels = SHOWCASE_TABS.map((n) =>
       b.el(`panel-wrap-${n}`, 'div', { name: `Tab ${n}`, collapseEmpty: true, ...shownIf(n) }, [
-        b.el(`panel-${n}`, 'div', { name: `Tab ${n} panel`, when: eq(uiState('tab'), `tab${n}`), styles: { base: { layout: 'grid', columns: 1, gap: tok('space.2xl'), align: 'center' }, desktop: { columns: 2, gap: tok('space.3xl') } } }, [
-          b.el(`media-${n}`, 'figure', { name: 'Media' }, [b.image(`image-${n}`, field(n, 'image'), { name: 'Image', styles: { aspectRatio: '4/3', radius: tok('radius.lg'), objectFit: 'cover' } })]),
-          b.el(`content-${n}`, 'div', { name: 'Content', styles: { layout: 'stack', gap: tok('space.lg'), align: 'start' } }, [
-            b.text(`heading-${n}`, 'h3', field(n, 'heading'), { name: 'Heading', when: field(n, 'heading'), styles: { textStyle: tok('text.h3') } }),
-            b.rich(`copy-${n}`, field(n, 'copy'), { name: 'Text', styles: { ...mutedStyles, textStyle: tok('text.body') } }),
-            b.link(`action-${n}`, field(n, 'actionLink'), field(n, 'actionLabel'), 'text', { name: 'Action', when: field(n, 'actionLabel') })
-          ])
-        ])
+        b.el(
+          `panel-${n}`,
+          'div',
+          {
+            name: `Tab ${n} panel`,
+            when: eq(uiState('tab'), `tab${n}`),
+            // From a tablet up, copy in five parts and the picture in seven, so the copy's measure sets its width and the
+            // picture leads; a phone stacks the copy above the picture.
+            styles: {
+              base: { layout: 'grid', columns: 1, gap: tok('space.xl'), align: 'start' },
+              tablet: { gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)' },
+              desktop: { gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', gap: tok('space.3xl') }
+            }
+          },
+          [
+            // The copy starts a little below the frame's top edge, level with the picture inside it.
+            b.el(`content-${n}`, 'div', { name: 'Content', styles: { base: { layout: 'stack', align: 'start' }, tablet: { paddingBlockStart: tok('space.xl') }, desktop: { paddingBlockStart: tok('space.xl') } } }, [
+              b.text(`heading-${n}`, 'h3', field(n, 'heading'), { name: 'Heading', when: field(n, 'heading'), styles: { textStyle: tok('text.h3'), marginBlockEnd: tok('space.md') } }),
+              b.rich(`copy-${n}`, field(n, 'copy'), { name: 'Text', styles: { ...mutedStyles, textStyle: tok('text.body'), maxWidth: '30em' } }),
+              // A thumb-sized target: its label centred in 44px, so the step above it reads as the larger one.
+              b.link(`action-${n}`, field(n, 'actionLink'), field(n, 'actionLabel'), 'text', { name: 'Action', when: field(n, 'actionLabel'), styles: { minHeight: '44px', marginBlockStart: tok('space.md') } })
+            ]),
+            // The framed picture: a hairline frame with the section's one elevation, holding the picture at a fixed ratio
+            // (so tabs share a height) with corners that share the frame's centre.
+            b.el(
+              `media-${n}`,
+              'figure',
+              {
+                name: 'Media',
+                styles: {
+                  paddingBlock: tok('space.xs'),
+                  paddingInline: tok('space.xs'),
+                  radius: tok('radius.lg'),
+                  // A lift of the ground's own ink, so the frame reads on every tone.
+                  background: 'color-mix(in srgb, currentColor 4%, transparent)',
+                  border: '1px solid color-mix(in srgb, currentColor 12%, transparent)',
+                  shadow: tok('shadow.md'),
+                  minWidth: '0px'
+                }
+              },
+              [
+                b.image(`image-${n}`, field(n, 'image'), {
+                  name: 'Image',
+                  styles: { aspectRatio: '4/3', radius: `calc(var(${tokenVar('radius.lg')}) - var(${tokenVar('space.xs')}))`, objectFit: 'cover' }
+                })
+              ]
+            )
+          ]
+        )
       ])
     );
     return sectionShell(b, [
       headingBlock(b),
-      b.el('showcase', 'div', { name: 'Showcase', styles: { layout: 'stack', gap: tok('space.xl') } }, [
-        // On a phone the tabs stay on one line and scroll sideways; from a tablet up they wrap. The padding keeps the
-        // focus ring of a tab inside the scrolling row.
+      // The panel a step closer to its tabs on a phone, where the picture stacks under the copy.
+      b.el('showcase', 'div', { name: 'Showcase', styles: { base: { layout: 'stack', gap: tok('space.xl') }, tablet: { gap: tok('space.2xl') }, desktop: { gap: tok('space.2xl') } } }, [
+        // The tabs stay on one line and scroll sideways when they outgrow the row (a fade at the scrolling edge waits
+        // for masks, docs/builder-gaps.md §2). The hairline under them runs the full width; the padding keeps a tab's
+        // focus ring (2px, 3px out) inside the scrolling row. Closer together on a phone, so more of the next label shows.
         b.el(
           'tab-list',
           'div',
           {
             name: 'Tab list',
             ariaLabel: prop('heading'),
-            styles: { base: { layout: 'row', wrap: false, gap: tok('space.xs'), align: 'center', paddingBlock: tok('space.2xs'), paddingInline: tok('space.2xs'), marginInline: `calc(-1 * var(${tokenVar('space.2xs')}))`, customCss: 'overflow-x: auto' }, tablet: { wrap: true }, desktop: { wrap: true } }
+            styles: {
+              base: {
+                layout: 'row',
+                wrap: false,
+                gap: tok('space.md'),
+                align: 'center',
+                paddingBlock: tok('space.xs'),
+                paddingInline: tok('space.xs'),
+                marginInline: `calc(-1 * var(${tokenVar('space.xs')}))`,
+                borderBlockEnd: '1px solid color-mix(in srgb, currentColor 14%, transparent)',
+                customCss: 'overflow-x: auto'
+              },
+              tablet: { gap: tok('space.xl') },
+              desktop: { gap: tok('space.xl') }
+            }
           },
           tabs
         ),
@@ -395,47 +515,132 @@ export const textSection = managed({
     )
 });
 
+/** Two figures a row, the heading group in a rail beside them (from desktop). */
+const STATS_SPLIT = { layout: 'grid', gridTemplate: 'minmax(0, 1fr) minmax(0, 2fr)', align: 'start', columnGap: tok('space.3xl') } as const;
+
+/**
+ * PageSugar's results statistics (`results-statistics-01`): each figure hangs from a hairline, its value set large in
+ * the section's own ink on every tone (with an optional unit at half size beside it), then what it measures, then
+ * when and how in a muted small line, so every number says what stands behind it. A figure's value, label and context are three rows it
+ * shares with the figures beside it (a subgrid), so labels and context lines start on one line however the values
+ * wrap. An optional source note under the figures says where they come from.
+ */
 export const stats = managed({
   componentId: 'stats.row',
   name: 'Statistics',
-  description: 'A row of large figures with short labels.',
+  description: 'A row of large figures, each with what it measures and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from.',
   category: 'social-proof',
   tags: ['stats', 'numbers', 'figures', 'metrics', 'results', 'facts'],
   icon: 'chart-line',
   properties: {
-    heading: P.str('Heading', ''),
+    eyebrow: P.str('Eyebrow', 'The studio in numbers'),
+    heading: P.str('Heading', 'A small studio with a long record'),
     headingLevel: headingLevel('h2'),
+    lead: P.text('Supporting text', ''),
     items: P.list(
       'Figures',
       'Figure',
-      { value: P.str('Value', '100+'), label: P.str('Label', 'Projects completed') },
+      {
+        value: P.str('Value', '100'),
+        unit: P.str('Unit', ''),
+        label: P.str('Label', 'What this figure counts'),
+        context: P.str('Context', '')
+      },
       [
-        { value: '15', label: 'Years in practice' },
-        { value: '240+', label: 'Projects completed' },
-        { value: '98%', label: 'Clients who return' },
-        { value: '6', label: 'Industry awards' }
+        { value: '15', unit: 'years', label: 'In practice', context: 'Since the studio opened in 2011' },
+        { value: '2', unit: 'hours', label: 'First site visit', context: 'At a fixed fee, before any design work' },
+        { value: '6–10', unit: 'weeks', label: 'Design phase', context: 'First meeting to final drawings, typically' },
+        { value: '2', unit: 'years', label: 'Workmanship guarantee', context: 'On every build we manage' }
       ],
       { titleField: 'label', max: 8 }
-    )
+    ),
+    note: P.text('Source note', 'Typical figures, not promises: your schedule and fee are agreed in writing before work begins.')
   },
   parts: {
     root: { nodeId: 'root', label: 'Section', styleControls: ['paddingBlock', 'background'] },
+    heading: { nodeId: 'heading', label: 'Heading', styleControls: ['textStyle', 'color'] },
     grid: { nodeId: 'grid', label: 'Grid', styleControls: ['columns', 'gridAutoFlow', 'gridAutoRows', 'gap'] },
     value: { nodeId: 'value', label: 'Value', styleControls: ['textStyle', 'color'] },
     label: { nodeId: 'label', label: 'Label', styleControls: ['textStyle', 'color'] }
   },
-  variantAxes: { tone: toneAxis(['label']) },
+  variantAxes: {
+    tone: toneAxis(['lead', 'context', 'note']),
+    layout: layoutAxis({
+      default: { label: 'Four across' },
+      'three-columns': { label: 'Three across', styles: { grid: { tablet: { columns: 3 }, desktop: { columns: 3 } } } },
+      // From desktop the heading group sits in a rail beside the figures, which pair up.
+      split: { label: 'Heading beside figures', styles: { inner: { desktop: STATS_SPLIT }, grid: { desktop: { columns: 2 } } } }
+    })
+  },
+  examples: [
+    {
+      description: 'What a food bank did in a year',
+      props: {
+        eyebrow: 'Annual report 2025',
+        heading: 'What your donations did last year',
+        items: [
+          { value: '41,300', unit: 'parcels', label: 'Food parcels handed out', context: 'January to December 2025' },
+          { value: '186', unit: '', label: 'Volunteers on the rota', context: 'At the end of December 2025' },
+          { value: '3', unit: 'days', label: 'Longest wait for a parcel', context: 'After a referral, all year' }
+        ],
+        note: 'Counted from our distribution log, January to December 2025.'
+      }
+    }
+  ],
   build: (b) =>
     sectionShell(b, [
-      b.text('heading', { $prop: 'headingLevel' }, { $prop: 'heading' }, { name: 'Heading', when: { $prop: 'heading' }, styles: { textStyle: tok('text.h2') } }),
-      b.el('grid', 'dl', { name: 'Grid', styles: { base: { layout: 'grid', columns: 2, gap: tok('space.xl') }, desktop: { columns: 4 } } }, [
-        b.repeat('figures', 'items', [
-          b.el('figure', 'div', { name: 'Figure', styles: { layout: 'stack', gap: tok('space.xs'), paddingInline: '0', border: '0', marginBlockStart: '0' } }, [
-            // A term comes before its description in a <dl>; `order` still shows the figure above its label.
-            b.text('label', 'dt', { $item: 'label' }, { name: 'Label', styles: { ...mutedStyles, textStyle: tok('text.small') } }),
-            b.text('value', 'dd', { $item: 'value' }, { name: 'Value', styles: { textStyle: tok('text.stat'), color: tok('color.brand'), order: -1 } })
-          ])
-        ])
+      headingBlock(b),
+      b.el('body', 'div', { name: 'Figures', collapseEmpty: true, styles: { layout: 'stack', gap: tok('space.2xl'), minWidth: '0px' } }, [
+        b.el(
+          'grid',
+          'dl',
+          {
+            name: 'Grid',
+            // No row gap: a subgrid shares its parent's row gap out among its own rows, so each figure keeps the next
+            // row off with its own margin instead, and the grid takes the last one back.
+            styles: {
+              base: { layout: 'grid', columns: 1, columnGap: tok('space.lg'), marginBlockEnd: `calc(-1 * var(${tokenVar('space.2xl')}))` },
+              tablet: { columns: 2 },
+              desktop: { columns: 4 }
+            }
+          },
+          [
+            b.repeat('figures', 'items', [
+              b.el(
+                'figure',
+                'div',
+                {
+                  name: 'Figure',
+                  styles: {
+                    layout: 'grid',
+                    columns: 1,
+                    align: 'start',
+                    // Its rows set their own steps (below); the margin parts it from the row of figures below.
+                    rowGap: '0',
+                    paddingBlockStart: tok('space.lg'),
+                    marginBlockEnd: tok('space.2xl'),
+                    borderBlockStart: '1px solid color-mix(in srgb, currentColor 14%, transparent)',
+                    minWidth: '0px',
+                    customCss: 'grid-template-rows: subgrid; grid-row: span 3'
+                  }
+                },
+                [
+                  // A term comes before its description in a <dl>, so a screen reader hears what is measured before
+                  // the number; `order` still shows the figure above its label.
+                  b.text('label', 'dt', { $item: 'label' }, { name: 'Label', styles: { textStyle: tok('text.body'), marginBlockStart: tok('space.md') } }),
+                  // The value and its unit sit on one baseline; the unit at half the figure's size, so it follows the
+                  // theme's statistic style. Tabular numerals, so figures compared across the row keep equal digits.
+                  b.el('value-row', 'dd', { name: 'Value', styles: { layout: 'row', wrap: true, align: 'baseline', columnGap: tok('space.xs'), textStyle: tok('text.stat'), order: -1 } }, [
+                    b.text('value', 'span', { $item: 'value' }, { name: 'Value', styles: { textStyle: tok('text.stat'), customCss: 'font-variant-numeric: tabular-nums' } }),
+                    b.text('unit', 'span', { $item: 'unit' }, { name: 'Unit', when: { $item: 'unit' }, styles: { fontSize: '0.5em', customCss: 'white-space: nowrap' } })
+                  ]),
+                  b.text('context', 'dd', { $item: 'context' }, { name: 'Context', when: { $item: 'context' }, styles: { textStyle: tok('text.small'), ...mutedStyles, marginBlockStart: tok('space.xs') } })
+                ]
+              )
+            ])
+          ]
+        ),
+        b.text('note', 'p', { $prop: 'note' }, { name: 'Source note', when: { $prop: 'note' }, styles: { textStyle: tok('text.small'), ...mutedStyles, maxWidth: '40em' } })
       ])
     ])
 });
@@ -823,6 +1028,3 @@ export const splitLayout = managed({
       { inner: { base: { layout: 'grid', columns: 1, gridTemplate: '1fr 1fr', align: 'start', rowGap: tok('space.lg'), columnGap: tok('space.2xl') } } }
     )
 });
-
-// Figures switch to the accent color on the dark tone for contrast.
-stats.variantAxes!.tone.options.inverse.styles!.value = { base: { color: tok('color.accent') } };

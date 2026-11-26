@@ -104,7 +104,78 @@ as variables on `:root` (`builder/src/generator/index.ts:619-643`), so the theme
 paragraph breaking under `:lang(ja)`, `:lang(zh)` and `:lang(ko)`. The rule for components that
 follows: set tracking and caps through a text token, never as a literal on a node.
 
-### 6. A contrast pair cannot check a mixed text tone
+### 6. Content a state hides cannot keep its place (tab panels, billing periods)
+
+**Missing.** A panel that another tab hides is taken out of the layout with `display: none !important`
+(`builder/src/generator/index.ts:1373`), and no style lets panels share one grid cell while the hidden ones keep
+their size. So a set of panels is as tall as the one showing, and choosing a tab with shorter copy moves the page
+below it.
+
+**Evidence.** `feature-tabs-01` stacks every panel in one grid cell and hides the others with `visibility: hidden`,
+so the section keeps the height of its tallest panel and switching never moves the page
+(`reference/pagesugar/catalogue/components/features/feature-tabs-01/source/FeatureTabs.svelte:231-239`). DESIGN.md
+§3.6 asks for the same.
+
+**Meanwhile.** `tabs.showcase` gives each panel's picture a fixed ratio, which sets the panel's height wherever the
+picture sits beside the copy (from desktop). On a phone, where the copy stacks above the picture, the page below
+moves by the difference in copy length. Best solved with siteorigin/builder#1001, which changes how revealed content
+is shown.
+
+The same holds for any content a UI state shows or hides. `pricing-billing-toggle-01` stacks every period's
+commitment line in one grid cell and hides the others with `visibility`, so nothing below moves when the period changes
+(`reference/pagesugar/catalogue/components/pricing/pricing-billing-toggle-01/source/BillingPeriodSwitcher.svelte:132-147`);
+`pricing.toggle` keeps both periods' prices in one row of each card instead, so only that row can move. siteorigin/builder#1001
+asks for a tab set to keep the height of its tallest panel.
+
+### 7. The built-in fonts have no italic faces
+
+**Missing.** Each built-in font ships the stylesheet `@fontsource-variable/<font>/index.css`
+(`builder/src/catalogue/builtin-fonts.ts:8`), which declares upright faces only; the italics are in
+the package's `wght-italic.css`, and a pack font takes one stylesheet (`builder/src/catalogue/pack.ts:102-109`).
+So every `<em>` in rich text, and any node set to `fontStyle: italic`, is drawn as the browser's
+slanted upright, which for a serif such as Lora or Fraunces is visibly wrong.
+
+**Evidence.** Meadow wanted its section labels in Lora italic (a written label, its strongest
+typographic move) and set them upright instead. Emphasis in every theme's rich text is synthesized
+the same way today.
+
+**Meanwhile.** Do not set `fontStyle: italic` in a definition or a restyle. A font source could take
+a list of stylesheets (or the built-in list could name both), so a pack ships the italic faces with
+the upright ones and a site only gets them when it uses the font.
+
+### 8. A link's hover reaches it when it has nowhere to go
+
+**Missing.** A link node with no destination renders as a `<span>` carrying the node's class
+(`builder/src/generator/runtime-files.ts:70`), and the node's rules, its `base:hover` ones included, are written
+against that class alone (`builder/src/generator/index.ts:1239`). So a hover tone set on a link in a list whose items
+may or may not have a destination (a footer's contact details: an email, a phone number, a street address) also
+lights up the plain-text items, which nothing can click.
+
+**Evidence.** PageSugar's footers turn links from muted to ink on hover and leave the address as text
+(`reference/pagesugar/catalogue/components/footers/footer-multi-column-01/source/FooterMultiColumn.svelte:123-124`,
+`:209-215`).
+
+**Meanwhile.** `shell.footer` sets no hover tone on its links and leaves hover to the theme's plain-link underline,
+which only a real link gets (`themes/foundation/base.css.ts:138`). A hover state that applies only while the link
+resolves (or a `link:hover` scope) would let it port the tone change.
+
+### 9. No layout that follows how many items a list has
+
+**Missing.** A grid's columns are set per screen size or container range (`builder/src/shared/types.ts:33`), and the
+only count-free option is "as many as fit" (`repeat(auto-fit, …)`, `builder/src/shared/styles.ts:582-583`). Nothing
+lays a list out by how many items it holds: no scope or condition reads a list's length, and Custom CSS cannot hold a
+selector (`builder/src/shared/styles.ts:821-837`), so `:has(> :nth-child(4))` is out of reach too.
+
+**Evidence.** `pricing-grid-01` sets one plan at a single card's width, two or four plans two a row (so four sit two by
+two, never three and one), and three or more three a row
+(`reference/pagesugar/catalogue/components/pricing/pricing-grid-01/source/PricingGrid.svelte:48-57`).
+
+**Meanwhile.** `pricing.plans` and `pricing.toggle` lay plans out as many as fit from desktop up, three at most: two
+plans share the row, but four leave one on a second row and a single plan spans the content width.
+
+Filed as siteorigin/builder#1008.
+
+### 10. A contrast pair cannot check a mixed text tone
 
 **Missing.** A theme's contrast pair names its text colour as one token (`fg: string`,
 `builder/src/shared/contrast.ts:64-65`); only the ground may be a mix (`bg: PairColor`). So a quieter ink made
@@ -136,6 +207,7 @@ theme restyle replaces the whole string rather than patching one declaration of 
 | Tabular numerals on prices and stats | A text style token has family, size, leading, weight, tracking and transform only (`builder/src/shared/types.ts:863-870`) | `font-variant-numeric: tabular-nums` |
 | A mark one line tall beside wrapping text | Lengths take px, rem, em, %, vw, vh, svh, dvh, ch and ex, not `lh` (`builder/src/shared/styles.ts:409`) | `height: 1lh` |
 | Rows that line up across cards (pricing, features) | Column sizes set columns only; there is no row template, so no subgrid (`builder/src/shared/styles.ts:82`, `:90`) | `grid-template-rows: subgrid; grid-row: span 4` |
+| An answer or note that keeps the line breaks its author typed | No style property sets `white-space` (`builder/src/shared/styles.ts:836` allows it in Custom CSS only) | `white-space: pre-line` |
 
 ---
 

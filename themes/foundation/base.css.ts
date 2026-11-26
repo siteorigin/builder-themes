@@ -102,6 +102,11 @@ p { text-wrap: pretty; }
 /* Headings in Chinese, Japanese and Korean break only where a line may; Korean keeps its words whole. */
 :is(:lang(zh), :lang(ja), :lang(ko)) :is(h1, h2, h3, h4, h5, h6) { line-break: strict; }
 :lang(ko) :is(h1, h2, h3, h4, h5, h6, p) { word-break: keep-all; }
+/* Arabic letterforms run taller and deeper than Latin, and CJK text reads better a little looser: reading text
+   opens its leading for both. */
+:root:is(:lang(ar), :lang(fa), :lang(ur)) { --so-text-body-line-height: 1.8; --so-text-lead-line-height: 1.8; }
+:root:is(:lang(zh), :lang(ja), :lang(ko)) { --so-text-body-line-height: 1.75; --so-text-lead-line-height: 1.75; }
+:is(:lang(zh), :lang(ja), :lang(ko)) p { line-break: strict; }
 /* Japanese headings break between phrases where the browser can find them, so a particle never starts a line. */
 :lang(ja) :is(h1, h2, h3, h4, h5, h6) { word-break: auto-phrase; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
@@ -125,14 +130,17 @@ ${SURFACES}
 
 .so-rich > * + * { margin-top: 1em; }
 /* Inline links take the surrounding text colour, so they stay readable on every section tone. */
-.so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
+.so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 .so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
 .so-rich h4 { font-size: 1.05em; font-weight: 600; }
 .so-rich blockquote { padding-inline-start: 1em; border-inline-start: 3px solid color-mix(in srgb, currentColor 28%, transparent); }
 .so-rich--number { padding-inline-start: 1.5em; list-style: decimal; display: grid; gap: 0.65em; }
 .so-rich--number > * + * { margin-top: 0; }
 
-.so-link { color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-btn-bg, none); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.so-link { color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-btn-bg, none); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
+/* A text link answers the pointer with a fuller, thicker underline, scaled with the text it sits in. */
+:is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 
 .so-plain-link { background: var(--so-btn-bg, none); text-decoration: none; }
 .so-plain-link:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -241,7 +249,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 }
 :is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
 /* Strong enough to read as the button's edge (about 3:1 against the page), quieter than the label. */
-.so-btn--secondary { border-color: color-mix(in srgb, currentColor 45%, transparent); }
+.so-btn--secondary { border-color: color-mix(in srgb, currentColor 52%, transparent); }
 /* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. */
 :is(a, button).so-btn--secondary:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
@@ -348,6 +356,16 @@ ${ALL_PANELS()}
 /* On a phone, where a Split layout's columns stack, one left empty takes no gap. From tablet up it stays, so what is
    in the other column keeps its side. (The editor's variant puts a drop target in an empty column.) */
 @media (max-width: 767.98px) { ${SPLIT_COLUMNS}:empty { display: none; } }
+
+/* A group of choice buttons (Pricing's billing switch) is one segmented control: inside the group's own track its
+   secondary buttons drop their resting edge, so the track is the one outline, and the one that is on is filled like a
+   primary button in the ground's colours (the selected state is the brand colour's job), on hover too. An edge still
+   arrives under the pointer on the others. */
+.so-choice-group > .so-btn--secondary { border-color: transparent; }
+.so-choice-group > .so-btn--secondary[aria-pressed='true'] {
+  --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
+  border-color: transparent; background: var(--so-btn-bg); color: var(--so-btn-fg);
+}
 `;
 
 /** Foundation base stylesheet: reset, document defaults and shared primitive styles. */

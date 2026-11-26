@@ -75,24 +75,52 @@ const PATCHES: Record<string, (def: ComponentDefinition) => void> = {
     restyle(def, 'body', { base: { maxWidth: tok('container.reading') } });
   },
   'faq.list': (def) => {
-    indexLayout(def);
+    // Foundation already sets the heading in a rail beside the questions; Editorial hangs both from its rule, which
+    // takes the place of the list's own top hairline.
+    restyle(def, 'inner', { base: { paddingBlockStart: tok('space.lg'), borderBlockStart: RULE } });
+    restyle(def, 'list', { base: { borderBlockStart: null } });
   },
   'features.grid': (def) => {
     // A numbered index (the numbers are base CSS counters): open entries under a hairline rule instead of boxed cards.
-    restyle(def, 'grid', { base: { gap: tok('space.2xl'), columnGap: tok('space.xl') } });
+    // Open entries, not Foundation's ruled panel: the grid drops the panel's fill and edge and spaces its entries.
+    restyle(def, 'grid', { base: { gap: tok('space.2xl'), columnGap: tok('space.xl'), background: null, border: null, radius: null, overflow: null } });
+    // Each entry a stack (its number, drawn before it, would be a fifth row in Foundation's subgrid of four).
     restyle(def, 'card', {
-      base: { background: null, color: null, border: null, radius: null, paddingBlock: null, paddingInline: '0', paddingBlockStart: tok('space.md'), paddingBlockEnd: '0', borderBlockStart: RULE }
+      base: {
+        layout: 'stack',
+        columns: null,
+        align: null,
+        customCss: null,
+        gap: tok('space.md'),
+        background: null,
+        color: null,
+        border: null,
+        borderInlineEnd: null,
+        borderBlockEnd: null,
+        marginInlineEnd: null,
+        marginBlockEnd: null,
+        radius: null,
+        paddingBlock: null,
+        paddingInline: '0',
+        paddingBlockStart: tok('space.md'),
+        paddingBlockEnd: '0',
+        borderBlockStart: RULE
+      },
+      tablet: { paddingBlock: null, paddingInline: null },
+      desktop: { paddingBlock: null, paddingInline: null }
     });
-    restyle(def, 'card-icon-wrap', { base: { width: '40px', minHeight: '40px', background: null, border: RULE } });
+    restyle(def, 'card-icon-wrap', { base: { justify: 'center', width: '40px', minHeight: '40px', marginBlockEnd: tok('space.xs'), background: null, border: RULE } });
+    restyle(def, 'card-text', { base: { marginBlockStart: null } });
+    restyle(def, 'card-link', { base: { marginBlockStart: 'auto' } });
+    restyleOption(def, 'layout', 'four-columns', 'card', { desktop: { paddingInline: null } });
     // Open entries sit straight on the section, so on the dark tone they take its colours.
     restyleOption(def, 'tone', 'inverse', 'card-text', { base: { color: tok('color.on-inverse'), opacity: 0.78 } });
     restyleOption(def, 'tone', 'inverse', 'card-icon-wrap', { base: { color: tok('color.accent') } });
     restyleOption(def, 'tone', 'inverse', 'card-link', { base: { color: tok('color.on-inverse') } });
   },
   'stats.row': (def) => {
-    // The rule is on the figure's value (shown first, and a part placements can restyle), not on its repeated wrapper.
-    restyle(def, 'figure', { base: { gap: tok('space.sm') } });
-    restyle(def, 'value', { base: { paddingBlockStart: tok('space.md'), borderBlockStart: RULE } });
+    // Each figure hangs from a full rule in the text colour rather than Foundation's faint hairline.
+    restyle(def, 'figure', { base: { borderBlockStart: RULE } });
   },
   'testimonials.grid': (def) => {
     restyle(def, 'card', { base: { shadow: null, border: tok('border.default') } });

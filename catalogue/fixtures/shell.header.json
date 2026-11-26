@@ -1,0 +1,457 @@
+{
+  "studio": {
+    "props": {
+      "siteName": "Studio",
+      "links": [
+        {
+          "id": "n1",
+          "label": "Services",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services"
+          }
+        },
+        {
+          "id": "n2",
+          "label": "Residential",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services/residential"
+          },
+          "sub": true
+        },
+        {
+          "id": "n3",
+          "label": "Small workplaces",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services/workplaces"
+          },
+          "sub": true
+        },
+        {
+          "id": "n4",
+          "label": "Consultations",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services/consultations"
+          },
+          "sub": true
+        },
+        {
+          "id": "n5",
+          "label": "Projects",
+          "link": {
+            "type": "page",
+            "target": "pg_capture1"
+          }
+        },
+        {
+          "id": "n6",
+          "label": "About",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/about"
+          }
+        },
+        {
+          "id": "n7",
+          "label": "Journal",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/journal"
+          }
+        },
+        {
+          "id": "n8",
+          "label": "Contact",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/contact"
+          }
+        }
+      ],
+      "ctaLabel": "Book a consultation",
+      "ctaLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      }
+    }
+  },
+  "bakery": {
+    "props": {
+      "siteName": "Mill Lane Bakery",
+      "surface": "subtle",
+      "links": [
+        {
+          "id": "n1",
+          "label": "Today’s bake",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/today"
+          }
+        },
+        {
+          "id": "n2",
+          "label": "Cakes",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/cakes"
+          }
+        },
+        {
+          "id": "n3",
+          "label": "Birthdays",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/cakes/birthdays"
+          },
+          "sub": true
+        },
+        {
+          "id": "n4",
+          "label": "Weddings",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/cakes/weddings"
+          },
+          "sub": true
+        },
+        {
+          "id": "n5",
+          "label": "Wholesale",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/wholesale"
+          }
+        },
+        {
+          "id": "n6",
+          "label": "Visit us",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/visit"
+          }
+        }
+      ],
+      "ctaLabel": "Order for tomorrow",
+      "ctaLink": {
+        "type": "url",
+        "target": "https://example.com/order"
+      }
+    }
+  },
+  "clinic-inverse": {
+    "props": {
+      "siteName": "Northside Physiotherapy",
+      "surface": "inverse",
+      "links": [
+        {
+          "id": "n1",
+          "label": "Treatments",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/treatments"
+          }
+        },
+        {
+          "id": "n2",
+          "label": "Our team",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/team"
+          }
+        },
+        {
+          "id": "n3",
+          "label": "Prices",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/prices"
+          }
+        },
+        {
+          "id": "n4",
+          "label": "Contact",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/contact"
+          }
+        }
+      ],
+      "ctaLabel": "Book online",
+      "ctaLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      },
+      "ctaStyle": "secondary"
+    }
+  },
+  "notice": {
+    "props": {
+      "siteName": "Studio",
+      "notice": "The studio is closed from 23 December to 3 January.",
+      "noticeLabel": "Plan ahead",
+      "noticeLink": {
+        "type": "url",
+        "target": "https://example.com/journal/holidays"
+      },
+      "links": [
+        {
+          "id": "n1",
+          "label": "Services",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services"
+          }
+        },
+        {
+          "id": "n2",
+          "label": "Projects",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/projects"
+          }
+        },
+        {
+          "id": "n3",
+          "label": "About",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/about"
+          }
+        },
+        {
+          "id": "n4",
+          "label": "Contact",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/contact"
+          }
+        }
+      ],
+      "ctaLabel": "Book a consultation",
+      "ctaLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      }
+    }
+  },
+  "long-copy": {
+    "props": {
+      "siteName": "The Riverside Community Swimming Pool Trust",
+      "links": [
+        {
+          "id": "n1",
+          "label": "Timetable",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/timetable"
+          }
+        },
+        {
+          "id": "n2",
+          "label": "Swimming lessons",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/lessons"
+          }
+        },
+        {
+          "id": "n3",
+          "label": "Lessons for children aged four to eleven",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/lessons/children"
+          },
+          "sub": true
+        },
+        {
+          "id": "n4",
+          "label": "Adult improvers",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/lessons/adults"
+          },
+          "sub": true
+        },
+        {
+          "id": "n5",
+          "label": "Memberships and season tickets",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/memberships"
+          }
+        },
+        {
+          "id": "n6",
+          "label": "Volunteering",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/volunteer"
+          }
+        },
+        {
+          "id": "n7",
+          "label": "Private hire",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/hire"
+          }
+        },
+        {
+          "id": "n8",
+          "label": "News",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/news"
+          }
+        },
+        {
+          "id": "n9",
+          "label": "Contact",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/contact"
+          }
+        }
+      ],
+      "ctaLabel": "Buy a season ticket",
+      "ctaLink": {
+        "type": "url",
+        "target": "https://example.com/tickets"
+      }
+    }
+  },
+  "sparse": {
+    "props": {
+      "siteName": "Ana Ruiz",
+      "links": [
+        {
+          "id": "n1",
+          "label": "Work",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/work"
+          }
+        },
+        {
+          "id": "n2",
+          "label": "Contact",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/contact"
+          }
+        }
+      ]
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "siteName": "استوديو",
+      "links": [
+        {
+          "id": "n1",
+          "label": "الخدمات",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services"
+          }
+        },
+        {
+          "id": "n2",
+          "label": "سكني",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services/home"
+          },
+          "sub": true
+        },
+        {
+          "id": "n3",
+          "label": "أماكن العمل",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services/work"
+          },
+          "sub": true
+        },
+        {
+          "id": "n4",
+          "label": "المشاريع",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/projects"
+          }
+        },
+        {
+          "id": "n5",
+          "label": "من نحن",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/about"
+          }
+        },
+        {
+          "id": "n6",
+          "label": "تواصل معنا",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/contact"
+          }
+        }
+      ],
+      "ctaLabel": "احجز استشارة",
+      "ctaLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      }
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "siteName": "スタジオ",
+      "links": [
+        {
+          "id": "n1",
+          "label": "サービス",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services"
+          }
+        },
+        {
+          "id": "n2",
+          "label": "施工事例",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/projects"
+          }
+        },
+        {
+          "id": "n3",
+          "label": "スタジオについて",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/about"
+          }
+        },
+        {
+          "id": "n4",
+          "label": "お問い合わせ",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/contact"
+          }
+        }
+      ],
+      "ctaLabel": "無料相談を予約",
+      "ctaLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      }
+    }
+  }
+}

@@ -128,9 +128,36 @@ export const SIGNAL_RESTYLES: Record<string, Restyle> = {
     // The grid is the bento the stylesheet lays out (see ./base.css), known by this ID in any copy of the section.
     rename: { grid: 'bento' },
     nodes: {
-      card: both(both(tile(), { base: { gap: tok('space.sm') } }), rises({ background: tok('color.surface') })),
+      // Separate tiles, not Foundation's one ruled panel: the grid opens its gaps and drops the panel's fill and edge.
+      bento: { base: { gap: tok('space.lg'), background: null, border: null, radius: null, overflow: null } },
+      // Each tile a stack (the featured one spans two rows of the bento, so it cannot share Foundation's subgrid rows),
+      // spaced by its gap rather than the margins Foundation's cells set on their rows.
+      card: both(
+        both(tile(), {
+          base: {
+            layout: 'stack',
+            columns: null,
+            align: null,
+            customCss: null,
+            gap: tok('space.sm'),
+            paddingBlock: tok('space.xl'),
+            paddingInline: tok('space.xl'),
+            borderInlineEnd: null,
+            borderBlockEnd: null,
+            marginInlineEnd: null,
+            marginBlockEnd: null
+          }
+        }),
+        rises({ background: tok('color.surface') })
+      ),
+      'card-text': { base: { marginBlockStart: null } },
+      'card-link': { base: { marginBlockStart: 'auto' } },
       'card-icon-wrap': {
         base: {
+          justify: 'center',
+          width: '48px',
+          minHeight: '48px',
+          fontSize: '1.3rem',
           radius: tok('radius.sm'),
           background: 'color-mix(in srgb, var(--so-color-brand) 12%, var(--so-color-surface))',
           border: '1px solid color-mix(in srgb, var(--so-color-brand) 20%, transparent)',
@@ -143,14 +170,14 @@ export const SIGNAL_RESTYLES: Record<string, Restyle> = {
   'testimonials.grid': { nodes: { card: tile() }, variants: onSoft(['card']) },
   'pricing.plans': {
     nodes: {
-      plan: rises({ border: '1px solid color-mix(in srgb, var(--so-color-brand) 45%, var(--so-color-border))' }),
+      // No hover: a plan card is not a link (its button is), and the recommended plan is the one that stands out.
       badge: { base: { textStyle: tok('text.eyebrow'), fontSize: null, fontWeight: null } }
     }
   },
   'faq.list': {
     // Each question is its own tile instead of a row between hairlines.
     nodes: {
-      list: { base: { gap: tok('space.sm') } },
+      list: { base: { gap: tok('space.sm'), borderBlockStart: null } },
       item: { base: { paddingInline: tok('space.lg'), background: tok('color.surface-alt'), radius: tok('radius.md') } },
       'item-divider': { base: { hidden: true } }
     },
@@ -163,7 +190,7 @@ export const SIGNAL_RESTYLES: Record<string, Restyle> = {
     }
   },
   'contact.details': { nodes: { method: tile('radius.md') }, variants: onSoft(['method']) },
-  'cta.banner': { nodes: { panel: { base: { shadow: tok('shadow.lg') } } } }
+  'cta.banner': { nodes: { panel: { base: { shadow: tok('shadow.md') } } } }
 };
 
 /**
