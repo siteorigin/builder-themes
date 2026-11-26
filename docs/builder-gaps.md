@@ -192,6 +192,8 @@ a solid colour rather than an opacity. It measures 9.2:1 (Foundation), 10.4:1 (E
 the shipped colours, but nothing checks it when an owner changes them. A Builder fix is either a mixed `fg`, or a
 `color.on-inverse-muted` token every theme declares.
 
+Filed as siteorigin/builder#1015.
+
 ---
 
 ## Expressible only through Custom CSS
