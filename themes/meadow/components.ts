@@ -13,14 +13,15 @@
 import type { ComponentDefinition } from '@shared/types';
 import { restyle, type Restyle } from '../signal/components';
 
+/** Custom CSS for an arch whose curve is `rise` of the picture's height; Corner radius takes one length, not four. */
+const arch = (rise: string) => `border-radius: 50% 50% var(--so-radius-lg) var(--so-radius-lg) / ${rise} ${rise} var(--so-radius-lg) var(--so-radius-lg)`;
 /**
  * An arch: a semicircle across the top of a 4:5 picture (half its width, which is 40% of its height, so the curve is
- * round), and the large radius at its feet. Custom CSS, since Corner radius takes one length; its feet match
- * Meadow's `radius.lg`.
+ * round), and the site's large radius at its feet.
  */
-const ARCH = 'border-radius: 50% 50% 24px 24px / 40% 40% 24px 24px';
+const ARCH = arch('40%');
 /** The same arch over a square picture, whose curve is half its height. */
-const SQUARE_ARCH = 'border-radius: 50% 50% 24px 24px / 50% 50% 24px 24px';
+const SQUARE_ARCH = arch('50%');
 
 /** Meadow's changes, by component ID. Components it does not list are Foundation's design in Meadow's tokens. */
 export const MEADOW_RESTYLES: Record<string, Restyle> = {
@@ -28,8 +29,10 @@ export const MEADOW_RESTYLES: Record<string, Restyle> = {
     nodes: {
       // The copy takes the wider column; the arch is narrower and taller than Foundation's landscape picture.
       grid: { desktop: { gridTemplate: 'minmax(0, 7fr) minmax(0, 5fr)' } },
-      // On a tablet the picture spans the column, where a portrait arch would run taller than the screen: it is square there.
-      media: { base: { aspectRatio: '4/5', radius: null, customCss: ARCH }, tablet: { aspectRatio: '1/1', customCss: SQUARE_ARCH } }
+      // On a tablet the picture sits under the copy: square, and no wider than the copy's measure, from the same start
+      // edge, so it does not run taller than the screen.
+      media: { base: { aspectRatio: '4/5', radius: null, customCss: ARCH }, tablet: { aspectRatio: '1/1', customCss: SQUARE_ARCH } },
+      'media-wrap': { tablet: { width: 'fill', maxWidth: '32rem' } }
     },
     variants: { layout: { 'media-start': { grid: { desktop: { gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)' } } } } }
   },

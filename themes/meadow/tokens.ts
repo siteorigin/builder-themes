@@ -17,11 +17,11 @@ export const MEADOW_TOKENS: TokenDef[] = [
   // Colors: one warm neutral family (linen, oat, espresso), terracotta for actions, moss for dark bands.
   { id: 'color.background', label: 'Background', group: 'color', value: '#fbf6ee' },
   { id: 'color.surface', label: 'Cards and panels', group: 'color', value: '#fffdf9' },
-  { id: 'color.surface-alt', label: 'Alternate background', group: 'color', value: '#f3eadc' },
+  { id: 'color.surface-alt', label: 'Alternate background', group: 'color', value: '#efe3d1' },
   { id: 'color.text', label: 'Primary text', group: 'color', value: '#2b231d' },
   { id: 'color.muted', label: 'Muted text', group: 'color', value: '#665a4f' },
-  { id: 'color.brand', label: 'Brand', group: 'color', value: '#a8452a' },
-  { id: 'color.brand-strong', label: 'Brand (strong)', group: 'color', value: '#86351f' },
+  { id: 'color.brand', label: 'Brand', group: 'color', value: '#9a3d25' },
+  { id: 'color.brand-strong', label: 'Brand (strong)', group: 'color', value: '#7b2f1b' },
   { id: 'color.on-brand', label: 'Text on brand color', group: 'color', value: '#fffaf3' },
   { id: 'color.accent', label: 'Accent', group: 'color', value: '#e2a84c' },
   { id: 'color.inverse', label: 'Dark sections', group: 'color', value: '#2a3526' },
@@ -42,7 +42,7 @@ export const MEADOW_TOKENS: TokenDef[] = [
   { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.06rem, 1rem + 0.3vw, 1.2rem)', lineHeight: '1.6', weight: 400, tracking: '-0.005em' } },
   { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1rem', lineHeight: '1.65', weight: 400, tracking: '0em' } },
   { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '0.875rem', lineHeight: '1.5', weight: 400, tracking: '0em' } },
-  { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: display, size: '1.0625rem', lineHeight: '1.35', weight: 600, tracking: '0em', transform: 'none' } },
+  { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: display, size: '1rem', lineHeight: '1.35', weight: 500, tracking: '0em', transform: 'none' } },
   { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2.4rem, 1.8rem + 2vw, 3.4rem)', lineHeight: '1', weight: 500, tracking: '-0.03em' } },
 
   // Spacing
