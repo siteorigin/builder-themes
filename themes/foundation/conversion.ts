@@ -11,9 +11,10 @@ const HAIRLINE = '1px solid color-mix(in srgb, currentColor 14%, transparent)';
 
 /**
  * A plan card, shared by both pricing sections, ported from PageSugar's `pricing-grid-01`. Four rows: the name (with the
- * recommended plan's badge) and its description, the price, the features and the button. Each card is a subgrid of
- * the list's rows (Custom CSS: there is no row template in the vocabulary, docs/builder-gaps.md), so across one row of
- * cards the prices start on one line and the buttons share a baseline however long the descriptions and lists run.
+ * recommended plan's badge) and its description, the price, the features and the button. From desktop, where cards
+ * share a row, each card is a subgrid of the list's rows (Custom CSS: there is no row template in the vocabulary,
+ * docs/builder-gaps.md), so across one row of cards the prices start on one line and the buttons share a baseline
+ * however long the descriptions and lists run.
  *
  * The recommended plan, the one with a badge, is the section's one elevation: a brand hairline and the medium shadow
  * drawn by a layer behind its content, which is there only while it has a badge, and its button is the only filled one.
@@ -40,12 +41,14 @@ function planCard(b: TreeBuilder, prices: string[]): string {
           color: tok('color.text'),
           border: tok('border.default'),
           radius: tok('radius.lg'),
-          // Four rows of the list's grid, so the rows line up across cards; isolated, so the recommended plan's lift
-          // (below, at the back) sits behind the card's content and never covers its button.
-          customCss: 'grid-row: span 4; grid-template-rows: subgrid; isolation: isolate'
+          // Isolated, so the recommended plan's lift (below, at the back) sits behind the card's content and never
+          // covers its button.
+          customCss: 'isolation: isolate'
         },
         tablet: { paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') },
-        desktop: { paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') }
+        // From desktop, where cards share a row, four rows of the list's grid, so the rows line up across cards. Below
+        // it each card stands alone, so a plan with no features closes up instead of keeping an empty row.
+        desktop: { paddingBlock: tok('space.xl'), paddingInline: tok('space.xl'), customCss: 'grid-row: span 4; grid-template-rows: subgrid; isolation: isolate' }
       }
     },
     [
@@ -69,10 +72,12 @@ function planCard(b: TreeBuilder, prices: string[]): string {
         b.text('plan-text', 'p', item('description'), { name: 'Description', when: item('description'), styles: { ...mutedStyles, textStyle: tok('text.small') } })
       ]),
       ...prices,
-      b.rich('features', item('features'), { name: 'Features', styles: { textStyle: tok('text.small'), marginBlockStart: tok('space.xs') } }),
-      b.el('plan-actions', 'div', { name: 'Action', when: item('actionLabel'), styles: { layout: 'stack', align: 'stretch', marginBlockStart: tok('space.xs') } }, [
-        b.link('plan-action', item('actionLink'), item('actionLabel'), 'primary', { name: 'Recommended plan’s button', when: item('badge'), styles: { width: 'fill' } }),
-        b.link('plan-action-secondary', item('actionLink'), item('actionLabel'), 'secondary', { name: 'Button', unless: item('badge'), styles: { width: 'fill' } })
+      b.rich('features', item('features'), { name: 'Features', when: item('features'), styles: { textStyle: tok('text.small'), marginBlockStart: tok('space.xs') } }),
+      // The button keeps the fourth row from desktop, level with its neighbours' even when the features are left out.
+      // Full width on a phone and in a narrow desktop card; sized to its label in a tablet's wide single card.
+      b.el('plan-actions', 'div', { name: 'Action', when: item('actionLabel'), styles: { base: { layout: 'stack', align: 'stretch', marginBlockStart: tok('space.xs') }, tablet: { align: 'start' }, desktop: { customCss: 'grid-row: 4' } } }, [
+        b.link('plan-action', item('actionLink'), item('actionLabel'), 'primary', { name: 'Recommended plan’s button', when: item('badge'), styles: { base: { width: 'fill' }, tablet: { width: 'fit' } } }),
+        b.link('plan-action-secondary', item('actionLink'), item('actionLabel'), 'secondary', { name: 'Button', unless: item('badge'), styles: { base: { width: 'fill' }, tablet: { width: 'fit' } } })
       ])
     ]
   );
@@ -98,6 +103,18 @@ function planGrid(b: TreeBuilder, cards: string[]): string {
   );
 }
 
+/**
+ * A plan's price, ported from PageSugar's `price-display-01` at its large size: an optional word before the amount
+ * (From), the amount set large in figures of one width so prices compare down a row of cards (Custom CSS: text tokens
+ * carry no numeral style yet, docs/builder-gaps.md), then the period and a tax or billing note. Everything sits on the
+ * amount's baseline, 8px apart, and the notes wrap as whole groups below it on a narrow card. The notes are at body size
+ * in the muted ink (PageSugar's 16px for a plan card), large enough to read beside a 54px figure, quiet enough that the
+ * amount leads; Japanese notes break between phrases, not inside a word. Shared by both pricing sections.
+ */
+const PRICE_ROW = { layout: 'row', align: 'baseline', columnGap: tok('space.xs'), rowGap: tok('space.2xs'), wrap: true } as const;
+const PRICE_AMOUNT = { textStyle: tok('text.stat'), customCss: 'font-variant-numeric: tabular-nums' };
+const PRICE_NOTE = { ...mutedStyles, textStyle: tok('text.body'), minWidth: '0', customCss: 'text-wrap: pretty; word-break: auto-phrase' };
+
 /** What the badge does, said where an author types it. */
 const BADGE = { ...P.str('Badge', ''), description: 'A short label such as Recommended. The plan with one is lifted and gets the filled button: give it to one plan.' };
 
@@ -118,8 +135,10 @@ export const pricing = managed({
       'Plan',
       {
         name: P.str('Name', 'Plan'),
+        pricePrefix: { ...P.str('Before the price', ''), description: 'A word before the amount, such as From, for a price that starts there.' },
         price: P.str('Price', '$0'),
-        period: P.str('Period', ''),
+        period: { ...P.str('Period', ''), description: 'What the price covers, such as per month or one visit.' },
+        priceNote: { ...P.str('Price note', ''), description: 'A short qualifier after the period, such as plus GST or billed yearly.' },
         description: P.text('Description', ''),
         badge: BADGE,
         features: P.rich('Features', ['A feature'], { plainAs: 'check' }),
@@ -129,7 +148,7 @@ export const pricing = managed({
       [
         { name: 'Consultation', price: '$350', period: 'one visit', description: 'Two hours in your home to explore ideas and priorities.', badge: '', features: ['Two-hour site visit', 'Written summary', 'Budget guidance'], actionLabel: 'Book a visit', actionLink: { type: 'email', target: SAMPLE_CONTACT.email } },
         { name: 'Design', price: '$4,800', period: 'fixed fee', description: 'A complete design package, ready for builders to quote.', badge: 'Recommended', features: ['Concept and detailed design', 'Materials and finishes', 'Drawings for tender', 'Three review meetings'], actionLabel: 'Start a project', actionLink: { type: 'email', target: SAMPLE_CONTACT.email } },
-        { name: 'Full service', price: 'Custom', period: 'quoted after a visit', description: 'Design plus coordination through to handover.', badge: '', features: ['Everything in Design', 'Contractor coordination', 'Weekly site reports'], actionLabel: 'Talk to us', actionLink: { type: 'email', target: SAMPLE_CONTACT.email } }
+        { name: 'Full service', price: 'By quote', period: 'fixed after a visit', description: 'Design plus coordination through to handover.', badge: '', features: ['Everything in Design', 'Contractor coordination', 'Weekly site reports'], actionLabel: 'Talk to us', actionLink: { type: 'email', target: SAMPLE_CONTACT.email } }
       ],
       { titleField: 'name', max: 6 }
     )
@@ -150,11 +169,11 @@ export const pricing = managed({
       headingBlock(b),
       planGrid(b, [
         planCard(b, [
-          // The price set large on the card's shared line, in figures of one width so prices compare (Custom CSS:
-          // text tokens carry no numeral style yet, docs/builder-gaps.md).
-          b.el('price-row', 'p', { name: 'Price row', styles: { layout: 'row', align: 'baseline', gap: tok('space.xs'), wrap: true } }, [
-            b.text('price', 'span', item('price'), { name: 'Price', styles: { textStyle: tok('text.stat'), customCss: 'font-variant-numeric: tabular-nums' } }),
-            b.text('period', 'span', item('period'), { name: 'Period', when: item('period'), styles: { ...mutedStyles, textStyle: tok('text.small') } })
+          b.el('price-row', 'p', { name: 'Price row', styles: PRICE_ROW }, [
+            b.text('price-prefix', 'span', item('pricePrefix'), { name: 'Before the price', when: item('pricePrefix'), styles: PRICE_NOTE }),
+            b.text('price', 'span', item('price'), { name: 'Price', styles: PRICE_AMOUNT }),
+            b.text('period', 'span', item('period'), { name: 'Period', when: item('period'), styles: PRICE_NOTE }),
+            b.text('price-note', 'span', item('priceNote'), { name: 'Price note', when: item('priceNote'), styles: PRICE_NOTE })
           ])
         ])
       ])
@@ -166,9 +185,9 @@ export const pricing = managed({
  * without a price for the period shows none (never a made-up one), and nothing at all without a note either.
  */
 function periodPrice(b: TreeBuilder, period: 'monthly' | 'annual') {
-  return b.el(`${period}-price-row`, 'p', { name: period === 'monthly' ? 'Monthly price' : 'Annual price', when: eq(uiState('billing'), period), collapseEmpty: true, styles: { layout: 'row', align: 'baseline', gap: tok('space.xs'), wrap: true } }, [
-    b.text(`${period}-price`, 'span', item(`${period}Price`), { name: 'Price', when: item(`${period}Price`), styles: { textStyle: tok('text.stat'), customCss: 'font-variant-numeric: tabular-nums' } }),
-    b.text(`${period}-note`, 'span', item(`${period}Note`), { name: 'Billing note', when: item(`${period}Note`), styles: { ...mutedStyles, textStyle: tok('text.small') } })
+  return b.el(`${period}-price-row`, 'p', { name: period === 'monthly' ? 'Monthly price' : 'Annual price', when: eq(uiState('billing'), period), collapseEmpty: true, styles: PRICE_ROW }, [
+    b.text(`${period}-price`, 'span', item(`${period}Price`), { name: 'Price', when: item(`${period}Price`), styles: PRICE_AMOUNT }),
+    b.text(`${period}-note`, 'span', item(`${period}Note`), { name: 'Billing note', when: item(`${period}Note`), styles: PRICE_NOTE })
   ]);
 }
 
@@ -591,7 +610,23 @@ export const contact = managed({
               ]),
               b.el('method-text', 'div', { name: 'Text', styles: { layout: 'stack', gap: '2px' } }, [
                 b.text('method-label', 'span', { $item: 'label' }, { name: 'Label', styles: { textStyle: tok('text.small'), ...mutedStyles } }),
-                b.link('method-value', { $item: 'link' }, { $item: 'value' }, 'plain', { name: 'Value', styles: { fontWeight: '550', color: tok('color.text') } })
+                // The target reaches up over the label (the label's line and its 2px gap, 24px) and 4px below the line,
+                // across the text column: 54px tall, so a thumb finds it, and the focus ring frames the whole method,
+                // label and value, rather than cutting through the label (the link fills the text column, as wide as the label
+                // or the value). Equal negative margins give the room back,
+                // so the card keeps its rhythm and the value still reads as text, not a button.
+                b.link('method-value', { $item: 'link' }, { $item: 'value' }, 'plain', {
+                  name: 'Value',
+                  styles: {
+                    fontWeight: '550',
+                    color: tok('color.text'),
+                    width: 'fill',
+                    paddingBlockStart: tok('space.lg'),
+                    paddingBlockEnd: tok('space.2xs'),
+                    marginBlockStart: `calc(var(${tokenVar('space.lg')}) * -1)`,
+                    marginBlockEnd: `calc(var(${tokenVar('space.2xs')}) * -1)`
+                  }
+                })
               ])
             ])
           ])

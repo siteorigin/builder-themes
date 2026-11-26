@@ -316,6 +316,23 @@ row list bound to a column list) would let it become a real table with no change
 
 Filed as siteorigin/builder#1019.
 
+### 17. No way to style part of a price, or to isolate it for bidirectional text
+
+**Missing.** A plan's price is one string property, shown by one text node (`builder/src/shared/types.ts:146`), so the
+currency symbol inside it cannot take its own size or position: nothing splits a value into a symbol and a number, and
+no style reaches part of a text node's content. Nor can the amount be isolated for bidirectional text: `unicode-bidi` is
+neither a style property nor in the Custom CSS allowlist (`builder/src/shared/styles.ts:821-837`).
+
+**Evidence.** `price-display-01` formats the amount with `Intl.NumberFormat`, sets the currency symbol at half size raised
+to the digits' cap height so the number leads, raises an Arabic abbreviation further, and isolates the amount so a
+right-to-left page keeps the locale's order
+(`reference/pagesugar/catalogue/components/pricing/price-display-01/source/PriceDisplay.svelte:62`, `:68`, `:177`, `:219-221`).
+
+**Meanwhile.** `pricing.plans` and `pricing.toggle` set the whole price, symbol included, at the statistic size in
+figures of one width, with the words before and after it on its baseline. A price value type (an amount, a currency and
+a locale, formatted by the generator into a symbol and a number a design can style apart) would carry the raised symbol
+and the isolation; the authors' free text ("Custom", "Quoted") would need to stay possible beside it.
+
 ---
 
 ## Expressible only through Custom CSS

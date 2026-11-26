@@ -42,8 +42,8 @@
         },
         {
           "name": "Full service",
-          "price": "Custom",
-          "period": "quoted after a visit",
+          "price": "By quote",
+          "period": "fixed after a visit",
           "description": "Design plus coordination through to handover.",
           "badge": "",
           "features": [
@@ -68,7 +68,7 @@
       "plans": [
         {
           "name": "Lawn",
-          "price": "$45",
+          "price": "£45",
           "period": "per visit",
           "description": "Mowing, edging and clippings taken away.",
           "badge": "",
@@ -81,11 +81,12 @@
           "actionLink": {
             "type": "url",
             "target": "https://example.com/lawn"
-          }
+          },
+          "priceNote": "incl. VAT"
         },
         {
           "name": "Lawn and beds",
-          "price": "$70",
+          "price": "£70",
           "period": "per visit",
           "description": "The lawn, plus weeding and pruning.",
           "badge": "Recommended",
@@ -99,7 +100,8 @@
           "actionLink": {
             "type": "url",
             "target": "https://example.com/beds"
-          }
+          },
+          "priceNote": "incl. VAT"
         }
       ]
     }
@@ -162,8 +164,8 @@
         },
         {
           "name": "Workplace visit",
-          "price": "Quoted",
-          "period": "per site",
+          "price": "$240",
+          "period": "per site visit",
           "description": "We assess desks and lifting at your workplace.",
           "badge": "",
           "features": [
@@ -174,7 +176,8 @@
           "actionLink": {
             "type": "url",
             "target": "https://example.com/d"
-          }
+          },
+          "pricePrefix": "From"
         }
       ]
     }
@@ -254,7 +257,8 @@
           "actionLink": {
             "type": "url",
             "target": "https://example.com/lane"
-          }
+          },
+          "priceNote": "plus lifeguard cover for groups of more than twenty swimmers"
         },
         {
           "name": "Whole pool",
@@ -270,7 +274,8 @@
           "actionLink": {
             "type": "url",
             "target": "https://example.com/pool"
-          }
+          },
+          "pricePrefix": "Starting from"
         }
       ]
     }
@@ -457,8 +462,8 @@
         },
         {
           "name": "Full service",
-          "price": "Custom",
-          "period": "quoted after a visit",
+          "price": "By quote",
+          "period": "fixed after a visit",
           "description": "Design plus coordination through to handover.",
           "badge": "",
           "features": [
@@ -517,12 +522,13 @@
           "actionLink": {
             "type": "url",
             "target": "https://example.com/b"
-          }
+          },
+          "priceNote": "غير شاملة الضريبة"
         },
         {
           "name": "خدمة كاملة",
-          "price": "حسب الطلب",
-          "period": "بعد الزيارة",
+          "price": "$9,500",
+          "period": "تُحدَّد بعد الزيارة",
           "description": "التصميم مع التنسيق حتى التسليم.",
           "badge": "",
           "features": [
@@ -533,7 +539,8 @@
           "actionLink": {
             "type": "url",
             "target": "https://example.com/c"
-          }
+          },
+          "pricePrefix": "ابتداءً من"
         }
       ]
     }
@@ -547,7 +554,7 @@
       "plans": [
         {
           "name": "ご相談",
-          "price": "$350",
+          "price": "¥50,000",
           "period": "1回の訪問",
           "description": "ご自宅で2時間、アイデアと優先順位を整理します。",
           "badge": "",
@@ -560,11 +567,12 @@
           "actionLink": {
             "type": "url",
             "target": "https://example.com/a"
-          }
+          },
+          "priceNote": "税込"
         },
         {
           "name": "デザイン",
-          "price": "$4,800",
+          "price": "¥680,000",
           "period": "固定料金",
           "description": "施工会社が見積もりできる完全なデザイン一式。",
           "badge": "おすすめ",
@@ -578,7 +586,8 @@
           "actionLink": {
             "type": "url",
             "target": "https://example.com/b"
-          }
+          },
+          "priceNote": "税込"
         },
         {
           "name": "フルサービス",
