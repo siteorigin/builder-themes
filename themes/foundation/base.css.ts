@@ -348,6 +348,14 @@ ${ALL_PANELS()}
 /* On a phone, where a Split layout's columns stack, one left empty takes no gap. From tablet up it stays, so what is
    in the other column keeps its side. (The editor's variant puts a drop target in an empty column.) */
 @media (max-width: 767.98px) { ${SPLIT_COLUMNS}:empty { display: none; } }
+
+/* Rich text's rhythm (from PageSugar's rich-text display, with the Text section): a heading inside the text takes
+   more space above than below, so it belongs to what follows it rather than to what came before. Kept apart from the
+   shared rules above, which it only adjusts. */
+.so-rich > * + :is(h2, h3, h4) { margin-top: 2em; }
+.so-rich > :is(h2, h3, h4) + * { margin-top: 0.75em; }
+/* Japanese prose, like its headings, breaks between phrases where the browser can find them. */
+:lang(ja) .so-rich :is(p, li, blockquote) { word-break: auto-phrase; }
 `;
 
 /** Foundation base stylesheet: reset, document defaults and shared primitive styles. */

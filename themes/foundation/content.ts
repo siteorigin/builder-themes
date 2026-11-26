@@ -592,35 +592,65 @@ export const tabsShowcase = managed({
   }
 });
 
+/** A text section's two columns from desktop: the heading group in a rail, the text in the wider column. */
+const TEXT_RAIL = { layout: 'grid', gridTemplate: 'minmax(0, 1fr) minmax(0, 2fr)', align: 'start', columnGap: tok('space.3xl') } as const;
+
+/**
+ * PageSugar's rich-text display (`rich-text-display-01`): prose set as type, in the body size and the text colour at a
+ * reading measure of about 65 characters, with the theme's rich-text rhythm (a heading inside the text takes more space
+ * above than below, so it belongs to what follows it). From desktop the heading group sits in a start rail beside the
+ * text, so a short section uses the width and a long one reads as one column; a text left without its heading keeps
+ * its column. "Heading above text" sets both in one centred reading column, for a letter or a page of terms.
+ */
 export const textSection = managed({
   componentId: 'content.text',
   name: 'Text section',
-  description: 'A reading-width heading and rich text block for longer copy.',
+  description: 'A heading beside (or above) rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories.',
   category: 'content',
-  tags: ['text', 'copy', 'article', 'paragraphs', 'story', 'prose'],
+  tags: ['text', 'copy', 'article', 'paragraphs', 'story', 'prose', 'policy', 'terms'],
   icon: 'type',
   properties: {
+    eyebrow: P.str('Eyebrow', 'The studio'),
     heading: P.str('Heading', 'How we work'),
     headingLevel: headingLevel('h2'),
     body: P.rich('Text', [
-      'We keep our team deliberately small so that the people you meet at the start are the people who see your project through.',
-      'Each project follows the same simple rhythm: listen, plan, design, deliver. Along the way you will always know what is happening next and why.'
+      'We keep the studio deliberately small, so the designer you meet at the first visit is the one who sees your project through to handover.',
+      'Every project follows the same rhythm: listen, plan, design, deliver. Along the way you will always know what happens next, **what it costs** and why.',
+      'Most homes take six to ten weeks from the first visit to final drawings.'
     ])
   },
   parts: {
     root: { nodeId: 'root', label: 'Section', styleControls: ['paddingBlock', 'background'] },
     heading: { nodeId: 'heading', label: 'Heading', styleControls: ['textStyle', 'color'] },
-    body: { nodeId: 'body', label: 'Text', styleControls: ['textStyle', 'color'] }
+    body: { nodeId: 'body', label: 'Text', styleControls: ['textStyle', 'color', 'maxWidth'] }
   },
-  variantAxes: { tone: toneAxis(['body']) },
+  variantAxes: {
+    tone: toneAxis([]),
+    layout: layoutAxis({
+      default: { label: 'Heading beside text' },
+      // One centred column as wide as the text's measure (30em of body text), the heading group above the text.
+      stacked: { label: 'Heading above text', styles: { inner: { base: { maxWidth: '30rem' }, desktop: { layout: 'stack' } } } }
+    })
+  },
+  examples: [
+    {
+      description: 'A charity explaining where donations go',
+      props: {
+        eyebrow: 'Riverside Food Bank',
+        heading: 'Where your money goes',
+        body: 'Every pound buys food at wholesale prices from two local suppliers.\n\nOur rent and vans are covered by a grant from the council, so **nothing you give** pays for them.'
+      }
+    }
+  ],
   build: (b) =>
     sectionShell(
       b,
       [
-        b.text('heading', { $prop: 'headingLevel' }, { $prop: 'heading' }, { name: 'Heading', when: { $prop: 'heading' }, styles: { textStyle: tok('text.h2') } }),
-        b.rich('body', { $prop: 'body' }, { name: 'Text', styles: { textStyle: tok('text.lead'), ...mutedStyles } })
+        headingBlock(b, { lead: false }),
+        // At a reading measure, and in the second column from desktop even when the heading group is cleared.
+        b.rich('body', { $prop: 'body' }, { name: 'Text', styles: { base: { textStyle: tok('text.body'), maxWidth: '30em' }, desktop: { customCss: 'grid-column: 2' } } })
       ],
-      { width: 'reading', inner: { base: { gap: tok('space.lg') } } }
+      { inner: { base: { gap: tok('space.lg') }, desktop: TEXT_RAIL } }
     )
 });
 
