@@ -109,7 +109,8 @@ export function headingBlock(
   if (opts.eyebrow !== false) kids.push(b.text('eyebrow', 'p', { $prop: 'eyebrow' }, { name: 'Eyebrow', when: { $prop: 'eyebrow' }, styles: eyebrowStyles }));
   kids.push(b.text('heading', { $prop: 'headingLevel' }, { $prop: 'heading' }, { name: 'Heading', when: { $prop: 'heading' }, styles: { textStyle: tok(opts.style ?? 'text.h2') } }));
   if (opts.lead !== false)
-    kids.push(b.text('lead', 'p', { $prop: 'lead' }, { name: 'Lead', when: { $prop: 'lead' }, styles: { textStyle: tok('text.lead'), ...mutedStyles } }));
+    // The lead a step further from the heading than the eyebrow is, and held to a readable measure.
+    kids.push(b.text('lead', 'p', { $prop: 'lead' }, { name: 'Lead', when: { $prop: 'lead' }, styles: { base: { textStyle: tok('text.lead'), ...mutedStyles, maxWidth: '620px', marginBlockStart: tok('space.xs') }, desktop: { marginBlockStart: tok('space.md') } } }));
   return b.el(
     'intro',
     'div',
@@ -120,7 +121,8 @@ export function headingBlock(
       styles: {
         base: {
           layout: 'stack',
-          gap: tok('space.md'),
+          // Spacing groups by proximity: the eyebrow sits on the heading; the lead adds its own step (above).
+          gap: tok('space.xs'),
           maxWidth: opts.maxWidth ?? '760px',
           textAlign: opts.align ?? 'start',
           ...(opts.align === 'center' ? { marginInline: 'auto', align: 'center' } : {})

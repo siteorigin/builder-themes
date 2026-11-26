@@ -162,10 +162,11 @@ export const pageIntro = managed({
     sectionShell(
       b,
       [
-        b.el('content', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: tok('space.md'), maxWidth: '780px' } } }, [
+        // Grouped as every section heading is: the eyebrow on the heading, the description a step further.
+        b.el('content', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: tok('space.xs'), maxWidth: '780px' } } }, [
           b.text('eyebrow', 'p', { $prop: 'eyebrow' }, { name: 'Eyebrow', when: { $prop: 'eyebrow' }, styles: eyebrowStyles }),
           b.text('heading', { $prop: 'headingLevel' }, { $prop: 'heading' }, { name: 'Heading', when: { $prop: 'heading' }, styles: { textStyle: tok('text.h1') } }),
-          b.text('lead', 'p', { $prop: 'lead' }, { name: 'Description', when: { $prop: 'lead' }, styles: { textStyle: tok('text.lead'), ...mutedStyles } })
+          b.text('lead', 'p', { $prop: 'lead' }, { name: 'Description', when: { $prop: 'lead' }, styles: { base: { textStyle: tok('text.lead'), ...mutedStyles, maxWidth: '640px', marginBlockStart: tok('space.xs') }, desktop: { marginBlockStart: tok('space.md') } } })
         ])
       ],
       { root: { base: { paddingBlock: 'clamp(3.5rem, 2.5rem + 4vw, 6rem)' } } }
