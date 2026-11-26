@@ -104,6 +104,26 @@ as variables on `:root` (`builder/src/generator/index.ts:619-643`), so the theme
 paragraph breaking under `:lang(ja)`, `:lang(zh)` and `:lang(ko)`. The rule for components that
 follows: set tracking and caps through a text token, never as a literal on a node.
 
+### 6. No error colour in the palette
+
+**Missing.** A palette sets thirteen colour roles, none of them for an error or a warning
+(`builder/src/shared/palette.ts:41-55`), so when an owner generates a palette in Site styles
+nothing would retone an error colour, and no contrast pair checks one against the grounds a form
+sits on (the theme's pairs are built from those roles, as the focus pairs are:
+`builder/src/catalogue/foundation/contrast.ts:27`). A theme can declare a token of its own, but a
+fixed red stays fixed on a generated dark ground it may fail on.
+
+**Evidence.** PageSugar's fields draw the invalid edge, the mark and the message in an error colour
+of their own, with a retone for dark bands
+(`reference/pagesugar/catalogue/components/form-structure/form-field-01/source/FormField.svelte:181`, `:221-225`,
+`reference/pagesugar/catalogue/components/text-inputs/text-field-01/source/TextField.svelte:268`, `:294-298`;
+`form-field-01/usage.md`, "Retoning").
+
+**Meanwhile.** `contact.form` and `block.signup` mark a field that is wrong with a two-pixel edge in
+the ink, a mark and the browser's own message in the ink at the label's weight, so the error never
+rests on colour and reads on every tone. Once the palette has an error role (with its contrast
+pairs), the edge, the mark and the message take it.
+
 ---
 
 ## Expressible only through Custom CSS
