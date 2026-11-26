@@ -104,6 +104,22 @@ as variables on `:root` (`builder/src/generator/index.ts:619-643`), so the theme
 paragraph breaking under `:lang(ja)`, `:lang(zh)` and `:lang(ko)`. The rule for components that
 follows: set tracking and caps through a text token, never as a literal on a node.
 
+### 6. The built-in fonts have no italic faces
+
+**Missing.** Each built-in font ships the stylesheet `@fontsource-variable/<font>/index.css`
+(`builder/src/catalogue/builtin-fonts.ts:8`), which declares upright faces only; the italics are in
+the package's `wght-italic.css`, and a pack font takes one stylesheet (`builder/src/catalogue/pack.ts:102-109`).
+So every `<em>` in rich text, and any node set to `fontStyle: italic`, is drawn as the browser's
+slanted upright, which for a serif such as Lora or Fraunces is visibly wrong.
+
+**Evidence.** Meadow wanted its section labels in Lora italic (a written label, its strongest
+typographic move) and set them upright instead. Emphasis in every theme's rich text is synthesized
+the same way today.
+
+**Meanwhile.** Do not set `fontStyle: italic` in a definition or a restyle. A font source could take
+a list of stylesheets (or the built-in list could name both), so a pack ships the italic faces with
+the upright ones and a site only gets them when it uses the font.
+
 ---
 
 ## Expressible only through Custom CSS
