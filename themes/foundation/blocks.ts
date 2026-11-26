@@ -53,7 +53,7 @@ const oneLine = (text: string) => ({ textStyle: tok(text), customCss: 'height: 1
  * would follow the last word, but with no space before it: the theme draws it as the button's ::after, spaced by the
  * button's flex gap.)
  */
-const textLinkTarget = { justify: 'start', textAlign: 'start', minHeight: '44px', paddingBlock: tok('space.sm'), marginBlockStart: 'calc(-1 * var(--so-space-sm))', marginBlockEnd: 'calc(-1 * var(--so-space-sm))', customCss: 'align-items: last baseline' } as const;
+const textLinkTarget = { justify: 'start', textAlign: 'start', minHeight: '44px', paddingBlock: tok('space.sm'), paddingInline: '0', marginBlockStart: 'calc(-1 * var(--so-space-sm))', marginBlockEnd: 'calc(-1 * var(--so-space-sm))', customCss: 'align-items: last baseline' } as const;
 
 /*
  * Ported from PageSugar's feature-card-01. The icon is drawn plain at 24px in the ink, labelling the title rather than
