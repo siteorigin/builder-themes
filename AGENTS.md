@@ -45,6 +45,7 @@ npm run build -- --only foundation     # one theme
 npm run build:fast                     # no thumbnails: format and validation only
 npm run capture -- --component hero.split            # review captures at 360/768/1280, every shipped theme
 npm run capture -- --starter business --theme signal # every page of a starter site in one theme
+npm run package                        # dist/archives/<id>-<version>.sotheme, checked as an installed pack
 npm run typecheck
 npm test
 ```
