@@ -137,6 +137,22 @@ the same way today.
 a list of stylesheets (or the built-in list could name both), so a pack ships the italic faces with
 the upright ones and a site only gets them when it uses the font.
 
+### 8. No art direction for an image
+
+**Missing.** An image value is one library asset, its alternative text and a decorative flag
+(`builder/src/shared/types.ts:110-114`). The generated `<picture>` offers only format copies of that one asset
+(WebP, AVIF: `builder/src/generator/runtime-files.ts:84-104`), never a different crop or file for a size. So a
+section cannot show a phone a different picture from a laptop.
+
+**Evidence.** `hero-product-screenshot-01` takes a `narrow` crop under 640 px and a `medium` view under 1024 px, because
+a desktop screenshot shrunk to a 360 px screen is unreadable
+(`reference/pagesugar/catalogue/components/heroes/hero-product-screenshot-01/source/ProductScreenshotHero.svelte:21-26`,
+`:196-212`).
+
+**Meanwhile.** `hero.screenshot` gives its picture a taller ratio on a phone (4:3 against 16:10), so `object-fit: cover`
+shows a larger part of it around the author's Image focus. A real crop per size wants an optional second image (or a
+crop per size) on an image value, written as a `<source media>` in the generated `<picture>`.
+
 ---
 
 ## Expressible only through Custom CSS

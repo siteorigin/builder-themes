@@ -5,6 +5,7 @@
 import type { AuthoredPack } from '@catalogue/pack';
 import { FOUNDATION } from './foundation/pack';
 import { heroCentered, heroSplit, pageIntro } from './foundation/heroes';
+import { heroScreenshot } from './foundation/screenshot-hero';
 import { articleHeader, carousel, container, featuresGrid, gallery, mediaSplit, newsList, pageList, splitLayout, stats, stepsMedia, tabsShowcase, textSection } from './foundation/content';
 import { blogFeatured, blogGrid, blogList } from './foundation/blog';
 import { logoStrip, team, testimonials } from './foundation/people';
@@ -25,6 +26,7 @@ export const FOUNDATION_PACK: AuthoredPack = FOUNDATION.define([
   footer,
   heroCentered,
   heroSplit,
+  heroScreenshot,
   pageIntro,
   articleHeader,
   logoStrip,

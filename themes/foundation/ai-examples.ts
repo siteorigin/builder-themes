@@ -21,6 +21,24 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     props: { eyebrow: 'Interior design', heading: 'Rooms that work as well as they look', lead: 'We plan, source and install calm, durable interiors.', primaryLabel: 'Start a project', primaryLink: '/contact/', image: NO_IMAGE }
   },
   {
+    id: 'hero-screenshot-booking',
+    componentId: 'hero.screenshot',
+    keywords: ['hero', 'screenshot', 'product', 'app', 'software', 'booking', 'online', 'dashboard', 'tool', 'demo', 'landing'],
+    description: 'Opening section with a large framed screenshot of an online tool under the headline',
+    props: {
+      eyebrow: 'Online booking',
+      heading: 'Book a class, change it or cancel it, all from your phone',
+      lead: 'See every class for the week, how many places are left and who is teaching, then book in two taps.',
+      primaryLabel: 'See this week’s classes',
+      primaryLink: '/timetable/',
+      secondaryLabel: 'How booking works',
+      secondaryLink: '/booking/',
+      image: NO_IMAGE,
+      frameTitle: 'Timetable · This week',
+      caption: 'The timetable as members see it.'
+    }
+  },
+  {
     id: 'intro-page-services',
     componentId: 'intro.page',
     keywords: ['intro', 'about', 'services', 'pricing', 'inner', 'contact'],
