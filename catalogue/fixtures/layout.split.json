@@ -1,0 +1,1422 @@
+{
+  "article-aside": {
+    "variants": {
+      "ratio": "wide-left"
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Journal",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Choosing tiles for a small bathroom",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "A small room is where tile choices show most. Large formats mean fewer grout lines, so the floor reads as one surface and the room feels wider than it measures.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "We usually run one tile across the floor and up the wall behind the bath, and keep the other walls plain. It saves money as well as noise: one tile, one supplier, one delivery.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Pale grout is hard to keep clean on a floor. A mid grey close to the tile's own colour hides wear and still looks deliberate.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.sm"
+              },
+              "paddingBlock": {
+                "token": "space.lg"
+              },
+              "paddingInline": {
+                "token": "space.lg"
+              },
+              "background": {
+                "token": "color.surface"
+              },
+              "border": "1px solid color-mix(in srgb, currentColor 12%, transparent)",
+              "radius": {
+                "token": "radius.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "Book a consultation",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "A fixed-fee hour in your home, with a written list of what we would change and what it would cost.",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.body"
+                  },
+                  "maxWidth": "36em",
+                  "color": {
+                    "token": "color.muted"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "row",
+                  "marginBlockStart": {
+                    "token": "space.xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "link",
+                  "link": {
+                    "type": "url",
+                    "target": "https://example.com/consultation"
+                  },
+                  "label": "Book a visit",
+                  "appearance": "primary"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Fee",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "£180, taken off the design fee if you go ahead",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Where",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Marlow and within 25 miles",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pinned-divider": {
+    "variants": {
+      "ratio": "wide-left",
+      "sticky": "pin-secondary",
+      "divider": "line"
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Journal",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Choosing tiles for a small bathroom",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "A small room is where tile choices show most. Large formats mean fewer grout lines, so the floor reads as one surface and the room feels wider than it measures.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "We usually run one tile across the floor and up the wall behind the bath, and keep the other walls plain. It saves money as well as noise: one tile, one supplier, one delivery.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Pale grout is hard to keep clean on a floor. A mid grey close to the tile's own colour hides wear and still looks deliberate.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "h3",
+          "text": "Ordering",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.h3"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Order ten percent more than the floor area for cuts and breakages, and keep a box back for repairs. Tiles change from batch to batch, so a match bought next year rarely matches.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "h3",
+          "text": "Underfloor heating",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.h3"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Most porcelain and stone tiles sit well over a heating mat. Ask for the flooring adhesive to be rated for it, and let the floor cure for a week before the heating goes on.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "h3",
+          "text": "Walls",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.h3"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "On walls, a gloss tile bounces light around a room without a window. A matt one hides water marks. In a shower, we use the same tile as the floor so the room reads as one.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.sm"
+              },
+              "paddingBlock": {
+                "token": "space.lg"
+              },
+              "paddingInline": {
+                "token": "space.lg"
+              },
+              "background": {
+                "token": "color.surface"
+              },
+              "border": "1px solid color-mix(in srgb, currentColor 12%, transparent)",
+              "radius": {
+                "token": "radius.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "Book a consultation",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "A fixed-fee hour in your home, with a written list of what we would change and what it would cost.",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.body"
+                  },
+                  "maxWidth": "36em",
+                  "color": {
+                    "token": "color.muted"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "row",
+                  "marginBlockStart": {
+                    "token": "space.xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "link",
+                  "link": {
+                    "type": "url",
+                    "target": "https://example.com/consultation"
+                  },
+                  "label": "Book a visit",
+                  "appearance": "primary"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Fee",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "£180, taken off the design fee if you go ahead",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Where",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Marlow and within 25 miles",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "clinic-hours": {
+    "variants": {
+      "ratio": "wider-left",
+      "tone": "muted",
+      "divider": "line"
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Riverside Physiotherapy",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Appointments that fit around work",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Most first visits are forty-five minutes. We assess, explain what we found and agree a plan before any treatment starts.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "row",
+              "gap": {
+                "token": "space.sm"
+              },
+              "wrap": true,
+              "marginBlockStart": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/book"
+              },
+              "label": "Book an appointment",
+              "appearance": "primary"
+            },
+            {
+              "kind": "link",
+              "link": {
+                "type": "tel",
+                "target": "01628555014"
+              },
+              "label": "Call 01628 555 014",
+              "appearance": "secondary"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Monday to Thursday",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "7:30 to 20:00",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Friday",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "7:30 to 17:00",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Saturday",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "8:00 to 13:00",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Address",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "2 Mill Lane, Marlow SL7 1PZ",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "media-split": {
+    "variants": {
+      "ratio": "wider-right"
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Kitchens",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Cabinets made in our own workshop",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Oak and painted frames built to the millimetre of your room, so nothing is filled with a panel to make it fit.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "row",
+              "marginBlockStart": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/kitchens"
+              },
+              "label": "See kitchens",
+              "appearance": "text",
+              "styles": {
+                "base": {
+                  "minHeight": "44px"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "image",
+          "image": {
+            "assetId": "a_kitchen",
+            "alt": "A calm kitchen with timber cabinets and a stone worktop"
+          },
+          "styles": {
+            "base": {
+              "aspectRatio": "4/3",
+              "objectFit": "cover",
+              "radius": {
+                "token": "radius.md"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "long-copy": {
+    "slots": {
+      "primary": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "What happens between your first visit and the day the builders arrive, step by step and in plain words",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.h2"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "After the first visit we send a written summary within five working days: what you asked for, what we noticed, what we think it will cost and how long it will take. If you go ahead, we measure every room properly, draw the existing layout and agree a brief with you before any design work starts. That brief is the document we come back to whenever a decision gets difficult.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "30em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Design runs in two rounds. The first is about layout and light; the second is about materials, fittings and the details that make a room feel finished. Each round ends with a meeting in the studio, where you can handle the samples and change your mind before anything is ordered.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "30em"
+            }
+          }
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "text",
+          "tag": "h3",
+          "text": "Antidisestablishmentarianism-length words and supercalifragilisticexpialidocious labels still wrap",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.h3"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "A long unbroken word in a narrow column breaks rather than pushing the column wider than its share: https://example.com/a-very-long-address-that-has-no-spaces-in-it-at-all/and-keeps-going",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "30em"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "sparse": {
+    "slots": {
+      "primary": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "Contact us",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.h2"
+              }
+            }
+          }
+        }
+      ],
+      "secondary": []
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "variants": {
+      "ratio": "wide-left",
+      "divider": "line"
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "المدونة",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "اختيار البلاط لحمام صغير",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "الغرفة الصغيرة هي المكان الذي تظهر فيه اختيارات البلاط أكثر. البلاط الكبير يعني خطوط ترويب أقل، فتبدو الأرضية سطحاً واحداً وتبدو الغرفة أوسع.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "نستخدم عادة بلاطة واحدة على الأرضية وعلى الجدار خلف حوض الاستحمام، ونترك الجدران الأخرى بسيطة.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.sm"
+              },
+              "paddingBlock": {
+                "token": "space.lg"
+              },
+              "paddingInline": {
+                "token": "space.lg"
+              },
+              "background": {
+                "token": "color.surface"
+              },
+              "border": "1px solid color-mix(in srgb, currentColor 12%, transparent)",
+              "radius": {
+                "token": "radius.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "احجز استشارة",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "ساعة برسوم ثابتة في منزلك، مع قائمة مكتوبة بما سنغيّره وتكلفته.",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.body"
+                  },
+                  "maxWidth": "36em",
+                  "color": {
+                    "token": "color.muted"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "row",
+                  "marginBlockStart": {
+                    "token": "space.xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "link",
+                  "link": {
+                    "type": "url",
+                    "target": "https://example.com/consultation"
+                  },
+                  "label": "احجز زيارة",
+                  "appearance": "primary"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "variants": {
+      "ratio": "wide-left"
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "ジャーナル",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "小さな浴室のタイルの選び方",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "小さな部屋ほどタイル選びの差がはっきり出ます。大判のタイルは目地が少なく、床がひと続きの面に見えるので、実際より広く感じられます。",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "床と浴槽の後ろの壁には同じタイルを使い、ほかの壁は無地にすることが多いです。",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.sm"
+              },
+              "paddingBlock": {
+                "token": "space.lg"
+              },
+              "paddingInline": {
+                "token": "space.lg"
+              },
+              "background": {
+                "token": "color.surface"
+              },
+              "border": "1px solid color-mix(in srgb, currentColor 12%, transparent)",
+              "radius": {
+                "token": "radius.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "ご相談の予約",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "ご自宅で一時間の定額相談。変更点と費用を書面でお渡しします。",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.body"
+                  },
+                  "maxWidth": "36em",
+                  "color": {
+                    "token": "color.muted"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "row",
+                  "marginBlockStart": {
+                    "token": "space.xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "link",
+                  "link": {
+                    "type": "url",
+                    "target": "https://example.com/consultation"
+                  },
+                  "label": "訪問を予約",
+                  "appearance": "primary"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

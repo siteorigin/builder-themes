@@ -1178,17 +1178,26 @@ export const container = managed({
 
 /** One of a Split layout's two columns: a stack of whatever the placement puts in its slot. */
 const splitColumn = { layout: 'stack', gap: tok('space.md'), minWidth: '0px' } as const;
+/** The Split layout's divider: a hairline in the ground's own ink. */
+const SPLIT_HAIRLINE = '1px solid color-mix(in srgb, currentColor 14%, transparent)';
 
 /**
  * Two named slots side by side, from tablet up; phones show Primary above Secondary. Both columns stay in the grid
  * while empty, so what is in Secondary keeps its side (base.css drops an empty column on phones, where it would
  * only add a gap).
+ *
+ * From PageSugar's split layout (`split-layout-01`): five proportions on `minmax(0, fr)` tracks, so a long word or a
+ * wide picture never pushes a column past its share, and a gutter between the columns wider than the gap between them
+ * once they stack. From its sidebar layout (`sidebar-layout-01`): an optional hairline parting the columns, running the
+ * full height of the row beside a pinned Secondary and turning across the page when they stack. PageSugar's
+ * secondary-first phone order is left out: Primary is first in reading order and on a phone alike, so an author puts
+ * what should lead (a picture, a heading) in Primary.
  */
 export const splitLayout = managed({
   componentId: 'layout.split',
   name: 'Split layout',
   description:
-    'A section with two side-by-side areas, Primary and Secondary, in a choice of proportions. Add headings, text, images, buttons and components to each, such as an article beside a newsletter sign-up or callout. Phones show Primary above Secondary.',
+    'A section with two side-by-side areas, Primary and Secondary, in a choice of proportions (1:1, 2:1, 1:2, 3:2 or 2:3), optionally parted by a hairline. Add headings, text, images, buttons and components to each, such as an article beside a newsletter sign-up or callout. Secondary can stay in view while a longer Primary scrolls. Phones show Primary above Secondary.',
   category: 'layout',
   tags: ['split', 'side by side', 'aside', 'layout', 'container', 'slots'],
   icon: 'columns-2',
@@ -1209,11 +1218,36 @@ export const splitLayout = managed({
       default: 'equal',
       options: {
         equal: { label: 'Equal (1:1)' },
-        'wide-left': { label: 'Wide left (2:1)', styles: { inner: { base: { gridTemplate: '2fr 1fr' } } } },
-        'wide-right': { label: 'Wide right (1:2)', styles: { inner: { base: { gridTemplate: '1fr 2fr' } } } }
+        'wide-left': { label: 'Wide left (2:1)', styles: { inner: { base: { gridTemplate: 'minmax(0, 2fr) minmax(0, 1fr)' } } } },
+        'wide-right': { label: 'Wide right (1:2)', styles: { inner: { base: { gridTemplate: 'minmax(0, 1fr) minmax(0, 2fr)' } } } },
+        // A text column beside a picture, a little wider than the picture.
+        'wider-left': { label: 'Wider left (3:2)', styles: { inner: { base: { gridTemplate: 'minmax(0, 3fr) minmax(0, 2fr)' } } } },
+        'wider-right': { label: 'Wider right (2:3)', styles: { inner: { base: { gridTemplate: 'minmax(0, 2fr) minmax(0, 3fr)' } } } }
       }
     },
     tone: toneAxis([]),
+    // One hairline between the columns, in the ground's own ink so it reads on every tone. Side by side it is Primary's
+    // end edge, which the row stretches to its full height (a pinned Secondary keeps its own height, so it can stick),
+    // with the gutter split evenly either side of it; stacked, it runs across under Primary, a step closer either side so
+    // what follows it does not drift away.
+    divider: {
+      label: 'Divider',
+      default: 'none',
+      options: {
+        none: { label: 'None' },
+        line: {
+          label: 'Hairline between',
+          styles: {
+            inner: { phone: { rowGap: tok('space.lg') }, tablet: { align: 'stretch', columnGap: tok('space.xl') }, desktop: { align: 'stretch', columnGap: tok('space.xl') } },
+            'split-primary': {
+              phone: { borderBlockEnd: SPLIT_HAIRLINE, paddingBlockEnd: tok('space.lg') },
+              tablet: { borderInlineEnd: SPLIT_HAIRLINE, paddingInlineEnd: tok('space.xl') },
+              desktop: { borderInlineEnd: SPLIT_HAIRLINE, paddingInlineEnd: tok('space.xl') }
+            }
+          }
+        }
+      }
+    },
     sticky: {
       label: 'Secondary column',
       default: 'flow',
@@ -1233,7 +1267,8 @@ export const splitLayout = managed({
         b.el('split-primary', 'div', { name: 'Primary column', styles: splitColumn }, [b.slot('primary-slot', 'primary', { name: 'Primary' })]),
         b.el('split-secondary', 'div', { name: 'Secondary column', styles: splitColumn }, [b.slot('secondary-slot', 'secondary', { name: 'Secondary' })])
       ],
-      // Column sizes set for all sizes apply from tablet up; the one column is the phone's.
-      { inner: { base: { layout: 'grid', columns: 1, gridTemplate: '1fr 1fr', align: 'start', rowGap: tok('space.lg'), columnGap: tok('space.2xl') } } }
+      // Column sizes set for all sizes apply from tablet up; the one column is the phone's. Stacked columns sit a step
+      // closer than the gutter between them side by side.
+      { inner: { base: { layout: 'grid', columns: 1, gridTemplate: 'minmax(0, 1fr) minmax(0, 1fr)', align: 'start', rowGap: tok('space.xl'), columnGap: tok('space.2xl') } } }
     )
 });
