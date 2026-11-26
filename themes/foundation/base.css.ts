@@ -240,7 +240,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong)); box-shadow: var(--so-shadow-sm);
 }
 :is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
-.so-btn--secondary { border-color: color-mix(in srgb, currentColor 28%, transparent); }
+/* Strong enough to read as the button's edge (about 3:1 against the page), quieter than the label. */
+.so-btn--secondary { border-color: color-mix(in srgb, currentColor 45%, transparent); }
 /* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. */
 :is(a, button).so-btn--secondary:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }

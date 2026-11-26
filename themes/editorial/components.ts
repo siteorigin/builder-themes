@@ -56,8 +56,9 @@ function indexLayout(def: ComponentDefinition): void {
 const PATCHES: Record<string, (def: ComponentDefinition) => void> = {
   'hero.split': (def) => {
     // Copy in the narrow column, the picture in the wide one, both standing on the same baseline.
-    restyle(def, 'grid', { base: { align: 'end' }, desktop: { columns: null, gridTemplate: '2fr 3fr' } });
-    restyleOption(def, 'layout', 'media-start', 'grid', { desktop: { gridTemplate: '3fr 2fr' } });
+    // Wide enough that the display face's first words keep together on one line.
+    restyle(def, 'grid', { base: { align: 'end' }, desktop: { columns: null, gridTemplate: 'minmax(0, 47fr) minmax(0, 53fr)' } });
+    restyleOption(def, 'layout', 'media-start', 'grid', { desktop: { gridTemplate: 'minmax(0, 53fr) minmax(0, 47fr)' } });
     restyle(def, 'content', { base: { paddingBlockStart: tok('space.lg'), borderBlockStart: RULE } });
   },
   'intro.page': (def) => {

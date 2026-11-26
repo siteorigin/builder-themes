@@ -11,7 +11,8 @@
     "build:fast": "tsx --tsconfig tsconfig.json scripts/build.ts --no-previews",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
-    "capture": "tsx --tsconfig tsconfig.json scripts/capture.ts"
+    "capture": "tsx --tsconfig tsconfig.json scripts/capture.ts",
+    "package": "tsx --tsconfig tsconfig.json scripts/package.ts"
   },
   "devDependencies": {
     "@fontsource-variable/dm-sans": "5.3.0",
