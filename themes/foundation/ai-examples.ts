@@ -91,9 +91,19 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     id: 'content-media-story',
     componentId: 'content.media',
     keywords: ['about', 'story', 'history', 'mission', 'image', 'photo', 'approach'],
-    description: 'A short story beside an image',
+    description: 'A short story beside an image, with check-marked points and up to two actions (a button and a text link)',
     variant: 'media-end',
-    props: { eyebrow: 'Our story', heading: 'Started with one van and a good reputation', body: 'We began in 2009 fixing boilers for neighbors.\n\nToday a team of **twelve** looks after homes across the county.', image: NO_IMAGE, actionLabel: 'Meet the team', actionLink: '/about/' }
+    props: {
+      eyebrow: 'Our story',
+      heading: 'Started with one van and a good reputation',
+      body: 'We began in 2009 fixing boilers for neighbors. Today a team of **twelve** looks after homes across the county.',
+      points: [{ text: 'Our own engineers, never subcontracted' }, { text: 'Same-day call-outs before noon' }],
+      image: NO_IMAGE,
+      actionLabel: 'Book a service',
+      actionLink: '/contact/',
+      linkLabel: 'Meet the team',
+      link: '/about/'
+    }
   },
   {
     id: 'steps-media-process',

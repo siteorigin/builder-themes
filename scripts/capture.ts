@@ -11,7 +11,9 @@
  *
  * Fixtures can use the Builder's sample photos by asset ID (`a_hero`, `a_studio`, ...: STARTER_ASSETS in
  * builder/src/catalogue/starters.ts). Fixtures for a component live in `catalogue/fixtures/<componentId>.json`: `{ "<name>": { "props": {...},
- * "variants": {"<axis>": "<option>"} } }`. Every shipped theme shares the contract, so fixtures are theme-independent.
+ * "variants": {"<axis>": "<option>"} } }`, with optional `slots` (content for the component's slots) and `after` (sections
+ * placed after it on the page), each a list of component placements or element nodes (see PageEntry). Every shipped
+ * theme shares the contract, so fixtures are theme-independent.
  *
  * The page bundling mirrors `bundlePages` in the Builder's scripts/packs/previews.ts, which is not exported.
  */
@@ -22,7 +24,7 @@ import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { compile } from 'svelte/compiler';
 import { build, type Rolldown } from 'vite';
-import type { ProjectState } from '@shared/types';
+import type { GraphNode, ProjectState } from '@shared/types';
 import { registerPacks } from '@catalogue/index';
 import { createStarterState, STARTER_ASSETS, type StarterId } from '@catalogue/starters';
 import { installComponent, makeInstance } from '@engine/install';
@@ -43,9 +45,19 @@ if (!componentId === !starter) throw new Error('Pass exactly one of --component 
 const themes = THEMES.filter((t) => (opt('theme') ? t.id === opt('theme') : !t.devOnly));
 if (!themes.length) throw new Error(`No theme has the ID "${opt('theme')}".`);
 
+/**
+ * Content for a slot, or a section placed beside the one under review: a placement of another component, or an element
+ * node as a page holds it (`{ "kind": "text", "tag": "h2", "text": "...", "styles": {...} }`), whose `children` are more
+ * of the same. IDs are given here.
+ */
+type PageEntry = { component: string; props?: Record<string, unknown>; variants?: Record<string, string>; slots?: Record<string, PageEntry[]> } | ({ kind: string; children?: PageEntry[] } & Record<string, unknown>);
 interface Fixture {
   props?: Record<string, unknown>;
   variants?: Record<string, string>;
+  /** Content for the component's slots, by slot name. */
+  slots?: Record<string, PageEntry[]>;
+  /** Sections placed after the component on the same page, such as a neighbour on the same tone. */
+  after?: PageEntry[];
   /** The page's language, such as `ar` or `ja`; right-to-left languages also set `dir="rtl"`. */
   lang?: string;
 }
@@ -76,8 +88,26 @@ async function componentProject(themeId: string, id: string): Promise<{ state: P
   const cases: Case[] = [];
   for (const [name, f] of runs) {
     const pageId = `pg_capture${cases.length}`;
+    const nodes: Record<string, GraphNode> = {};
+    let n = 0;
+    // Each entry's node, with its children and slot content, into `nodes`; returns its ID.
+    const add = (entry: PageEntry): string => {
+      const id = `n_fx${cases.length}x${n++}`;
+      if ('component' in entry && typeof entry.component === 'string') {
+        const placed = entry as { component: string; props?: Record<string, unknown>; variants?: Record<string, string>; slots?: Record<string, PageEntry[]> };
+        const child = makeInstance(state.components[installComponent(state, placed.component)], placed.props ?? {}, placed.variants);
+        nodes[id] = { ...child, id, ...(placed.slots ? { slots: Object.fromEntries(Object.entries(placed.slots).map(([k, v]) => [k, v.map(add)])) } : {}) };
+      } else {
+        const { children, ...rest } = entry as { children?: PageEntry[] } & Record<string, unknown>;
+        nodes[id] = { ...rest, id, ...(children ? { children: children.map(add) } : {}) } as unknown as GraphNode;
+      }
+      return id;
+    };
     const node = makeInstance(def, f.props ?? {}, f.variants);
-    state.pages[pageId] = { ...structuredClone(template), id: pageId, title: def.name, route: `/capture-${cases.length}/`, rootIds: [node.id], nodes: { [node.id]: node } };
+    if (f.slots) node.slots = Object.fromEntries(Object.entries(f.slots).map(([k, v]) => [k, v.map(add)]));
+    nodes[node.id] = node;
+    const rootIds = [node.id, ...(f.after ?? []).map(add)];
+    state.pages[pageId] = { ...structuredClone(template), id: pageId, title: def.name, route: `/capture-${cases.length}/`, rootIds, nodes };
     state.site.pageOrder.push(pageId);
     cases.push({ name, pageId, lang: f.lang });
   }

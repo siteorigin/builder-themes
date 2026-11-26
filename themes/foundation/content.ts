@@ -145,12 +145,29 @@ export const featuresGrid = managed({
     ])
 });
 
+/** Content with image's two columns from desktop: the picture in seven parts beside the copy in five, on the side `media` names. */
+const MEDIA_SPLIT = (media: 'start' | 'end') => ({ gridTemplate: media === 'start' ? 'minmax(0, 7fr) minmax(0, 5fr)' : 'minmax(0, 5fr) minmax(0, 7fr)' });
+
+/** The tones, with the check marks in the accent on the dark one, as eyebrows are; the buttons follow the ground (base CSS). */
+function mediaTone() {
+  const axis = toneAxis(['body']);
+  const inverse = axis.options.inverse;
+  return { ...axis, options: { ...axis.options, inverse: { ...inverse, styles: { ...inverse.styles, 'point-mark': { base: { color: tok('color.accent') } } } } } };
+}
+
+/**
+ * PageSugar's feature spotlight (`feature-spotlight-01`): one subject given a whole section. The copy takes five parts
+ * (eyebrow, heading, a lead-sized paragraph, check-marked points and up to two actions) and the picture seven, set in a
+ * quiet frame with the section's one elevation. The copy comes first in the page at every width, so a phone reads the
+ * heading before the picture and a keyboard reaches the actions first; from desktop the layout moves the picture to
+ * the side it names. Each block of copy sets its own distance from the one above it, grouped by proximity.
+ */
 export const mediaSplit = managed({
   componentId: 'content.media',
   name: 'Content with image',
-  description: 'Image beside a heading, rich text and an optional action. The image side can be swapped.',
+  description: 'A large framed image beside a heading, text, an optional list of check-marked points and up to two actions. The image side can be swapped.',
   category: 'content',
-  tags: ['image', 'text', 'about', 'story', 'media', 'split', 'feature'],
+  tags: ['image', 'text', 'about', 'story', 'media', 'split', 'feature', 'spotlight', 'checklist'],
   icon: 'panel-left',
   properties: {
     ...P.group('Text', {
@@ -158,47 +175,139 @@ export const mediaSplit = managed({
       heading: P.str('Heading', 'Good projects start with listening'),
       headingLevel: headingLevel('h2'),
       body: P.rich('Text', [
-        'Before we draw anything we spend time understanding how you live and work, what matters most and what you would happily leave behind.',
-        'That conversation shapes **every decision** that follows, from the first sketch to the final finishes.'
-      ])
+        'Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would **happily leave behind**.'
+      ]),
+      points: P.list(
+        'Points',
+        'Point',
+        { text: P.str('Point', 'A short detail worth checking off') },
+        [
+          { text: 'A two-hour first visit at a fixed fee' },
+          { text: 'A written list of priorities to keep, whoever you hire' },
+          { text: 'The designer you meet sees the project through' }
+        ],
+        { titleField: 'text', max: 6 }
+      )
     }),
     ...P.group('Media', { image: P.image('Image', 'Two people reviewing plans at a table') }),
-    ...P.group('Action', {
-      actionLabel: P.str('Action label', 'More about us'),
-      actionLink: P.link('Action link')
+    ...P.group('Actions', {
+      actionLabel: P.str('Button label', 'Book a first visit'),
+      actionLink: P.link('Button link'),
+      linkLabel: P.str('Text link label', 'More about us'),
+      link: P.link('Text link')
     })
   },
   parts: {
     root: { nodeId: 'root', label: 'Section', styleControls: ['paddingBlock', 'background'] },
     heading: { nodeId: 'heading', label: 'Heading', styleControls: ['textStyle', 'color'] },
     body: { nodeId: 'body', label: 'Text', styleControls: ['textStyle', 'color'] },
-    media: { nodeId: 'media', label: 'Image', styleControls: ['aspectRatio', 'radius', 'shadow'] },
-    action: { nodeId: 'action', label: 'Action' }
+    points: { nodeId: 'points', label: 'Points', styleControls: ['gap', 'textStyle', 'color'] },
+    mark: { nodeId: 'point-mark', label: 'Check mark', styleControls: ['color'] },
+    frame: { nodeId: 'media-wrap', label: 'Image frame', styleControls: ['background', 'border', 'radius', 'shadow', 'paddingBlock', 'paddingInline'] },
+    media: { nodeId: 'media', label: 'Image', styleControls: ['aspectRatio', 'radius'] },
+    action: { nodeId: 'action', label: 'Button' },
+    link: { nodeId: 'text-link', label: 'Text link' }
   },
   variantAxes: {
-    tone: toneAxis(['body']),
+    tone: mediaTone(),
     layout: layoutAxis({
       default: { label: 'Image first' },
-      'media-end': { label: 'Image last', styles: { 'media-wrap': { desktop: { order: 2 } } } }
+      'media-end': { label: 'Image last', styles: { grid: { desktop: MEDIA_SPLIT('end') }, 'media-wrap': { desktop: { order: 0 } } } }
     })
   },
+  examples: [
+    {
+      description: 'A bakery explaining its overnight bread',
+      props: {
+        eyebrow: 'Hartley’s Bakery',
+        heading: 'Bread that takes its time, ready by seven',
+        body: 'Every loaf is shaped the evening before and proved overnight, so the shop smells of it by the time we open.',
+        points: [{ text: 'Sourdough, rye and a seeded tin every day' }, { text: 'Orders taken until 4pm for the next morning' }, { text: 'Day-old loaves half price after 3pm' }],
+        actionLabel: 'Order for tomorrow',
+        linkLabel: 'See this week’s bakes'
+      }
+    }
+  ],
   build: (b) =>
     sectionShell(b, [
-      b.el('grid', 'div', { name: 'Layout', styles: { base: { layout: 'grid', columns: 1, gap: tok('space.2xl'), align: 'center' }, desktop: { columns: 2, gap: tok('space.3xl') } } }, [
-        b.el('media-wrap', 'figure', { name: 'Media' }, [
-          b.image('media', { $prop: 'image' }, { name: 'Image', styles: { aspectRatio: '4/3', radius: tok('radius.lg'), objectFit: 'cover' } })
-        ]),
-        b.el('content', 'div', { name: 'Content', styles: { layout: 'stack', gap: tok('space.lg'), align: 'start' } }, [
-          b.text('eyebrow', 'p', { $prop: 'eyebrow' }, { name: 'Eyebrow', when: { $prop: 'eyebrow' }, styles: eyebrowStyles }),
-          b.text('heading', { $prop: 'headingLevel' }, { $prop: 'heading' }, { name: 'Heading', when: { $prop: 'heading' }, styles: { textStyle: tok('text.h2') } }),
-          b.rich('body', { $prop: 'body' }, { name: 'Text', styles: { ...mutedStyles, textStyle: tok('text.body') } }),
-          b.link('action', { $prop: 'actionLink' }, { $prop: 'actionLabel' }, 'secondary', { name: 'Action', when: { $prop: 'actionLabel' }, styles: { marginBlockStart: tok('space.xs') } })
-        ])
-      ])
+      b.el(
+        'grid',
+        'div',
+        {
+          name: 'Layout',
+          styles: { base: { layout: 'grid', columns: 1, gap: tok('space.2xl'), align: 'center' }, desktop: { ...MEDIA_SPLIT('start'), gap: tok('space.3xl') } }
+        },
+        [
+          b.el('content', 'div', { name: 'Content', styles: { layout: 'stack', gap: '0', align: 'start', minWidth: '0px' } }, [
+            b.text('eyebrow', 'p', { $prop: 'eyebrow' }, { name: 'Eyebrow', when: { $prop: 'eyebrow' }, styles: { ...eyebrowStyles, marginBlockEnd: tok('space.xs') } }),
+            b.text('heading', { $prop: 'headingLevel' }, { $prop: 'heading' }, { name: 'Heading', when: { $prop: 'heading' }, styles: { textStyle: tok('text.h2') } }),
+            b.rich('body', { $prop: 'body' }, { name: 'Text', styles: { ...mutedStyles, textStyle: tok('text.lead'), maxWidth: '32em', marginBlockStart: tok('space.md') } }),
+            // Each point beside a check mark in a box one line tall, so the mark stays level with the first line of a
+            // point that wraps.
+            b.el('points', 'ul', { name: 'Points', collapseEmpty: true, styles: { layout: 'stack', gap: tok('space.md'), maxWidth: '34em', marginBlockStart: tok('space.xl'), textStyle: tok('text.body') } }, [
+              b.repeat('point-items', 'points', [
+                b.el('point', 'li', { name: 'Point', styles: { layout: 'row', wrap: false, align: 'start', gap: tok('space.sm') } }, [
+                  b.el('point-mark', 'span', { name: 'Check mark', styles: { layout: 'row', align: 'center', flexShrink: 0, color: tok('color.brand'), customCss: 'height: 1lh' } }, [
+                    b.icon('point-icon', 'check', { name: 'Check' })
+                  ]),
+                  b.text('point-text', 'span', { $item: 'text' }, { name: 'Point', styles: { minWidth: '0px' } })
+                ])
+              ])
+            ]),
+            // The button and the text link on one row from tablet; on a phone the button spans the column and the link
+            // sits close under it at its own width (its 44px target already holds it off the button).
+            b.el(
+              'actions',
+              'div',
+              {
+                name: 'Actions',
+                collapseEmpty: true,
+                styles: {
+                  base: { layout: 'stack', align: 'stretch', width: 'fill', gap: tok('space.xs'), marginBlockStart: tok('space.xl') },
+                  tablet: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.xl') },
+                  desktop: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.xl') }
+                }
+              },
+              [
+                b.link('action', { $prop: 'actionLink' }, { $prop: 'actionLabel' }, 'primary', { name: 'Button', when: { $prop: 'actionLabel' }, styles: { base: { width: 'fill' }, tablet: { width: 'fit' }, desktop: { width: 'fit' } } }),
+                // A thumb-sized target: its label centred in 44px.
+                b.link('text-link', { $prop: 'link' }, { $prop: 'linkLabel' }, 'text', { name: 'Text link', when: { $prop: 'linkLabel' }, styles: { width: 'fit', minHeight: '44px', textAlign: 'start', justify: 'start' } })
+              ]
+            )
+          ]),
+          // The framed picture: a bezel of the ground's own ink around it, a hairline edge and the section's one
+          // elevation, with the picture's corners sharing the frame's centre. Before the copy from desktop (the
+          // default layout), after it on smaller screens.
+          b.el(
+            'media-wrap',
+            'figure',
+            {
+              name: 'Image frame',
+              styles: {
+                base: {
+                  paddingBlock: tok('space.xs'),
+                  paddingInline: tok('space.xs'),
+                  radius: tok('radius.lg'),
+                  background: 'color-mix(in srgb, currentColor 4%, transparent)',
+                  border: '1px solid color-mix(in srgb, currentColor 12%, transparent)',
+                  shadow: tok('shadow.md'),
+                  minWidth: '0px'
+                },
+                desktop: { order: -1 }
+              }
+            },
+            [
+              b.image('media', { $prop: 'image' }, {
+                name: 'Image',
+                styles: { aspectRatio: '4/3', radius: `calc(var(${tokenVar('radius.lg')}) - var(${tokenVar('space.xs')}))`, objectFit: 'cover' }
+              })
+            ]
+          )
+        ]
+      )
     ])
 });
 
-/** A step's button: its title, as wide as its column, read as a heading-sized line. */
 const stepTrigger = { width: 'fill', textAlign: 'start', justify: 'start', textStyle: tok('text.h3'), color: tok('color.text'), paddingBlock: tok('space.xs') } as const;
 
 /**
@@ -483,35 +592,65 @@ export const tabsShowcase = managed({
   }
 });
 
+/** A text section's two columns from desktop: the heading group in a rail, the text in the wider column. */
+const TEXT_RAIL = { layout: 'grid', gridTemplate: 'minmax(0, 1fr) minmax(0, 2fr)', align: 'start', columnGap: tok('space.3xl') } as const;
+
+/**
+ * PageSugar's rich-text display (`rich-text-display-01`): prose set as type, in the body size and the text colour at a
+ * reading measure of about 65 characters, with the theme's rich-text rhythm (a heading inside the text takes more space
+ * above than below, so it belongs to what follows it). From desktop the heading group sits in a start rail beside the
+ * text, so a short section uses the width and a long one reads as one column; a text left without its heading keeps
+ * its column. "Heading above text" sets both in one centred reading column, for a letter or a page of terms.
+ */
 export const textSection = managed({
   componentId: 'content.text',
   name: 'Text section',
-  description: 'A reading-width heading and rich text block for longer copy.',
+  description: 'A heading beside (or above) rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories.',
   category: 'content',
-  tags: ['text', 'copy', 'article', 'paragraphs', 'story', 'prose'],
+  tags: ['text', 'copy', 'article', 'paragraphs', 'story', 'prose', 'policy', 'terms'],
   icon: 'type',
   properties: {
+    eyebrow: P.str('Eyebrow', 'The studio'),
     heading: P.str('Heading', 'How we work'),
     headingLevel: headingLevel('h2'),
     body: P.rich('Text', [
-      'We keep our team deliberately small so that the people you meet at the start are the people who see your project through.',
-      'Each project follows the same simple rhythm: listen, plan, design, deliver. Along the way you will always know what is happening next and why.'
+      'We keep the studio deliberately small, so the designer you meet at the first visit is the one who sees your project through to handover.',
+      'Every project follows the same rhythm: listen, plan, design, deliver. Along the way you will always know what happens next, **what it costs** and why.',
+      'Most homes take six to ten weeks from the first visit to final drawings.'
     ])
   },
   parts: {
     root: { nodeId: 'root', label: 'Section', styleControls: ['paddingBlock', 'background'] },
     heading: { nodeId: 'heading', label: 'Heading', styleControls: ['textStyle', 'color'] },
-    body: { nodeId: 'body', label: 'Text', styleControls: ['textStyle', 'color'] }
+    body: { nodeId: 'body', label: 'Text', styleControls: ['textStyle', 'color', 'maxWidth'] }
   },
-  variantAxes: { tone: toneAxis(['body']) },
+  variantAxes: {
+    tone: toneAxis([]),
+    layout: layoutAxis({
+      default: { label: 'Heading beside text' },
+      // One centred column as wide as the text's measure (30em of body text), the heading group above the text.
+      stacked: { label: 'Heading above text', styles: { inner: { base: { maxWidth: '30rem' }, desktop: { layout: 'stack' } } } }
+    })
+  },
+  examples: [
+    {
+      description: 'A charity explaining where donations go',
+      props: {
+        eyebrow: 'Riverside Food Bank',
+        heading: 'Where your money goes',
+        body: 'Every pound buys food at wholesale prices from two local suppliers.\n\nOur rent and vans are covered by a grant from the council, so **nothing you give** pays for them.'
+      }
+    }
+  ],
   build: (b) =>
     sectionShell(
       b,
       [
-        b.text('heading', { $prop: 'headingLevel' }, { $prop: 'heading' }, { name: 'Heading', when: { $prop: 'heading' }, styles: { textStyle: tok('text.h2') } }),
-        b.rich('body', { $prop: 'body' }, { name: 'Text', styles: { textStyle: tok('text.lead'), ...mutedStyles } })
+        headingBlock(b, { lead: false }),
+        // At a reading measure, and in the second column from desktop even when the heading group is cleared.
+        b.rich('body', { $prop: 'body' }, { name: 'Text', styles: { base: { textStyle: tok('text.body'), maxWidth: '30em' }, desktop: { customCss: 'grid-column: 2' } } })
       ],
-      { width: 'reading', inner: { base: { gap: tok('space.lg') } } }
+      { inner: { base: { gap: tok('space.lg') }, desktop: TEXT_RAIL } }
     )
 });
 
@@ -950,12 +1089,19 @@ export const articleHeader = managed({
     )
 });
 
+/**
+ * PageSugar's section wrapper (`section-wrapper-01`): an empty band of the page, on the same gutters, section padding
+ * and content width as every other section, so what an author builds in it lines up with the sections around it. Its
+ * choices are the band's: a tone (the page, one step off it, a dark band or the brand colour), how much room it keeps
+ * above and below, and how wide its content runs. Two neighbours on the same tone read as one band (base CSS).
+ */
 export const container = managed({
   componentId: 'layout.section',
   name: 'Section',
-  description: 'A flexible empty section with a content area. Add headings, text, images and buttons inside it.',
+  description:
+    'A flexible empty section with a content area. Add headings, text, images, buttons and components inside it. Choose its tone, its spacing (standard, compact, spacious or none) and its width (content, reading or full).',
   category: 'layout',
-  tags: ['section', 'container', 'empty', 'blank', 'layout', 'custom'],
+  tags: ['section', 'container', 'empty', 'blank', 'layout', 'custom', 'band', 'wrapper'],
   icon: 'square-dashed',
   properties: {},
   slots: { content: { label: 'Content', description: 'Headings, text, images, buttons and components placed inside the section.' } },
@@ -963,7 +1109,34 @@ export const container = managed({
     root: { nodeId: 'root', label: 'Section', styleControls: ['paddingBlock', 'paddingInline', 'background', 'color', 'minHeight'] },
     container: { nodeId: 'inner', label: 'Container', styleControls: ['maxWidth', 'layout', 'columns', 'gridTemplate', 'gridAutoFlow', 'gridAutoRows', 'gap', 'rowGap', 'columnGap', 'align', 'justify', 'textAlign'] }
   },
-  variantAxes: { tone: toneAxis([]) },
+  variantAxes: {
+    tone: toneAxis([], { brand: { label: 'Brand', styles: { root: { base: { background: tok('color.brand'), color: tok('color.on-brand') } } } } }),
+    spacing: {
+      label: 'Spacing',
+      default: 'default',
+      options: {
+        default: { label: 'Standard' },
+        // For a band that belongs with its neighbours (a strip of facts, a short note, a row of buttons): two thirds of a
+        // section's padding, growing with it from 48px on a phone to about 80px on a desktop.
+        compact: { label: 'Compact', styles: { root: { base: { paddingBlock: `max(var(${tokenVar('space.2xl')}), calc(var(${tokenVar('space.section')}) * 0.66))` } } } },
+        // A third more than a section's own padding, for a statement that should stand apart.
+        spacious: { label: 'Spacious', styles: { root: { base: { paddingBlock: `calc(var(${tokenVar('space.section')}) * 1.33)` } } } },
+        // For content that brings its own padding: a picture that runs to the band's edges, another section.
+        none: { label: 'None', styles: { root: { base: { paddingBlock: '0' } } } }
+      }
+    },
+    width: {
+      label: 'Width',
+      default: 'default',
+      options: {
+        default: { label: 'Content' },
+        // A centred reading column for a letter, a statement or a short form.
+        reading: { label: 'Reading', styles: { inner: { base: { maxWidth: tok('container.reading') } } } },
+        // The whole width with no gutters, for a picture or a band of content that brings its own.
+        full: { label: 'Full width', styles: { root: { base: { paddingInline: '0' } }, inner: { base: { maxWidth: '100%' } } } }
+      }
+    }
+  },
   build: (b) => sectionShell(b, [b.slot('content-slot', 'content', { name: 'Content' })], { inner: { base: { gap: tok('space.lg') } } })
 });
 

@@ -49,6 +49,17 @@ const SPLIT_COLUMNS = ':is(' + ends('__split-primary') + ', ' + ends('__split-se
 const PINNED_SECONDARY = `${ends('--sticky-pin-secondary')}${ends('__split-secondary')}`;
 
 /**
+ * A section's root (any component's, in any copy of it) whose tone paints the whole band, untouched by the placement's
+ * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
+ * never taken for a neighbour on the same ground.
+ */
+const SECTION_ROOT = `section${ends('__root')}:not([class*='so-o-'], ${ends('-cta-banner__root')})`;
+/** Two neighbouring sections on the same tone, the second of which joins the first one's band (unless the first keeps no padding). */
+const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
+  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}`)
+  .join(',\n');
+
+/**
  * Every tab's panel shown at once, each under its tab's label, without the row of tabs, and Pricing's billing switch
  * left out (each price says which period it is for): in print, and on screen inside `root` where no script runs.
  */
@@ -368,6 +379,20 @@ ${ALL_PANELS()}
   --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
   border-color: transparent; background: var(--so-btn-bg); color: var(--so-btn-fg);
 }
+
+/* Rich text's rhythm (from PageSugar's rich-text display, with the Text section): a heading inside the text takes
+   more space above than below, so it belongs to what follows it rather than to what came before. Kept apart from the
+   shared rules above, which it only adjusts. */
+.so-rich > * + :is(h2, h3, h4) { margin-top: 2em; }
+.so-rich > :is(h2, h3, h4) + * { margin-top: 0.75em; }
+/* Japanese prose, like its headings, breaks between phrases where the browser can find them. */
+:lang(ja) .so-rich :is(p, li, blockquote) { word-break: auto-phrase; }
+
+/* Two neighbouring sections on the same tone read as one band (from PageSugar's section wrapper, with the Section
+   component): the second drops its top padding, so the space between their content is one section's padding rather
+   than two. A jump to the second stops a little further below the sticky header, since its heading now sits at its
+   top edge. Neighbours on different tones, and a section whose ground the page has restyled, keep both paddings. */
+${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 `;
 
 /** Foundation base stylesheet: reset, document defaults and shared primitive styles. */
