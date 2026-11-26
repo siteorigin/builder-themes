@@ -1,0 +1,50 @@
+{
+  "photo": {
+    "props": {
+      "eyebrow": "Interior design studio",
+      "heading": "Calm, considered spaces for everyday life",
+      "lead": "We design homes and small workplaces that feel good to live and work in, with clear plans, honest materials and no surprises.",
+      "primaryLabel": "Start a project",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": { "assetId": "a_hero", "alt": "A bright living room with oak furniture and linen curtains" }
+    }
+  },
+  "photo-media-start": {
+    "props": {
+      "eyebrow": "Bakery and café",
+      "heading": "Bread from the oven at seven, every morning",
+      "lead": "Sourdough, pastries and good coffee on the corner of Mill Lane. Order a loaf the night before and it will be waiting.",
+      "primaryLabel": "Order for tomorrow",
+      "primaryLink": { "type": "url", "target": "https://example.com/order" },
+      "secondaryLabel": "Opening hours",
+      "secondaryLink": { "type": "url", "target": "https://example.com/hours" },
+      "image": { "assetId": "a_kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" }
+    },
+    "variants": { "layout": "media-start" }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Community health clinic, open six days a week",
+      "heading": "Family doctors, physiotherapy and mental-health support under one roof in Northfield",
+      "lead": "Book a same-week appointment online or by phone. We see new patients of every age, with interpreters for twelve languages and step-free access throughout the building.",
+      "primaryLabel": "Book an appointment online",
+      "primaryLink": { "type": "url", "target": "https://example.com/book" },
+      "secondaryLabel": "Register as a new patient",
+      "secondaryLink": { "type": "url", "target": "https://example.com/register" },
+      "image": { "assetId": "a_reading", "alt": "A reading corner with an armchair and shelves of books" }
+    }
+  },
+  "single-action": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Portraits for people who hate having their photo taken",
+      "lead": "Relaxed sessions in a quiet studio, with time to warm up and no pressure to perform.",
+      "primaryLabel": "See available dates",
+      "primaryLink": { "type": "url", "target": "https://example.com/dates" },
+      "secondaryLabel": "",
+      "image": { "assetId": "a_studio", "alt": "Material samples and drawings spread across a studio table" }
+    }
+  }
+}

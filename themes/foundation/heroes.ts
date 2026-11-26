@@ -10,6 +10,30 @@ const actions = (b: import('@catalogue/dsl').TreeBuilder, align: 'start' | 'cent
     b.link('secondary', { $prop: 'secondaryLink' }, { $prop: 'secondaryLabel' }, 'secondary', { name: 'Secondary button', when: { $prop: 'secondaryLabel' } })
   ]);
 
+/**
+ * The split hero's actions: on a phone, full-width buttons stacked in one column, so two labels never wrap into
+ * buttons of uneven widths; from tablet up (both scopes: they are exclusive), a row of buttons sized to their labels.
+ */
+const splitActions = (b: import('@catalogue/dsl').TreeBuilder) =>
+  b.el(
+    'actions',
+    'div',
+    {
+      name: 'Actions',
+      collapseEmpty: true,
+      styles: {
+        base: { layout: 'stack', align: 'stretch', width: 'fill', gap: tok('space.sm'), marginBlockStart: tok('space.lg') },
+        // Breakpoint scopes are exclusive, so the row is set for both.
+        tablet: { layout: 'row', wrap: true, align: 'center', justify: 'start' },
+        desktop: { layout: 'row', wrap: true, align: 'center', justify: 'start' }
+      }
+    },
+    [
+      b.link('primary', { $prop: 'primaryLink' }, { $prop: 'primaryLabel' }, 'primary', { name: 'Primary button', when: { $prop: 'primaryLabel' }, styles: { base: { width: 'fill' }, tablet: { width: 'fit' }, desktop: { width: 'fit' } } }),
+      b.link('secondary', { $prop: 'secondaryLink' }, { $prop: 'secondaryLabel' }, 'secondary', { name: 'Secondary button', when: { $prop: 'secondaryLabel' }, styles: { base: { width: 'fill' }, tablet: { width: 'fit' }, desktop: { width: 'fit' } } })
+    ]
+  );
+
 const heroProps = {
   ...P.group('Text', {
     eyebrow: P.str('Eyebrow', 'Independent studio'),
@@ -78,7 +102,8 @@ export const heroSplit = managed({
     tone: toneAxis(['lead']),
     layout: layoutAxis({
       default: { label: 'Image last' },
-      'media-start': { label: 'Image first', styles: { 'media-wrap': { desktop: { order: -1 } } } }
+      // The picture keeps the wider column on whichever side it takes.
+      'media-start': { label: 'Image first', styles: { 'media-wrap': { desktop: { order: -1 } }, grid: { desktop: { gridTemplate: 'minmax(0, 7fr) minmax(0, 5fr)' } } } }
     })
   },
   build: (b) =>
@@ -90,18 +115,23 @@ export const heroSplit = managed({
           name: 'Layout',
           styles: {
             base: { layout: 'grid', columns: 1, gap: tok('space.2xl'), align: 'center' },
-            desktop: { columns: 2, gap: tok('space.3xl') }
+            // Copy in the narrower column and the picture in the wider one, so the copy's measure sets its width
+            // and no dead band opens between them.
+            desktop: { gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', gap: tok('space.3xl') }
           }
         },
         [
-          b.el('content', 'div', { name: 'Content', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.lg'), align: 'start' } } }, [
+          // Spacing groups by proximity: the eyebrow sits on the heading, the lead a step further, the actions furthest.
+          b.el('content', 'div', { name: 'Content', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.xs'), align: 'start' } } }, [
             b.text('eyebrow', 'p', { $prop: 'eyebrow' }, { name: 'Eyebrow', when: { $prop: 'eyebrow' }, styles: eyebrowStyles }),
             b.text('heading', { $prop: 'headingLevel' }, { $prop: 'heading' }, { name: 'Heading', when: { $prop: 'heading' }, styles: { textStyle: tok('text.h1') } }),
-            b.text('lead', 'p', { $prop: 'lead' }, { name: 'Supporting text', when: { $prop: 'lead' }, styles: { textStyle: tok('text.lead'), ...mutedStyles, maxWidth: '560px' } }),
-            actions(b, 'start')
+            b.text('lead', 'p', { $prop: 'lead' }, { name: 'Supporting text', when: { $prop: 'lead' }, styles: { base: { textStyle: tok('text.lead'), ...mutedStyles, maxWidth: '560px', marginBlockStart: tok('space.xs') }, desktop: { marginBlockStart: tok('space.md') } } }),
+            splitActions(b)
           ]),
           b.el('media-wrap', 'figure', { name: 'Media' }, [
-            b.image('media', { $prop: 'image' }, { name: 'Image', styles: { aspectRatio: '4/5', radius: tok('radius.lg'), objectFit: 'cover', shadow: tok('shadow.md') } })
+            // Landscape, so the section fits a laptop screen; a hairline in the text colour keeps a pale photo's edge
+            // and a faint fill holds the frame while the image loads, in every tone.
+            b.image('media', { $prop: 'image' }, { name: 'Image', styles: { aspectRatio: '4/3', radius: tok('radius.lg'), objectFit: 'cover', shadow: tok('shadow.md'), border: '1px solid color-mix(in srgb, currentColor 9%, transparent)', background: 'color-mix(in srgb, currentColor 4%, transparent)' } })
           ])
         ]
       )
