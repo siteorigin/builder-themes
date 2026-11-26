@@ -34,6 +34,9 @@ later. `foundation-alt` is a development fixture that exists only so theme switc
 - `docs/DESIGN.md`: the design language and review rubric. `docs/PLAYBOOK.md`: how to port or refine one
   component. `docs/builder-gaps.md`: what the Builder can't express yet.
 - `scripts/build.ts`: builds every theme into `dist/packs/<id>/` (`dist/packs-dev/` for fixtures).
+- `scripts/showcase.ts`: generates a complete multi-page site with every Foundation component (filled from its first
+  fixture), builds it with the Builder's real SvelteKit template and serves it: the way to see the theme as a visitor
+  would. `--dev` runs the dev server instead; `--no-serve` only builds.
 - `scripts/capture.ts`: renders a component's defaults, variant options and fixtures (`catalogue/fixtures/<componentId>.json`,
   which can use the Builder's sample photos by asset ID), or a whole starter site, through the Builder's generator, and
   photographs them to `.tmp/captures/<theme>/<subject>/` with a `measurements.json` of overflow and small touch targets.
@@ -51,6 +54,7 @@ npm run build -- --only foundation     # one theme
 npm run build:fast                     # no thumbnails: format and validation only
 npm run capture -- --component hero.split            # review captures at 360/768/1280
 npm run capture -- --starter business               # every page of the starter site
+npm run showcase                       # a whole site from Foundation, built and served at http://localhost:4173
 npm run typecheck
 npm test
 ```
