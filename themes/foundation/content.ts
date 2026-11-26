@@ -5,10 +5,34 @@ import { eyebrowStyles, headingBlock, headingLevel, layoutAxis, mutedStyles, sec
 
 const { managed } = FOUNDATION;
 
-const card = { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.xl'), paddingInline: tok('space.xl'), background: tok('color.surface'), color: tok('color.text'), border: tok('border.default'), radius: tok('radius.lg') } as const;
-
 /** Two columns side by side, a narrower one for what stays pinned and a wider one for what scrolls. */
 const STICKY_SPLIT_LAYOUT = { layout: 'grid', gridTemplate: '1fr 1.5fr', align: 'start', columnGap: tok('space.2xl') } as const;
+
+/**
+ * The Services grid's cells. PageSugar's feature grid (`feature-grid-01`): the services are cells of one panel, a raised
+ * fill ruled by hairlines, instead of a row of bordered cards, so the section reads as one object. Each cell draws its
+ * end and bottom rules and reaches one pixel past its track, so the panel's clipped edge hides the outer ones whatever
+ * the column count. A cell's mark, title, description and link are four rows it shares with the other cells in its row
+ * (a subgrid), so a long description never pushes one link below its neighbours'. The rows have no gap of their own:
+ * each child sets its distance from the one above, grouped by proximity.
+ */
+const featureCell = {
+  base: {
+    layout: 'grid',
+    columns: 1,
+    align: 'start',
+    paddingBlock: tok('space.lg'),
+    paddingInline: tok('space.lg'),
+    color: tok('color.text'),
+    borderInlineEnd: tok('border.default'),
+    borderBlockEnd: tok('border.default'),
+    marginInlineEnd: '-1px',
+    marginBlockEnd: '-1px',
+    customCss: 'grid-template-rows: subgrid; grid-row: span 4'
+  },
+  tablet: { paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') },
+  desktop: { paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') }
+} as const;
 
 export const featuresGrid = managed({
   componentId: 'features.grid',
@@ -21,7 +45,7 @@ export const featuresGrid = managed({
     eyebrow: P.str('Eyebrow', 'What we do'),
     heading: P.str('Heading', 'Services shaped around your project'),
     headingLevel: headingLevel('h2'),
-    lead: P.text('Supporting text', 'Every engagement is different. These are the ways we most often help.'),
+    lead: P.text('Supporting text', 'Take one service on its own or the whole project from first visit to handover. Every stage has a fixed fee, agreed before work begins.'),
     items: P.list(
       'Cards',
       'Card',
@@ -33,9 +57,12 @@ export const featuresGrid = managed({
         link: P.link('Link')
       },
       [
-        { icon: 'compass', title: 'Planning', description: 'Clear priorities, a realistic budget and a schedule everyone understands before work begins.', linkLabel: '', link: { type: 'none', target: '' } },
-        { icon: 'pen-tool', title: 'Design', description: 'Considered layouts, materials and details developed with you through focused reviews.', linkLabel: '', link: { type: 'none', target: '' } },
-        { icon: 'hammer', title: 'Delivery', description: 'We coordinate trusted specialists and keep you informed at every stage of the build.', linkLabel: '', link: { type: 'none', target: '' } }
+        { icon: 'compass', title: 'Design consultation', description: 'A two-hour visit to your home. We walk each room with you and leave a written list of priorities.', linkLabel: '', link: { type: 'none', target: '' } },
+        { icon: 'ruler', title: 'Space planning', description: 'Measured drawings and furniture layouts, so you can see how a room works before anything is moved.', linkLabel: '', link: { type: 'none', target: '' } },
+        { icon: 'pen-tool', title: 'Interior design', description: 'Materials, colour and lighting chosen with you over focused reviews, then set out in one schedule.', linkLabel: '', link: { type: 'none', target: '' } },
+        { icon: 'house', title: 'Kitchens and bathrooms', description: 'Joinery, tiling and fittings drawn to the millimetre and priced by the trades we work with.', linkLabel: '', link: { type: 'none', target: '' } },
+        { icon: 'sofa', title: 'Sourcing', description: 'Furniture, fabrics and lamps ordered at trade prices, with every delivery tracked for you.', linkLabel: '', link: { type: 'none', target: '' } },
+        { icon: 'hammer', title: 'Project management', description: 'We coordinate the builders and makers and send you a short update every week until handover.', linkLabel: '', link: { type: 'none', target: '' } }
       ],
       { titleField: 'title', max: 12 }
     )
@@ -53,9 +80,9 @@ export const featuresGrid = managed({
     layout: layoutAxis({
       default: { label: 'Three columns' },
       'two-columns': { label: 'Two columns', styles: { grid: { desktop: { columns: 2 } } } },
-      'four-columns': { label: 'Four columns', styles: { grid: { desktop: { columns: 4 } } } },
+      'four-columns': { label: 'Four columns', styles: { grid: { desktop: { columns: 4 } }, card: { desktop: { paddingInline: tok('space.lg') } } } },
       // From tablet width up: the heading group stays in view, below the site's sticky header, while the cards scroll
-      // past beside it. Phones (and print, see base.css) show the heading above the cards as usual.
+      // past beside it as the rows of one ruled panel. Phones (and print, see base.css) show the heading above them.
       'sticky-split': {
         label: 'Heading pinned beside cards',
         // Kept off a small model's page tool, which every layout option of the grid grows.
@@ -68,21 +95,53 @@ export const featuresGrid = managed({
       }
     })
   },
+  examples: [
+    {
+      description: 'Services of a family dental practice',
+      props: {
+        eyebrow: 'Northgate Dental',
+        heading: 'Care for the whole family, on one street',
+        lead: 'Check-ups, hygiene and emergency appointments, open until 7pm on Tuesdays and Thursdays.',
+        items: [
+          { icon: 'stethoscope', title: 'Check-ups', description: 'A thirty-minute examination, with X-rays when you need them and a written plan before any treatment.' },
+          { icon: 'sparkles', title: 'Hygienist visits', description: 'Scale and polish with our hygienist, Monday to Saturday. No referral needed.' },
+          { icon: 'clock', title: 'Emergency appointments', description: 'Slots kept free every weekday morning for pain, swelling or a broken tooth. Call from 8am.' }
+        ]
+      }
+    }
+  ],
   build: (b) =>
     sectionShell(b, [
       headingBlock(b),
-      b.el('grid', 'ul', { name: 'Card grid', styles: { base: { layout: 'grid', columns: 1, gap: tok('space.lg') }, tablet: { columns: 2 }, desktop: { columns: 3 } } }, [
-        b.repeat('cards', 'items', [
-          b.el('card', 'li', { name: 'Card', styles: card }, [
-            b.el('card-icon-wrap', 'div', { name: 'Icon badge', styles: { layout: 'row', align: 'center', justify: 'center', width: '48px', minHeight: '48px', radius: tok('radius.md'), background: 'color-mix(in srgb, var(--so-color-brand) 10%, transparent)', color: tok('color.brand'), fontSize: '1.3rem', marginBlockEnd: tok('space.xs') } }, [
-              b.icon('card-icon', { $item: 'icon' }, { name: 'Icon' })
-            ]),
-            b.text('card-title', 'h3', { $item: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h3') } }),
-            b.text('card-text', 'p', { $item: 'description' }, { name: 'Description', styles: mutedStyles }),
-            b.link('card-link', { $item: 'link' }, { $item: 'linkLabel' }, 'text', { name: 'Link', when: { $item: 'linkLabel' }, styles: { marginBlockStart: 'auto' } })
+      // One panel: the raised fill and its hairline edge, rounded, clipping the cells' outer rules (see featureCell).
+      b.el(
+        'grid',
+        'ul',
+        {
+          name: 'Card grid',
+          collapseEmpty: true,
+          styles: {
+            base: { layout: 'grid', columns: 1, background: tok('color.surface'), border: tok('border.default'), radius: tok('radius.lg'), overflow: 'hidden' },
+            tablet: { columns: 2 },
+            desktop: { columns: 3 }
+          }
+        },
+        [
+          b.repeat('cards', 'items', [
+            b.el('card', 'li', { name: 'Card', styles: featureCell }, [
+              // The icon labels the service at illustration size, in the brand colour, with no tile behind it.
+              b.el('card-icon-wrap', 'div', { name: 'Icon badge', styles: { layout: 'row', align: 'center', color: tok('color.brand'), fontSize: '1.2rem', marginBlockEnd: tok('space.md') } }, [
+                b.icon('card-icon', { $item: 'icon' }, { name: 'Icon' })
+              ]),
+              b.text('card-title', 'h3', { $item: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h3') } }),
+              b.text('card-text', 'p', { $item: 'description' }, { name: 'Description', styles: { ...mutedStyles, maxWidth: '30em', marginBlockStart: tok('space.xs') } }),
+              // A thumb-sized target: the label is centred in 44px, so the step above it reads as the larger one. A label that
+              // wraps keeps the cell's start edge.
+              b.link('card-link', { $item: 'link' }, { $item: 'linkLabel' }, 'text', { name: 'Link', when: { $item: 'linkLabel' }, styles: { width: 'fit', minHeight: '44px', justify: 'start', textAlign: 'start', marginBlockStart: tok('space.md') } })
+            ])
           ])
-        ])
-      ])
+        ]
+      )
     ])
 });
 

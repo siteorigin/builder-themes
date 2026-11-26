@@ -9,14 +9,16 @@ const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '
  * inside this one, is never matched.
  */
 const FEATURED = `${ends('__bento')}${ends('--layout-default')} > li:first-child:nth-last-child(n + 3)`;
+/** The same card while the grid holds an odd number of them, so on tablet its full row leaves the rest in pairs. */
+const FEATURED_ODD = `${ends('__bento')}${ends('--layout-default')} > li:first-child:nth-last-child(2n + 3)`;
 
 /**
  * Signal's own rules, after the shared base. Buttons are set a little bolder and the filled ones rise on hover; the
  * arrow on a text button travels further; eyebrows in the code sections (form, search, table, video) are the same
  * mono pills as everywhere else; and the Services grid is a bento: its first card spans two columns and two rows on
- * desktop (with its words at the foot of the tall tile) and the full row on tablet. Movement only plays where a
- * pointer hovers and the visitor has not asked for less motion; layout rules apply on screen only, so a printed page
- * keeps the plain grid. Rules that only add something have no specificity, so any style the site sets wins.
+ * desktop (with its words at the foot of the tall tile) and, when that leaves the rest in pairs, the full row on
+ * tablet. Movement only plays where a pointer hovers and the visitor has not asked for less motion; layout rules apply
+ * on screen only, so a printed page keeps the plain grid. Rules that only add something have no specificity, so any style the site sets wins.
  */
 const SIGNAL_RULES = `
 /* Signal: buttons, eyebrows and the bento Services grid */
@@ -46,7 +48,7 @@ const SIGNAL_RULES = `
 }
 
 @media screen and (min-width: 768px) and (max-width: 1023.98px) {
-  :where(${FEATURED}) { grid-column: 1 / -1; }
+  :where(${FEATURED_ODD}) { grid-column: 1 / -1; }
 }
 @media screen and (min-width: 1024px) {
   :where(${FEATURED}) { grid-column: 1 / -2; grid-row: span 2; }

@@ -128,9 +128,36 @@ export const SIGNAL_RESTYLES: Record<string, Restyle> = {
     // The grid is the bento the stylesheet lays out (see ./base.css), known by this ID in any copy of the section.
     rename: { grid: 'bento' },
     nodes: {
-      card: both(both(tile(), { base: { gap: tok('space.sm') } }), rises({ background: tok('color.surface') })),
+      // Separate tiles, not Foundation's one ruled panel: the grid opens its gaps and drops the panel's fill and edge.
+      bento: { base: { gap: tok('space.lg'), background: null, border: null, radius: null, overflow: null } },
+      // Each tile a stack (the featured one spans two rows of the bento, so it cannot share Foundation's subgrid rows),
+      // spaced by its gap rather than the margins Foundation's cells set on their rows.
+      card: both(
+        both(tile(), {
+          base: {
+            layout: 'stack',
+            columns: null,
+            align: null,
+            customCss: null,
+            gap: tok('space.sm'),
+            paddingBlock: tok('space.xl'),
+            paddingInline: tok('space.xl'),
+            borderInlineEnd: null,
+            borderBlockEnd: null,
+            marginInlineEnd: null,
+            marginBlockEnd: null
+          }
+        }),
+        rises({ background: tok('color.surface') })
+      ),
+      'card-text': { base: { marginBlockStart: null } },
+      'card-link': { base: { marginBlockStart: 'auto' } },
       'card-icon-wrap': {
         base: {
+          justify: 'center',
+          width: '48px',
+          minHeight: '48px',
+          fontSize: '1.3rem',
           radius: tok('radius.sm'),
           background: 'color-mix(in srgb, var(--so-color-brand) 12%, var(--so-color-surface))',
           border: '1px solid color-mix(in srgb, var(--so-color-brand) 20%, transparent)',
