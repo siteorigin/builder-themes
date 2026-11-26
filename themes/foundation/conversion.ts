@@ -1,4 +1,5 @@
 import { NO_LINK, P, TreeBuilder, eq, item, prop, tok, uiState } from '@catalogue/dsl';
+import { tokenVar } from '@shared/styles';
 import { FOUNDATION } from './pack';
 import { headingBlock, headingLevel, layoutAxis, mutedStyles, sectionShell, toneAxis } from './common';
 import { SAMPLE_CONTACT } from '@shared/sample-contact';
@@ -171,26 +172,44 @@ export const pricingToggle = managed({
     ])
 });
 
+/** A hairline in the ink of whatever ground the list sits on, so it reads on every tone. */
+const HAIRLINE = '1px solid color-mix(in srgb, currentColor 14%, transparent)';
+
+/**
+ * Questions and answers as one hairline list, ported from PageSugar's `faq-accordion-01`. The move: from desktop up the
+ * heading group stands in a start rail and the questions fill the wide column beside it (1:2), hung from one hairline,
+ * so a wide band never holds a narrow reading column in its middle. On a phone the rail stacks above the list.
+ *
+ * Each question spans its row with one glyph at the end, level with its first line (a mark one line tall, DESIGN §4),
+ * quiet at rest and taking the text colour while the pointer is over the question. An open answer sits close under
+ * its question (8px) and further from the next row (24px), so it reads as that question's, and is held to about 60
+ * characters a line (30em). The rail and the list share flex growth (1 and 2), so a section whose heading group is cleared
+ * gives the questions the whole row, and one with no questions gives the heading group the whole row.
+ *
+ * Spacing: 8 (eyebrow to heading, question to answer), 16 (heading to lead), 24 (a row's padding, the glyph's gap) and
+ * the rail's gap (48 stacked, 72 beside).
+ */
 export const faq = managed({
   componentId: 'faq.list',
   name: 'FAQ',
-  description: 'Frequently asked questions with accessible expandable answers.',
+  description: 'Frequently asked questions with accessible expandable answers, the heading beside the list on wide screens.',
   category: 'conversion',
   tags: ['faq', 'questions', 'answers', 'accordion', 'help', 'support'],
   icon: 'circle-question-mark',
   properties: {
     eyebrow: P.str('Eyebrow', 'Questions'),
-    heading: P.str('Heading', 'Frequently asked questions'),
+    heading: P.str('Heading', 'What clients ask before we start'),
     headingLevel: headingLevel('h2'),
-    lead: P.text('Supporting text', 'Cannot find what you are looking for? Get in touch and we will be happy to help.'),
+    lead: P.text('Supporting text', 'If yours is not here, email the studio and we will reply within two working days.'),
     items: P.list(
       'Questions',
       'Question',
       { question: P.required(P.str('Question', 'Question?')), answer: P.required(P.text('Answer', 'Answer.')) },
       [
+        { question: 'What happens at a consultation visit?', answer: 'After a free first call, we spend two hours in your home, looking at the space and how you use it. Within the week you get a written summary and guidance on budget, for a fixed $350.' },
         { question: 'How long does a typical project take?', answer: 'Most design projects take six to ten weeks from the first meeting to final drawings. We agree a schedule with you at the start.' },
-        { question: 'Do you work outside the local area?', answer: 'Yes. We regularly work across the region and can arrange remote consultations for early planning.' },
         { question: 'How are your fees calculated?', answer: 'We quote a fixed fee for each stage once we understand the scope, so you always know the cost before work begins.' },
+        { question: 'Do you work outside the local area?', answer: 'Yes. We regularly work across the region and can arrange remote consultations for early planning.' },
         { question: 'Can you recommend builders?', answer: 'We work with a small group of trusted contractors and are happy to introduce them, or to work with your own builder.' }
       ],
       { titleField: 'question', max: 30 }
@@ -203,30 +222,76 @@ export const faq = managed({
     question: { nodeId: 'question', label: 'Question text', styleControls: ['textStyle', 'color'] },
     answer: { nodeId: 'answer', label: 'Answer', styleControls: ['textStyle', 'color'] }
   },
-  variantAxes: { tone: toneAxis(['lead', 'answer']) },
-  build: (b) =>
-    sectionShell(
+  variantAxes: {
+    tone: toneAxis([], {
+      // On the dark tone the lead, the answers and the glyph take the ground's own ink at full strength: a lighter tone
+      // made with opacity is one no contrast pair checks. Size and weight keep them below the heading and questions.
+      inverse: {
+        label: 'Dark',
+        styles: {
+          root: { base: { background: tok('color.inverse'), color: tok('color.on-inverse') } },
+          eyebrow: { base: { color: tok('color.accent') } },
+          lead: { base: { color: tok('color.on-inverse') } },
+          answer: { base: { color: tok('color.on-inverse') } },
+          'toggle-icon': { base: { color: tok('color.on-inverse') }, 'base:groupHover': { color: tok('color.accent') } }
+        }
+      }
+    })
+  },
+  examples: [
+    { description: 'Questions a physiotherapy clinic is asked before a first visit', props: { eyebrow: 'First visits', heading: 'Before your first appointment', items: [{ question: 'Do I need a referral?', answer: 'No. You can book directly, and we will write to your doctor afterwards if you would like us to.' }, { question: 'What should I wear?', answer: 'Something you can move in. We may need to see the joint we are treating, so shorts help for knees and hips.' }] } }
+  ],
+  build: (b) => {
+    const intro = headingBlock(b);
+    // The rail: a third of the row beside the list from desktop up (flex growth 1 to the list's 2, from no basis).
+    const introNode = b.nodes[intro];
+    introNode.styles = { ...introNode.styles, desktop: { flexGrow: 1, width: '0', minWidth: '0' } };
+    return sectionShell(
       b,
       [
-        headingBlock(b),
-        b.el('list', 'div', { name: 'Questions', styles: { layout: 'stack', gap: '0', border: '0' } }, [
-          b.repeat('questions', 'items', [
-            b.el('item', 'details', { name: 'Question' }, [
-              b.el('summary', 'summary', { name: 'Summary', styles: { layout: 'row', justify: 'space-between', align: 'center', gap: tok('space.lg'), paddingBlock: tok('space.lg'), border: '0' } }, [
-                b.text('question', 'span', { $item: 'question' }, { name: 'Question text', styles: { textStyle: tok('text.h3'), fontWeight: '550' } }),
-                b.icon('toggle-icon', 'plus', { name: 'Toggle icon', styles: { color: tok('color.brand'), fontSize: '1.3rem' } })
+        intro,
+        b.el(
+          'list',
+          'div',
+          {
+            name: 'Questions',
+            collapseEmpty: true,
+            styles: { base: { layout: 'stack', gap: '0', border: '0', borderBlockStart: HAIRLINE }, desktop: { flexGrow: 2, width: '0', minWidth: '0' } }
+          },
+          [
+            b.repeat('questions', 'items', [
+              b.el('item', 'details', { name: 'Question' }, [
+                b.el(
+                  'summary',
+                  'summary',
+                  { name: 'Summary', interactionGroup: true, styles: { layout: 'row', justify: 'space-between', align: 'start', gap: tok('space.lg'), paddingBlock: tok('space.lg'), border: '0' } },
+                  [
+                    b.text('question', 'span', item('question'), { name: 'Question text', styles: { textStyle: tok('text.h3') } }),
+                    // One line of the question's type tall, so the glyph stays level with the first line however the
+                    // question wraps (Custom CSS: lengths have no lh unit, docs/builder-gaps.md).
+                    b.el('toggle-mark', 'span', { name: 'Toggle mark', styles: { layout: 'row', align: 'center', textStyle: tok('text.h3'), flexShrink: 0, customCss: 'height: 1lh' } }, [
+                      b.icon('toggle-icon', 'plus', { name: 'Toggle icon', styles: { base: { color: tok('color.muted'), fontSize: '1rem' }, 'base:groupHover': { color: tok('color.text') } } })
+                    ])
+                  ]
+                ),
+                // Pulled up under its question (24 - 16 = 8px), with the row's 24 below it.
+                // An answer keeps the line breaks its author typed (Custom CSS: there is no white-space property).
+                b.text('answer', 'p', item('answer'), { name: 'Answer', styles: { ...mutedStyles, maxWidth: '30em', marginBlockStart: `calc(var(${tokenVar('space.md')}) * -1)`, marginBlockEnd: tok('space.lg'), customCss: 'white-space: pre-line' } })
               ]),
-              b.text('answer', 'p', { $item: 'answer' }, { name: 'Answer', styles: { ...mutedStyles, paddingBlock: '0', marginBlockEnd: tok('space.lg'), maxWidth: '68ch' } })
-            ]),
-            b.divider('item-divider', { name: 'Divider' })
-          ])
-        ])
+              b.divider('item-divider', { name: 'Divider', styles: { border: '0', borderBlockStart: HAIRLINE } })
+            ])
+          ]
+        )
       ],
-      { width: 'reading' }
-    )
+      {
+        inner: {
+          base: { gap: tok('space.2xl') },
+          desktop: { layout: 'row', align: 'start', gap: tok('space.3xl') }
+        }
+      }
+    );
+  }
 });
-// The toggle icon switches to the accent colour on the dark tone for contrast.
-faq.variantAxes!.tone.options.inverse.styles!['toggle-icon'] = { base: { color: tok('color.accent') } };
 
 /**
  * The call to action is the band a page closes on: one proposition, one thing to press. Ported from PageSugar's

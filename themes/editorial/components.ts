@@ -74,7 +74,10 @@ const PATCHES: Record<string, (def: ComponentDefinition) => void> = {
     restyle(def, 'body', { base: { maxWidth: tok('container.reading') } });
   },
   'faq.list': (def) => {
-    indexLayout(def);
+    // Foundation already sets the heading in a rail beside the questions; Editorial hangs both from its rule, which
+    // takes the place of the list's own top hairline.
+    restyle(def, 'inner', { base: { paddingBlockStart: tok('space.lg'), borderBlockStart: RULE } });
+    restyle(def, 'list', { base: { borderBlockStart: null } });
   },
   'features.grid': (def) => {
     // A numbered index (the numbers are base CSS counters): open entries under a hairline rule instead of boxed cards.

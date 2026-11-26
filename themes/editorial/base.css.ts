@@ -58,5 +58,5 @@ ${featureCard}::before {
 }
 
 /* An index section (a narrow heading column beside a wide one) gives the whole row to a column left on its own. */
-:is(${own('faq-list', 'list')}, ${own('content-text', 'heading')}, ${own('content-text', 'body')}):only-child { grid-column: 1 / -1; }
+:is(${own('content-text', 'heading')}, ${own('content-text', 'body')}):only-child { grid-column: 1 / -1; }
 `;

@@ -150,7 +150,7 @@ export const SIGNAL_RESTYLES: Record<string, Restyle> = {
   'faq.list': {
     // Each question is its own tile instead of a row between hairlines.
     nodes: {
-      list: { base: { gap: tok('space.sm') } },
+      list: { base: { gap: tok('space.sm'), borderBlockStart: null } },
       item: { base: { paddingInline: tok('space.lg'), background: tok('color.surface-alt'), radius: tok('radius.md') } },
       'item-divider': { base: { hidden: true } }
     },
