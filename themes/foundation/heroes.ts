@@ -4,17 +4,12 @@ import { eyebrowStyles, headingLevel, layoutAxis, mutedStyles, sectionShell, ton
 
 const { managed } = FOUNDATION;
 
-const actions = (b: import('@catalogue/dsl').TreeBuilder, align: 'start' | 'center') =>
-  b.el('actions', 'div', { name: 'Actions', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, gap: tok('space.sm'), justify: align, marginBlockStart: tok('space.sm') } } }, [
-    b.link('primary', { $prop: 'primaryLink' }, { $prop: 'primaryLabel' }, 'primary', { name: 'Primary button', when: { $prop: 'primaryLabel' } }),
-    b.link('secondary', { $prop: 'secondaryLink' }, { $prop: 'secondaryLabel' }, 'secondary', { name: 'Secondary button', when: { $prop: 'secondaryLabel' } })
-  ]);
-
 /**
- * The split hero's actions: on a phone, full-width buttons stacked in one column, so two labels never wrap into
- * buttons of uneven widths; from tablet up (both scopes: they are exclusive), a row of buttons sized to their labels.
+ * A hero's actions: on a phone, full-width buttons stacked in one column, so two labels never wrap into buttons of
+ * uneven widths; from tablet up (both scopes: they are exclusive), a row of buttons sized to their labels, on the start
+ * edge (the split hero) or centred (the centred hero).
  */
-const splitActions = (b: import('@catalogue/dsl').TreeBuilder) =>
+const heroActions = (b: import('@catalogue/dsl').TreeBuilder, opts: { justify?: 'start' | 'center'; gapBefore?: string } = {}) =>
   b.el(
     'actions',
     'div',
@@ -22,10 +17,10 @@ const splitActions = (b: import('@catalogue/dsl').TreeBuilder) =>
       name: 'Actions',
       collapseEmpty: true,
       styles: {
-        base: { layout: 'stack', align: 'stretch', width: 'fill', gap: tok('space.sm'), marginBlockStart: tok('space.lg') },
+        base: { layout: 'stack', align: 'stretch', width: 'fill', gap: tok('space.sm'), marginBlockStart: tok(opts.gapBefore ?? 'space.lg') },
         // Breakpoint scopes are exclusive, so the row is set for both.
-        tablet: { layout: 'row', wrap: true, align: 'center', justify: 'start' },
-        desktop: { layout: 'row', wrap: true, align: 'center', justify: 'start' }
+        tablet: { layout: 'row', wrap: true, align: 'center', justify: opts.justify ?? 'start' },
+        desktop: { layout: 'row', wrap: true, align: 'center', justify: opts.justify ?? 'start' }
       }
     },
     [
@@ -58,32 +53,99 @@ const heroParts = {
   actions: { nodeId: 'actions', label: 'Actions', styleControls: ['gap', 'justify'] }
 };
 
+/**
+ * The centred hero is a type-only opener (PageSugar's hero-text-first-01): one display headline held to a two-line
+ * measure, a lead at a reading measure, the actions, and an optional note under them for the practical detail a
+ * visitor wants before they click (a fee, opening hours, who it is for). Its one move is scale: nothing competes with
+ * the headline, and every line below it steps down in size and weight and groups by proximity.
+ */
 export const heroCentered = managed({
   componentId: 'hero.centered',
   name: 'Centered hero',
-  description: 'A centered introduction with a large heading, supporting copy and up to two actions.',
+  description: 'A type-only introduction: a large heading, supporting copy, up to two actions and an optional note under them. Centred, or aligned to the start edge.',
   category: 'hero',
   tags: ['hero', 'banner', 'intro', 'headline', 'landing', 'top'],
   icon: 'text-align-center',
-  properties: heroProps,
-  parts: heroParts,
-  variantAxes: { tone: toneAxis(['lead'], {
-    brand: { label: 'Brand', styles: { root: { base: { background: tok('color.brand'), color: tok('color.on-brand') } }, eyebrow: { base: { color: tok('color.on-brand'), opacity: 0.8 } }, lead: { base: { color: tok('color.on-brand'), opacity: 0.85 } }, primary: { base: { background: tok('color.on-brand'), color: tok('color.brand-strong') } } } }
-  }) },
+  properties: {
+    ...P.group('Text', {
+      eyebrow: P.str('Eyebrow', 'Interior design studio'),
+      heading: P.str('Heading', 'Designed for living in, not just for photographs'),
+      headingLevel: headingLevel('h1'),
+      lead: P.text('Supporting text', 'We plan homes and small workplaces around the way you use them, with fixed fees and drawings your builder can price.')
+    }),
+    ...P.group('Actions', {
+      primaryLabel: P.str('Primary button label', 'Book a consultation'),
+      primaryLink: P.link('Primary button link'),
+      secondaryLabel: P.str('Secondary button label', 'See recent projects'),
+      secondaryLink: P.link('Secondary button link'),
+      note: P.str('Note', 'The first consultation is free, at the studio or on site.', {
+        description: 'A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.'
+      })
+    })
+  },
+  parts: {
+    ...heroParts,
+    note: { nodeId: 'note', label: 'Note', styleControls: ['textStyle', 'color', 'maxWidth'] }
+  },
+  variantAxes: {
+    tone: toneAxis(['lead', 'note'], {
+      // On the brand ground every line takes the ground's own ink (the on-brand pair the theme checks), never an
+      // opacity; size and weight keep the hierarchy. The buttons take the ground's colours, and their hover, from the
+      // theme's stylesheet.
+      brand: {
+        label: 'Brand',
+        styles: {
+          root: { base: { background: tok('color.brand'), color: tok('color.on-brand') } },
+          eyebrow: { base: { color: tok('color.on-brand') } },
+          lead: { base: { color: tok('color.on-brand') } },
+          note: { base: { color: tok('color.on-brand') } }
+        }
+      }
+    }),
+    layout: layoutAxis({
+      default: { label: 'Centred' },
+      // PageSugar's default: every line on the section's start edge, which suits a longer lead or headline.
+      start: {
+        label: 'Start-aligned',
+        styles: {
+          content: { base: { align: 'start', textAlign: 'start' } },
+          actions: { tablet: { justify: 'start' }, desktop: { justify: 'start' } }
+        }
+      }
+    })
+  },
   build: (b) =>
     sectionShell(
       b,
       [
-        b.el('content', 'div', { name: 'Content', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.lg'), align: 'center', textAlign: 'center', maxWidth: '880px', marginInline: 'auto' } } }, [
+        // Spacing groups by proximity: the eyebrow sits on the heading, the lead a step further, the actions furthest,
+        // and the note close under the actions it qualifies. Each line carries its own measure, in em so it keeps its
+        // shape at every size.
+        b.el('content', 'div', { name: 'Content', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.xs'), align: 'center', textAlign: 'center' } } }, [
           b.text('eyebrow', 'p', { $prop: 'eyebrow' }, { name: 'Eyebrow', when: { $prop: 'eyebrow' }, styles: eyebrowStyles }),
-          b.text('heading', { $prop: 'headingLevel' }, { $prop: 'heading' }, { name: 'Heading', when: { $prop: 'heading' }, styles: { textStyle: tok('text.display') } }),
-          b.text('lead', 'p', { $prop: 'lead' }, { name: 'Supporting text', when: { $prop: 'lead' }, styles: { textStyle: tok('text.lead'), ...mutedStyles, maxWidth: '640px' } }),
-          actions(b, 'center')
+          // Two balanced lines of display type for a headline of up to about sixty characters, and no slab for a longer one.
+          b.text('heading', { $prop: 'headingLevel' }, { $prop: 'heading' }, { name: 'Heading', when: { $prop: 'heading' }, styles: { textStyle: tok('text.display'), maxWidth: '15em' } }),
+          b.text('lead', 'p', { $prop: 'lead' }, { name: 'Supporting text', when: { $prop: 'lead' }, styles: { base: { textStyle: tok('text.lead'), ...mutedStyles, maxWidth: '32em', marginBlockStart: tok('space.xs') }, desktop: { marginBlockStart: tok('space.md') } } }),
+          heroActions(b, { justify: 'center', gapBefore: 'space.xl' }),
+          b.text('note', 'p', { $prop: 'note' }, { name: 'Note', when: { $prop: 'note' }, styles: { textStyle: tok('text.small'), ...mutedStyles, maxWidth: '34em', marginBlockStart: tok('space.md') } })
         ])
       ],
       { root: { base: { paddingBlock: 'clamp(5rem, 3.5rem + 7vw, 10rem)' } } }
     ),
-  examples: [{ description: 'Home page introduction for a design studio', props: { heading: 'Spaces that feel like home', primaryLabel: 'Book a consultation' } }]
+  examples: [
+    { description: 'Home page introduction for a design studio', props: { heading: 'Spaces that feel like home', primaryLabel: 'Book a consultation' } },
+    {
+      description: 'Home page introduction for a dental practice',
+      props: {
+        eyebrow: 'Harbour Street Dental',
+        heading: 'A dentist that runs on time',
+        lead: 'Check-ups, hygiene visits and same-day emergency appointments for adults and children.',
+        primaryLabel: 'Book an appointment',
+        secondaryLabel: 'See treatment prices',
+        note: 'Open until 8 pm on weekdays and on Saturday mornings.'
+      }
+    }
+  ]
 });
 
 export const heroSplit = managed({
@@ -126,7 +188,7 @@ export const heroSplit = managed({
             b.text('eyebrow', 'p', { $prop: 'eyebrow' }, { name: 'Eyebrow', when: { $prop: 'eyebrow' }, styles: eyebrowStyles }),
             b.text('heading', { $prop: 'headingLevel' }, { $prop: 'heading' }, { name: 'Heading', when: { $prop: 'heading' }, styles: { textStyle: tok('text.h1') } }),
             b.text('lead', 'p', { $prop: 'lead' }, { name: 'Supporting text', when: { $prop: 'lead' }, styles: { base: { textStyle: tok('text.lead'), ...mutedStyles, maxWidth: '560px', marginBlockStart: tok('space.xs') }, desktop: { marginBlockStart: tok('space.md') } } }),
-            splitActions(b)
+            heroActions(b)
           ]),
           b.el('media-wrap', 'figure', { name: 'Media' }, [
             // Landscape, so the section fits a laptop screen; a hairline in the text colour keeps a pale photo's edge

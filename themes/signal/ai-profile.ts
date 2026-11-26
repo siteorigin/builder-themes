@@ -24,7 +24,7 @@ const OWN: AiExample[] = [
     componentId: 'hero.centered',
     keywords: ['home', 'homepage', 'hero', 'landing', 'banner', 'headline', 'site', 'website', 'product', 'software', 'app'],
     description: 'Home page opening for a software product',
-    props: { eyebrow: 'Now in beta', heading: 'Scheduling that runs itself', lead: 'Crewline books jobs, routes your team and invoices on completion, all from one board.', primaryLabel: 'Start free', primaryLink: '/contact/', secondaryLabel: 'See how it works', secondaryLink: '/about/' }
+    props: { eyebrow: 'Now in beta', heading: 'Scheduling that runs itself', lead: 'Crewline books jobs, routes your team and invoices on completion, all from one board.', primaryLabel: 'Start free', primaryLink: '/contact/', secondaryLabel: 'See how it works', secondaryLink: '/about/', note: 'Free for crews of up to three. No card needed.' }
   },
   {
     id: 'hero-split-consultancy',
