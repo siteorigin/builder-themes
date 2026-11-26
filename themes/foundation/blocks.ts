@@ -22,10 +22,10 @@ const CARD_CONTROLS = ['background', 'color', 'border', 'radius', 'shadow', 'pad
  * A block's tone: as the theme draws it, on the soft background, or dark. `muted` nodes take a quieter ink on the dark
  * tone (the dark tone's text mixed a little towards its ground: a solid colour, not an opacity, so nothing inside
  * them fades with it), and `accent` ones (an eyebrow, an icon) take the accent colour there, which stays readable. A filled tone drops
- * the card's outline, unless the block keeps its own edge (`keepBorder`, a callout's bar).
+ * the card's outline.
  */
-function blockTone(muted: string[], accent: string[], opts: { defaultLabel?: string; keepBorder?: boolean } = {}): VariantAxis {
-  const fill = (background: StyleValue, color?: StyleValue): ResponsiveStyles => ({ base: { background, ...(color ? { color } : {}), ...(opts.keepBorder ? {} : { border: '0' }) } });
+function blockTone(muted: string[], accent: string[], opts: { defaultLabel?: string } = {}): VariantAxis {
+  const fill = (background: StyleValue, color?: StyleValue): ResponsiveStyles => ({ base: { background, ...(color ? { color } : {}), border: '0' } });
   const inverse: Record<string, ResponsiveStyles> = { root: fill(tok('color.inverse'), tok('color.on-inverse')) };
   for (const id of muted) inverse[id] = { base: { color: 'color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse))' } };
   for (const id of accent) inverse[id] = { base: { color: tok('color.accent') } };
@@ -263,35 +263,77 @@ export const testimonialCard = managed({
     ])
 });
 
+/*
+ * Ported from PageSugar's inset-panel-01, minus the coloured strip down its edge (DESIGN §3.5, §6.11). A tinted panel
+ * with its icon hung in a start gutter, in a box one heading line tall so it stays level with the heading's first line,
+ * and a hairline running on from the icon beside the text: an inset rule inside the padding, not a border on the
+ * panel's edge. An eyebrow takes a row of its own above the text column, so the icon stays level with the heading
+ * however the eyebrow is drawn or wraps. Every part of the gutter is logical, so it moves to the right for right-to-left
+ * text. In a narrow box the button spans the text column, so a long label never wraps inside a button narrower than
+ * the text.
+ */
 export const calloutBox = managed({
   componentId: 'block.callout',
   name: 'Callout box',
-  description: 'A highlighted box with a short heading, a sentence or two and an optional button, for a note, an offer or a next step. A block: it goes inside a column, a grid cell or a component’s slot.',
+  description: 'A tinted box with an icon, a short heading, a sentence or two and an optional button, for a note, an offer or a next step. A block: it goes inside a column, a grid cell or a component’s slot.',
   category: 'conversion',
   tags: ['callout', 'note', 'notice', 'highlight', 'tip', 'offer', 'cta', 'box', 'block'],
   icon: 'badge-info',
   insertAs: 'element',
   properties: {
+    icon: P.icon('Icon', 'calendar'),
     eyebrow: P.str('Eyebrow', ''),
     heading: P.str('Heading', 'Free first consultation'),
     headingLevel: headingLevel('h3'),
-    text: P.text('Text', 'Tell us what you have in mind and we will suggest the next step, with no obligation.'),
+    text: P.text('Text', 'Tell us about the rooms you have in mind and we will suggest a sensible next step, with no obligation.'),
     actionLabel: P.str('Button label', 'Book a call'),
     actionLink: P.link('Button link')
   },
   parts: {
-    root: { nodeId: 'root', label: 'Box', styleControls: [...CARD_CONTROLS, 'borderInlineStart'] },
+    root: { nodeId: 'root', label: 'Box', styleControls: CARD_CONTROLS },
+    icon: { nodeId: 'gutter', label: 'Icon and rule', styleControls: ['color'] },
     heading: { nodeId: 'heading', label: 'Heading', styleControls: ['textStyle', 'color'] },
     text: { nodeId: 'text', label: 'Text', styleControls: ['textStyle', 'color'] },
     action: { nodeId: 'action', label: 'Button' }
   },
-  // The bar down its leading edge marks it out on every tone.
-  variantAxes: { tone: blockTone(['text'], ['eyebrow'], { defaultLabel: 'Light', keepBorder: true }) },
+  variantAxes: { tone: blockTone(['text'], ['eyebrow', 'gutter'], { defaultLabel: 'Tinted' }) },
+  examples: [{ description: 'A dental clinic’s note for new patients', props: { icon: 'stethoscope', heading: 'Note: arrive ten minutes early for your first visit', text: 'We need a few minutes to check your details. Parking is free behind the practice.', actionLabel: '' } }],
   build: (b) =>
-    b.el('root', 'div', { name: 'Box', styles: { ...card, align: 'start', border: '0', borderInlineStart: '4px solid var(--so-color-brand)' } }, [
-      b.text('eyebrow', 'p', { $prop: 'eyebrow' }, { name: 'Eyebrow', when: { $prop: 'eyebrow' }, styles: eyebrowStyles }),
-      b.text('heading', { $prop: 'headingLevel' }, { $prop: 'heading' }, { name: 'Heading', when: { $prop: 'heading' }, styles: { textStyle: tok('text.h3') } }),
-      b.text('text', 'p', { $prop: 'text' }, { name: 'Text', when: { $prop: 'text' }, styles: mutedStyles }),
-      b.link('action', { $prop: 'actionLink' }, { $prop: 'actionLabel' }, 'primary', { name: 'Button', when: { $prop: 'actionLabel' }, styles: { marginBlockStart: tok('space.xs') } })
-    ])
+    b.el(
+      'root',
+      'div',
+      {
+        name: 'Box',
+        styles: {
+          base: {
+            ...card,
+            layout: 'grid',
+            gridTemplate: 'auto minmax(0, 1fr)',
+            columnGap: tok('space.sm'),
+            rowGap: tok('space.xs'),
+            radius: tok('radius.md'),
+            // The button reads this box's width (below).
+            containerType: 'inline-size',
+            border: '0',
+            // A few percent of the brand colour in the card surface (the "callout-*" contrast pairs check it).
+            background: 'color-mix(in srgb, var(--so-color-brand) 6%, var(--so-color-surface))'
+          },
+          // Column sizes apply from tablet up unless a phone value is set: the gutter stays beside the text everywhere.
+          phone: { gridTemplate: 'auto minmax(0, 1fr)' }
+        }
+      },
+      [
+        // Over the text column; the gutter and the text share the row below it.
+        b.text('eyebrow', 'p', { $prop: 'eyebrow' }, { name: 'Eyebrow', when: { $prop: 'eyebrow' }, styles: { ...eyebrowStyles, customCss: 'grid-column: 2' } }),
+        b.el('gutter', 'div', { name: 'Icon and rule', styles: { layout: 'stack', align: 'center', gap: tok('space.2xs'), color: tok('color.brand') } }, [
+          b.el('icon-line', 'div', { name: 'Icon line', when: { $prop: 'icon' }, styles: { ...oneLine('text.h3'), justify: 'center' } }, [b.icon('icon', { $prop: 'icon' }, { name: 'Icon' })]),
+          b.el('rail', 'div', { name: 'Rule', styles: { flexGrow: 1, width: '1px', marginBlockEnd: tok('space.2xs'), radius: tok('radius.pill'), background: 'color-mix(in srgb, currentColor 18%, transparent)' } }, [])
+        ]),
+        b.el('content', 'div', { name: 'Content', collapseEmpty: true, styles: { layout: 'stack', gap: tok('space.xs'), align: 'start', minWidth: '0' } }, [
+          b.text('heading', { $prop: 'headingLevel' }, { $prop: 'heading' }, { name: 'Heading', when: { $prop: 'heading' }, styles: { textStyle: tok('text.h3') } }),
+          b.text('text', 'p', { $prop: 'text' }, { name: 'Text', when: { $prop: 'text' }, styles: { ...mutedStyles, maxWidth: '30em' } }),
+          b.link('action', { $prop: 'actionLink' }, { $prop: 'actionLabel' }, 'primary', { name: 'Button', when: { $prop: 'actionLabel' }, styles: { base: { marginBlockStart: tok('space.md') }, 'cq-narrow': { width: 'fill' } } })
+        ])
+      ]
+    )
 });
