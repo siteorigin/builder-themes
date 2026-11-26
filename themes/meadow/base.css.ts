@@ -21,7 +21,9 @@ const MEADOW_RULES = `
    and under the pointer (the shared hover, which the rule below leaves to it). */
 .so-btn--secondary:where([aria-selected='true'], [aria-pressed='true']) { border-color: currentColor; }
 :is(a, button).so-btn--secondary:not([aria-selected='true'], [aria-pressed='true']):hover { border-color: transparent; background: color-mix(in srgb, currentColor 8%, var(--so-btn-bg, transparent)); }
-.so-btn--text { font-weight: 600; }
+/* A text button keeps the shared rule's padding (none at its sides), so its label meets the start edge of the copy above
+   it; Meadow's button padding above would otherwise push it in. */
+.so-btn--text { font-weight: 600; padding: 0.2em 0; min-height: 0; }
 
 .so-rich blockquote { padding-inline-start: 1.1em; border-inline-start: 2px solid color-mix(in srgb, currentColor 22%, transparent); font-family: var(--so-font-display); font-size: 1.12em; line-height: 1.5; }
 ::selection { background: color-mix(in srgb, var(--so-color-brand) 20%, transparent); }
