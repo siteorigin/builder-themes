@@ -216,6 +216,15 @@ const HEADER_SOURCE = `<script>
 	// (link and all); its link follows them once it has both a label and somewhere to go.
 	const noticeText = $derived(typeof notice === 'string' ? notice.trim() : '');
 	const noticeLinkText = $derived(noticeText && typeof noticeLabel === 'string' && noticeLink?.href ? noticeLabel.trim() : '');
+	// A notice too long for one line is set as a short paragraph, its lines starting on one edge so the eye finds each.
+	const noticeLong = $derived(noticeText.length + noticeLinkText.length > 110);
+	// The last word carries the dot before the link, so when the link wraps the dot ends the line like punctuation. A
+	// "word" too long to hold together (a phrase in a script without spaces) is left free to break.
+	const noticeWords = $derived.by(() => {
+		const at = noticeText.lastIndexOf(' ');
+		const last = noticeText.slice(at + 1);
+		return { head: noticeText.slice(0, at + 1), last, keep: last.length <= 24 };
+	});
 
 	/**
 	 * Wider than a phone, the brand, the links and the action share one row while it holds them on one line, and fold
@@ -549,22 +558,30 @@ const HEADER_SOURCE = `<script>
 <header class={['so-header', \`so-header--\${surface}\`, sticky && 'so-header--sticky', compact && 'so-header--compact', className]} bind:this={header}>
 	{#if noticeText}
 		<div class="so-header__notice">
-			<p class="so-header__notice-inner">
-				<span>{noticeText}</span>
-				{#if noticeLinkText}
-					<a
-						href={href(noticeLink)}
-						target={noticeLink.newTab ? '_blank' : undefined}
-						rel={relOf(noticeLink)}
-						onclick={chose}>{noticeLinkText}</a
-					>
-				{/if}
-			</p>
+			<div class="so-header__notice-inner">
+				<p class={['so-header__notice-text', noticeLong && 'so-header__notice-text--long']}>
+					<span>{noticeWords.head}<span class={noticeWords.keep ? 'so-header__notice-last' : undefined}
+							>{noticeWords.last}{#if noticeLinkText}<span class="so-header__notice-dot" aria-hidden="true">·</span>{/if}</span
+						></span
+					>{#if noticeLinkText}<wbr /><a
+							href={href(noticeLink)}
+							target={noticeLink.newTab ? '_blank' : undefined}
+							rel={relOf(noticeLink)}
+							onclick={chose}
+							><span class="so-header__notice-link"
+								><span>{noticeLinkText}</span>&#8288;<svg class="so-header__notice-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+									><path d="M3 8h10M9 4l4 4-4 4" /></svg
+								></span
+							></a
+						>{/if}
+				</p>
+			</div>
 		</div>
 	{/if}
 	<div class="so-header__inner">
 		<!-- Without the visible name, the link is still named for screen readers. -->
-		<a class="so-header__brand" href={resolve('/')} aria-label={nameShown || logoAlt ? undefined : name || text().home}>
+		<!-- The logo and the name are one lockup, the mark level with the name's first line. -->
+		<a class={['so-header__brand', \`so-header__brand--\${logoBox}\`, logo?.src && nameShown && 'so-header__brand--lockup']} href={resolve('/')} aria-label={nameShown || logoAlt ? undefined : name || text().home}>
 			{#if logo?.src}
 				<SoImage image={nameShown ? { ...logo, decorative: true } : logo} class={\`so-header__logo so-header__logo--\${logoBox}\`} sizes={logoSizes} eager />
 			{/if}
@@ -642,7 +659,7 @@ const HEADER_SOURCE = `<script>
 		target={item.link?.newTab ? '_blank' : undefined}
 		rel={relOf(item.link)}
 		aria-current={isCurrent(item.link) ? 'page' : undefined}
-		onclick={href(item.link) ? chose : undefined}>{item.label}</a
+		onclick={href(item.link) ? chose : undefined}><span class="so-header__label" data-label={item.label}><span>{item.label}</span></span></a
 	>
 {/snippet}
 
@@ -695,34 +712,95 @@ const HEADER_SOURCE = `<script>
 		color: var(--so-color-on-brand);
 	}
 	.so-header__notice-inner {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		align-items: baseline;
-		gap: 0.25em 0.75em;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin: 0 auto;
 		padding: 12px var(--so-container-gutter);
+	}
+	/* PageSugar's announcement bar: one sentence, then a dot and the link with its arrow, centred on the band and
+	   balanced when it wraps. A notice too long for one line is a short paragraph instead, its lines starting on one
+	   edge, held to 32em and centred as a block, with the link on a line of its own. */
+	.so-header__notice-text {
+		margin-inline: auto;
 		overflow-wrap: anywhere;
 		font-size: 0.9rem;
 		font-weight: 500;
 		line-height: 1.4;
 		text-align: center;
+		text-wrap: balance;
 	}
-	/* Its link keeps the line's height but takes a 44 px target, which the band's padding holds. */
+	.so-header__notice-text--long {
+		max-width: 32em;
+		text-align: start;
+		text-wrap: pretty;
+	}
+	.so-header__notice-text:lang(ja) {
+		word-break: auto-phrase;
+	}
+	.so-header__notice-last {
+		white-space: nowrap;
+	}
+	/* The link's own inline padding (for its focus ring) makes up the space after the dot. */
+	.so-header__notice-dot {
+		margin-inline: 0.5em calc(0.5em - 12px);
+	}
+	/* The link, in the band's ink at the title weight with an arrow that leans forward under the pointer, needs no
+	   resting underline: the underline comes with the hover. It keeps its line's height, and the band's padding
+	   holds a 44 px target. The arrow is joined to the last word, so it never starts a line alone. */
 	.so-header__notice a {
-		padding-block: 12px;
+		padding: 14px 12px;
+		margin-inline-end: -12px;
 		color: inherit;
 		font-weight: 600;
-		text-decoration: underline;
-		text-underline-offset: 0.18em;
+		text-decoration: none;
+		text-underline-offset: 0.22em;
 	}
-	.so-header__notice a:hover {
-		text-decoration-thickness: 2px;
+	.so-header__notice a:hover .so-header__notice-link > span {
+		text-decoration: underline;
+	}
+	.so-header__notice-arrow {
+		display: inline-block;
+		width: 0.875rem;
+		height: 0.875rem;
+		margin-inline-start: 0.25rem;
+		vertical-align: -0.125em;
+	}
+	.so-header__notice-arrow:dir(rtl) {
+		scale: -1 1;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.so-header__notice-arrow {
+			transition: translate 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		.so-header__notice a:hover .so-header__notice-arrow {
+			translate: 2px 0;
+		}
+		.so-header__notice a:hover .so-header__notice-arrow:dir(rtl) {
+			translate: -2px 0;
+		}
+	}
+	/* Long, or on a phone, the link takes a row of its own under the words, 44 px tall, and the dot goes. */
+	.so-header__notice-text--long .so-header__notice-dot {
+		display: none;
+	}
+	.so-header__notice-text--long a {
+		display: flex;
+		width: fit-content;
+		align-items: center;
+		min-height: 44px;
+		margin-block-end: -12px;
+		margin-inline-start: -12px;
+		padding-block: 0;
 	}
 	/* The theme's focus colour can match the band (or nearly): the outline takes the band's text colour instead. */
+	/* The link's box reaches the band's edges, so its ring is drawn round its words and arrow instead, and stays on the
+	   band. */
 	.so-header__notice a:focus-visible {
-		outline-color: currentColor;
+		outline: none;
+	}
+	.so-header__notice a:focus-visible > .so-header__notice-link {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
+		border-radius: 2px;
 	}
 
 	.so-header__inner {
@@ -733,12 +811,16 @@ const HEADER_SOURCE = `<script>
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		min-height: 72px;
 		margin-inline: auto;
+		/* Air above and below a brand that wraps past the row's height; a one-line row is the 72 px it was. */
+		padding-block: var(--so-space-sm);
 		padding-inline: var(--so-container-gutter);
 	}
 	.so-header__brand {
+		/* The logo's height at its size; the gap between it and the name is about a third of it (brand-lockup-01). */
+		--so-header-mark: 34px;
 		display: inline-flex;
 		align-items: center;
-		gap: 10px;
+		gap: 12px;
 		min-width: 0;
 		/* A whole 44 px target however short the name, inside the 72 px row. */
 		min-height: 44px;
@@ -747,9 +829,52 @@ const HEADER_SOURCE = `<script>
 		font-family: var(--so-font-display);
 		font-size: 1.35rem;
 		font-weight: 520;
+		line-height: 1.2;
 		/* A heading's tracking, which the theme resets for right-to-left and East Asian scripts. */
 		letter-spacing: var(--so-text-h2-tracking);
 		text-decoration: none;
+	}
+	.so-header__brand--small {
+		--so-header-mark: 26px;
+		gap: 8px;
+	}
+	.so-header__brand--large {
+		--so-header-mark: 46px;
+		gap: 16px;
+	}
+	/* With a logo and the name, one line of the name is padded to the logo's height, so the two centre on each other
+	   and the logo stays level with the first line when a long name wraps. The link's own padding makes up the 44 px
+	   target a small logo leaves. */
+	.so-header__brand--lockup {
+		align-items: flex-start;
+		min-height: 0;
+		padding-block: max(0px, calc((44px - var(--so-header-mark)) / 2));
+	}
+	.so-header__brand--lockup > span {
+		padding-block: max(0px, calc((var(--so-header-mark) - 1.2em) / 2));
+	}
+	/* Under the pointer the name softens a step, the logo as it is; pressed, the lockup gives a little. */
+	.so-header__brand > span {
+		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	.so-header__brand:hover > span {
+		color: color-mix(in srgb, currentColor 72%, transparent);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.so-header__brand {
+			transition: scale 80ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		.so-header__brand:active {
+			scale: 0.98;
+		}
+	}
+	/* A name in Chinese, Japanese or Korean breaks between phrases, never inside a word. */
+	.so-header__brand > span:is(:lang(zh), :lang(ja), :lang(ko)) {
+		line-break: strict;
+		word-break: keep-all;
+	}
+	.so-header__brand > span:lang(ja) {
+		word-break: auto-phrase;
 	}
 	/* On a narrow phone a logo shrinks, letterboxed, to leave the menu and the switch their room: only once the name
 	   beside it has wrapped as far as it can (it gives up its room first), so a logo that fits keeps its size. */
@@ -865,12 +990,29 @@ const HEADER_SOURCE = `<script>
 		background: color-mix(in srgb, currentColor 6%, transparent);
 		color: inherit;
 	}
-	.so-header__nav ul a[aria-current='page'] {
-		color: inherit;
-	}
-	/* A link with a submenu is marked while one of the pages under it is open. */
+	/* The current page, or the section holding it, is set in the ink at the title weight. Every label reserves its
+	   heavier width (an invisible copy at that weight sharing its cell), so marking another page never moves the
+	   links after it. */
+	.so-header__nav ul a[aria-current='page'],
 	.so-header__nav .so-header__group--current > a {
 		color: inherit;
+		font-weight: 600;
+	}
+	.so-header__label {
+		display: grid;
+		justify-items: start;
+		min-width: 0;
+	}
+	.so-header__label > span,
+	.so-header__label::before {
+		grid-area: 1 / 1;
+	}
+	.so-header__label::before {
+		content: attr(data-label);
+		height: 0;
+		overflow: hidden;
+		visibility: hidden;
+		font-weight: 600;
 	}
 	/* The current page (or the section holding it) is a 2 px rule standing on the header's bottom hairline, under the
 	   link's words. A border, so forced colours keep it. */
@@ -1042,6 +1184,26 @@ const HEADER_SOURCE = `<script>
 	.so-header--measure .so-header__nav,
 	.so-header--measure .so-header__list {
 		flex-wrap: nowrap;
+	}
+
+	/* A phone's notice starts on the page's edge, where a centred paragraph is hard to read. */
+	@media (max-width: 767.98px) {
+		.so-header__notice-text {
+			text-align: start;
+			text-wrap: pretty;
+		}
+		.so-header__notice-dot {
+			display: none;
+		}
+		.so-header__notice a {
+			display: flex;
+			width: fit-content;
+			align-items: center;
+			min-height: 44px;
+			margin-block-end: -12px;
+			margin-inline-start: -12px;
+			padding-block: 0;
+		}
 	}
 
 	/* Matches the phone breakpoint used by every other component (MEDIA_QUERIES.phone). */

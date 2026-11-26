@@ -453,5 +453,314 @@
         "target": "https://example.com/contact"
       }
     }
+  },
+  "notice-long": {
+    "props": {
+      "siteName": "Northside Physiotherapy",
+      "links": [
+        {
+          "id": "n1",
+          "label": "Treatments",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/treatments"
+          }
+        },
+        {
+          "id": "n2",
+          "label": "Our team",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/team"
+          }
+        },
+        {
+          "id": "n3",
+          "label": "Prices",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/prices"
+          }
+        },
+        {
+          "id": "n4",
+          "label": "Find us",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/find-us"
+          }
+        }
+      ],
+      "notice": "From Monday 7 July the clinic moves to 40 Station Road, two streets from our old door, with step-free access and free parking behind the building.",
+      "noticeLabel": "See the new route",
+      "noticeLink": {
+        "type": "url",
+        "target": "https://example.com/find-us"
+      },
+      "ctaLabel": "Book online",
+      "ctaLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      }
+    }
+  },
+  "notice-rtl": {
+    "lang": "ar",
+    "props": {
+      "siteName": "استوديو",
+      "links": [
+        {
+          "id": "n1",
+          "label": "الخدمات",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services"
+          }
+        },
+        {
+          "id": "n2",
+          "label": "سكني",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services/home"
+          },
+          "sub": true
+        },
+        {
+          "id": "n3",
+          "label": "أماكن العمل",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services/work"
+          },
+          "sub": true
+        },
+        {
+          "id": "n4",
+          "label": "المشاريع",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/projects"
+          }
+        },
+        {
+          "id": "n5",
+          "label": "من نحن",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/about"
+          }
+        },
+        {
+          "id": "n6",
+          "label": "تواصل معنا",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/contact"
+          }
+        }
+      ],
+      "ctaLabel": "احجز استشارة",
+      "ctaLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "notice": "الاستوديو مغلق من 23 ديسمبر حتى 3 يناير.",
+      "noticeLabel": "خطط مسبقًا",
+      "noticeLink": {
+        "type": "url",
+        "target": "https://example.com/journal/holidays"
+      }
+    }
+  },
+  "notice-cjk": {
+    "lang": "ja",
+    "props": {
+      "siteName": "スタジオ",
+      "links": [
+        {
+          "id": "n1",
+          "label": "サービス",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services"
+          }
+        },
+        {
+          "id": "n2",
+          "label": "施工事例",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/projects"
+          }
+        },
+        {
+          "id": "n3",
+          "label": "スタジオについて",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/about"
+          }
+        },
+        {
+          "id": "n4",
+          "label": "お問い合わせ",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/contact"
+          }
+        }
+      ],
+      "ctaLabel": "無料相談を予約",
+      "ctaLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "notice": "12月23日から1月3日まで、スタジオは年末年始のお休みをいただきます。",
+      "noticeLabel": "営業日を確認",
+      "noticeLink": {
+        "type": "url",
+        "target": "https://example.com/journal/holidays"
+      }
+    }
+  },
+  "current": {
+    "props": {
+      "siteName": "Studio",
+      "links": [
+        {
+          "id": "n1",
+          "label": "Services",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services"
+          }
+        },
+        {
+          "id": "n2",
+          "label": "Residential",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services/residential"
+          },
+          "sub": true
+        },
+        {
+          "id": "n3",
+          "label": "Small workplaces",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services/workplaces"
+          },
+          "sub": true
+        },
+        {
+          "id": "n4",
+          "label": "Projects",
+          "link": {
+            "type": "page",
+            "target": "pg_capture1"
+          }
+        },
+        {
+          "id": "n5",
+          "label": "About",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/about"
+          }
+        },
+        {
+          "id": "n6",
+          "label": "Journal",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/journal"
+          }
+        },
+        {
+          "id": "n7",
+          "label": "Contact",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/contact"
+          }
+        }
+      ],
+      "ctaLabel": "Book a consultation",
+      "ctaLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      }
+    }
+  },
+  "logo-lockup": {
+    "props": {
+      "siteName": "Ana Ruiz Counselling",
+      "logo": {
+        "assetId": "a_person2",
+        "alt": ""
+      },
+      "logoSize": "medium",
+      "links": [
+        {
+          "id": "n1",
+          "label": "Sessions",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/sessions"
+          }
+        },
+        {
+          "id": "n2",
+          "label": "Fees",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/fees"
+          }
+        },
+        {
+          "id": "n3",
+          "label": "About me",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/about"
+          }
+        }
+      ],
+      "ctaLabel": "Book a first session",
+      "ctaLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      }
+    }
+  },
+  "logo-long-name": {
+    "props": {
+      "siteName": "Ana Ruiz Counselling and Psychotherapy Practice",
+      "logo": {
+        "assetId": "a_person2",
+        "alt": ""
+      },
+      "logoSize": "large",
+      "links": [
+        {
+          "id": "n1",
+          "label": "Sessions",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/sessions"
+          }
+        },
+        {
+          "id": "n2",
+          "label": "Fees",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/fees"
+          }
+        }
+      ]
+    }
   }
 }
