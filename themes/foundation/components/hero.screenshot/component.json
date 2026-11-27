@@ -208,6 +208,7 @@
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
+			"prop": "variant_tone",
 			"default": "default",
 			"options": {
 				"default": {
@@ -223,6 +224,7 @@
 		},
 		"layout": {
 			"label": "Layout",
+			"prop": "variant_layout",
 			"default": "default",
 			"options": {
 				"default": {
@@ -235,6 +237,7 @@
 		},
 		"frame": {
 			"label": "Frame",
+			"prop": "variant_frame",
 			"default": "window",
 			"options": {
 				"window": {

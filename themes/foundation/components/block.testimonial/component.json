@@ -111,6 +111,7 @@
 	"variantAxes": {
 		"size": {
 			"label": "Size",
+			"prop": "variant_size",
 			"default": "default",
 			"options": {
 				"default": {
@@ -123,6 +124,7 @@
 		},
 		"tone": {
 			"label": "Tone",
+			"prop": "variant_tone",
 			"default": "default",
 			"options": {
 				"default": {

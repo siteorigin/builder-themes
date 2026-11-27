@@ -56,6 +56,7 @@
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
+			"prop": "variant_tone",
 			"default": "default",
 			"options": {
 				"default": {
@@ -74,6 +75,7 @@
 		},
 		"spacing": {
 			"label": "Spacing",
+			"prop": "variant_spacing",
 			"default": "default",
 			"options": {
 				"default": {
@@ -92,6 +94,7 @@
 		},
 		"width": {
 			"label": "Width",
+			"prop": "variant_width",
 			"default": "default",
 			"options": {
 				"default": {
@@ -107,6 +110,7 @@
 		},
 		"height": {
 			"label": "Height",
+			"prop": "variant_height",
 			"default": "default",
 			"options": {
 				"default": {
@@ -125,6 +129,7 @@
 		},
 		"position": {
 			"label": "Content position",
+			"prop": "variant_position",
 			"default": "end",
 			"options": {
 				"end": {

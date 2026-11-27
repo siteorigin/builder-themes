@@ -99,6 +99,7 @@
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
+			"prop": "variant_tone",
 			"default": "muted",
 			"options": {
 				"default": {

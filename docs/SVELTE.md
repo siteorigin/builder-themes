@@ -30,8 +30,9 @@ component gets a folder and an entry there; nothing else registers it.
 - `parts`: the elements a site owner can style one by one, each with a label and the style controls it allows. Every
   part's `nodeId` is its own ID. `root` is the component's outer element.
 - `slots`: where other components or elements can be placed, and what they accept.
-- `variantAxes`: the component's options (tone, layout…), each with a label, a default and its option labels. How an
-  option looks is the component's own CSS, never the manifest.
+- `variantAxes`: the component's options (tone, layout…), each with a label, the prop it arrives in (`prop`,
+  `variant_<axis>`), a default and its option labels. How an option looks is the component's own CSS, never the
+  manifest.
 
 The editor trusts the manifest: the inspector offers what it declares and the generator passes it. Keep it and the
 source in step: every declared property is taken from `$props()`, and every prop the component reads is declared.
@@ -71,7 +72,8 @@ property's default in the source matches the manifest's.
 
 **What the editor passes.** Besides the declared properties, a placement passes:
 
-- `variant_<axis>` for each variant axis (`variant_tone`, `variant_layout`): set a modifier class from it.
+- the selected option of each variant axis, in the prop the axis declares (`variant_tone`, `variant_layout`): set a
+  modifier class from it.
 - `so_o`: a map from part ID to the class that carries the styles the site owner set on that part. Put
   `so_o?.<partId>` in the class list of every element the manifest declares as a part, and `so_o?.root` plus `class`
   on the root.

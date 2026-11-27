@@ -77,6 +77,7 @@
 	"variantAxes": {
 		"ratio": {
 			"label": "Proportions",
+			"prop": "variant_ratio",
 			"default": "equal",
 			"options": {
 				"equal": {
@@ -98,6 +99,7 @@
 		},
 		"tone": {
 			"label": "Tone",
+			"prop": "variant_tone",
 			"default": "default",
 			"options": {
 				"default": {
@@ -113,6 +115,7 @@
 		},
 		"divider": {
 			"label": "Divider",
+			"prop": "variant_divider",
 			"default": "none",
 			"options": {
 				"none": {
@@ -125,6 +128,7 @@
 		},
 		"sticky": {
 			"label": "Secondary column",
+			"prop": "variant_sticky",
 			"default": "flow",
 			"options": {
 				"flow": {
