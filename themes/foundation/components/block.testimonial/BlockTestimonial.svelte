@@ -1,260 +1,245 @@
 <script>
-	import { has } from "../runtime/util.js";
-	import SoIcon from "../runtime/Icon.svelte";
-	import SoImage from "../runtime/Image.svelte";
-	import SoLink from "../runtime/Link.svelte";
+	/**
+	 * Testimonial: one client's words under a quotation mark, with who said them (a portrait, or their initials in a
+	 * disc), an optional link to where the quote first appeared, and a disclosure line at the foot. The featured size
+	 * sets the quote as a heading for a quote that carries a section on its own.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		disclosure = "A sample testimonial: replace it with a client’s own words, used with their permission.",
-		initials = "AH",
-		name = "Amelia Hart",
-		portrait = {"src":null,"alt":""},
-		quote = "We had a narrow terrace and no idea what to do with the back room. After the site visit we had a plan and a fixed fee, and ten weeks later a kitchen we actually cook in.",
-		role = "Kitchen and dining room, Ashford",
-		sourceLabel = "",
+		quote = 'We had a narrow terrace and no idea what to do with the back room. After the site visit we had a plan and a fixed fee, and ten weeks later a kitchen we actually cook in.',
+		name = 'Amelia Hart',
+		role = 'Kitchen and dining room, Ashford',
+		portrait = null,
+		initials = 'AH',
+		sourceLabel = '',
 		sourceLink = null,
-		variant_size = "default",
-		variant_tone = "default",
+		disclosure = 'A sample testimonial: replace it with a client’s own words, used with their permission.',
+		variant_size = 'default',
+		variant_tone = 'default',
 		so_o = undefined,
 		so_id = undefined,
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	const hasSpeaker = $derived(has(portrait) || has(initials) || has(name) || has(role));
 </script>
 
-<figure class={["so-foundation-block-testimonial__root", so_o?.["root"], `so-foundation-block-testimonial--size-${variant_size}`, `so-foundation-block-testimonial--tone-${variant_tone}`, className]} id={so_id}>
-	<blockquote class={["so-foundation-block-testimonial__quote-block"]}>
-		<SoIcon name={"quote"} class={["so-foundation-block-testimonial__quote-mark", `so-foundation-block-testimonial--size-${variant_size}`, `so-foundation-block-testimonial--tone-${variant_tone}`]} />
-		<p class={["so-foundation-block-testimonial__quote", so_o?.["quote"], `so-foundation-block-testimonial--size-${variant_size}`]}>{quote}</p>
+<figure
+	class={['testimonial', `testimonial--size-${variant_size}`, `testimonial--tone-${variant_tone}`, so_o?.root, className]}
+	id={so_id}
+>
+	<blockquote class="testimonial__body">
+		<SoIcon name="quote" class="testimonial__mark" />
+		<p class={['testimonial__quote', so_o?.quote]}>{quote}</p>
 	</blockquote>
-	{#if ((has(portrait) || has(initials) && !has(portrait) || (has(name) || has(role))) || has(sourceLabel)) || has(disclosure)}
-		<figcaption class={["so-foundation-block-testimonial__attribution", so_o?.["attribution"]]}>
-			{#if (has(portrait) || has(initials) && !has(portrait) || (has(name) || has(role))) || has(sourceLabel)}
-				<div class={["so-foundation-block-testimonial__attribution-row"]}>
-					{#if has(portrait) || has(initials) && !has(portrait) || (has(name) || has(role))}
-						<div class={["so-foundation-block-testimonial__speaker"]}>
+	{#if hasSpeaker || has(sourceLabel) || has(disclosure)}
+		<figcaption class={['testimonial__attribution', so_o?.attribution]}>
+			{#if hasSpeaker || has(sourceLabel)}
+				<div class="testimonial__byline">
+					{#if hasSpeaker}
+						<div class="testimonial__speaker">
 							{#if has(portrait)}
-								<SoImage image={portrait} eager={so_eager} sizes="48px" fallbackAlt={""} class={["so-foundation-block-testimonial__portrait", so_o?.["portrait"]]} />
-							{/if}
-							{#if !has(portrait)}
-								{#if has(initials)}
-									<div class={["so-foundation-block-testimonial__initials-disc"]}>
-										<span class={["so-foundation-block-testimonial__initials", `so-foundation-block-testimonial--tone-${variant_tone}`]}>{initials}</span>
-									</div>
-								{/if}
+								<SoImage
+									image={portrait}
+									eager={so_eager}
+									sizes="48px"
+									fallbackAlt=""
+									class={['testimonial__portrait', so_o?.portrait]}
+								/>
+							{:else if has(initials)}
+								<div class="testimonial__disc"><span class="testimonial__initials">{initials}</span></div>
 							{/if}
 							{#if has(name) || has(role)}
-								<div class={["so-foundation-block-testimonial__person"]}>
-									{#if has(name)}
-										<p class={["so-foundation-block-testimonial__name", `so-foundation-block-testimonial--size-${variant_size}`]}>{name}</p>
-									{/if}
-									{#if has(role)}
-										<p class={["so-foundation-block-testimonial__role", `so-foundation-block-testimonial--tone-${variant_tone}`]}>{role}</p>
-									{/if}
+								<div class="testimonial__person">
+									{#if has(name)}<p class="testimonial__name">{name}</p>{/if}
+									{#if has(role)}<p class="testimonial__role">{role}</p>{/if}
 								</div>
 							{/if}
 						</div>
 					{/if}
 					{#if has(sourceLabel)}
-						<SoLink link={sourceLink} appearance={"text"} class={["so-foundation-block-testimonial__source", so_o?.["source"]]}>{sourceLabel}</SoLink>
+						<SoLink link={sourceLink} appearance="text" class={['testimonial__source', so_o?.source]}>{sourceLabel}</SoLink>
 					{/if}
 				</div>
 			{/if}
-			{#if has(disclosure)}
-				<p class={["so-foundation-block-testimonial__disclosure", `so-foundation-block-testimonial--tone-${variant_tone}`]}>{disclosure}</p>
-			{/if}
+			{#if has(disclosure)}<p class="testimonial__disclosure">{disclosure}</p>{/if}
 		</figcaption>
 	{/if}
 </figure>
 
 <style>
-	:global(.so-foundation-block-testimonial__attribution) {
-		gap: var(--so-space-xs);
+	.testimonial {
 		display: flex;
 		flex-direction: column;
-		margin-block-start: auto;
+		flex-grow: 1;
+		gap: var(--so-space-lg);
+		width: 100%;
+		padding: var(--so-space-lg);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
 	}
-	:global(.so-foundation-block-testimonial__attribution-row) {
-		align-items: center;
-		column-gap: var(--so-space-lg);
-		justify-content: start;
-		display: flex;
-		flex-direction: row;
-		row-gap: var(--so-space-md);
-		flex-wrap: wrap;
+	.testimonial:where(.testimonial--size-featured) {
+		gap: var(--so-space-xl);
 	}
-	:global(.so-foundation-block-testimonial__disclosure) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-		max-width: 40em;
+	@media (min-width: 768px) {
+		.testimonial:where(.testimonial--size-featured) {
+			padding: var(--so-space-xl);
+		}
 	}
-	:global(.so-foundation-block-testimonial__initials) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
+	.testimonial:where(.testimonial--tone-muted) {
+		border: 0;
+		background: var(--so-color-surface-alt);
 	}
-	:global(.so-foundation-block-testimonial__initials-disc) {
-		align-items: center;
-		align-self: start;
-		background: color-mix(in srgb, currentColor 7%, transparent);
-		flex-shrink: 0;
-		height: 48px;
-		justify-content: center;
-		display: flex;
-		flex-direction: row;
-		border-radius: var(--so-radius-pill);
-		width: 48px;
+	.testimonial:where(.testimonial--tone-inverse) {
+		border: 0;
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
 	}
-	:global(.so-foundation-block-testimonial__name) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		font-weight: 600;
-	}
-	:global(.so-foundation-block-testimonial__person) {
-		justify-content: center;
+
+	.testimonial__body {
 		display: flex;
 		flex-direction: column;
-		min-width: 0;
+		gap: var(--so-space-sm);
 	}
-	:global(.so-foundation-block-testimonial__portrait) {
-		align-self: start;
-		aspect-ratio: 1/1;
-		border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
-		flex-shrink: 0;
-		min-height: 0;
-		object-fit: cover;
-		border-radius: var(--so-radius-pill);
-		width: 48px;
+	/* The icon's closing mark, turned to open the quote. */
+	:where(.testimonial__body) :global(.testimonial__mark) {
+		width: 24px;
+		height: 24px;
+		rotate: 180deg;
+		color: var(--so-color-accent);
 	}
-	:global(.so-foundation-block-testimonial__quote) {
+	:where(.testimonial--size-featured .testimonial__body) :global(.testimonial__mark) {
+		width: 32px;
+		height: 32px;
+	}
+	.testimonial__quote {
+		max-width: 31em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
-		max-width: 31em;
 	}
-	:global(.so-foundation-block-testimonial__quote-block) {
-		gap: var(--so-space-sm);
-		display: flex;
-		flex-direction: column;
-	}
-	:global(.so-foundation-block-testimonial__quote-mark) {
-		color: var(--so-color-accent);
-		height: 24px;
-		rotate: 180deg;
-		width: 24px;
-	}
-	:global(.so-foundation-block-testimonial__role) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-	}
-	:global(.so-foundation-block-testimonial__root) {
-		gap: var(--so-space-lg);
-		background: var(--so-color-surface);
-		border: var(--so-border-default);
-		color: var(--so-color-text);
-		flex-grow: 1;
-		display: flex;
-		flex-direction: column;
-		padding-block: var(--so-space-lg);
-		padding-inline: var(--so-space-lg);
-		border-radius: var(--so-radius-lg);
-		width: 100%;
-	}
-	:global(.so-foundation-block-testimonial__source) {
-		justify-content: start;
-		margin-block-end: calc(-1 * var(--so-space-sm));
-		margin-block-start: calc(-1 * var(--so-space-sm));
-		min-height: 44px;
-		padding-block: var(--so-space-sm);
-		padding-inline: 0;
-		text-align: start;
-		align-items: last baseline;
-	}
-	:global(.so-foundation-block-testimonial__speaker) {
-		gap: var(--so-space-sm);
-		align-items: stretch;
-		display: flex;
-		flex-direction: row;
-		min-width: 0;
-	}
-	:global(.so-foundation-block-testimonial--size-featured.so-foundation-block-testimonial__name) {
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
-		font-weight: var(--so-text-body-weight);
-		letter-spacing: var(--so-text-body-tracking);
-		text-transform: var(--so-text-body-transform, none);
-		font-weight: 600;
-	}
-	:global(.so-foundation-block-testimonial--size-featured.so-foundation-block-testimonial__quote) {
+	:where(.testimonial--size-featured) .testimonial__quote {
+		max-width: 24em;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
-		max-width: 24em;
 		text-wrap: balance;
 	}
-	:global(.so-foundation-block-testimonial--size-featured.so-foundation-block-testimonial__quote-mark) {
-		height: 32px;
-		width: 32px;
+
+	/* Who said it sits at the card's foot, so the attributions in a row of cards line up. */
+	.testimonial__attribution {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		margin-block-start: auto;
 	}
-	:global(.so-foundation-block-testimonial--size-featured.so-foundation-block-testimonial__root) {
-		gap: var(--so-space-xl);
+	.testimonial__byline {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-md) var(--so-space-lg);
 	}
-	:global(.so-foundation-block-testimonial--tone-inverse.so-foundation-block-testimonial__disclosure) {
+	.testimonial__speaker {
+		display: flex;
+		gap: var(--so-space-sm);
+		min-width: 0;
+	}
+	:where(.testimonial__speaker) :global(.testimonial__portrait) {
+		align-self: start;
+		flex-shrink: 0;
+		width: 48px;
+		min-height: 0;
+		aspect-ratio: 1 / 1;
+		object-fit: cover;
+		border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+		border-radius: var(--so-radius-pill);
+	}
+	.testimonial__disc {
+		display: flex;
+		align-items: center;
+		align-self: start;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 48px;
+		height: 48px;
+		border-radius: var(--so-radius-pill);
+		background: color-mix(in srgb, currentColor 7%, transparent);
+	}
+	.testimonial__initials {
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+	}
+	.testimonial__person {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		min-width: 0;
+	}
+	.testimonial__name {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: 600;
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+	}
+	:where(.testimonial--size-featured) .testimonial__name {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+	}
+	.testimonial__role {
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+	}
+	/* A 44px target that takes no more room than its line. */
+	:where(.testimonial__byline) :global(.testimonial__source) {
+		align-items: last baseline;
+		justify-content: start;
+		min-height: 44px;
+		margin-block: calc(-1 * var(--so-space-sm));
+		padding-block: var(--so-space-sm);
+		padding-inline: 0;
+		text-align: start;
+	}
+	.testimonial__disclosure {
+		max-width: 40em;
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+	}
+	:where(.testimonial--tone-inverse) .testimonial__initials,
+	:where(.testimonial--tone-inverse) .testimonial__role,
+	:where(.testimonial--tone-inverse) .testimonial__disclosure {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
-	}
-	:global(.so-foundation-block-testimonial--tone-inverse.so-foundation-block-testimonial__initials) {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
-	}
-	:global(.so-foundation-block-testimonial--tone-inverse.so-foundation-block-testimonial__quote-mark) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-block-testimonial--tone-inverse.so-foundation-block-testimonial__role) {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
-	}
-	:global(.so-foundation-block-testimonial--tone-inverse.so-foundation-block-testimonial__root) {
-		background: var(--so-color-inverse);
-		border: 0;
-		color: var(--so-color-on-inverse);
-	}
-	:global(.so-foundation-block-testimonial--tone-muted.so-foundation-block-testimonial__root) {
-		background: var(--so-color-surface-alt);
-		border: 0;
-	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:global(.so-foundation-block-testimonial--size-featured.so-foundation-block-testimonial__root) {
-			padding-block: var(--so-space-xl);
-			padding-inline: var(--so-space-xl);
-		}
-	}
-	@media (min-width: 1024px) {
-		:global(.so-foundation-block-testimonial--size-featured.so-foundation-block-testimonial__root) {
-			padding-block: var(--so-space-xl);
-			padding-inline: var(--so-space-xl);
-		}
 	}
 </style>
