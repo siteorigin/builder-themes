@@ -28,7 +28,7 @@
 		endpoint = '',
 		accessKey = '',
 		formName = 'contact',
-		fields = [],
+		fields,
 		submitLabel = 'Send message',
 		successMessage = '',
 		errorMessage = '',

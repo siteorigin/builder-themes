@@ -11,7 +11,7 @@
 		heading = 'What clients ask before we start',
 		headingLevel = 'h2',
 		lead = 'If yours is not here, email the studio and we will reply within two working days.',
-		items = [],
+		items,
 		variant_tone = 'default',
 		so_text,
 		so_oi,

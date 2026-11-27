@@ -17,7 +17,7 @@
 		planTwo = { name: 'Design', price: '$4,800', period: 'From, per project', actionLabel: 'Start a project', actionLink: null },
 		planThree = { name: 'Full service', price: 'Custom', period: 'Quoted after the visit', actionLabel: 'Talk to us', actionLink: null },
 		highlightLabel = 'Recommended',
-		features = [],
+		features,
 		includedLabel = 'Included',
 		excludedLabel = 'Not included',
 		note = 'Fees exclude furniture and building work, which are quoted separately.',

@@ -27,7 +27,7 @@
 		endpoint = '',
 		accessKey = '',
 		formName = 'newsletter',
-		fields = [],
+		fields,
 		submitLabel = 'Sign up',
 		successMessage = '',
 		errorMessage = '',

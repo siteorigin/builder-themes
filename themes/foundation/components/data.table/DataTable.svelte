@@ -13,7 +13,7 @@
 		heading = 'Workshop timetable',
 		lead = '',
 		caption = 'Weekly workshops',
-		table = { columns: [], rows: [] },
+		table,
 		rowHeaders = false,
 		variant_tone = 'default',
 		so_text,

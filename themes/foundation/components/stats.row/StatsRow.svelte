@@ -10,7 +10,7 @@
 		heading = 'A small studio with a long record',
 		headingLevel = 'h2',
 		lead = '',
-		items = [],
+		items,
 		note = 'Typical figures, not promises: your schedule and fee are agreed in writing before work begins.',
 		variant_tone = 'default',
 		variant_layout = 'default',

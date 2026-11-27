@@ -15,7 +15,7 @@
 		heading = 'Good projects start with listening',
 		headingLevel = 'h2',
 		body = [],
-		points = [],
+		points,
 		image = { src: null, alt: 'Two people reviewing plans at a table' },
 		actionLabel = 'Book a first visit',
 		actionLink = null,

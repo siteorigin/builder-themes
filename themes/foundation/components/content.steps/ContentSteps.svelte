@@ -13,7 +13,7 @@
 		heading = 'What happens after you get in touch',
 		headingLevel = 'h2',
 		lead = 'Four steps from a first call to a finished room. Each has a fixed fee, agreed before it starts.',
-		steps = [],
+		steps,
 		actionLabel = 'Book a home visit',
 		actionLink = null,
 		variant_tone = 'default',
