@@ -1,0 +1,138 @@
+# Writing a component in Svelte
+
+Every Foundation component is a real Svelte 5 component. It is what SiteOrigin Builder places, previews and exports,
+what the assistant reads and edits, and what the project's own model learns to write. So the source is written for
+a reader: idiomatic, small, consistent from one component to the next. This document is the contract and the house
+style; `docs/DESIGN.md` is how it should look, `docs/PLAYBOOK.md` the order of work.
+
+## The files
+
+```
+themes/foundation/components/<componentId>/
+  <Name>.svelte      the component (Name is the ID in PascalCase: features.grid → FeaturesGrid.svelte)
+  component.json     its manifest
+catalogue/fixtures/<componentId>.json   the review fixtures (see AGENTS.md)
+```
+
+`themes/foundation/components/order.json` lists every component in the order the Insert panel offers them. A new
+component gets a folder and an entry there; nothing else registers it.
+
+## The manifest
+
+`component.json` is the component's public contract and catalogue entry, and nothing about how it is built:
+
+- `componentId`, `name`, `description`, `category`, `tags`, `icon`, `insertAs` (`"element"` for a block that goes
+  in a column, a grid cell or a slot), `contractVersion`, `examples`.
+- `properties`: the editable properties and their defaults, in the Builder's property schema
+  (`builder/src/shared/types.ts`, `PropSchema`). Rich text sets `"codeForm": "blocks"`, so the component receives
+  structured blocks (headings, lists, links) rather than flattened paragraphs; `plainAs` still turns plain lines into
+  a list.
+- `parts`: the elements a site owner can style one by one, each with a label and the style controls it allows. Every
+  part's `nodeId` is its own ID. `root` is the component's outer element.
+- `slots`: where other components or elements can be placed, and what they accept.
+- `variantAxes`: the component's options (tone, layout…), each with a label, a default and its option labels. How an
+  option looks is the component's own CSS, never the manifest.
+
+The editor trusts the manifest: the inspector offers what it declares and the generator passes it. Keep it and the
+source in step: every declared property is taken from `$props()`, and every prop the component reads is declared.
+
+## The component
+
+```svelte
+<script>
+	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		eyebrow = '',
+		heading = 'What clients ask before we start',
+		headingLevel = 'h2',
+		items = [],
+		variant_tone = 'default',
+		so_o = undefined,
+		so_id = undefined,
+		class: className = ''
+	} = $props();
+</script>
+
+<section class={['faq', `faq--${variant_tone}`, so_o?.root, className]} id={so_id}>
+	…
+	<h2 class={['faq__heading', so_o?.heading]}>{heading}</h2>
+</section>
+
+<style>
+	.faq { padding-block: var(--so-space-section); }
+	:where(.faq--tone-inverse) .faq__heading { … }
+</style>
+```
+
+**Props.** Svelte 5 runes only: `$props()`, `$state`, `$derived`, `$effect`. Never `export let`, `$:` or stores. Each
+property's default in the source matches the manifest's.
+
+**What the editor passes.** Besides the declared properties, a placement passes:
+
+- `variant_<axis>` for each variant axis (`variant_tone`, `variant_layout`): set a modifier class from it.
+- `so_o`: a map from part ID to the class that carries the styles the site owner set on that part. Put
+  `so_o?.<partId>` in the class list of every element the manifest declares as a part, and `so_o?.root` plus `class`
+  on the root.
+- `so_id`: the section's anchor, on the root element.
+
+These are the editor's and never appear in the manifest.
+
+**Class names.** One short block name per component (`faq`, `pricing`, `hero`), elements as `block__element`,
+options as `block--option`. Real words, no generated prefixes.
+
+**Styles.** A scoped `<style>` block. Each rule targets one class of the component's own (`.faq__heading`), and
+everything else in the selector goes inside `:where()`: an ancestor or a variant modifier (`:where(.faq--tone-inverse)
+.faq__answer`), a state (`.faq__summary:where(:hover)`), a child component's class (`:where(.faq__mark)
+:global(.faq__icon)`). Every rule then weighs exactly one class plus Svelte's scoping class. That is the contract with
+the editor: the styles a site owner sets on a part arrive as a class rule one step heavier, so they always win, and the
+component's own rules still beat the theme's element reset (`h2 { font-size: inherit }`). Read every
+colour, size, space, radius, shadow and font from the theme's tokens (`var(--so-color-…)`, `var(--so-space-…)`,
+`var(--so-radius-…)`, `var(--so-shadow-…)`, text styles as `--so-text-<style>-family | size | line-height | weight |
+tracking | transform`); the token list is `themes/foundation/tokens.ts`. No hex values or literal type sizes: a
+theme restyles every component by changing tokens. Logical properties only (`margin-inline`, `inset-inline-start`),
+so right-to-left pages mirror. Motion goes under `@media (prefers-reduced-motion: no-preference)`; hover under
+`@media (hover: hover)`. No Tailwind.
+
+**Hooks the theme's stylesheet reads.** A few theme-wide rules need to recognise a component's parts, so these
+names are part of the contract:
+
+- A section's root is a `<section>` with the class `so-section`. The theme joins two neighbouring sections on the
+  same tone into one band, and paints the ground's colours for what sits on it.
+- Each variant option is a modifier class `<block>--<axis>-<option>` on the root (`faq--tone-inverse`,
+  `hero--layout-media-start`, `section--spacing-none`). The theme reads `--tone-*` to set the colours of buttons and
+  links on that ground, and `--spacing-*` and `--height-*` to leave an author's chosen room alone.
+- A card, plan or panel that is its own light surface inside a toned section carries `so-surface`, so its buttons and
+  links take the light ground's colours.
+
+**The theme's stylesheet** (`themes/foundation/base.css.ts`) holds primitives every component shares: the reset,
+buttons (`so-btn`), links, rich text, focus, the right-to-left and CJK resets. A rule for one component belongs in that
+component, never in the theme's stylesheet keyed on its class names.
+
+**Runtime helpers.** A component may import the site runtime the Builder generates beside it, and nothing else:
+
+| Import | Use it for |
+| --- | --- |
+| `../runtime/Link.svelte` (`SoLink`) | every link and button: it resolves page links, email and phone, and draws the theme's link and button appearances (`appearance` is `primary`, `secondary`, `light` or `text` for a button, `plain` or `link` for a link) |
+| `../runtime/Image.svelte` (`SoImage`) | every picture from a property: responsive sources, sizes, focal point, alt |
+| `../runtime/RichText.svelte` (`SoRichText`) | rich text properties |
+| `../runtime/Icon.svelte` (`SoIcon`) | icons by name |
+| `../runtime/util.js` | `has(value)` (is a resolved value worth showing), `tabKey`, `stepItem`, `activeItem`, `richList` and the other small helpers |
+| `../runtime/visitor-text.js` | words the visitor reads that the site translates ("Close", "Next") |
+
+**State.** Interactive state is `$state` in the component. Content the state hides gets the `so-state-off` class
+rather than being removed, so it still prints and still shows when scripts don't run (the theme hides it while they
+do). Keyboard behaviour follows the WAI-ARIA pattern for the widget (tabs, disclosure, carousel).
+
+**Markup.** Semantic elements first (`section`, `h1`–`h6` from `headingLevel`, `ul`/`ol`, `dl`, `table`,
+`details`/`summary`, `figure`). Lists render with `{#each items as item (item.id)}`. Empty values render nothing (`{#if
+has(x)}`), never an empty wrapper. Unique IDs come from `$props.id()`.
+
+## Converted components
+
+The components were written out of the old managed definitions by the Builder's generator. Those drafts work and
+render exactly as before, but read like generated code: `so-foundation-…` class names, every rule `:global`, repeated
+branches for each heading level, properties unrolled one by one (`tab1` … `tab6`). Each is rewritten to this document
+before it counts as done. A rewrite may change the contract where the old one was shaped by the old format (six tab
+properties become one list), with the fixtures and examples updated to match.

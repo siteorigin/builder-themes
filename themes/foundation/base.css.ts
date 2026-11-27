@@ -18,7 +18,7 @@ const ctaPanel = (tone: string) => `${ends(`-cta-banner--tone-${tone}`)} ${ends(
  * All three lists match with no specificity, in this order: light, dark, brand.
  */
 const SURFACES = `:where(
-  [class*='--tone-']:not(${ends('-cta-banner__panel')} *), li[class^='so-']:is(${ends('__card')}, ${ends('__plan')}, ${ends('__method')}),
+  [class*='--tone-']:not(${ends('-cta-banner__panel')} *), li[class^='so-']:is(${ends('__card')}, ${ends('__plan')}, ${ends('__method')}), .so-surface,
   .so-header, .so-form, .so-search, .so-table, .so-video-section, .so-overlay
 ) { --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; }
 :where(
@@ -53,7 +53,7 @@ const PINNED_SECONDARY = `${ends('--sticky-pin-secondary')}${ends('__split-secon
  * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
  * never taken for a neighbour on the same ground.
  */
-const SECTION_ROOT = `section${ends('__root')}:not([class*='so-o-'], ${ends('-cta-banner__root')})`;
+const SECTION_ROOT = `section:is(${ends('__root')}, .so-section):not([class*='so-o-'], ${ends('-cta-banner__root')})`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
