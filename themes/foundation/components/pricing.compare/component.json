@@ -454,7 +454,7 @@
 		},
 		"price": {
 			"nodeId": "price",
-			"label": "First plan price",
+			"label": "Prices",
 			"styleControls": [
 				"textStyle",
 				"color"

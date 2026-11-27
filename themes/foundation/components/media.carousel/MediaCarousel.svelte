@@ -1,61 +1,48 @@
 <script>
-	import { has } from "../runtime/util.js";
-	import SoCarousel from "../runtime/Carousel.svelte";
-	import SoImage from "../runtime/Image.svelte";
-	import SoLink from "../runtime/Link.svelte";
+	/**
+	 * Carousel: a row of pictures that scrolls sideways, three, two or one at a time, each with an optional caption and
+	 * link. The site's carousel runtime does the scrolling, the Previous and Next buttons and the keyboard.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoCarousel from '../runtime/Carousel.svelte';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = "",
-		heading = "Featured projects",
-		headingLevel = "h2",
-		lead = "",
+		eyebrow = '',
+		heading = 'Featured projects',
+		headingLevel = 'h2',
+		lead = '',
 		slides = [],
-		variant_tone = "default",
-		variant_layout = "default",
+		variant_tone = 'default',
+		variant_layout = 'default',
 		so_o = undefined,
-		so_oi = undefined,
 		so_id = undefined,
 		class: className = ''
 	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section class={["so-foundation-media-carousel__root", so_o?.["root"], `so-foundation-media-carousel--tone-${variant_tone}`, `so-foundation-media-carousel--layout-${variant_layout}`, className]} id={so_id}>
-	<div class={["so-foundation-media-carousel__inner"]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class={["so-foundation-media-carousel__intro"]}>
-				{#if has(eyebrow)}
-					<p class={["so-foundation-media-carousel__eyebrow", `so-foundation-media-carousel--tone-${variant_tone}`]}>{eyebrow}</p>
-				{/if}
+<section class={['carousel', 'so-section', `carousel--tone-${variant_tone}`, `carousel--layout-${variant_layout}`, so_o?.root, className]} id={so_id}>
+	<div class="carousel__inner">
+		{#if hasIntro}
+			<div class="carousel__intro">
+				{#if has(eyebrow)}<p class="carousel__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					{#if headingLevel === "h1"}
-						<h1 class={["so-foundation-media-carousel__heading", so_o?.["heading"]]}>{heading}</h1>
-					{:else if headingLevel === "h3"}
-						<h3 class={["so-foundation-media-carousel__heading", so_o?.["heading"]]}>{heading}</h3>
-					{:else if headingLevel === "h4"}
-						<h4 class={["so-foundation-media-carousel__heading", so_o?.["heading"]]}>{heading}</h4>
-					{:else if headingLevel === "h5"}
-						<h5 class={["so-foundation-media-carousel__heading", so_o?.["heading"]]}>{heading}</h5>
-					{:else if headingLevel === "h6"}
-						<h6 class={["so-foundation-media-carousel__heading", so_o?.["heading"]]}>{heading}</h6>
-					{:else}
-						<h2 class={["so-foundation-media-carousel__heading", so_o?.["heading"]]}>{heading}</h2>
-					{/if}
+					<svelte:element this={headingLevel} class={['carousel__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}
-					<p class={["so-foundation-media-carousel__lead", `so-foundation-media-carousel--tone-${variant_tone}`]}>{lead}</p>
-				{/if}
+				{#if has(lead)}<p class="carousel__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(slides)}
-			<SoCarousel class={["so-foundation-media-carousel__track"]} aria-label={has(heading) ? heading : undefined}>
-				{#each slides ?? [] as item (item.id)}
-					<li class={["so-foundation-media-carousel__slide", `so-foundation-media-carousel--layout-${variant_layout}`]}>
-						<SoLink link={item.link} card={"div"} class={["so-foundation-media-carousel__slide-card", so_o?.["slide"], so_oi?.[item.id]?.["slide"]]}>
-							<figure class={["so-foundation-media-carousel__figure"]}>
-								<SoImage image={item.image} fallbackAlt={"Slide"} class={["so-foundation-media-carousel__image", so_o?.["image"], so_oi?.[item.id]?.["image"]]} />
-								{#if has(item.caption)}
-									<figcaption class={["so-foundation-media-carousel__caption", so_o?.["caption"], so_oi?.[item.id]?.["caption"], `so-foundation-media-carousel--tone-${variant_tone}`]}>{item.caption}</figcaption>
-								{/if}
+			<SoCarousel class="carousel__track" aria-label={has(heading) ? heading : undefined}>
+				{#each slides as item (item.id)}
+					<li class="carousel__slide">
+						<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
+							<figure class="carousel__figure">
+								<SoImage image={item.image} fallbackAlt="Slide" class={['carousel__image', so_o?.image]} />
+								{#if has(item.caption)}<figcaption class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
 							</figure>
 						</SoLink>
 					</li>
@@ -66,16 +53,36 @@
 </section>
 
 <style>
-	:global(.so-foundation-media-carousel__caption) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
+	.carousel {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
 	}
-	:global(.so-foundation-media-carousel__eyebrow) {
+	.carousel:where(.carousel--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.carousel:where(.carousel--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.carousel__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.carousel__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 760px;
+	}
+	.carousel__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -84,12 +91,10 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	:global(.so-foundation-media-carousel__figure) {
-		gap: var(--so-space-sm);
-		display: flex;
-		flex-direction: column;
+	:where(.carousel--tone-inverse) .carousel__eyebrow {
+		color: var(--so-color-accent);
 	}
-	:global(.so-foundation-media-carousel__heading) {
+	.carousel__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -97,27 +102,9 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 	}
-	:global(.so-foundation-media-carousel__image) {
-		aspect-ratio: 4/3;
-		object-fit: cover;
-		border-radius: var(--so-radius-md);
-	}
-	:global(.so-foundation-media-carousel__inner) {
-		gap: var(--so-space-2xl);
-		display: flex;
-		flex-direction: column;
-		margin-inline: auto;
-		max-width: var(--so-container-content);
-		width: 100%;
-	}
-	:global(.so-foundation-media-carousel__intro) {
-		gap: var(--so-space-xs);
-		display: flex;
-		flex-direction: column;
-		max-width: 760px;
-		text-align: start;
-	}
-	:global(.so-foundation-media-carousel__lead) {
+	.carousel__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 620px;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -125,65 +112,66 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
-		margin-block-start: var(--so-space-xs);
-		max-width: 620px;
 	}
-	:global(.so-foundation-media-carousel__root) {
-		background: var(--so-color-background);
-		color: var(--so-color-text);
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+
+	/* Most of a slide on phones, with the next one peeking in; two on tablets; the layout's three, two or one from
+	   desktop. */
+	:where(.carousel__inner) :global(.carousel__track) {
+		display: flex;
+		gap: var(--so-space-lg);
 	}
-	:global(.so-foundation-media-carousel__slide) {
+	.carousel__slide {
 		width: 85%;
 	}
-	:global(.so-foundation-media-carousel__slide-card) {
+	:where(.carousel__slide) :global(.carousel__card) {
 		display: flex;
 		flex-direction: column;
 	}
-	:global(.so-foundation-media-carousel__track) {
-		gap: var(--so-space-lg);
+	.carousel__figure {
 		display: flex;
-		flex-direction: row;
+		flex-direction: column;
+		gap: var(--so-space-sm);
 	}
-	:global(.so-foundation-media-carousel--tone-inverse.so-foundation-media-carousel__caption) {
+	:where(.carousel__figure) :global(.carousel__image) {
+		aspect-ratio: 4/3;
+		object-fit: cover;
+		border-radius: var(--so-radius-md);
+	}
+	.carousel__caption {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		color: var(--so-color-muted);
+	}
+
+	:where(.carousel--tone-inverse) .carousel__lead,
+	:where(.carousel--tone-inverse) .carousel__caption {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
-	:global(.so-foundation-media-carousel--tone-inverse.so-foundation-media-carousel__eyebrow) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-media-carousel--tone-inverse.so-foundation-media-carousel__lead) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-media-carousel--tone-inverse.so-foundation-media-carousel__root) {
-		background: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
-	}
-	:global(.so-foundation-media-carousel--tone-muted.so-foundation-media-carousel__root) {
-		background: var(--so-color-surface-alt);
-	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:global(.so-foundation-media-carousel__slide) {
-			width: calc((100% - 1 * var(--so-space-lg)) / 2);
-		}
-		:global(.so-foundation-media-carousel--layout-one-column.so-foundation-media-carousel__slide) {
-			width: 100%;
+
+	@media (min-width: 768px) {
+		.carousel__slide {
+			width: calc((100% - var(--so-space-lg)) / 2);
 		}
 	}
 	@media (min-width: 1024px) {
-		:global(.so-foundation-media-carousel__lead) {
+		.carousel__lead {
 			margin-block-start: var(--so-space-md);
 		}
-		:global(.so-foundation-media-carousel__slide) {
+		.carousel__slide {
 			width: calc((100% - 2 * var(--so-space-lg)) / 3);
 		}
-		:global(.so-foundation-media-carousel--layout-one-column.so-foundation-media-carousel__slide) {
-			width: 100%;
+		:where(.carousel--layout-two-columns) .carousel__slide {
+			width: calc((100% - var(--so-space-lg)) / 2);
 		}
-		:global(.so-foundation-media-carousel--layout-two-columns.so-foundation-media-carousel__slide) {
-			width: calc((100% - 1 * var(--so-space-lg)) / 2);
+	}
+	@media (min-width: 768px) {
+		:where(.carousel--layout-one-column) .carousel__slide {
+			width: 100%;
 		}
 	}
 </style>

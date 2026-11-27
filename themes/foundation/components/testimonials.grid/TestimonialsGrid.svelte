@@ -1,118 +1,99 @@
 <script>
-	import { has } from "../runtime/util.js";
-	import SoIcon from "../runtime/Icon.svelte";
-	import SoImage from "../runtime/Image.svelte";
+	/**
+	 * Testimonials: clients' quotes on hairlines, each signed with a name, a role, where it was given and an optional
+	 * portrait. One quote can be set large across two columns. From tablet up, the signatures line up along a row of
+	 * quotes however long each quote runs.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
 
 	let {
-		eyebrow = "Client notes",
-		heading = "What clients say once the builders have gone",
-		headingLevel = "h2",
-		items = [{"id":"item-1","quote":"We had three builders price the drawings, and their figures came back within two per cent of each other. That is what the design fee paid for.","name":"Amelia Hart","role":"Homeowner, Ashford","source":"","portrait":{"src":null,"alt":""},"featured":true},{"id":"item-2","quote":"The fee we agreed at the first meeting was the fee on the final invoice.","name":"Daniel Okafor","role":"Owner, Copperline Café","source":"","portrait":{"src":null,"alt":""},"featured":false},{"id":"item-3","quote":"Eight weeks from the first site visit to final drawings, which is what they told us at the start.","name":"Priya Raman","role":"Founder, Fernhill Yoga","source":"","portrait":{"src":null,"alt":""},"featured":false},{"id":"item-4","quote":"They asked how we actually cook before drawing a single cupboard. The kitchen works because of it.","name":"Ruth Avery","role":"Homeowner, Millbrook","source":"","portrait":{"src":null,"alt":""},"featured":false},{"id":"item-5","quote":"Calm, organised and honest about what our budget could and could not do.","name":"Sofia Brennan","role":"Practice manager, Old Mill Physio","source":"","portrait":{"src":null,"alt":""},"featured":false}],
-		lead = "Illustrative quotes for a sample studio. Replace them with your clients’ own words, and say where each one came from.",
-		variant_tone = "muted",
+		eyebrow = 'Client notes',
+		heading = 'What clients say once the builders have gone',
+		headingLevel = 'h2',
+		lead = 'Illustrative quotes for a sample studio. Replace them with your clients’ own words, and say where each one came from.',
+		items = [],
+		variant_tone = 'muted',
 		so_o = undefined,
-		so_oi = undefined,
 		so_id = undefined,
 		class: className = ''
 	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section class={["so-foundation-testimonials-grid__root", so_o?.["root"], `so-foundation-testimonials-grid--tone-${variant_tone}`, className]} id={so_id}>
-	<div class={["so-foundation-testimonials-grid__inner"]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class={["so-foundation-testimonials-grid__intro"]}>
-				{#if has(eyebrow)}
-					<p class={["so-foundation-testimonials-grid__eyebrow", `so-foundation-testimonials-grid--tone-${variant_tone}`]}>{eyebrow}</p>
-				{/if}
+<section class={['testimonials', 'so-section', `testimonials--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+	<div class="testimonials__inner">
+		{#if hasIntro}
+			<div class="testimonials__intro">
+				{#if has(eyebrow)}<p class="testimonials__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					{#if headingLevel === "h1"}
-						<h1 class={["so-foundation-testimonials-grid__heading", so_o?.["heading"]]}>{heading}</h1>
-					{:else if headingLevel === "h3"}
-						<h3 class={["so-foundation-testimonials-grid__heading", so_o?.["heading"]]}>{heading}</h3>
-					{:else if headingLevel === "h4"}
-						<h4 class={["so-foundation-testimonials-grid__heading", so_o?.["heading"]]}>{heading}</h4>
-					{:else if headingLevel === "h5"}
-						<h5 class={["so-foundation-testimonials-grid__heading", so_o?.["heading"]]}>{heading}</h5>
-					{:else if headingLevel === "h6"}
-						<h6 class={["so-foundation-testimonials-grid__heading", so_o?.["heading"]]}>{heading}</h6>
-					{:else}
-						<h2 class={["so-foundation-testimonials-grid__heading", so_o?.["heading"]]}>{heading}</h2>
-					{/if}
+					<svelte:element this={headingLevel} class={['testimonials__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}
-					<p class={["so-foundation-testimonials-grid__lead", `so-foundation-testimonials-grid--tone-${variant_tone}`]}>{lead}</p>
-				{/if}
+				{#if has(lead)}<p class="testimonials__lead">{lead}</p>{/if}
 			</div>
 		{/if}
-		<ul class={["so-foundation-testimonials-grid__grid", so_o?.["grid"]]}>
-			{#each items ?? [] as item (item.id)}
-				{#if has(item.featured)}
-					<li class={["so-foundation-testimonials-grid__card-featured", so_o?.["featuredCard"], so_oi?.[item.id]?.["featuredCard"]]}>
-						<blockquote class={["so-foundation-testimonials-grid__quote-block-featured"]}>
-							<SoIcon name={"quote"} class={["so-foundation-testimonials-grid__quote-mark-featured"]} />
-							<p class={["so-foundation-testimonials-grid__quote-featured", so_o?.["featuredQuote"], so_oi?.[item.id]?.["featuredQuote"]]}>{item.quote}</p>
+		{#if has(items)}
+			<ul class={['testimonials__grid', so_o?.grid]}>
+				{#each items as item (item.id)}
+					<li
+						class={[
+							'testimonials__card',
+							item.featured && 'testimonials__card--featured',
+							item.featured ? so_o?.featuredCard : so_o?.card
+						]}
+					>
+						<blockquote class="testimonials__quote-block">
+							<SoIcon name="quote" class="testimonials__mark" />
+							<p class={['testimonials__quote', item.featured ? so_o?.featuredQuote : so_o?.quote]}>{item.quote}</p>
 						</blockquote>
-						<div class={["so-foundation-testimonials-grid__person-featured"]}>
-							{#if has(item.portrait)}
-								<SoImage image={item.portrait} class={["so-foundation-testimonials-grid__portrait-featured"]} />
-							{/if}
-							<div class={["so-foundation-testimonials-grid__person-text-featured"]}>
-								<cite class={["so-foundation-testimonials-grid__name-featured"]}>{item.name}</cite>
-								{#if has(item.role)}
-									<span class={["so-foundation-testimonials-grid__role-featured", `so-foundation-testimonials-grid--tone-${variant_tone}`]}>{item.role}</span>
-								{/if}
-								{#if has(item.source)}
-									<span class={["so-foundation-testimonials-grid__source-featured", `so-foundation-testimonials-grid--tone-${variant_tone}`]}>{item.source}</span>
-								{/if}
+						<div class="testimonials__person">
+							{#if has(item.portrait)}<SoImage image={item.portrait} class="testimonials__portrait" />{/if}
+							<div class="testimonials__signature">
+								<cite class="testimonials__name">{item.name}</cite>
+								{#if has(item.role)}<span class="testimonials__role">{item.role}</span>{/if}
+								{#if has(item.source)}<span class="testimonials__source">{item.source}</span>{/if}
 							</div>
 						</div>
 					</li>
-				{/if}
-				{#if !has(item.featured)}
-					<li class={["so-foundation-testimonials-grid__card", so_o?.["card"], so_oi?.[item.id]?.["card"]]}>
-						<blockquote class={["so-foundation-testimonials-grid__quote-block"]}>
-							<SoIcon name={"quote"} class={["so-foundation-testimonials-grid__quote-mark"]} />
-							<p class={["so-foundation-testimonials-grid__quote", so_o?.["quote"], so_oi?.[item.id]?.["quote"]]}>{item.quote}</p>
-						</blockquote>
-						<div class={["so-foundation-testimonials-grid__person"]}>
-							{#if has(item.portrait)}
-								<SoImage image={item.portrait} class={["so-foundation-testimonials-grid__portrait"]} />
-							{/if}
-							<div class={["so-foundation-testimonials-grid__person-text"]}>
-								<cite class={["so-foundation-testimonials-grid__name"]}>{item.name}</cite>
-								{#if has(item.role)}
-									<span class={["so-foundation-testimonials-grid__role", `so-foundation-testimonials-grid--tone-${variant_tone}`]}>{item.role}</span>
-								{/if}
-								{#if has(item.source)}
-									<span class={["so-foundation-testimonials-grid__source", `so-foundation-testimonials-grid--tone-${variant_tone}`]}>{item.source}</span>
-								{/if}
-							</div>
-						</div>
-					</li>
-				{/if}
-			{/each}
-		</ul>
+				{/each}
+			</ul>
+		{/if}
 	</div>
 </section>
 
 <style>
-	:global(.so-foundation-testimonials-grid__card) {
-		gap: var(--so-space-lg);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+	.testimonials {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.testimonials:where(.testimonials--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.testimonials:where(.testimonials--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.testimonials__inner {
 		display: flex;
 		flex-direction: column;
-		min-width: 0;
-		padding-block-start: var(--so-space-lg);
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
-	:global(.so-foundation-testimonials-grid__card-featured) {
-		gap: var(--so-space-lg);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+
+	.testimonials__intro {
 		display: flex;
 		flex-direction: column;
-		min-width: 0;
-		padding-block-start: var(--so-space-lg);
+		gap: var(--so-space-xs);
+		max-width: 760px;
 	}
-	:global(.so-foundation-testimonials-grid__eyebrow) {
+	.testimonials__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -121,13 +102,10 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	:global(.so-foundation-testimonials-grid__grid) {
-		column-gap: var(--so-space-xl);
-		grid-template-columns: repeat(1, minmax(0, 1fr));
-		display: grid;
-		row-gap: var(--so-space-2xl);
+	:where(.testimonials--tone-inverse) .testimonials__eyebrow {
+		color: var(--so-color-accent);
 	}
-	:global(.so-foundation-testimonials-grid__heading) {
+	.testimonials__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -135,244 +113,130 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 	}
-	:global(.so-foundation-testimonials-grid__inner) {
-		gap: var(--so-space-2xl);
-		display: flex;
-		flex-direction: column;
-		margin-inline: auto;
-		max-width: var(--so-container-content);
-		width: 100%;
-	}
-	:global(.so-foundation-testimonials-grid__intro) {
-		gap: var(--so-space-xs);
-		display: flex;
-		flex-direction: column;
-		max-width: 760px;
-		text-align: start;
-	}
-	:global(.so-foundation-testimonials-grid__lead) {
-		font-family: var(--so-text-lead-family);
-		font-size: var(--so-text-lead-size);
-		line-height: var(--so-text-lead-line-height);
-		font-weight: var(--so-text-lead-weight);
-		letter-spacing: var(--so-text-lead-tracking);
-		text-transform: var(--so-text-lead-transform, none);
-		color: var(--so-color-muted);
+	.testimonials__lead {
 		margin-block-start: var(--so-space-xs);
 		max-width: 620px;
-	}
-	:global(.so-foundation-testimonials-grid__name) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		font-style: normal;
-		font-weight: 600;
-	}
-	:global(.so-foundation-testimonials-grid__name-featured) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		font-style: normal;
-		font-weight: 600;
-	}
-	:global(.so-foundation-testimonials-grid__person) {
-		gap: var(--so-space-sm);
-		align-items: start;
-		align-self: start;
-		display: flex;
-		flex-direction: row;
-		min-width: 0;
-		flex-wrap: nowrap;
-	}
-	:global(.so-foundation-testimonials-grid__person-featured) {
-		gap: var(--so-space-sm);
-		align-items: start;
-		align-self: start;
-		display: flex;
-		flex-direction: row;
-		min-width: 0;
-		flex-wrap: nowrap;
-	}
-	:global(.so-foundation-testimonials-grid__person-text) {
-		display: flex;
-		flex-direction: column;
-		min-width: 0;
-	}
-	:global(.so-foundation-testimonials-grid__person-text-featured) {
-		display: flex;
-		flex-direction: column;
-		min-width: 0;
-	}
-	:global(.so-foundation-testimonials-grid__portrait) {
-		aspect-ratio: 1/1;
-		border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
-		min-height: 0;
-		min-width: 44px;
-		object-fit: cover;
-		border-radius: var(--so-radius-pill);
-		width: 44px;
-	}
-	:global(.so-foundation-testimonials-grid__portrait-featured) {
-		aspect-ratio: 1/1;
-		border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
-		min-height: 0;
-		min-width: 44px;
-		object-fit: cover;
-		border-radius: var(--so-radius-pill);
-		width: 44px;
-	}
-	:global(.so-foundation-testimonials-grid__quote) {
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
-		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.testimonials--tone-inverse) .testimonials__lead {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+
+	.testimonials__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-2xl) var(--so-space-xl);
+	}
+
+	/* Quotes on hairlines rather than in boxes. */
+	.testimonials__card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		min-width: 0;
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+	}
+	.testimonials__quote-block {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-sm);
+		min-width: 0;
+	}
+	:where(.testimonials__quote-block) :global(.testimonials__mark) {
+		font-size: 1.375rem;
+		color: var(--so-color-accent);
+	}
+	:where(.testimonials__card--featured .testimonials__quote-block) :global(.testimonials__mark) {
+		font-size: 1.75rem;
+	}
+	.testimonials__quote {
 		max-width: 34em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
 	}
-	:global(.so-foundation-testimonials-grid__quote-block) {
-		gap: var(--so-space-sm);
-		align-items: start;
-		display: flex;
-		flex-direction: column;
-		min-width: 0;
-	}
-	:global(.so-foundation-testimonials-grid__quote-block-featured) {
-		gap: var(--so-space-sm);
-		align-items: start;
-		display: flex;
-		flex-direction: column;
-		min-width: 0;
-	}
-	:global(.so-foundation-testimonials-grid__quote-featured) {
+	/* The large quote in the heading face, a step down from a section heading. */
+	:where(.testimonials__card--featured) .testimonials__quote {
+		max-width: 24em;
 		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
+		font-size: calc(var(--so-text-h2-size) * 0.75);
+		line-height: 1.3;
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
-		font-size: calc(var(--so-text-h2-size) * 0.75);
-		line-height: 1.3;
-		max-width: 24em;
 	}
-	:global(.so-foundation-testimonials-grid__quote-mark) {
-		color: var(--so-color-accent);
-		font-size: 1.375rem;
+
+	.testimonials__person {
+		display: flex;
+		align-items: start;
+		align-self: start;
+		gap: var(--so-space-sm);
+		min-width: 0;
 	}
-	:global(.so-foundation-testimonials-grid__quote-mark-featured) {
-		color: var(--so-color-accent);
-		font-size: 1.75rem;
+	:where(.testimonials__person) :global(.testimonials__portrait) {
+		width: 44px;
+		min-width: 44px;
+		min-height: 0;
+		aspect-ratio: 1 / 1;
+		object-fit: cover;
+		border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+		border-radius: var(--so-radius-pill);
 	}
-	:global(.so-foundation-testimonials-grid__role) {
+	.testimonials__signature {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+	.testimonials__name {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: 600;
+		letter-spacing: var(--so-text-small-tracking);
+		font-style: normal;
+	}
+	.testimonials__role,
+	.testimonials__source {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-muted);
 	}
-	:global(.so-foundation-testimonials-grid__role-featured) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-	}
-	:global(.so-foundation-testimonials-grid__root) {
-		background: var(--so-color-background);
-		color: var(--so-color-text);
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
-	}
-	:global(.so-foundation-testimonials-grid__source) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-	}
-	:global(.so-foundation-testimonials-grid__source-featured) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-	}
-	:global(.so-foundation-testimonials-grid--tone-inverse.so-foundation-testimonials-grid__eyebrow) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-testimonials-grid--tone-inverse.so-foundation-testimonials-grid__lead) {
+	:where(.testimonials--tone-inverse) .testimonials__role,
+	:where(.testimonials--tone-inverse) .testimonials__source {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
-	:global(.so-foundation-testimonials-grid--tone-inverse.so-foundation-testimonials-grid__role) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-testimonials-grid--tone-inverse.so-foundation-testimonials-grid__role-featured) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-testimonials-grid--tone-inverse.so-foundation-testimonials-grid__root) {
-		background: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
-	}
-	:global(.so-foundation-testimonials-grid--tone-inverse.so-foundation-testimonials-grid__source) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-testimonials-grid--tone-inverse.so-foundation-testimonials-grid__source-featured) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-testimonials-grid--tone-muted.so-foundation-testimonials-grid__root) {
-		background: var(--so-color-surface-alt);
-	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:global(.so-foundation-testimonials-grid__card) {
-			display: grid;
-			grid-row: span 2 / span 2;
-			grid-template-rows: subgrid;
-		}
-		:global(.so-foundation-testimonials-grid__card-featured) {
-			grid-column: span 2 / span 2;
-			display: grid;
-			grid-row: span 2 / span 2;
-			grid-template-rows: subgrid;
-		}
-		:global(.so-foundation-testimonials-grid__grid) {
+
+	/* From tablet, each card takes two rows of the grid, so every signature in a row starts on one line. */
+	@media (min-width: 768px) {
+		.testimonials__grid {
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
 		}
+		.testimonials__card {
+			display: grid;
+			grid-row: span 2;
+			grid-template-rows: subgrid;
+		}
+		.testimonials__card:where(.testimonials__card--featured) {
+			grid-column: span 2;
+		}
 	}
+
 	@media (min-width: 1024px) {
-		:global(.so-foundation-testimonials-grid__card) {
-			display: grid;
-			grid-row: span 2 / span 2;
-			grid-template-rows: subgrid;
-		}
-		:global(.so-foundation-testimonials-grid__card-featured) {
-			grid-column: span 2 / span 2;
-			display: grid;
-			grid-row: span 2 / span 2;
-			grid-template-rows: subgrid;
-		}
-		:global(.so-foundation-testimonials-grid__grid) {
-			grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-		}
-		:global(.so-foundation-testimonials-grid__lead) {
+		.testimonials__lead {
 			margin-block-start: var(--so-space-md);
 		}
 	}
