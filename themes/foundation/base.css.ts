@@ -15,11 +15,11 @@ const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '
  */
 const SURFACES = `:where(
   [class*='--tone-'], li[class^='so-']:is(${ends('__card')}, ${ends('__plan')}, ${ends('__method')}), .so-surface,
-  .so-header, .so-form, .so-search, .so-table, .so-video-section, .so-overlay
+  .so-header, .so-form, .so-search, .so-video-section, .so-overlay
 ) { --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; }
 :where(
   ${ends('--tone-inverse')}, ${ends('-shell-footer--tone-default')},
-  .so-header--inverse, .so-form--inverse, .so-search--inverse, .so-table--inverse, .so-video-section--inverse
+  .so-header--inverse, .so-form--inverse, .so-search--inverse, .so-video-section--inverse
 ) {
   --so-surface-ink: var(--so-color-on-inverse);
   --so-surface-ink-text: var(--so-color-inverse);
