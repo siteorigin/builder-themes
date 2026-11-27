@@ -1,167 +1,139 @@
 <script>
-	import { has } from "../runtime/util.js";
-	import SoIcon from "../runtime/Icon.svelte";
-	import SoLink from "../runtime/Link.svelte";
+	/**
+	 * Callout: a tinted box that sets one note apart from the text around it. An icon heads a thin rule down the gutter
+	 * beside the heading, text and button; an eyebrow, when there is one, sits above them in the text's column.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		actionLabel = "Book a call",
+		icon = 'calendar',
+		eyebrow = '',
+		heading = 'Free first consultation',
+		headingLevel = 'h3',
+		text = 'Tell us about the rooms you have in mind and we will suggest a sensible next step, with no obligation.',
+		actionLabel = 'Book a call',
 		actionLink = null,
-		eyebrow = "",
-		heading = "Free first consultation",
-		headingLevel = "h3",
-		icon = "calendar",
-		text = "Tell us about the rooms you have in mind and we will suggest a sensible next step, with no obligation.",
-		variant_tone = "default",
+		variant_tone = 'default',
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
 	} = $props();
 </script>
 
-<div class={["so-foundation-block-callout__root", so_o?.["root"], `so-foundation-block-callout--tone-${variant_tone}`, className]} id={so_id}>
-	{#if has(eyebrow)}
-		<p class={["so-foundation-block-callout__eyebrow", `so-foundation-block-callout--tone-${variant_tone}`]}>{eyebrow}</p>
-	{/if}
-	<div class={["so-foundation-block-callout__gutter", so_o?.["icon"], `so-foundation-block-callout--tone-${variant_tone}`]}>
+<div class={['callout', `callout--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+	{#if has(eyebrow)}<p class="callout__eyebrow">{eyebrow}</p>{/if}
+	<div class={['callout__gutter', so_o?.icon]}>
 		{#if has(icon)}
-			<div class={["so-foundation-block-callout__icon-line"]}>
-				<SoIcon name={icon} class={["so-foundation-block-callout__icon"]} />
-			</div>
+			<div class="callout__icon-line"><SoIcon name={icon} class="callout__icon" /></div>
 		{/if}
-		<div class={["so-foundation-block-callout__rail"]}></div>
+		<div class="callout__rail"></div>
 	</div>
 	{#if has(heading) || has(text) || has(actionLabel)}
-		<div class={["so-foundation-block-callout__content"]}>
+		<div class="callout__content">
 			{#if has(heading)}
-				{#if headingLevel === "h1"}
-					<h1 class={["so-foundation-block-callout__heading", so_o?.["heading"]]}>{heading}</h1>
-				{:else if headingLevel === "h2"}
-					<h2 class={["so-foundation-block-callout__heading", so_o?.["heading"]]}>{heading}</h2>
-				{:else if headingLevel === "h4"}
-					<h4 class={["so-foundation-block-callout__heading", so_o?.["heading"]]}>{heading}</h4>
-				{:else if headingLevel === "h5"}
-					<h5 class={["so-foundation-block-callout__heading", so_o?.["heading"]]}>{heading}</h5>
-				{:else if headingLevel === "h6"}
-					<h6 class={["so-foundation-block-callout__heading", so_o?.["heading"]]}>{heading}</h6>
-				{:else}
-					<h3 class={["so-foundation-block-callout__heading", so_o?.["heading"]]}>{heading}</h3>
-				{/if}
+				<svelte:element this={headingLevel} class={['callout__heading', so_o?.heading]}>{heading}</svelte:element>
 			{/if}
-			{#if has(text)}
-				<p class={["so-foundation-block-callout__text", so_o?.["text"], `so-foundation-block-callout--tone-${variant_tone}`]}>{text}</p>
-			{/if}
+			{#if has(text)}<p class={['callout__text', so_o?.text]}>{text}</p>{/if}
 			{#if has(actionLabel)}
-				<SoLink link={actionLink} appearance={"primary"} class={["so-foundation-block-callout__action", so_o?.["action"]]}>{actionLabel}</SoLink>
+				<SoLink link={actionLink} appearance="primary" class={['callout__action', so_o?.action]}>{actionLabel}</SoLink>
 			{/if}
 		</div>
 	{/if}
 </div>
 
 <style>
-	:global(.so-foundation-block-callout__action) {
-		margin-block-start: var(--so-space-md);
+	/* Two columns at every width: the gutter, and the eyebrow over the content. */
+	.callout {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--so-space-xs) var(--so-space-sm);
+		container-type: inline-size;
+		width: 100%;
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background: color-mix(in srgb, var(--so-color-brand) 6%, var(--so-color-surface));
+		color: var(--so-color-text);
 	}
-	:global(.so-foundation-block-callout__content) {
-		gap: var(--so-space-xs);
-		align-items: start;
-		display: flex;
-		flex-direction: column;
-		min-width: 0;
+	.callout:where(.callout--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:global(.so-foundation-block-callout__eyebrow) {
+	.callout:where(.callout--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.callout__eyebrow {
+		grid-column: 2;
+		color: var(--so-color-brand);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-brand);
-		grid-column: 2;
 	}
-	:global(.so-foundation-block-callout__gutter) {
-		gap: var(--so-space-2xs);
-		align-items: center;
-		color: var(--so-color-brand);
+	:where(.callout--tone-inverse) .callout__eyebrow {
+		color: var(--so-color-accent);
+	}
+
+	.callout__gutter {
 		display: flex;
 		flex-direction: column;
-	}
-	:global(.so-foundation-block-callout__heading) {
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-h3-tracking);
-		text-transform: var(--so-text-h3-transform, none);
-	}
-	:global(.so-foundation-block-callout__icon-line) {
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-h3-tracking);
-		text-transform: var(--so-text-h3-transform, none);
 		align-items: center;
-		flex-shrink: 0;
-		justify-content: center;
-		display: flex;
-		flex-direction: row;
-		height: 1lh;
+		gap: var(--so-space-2xs);
+		color: var(--so-color-brand);
 	}
-	:global(.so-foundation-block-callout__rail) {
-		background: color-mix(in srgb, currentColor 18%, transparent);
+	:where(.callout--tone-inverse) .callout__gutter {
+		color: var(--so-color-accent);
+	}
+	/* One line of the heading tall, so the icon sits level with its first line. */
+	.callout__icon-line {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		height: 1lh;
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+	}
+	.callout__rail {
 		flex-grow: 1;
+		width: 1px;
 		margin-block-end: var(--so-space-2xs);
 		border-radius: var(--so-radius-pill);
-		width: 1px;
+		background: color-mix(in srgb, currentColor 18%, transparent);
 	}
-	:global(.so-foundation-block-callout__root) {
-		gap: var(--so-space-md);
-		background: color-mix(in srgb, var(--so-color-brand) 6%, var(--so-color-surface));
-		border: 0;
-		color: var(--so-color-text);
-		column-gap: var(--so-space-sm);
-		container-type: inline-size;
-		display: grid;
-		padding-block: var(--so-space-lg);
-		padding-inline: var(--so-space-lg);
-		border-radius: var(--so-radius-md);
-		row-gap: var(--so-space-xs);
-		width: 100%;
+
+	.callout__content {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-xs);
+		min-width: 0;
 	}
-	:global(.so-foundation-block-callout__text) {
-		color: var(--so-color-muted);
+	.callout__heading {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.callout__text {
 		max-width: 30em;
+		color: var(--so-color-muted);
 	}
-	:global(.so-foundation-block-callout--tone-inverse.so-foundation-block-callout__eyebrow) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-block-callout--tone-inverse.so-foundation-block-callout__gutter) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-block-callout--tone-inverse.so-foundation-block-callout__root) {
-		background: var(--so-color-inverse);
-		border: 0;
-		color: var(--so-color-on-inverse);
-	}
-	:global(.so-foundation-block-callout--tone-inverse.so-foundation-block-callout__text) {
+	:where(.callout--tone-inverse) .callout__text {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 	}
-	:global(.so-foundation-block-callout--tone-muted.so-foundation-block-callout__root) {
-		background: var(--so-color-surface-alt);
-		border: 0;
+	:where(.callout__content) :global(.callout__action) {
+		margin-block-start: var(--so-space-md);
 	}
-	@media (min-width: 768px) {
-		:global(.so-foundation-block-callout__root) {
-			grid-template-columns: auto minmax(0, 1fr);
-		}
-	}
-	@media (max-width: 767.98px) {
-		:global(.so-foundation-block-callout__root) {
-			grid-template-columns: auto minmax(0, 1fr);
-		}
-	}
+	/* In a narrow box the button takes the whole line. */
 	@container (width < 480px) {
-		:global(.so-foundation-block-callout__action) {
+		:where(.callout__content) :global(.callout__action) {
 			width: 100%;
 		}
 	}

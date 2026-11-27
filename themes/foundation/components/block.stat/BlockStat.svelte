@@ -1,92 +1,73 @@
 <script>
-	import { has } from "../runtime/util.js";
+	/**
+	 * Stat: one figure set large, with its unit beside it, what it counts below it, and a footnote at the card's foot
+	 * saying where the number comes from. The label comes first in the source, so a screen reader hears what is counted
+	 * before the number; the figure is moved above it on screen.
+	 */
+	import { has } from '../runtime/util.js';
 
 	let {
-		footnote = "For most projects. We agree your schedule with you at the start.",
-		label = "First meeting to final drawings",
-		unit = "weeks",
-		value = "6–10",
-		variant_tone = "default",
+		value = '6–10',
+		unit = 'weeks',
+		label = 'First meeting to final drawings',
+		footnote = 'For most projects. We agree your schedule with you at the start.',
+		variant_tone = 'default',
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
 	} = $props();
 </script>
 
-<div class={["so-foundation-block-stat__root", so_o?.["root"], `so-foundation-block-stat--tone-${variant_tone}`, className]} id={so_id}>
-	<dl class={["so-foundation-block-stat__figure"]}>
-		<dt class={["so-foundation-block-stat__label", so_o?.["label"], `so-foundation-block-stat--tone-${variant_tone}`]}>{label}</dt>
-		<dd class={["so-foundation-block-stat__figure-value"]}>
-			<span class={["so-foundation-block-stat__value", so_o?.["value"]]}>{value}</span>
-			{#if has(unit)}
-				<span class={["so-foundation-block-stat__unit", so_o?.["unit"], `so-foundation-block-stat--tone-${variant_tone}`]}>{unit}</span>
-			{/if}
+<div class={['stat', `stat--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+	<dl class="stat__figure">
+		{#if has(label)}<dt class={['stat__label', so_o?.label]}>{label}</dt>{/if}
+		<dd class="stat__reading">
+			<span class={['stat__value', so_o?.value]}>{value}</span>
+			{#if has(unit)}<span class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
 		</dd>
 	</dl>
 	{#if has(footnote)}
-		<p class={["so-foundation-block-stat__footnote", so_o?.["footnote"], `so-foundation-block-stat--tone-${variant_tone}`]}>{footnote}</p>
+		<p class={['stat__footnote', so_o?.footnote]}>{footnote}</p>
 	{/if}
 </div>
 
 <style>
-	:global(.so-foundation-block-stat__figure) {
-		gap: var(--so-space-xs);
+	.stat {
 		display: flex;
 		flex-direction: column;
+		flex-grow: 1;
+		gap: var(--so-space-lg);
+		width: 100%;
+		padding: var(--so-space-lg);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
 	}
-	:global(.so-foundation-block-stat__figure-value) {
+	.stat:where(.stat--tone-muted) {
+		border: 0;
+		background: var(--so-color-surface-alt);
+	}
+	.stat:where(.stat--tone-inverse) {
+		border: 0;
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.stat__figure {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+	}
+	/* The figure reads first on screen, its unit on the same baseline. */
+	.stat__reading {
+		display: flex;
+		flex-wrap: wrap;
 		align-items: baseline;
 		column-gap: var(--so-space-xs);
-		display: flex;
-		flex-direction: row;
 		order: -1;
-		flex-wrap: wrap;
 	}
-	:global(.so-foundation-block-stat__footnote) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-		margin-block-start: auto;
-		max-width: 34em;
-	}
-	:global(.so-foundation-block-stat__label) {
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
-		font-weight: var(--so-text-body-weight);
-		letter-spacing: var(--so-text-body-tracking);
-		text-transform: var(--so-text-body-transform, none);
-		color: var(--so-color-muted);
-		max-width: 28em;
-		text-wrap: pretty;
-	}
-	:global(.so-foundation-block-stat__root) {
-		gap: var(--so-space-lg);
-		background: var(--so-color-surface);
-		border: var(--so-border-default);
-		color: var(--so-color-text);
-		flex-grow: 1;
-		display: flex;
-		flex-direction: column;
-		padding-block: var(--so-space-lg);
-		padding-inline: var(--so-space-lg);
-		border-radius: var(--so-radius-lg);
-		width: 100%;
-	}
-	:global(.so-foundation-block-stat__unit) {
-		font-family: var(--so-text-lead-family);
-		font-size: var(--so-text-lead-size);
-		line-height: var(--so-text-lead-line-height);
-		font-weight: var(--so-text-lead-weight);
-		letter-spacing: var(--so-text-lead-tracking);
-		text-transform: var(--so-text-lead-transform, none);
-		color: var(--so-color-muted);
-	}
-	:global(.so-foundation-block-stat__value) {
+	.stat__value {
 		font-family: var(--so-text-stat-family);
 		font-size: var(--so-text-stat-size);
 		line-height: var(--so-text-stat-line-height);
@@ -95,22 +76,40 @@
 		text-transform: var(--so-text-stat-transform, none);
 		font-variant-numeric: tabular-nums;
 	}
-	:global(.so-foundation-block-stat--tone-inverse.so-foundation-block-stat__footnote) {
+	.stat__unit {
+		color: var(--so-color-muted);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+	}
+	.stat__label {
+		max-width: 28em;
+		color: var(--so-color-muted);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+		text-wrap: pretty;
+	}
+	.stat__footnote {
+		max-width: 34em;
+		margin-block-start: auto;
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+	}
+	:where(.stat--tone-inverse) .stat__unit,
+	:where(.stat--tone-inverse) .stat__label,
+	:where(.stat--tone-inverse) .stat__footnote {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
-	}
-	:global(.so-foundation-block-stat--tone-inverse.so-foundation-block-stat__label) {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
-	}
-	:global(.so-foundation-block-stat--tone-inverse.so-foundation-block-stat__root) {
-		background: var(--so-color-inverse);
-		border: 0;
-		color: var(--so-color-on-inverse);
-	}
-	:global(.so-foundation-block-stat--tone-inverse.so-foundation-block-stat__unit) {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
-	}
-	:global(.so-foundation-block-stat--tone-muted.so-foundation-block-stat__root) {
-		background: var(--so-color-surface-alt);
-		border: 0;
 	}
 </style>

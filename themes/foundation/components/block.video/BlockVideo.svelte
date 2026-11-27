@@ -6,16 +6,23 @@
 	 * The player (../runtime/VideoPlayer.svelte) shows a Play button that names the video and its host, and loads
 	 * the host's player only when a visitor presses it. An empty or unsupported address shows no player.
 	 */
+	import { has } from '../runtime/util.js';
 	import VideoPlayer from '../runtime/VideoPlayer.svelte';
 
-	let { title = '', url = '', caption = '', variant = 'default', class: className = '' } = $props();
-	const text = (v) => (typeof v === 'string' ? v : '');
-	const captionText = $derived(text(caption).trim());
+	let {
+		title = '',
+		url = '',
+		caption = '',
+		variant_tone = 'default',
+		so_o = undefined,
+		so_id = undefined,
+		class: className = ''
+	} = $props();
 </script>
 
-<figure class={['so-video-block', 'so-video-block--' + variant, className]}>
-	<VideoPlayer url={text(url)} title={text(title)} />
-	{#if captionText}<figcaption class="so-video-block__caption">{caption}</figcaption>{/if}
+<figure class={['so-video-block', `so-video-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+	<VideoPlayer {url} {title} />
+	{#if has(caption)}<figcaption class="so-video-block__caption">{caption}</figcaption>{/if}
 </figure>
 
 <style>
@@ -30,20 +37,18 @@
 		max-width: 100%;
 		margin: 0;
 	}
-	.so-video-block--card {
-		padding-block: var(--so-space-md);
-		padding-inline: var(--so-space-md);
-		background: var(--so-color-surface);
-		color: var(--so-color-text);
+	.so-video-block:where(.so-video-block--tone-card) {
+		padding: var(--so-space-md);
 		border: var(--so-border-default);
 		border-radius: var(--so-radius-lg);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
 	}
-	.so-video-block--inverse {
-		padding-block: var(--so-space-md);
-		padding-inline: var(--so-space-md);
+	.so-video-block:where(.so-video-block--tone-inverse) {
+		padding: var(--so-space-md);
+		border-radius: var(--so-radius-lg);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
-		border-radius: var(--so-radius-lg);
 	}
 	.so-video-block__caption {
 		font-size: var(--so-text-small-size);
