@@ -1,12 +1,12 @@
 <script>
 	/**
-	 * Site search: visitors search the titles and content of the site's pages and go to the one they want.
-	 * Foundation theme code component. Props are edited in SiteOrigin Builder; the pages it finds are the
-	 * site's pages that are not hidden from site search, indexed each time the site is generated.
+	 * Site search: visitors search the titles and content of the site's pages and go to the one they want. The pages
+	 * it finds are the site's pages that are not hidden from site search, indexed each time the site is generated.
 	 */
 	import { onDestroy, onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
+	import { has } from '../runtime/util.js';
 	import { loadPages, searchPages, searchWords } from '../runtime/site-search.js';
 	import { fill, fillParts, visitorText } from '../runtime/visitor-text.js';
 
@@ -20,7 +20,9 @@
 		clearLabel = 'Clear search',
 		emptyMessage = '',
 		noResultsMessage = '',
-		variant = 'default',
+		variant_tone = 'default',
+		so_o = undefined,
+		so_id = undefined,
 		class: className = ''
 	} = $props();
 
@@ -110,6 +112,7 @@
 		search();
 	});
 
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const shown = $derived(found ? found.results.length : 0);
 	// What the search says on its own, in the language of the page.
 	const text = visitorText();
@@ -119,17 +122,17 @@
 	);
 </script>
 
-<section class={['so-search', 'so-search--' + variant, className]}>
+<section class={['so-search', 'so-section', `so-search--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
 	<div class="so-search__inner">
-		{#if eyebrow || heading || lead}
+		{#if hasIntro}
 			<div class="so-search__intro">
-				{#if eyebrow}<p class="so-search__eyebrow">{eyebrow}</p>{/if}
-				{#if heading}<h2 class="so-search__heading" id={uid + '-heading'}>{heading}</h2>{/if}
-				{#if lead}<p class="so-search__lead">{lead}</p>{/if}
+				{#if has(eyebrow)}<p class="so-search__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}<h2 class="so-search__heading" id={uid + '-heading'}>{heading}</h2>{/if}
+				{#if has(lead)}<p class="so-search__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		<div class="so-search__body">
-			<form class="so-search__form" role="search" aria-labelledby={heading ? uid + '-heading' : undefined} aria-label={heading ? undefined : text().searchLandmark} onsubmit={submit}>
+			<form class="so-search__form" role="search" aria-labelledby={has(heading) ? uid + '-heading' : undefined} aria-label={has(heading) ? undefined : text().searchLandmark} onsubmit={submit}>
 				<label class="so-search__label" for={uid + '-q'}>{label || text().searchLabel}</label>
 				<!-- The magnifier, the query, the clear button and the submit are one shape, as PageSugar's search-query-field. -->
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -152,7 +155,7 @@
 					<!-- Only while there is something to clear; Escape does the same from the keyboard. -->
 					{#if query}<button class="so-search__clear" type="button" aria-label={String(clearLabel ?? '').trim() || 'Clear search'} onclick={clear}
 						><span class="so-search__clear-mark"
-							><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m4.5 4.5 7 7m0-7-7 7" /></svg></span
+							><svg class="so-search__cross" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m4.5 4.5 7 7m0-7-7 7" /></svg></span
 						></button
 					>{/if}
 					<!-- In a narrow box the label gives way to an arrow, and stays the button's name. -->
@@ -169,11 +172,11 @@
 						<li class="so-search__result">
 							<a class="so-search__link" href={resolve(result.route)}>
 								<!-- One span, so the title's words and its marks flow as one line of text inside the link. -->
-								<span>{#each result.title as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
+								<span>{#each result.title as part}{#if part.mark}<mark class="so-search__mark">{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
 							</a>
 							{#if result.excerpt.length}
 								<p class="so-search__excerpt">
-									{#each result.excerpt as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}
+									{#each result.excerpt as part}{#if part.mark}<mark class="so-search__mark">{part.text}</mark>{:else}{part.text}{/if}{/each}
 								</p>
 							{/if}
 						</li>
@@ -203,15 +206,15 @@
 	}
 	/* Searching needs the page's scripts: where none run (<html> never takes so-js), a form that finds nothing is left
 	   out. The weight of an id no element has outweighs a placement's own (important) styles. */
-	:global(:root:not(.so-js)) .so-search:not(#so-no-js) {
+	:where(:global(:root:not(.so-js))) .so-search:not(#so-no-js) {
 		display: none !important;
 	}
-	.so-search--muted {
+	.so-search:where(.so-search--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}
 	/* On a dark section the box is a step above the ground rather than a white hole in it, and its quieter text is a
 	   solid mix rather than an opacity. */
-	.so-search--inverse {
+	.so-search:where(.so-search--tone-inverse) {
 		--so-search-ink: var(--so-color-on-inverse);
 		--so-search-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 		--so-search-field: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
@@ -242,7 +245,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.so-search--inverse .so-search__eyebrow {
+	:where(.so-search--tone-inverse) .so-search__eyebrow {
 		color: var(--so-color-accent);
 	}
 	.so-search__heading {
@@ -296,18 +299,15 @@
 		border-radius: var(--so-radius-pill);
 		background: var(--so-search-field);
 		cursor: text;
-		transition:
-			border-color 150ms cubic-bezier(0.2, 0, 0, 1),
-			box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	/* Hover: the edge a step darker, as on every field of the theme. */
 	@media (hover: hover) {
-		.so-search__row:hover {
+		.so-search__row:where(:hover) {
 			border-color: var(--so-search-edge-hover);
 		}
 	}
 	/* The theme's focus ring goes round the whole shape while the query has focus; the buttons ring themselves. */
-	.so-search__row:has(.so-search__input:focus-visible) {
+	.so-search__row:where(:has(.so-search__input:focus-visible)) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
@@ -323,15 +323,16 @@
 		min-width: 0;
 		min-height: 46px;
 		margin: 0;
-		padding: 0 var(--so-space-2xs);
+		padding-block: 0;
+		padding-inline: var(--so-space-2xs);
 		border: 0;
 		background: transparent;
 		color: var(--so-search-ink);
 		/* At least 16px, so phones do not zoom in when the box is tapped. */
 		font: inherit;
-		font-size: max(1rem, 16px);
+		font-size: max(var(--so-text-body-size), 16px);
 	}
-	.so-search__input:focus-visible {
+	.so-search__input:where(:focus-visible) {
 		outline: none;
 	}
 	.so-search__input::placeholder {
@@ -363,39 +364,35 @@
 		place-items: center;
 		width: 28px;
 		height: 28px;
-		border-radius: 50%;
-		transition:
-			background-color 150ms cubic-bezier(0.2, 0, 0, 1),
-			color 150ms cubic-bezier(0.2, 0, 0, 1);
+		border-radius: var(--so-radius-pill);
 	}
-	.so-search__clear-mark svg {
+	.so-search__cross {
 		width: 0.875rem;
 		height: 0.875rem;
 	}
 	@media (hover: hover) {
-		.so-search__clear:hover .so-search__clear-mark {
+		:where(.so-search__clear:hover) .so-search__clear-mark {
 			background: color-mix(in srgb, var(--so-search-ink) 7%, transparent);
 			color: var(--so-search-ink);
 		}
 	}
-	.so-search__clear:focus-visible {
+	.so-search__clear:where(:focus-visible) {
 		outline: none;
 	}
-	.so-search__clear:focus-visible .so-search__clear-mark {
+	:where(.so-search__clear:focus-visible) .so-search__clear-mark {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	/* Seated in the row, the button changes tone and presses, but does not lift out of it. A long label wraps within
 	   two fifths of the row rather than squeezing the query. Its focus ring sits in the row's inset, clear of its edge. */
-	.so-search__button,
-	.so-search__button:hover {
+	.so-search__button {
 		flex: 0 1 auto;
 		max-width: 40%;
 		min-height: 46px;
 		border-radius: max(0px, calc(var(--so-radius-pill) - var(--so-space-2xs) - 1px));
 		box-shadow: none;
 	}
-	.so-search__button:focus-visible {
+	.so-search__button:where(:focus-visible) {
 		outline-offset: 1px;
 	}
 	.so-search__arrow {
@@ -403,7 +400,7 @@
 		width: 1.125rem;
 		height: 1.125rem;
 	}
-	.so-search__arrow:dir(rtl) {
+	.so-search__arrow:where(:dir(rtl)) {
 		transform: scaleX(-1);
 	}
 	/* Under 24rem the label gives way to an arrow in a round button, and stays its name for screen readers. */
@@ -434,13 +431,11 @@
 	.so-search__status {
 		margin: 0;
 	}
-	.so-search__status:not(:empty) {
+	.so-search__status:where(:not(:empty)) {
 		margin-block-start: var(--so-space-md);
 	}
 	.so-search__results {
-		list-style: none;
-		margin: var(--so-space-md) 0 0;
-		padding: 0;
+		margin-block-start: var(--so-space-md);
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
@@ -448,14 +443,14 @@
 	.so-search__result {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xs, 0.25rem);
+		gap: var(--so-space-2xs);
 		padding-block-end: var(--so-space-md);
-		border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	/* The last result ends the list: no rule under it to separate it from nothing. */
-	.so-search__result:last-child {
+	.so-search__result:where(:last-child) {
 		padding-block-end: 0;
-		border-bottom: 0;
+		border-block-end: 0;
 	}
 	/* A title, not prose: no underline at rest, one under the pointer, where the click lands. */
 	.so-search__link {
@@ -474,14 +469,13 @@
 		text-decoration-thickness: max(1px, 0.0625em);
 		text-underline-offset: 0.18em;
 		text-decoration-color: transparent;
-		transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	@media (hover: hover) {
-		.so-search__link:hover {
+		.so-search__link:where(:hover) {
 			text-decoration-color: currentColor;
 		}
 	}
-	.so-search__link:focus-visible {
+	.so-search__link:where(:focus-visible) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
@@ -491,14 +485,29 @@
 		color: var(--so-search-muted);
 		overflow-wrap: anywhere;
 	}
-	.so-search mark {
+	.so-search__mark {
 		background: color-mix(in srgb, var(--so-color-accent) 20%, transparent);
 		color: inherit;
-		border-radius: 2px;
+		border-radius: calc(var(--so-radius-sm) / 3);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.so-search__row {
+			transition:
+				border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+				box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		.so-search__clear-mark {
+			transition:
+				background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+				color 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		.so-search__link {
+			transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
 	}
 	/* Forced colours drop fills and shadows: the focus ring round the box becomes a system-colour outline. */
 	@media (forced-colors: active) {
-		.so-search__row:has(.so-search__input:focus-visible) {
+		.so-search__row:where(:has(.so-search__input:focus-visible)) {
 			outline-color: Highlight;
 		}
 	}
