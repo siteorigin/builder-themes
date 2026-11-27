@@ -1,0 +1,181 @@
+{
+	"componentId": "media.carousel",
+	"contractVersion": 1,
+	"name": "Carousel",
+	"description": "Images with optional captions in a row that scrolls sideways a slide at a time, by swiping or with Previous and Next buttons. Each slide can link to a page, such as a case study. Shows one, two or three slides at once on a desktop. Use for a portfolio, a product tour or the photos of one project.",
+	"category": "media",
+	"tags": [
+		"carousel",
+		"slider",
+		"slides",
+		"slideshow",
+		"swipe",
+		"images",
+		"photos",
+		"portfolio",
+		"case study",
+		"product tour",
+		"tour",
+		"work"
+	],
+	"icon": "gallery-horizontal-end",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Featured projects"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"slides": {
+			"type": "list",
+			"label": "Slides",
+			"itemLabel": "Slide",
+			"fields": {
+				"image": {
+					"type": "image",
+					"label": "Image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"caption": {
+					"type": "string",
+					"label": "Caption",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 24,
+			"titleField": "caption"
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"slide": {
+			"nodeId": "slide",
+			"label": "Slide",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Image",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Three at a time"
+				},
+				"two-columns": {
+					"label": "Two at a time"
+				},
+				"one-column": {
+					"label": "One at a time"
+				}
+			}
+		}
+	}
+}

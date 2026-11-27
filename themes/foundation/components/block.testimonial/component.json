@@ -1,0 +1,152 @@
+{
+	"componentId": "block.testimonial",
+	"contractVersion": 1,
+	"name": "Testimonial card",
+	"description": "One quote from a client with their name, what they had done and a portrait or their initials, plus an optional link to where the quote first appeared and a disclosure. Set as a card for a grid or as a large featured quote. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"category": "social-proof",
+	"tags": [
+		"testimonial",
+		"quote",
+		"review",
+		"client",
+		"feedback",
+		"card",
+		"block"
+	],
+	"icon": "message-square-quote",
+	"properties": {
+		"quote": {
+			"type": "string",
+			"label": "Quote",
+			"default": "We had a narrow terrace and no idea what to do with the back room. After the site visit we had a plan and a fixed fee, and ten weeks later a kitchen we actually cook in.",
+			"multiline": true
+		},
+		"name": {
+			"type": "string",
+			"label": "Name",
+			"default": "Amelia Hart"
+		},
+		"role": {
+			"type": "string",
+			"label": "Role or project",
+			"default": "Kitchen and dining room, Ashford"
+		},
+		"portrait": {
+			"type": "image",
+			"label": "Portrait",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"initials": {
+			"type": "string",
+			"label": "Initials",
+			"default": "AH",
+			"description": "Shown in a disc in place of the portrait when there is none."
+		},
+		"sourceLabel": {
+			"type": "string",
+			"label": "Source link label",
+			"default": "",
+			"description": "Where the quote first appeared, such as a review or a case study."
+		},
+		"sourceLink": {
+			"type": "link",
+			"label": "Source link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"disclosure": {
+			"type": "string",
+			"label": "Disclosure",
+			"default": "A sample testimonial: replace it with a client’s own words, used with their permission.",
+			"multiline": true
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"quote": {
+			"nodeId": "quote",
+			"label": "Quote",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"attribution": {
+			"nodeId": "attribution",
+			"label": "Attribution",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"portrait": {
+			"nodeId": "portrait",
+			"label": "Portrait",
+			"styleControls": [
+				"width",
+				"radius"
+			]
+		},
+		"source": {
+			"nodeId": "source",
+			"label": "Source link"
+		}
+	},
+	"variantAxes": {
+		"size": {
+			"label": "Size",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Card"
+				},
+				"featured": {
+					"label": "Featured quote"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Card"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A bakery customer’s note about a wedding cake",
+			"props": {
+				"quote": "The lemon and elderflower cake fed sixty guests, arrived on time and perfectly level, and three people asked for the bakery’s name before the speeches.",
+				"name": "Ellie Marsh",
+				"role": "Wedding cake, June 2026",
+				"initials": "EM"
+			}
+		}
+	],
+	"insertAs": "element"
+}

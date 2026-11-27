@@ -1,0 +1,84 @@
+{
+	"componentId": "media.video",
+	"contractVersion": 1,
+	"name": "Video",
+	"description": "One YouTube or Vimeo video in a widescreen frame that fits every screen, under an optional heading. Paste the address of a single video. Visitors see a Play button naming the video and its host; the host’s player loads from YouTube or Vimeo only when they press it. Use for a studio tour, a product demo or a talk.",
+	"category": "media",
+	"tags": [
+		"video",
+		"youtube",
+		"vimeo",
+		"embed",
+		"film",
+		"movie",
+		"clip",
+		"player",
+		"watch",
+		"tour",
+		"studio tour",
+		"demo",
+		"media"
+	],
+	"icon": "video",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Take a look around"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"title": {
+			"type": "string",
+			"label": "Video title",
+			"default": "",
+			"maxLength": 200,
+			"description": "What the video is, such as “Tour of our studio”. Screen readers announce it, and the Play button shows it."
+		},
+		"url": {
+			"type": "string",
+			"label": "Video address",
+			"default": "",
+			"maxLength": 2048,
+			"description": "The address of one YouTube or Vimeo video, such as https://www.youtube.com/watch?v=… or https://vimeo.com/…. Visitors’ browsers load the player from that site when they press Play."
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Video section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"hidden"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

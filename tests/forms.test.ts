@@ -4,15 +4,11 @@
  */
 import { describe, expect, it } from 'vitest';
 import { compile } from 'svelte/compiler';
-import {
-  contactForm,
-  formRefusesClashes,
-  formRefusesUnchoosable,
-  namesFormFields,
-  offersFormChoices,
-  readsFormServices,
-  signupForm
-} from '@themes/foundation/form';
+import { formRefusesClashes, formRefusesUnchoosable, namesFormFields, offersFormChoices, readsFormServices } from '@catalogue/foundation/form';
+import { loadComponent } from '@themes/foundation/components';
+
+const contactForm = loadComponent('contact.form');
+const signupForm = loadComponent('block.signup');
 
 describe.each([contactForm, signupForm].map((d) => [d.componentId, d] as const))('%s', (_id, def) => {
   it('keeps the source the editor recognises', () => {

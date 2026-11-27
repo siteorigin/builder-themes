@@ -1,0 +1,73 @@
+{
+	"componentId": "block.video",
+	"contractVersion": 1,
+	"name": "Compact video",
+	"description": "One YouTube or Vimeo video that fills the width it is given, with an optional caption. Paste the address of a single video; the host’s player loads only when a visitor presses Play. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"category": "media",
+	"tags": [
+		"video",
+		"youtube",
+		"vimeo",
+		"embed",
+		"clip",
+		"player",
+		"compact",
+		"block",
+		"column"
+	],
+	"icon": "square-play",
+	"insertAs": "element",
+	"properties": {
+		"title": {
+			"type": "string",
+			"label": "Video title",
+			"default": "",
+			"maxLength": 200,
+			"description": "What the video is, such as “Tour of our studio”. Screen readers announce it, and the Play button shows it."
+		},
+		"url": {
+			"type": "string",
+			"label": "Video address",
+			"default": "",
+			"maxLength": 2048,
+			"description": "The address of one YouTube or Vimeo video, such as https://www.youtube.com/watch?v=… or https://vimeo.com/…. Visitors’ browsers load the player from that site when they press Play."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"maxLength": 300
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Video",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"color",
+				"radius",
+				"hidden"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Plain"
+				},
+				"card": {
+					"label": "Card"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

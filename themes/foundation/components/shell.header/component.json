@@ -1,0 +1,185 @@
+{
+	"componentId": "shell.header",
+	"contractVersion": 1,
+	"name": "Header",
+	"description": "Site name or logo, navigation links, an optional action, an optional notice bar shown on every page with the header (a closure, holiday hours or an announcement) and a working mobile menu.",
+	"category": "shell",
+	"tags": [
+		"header",
+		"navigation",
+		"menu",
+		"nav",
+		"logo",
+		"notice",
+		"announcement"
+	],
+	"icon": "panel-top",
+	"properties": {
+		"siteName": {
+			"type": "string",
+			"label": "Site name",
+			"default": "Studio"
+		},
+		"logo": {
+			"type": "image",
+			"label": "Logo",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"showSiteName": {
+			"type": "boolean",
+			"label": "Show site name",
+			"default": true,
+			"description": "With a logo, turn this off to show the logo alone."
+		},
+		"logoSize": {
+			"type": "enum",
+			"label": "Logo size",
+			"default": "medium",
+			"options": [
+				{
+					"value": "small",
+					"label": "Small"
+				},
+				{
+					"value": "medium",
+					"label": "Medium"
+				},
+				{
+					"value": "large",
+					"label": "Large"
+				}
+			],
+			"description": "How tall the logo shows: small for a wide wordmark, large for a compact mark."
+		},
+		"links": {
+			"type": "list",
+			"label": "Navigation",
+			"itemLabel": "Link",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Page"
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"sub": {
+					"type": "boolean",
+					"label": "Show under the link above",
+					"default": false,
+					"description": "In the submenu of the nearest top-level link above."
+				}
+			},
+			"default": [],
+			"max": 10,
+			"titleField": "label"
+		},
+		"ctaLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"ctaLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
+		"ctaStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "primary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Filled button"
+				},
+				{
+					"value": "secondary",
+					"label": "Outlined button"
+				}
+			],
+			"group": "Action"
+		},
+		"notice": {
+			"type": "string",
+			"label": "Notice text",
+			"default": "",
+			"maxLength": 160,
+			"description": "A sentence or two, shown in a bar above the header on every page that shows the header. Clear it to remove the notice and its link.",
+			"group": "Notice"
+		},
+		"noticeLabel": {
+			"type": "string",
+			"label": "Notice link label",
+			"default": "",
+			"maxLength": 40,
+			"group": "Notice"
+		},
+		"noticeLink": {
+			"type": "link",
+			"label": "Notice link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Notice"
+		},
+		"surface": {
+			"type": "enum",
+			"label": "Background",
+			"default": "background",
+			"options": [
+				{
+					"value": "background",
+					"label": "Page background"
+				},
+				{
+					"value": "surface",
+					"label": "Cards and panels"
+				},
+				{
+					"value": "subtle",
+					"label": "Alternate background"
+				},
+				{
+					"value": "inverse",
+					"label": "Dark"
+				}
+			]
+		},
+		"sticky": {
+			"type": "boolean",
+			"label": "Stick to top while scrolling",
+			"default": true
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Header",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"border",
+				"shadow",
+				"backdropBlur",
+				"hidden"
+			]
+		}
+	}
+}

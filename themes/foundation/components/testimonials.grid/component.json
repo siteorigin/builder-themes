@@ -1,0 +1,255 @@
+{
+	"componentId": "testimonials.grid",
+	"contractVersion": 1,
+	"name": "Testimonials",
+	"description": "Quotes from clients with attribution, where the quote came from, and an optional portrait. One quote can be set large across two columns.",
+	"category": "social-proof",
+	"tags": [
+		"testimonials",
+		"reviews",
+		"quotes",
+		"clients",
+		"feedback",
+		"social proof"
+	],
+	"icon": "quote",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Client notes"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What clients say once the builders have gone"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Illustrative quotes for a sample studio. Replace them with your clients’ own words, and say where each one came from.",
+			"multiline": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Testimonials",
+			"itemLabel": "Testimonial",
+			"fields": {
+				"quote": {
+					"type": "string",
+					"label": "Quote",
+					"default": "A short quote from a client, in their own words.",
+					"multiline": true,
+					"required": true
+				},
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Client name"
+				},
+				"role": {
+					"type": "string",
+					"label": "Role",
+					"default": ""
+				},
+				"source": {
+					"type": "string",
+					"label": "Source",
+					"default": "",
+					"description": "Where and when the quote was given, such as \"Client survey, May 2026\", so readers can tell a real quote from marketing copy."
+				},
+				"portrait": {
+					"type": "image",
+					"label": "Portrait",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"featured": {
+					"type": "boolean",
+					"label": "Set large",
+					"default": false,
+					"description": "Set this quote large across two columns. Use it on the first quote, and on one quote only; it fills its rows best when the number of quotes plus one is a multiple of three."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"quote": "We had three builders price the drawings, and their figures came back within two per cent of each other. That is what the design fee paid for.",
+					"name": "Amelia Hart",
+					"role": "Homeowner, Ashford",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "The fee we agreed at the first meeting was the fee on the final invoice.",
+					"name": "Daniel Okafor",
+					"role": "Owner, Copperline Café",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "Eight weeks from the first site visit to final drawings, which is what they told us at the start.",
+					"name": "Priya Raman",
+					"role": "Founder, Fernhill Yoga",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-4",
+					"quote": "They asked how we actually cook before drawing a single cupboard. The kitchen works because of it.",
+					"name": "Ruth Avery",
+					"role": "Homeowner, Millbrook",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-5",
+					"quote": "Calm, organised and honest about what our budget could and could not do.",
+					"name": "Sofia Brennan",
+					"role": "Practice manager, Old Mill Physio",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			],
+			"max": 12,
+			"titleField": "name"
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Grid",
+			"styleControls": [
+				"gridTemplate",
+				"gridAutoFlow",
+				"gap"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow"
+			]
+		},
+		"quote": {
+			"nodeId": "quote",
+			"label": "Quote",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"featuredCard": {
+			"nodeId": "featuredCard",
+			"label": "Large testimonial",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow"
+			]
+		},
+		"featuredQuote": {
+			"nodeId": "featuredQuote",
+			"label": "Large quote",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"default": "muted",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

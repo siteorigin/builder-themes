@@ -1,7 +1,6 @@
 /**
  * Development-only compatibility fixture: an alternate implementation of the Foundation contracts.
- * Same componentIds, properties, parts, slots and variants; different tokens and at least one changed
- * internal layout. It exists to exercise theme switching and is never offered in packaged builds.
+ * Same componentIds, properties, parts, slots and variants; different tokens. It exists to exercise theme switching and is never offered in packaged builds.
  */
 import type { TokenDef } from '@shared/types';
 import { createPack } from '@catalogue/dsl';
@@ -29,21 +28,7 @@ export function makeAltPack(base: AuthoredPack): AuthoredPack {
     tokens: meta.tokens.map((t) => (t.id in TOKEN_CHANGES ? { ...t, value: TOKEN_CHANGES[t.id] } : t)),
     devOnly: true
   });
-  const components = baseComponents.map((d) => {
-    const c = alt.adopt(d);
-    if (c.componentId === 'hero.split' && c.tree) {
-      // Changed internal layout: media stacked above centered copy, same public parts.
-      const grid = c.tree.nodes['grid'];
-      if (grid?.kind === 'element') {
-        grid.styles = { base: { layout: 'stack', gap: { token: 'space.2xl' }, align: 'center', textAlign: 'center' } };
-        grid.children = [...grid.children].reverse();
-      }
-      const media = c.tree.nodes['media'];
-      if (media) media.styles = { base: { aspectRatio: '16/9', radius: { token: 'radius.lg' }, objectFit: 'cover' } };
-      const content = c.tree.nodes['content'];
-      if (content) content.styles = { base: { layout: 'stack', gap: { token: 'space.lg' }, align: 'center', maxWidth: '760px' } };
-    }
-    return c;
-  });
+  // Same Svelte components, different tokens: a switch to it keeps every placement and changes how it looks.
+  const components = baseComponents.map((d) => alt.adopt(d));
   return alt.define(components);
 }

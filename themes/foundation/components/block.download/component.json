@@ -1,0 +1,229 @@
+{
+	"componentId": "block.download",
+	"contractVersion": 1,
+	"name": "Downloads",
+	"description": "Files to download, such as a menu, a price list or a form, each a row with the file’s format, name and size and an optional line on what is in it. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"category": "content",
+	"tags": [
+		"download",
+		"file",
+		"document",
+		"pdf",
+		"brochure",
+		"menu",
+		"price list",
+		"form",
+		"block"
+	],
+	"icon": "file-down",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Before your first visit"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h3",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"files": {
+			"type": "list",
+			"label": "Files",
+			"itemLabel": "File",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Name",
+					"default": "Price list",
+					"required": true
+				},
+				"format": {
+					"type": "string",
+					"label": "Format",
+					"default": "PDF",
+					"description": "Shown in the file’s tile, such as PDF, DOCX or ZIP. Four letters fit."
+				},
+				"size": {
+					"type": "string",
+					"label": "Size",
+					"default": "",
+					"description": "As it should read, such as 240 KB or 2.4 MB."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"file": {
+					"type": "link",
+					"label": "File",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Choose a document from the library, so it downloads under its own file name."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "Fees and stages, 2026",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "What each stage costs, what it includes and when it is invoiced.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Room-by-room brief",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "Fill it in before the visit, or bring it with you.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "A sample set of drawings",
+					"format": "PDF",
+					"size": "2.4 MB",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 12,
+			"titleField": "title",
+			"min": 1
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Files",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"tile": {
+			"nodeId": "tile",
+			"label": "File tile",
+			"styleControls": [
+				"background",
+				"border",
+				"radius"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "File name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Card"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A restaurant’s menus, beside its opening hours",
+			"props": {
+				"heading": "Menus",
+				"files": [
+					{
+						"title": "Lunch, Tuesday to Saturday",
+						"format": "PDF",
+						"size": "220 KB",
+						"description": ""
+					},
+					{
+						"title": "Dinner",
+						"format": "PDF",
+						"size": "310 KB",
+						"description": "Changes with the season; this one runs to the end of March."
+					},
+					{
+						"title": "Allergens for every dish",
+						"format": "PDF",
+						"size": "95 KB",
+						"description": ""
+					}
+				]
+			}
+		}
+	],
+	"insertAs": "element"
+}

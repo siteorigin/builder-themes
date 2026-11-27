@@ -1,0 +1,126 @@
+{
+	"componentId": "data.table",
+	"contractVersion": 1,
+	"name": "Data table",
+	"description": "A table of plain text with named columns: timetables, schedules, opening hours, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
+	"category": "content",
+	"tags": [
+		"table",
+		"data table",
+		"timetable",
+		"schedule",
+		"comparison",
+		"compare",
+		"side by side",
+		"rows",
+		"columns",
+		"opening hours",
+		"price list",
+		"specifications"
+	],
+	"icon": "list",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Workshop timetable"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "Weekly workshops",
+			"description": "A short title for the table, read out before it. It also names the table’s scrolling area."
+		},
+		"table": {
+			"type": "table",
+			"label": "Table",
+			"default": {
+				"columns": [
+					{
+						"id": "col_day",
+						"label": "Day"
+					},
+					{
+						"id": "col_workshop",
+						"label": "Workshop"
+					},
+					{
+						"id": "col_time",
+						"label": "Start time"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_day": "Monday",
+							"col_workshop": "Wheel throwing",
+							"col_time": "10:00"
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_day": "Wednesday",
+							"col_workshop": "Hand building",
+							"col_time": "18:30"
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_day": "Saturday",
+							"col_workshop": "Glazing",
+							"col_time": "09:30"
+						}
+					}
+				]
+			}
+		},
+		"rowHeaders": {
+			"type": "boolean",
+			"label": "Use the first column as row headings",
+			"default": false
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Table section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"hidden"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

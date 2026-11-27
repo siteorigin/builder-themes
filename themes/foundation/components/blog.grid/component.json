@@ -1,0 +1,278 @@
+{
+	"componentId": "blog.grid",
+	"contractVersion": 1,
+	"name": "Post grid",
+	"description": "The newest entries of a collection (the blog unless you choose another) as cards in a grid, filled in automatically: each card shows the featured image, category, title (its link), date, author and excerpt. Choose a category or tag, and how many to show. Use for a “Latest articles” strip, a blog index or “Related posts”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"category": "content",
+	"tags": [
+		"blog",
+		"posts",
+		"articles",
+		"latest",
+		"recent",
+		"news",
+		"journal",
+		"feed",
+		"collection",
+		"entries",
+		"case studies",
+		"related posts",
+		"grid",
+		"cards",
+		"latest articles",
+		"latest posts"
+	],
+	"icon": "layout-grid",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Latest articles"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"collection": {
+			"type": "string",
+			"label": "Collection",
+			"default": "",
+			"description": "The collection’s ID, such as \"posts\". Empty: the blog, or on an entry’s page, that entry’s collection.",
+			"group": "Entries shown"
+		},
+		"category": {
+			"type": "string",
+			"label": "Category",
+			"default": "",
+			"description": "Only entries in this category, by its name or ID. Empty: every category.",
+			"group": "Entries shown"
+		},
+		"tag": {
+			"type": "string",
+			"label": "Tag",
+			"default": "",
+			"description": "Only entries with this tag, by its name or ID. Empty: every tag.",
+			"group": "Entries shown"
+		},
+		"count": {
+			"type": "number",
+			"label": "Number of entries",
+			"default": 3,
+			"min": 1,
+			"max": 24,
+			"description": "The most entries shown, newest first.",
+			"group": "Entries shown"
+		},
+		"items": {
+			"type": "list",
+			"label": "Entries",
+			"itemLabel": "Entry",
+			"fields": {
+				"pageLink": {
+					"type": "link",
+					"label": "Entry",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": ""
+				},
+				"date": {
+					"type": "string",
+					"label": "Date",
+					"default": ""
+				},
+				"dateLabel": {
+					"type": "string",
+					"label": "Date as shown",
+					"default": ""
+				},
+				"byline": {
+					"type": "string",
+					"label": "Author",
+					"default": ""
+				},
+				"excerpt": {
+					"type": "string",
+					"label": "Excerpt",
+					"default": "",
+					"multiline": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Featured image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"category": {
+					"type": "string",
+					"label": "Category",
+					"default": ""
+				}
+			},
+			"default": [],
+			"max": 24,
+			"titleField": "title",
+			"min": 0,
+			"feed": "entries"
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Card grid",
+			"styleControls": [
+				"columns",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gap"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			]
+		},
+		"cardImage": {
+			"nodeId": "cardImage",
+			"label": "Card image",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			]
+		},
+		"cardCategory": {
+			"nodeId": "cardCategory",
+			"label": "Category",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardTitle": {
+			"nodeId": "cardTitle",
+			"label": "Card title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardMeta": {
+			"nodeId": "cardMeta",
+			"label": "Date and author",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Card excerpt",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Three columns"
+				},
+				"two-columns": {
+					"label": "Two columns"
+				},
+				"four-columns": {
+					"label": "Four columns"
+				}
+			}
+		}
+	}
+}

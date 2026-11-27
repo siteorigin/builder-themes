@@ -1,0 +1,288 @@
+{
+	"componentId": "shell.footer",
+	"contractVersion": 1,
+	"name": "Footer",
+	"description": "Site name, tagline and social links, a column of page links and one of contact details, each hung from one rule, over a small-print row with the copyright and policy links; or, as one row, the name and page links over the small print. For a newsletter signup, place a section with a signup block directly above the footer.",
+	"category": "shell",
+	"tags": [
+		"footer",
+		"links",
+		"contact",
+		"copyright",
+		"privacy",
+		"legal",
+		"social",
+		"bottom"
+	],
+	"icon": "panel-bottom",
+	"properties": {
+		"siteName": {
+			"type": "string",
+			"label": "Site name",
+			"default": "Studio"
+		},
+		"tagline": {
+			"type": "string",
+			"label": "Tagline",
+			"default": "Thoughtful design for homes and small workplaces.",
+			"multiline": true
+		},
+		"linksHeading": {
+			"type": "string",
+			"label": "Links heading",
+			"default": "Explore"
+		},
+		"links": {
+			"type": "list",
+			"label": "Links",
+			"itemLabel": "Link",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Page"
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 12,
+			"titleField": "label"
+		},
+		"contactHeading": {
+			"type": "string",
+			"label": "Contact heading",
+			"default": "Contact"
+		},
+		"contact": {
+			"type": "list",
+			"label": "Contact details",
+			"itemLabel": "Contact detail",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "hello@example.com"
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "12 Harbor Lane, Millbrook",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 8,
+			"titleField": "label"
+		},
+		"copyright": {
+			"type": "string",
+			"label": "Copyright",
+			"default": "© {year} Studio. All rights reserved.",
+			"description": "{year} after the © shows the year the site is built in."
+		},
+		"legal": {
+			"type": "list",
+			"label": "Policy links",
+			"itemLabel": "Policy link",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Privacy"
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 6,
+			"titleField": "label",
+			"description": "Privacy, terms, cookies and the like, in the small print beside the copyright."
+		},
+		"social": {
+			"type": "list",
+			"label": "Social links",
+			"itemLabel": "Social link",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Mark",
+					"default": "instagram",
+					"required": true
+				},
+				"label": {
+					"type": "string",
+					"label": "Name",
+					"default": "Instagram",
+					"description": "What screen readers say for the mark, such as “Studio on Instagram”.",
+					"required": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Profile",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 6,
+			"titleField": "label",
+			"description": "Your profiles, as one-colour marks under the tagline."
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Footer",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color"
+			]
+		},
+		"brand": {
+			"nodeId": "brand",
+			"label": "Site name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"copyright": {
+			"nodeId": "copyright",
+			"label": "Copyright",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Dark"
+				},
+				"light": {
+					"label": "Light"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Columns"
+				},
+				"minimal": {
+					"label": "One row"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A bakery’s footer with its opening hours and an Instagram profile",
+			"props": {
+				"siteName": "Hartley’s Bakery",
+				"tagline": "Sourdough, rye and seeded loaves, baked overnight on Market Street.",
+				"linksHeading": "Visit",
+				"links": [
+					{
+						"label": "Order for tomorrow",
+						"link": {
+							"type": "url",
+							"target": "/order/"
+						}
+					},
+					{
+						"label": "This week’s bakes",
+						"link": {
+							"type": "url",
+							"target": "/bakes/"
+						}
+					},
+					{
+						"label": "Wholesale",
+						"link": {
+							"type": "url",
+							"target": "/wholesale/"
+						}
+					}
+				],
+				"contactHeading": "Find us",
+				"contact": [
+					{
+						"label": "14 Market Street",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"label": "Tuesday to Saturday, 7am – 2pm",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				],
+				"copyright": "© {year} Hartley’s Bakery.",
+				"social": [
+					{
+						"icon": "instagram",
+						"label": "Hartley’s Bakery on Instagram",
+						"link": {
+							"type": "url",
+							"target": "https://www.instagram.com/"
+						}
+					}
+				]
+			}
+		}
+	]
+}

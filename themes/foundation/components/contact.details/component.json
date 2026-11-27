@@ -1,0 +1,214 @@
+{
+	"componentId": "contact.details",
+	"contractVersion": 1,
+	"name": "Contact details",
+	"description": "Email, telephone, address and opening hours with an optional action. There is no form.",
+	"category": "conversion",
+	"tags": [
+		"contact",
+		"email",
+		"phone",
+		"address",
+		"location",
+		"hours",
+		"get in touch"
+	],
+	"icon": "contact",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Contact",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Let’s talk about your project",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "The quickest way to reach us is by email or phone. We reply to every inquiry within two working days.",
+			"multiline": true,
+			"group": "Text"
+		},
+		"items": {
+			"type": "list",
+			"label": "Contact methods",
+			"itemLabel": "Contact method",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "mail"
+				},
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Email"
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "hello@example.com"
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Studio",
+					"value": "12 Harbor Lane, Millbrook",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Monday to Friday, 9am – 5pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 8,
+			"titleField": "label"
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "Email us",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"group": "Action"
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Contact list",
+			"styleControls": [
+				"gap",
+				"columns",
+				"gridAutoFlow",
+				"gridAutoRows"
+			]
+		},
+		"method": {
+			"nodeId": "method",
+			"label": "Contact method",
+			"styleControls": [
+				"background",
+				"border",
+				"radius"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

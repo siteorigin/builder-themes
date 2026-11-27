@@ -1,0 +1,279 @@
+{
+	"componentId": "content.media",
+	"contractVersion": 1,
+	"name": "Content with image",
+	"description": "A large framed image beside a heading, text, an optional list of check-marked points and up to two actions. The image side can be swapped.",
+	"category": "content",
+	"tags": [
+		"image",
+		"text",
+		"about",
+		"story",
+		"media",
+		"split",
+		"feature",
+		"spotlight",
+		"checklist"
+	],
+	"icon": "panel-left",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Our approach",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Good projects start with listening",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"body": {
+			"type": "richtext",
+			"label": "Text",
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+						},
+						{
+							"text": "happily leave behind",
+							"strong": true
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"group": "Text",
+			"codeForm": "blocks"
+		},
+		"points": {
+			"type": "list",
+			"label": "Points",
+			"itemLabel": "Point",
+			"fields": {
+				"text": {
+					"type": "string",
+					"label": "Point",
+					"default": "A short detail worth checking off"
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"text": "A two-hour first visit at a fixed fee"
+				},
+				{
+					"id": "item-2",
+					"text": "A written list of priorities to keep, whoever you hire"
+				},
+				{
+					"id": "item-3",
+					"text": "The designer you meet sees the project through"
+				}
+			],
+			"max": 6,
+			"titleField": "text",
+			"group": "Text"
+		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": {
+				"assetId": null,
+				"alt": "Two people reviewing plans at a table"
+			},
+			"group": "Media"
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "Book a first visit",
+			"group": "Actions"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Text link label",
+			"default": "More about us",
+			"group": "Actions"
+		},
+		"link": {
+			"type": "link",
+			"label": "Text link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"points": {
+			"nodeId": "points",
+			"label": "Points",
+			"styleControls": [
+				"gap",
+				"textStyle",
+				"color"
+			]
+		},
+		"mark": {
+			"nodeId": "mark",
+			"label": "Check mark",
+			"styleControls": [
+				"color"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Image frame",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button"
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Image first"
+				},
+				"media-end": {
+					"label": "Image last"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A bakery explaining its overnight bread",
+			"props": {
+				"eyebrow": "Hartley’s Bakery",
+				"heading": "Bread that takes its time, ready by seven",
+				"body": "Every loaf is shaped the evening before and proved overnight, so the shop smells of it by the time we open.",
+				"points": [
+					{
+						"text": "Sourdough, rye and a seeded tin every day"
+					},
+					{
+						"text": "Orders taken until 4pm for the next morning"
+					},
+					{
+						"text": "Day-old loaves half price after 3pm"
+					}
+				],
+				"actionLabel": "Order for tomorrow",
+				"linkLabel": "See this week’s bakes"
+			}
+		}
+	]
+}

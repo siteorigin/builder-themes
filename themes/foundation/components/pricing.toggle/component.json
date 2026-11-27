@@ -1,0 +1,390 @@
+{
+	"componentId": "pricing.toggle",
+	"contractVersion": 1,
+	"name": "Pricing with billing switch",
+	"description": "Subscription plans with a Monthly and Annual switch that changes every plan’s price and billing note, the recommended plan lifted. There is no checkout.",
+	"category": "conversion",
+	"tags": [
+		"pricing",
+		"plans",
+		"subscription",
+		"monthly",
+		"annual",
+		"yearly",
+		"billing",
+		"toggle",
+		"switch",
+		"membership"
+	],
+	"icon": "toggle-right",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Memberships",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Train on your schedule",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Pay month to month, or pay for the year and get two months free.",
+			"multiline": true,
+			"group": "Text"
+		},
+		"monthlyLabel": {
+			"type": "string",
+			"label": "Monthly button",
+			"default": "Monthly",
+			"group": "Billing switch"
+		},
+		"annualLabel": {
+			"type": "string",
+			"label": "Annual button",
+			"default": "Annual",
+			"group": "Billing switch"
+		},
+		"switchLabel": {
+			"type": "string",
+			"label": "Switch name",
+			"default": "Billing period",
+			"description": "What screen readers call the pair of buttons.",
+			"group": "Billing switch"
+		},
+		"plans": {
+			"type": "list",
+			"label": "Plans",
+			"itemLabel": "Plan",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Plan"
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"badge": {
+					"type": "string",
+					"label": "Badge",
+					"default": "",
+					"description": "A short label such as Recommended. The plan with one is lifted and gets the filled button: give it to one plan."
+				},
+				"monthlyPrice": {
+					"type": "string",
+					"label": "Monthly price",
+					"default": ""
+				},
+				"monthlyNote": {
+					"type": "string",
+					"label": "Monthly billing note",
+					"default": "per month"
+				},
+				"annualPrice": {
+					"type": "string",
+					"label": "Annual price",
+					"default": ""
+				},
+				"annualNote": {
+					"type": "string",
+					"label": "Annual billing note",
+					"default": "per year"
+				},
+				"features": {
+					"type": "richtext",
+					"label": "Features",
+					"default": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A feature"
+									}
+								]
+							]
+						}
+					],
+					"plainAs": "check",
+					"codeForm": "blocks"
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": "Get started"
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"name": "Off-peak",
+					"description": "Weekday daytime access for flexible schedules.",
+					"badge": "",
+					"monthlyPrice": "$29",
+					"monthlyNote": "per month",
+					"annualPrice": "$290",
+					"annualNote": "per year, billed once",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Gym floor 9am – 4pm"
+									}
+								],
+								[
+									{
+										"text": "Two classes a week"
+									}
+								],
+								[
+									{
+										"text": "Locker and towel"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join off-peak",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Anytime",
+					"description": "Every class and every hour we are open.",
+					"badge": "Recommended",
+					"monthlyPrice": "$49",
+					"monthlyNote": "per month",
+					"annualPrice": "$490",
+					"annualNote": "per year, billed once",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Open 5am – 11pm"
+									}
+								],
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "One guest pass a month"
+									}
+								],
+								[
+									{
+										"text": "Locker and towel"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join anytime",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Coached",
+					"description": "Anytime access with a coach in your corner.",
+					"badge": "",
+					"monthlyPrice": "$119",
+					"monthlyNote": "per month",
+					"annualPrice": "$1,190",
+					"annualNote": "per year, billed once",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Anytime"
+									}
+								],
+								[
+									{
+										"text": "Two personal sessions a month"
+									}
+								],
+								[
+									{
+										"text": "A training plan reviewed monthly"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Meet a coach",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"max": 6,
+			"titleField": "name"
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"switch": {
+			"nodeId": "switch",
+			"label": "Billing switch",
+			"styleControls": [
+				"gap",
+				"background",
+				"radius"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Grid",
+			"styleControls": [
+				"columns",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gap"
+			]
+		},
+		"plan": {
+			"nodeId": "plan",
+			"label": "Plan card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "Pool memberships paid monthly or yearly",
+			"props": {
+				"eyebrow": "Memberships",
+				"heading": "Swim all year",
+				"monthlyLabel": "Monthly",
+				"annualLabel": "Yearly",
+				"plans": [
+					{
+						"name": "Junior",
+						"monthlyPrice": "$19",
+						"monthlyNote": "a month",
+						"annualPrice": "$190",
+						"annualNote": "a year, paid once",
+						"features": [
+							"Every public session"
+						],
+						"actionLabel": "Join as a junior"
+					},
+					{
+						"name": "Adult",
+						"badge": "Recommended",
+						"monthlyPrice": "$38",
+						"monthlyNote": "a month",
+						"annualPrice": "$380",
+						"annualNote": "a year, paid once",
+						"features": [
+							"Every public session",
+							"Lane swimming"
+						],
+						"actionLabel": "Join as an adult"
+					}
+				]
+			}
+		}
+	],
+	"fullListingOnly": true
+}

@@ -1,0 +1,263 @@
+{
+	"componentId": "hero.screenshot",
+	"contractVersion": 1,
+	"name": "Screenshot hero",
+	"description": "Heading, supporting copy and actions above a large framed picture of the product: a screenshot, a sample page or a photograph of the work, in a window frame or a plain one.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"banner",
+		"screenshot",
+		"product",
+		"app",
+		"software",
+		"dashboard",
+		"preview",
+		"demo",
+		"intro",
+		"landing"
+	],
+	"icon": "app-window",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "The design pack",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Every room drawn, specified and priced before work begins",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.",
+			"multiline": true,
+			"group": "Text"
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "Book a consultation",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Secondary button label",
+			"default": "See a sample pack",
+			"group": "Actions"
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Secondary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": "A floor plan laid out with fabric, timber and stone samples for one room"
+			},
+			"description": "A wide picture, about 16:10: a screenshot of the product, a sample page, or a photograph of the work. On a phone a taller part of it shows, around its Image focus.",
+			"group": "Picture"
+		},
+		"frameTitle": {
+			"type": "string",
+			"label": "Window title",
+			"default": "Sample design pack",
+			"description": "Shown in the window frame’s title bar, such as the page or project name. Leave it empty for a bar with only its dots.",
+			"group": "Picture"
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "Pages from a sample pack. The project shown is illustrative.",
+			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
+			"group": "Picture"
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Actions",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Frame",
+			"styleControls": [
+				"radius",
+				"shadow",
+				"border",
+				"background"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Split introduction"
+				},
+				"centered": {
+					"label": "Centered introduction"
+				}
+			}
+		},
+		"frame": {
+			"label": "Frame",
+			"default": "window",
+			"options": {
+				"window": {
+					"label": "Window"
+				},
+				"plain": {
+					"label": "Plain"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "Opening section for a garden centre’s online plant finder, with its screen in the frame",
+			"props": {
+				"eyebrow": "Plant finder",
+				"heading": "Tell us about your garden. We’ll tell you what will thrive there.",
+				"lead": "Answer five questions about light, soil and space, and get a planting list you can reserve in store for collection the same day.",
+				"primaryLabel": "Start the plant finder",
+				"secondaryLabel": "Opening hours",
+				"frameTitle": "Plant finder · Results",
+				"caption": "A sample result for a shaded, north-facing border."
+			}
+		}
+	]
+}

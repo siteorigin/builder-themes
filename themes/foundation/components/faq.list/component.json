@@ -1,0 +1,194 @@
+{
+	"componentId": "faq.list",
+	"contractVersion": 1,
+	"name": "FAQ",
+	"description": "Frequently asked questions with accessible expandable answers, the heading beside the list on wide screens.",
+	"category": "conversion",
+	"tags": [
+		"faq",
+		"questions",
+		"answers",
+		"accordion",
+		"help",
+		"support"
+	],
+	"icon": "circle-question-mark",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Questions"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What clients ask before we start"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "If yours is not here, email the studio and we will reply within two working days.",
+			"multiline": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Questions",
+			"itemLabel": "Question",
+			"fields": {
+				"question": {
+					"type": "string",
+					"label": "Question",
+					"default": "Question?",
+					"required": true
+				},
+				"answer": {
+					"type": "string",
+					"label": "Answer",
+					"default": "Answer.",
+					"multiline": true,
+					"required": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"question": "What happens at a consultation visit?",
+					"answer": "After a free first call, we spend two hours in your home, looking at the space and how you use it. Within the week you get a written summary and guidance on budget, for a fixed $350."
+				},
+				{
+					"id": "item-2",
+					"question": "How long does a typical project take?",
+					"answer": "Most design projects take six to ten weeks from the first meeting to final drawings. We agree a schedule with you at the start."
+				},
+				{
+					"id": "item-3",
+					"question": "How are your fees calculated?",
+					"answer": "We quote a fixed fee for each stage once we understand the scope, so you always know the cost before work begins."
+				},
+				{
+					"id": "item-4",
+					"question": "Do you work outside the local area?",
+					"answer": "Yes. We regularly work across the region and can arrange remote consultations for early planning."
+				},
+				{
+					"id": "item-5",
+					"question": "Can you recommend builders?",
+					"answer": "We work with a small group of trusted contractors and are happy to introduce them, or to work with your own builder."
+				}
+			],
+			"max": 30,
+			"titleField": "question"
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Question",
+			"styleControls": [
+				"background",
+				"border",
+				"radius"
+			]
+		},
+		"question": {
+			"nodeId": "question",
+			"label": "Question text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"answer": {
+			"nodeId": "answer",
+			"label": "Answer",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "Questions a physiotherapy clinic is asked before a first visit",
+			"props": {
+				"eyebrow": "First visits",
+				"heading": "Before your first appointment",
+				"items": [
+					{
+						"question": "Do I need a referral?",
+						"answer": "No. You can book directly, and we will write to your doctor afterwards if you would like us to."
+					},
+					{
+						"question": "What should I wear?",
+						"answer": "Something you can move in. We may need to see the joint we are treating, so shorts help for knees and hips."
+					}
+				]
+			}
+		}
+	]
+}

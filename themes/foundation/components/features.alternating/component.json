@@ -1,0 +1,291 @@
+{
+	"componentId": "features.alternating",
+	"contractVersion": 1,
+	"name": "Alternating features",
+	"description": "A tour of features or services under one heading: each row a short title and text beside a large picture, the picture swapping sides from row to row on wide screens. Each row says which side its picture takes.",
+	"category": "content",
+	"tags": [
+		"features",
+		"alternating",
+		"zigzag",
+		"tour",
+		"services",
+		"image",
+		"photo",
+		"rows",
+		"how it works",
+		"split"
+	],
+	"icon": "arrow-left-right",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "How we work",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "From the first visit to the last cushion",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Most projects take six to ten weeks from the first meeting to final drawings. This is what happens along the way.",
+			"multiline": true,
+			"group": "Text"
+		},
+		"items": {
+			"type": "list",
+			"label": "Rows",
+			"itemLabel": "Row",
+			"fields": {
+				"eyebrow": {
+					"type": "string",
+					"label": "Eyebrow",
+					"default": ""
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Feature",
+					"required": true
+				},
+				"text": {
+					"type": "string",
+					"label": "Text",
+					"default": "Say what this is and why it matters, in two or three sentences.",
+					"multiline": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"side": {
+					"type": "enum",
+					"label": "Picture side",
+					"default": "end",
+					"options": [
+						{
+							"value": "end",
+							"label": "After the text"
+						},
+						{
+							"value": "start",
+							"label": "Before the text"
+						}
+					],
+					"description": "Which side of the text the picture takes on wide screens; alternate it from row to row. On a phone the picture always follows the text."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"eyebrow": "First visit",
+					"title": "Two hours in your home, at a fixed fee",
+					"text": "We measure every room, photograph what is there and talk through how you use the space. Within the week you get a written summary and honest budget guidance, for $350.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "What the visit covers",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Design",
+					"title": "Drawings any builder can price",
+					"text": "Measured plans, elevations and a schedule of finishes, revised with you until they are right. They are yours to keep, whether or not we manage the build.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "The build",
+					"title": "Samples at home, and a note every Friday",
+					"text": "Take fabrics, tiles and timber home for a week and choose them in your own light. Once work starts, a short note each Friday says what was done and what comes next.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 6,
+			"titleField": "title",
+			"min": 1
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"rows": {
+			"nodeId": "rows",
+			"label": "Rows",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"rowTitle": {
+			"nodeId": "rowTitle",
+			"label": "Row title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"rowText": {
+			"nodeId": "rowText",
+			"label": "Row text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Landscape"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"wide": {
+					"label": "Wide"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A physiotherapy clinic walking a new patient through a course of treatment",
+			"props": {
+				"eyebrow": "New patients",
+				"heading": "What a course of treatment looks like",
+				"lead": "No referral needed. Most people need four to six sessions.",
+				"items": [
+					{
+						"eyebrow": "Week one",
+						"title": "An assessment that finds the cause",
+						"text": "Forty-five minutes on how the pain started, how you move and what makes it worse, then treatment the same day.",
+						"side": "end"
+					},
+					{
+						"eyebrow": "Weeks two to four",
+						"title": "Hands-on treatment and a plan for home",
+						"text": "Each session builds on the last, with a few exercises to do between visits, shown on video so you can follow them.",
+						"side": "start"
+					},
+					{
+						"eyebrow": "Afterwards",
+						"title": "A check-in a month later",
+						"text": "A short call to see how you are getting on, at no charge, and a session booked only if you need one.",
+						"side": "end"
+					}
+				]
+			}
+		}
+	]
+}

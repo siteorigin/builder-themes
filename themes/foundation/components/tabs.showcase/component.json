@@ -1,0 +1,1095 @@
+{
+	"componentId": "tabs.showcase",
+	"contractVersion": 1,
+	"name": "Tabbed showcase",
+	"description": "Two to six tabs, each opening an image beside a heading, rich text and an optional action. Tabs 3 to 6 show while their labels are filled in.",
+	"category": "content",
+	"tags": [
+		"tabs",
+		"tabbed",
+		"showcase",
+		"services",
+		"features",
+		"process",
+		"steps",
+		"switcher",
+		"product tour"
+	],
+	"icon": "layout-panel-top",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "How we work",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "From first sketch to finished room",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Every project moves through the same three stages. Choose one to see what it involves.",
+			"multiline": true,
+			"group": "Text"
+		},
+		"tab1": {
+			"type": "object",
+			"label": "Tab 1",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Tab label",
+					"default": "Design"
+				},
+				"icon": {
+					"type": "enum",
+					"label": "Tab icon",
+					"default": "pen-tool",
+					"options": [
+						{
+							"value": "",
+							"label": "None"
+						},
+						{
+							"value": "sparkles",
+							"label": "Sparkles"
+						},
+						{
+							"value": "compass",
+							"label": "Compass"
+						},
+						{
+							"value": "pen-tool",
+							"label": "Pen"
+						},
+						{
+							"value": "ruler",
+							"label": "Ruler"
+						},
+						{
+							"value": "hammer",
+							"label": "Hammer"
+						},
+						{
+							"value": "paintbrush",
+							"label": "Paintbrush"
+						},
+						{
+							"value": "leaf",
+							"label": "Leaf"
+						},
+						{
+							"value": "house",
+							"label": "House"
+						},
+						{
+							"value": "layers",
+							"label": "Layers"
+						},
+						{
+							"value": "lightbulb",
+							"label": "Light bulb"
+						},
+						{
+							"value": "rocket",
+							"label": "Rocket"
+						},
+						{
+							"value": "target",
+							"label": "Target"
+						},
+						{
+							"value": "chart-line",
+							"label": "Chart"
+						},
+						{
+							"value": "shield-check",
+							"label": "Shield"
+						},
+						{
+							"value": "users",
+							"label": "People"
+						},
+						{
+							"value": "calendar",
+							"label": "Calendar"
+						},
+						{
+							"value": "clock",
+							"label": "Clock"
+						},
+						{
+							"value": "camera",
+							"label": "Camera"
+						},
+						{
+							"value": "heart",
+							"label": "Heart"
+						},
+						{
+							"value": "star",
+							"label": "Star"
+						}
+					]
+				},
+				"heading": {
+					"type": "string",
+					"label": "Heading",
+					"default": "Plans drawn around how you live"
+				},
+				"copy": {
+					"type": "richtext",
+					"label": "Text",
+					"default": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We measure, listen and sketch until the layout feels right, then turn it into "
+								},
+								{
+									"text": "drawings builders can price",
+									"strong": true
+								},
+								{
+									"text": "."
+								}
+							]
+						}
+					],
+					"codeForm": "blocks"
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": "See recent projects"
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"image": {
+					"type": "image",
+					"label": "Image",
+					"default": {
+						"assetId": null,
+						"alt": "Sketches and material samples spread across a desk"
+					}
+				}
+			},
+			"default": {
+				"label": "Design",
+				"icon": "pen-tool",
+				"heading": "Plans drawn around how you live",
+				"copy": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "We measure, listen and sketch until the layout feels right, then turn it into "
+							},
+							{
+								"text": "drawings builders can price",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						]
+					}
+				],
+				"actionLabel": "See recent projects",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				},
+				"image": {
+					"assetId": null,
+					"alt": "Sketches and material samples spread across a desk"
+				}
+			},
+			"description": "Always shown. Open when the page loads."
+		},
+		"tab2": {
+			"type": "object",
+			"label": "Tab 2",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Tab label",
+					"default": "Build"
+				},
+				"icon": {
+					"type": "enum",
+					"label": "Tab icon",
+					"default": "hammer",
+					"options": [
+						{
+							"value": "",
+							"label": "None"
+						},
+						{
+							"value": "sparkles",
+							"label": "Sparkles"
+						},
+						{
+							"value": "compass",
+							"label": "Compass"
+						},
+						{
+							"value": "pen-tool",
+							"label": "Pen"
+						},
+						{
+							"value": "ruler",
+							"label": "Ruler"
+						},
+						{
+							"value": "hammer",
+							"label": "Hammer"
+						},
+						{
+							"value": "paintbrush",
+							"label": "Paintbrush"
+						},
+						{
+							"value": "leaf",
+							"label": "Leaf"
+						},
+						{
+							"value": "house",
+							"label": "House"
+						},
+						{
+							"value": "layers",
+							"label": "Layers"
+						},
+						{
+							"value": "lightbulb",
+							"label": "Light bulb"
+						},
+						{
+							"value": "rocket",
+							"label": "Rocket"
+						},
+						{
+							"value": "target",
+							"label": "Target"
+						},
+						{
+							"value": "chart-line",
+							"label": "Chart"
+						},
+						{
+							"value": "shield-check",
+							"label": "Shield"
+						},
+						{
+							"value": "users",
+							"label": "People"
+						},
+						{
+							"value": "calendar",
+							"label": "Calendar"
+						},
+						{
+							"value": "clock",
+							"label": "Clock"
+						},
+						{
+							"value": "camera",
+							"label": "Camera"
+						},
+						{
+							"value": "heart",
+							"label": "Heart"
+						},
+						{
+							"value": "star",
+							"label": "Star"
+						}
+					]
+				},
+				"heading": {
+					"type": "string",
+					"label": "Heading",
+					"default": "One team from demolition to handover"
+				},
+				"copy": {
+					"type": "richtext",
+					"label": "Text",
+					"default": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach."
+								}
+							]
+						}
+					],
+					"codeForm": "blocks"
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"image": {
+					"type": "image",
+					"label": "Image",
+					"default": {
+						"assetId": null,
+						"alt": "A carpenter fitting a kitchen cabinet"
+					}
+				}
+			},
+			"default": {
+				"label": "Build",
+				"icon": "hammer",
+				"heading": "One team from demolition to handover",
+				"copy": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach."
+							}
+						]
+					}
+				],
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				},
+				"image": {
+					"assetId": null,
+					"alt": "A carpenter fitting a kitchen cabinet"
+				}
+			},
+			"description": "Always shown."
+		},
+		"tab3": {
+			"type": "object",
+			"label": "Tab 3",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Tab label",
+					"default": "Care"
+				},
+				"icon": {
+					"type": "enum",
+					"label": "Tab icon",
+					"default": "shield-check",
+					"options": [
+						{
+							"value": "",
+							"label": "None"
+						},
+						{
+							"value": "sparkles",
+							"label": "Sparkles"
+						},
+						{
+							"value": "compass",
+							"label": "Compass"
+						},
+						{
+							"value": "pen-tool",
+							"label": "Pen"
+						},
+						{
+							"value": "ruler",
+							"label": "Ruler"
+						},
+						{
+							"value": "hammer",
+							"label": "Hammer"
+						},
+						{
+							"value": "paintbrush",
+							"label": "Paintbrush"
+						},
+						{
+							"value": "leaf",
+							"label": "Leaf"
+						},
+						{
+							"value": "house",
+							"label": "House"
+						},
+						{
+							"value": "layers",
+							"label": "Layers"
+						},
+						{
+							"value": "lightbulb",
+							"label": "Light bulb"
+						},
+						{
+							"value": "rocket",
+							"label": "Rocket"
+						},
+						{
+							"value": "target",
+							"label": "Target"
+						},
+						{
+							"value": "chart-line",
+							"label": "Chart"
+						},
+						{
+							"value": "shield-check",
+							"label": "Shield"
+						},
+						{
+							"value": "users",
+							"label": "People"
+						},
+						{
+							"value": "calendar",
+							"label": "Calendar"
+						},
+						{
+							"value": "clock",
+							"label": "Clock"
+						},
+						{
+							"value": "camera",
+							"label": "Camera"
+						},
+						{
+							"value": "heart",
+							"label": "Heart"
+						},
+						{
+							"value": "star",
+							"label": "Star"
+						}
+					]
+				},
+				"heading": {
+					"type": "string",
+					"label": "Heading",
+					"default": "Looked after long after we leave"
+				},
+				"copy": {
+					"type": "richtext",
+					"label": "Text",
+					"default": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Every project comes with a two-year workmanship guarantee and a check-in visit after the first winter."
+								}
+							]
+						}
+					],
+					"codeForm": "blocks"
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"image": {
+					"type": "image",
+					"label": "Image",
+					"default": {
+						"assetId": null,
+						"alt": "A finished living room in afternoon light"
+					}
+				}
+			},
+			"default": {
+				"label": "Care",
+				"icon": "shield-check",
+				"heading": "Looked after long after we leave",
+				"copy": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "Every project comes with a two-year workmanship guarantee and a check-in visit after the first winter."
+							}
+						]
+					}
+				],
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				},
+				"image": {
+					"assetId": null,
+					"alt": "A finished living room in afternoon light"
+				}
+			},
+			"description": "Shown while its tab label is filled in; clear the label to leave the tab out."
+		},
+		"tab4": {
+			"type": "object",
+			"label": "Tab 4",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Tab label",
+					"default": ""
+				},
+				"icon": {
+					"type": "enum",
+					"label": "Tab icon",
+					"default": "",
+					"options": [
+						{
+							"value": "",
+							"label": "None"
+						},
+						{
+							"value": "sparkles",
+							"label": "Sparkles"
+						},
+						{
+							"value": "compass",
+							"label": "Compass"
+						},
+						{
+							"value": "pen-tool",
+							"label": "Pen"
+						},
+						{
+							"value": "ruler",
+							"label": "Ruler"
+						},
+						{
+							"value": "hammer",
+							"label": "Hammer"
+						},
+						{
+							"value": "paintbrush",
+							"label": "Paintbrush"
+						},
+						{
+							"value": "leaf",
+							"label": "Leaf"
+						},
+						{
+							"value": "house",
+							"label": "House"
+						},
+						{
+							"value": "layers",
+							"label": "Layers"
+						},
+						{
+							"value": "lightbulb",
+							"label": "Light bulb"
+						},
+						{
+							"value": "rocket",
+							"label": "Rocket"
+						},
+						{
+							"value": "target",
+							"label": "Target"
+						},
+						{
+							"value": "chart-line",
+							"label": "Chart"
+						},
+						{
+							"value": "shield-check",
+							"label": "Shield"
+						},
+						{
+							"value": "users",
+							"label": "People"
+						},
+						{
+							"value": "calendar",
+							"label": "Calendar"
+						},
+						{
+							"value": "clock",
+							"label": "Clock"
+						},
+						{
+							"value": "camera",
+							"label": "Camera"
+						},
+						{
+							"value": "heart",
+							"label": "Heart"
+						},
+						{
+							"value": "star",
+							"label": "Star"
+						}
+					]
+				},
+				"heading": {
+					"type": "string",
+					"label": "Heading",
+					"default": ""
+				},
+				"copy": {
+					"type": "richtext",
+					"label": "Text",
+					"default": [],
+					"codeForm": "blocks"
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"image": {
+					"type": "image",
+					"label": "Image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			},
+			"default": {
+				"label": "",
+				"icon": "",
+				"heading": "",
+				"copy": [],
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				},
+				"image": {
+					"assetId": null,
+					"alt": ""
+				}
+			},
+			"description": "Shown while its tab label is filled in; clear the label to leave the tab out."
+		},
+		"tab5": {
+			"type": "object",
+			"label": "Tab 5",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Tab label",
+					"default": ""
+				},
+				"icon": {
+					"type": "enum",
+					"label": "Tab icon",
+					"default": "",
+					"options": [
+						{
+							"value": "",
+							"label": "None"
+						},
+						{
+							"value": "sparkles",
+							"label": "Sparkles"
+						},
+						{
+							"value": "compass",
+							"label": "Compass"
+						},
+						{
+							"value": "pen-tool",
+							"label": "Pen"
+						},
+						{
+							"value": "ruler",
+							"label": "Ruler"
+						},
+						{
+							"value": "hammer",
+							"label": "Hammer"
+						},
+						{
+							"value": "paintbrush",
+							"label": "Paintbrush"
+						},
+						{
+							"value": "leaf",
+							"label": "Leaf"
+						},
+						{
+							"value": "house",
+							"label": "House"
+						},
+						{
+							"value": "layers",
+							"label": "Layers"
+						},
+						{
+							"value": "lightbulb",
+							"label": "Light bulb"
+						},
+						{
+							"value": "rocket",
+							"label": "Rocket"
+						},
+						{
+							"value": "target",
+							"label": "Target"
+						},
+						{
+							"value": "chart-line",
+							"label": "Chart"
+						},
+						{
+							"value": "shield-check",
+							"label": "Shield"
+						},
+						{
+							"value": "users",
+							"label": "People"
+						},
+						{
+							"value": "calendar",
+							"label": "Calendar"
+						},
+						{
+							"value": "clock",
+							"label": "Clock"
+						},
+						{
+							"value": "camera",
+							"label": "Camera"
+						},
+						{
+							"value": "heart",
+							"label": "Heart"
+						},
+						{
+							"value": "star",
+							"label": "Star"
+						}
+					]
+				},
+				"heading": {
+					"type": "string",
+					"label": "Heading",
+					"default": ""
+				},
+				"copy": {
+					"type": "richtext",
+					"label": "Text",
+					"default": [],
+					"codeForm": "blocks"
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"image": {
+					"type": "image",
+					"label": "Image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			},
+			"default": {
+				"label": "",
+				"icon": "",
+				"heading": "",
+				"copy": [],
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				},
+				"image": {
+					"assetId": null,
+					"alt": ""
+				}
+			},
+			"description": "Shown while its tab label is filled in; clear the label to leave the tab out."
+		},
+		"tab6": {
+			"type": "object",
+			"label": "Tab 6",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Tab label",
+					"default": ""
+				},
+				"icon": {
+					"type": "enum",
+					"label": "Tab icon",
+					"default": "",
+					"options": [
+						{
+							"value": "",
+							"label": "None"
+						},
+						{
+							"value": "sparkles",
+							"label": "Sparkles"
+						},
+						{
+							"value": "compass",
+							"label": "Compass"
+						},
+						{
+							"value": "pen-tool",
+							"label": "Pen"
+						},
+						{
+							"value": "ruler",
+							"label": "Ruler"
+						},
+						{
+							"value": "hammer",
+							"label": "Hammer"
+						},
+						{
+							"value": "paintbrush",
+							"label": "Paintbrush"
+						},
+						{
+							"value": "leaf",
+							"label": "Leaf"
+						},
+						{
+							"value": "house",
+							"label": "House"
+						},
+						{
+							"value": "layers",
+							"label": "Layers"
+						},
+						{
+							"value": "lightbulb",
+							"label": "Light bulb"
+						},
+						{
+							"value": "rocket",
+							"label": "Rocket"
+						},
+						{
+							"value": "target",
+							"label": "Target"
+						},
+						{
+							"value": "chart-line",
+							"label": "Chart"
+						},
+						{
+							"value": "shield-check",
+							"label": "Shield"
+						},
+						{
+							"value": "users",
+							"label": "People"
+						},
+						{
+							"value": "calendar",
+							"label": "Calendar"
+						},
+						{
+							"value": "clock",
+							"label": "Clock"
+						},
+						{
+							"value": "camera",
+							"label": "Camera"
+						},
+						{
+							"value": "heart",
+							"label": "Heart"
+						},
+						{
+							"value": "star",
+							"label": "Star"
+						}
+					]
+				},
+				"heading": {
+					"type": "string",
+					"label": "Heading",
+					"default": ""
+				},
+				"copy": {
+					"type": "richtext",
+					"label": "Text",
+					"default": [],
+					"codeForm": "blocks"
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"image": {
+					"type": "image",
+					"label": "Image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			},
+			"default": {
+				"label": "",
+				"icon": "",
+				"heading": "",
+				"copy": [],
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				},
+				"image": {
+					"assetId": null,
+					"alt": ""
+				}
+			},
+			"description": "Shown while its tab label is filled in; clear the label to leave the tab out."
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Tab list",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"panels": {
+			"nodeId": "panels",
+			"label": "Panels",
+			"styleControls": [
+				"background",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"fullListingOnly": true
+}

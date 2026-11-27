@@ -109,6 +109,11 @@ body {
 h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
 h1, h2, h3, h4, h5, h6 { font-weight: inherit; font-size: inherit; text-wrap: balance; }
 p { text-wrap: pretty; }
+/* What a component's own state hides (a tab's panel while another is chosen, a step that is not open, the other
+   billing period), while scripts run: without them its buttons do nothing, so everything shows. Hidden on screen
+   only, so printing shows each panel; an id no element has (#so-print) outweighs a placement's own styles. */
+@media not print { .so-js .so-state-off:not(#so-print) { display: none !important; } }
+.so-js .so-choice-off:not(#so-print) { display: none !important; }
 /* Arabic, Hebrew and other right-to-left scripts join their letters: tracking pulls them apart and capitals mean
    nothing, so every text style drops both. Chinese, Japanese and Korean take no Latin tracking either, and their
    eyebrows step up a size, since those glyphs are small at 12px. Set on the text tokens, so every component follows. */
