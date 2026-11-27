@@ -3,9 +3,6 @@ const TEXT_STYLES = ['display', 'h1', 'h2', 'h3', 'lead', 'body', 'small', 'eyeb
 /** A class ending in `suffix` anywhere in an element's class list (a component's scoped class may follow it). */
 const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '])`;
 
-/** The brand panel of a Call to action, in the panel's own tone. */
-const ctaPanel = (tone: string) => `${ends(`-cta-banner--tone-${tone}`)} ${ends('-cta-banner__panel')}`;
-
 /**
  * Where a section paints a dark or brand ground, the colours drawn straight on it (focus rings, links, text buttons,
  * check marks and the primary button's fill) switch to the ground's own text colour, which the theme keeps readable
@@ -13,23 +10,22 @@ const ctaPanel = (tone: string) => `${ends(`-cta-banner--tone-${tone}`)} ${ends(
  * colours. The cards are known by their list-item part names (features and testimonials cards, pricing plans,
  * contact methods), which a copy of the section keeps, in the part class the generator writes first; the sections'
  * transparent listing cards are not list items, and a code component's own list items keep the ground's colours.
- * A part a tone styles carries the tone's class as well as the section root, so the parts inside a Call to action's
- * panel (its button, its supporting text) are not started afresh: they keep the panel's colours.
+ * A Call to action, whose tone paints its panel rather than its band, sets these on its own panel.
  * All three lists match with no specificity, in this order: light, dark, brand.
  */
 const SURFACES = `:where(
-  [class*='--tone-']:not(${ends('-cta-banner__panel')} *), li[class^='so-']:is(${ends('__card')}, ${ends('__plan')}, ${ends('__method')}), .so-surface,
+  [class*='--tone-'], li[class^='so-']:is(${ends('__card')}, ${ends('__plan')}, ${ends('__method')}), .so-surface,
   .so-header, .so-form, .so-search, .so-video-section, .so-overlay
 ) { --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; }
 :where(
-  ${ends('--tone-inverse')}:not(${ends('-cta-banner__root')}), ${ctaPanel('inverse')}, ${ends('-shell-footer--tone-default')},
+  ${ends('--tone-inverse')}, ${ends('-shell-footer--tone-default')},
   .so-header--inverse, .so-form--inverse, .so-search--inverse, .so-video-section--inverse
 ) {
   --so-surface-ink: var(--so-color-on-inverse);
   --so-surface-ink-text: var(--so-color-inverse);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 }
-:where(${ends('--tone-brand')}, ${ctaPanel('default')}) {
+:where(${ends('--tone-brand')}) {
   --so-surface-ink: var(--so-color-on-brand);
   --so-surface-ink-text: var(--so-color-brand-strong);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
@@ -53,7 +49,7 @@ const PINNED_SECONDARY = `${ends('--sticky-pin-secondary')}${ends('__split-secon
  * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
  * never taken for a neighbour on the same ground.
  */
-const SECTION_ROOT = `section:is(${ends('__root')}, .so-section):not([class*='so-o-'], ${ends('-cta-banner__root')})`;
+const SECTION_ROOT = `section:is(${ends('__root')}, .so-section):not([class*='so-o-'], .cta)`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
