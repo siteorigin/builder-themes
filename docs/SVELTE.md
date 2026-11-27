@@ -129,10 +129,9 @@ do). Keyboard behaviour follows the WAI-ARIA pattern for the widget (tabs, discl
 `details`/`summary`, `figure`). Lists render with `{#each items as item (item.id)}`. Empty values render nothing (`{#if
 has(x)}`), never an empty wrapper. Unique IDs come from `$props.id()`.
 
-## Converted components
+## Where the components came from
 
-The components were written out of the old managed definitions by the Builder's generator. Those drafts work and
-render exactly as before, but read like generated code: `so-foundation-…` class names, every rule `:global`, repeated
-branches for each heading level, properties unrolled one by one (`tab1` … `tab6`). Each is rewritten to this document
-before it counts as done. A rewrite may change the contract where the old one was shaped by the old format (six tab
-properties become one list), with the fixtures and examples updated to match.
+They were first written out of the theme's older managed definitions by the Builder's generator, then each was
+rewritten by hand to this document with its rendering checked pixel for pixel against the original
+(`scripts/shoot-showcase.mjs`, `scripts/compare-shots.mjs`). Use the same check for any change that should not move
+anything.

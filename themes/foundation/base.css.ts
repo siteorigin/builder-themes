@@ -14,7 +14,7 @@ const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '
  * All three lists match with no specificity, in this order: light, dark, brand.
  */
 const SURFACES = `:where(
-  [class*='--tone-'], li[class^='so-']:is(${ends('__card')}), .so-surface,
+  [class*='--tone-'], .so-surface,
   .so-form, .so-overlay
 ) { --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; }
 :where(${ends('--tone-inverse')}) {
@@ -34,7 +34,7 @@ const SURFACES = `:where(
  * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
  * never taken for a neighbour on the same ground.
  */
-const SECTION_ROOT = `section:is(${ends('__root')}, .so-section):not([class*='so-o-'], .cta)`;
+const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
