@@ -1,397 +1,164 @@
 <script>
-	import { has } from "../runtime/util.js";
-	import SoIcon from "../runtime/Icon.svelte";
-	import SoLink from "../runtime/Link.svelte";
+	/**
+	 * Pricing comparison: two or three plans compared feature by feature, as a table. From tablet up the plans are
+	 * columns beside the features, the recommended one shaded from its name down to its button; on a phone each feature
+	 * stacks its plans' values under it, each labelled with its plan, and only the recommended plan keeps its flag.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		excludedLabel = "Not included",
-		eyebrow = "Compare packages",
-		features = [{"id":"item-1","feature":"Site visit","detail":"Two hours at your home, with measurements","one":"included","oneNote":"","two":"included","twoNote":"","three":"included","threeNote":""},{"id":"item-2","feature":"Written summary and budget guidance","detail":"","one":"included","oneNote":"","two":"included","twoNote":"","three":"included","threeNote":""},{"id":"item-3","feature":"Concept and detailed design","detail":"","one":"excluded","oneNote":"","two":"included","twoNote":"","three":"included","threeNote":""},{"id":"item-4","feature":"Materials and finishes schedule","detail":"","one":"excluded","oneNote":"","two":"included","twoNote":"","three":"included","threeNote":""},{"id":"item-5","feature":"Review meetings","detail":"","one":"excluded","oneNote":"","two":"text","twoNote":"Three","three":"text","threeNote":"As many as needed"},{"id":"item-6","feature":"Drawings for builders to quote","detail":"","one":"excluded","oneNote":"","two":"included","twoNote":"","three":"included","threeNote":""},{"id":"item-7","feature":"Contractor coordination","detail":"","one":"excluded","oneNote":"","two":"excluded","twoNote":"Introductions only","three":"included","threeNote":""},{"id":"item-8","feature":"Weekly site reports","detail":"","one":"excluded","oneNote":"","two":"excluded","twoNote":"","three":"included","threeNote":""}],
-		heading = "What each package includes",
-		headingLevel = "h2",
-		highlightLabel = "Recommended",
-		includedLabel = "Included",
-		lead = "Every package starts with the same site visit. Fees are fixed and agreed in writing before any work begins.",
-		note = "Fees exclude furniture and building work, which are quoted separately.",
-		planOne = {"name":"Consultation","price":"$350","period":"One session","actionLabel":"Book a session","actionLink":null},
-		planThree = {"name":"Full service","price":"Custom","period":"Quoted after the visit","actionLabel":"Talk to us","actionLink":null},
-		planTwo = {"name":"Design","price":"$4,800","period":"From, per project","actionLabel":"Start a project","actionLink":null},
-		variant_tone = "default",
-		variant_highlight = "two",
+		eyebrow = 'Compare packages',
+		heading = 'What each package includes',
+		headingLevel = 'h2',
+		lead = 'Every package starts with the same site visit. Fees are fixed and agreed in writing before any work begins.',
+		planOne = { name: 'Consultation', price: '$350', period: 'One session', actionLabel: 'Book a session', actionLink: null },
+		planTwo = { name: 'Design', price: '$4,800', period: 'From, per project', actionLabel: 'Start a project', actionLink: null },
+		planThree = { name: 'Full service', price: 'Custom', period: 'Quoted after the visit', actionLabel: 'Talk to us', actionLink: null },
+		highlightLabel = 'Recommended',
+		features = [],
+		includedLabel = 'Included',
+		excludedLabel = 'Not included',
+		note = 'Fees exclude furniture and building work, which are quoted separately.',
+		variant_tone = 'default',
+		variant_highlight = 'two',
 		so_o = undefined,
-		so_oi = undefined,
 		so_id = undefined,
 		class: className = ''
 	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/**
+	 * The plans compared, each with the key its features' values go by (`one`, and `oneNote` for its note). The third
+	 * shows only while it has a name.
+	 */
+	const plans = $derived(
+		[
+			{ ...planOne, key: 'one' },
+			{ ...planTwo, key: 'two' },
+			has(planThree?.name) && { ...planThree, key: 'three' }
+		].filter(Boolean)
+	);
 </script>
 
-<section class={["so-foundation-pricing-compare__root", so_o?.["root"], `so-foundation-pricing-compare--tone-${variant_tone}`, `so-foundation-pricing-compare--highlight-${variant_highlight}`, className]} id={so_id}>
-	<div class={["so-foundation-pricing-compare__inner"]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class={["so-foundation-pricing-compare__intro"]}>
-				{#if has(eyebrow)}
-					<p class={["so-foundation-pricing-compare__eyebrow", `so-foundation-pricing-compare--tone-${variant_tone}`]}>{eyebrow}</p>
-				{/if}
+<section
+	class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--highlight-${variant_highlight}`, so_o?.root, className]}
+	id={so_id}
+>
+	<div class="compare__inner">
+		{#if hasIntro}
+			<div class="compare__intro">
+				{#if has(eyebrow)}<p class="compare__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					{#if headingLevel === "h1"}
-						<h1 class={["so-foundation-pricing-compare__heading", so_o?.["heading"]]}>{heading}</h1>
-					{:else if headingLevel === "h3"}
-						<h3 class={["so-foundation-pricing-compare__heading", so_o?.["heading"]]}>{heading}</h3>
-					{:else if headingLevel === "h4"}
-						<h4 class={["so-foundation-pricing-compare__heading", so_o?.["heading"]]}>{heading}</h4>
-					{:else if headingLevel === "h5"}
-						<h5 class={["so-foundation-pricing-compare__heading", so_o?.["heading"]]}>{heading}</h5>
-					{:else if headingLevel === "h6"}
-						<h6 class={["so-foundation-pricing-compare__heading", so_o?.["heading"]]}>{heading}</h6>
-					{:else}
-						<h2 class={["so-foundation-pricing-compare__heading", so_o?.["heading"]]}>{heading}</h2>
-					{/if}
+					<svelte:element this={headingLevel} class={['compare__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}
-					<p class={["so-foundation-pricing-compare__lead", `so-foundation-pricing-compare--tone-${variant_tone}`]}>{lead}</p>
-				{/if}
+				{#if has(lead)}<p class="compare__lead">{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class={["so-foundation-pricing-compare__comparison"]}>
-			<div class={["so-foundation-pricing-compare__head", so_o?.["plans"]]}>
-				<div class={["so-foundation-pricing-compare__head-corner"]}></div>
-				<div class={["so-foundation-pricing-compare__head-plans"]}>
-					<div class={["so-foundation-pricing-compare__plan-1", `so-foundation-pricing-compare--highlight-${variant_highlight}`]}>
-						{#if has(highlightLabel)}
-							<p class={["so-foundation-pricing-compare__flag-1", `so-foundation-pricing-compare--tone-${variant_tone}`, `so-foundation-pricing-compare--highlight-${variant_highlight}`]}>{highlightLabel}</p>
-						{/if}
-						{#if has(planOne?.["name"])}
-							<p class={["so-foundation-pricing-compare__plan-name-1"]}>{planOne?.["name"]}</p>
-						{/if}
-						{#if has(planOne?.["price"])}
-							<p class={["so-foundation-pricing-compare__price-1", so_o?.["price"]]}>{planOne?.["price"]}</p>
-						{/if}
-						{#if has(planOne?.["period"])}
-							<p class={["so-foundation-pricing-compare__period-1", `so-foundation-pricing-compare--tone-${variant_tone}`]}>{planOne?.["period"]}</p>
-						{/if}
-					</div>
-					<div class={["so-foundation-pricing-compare__plan-2", `so-foundation-pricing-compare--highlight-${variant_highlight}`]}>
-						{#if has(highlightLabel)}
-							<p class={["so-foundation-pricing-compare__flag-2", `so-foundation-pricing-compare--tone-${variant_tone}`, `so-foundation-pricing-compare--highlight-${variant_highlight}`]}>{highlightLabel}</p>
-						{/if}
-						{#if has(planTwo?.["name"])}
-							<p class={["so-foundation-pricing-compare__plan-name-2"]}>{planTwo?.["name"]}</p>
-						{/if}
-						{#if has(planTwo?.["price"])}
-							<p class={["so-foundation-pricing-compare__price-2"]}>{planTwo?.["price"]}</p>
-						{/if}
-						{#if has(planTwo?.["period"])}
-							<p class={["so-foundation-pricing-compare__period-2", `so-foundation-pricing-compare--tone-${variant_tone}`]}>{planTwo?.["period"]}</p>
-						{/if}
-					</div>
-					{#if has(planThree?.["name"])}
-						<div class={["so-foundation-pricing-compare__plan-3", `so-foundation-pricing-compare--highlight-${variant_highlight}`]}>
-							{#if has(highlightLabel)}
-								<p class={["so-foundation-pricing-compare__flag-3", `so-foundation-pricing-compare--tone-${variant_tone}`, `so-foundation-pricing-compare--highlight-${variant_highlight}`]}>{highlightLabel}</p>
-							{/if}
-							{#if has(planThree?.["name"])}
-								<p class={["so-foundation-pricing-compare__plan-name-3"]}>{planThree?.["name"]}</p>
-							{/if}
-							{#if has(planThree?.["price"])}
-								<p class={["so-foundation-pricing-compare__price-3"]}>{planThree?.["price"]}</p>
-							{/if}
-							{#if has(planThree?.["period"])}
-								<p class={["so-foundation-pricing-compare__period-3", `so-foundation-pricing-compare--tone-${variant_tone}`]}>{planThree?.["period"]}</p>
-							{/if}
-						</div>
-					{/if}
-				</div>
-			</div>
-			<ul class={["so-foundation-pricing-compare__rows"]}>
-				{#each features ?? [] as item (item.id)}
-					<li class={["so-foundation-pricing-compare__row"]}>
-						<div class={["so-foundation-pricing-compare__feature"]}>
-							<p class={["so-foundation-pricing-compare__feature-name", so_o?.["feature"], so_oi?.[item.id]?.["feature"]]}>{item.feature}</p>
-							{#if has(item.detail)}
-								<p class={["so-foundation-pricing-compare__feature-detail", `so-foundation-pricing-compare--tone-${variant_tone}`]}>{item.detail}</p>
-							{/if}
-						</div>
-						<dl class={["so-foundation-pricing-compare__values"]}>
-							<div class={["so-foundation-pricing-compare__cell-1", `so-foundation-pricing-compare--highlight-${variant_highlight}`]}>
-								<dt class={["so-foundation-pricing-compare__cell-plan-1", `so-foundation-pricing-compare--tone-${variant_tone}`]}>{planOne?.["name"]}</dt>
-								<dd class={["so-foundation-pricing-compare__value-1"]}>
-									{#if item.one === "included"}
-										<SoIcon name={"check"} label={has(includedLabel) ? includedLabel : undefined} class={["so-foundation-pricing-compare__yes-1", `so-foundation-pricing-compare--tone-${variant_tone}`]} />
-									{/if}
-									{#if item.one === "excluded"}
-										<SoIcon name={"minus"} label={has(excludedLabel) ? excludedLabel : undefined} class={["so-foundation-pricing-compare__no-1", `so-foundation-pricing-compare--tone-${variant_tone}`]} />
-									{/if}
-									{#if has(item.oneNote)}
-										<span class={["so-foundation-pricing-compare__note-1"]}>{item.oneNote}</span>
-									{/if}
-								</dd>
-							</div>
-							<div class={["so-foundation-pricing-compare__cell-2", `so-foundation-pricing-compare--highlight-${variant_highlight}`]}>
-								<dt class={["so-foundation-pricing-compare__cell-plan-2", `so-foundation-pricing-compare--tone-${variant_tone}`]}>{planTwo?.["name"]}</dt>
-								<dd class={["so-foundation-pricing-compare__value-2"]}>
-									{#if item.two === "included"}
-										<SoIcon name={"check"} label={has(includedLabel) ? includedLabel : undefined} class={["so-foundation-pricing-compare__yes-2", `so-foundation-pricing-compare--tone-${variant_tone}`]} />
-									{/if}
-									{#if item.two === "excluded"}
-										<SoIcon name={"minus"} label={has(excludedLabel) ? excludedLabel : undefined} class={["so-foundation-pricing-compare__no-2", `so-foundation-pricing-compare--tone-${variant_tone}`]} />
-									{/if}
-									{#if has(item.twoNote)}
-										<span class={["so-foundation-pricing-compare__note-2"]}>{item.twoNote}</span>
-									{/if}
-								</dd>
-							</div>
-							{#if has(planThree?.["name"])}
-								<div class={["so-foundation-pricing-compare__cell-3", `so-foundation-pricing-compare--highlight-${variant_highlight}`]}>
-									<dt class={["so-foundation-pricing-compare__cell-plan-3", `so-foundation-pricing-compare--tone-${variant_tone}`]}>{planThree?.["name"]}</dt>
-									<dd class={["so-foundation-pricing-compare__value-3"]}>
-										{#if item.three === "included"}
-											<SoIcon name={"check"} label={has(includedLabel) ? includedLabel : undefined} class={["so-foundation-pricing-compare__yes-3", `so-foundation-pricing-compare--tone-${variant_tone}`]} />
+		<div class="compare__body">
+			<table class="compare__table">
+				<thead class="compare__head">
+					<tr class={['compare__plans', so_o?.plans]}>
+						<td class="compare__corner"></td>
+						{#each plans as plan (plan.key)}
+							{@const highlighted = plan.key === variant_highlight}
+							<th scope="col" class={['compare__plan', highlighted && 'compare__plan--highlight']}>
+								{#if highlighted && has(highlightLabel)}<p class="compare__flag">{highlightLabel}</p>{/if}
+								{#if has(plan.name)}<p class="compare__plan-name">{plan.name}</p>{/if}
+								{#if has(plan.price)}<p class={['compare__price', so_o?.price]}>{plan.price}</p>{/if}
+								{#if has(plan.period)}<p class="compare__period">{plan.period}</p>{/if}
+							</th>
+						{/each}
+					</tr>
+				</thead>
+				<tbody class="compare__rows">
+					{#each features as row (row.id)}
+						<tr class="compare__row">
+							<th scope="row" class="compare__feature">
+								<p class={['compare__feature-name', so_o?.feature]}>{row.feature}</p>
+								{#if has(row.detail)}<p class="compare__detail">{row.detail}</p>{/if}
+							</th>
+							{#each plans as plan (plan.key)}
+								{@const value = row[plan.key]}
+								{@const valueNote = row[`${plan.key}Note`]}
+								<td class={['compare__cell', plan.key === variant_highlight && 'compare__cell--highlight']}>
+									<!-- The plan's name labels the value where the columns stack; its column header says it otherwise. -->
+									<span class="compare__cell-plan" aria-hidden="true">{plan.name}</span>
+									<span class="compare__value">
+										{#if value === 'included'}
+											<SoIcon name="check" label={has(includedLabel) ? includedLabel : undefined} class="compare__yes" />
+										{:else if value === 'excluded'}
+											<SoIcon name="minus" label={has(excludedLabel) ? excludedLabel : undefined} class="compare__no" />
 										{/if}
-										{#if item.three === "excluded"}
-											<SoIcon name={"minus"} label={has(excludedLabel) ? excludedLabel : undefined} class={["so-foundation-pricing-compare__no-3", `so-foundation-pricing-compare--tone-${variant_tone}`]} />
-										{/if}
-										{#if has(item.threeNote)}
-											<span class={["so-foundation-pricing-compare__note-3"]}>{item.threeNote}</span>
-										{/if}
-									</dd>
-								</div>
-							{/if}
-						</dl>
-					</li>
-				{/each}
-			</ul>
-			<div class={["so-foundation-pricing-compare__foot"]}>
-				<div class={["so-foundation-pricing-compare__foot-corner"]}></div>
-				<div class={["so-foundation-pricing-compare__foot-plans"]}>
-					<div class={["so-foundation-pricing-compare__foot-1", `so-foundation-pricing-compare--highlight-${variant_highlight}`]}>
-						{#if has(planOne?.["actionLabel"])}
-							<SoLink link={planOne?.["actionLink"]} appearance={"secondary"} class={["so-foundation-pricing-compare__action-1", `so-foundation-pricing-compare--highlight-${variant_highlight}`]}>{planOne?.["actionLabel"]}</SoLink>
-						{/if}
-					</div>
-					<div class={["so-foundation-pricing-compare__foot-2", `so-foundation-pricing-compare--highlight-${variant_highlight}`]}>
-						{#if has(planTwo?.["actionLabel"])}
-							<SoLink link={planTwo?.["actionLink"]} appearance={"secondary"} class={["so-foundation-pricing-compare__action-2", `so-foundation-pricing-compare--highlight-${variant_highlight}`]}>{planTwo?.["actionLabel"]}</SoLink>
-						{/if}
-					</div>
-					{#if has(planThree?.["name"])}
-						<div class={["so-foundation-pricing-compare__foot-3", `so-foundation-pricing-compare--highlight-${variant_highlight}`]}>
-							{#if has(planThree?.["actionLabel"])}
-								<SoLink link={planThree?.["actionLink"]} appearance={"secondary"} class={["so-foundation-pricing-compare__action-3", `so-foundation-pricing-compare--highlight-${variant_highlight}`]}>{planThree?.["actionLabel"]}</SoLink>
-							{/if}
-						</div>
-					{/if}
-				</div>
-			</div>
-			{#if has(note)}
-				<p class={["so-foundation-pricing-compare__note", `so-foundation-pricing-compare--tone-${variant_tone}`]}>{note}</p>
-			{/if}
+										{#if has(valueNote)}<span class="compare__value-note">{valueNote}</span>{/if}
+									</span>
+								</td>
+							{/each}
+						</tr>
+					{/each}
+				</tbody>
+				<tfoot class="compare__foot">
+					<tr class="compare__actions">
+						<td class="compare__corner"></td>
+						{#each plans as plan (plan.key)}
+							<td class={['compare__action-cell', plan.key === variant_highlight && 'compare__action-cell--highlight']}>
+								{#if has(plan.actionLabel)}
+									<SoLink link={plan.actionLink} appearance="secondary" class="compare__action">{plan.actionLabel}</SoLink>
+								{/if}
+							</td>
+						{/each}
+					</tr>
+				</tfoot>
+			</table>
+			{#if has(note)}<p class="compare__note">{note}</p>{/if}
 		</div>
 	</div>
 </section>
 
 <style>
-	:global(.so-foundation-pricing-compare__action-1) {
-		width: 100%;
+	.compare {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
 	}
-	:global(.so-foundation-pricing-compare__action-2) {
-		width: 100%;
+	.compare:where(.compare--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:global(.so-foundation-pricing-compare__action-3) {
-		width: 100%;
+	.compare:where(.compare--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
 	}
-	:global(.so-foundation-pricing-compare__cell-1) {
-		gap: var(--so-space-sm);
-		grid-template-columns: repeat(1, minmax(0, 1fr));
-		display: grid;
-		padding-block: var(--so-space-2xs);
-	}
-	:global(.so-foundation-pricing-compare__cell-2) {
-		gap: var(--so-space-sm);
-		grid-template-columns: repeat(1, minmax(0, 1fr));
-		display: grid;
-		padding-block: var(--so-space-2xs);
-	}
-	:global(.so-foundation-pricing-compare__cell-3) {
-		gap: var(--so-space-sm);
-		grid-template-columns: repeat(1, minmax(0, 1fr));
-		display: grid;
-		padding-block: var(--so-space-2xs);
-	}
-	:global(.so-foundation-pricing-compare__cell-plan-1) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-	}
-	:global(.so-foundation-pricing-compare__cell-plan-2) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-	}
-	:global(.so-foundation-pricing-compare__cell-plan-3) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-	}
-	:global(.so-foundation-pricing-compare__comparison) {
-		gap: 0;
+
+	.compare__inner {
 		display: flex;
 		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
-	:global(.so-foundation-pricing-compare__eyebrow) {
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-brand);
-	}
-	:global(.so-foundation-pricing-compare__feature) {
-		gap: var(--so-space-2xs);
+
+	.compare__intro {
 		display: flex;
 		flex-direction: column;
-	}
-	:global(.so-foundation-pricing-compare__feature-detail) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-	}
-	:global(.so-foundation-pricing-compare__feature-name) {
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
-		font-weight: var(--so-text-body-weight);
-		letter-spacing: var(--so-text-body-tracking);
-		text-transform: var(--so-text-body-transform, none);
-		font-weight: 500;
-	}
-	:global(.so-foundation-pricing-compare__flag-1) {
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-brand);
-		margin-block-end: var(--so-space-xs);
-	}
-	@media (max-width: 767.98px) {
-		:global(.so-foundation-pricing-compare__flag-1:not(:where(.so-shown--foundation-pricing-compare, .so-shown--foundation-pricing-compare-phone))) {
-			display: none;
-		}
-	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:global(.so-foundation-pricing-compare__flag-1:not(:where(.so-shown--foundation-pricing-compare, .so-shown--foundation-pricing-compare-tablet))) {
-			display: none;
-		}
-	}
-	@media (min-width: 1024px) {
-		:global(.so-foundation-pricing-compare__flag-1:not(:where(.so-shown--foundation-pricing-compare, .so-shown--foundation-pricing-compare-desktop))) {
-			display: none;
-		}
-	}
-	:global(.so-foundation-pricing-compare__flag-2) {
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-brand);
-		margin-block-end: var(--so-space-xs);
-	}
-	@media (max-width: 767.98px) {
-		:global(.so-foundation-pricing-compare__flag-2:not(:where(.so-shown--foundation-pricing-compare, .so-shown--foundation-pricing-compare-phone))) {
-			display: none;
-		}
-	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:global(.so-foundation-pricing-compare__flag-2:not(:where(.so-shown--foundation-pricing-compare, .so-shown--foundation-pricing-compare-tablet))) {
-			display: none;
-		}
-	}
-	@media (min-width: 1024px) {
-		:global(.so-foundation-pricing-compare__flag-2:not(:where(.so-shown--foundation-pricing-compare, .so-shown--foundation-pricing-compare-desktop))) {
-			display: none;
-		}
-	}
-	:global(.so-foundation-pricing-compare__flag-3) {
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-brand);
-		margin-block-end: var(--so-space-xs);
-	}
-	@media (max-width: 767.98px) {
-		:global(.so-foundation-pricing-compare__flag-3:not(:where(.so-shown--foundation-pricing-compare, .so-shown--foundation-pricing-compare-phone))) {
-			display: none;
-		}
-	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:global(.so-foundation-pricing-compare__flag-3:not(:where(.so-shown--foundation-pricing-compare, .so-shown--foundation-pricing-compare-tablet))) {
-			display: none;
-		}
-	}
-	@media (min-width: 1024px) {
-		:global(.so-foundation-pricing-compare__flag-3:not(:where(.so-shown--foundation-pricing-compare, .so-shown--foundation-pricing-compare-desktop))) {
-			display: none;
-		}
-	}
-	:global(.so-foundation-pricing-compare__foot) {
 		gap: var(--so-space-xs);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 12%, transparent);
-		display: flex;
-		flex-direction: column;
-		padding-block-start: var(--so-space-sm);
+		max-width: 760px;
 	}
-	:global(.so-foundation-pricing-compare__foot-1) {
-		display: flex;
-		flex-direction: column;
+	.compare__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
 	}
-	:global(.so-foundation-pricing-compare__foot-2) {
-		display: flex;
-		flex-direction: column;
+	:where(.compare--tone-inverse) .compare__eyebrow {
+		color: var(--so-color-accent);
 	}
-	:global(.so-foundation-pricing-compare__foot-3) {
-		display: flex;
-		flex-direction: column;
-	}
-	:global(.so-foundation-pricing-compare__foot-plans) {
-		gap: 0;
-		align-items: stretch;
-		display: flex;
-		flex-direction: column;
-	}
-	:global(.so-foundation-pricing-compare__head) {
-		gap: var(--so-space-xs);
-		display: flex;
-		flex-direction: column;
-	}
-	:global(.so-foundation-pricing-compare__head-plans) {
-		gap: 0;
-		display: flex;
-		flex-direction: column;
-	}
-	:global(.so-foundation-pricing-compare__heading) {
+	.compare__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -399,119 +166,71 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 	}
-	:global(.so-foundation-pricing-compare__inner) {
-		gap: var(--so-space-2xl);
-		display: flex;
-		flex-direction: column;
-		margin-inline: auto;
-		max-width: var(--so-container-content);
-		width: 100%;
-	}
-	:global(.so-foundation-pricing-compare__intro) {
-		gap: var(--so-space-xs);
-		display: flex;
-		flex-direction: column;
-		max-width: 760px;
-		text-align: start;
-	}
-	:global(.so-foundation-pricing-compare__lead) {
+	.compare__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 620px;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
-		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
-		margin-block-start: var(--so-space-xs);
-		max-width: 620px;
 	}
-	:global(.so-foundation-pricing-compare__no-1) {
-		color: var(--so-color-muted);
-		height: 1lh;
+	:where(.compare--tone-inverse) .compare__lead {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
 	}
-	:global(.so-foundation-pricing-compare__no-2) {
-		color: var(--so-color-muted);
-		height: 1lh;
+
+	.compare__body {
+		display: flex;
+		flex-direction: column;
 	}
-	:global(.so-foundation-pricing-compare__no-3) {
-		color: var(--so-color-muted);
-		height: 1lh;
+
+	/* The table is laid out with flex and grid rather than as a table: on a phone every row stacks, and from tablet up
+	   the plans' headings share rows across the columns. Its cells start bare. */
+	.compare__table {
+		display: flex;
+		flex-direction: column;
 	}
-	:global(.so-foundation-pricing-compare__note) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-		margin-block-start: var(--so-space-lg);
-		max-width: 40em;
+	.compare__head,
+	.compare__rows,
+	.compare__foot {
+		display: flex;
+		flex-direction: column;
 	}
-	:global(.so-foundation-pricing-compare__note-1) {
-		min-width: 0;
-		font-variant-numeric: tabular-nums;
+	.compare__corner {
+		display: none;
+		padding: 0;
 	}
-	:global(.so-foundation-pricing-compare__note-2) {
-		min-width: 0;
-		font-variant-numeric: tabular-nums;
+
+	/* Each plan's heading on a hairline: the flag (the recommended plan's only), name, price and period. */
+	.compare__plans {
+		display: flex;
+		flex-direction: column;
 	}
-	:global(.so-foundation-pricing-compare__note-3) {
-		min-width: 0;
-		font-variant-numeric: tabular-nums;
-	}
-	:global(.so-foundation-pricing-compare__period-1) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-		margin-block-start: var(--so-space-2xs);
-	}
-	:global(.so-foundation-pricing-compare__period-2) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-		margin-block-start: var(--so-space-2xs);
-	}
-	:global(.so-foundation-pricing-compare__period-3) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-		margin-block-start: var(--so-space-2xs);
-	}
-	:global(.so-foundation-pricing-compare__plan-1) {
-		gap: 0;
-		border-block-start: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+	.compare__plan {
 		display: flex;
 		flex-direction: column;
 		padding-block: var(--so-space-md);
-	}
-	:global(.so-foundation-pricing-compare__plan-2) {
-		gap: 0;
+		padding-inline: 0;
 		border-block-start: 1px solid color-mix(in srgb, currentColor 12%, transparent);
-		display: flex;
-		flex-direction: column;
-		padding-block: var(--so-space-md);
+		font-weight: inherit;
+		text-align: start;
 	}
-	:global(.so-foundation-pricing-compare__plan-3) {
-		gap: 0;
-		border-block-start: 1px solid color-mix(in srgb, currentColor 12%, transparent);
-		display: flex;
-		flex-direction: column;
-		padding-block: var(--so-space-md);
+	.compare__flag {
+		margin-block-end: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
 	}
-	:global(.so-foundation-pricing-compare__plan-name-1) {
+	:where(.compare--tone-inverse) .compare__flag {
+		color: var(--so-color-accent);
+	}
+	.compare__plan-name {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -519,758 +238,282 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 	}
-	:global(.so-foundation-pricing-compare__plan-name-2) {
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-h3-tracking);
-		text-transform: var(--so-text-h3-transform, none);
-	}
-	:global(.so-foundation-pricing-compare__plan-name-3) {
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-h3-tracking);
-		text-transform: var(--so-text-h3-transform, none);
-	}
-	:global(.so-foundation-pricing-compare__price-1) {
+	.compare__price {
+		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
-		margin-block-start: var(--so-space-xs);
 		font-variant-numeric: tabular-nums;
 	}
-	:global(.so-foundation-pricing-compare__price-2) {
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform, none);
-		margin-block-start: var(--so-space-xs);
-		font-variant-numeric: tabular-nums;
+	.compare__period {
+		margin-block-start: var(--so-space-2xs);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-color-muted);
 	}
-	:global(.so-foundation-pricing-compare__price-3) {
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform, none);
-		margin-block-start: var(--so-space-xs);
-		font-variant-numeric: tabular-nums;
+	:where(.compare--tone-inverse) .compare__period {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
 	}
-	:global(.so-foundation-pricing-compare__root) {
-		background: var(--so-color-background);
-		color: var(--so-color-text);
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
-	}
-	:global(.so-foundation-pricing-compare__row) {
-		gap: var(--so-space-xs);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+
+	/* A feature, then each plan's value under it, labelled with the plan's name. */
+	.compare__row {
 		display: flex;
 		flex-direction: column;
 		padding-block: var(--so-space-md);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 12%, transparent);
 	}
-	:global(.so-foundation-pricing-compare__rows) {
-		gap: 0;
+	.compare__feature {
 		display: flex;
 		flex-direction: column;
+		gap: var(--so-space-2xs);
+		margin-block-end: var(--so-space-xs);
+		padding: 0;
+		font-weight: inherit;
+		text-align: start;
 	}
-	:global(.so-foundation-pricing-compare__value-1) {
+	.compare__feature-name {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: 500;
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	.compare__detail {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.compare--tone-inverse) .compare__detail {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+	.compare__cell {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		gap: var(--so-space-sm);
+		padding-block: var(--so-space-2xs);
+		padding-inline: 0;
+	}
+	.compare__cell-plan {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.compare--tone-inverse) .compare__cell-plan {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+	.compare__value {
+		display: flex;
+		align-items: start;
 		gap: var(--so-space-xs);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		align-items: start;
-		display: flex;
-		flex-direction: row;
 	}
-	:global(.so-foundation-pricing-compare__value-2) {
-		gap: var(--so-space-xs);
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		align-items: start;
-		display: flex;
-		flex-direction: row;
+	/* A check in the brand colour, a dash in the muted one, each a line of text tall. */
+	:where(.compare__value) :global(.compare__yes) {
+		height: 1lh;
+		color: var(--so-color-brand);
 	}
-	:global(.so-foundation-pricing-compare__value-3) {
-		gap: var(--so-space-xs);
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		align-items: start;
-		display: flex;
-		flex-direction: row;
+	:where(.compare--tone-inverse .compare__value) :global(.compare__yes) {
+		color: var(--so-color-accent);
 	}
-	:global(.so-foundation-pricing-compare__values) {
-		gap: 0;
+	:where(.compare__value) :global(.compare__no) {
+		height: 1lh;
+		color: var(--so-color-muted);
+	}
+	:where(.compare--tone-inverse .compare__value) :global(.compare__no) {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+	.compare__value-note {
+		min-width: 0;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.compare__actions {
 		display: flex;
 		flex-direction: column;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 12%, transparent);
 	}
-	:global(.so-foundation-pricing-compare__yes-1) {
-		color: var(--so-color-brand);
-		height: 1lh;
+	.compare__action-cell {
+		display: flex;
+		flex-direction: column;
+		padding: 0;
 	}
-	:global(.so-foundation-pricing-compare__yes-2) {
-		color: var(--so-color-brand);
-		height: 1lh;
+	:where(.compare__action-cell) :global(.compare__action) {
+		width: 100%;
+		margin-block-start: var(--so-space-sm);
 	}
-	:global(.so-foundation-pricing-compare__yes-3) {
-		color: var(--so-color-brand);
-		height: 1lh;
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__cell-plan-1) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__cell-plan-2) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__cell-plan-3) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__eyebrow) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__feature-detail) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__flag-1) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__flag-2) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__flag-3) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__lead) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__no-1) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__no-2) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__no-3) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__note) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__period-1) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__period-2) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__period-3) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__root) {
-		background: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__yes-1) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__yes-2) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-pricing-compare--tone-inverse.so-foundation-pricing-compare__yes-3) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-pricing-compare--tone-muted.so-foundation-pricing-compare__root) {
-		background: var(--so-color-surface-alt);
-	}
-	:global(.so-foundation-pricing-compare--highlight-one.so-foundation-pricing-compare__action-1) {
+	/* The recommended plan's button filled in the ground's colours. */
+	:where(.compare__action-cell--highlight) :global(.compare__action) {
 		--so-btn-bg: var(--so-surface-ink, var(--so-color-brand));
+		--so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
 		--so-btn-bg-hover: initial;
 		border: 1px solid transparent;
 		color: var(--so-surface-ink-text, var(--so-color-on-brand));
-		--so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
-	}
-	:global(.so-foundation-pricing-compare--highlight-three.so-foundation-pricing-compare__action-3) {
-		--so-btn-bg: var(--so-surface-ink, var(--so-color-brand));
-		--so-btn-bg-hover: initial;
-		border: 1px solid transparent;
-		color: var(--so-surface-ink-text, var(--so-color-on-brand));
-		--so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
-	}
-	:global(.so-foundation-pricing-compare--highlight-two.so-foundation-pricing-compare__action-2) {
-		--so-btn-bg: var(--so-surface-ink, var(--so-color-brand));
-		--so-btn-bg-hover: initial;
-		border: 1px solid transparent;
-		color: var(--so-surface-ink-text, var(--so-color-on-brand));
-		--so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
-	}
-	@media (min-width: 768px) {
-		:global(.so-foundation-pricing-compare__cell-1) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-		}
-		:global(.so-foundation-pricing-compare__cell-2) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-		}
-		:global(.so-foundation-pricing-compare__cell-3) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-		}
-	}
-	@media (max-width: 767.98px) {
-		:global(.so-foundation-pricing-compare__action-1) {
-			margin-block-start: var(--so-space-sm);
-		}
-		:global(.so-foundation-pricing-compare__action-2) {
-			margin-block-start: var(--so-space-sm);
-		}
-		:global(.so-foundation-pricing-compare__action-3) {
-			margin-block-start: var(--so-space-sm);
-		}
-		:global(.so-foundation-pricing-compare__cell-1) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-		}
-		:global(.so-foundation-pricing-compare__cell-2) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-		}
-		:global(.so-foundation-pricing-compare__cell-3) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-		}
-		:global(.so-foundation-pricing-compare__foot-corner:not(:where(.so-shown--foundation-pricing-compare, .so-shown--foundation-pricing-compare-phone))) {
-			display: none;
-		}
-		:global(.so-foundation-pricing-compare__head-corner:not(:where(.so-shown--foundation-pricing-compare, .so-shown--foundation-pricing-compare-phone))) {
-			display: none;
-		}
-		:global(.so-foundation-pricing-compare--highlight-one.so-foundation-pricing-compare__flag-1) {
-			display: revert;
-		}
-		:global(.so-foundation-pricing-compare--highlight-three.so-foundation-pricing-compare__flag-3) {
-			display: revert;
-		}
-		:global(.so-foundation-pricing-compare--highlight-two.so-foundation-pricing-compare__flag-2) {
-			display: revert;
-		}
-	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:global(.so-foundation-pricing-compare__action-1) {
-			margin-block-end: var(--so-space-lg);
-			margin-block-start: var(--so-space-lg);
-		}
-		:global(.so-foundation-pricing-compare__action-2) {
-			margin-block-end: var(--so-space-lg);
-			margin-block-start: var(--so-space-lg);
-		}
-		:global(.so-foundation-pricing-compare__action-3) {
-			margin-block-end: var(--so-space-lg);
-			margin-block-start: var(--so-space-lg);
-		}
-		:global(.so-foundation-pricing-compare__cell-1) {
-			display: block;
-			padding-block: var(--so-space-md);
-			padding-inline: var(--so-space-md);
-			position: relative;
-		}
-		:global(.so-foundation-pricing-compare__cell-2) {
-			display: block;
-			padding-block: var(--so-space-md);
-			padding-inline: var(--so-space-md);
-			position: relative;
-		}
-		:global(.so-foundation-pricing-compare__cell-3) {
-			display: block;
-			padding-block: var(--so-space-md);
-			padding-inline: var(--so-space-md);
-			position: relative;
-		}
-		:global(.so-foundation-pricing-compare__cell-plan-1) {
-			height: 1px;
-			overflow: hidden;
-			position: absolute;
-			width: 1px;
-			clip-path: inset(50%);
-			white-space: nowrap;
-		}
-		:global(.so-foundation-pricing-compare__cell-plan-2) {
-			height: 1px;
-			overflow: hidden;
-			position: absolute;
-			width: 1px;
-			clip-path: inset(50%);
-			white-space: nowrap;
-		}
-		:global(.so-foundation-pricing-compare__cell-plan-3) {
-			height: 1px;
-			overflow: hidden;
-			position: absolute;
-			width: 1px;
-			clip-path: inset(50%);
-			white-space: nowrap;
-		}
-		:global(.so-foundation-pricing-compare__feature) {
-			padding-block: var(--so-space-md);
-			padding-inline-end: var(--so-space-lg);
-		}
-		:global(.so-foundation-pricing-compare__flag-1) {
-			grid-row: 1;
-		}
-		:global(.so-foundation-pricing-compare__flag-2) {
-			grid-row: 1;
-		}
-		:global(.so-foundation-pricing-compare__flag-3) {
-			grid-row: 1;
-		}
-		:global(.so-foundation-pricing-compare__foot) {
-			gap: 0;
-			grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
-			display: grid;
-			padding-block-start: 0;
-		}
-		:global(.so-foundation-pricing-compare__foot-1) {
-			min-height: 12px;
-			padding-inline: var(--so-space-md);
-		}
-		:global(.so-foundation-pricing-compare__foot-2) {
-			min-height: 12px;
-			padding-inline: var(--so-space-md);
-		}
-		:global(.so-foundation-pricing-compare__foot-3) {
-			min-height: 12px;
-			padding-inline: var(--so-space-md);
-		}
-		:global(.so-foundation-pricing-compare__foot-plans) {
-			gap: 0;
-			display: grid;
-			grid-auto-flow: column;
-			grid-auto-columns: minmax(0, 1fr);
-		}
-		:global(.so-foundation-pricing-compare__head) {
-			gap: 0;
-			grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
-			display: grid;
-		}
-		:global(.so-foundation-pricing-compare__head-plans) {
-			gap: 0;
-			display: grid;
-			grid-auto-flow: column;
-			grid-auto-columns: minmax(0, 1fr);
-			grid-template-rows: repeat(4, auto);
-		}
-		:global(.so-foundation-pricing-compare__period-1) {
-			grid-row: 4;
-		}
-		:global(.so-foundation-pricing-compare__period-2) {
-			grid-row: 4;
-		}
-		:global(.so-foundation-pricing-compare__period-3) {
-			grid-row: 4;
-		}
-		:global(.so-foundation-pricing-compare__plan-1) {
-			border-block-start: none;
-			display: grid;
-			padding-block-start: var(--so-space-lg);
-			padding-inline: var(--so-space-md);
-			grid-row: span 4;
-			grid-template-rows: subgrid;
-		}
-		:global(.so-foundation-pricing-compare__plan-2) {
-			border-block-start: none;
-			display: grid;
-			padding-block-start: var(--so-space-lg);
-			padding-inline: var(--so-space-md);
-			grid-row: span 4;
-			grid-template-rows: subgrid;
-		}
-		:global(.so-foundation-pricing-compare__plan-3) {
-			border-block-start: none;
-			display: grid;
-			padding-block-start: var(--so-space-lg);
-			padding-inline: var(--so-space-md);
-			grid-row: span 4;
-			grid-template-rows: subgrid;
-		}
-		:global(.so-foundation-pricing-compare__plan-name-1) {
-			grid-row: 2;
-		}
-		:global(.so-foundation-pricing-compare__plan-name-2) {
-			grid-row: 2;
-		}
-		:global(.so-foundation-pricing-compare__plan-name-3) {
-			grid-row: 2;
-		}
-		:global(.so-foundation-pricing-compare__price-1) {
-			font-family: var(--so-text-h3-family);
-			font-size: var(--so-text-h3-size);
-			line-height: var(--so-text-h3-line-height);
-			font-weight: var(--so-text-h3-weight);
-			letter-spacing: var(--so-text-h3-tracking);
-			text-transform: var(--so-text-h3-transform, none);
-			font-family: var(--so-font-display);
-			font-weight: 480;
-			grid-row: 3;
-		}
-		:global(.so-foundation-pricing-compare__price-2) {
-			font-family: var(--so-text-h3-family);
-			font-size: var(--so-text-h3-size);
-			line-height: var(--so-text-h3-line-height);
-			font-weight: var(--so-text-h3-weight);
-			letter-spacing: var(--so-text-h3-tracking);
-			text-transform: var(--so-text-h3-transform, none);
-			font-family: var(--so-font-display);
-			font-weight: 480;
-			grid-row: 3;
-		}
-		:global(.so-foundation-pricing-compare__price-3) {
-			font-family: var(--so-text-h3-family);
-			font-size: var(--so-text-h3-size);
-			line-height: var(--so-text-h3-line-height);
-			font-weight: var(--so-text-h3-weight);
-			letter-spacing: var(--so-text-h3-tracking);
-			text-transform: var(--so-text-h3-transform, none);
-			font-family: var(--so-font-display);
-			font-weight: 480;
-			grid-row: 3;
-		}
-		:global(.so-foundation-pricing-compare__row) {
-			gap: 0;
-			grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
-			display: grid;
-			padding-block: 0;
-		}
-		:global(.so-foundation-pricing-compare__values) {
-			gap: 0;
-			display: grid;
-			grid-auto-flow: column;
-			grid-auto-columns: minmax(0, 1fr);
-		}
-		:global(.so-foundation-pricing-compare--highlight-one.so-foundation-pricing-compare__cell-1) {
-			background: color-mix(in srgb, currentColor 4%, transparent);
-			box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent);
-		}
-		:global(.so-foundation-pricing-compare--highlight-one.so-foundation-pricing-compare__flag-1) {
-			display: revert;
-		}
-		:global(.so-foundation-pricing-compare--highlight-one.so-foundation-pricing-compare__foot-1) {
-			background: color-mix(in srgb, currentColor 4%, transparent);
-			box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset 0 -1px 0 color-mix(in srgb, currentColor 10%, transparent);
-			border-radius: 0 0 var(--so-radius-md) var(--so-radius-md);
-		}
-		:global(.so-foundation-pricing-compare--highlight-one.so-foundation-pricing-compare__plan-1) {
-			background: color-mix(in srgb, currentColor 4%, transparent);
-			box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset 0 1px 0 color-mix(in srgb, currentColor 10%, transparent);
-			grid-row: span 4;
-			grid-template-rows: subgrid;
-			border-radius: var(--so-radius-md) var(--so-radius-md) 0 0;
-		}
-		:global(.so-foundation-pricing-compare--highlight-three.so-foundation-pricing-compare__cell-3) {
-			background: color-mix(in srgb, currentColor 4%, transparent);
-			box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent);
-		}
-		:global(.so-foundation-pricing-compare--highlight-three.so-foundation-pricing-compare__flag-3) {
-			display: revert;
-		}
-		:global(.so-foundation-pricing-compare--highlight-three.so-foundation-pricing-compare__foot-3) {
-			background: color-mix(in srgb, currentColor 4%, transparent);
-			box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset 0 -1px 0 color-mix(in srgb, currentColor 10%, transparent);
-			border-radius: 0 0 var(--so-radius-md) var(--so-radius-md);
-		}
-		:global(.so-foundation-pricing-compare--highlight-three.so-foundation-pricing-compare__plan-3) {
-			background: color-mix(in srgb, currentColor 4%, transparent);
-			box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset 0 1px 0 color-mix(in srgb, currentColor 10%, transparent);
-			grid-row: span 4;
-			grid-template-rows: subgrid;
-			border-radius: var(--so-radius-md) var(--so-radius-md) 0 0;
-		}
-		:global(.so-foundation-pricing-compare--highlight-two.so-foundation-pricing-compare__cell-2) {
-			background: color-mix(in srgb, currentColor 4%, transparent);
-			box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent);
-		}
-		:global(.so-foundation-pricing-compare--highlight-two.so-foundation-pricing-compare__flag-2) {
-			display: revert;
-		}
-		:global(.so-foundation-pricing-compare--highlight-two.so-foundation-pricing-compare__foot-2) {
-			background: color-mix(in srgb, currentColor 4%, transparent);
-			box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset 0 -1px 0 color-mix(in srgb, currentColor 10%, transparent);
-			border-radius: 0 0 var(--so-radius-md) var(--so-radius-md);
-		}
-		:global(.so-foundation-pricing-compare--highlight-two.so-foundation-pricing-compare__plan-2) {
-			background: color-mix(in srgb, currentColor 4%, transparent);
-			box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset 0 1px 0 color-mix(in srgb, currentColor 10%, transparent);
-			grid-row: span 4;
-			grid-template-rows: subgrid;
-			border-radius: var(--so-radius-md) var(--so-radius-md) 0 0;
-		}
-	}
-	@media (min-width: 1024px) {
-		:global(.so-foundation-pricing-compare__action-1) {
-			margin-block-end: var(--so-space-lg);
-			margin-block-start: var(--so-space-lg);
-		}
-		:global(.so-foundation-pricing-compare__action-2) {
-			margin-block-end: var(--so-space-lg);
-			margin-block-start: var(--so-space-lg);
-		}
-		:global(.so-foundation-pricing-compare__action-3) {
-			margin-block-end: var(--so-space-lg);
-			margin-block-start: var(--so-space-lg);
-		}
-		:global(.so-foundation-pricing-compare__cell-1) {
-			display: block;
-			padding-block: var(--so-space-md);
-			padding-inline: var(--so-space-md);
-			position: relative;
-		}
-		:global(.so-foundation-pricing-compare__cell-2) {
-			display: block;
-			padding-block: var(--so-space-md);
-			padding-inline: var(--so-space-md);
-			position: relative;
-		}
-		:global(.so-foundation-pricing-compare__cell-3) {
-			display: block;
-			padding-block: var(--so-space-md);
-			padding-inline: var(--so-space-md);
-			position: relative;
-		}
-		:global(.so-foundation-pricing-compare__cell-plan-1) {
-			height: 1px;
-			overflow: hidden;
-			position: absolute;
-			width: 1px;
-			clip-path: inset(50%);
-			white-space: nowrap;
-		}
-		:global(.so-foundation-pricing-compare__cell-plan-2) {
-			height: 1px;
-			overflow: hidden;
-			position: absolute;
-			width: 1px;
-			clip-path: inset(50%);
-			white-space: nowrap;
-		}
-		:global(.so-foundation-pricing-compare__cell-plan-3) {
-			height: 1px;
-			overflow: hidden;
-			position: absolute;
-			width: 1px;
-			clip-path: inset(50%);
-			white-space: nowrap;
-		}
-		:global(.so-foundation-pricing-compare__feature) {
-			padding-block: var(--so-space-md);
-			padding-inline-end: var(--so-space-lg);
-		}
-		:global(.so-foundation-pricing-compare__flag-1) {
-			grid-row: 1;
-		}
-		:global(.so-foundation-pricing-compare__flag-2) {
-			grid-row: 1;
-		}
-		:global(.so-foundation-pricing-compare__flag-3) {
-			grid-row: 1;
-		}
-		:global(.so-foundation-pricing-compare__foot) {
-			gap: 0;
-			grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
-			display: grid;
-			padding-block-start: 0;
-		}
-		:global(.so-foundation-pricing-compare__foot-1) {
-			min-height: 12px;
-			padding-inline: var(--so-space-md);
-		}
-		:global(.so-foundation-pricing-compare__foot-2) {
-			min-height: 12px;
-			padding-inline: var(--so-space-md);
-		}
-		:global(.so-foundation-pricing-compare__foot-3) {
-			min-height: 12px;
-			padding-inline: var(--so-space-md);
-		}
-		:global(.so-foundation-pricing-compare__foot-plans) {
-			gap: 0;
-			display: grid;
-			grid-auto-flow: column;
-			grid-auto-columns: minmax(0, 1fr);
-		}
-		:global(.so-foundation-pricing-compare__head) {
-			gap: 0;
-			grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
-			display: grid;
-		}
-		:global(.so-foundation-pricing-compare__head-plans) {
-			gap: 0;
-			display: grid;
-			grid-auto-flow: column;
-			grid-auto-columns: minmax(0, 1fr);
-			grid-template-rows: repeat(4, auto);
-		}
-		:global(.so-foundation-pricing-compare__lead) {
-			margin-block-start: var(--so-space-md);
-		}
-		:global(.so-foundation-pricing-compare__period-1) {
-			grid-row: 4;
-		}
-		:global(.so-foundation-pricing-compare__period-2) {
-			grid-row: 4;
-		}
-		:global(.so-foundation-pricing-compare__period-3) {
-			grid-row: 4;
-		}
-		:global(.so-foundation-pricing-compare__plan-1) {
-			border-block-start: none;
-			display: grid;
-			padding-block-start: var(--so-space-lg);
-			padding-inline: var(--so-space-md);
-			grid-row: span 4;
-			grid-template-rows: subgrid;
-		}
-		:global(.so-foundation-pricing-compare__plan-2) {
-			border-block-start: none;
-			display: grid;
-			padding-block-start: var(--so-space-lg);
-			padding-inline: var(--so-space-md);
-			grid-row: span 4;
-			grid-template-rows: subgrid;
-		}
-		:global(.so-foundation-pricing-compare__plan-3) {
-			border-block-start: none;
-			display: grid;
-			padding-block-start: var(--so-space-lg);
-			padding-inline: var(--so-space-md);
-			grid-row: span 4;
-			grid-template-rows: subgrid;
-		}
-		:global(.so-foundation-pricing-compare__plan-name-1) {
-			grid-row: 2;
-		}
-		:global(.so-foundation-pricing-compare__plan-name-2) {
-			grid-row: 2;
-		}
-		:global(.so-foundation-pricing-compare__plan-name-3) {
-			grid-row: 2;
-		}
-		:global(.so-foundation-pricing-compare__price-1) {
-			grid-row: 3;
-		}
-		:global(.so-foundation-pricing-compare__price-2) {
-			grid-row: 3;
-		}
-		:global(.so-foundation-pricing-compare__price-3) {
-			grid-row: 3;
-		}
-		:global(.so-foundation-pricing-compare__row) {
-			gap: 0;
-			grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
-			display: grid;
-			padding-block: 0;
-		}
-		:global(.so-foundation-pricing-compare__values) {
-			gap: 0;
-			display: grid;
-			grid-auto-flow: column;
-			grid-auto-columns: minmax(0, 1fr);
-		}
-		:global(.so-foundation-pricing-compare--highlight-one.so-foundation-pricing-compare__cell-1) {
-			background: color-mix(in srgb, currentColor 4%, transparent);
-			box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent);
-		}
-		:global(.so-foundation-pricing-compare--highlight-one.so-foundation-pricing-compare__flag-1) {
-			display: revert;
-		}
-		:global(.so-foundation-pricing-compare--highlight-one.so-foundation-pricing-compare__foot-1) {
-			background: color-mix(in srgb, currentColor 4%, transparent);
-			box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset 0 -1px 0 color-mix(in srgb, currentColor 10%, transparent);
-			border-radius: 0 0 var(--so-radius-md) var(--so-radius-md);
-		}
-		:global(.so-foundation-pricing-compare--highlight-one.so-foundation-pricing-compare__plan-1) {
-			background: color-mix(in srgb, currentColor 4%, transparent);
-			box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset 0 1px 0 color-mix(in srgb, currentColor 10%, transparent);
-			grid-row: span 4;
-			grid-template-rows: subgrid;
-			border-radius: var(--so-radius-md) var(--so-radius-md) 0 0;
-		}
-		:global(.so-foundation-pricing-compare--highlight-three.so-foundation-pricing-compare__cell-3) {
-			background: color-mix(in srgb, currentColor 4%, transparent);
-			box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent);
-		}
-		:global(.so-foundation-pricing-compare--highlight-three.so-foundation-pricing-compare__flag-3) {
-			display: revert;
-		}
-		:global(.so-foundation-pricing-compare--highlight-three.so-foundation-pricing-compare__foot-3) {
-			background: color-mix(in srgb, currentColor 4%, transparent);
-			box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset 0 -1px 0 color-mix(in srgb, currentColor 10%, transparent);
-			border-radius: 0 0 var(--so-radius-md) var(--so-radius-md);
-		}
-		:global(.so-foundation-pricing-compare--highlight-three.so-foundation-pricing-compare__plan-3) {
-			background: color-mix(in srgb, currentColor 4%, transparent);
-			box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset 0 1px 0 color-mix(in srgb, currentColor 10%, transparent);
-			grid-row: span 4;
-			grid-template-rows: subgrid;
-			border-radius: var(--so-radius-md) var(--so-radius-md) 0 0;
-		}
-		:global(.so-foundation-pricing-compare--highlight-two.so-foundation-pricing-compare__cell-2) {
-			background: color-mix(in srgb, currentColor 4%, transparent);
-			box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent);
-		}
-		:global(.so-foundation-pricing-compare--highlight-two.so-foundation-pricing-compare__flag-2) {
-			display: revert;
-		}
-		:global(.so-foundation-pricing-compare--highlight-two.so-foundation-pricing-compare__foot-2) {
-			background: color-mix(in srgb, currentColor 4%, transparent);
-			box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset 0 -1px 0 color-mix(in srgb, currentColor 10%, transparent);
-			border-radius: 0 0 var(--so-radius-md) var(--so-radius-md);
-		}
-		:global(.so-foundation-pricing-compare--highlight-two.so-foundation-pricing-compare__plan-2) {
-			background: color-mix(in srgb, currentColor 4%, transparent);
-			box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent), inset 0 1px 0 color-mix(in srgb, currentColor 10%, transparent);
-			grid-row: span 4;
-			grid-template-rows: subgrid;
-			border-radius: var(--so-radius-md) var(--so-radius-md) 0 0;
-		}
 	}
 	@media (hover: hover) {
-		:global(.so-foundation-pricing-compare--highlight-one.so-foundation-pricing-compare__action-1:where(:hover)) {
+		:where(.compare__action-cell--highlight) :global(.compare__action:where(:hover)) {
 			--so-btn-bg: var(--so-surface-ink-hover, var(--so-color-brand-strong));
 			--so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong));
 			background: var(--so-btn-bg);
 		}
-		:global(.so-foundation-pricing-compare--highlight-three.so-foundation-pricing-compare__action-3:where(:hover)) {
-			--so-btn-bg: var(--so-surface-ink-hover, var(--so-color-brand-strong));
-			--so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong));
-			background: var(--so-btn-bg);
+	}
+
+	.compare__note {
+		max-width: 40em;
+		margin-block-start: var(--so-space-lg);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.compare--tone-inverse) .compare__note {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+
+	/* From tablet, the features take three tenths of the width and the plans share the rest as columns. Each plan's
+	   heading is four rows (flag, name, price, period) shared across the plans, so their names and prices line up. The
+	   recommended plan is shaded and edged from its heading down to its button. */
+	@media (min-width: 768px) {
+		.compare__plans,
+		.compare__row,
+		.compare__actions {
+			display: grid;
+			grid-template-columns: 30%;
+			grid-auto-columns: minmax(0, 1fr);
+			grid-auto-flow: column;
 		}
-		:global(.so-foundation-pricing-compare--highlight-two.so-foundation-pricing-compare__action-2:where(:hover)) {
-			--so-btn-bg: var(--so-surface-ink-hover, var(--so-color-brand-strong));
-			--so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong));
-			background: var(--so-btn-bg);
+		.compare__plans {
+			grid-template-rows: repeat(4, auto);
+		}
+		.compare__corner {
+			display: block;
+		}
+		:where(.compare__plans) .compare__corner {
+			grid-row: span 4;
+		}
+		.compare__plan {
+			display: grid;
+			grid-row: span 4;
+			grid-template-rows: subgrid;
+			padding-block: var(--so-space-lg) var(--so-space-md);
+			padding-inline: var(--so-space-md);
+			border-block-start: none;
+		}
+		.compare__plan:where(.compare__plan--highlight) {
+			border-radius: var(--so-radius-md) var(--so-radius-md) 0 0;
+			background: color-mix(in srgb, currentColor 4%, transparent);
+			box-shadow:
+				inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent),
+				inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent),
+				inset 0 1px 0 color-mix(in srgb, currentColor 10%, transparent);
+		}
+		.compare__flag {
+			grid-row: 1;
+		}
+		.compare__plan-name {
+			grid-row: 2;
+		}
+		.compare__price {
+			grid-row: 3;
+		}
+		.compare__period {
+			grid-row: 4;
+		}
+
+		.compare__row {
+			padding-block: 0;
+		}
+		.compare__feature {
+			margin-block-end: 0;
+			padding-block: var(--so-space-md);
+			padding-inline-end: var(--so-space-lg);
+		}
+		.compare__cell {
+			position: relative;
+			display: block;
+			padding: var(--so-space-md);
+		}
+		.compare__cell:where(.compare__cell--highlight) {
+			background: color-mix(in srgb, currentColor 4%, transparent);
+			box-shadow:
+				inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent),
+				inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent);
+		}
+		/* The column header names the plan. */
+		.compare__cell-plan {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+
+		.compare__actions {
+			padding-block-start: 0;
+		}
+		.compare__action-cell {
+			min-height: 12px;
+			padding-inline: var(--so-space-md);
+		}
+		.compare__action-cell:where(.compare__action-cell--highlight) {
+			border-radius: 0 0 var(--so-radius-md) var(--so-radius-md);
+			background: color-mix(in srgb, currentColor 4%, transparent);
+			box-shadow:
+				inset 1px 0 0 color-mix(in srgb, currentColor 10%, transparent),
+				inset -1px 0 0 color-mix(in srgb, currentColor 10%, transparent),
+				inset 0 -1px 0 color-mix(in srgb, currentColor 10%, transparent);
+		}
+		:where(.compare__action-cell) :global(.compare__action) {
+			margin-block: var(--so-space-lg);
+		}
+	}
+
+	/* On a tablet's narrower columns, the prices step down to the third heading's size, in the heading face. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.compare__price {
+			font-family: var(--so-font-display);
+			font-size: var(--so-text-h3-size);
+			line-height: var(--so-text-h3-line-height);
+			font-weight: var(--so-text-h2-weight);
+			letter-spacing: var(--so-text-h3-tracking);
+			text-transform: var(--so-text-h3-transform, none);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.compare__lead {
+			margin-block-start: var(--so-space-md);
+		}
+	}
+
+	/* Printed, a feature stays whole with its values. */
+	@media print {
+		.compare__row {
+			break-inside: avoid;
 		}
 	}
 </style>

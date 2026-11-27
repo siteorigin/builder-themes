@@ -1,78 +1,60 @@
 <script>
-	import { has } from "../runtime/util.js";
-	import { isDate } from "../runtime/util.js";
-	import SoLink from "../runtime/Link.svelte";
+	/**
+	 * Post list: the newest entries of a collection as rows of text, ruled off one from the next. The Builder fills
+	 * `items` from the collection, category, tag and count chosen; the component only draws them.
+	 */
+	import { has, isDate } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		category = "",
-		collection = "",
+		eyebrow = '',
+		heading = 'Recent posts',
+		headingLevel = 'h2',
+		lead = '',
+		collection = '',
+		category = '',
+		tag = '',
 		count = 5,
-		eyebrow = "",
-		heading = "Recent posts",
-		headingLevel = "h2",
 		items = [],
-		lead = "",
-		tag = "",
-		variant_tone = "default",
+		variant_tone = 'default',
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
 	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const entries = $derived(items.filter((item) => has(item.pageLink)));
 </script>
 
-<section class={["so-foundation-blog-list__root", so_o?.["root"], `so-foundation-blog-list--tone-${variant_tone}`, className]} id={so_id}>
-	<div class={["so-foundation-blog-list__inner"]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class={["so-foundation-blog-list__intro"]}>
-				{#if has(eyebrow)}
-					<p class={["so-foundation-blog-list__eyebrow", `so-foundation-blog-list--tone-${variant_tone}`]}>{eyebrow}</p>
-				{/if}
+<section class={['post-list', 'so-section', `post-list--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+	<div class="post-list__inner">
+		{#if hasIntro}
+			<div class="post-list__intro">
+				{#if has(eyebrow)}<p class="post-list__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					{#if headingLevel === "h1"}
-						<h1 class={["so-foundation-blog-list__heading", so_o?.["heading"]]}>{heading}</h1>
-					{:else if headingLevel === "h3"}
-						<h3 class={["so-foundation-blog-list__heading", so_o?.["heading"]]}>{heading}</h3>
-					{:else if headingLevel === "h4"}
-						<h4 class={["so-foundation-blog-list__heading", so_o?.["heading"]]}>{heading}</h4>
-					{:else if headingLevel === "h5"}
-						<h5 class={["so-foundation-blog-list__heading", so_o?.["heading"]]}>{heading}</h5>
-					{:else if headingLevel === "h6"}
-						<h6 class={["so-foundation-blog-list__heading", so_o?.["heading"]]}>{heading}</h6>
-					{:else}
-						<h2 class={["so-foundation-blog-list__heading", so_o?.["heading"]]}>{heading}</h2>
-					{/if}
+					<svelte:element this={headingLevel} class={['post-list__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}
-					<p class={["so-foundation-blog-list__lead", `so-foundation-blog-list--tone-${variant_tone}`]}>{lead}</p>
-				{/if}
+				{#if has(lead)}<p class="post-list__lead">{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
-			<ul class={["so-foundation-blog-list__list", so_o?.["list"]]}>
-				{#each items ?? [] as item (item.id)}
-					{#if has(item.pageLink)}
-						<li class={["so-foundation-blog-list__row-item"]}>
-							<article class={["so-foundation-blog-list__row", so_o?.["row"]]}>
-								{#if has(item.category)}
-									<p class={["so-foundation-blog-list__row-category", so_o?.["rowCategory"], `so-foundation-blog-list--tone-${variant_tone}`]}>{item.category}</p>
-								{/if}
-								<SoLink link={item.pageLink} appearance={"plain"} class={["so-foundation-blog-list__row-title", so_o?.["rowTitle"]]}>{item.title}</SoLink>
-								{#if has(item.dateLabel) || has(item.byline)}
-									<p class={["so-foundation-blog-list__row-meta", so_o?.["rowMeta"], `so-foundation-blog-list--tone-${variant_tone}`]}>
-										{#if has(item.dateLabel)}
-											<span class={["so-foundation-blog-list__row-meta-date"]}>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
-										{/if}
-										{#if has(item.byline)}
-											<span class={["so-foundation-blog-list__row-meta-byline"]}>{item.byline}</span>
-										{/if}
-									</p>
-								{/if}
-								{#if has(item.excerpt)}
-									<p class={["so-foundation-blog-list__row-text", so_o?.["rowText"], `so-foundation-blog-list--tone-${variant_tone}`]}>{item.excerpt}</p>
-								{/if}
-							</article>
-						</li>
-					{/if}
+		{#if entries.length > 0}
+			<ul class={['post-list__list', so_o?.list]}>
+				{#each entries as item (item.id)}
+					<li class="post-list__item">
+						<article class={['post-list__row', so_o?.row]}>
+							{#if has(item.category)}<p class={['post-list__category', so_o?.rowCategory]}>{item.category}</p>{/if}
+							<SoLink link={item.pageLink} appearance="plain" class={['post-list__title', so_o?.rowTitle]}>{item.title}</SoLink>
+							{#if has(item.dateLabel) || has(item.byline)}
+								<p class={['post-list__meta', so_o?.rowMeta]}>
+									{#if has(item.dateLabel)}
+										<span>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
+									{/if}
+									{#if has(item.byline)}<span>{item.byline}</span>{/if}
+								</p>
+							{/if}
+							{#if has(item.excerpt)}<p class={['post-list__text', so_o?.rowText]}>{item.excerpt}</p>{/if}
+						</article>
+					</li>
 				{/each}
 			</ul>
 		{/if}
@@ -80,7 +62,36 @@
 </section>
 
 <style>
-	:global(.so-foundation-blog-list__eyebrow) {
+	.post-list {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.post-list:where(.post-list--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.post-list:where(.post-list--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.post-list__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.post-list__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 760px;
+	}
+	.post-list__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -89,7 +100,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	:global(.so-foundation-blog-list__heading) {
+	.post-list__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -97,22 +108,9 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 	}
-	:global(.so-foundation-blog-list__inner) {
-		gap: var(--so-space-2xl);
-		display: flex;
-		flex-direction: column;
-		margin-inline: auto;
-		max-width: var(--so-container-content);
-		width: 100%;
-	}
-	:global(.so-foundation-blog-list__intro) {
-		gap: var(--so-space-xs);
-		display: flex;
-		flex-direction: column;
-		max-width: 760px;
-		text-align: start;
-	}
-	:global(.so-foundation-blog-list__lead) {
+	.post-list__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 620px;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -120,29 +118,22 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
-		margin-block-start: var(--so-space-xs);
-		max-width: 620px;
 	}
-	:global(.so-foundation-blog-list__list) {
-		gap: 0;
+
+	/* Rows at a reading width, each ruled off below. */
+	.post-list__list {
 		display: flex;
 		flex-direction: column;
 		max-width: var(--so-container-reading);
 	}
-	:global(.so-foundation-blog-list__root) {
-		background: var(--so-color-background);
-		color: var(--so-color-text);
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
-	}
-	:global(.so-foundation-blog-list__row) {
-		gap: var(--so-space-xs);
-		border-block-end: var(--so-border-default);
+	.post-list__row {
 		display: flex;
 		flex-direction: column;
+		gap: var(--so-space-xs);
 		padding-block: var(--so-space-lg);
+		border-block-end: var(--so-border-default);
 	}
-	:global(.so-foundation-blog-list__row-category) {
+	.post-list__category {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -151,23 +142,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	:global(.so-foundation-blog-list__row-meta) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-		column-gap: var(--so-space-md);
-		display: flex;
-		flex-direction: row;
-		flex-wrap: wrap;
-	}
-	:global(.so-foundation-blog-list__row-text) {
-		color: var(--so-color-muted);
-	}
-	:global(.so-foundation-blog-list__row-title) {
+	:where(.post-list__row) :global(.post-list__title) {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -175,33 +150,35 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 	}
-	:global(.so-foundation-blog-list--tone-inverse.so-foundation-blog-list__eyebrow) {
+	.post-list__meta {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: var(--so-space-md);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		color: var(--so-color-muted);
+	}
+	.post-list__text {
+		color: var(--so-color-muted);
+	}
+
+	:where(.post-list--tone-inverse) .post-list__eyebrow,
+	:where(.post-list--tone-inverse) .post-list__category {
 		color: var(--so-color-accent);
 	}
-	:global(.so-foundation-blog-list--tone-inverse.so-foundation-blog-list__lead) {
+	:where(.post-list--tone-inverse) .post-list__lead,
+	:where(.post-list--tone-inverse) .post-list__meta,
+	:where(.post-list--tone-inverse) .post-list__text {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
-	:global(.so-foundation-blog-list--tone-inverse.so-foundation-blog-list__root) {
-		background: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
-	}
-	:global(.so-foundation-blog-list--tone-inverse.so-foundation-blog-list__row-category) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-blog-list--tone-inverse.so-foundation-blog-list__row-meta) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-blog-list--tone-inverse.so-foundation-blog-list__row-text) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-blog-list--tone-muted.so-foundation-blog-list__root) {
-		background: var(--so-color-surface-alt);
-	}
+
 	@media (min-width: 1024px) {
-		:global(.so-foundation-blog-list__lead) {
+		.post-list__lead {
 			margin-block-start: var(--so-space-md);
 		}
 	}

@@ -159,14 +159,15 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     id: 'tabs-showcase-services',
     componentId: 'tabs.showcase',
     keywords: ['tabs', 'tabbed', 'showcase', 'services', 'process', 'stages', 'steps', 'compare', 'options', 'features', 'tour'],
-    description: 'Tabs that each open an image beside a heading, text and an optional action. tab1 and tab2 always show; tab3 to tab6 show only while their label is set (send label "" to leave one out). Each tab is an object: label, icon ("" for none), heading, copy, actionLabel, actionLink, image',
+    description: 'Two to six tabs that each open an image beside a heading, text and an optional action. Each tab: label, icon ("" for none), heading, copy, actionLabel, actionLink, image',
     props: {
       eyebrow: 'What we offer',
       heading: 'One studio, three ways to work with us',
-      tab1: { label: 'Consult', icon: 'compass', heading: 'A clear plan in one visit', copy: 'We walk the space with you and talk through what matters.\n\nYou leave with a **written plan** and a budget range.', actionLabel: 'Book a consultation', actionLink: '/contact/', image: NO_IMAGE },
-      tab2: { label: 'Design', icon: 'pen-tool', heading: 'Drawings you can build from', copy: 'Layouts, finishes and lighting, refined over three reviews.', actionLabel: '', actionLink: '', image: NO_IMAGE },
-      tab3: { label: 'Build', icon: 'hammer', heading: 'One team on site', copy: 'Our own trades work to one schedule, with weekly updates.', actionLabel: 'See our projects', actionLink: '/about/', image: NO_IMAGE },
-      tab4: { label: '' }
+      tabs: [
+        { label: 'Consult', icon: 'compass', heading: 'A clear plan in one visit', copy: 'We walk the space with you and talk through what matters.\n\nYou leave with a **written plan** and a budget range.', actionLabel: 'Book a consultation', actionLink: '/contact/', image: NO_IMAGE },
+        { label: 'Design', icon: 'pen-tool', heading: 'Drawings you can build from', copy: 'Layouts, finishes and lighting, refined over three reviews.', actionLabel: '', actionLink: '', image: NO_IMAGE },
+        { label: 'Build', icon: 'hammer', heading: 'One team on site', copy: 'Our own trades work to one schedule, with weekly updates.', actionLabel: 'See our projects', actionLink: '/about/', image: NO_IMAGE }
+      ]
     }
   },
   {

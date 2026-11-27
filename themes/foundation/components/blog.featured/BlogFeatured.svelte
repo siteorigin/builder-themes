@@ -1,97 +1,97 @@
 <script>
-	import { has } from "../runtime/util.js";
-	import { isDate } from "../runtime/util.js";
-	import SoImage from "../runtime/Image.svelte";
-	import SoLink from "../runtime/Link.svelte";
+	/**
+	 * Featured post: the newest entry of a collection, shown large. The Builder fills `items` with that one entry from
+	 * the collection, category and tag chosen; the component only draws it.
+	 */
+	import { has, isDate } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		category = "",
-		collection = "",
-		eyebrow = "",
-		heading = "",
-		headingLevel = "h2",
+		eyebrow = '',
+		heading = '',
+		headingLevel = 'h2',
+		lead = '',
+		collection = '',
+		category = '',
+		tag = '',
 		items = [],
-		lead = "",
-		tag = "",
-		variant_tone = "default",
-		variant_layout = "default",
+		variant_tone = 'default',
+		variant_layout = 'default',
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
 	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const entries = $derived(items.filter((item) => has(item.pageLink)));
 </script>
 
-<section class={["so-foundation-blog-featured__root", so_o?.["root"], `so-foundation-blog-featured--tone-${variant_tone}`, `so-foundation-blog-featured--layout-${variant_layout}`, className]} id={so_id}>
-	<div class={["so-foundation-blog-featured__inner"]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class={["so-foundation-blog-featured__intro"]}>
-				{#if has(eyebrow)}
-					<p class={["so-foundation-blog-featured__eyebrow", `so-foundation-blog-featured--tone-${variant_tone}`]}>{eyebrow}</p>
-				{/if}
+<section class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, so_o?.root, className]} id={so_id}>
+	<div class="featured-post__inner">
+		{#if hasIntro}
+			<div class="featured-post__intro">
+				{#if has(eyebrow)}<p class="featured-post__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					{#if headingLevel === "h1"}
-						<h1 class={["so-foundation-blog-featured__heading", so_o?.["heading"]]}>{heading}</h1>
-					{:else if headingLevel === "h3"}
-						<h3 class={["so-foundation-blog-featured__heading", so_o?.["heading"]]}>{heading}</h3>
-					{:else if headingLevel === "h4"}
-						<h4 class={["so-foundation-blog-featured__heading", so_o?.["heading"]]}>{heading}</h4>
-					{:else if headingLevel === "h5"}
-						<h5 class={["so-foundation-blog-featured__heading", so_o?.["heading"]]}>{heading}</h5>
-					{:else if headingLevel === "h6"}
-						<h6 class={["so-foundation-blog-featured__heading", so_o?.["heading"]]}>{heading}</h6>
-					{:else}
-						<h2 class={["so-foundation-blog-featured__heading", so_o?.["heading"]]}>{heading}</h2>
-					{/if}
+					<svelte:element this={headingLevel} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}
-					<p class={["so-foundation-blog-featured__lead", `so-foundation-blog-featured--tone-${variant_tone}`]}>{lead}</p>
-				{/if}
+				{#if has(lead)}<p class="featured-post__lead">{lead}</p>{/if}
 			</div>
 		{/if}
-		{#each items ?? [] as item (item.id)}
-			{#if has(item.pageLink)}
-				<article class={["so-foundation-blog-featured__card", so_o?.["card"], `so-foundation-blog-featured--layout-${variant_layout}`]}>
-					{#if has(item.image)}
-						<SoImage image={item.image} class={["so-foundation-blog-featured__card-image", so_o?.["cardImage"]]} />
+		{#each entries as item (item.id)}
+			<article class={['featured-post__card', so_o?.card]}>
+				{#if has(item.image)}
+					<SoImage image={item.image} class={['featured-post__image', so_o?.cardImage]} />
+				{/if}
+				<div class="featured-post__body">
+					{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+					<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
+					{#if has(item.dateLabel) || has(item.byline)}
+						<p class={['featured-post__meta', so_o?.cardMeta]}>
+							{#if has(item.dateLabel)}
+								<span>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
+							{/if}
+							{#if has(item.byline)}<span>{item.byline}</span>{/if}
+						</p>
 					{/if}
-					<div class={["so-foundation-blog-featured__card-body"]}>
-						{#if has(item.category)}
-							<p class={["so-foundation-blog-featured__card-category", so_o?.["cardCategory"], `so-foundation-blog-featured--tone-${variant_tone}`]}>{item.category}</p>
-						{/if}
-						<SoLink link={item.pageLink} appearance={"plain"} class={["so-foundation-blog-featured__card-title", so_o?.["cardTitle"]]}>{item.title}</SoLink>
-						{#if has(item.dateLabel) || has(item.byline)}
-							<p class={["so-foundation-blog-featured__card-meta", so_o?.["cardMeta"], `so-foundation-blog-featured--tone-${variant_tone}`]}>
-								{#if has(item.dateLabel)}
-									<span class={["so-foundation-blog-featured__card-meta-date"]}>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
-								{/if}
-								{#if has(item.byline)}
-									<span class={["so-foundation-blog-featured__card-meta-byline"]}>{item.byline}</span>
-								{/if}
-							</p>
-						{/if}
-						{#if has(item.excerpt)}
-							<p class={["so-foundation-blog-featured__card-text", so_o?.["cardText"], `so-foundation-blog-featured--tone-${variant_tone}`]}>{item.excerpt}</p>
-						{/if}
-					</div>
-				</article>
-			{/if}
+					{#if has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+				</div>
+			</article>
 		{/each}
 	</div>
 </section>
 
 <style>
-	:global(.so-foundation-blog-featured__card) {
-		gap: var(--so-space-xl);
-		display: flex;
-		flex-direction: column;
+	.featured-post {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
 	}
-	:global(.so-foundation-blog-featured__card-body) {
-		gap: var(--so-space-md);
+	.featured-post:where(.featured-post--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.featured-post:where(.featured-post--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.featured-post__inner {
 		display: flex;
 		flex-direction: column;
+		gap: var(--so-space-2xl);
 		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
-	:global(.so-foundation-blog-featured__card-category) {
+
+	.featured-post__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 760px;
+	}
+	.featured-post__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -100,13 +100,65 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	:global(.so-foundation-blog-featured__card-image) {
+	.featured-post__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.featured-post__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 620px;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+
+	/* The picture above the text, and beside it from tablets up unless the layout keeps it above (see the end). */
+	.featured-post__card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+	}
+	:where(.featured-post__card) :global(.featured-post__image) {
+		width: 100%;
 		aspect-ratio: 3/2;
 		object-fit: cover;
 		border-radius: var(--so-radius-lg);
+	}
+	.featured-post__body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
 		width: 100%;
 	}
-	:global(.so-foundation-blog-featured__card-meta) {
+	.featured-post__category {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.featured-post__body) :global(.featured-post__title) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.featured-post__meta {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: var(--so-space-md);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -114,12 +166,8 @@
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-muted);
-		column-gap: var(--so-space-md);
-		display: flex;
-		flex-direction: row;
-		flex-wrap: wrap;
 	}
-	:global(.so-foundation-blog-featured__card-text) {
+	.featured-post__text {
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -128,106 +176,33 @@
 		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
 	}
-	:global(.so-foundation-blog-featured__card-title) {
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform, none);
-	}
-	:global(.so-foundation-blog-featured__eyebrow) {
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-brand);
-	}
-	:global(.so-foundation-blog-featured__heading) {
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform, none);
-	}
-	:global(.so-foundation-blog-featured__inner) {
-		gap: var(--so-space-2xl);
-		display: flex;
-		flex-direction: column;
-		margin-inline: auto;
-		max-width: var(--so-container-content);
-		width: 100%;
-	}
-	:global(.so-foundation-blog-featured__intro) {
-		gap: var(--so-space-xs);
-		display: flex;
-		flex-direction: column;
-		max-width: 760px;
-		text-align: start;
-	}
-	:global(.so-foundation-blog-featured__lead) {
-		font-family: var(--so-text-lead-family);
-		font-size: var(--so-text-lead-size);
-		line-height: var(--so-text-lead-line-height);
-		font-weight: var(--so-text-lead-weight);
-		letter-spacing: var(--so-text-lead-tracking);
-		text-transform: var(--so-text-lead-transform, none);
-		color: var(--so-color-muted);
-		margin-block-start: var(--so-space-xs);
-		max-width: 620px;
-	}
-	:global(.so-foundation-blog-featured__root) {
-		background: var(--so-color-background);
-		color: var(--so-color-text);
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
-	}
-	:global(.so-foundation-blog-featured--tone-inverse.so-foundation-blog-featured__card-category) {
+
+	:where(.featured-post--tone-inverse) .featured-post__eyebrow,
+	:where(.featured-post--tone-inverse) .featured-post__category {
 		color: var(--so-color-accent);
 	}
-	:global(.so-foundation-blog-featured--tone-inverse.so-foundation-blog-featured__card-meta) {
+	:where(.featured-post--tone-inverse) .featured-post__lead,
+	:where(.featured-post--tone-inverse) .featured-post__meta,
+	:where(.featured-post--tone-inverse) .featured-post__text {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
-	:global(.so-foundation-blog-featured--tone-inverse.so-foundation-blog-featured__card-text) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-blog-featured--tone-inverse.so-foundation-blog-featured__eyebrow) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-blog-featured--tone-inverse.so-foundation-blog-featured__lead) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-blog-featured--tone-inverse.so-foundation-blog-featured__root) {
-		background: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
-	}
-	:global(.so-foundation-blog-featured--tone-muted.so-foundation-blog-featured__root) {
-		background: var(--so-color-surface-alt);
-	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:global(.so-foundation-blog-featured__card) {
-			align-items: center;
-			display: flex;
+
+	/* Side by side from tablets up, each half the card; an entry without a picture has its text across the whole card. */
+	@media (min-width: 768px) {
+		:where(.featured-post--layout-default) .featured-post__card {
 			flex-direction: row;
+			align-items: center;
 		}
-		:global(.so-foundation-blog-featured--layout-stacked.so-foundation-blog-featured__card) {
-			display: flex;
-			flex-direction: column;
+		:where(.featured-post--layout-default .featured-post__card) :global(.featured-post__image),
+		:where(.featured-post--layout-default) .featured-post__body {
+			flex: 1 1 0;
+			min-width: 0;
 		}
 	}
 	@media (min-width: 1024px) {
-		:global(.so-foundation-blog-featured__lead) {
+		.featured-post__lead {
 			margin-block-start: var(--so-space-md);
-		}
-		:global(.so-foundation-blog-featured--layout-stacked.so-foundation-blog-featured__card) {
-			display: flex;
-			flex-direction: column;
 		}
 	}
 </style>
