@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Contact form that sends messages to an external form service: an HTTPS form endpoint (Formspree, Basin,
-	 * Getform and similar), Web3Forms or Netlify Forms. Foundation theme code component.
+	 * Getform and similar), Web3Forms or Netlify Forms.
 	 *
 	 * Without JavaScript it is an ordinary form post, checked by the browser. With JavaScript it checks the fields
 	 * itself, shows what is wrong under each one and moves to the first, then sends in the background and reports
@@ -17,21 +17,24 @@
 	 * its place in the tab's history (src/lib/siteorigin/runtime/drafts.js), so Back brings it back.
 	 */
 	import { tick } from 'svelte';
+	import { has } from '../runtime/util.js';
 	import { visitorText } from '../runtime/visitor-text.js';
 
 	let {
-		eyebrow = '',
-		heading = '',
-		lead = '',
+		eyebrow = 'Contact',
+		heading = 'Send us a message',
+		lead = 'Tell us which rooms you are planning and roughly when, and we will reply within two working days.',
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',
 		formName = 'contact',
 		fields = [],
-		submitLabel = '',
+		submitLabel = 'Send message',
 		successMessage = '',
 		errorMessage = '',
-		variant = 'default',
+		variant_tone = 'default',
+		so_o = undefined,
+		so_id = undefined,
 		class: className = ''
 	} = $props();
 
@@ -62,7 +65,7 @@
 	// A required question with no choices could not be answered, and an optional one asks nothing.
 	const unchoosable = $derived((fields ?? []).some((field) => field?.type === 'choice' && !choicesOf(field).length));
 	const ready = $derived(connected && !ambiguous && !unchoosable);
-	const intro = $derived(!!(eyebrow || heading || lead));
+	const intro = $derived(has(eyebrow) || has(heading) || has(lead));
 
 	// Short answers (a name, an email address, a phone number) pair up side by side on a wide form. In a run of an odd
 	// number of them the first takes the whole row, so no field is left alone in half of one.
@@ -78,7 +81,6 @@
 		close();
 		return out;
 	});
-	const oneRow = false;
 
 	// The line under the form: why it cannot send yet, or how sending went.
 	const notice = $derived(!connected ? text().formNotConnected : ambiguous ? text().formDuplicateNames : unchoosable ? text().formNoChoices : status === 'sending' ? text().formSendingStatus : status === 'sent' ? successMessage || text().formSent : '');
@@ -244,13 +246,13 @@
 	</button>
 {/snippet}
 
-<section class={['so-form', 'so-form--' + variant, className]}>
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
 	<div class={['so-form__inner', intro && 'so-form__inner--split']}>
 		{#if intro}
 			<div class="so-form__intro">
-				{#if eyebrow}<p class="so-form__eyebrow">{eyebrow}</p>{/if}
-				{#if heading}<h2 class="so-form__heading" id={uid + '-heading'}>{heading}</h2>{/if}
-				{#if lead}<p class="so-form__lead">{lead}</p>{/if}
+				{#if has(eyebrow)}<p class="so-form__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}<h2 class="so-form__heading" id={uid + '-heading'}>{heading}</h2>{/if}
+				{#if has(lead)}<p class="so-form__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		<div class="so-form__body">
@@ -261,7 +263,7 @@
 				name={provider === 'netlify' ? netlifyName : undefined}
 				data-netlify={provider === 'netlify' ? 'true' : undefined}
 				netlify-honeypot={provider === 'netlify' ? honeypot : undefined}
-				aria-labelledby={heading ? uid + '-heading' : undefined}
+				aria-labelledby={has(heading) ? uid + '-heading' : undefined}
 				aria-busy={status === 'sending'}
 				novalidate={live || undefined}
 				data-keep-draft
@@ -316,7 +318,7 @@
 									oninput={(event) => edited(i, event)}
 								/>
 								<span class="so-form__box" aria-hidden="true"
-									><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 8.25 6.75 11.25 12.25 5" /></svg></span
+									><svg class="so-form__tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 8.25 6.75 11.25 12.25 5" /></svg></span
 								>
 								<span class="so-form__option-text">{field.label}{@render required(field)}</span>
 							</label>
@@ -325,14 +327,7 @@
 					{:else}
 						<div class={['so-form__field', paired[i] && 'so-form__field--paired']}>
 							<label class="so-form__label" for={uid + '-' + i}>{field.label}{@render required(field)}</label>
-							{#if oneRow}
-								<div class="so-form__row">
-									{@render control(field, i)}
-									{@render send()}
-								</div>
-							{:else}
-								{@render control(field, i)}
-							{/if}
+							{@render control(field, i)}
 							{@render fieldError(i)}
 						</div>
 					{/if}
@@ -340,14 +335,12 @@
 				<div class="so-form__trap" aria-hidden="true">
 					{#if provider === 'web3forms'}
 						<!-- Web3Forms' trap is a checkbox, which is only sent when ticked. -->
-						<input type="checkbox" name={honeypot} tabindex="-1" autocomplete="off" />
+						<input class="so-form__bait" type="checkbox" name={honeypot} tabindex="-1" autocomplete="off" />
 					{:else}
-						<label>Leave this field empty <input type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
+						<label>Leave this field empty <input class="so-form__bait" type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
 					{/if}
 				</div>
-				{#if !oneRow}
-					<div class="so-form__actions">{@render send()}</div>
-				{/if}
+				<div class="so-form__actions">{@render send()}</div>
 			</form>
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced. Empty, they take no room. -->
 			<div class="so-form__messages">
@@ -357,6 +350,7 @@
 		</div>
 	</div>
 </section>
+
 
 <style>
 	/*
@@ -379,12 +373,12 @@
 		background: var(--so-color-background);
 		color: var(--so-form-ink);
 	}
-	.so-form--muted {
+	.so-form:where(.so-form--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}
 	/* On a dark section the fields are a step above the ground rather than white holes in it, and the browser draws
 	   its own parts of them (the caret, autofill) for a dark page. */
-	.so-form--inverse {
+	.so-form:where(.so-form--tone-inverse) {
 		--so-form-ink: var(--so-color-on-inverse);
 		--so-form-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 		--so-form-field: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
@@ -396,6 +390,7 @@
 		background: var(--so-color-inverse);
 		color-scheme: dark;
 	}
+
 	.so-form__inner {
 		display: grid;
 		gap: var(--so-space-2xl);
@@ -403,16 +398,17 @@
 		margin-inline: auto;
 	}
 	/* The heading in a rail at the start and the form in the wide column beside it, as a contact page reads. */
-	.so-form__inner--split {
+	.so-form__inner:where(.so-form__inner--split) {
 		max-width: var(--so-container-content);
 	}
 	@media (min-width: 1024px) {
-		.so-form__inner--split {
+		.so-form__inner:where(.so-form__inner--split) {
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}
 	}
+
 	/* The eyebrow sits on the heading; the lead takes a step of its own, larger from desktop. */
 	.so-form__intro {
 		display: flex;
@@ -422,21 +418,21 @@
 	.so-form__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
-		line-height: var(--so-text-eyebrow-line-height);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.so-form--inverse .so-form__eyebrow {
+	:where(.so-form--tone-inverse) .so-form__eyebrow {
 		color: var(--so-color-accent);
 	}
 	.so-form__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
-		line-height: var(--so-text-h2-line-height);
 		text-transform: var(--so-text-h2-transform, none);
 	}
 	.so-form__lead {
@@ -453,6 +449,7 @@
 			margin-block-start: var(--so-space-md);
 		}
 	}
+
 	.so-form__body {
 		min-width: 0;
 	}
@@ -476,11 +473,12 @@
 		min-width: 0;
 		margin-block-end: var(--so-space-md);
 	}
-	.so-form__field > .so-form__label {
-		align-self: end;
+	/* A checkbox's row carries its own padding too, so its field keeps the same 24px to what follows as a text field. */
+	.so-form__field:where(:has(> .so-form__check)) {
+		margin-block-end: var(--so-space-xs);
 	}
 	@media (min-width: 768px) {
-		.so-form__field--paired {
+		.so-form__field:where(.so-form__field--paired) {
 			grid-column: span 1;
 		}
 	}
@@ -491,27 +489,28 @@
 		font-weight: 550;
 		color: var(--so-form-ink);
 	}
+	:where(.so-form__field) > .so-form__label {
+		align-self: end;
+	}
 	.so-form__required {
 		margin-inline-start: 0.2em;
 		font-weight: 400;
 		color: var(--so-form-muted);
 	}
+
 	.so-form__control {
 		display: block;
 		width: 100%;
 		min-width: 0;
 		min-height: 46px;
 		margin: 0;
-		padding: var(--so-space-xs) var(--so-space-md);
+		padding-block: var(--so-space-xs);
+		padding-inline: var(--so-space-md);
 		border: 1px solid var(--so-form-edge);
 		border-radius: var(--so-radius-sm);
 		background: var(--so-form-field);
 		color: var(--so-form-ink);
 		font: inherit;
-		transition:
-			border-color 150ms cubic-bezier(0.2, 0, 0, 1),
-			box-shadow 150ms cubic-bezier(0.2, 0, 0, 1),
-			background-color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	.so-form__control::placeholder {
 		color: var(--so-form-muted);
@@ -519,52 +518,53 @@
 	}
 	/* Opens five lines tall and is never dragged shorter than that (the lines, the padding and the edge); longer text
 	   scrolls under a scrollbar in the muted tone rather than the browser's grey. */
-	textarea.so-form__control {
+	.so-form__control:where(textarea) {
 		min-height: calc(5lh + 2 * var(--so-space-xs) + 2px);
 		resize: vertical;
 		scrollbar-color: color-mix(in srgb, var(--so-form-muted) 70%, transparent) transparent;
 	}
 	/* Hover only where typing is possible: the edge one step darker. */
 	@media (hover: hover) {
-		.so-form__field > .so-form__control:hover:not([readonly], [aria-invalid='true']) {
+		:where(.so-form__field) > .so-form__control:where(:hover:not([readonly], [aria-invalid='true'])) {
 			border-color: var(--so-form-edge-hover);
 		}
 	}
 	/* The theme's focus ring, following the field's corners. */
-	.so-form__control:focus-visible {
+	.so-form__control:where(:focus-visible) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
-	/* Read-only while its message sends: a raised fill, the words still at full strength. (The signup's one-row
-	   field is clear inside its row, which takes these states itself.) */
-	.so-form__field > .so-form__control[readonly] {
+	/* Read-only while its message sends: a raised fill, the words still at full strength. */
+	:where(.so-form__field) > .so-form__control:where([readonly]) {
 		background: var(--so-form-raised);
 	}
 	/* Wrong: a two-pixel edge in the ink (the second pixel inset, so nothing moves), with the words and a mark below.
 	   The palette has no error colour yet (docs/builder-gaps.md), so the edge never relies on one. */
-	.so-form__control[aria-invalid='true'] {
+	.so-form__control:where([aria-invalid='true']) {
 		border-color: var(--so-form-ink);
 		box-shadow: inset 0 0 0 1px var(--so-form-ink);
 	}
 	/* The browser's autofill keeps the field's own fill and ink. */
-	.so-form__control:autofill {
+	.so-form__control:where(:autofill) {
 		-webkit-text-fill-color: var(--so-form-ink);
 		box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--so-form-tick) 6%, var(--so-form-field));
 	}
 	/* Email addresses and phone numbers are typed left to right, whichever way the page runs, and start at the side
 	   the page's text does. */
-	.so-form__control:is([type='email'], [type='tel']) {
+	.so-form__control:where([type='email'], [type='tel']) {
 		direction: ltr;
 	}
-	.so-form__field:dir(rtl) .so-form__control:is([type='email'], [type='tel']) {
+	:where(.so-form__field:dir(rtl)) .so-form__control:where([type='email'], [type='tel']) {
 		text-align: right;
 	}
+
 	.so-form__error {
 		display: flex;
 		align-items: flex-start;
 		gap: var(--so-space-xs);
 		max-width: 34em;
-		margin: calc(var(--so-space-2xs) - var(--so-space-xs)) 0 0;
+		margin: 0;
+		margin-block-start: calc(var(--so-space-2xs) - var(--so-space-xs));
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: 550;
@@ -577,19 +577,19 @@
 		height: 1.05em;
 		margin-block-start: calc((1lh - 1.05em) / 2);
 	}
+
 	/* The options' own rows carry the space under the question, so the group adds none, and its last row's padding
 	   stands in for half the space below it. */
 	.so-form__choices {
+		min-inline-size: 0;
+		margin: 0;
 		margin-block-end: var(--so-space-xs);
 		row-gap: 0;
-		min-inline-size: 0;
-		margin-inline: 0;
-		margin-block-start: 0;
 		padding: 0;
 		border: 0;
 	}
 	/* Floated, the legend lays out as an ordinary first line rather than breaking into the group's edge. */
-	.so-form__choices legend {
+	:where(.so-form__choices) > .so-form__label {
 		float: left;
 		width: 100%;
 		padding: 0;
@@ -608,6 +608,12 @@
 		padding-block: var(--so-space-xs);
 		cursor: pointer;
 	}
+	:where(.so-form__choices:disabled) .so-form__option {
+		cursor: default;
+	}
+	.so-form__option-text {
+		min-width: 0;
+	}
 	.so-form__toggle {
 		position: absolute;
 		inset: 0;
@@ -617,6 +623,14 @@
 		opacity: 0;
 		cursor: inherit;
 	}
+	.so-form__toggle:where(:focus-visible) {
+		outline: none;
+	}
+	.so-form__toggle:where(:disabled) {
+		cursor: default;
+	}
+
+	/* The box drawn for a checkbox or radio button. Its states, in the order they give way to one another. */
 	.so-form__box {
 		position: relative;
 		display: grid;
@@ -629,107 +643,112 @@
 		border-radius: min(var(--so-radius-sm), 4px);
 		background: var(--so-form-field);
 		color: var(--so-form-on-tick);
-		transition:
-			border-color 150ms cubic-bezier(0.2, 0, 0, 1),
-			background-color 150ms cubic-bezier(0.2, 0, 0, 1),
-			box-shadow 150ms cubic-bezier(0.2, 0, 0, 1),
-			scale 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
-	.so-form__box--radio {
-		border-radius: 50%;
+	/* Forced colours drop fills and shadows: the drawn boxes take the system's colours. */
+	@media (forced-colors: active) {
+		.so-form__box {
+			forced-color-adjust: none;
+			border-color: CanvasText;
+			background: Canvas;
+			color: Canvas;
+		}
 	}
-	/* The tick grows in from half size as it appears (it only fades under reduced motion). */
-	.so-form__box svg {
-		width: 0.8rem;
-		height: 0.8rem;
-		opacity: 0;
-		scale: 0.5;
-		transition:
-			opacity 150ms cubic-bezier(0.2, 0, 0, 1),
-			scale 150ms cubic-bezier(0.2, 0, 0, 1);
+	.so-form__box:where(.so-form__box--radio) {
+		border-radius: var(--so-radius-pill);
+	}
+	:where(.so-form__toggle:checked) + .so-form__box {
+		border-color: var(--so-form-tick);
+		background: var(--so-form-tick);
+	}
+	/* The chosen radio button: a dot in the field's own fill ringing it. */
+	:where(.so-form__toggle:checked) + .so-form__box:where(.so-form__box--radio) {
+		box-shadow: inset 0 0 0 0.3rem var(--so-form-field);
+	}
+	:where(.so-form__toggle:focus-visible) + .so-form__box {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 2px;
+	}
+	:where(.so-form__toggle[aria-invalid='true']:not(:checked), .so-form__choices[aria-invalid='true'] .so-form__toggle:not(:checked)) + .so-form__box {
+		border-color: var(--so-form-ink);
+		box-shadow: inset 0 0 0 1px var(--so-form-ink);
+	}
+	:where(.so-form__toggle:disabled:not(:checked)) + .so-form__box {
+		background: var(--so-form-raised);
 	}
 	/* Hover anywhere on the row: an empty box's edge a step darker and its fill raised, a ticked one's fill a step
 	   lighter, so the pointer always shows what a click would change. In forced colours the system's colours stay. */
 	@media (hover: hover) and (forced-colors: none) {
-		.so-form__option:hover .so-form__toggle:not(:checked, :disabled, [aria-invalid='true']) + .so-form__box {
+		:where(.so-form__option:hover .so-form__toggle:not(:checked, :disabled, [aria-invalid='true'])) + .so-form__box {
 			border-color: var(--so-form-edge-hover);
 			background: var(--so-form-raised);
 		}
-		.so-form__option:hover .so-form__toggle:checked:not(:disabled) + .so-form__box {
-			background: color-mix(in srgb, var(--so-form-tick) 88%, var(--so-form-field));
+		:where(.so-form__option:hover .so-form__toggle:checked:not(:disabled)) + .so-form__box {
 			border-color: color-mix(in srgb, var(--so-form-tick) 88%, var(--so-form-field));
+			background: color-mix(in srgb, var(--so-form-tick) 88%, var(--so-form-field));
 		}
 	}
-	/* Pressed: the box gives a little (in 80ms; the release takes the 150ms tone change), and an empty radio's edge
-	   takes the tick colour it is about to fill with. Under reduced motion only the colour changes. */
-	.so-form__option:active .so-form__toggle:not(:disabled) + .so-form__box {
-		scale: 0.9;
-		transition-duration: 80ms;
-	}
+	/* Pressed: an empty radio's edge takes the tick colour it is about to fill with. */
 	@media (forced-colors: none) {
-		.so-form__option:active .so-form__toggle:not(:checked, :disabled) + .so-form__box--radio {
+		:where(.so-form__option:active .so-form__toggle:not(:checked, :disabled)) + .so-form__box:where(.so-form__box--radio) {
 			border-color: var(--so-form-tick);
 		}
 	}
-	@media (prefers-reduced-motion: reduce) {
-		.so-form__option:active .so-form__toggle + .so-form__box,
-		.so-form__box svg {
-			scale: none;
+	.so-form__tick {
+		width: 0.8rem;
+		height: 0.8rem;
+		opacity: 0;
+	}
+	:where(.so-form__toggle:checked + .so-form__box) .so-form__tick {
+		opacity: 1;
+	}
+	/* The tick grows in from half size as it appears, and a pressed box gives a little (in 80ms; the release takes the
+	   150ms tone change). Under reduced motion only the colours change. */
+	@media (prefers-reduced-motion: no-preference) {
+		.so-form__box {
+			transition:
+				border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+				background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+				box-shadow 150ms cubic-bezier(0.2, 0, 0, 1),
+				scale 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		:where(.so-form__option:active .so-form__toggle:not(:disabled)) + .so-form__box {
+			scale: 0.9;
+			transition-duration: 80ms;
+		}
+		.so-form__tick {
+			scale: 0.5;
+			transition:
+				opacity 150ms cubic-bezier(0.2, 0, 0, 1),
+				scale 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		:where(.so-form__toggle:checked + .so-form__box) .so-form__tick {
+			scale: 1;
+		}
+		.so-form__control {
+			transition:
+				border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+				box-shadow 150ms cubic-bezier(0.2, 0, 0, 1),
+				background-color 150ms cubic-bezier(0.2, 0, 0, 1);
 		}
 	}
-	.so-form__toggle:checked + .so-form__box {
-		border-color: var(--so-form-tick);
-		background: var(--so-form-tick);
-	}
-	.so-form__toggle:checked + .so-form__box svg {
-		opacity: 1;
-		scale: 1;
-	}
-	/* The chosen radio button: a dot in the field's own fill ringing it. */
-	.so-form__toggle:checked + .so-form__box--radio {
-		box-shadow: inset 0 0 0 0.3rem var(--so-form-field);
-	}
-	.so-form__toggle:focus-visible {
-		outline: none;
-	}
-	.so-form__toggle:focus-visible + .so-form__box {
-		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
-		outline-offset: 2px;
-	}
-	:is(.so-form__toggle[aria-invalid='true'], .so-form__choices[aria-invalid='true'] .so-form__toggle):not(:checked) + .so-form__box {
-		border-color: var(--so-form-ink);
-		box-shadow: inset 0 0 0 1px var(--so-form-ink);
-	}
-	.so-form__toggle:disabled,
-	.so-form__choices:disabled .so-form__option {
-		cursor: default;
-	}
-	.so-form__toggle:disabled:not(:checked) + .so-form__box {
-		background: var(--so-form-raised);
-	}
-	.so-form__option-text {
-		min-width: 0;
-	}
-	/* A checkbox's row carries its own padding too, so its field keeps the same 24px to what follows as a text field. */
-	.so-form__field:has(> .so-form__check) {
-		margin-block-end: var(--so-space-xs);
-	}
+
+	/* Off the start edge (off the end, a right-to-left page would scroll to it), with no size of its own, so nothing
+	   measures it as a control on the page. */
 	.so-form__trap {
-		/* Off the start edge: off the end, a right-to-left page would scroll to it. */
 		position: absolute;
 		inset-inline-start: -10000px;
 		width: 1px;
 		height: 1px;
 		overflow: hidden;
 	}
-	/* No size of its own either, so nothing measures it as a control on the page. */
-	.so-form__trap input {
+	.so-form__bait {
 		width: 0;
 		height: 0;
 		margin: 0;
 		padding: 0;
 		border: 0;
 	}
+
 	/* The action a step further from the last field than the fields are from each other. */
 	.so-form__actions {
 		grid-column: 1 / -1;
@@ -744,20 +763,15 @@
 		align-items: center;
 		justify-items: center;
 	}
-	.so-form__send-label {
-		grid-area: 1 / 1;
-	}
-	.so-form__send-label--off {
-		visibility: hidden;
-	}
 	/* A phone's send button spans the form, under the thumb. */
 	@media (max-width: 767.98px) {
-		.so-form__actions .so-form__send {
+		:where(.so-form__actions) .so-form__send {
 			width: 100%;
 		}
 	}
 	/* Not connected yet: a quiet neutral button rather than a faded brand one, so it never competes with the heading,
-	   and it neither moves nor changes under the pointer. */
+	   and it neither moves nor changes under the pointer. These two states keep their weight (outside :where()) to
+	   outweigh the theme's own hover and press of a button (an element and a class). */
 	.so-form__send:disabled {
 		--so-btn-bg: color-mix(in srgb, var(--so-form-ink) 7%, transparent);
 		--so-btn-fg: var(--so-form-muted);
@@ -776,6 +790,14 @@
 		transform: none;
 		translate: none;
 	}
+	/* Both labels share one cell, so the button keeps its width while it sends. */
+	.so-form__send-label {
+		grid-area: 1 / 1;
+	}
+	.so-form__send-label:where(.so-form__send-label--off) {
+		visibility: hidden;
+	}
+
 	.so-form__status {
 		display: flex;
 		align-items: flex-start;
@@ -783,47 +805,38 @@
 		max-width: 38em;
 		margin: 0;
 	}
-	.so-form__status:not(:empty) {
+	.so-form__status:where(:not(:empty)) {
 		margin-block-start: var(--so-space-md);
 	}
 	/* Why it cannot send yet, and that it is sending: small and quiet. That it sent, or did not: the visitor's next step. */
-	.so-form__status--setup,
-	.so-form__status--sending {
+	.so-form__status:where(.so-form__status--setup, .so-form__status--sending) {
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-form-muted);
 	}
-	.so-form__status--sent,
-	.so-form__status--error {
+	.so-form__status:where(.so-form__status--sent, .so-form__status--error) {
 		font-weight: 550;
 	}
-	/* Forced colours drop fills and shadows: the drawn boxes take the system's colours, and a wrong field keeps a
-	   thicker edge as an outline. */
+
+	/* Forced colours: a ticked box in the system's highlight, its focus ring and a wrong box's thicker edge in a system
+	   colour of their own (adjustment is off on the box), and a wrong field's thicker edge as an outline. */
 	@media (forced-colors: active) {
-		.so-form__box {
-			forced-color-adjust: none;
-			border-color: CanvasText;
-			background: Canvas;
-			color: Canvas;
-		}
-		.so-form__toggle:checked + .so-form__box {
+		:where(.so-form__toggle:checked) + .so-form__box {
 			border-color: Highlight;
 			background: Highlight;
 			color: HighlightText;
 		}
-		.so-form__toggle:checked + .so-form__box--radio {
+		:where(.so-form__toggle:checked) + .so-form__box:where(.so-form__box--radio) {
 			box-shadow: inset 0 0 0 0.3rem Canvas;
 		}
-		/* Adjustment is off on the box, so its focus ring needs a system colour of its own, and so does the wrong
-		   box's thicker edge. */
-		.so-form__toggle:focus-visible + .so-form__box {
+		:where(.so-form__toggle:focus-visible) + .so-form__box {
 			outline-color: CanvasText;
 		}
-		:is(.so-form__toggle[aria-invalid='true'], .so-form__choices[aria-invalid='true'] .so-form__toggle):not(:checked) + .so-form__box {
+		:where(.so-form__toggle[aria-invalid='true']:not(:checked), .so-form__choices[aria-invalid='true'] .so-form__toggle:not(:checked)) + .so-form__box {
 			border-color: CanvasText;
 			box-shadow: inset 0 0 0 1px CanvasText;
 		}
-		.so-form__control[aria-invalid='true']:not(:focus-visible) {
+		.so-form__control:where([aria-invalid='true']:not(:focus-visible)) {
 			outline: 1px solid CanvasText;
 			outline-offset: -2px;
 		}

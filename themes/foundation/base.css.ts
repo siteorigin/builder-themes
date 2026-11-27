@@ -7,20 +7,17 @@ const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '
  * Where a section paints a dark or brand ground, the colours drawn straight on it (focus rings, links, text buttons,
  * check marks and the primary button's fill) switch to the ground's own text colour, which the theme keeps readable
  * there. Sections and the light cards inside them start afresh, so a white card in a dark section keeps the theme's
- * colours. The cards are known by their list-item part names (features cards, contact methods) or by so-surface (pricing
- * plans), which a copy of the section keeps, in the part class the generator writes first; the sections'
+ * colours. The cards are known by their list-item part names (features cards) or by so-surface (pricing plans,
+ * contact methods), which a copy of the section keeps, in the part class the generator writes first; the sections'
  * transparent listing cards are not list items, and a code component's own list items keep the ground's colours.
  * A Call to action, whose tone paints its panel rather than its band, sets these on its own panel.
  * All three lists match with no specificity, in this order: light, dark, brand.
  */
 const SURFACES = `:where(
-  [class*='--tone-'], li[class^='so-']:is(${ends('__card')}, ${ends('__method')}), .so-surface,
-  .so-header, .so-form, .so-search, .so-video-section, .so-overlay
+  [class*='--tone-'], li[class^='so-']:is(${ends('__card')}), .so-surface,
+  .so-form, .so-overlay
 ) { --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; }
-:where(
-  ${ends('--tone-inverse')}, ${ends('-shell-footer--tone-default')},
-  .so-header--inverse, .so-form--inverse, .so-search--inverse, .so-video-section--inverse
-) {
+:where(${ends('--tone-inverse')}) {
   --so-surface-ink: var(--so-color-on-inverse);
   --so-surface-ink-text: var(--so-color-inverse);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
@@ -31,9 +28,6 @@ const SURFACES = `:where(
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
 }`;
 
-/** Split layout's columns, in any copy of it, and its Secondary column while it is pinned. */
-const SPLIT_COLUMNS = ':is(' + ends('__split-primary') + ', ' + ends('__split-secondary') + ')';
-const PINNED_SECONDARY = `${ends('--sticky-pin-secondary')}${ends('__split-secondary')}`;
 
 /**
  * A section's root (any component's, in any copy of it) whose tone paints the whole band, untouched by the placement's
@@ -346,19 +340,12 @@ ${ALL_PANELS(':root:not(.so-js)')}
      its tab's label, so the row of tabs is left out. A group of buttons prints, since its labels may say what the
      page does not, unless its component leaves it out (Pricing's billing switch: the price printed names its period). */
 ${ALL_PANELS()}
-  /* What stays in view on screen while content beside it scrolls (a pinned column) prints in its place, the columns
-     one after the other, however wide the sheet: in any copy of the section, by the option's and the elements' class
-     endings. */
-  ${PINNED_SECONDARY}:not(#so-print) { position: static !important; inset: auto !important; }
   /* Where the sheet has room: a heading, or a section's heading group (eyebrow, heading and lead, in any copy of
      the section), stays with what follows it, and short units (a plan, a contact method, a question and its
      answer, a gallery image and its caption, the contact form) stay whole. */
   h1, h2, h3, h4, h5, h6, summary, :is([class$='__intro'], [class*='__intro ']) { break-after: avoid; break-inside: avoid; }
   li, details, figure, .so-form__inner, .so-form__form, .so-form__field { break-inside: avoid; }
 }
-/* On a phone, where a Split layout's columns stack, one left empty takes no gap. From tablet up it stays, so what is
-   in the other column keeps its side. (The editor's variant puts a drop target in an empty column.) */
-@media (max-width: 767.98px) { ${SPLIT_COLUMNS}:empty { display: none; } }
 
 /* A group of choice buttons (Pricing's billing switch) is one segmented control: inside the group's own track its
    secondary buttons drop their resting edge, so the track is the one outline, and the one that is on is filled like a
