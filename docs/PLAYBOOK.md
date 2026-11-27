@@ -23,7 +23,7 @@ builder's default.
   requires the themes here to equal the pinned Builder's copy. The first pull request that
   changes a theme on purpose deletes that test and says so on #163.
 - **Tooling** is `npm run typecheck`, `npm test` (every theme builds into a release Builder
-  loads, and every shipped theme has the same contracts), `npm run build` (releases and
+  loads, and the fixture shares every contract), `npm run build` (releases and
   Insert thumbnails in `dist/`; `-- --only <theme>` for one) and `npm run capture` (design
   review captures, step 10).
 
@@ -61,7 +61,7 @@ The port plan has a decision; confirm it against the code before building.
   author-facing properties. Read the Foundation component (`themes/foundation/components/<id>/`) in full:
   its `component.json` (properties, parts, slots, variant axes, examples) and its Svelte.
 - **New** only when no existing component can carry the structure without becoming two
-  components in one. A new section must be worth implementing in every shipped theme. Name it
+  components in one. A new section must be worth carrying into every future theme. Name it
   in the dotted style (`hero.screenshot`, `features.bento`); a compact block that goes inside a
   column or slot is `block.*` with `insertAs: 'element'`.
 - **Contract.** Prefer a port that keeps the contract (IDs, properties, parts, slots, variant
@@ -142,7 +142,7 @@ reduced motion; four components shipped a layout shift to review.
 ## Step 7: Make it work in other languages
 
 - Read type only from text tokens, so the theme's right-to-left reset (no tracking, no capitals)
-  reaches every node. Foundation's baseCss already has it.
+  reaches every element. Foundation's baseCss already has it.
 - Check a right-to-left page: the start edge flips, directional icons point the way the text
   runs (the theme's baseCss flips `.so-btn--text` arrows and carousel steps), and phone numbers
   and emails keep their own order.
