@@ -58,27 +58,24 @@ reference already solved.
 The port plan has a decision; confirm it against the code before building.
 
 - **Upgrade** when an existing component already has the anatomy: same kind of content, same
-  author-facing properties. Read the Foundation definition (`themes/foundation/*.ts`) in full:
-  name, description, properties, parts, slots, variant axes, UI state and examples.
+  author-facing properties. Read the Foundation component (`themes/foundation/components/<id>/`) in full:
+  its `component.json` (properties, parts, slots, variant axes, examples) and its Svelte.
 - **New** only when no existing component can carry the structure without becoming two
   components in one. A new section must be worth implementing in every shipped theme. Name it
   in the dotted style (`hero.screenshot`, `features.bento`); a compact block that goes inside a
   column or slot is `block.*` with `insertAs: 'element'`.
 - **Contract.** Prefer a port that keeps the contract (IDs, properties, parts, slots, variant
-  axes and options, UI state, examples) exactly as it is, so it is a restyle of Foundation's
-  tree that the `foundation-alt` fixture inherits by adoption. When the port needs a contract change (a
-  new property, part or layout option), make it directly; if it renames or removes a node the fixture
-  restyles, update the fixture in the same commit: `tests/themes.test.ts` fails otherwise. Nothing has shipped, so change the contract
+  axes and options, UI state, examples) exactly as it is, so the port is a change to the
+  component's Svelte alone. When it needs a contract change (a new property, part or layout option), make it in
+  `component.json` and the source together, with the fixtures and examples. Nothing has shipped, so change the contract
   directly, with no migration or compatibility shim, but say why in the pull request.
-- **Code components.** `shell.header`, `contact.form`, `block.signup`, `site.search`,
-  `data.table`, `media.video` and `block.video` are `kind: 'code'`. Their craft goes into
-  Foundation's source, which Builder ships and reviews; other themes restyle them through
-  baseCss on their `.so-*` classes. Never write a new code component for a port.
+- **Every component is Svelte** (`docs/SVELTE.md`). A new one is a new folder with its
+  `.svelte` file and `component.json`, and an entry in `components/order.json`.
 
 _Skipped, this cost:_ PageSugar's full-width header sheet, built to escape a "generic" cap and
 reverted (DESIGN §2 House taste).
 
-## Step 3: Write the defaults before the nodes
+## Step 3: Write the defaults before the markup
 
 The property defaults are the Insert thumbnail, the pitch and what the reviewer scores first.
 
@@ -101,38 +98,33 @@ round to copy.
 - Name, in one sentence, the refinement that lifts it above a page builder's version: the price
   set large on a shared baseline, the questions as one hairline list beside a heading rail, the
   tab panel holding a framed picture. That sentence goes in the pull request.
-- Check it against §2 House taste before writing nodes.
+- Check it against §2 House taste before writing markup.
 
-## Step 5: Author with the DSL, on the foundations
+## Step 5: Write the Svelte, on the foundations
 
-Use `createPack(...).managed()` and `TreeBuilder` (`builder/src/catalogue/dsl.ts`), the shared
-helpers in `themes/foundation/common.ts` (`sectionShell`, `headingBlock`, `headingLevel`,
-`toneAxis`, `layoutAxis`), and the `P.*` property helpers.
+Write the component to `docs/SVELTE.md`: the manifest and source in step, real class names, scoped styles that weigh
+one class with every context in `:where()`, the runtime helpers for links, images, rich text and icons.
 
-- **Tokens only.** Every colour, type style, space, radius, shadow and container is `tok(...)`,
-  a token at part strength, or a `color-mix()` of `var(--so-*)` values. No hex, no literal font
-  sizes, no literal `letterSpacing`.
-- **Type from text tokens**, weights per DESIGN §3.1, measure bounded in `em` and counted on
+- **Tokens only.** Every colour, type style, space, radius, shadow and container is a `var(--so-*)` token or a
+  `color-mix()` of them. No hex, no literal font sizes, no literal `letter-spacing`.
+- **Type from text tokens** (`--so-text-<style>-*`), weights per DESIGN §3.1, measure bounded in `em` and counted on
   rendered lines.
-- **Spacing:** five values at most inside the section, grouped by proximity (eyebrow to title
-  `space.xs`, title to lead `space.sm`/`space.md`, text to action `space.lg`/`space.xl`).
-- **Logical properties only:** `paddingInlineStart`, `borderInlineStart`, `textAlign: 'start'`.
+- **Spacing:** five values at most inside the section, grouped by proximity (eyebrow to title `--so-space-xs`, title to
+  lead `--so-space-sm`/`--so-space-md`, text to action `--so-space-lg`/`--so-space-xl`).
+- **Logical properties only:** `padding-inline-start`, `border-inline-start`, `text-align: start`.
 - **Surfaces:** hairlines first, at most one elevation, shadow tokens only.
-- **Parts:** expose what an author would reasonably restyle (heading, cards, the featured
-  item), each with a short `styleControls` list. Parts are contract.
-- **Variant options** for alternatives an author chooses (tone, layout). Each option's styles
-  name only nodes the definition has; shared helpers may style more, and `managed()` drops the
-  rest.
-- **Comments** explain each non-obvious decision and record any owner override, as Foundation's
-  definitions already do.
+- **Parts:** expose what an author would reasonably restyle (heading, cards, the featured item), each with a short
+  `styleControls` list, and put `so_o?.<part>` on its element. Parts are contract.
+- **Variant options** for alternatives an author chooses (tone, layout), as `<block>--<axis>-<option>` classes.
+- **Comments** explain each non-obvious decision and record any owner override.
 
 _Skipped, this cost:_ PageSugar's first forty components solved hover, reduced motion and RTL
 two ways each and needed a cleanup pass across the whole catalogue.
 
 ## Step 6: Design every state
 
-- **Hover** changes tone, never opacity, only on link nodes, linked elements or a linked card's
-  parts through `interactionGroup` and `base:groupHover`. 120 to 150 ms, `transition: 'colors'`
+- **Hover** changes tone, never opacity, only on what a click lands on (a link, a button, a linked card), under
+  `@media (hover: hover)`. 120 to 150 ms, `transition: 'colors'`
   or `'shadow'`, `transitionEasing: 'smooth'`.
 - **Focus** is the theme's (DESIGN §3.8). Check it on every tone, including inside cards.
 - **Pressed** is the theme's `.so-btn` rule for buttons. Other elements cannot move in their own
@@ -176,17 +168,15 @@ fixes on its FAQ and pricing grid.
 
 - `npm run typecheck` and `npm test` pass: every theme builds into a release Builder loads, and
   the fixture implements Foundation's contracts both ways.
-- A new component is registered in `themes/index.ts` in Foundation's catalogue order. A fixture
-  restyle names nodes that exist; a renamed node stops its build, which is the point.
+- A new component has its entry in `themes/foundation/components/order.json`, in catalogue order.
 - Add a test for behaviour that can break: a contract change, a
   dependency between components, a property default that another part of the theme reads.
-- `npm run build -- --only <theme>` for each shipped theme draws the Insert thumbnails; look at
-  every one.
+- `npm run build -- --only foundation` draws the Insert thumbnails; look at every one.
 
 ## Step 10: Capture, check, then review
 
 1. `npm run capture -- --component <componentId> --states` renders the defaults, every variant
-   option and every fixture through Builder's real generator in every shipped theme, at 360,
+   option and every fixture through Builder's real generator, at 360,
    768 and 1280 px with hover and focus of the first link, into
    `.tmp/captures/<theme>/<componentId>/`. Read its `measurements.json` (horizontal overflow,
    touch targets under 44 px, page height) before claiming any of those from a screenshot.
@@ -195,41 +185,23 @@ fixes on its FAQ and pricing grid.
 2. Run DESIGN §7's measurable checks by hand and fix what they find, or write down why it
    stays.
 3. Then the design review against DESIGN §7, with §2 House taste as constraints, the captures
-   for every theme and the PageSugar thumbnail as the bar to meet or beat. Re-score the final
+   and the PageSugar thumbnail as the bar to meet or beat. Re-score the final
    round's fixes before ending.
 4. Pull request into `develop` with the strong move, the before and after captures at 360 and
-   1280 px in every theme, the PageSugar sources ported, any contract change, and any gap filed.
+   1280 px, the PageSugar sources ported, any contract change, and any gap filed.
 
-## When the style system can't express it
+## When the editor can't do something
 
-Some PageSugar techniques have no Builder spelling yet. The rule is simple: **record it, file
-it, ship without it.** Never work around a gap with code: a code component's internals stop being visually editable,
-and the workaround outlives the fix.
+A component can do anything Svelte and CSS can. What may lag is the editor's handle on it: inline text editing, styling
+one list item, the assistant changing the source (`docs/builder-gaps.md` lists what is open). Build the component
+right anyway, and when it needs something new from the Builder, check it is really missing, open an issue on
+`siteorigin/builder` under #1071 (the `github-create-issue` skill), and add it to `docs/builder-gaps.md`.
 
-1. **Check it is really missing.** Read the style properties (`builder/src/shared/styles.ts`,
-   `STYLE_PROPS`), the scopes and states (`builder/src/shared/types.ts`), the Custom CSS
-   allowlist and the generator (`builder/src/generator/`). Builder has more than it seems:
-   group states, container ranges, gradients, `color-mix()`, part-strength tokens, backdrop
-   blur, entrance presets.
-2. **Look for the theme-level answer.** Some things are a theme's job and belong in its baseCss
-   as a primitive for every component (right-to-left resets, CJK breaking, forced-colours
-   repairs, button press). That is not a workaround.
-3. **Use Custom CSS only for an allowlisted single declaration** the vocabulary lacks (tabular
-   numerals, subgrid rows, an `lh` height, a cubic-bézier), and list it in the pull request.
-4. **Otherwise it is a gap.** Add an entry to `docs/builder-gaps.md`: what is missing with
-   `path:line` in the pinned Builder, the PageSugar evidence with `path:line`, and what the
-   component does meanwhile. File it against siteorigin/builder (the `github-create-issue`
-   skill, with the same evidence) and link the issue from the entry.
-5. **Ship the component without the effect**, choosing the plainer design that will still be
-   right once the gap closes. When Builder closes it, move the entry to Closed and port the
-   effect in its own pull request.
-
-Not a workaround either: a class-suffix selector in a theme's baseCss that reaches into one
-component. It is a last resort for a theme's own look, never for porting a
-technique, and it must say why in a comment.
+A rule in the theme's stylesheet that reaches into one component by its class names is never the answer: that rule
+belongs in the component.
 
 ## When a reviewer and the owner disagree
 
 The owner's words win (DESIGN §2 House taste). Decline structural novelty, keep the elements
-and air the owner asked for, and record any deliberate override in a comment on the definition
+and air the owner asked for, and record any deliberate override in a comment in the component
 so the next review does not file it as drift.
