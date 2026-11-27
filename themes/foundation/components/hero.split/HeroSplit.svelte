@@ -1,88 +1,105 @@
 <script>
-	import { has } from "../runtime/util.js";
-	import SoImage from "../runtime/Image.svelte";
-	import SoLink from "../runtime/Link.svelte";
+	/**
+	 * Split hero: the heading, copy and buttons beside a large framed picture from desktop up, the picture taking the
+	 * wider column; stacked on smaller screens with the picture last. The media-start layout puts the picture first.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = "Interior design studio",
-		heading = "Calm, considered rooms for the way you actually live",
-		headingLevel = "h1",
-		image = {"src":null,"alt":"A calm, light-filled studio workspace"},
-		lead = "We plan, design and furnish homes and small workplaces, from the first measured drawing to the last cushion.",
-		primaryLabel = "Book a consultation",
+		eyebrow = 'Interior design studio',
+		heading = 'Calm, considered rooms for the way you actually live',
+		headingLevel = 'h1',
+		lead = 'We plan, design and furnish homes and small workplaces, from the first measured drawing to the last cushion.',
+		primaryLabel = 'Book a consultation',
 		primaryLink = null,
-		secondaryLabel = "See recent projects",
+		secondaryLabel = 'See recent projects',
 		secondaryLink = null,
-		variant_tone = "default",
-		variant_layout = "default",
+		image = { src: null, alt: 'A calm, light-filled studio workspace' },
+		variant_tone = 'default',
+		variant_layout = 'default',
 		so_o = undefined,
 		so_id = undefined,
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
 </script>
 
-<section class={["so-foundation-hero-split__root", so_o?.["root"], `so-foundation-hero-split--tone-${variant_tone}`, `so-foundation-hero-split--layout-${variant_layout}`, className]} id={so_id}>
-	<div class={["so-foundation-hero-split__inner", so_o?.["container"]]}>
-		<div class={["so-foundation-hero-split__grid", `so-foundation-hero-split--layout-${variant_layout}`]}>
-			{#if has(eyebrow) || has(heading) || has(lead) || (has(primaryLabel) || has(secondaryLabel))}
-				<div class={["so-foundation-hero-split__content"]}>
-					{#if has(eyebrow)}
-						<p class={["so-foundation-hero-split__eyebrow", so_o?.["eyebrow"], `so-foundation-hero-split--tone-${variant_tone}`]}>{eyebrow}</p>
-					{/if}
+<section
+	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id}
+>
+	<div class={['hero__inner', so_o?.container]}>
+		<div class="hero__grid">
+			{#if hasContent}
+				<div class="hero__content">
+					{#if has(eyebrow)}<p class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 					{#if has(heading)}
-						{#if headingLevel === "h2"}
-							<h2 class={["so-foundation-hero-split__heading", so_o?.["heading"]]}>{heading}</h2>
-						{:else if headingLevel === "h3"}
-							<h3 class={["so-foundation-hero-split__heading", so_o?.["heading"]]}>{heading}</h3>
-						{:else if headingLevel === "h4"}
-							<h4 class={["so-foundation-hero-split__heading", so_o?.["heading"]]}>{heading}</h4>
-						{:else if headingLevel === "h5"}
-							<h5 class={["so-foundation-hero-split__heading", so_o?.["heading"]]}>{heading}</h5>
-						{:else if headingLevel === "h6"}
-							<h6 class={["so-foundation-hero-split__heading", so_o?.["heading"]]}>{heading}</h6>
-						{:else}
-							<h1 class={["so-foundation-hero-split__heading", so_o?.["heading"]]}>{heading}</h1>
-						{/if}
+						<svelte:element this={headingLevel} class={['hero__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
-					{#if has(lead)}
-						<p class={["so-foundation-hero-split__lead", so_o?.["lead"], `so-foundation-hero-split--tone-${variant_tone}`]}>{lead}</p>
-					{/if}
-					{#if has(primaryLabel) || has(secondaryLabel)}
-						<div class={["so-foundation-hero-split__actions", so_o?.["actions"]]}>
+					{#if has(lead)}<p class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+					{#if hasActions}
+						<div class={['hero__actions', so_o?.actions]}>
 							{#if has(primaryLabel)}
-								<SoLink link={primaryLink} appearance={"primary"} class={["so-foundation-hero-split__primary"]}>{primaryLabel}</SoLink>
+								<SoLink link={primaryLink} appearance="primary" class="hero__primary">{primaryLabel}</SoLink>
 							{/if}
 							{#if has(secondaryLabel)}
-								<SoLink link={secondaryLink} appearance={"secondary"} class={["so-foundation-hero-split__secondary"]}>{secondaryLabel}</SoLink>
+								<SoLink link={secondaryLink} appearance="secondary" class="hero__secondary">{secondaryLabel}</SoLink>
 							{/if}
 						</div>
 					{/if}
 				</div>
 			{/if}
-			<figure class={["so-foundation-hero-split__media-wrap", `so-foundation-hero-split--layout-${variant_layout}`]}>
-				<SoImage image={image} eager={so_eager} class={["so-foundation-hero-split__media", so_o?.["media"]]} />
+			<figure class="hero__figure">
+				<SoImage {image} eager={so_eager} class={['hero__media', so_o?.media]} />
 			</figure>
 		</div>
 	</div>
 </section>
 
 <style>
-	:global(.so-foundation-hero-split__actions) {
-		gap: var(--so-space-sm);
-		align-items: stretch;
+	.hero {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.hero:where(.hero--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.hero:where(.hero--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.hero__inner {
 		display: flex;
 		flex-direction: column;
-		margin-block-start: var(--so-space-lg);
+		gap: var(--so-space-2xl);
 		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
-	:global(.so-foundation-hero-split__content) {
-		gap: var(--so-space-xs);
-		align-items: start;
+
+	.hero__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: center;
+		gap: var(--so-space-2xl);
+	}
+
+	.hero__content {
 		display: flex;
 		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-xs);
 	}
-	:global(.so-foundation-hero-split__eyebrow) {
+
+	.hero__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -91,13 +108,11 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	:global(.so-foundation-hero-split__grid) {
-		gap: var(--so-space-2xl);
-		align-items: center;
-		grid-template-columns: repeat(1, minmax(0, 1fr));
-		display: grid;
+	:where(.hero--tone-inverse) .hero__eyebrow {
+		color: var(--so-color-accent);
 	}
-	:global(.so-foundation-hero-split__heading) {
+
+	.hero__heading {
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
 		line-height: var(--so-text-h1-line-height);
@@ -105,15 +120,10 @@
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
 	}
-	:global(.so-foundation-hero-split__inner) {
-		gap: var(--so-space-2xl);
-		display: flex;
-		flex-direction: column;
-		margin-inline: auto;
-		max-width: var(--so-container-content);
-		width: 100%;
-	}
-	:global(.so-foundation-hero-split__lead) {
+
+	.hero__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 560px;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -121,84 +131,62 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
-		margin-block-start: var(--so-space-xs);
-		max-width: 560px;
 	}
-	:global(.so-foundation-hero-split__media) {
-		aspect-ratio: 4/3;
-		background: color-mix(in srgb, currentColor 4%, transparent);
-		border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
-		object-fit: cover;
-		border-radius: var(--so-radius-lg);
-		box-shadow: var(--so-shadow-md);
-	}
-	:global(.so-foundation-hero-split__primary) {
-		width: 100%;
-	}
-	:global(.so-foundation-hero-split__root) {
-		background: var(--so-color-background);
-		color: var(--so-color-text);
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
-	}
-	:global(.so-foundation-hero-split__secondary) {
-		width: 100%;
-	}
-	:global(.so-foundation-hero-split--tone-inverse.so-foundation-hero-split__eyebrow) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-hero-split--tone-inverse.so-foundation-hero-split__lead) {
+	:where(.hero--tone-inverse) .hero__lead {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
-	:global(.so-foundation-hero-split--tone-inverse.so-foundation-hero-split__root) {
-		background: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+
+	/* Stacked full width on a phone; from tablet up, a row. */
+	.hero__actions {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--so-space-sm);
+		width: 100%;
+		margin-block-start: var(--so-space-lg);
 	}
-	:global(.so-foundation-hero-split--tone-muted.so-foundation-hero-split__root) {
-		background: var(--so-color-surface-alt);
+	:where(.hero__actions) :global(.hero__primary),
+	:where(.hero__actions) :global(.hero__secondary) {
+		width: 100%;
 	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:global(.so-foundation-hero-split__actions) {
-			align-items: center;
-			justify-content: start;
-			display: flex;
+
+	/* The picture sits in a soft frame, a faint tint showing until it loads. */
+	:where(.hero__figure) :global(.hero__media) {
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+		border-radius: var(--so-radius-lg);
+		background: color-mix(in srgb, currentColor 4%, transparent);
+		box-shadow: var(--so-shadow-md);
+	}
+
+	@media (min-width: 768px) {
+		.hero__actions {
 			flex-direction: row;
 			flex-wrap: wrap;
+			align-items: center;
 		}
-		:global(.so-foundation-hero-split__primary) {
-			width: fit-content;
-		}
-		:global(.so-foundation-hero-split__secondary) {
+		:where(.hero__actions) :global(.hero__primary),
+		:where(.hero__actions) :global(.hero__secondary) {
 			width: fit-content;
 		}
 	}
+
+	/* From desktop the copy takes five columns of twelve, the picture seven. */
 	@media (min-width: 1024px) {
-		:global(.so-foundation-hero-split__actions) {
-			align-items: center;
-			justify-content: start;
-			display: flex;
-			flex-direction: row;
-			flex-wrap: wrap;
-		}
-		:global(.so-foundation-hero-split__grid) {
-			gap: var(--so-space-3xl);
+		.hero__grid {
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			gap: var(--so-space-3xl);
 		}
-		:global(.so-foundation-hero-split__lead) {
-			margin-block-start: var(--so-space-sm);
-		}
-		:global(.so-foundation-hero-split__primary) {
-			width: fit-content;
-		}
-		:global(.so-foundation-hero-split__secondary) {
-			width: fit-content;
-		}
-		:global(.so-foundation-hero-split--layout-media-start.so-foundation-hero-split__grid) {
+		:where(.hero--layout-media-start) .hero__grid {
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 		}
-		:global(.so-foundation-hero-split--layout-media-start.so-foundation-hero-split__media-wrap) {
+		:where(.hero--layout-media-start) .hero__figure {
 			order: -1;
+		}
+		.hero__lead {
+			margin-block-start: var(--so-space-sm);
 		}
 	}
 </style>
