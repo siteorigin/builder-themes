@@ -47,7 +47,7 @@
 									sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
 									class={['gallery__image', so_o?.image]}
 								/>
-								{#if has(item.caption)}<figcaption class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
 							</figure>
 						</SoAction>
 					</li>

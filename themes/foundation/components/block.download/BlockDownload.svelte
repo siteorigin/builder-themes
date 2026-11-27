@@ -31,7 +31,7 @@
 					<SoLink link={item.file} card="div" class="download__row">
 						<div class={['download__tile', so_o?.tile]}>
 							{#if has(item.format)}
-								<span class="download__format">{item.format}</span>
+								<span data-so-text={so_text?.('files.format', item.id)} class="download__format">{item.format}</span>
 							{:else}
 								<span class="download__page" aria-hidden="true">
 									<span class="download__page-line"></span>
@@ -41,9 +41,9 @@
 							{/if}
 						</div>
 						<div class="download__text">
-							<p class={['download__title', so_o?.title]}>{item.title}</p>
-							{#if has(item.size)}<p class="download__size">{item.size}</p>{/if}
-							{#if has(item.description)}<p class="download__description">{item.description}</p>{/if}
+							<p data-so-text={so_text?.('files.title', item.id)} class={['download__title', so_o?.title]}>{item.title}</p>
+							{#if has(item.size)}<p data-so-text={so_text?.('files.size', item.id)} class="download__size">{item.size}</p>{/if}
+							{#if has(item.description)}<p data-so-text={so_text?.('files.description', item.id)} class="download__description">{item.description}</p>{/if}
 						</div>
 						{#if has(item.file)}
 							<div class="download__glyph-line"><SoIcon name="arrow-right" class="download__glyph" /></div>

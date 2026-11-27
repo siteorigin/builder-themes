@@ -1,0 +1,7 @@
+# Component sources and manifests are read verbatim into theme releases and hashed, so a CRLF checkout on Windows
+# would change the release a refresh builds.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
