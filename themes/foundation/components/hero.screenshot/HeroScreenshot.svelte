@@ -1,68 +1,72 @@
 <script>
-	import { has } from "../runtime/util.js";
-	import SoImage from "../runtime/Image.svelte";
-	import SoLink from "../runtime/Link.svelte";
+	/**
+	 * Screenshot hero: the heading beside its copy and buttons from desktop up, over a wide picture of the product in a
+	 * window frame (a bar of three dots and a title), with a caption beneath. The centred layout stacks the introduction
+	 * in the middle; the plain frame leaves out the window's bar.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		caption = "Pages from a sample pack. The project shown is illustrative.",
-		eyebrow = "The design pack",
-		frameTitle = "Sample design pack",
-		heading = "Every room drawn, specified and priced before work begins",
-		headingLevel = "h1",
-		image = {"src":null,"alt":"A floor plan laid out with fabric, timber and stone samples for one room"},
-		lead = "One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.",
-		primaryLabel = "Book a consultation",
+		eyebrow = 'The design pack',
+		heading = 'Every room drawn, specified and priced before work begins',
+		headingLevel = 'h1',
+		lead = 'One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.',
+		primaryLabel = 'Book a consultation',
 		primaryLink = null,
-		secondaryLabel = "See a sample pack",
+		secondaryLabel = 'See a sample pack',
 		secondaryLink = null,
-		variant_tone = "default",
-		variant_layout = "default",
-		variant_frame = "window",
+		image = { src: null, alt: 'A floor plan laid out with fabric, timber and stone samples for one room' },
+		frameTitle = 'Sample design pack',
+		caption = 'Pages from a sample pack. The project shown is illustrative.',
+		variant_tone = 'default',
+		variant_layout = 'default',
+		variant_frame = 'window',
 		so_o = undefined,
 		so_id = undefined,
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	const hasTitle = $derived(has(eyebrow) || has(heading));
+	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const hasCopy = $derived(has(lead) || hasActions);
 </script>
 
-<section class={["so-foundation-hero-screenshot__root", so_o?.["root"], `so-foundation-hero-screenshot--tone-${variant_tone}`, `so-foundation-hero-screenshot--layout-${variant_layout}`, `so-foundation-hero-screenshot--frame-${variant_frame}`, className]} id={so_id}>
-	<div class={["so-foundation-hero-screenshot__inner", so_o?.["container"]]}>
-		{#if (has(eyebrow) || has(heading)) || (has(lead) || (has(primaryLabel) || has(secondaryLabel)))}
-			<div class={["so-foundation-hero-screenshot__intro", `so-foundation-hero-screenshot--layout-${variant_layout}`]}>
-				{#if has(eyebrow) || has(heading)}
-					<div class={["so-foundation-hero-screenshot__title-group", `so-foundation-hero-screenshot--layout-${variant_layout}`]}>
-						{#if has(eyebrow)}
-							<p class={["so-foundation-hero-screenshot__eyebrow", so_o?.["eyebrow"], `so-foundation-hero-screenshot--tone-${variant_tone}`]}>{eyebrow}</p>
-						{/if}
+<section
+	class={[
+		'hero',
+		'so-section',
+		`hero--tone-${variant_tone}`,
+		`hero--layout-${variant_layout}`,
+		`hero--frame-${variant_frame}`,
+		so_o?.root,
+		className
+	]}
+	id={so_id}
+>
+	<div class={['hero__inner', so_o?.container]}>
+		{#if hasTitle || hasCopy}
+			<div class="hero__intro">
+				{#if hasTitle}
+					<div class="hero__title">
+						{#if has(eyebrow)}<p class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 						{#if has(heading)}
-							{#if headingLevel === "h2"}
-								<h2 class={["so-foundation-hero-screenshot__heading", so_o?.["heading"], `so-foundation-hero-screenshot--layout-${variant_layout}`]}>{heading}</h2>
-							{:else if headingLevel === "h3"}
-								<h3 class={["so-foundation-hero-screenshot__heading", so_o?.["heading"], `so-foundation-hero-screenshot--layout-${variant_layout}`]}>{heading}</h3>
-							{:else if headingLevel === "h4"}
-								<h4 class={["so-foundation-hero-screenshot__heading", so_o?.["heading"], `so-foundation-hero-screenshot--layout-${variant_layout}`]}>{heading}</h4>
-							{:else if headingLevel === "h5"}
-								<h5 class={["so-foundation-hero-screenshot__heading", so_o?.["heading"], `so-foundation-hero-screenshot--layout-${variant_layout}`]}>{heading}</h5>
-							{:else if headingLevel === "h6"}
-								<h6 class={["so-foundation-hero-screenshot__heading", so_o?.["heading"], `so-foundation-hero-screenshot--layout-${variant_layout}`]}>{heading}</h6>
-							{:else}
-								<h1 class={["so-foundation-hero-screenshot__heading", so_o?.["heading"], `so-foundation-hero-screenshot--layout-${variant_layout}`]}>{heading}</h1>
-							{/if}
+							<svelte:element this={headingLevel} class={['hero__heading', so_o?.heading]}>{heading}</svelte:element>
 						{/if}
 					</div>
 				{/if}
-				{#if has(lead) || (has(primaryLabel) || has(secondaryLabel))}
-					<div class={["so-foundation-hero-screenshot__copy-group", `so-foundation-hero-screenshot--layout-${variant_layout}`]}>
-						{#if has(lead)}
-							<p class={["so-foundation-hero-screenshot__lead", so_o?.["lead"], `so-foundation-hero-screenshot--tone-${variant_tone}`, `so-foundation-hero-screenshot--layout-${variant_layout}`]}>{lead}</p>
-						{/if}
-						{#if has(primaryLabel) || has(secondaryLabel)}
-							<div class={["so-foundation-hero-screenshot__actions", so_o?.["actions"], `so-foundation-hero-screenshot--layout-${variant_layout}`]}>
+				{#if hasCopy}
+					<div class="hero__copy">
+						{#if has(lead)}<p class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+						{#if hasActions}
+							<div class={['hero__actions', so_o?.actions]}>
 								{#if has(primaryLabel)}
-									<SoLink link={primaryLink} appearance={"primary"} class={["so-foundation-hero-screenshot__primary"]}>{primaryLabel}</SoLink>
+									<SoLink link={primaryLink} appearance="primary" class="hero__primary">{primaryLabel}</SoLink>
 								{/if}
 								{#if has(secondaryLabel)}
-									<SoLink link={secondaryLink} appearance={"secondary"} class={["so-foundation-hero-screenshot__secondary"]}>{secondaryLabel}</SoLink>
+									<SoLink link={secondaryLink} appearance="secondary" class="hero__secondary">{secondaryLabel}</SoLink>
 								{/if}
 							</div>
 						{/if}
@@ -70,84 +74,76 @@
 				{/if}
 			</div>
 		{/if}
-		<figure class={["so-foundation-hero-screenshot__media-wrap"]}>
-			<div class={["so-foundation-hero-screenshot__frame", so_o?.["frame"]]}>
-				<div class={["so-foundation-hero-screenshot__chrome", `so-foundation-hero-screenshot--frame-${variant_frame}`]}>
-					<span class={["so-foundation-hero-screenshot__dots"]}>
-						<span class={["so-foundation-hero-screenshot__dot-1"]}></span>
-						<span class={["so-foundation-hero-screenshot__dot-2"]}></span>
-						<span class={["so-foundation-hero-screenshot__dot-3"]}></span>
-					</span>
-					{#if has(frameTitle)}
-						<span class={["so-foundation-hero-screenshot__frame-title"]}>{frameTitle}</span>
-					{/if}
-				</div>
-				<SoImage image={image} eager={so_eager} class={["so-foundation-hero-screenshot__media", so_o?.["media"]]} />
+		<figure class="hero__figure">
+			<div class={['hero__frame', so_o?.frame]}>
+				{#if variant_frame === 'window'}
+					<div class="hero__chrome">
+						<span class="hero__dots">
+							<span class="hero__dot"></span>
+							<span class="hero__dot"></span>
+							<span class="hero__dot"></span>
+						</span>
+						{#if has(frameTitle)}<span class="hero__frame-title">{frameTitle}</span>{/if}
+					</div>
+				{/if}
+				<SoImage {image} eager={so_eager} class={['hero__media', so_o?.media]} />
 			</div>
-			{#if has(caption)}
-				<figcaption class={["so-foundation-hero-screenshot__caption", so_o?.["caption"], `so-foundation-hero-screenshot--tone-${variant_tone}`]}>{caption}</figcaption>
-			{/if}
+			{#if has(caption)}<figcaption class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>
 	</div>
 </section>
 
 <style>
-	:global(.so-foundation-hero-screenshot__actions) {
-		gap: var(--so-space-sm);
-		align-items: stretch;
+	.hero {
+		padding-block: clamp(4.5rem, 3rem + 5vw, 8rem);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.hero:where(.hero--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.hero:where(.hero--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.hero__inner {
 		display: flex;
 		flex-direction: column;
+		gap: var(--so-space-2xl);
 		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
-	:global(.so-foundation-hero-screenshot__caption) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-	}
-	:global(.so-foundation-hero-screenshot__chrome) {
-		gap: var(--so-space-md);
-		align-items: center;
-		background: color-mix(in srgb, currentColor 3%, transparent);
-		border-block-end: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+
+	/* The introduction: the title over the copy on a phone, side by side from desktop up. */
+	.hero__intro {
 		display: grid;
-		min-height: 40px;
-		padding-inline: var(--so-space-md);
-	}
-	:global(.so-foundation-hero-screenshot__copy-group) {
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
-		align-items: start;
+	}
+
+	.hero__title {
 		display: flex;
 		flex-direction: column;
-	}
-	:global(.so-foundation-hero-screenshot__dot-1) {
-		background: color-mix(in srgb, currentColor 16%, transparent);
-		height: 10px;
-		border-radius: var(--so-radius-pill);
-		width: 10px;
-	}
-	:global(.so-foundation-hero-screenshot__dot-2) {
-		background: color-mix(in srgb, currentColor 16%, transparent);
-		height: 10px;
-		border-radius: var(--so-radius-pill);
-		width: 10px;
-	}
-	:global(.so-foundation-hero-screenshot__dot-3) {
-		background: color-mix(in srgb, currentColor 16%, transparent);
-		height: 10px;
-		border-radius: var(--so-radius-pill);
-		width: 10px;
-	}
-	:global(.so-foundation-hero-screenshot__dots) {
+		align-items: start;
 		gap: var(--so-space-xs);
-		align-items: center;
-		display: flex;
-		flex-direction: row;
 	}
-	:global(.so-foundation-hero-screenshot__eyebrow) {
+	.hero__copy {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-lg);
+	}
+	:where(.hero--layout-centered) .hero__title,
+	:where(.hero--layout-centered) .hero__copy {
+		align-items: center;
+		margin-inline: auto;
+		text-align: center;
+	}
+
+	.hero__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -156,17 +152,99 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	:global(.so-foundation-hero-screenshot__frame) {
-		background: var(--so-color-surface);
-		border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
-		color: var(--so-color-text);
+	:where(.hero--tone-inverse) .hero__eyebrow {
+		color: var(--so-color-accent);
+	}
+
+	.hero__heading {
+		max-width: 15em;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	:where(.hero--layout-centered) .hero__heading {
+		margin-inline: auto;
+	}
+
+	.hero__lead {
+		max-width: 34em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.hero--layout-centered) .hero__lead {
+		margin-inline: auto;
+	}
+	:where(.hero--tone-inverse) .hero__lead {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+
+	/* Stacked full width on a phone; from tablet up, a row. */
+	.hero__actions {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--so-space-sm);
+		width: 100%;
+	}
+	:where(.hero--layout-centered) .hero__actions {
+		justify-content: center;
+	}
+	:where(.hero__actions) :global(.hero__primary),
+	:where(.hero__actions) :global(.hero__secondary) {
+		width: 100%;
+	}
+
+	.hero__figure {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+	}
+
+	/* A light window, whatever the section's tone: the picture of the product sits on the page it would sit on. */
+	.hero__frame {
 		display: flex;
 		flex-direction: column;
 		overflow: clip;
+		border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
 		border-radius: var(--so-radius-lg);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
 		box-shadow: var(--so-shadow-md);
 	}
-	:global(.so-foundation-hero-screenshot__frame-title) {
+
+	/* The window's bar: the dots at the start, the title centred, an empty column of the dots' width at the end. */
+	.hero__chrome {
+		display: grid;
+		grid-template-columns: 2.25rem minmax(0, 1fr) 2.25rem;
+		align-items: center;
+		gap: var(--so-space-xs);
+		min-height: 40px;
+		padding-inline: var(--so-space-sm);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+		background: color-mix(in srgb, currentColor 3%, transparent);
+	}
+	.hero__dots {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-2xs);
+	}
+	.hero__dot {
+		width: 8px;
+		height: 8px;
+		border-radius: var(--so-radius-pill);
+		background: color-mix(in srgb, currentColor 16%, transparent);
+	}
+	.hero__frame-title {
+		overflow: hidden;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -177,203 +255,71 @@
 		text-align: center;
 		white-space: nowrap;
 		text-overflow: ellipsis;
-		overflow: hidden;
 	}
-	:global(.so-foundation-hero-screenshot__heading) {
-		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
-		line-height: var(--so-text-h1-line-height);
-		font-weight: var(--so-text-h1-weight);
-		letter-spacing: var(--so-text-h1-tracking);
-		text-transform: var(--so-text-h1-transform, none);
-		max-width: 15em;
-	}
-	:global(.so-foundation-hero-screenshot__inner) {
-		gap: var(--so-space-2xl);
-		display: flex;
-		flex-direction: column;
-		margin-inline: auto;
-		max-width: var(--so-container-content);
+
+	:where(.hero__frame) :global(.hero__media) {
 		width: 100%;
-	}
-	:global(.so-foundation-hero-screenshot__intro) {
-		gap: var(--so-space-lg);
-		grid-template-columns: repeat(1, minmax(0, 1fr));
-		display: grid;
-	}
-	:global(.so-foundation-hero-screenshot__lead) {
-		font-family: var(--so-text-lead-family);
-		font-size: var(--so-text-lead-size);
-		line-height: var(--so-text-lead-line-height);
-		font-weight: var(--so-text-lead-weight);
-		letter-spacing: var(--so-text-lead-tracking);
-		text-transform: var(--so-text-lead-transform, none);
-		color: var(--so-color-muted);
-		max-width: 34em;
-	}
-	:global(.so-foundation-hero-screenshot__media) {
-		aspect-ratio: 4/3;
-		background: color-mix(in srgb, currentColor 4%, transparent);
+		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		width: 100%;
+		background: color-mix(in srgb, currentColor 4%, transparent);
 	}
-	:global(.so-foundation-hero-screenshot__media-wrap) {
-		gap: var(--so-space-sm);
-		display: flex;
-		flex-direction: column;
+
+	.hero__caption {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		color: var(--so-color-muted);
 	}
-	:global(.so-foundation-hero-screenshot__primary) {
-		width: 100%;
-	}
-	:global(.so-foundation-hero-screenshot__root) {
-		background: var(--so-color-background);
-		color: var(--so-color-text);
-		padding-block: clamp(4.5rem, 3rem + 5vw, 8rem);
-		padding-inline: var(--so-container-gutter);
-	}
-	:global(.so-foundation-hero-screenshot__secondary) {
-		width: 100%;
-	}
-	:global(.so-foundation-hero-screenshot__title-group) {
-		gap: var(--so-space-xs);
-		align-items: start;
-		display: flex;
-		flex-direction: column;
-	}
-	:global(.so-foundation-hero-screenshot--tone-inverse.so-foundation-hero-screenshot__caption) {
+	:where(.hero--tone-inverse) .hero__caption {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
-	:global(.so-foundation-hero-screenshot--tone-inverse.so-foundation-hero-screenshot__eyebrow) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-hero-screenshot--tone-inverse.so-foundation-hero-screenshot__lead) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-hero-screenshot--tone-inverse.so-foundation-hero-screenshot__root) {
-		background: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
-	}
-	:global(.so-foundation-hero-screenshot--tone-muted.so-foundation-hero-screenshot__root) {
-		background: var(--so-color-surface-alt);
-	}
-	:global(.so-foundation-hero-screenshot--layout-centered.so-foundation-hero-screenshot__actions) {
-		justify-content: center;
-	}
-	:global(.so-foundation-hero-screenshot--layout-centered.so-foundation-hero-screenshot__copy-group) {
-		align-items: center;
-		margin-inline: auto;
-		text-align: center;
-	}
-	:global(.so-foundation-hero-screenshot--layout-centered.so-foundation-hero-screenshot__heading) {
-		margin-inline: auto;
-	}
-	:global(.so-foundation-hero-screenshot--layout-centered.so-foundation-hero-screenshot__lead) {
-		margin-inline: auto;
-	}
-	:global(.so-foundation-hero-screenshot--layout-centered.so-foundation-hero-screenshot__title-group) {
-		align-items: center;
-		margin-inline: auto;
-		text-align: center;
-	}
-	@media (max-width: 767.98px) {
-		:global(.so-foundation-hero-screenshot--frame-plain.so-foundation-hero-screenshot__chrome:not(:where(.so-shown--foundation-hero-screenshot, .so-shown--foundation-hero-screenshot-phone))) {
-			display: none;
-		}
-	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:global(.so-foundation-hero-screenshot--frame-plain.so-foundation-hero-screenshot__chrome:not(:where(.so-shown--foundation-hero-screenshot, .so-shown--foundation-hero-screenshot-tablet))) {
-			display: none;
-		}
-	}
-	@media (min-width: 1024px) {
-		:global(.so-foundation-hero-screenshot--frame-plain.so-foundation-hero-screenshot__chrome:not(:where(.so-shown--foundation-hero-screenshot, .so-shown--foundation-hero-screenshot-desktop))) {
-			display: none;
-		}
-	}
+
 	@media (min-width: 768px) {
-		:global(.so-foundation-hero-screenshot__chrome) {
+		.hero__actions {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+		}
+		:where(.hero__actions) :global(.hero__primary),
+		:where(.hero__actions) :global(.hero__secondary) {
+			width: fit-content;
+		}
+		:where(.hero--layout-centered) .hero__intro {
+			justify-content: center;
+		}
+		.hero__chrome {
 			grid-template-columns: 3.5rem minmax(0, 1fr) 3.5rem;
+			gap: var(--so-space-md);
+			padding-inline: var(--so-space-md);
 		}
-	}
-	@media (max-width: 767.98px) {
-		:global(.so-foundation-hero-screenshot__chrome) {
+		.hero__dots {
 			gap: var(--so-space-xs);
-			grid-template-columns: 2.25rem minmax(0, 1fr) 2.25rem;
-			padding-inline: var(--so-space-sm);
 		}
-		:global(.so-foundation-hero-screenshot__dot-1) {
-			height: 8px;
-			width: 8px;
+		.hero__dot {
+			width: 10px;
+			height: 10px;
 		}
-		:global(.so-foundation-hero-screenshot__dot-2) {
-			height: 8px;
-			width: 8px;
-		}
-		:global(.so-foundation-hero-screenshot__dot-3) {
-			height: 8px;
-			width: 8px;
-		}
-		:global(.so-foundation-hero-screenshot__dots) {
-			gap: var(--so-space-2xs);
+		:where(.hero__frame) :global(.hero__media) {
+			aspect-ratio: 16 / 10;
 		}
 	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:global(.so-foundation-hero-screenshot__actions) {
-			align-items: center;
-			justify-content: start;
-			display: flex;
-			flex-direction: row;
-			flex-wrap: wrap;
-		}
-		:global(.so-foundation-hero-screenshot__media) {
-			aspect-ratio: 16/10;
-		}
-		:global(.so-foundation-hero-screenshot__primary) {
-			width: fit-content;
-		}
-		:global(.so-foundation-hero-screenshot__secondary) {
-			width: fit-content;
-		}
-		:global(.so-foundation-hero-screenshot--layout-centered.so-foundation-hero-screenshot__actions) {
-			justify-content: center;
-		}
-		:global(.so-foundation-hero-screenshot--layout-centered.so-foundation-hero-screenshot__intro) {
-			justify-content: center;
-		}
-	}
+
+	/* From desktop the title takes seven columns of twelve and the copy five, both resting on the same line. */
 	@media (min-width: 1024px) {
-		:global(.so-foundation-hero-screenshot__actions) {
-			align-items: center;
-			justify-content: start;
-			display: flex;
-			flex-direction: row;
-			flex-wrap: wrap;
-		}
-		:global(.so-foundation-hero-screenshot__inner) {
+		.hero__inner {
 			gap: var(--so-space-3xl);
 		}
-		:global(.so-foundation-hero-screenshot__intro) {
+		.hero__intro {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			align-items: end;
 			column-gap: var(--so-space-3xl);
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 		}
-		:global(.so-foundation-hero-screenshot__media) {
-			aspect-ratio: 16/10;
-		}
-		:global(.so-foundation-hero-screenshot__primary) {
-			width: fit-content;
-		}
-		:global(.so-foundation-hero-screenshot__secondary) {
-			width: fit-content;
-		}
-		:global(.so-foundation-hero-screenshot--layout-centered.so-foundation-hero-screenshot__actions) {
-			justify-content: center;
-		}
-		:global(.so-foundation-hero-screenshot--layout-centered.so-foundation-hero-screenshot__intro) {
+		:where(.hero--layout-centered) .hero__intro {
 			grid-template-columns: minmax(0, 1fr);
-			justify-content: center;
 		}
 	}
 </style>
