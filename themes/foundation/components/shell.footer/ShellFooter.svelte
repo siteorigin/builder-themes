@@ -1,42 +1,44 @@
 <script>
-	import { has } from "../runtime/util.js";
-	import SoIcon from "../runtime/Icon.svelte";
-	import SoLink from "../runtime/Link.svelte";
+	/**
+	 * Footer: the site's name and tagline with its social links, then columns of page links and contact details, each
+	 * under a hairline, and a bottom row for the copyright and legal links. "One row" sets the name beside a single
+	 * row of links instead. Dark by default.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		contact = [{"id":"item-1","label":"hello@example.com","link":{"href":"mailto:hello@example.com"}},{"id":"item-2","label":"+1 555 0134","link":{"href":"tel:+15550134"}},{"id":"item-3","label":"12 Harbor Lane, Millbrook","link":null}],
-		contactHeading = "Contact",
-		copyright = "© " + new globalThis.Date().getFullYear() + " Studio. All rights reserved.",
-		legal = [],
+		siteName = 'Studio',
+		tagline = 'Thoughtful design for homes and small workplaces.',
+		linksHeading = 'Explore',
 		links = [],
-		linksHeading = "Explore",
-		siteName = "Studio",
+		contactHeading = 'Contact',
+		contact = [],
+		copyright = `© ${new Date().getFullYear()} Studio. All rights reserved.`,
+		legal = [],
 		social = [],
-		tagline = "Thoughtful design for homes and small workplaces.",
-		variant_tone = "default",
-		variant_layout = "default",
+		variant_tone = 'default',
+		variant_layout = 'default',
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
 	} = $props();
-	const uid = $props.id();
 </script>
 
-<footer class={["so-foundation-shell-footer__root", so_o?.["root"], `so-foundation-shell-footer--tone-${variant_tone}`, `so-foundation-shell-footer--layout-${variant_layout}`, className]} id={so_id}>
-	<div class={["so-foundation-shell-footer__inner"]}>
-		<div class={["so-foundation-shell-footer__top", `so-foundation-shell-footer--layout-${variant_layout}`]}>
-			<div class={["so-foundation-shell-footer__brand", `so-foundation-shell-footer--layout-${variant_layout}`]}>
-				<p class={["so-foundation-shell-footer__brand-name", so_o?.["brand"]]}>{siteName}</p>
-				{#if has(tagline)}
-					<p class={["so-foundation-shell-footer__tagline"]}>{tagline}</p>
-				{/if}
+<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id}>
+	<div class="footer__inner">
+		<div class="footer__top">
+			<div class="footer__brand">
+				<p class={['footer__name', so_o?.brand]}>{siteName}</p>
+				{#if has(tagline)}<p class="footer__tagline">{tagline}</p>{/if}
 				{#if has(social)}
-					<ul class={["so-foundation-shell-footer__social-list"]}>
-						{#each social ?? [] as item (item.id)}
+					<ul class="footer__social">
+						{#each social as item (item.id)}
 							{#if has(item.link)}
-								<li class={["so-foundation-shell-footer__social-item"]}>
-									<SoLink link={item.link} card={"span"} class={["so-foundation-shell-footer__social-link"]} aria-label={has(item.label) ? item.label : undefined}>
-										<SoIcon name={item.icon} class={["so-foundation-shell-footer__social-icon"]} />
+								<li class="footer__social-item">
+									<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
+										<SoIcon name={item.icon} class="footer__social-icon" />
 									</SoLink>
 								</li>
 							{/if}
@@ -45,42 +47,32 @@
 				{/if}
 			</div>
 			{#if has(links)}
-				<nav class={["so-foundation-shell-footer__explore-group", `so-foundation-shell-footer--layout-${variant_layout}`]} aria-label={has(linksHeading) ? linksHeading : has(linksHeading) ? undefined : "Explore"} aria-labelledby={has(linksHeading) ? undefined : has(linksHeading) ? `${uid}-explore-heading` : undefined}>
-					{#if has(linksHeading)}
-						<h2 class={["so-foundation-shell-footer__explore-heading", `so-foundation-shell-footer--layout-${variant_layout}`]} id={`${uid}-explore-heading`}>{linksHeading}</h2>
-					{/if}
-					<ul class={["so-foundation-shell-footer__explore-list", `so-foundation-shell-footer--layout-${variant_layout}`]}>
-						{#each links ?? [] as item (item.id)}
-							<li class={["so-foundation-shell-footer__explore-item"]}>
-								<SoLink link={item.link} appearance={"plain"} class={["so-foundation-shell-footer__explore-link", `so-foundation-shell-footer--layout-${variant_layout}`]}>{item.label}</SoLink>
-							</li>
+				<nav class="footer__group footer__explore" aria-label={has(linksHeading) ? linksHeading : 'Explore'}>
+					{#if has(linksHeading)}<h2 class="footer__heading">{linksHeading}</h2>{/if}
+					<ul class="footer__list">
+						{#each links as item (item.id)}
+							<li><SoLink link={item.link} appearance="plain" class="footer__link">{item.label}</SoLink></li>
 						{/each}
 					</ul>
 				</nav>
 			{/if}
 			{#if has(contact)}
-				<div class={["so-foundation-shell-footer__contact-group", `so-foundation-shell-footer--layout-${variant_layout}`]}>
-					{#if has(contactHeading)}
-						<h2 class={["so-foundation-shell-footer__contact-heading"]}>{contactHeading}</h2>
-					{/if}
-					<ul class={["so-foundation-shell-footer__contact-list"]}>
-						{#each contact ?? [] as item (item.id)}
-							<li class={["so-foundation-shell-footer__contact-item"]}>
-								<SoLink link={item.link} appearance={"plain"} class={["so-foundation-shell-footer__contact-link"]}>{item.label}</SoLink>
-							</li>
+				<div class="footer__group footer__contact">
+					{#if has(contactHeading)}<h2 class="footer__heading">{contactHeading}</h2>{/if}
+					<ul class="footer__list">
+						{#each contact as item (item.id)}
+							<li><SoLink link={item.link} appearance="plain" class="footer__link">{item.label}</SoLink></li>
 						{/each}
 					</ul>
 				</div>
 			{/if}
 		</div>
-		<div class={["so-foundation-shell-footer__bottom", `so-foundation-shell-footer--layout-${variant_layout}`]}>
-			<p class={["so-foundation-shell-footer__copyright", so_o?.["copyright"]]}>{copyright}</p>
+		<div class="footer__bottom">
+			<p class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
 			{#if has(legal)}
-				<ul class={["so-foundation-shell-footer__legal-list"]}>
-					{#each legal ?? [] as item (item.id)}
-						<li class={["so-foundation-shell-footer__legal-item"]}>
-							<SoLink link={item.link} appearance={"plain"} class={["so-foundation-shell-footer__legal-link"]}>{item.label}</SoLink>
-						</li>
+				<ul class="footer__legal">
+					{#each legal as item (item.id)}
+						<li><SoLink link={item.link} appearance="plain" class="footer__link">{item.label}</SoLink></li>
 					{/each}
 				</ul>
 			{/if}
@@ -89,197 +81,74 @@
 </footer>
 
 <style>
-	:global(.so-foundation-shell-footer__bottom) {
-		align-items: start;
-		border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
-		column-gap: var(--so-space-xl);
-		justify-content: space-between;
-		display: flex;
-		flex-direction: row;
-		margin-block-start: var(--so-space-2xl);
-		padding-block-start: var(--so-space-xl);
-		row-gap: var(--so-space-xs);
+	/* Dark by default: what is drawn straight on it (focus rings, links) takes its light ink. */
+	.footer {
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		padding-block: var(--so-space-section) var(--so-space-xl);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
 	}
-	:global(.so-foundation-shell-footer__brand) {
-		gap: var(--so-space-sm);
-		border-block-start: 1px solid currentColor;
-		grid-column: 1 / -1;
+	.footer:where(.footer--tone-light) {
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		background: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+	.footer:where(.footer--layout-minimal) {
+		padding-block-start: var(--so-space-3xl);
+	}
+
+	.footer__inner {
 		display: flex;
 		flex-direction: column;
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	/* Columns, each under a hairline in the text's colour; the brand takes the first row on a tablet. */
+	.footer__top {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: start;
+		gap: var(--so-space-xl);
+	}
+	:where(.footer--layout-minimal) .footer__top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--so-space-xl) var(--so-space-2xl);
+	}
+
+	.footer__brand {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		grid-column: 1 / -1;
 		min-width: 0;
 		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid currentColor;
 	}
-	:global(.so-foundation-shell-footer__brand-name) {
-		font-family: var(--so-text-h3-family);
+	:where(.footer--layout-minimal) .footer__brand {
+		max-width: 28em;
+		padding-block-start: 0;
+		border-block-start: none;
+	}
+	.footer__name {
+		font-family: var(--so-font-display);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
-		font-family: var(--so-font-display);
 	}
-	:global(.so-foundation-shell-footer__contact-group) {
-		gap: var(--so-space-xs);
-		border-block-start: 1px solid currentColor;
-		display: flex;
-		flex-direction: column;
-		min-width: 0;
-		padding-block-start: var(--so-space-md);
-	}
-	:global(.so-foundation-shell-footer__contact-heading) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		font-weight: 600;
-	}
-	:global(.so-foundation-shell-footer__contact-item) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-	}
-	:global(.so-foundation-shell-footer__contact-link) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: color-mix(in srgb, currentColor 72%, transparent);
-		--so-btn-fg: color-mix(in srgb, currentColor 72%, transparent);
-	}
-	:global(.so-foundation-shell-footer__contact-list) {
-		display: flex;
-		flex-direction: column;
-	}
-	:global(.so-foundation-shell-footer__copyright) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: color-mix(in srgb, currentColor 72%, transparent);
-		flex-shrink: 0;
-		max-width: 30em;
-		font-variant-numeric: tabular-nums;
-	}
-	:global(.so-foundation-shell-footer__explore-group) {
-		gap: var(--so-space-xs);
-		border-block-start: 1px solid currentColor;
-		display: flex;
-		flex-direction: column;
-		min-width: 0;
-		padding-block-start: var(--so-space-md);
-	}
-	:global(.so-foundation-shell-footer__explore-heading) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		font-weight: 600;
-	}
-	:global(.so-foundation-shell-footer__explore-item) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-	}
-	:global(.so-foundation-shell-footer__explore-link) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: color-mix(in srgb, currentColor 72%, transparent);
-		--so-btn-fg: color-mix(in srgb, currentColor 72%, transparent);
-	}
-	:global(.so-foundation-shell-footer__explore-list) {
-		display: flex;
-		flex-direction: column;
-	}
-	:global(.so-foundation-shell-footer__inner) {
-		display: flex;
-		flex-direction: column;
-		margin-inline: auto;
-		max-width: var(--so-container-content);
-		width: 100%;
-	}
-	:global(.so-foundation-shell-footer__legal-item) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-	}
-	:global(.so-foundation-shell-footer__legal-link) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: color-mix(in srgb, currentColor 72%, transparent);
-		--so-btn-fg: color-mix(in srgb, currentColor 72%, transparent);
-	}
-	:global(.so-foundation-shell-footer__legal-list) {
-		column-gap: var(--so-space-xl);
-		justify-content: end;
-		display: flex;
-		flex-direction: row;
-		min-width: 0;
-		row-gap: var(--so-space-sm);
-		flex-wrap: wrap;
-	}
-	:global(.so-foundation-shell-footer__root) {
-		background: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
-		padding-block-end: var(--so-space-xl);
-		padding-block-start: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
-	}
-	:global(.so-foundation-shell-footer__social-icon) {
-		height: 20px;
-		width: 20px;
-	}
-	:global(.so-foundation-shell-footer__social-item) {
-		display: flex;
-		flex-direction: row;
-	}
-	:global(:where(.so-foundation-shell-footer__social-link)) {
-		transition-duration: 200ms;
-	}
-	:global(.so-foundation-shell-footer__social-link) {
-		align-items: center;
-		color: color-mix(in srgb, currentColor 72%, transparent);
-		height: 44px;
-		justify-content: center;
-		display: flex;
-		flex-direction: row;
-		border-radius: var(--so-radius-sm);
-		transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
-		transition-duration: 150ms;
-		transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
-		width: 44px;
-	}
-	:global(.so-foundation-shell-footer__social-list) {
-		display: flex;
-		flex-direction: row;
-		margin-inline: -12px;
-		flex-wrap: wrap;
-	}
-	:global(.so-foundation-shell-footer__tagline) {
+	.footer__tagline {
+		max-width: 22em;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -287,238 +156,206 @@
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: var(--so-text-body-transform, none);
 		color: color-mix(in srgb, currentColor 72%, transparent);
-		max-width: 22em;
 	}
-	:global(.so-foundation-shell-footer__top) {
+
+	/* Icon buttons a full touch target wide, pulled out so their icons line up with the text. */
+	.footer__social {
+		display: flex;
+		flex-wrap: wrap;
+		margin-inline: -12px;
+	}
+	.footer__social-item {
+		display: flex;
+	}
+	:where(.footer__social-item) :global(.footer__social-link) {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		border-radius: var(--so-radius-sm);
+		color: color-mix(in srgb, currentColor 72%, transparent);
+	}
+	:where(.footer__social-item) :global(.footer__social-link:where(:active)) {
+		background: color-mix(in srgb, currentColor 14%, transparent);
+		color: inherit;
+	}
+	:where(.footer__social-item) :global(.footer__social-icon) {
+		width: 20px;
+		height: 20px;
+	}
+
+	.footer__group {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		min-width: 0;
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid currentColor;
+	}
+	:where(.footer--layout-minimal) .footer__group {
+		padding-block-start: 0;
+		border-block-start: none;
+	}
+	/* One row has no room for the contact column or the links' heading (the links keep it as their name). */
+	:where(.footer--layout-minimal) .footer__contact,
+	:where(.footer--layout-minimal) .footer__heading {
+		display: none;
+	}
+	.footer__heading {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: 600;
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+	}
+	.footer__list {
+		display: flex;
+		flex-direction: column;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+	}
+	:where(.footer--layout-minimal) .footer__list {
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: end;
+		gap: var(--so-space-xs) var(--so-space-xl);
+	}
+	:where(.footer__top, .footer__bottom) :global(.footer__link) {
+		--so-btn-fg: color-mix(in srgb, currentColor 72%, transparent);
+		color: color-mix(in srgb, currentColor 72%, transparent);
+	}
+
+	.footer__bottom {
+		display: flex;
 		align-items: start;
-		column-gap: var(--so-space-xl);
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		display: grid;
-		row-gap: var(--so-space-xl);
+		justify-content: space-between;
+		gap: var(--so-space-xs) var(--so-space-xl);
+		margin-block-start: var(--so-space-2xl);
+		padding-block-start: var(--so-space-xl);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 	}
-	:global(.so-foundation-shell-footer--tone-light.so-foundation-shell-footer__root) {
-		background: var(--so-color-surface-alt);
-		color: var(--so-color-text);
-	}
-	:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__bottom) {
+	:where(.footer--layout-minimal) .footer__bottom {
 		margin-block-start: var(--so-space-xl);
 	}
-	:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__brand) {
-		border-block-start: none;
-		max-width: 28em;
-		padding-block-start: 0;
+	.footer__copyright {
+		flex-shrink: 0;
+		max-width: 30em;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		font-variant-numeric: tabular-nums;
+		color: color-mix(in srgb, currentColor 72%, transparent);
 	}
-	@media (max-width: 767.98px) {
-		:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__contact-group:not(:where(.so-shown--foundation-shell-footer, .so-shown--foundation-shell-footer-phone))) {
-			display: none;
-		}
-	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__contact-group:not(:where(.so-shown--foundation-shell-footer, .so-shown--foundation-shell-footer-tablet))) {
-			display: none;
-		}
-	}
-	@media (min-width: 1024px) {
-		:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__contact-group:not(:where(.so-shown--foundation-shell-footer, .so-shown--foundation-shell-footer-desktop))) {
-			display: none;
-		}
-	}
-	:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__explore-group) {
-		border-block-start: none;
-		padding-block-start: 0;
-	}
-	@media (max-width: 767.98px) {
-		:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__explore-heading:not(:where(.so-shown--foundation-shell-footer, .so-shown--foundation-shell-footer-phone))) {
-			display: none;
-		}
-	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__explore-heading:not(:where(.so-shown--foundation-shell-footer, .so-shown--foundation-shell-footer-tablet))) {
-			display: none;
-		}
-	}
-	@media (min-width: 1024px) {
-		:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__explore-heading:not(:where(.so-shown--foundation-shell-footer, .so-shown--foundation-shell-footer-desktop))) {
-			display: none;
-		}
-	}
-	:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__explore-list) {
-		column-gap: var(--so-space-xl);
+	.footer__legal {
+		display: flex;
+		flex-wrap: wrap;
 		justify-content: end;
-		display: flex;
-		flex-direction: row;
-		row-gap: var(--so-space-xs);
-		flex-wrap: wrap;
+		gap: var(--so-space-sm) var(--so-space-xl);
+		min-width: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
 	}
-	:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__root) {
-		padding-block-start: var(--so-space-3xl);
-	}
-	:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__top) {
-		align-items: baseline;
-		column-gap: var(--so-space-2xl);
-		justify-content: space-between;
-		display: flex;
-		flex-direction: row;
-		row-gap: var(--so-space-xl);
-		flex-wrap: wrap;
-	}
-	@media (max-width: 767.98px) {
-		:global(.so-foundation-shell-footer__bottom) {
-			align-items: start;
+
+	/* Below desktop each link is a full touch target, and the rows of links start at the left. */
+	@media (max-width: 1023.98px) {
+		:where(.footer__top, .footer__bottom) :global(.footer__link) {
 			display: flex;
-			flex-direction: column;
-			margin-block-start: var(--so-space-xl);
-		}
-		:global(.so-foundation-shell-footer__brand) {
-			grid-column: span 1 / span 1;
-		}
-		:global(.so-foundation-shell-footer__contact-link) {
 			align-items: center;
-			display: flex;
-			flex-direction: row;
 			min-width: 44px;
 			padding-block: var(--so-space-sm);
 		}
-		:global(.so-foundation-shell-footer__copyright) {
+		:where(.footer__legal, .footer--layout-minimal .footer__list) :global(.footer__link) {
+			justify-content: center;
+		}
+		.footer__legal,
+		:where(.footer--layout-minimal) .footer__list {
+			justify-content: start;
+			row-gap: 0;
+		}
+		.footer__bottom {
+			margin-block-start: var(--so-space-xl);
+		}
+	}
+
+	@media (max-width: 767.98px) {
+		.footer:where(.footer--layout-minimal) {
+			padding-block-start: var(--so-space-2xl);
+		}
+		.footer__top {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.footer--layout-minimal) .footer__top {
+			flex-direction: column;
+			align-items: start;
+			gap: var(--so-space-xl);
+		}
+		.footer__brand {
+			grid-column: auto;
+		}
+		:where(.footer--layout-minimal) .footer__brand {
+			max-width: none;
+		}
+		.footer__bottom {
+			flex-direction: column;
+		}
+		.footer__copyright {
 			flex-shrink: 1;
 			order: 1;
 		}
-		:global(.so-foundation-shell-footer__explore-link) {
-			align-items: center;
-			display: flex;
-			flex-direction: row;
-			min-width: 44px;
-			padding-block: var(--so-space-sm);
-		}
-		:global(.so-foundation-shell-footer__legal-link) {
-			align-items: center;
-			justify-content: center;
-			display: flex;
-			flex-direction: row;
-			min-width: 44px;
-			padding-block: var(--so-space-sm);
-		}
-		:global(.so-foundation-shell-footer__legal-list) {
-			column-gap: var(--so-space-xl);
-			justify-content: start;
-			row-gap: 0;
-		}
-		:global(.so-foundation-shell-footer__top) {
-			grid-template-columns: repeat(1, minmax(0, 1fr));
-		}
-		:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__brand) {
-			max-width: none;
-		}
-		:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__explore-link) {
-			align-items: center;
-			justify-content: center;
-			display: flex;
-			flex-direction: row;
-			min-width: 44px;
-			padding-block: var(--so-space-sm);
-		}
-		:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__explore-list) {
-			column-gap: var(--so-space-xl);
-			justify-content: start;
-			row-gap: 0;
-		}
-		:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__root) {
-			padding-block-start: var(--so-space-2xl);
-		}
-		:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__top) {
-			gap: var(--so-space-xl);
-			align-items: start;
-			display: flex;
-			flex-direction: column;
-		}
 	}
+
 	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:global(.so-foundation-shell-footer__bottom) {
-			margin-block-start: var(--so-space-xl);
+		.footer__bottom {
 			flex-wrap: wrap;
 		}
-		:global(.so-foundation-shell-footer__contact-link) {
-			align-items: center;
-			display: flex;
-			flex-direction: row;
-			min-width: 44px;
-			padding-block: var(--so-space-sm);
-		}
-		:global(.so-foundation-shell-footer__copyright) {
+		.footer__copyright {
 			padding-block-start: var(--so-space-sm);
 		}
-		:global(.so-foundation-shell-footer__explore-link) {
-			align-items: center;
-			display: flex;
-			flex-direction: row;
-			min-width: 44px;
-			padding-block: var(--so-space-sm);
-		}
-		:global(.so-foundation-shell-footer__legal-link) {
-			align-items: center;
-			justify-content: center;
-			display: flex;
-			flex-direction: row;
-			min-width: 44px;
-			padding-block: var(--so-space-sm);
-		}
-		:global(.so-foundation-shell-footer__legal-list) {
-			justify-content: start;
-			row-gap: 0;
-		}
-		:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__explore-link) {
-			align-items: center;
-			justify-content: center;
-			display: flex;
-			flex-direction: row;
-			min-width: 44px;
-			padding-block: var(--so-space-sm);
-		}
-		:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__explore-list) {
-			column-gap: var(--so-space-xl);
-			justify-content: start;
-			row-gap: 0;
-		}
 	}
+
 	@media (min-width: 1024px) {
-		:global(.so-foundation-shell-footer__brand) {
-			grid-column: span 1 / span 1;
-		}
-		:global(.so-foundation-shell-footer__contact-group) {
-			gap: var(--so-space-md);
-		}
-		:global(.so-foundation-shell-footer__contact-list) {
-			gap: var(--so-space-sm);
-		}
-		:global(.so-foundation-shell-footer__explore-group) {
-			gap: var(--so-space-md);
-		}
-		:global(.so-foundation-shell-footer__explore-list) {
-			gap: var(--so-space-sm);
-		}
-		:global(.so-foundation-shell-footer__top) {
+		.footer__top {
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 		}
-		:global(.so-foundation-shell-footer--layout-minimal.so-foundation-shell-footer__explore-group) {
-			flex-grow: 1;
+		.footer__brand {
+			grid-column: auto;
+		}
+		.footer__group {
+			gap: var(--so-space-md);
+		}
+		:where(.footer--layout-default) .footer__list {
+			gap: var(--so-space-sm);
+		}
+		:where(.footer--layout-minimal) .footer__explore {
+			flex: 1 1 0;
 			min-width: 16rem;
-			width: 0;
 		}
 	}
+
 	@media (hover: hover) {
-		:global(.so-foundation-shell-footer__social-link:where(:hover)) {
+		:where(.footer__social-item) :global(.footer__social-link:where(:hover)) {
 			background: color-mix(in srgb, currentColor 8%, transparent);
-			color: currentColor;
+			color: inherit;
 		}
 	}
-	:global(.so-foundation-shell-footer__social-link:where(:active, .so-action:active > *)) {
-		background: color-mix(in srgb, currentColor 14%, transparent);
-		color: currentColor;
-	}
-	@media (prefers-reduced-motion: reduce) {
-		:global(:where(.so-foundation-shell-footer__social-link)) {
-			transition-duration: 0.01ms !important;
-			transition-delay: 0s !important;
+	@media (prefers-reduced-motion: no-preference) {
+		:where(.footer__social-item) :global(.footer__social-link) {
+			transition-property: color, background-color;
+			transition-duration: 150ms;
+			transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 		}
 	}
 </style>

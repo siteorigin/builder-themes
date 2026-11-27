@@ -22,7 +22,7 @@ const SURFACES = `:where(
   .so-header, .so-form, .so-search, .so-table, .so-video-section, .so-overlay
 ) { --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; }
 :where(
-  ${ends('--tone-inverse')}:not(${ends('-cta-banner__root')}), ${ctaPanel('inverse')}, ${ends('-shell-footer--tone-default')},
+  ${ends('--tone-inverse')}:not(${ends('-cta-banner__root')}), ${ctaPanel('inverse')},
   .so-header--inverse, .so-form--inverse, .so-search--inverse, .so-table--inverse, .so-video-section--inverse
 ) {
   --so-surface-ink: var(--so-color-on-inverse);
