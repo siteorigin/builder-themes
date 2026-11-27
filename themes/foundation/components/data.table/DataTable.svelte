@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Data table: named columns and rows of plain text. Foundation theme code component.
+	 * Data table: named columns and rows of plain text.
 	 *
 	 * Each column's name is a header cell, so a screen reader announces it with every cell below it. With
 	 * row headings on, the first column names its row the same way. A table wider than the screen scrolls
@@ -10,14 +10,17 @@
 
 	let {
 		eyebrow = '',
-		heading = '',
+		heading = 'Workshop timetable',
 		lead = '',
-		caption = '',
+		caption = 'Weekly workshops',
 		table = { columns: [], rows: [] },
 		rowHeaders = false,
-		variant = 'default',
+		variant_tone = 'default',
+		so_o = undefined,
+		so_id = undefined,
 		class: className = ''
 	} = $props();
+
 	const uid = $props.id();
 	const isEntry = (v) => !!v && typeof v === 'object';
 	const columns = $derived((Array.isArray(table?.columns) ? table.columns : []).filter(isEntry));
@@ -31,7 +34,7 @@
 	const regionLabel = $derived(captionText ? undefined : headingText || words().tableRegion);
 </script>
 
-<section class={['so-table', 'so-table--' + variant, className]}>
+<section class={['so-table', 'so-section', `so-table--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
 	<div class="so-table__inner">
 		{#if eyebrow || headingText || lead}
 			<div class="so-table__intro">
@@ -43,11 +46,11 @@
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 		<div class="so-table__scroll" role="region" tabindex="0" aria-labelledby={captionText ? uid + '-caption' : undefined} aria-label={regionLabel}>
 			<table class="so-table__table">
-				{#if captionText}<caption id={uid + '-caption'}>{captionText}</caption>{/if}
+				{#if captionText}<caption class="so-table__caption" id={uid + '-caption'}>{captionText}</caption>{/if}
 				<thead>
 					<tr>
 						{#each columns as column}
-							<th scope="col">{text(column.label)}</th>
+							<th class="so-table__cell so-table__column-head" scope="col">{text(column.label)}</th>
 						{/each}
 					</tr>
 				</thead>
@@ -56,9 +59,9 @@
 						<tr>
 							{#each columns as column, i}
 								{#if rowHeaders && i === 0}
-									<th scope="row">{cell(row, column)}</th>
+									<th class="so-table__cell so-table__row-head" scope="row">{cell(row, column)}</th>
 								{:else}
-									<td>{cell(row, column)}</td>
+									<td class="so-table__cell">{cell(row, column)}</td>
 								{/if}
 							{/each}
 						</tr>
@@ -79,10 +82,10 @@
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	.so-table--muted {
+	.so-table:where(.so-table--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}
-	.so-table--inverse {
+	.so-table:where(.so-table--tone-inverse) {
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -109,7 +112,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.so-table--inverse .so-table__eyebrow {
+	:where(.so-table--tone-inverse) .so-table__eyebrow {
 		color: var(--so-color-accent);
 	}
 	.so-table__heading {
@@ -118,13 +121,14 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		line-height: var(--so-text-h2-line-height);
+		text-transform: var(--so-text-h2-transform, none);
 	}
 	.so-table__lead {
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		color: var(--so-color-muted);
 	}
-	.so-table--inverse .so-table__lead {
+	:where(.so-table--tone-inverse) .so-table__lead {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
@@ -139,31 +143,31 @@
 		width: 100%;
 		border-collapse: collapse;
 	}
-	.so-table__table caption {
+	.so-table__caption {
 		caption-side: top;
 		padding-block-end: var(--so-space-sm);
 		text-align: start;
 		font-weight: 600;
 	}
-	.so-table__table th,
-	.so-table__table td {
+	.so-table__cell {
 		/* Columns keep a readable width and the table scrolls, rather than wrapping each word onto its own line. */
 		min-width: 8em;
-		padding: 0.8em 1em;
+		padding-block: 0.8em;
+		padding-inline: 1em;
 		border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 		text-align: start;
 		vertical-align: top;
 		overflow-wrap: normal;
 	}
-	.so-table__table th:first-child,
-	.so-table__table td:first-child {
+	.so-table__cell:where(:first-child) {
 		padding-inline-start: 0;
 	}
-	.so-table__table th {
+	.so-table__row-head {
 		font-weight: 600;
 	}
-	.so-table__table thead th {
+	.so-table__column-head {
 		border-block-end: 2px solid currentColor;
 		font-size: 0.92em;
+		font-weight: 600;
 	}
 </style>
