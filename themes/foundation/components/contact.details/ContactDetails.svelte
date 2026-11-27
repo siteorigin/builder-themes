@@ -1,84 +1,98 @@
 <script>
-	import { has } from "../runtime/util.js";
-	import SoIcon from "../runtime/Icon.svelte";
-	import SoLink from "../runtime/Link.svelte";
+	/**
+	 * Contact details: the ways to reach the business (email, phone, address, hours), each a small card with its icon,
+	 * beside a heading and one action from desktop up. A method with a link is one generous target, its value the link.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		actionLabel = "Email us",
-		actionLink = {"href":"mailto:hello@example.com"},
-		eyebrow = "Contact",
-		heading = "Let’s talk about your project",
-		headingLevel = "h2",
-		items = [{"id":"item-1","icon":"mail","label":"Email","value":"hello@example.com","link":{"href":"mailto:hello@example.com"}},{"id":"item-2","icon":"phone","label":"Phone","value":"+1 555 0134","link":{"href":"tel:+15550134"}},{"id":"item-3","icon":"map-pin","label":"Studio","value":"12 Harbor Lane, Millbrook","link":null},{"id":"item-4","icon":"clock","label":"Hours","value":"Monday to Friday, 9am – 5pm","link":null}],
-		lead = "The quickest way to reach us is by email or phone. We reply to every inquiry within two working days.",
-		variant_tone = "default",
+		eyebrow = 'Contact',
+		heading = 'Let’s talk about your project',
+		headingLevel = 'h2',
+		lead = 'The quickest way to reach us is by email or phone. We reply to every inquiry within two working days.',
+		items = [],
+		actionLabel = 'Email us',
+		actionLink = { href: 'mailto:hello@example.com' },
+		variant_tone = 'default',
 		so_o = undefined,
-		so_oi = undefined,
 		so_id = undefined,
 		class: className = ''
 	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section class={["so-foundation-contact-details__root", so_o?.["root"], `so-foundation-contact-details--tone-${variant_tone}`, className]} id={so_id}>
-	<div class={["so-foundation-contact-details__inner"]}>
-		<div class={["so-foundation-contact-details__grid"]}>
-			{#if (has(eyebrow) || has(heading) || has(lead)) || has(actionLabel)}
-				<div class={["so-foundation-contact-details__content"]}>
-					{#if has(eyebrow) || has(heading) || has(lead)}
-						<div class={["so-foundation-contact-details__intro"]}>
-							{#if has(eyebrow)}
-								<p class={["so-foundation-contact-details__eyebrow", `so-foundation-contact-details--tone-${variant_tone}`]}>{eyebrow}</p>
-							{/if}
-							{#if has(heading)}
-								{#if headingLevel === "h1"}
-									<h1 class={["so-foundation-contact-details__heading", so_o?.["heading"]]}>{heading}</h1>
-								{:else if headingLevel === "h3"}
-									<h3 class={["so-foundation-contact-details__heading", so_o?.["heading"]]}>{heading}</h3>
-								{:else if headingLevel === "h4"}
-									<h4 class={["so-foundation-contact-details__heading", so_o?.["heading"]]}>{heading}</h4>
-								{:else if headingLevel === "h5"}
-									<h5 class={["so-foundation-contact-details__heading", so_o?.["heading"]]}>{heading}</h5>
-								{:else if headingLevel === "h6"}
-									<h6 class={["so-foundation-contact-details__heading", so_o?.["heading"]]}>{heading}</h6>
-								{:else}
-									<h2 class={["so-foundation-contact-details__heading", so_o?.["heading"]]}>{heading}</h2>
-								{/if}
-							{/if}
-							{#if has(lead)}
-								<p class={["so-foundation-contact-details__lead", `so-foundation-contact-details--tone-${variant_tone}`]}>{lead}</p>
-							{/if}
-						</div>
-					{/if}
-					{#if has(actionLabel)}
-						<SoLink link={actionLink} appearance={"primary"} class={["so-foundation-contact-details__action"]}>{actionLabel}</SoLink>
-					{/if}
-				</div>
-			{/if}
-			<ul class={["so-foundation-contact-details__list", so_o?.["list"]]}>
-				{#each items ?? [] as item (item.id)}
-					<li class={["so-foundation-contact-details__method", so_o?.["method"], so_oi?.[item.id]?.["method"]]}>
-						<div class={["so-foundation-contact-details__method-icon-wrap"]}>
-							<SoIcon name={item.icon} class={["so-foundation-contact-details__method-icon"]} />
-						</div>
-						<div class={["so-foundation-contact-details__method-text"]}>
-							<span class={["so-foundation-contact-details__method-label"]}>{item.label}</span>
-							<SoLink link={item.link} appearance={"plain"} class={["so-foundation-contact-details__method-value"]}>{item.value}</SoLink>
-						</div>
-					</li>
-				{/each}
-			</ul>
-		</div>
+<section class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+	<div class="contact__inner">
+		{#if hasIntro || has(actionLabel)}
+			<div class="contact__content">
+				{#if hasIntro}
+					<div class="contact__intro">
+						{#if has(eyebrow)}<p class="contact__eyebrow">{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element this={headingLevel} class={['contact__heading', so_o?.heading]}>{heading}</svelte:element>
+						{/if}
+						{#if has(lead)}<p class="contact__lead">{lead}</p>{/if}
+					</div>
+				{/if}
+				{#if has(actionLabel)}
+					<SoLink link={actionLink} appearance="primary">{actionLabel}</SoLink>
+				{/if}
+			</div>
+		{/if}
+		<ul class={['contact__list', so_o?.list]}>
+			{#each items as item (item.id)}
+				<li class={['contact__method', 'so-surface', so_o?.method]}>
+					<div class="contact__icon"><SoIcon name={item.icon} /></div>
+					<div class="contact__text">
+						<span class="contact__label">{item.label}</span>
+						<SoLink link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
+					</div>
+				</li>
+			{/each}
+		</ul>
 	</div>
 </section>
 
 <style>
-	:global(.so-foundation-contact-details__content) {
-		gap: var(--so-space-lg);
-		align-items: start;
+	.contact {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.contact:where(.contact--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.contact:where(.contact--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.contact__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.contact__content {
 		display: flex;
 		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-lg);
 	}
-	:global(.so-foundation-contact-details__eyebrow) {
+	.contact__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 760px;
+	}
+	.contact__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -87,12 +101,10 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	:global(.so-foundation-contact-details__grid) {
-		gap: var(--so-space-2xl);
-		grid-template-columns: repeat(1, minmax(0, 1fr));
-		display: grid;
+	:where(.contact--tone-inverse) .contact__eyebrow {
+		color: var(--so-color-accent);
 	}
-	:global(.so-foundation-contact-details__heading) {
+	.contact__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -100,22 +112,9 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 	}
-	:global(.so-foundation-contact-details__inner) {
-		gap: var(--so-space-2xl);
-		display: flex;
-		flex-direction: column;
-		margin-inline: auto;
-		max-width: var(--so-container-content);
-		width: 100%;
-	}
-	:global(.so-foundation-contact-details__intro) {
-		gap: var(--so-space-xs);
-		display: flex;
-		flex-direction: column;
-		max-width: 760px;
-		text-align: start;
-	}
-	:global(.so-foundation-contact-details__lead) {
+	.contact__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 620px;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -123,38 +122,44 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
-		margin-block-start: var(--so-space-xs);
-		max-width: 620px;
 	}
-	:global(.so-foundation-contact-details__list) {
-		gap: var(--so-space-md);
-		grid-template-columns: repeat(1, minmax(0, 1fr));
+	:where(.contact--tone-inverse) .contact__lead {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+
+	.contact__list {
 		display: grid;
-	}
-	:global(.so-foundation-contact-details__method) {
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-md);
-		align-items: start;
-		background: var(--so-color-surface);
-		border: var(--so-border-default);
-		color: var(--so-color-text);
-		display: flex;
-		flex-direction: row;
-		padding-block: var(--so-space-lg);
-		padding-inline: var(--so-space-lg);
-		border-radius: var(--so-radius-md);
 	}
-	:global(.so-foundation-contact-details__method-icon-wrap) {
-		align-items: center;
-		background: color-mix(in srgb, var(--so-color-brand) 10%, transparent);
-		color: var(--so-color-brand);
-		justify-content: center;
+	/* Each method its own light card, which keeps the light ground's colours on any tone. */
+	.contact__method {
 		display: flex;
-		flex-direction: row;
+		align-items: start;
+		gap: var(--so-space-md);
+		padding: var(--so-space-lg);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	.contact__icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
 		min-height: 40px;
 		border-radius: var(--so-radius-pill);
-		width: 40px;
+		background: color-mix(in srgb, var(--so-color-brand) 10%, transparent);
+		color: var(--so-color-brand);
 	}
-	:global(.so-foundation-contact-details__method-label) {
+	.contact__text {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+	.contact__label {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -163,52 +168,28 @@
 		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-muted);
 	}
-	:global(.so-foundation-contact-details__method-text) {
-		gap: 2px;
-		display: flex;
-		flex-direction: column;
-	}
-	:global(.so-foundation-contact-details__method-value) {
-		color: var(--so-color-text);
+	/* The value's link reaches up over its label and a little below, so the whole card's text is one target. */
+	:where(.contact__text) :global(.contact__value) {
 		--so-btn-fg: var(--so-color-text);
-		font-weight: 550;
-		margin-block-end: calc(var(--so-space-2xs) * -1);
-		margin-block-start: calc(var(--so-space-lg) * -1);
-		padding-block-end: var(--so-space-2xs);
-		padding-block-start: var(--so-space-lg);
 		width: 100%;
-	}
-	:global(.so-foundation-contact-details__root) {
-		background: var(--so-color-background);
+		margin-block: calc(var(--so-space-lg) * -1) calc(var(--so-space-2xs) * -1);
+		padding-block: var(--so-space-lg) var(--so-space-2xs);
+		font-weight: 550;
 		color: var(--so-color-text);
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
 	}
-	:global(.so-foundation-contact-details--tone-inverse.so-foundation-contact-details__eyebrow) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-contact-details--tone-inverse.so-foundation-contact-details__lead) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-contact-details--tone-inverse.so-foundation-contact-details__root) {
-		background: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
-	}
-	:global(.so-foundation-contact-details--tone-muted.so-foundation-contact-details__root) {
-		background: var(--so-color-surface-alt);
-	}
+
 	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:global(.so-foundation-contact-details__list) {
+		.contact__list {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
+	/* From desktop the heading and its action take one half, the methods the other. */
 	@media (min-width: 1024px) {
-		:global(.so-foundation-contact-details__grid) {
-			gap: var(--so-space-3xl);
+		.contact__inner {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--so-space-3xl);
 		}
-		:global(.so-foundation-contact-details__lead) {
+		.contact__lead {
 			margin-block-start: var(--so-space-md);
 		}
 	}
