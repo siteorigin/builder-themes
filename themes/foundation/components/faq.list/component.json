@@ -136,7 +136,8 @@
 				"background",
 				"border",
 				"radius"
-			]
+			],
+			"list": "items"
 		},
 		"question": {
 			"nodeId": "question",
@@ -144,7 +145,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"answer": {
 			"nodeId": "answer",
@@ -152,7 +154,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {

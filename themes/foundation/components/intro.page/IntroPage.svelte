@@ -11,6 +11,7 @@
 		headingLevel = 'h1',
 		lead = 'Learn how we work, what we value and the people behind every project.',
 		variant_tone = 'muted',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -20,11 +21,11 @@
 <section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
 	<div class="intro__inner">
 		<div class="intro__content">
-			{#if has(eyebrow)}<p class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 			{#if has(heading)}
-				<svelte:element this={headingLevel} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+				<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
 			{/if}
-			{#if has(lead)}<p class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 		</div>
 	</div>
 </section>

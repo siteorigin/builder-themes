@@ -19,6 +19,7 @@
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -32,11 +33,11 @@
 	<div class="post-grid__inner">
 		{#if hasIntro}
 			<div class="post-grid__intro">
-				{#if has(eyebrow)}<p class="post-grid__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="post-grid__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class={['post-grid__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['post-grid__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p class="post-grid__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="post-grid__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if entries.length > 0}

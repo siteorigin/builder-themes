@@ -23,6 +23,8 @@
 		note = 'Fees exclude furniture and building work, which are quoted separately.',
 		variant_tone = 'default',
 		variant_highlight = 'two',
+		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -49,11 +51,11 @@
 	<div class="compare__inner">
 		{#if hasIntro}
 			<div class="compare__intro">
-				{#if has(eyebrow)}<p class="compare__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="compare__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class={['compare__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['compare__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p class="compare__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="compare__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		<div class="compare__body">
@@ -64,7 +66,7 @@
 						{#each plans as plan (plan.key)}
 							{@const highlighted = plan.key === variant_highlight}
 							<th scope="col" class={['compare__plan', highlighted && 'compare__plan--highlight']}>
-								{#if highlighted && has(highlightLabel)}<p class="compare__flag">{highlightLabel}</p>{/if}
+								{#if highlighted && has(highlightLabel)}<p data-so-text={so_text?.('highlightLabel')} class="compare__flag">{highlightLabel}</p>{/if}
 								{#if has(plan.name)}<p class="compare__plan-name">{plan.name}</p>{/if}
 								{#if has(plan.price)}<p class={['compare__price', so_o?.price]}>{plan.price}</p>{/if}
 								{#if has(plan.period)}<p class="compare__period">{plan.period}</p>{/if}
@@ -76,8 +78,8 @@
 					{#each features as row (row.id)}
 						<tr class="compare__row">
 							<th scope="row" class="compare__feature">
-								<p class={['compare__feature-name', so_o?.feature]}>{row.feature}</p>
-								{#if has(row.detail)}<p class="compare__detail">{row.detail}</p>{/if}
+								<p data-so-text={so_text?.('features.feature', row.id)} class={['compare__feature-name', so_o?.feature, so_oi?.[row.id]?.feature]}>{row.feature}</p>
+								{#if has(row.detail)}<p data-so-text={so_text?.('features.detail', row.id)} class="compare__detail">{row.detail}</p>{/if}
 							</th>
 							{#each plans as plan (plan.key)}
 								{@const value = row[plan.key]}
@@ -111,7 +113,7 @@
 					</tr>
 				</tfoot>
 			</table>
-			{#if has(note)}<p class="compare__note">{note}</p>{/if}
+			{#if has(note)}<p data-so-text={so_text?.('note')} class="compare__note">{note}</p>{/if}
 		</div>
 	</div>
 </section>

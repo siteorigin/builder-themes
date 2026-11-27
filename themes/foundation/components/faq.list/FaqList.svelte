@@ -13,6 +13,8 @@
 		lead = 'If yours is not here, email the studio and we will reply within two working days.',
 		items = [],
 		variant_tone = 'default',
+		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -25,22 +27,22 @@
 	<div class="faq__inner">
 		{#if hasIntro}
 			<div class="faq__intro">
-				{#if has(eyebrow)}<p class="faq__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="faq__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p class="faq__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="faq__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(items)}
 			<div class="faq__list">
 				{#each items as item (item.id)}
-					<details class={['faq__item', so_o?.item]}>
+					<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
 						<summary class="faq__summary">
-							<span class={['faq__question', so_o?.question]}>{item.question}</span>
+							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
 							<span class="faq__mark" aria-hidden="true"><SoIcon name="plus" class="faq__icon" /></span>
 						</summary>
-						<p class={['faq__answer', so_o?.answer]}>{item.answer}</p>
+						<p data-so-text={so_text?.('items.answer', item.id)} class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>{item.answer}</p>
 					</details>
 				{/each}
 			</div>

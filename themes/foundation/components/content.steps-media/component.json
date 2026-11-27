@@ -153,7 +153,8 @@
 				"radius",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "steps"
 		},
 		"stepTitle": {
 			"nodeId": "stepTitle",
@@ -169,7 +170,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "steps"
 		},
 		"picture": {
 			"nodeId": "picture",

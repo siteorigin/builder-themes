@@ -15,6 +15,8 @@
 		items = [],
 		variant_tone = 'default',
 		variant_shape = 'default',
+		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -37,22 +39,22 @@
 	<div class="alternating__inner">
 		{#if hasIntro}
 			<div class="alternating__intro">
-				{#if has(eyebrow)}<p class="alternating__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="alternating__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p class="alternating__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="alternating__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		<ul class={['alternating__rows', so_o?.rows]}>
 			{#each items as item (item.id)}
 				<li class="alternating__row">
 					<div class="alternating__copy">
-						{#if has(item.eyebrow)}<p class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
-						<h3 class={['alternating__title', so_o?.rowTitle]}>{item.title}</h3>
-						{#if has(item.text)}<p class={['alternating__text', so_o?.rowText]}>{item.text}</p>{/if}
+						{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
+						<h3 data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</h3>
+						{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{item.text}</p>{/if}
 						{#if has(item.linkLabel)}
-							<SoLink link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
+							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
 						{/if}
 					</div>
 					<figure class={['alternating__frame', item.side === 'start' && 'alternating__frame--start']}>

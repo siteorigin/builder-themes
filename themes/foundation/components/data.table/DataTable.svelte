@@ -16,6 +16,7 @@
 		table = { columns: [], rows: [] },
 		rowHeaders = false,
 		variant_tone = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -38,9 +39,9 @@
 	<div class="so-table__inner">
 		{#if eyebrow || headingText || lead}
 			<div class="so-table__intro">
-				{#if eyebrow}<p class="so-table__eyebrow">{eyebrow}</p>{/if}
-				{#if headingText}<h2 class="so-table__heading">{heading}</h2>{/if}
-				{#if lead}<p class="so-table__lead">{lead}</p>{/if}
+				{#if eyebrow}<p data-so-text={so_text?.('eyebrow')} class="so-table__eyebrow">{eyebrow}</p>{/if}
+				{#if headingText}<h2 data-so-text={so_text?.('heading')} class="so-table__heading">{heading}</h2>{/if}
+				{#if lead}<p data-so-text={so_text?.('lead')} class="so-table__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->

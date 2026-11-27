@@ -160,7 +160,8 @@
 				"color",
 				"background",
 				"border"
-			]
+			],
+			"list": "steps"
 		},
 		"stepTitle": {
 			"nodeId": "stepTitle",
@@ -168,7 +169,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "steps"
 		},
 		"stepText": {
 			"nodeId": "stepText",
@@ -176,7 +178,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "steps"
 		},
 		"action": {
 			"nodeId": "action",

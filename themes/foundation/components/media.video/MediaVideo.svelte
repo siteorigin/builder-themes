@@ -15,6 +15,7 @@
 		title = '',
 		url = '',
 		variant_tone = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -27,9 +28,9 @@
 	<div class="video__inner">
 		{#if hasIntro}
 			<div class="video__intro">
-				{#if has(eyebrow)}<p class="video__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}<h2 class="video__heading">{heading}</h2>{/if}
-				{#if has(lead)}<p class="video__lead">{lead}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="video__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}<h2 data-so-text={so_text?.('heading')} class="video__heading">{heading}</h2>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="video__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		<VideoPlayer {url} {title} />

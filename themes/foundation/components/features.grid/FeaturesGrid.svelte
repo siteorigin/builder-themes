@@ -16,6 +16,8 @@
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -31,24 +33,24 @@
 	<div class="features__inner">
 		{#if hasIntro}
 			<div class="features__intro">
-				{#if has(eyebrow)}<p class="features__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p class="features__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="features__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(items)}
 			<ul class={['features__grid', so_o?.grid]}>
 				{#each items as item (item.id)}
-					<li class={['features__card', 'so-surface', so_o?.card]}>
+					<li class={['features__card', 'so-surface', so_o?.card, so_oi?.[item.id]?.card]}>
 						<div class="features__mark">
 							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 						</div>
-						<h3 class={['features__title', so_o?.cardTitle]}>{item.title}</h3>
-						<p class="features__text">{item.description}</p>
+						<h3 data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</h3>
+						<p data-so-text={so_text?.('items.description', item.id)} class="features__text">{item.description}</p>
 						{#if has(item.linkLabel)}
-							<SoLink link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
+							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
 						{/if}
 					</li>
 				{/each}

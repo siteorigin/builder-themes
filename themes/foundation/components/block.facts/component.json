@@ -154,7 +154,8 @@
 				"gridTemplate",
 				"paddingBlock",
 				"border"
-			]
+			],
+			"list": "items"
 		},
 		"label": {
 			"nodeId": "label",
@@ -162,7 +163,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"value": {
 			"nodeId": "value",
@@ -170,7 +172,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {

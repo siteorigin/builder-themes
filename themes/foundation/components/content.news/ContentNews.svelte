@@ -14,6 +14,7 @@
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -27,11 +28,11 @@
 	<div class="news__inner">
 		{#if hasIntro}
 			<div class="news__intro">
-				{#if has(eyebrow)}<p class="news__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="news__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class={['news__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['news__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p class="news__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="news__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if articles.length > 0}

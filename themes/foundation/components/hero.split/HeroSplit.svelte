@@ -19,6 +19,7 @@
 		image = { src: null, alt: 'A calm, light-filled studio workspace' },
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		so_eager = false,
@@ -37,18 +38,18 @@
 		<div class="hero__grid">
 			{#if hasContent}
 				<div class="hero__content">
-					{#if has(eyebrow)}<p class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 					{#if has(heading)}
-						<svelte:element this={headingLevel} class={['hero__heading', so_o?.heading]}>{heading}</svelte:element>
+						<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['hero__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
-					{#if has(lead)}<p class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 					{#if hasActions}
 						<div class={['hero__actions', so_o?.actions]}>
 							{#if has(primaryLabel)}
-								<SoLink link={primaryLink} appearance="primary" class="hero__primary">{primaryLabel}</SoLink>
+								<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class="hero__primary">{primaryLabel}</SoLink>
 							{/if}
 							{#if has(secondaryLabel)}
-								<SoLink link={secondaryLink} appearance="secondary" class="hero__secondary">{secondaryLabel}</SoLink>
+								<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class="hero__secondary">{secondaryLabel}</SoLink>
 							{/if}
 						</div>
 					{/if}

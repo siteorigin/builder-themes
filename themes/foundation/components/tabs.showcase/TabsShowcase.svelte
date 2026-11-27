@@ -16,6 +16,7 @@
 		lead = 'Every project moves through the same three stages. Choose one to see what it involves.',
 		tabs = [],
 		variant_tone = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		so_eager = false,
@@ -38,11 +39,11 @@
 	<div class="tabs__inner">
 		{#if hasIntro}
 			<div class="tabs__intro">
-				{#if has(eyebrow)}<p class="tabs__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="tabs__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class={['tabs__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['tabs__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p class="tabs__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="tabs__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		<div class="tabs__showcase">
@@ -77,10 +78,10 @@
 						data-tab-label={label(tab, i)}
 					>
 						<div class="tabs__content">
-							{#if has(tab.heading)}<h3 class="tabs__title">{tab.heading}</h3>{/if}
-							{#if has(tab.copy)}<SoRichText value={tab.copy} class="tabs__copy" />{/if}
+							{#if has(tab.heading)}<h3 data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</h3>{/if}
+							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
 							{#if has(tab.actionLabel)}
-								<SoLink link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
+								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
 							{/if}
 						</div>
 						<figure class="tabs__frame">

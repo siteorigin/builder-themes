@@ -15,6 +15,7 @@
 		lead = 'Illustrative quotes for a sample studio. Replace them with your clients’ own words, and say where each one came from.',
 		items = [],
 		variant_tone = 'muted',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -27,11 +28,11 @@
 	<div class="testimonials__inner">
 		{#if hasIntro}
 			<div class="testimonials__intro">
-				{#if has(eyebrow)}<p class="testimonials__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="testimonials__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class={['testimonials__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['testimonials__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p class="testimonials__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="testimonials__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(items)}
@@ -46,14 +47,14 @@
 					>
 						<blockquote class="testimonials__quote-block">
 							<SoIcon name="quote" class="testimonials__mark" />
-							<p class={['testimonials__quote', item.featured ? so_o?.featuredQuote : so_o?.quote]}>{item.quote}</p>
+							<p data-so-text={so_text?.('items.quote', item.id)} class={['testimonials__quote', item.featured ? so_o?.featuredQuote : so_o?.quote]}>{item.quote}</p>
 						</blockquote>
 						<div class="testimonials__person">
 							{#if has(item.portrait)}<SoImage image={item.portrait} class="testimonials__portrait" />{/if}
 							<div class="testimonials__signature">
-								<cite class="testimonials__name">{item.name}</cite>
-								{#if has(item.role)}<span class="testimonials__role">{item.role}</span>{/if}
-								{#if has(item.source)}<span class="testimonials__source">{item.source}</span>{/if}
+								<cite data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</cite>
+								{#if has(item.role)}<span data-so-text={so_text?.('items.role', item.id)} class="testimonials__role">{item.role}</span>{/if}
+								{#if has(item.source)}<span data-so-text={so_text?.('items.source', item.id)} class="testimonials__source">{item.source}</span>{/if}
 							</div>
 						</div>
 					</li>

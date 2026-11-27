@@ -16,6 +16,8 @@
 		actionLabel = 'Email us',
 		actionLink = { href: 'mailto:hello@example.com' },
 		variant_tone = 'default',
+		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -30,25 +32,25 @@
 			<div class="contact__content">
 				{#if hasIntro}
 					<div class="contact__intro">
-						{#if has(eyebrow)}<p class="contact__eyebrow">{eyebrow}</p>{/if}
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="contact__eyebrow">{eyebrow}</p>{/if}
 						{#if has(heading)}
-							<svelte:element this={headingLevel} class={['contact__heading', so_o?.heading]}>{heading}</svelte:element>
+							<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['contact__heading', so_o?.heading]}>{heading}</svelte:element>
 						{/if}
-						{#if has(lead)}<p class="contact__lead">{lead}</p>{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class="contact__lead">{lead}</p>{/if}
 					</div>
 				{/if}
 				{#if has(actionLabel)}
-					<SoLink link={actionLink} appearance="primary">{actionLabel}</SoLink>
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary">{actionLabel}</SoLink>
 				{/if}
 			</div>
 		{/if}
 		<ul class={['contact__list', so_o?.list]}>
 			{#each items as item (item.id)}
-				<li class={['contact__method', 'so-surface', so_o?.method]}>
+				<li class={['contact__method', 'so-surface', so_o?.method, so_oi?.[item.id]?.method]}>
 					<div class="contact__icon"><SoIcon name={item.icon} /></div>
 					<div class="contact__text">
-						<span class="contact__label">{item.label}</span>
-						<SoLink link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
+						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
+						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
 					</div>
 				</li>
 			{/each}

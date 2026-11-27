@@ -16,6 +16,7 @@
 		actionLabel = 'Book a call',
 		actionLink = null,
 		variant_tone = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -23,7 +24,7 @@
 </script>
 
 <div class={['callout', `callout--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
-	{#if has(eyebrow)}<p class="callout__eyebrow">{eyebrow}</p>{/if}
+	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="callout__eyebrow">{eyebrow}</p>{/if}
 	<div class={['callout__gutter', so_o?.icon]}>
 		{#if has(icon)}
 			<div class="callout__icon-line"><SoIcon name={icon} class="callout__icon" /></div>
@@ -33,11 +34,11 @@
 	{#if has(heading) || has(text) || has(actionLabel)}
 		<div class="callout__content">
 			{#if has(heading)}
-				<svelte:element this={headingLevel} class={['callout__heading', so_o?.heading]}>{heading}</svelte:element>
+				<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['callout__heading', so_o?.heading]}>{heading}</svelte:element>
 			{/if}
-			{#if has(text)}<p class={['callout__text', so_o?.text]}>{text}</p>{/if}
+			{#if has(text)}<p data-so-text={so_text?.('text')} class={['callout__text', so_o?.text]}>{text}</p>{/if}
 			{#if has(actionLabel)}
-				<SoLink link={actionLink} appearance="primary" class={['callout__action', so_o?.action]}>{actionLabel}</SoLink>
+				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['callout__action', so_o?.action]}>{actionLabel}</SoLink>
 			{/if}
 		</div>
 	{/if}

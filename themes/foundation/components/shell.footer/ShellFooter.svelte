@@ -20,6 +20,7 @@
 		social = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -30,8 +31,8 @@
 	<div class="footer__inner">
 		<div class="footer__top">
 			<div class="footer__brand">
-				<p class={['footer__name', so_o?.brand]}>{siteName}</p>
-				{#if has(tagline)}<p class="footer__tagline">{tagline}</p>{/if}
+				<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
+				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
 				{#if has(social)}
 					<ul class="footer__social">
 						{#each social as item (item.id)}
@@ -48,31 +49,31 @@
 			</div>
 			{#if has(links)}
 				<nav class="footer__group footer__explore" aria-label={has(linksHeading) ? linksHeading : 'Explore'}>
-					{#if has(linksHeading)}<h2 class="footer__heading">{linksHeading}</h2>{/if}
+					{#if has(linksHeading)}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>{/if}
 					<ul class="footer__list">
 						{#each links as item (item.id)}
-							<li><SoLink link={item.link} appearance="plain" class="footer__link">{item.label}</SoLink></li>
+							<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" class="footer__link">{item.label}</SoLink></li>
 						{/each}
 					</ul>
 				</nav>
 			{/if}
 			{#if has(contact)}
 				<div class="footer__group footer__contact">
-					{#if has(contactHeading)}<h2 class="footer__heading">{contactHeading}</h2>{/if}
+					{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
 					<ul class="footer__list">
 						{#each contact as item (item.id)}
-							<li><SoLink link={item.link} appearance="plain" class="footer__link">{item.label}</SoLink></li>
+							<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" class="footer__link">{item.label}</SoLink></li>
 						{/each}
 					</ul>
 				</div>
 			{/if}
 		</div>
 		<div class="footer__bottom">
-			<p class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
+			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
 			{#if has(legal)}
 				<ul class="footer__legal">
 					{#each legal as item (item.id)}
-						<li><SoLink link={item.link} appearance="plain" class="footer__link">{item.label}</SoLink></li>
+						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" class="footer__link">{item.label}</SoLink></li>
 					{/each}
 				</ul>
 			{/if}

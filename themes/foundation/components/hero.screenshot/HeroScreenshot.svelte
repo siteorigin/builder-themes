@@ -23,6 +23,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		so_eager = false,
@@ -51,22 +52,22 @@
 			<div class="hero__intro">
 				{#if hasTitle}
 					<div class="hero__title">
-						{#if has(eyebrow)}<p class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 						{#if has(heading)}
-							<svelte:element this={headingLevel} class={['hero__heading', so_o?.heading]}>{heading}</svelte:element>
+							<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['hero__heading', so_o?.heading]}>{heading}</svelte:element>
 						{/if}
 					</div>
 				{/if}
 				{#if hasCopy}
 					<div class="hero__copy">
-						{#if has(lead)}<p class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 						{#if hasActions}
 							<div class={['hero__actions', so_o?.actions]}>
 								{#if has(primaryLabel)}
-									<SoLink link={primaryLink} appearance="primary" class="hero__primary">{primaryLabel}</SoLink>
+									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class="hero__primary">{primaryLabel}</SoLink>
 								{/if}
 								{#if has(secondaryLabel)}
-									<SoLink link={secondaryLink} appearance="secondary" class="hero__secondary">{secondaryLabel}</SoLink>
+									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class="hero__secondary">{secondaryLabel}</SoLink>
 								{/if}
 							</div>
 						{/if}
@@ -83,12 +84,12 @@
 							<span class="hero__dot"></span>
 							<span class="hero__dot"></span>
 						</span>
-						{#if has(frameTitle)}<span class="hero__frame-title">{frameTitle}</span>{/if}
+						{#if has(frameTitle)}<span data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</span>{/if}
 					</div>
 				{/if}
 				<SoImage {image} eager={so_eager} class={['hero__media', so_o?.media]} />
 			</div>
-			{#if has(caption)}<figcaption class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>
 	</div>
 </section>

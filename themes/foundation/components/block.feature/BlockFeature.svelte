@@ -19,6 +19,7 @@
 		linkLabel = 'What the visit covers',
 		link = null,
 		variant_tone = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		so_eager = false,
@@ -37,19 +38,19 @@
 	{#if has(title) || has(badge)}
 		<div class="feature__title-row">
 			{#if has(title)}
-				<svelte:element this={headingLevel} class={['feature__title', so_o?.title]}>{title}</svelte:element>
+				<svelte:element data-so-text={so_text?.('title')} this={headingLevel} class={['feature__title', so_o?.title]}>{title}</svelte:element>
 			{/if}
 			{#if has(badge)}
-				<p class="feature__badge-line"><span class={['feature__badge', so_o?.badge]}>{badge}</span></p>
+				<p class="feature__badge-line"><span data-so-text={so_text?.('badge')} class={['feature__badge', so_o?.badge]}>{badge}</span></p>
 			{/if}
 		</div>
 	{/if}
 	{#if has(description)}
-		<p class={['feature__description', so_o?.description]}>{description}</p>
+		<p data-so-text={so_text?.('description')} class={['feature__description', so_o?.description]}>{description}</p>
 	{/if}
 	{#if has(link) && has(linkLabel)}
 		<div class="feature__foot">
-			<SoLink {link} appearance="text" class={['feature__link', so_o?.link]}>{linkLabel}</SoLink>
+			<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['feature__link', so_o?.link]}>{linkLabel}</SoLink>
 		</div>
 	{/if}
 </div>

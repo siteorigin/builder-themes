@@ -20,6 +20,7 @@
 		disclosure = 'A sample testimonial: replace it with a client’s own words, used with their permission.',
 		variant_size = 'default',
 		variant_tone = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		so_eager = false,
@@ -35,7 +36,7 @@
 >
 	<blockquote class="testimonial__body">
 		<SoIcon name="quote" class="testimonial__mark" />
-		<p class={['testimonial__quote', so_o?.quote]}>{quote}</p>
+		<p data-so-text={so_text?.('quote')} class={['testimonial__quote', so_o?.quote]}>{quote}</p>
 	</blockquote>
 	{#if hasSpeaker || has(sourceLabel) || has(disclosure)}
 		<figcaption class={['testimonial__attribution', so_o?.attribution]}>
@@ -52,22 +53,22 @@
 									class={['testimonial__portrait', so_o?.portrait]}
 								/>
 							{:else if has(initials)}
-								<div class="testimonial__disc"><span class="testimonial__initials">{initials}</span></div>
+								<div class="testimonial__disc"><span data-so-text={so_text?.('initials')} class="testimonial__initials">{initials}</span></div>
 							{/if}
 							{#if has(name) || has(role)}
 								<div class="testimonial__person">
-									{#if has(name)}<p class="testimonial__name">{name}</p>{/if}
-									{#if has(role)}<p class="testimonial__role">{role}</p>{/if}
+									{#if has(name)}<p data-so-text={so_text?.('name')} class="testimonial__name">{name}</p>{/if}
+									{#if has(role)}<p data-so-text={so_text?.('role')} class="testimonial__role">{role}</p>{/if}
 								</div>
 							{/if}
 						</div>
 					{/if}
 					{#if has(sourceLabel)}
-						<SoLink link={sourceLink} appearance="text" class={['testimonial__source', so_o?.source]}>{sourceLabel}</SoLink>
+						<SoLink data-so-text={so_text?.('sourceLabel')} link={sourceLink} appearance="text" class={['testimonial__source', so_o?.source]}>{sourceLabel}</SoLink>
 					{/if}
 				</div>
 			{/if}
-			{#if has(disclosure)}<p class="testimonial__disclosure">{disclosure}</p>{/if}
+			{#if has(disclosure)}<p data-so-text={so_text?.('disclosure')} class="testimonial__disclosure">{disclosure}</p>{/if}
 		</figcaption>
 	{/if}
 </figure>

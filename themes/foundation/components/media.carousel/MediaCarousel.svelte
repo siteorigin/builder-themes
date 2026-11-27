@@ -16,6 +16,7 @@
 		slides = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -28,11 +29,11 @@
 	<div class="carousel__inner">
 		{#if hasIntro}
 			<div class="carousel__intro">
-				{#if has(eyebrow)}<p class="carousel__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="carousel__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class={['carousel__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['carousel__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p class="carousel__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="carousel__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(slides)}

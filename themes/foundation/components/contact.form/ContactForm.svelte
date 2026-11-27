@@ -33,6 +33,7 @@
 		successMessage = '',
 		errorMessage = '',
 		variant_tone = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -250,9 +251,9 @@
 	<div class={['so-form__inner', intro && 'so-form__inner--split']}>
 		{#if intro}
 			<div class="so-form__intro">
-				{#if has(eyebrow)}<p class="so-form__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}<h2 class="so-form__heading" id={uid + '-heading'}>{heading}</h2>{/if}
-				{#if has(lead)}<p class="so-form__lead">{lead}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="so-form__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}<h2 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h2>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="so-form__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		<div class="so-form__body">

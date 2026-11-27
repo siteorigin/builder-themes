@@ -14,6 +14,7 @@
 		url = '',
 		caption = '',
 		variant_tone = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -22,7 +23,7 @@
 
 <figure class={['so-video-block', `so-video-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
 	<VideoPlayer {url} {title} />
-	{#if has(caption)}<figcaption class="so-video-block__caption">{caption}</figcaption>{/if}
+	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class="so-video-block__caption">{caption}</figcaption>{/if}
 </figure>
 
 <style>

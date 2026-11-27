@@ -78,6 +78,13 @@ property's default in the source matches the manifest's.
   `so_o?.<partId>` in the class list of every element the manifest declares as a part, and `so_o?.root` plus `class`
   on the root.
 - `so_id`: the section's anchor, on the root element.
+- `so_text`: in the editor's preview only, the hook that marks the element showing a text property, or one field of
+  the list item it is showing, so the canvas can be typed into: `<h2 data-so-text={so_text?.('heading')}>{heading}</h2>`,
+  `<h3 data-so-text={so_text?.('items.title', item.id)}>{item.title}</h3>` inside `{#each items as item (item.id)}`.
+  Take it from `$props()` with no default: the published site is given none and carries no marker.
+- `so_oi`: one item's part classes, keyed by item ID, for a part the manifest repeats per item of a list (`"list":
+  "items"` on the part). Put `so_oi?.[item.id]?.<partId>` beside `so_o?.<partId>`, optional at every step, inside
+  `{#each items as item (item.id)}` and no other list, snippet or component.
 
 These are the editor's and never appear in the manifest.
 

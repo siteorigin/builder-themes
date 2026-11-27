@@ -191,7 +191,8 @@
 				"background",
 				"border",
 				"radius"
-			]
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {

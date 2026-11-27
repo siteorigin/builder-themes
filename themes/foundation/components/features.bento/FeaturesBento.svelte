@@ -23,6 +23,8 @@
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		so_eager = false,
@@ -39,11 +41,11 @@
 	<div class="bento__inner">
 		{#if hasIntro}
 			<div class="bento__intro">
-				{#if has(eyebrow)}<p class="bento__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="bento__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class={['bento__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['bento__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p class="bento__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="bento__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		<ul class={['bento__grid', so_o?.grid]}>
@@ -58,12 +60,12 @@
 				<SoImage image={featured?.image} eager={so_eager} class={['bento__featured-image', so_o?.featuredImage]} />
 			</li>
 			{#each items as item (item.id)}
-				<li class={['bento__card', so_o?.card]}>
+				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
 					<div class="bento__body">
-						<h3 class={['bento__title', so_o?.cardTitle]}>{item.title}</h3>
-						{#if has(item.description)}<p class="bento__text">{item.description}</p>{/if}
+						<h3 data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</h3>
+						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{item.description}</p>{/if}
 						{#if has(item.linkLabel)}
-							<SoLink link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
+							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
 						{/if}
 					</div>
 					{#if has(item.image)}

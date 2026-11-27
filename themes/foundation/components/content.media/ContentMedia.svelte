@@ -23,6 +23,8 @@
 		link = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		so_eager = false,
@@ -36,17 +38,17 @@
 >
 	<div class="media__inner">
 		<div class="media__content">
-			{#if has(eyebrow)}<p class="media__eyebrow">{eyebrow}</p>{/if}
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
 			{#if has(heading)}
-				<svelte:element this={headingLevel} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
+				<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
 			{/if}
-			{#if has(body)}<SoRichText value={body} class={['media__body', so_o?.body]} />{/if}
+			{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
 			{#if has(points)}
 				<ul class={['media__points', so_o?.points]}>
 					{#each points as point (point.id)}
 						<li class="media__point">
-							<span class={['media__mark', so_o?.mark]}><SoIcon name="check" /></span>
-							<span class="media__point-text">{point.text}</span>
+							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
+							<span data-so-text={so_text?.('points.text', point.id)} class="media__point-text">{point.text}</span>
 						</li>
 					{/each}
 				</ul>
@@ -54,10 +56,10 @@
 			{#if has(actionLabel) || has(linkLabel)}
 				<div class="media__actions">
 					{#if has(actionLabel)}
-						<SoLink link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
 					{/if}
 					{#if has(linkLabel)}
-						<SoLink {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
 					{/if}
 				</div>
 			{/if}

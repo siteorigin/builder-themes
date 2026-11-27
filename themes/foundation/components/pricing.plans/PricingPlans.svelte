@@ -15,6 +15,8 @@
 		lead = 'Every fee is agreed in writing before work begins, and nothing is added without your say-so.',
 		plans = [],
 		variant_tone = 'default',
+		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -27,35 +29,35 @@
 	<div class="pricing__inner">
 		{#if hasIntro}
 			<div class="pricing__intro">
-				{#if has(eyebrow)}<p class="pricing__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="pricing__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class={['pricing__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['pricing__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p class="pricing__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="pricing__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(plans)}
 			<ul class={['pricing__grid', so_o?.grid]}>
 				{#each plans as plan (plan.id)}
 					{@const featured = has(plan.badge)}
-					<li class={['pricing__plan', 'so-surface', featured && 'pricing__plan--featured', so_o?.plan]}>
+					<li class={['pricing__plan', 'so-surface', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
 						<div class="pricing__plan-head">
 							<div class="pricing__title-row">
-								<h3 class="pricing__name">{plan.name}</h3>
-								{#if featured}<span class="pricing__badge">{plan.badge}</span>{/if}
+								<h3 data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</h3>
+								{#if featured}<span data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</span>{/if}
 							</div>
-							{#if has(plan.description)}<p class="pricing__description">{plan.description}</p>{/if}
+							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{plan.description}</p>{/if}
 						</div>
 						<p class="pricing__price-row">
-							{#if has(plan.pricePrefix)}<span class="pricing__prefix">{plan.pricePrefix}</span>{/if}
-							<span class={['pricing__price', so_o?.price]}>{plan.price}</span>
-							{#if has(plan.period)}<span class="pricing__period">{plan.period}</span>{/if}
-							{#if has(plan.priceNote)}<span class="pricing__price-note">{plan.priceNote}</span>{/if}
+							{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
+							<span data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</span>
+							{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
+							{#if has(plan.priceNote)}<span data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</span>{/if}
 						</p>
-						{#if has(plan.features)}<SoRichText value={plan.features} class="pricing__features" />{/if}
+						{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="pricing__features" />{/if}
 						{#if has(plan.actionLabel)}
 							<div class="pricing__actions">
-								<SoLink link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class="pricing__action"
+								<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class="pricing__action"
 									>{plan.actionLabel}</SoLink
 								>
 							</div>

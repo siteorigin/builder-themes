@@ -215,7 +215,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"rowText": {
 			"nodeId": "rowText",
@@ -223,7 +224,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {

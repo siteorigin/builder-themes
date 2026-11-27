@@ -15,6 +15,8 @@
 		steps = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -38,18 +40,18 @@
 	<div class="tour__inner">
 		{#if hasIntro}
 			<div class="tour__intro">
-				{#if has(eyebrow)}<p class="tour__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="tour__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class={['tour__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['tour__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p class="tour__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="tour__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		<div class="tour__layout">
 			<ol class="tour__steps">
 				{#each steps as step (step.id)}
-					<li class={['tour__step', 'so-surface', so_o?.step]}>
-						<SoLink
+					<li class={['tour__step', 'so-surface', so_o?.step, so_oi?.[step.id]?.step]}>
+						<SoLink data-so-text={so_text?.('steps.title', step.id)}
 							appearance="plain"
 							so_control
 							class={['tour__trigger', so_o?.stepTitle]}
@@ -58,7 +60,7 @@
 							aria-controls={`${detailsId(step)} ${pictureId(step)}`}>{step.title}</SoLink
 						>
 						<div class={['tour__details', open !== step.id && 'so-state-off']} id={detailsId(step)}>
-							<p class={['tour__text', so_o?.stepText]}>{step.description}</p>
+							<p data-so-text={so_text?.('steps.description', step.id)} class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{step.description}</p>
 						</div>
 					</li>
 				{/each}

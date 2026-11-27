@@ -13,6 +13,7 @@
 		headingLevel = 'h3',
 		files = [],
 		variant_tone = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -21,7 +22,7 @@
 
 <div class={['download', `download--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
 	{#if has(heading)}
-		<svelte:element this={headingLevel} class={['download__heading', so_o?.heading]}>{heading}</svelte:element>
+		<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['download__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if has(files)}
 		<ul class={['download__list', so_o?.list]}>

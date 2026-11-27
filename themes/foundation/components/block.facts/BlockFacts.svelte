@@ -13,6 +13,8 @@
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -21,20 +23,20 @@
 
 <div class={['facts', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]} id={so_id}>
 	{#if has(heading)}
-		<svelte:element this={headingLevel} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
+		<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if has(items)}
 		<dl class="facts__list">
 			{#each items as item (item.id)}
-				<div class={['facts__row', so_o?.row]}>
-					<dt class={['facts__label', so_o?.label]}>{item.label}</dt>
+				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
+					<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
 					<dd class="facts__value-cell">
 						{#if !has(item.value)}
 							<span class="facts__empty">—</span>
 						{:else if has(item.link)}
-							<SoLink link={item.link} appearance="link" class="facts__value-link">{item.value}</SoLink>
+							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" class="facts__value-link">{item.value}</SoLink>
 						{:else}
-							<span class={['facts__value', so_o?.value]}>{item.value}</span>
+							<span data-so-text={so_text?.('items.value', item.id)} class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
 						{/if}
 					</dd>
 				</div>

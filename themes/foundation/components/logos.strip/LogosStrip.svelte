@@ -10,6 +10,8 @@
 		heading = 'Cafés, clinics and homes we have designed for',
 		logos = [],
 		variant_tone = 'default',
+		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -18,7 +20,7 @@
 
 <section class={['logos', 'so-section', `logos--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
 	<div class="logos__inner">
-		{#if has(heading)}<p class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
+		{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
 		{#if has(logos)}
 			<ul class={['logos__row', so_o?.row]}>
 				{#each logos as logo (logo.id)}
@@ -26,7 +28,7 @@
 						{#if has(logo.logo)}
 							<SoImage image={logo.logo} fallbackAlt={logo.name} class="logos__image" />
 						{:else}
-							<span class={['logos__wordmark', so_o?.wordmark]}>{logo.name}</span>
+							<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
 						{/if}
 					</li>
 				{/each}

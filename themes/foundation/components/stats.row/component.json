@@ -161,7 +161,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"label": {
 			"nodeId": "label",
@@ -169,7 +170,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {

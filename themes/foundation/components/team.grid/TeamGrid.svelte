@@ -13,6 +13,8 @@
 		lead = 'A small, experienced team who care about getting the details right.',
 		people = [],
 		variant_tone = 'default',
+		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -25,11 +27,11 @@
 	<div class="team__inner">
 		{#if hasIntro}
 			<div class="team__intro">
-				{#if has(eyebrow)}<p class="team__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="team__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class={['team__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['team__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p class="team__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="team__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(people)}
@@ -43,9 +45,9 @@
 								class={['team__portrait', so_o?.portrait]}
 							/>
 						{/if}
-						<h3 class={['team__name', so_o?.name]}>{person.name}</h3>
-						{#if has(person.role)}<p class="team__role">{person.role}</p>{/if}
-						{#if has(person.bio)}<p class="team__bio">{person.bio}</p>{/if}
+						<h3 data-so-text={so_text?.('people.name', person.id)} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>{person.name}</h3>
+						{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
+						{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
 					</li>
 				{/each}
 			</ul>

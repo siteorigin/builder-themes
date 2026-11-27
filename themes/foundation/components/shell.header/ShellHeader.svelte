@@ -24,6 +24,7 @@
 		notice = '',
 		noticeLabel = '',
 		noticeLink = null,
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -488,7 +489,7 @@
 				{/each}
 			</ul>
 			{#if ctaLabel && ctaLink?.href}
-				<a
+				<a data-so-text={so_text?.('ctaLabel')}
 					class={['so-btn', ctaStyle === 'secondary' ? 'so-btn--secondary' : 'so-btn--primary', 'so-header__cta']}
 					href={href(ctaLink)}
 					download={download(ctaLink)}

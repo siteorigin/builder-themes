@@ -207,7 +207,8 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "items"
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
@@ -215,7 +216,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"cardIcon": {
 			"nodeId": "cardIcon",

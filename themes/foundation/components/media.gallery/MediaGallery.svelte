@@ -14,6 +14,7 @@
 		lead = '',
 		images = [],
 		variant_tone = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -27,11 +28,11 @@
 	<div class="gallery__inner">
 		{#if hasIntro}
 			<div class="gallery__intro">
-				{#if has(eyebrow)}<p class="gallery__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="gallery__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class="gallery__heading">{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class="gallery__heading">{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p class="gallery__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="gallery__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(images)}

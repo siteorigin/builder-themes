@@ -18,6 +18,8 @@
 		actionLink = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -33,11 +35,11 @@
 	<div class="steps__inner">
 		{#if hasIntro}
 			<div class="steps__intro">
-				{#if has(eyebrow)}<p class="steps__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p class="steps__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="steps__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(steps)}
@@ -45,12 +47,12 @@
 				{#each steps as step (step.id)}
 					<li class="steps__step">
 						<div class="steps__track">
-							<div class={['steps__marker', so_o?.marker]}><SoIcon name={step.icon} /></div>
+							<div class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} /></div>
 						</div>
 						<div class="steps__body">
-							<h3 class={['steps__title', so_o?.stepTitle]}>{step.title}</h3>
+							<h3 data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</h3>
 							{#if has(step.description)}
-								<p class={['steps__text', so_o?.stepText]}>{step.description}</p>
+								<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{step.description}</p>
 							{/if}
 						</div>
 					</li>
@@ -58,7 +60,7 @@
 			</ol>
 		{/if}
 		{#if has(actionLabel)}
-			<SoLink link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
 		{/if}
 	</div>
 </section>

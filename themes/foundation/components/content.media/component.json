@@ -193,7 +193,8 @@
 			"label": "Check mark",
 			"styleControls": [
 				"color"
-			]
+			],
+			"list": "points"
 		},
 		"frame": {
 			"nodeId": "frame",

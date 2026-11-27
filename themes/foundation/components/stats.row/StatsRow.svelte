@@ -14,6 +14,8 @@
 		note = 'Typical figures, not promises: your schedule and fee are agreed in writing before work begins.',
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -29,11 +31,11 @@
 	<div class="stats__inner">
 		{#if hasIntro}
 			<div class="stats__intro">
-				{#if has(eyebrow)}<p class="stats__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="stats__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class={['stats__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['stats__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p class="stats__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="stats__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(items) || has(note)}
@@ -42,17 +44,17 @@
 					<dl class={['stats__grid', so_o?.grid]}>
 						{#each items as item (item.id)}
 							<div class="stats__figure">
-								<dt class={['stats__label', so_o?.label]}>{item.label}</dt>
+								<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
 								<dd class="stats__value-row">
-									<span class={['stats__value', so_o?.value]}>{item.value}</span>
-									{#if has(item.unit)}<span class="stats__unit">{item.unit}</span>{/if}
+									<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
+									{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
 								</dd>
-								{#if has(item.context)}<dd class="stats__context">{item.context}</dd>{/if}
+								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
 							</div>
 						{/each}
 					</dl>
 				{/if}
-				{#if has(note)}<p class="stats__note">{note}</p>{/if}
+				{#if has(note)}<p data-so-text={so_text?.('note')} class="stats__note">{note}</p>{/if}
 			</div>
 		{/if}
 	</div>

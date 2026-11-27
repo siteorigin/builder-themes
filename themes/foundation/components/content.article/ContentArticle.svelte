@@ -9,6 +9,7 @@
 		eyebrow = '',
 		article = [],
 		variant_tone = 'muted',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -20,7 +21,7 @@
 <section class={['article', 'so-section', `article--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
 	<div class="article__inner">
 		<div class="article__content">
-			{#if has(eyebrow)}<p class={['article__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['article__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 			{#if page}
 				{#if has(page.title)}<h1 class={['article__heading', so_o?.heading]}>{page.title}</h1>{/if}
 				{#if has(page.dateLabel) || has(page.byline)}

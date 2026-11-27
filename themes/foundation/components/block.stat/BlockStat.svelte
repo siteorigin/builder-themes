@@ -12,6 +12,7 @@
 		label = 'First meeting to final drawings',
 		footnote = 'For most projects. We agree your schedule with you at the start.',
 		variant_tone = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -20,14 +21,14 @@
 
 <div class={['stat', `stat--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
 	<dl class="stat__figure">
-		{#if has(label)}<dt class={['stat__label', so_o?.label]}>{label}</dt>{/if}
+		{#if has(label)}<dt data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</dt>{/if}
 		<dd class="stat__reading">
-			<span class={['stat__value', so_o?.value]}>{value}</span>
-			{#if has(unit)}<span class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
+			<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
+			{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
 		</dd>
 	</dl>
 	{#if has(footnote)}
-		<p class={['stat__footnote', so_o?.footnote]}>{footnote}</p>
+		<p data-so-text={so_text?.('footnote')} class={['stat__footnote', so_o?.footnote]}>{footnote}</p>
 	{/if}
 </div>
 

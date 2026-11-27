@@ -10,8 +10,6 @@ What is limited is **editing parity** with the managed components the theme used
 
 | Issue | What a Svelte component can't do in the editor yet |
 | --- | --- |
-| [#1074](https://github.com/siteorigin/builder/issues/1074) | Have its text edited by clicking and typing on the canvas (today: in the inspector's fields) |
-| [#1075](https://github.com/siteorigin/builder/issues/1075) | Have one list item's parts styled on their own (one card of several) |
 | [#1077](https://github.com/siteorigin/builder/issues/1077) | Be checked for slot content a theme switch would drop |
 | [#1076](https://github.com/siteorigin/builder/issues/1076) | Have the editor's part markers stripped from a published site (today only a project's own code components are) |
 | [#1078](https://github.com/siteorigin/builder/issues/1078) | Be changed by the assistant (today it may edit only project-owned code) |

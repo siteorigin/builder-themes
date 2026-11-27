@@ -18,6 +18,7 @@
 		secondaryLink = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -35,20 +36,20 @@
 		<div class={['cta__panel', so_o?.panel]}>
 			{#if hasCopy}
 				<div class="cta__copy">
-					{#if has(eyebrow)}<p class="cta__eyebrow">{eyebrow}</p>{/if}
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="cta__eyebrow">{eyebrow}</p>{/if}
 					{#if has(heading)}
-						<svelte:element this={headingLevel} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
+						<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
-					{#if has(lead)}<p class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
 				</div>
 			{/if}
 			{#if hasActions}
 				<div class="cta__actions">
 					{#if has(primaryLabel)}
-						<SoLink link={primaryLink} appearance="light" class="cta__primary">{primaryLabel}</SoLink>
+						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="light" class="cta__primary">{primaryLabel}</SoLink>
 					{/if}
 					{#if has(secondaryLabel)}
-						<SoLink link={secondaryLink} appearance="text" class="cta__secondary">{secondaryLabel}</SoLink>
+						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class="cta__secondary">{secondaryLabel}</SoLink>
 					{/if}
 				</div>
 			{/if}

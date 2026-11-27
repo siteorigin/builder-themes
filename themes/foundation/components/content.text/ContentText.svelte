@@ -13,6 +13,7 @@
 		body = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -26,13 +27,13 @@
 	<div class="text__inner">
 		{#if has(eyebrow) || has(heading)}
 			<div class="text__intro">
-				{#if has(eyebrow)}<p class="text__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="text__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 			</div>
 		{/if}
-		{#if has(body)}<SoRichText value={body} class={['text__body', so_o?.body]} />{/if}
+		{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['text__body', so_o?.body]} />{/if}
 	</div>
 </section>
 

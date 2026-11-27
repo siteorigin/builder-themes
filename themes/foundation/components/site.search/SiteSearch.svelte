@@ -21,6 +21,7 @@
 		emptyMessage = '',
 		noResultsMessage = '',
 		variant_tone = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -126,9 +127,9 @@
 	<div class="so-search__inner">
 		{#if hasIntro}
 			<div class="so-search__intro">
-				{#if has(eyebrow)}<p class="so-search__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}<h2 class="so-search__heading" id={uid + '-heading'}>{heading}</h2>{/if}
-				{#if has(lead)}<p class="so-search__lead">{lead}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="so-search__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}<h2 data-so-text={so_text?.('heading')} class="so-search__heading" id={uid + '-heading'}>{heading}</h2>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="so-search__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		<div class="so-search__body">

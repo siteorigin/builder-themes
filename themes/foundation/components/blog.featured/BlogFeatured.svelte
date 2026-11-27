@@ -18,6 +18,7 @@
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -31,11 +32,11 @@
 	<div class="featured-post__inner">
 		{#if hasIntro}
 			<div class="featured-post__intro">
-				{#if has(eyebrow)}<p class="featured-post__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured-post__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p class="featured-post__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="featured-post__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		{#each entries as item (item.id)}
