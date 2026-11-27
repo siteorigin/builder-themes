@@ -7,14 +7,14 @@ const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '
  * Where a section paints a dark or brand ground, the colours drawn straight on it (focus rings, links, text buttons,
  * check marks and the primary button's fill) switch to the ground's own text colour, which the theme keeps readable
  * there. Sections and the light cards inside them start afresh, so a white card in a dark section keeps the theme's
- * colours. The cards are known by their list-item part names (features and testimonials cards, pricing plans,
- * contact methods), which a copy of the section keeps, in the part class the generator writes first; the sections'
+ * colours. The cards are known by their list-item part names (features cards, contact methods) or by so-surface (pricing
+ * plans), which a copy of the section keeps, in the part class the generator writes first; the sections'
  * transparent listing cards are not list items, and a code component's own list items keep the ground's colours.
  * A Call to action, whose tone paints its panel rather than its band, sets these on its own panel.
  * All three lists match with no specificity, in this order: light, dark, brand.
  */
 const SURFACES = `:where(
-  [class*='--tone-'], li[class^='so-']:is(${ends('__card')}, ${ends('__plan')}, ${ends('__method')}), .so-surface,
+  [class*='--tone-'], li[class^='so-']:is(${ends('__card')}, ${ends('__method')}), .so-surface,
   .so-header, .so-form, .so-search, .so-video-section, .so-overlay
 ) { --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; }
 :where(
@@ -54,13 +54,12 @@ const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .join(',\n');
 
 /**
- * Every tab's panel shown at once, each under its tab's label, without the row of tabs, and Pricing's billing switch
- * left out (each price says which period it is for): in print, and on screen inside `root` where no script runs.
+ * Every tab's panel shown at once, each under its tab's label, without the row of tabs: in print, and on screen inside
+ * `root` where no script runs. (Pricing's billing switch leaves itself out in both, in its own styles.)
  */
 const ALL_PANELS = (root = '') => {
   const r = root ? `${root} ` : '';
   return `  ${r}.so-tablist:not(#so-print) { display: none !important; }
-  ${r}section:has(:is([class*='__monthly-price-row'], [class*='__annual-price-row'])) .so-choice-group:is([class$='__switch'], [class*='__switch ']):not(#so-print) { display: none !important; }
   ${r}[role='tabpanel'][data-tab-label]:not([data-tab-label=''])::before {
     content: attr(data-tab-label); display: block; grid-column: 1 / -1; flex-basis: 100%;
     margin-block-end: 0.5em; font-weight: 600;
@@ -317,9 +316,9 @@ details[open] > summary .so-icon { transform: rotate(45deg); }
 
 .so-container { width: 100%; max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); margin-inline: auto; padding-inline: var(--so-container-gutter); }
 
-/* Where scripts never run, a component's tabs and Pricing's billing switch would do nothing. The generator then shows
-   every tab's panel and every period's price (its rules hide them only under <html class="so-js">, which a script of
-   the page's own sets), laid out as printed, and the controls are left out. */
+/* Where scripts never run, a component's tabs would do nothing. The generator then shows every tab's panel (its rules
+   hide them only under <html class="so-js">, which a script of the page's own sets), laid out as printed, and the tabs
+   are left out. */
 @media not print {
 ${ALL_PANELS(':root:not(.so-js)')}
 }
@@ -344,9 +343,8 @@ ${ALL_PANELS(':root:not(.so-js)')}
   .so-action--image::after { display: none; }
   .so-header:not(#so-print) { position: static !important; }
   /* A component's tabs print every panel (the generated rule hiding the others applies on screen only), each under
-     its tab's label, so the row of tabs is left out. Pricing's billing switch (in any copy of it, a section with
-     billing prices) is left out too: each price prints with its own billing note. Any other group of buttons prints,
-     since its labels may say what the page does not. */
+     its tab's label, so the row of tabs is left out. A group of buttons prints, since its labels may say what the
+     page does not, unless its component leaves it out (Pricing's billing switch: the price printed names its period). */
 ${ALL_PANELS()}
   /* What stays in view on screen while content beside it scrolls (a pinned column) prints in its place, the columns
      one after the other, however wide the sheet: in any copy of the section, by the option's and the elements' class
