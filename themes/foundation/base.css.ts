@@ -31,15 +31,6 @@ const SURFACES = `:where(
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
 }`;
 
-/**
- * The Services grid's pinned heading beside its cards (its "sticky-split" layout, whose class the styled elements carry
- * too), and Steps with pictures' two columns, known by its own layout element and the columns directly inside it (no
- * :has(), so every browser that prints a site applies them).
- */
-const PINNED = ends('--layout-sticky-split');
-const PINNED_SPLIT = `${PINNED}${ends('__inner')}`;
-const PINNED_HEADING = `${PINNED}${ends('__intro')}`;
-const STEPS_LAYOUT = ends('__steps-layout');
 /** Split layout's columns, in any copy of it, and its Secondary column while it is pinned. */
 const SPLIT_COLUMNS = ':is(' + ends('__split-primary') + ', ' + ends('__split-secondary') + ')';
 const PINNED_SECONDARY = `${ends('--sticky-pin-secondary')}${ends('__split-secondary')}`;
@@ -326,9 +317,6 @@ details[open] > summary .so-icon { transform: rotate(45deg); }
 
 .so-container { width: 100%; max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); margin-inline: auto; padding-inline: var(--so-container-gutter); }
 
-/* A Services grid with its heading pinned beside the cards, whose heading was cleared, gives the cards the whole row. */
-${PINNED_SPLIT}:has(> ${ends('__grid')}):not(:has(> ${ends('__intro')})) { grid-template-columns: minmax(0, 1fr); }
-
 /* Where scripts never run, a component's tabs and Pricing's billing switch would do nothing. The generator then shows
    every tab's panel and every period's price (its rules hide them only under <html class="so-js">, which a script of
    the page's own sets), laid out as printed, and the controls are left out. */
@@ -360,14 +348,10 @@ ${ALL_PANELS(':root:not(.so-js)')}
      billing prices) is left out too: each price prints with its own billing note. Any other group of buttons prints,
      since its labels may say what the page does not. */
 ${ALL_PANELS()}
-  /* What stays in view on screen while content beside it scrolls (a section's heading beside its cards, steps beside
-     their picture) prints in its place, the columns one after the other, however wide the sheet: in any copy of the
-     section, by the option's and the elements' class endings. */
-  ${PINNED_SPLIT}:not(#so-print), ${STEPS_LAYOUT}:not(#so-print) { grid-template-columns: minmax(0, 1fr) !important; }
-  ${PINNED_HEADING}:not(#so-print) { position: static !important; inset: auto !important; }
+  /* What stays in view on screen while content beside it scrolls (a pinned column) prints in its place, the columns
+     one after the other, however wide the sheet: in any copy of the section, by the option's and the elements' class
+     endings. */
   ${PINNED_SECONDARY}:not(#so-print) { position: static !important; inset: auto !important; }
-  ${STEPS_LAYOUT} > ${ends('__media-stage')}:not(#so-print) { position: static !important; inset: auto !important; }
-  ${STEPS_LAYOUT} > ${ends('__steps-stage')}:not(#so-print) { order: 0 !important; }
   /* Where the sheet has room: a heading, or a section's heading group (eyebrow, heading and lead, in any copy of
      the section), stays with what follows it, and short units (a plan, a contact method, a question and its
      answer, a gallery image and its caption, the contact form) stay whole. */
