@@ -35,11 +35,6 @@ const SURFACES = `:where(
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
 }`;
 
-/**
- * Steps with pictures' two columns, known by its own layout element and the columns directly inside it (no :has(), so
- * every browser that prints a site applies them).
- */
-const STEPS_LAYOUT = ends('__steps-layout');
 /** Split layout's columns, in any copy of it, and its Secondary column while it is pinned. */
 const SPLIT_COLUMNS = ':is(' + ends('__split-primary') + ', ' + ends('__split-secondary') + ')';
 const PINNED_SECONDARY = `${ends('--sticky-pin-secondary')}${ends('__split-secondary')}`;
@@ -357,13 +352,10 @@ ${ALL_PANELS(':root:not(.so-js)')}
      billing prices) is left out too: each price prints with its own billing note. Any other group of buttons prints,
      since its labels may say what the page does not. */
 ${ALL_PANELS()}
-  /* What stays in view on screen while content beside it scrolls (steps beside their picture, a pinned column)
-     prints in its place, the columns one after the other, however wide the sheet: in any copy of the
-     section, by the option's and the elements' class endings. */
-  ${STEPS_LAYOUT}:not(#so-print) { grid-template-columns: minmax(0, 1fr) !important; }
+  /* What stays in view on screen while content beside it scrolls (a pinned column) prints in its place, the columns
+     one after the other, however wide the sheet: in any copy of the section, by the option's and the elements' class
+     endings. */
   ${PINNED_SECONDARY}:not(#so-print) { position: static !important; inset: auto !important; }
-  ${STEPS_LAYOUT} > ${ends('__media-stage')}:not(#so-print) { position: static !important; inset: auto !important; }
-  ${STEPS_LAYOUT} > ${ends('__steps-stage')}:not(#so-print) { order: 0 !important; }
   /* Where the sheet has room: a heading, or a section's heading group (eyebrow, heading and lead, in any copy of
      the section), stays with what follows it, and short units (a plan, a contact method, a question and its
      answer, a gallery image and its caption, the contact form) stay whole. */
