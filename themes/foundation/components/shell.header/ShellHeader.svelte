@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Site header with a working, accessible mobile menu.
-	 * Foundation theme code component. Props are edited in SiteOrigin Builder.
+	 * Site header: the brand, the site's links (a link can hold a submenu) and one action, folding into a phone menu
+	 * on a phone or wherever the row cannot hold them on one line, with an optional notice above. Sticky by default.
 	 */
 	import { onMount, tick, untrack } from 'svelte';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
@@ -24,6 +24,8 @@
 		notice = '',
 		noticeLabel = '',
 		noticeLink = null,
+		so_o = undefined,
+		so_id = undefined,
 		class: className = ''
 	} = $props();
 
@@ -404,7 +406,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', className]} bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', so_o?.root, className]} id={so_id} bind:this={header}>
 	{#if noticeText}
 		<div class="so-header__notice">
 			<div class="so-header__notice-inner">
@@ -413,12 +415,13 @@
 							>{noticeWords.last}{#if noticeLinkText}<span class="so-header__notice-dot" aria-hidden="true">·</span>{/if}</span
 						></span
 					>{#if noticeLinkText}<wbr /><a
+							class="so-header__notice-action"
 							href={href(noticeLink)}
 							target={noticeLink.newTab ? '_blank' : undefined}
 							rel={relOf(noticeLink)}
 							onclick={chose}
 							><span class="so-header__notice-link"
-								><span>{noticeLinkText}</span>&#8288;<svg class="so-header__notice-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+								><span class="so-header__notice-words">{noticeLinkText}</span>&#8288;<svg class="so-header__notice-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
 									><path d="M3 8h10M9 4l4 4-4 4" /></svg
 								></span
 							></a
@@ -435,7 +438,7 @@
 				<SoImage image={nameShown ? { ...logo, decorative: true } : logo} class={`so-header__logo so-header__logo--${logoBox}`} sizes={logoSizes} eager />
 			{/if}
 			{#if nameShown}
-				<span>{name}</span>
+				<span class="so-header__name">{name}</span>
 			{/if}
 		</a>
 
@@ -445,7 +448,7 @@
 		{#if hasMenu}
 		<details class="so-header__menu" bind:this={menu} ontoggle={() => (openSub = null)}>
 			<summary bind:this={toggle} class="so-header__toggle" aria-controls="so-site-nav">
-				<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+				<svg class="so-header__toggle-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
 					<path class="so-header__icon-open" d="M4 7h16M4 12h16M4 17h16" />
 					<path class="so-header__icon-close" d="M6 6l12 12M18 6L6 18" />
 				</svg>
@@ -458,7 +461,7 @@
 			<ul class="so-header__list">
 				{#each groups as { item, children } (item.id)}
 					{#if children.length}
-						<li class={['so-header__group', (isCurrent(item.link) || children.some((c) => isCurrent(c.link))) && 'so-header__group--current']} onfocusout={(e) => onGroupFocusout(e, item.id)}>
+						<li class={['so-header__item', 'so-header__group', (isCurrent(item.link) || children.some((c) => isCurrent(c.link))) && 'so-header__group--current']} onfocusout={(e) => onGroupFocusout(e, item.id)}>
 							{@render menuLink(item)}
 							<button
 								type="button"
@@ -469,7 +472,7 @@
 								onkeydown={(e) => onSubToggleKeydown(e, item.id)}
 							>
 								<span class="so-visually-hidden">{fill(text().submenu, { link: item.label })}</span>
-								<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+								<svg class="so-header__sub-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
 									<path d="M4 6l4 4 4-4" />
 								</svg>
 							</button>
@@ -480,7 +483,7 @@
 							</ul>
 						</li>
 					{:else}
-						<li class={isCurrent(item.link) ? 'so-header__item--current' : undefined}>{@render menuLink(item)}</li>
+						<li class={['so-header__item', isCurrent(item.link) && 'so-header__item--current']}>{@render menuLink(item)}</li>
 					{/if}
 				{/each}
 			</ul>
@@ -503,12 +506,13 @@
      of the page nor closes the menu, and a submenu under it still opens from its button. -->
 {#snippet menuLink(item)}
 	<a
+		class="so-header__link"
 		href={href(item.link)}
 		download={download(item.link)}
 		target={item.link?.newTab ? '_blank' : undefined}
 		rel={relOf(item.link)}
 		aria-current={isCurrent(item.link) ? 'page' : undefined}
-		onclick={href(item.link) ? chose : undefined}><span class="so-header__label" data-label={item.label}><span>{item.label}</span></span></a
+		onclick={href(item.link) ? chose : undefined}><span class="so-header__label" data-label={item.label}><span class="so-header__label-text">{item.label}</span></span></a
 	>
 {/snippet}
 
@@ -518,52 +522,55 @@
 		--so-header-sub-toggle: 28px;
 		/* A bar link's inline padding: the room each pill takes beside its words, narrower on a tablet's shorter row. */
 		--so-header-link-x: var(--so-space-sm);
+		/* Its own light ground: the theme's colours for what is drawn straight on it. */
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
 		position: relative;
 		z-index: 50;
+		border-block-end: 1px solid color-mix(in srgb, var(--so-color-border) 70%, transparent);
 		background: var(--so-color-background);
 		/* Everything inside takes its colour from here, so one colour change reaches the whole header. */
 		color: var(--so-color-text);
-		border-bottom: 1px solid color-mix(in srgb, var(--so-color-border) 70%, transparent);
 	}
-	.so-header--sticky {
+	.so-header:where(.so-header--sticky) {
 		position: sticky;
 		/* Pinned by the brand row: a notice above it scrolls away with the page (publishOffset measures it). */
-		top: calc(-1 * var(--so-header-notice, 0px));
+		inset-block-start: calc(-1 * var(--so-header-notice, 0px));
 	}
 	/* The phone menu takes the header's own background and text colour (see the phone rules), so a colour set on
 	   the header reaches the menu too. A submenu's panel, which hangs over the page on wider screens, takes the
-	   header's surface. */
-	.so-header--surface,
-	.so-header--surface .so-header__sub {
+	   header's surface (see .so-header__sub). */
+	.so-header:where(.so-header--surface-surface) {
 		background: var(--so-color-surface);
 	}
-	.so-header--subtle,
-	.so-header--subtle .so-header__sub {
+	.so-header:where(.so-header--surface-subtle) {
 		background: var(--so-color-surface-alt);
 	}
-	.so-header--inverse,
-	.so-header--inverse .so-header__sub {
+	/* Dark: what is drawn straight on it (focus rings, the current link's mark, the action) takes its light ink. */
+	.so-header:where(.so-header--surface-inverse) {
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		border-color: transparent;
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	.so-header--inverse,
-	.so-header--inverse .so-header__nav,
-	.so-header--inverse .so-header__sub {
-		border-color: transparent;
-	}
+
 	/* The notice spans the header's full width above the brand row. On a phone its words wrap and push the row
 	   (and the menu that hangs from the header's bottom edge) down, so it never covers the menu button, and it
 	   scrolls away with the page while the brand row stays (see .so-header--sticky). Its brand colour is painted
 	   over the page colour over white, as the theme's contrast check measures Text on brand on Brand, whatever
 	   the header's own background. */
 	.so-header__notice {
-		background: linear-gradient(var(--so-color-brand), var(--so-color-brand)), linear-gradient(var(--so-color-background), var(--so-color-background)) #fff;
+		background: linear-gradient(var(--so-color-brand), var(--so-color-brand)), linear-gradient(var(--so-color-background), var(--so-color-background)) white;
 		color: var(--so-color-on-brand);
 	}
 	.so-header__notice-inner {
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
-		margin: 0 auto;
-		padding: 12px var(--so-container-gutter);
+		margin-inline: auto;
+		padding-block: 12px;
+		padding-inline: var(--so-container-gutter);
 	}
 	/* PageSugar's announcement bar: one sentence, then a dot and the link with its arrow, centred on the band and
 	   balanced when it wraps. A notice too long for one line is a short paragraph instead, its lines starting on one
@@ -577,12 +584,12 @@
 		text-align: center;
 		text-wrap: balance;
 	}
-	.so-header__notice-text--long {
+	.so-header__notice-text:where(.so-header__notice-text--long) {
 		max-width: 32em;
 		text-align: start;
 		text-wrap: pretty;
 	}
-	.so-header__notice-text:lang(ja) {
+	.so-header__notice-text:where(:lang(ja)) {
 		word-break: auto-phrase;
 	}
 	.so-header__notice-last {
@@ -595,16 +602,14 @@
 	/* The link, in the band's ink at the title weight with an arrow that leans forward under the pointer, needs no
 	   resting underline: the underline comes with the hover. It keeps its line's height, and the band's padding
 	   holds a 44 px target. The arrow is joined to the last word, so it never starts a line alone. */
-	.so-header__notice a {
-		padding: 14px 12px;
+	.so-header__notice-action {
 		margin-inline-end: -12px;
+		padding-block: 14px;
+		padding-inline: 12px;
 		color: inherit;
 		font-weight: 600;
 		text-decoration: none;
 		text-underline-offset: 0.22em;
-	}
-	.so-header__notice a:hover .so-header__notice-link > span {
-		text-decoration: underline;
 	}
 	.so-header__notice-arrow {
 		display: inline-block;
@@ -613,40 +618,29 @@
 		margin-inline-start: 0.25rem;
 		vertical-align: -0.125em;
 	}
-	.so-header__notice-arrow:dir(rtl) {
+	.so-header__notice-arrow:where(:dir(rtl)) {
 		scale: -1 1;
 	}
-	@media (prefers-reduced-motion: no-preference) {
-		.so-header__notice-arrow {
-			transition: translate 150ms cubic-bezier(0.2, 0, 0, 1);
-		}
-		.so-header__notice a:hover .so-header__notice-arrow {
-			translate: 2px 0;
-		}
-		.so-header__notice a:hover .so-header__notice-arrow:dir(rtl) {
-			translate: -2px 0;
-		}
-	}
 	/* Long, or on a phone, the link takes a row of its own under the words, 44 px tall, and the dot goes. */
-	.so-header__notice-text--long .so-header__notice-dot {
+	:where(.so-header__notice-text--long) .so-header__notice-dot {
 		display: none;
 	}
-	.so-header__notice-text--long a {
+	:where(.so-header__notice-text--long) .so-header__notice-action {
 		display: flex;
-		width: fit-content;
 		align-items: center;
+		width: fit-content;
 		min-height: 44px;
 		margin-block-end: -12px;
 		margin-inline-start: -12px;
 		padding-block: 0;
 	}
-	/* The theme's focus colour can match the band (or nearly): the outline takes the band's text colour instead. */
-	/* The link's box reaches the band's edges, so its ring is drawn round its words and arrow instead, and stays on the
+	/* The theme's focus colour can match the band (or nearly): the outline takes the band's text colour instead. The
+	   link's box reaches the band's edges, so its ring is drawn round its words and arrow instead, and stays on the
 	   band. */
-	.so-header__notice a:focus-visible {
+	.so-header__notice-action:where(:focus-visible) {
 		outline: none;
 	}
-	.so-header__notice a:focus-visible > .so-header__notice-link {
+	:where(.so-header__notice-action:focus-visible) > .so-header__notice-link {
 		outline: 2px solid currentColor;
 		outline-offset: 3px;
 		border-radius: 2px;
@@ -664,6 +658,7 @@
 		padding-block: var(--so-space-sm);
 		padding-inline: var(--so-container-gutter);
 	}
+
 	.so-header__brand {
 		/* The logo's height at its size; the gap between it and the name is about a third of it (brand-lockup-01). */
 		--so-header-mark: 34px;
@@ -683,68 +678,54 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-decoration: none;
 	}
-	.so-header__brand--small {
+	.so-header__brand:where(.so-header__brand--small) {
 		--so-header-mark: 26px;
 		gap: 8px;
 	}
-	.so-header__brand--large {
+	.so-header__brand:where(.so-header__brand--large) {
 		--so-header-mark: 46px;
 		gap: 16px;
 	}
 	/* With a logo and the name, one line of the name is padded to the logo's height, so the two centre on each other
 	   and the logo stays level with the first line when a long name wraps. The link's own padding makes up the 44 px
 	   target a small logo leaves. */
-	.so-header__brand--lockup {
+	.so-header__brand:where(.so-header__brand--lockup) {
 		align-items: flex-start;
 		min-height: 0;
 		padding-block: max(0px, calc((44px - var(--so-header-mark)) / 2));
 	}
-	.so-header__brand--lockup > span {
+	/* On a narrow phone a logo shrinks, letterboxed, to leave the menu and the switch their room: only once the name
+	   beside it has wrapped as far as it can (it gives up its room first), so a logo that fits keeps its size. */
+	.so-header__name {
+		flex-shrink: 1000;
+	}
+	:where(.so-header__brand--lockup) > .so-header__name {
 		padding-block: max(0px, calc((var(--so-header-mark) - 1.2em) / 2));
 	}
-	/* Under the pointer the name softens a step, the logo as it is; pressed, the lockup gives a little. */
-	.so-header__brand > span {
-		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
-	}
-	.so-header__brand:hover > span {
-		color: color-mix(in srgb, currentColor 72%, transparent);
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		.so-header__brand {
-			transition: scale 80ms cubic-bezier(0.2, 0, 0, 1);
-		}
-		.so-header__brand:active {
-			scale: 0.98;
-		}
-	}
 	/* A name in Chinese, Japanese or Korean breaks between phrases, never inside a word. */
-	.so-header__brand > span:is(:lang(zh), :lang(ja), :lang(ko)) {
+	.so-header__name:where(:lang(zh), :lang(ja), :lang(ko)) {
 		line-break: strict;
 		word-break: keep-all;
 	}
-	.so-header__brand > span:lang(ja) {
+	.so-header__name:where(:lang(ja)) {
 		word-break: auto-phrase;
 	}
-	/* On a narrow phone a logo shrinks, letterboxed, to leave the menu and the switch their room: only once the name
-	   beside it has wrapped as far as it can (it gives up its room first), so a logo that fits keeps its size. */
-	.so-header__brand > :global(span) {
-		flex-shrink: 1000;
-	}
-	.so-header__brand :global(.so-header__logo) {
+	:where(.so-header__brand) :global(.so-header__logo) {
 		width: auto;
 		min-width: 0;
 		max-width: 160px;
 		height: 34px;
 		object-fit: contain;
 	}
-	.so-header__brand :global(.so-header__logo--small) {
+	:where(.so-header__brand) :global(.so-header__logo--small) {
 		max-width: 130px;
 		height: 26px;
 	}
-	.so-header__brand :global(.so-header__logo--large) {
+	:where(.so-header__brand) :global(.so-header__logo--large) {
 		max-width: 220px;
 		height: 46px;
 	}
+
 	/* The menu button keeps its whole 44 × 44 target beside the brand, however long the name: the brand wraps instead.
 	   Pulled out by its own padding, so the icon ends on the page's edge. */
 	.so-header__menu {
@@ -760,23 +741,24 @@
 		height: 44px;
 		border-radius: var(--so-radius-sm);
 		color: inherit;
-		transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
-	.so-header__toggle:hover,
-	.so-header__menu[open] .so-header__toggle {
+	:where(.so-header__menu[open]) .so-header__toggle {
 		background: color-mix(in srgb, currentColor 6%, transparent);
 	}
-	.so-header__toggle svg {
+	.so-header__toggle-icon {
 		width: 24px;
 		height: 24px;
 	}
-	.so-header__icon-close,
-	.so-header__menu[open] .so-header__icon-open {
+	.so-header__icon-close {
 		display: none;
 	}
-	.so-header__menu[open] .so-header__icon-close {
+	:where(.so-header__menu[open]) .so-header__icon-open {
+		display: none;
+	}
+	:where(.so-header__menu[open]) .so-header__icon-close {
 		display: inline;
 	}
+
 	/* The links stand the full height of the row, so the mark under the current one sits on the header's hairline. */
 	.so-header__nav {
 		display: flex;
@@ -797,10 +779,10 @@
 		gap: 2px;
 		margin-inline-start: calc(-1 * var(--so-header-link-x));
 	}
-	.so-header__list:last-child {
+	.so-header__list:where(:last-child) {
 		margin-inline-end: calc(-1 * var(--so-header-link-x));
 	}
-	.so-header__list > li {
+	.so-header__item {
 		position: relative;
 		display: flex;
 		align-items: center;
@@ -822,28 +804,22 @@
 	}
 	/* Each link is a quiet pill: muted at rest, the header's ink and a faint fill on hover. The fill shows where the
 	   click lands without drawing a line under a navigation label. */
-	.so-header__nav ul a {
+	.so-header__link {
 		display: block;
-		padding: var(--so-space-xs) var(--so-header-link-x);
+		padding-block: var(--so-space-xs);
+		padding-inline: var(--so-header-link-x);
 		border-radius: var(--so-radius-sm);
 		color: color-mix(in srgb, currentColor 72%, transparent);
 		font-size: 0.95rem;
 		font-weight: 500;
 		line-height: 1.35;
 		text-decoration: none;
-		transition:
-			color 150ms cubic-bezier(0.2, 0, 0, 1),
-			background-color 150ms cubic-bezier(0.2, 0, 0, 1);
-	}
-	.so-header__nav ul a[href]:hover {
-		background: color-mix(in srgb, currentColor 6%, transparent);
-		color: inherit;
 	}
 	/* The current page, or the section holding it, is set in the ink at the title weight. Every label reserves its
 	   heavier width (an invisible copy at that weight sharing its cell), so marking another page never moves the
 	   links after it. */
-	.so-header__nav ul a[aria-current='page'],
-	.so-header__nav .so-header__group--current > a {
+	.so-header__link:where([aria-current='page']),
+	:where(.so-header__group--current) > .so-header__link {
 		color: inherit;
 		font-weight: 600;
 	}
@@ -852,36 +828,36 @@
 		justify-items: start;
 		min-width: 0;
 	}
-	.so-header__label > span,
-	.so-header__label::before {
+	.so-header__label-text {
 		grid-area: 1 / 1;
 	}
 	.so-header__label::before {
 		content: attr(data-label);
+		grid-area: 1 / 1;
 		height: 0;
 		overflow: hidden;
 		visibility: hidden;
 		font-weight: 600;
 	}
 	/* The current page (or the section holding it) is a 2 px rule standing on the header's bottom hairline, under the
-	   link's words. A border, so forced colours keep it. */
-	.so-header__item--current::after,
-	.so-header__group--current::after {
+	   link's words. A border, so forced colours keep it. Under a section's link, it ends where the words do, before
+	   the submenu button. */
+	.so-header__item:where(.so-header__item--current, .so-header__group--current)::after {
 		content: '';
 		position: absolute;
 		inset-inline: var(--so-header-link-x);
-		bottom: -1px;
-		border-bottom: 2px solid var(--so-surface-ink, var(--so-color-brand));
+		inset-block-end: -1px;
+		border-block-end: 2px solid var(--so-surface-ink, var(--so-color-brand));
 	}
-	/* Under a section's link, it ends where the words do, before the submenu button. */
-	.so-header__group--current::after {
+	.so-header__item:where(.so-header__group--current)::after {
 		inset-inline-end: calc(var(--so-header-sub-toggle) + 4px);
 	}
+
 	/* A link with others under it: the link, then a button that shows them in a panel hanging below it. */
 	.so-header__group {
 		gap: 0;
 	}
-	.so-header__list > .so-header__group > a {
+	:where(.so-header__group) > .so-header__link {
 		padding-inline-end: 4px;
 	}
 	.so-header__sub-toggle {
@@ -896,37 +872,23 @@
 		background: transparent;
 		color: color-mix(in srgb, currentColor 72%, transparent);
 		cursor: pointer;
-		transition:
-			color 150ms cubic-bezier(0.2, 0, 0, 1),
-			background-color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
-	.so-header__sub-toggle:hover,
-	.so-header__sub-toggle[aria-expanded='true'] {
+	.so-header__sub-toggle:where([aria-expanded='true']) {
 		background: color-mix(in srgb, currentColor 6%, transparent);
 		color: inherit;
 	}
-	/* Pressed, a step deeper and quicker, over the hover and the open state alike. */
-	.so-header__nav ul a[href]:active,
-	.so-header__nav .so-header__sub-toggle:active,
-	.so-header__menu .so-header__toggle:active {
-		background: color-mix(in srgb, currentColor 11%, transparent);
-		transition-duration: 80ms;
-	}
-	.so-header__sub-toggle svg {
+	.so-header__sub-icon {
 		width: 16px;
 		height: 16px;
-		transition: transform 150ms cubic-bezier(0.4, 0, 1, 1);
 	}
-	.so-header__sub-toggle[aria-expanded='true'] svg {
+	:where(.so-header__sub-toggle[aria-expanded='true']) .so-header__sub-icon {
 		transform: rotate(180deg);
-		transition-duration: 200ms;
-		transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 	}
 	/* The one raised surface: a compact panel with the popover shadow, 8 px below the header, pulled back by its own
 	   padding so the rows' words start under the link's. Rows round to the panel's corner less its padding. */
 	.so-header__sub {
 		position: absolute;
-		top: calc(100% + var(--so-space-xs));
+		inset-block-start: calc(100% + var(--so-space-xs));
 		inset-inline-start: calc(var(--so-header-link-x) - var(--so-space-xs) - var(--so-space-sm));
 		z-index: 1;
 		display: flex;
@@ -937,42 +899,49 @@
 		max-height: min(70vh, 480px);
 		overflow-y: auto;
 		padding: var(--so-space-xs);
-		background: var(--so-color-background);
-		color: var(--so-color-text);
 		border: 1px solid var(--so-color-border);
 		border-radius: var(--so-radius-md);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
 		box-shadow: var(--so-shadow-md);
 	}
+	:where(.so-header--surface-surface) .so-header__sub {
+		background: var(--so-color-surface);
+	}
+	:where(.so-header--surface-subtle) .so-header__sub {
+		background: var(--so-color-surface-alt);
+	}
 	/* On the dark header a black shadow vanishes: the panel steps one tone lighter, with a ring and a top highlight. */
-	.so-header--inverse .so-header__sub {
+	:where(.so-header--surface-inverse) .so-header__sub {
+		border-color: transparent;
 		background: color-mix(in srgb, var(--so-color-inverse) 94%, var(--so-color-on-inverse));
 		color: var(--so-color-on-inverse);
-		border-color: transparent;
 		box-shadow:
 			0 0 0 1px color-mix(in srgb, var(--so-color-on-inverse) 12%, transparent),
 			inset 0 1px 0 color-mix(in srgb, var(--so-color-on-inverse) 8%, transparent);
 	}
-	/* The last link's panel opens back from its end edge (leftwards, or rightwards on a right-to-left page), so it
-	   stays inside the window; a long one scrolls. */
-	.so-header__list > .so-header__group:last-child .so-header__sub,
-	.so-header__list > .so-header__group > .so-header__sub--end {
+	/* The last link's panel, or one that would cross the window's end edge (the script marks it), opens back from its
+	   end edge (leftwards, or rightwards on a right-to-left page), so it stays inside the window; a long one scrolls. */
+	:where(.so-header__group:last-child) > .so-header__sub,
+	.so-header__sub:where(:global(.so-header__sub--end)) {
 		inset-inline-start: auto;
 		inset-inline-end: calc(-1 * var(--so-space-xs));
 	}
-	.so-header__sub[hidden] {
+	.so-header__sub:where([hidden]) {
 		display: none;
 	}
-	.so-header__nav .so-header__sub a {
-		padding: var(--so-space-xs) var(--so-space-sm);
+	:where(.so-header__sub) .so-header__link {
+		padding-block: var(--so-space-xs);
+		padding-inline: var(--so-space-sm);
 		border-radius: max(0px, calc(var(--so-radius-md) - var(--so-space-xs)));
 		color: inherit;
 		overflow-wrap: anywhere;
 	}
-	.so-header__nav .so-header__sub a[aria-current='page'] {
+	:where(.so-header__sub) .so-header__link:where([aria-current='page']) {
 		background: color-mix(in srgb, currentColor 8%, transparent);
 		font-weight: 600;
 	}
-	/* Opens over 200 ms from 4 px above on the enter curve, and closes faster on the exit curve. */
+	/* The panel opens over 200 ms from 4 px above on the enter curve, and closes faster on the exit curve. */
 	@media (prefers-reduced-motion: no-preference) {
 		.so-header__sub {
 			transition:
@@ -980,25 +949,27 @@
 				translate 150ms cubic-bezier(0.4, 0, 1, 1),
 				display 150ms allow-discrete;
 		}
-		.so-header__sub:not([hidden]) {
+		.so-header__sub:where(:not([hidden])) {
 			transition-duration: 200ms;
 			transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 		}
-		.so-header__sub[hidden] {
+		.so-header__sub:where([hidden]) {
 			opacity: 0;
 			translate: 0 -4px;
 		}
 		@starting-style {
-			.so-header__sub:not([hidden]) {
+			.so-header__sub:where(:not([hidden])) {
 				opacity: 0;
 				translate: 0 -4px;
 			}
 		}
 	}
+
 	.so-header__cta {
 		align-self: center;
 		min-height: 40px;
-		padding: 0.55em 1.15em;
+		padding-block: 0.55em;
+		padding-inline: 1.15em;
 		font-size: 0.92rem;
 	}
 	/* Under a finger (a tablet, a touch laptop) every control in the bar clears 44 px. */
@@ -1006,7 +977,7 @@
 		.so-header {
 			--so-header-sub-toggle: 44px;
 		}
-		.so-header__list > li > a {
+		:where(.so-header__item) > .so-header__link {
 			display: flex;
 			align-items: center;
 			min-height: 44px;
@@ -1017,21 +988,21 @@
 	}
 
 	/* For a moment, while the script measures it (measureFit): the row as wide as everything in it needs, on one line. */
-	.so-header--measure .so-header__inner {
+	:where(.so-header--measure) > .so-header__inner {
 		width: max-content;
 		max-width: none;
 	}
-	.so-header--measure .so-header__brand,
-	.so-header--measure .so-header__brand > :global(span) {
+	:where(.so-header--measure) .so-header__brand,
+	:where(.so-header--measure) .so-header__name {
 		flex-shrink: 0;
 	}
-	.so-header--measure .so-header__brand > :global(span),
-	.so-header--measure .so-header__nav ul a,
-	.so-header--measure .so-header__cta {
+	:where(.so-header--measure) .so-header__name,
+	:where(.so-header--measure) .so-header__link,
+	:where(.so-header--measure) .so-header__cta {
 		white-space: nowrap;
 	}
-	.so-header--measure .so-header__nav,
-	.so-header--measure .so-header__list {
+	:where(.so-header--measure) .so-header__nav,
+	:where(.so-header--measure) .so-header__list {
 		flex-wrap: nowrap;
 	}
 
@@ -1044,10 +1015,10 @@
 		.so-header__notice-dot {
 			display: none;
 		}
-		.so-header__notice a {
+		.so-header__notice-action {
 			display: flex;
-			width: fit-content;
 			align-items: center;
+			width: fit-content;
 			min-height: 44px;
 			margin-block-end: -12px;
 			margin-inline-start: -12px;
@@ -1055,17 +1026,27 @@
 		}
 	}
 
-	/* Matches the phone breakpoint used by every other component (MEDIA_QUERIES.phone). */
+	/*
+	 * The menu, on a phone (the phone breakpoint every other component uses, MEDIA_QUERIES.phone) and wider while
+	 * the row cannot hold everything on one line (the compact header, see measureFit): the same rules twice, once
+	 * under each condition. An opaque panel (navigation text over a blurred page fails contrast) hanging from the
+	 * brand row, with the drawer's craft: large rows the full width, the submenus open in place, and the action at
+	 * the foot. Its rows are pulled out by their own padding, so their words start on the brand's edge. The menu
+	 * hangs from a sticky header, so the page cannot scroll to it: when enlarged text or a short screen makes it
+	 * taller than the space below the header's brand row (a notice above that row scrolls away with the page), it
+	 * scrolls on its own. It takes the header's own background, which the row passes on, and its links inherit the
+	 * header's text colour, so whatever colours the header has, the menu reads the same. Top-level pages are in the
+	 * ink at a larger size; the pages under them muted and regular, so the two levels read apart; each row is at
+	 * least 44 px tall. A submenu opens in place, indented under its link, at once (so the rows below never wait on
+	 * a fade); its button is finger-sized, at the row's end.
+	 */
 	@media (max-width: 767.98px) {
 		.so-header__menu {
 			display: block;
 		}
-		/* An opaque panel (navigation text over a blurred page fails contrast) hanging from the brand row, with the
-		   drawer's craft: large rows the full width, the submenus open in place, and the action at the foot. Its
-		   rows are pulled out by their own padding, so their words start on the brand's edge. */
 		.so-header__nav {
 			position: absolute;
-			top: 100%;
+			inset-block-start: 100%;
 			inset-inline: 0;
 			display: none;
 			flex-direction: column;
@@ -1073,63 +1054,48 @@
 			justify-content: flex-start;
 			align-items: stretch;
 			gap: var(--so-space-lg);
-			padding: var(--so-space-xs) max(0px, calc(var(--so-container-gutter) - var(--so-space-sm))) var(--so-space-lg);
-			border-bottom: 1px solid var(--so-color-border);
-			box-shadow: var(--so-shadow-md);
-			/* The menu hangs from a sticky header, so the page cannot scroll to it. When enlarged text or a short
-			   screen makes it taller than the space below the header's brand row (a notice above that row scrolls
-			   away with the page), it scrolls on its own. */
 			max-height: calc(100vh - 100% + var(--so-header-notice, 0px));
 			max-height: calc(100dvh - 100% + var(--so-header-notice, 0px));
 			overflow-y: auto;
+			padding-block: var(--so-space-xs) var(--so-space-lg);
+			padding-inline: max(0px, calc(var(--so-container-gutter) - var(--so-space-sm)));
+			border-block-end: 1px solid var(--so-color-border);
+			box-shadow: var(--so-shadow-md);
 		}
-		/* The menu hangs below the brand row in the header's own background, which the row passes on, and its links
-		   inherit the header's text colour: whatever colours the header has, the menu reads the same. */
 		.so-header__inner,
 		.so-header__nav {
 			background: inherit;
 		}
-		.so-header__menu[open] ~ .so-header__nav {
+		:where(.so-header__menu[open]) ~ .so-header__nav {
 			display: flex;
 		}
 		.so-header__list {
 			flex-direction: column;
 			align-items: stretch;
 			gap: 2px;
-			margin-inline: 0;
+			margin-inline-start: 0;
 		}
-		.so-header__list > li {
+		.so-header__item {
 			display: block;
 		}
-		/* Top-level pages in the ink at a larger size and medium weight; the pages under them muted and regular, so
-		   the two levels read apart. Each row is at least 44 px tall. */
-		.so-header__list > li > a {
+		:where(.so-header__item) > .so-header__link {
 			display: flex;
 			align-items: center;
 			min-height: 44px;
-			padding: var(--so-space-xs) var(--so-space-sm);
+			padding-block: var(--so-space-xs);
+			padding-inline: var(--so-space-sm);
 			color: inherit;
 			font-size: 1.0625rem;
 		}
-		/* The section holding the current page, while its submenu is folded. */
-		.so-header__nav .so-header__group--current > a {
-			font-weight: 600;
-		}
-		.so-header__item--current::after,
-		.so-header__group--current::after {
+		.so-header__item:where(.so-header__item--current, .so-header__group--current)::after {
 			display: none;
 		}
-		.so-header__nav ul a[aria-current='page'] {
-			background: color-mix(in srgb, currentColor 8%, transparent);
-			font-weight: 600;
-		}
-		/* A submenu opens in place, indented under its link; its button is finger-sized, at the row's end. */
-		.so-header__list > .so-header__group {
+		.so-header__group {
 			display: flex;
 			flex-wrap: wrap;
 			align-items: center;
 		}
-		.so-header__list > .so-header__group > a {
+		:where(.so-header__group) > .so-header__link {
 			flex: 1;
 			min-width: 0;
 			padding-inline-end: var(--so-space-sm);
@@ -1138,48 +1104,40 @@
 			width: 44px;
 			height: 44px;
 		}
-		.so-header__sub,
-		.so-header__list > .so-header__group:last-child .so-header__sub {
+		.so-header__sub {
 			position: static;
 			flex-basis: 100%;
 			min-width: 0;
 			max-width: none;
 			max-height: none;
 			overflow: visible;
-			margin: 0 0 var(--so-space-xs);
+			margin: 0;
+			margin-block-end: var(--so-space-xs);
 			padding: 0;
 			padding-inline-start: var(--so-space-sm);
-			background: transparent;
 			border: 0;
 			border-radius: 0;
-			box-shadow: none;
-			/* It opens in place, pushing the rows below down: at once, so they never wait on a fade. */
-			transition: none;
-		}
-		/* There it takes the menu's own background and text colour, like the links above it. */
-		.so-header__sub,
-		.so-header--surface .so-header__sub,
-		.so-header--subtle .so-header__sub,
-		.so-header--inverse .so-header__sub {
 			background: transparent;
 			color: inherit;
 			box-shadow: none;
+			transition: none;
 		}
-		.so-header__nav .so-header__sub a {
+		:where(.so-header__sub) .so-header__link {
 			display: flex;
 			align-items: center;
 			min-height: 44px;
-			padding: var(--so-space-xs) var(--so-space-sm);
+			padding-block: var(--so-space-xs);
+			padding-inline: var(--so-space-sm);
 			border-radius: var(--so-radius-sm);
 			color: color-mix(in srgb, currentColor 72%, transparent);
 			font-size: 1rem;
 			font-weight: 400;
 		}
-		.so-header__nav .so-header__sub a[href]:hover,
-		.so-header__nav .so-header__sub a[aria-current='page'] {
+		.so-header__link:where([aria-current='page']) {
+			background: color-mix(in srgb, currentColor 8%, transparent);
 			color: inherit;
+			font-weight: 600;
 		}
-		/* The action at the foot of the menu, the full width, as the drawer has it. */
 		.so-header__cta {
 			align-self: stretch;
 			justify-content: center;
@@ -1188,137 +1146,176 @@
 			font-size: 1rem;
 		}
 	}
-	/* Wider, while the row cannot hold everything on one line (see measureFit). */
+	:where(.so-header--compact) .so-header__menu {
+		display: block;
+	}
+	:where(.so-header--compact) .so-header__nav {
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline: 0;
+		display: none;
+		flex-direction: column;
+		flex-wrap: nowrap;
+		justify-content: flex-start;
+		align-items: stretch;
+		gap: var(--so-space-lg);
+		max-height: calc(100vh - 100% + var(--so-header-notice, 0px));
+		max-height: calc(100dvh - 100% + var(--so-header-notice, 0px));
+		overflow-y: auto;
+		padding-block: var(--so-space-xs) var(--so-space-lg);
+		padding-inline: max(0px, calc(var(--so-container-gutter) - var(--so-space-sm)));
+		border-block-end: 1px solid var(--so-color-border);
+		box-shadow: var(--so-shadow-md);
+	}
+	:where(.so-header--compact) .so-header__inner,
+	:where(.so-header--compact) .so-header__nav {
+		background: inherit;
+	}
+	:where(.so-header--compact .so-header__menu[open]) ~ .so-header__nav {
+		display: flex;
+	}
+	:where(.so-header--compact) .so-header__list {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 2px;
+		margin-inline-start: 0;
+	}
+	:where(.so-header--compact) .so-header__item {
+		display: block;
+	}
+	:where(.so-header--compact .so-header__item) > .so-header__link {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		padding-block: var(--so-space-xs);
+		padding-inline: var(--so-space-sm);
+		color: inherit;
+		font-size: 1.0625rem;
+	}
+	:where(.so-header--compact) .so-header__item:where(.so-header__item--current, .so-header__group--current)::after {
+		display: none;
+	}
+	:where(.so-header--compact) .so-header__group {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+	:where(.so-header--compact .so-header__group) > .so-header__link {
+		flex: 1;
+		min-width: 0;
+		padding-inline-end: var(--so-space-sm);
+	}
+	:where(.so-header--compact) .so-header__sub-toggle {
+		width: 44px;
+		height: 44px;
+	}
+	:where(.so-header--compact) .so-header__sub {
+		position: static;
+		flex-basis: 100%;
+		min-width: 0;
+		max-width: none;
+		max-height: none;
+		overflow: visible;
+		margin: 0;
+		margin-block-end: var(--so-space-xs);
+		padding: 0;
+		padding-inline-start: var(--so-space-sm);
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		color: inherit;
+		box-shadow: none;
+		transition: none;
+	}
+	:where(.so-header--compact .so-header__sub) .so-header__link {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		padding-block: var(--so-space-xs);
+		padding-inline: var(--so-space-sm);
+		border-radius: var(--so-radius-sm);
+		color: color-mix(in srgb, currentColor 72%, transparent);
+		font-size: 1rem;
+		font-weight: 400;
+	}
+	:where(.so-header--compact) .so-header__link:where([aria-current='page']) {
+		background: color-mix(in srgb, currentColor 8%, transparent);
+		color: inherit;
+		font-weight: 600;
+	}
+	:where(.so-header--compact) .so-header__cta {
+		align-self: stretch;
+		justify-content: center;
+		min-height: 48px;
+		margin-inline: var(--so-space-sm);
+		font-size: 1rem;
+	}
+	/* The dark header's menu has no hairline under it, wherever it hangs. */
+	:where(.so-header--surface-inverse) .so-header__nav {
+		border-color: transparent;
+	}
 
-		:where(.so-header--compact) .so-header__menu {
-			display: block;
+	@media (prefers-reduced-motion: no-preference) {
+		.so-header__notice-arrow {
+			transition: translate 150ms cubic-bezier(0.2, 0, 0, 1);
 		}
-		/* An opaque panel (navigation text over a blurred page fails contrast) hanging from the brand row, with the
-		   drawer's craft: large rows the full width, the submenus open in place, and the action at the foot. Its
-		   rows are pulled out by their own padding, so their words start on the brand's edge. */
-		:where(.so-header--compact) .so-header__nav {
-			position: absolute;
-			top: 100%;
-			inset-inline: 0;
-			display: none;
-			flex-direction: column;
-			flex-wrap: nowrap;
-			justify-content: flex-start;
-			align-items: stretch;
-			gap: var(--so-space-lg);
-			padding: var(--so-space-xs) max(0px, calc(var(--so-container-gutter) - var(--so-space-sm))) var(--so-space-lg);
-			border-bottom: 1px solid var(--so-color-border);
-			box-shadow: var(--so-shadow-md);
-			/* The menu hangs from a sticky header, so the page cannot scroll to it. When enlarged text or a short
-			   screen makes it taller than the space below the header's brand row (a notice above that row scrolls
-			   away with the page), it scrolls on its own. */
-			max-height: calc(100vh - 100% + var(--so-header-notice, 0px));
-			max-height: calc(100dvh - 100% + var(--so-header-notice, 0px));
-			overflow-y: auto;
+		.so-header__name {
+			transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 		}
-		/* The menu hangs below the brand row in the header's own background, which the row passes on, and its links
-		   inherit the header's text colour: whatever colours the header has, the menu reads the same. */
-		:where(.so-header--compact) .so-header__inner,
-		:where(.so-header--compact) .so-header__nav {
-			background: inherit;
+		.so-header__brand {
+			transition: scale 80ms cubic-bezier(0.2, 0, 0, 1);
 		}
-		:where(.so-header--compact) .so-header__menu[open] ~ .so-header__nav {
-			display: flex;
+		.so-header__brand:where(:active) {
+			scale: 0.98;
 		}
-		:where(.so-header--compact) .so-header__list {
-			flex-direction: column;
-			align-items: stretch;
-			gap: 2px;
-			margin-inline: 0;
+		.so-header__toggle {
+			transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
 		}
-		:where(.so-header--compact) .so-header__list > li {
-			display: block;
+		.so-header__link,
+		.so-header__sub-toggle {
+			transition:
+				color 150ms cubic-bezier(0.2, 0, 0, 1),
+				background-color 150ms cubic-bezier(0.2, 0, 0, 1);
 		}
-		/* Top-level pages in the ink at a larger size and medium weight; the pages under them muted and regular, so
-		   the two levels read apart. Each row is at least 44 px tall. */
-		:where(.so-header--compact) .so-header__list > li > a {
-			display: flex;
-			align-items: center;
-			min-height: 44px;
-			padding: var(--so-space-xs) var(--so-space-sm);
+		/* The submenu's chevron turns over on the exit curve, and back on the enter curve as it opens. */
+		.so-header__sub-icon {
+			transition: transform 150ms cubic-bezier(0.4, 0, 1, 1);
+		}
+		:where(.so-header__sub-toggle[aria-expanded='true']) .so-header__sub-icon {
+			transition-duration: 200ms;
+			transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+		}
+		@media (hover: hover) {
+			:where(.so-header__notice-action:hover) .so-header__notice-arrow {
+				translate: 2px 0;
+			}
+			:where(.so-header__notice-action:hover) .so-header__notice-arrow:where(:dir(rtl)) {
+				translate: -2px 0;
+			}
+		}
+	}
+
+	/* Under the pointer: a link, the menu and submenu buttons take a faint fill and the ink; the brand's name softens
+	   a step (its logo as it is); the notice's link takes its underline. Pressed, a step deeper and quicker, over the
+	   hover and the open state alike. Last, so they hold over every arrangement above. */
+	@media (hover: hover) {
+		.so-header__link:where([href]:hover),
+		.so-header__sub-toggle:where(:hover),
+		.so-header__toggle:where(:hover) {
+			background: color-mix(in srgb, currentColor 6%, transparent);
 			color: inherit;
-			font-size: 1.0625rem;
 		}
-		/* The section holding the current page, while its submenu is folded. */
-		:where(.so-header--compact) .so-header__nav .so-header__group--current > a {
-			font-weight: 600;
-		}
-		:where(.so-header--compact) .so-header__item--current::after,
-		:where(.so-header--compact) .so-header__group--current::after {
-			display: none;
-		}
-		:where(.so-header--compact) .so-header__nav ul a[aria-current='page'] {
-			background: color-mix(in srgb, currentColor 8%, transparent);
-			font-weight: 600;
-		}
-		/* A submenu opens in place, indented under its link; its button is finger-sized, at the row's end. */
-		:where(.so-header--compact) .so-header__list > .so-header__group {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-		}
-		:where(.so-header--compact) .so-header__list > .so-header__group > a {
-			flex: 1;
-			min-width: 0;
-			padding-inline-end: var(--so-space-sm);
-		}
-		:where(.so-header--compact) .so-header__sub-toggle {
-			width: 44px;
-			height: 44px;
-		}
-		:where(.so-header--compact) .so-header__sub,
-		:where(.so-header--compact) .so-header__list > .so-header__group:last-child .so-header__sub {
-			position: static;
-			flex-basis: 100%;
-			min-width: 0;
-			max-width: none;
-			max-height: none;
-			overflow: visible;
-			margin: 0 0 var(--so-space-xs);
-			padding: 0;
-			padding-inline-start: var(--so-space-sm);
-			background: transparent;
-			border: 0;
-			border-radius: 0;
-			box-shadow: none;
-			/* It opens in place, pushing the rows below down: at once, so they never wait on a fade. */
-			transition: none;
-		}
-		/* There it takes the menu's own background and text colour, like the links above it. */
-		:where(.so-header--compact) .so-header__sub,
-		.so-header--surface:where(.so-header--compact) .so-header__sub,
-		.so-header--subtle:where(.so-header--compact) .so-header__sub,
-		.so-header--inverse:where(.so-header--compact) .so-header__sub {
-			background: transparent;
-			color: inherit;
-			box-shadow: none;
-		}
-		:where(.so-header--compact) .so-header__nav .so-header__sub a {
-			display: flex;
-			align-items: center;
-			min-height: 44px;
-			padding: var(--so-space-xs) var(--so-space-sm);
-			border-radius: var(--so-radius-sm);
+		:where(.so-header__brand:hover) > .so-header__name {
 			color: color-mix(in srgb, currentColor 72%, transparent);
-			font-size: 1rem;
-			font-weight: 400;
 		}
-		:where(.so-header--compact) .so-header__nav .so-header__sub a[href]:hover,
-		:where(.so-header--compact) .so-header__nav .so-header__sub a[aria-current='page'] {
-			color: inherit;
+		:where(.so-header__notice-action:hover) .so-header__notice-words {
+			text-decoration: underline;
 		}
-		/* The action at the foot of the menu, the full width, as the drawer has it. */
-		:where(.so-header--compact) .so-header__cta {
-			align-self: stretch;
-			justify-content: center;
-			min-height: 48px;
-			margin-inline: var(--so-space-sm);
-			font-size: 1rem;
-		}
-
+	}
+	.so-header__link:where([href]:active),
+	.so-header__sub-toggle:where(:active),
+	.so-header__toggle:where(:active) {
+		background: color-mix(in srgb, currentColor 11%, transparent);
+		transition-duration: 80ms;
+	}
 </style>

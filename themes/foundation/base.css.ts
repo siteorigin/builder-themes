@@ -19,11 +19,11 @@ const ctaPanel = (tone: string) => `${ends(`-cta-banner--tone-${tone}`)} ${ends(
  */
 const SURFACES = `:where(
   [class*='--tone-']:not(${ends('-cta-banner__panel')} *), li[class^='so-']:is(${ends('__card')}, ${ends('__plan')}), .so-surface,
-  .so-header, .so-form, .so-table, .so-overlay
+  .so-form, .so-table, .so-overlay
 ) { --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; }
 :where(
   ${ends('--tone-inverse')}:not(${ends('-cta-banner__root')}), ${ctaPanel('inverse')},
-  .so-header--inverse, .so-form--inverse, .so-table--inverse
+  .so-form--inverse, .so-table--inverse
 ) {
   --so-surface-ink: var(--so-color-on-inverse);
   --so-surface-ink-text: var(--so-color-inverse);
