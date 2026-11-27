@@ -2,13 +2,14 @@
 
 This is the standard every component in this repository is built to and scored against. It is
 adapted from PageSugar's `catalogue/DESIGN.md` (`reference/pagesugar/`), whose craft we are
-porting, translated from hand-written Svelte and Tailwind into Builder's world: managed
-definitions authored with the DSL, structured styles, and a theme's `--so-*` tokens.
+porting, translated from Svelte and Tailwind into Builder's world: Svelte 5 components with
+scoped styles on a theme's `--so-*` tokens and a manifest of properties, parts and variant axes
+(`docs/SVELTE.md`).
 
 It is read in three places:
 
-- **Before a component is built or ported.** `docs/PLAYBOOK.md` reads it before the first node
-  is written. The build gets a component to _good_; it does not have to get it to excellent.
+- **Before a component is built or ported.** `docs/PLAYBOOK.md` reads it before the first line of
+  markup is written. The build gets a component to _good_; it does not have to get it to excellent.
 - **During the design review.** The reviewer receives this document as the standard, its brief
   is written from §7, and it scores against §7, never against whatever components happen to
   ship already.
@@ -23,11 +24,12 @@ The product ships one theme, Foundation; this document covers one component in i
 A component here is one contract (ID, properties, parts, slots, variant axes, UI state) with
 one design per theme. So every rule below is one of two kinds, and is marked:
 
-- **[Theme]** rules are kept by a theme's `tokens.ts`, `contrast.ts`, `fonts.ts` and baseCss.
+- **[Theme]** rules are kept by a theme's `tokens.ts`, `contrast.ts`, `fonts.ts` and its
+  stylesheet (`base.css.ts`).
   A component cannot fix them and must not try (no hex colours, no literal type sizes to dodge
   a token).
-- **[Component]** rules are kept by a definition's tree, its node styles, its variant options
-  and its states: structure, hierarchy, spacing choices, which token each node reads.
+- **[Component]** rules are kept by the component's markup, its scoped styles, its variant
+  classes and its state: structure, hierarchy, spacing choices, which token each element reads.
 
 A component is judged in Foundation, but its structure must not depend on Foundation's look: a
 structure that only works with Foundation's serif display face has failed the component rules,
@@ -52,11 +54,11 @@ each component with its default properties, once per variant option (`npm run bu
 image has to make the case that the section was designed with care. The defaults are therefore
 the component's best state, not its simplest.
 
-**Structured styles raise the bar rather than lowering it.** An author restyles a placement
-through the parts a definition exposes, and a theme restyles the definition node by node. A
+**Restyling raises the bar rather than lowering it.** An author restyles a placement through
+the parts a component exposes, and a theme restyles every component through its tokens. A
 design that looks good only because of a lucky pile of literal values breaks on the first
-change of theme. It has to be legible in the definition: a few deliberate space tokens, one
-radius scale, every colour a token.
+change of theme. It has to be legible in the component's styles: a few deliberate space tokens,
+one radius scale, every colour a token.
 
 **A starting point for most kinds of site.** The clinic and the bakery should reach for the
 same pricing or FAQ section and end up with something that looks designed _for that site_.
@@ -73,12 +75,12 @@ at the section, in every shipped theme, and not find a change worth making.** Th
 
 A white card with a one-pixel border. A heading, a paragraph and a button. Everything centred,
 everything the same weight, every gap the same token. Nothing wrong, nothing chosen. It looks
-like the first render of the tree with the copy filled in, because that is what it is. §6 lists
+like the first render of the markup with the copy filled in, because that is what it is. §6 lists
 the tells in full.
 
 ### Where the design happens
 
-The build produces a definition that keeps the contract, uses these foundations and has a
+The build produces a component that keeps the contract, uses these foundations and has a
 compositional idea. The design review then runs rounds of capture, adversarial review against
 §7, fix and re-score, in every shipped theme, until the score stops moving. That loop is where
 the quality comes from. Nobody should expect a first build to be excellent, and nobody should
@@ -154,8 +156,9 @@ Each one was learned by shipping the opposite and having it rejected.
 - **Quiet over heavy.** Faint layered shadows, soft selected edges and calm text tones over
   outlines, thick rules and borders on everything. Each new horizontal line is a cost: no
   resting underlines outside prose, no rules between things space already separates.
-- **Hover only where a click lands**, keyed off the link node or the card's interaction group
-  (`groupHover`), and proved with a real hover-and-click test, not by reading the styles.
+- **Hover only where a click lands**, keyed off the link itself or, on a linked card, the
+  card's own hover (`:where(.card:hover) .card__title`), and proved with a real hover-and-click
+  test, not by reading the styles.
 - **Rows, not grey blocks.** A collection reads better as one bordered panel of aligned rows
   than as a grid of grey cards.
 - **No stranded column.** A narrow column alone on the left of a wide frame reads as broken.
@@ -165,8 +168,8 @@ Each one was learned by shipping the opposite and having it rejected.
 - **Voice: a wink, not a comedy.** Plain and specific, allowed one light turn; headlines that
   are two parts with a turn beat flat statements.
 - **The owner's words beat the reviewer's lists.** If a reviewer's "must not change" item
-  contradicts something the owner said, the owner wins; record the override in a comment on
-  the definition so the next review does not file it as drift.
+  contradicts something the owner said, the owner wins; record the override in a comment in
+  the component's source so the next review does not file it as drift.
 
 ---
 
@@ -180,8 +183,9 @@ a component that reads a token reads the right value in every theme.
 ### 3.1 Typography
 
 **[Theme]** A theme ships its faces (`fonts.ts`) and sets the scale as text style tokens, each
-carrying family, size, leading, weight, tracking and capitals. **[Component]** A node takes its
-type from a token (`textStyle: tok('text.h2')`) and nothing else.
+carrying family, size, leading, weight, tracking and capitals. **[Component]** An element takes
+its type from the text style tokens (`--so-text-h2-family`, `-size`, `-line-height`, `-weight`,
+`-tracking`, `-transform`) and nothing else.
 
 | Role             | Token          | At 1280 px  | Leading     | Tracking   |
 | ---------------- | -------------- | ----------- | ----------- | ---------- |
@@ -200,24 +204,24 @@ hierarchy without a display line of one word.
 
 - **Weights [Theme, Component].** Skip adjacent weights. Body 400, interactive labels 500,
   titles 600; a variable display face may sit between (Foundation's 480). Never more than three
-  weights in one component. A literal `fontWeight` beside a token adds a weight and needs a
-  reason: `faq.list` sets its questions at 550 beside `text.h3`'s 600.
+  weights in one component. A literal `font-weight` beside a text style adds a weight and
+  needs a reason: questions at 550 beside `text.h3`'s 600, say.
 - **Tracking tightens as size grows [Theme].** Tracking lives in the tokens, never in a
-  component. A literal `letterSpacing` on a node cannot be reset for right-to-left text
-  (`docs/builder-gaps.md` §5).
+  component. A literal `letter-spacing` in a component escapes the theme's right-to-left reset
+  of the tokens' tracking.
 - **Measure [Component].** Paragraphs sit inside 45 to 70 characters. `ch` is the width of the
-  "0", so `65ch` holds about 84 average Inter characters and `faq.list`'s `68ch` about 88.
+  "0", so `65ch` holds about 84 average Inter characters and `68ch` about 88.
   Bound paragraphs in `em` (about `30em` for body, `34em` for a lead) and count rendered lines,
   not the value. A paragraph across a 1200 px container fails.
-- **Wrap [Theme].** The shared baseCss balances headings, sets paragraphs `text-wrap: pretty`
+- **Wrap [Theme].** The theme's stylesheet balances headings, sets paragraphs `text-wrap: pretty`
   and lets long words break (`overflow-wrap: anywhere`). Keep it.
 - **Numbers [Component].** Prices, statistics, times and counts that sit in a column or are
-  compared take tabular numerals. Until text tokens can carry them, that is a Custom CSS
-  declaration (`docs/builder-gaps.md`, Custom CSS table).
+  compared take tabular numerals: write `font-variant-numeric: tabular-nums` in the
+  component's styles.
 - **Eyebrows [Component].** `text.eyebrow`, small, uppercase, tracked, in `color.brand` (or
   `color.accent` on the dark tone). They introduce a title from directly above it, 6 to 8 px
   away, and are never a floating badge over a centred hero.
-- **Other scripts [Theme].** Arabic and Hebrew join letters, so the theme's baseCss resets the
+- **Other scripts [Theme].** Arabic and Hebrew join letters, so the theme's stylesheet resets the
   text tokens' tracking to 0 and their capitals to none under `:root:dir(rtl)`. CJK has no
   spaces: headings and paragraphs take `word-break: auto-phrase` under `:lang(ja)` and
   `keep-all` under `:lang(ko)`, and are checked for mid-word breaks. A component's part is to
@@ -233,18 +237,17 @@ Foundation's colour tokens: `color.background`, `color.surface`, `color.surface-
   one hue family, warm or cool, never mixed.
 - **Two text tones, three at most [Theme, Component].** `color.text` and `color.muted`.
   Metadata is `text.small` in `color.muted`, not a paler grey. A third tone exists only as a
-  token that the theme lists in its contrast pairs. Never make a tone with `opacity`: the
-  shared tone axis currently lightens muted nodes on the dark tone with `opacity: 0.78`
-  (`themes/foundation/common.ts:62`), which no contrast pair checks, and is to be replaced.
+  token that the theme lists in its contrast pairs. Never make a tone with `opacity`: a text
+  tone lightened with `opacity` is one no contrast pair checks.
 - **The brand colour's jobs [Component].** `color.brand` is PageSugar's accent: the primary
   action, the selected or active state, links, check marks and eyebrows. It never washes a
   surface except as a deliberate brand tone (a `brand` hero, a Call to action panel), and never
   appears on secondary actions. `color.accent` is a second voice for small marks, chiefly where
   the brand colour would fail on `color.inverse`. Focus is `color.focus` [Theme].
-- **Every colour through a token [Component].** `tok('color.brand')`, a token at part strength
-  (`{ token: 'color.brand', alpha: 0.12 }`) for a tint, or a `color-mix()` of token variables
-  for a hover tone (`color-mix(in oklch, var(--so-color-brand) 88%, black)`). Never a hex value
-  in a definition.
+- **Every colour through a token [Component].** `var(--so-color-brand)`, a token mixed with
+  `transparent` for a tint (`color-mix(in srgb, var(--so-color-brand) 12%, transparent)`), or a
+  `color-mix()` of token variables for a hover tone
+  (`color-mix(in oklch, var(--so-color-brand) 88%, black)`). Never a hex value in a component.
 - **Contrast pairs [Theme].** `contrast.ts` lists every pairing the theme sets, at rest and on
   hover, and Site styles warns the owner when one fails. A component that introduces a new
   pairing (text on a tinted pill, a badge on a card) adds it to every shipped theme's pairs in
@@ -253,7 +256,7 @@ Foundation's colour tokens: `color.background`, `color.surface`, `color.surface-
   Colour is never the only signal.
 - **Dark bands [Component].** The `inverse` tone (`color.inverse` with `color.on-inverse`) is
   the one place a section goes bold without the brand colour. Inside it, parts that drew in
-  the brand colour switch to the ground's ink, which the shared baseCss sets
+  the brand colour switch to the ground's ink, which the theme's stylesheet sets
   (`--so-surface-ink`); hairlines become `color-mix(in srgb, currentColor 14%, transparent)`.
 - **Gradients** are quiet or absent: a few percent of lightness, no hue swings, no blurred blobs
   behind anything.
@@ -273,8 +276,7 @@ Foundation's space tokens: `space.2xs` 4, `space.xs` 8, `space.sm` 12, `space.md
 - **Proximity is hierarchy [Component]**, at a ratio of at least 1:3. Eyebrow to title
   `space.xs`. Title to lead `space.sm` or `space.md`. Text block to action `space.lg` or
   `space.xl`. Heading group to content `space.2xl`. Label to input `space.xs`, field to field
-  `space.lg`. The shared `headingBlock` stacks eyebrow, heading and lead at one `space.md`
-  (`themes/foundation/common.ts`), which is uniform stacking; fix it there once.
+  `space.lg`. Eyebrow, heading and lead stacked at one `space.md` is uniform stacking.
 - **Section padding [Theme]** is `space.section`. A component never sets its own except for a
   deliberately compact option (a logo strip, a page introduction), and never below 80 px on
   desktop for a section that stands alone.
@@ -294,7 +296,7 @@ Foundation's space tokens: `space.2xs` 4, `space.xs` 8, `space.sm` 12, `space.md
 
 - **Nested radii share a centre [Component].** Inner radius equals outer radius minus the
   padding between them, with a 2 px floor. With tokens, write it so it holds in every theme:
-  `radius: 'calc(var(--so-radius-lg) - var(--so-space-xs))'`. Equal radii nested inside each
+  `border-radius: calc(var(--so-radius-lg) - var(--so-space-xs))`. Equal radii nested inside each
   other, or an inner radius larger than its container, fail.
 - **One scale per component.** At most three radius tokens, never a literal.
 
@@ -318,40 +320,43 @@ Foundation's space tokens: `space.2xs` 4, `space.xs` 8, `space.sm` 12, `space.md
 - **Raised fills** are one step: `color.surface` on `color.background`, or `color.surface-alt`.
   A raised fill and a hairline is the standard quiet container; a raised fill and a shadow is a
   featured object.
-- **Material** (the sticky header only) is a token at part strength with `backdropBlur`, and
-  must stay legible where `backdrop-filter` is unsupported.
+- **Material** (the sticky header only) is a token mixed with `transparent` under a
+  `backdrop-filter: blur()`, and must stay legible where `backdrop-filter` is unsupported.
 
 ### 3.6 Motion
 
 - Motion marks a change of state or place. Nothing moves at rest, and nothing moves because the
   page scrolled except an entrance preset an author chose.
 - **[Component]** Durations: hover and focus 120 to 150 ms, press 80 ms, open 200 to 250 ms,
-  close 150 to 180 ms. Never 500 ms on a hover. Easing `smooth` (`cubic-bezier(0.2, 0, 0, 1)`)
-  for state changes; the enter curve `cubic-bezier(0.16, 1, 0.3, 1)` needs Custom CSS for now.
-  Never `linear`.
-- **[Component]** Transition the narrowest preset that covers the change: `colors` for a tone,
-  `shadow` for an elevation. `common` only when several really change together.
-- **[Theme]** Reduced motion is handled for every component: the generator and the shared
-  baseCss cut transitions and animations under `prefers-reduced-motion: reduce`. A theme's own
-  movement in baseCss sits inside `prefers-reduced-motion: no-preference`.
+  close 150 to 180 ms. Never 500 ms on a hover. Easing `cubic-bezier(0.2, 0, 0, 1)` for state
+  changes and `cubic-bezier(0.16, 1, 0.3, 1)` to enter, written directly in the component's
+  styles. Never `linear`.
+- **[Component]** Transition only the properties that change: `color` and `background-color`
+  for a tone, `box-shadow` for an elevation. List several only when they really change
+  together.
+- **[Theme]** Reduced motion is handled for every component: the theme's stylesheet cuts
+  transitions and animations under `prefers-reduced-motion: reduce`. A component's own movement,
+  and the theme's, sits inside `prefers-reduced-motion: no-preference`.
 - **Nothing moves the page when state changes [Component].** Switching a tab or a step, or
   opening an answer, must not push the content below more than the content itself requires.
   Give tab and step media a fixed aspect ratio so panels share one height whatever their copy.
 
 ### 3.7 Iconography
 
-- Builder's icon set, drawn in `currentColor`, sized by the node's `fontSize` (the shared
-  `.so-icon` is 1.25em). Icon size matches or slightly exceeds its label's.
+- Builder's icon set through `SoIcon`, drawn in `currentColor`, sized by the font size of the
+  element it sits in (the shared `.so-icon` is 1.25em). Icon size matches or slightly exceeds
+  its label's.
 - Icons are never sat in a pastel rounded square as a card ornament. An icon earns its place by
   labelling something.
-- Decorative icons have no accessible name; meaningful ones get an `ariaLabel`.
+- Decorative icons have no accessible name; meaningful ones get an `aria-label`.
 
 ### 3.8 Controls
 
-**Buttons [Theme].** A button is a link node with an appearance (`primary`, `secondary`,
-`text`, `light`, `link`, `plain`), drawn by the theme's `.so-btn` rules in baseCss: height,
-padding, weight, tone-change hover (`color.brand-strong`, never an opacity fade), press, and
-the colours on dark and brand grounds.
+**Buttons [Theme].** A button is a link or button drawn with `SoLink` and an appearance
+(`primary`, `secondary`, `light` or `text`; `plain` and `link` draw a link), styled by the
+theme's `.so-btn` rules in its stylesheet: height, padding, weight, tone-change hover
+(`color.brand-strong`, never an opacity fade), press, and the colours on dark and brand
+grounds.
 
 - **[Component]** Exactly one primary per state. Secondary actions are `secondary` or `text`.
 - Touch targets are at least 24 px by WCAG 2.2 and 44 px wherever a coarse pointer is likely;
@@ -361,19 +366,19 @@ the colours on dark and brand grounds.
 (or the ground's ink on dark and brand grounds) with an offset, on `:focus-visible` only,
 clearing 3:1 against everything it touches (the `focus-*` contrast pairs).
 
-**Forms.** `contact.form` and `block.signup` are code components Builder ships; their fields
-are restyled through their source in Foundation and through baseCss in other themes. Labels
+**Forms.** `contact.form` and `block.signup` style their fields in their own source. Labels
 above, 6 to 8 px from the input; help and error 4 to 6 px below; input borders stronger than a
 decorative hairline; the field and its button in a one-row signup are one shape on one
 baseline.
 
-**Hover [Component]** exists only where a click lands: on a link node, on an element with a
-link, or on the parts of a linked card through its interaction group. Hover on a static card,
-a resting underline on a link outside prose, and rules that separate nothing are findings.
+**Hover [Component]** exists only where a click lands: on a link or button (`SoLink`), on an
+element with a link, or on the parts of a linked card through the card's own hover. Hover on
+a static card, a resting underline on a link outside prose, and rules that separate nothing are
+findings.
 
 ### 3.9 Content
 
-- **The defaults are the fixture.** A definition's property defaults are what the Insert
+- **The defaults are the fixture.** A component's property defaults are what the Insert
   thumbnail shows and what a new placement starts with, so they read like a real business
   with a name, a concrete offer and specific numbers. Never "Card title", "Lorem ipsum",
   "Transform your workflow", "99.9% efficiency" or "10x output".
@@ -399,25 +404,26 @@ a resting underline on a link outside prose, and rules that separate nothing are
 In order of preference:
 
 1. **Tokens [Theme].** Anything that should change with the theme or with Site styles.
-2. **Node styles in the definition [Component]**, with sizes (`phone`, `tablet`, `desktop`),
-   container ranges (`cq-narrow`, `cq-medium`, `cq-wide`) and states (`base:hover`,
-   `base:focus`, `base:active`, `base:groupHover`, `base:groupFocus`). The generator puts hover rules
-   inside `@media (hover: hover)`, so a tap never leaves one stuck.
-3. **Variant options [Component]** for the alternatives an author picks (tone, layout). Each
-   option is part of the contract.
-4. **Parts [Component].** What a placement may restyle, and with which controls. A part is
-   contract: adding or removing one changes every theme.
-5. **Custom CSS on a node [Component]**, only for an allowlisted declaration the vocabulary
-   lacks (the table in `docs/builder-gaps.md`), named in the pull request.
-6. **The theme's baseCss [Theme]** for primitives every component shares: buttons, links, rich
-   text, focus, dialogs, carousels, filters, print, reduced motion, and the right-to-left and
-   CJK resets. A rule that reaches into one component by class ending is a
-   last resort: it bypasses the contract, breaks when a node is renamed, and must say why in a
-   comment.
+2. **The component's scoped styles [Component]**, each rule one class of the component's own
+   with its context in `:where()` (`docs/SVELTE.md`, "Styles"): media queries for the sizes,
+   container queries for a block in unknown columns, and states as pseudo-classes
+   (`.faq__summary:where(:hover)`). Hover rules go inside `@media (hover: hover)`, so a tap
+   never leaves one stuck. Anything CSS can say (subgrid, `mask`, `lh` units, `:dir(rtl)`) is
+   written here directly.
+3. **Variant classes [Component]** for the alternatives an author picks (tone, layout): a
+   `<block>--<axis>-<option>` modifier on the root for each option of an axis the manifest
+   declares. Each option is part of the contract.
+4. **Parts [Component].** What a placement may restyle, and with which controls, declared in
+   the manifest and hooked with `so_o`. A part is contract: adding or removing one changes
+   every theme.
+5. **The theme's stylesheet [Theme]** (`base.css.ts`) for primitives every component shares:
+   buttons, links, rich text, focus, dialogs, carousels, filters, print, reduced motion, and the
+   right-to-left and CJK resets. A rule for one component belongs in that component, never in
+   the theme's stylesheet keyed on its class names.
 
-Never: a hex colour or a literal type size in a definition; a new code component where a managed one would do;
-a workaround in code for something the vocabulary cannot say (`docs/PLAYBOOK.md`, "When the
-style system can't express it").
+Never: a hex colour or a literal type size in a component; a rule heavier than one class, or
+`:global` where the component's own class would do; a workaround for something the editor
+cannot do yet (`docs/PLAYBOOK.md`, "When the editor can't do something").
 
 ---
 
@@ -425,7 +431,7 @@ style system can't express it").
 
 ### The strong move
 
-Every component has one [Component]. Before writing nodes, the build names it in a sentence,
+Every component has one [Component]. Before writing markup, the build names it in a sentence,
 and the review checks that a viewer would name the same thing. The move is structural, from
 this list or a better one:
 
@@ -455,15 +461,16 @@ bento grid, a gradient, a marquee and a badge has made four and reads as noise.
 - Optical, not mathematical: icons sit optically centred in their controls, a play glyph shifts
   towards the end.
 - **Marks centre on the first line**, not on the text block: a check or icon beside text that
-  may wrap sits in a box one line tall, so it stays level with the first line.
+  may wrap sits in a box one line tall (`height: 1lh`), so it stays level with the first line.
 - **Rows that compare line up across columns.** Cards or plans in one row share their internal
-  rows (a subgrid) so prices, lists and actions sit on the same lines whatever the copy length.
+  rows (`grid-template-rows: subgrid`) so prices, lists and actions sit on the same lines
+  whatever the copy length.
 
 ### Responsive behaviour
 
-Builder's sizes are `phone` (below 768 px), `tablet` (768 to 1023 px) and `desktop` (1024 px
-and up). A block that lives in unknown columns uses the container ranges instead
-(`cq-narrow` below 480 px, `cq-medium` to 720 px, `cq-wide` above).
+Builder's sizes are phone (below 768 px), tablet (768 to 1023 px) and desktop (1024 px and
+up), and a component's media queries use those breakpoints. A block that lives in unknown
+columns uses container queries instead, at below 480 px, 480 to 720 px and above 720 px.
 
 - Reflow, don't scale. Three columns at 1280 px become two at 768 px and one at 360 px, and the
   spacing steps down with them. A layout that keeps desktop margins with tiny type at 360 px,
@@ -502,7 +509,7 @@ proximity, bounded measure, one elevation, hover only where a click lands. A com
 feel made by the same hands in every theme.
 
 **Not shared.** Faces, colours, radii, shadows and the theme's own movement. A component
-never names a theme's identity (no "Fraunces" in a definition, no hex colour), so a new theme
+never names a theme's identity (no "Fraunces" in a component, no hex colour), so a new theme
 can change all of it from tokens and a small set of restyles.
 
 **What that means for a review.** A component review captures Foundation. A finding that comes
@@ -540,7 +547,7 @@ Each of these is a finding in the review, and several together cap the score at 
     rules between things already separated by space.
 19. **Opacity hover.** A filled button that fades on hover instead of changing tone.
 20. **Icons as ornaments.** Icons that label nothing, sat in boxes to fill a card.
-21. **A theme in the definition.** A hex colour, a literal font size or literal tracking that
+21. **A theme in the component.** A hex colour, a literal font size or literal tracking that
     makes the component right in one theme and wrong in the others.
 
 ---
@@ -560,7 +567,7 @@ most of the weight because they are where placeholders fail.
 | --- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Hierarchy and focus        | Blur the capture. Is exactly one thing dominant, and is it the right thing? Is there exactly one primary action per state?                           |
 | 2   | Composition and the move   | Can you name the one structural move in a sentence? Does it survive at 360 px, and in every theme? Does the layout use the width at 1280 px?        |
-| 3   | Typography                 | Is every node on a text token, with weight contrast, tracking that tightens with size, bounded measure, balanced headings, tabular numerals?         |
+| 3   | Typography                 | Is every element's type from a text style, with weight contrast, tracking that tightens with size, bounded measure, balanced headings, tabular numerals? |
 | 4   | Spacing and rhythm         | Five or fewer space values? Do gaps group by proximity at 1:3 or better? Does everything share one start edge?                                      |
 | 5   | Colour, surfaces and depth | Every colour a token, two text tones, the brand colour only where §3.2 allows, hairlines not shadows, at most one elevation, lit from above?        |
 | 6   | Detail and states          | Nested radii concentric, optical alignment, focus fits the shape, hover only where a click lands, every state designed, nothing jumps?             |
@@ -603,25 +610,25 @@ The reviewer applies these before writing the number.
 8. **The one-change test for a 10.** Before awarding 10, the reviewer must try to name one
    change to a token choice, a border alpha, a size, a space value, a weight, a radius or the
    focal point that would improve it. If one can be named, the score is 9.
-9. **Deltas must be earned by pixels.** A round that changed the definition but not the
+9. **Deltas must be earned by pixels.** A round that changed the component but not the
    rendered result does not move the score.
 
 ### Measurable checks
 
-Each of these can be done to a capture or the definition, so a claim can be checked rather than
-believed. There is no mechanical lint in this repository yet; until there is, the builder runs
-these by hand before the review and the reviewer does not spend a round rediscovering them.
-`npm run capture` writes `measurements.json` beside the captures: read it before claiming
-overflow, small targets or a height change from a screenshot.
+Each of these can be done to a capture or the component's source, so a claim can be checked
+rather than believed. There is no mechanical lint in this repository yet; until there is, the
+builder runs these by hand before the review and the reviewer does not spend a round
+rediscovering them. `npm run capture` writes `measurements.json` beside the captures: read it
+before claiming overflow, small targets or a height change from a screenshot.
 
 - **Squint test.** Blur the 1280 px default capture by 8 px. One element must remain dominant.
-- **Primary count.** Count `primary` link nodes per state. The answer is one.
+- **Primary count.** Count `SoLink`s with `appearance="primary"` per state. The answer is one.
 - **Spacing entropy.** List every space token and literal length in padding, margin and gap
   inside the root. More than five distinct values, or a literal off the 4 px grid, is a finding.
-- **Weight count.** The weights of the text tokens used, plus any literal `fontWeight`. More
+- **Weight count.** The weights of the text tokens used, plus any literal `font-weight`. More
   than three, or adjacent weights paired, is a finding.
-- **Literal scan.** Any hex colour, literal font size or literal `letterSpacing` in the
-  definition is a finding (§6.21).
+- **Literal scan.** Any hex colour, literal font size or literal `letter-spacing` in the
+  component's styles is a finding (§6.21).
 - **Measure.** Measure the longest paragraph line at 1280 px in characters. Over 70 fails.
 - **Radius nesting.** For every element inside a rounded container, inner ≤ outer − padding.
 - **Shadow audit.** Every shadow is a shadow token, or a literal with two or more layers whose
@@ -659,8 +666,7 @@ re-scored: a review that ends with changes nobody scored has not ended.
 
 ## 8. A worked example
 
-Foundation's `faq.list` at 0.1.0 (`themes/foundation/conversion.ts`) against this document is
-a 6:
+Foundation's `faq.list` as it shipped at 0.1.0, against this document, is a 6:
 
 - Hierarchy: the heading dominates, and the plus glyphs give each row a clear end. Fine.
 - Composition: no move beyond a list. The section is a 720 px reading column centred in the

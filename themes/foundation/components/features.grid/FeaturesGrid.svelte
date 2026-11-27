@@ -1,61 +1,54 @@
 <script>
-	import { has } from "../runtime/util.js";
-	import SoIcon from "../runtime/Icon.svelte";
-	import SoLink from "../runtime/Link.svelte";
+	/**
+	 * Services grid: cards in one bordered panel, ruled off from each other by hairlines, their icon, title, text and
+	 * link lined up row by row across the panel. Options give two, three or four columns, or the heading pinned beside a
+	 * single column of cards as they scroll past.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = "What we do",
-		heading = "Services shaped around your project",
-		headingLevel = "h2",
-		items = [{"id":"item-1","icon":"compass","title":"Design consultation","description":"A two-hour visit to your home. We walk each room with you and leave a written list of priorities.","linkLabel":"","link":null},{"id":"item-2","icon":"ruler","title":"Space planning","description":"Measured drawings and furniture layouts, so you can see how a room works before anything is moved.","linkLabel":"","link":null},{"id":"item-3","icon":"pen-tool","title":"Interior design","description":"Materials, colour and lighting chosen with you over focused reviews, then set out in one schedule.","linkLabel":"","link":null},{"id":"item-4","icon":"house","title":"Kitchens and bathrooms","description":"Joinery, tiling and fittings drawn to the millimetre and priced by the trades we work with.","linkLabel":"","link":null},{"id":"item-5","icon":"sofa","title":"Sourcing","description":"Furniture, fabrics and lamps ordered at trade prices, with every delivery tracked for you.","linkLabel":"","link":null},{"id":"item-6","icon":"hammer","title":"Project management","description":"We coordinate the builders and makers and send you a short update every week until handover.","linkLabel":"","link":null}],
-		lead = "Take one service on its own or the whole project from first visit to handover. Every stage has a fixed fee, agreed before work begins.",
-		variant_tone = "default",
-		variant_layout = "default",
+		eyebrow = 'What we do',
+		heading = 'Services shaped around your project',
+		headingLevel = 'h2',
+		lead = 'Take one service on its own or the whole project from first visit to handover. Every stage has a fixed fee, agreed before work begins.',
+		items = [],
+		variant_tone = 'default',
+		variant_layout = 'default',
 		so_o = undefined,
-		so_oi = undefined,
 		so_id = undefined,
 		class: className = ''
 	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section class={["so-foundation-features-grid__root", so_o?.["root"], `so-foundation-features-grid--tone-${variant_tone}`, `so-foundation-features-grid--layout-${variant_layout}`, className]} id={so_id}>
-	<div class={["so-foundation-features-grid__inner", `so-foundation-features-grid--layout-${variant_layout}`]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class={["so-foundation-features-grid__intro", `so-foundation-features-grid--layout-${variant_layout}`]}>
-				{#if has(eyebrow)}
-					<p class={["so-foundation-features-grid__eyebrow", `so-foundation-features-grid--tone-${variant_tone}`]}>{eyebrow}</p>
-				{/if}
+<section
+	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id}
+>
+	<div class="features__inner">
+		{#if hasIntro}
+			<div class="features__intro">
+				{#if has(eyebrow)}<p class="features__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					{#if headingLevel === "h1"}
-						<h1 class={["so-foundation-features-grid__heading", so_o?.["heading"]]}>{heading}</h1>
-					{:else if headingLevel === "h3"}
-						<h3 class={["so-foundation-features-grid__heading", so_o?.["heading"]]}>{heading}</h3>
-					{:else if headingLevel === "h4"}
-						<h4 class={["so-foundation-features-grid__heading", so_o?.["heading"]]}>{heading}</h4>
-					{:else if headingLevel === "h5"}
-						<h5 class={["so-foundation-features-grid__heading", so_o?.["heading"]]}>{heading}</h5>
-					{:else if headingLevel === "h6"}
-						<h6 class={["so-foundation-features-grid__heading", so_o?.["heading"]]}>{heading}</h6>
-					{:else}
-						<h2 class={["so-foundation-features-grid__heading", so_o?.["heading"]]}>{heading}</h2>
-					{/if}
+					<svelte:element this={headingLevel} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}
-					<p class={["so-foundation-features-grid__lead", `so-foundation-features-grid--tone-${variant_tone}`]}>{lead}</p>
-				{/if}
+				{#if has(lead)}<p class="features__lead">{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(items)}
-			<ul class={["so-foundation-features-grid__grid", so_o?.["grid"], `so-foundation-features-grid--layout-${variant_layout}`]}>
-				{#each items ?? [] as item (item.id)}
-					<li class={["so-foundation-features-grid__card", so_o?.["card"], so_oi?.[item.id]?.["card"], `so-foundation-features-grid--layout-${variant_layout}`]}>
-						<div class={["so-foundation-features-grid__card-icon-wrap"]}>
-							<SoIcon name={item.icon} class={["so-foundation-features-grid__card-icon", so_o?.["cardIcon"], so_oi?.[item.id]?.["cardIcon"]]} />
+			<ul class={['features__grid', so_o?.grid]}>
+				{#each items as item (item.id)}
+					<li class={['features__card', 'so-surface', so_o?.card]}>
+						<div class="features__mark">
+							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 						</div>
-						<h3 class={["so-foundation-features-grid__card-title", so_o?.["cardTitle"], so_oi?.[item.id]?.["cardTitle"]]}>{item.title}</h3>
-						<p class={["so-foundation-features-grid__card-text"]}>{item.description}</p>
+						<h3 class={['features__title', so_o?.cardTitle]}>{item.title}</h3>
+						<p class="features__text">{item.description}</p>
 						{#if has(item.linkLabel)}
-							<SoLink link={item.link} appearance={"text"} class={["so-foundation-features-grid__card-link"]}>{item.linkLabel}</SoLink>
+							<SoLink link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
 						{/if}
 					</li>
 				{/each}
@@ -65,49 +58,36 @@
 </section>
 
 <style>
-	:global(.so-foundation-features-grid__card) {
-		align-items: start;
-		border-block-end: var(--so-border-default);
-		border-inline-end: var(--so-border-default);
+	.features {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
-		grid-template-columns: repeat(1, minmax(0, 1fr));
-		display: grid;
-		margin-block-end: -1px;
-		margin-inline-end: -1px;
-		padding-block: var(--so-space-lg);
-		padding-inline: var(--so-space-lg);
-		grid-template-rows: subgrid;
-		grid-row: span 4;
 	}
-	:global(.so-foundation-features-grid__card-icon-wrap) {
-		align-items: center;
-		color: var(--so-color-brand);
-		font-size: 1.2rem;
+	.features:where(.features--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.features:where(.features--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.features__inner {
 		display: flex;
-		flex-direction: row;
-		margin-block-end: var(--so-space-md);
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
-	:global(.so-foundation-features-grid__card-link) {
-		justify-content: start;
-		margin-block-start: var(--so-space-md);
-		min-height: 44px;
-		text-align: start;
-		width: fit-content;
+
+	.features__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 760px;
 	}
-	:global(.so-foundation-features-grid__card-text) {
-		color: var(--so-color-muted);
-		margin-block-start: var(--so-space-xs);
-		max-width: 30em;
-	}
-	:global(.so-foundation-features-grid__card-title) {
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-h3-tracking);
-		text-transform: var(--so-text-h3-transform, none);
-	}
-	:global(.so-foundation-features-grid__eyebrow) {
+	.features__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -116,15 +96,10 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	:global(.so-foundation-features-grid__grid) {
-		background: var(--so-color-surface);
-		border: var(--so-border-default);
-		grid-template-columns: repeat(1, minmax(0, 1fr));
-		display: grid;
-		overflow: hidden;
-		border-radius: var(--so-radius-lg);
+	:where(.features--tone-inverse) .features__eyebrow {
+		color: var(--so-color-accent);
 	}
-	:global(.so-foundation-features-grid__heading) {
+	.features__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -132,22 +107,9 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 	}
-	:global(.so-foundation-features-grid__inner) {
-		gap: var(--so-space-2xl);
-		display: flex;
-		flex-direction: column;
-		margin-inline: auto;
-		max-width: var(--so-container-content);
-		width: 100%;
-	}
-	:global(.so-foundation-features-grid__intro) {
-		gap: var(--so-space-xs);
-		display: flex;
-		flex-direction: column;
-		max-width: 760px;
-		text-align: start;
-	}
-	:global(.so-foundation-features-grid__lead) {
+	.features__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 620px;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -155,85 +117,123 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
-		margin-block-start: var(--so-space-xs);
-		max-width: 620px;
 	}
-	:global(.so-foundation-features-grid__root) {
-		background: var(--so-color-background);
-		color: var(--so-color-text);
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
-	}
-	:global(.so-foundation-features-grid--tone-inverse.so-foundation-features-grid__eyebrow) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-features-grid--tone-inverse.so-foundation-features-grid__lead) {
+	:where(.features--tone-inverse) .features__lead {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
-	:global(.so-foundation-features-grid--tone-inverse.so-foundation-features-grid__root) {
-		background: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+
+	/* One light panel; each card draws the hairlines on its far sides and pulls the next one over them, so the panel's
+	   own border is the only edge on the outside. */
+	.features__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		overflow: hidden;
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-surface);
 	}
-	:global(.so-foundation-features-grid--tone-muted.so-foundation-features-grid__root) {
-		background: var(--so-color-surface-alt);
+	/* The card's four rows line up with its neighbours' across the panel. */
+	.features__card {
+		display: grid;
+		grid-row: span 4;
+		grid-template-rows: subgrid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+		margin-block-end: -1px;
+		margin-inline-end: -1px;
+		padding: var(--so-space-lg);
+		border-block-end: var(--so-border-default);
+		border-inline-end: var(--so-border-default);
+		color: var(--so-color-text);
 	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:global(.so-foundation-features-grid__card) {
-			padding-block: var(--so-space-xl);
-			padding-inline: var(--so-space-xl);
-		}
-		:global(.so-foundation-features-grid__grid) {
+	.features__mark {
+		display: flex;
+		align-items: center;
+		margin-block-end: var(--so-space-md);
+		font-size: 1.2rem;
+		color: var(--so-color-brand);
+	}
+	.features__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.features__text {
+		margin-block-start: var(--so-space-xs);
+		max-width: 30em;
+		color: var(--so-color-muted);
+	}
+	:where(.features__card) :global(.features__link) {
+		justify-content: start;
+		width: fit-content;
+		min-height: 44px;
+		margin-block-start: var(--so-space-md);
+		text-align: start;
+	}
+
+	@media (min-width: 768px) {
+		.features__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		:global(.so-foundation-features-grid--layout-sticky-split.so-foundation-features-grid__grid) {
-			grid-template-columns: repeat(1, minmax(0, 1fr));
+		.features__card {
+			padding: var(--so-space-xl);
 		}
-		:global(.so-foundation-features-grid--layout-sticky-split.so-foundation-features-grid__inner) {
-			align-items: start;
-			column-gap: var(--so-space-2xl);
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+
+		/* Pinned: the heading stays in view beside one column of cards while they scroll past. */
+		:where(.features--layout-sticky-split) .features__inner {
 			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+			align-items: start;
 		}
-		:global(.so-foundation-features-grid--layout-sticky-split.so-foundation-features-grid__intro) {
-			align-self: start;
-			inset: calc(var(--so-header-offset, 4.5rem) + 1.5rem) auto auto auto;
+		:where(.features--layout-sticky-split) .features__intro {
 			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
+			align-self: start;
+		}
+		:where(.features--layout-sticky-split) .features__grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		/* With the heading cleared, the cards take the whole row. */
+		:where(.features--layout-sticky-split) .features__grid:where(:only-child) {
+			grid-column: 1 / -1;
 		}
 	}
+
 	@media (min-width: 1024px) {
-		:global(.so-foundation-features-grid__card) {
-			padding-block: var(--so-space-xl);
-			padding-inline: var(--so-space-xl);
-		}
-		:global(.so-foundation-features-grid__grid) {
+		.features__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		:global(.so-foundation-features-grid__lead) {
+		.features__lead {
 			margin-block-start: var(--so-space-md);
 		}
-		:global(.so-foundation-features-grid--layout-four-columns.so-foundation-features-grid__card) {
-			padding-inline: var(--so-space-lg);
+		:where(.features--layout-two-columns) .features__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		:global(.so-foundation-features-grid--layout-four-columns.so-foundation-features-grid__grid) {
+		:where(.features--layout-four-columns) .features__grid {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
-		:global(.so-foundation-features-grid--layout-sticky-split.so-foundation-features-grid__grid) {
-			grid-template-columns: repeat(1, minmax(0, 1fr));
+		:where(.features--layout-four-columns) .features__card {
+			padding-inline: var(--so-space-lg);
 		}
-		:global(.so-foundation-features-grid--layout-sticky-split.so-foundation-features-grid__inner) {
-			align-items: start;
+		:where(.features--layout-sticky-split) .features__inner {
 			column-gap: var(--so-space-3xl);
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-			display: grid;
 		}
-		:global(.so-foundation-features-grid--layout-sticky-split.so-foundation-features-grid__intro) {
-			align-self: start;
-			inset: calc(var(--so-header-offset, 4.5rem) + 1.5rem) auto auto auto;
-			position: sticky;
+		:where(.features--layout-sticky-split) .features__grid {
+			grid-template-columns: minmax(0, 1fr);
 		}
-		:global(.so-foundation-features-grid--layout-two-columns.so-foundation-features-grid__grid) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	/* Printed, the pinned heading takes its place above the cards. */
+	@media print {
+		:where(.features--layout-sticky-split) .features__inner {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.features--layout-sticky-split) .features__intro {
+			position: static;
 		}
 	}
 </style>

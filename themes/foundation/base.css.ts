@@ -3,9 +3,6 @@ const TEXT_STYLES = ['display', 'h1', 'h2', 'h3', 'lead', 'body', 'small', 'eyeb
 /** A class ending in `suffix` anywhere in an element's class list (a component's scoped class may follow it). */
 const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '])`;
 
-/** The brand panel of a Call to action, in the panel's own tone. */
-const ctaPanel = (tone: string) => `${ends(`-cta-banner--tone-${tone}`)} ${ends('-cta-banner__panel')}`;
-
 /**
  * Where a section paints a dark or brand ground, the colours drawn straight on it (focus rings, links, text buttons,
  * check marks and the primary button's fill) switch to the ground's own text colour, which the theme keeps readable
@@ -13,37 +10,27 @@ const ctaPanel = (tone: string) => `${ends(`-cta-banner--tone-${tone}`)} ${ends(
  * colours. The cards are known by their list-item part names (features cards, contact methods) or by so-surface (pricing
  * plans), which a copy of the section keeps, in the part class the generator writes first; the sections'
  * transparent listing cards are not list items, and a code component's own list items keep the ground's colours.
- * A part a tone styles carries the tone's class as well as the section root, so the parts inside a Call to action's
- * panel (its button, its supporting text) are not started afresh: they keep the panel's colours.
+ * A Call to action, whose tone paints its panel rather than its band, sets these on its own panel.
  * All three lists match with no specificity, in this order: light, dark, brand.
  */
 const SURFACES = `:where(
-  [class*='--tone-']:not(${ends('-cta-banner__panel')} *), li[class^='so-']:is(${ends('__card')}, ${ends('__method')}), .so-surface,
-  .so-header, .so-form, .so-search, .so-table, .so-video-section, .so-overlay
+  [class*='--tone-'], li[class^='so-']:is(${ends('__card')}, ${ends('__method')}), .so-surface,
+  .so-header, .so-form, .so-search, .so-video-section, .so-overlay
 ) { --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; }
 :where(
-  ${ends('--tone-inverse')}:not(${ends('-cta-banner__root')}), ${ctaPanel('inverse')}, ${ends('-shell-footer--tone-default')},
-  .so-header--inverse, .so-form--inverse, .so-search--inverse, .so-table--inverse, .so-video-section--inverse
+  ${ends('--tone-inverse')}, ${ends('-shell-footer--tone-default')},
+  .so-header--inverse, .so-form--inverse, .so-search--inverse, .so-video-section--inverse
 ) {
   --so-surface-ink: var(--so-color-on-inverse);
   --so-surface-ink-text: var(--so-color-inverse);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 }
-:where(${ends('--tone-brand')}, ${ctaPanel('default')}) {
+:where(${ends('--tone-brand')}) {
   --so-surface-ink: var(--so-color-on-brand);
   --so-surface-ink-text: var(--so-color-brand-strong);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
 }`;
 
-/**
- * The Services grid's pinned heading beside its cards (its "sticky-split" layout, whose class the styled elements carry
- * too), and Steps with pictures' two columns, known by its own layout element and the columns directly inside it (no
- * :has(), so every browser that prints a site applies them).
- */
-const PINNED = ends('--layout-sticky-split');
-const PINNED_SPLIT = `${PINNED}${ends('__inner')}`;
-const PINNED_HEADING = `${PINNED}${ends('__intro')}`;
-const STEPS_LAYOUT = ends('__steps-layout');
 /** Split layout's columns, in any copy of it, and its Secondary column while it is pinned. */
 const SPLIT_COLUMNS = ':is(' + ends('__split-primary') + ', ' + ends('__split-secondary') + ')';
 const PINNED_SECONDARY = `${ends('--sticky-pin-secondary')}${ends('__split-secondary')}`;
@@ -53,7 +40,7 @@ const PINNED_SECONDARY = `${ends('--sticky-pin-secondary')}${ends('__split-secon
  * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
  * never taken for a neighbour on the same ground.
  */
-const SECTION_ROOT = `section:is(${ends('__root')}, .so-section):not([class*='so-o-'], ${ends('-cta-banner__root')})`;
+const SECTION_ROOT = `section:is(${ends('__root')}, .so-section):not([class*='so-o-'], .cta)`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
@@ -329,9 +316,6 @@ details[open] > summary .so-icon { transform: rotate(45deg); }
 
 .so-container { width: 100%; max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); margin-inline: auto; padding-inline: var(--so-container-gutter); }
 
-/* A Services grid with its heading pinned beside the cards, whose heading was cleared, gives the cards the whole row. */
-${PINNED_SPLIT}:has(> ${ends('__grid')}):not(:has(> ${ends('__intro')})) { grid-template-columns: minmax(0, 1fr); }
-
 /* Where scripts never run, a component's tabs would do nothing. The generator then shows every tab's panel (its rules
    hide them only under <html class="so-js">, which a script of the page's own sets), laid out as printed, and the tabs
    are left out. */
@@ -362,14 +346,10 @@ ${ALL_PANELS(':root:not(.so-js)')}
      its tab's label, so the row of tabs is left out. A group of buttons prints, since its labels may say what the
      page does not, unless its component leaves it out (Pricing's billing switch: the price printed names its period). */
 ${ALL_PANELS()}
-  /* What stays in view on screen while content beside it scrolls (a section's heading beside its cards, steps beside
-     their picture) prints in its place, the columns one after the other, however wide the sheet: in any copy of the
-     section, by the option's and the elements' class endings. */
-  ${PINNED_SPLIT}:not(#so-print), ${STEPS_LAYOUT}:not(#so-print) { grid-template-columns: minmax(0, 1fr) !important; }
-  ${PINNED_HEADING}:not(#so-print) { position: static !important; inset: auto !important; }
+  /* What stays in view on screen while content beside it scrolls (a pinned column) prints in its place, the columns
+     one after the other, however wide the sheet: in any copy of the section, by the option's and the elements' class
+     endings. */
   ${PINNED_SECONDARY}:not(#so-print) { position: static !important; inset: auto !important; }
-  ${STEPS_LAYOUT} > ${ends('__media-stage')}:not(#so-print) { position: static !important; inset: auto !important; }
-  ${STEPS_LAYOUT} > ${ends('__steps-stage')}:not(#so-print) { order: 0 !important; }
   /* Where the sheet has room: a heading, or a section's heading group (eyebrow, heading and lead, in any copy of
      the section), stays with what follows it, and short units (a plan, a contact method, a question and its
      answer, a gallery image and its caption, the contact form) stay whole. */
