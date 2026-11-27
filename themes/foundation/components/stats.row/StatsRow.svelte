@@ -1,91 +1,94 @@
 <script>
-	import { has } from "../runtime/util.js";
+	/**
+	 * Stats: a few figures set large, each on a hairline with its label beneath and a line of context, and a note on
+	 * where the numbers come from. The figures sit four across, three across, or two across beside the heading.
+	 */
+	import { has } from '../runtime/util.js';
 
 	let {
-		eyebrow = "The studio in numbers",
-		heading = "A small studio with a long record",
-		headingLevel = "h2",
-		items = [{"id":"item-1","value":"15","unit":"years","label":"In practice","context":"Since the studio opened in 2011"},{"id":"item-2","value":"2","unit":"hours","label":"First site visit","context":"At a fixed fee, before any design work"},{"id":"item-3","value":"6–10","unit":"weeks","label":"Design phase","context":"First meeting to final drawings, typically"},{"id":"item-4","value":"2","unit":"years","label":"Workmanship guarantee","context":"On every build we manage"}],
-		lead = "",
-		note = "Typical figures, not promises: your schedule and fee are agreed in writing before work begins.",
-		variant_tone = "default",
-		variant_layout = "default",
+		eyebrow = 'The studio in numbers',
+		heading = 'A small studio with a long record',
+		headingLevel = 'h2',
+		lead = '',
+		items = [],
+		note = 'Typical figures, not promises: your schedule and fee are agreed in writing before work begins.',
+		variant_tone = 'default',
+		variant_layout = 'default',
 		so_o = undefined,
-		so_oi = undefined,
 		so_id = undefined,
 		class: className = ''
 	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section class={["so-foundation-stats-row__root", so_o?.["root"], `so-foundation-stats-row--tone-${variant_tone}`, `so-foundation-stats-row--layout-${variant_layout}`, className]} id={so_id}>
-	<div class={["so-foundation-stats-row__inner", `so-foundation-stats-row--layout-${variant_layout}`]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class={["so-foundation-stats-row__intro"]}>
-				{#if has(eyebrow)}
-					<p class={["so-foundation-stats-row__eyebrow", `so-foundation-stats-row--tone-${variant_tone}`]}>{eyebrow}</p>
-				{/if}
+<section
+	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id}
+>
+	<div class="stats__inner">
+		{#if hasIntro}
+			<div class="stats__intro">
+				{#if has(eyebrow)}<p class="stats__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					{#if headingLevel === "h1"}
-						<h1 class={["so-foundation-stats-row__heading", so_o?.["heading"]]}>{heading}</h1>
-					{:else if headingLevel === "h3"}
-						<h3 class={["so-foundation-stats-row__heading", so_o?.["heading"]]}>{heading}</h3>
-					{:else if headingLevel === "h4"}
-						<h4 class={["so-foundation-stats-row__heading", so_o?.["heading"]]}>{heading}</h4>
-					{:else if headingLevel === "h5"}
-						<h5 class={["so-foundation-stats-row__heading", so_o?.["heading"]]}>{heading}</h5>
-					{:else if headingLevel === "h6"}
-						<h6 class={["so-foundation-stats-row__heading", so_o?.["heading"]]}>{heading}</h6>
-					{:else}
-						<h2 class={["so-foundation-stats-row__heading", so_o?.["heading"]]}>{heading}</h2>
-					{/if}
+					<svelte:element this={headingLevel} class={['stats__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}
-					<p class={["so-foundation-stats-row__lead", `so-foundation-stats-row--tone-${variant_tone}`]}>{lead}</p>
-				{/if}
+				{#if has(lead)}<p class="stats__lead">{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class={["so-foundation-stats-row__body"]}>
-			<dl class={["so-foundation-stats-row__grid", so_o?.["grid"], `so-foundation-stats-row--layout-${variant_layout}`]}>
-				{#each items ?? [] as item (item.id)}
-					<div class={["so-foundation-stats-row__figure"]}>
-						<dt class={["so-foundation-stats-row__label", so_o?.["label"], so_oi?.[item.id]?.["label"]]}>{item.label}</dt>
-						<dd class={["so-foundation-stats-row__value-row"]}>
-							<span class={["so-foundation-stats-row__value", so_o?.["value"], so_oi?.[item.id]?.["value"]]}>{item.value}</span>
-							{#if has(item.unit)}
-								<span class={["so-foundation-stats-row__unit"]}>{item.unit}</span>
-							{/if}
-						</dd>
-						{#if has(item.context)}
-							<dd class={["so-foundation-stats-row__context", `so-foundation-stats-row--tone-${variant_tone}`]}>{item.context}</dd>
-						{/if}
-					</div>
-				{/each}
-			</dl>
-			{#if has(note)}
-				<p class={["so-foundation-stats-row__note", `so-foundation-stats-row--tone-${variant_tone}`]}>{note}</p>
-			{/if}
-		</div>
+		{#if has(items) || has(note)}
+			<div class="stats__body">
+				{#if has(items)}
+					<dl class={['stats__grid', so_o?.grid]}>
+						{#each items as item (item.id)}
+							<div class="stats__figure">
+								<dt class={['stats__label', so_o?.label]}>{item.label}</dt>
+								<dd class="stats__value-row">
+									<span class={['stats__value', so_o?.value]}>{item.value}</span>
+									{#if has(item.unit)}<span class="stats__unit">{item.unit}</span>{/if}
+								</dd>
+								{#if has(item.context)}<dd class="stats__context">{item.context}</dd>{/if}
+							</div>
+						{/each}
+					</dl>
+				{/if}
+				{#if has(note)}<p class="stats__note">{note}</p>{/if}
+			</div>
+		{/if}
 	</div>
 </section>
 
 <style>
-	:global(.so-foundation-stats-row__body) {
-		gap: var(--so-space-2xl);
+	.stats {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.stats:where(.stats--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.stats:where(.stats--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.stats__inner {
 		display: flex;
 		flex-direction: column;
-		min-width: 0px;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
-	:global(.so-foundation-stats-row__context) {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-		margin-block-start: var(--so-space-xs);
+
+	.stats__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 760px;
 	}
-	:global(.so-foundation-stats-row__eyebrow) {
+	.stats__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -94,25 +97,10 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	:global(.so-foundation-stats-row__figure) {
-		align-items: start;
-		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
-		grid-template-columns: repeat(1, minmax(0, 1fr));
-		display: grid;
-		margin-block-end: var(--so-space-2xl);
-		min-width: 0px;
-		padding-block-start: var(--so-space-lg);
-		row-gap: 0;
-		grid-template-rows: subgrid;
-		grid-row: span 3;
+	:where(.stats--tone-inverse) .stats__eyebrow {
+		color: var(--so-color-accent);
 	}
-	:global(.so-foundation-stats-row__grid) {
-		column-gap: var(--so-space-lg);
-		grid-template-columns: repeat(1, minmax(0, 1fr));
-		display: grid;
-		margin-block-end: calc(-1 * var(--so-space-2xl));
-	}
-	:global(.so-foundation-stats-row__heading) {
+	.stats__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -120,132 +108,137 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 	}
-	:global(.so-foundation-stats-row__inner) {
-		gap: var(--so-space-2xl);
-		display: flex;
-		flex-direction: column;
-		margin-inline: auto;
-		max-width: var(--so-container-content);
-		width: 100%;
-	}
-	:global(.so-foundation-stats-row__intro) {
-		gap: var(--so-space-xs);
-		display: flex;
-		flex-direction: column;
-		max-width: 760px;
-		text-align: start;
-	}
-	:global(.so-foundation-stats-row__label) {
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
-		font-weight: var(--so-text-body-weight);
-		letter-spacing: var(--so-text-body-tracking);
-		text-transform: var(--so-text-body-transform, none);
-		margin-block-start: var(--so-space-md);
-	}
-	:global(.so-foundation-stats-row__lead) {
+	.stats__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 620px;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
-		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
-		margin-block-start: var(--so-space-xs);
-		max-width: 620px;
 	}
-	:global(.so-foundation-stats-row__note) {
+	:where(.stats--tone-inverse) .stats__lead {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+
+	.stats__body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		min-width: 0;
+	}
+
+	/* Each figure is three rows of the grid (value, label, context), so the labels line up across a row of figures
+	   however their values wrap. The bottom margin spaces wrapped rows; the grid gives the last one back. */
+	.stats__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: var(--so-space-lg);
+		margin-block-end: calc(-1 * var(--so-space-2xl));
+	}
+	.stats__figure {
+		display: grid;
+		grid-row: span 3;
+		grid-template-rows: subgrid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+		row-gap: 0;
+		min-width: 0;
+		margin-block-end: var(--so-space-2xl);
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+	}
+	.stats__label {
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	/* The value comes first on screen; the label stays first in the source, as the term it describes. */
+	.stats__value-row {
+		order: -1;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--so-space-xs);
+		font-family: var(--so-text-stat-family);
+		font-size: var(--so-text-stat-size);
+		line-height: var(--so-text-stat-line-height);
+		font-weight: var(--so-text-stat-weight);
+		letter-spacing: var(--so-text-stat-tracking);
+	}
+	.stats__value {
+		font-family: var(--so-text-stat-family);
+		font-size: var(--so-text-stat-size);
+		line-height: var(--so-text-stat-line-height);
+		font-weight: var(--so-text-stat-weight);
+		letter-spacing: var(--so-text-stat-tracking);
+		font-variant-numeric: tabular-nums;
+	}
+	.stats__unit {
+		font-size: 0.5em;
+		white-space: nowrap;
+	}
+	.stats__context {
+		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-muted);
+	}
+	:where(.stats--tone-inverse) .stats__context {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+
+	.stats__note {
 		max-width: 40em;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-color-muted);
 	}
-	:global(.so-foundation-stats-row__root) {
-		background: var(--so-color-background);
-		color: var(--so-color-text);
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
-	}
-	:global(.so-foundation-stats-row__unit) {
-		font-size: 0.5em;
-		white-space: nowrap;
-	}
-	:global(.so-foundation-stats-row__value) {
-		font-family: var(--so-text-stat-family);
-		font-size: var(--so-text-stat-size);
-		line-height: var(--so-text-stat-line-height);
-		font-weight: var(--so-text-stat-weight);
-		letter-spacing: var(--so-text-stat-tracking);
-		text-transform: var(--so-text-stat-transform, none);
-		font-variant-numeric: tabular-nums;
-	}
-	:global(.so-foundation-stats-row__value-row) {
-		font-family: var(--so-text-stat-family);
-		font-size: var(--so-text-stat-size);
-		line-height: var(--so-text-stat-line-height);
-		font-weight: var(--so-text-stat-weight);
-		letter-spacing: var(--so-text-stat-tracking);
-		text-transform: var(--so-text-stat-transform, none);
-		align-items: baseline;
-		column-gap: var(--so-space-xs);
-		display: flex;
-		flex-direction: row;
-		order: -1;
-		flex-wrap: wrap;
-	}
-	:global(.so-foundation-stats-row--tone-inverse.so-foundation-stats-row__context) {
+	:where(.stats--tone-inverse) .stats__note {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
-	:global(.so-foundation-stats-row--tone-inverse.so-foundation-stats-row__eyebrow) {
-		color: var(--so-color-accent);
-	}
-	:global(.so-foundation-stats-row--tone-inverse.so-foundation-stats-row__lead) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-stats-row--tone-inverse.so-foundation-stats-row__note) {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
-	:global(.so-foundation-stats-row--tone-inverse.so-foundation-stats-row__root) {
-		background: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
-	}
-	:global(.so-foundation-stats-row--tone-muted.so-foundation-stats-row__root) {
-		background: var(--so-color-surface-alt);
-	}
+
 	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:global(.so-foundation-stats-row__grid) {
+		.stats__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		:global(.so-foundation-stats-row--layout-three-columns.so-foundation-stats-row__grid) {
+		:where(.stats--layout-three-columns) .stats__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
+
 	@media (min-width: 1024px) {
-		:global(.so-foundation-stats-row__grid) {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
-		:global(.so-foundation-stats-row__lead) {
+		.stats__lead {
 			margin-block-start: var(--so-space-md);
 		}
-		:global(.so-foundation-stats-row--layout-split.so-foundation-stats-row__grid) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+		.stats__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
-		:global(.so-foundation-stats-row--layout-split.so-foundation-stats-row__inner) {
+		:where(.stats--layout-three-columns) .stats__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		/* Heading beside the figures: a third for the heading, two figures across in the rest. */
+		:where(.stats--layout-split) .stats__inner {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 			align-items: start;
 			column-gap: var(--so-space-3xl);
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-			display: grid;
 		}
-		:global(.so-foundation-stats-row--layout-three-columns.so-foundation-stats-row__grid) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+		:where(.stats--layout-split) .stats__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 </style>
