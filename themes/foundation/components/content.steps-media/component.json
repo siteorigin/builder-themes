@@ -27,7 +27,8 @@
 			"type": "string",
 			"label": "Heading",
 			"default": "From first call to finished project",
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,7 +68,8 @@
 			"label": "Supporting text",
 			"default": "Three clear stages, each with a picture of what it looks like in practice.",
 			"multiline": true,
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"steps": {
 			"type": "list",
@@ -77,13 +79,15 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step"
+					"default": "Step",
+					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "Describe what happens at this step and what the client gets from it.",
-					"multiline": true
+					"multiline": true,
+					"sampleDefault": true
 				},
 				"image": {
 					"type": "image",
@@ -124,7 +128,8 @@
 				}
 			],
 			"max": 8,
-			"titleField": "title"
+			"titleField": "title",
+			"sampleDefault": true
 		}
 	},
 	"parts": {

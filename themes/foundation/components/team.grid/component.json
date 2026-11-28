@@ -22,7 +22,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "The people you will work with"
+			"default": "The people you will work with",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,7 +61,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "A small, experienced team who care about getting the details right.",
-			"multiline": true
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"people": {
 			"type": "list",
@@ -79,7 +81,8 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Name",
-					"required": true
+					"required": true,
+					"sampleDefault": true
 				},
 				"role": {
 					"type": "string",
@@ -126,7 +129,8 @@
 				}
 			],
 			"max": 16,
-			"titleField": "name"
+			"titleField": "name",
+			"sampleDefault": true
 		}
 	},
 	"parts": {

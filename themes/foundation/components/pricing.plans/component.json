@@ -22,7 +22,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Clear packages, fixed fees"
+			"default": "Clear packages, fixed fees",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,7 +61,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "Every fee is agreed in writing before work begins, and nothing is added without your say-so.",
-			"multiline": true
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"plans": {
 			"type": "list",
@@ -70,7 +72,8 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan"
+					"default": "Plan",
+					"sampleDefault": true
 				},
 				"pricePrefix": {
 					"type": "string",
@@ -81,7 +84,8 @@
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$0"
+					"default": "$0",
+					"sampleDefault": true
 				},
 				"period": {
 					"type": "string",
@@ -123,7 +127,8 @@
 						}
 					],
 					"plainAs": "check",
-					"codeForm": "blocks"
+					"codeForm": "blocks",
+					"sampleDefault": true
 				},
 				"actionLabel": {
 					"type": "string",
@@ -252,7 +257,8 @@
 				}
 			],
 			"max": 6,
-			"titleField": "name"
+			"titleField": "name",
+			"sampleDefault": true
 		}
 	},
 	"parts": {

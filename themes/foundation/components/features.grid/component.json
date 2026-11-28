@@ -23,7 +23,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Services shaped around your project"
+			"default": "Services shaped around your project",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -61,7 +62,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "Take one service on its own or the whole project from first visit to handover. Every stage has a fixed fee, agreed before work begins.",
-			"multiline": true
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"items": {
 			"type": "list",
@@ -76,13 +78,15 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Service"
+					"default": "Service",
+					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "Describe what this service includes and who it is for.",
-					"multiline": true
+					"multiline": true,
+					"sampleDefault": true
 				},
 				"linkLabel": {
 					"type": "string",
@@ -167,7 +171,8 @@
 				}
 			],
 			"max": 12,
-			"titleField": "title"
+			"titleField": "title",
+			"sampleDefault": true
 		}
 	},
 	"parts": {

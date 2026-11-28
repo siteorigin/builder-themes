@@ -27,7 +27,8 @@
 			"type": "string",
 			"label": "Heading",
 			"default": "From first sketch to finished room",
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,7 +68,8 @@
 			"label": "Supporting text",
 			"default": "Every project moves through the same three stages. Choose one to see what it involves.",
 			"multiline": true,
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"tabs": {
 			"type": "list",
@@ -79,7 +81,8 @@
 				"label": {
 					"type": "string",
 					"label": "Tab label",
-					"default": "Tab"
+					"default": "Tab",
+					"sampleDefault": true
 				},
 				"icon": {
 					"type": "enum",
@@ -175,7 +178,8 @@
 				"heading": {
 					"type": "string",
 					"label": "Heading",
-					"default": "What this tab covers"
+					"default": "What this tab covers",
+					"sampleDefault": true
 				},
 				"copy": {
 					"type": "richtext",
@@ -190,7 +194,8 @@
 							]
 						}
 					],
-					"codeForm": "blocks"
+					"codeForm": "blocks",
+					"sampleDefault": true
 				},
 				"actionLabel": {
 					"type": "string",
@@ -299,7 +304,8 @@
 				}
 			],
 			"min": 2,
-			"max": 6
+			"max": 6,
+			"sampleDefault": true
 		}
 	},
 	"parts": {

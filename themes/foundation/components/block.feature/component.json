@@ -33,7 +33,8 @@
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "Two-hour site visit"
+			"default": "Two-hour site visit",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -70,18 +71,21 @@
 		"badge": {
 			"type": "string",
 			"label": "Badge",
-			"default": "Fixed fee"
+			"default": "Fixed fee",
+			"sampleDefault": true
 		},
 		"description": {
 			"type": "string",
 			"label": "Description",
 			"default": "We measure every room, photograph what is there and talk through how you use the space, then send a written summary within the week.",
-			"multiline": true
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"linkLabel": {
 			"type": "string",
 			"label": "Link label",
-			"default": "What the visit covers"
+			"default": "What the visit covers",
+			"sampleDefault": true
 		},
 		"link": {
 			"type": "link",

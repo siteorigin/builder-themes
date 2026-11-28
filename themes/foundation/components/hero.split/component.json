@@ -19,13 +19,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Interior design studio",
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Calm, considered rooms for the way you actually live",
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -65,7 +67,8 @@
 			"label": "Supporting text",
 			"default": "We plan, design and furnish homes and small workplaces, from the first measured drawing to the last cushion.",
 			"multiline": true,
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"primaryLabel": {
 			"type": "string",

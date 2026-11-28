@@ -18,7 +18,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Cafés, clinics and homes we have designed for"
+			"default": "Cafés, clinics and homes we have designed for",
+			"sampleDefault": true
 		},
 		"logos": {
 			"type": "list",
@@ -28,7 +29,8 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Company"
+					"default": "Company",
+					"sampleDefault": true
 				},
 				"logo": {
 					"type": "image",
@@ -82,7 +84,8 @@
 				}
 			],
 			"max": 12,
-			"titleField": "name"
+			"titleField": "name",
+			"sampleDefault": true
 		}
 	},
 	"parts": {

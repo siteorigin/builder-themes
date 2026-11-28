@@ -18,13 +18,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Interior design studio",
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Designed for living in, not just for photographs",
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -64,7 +66,8 @@
 			"label": "Supporting text",
 			"default": "We plan homes and small workplaces around the way you use them, with fixed fees and drawings your builder can price.",
 			"multiline": true,
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"primaryLabel": {
 			"type": "string",
@@ -101,7 +104,8 @@
 			"label": "Note",
 			"default": "The first consultation is free, at the studio or on site.",
 			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
-			"group": "Actions"
+			"group": "Actions",
+			"sampleDefault": true
 		}
 	},
 	"parts": {

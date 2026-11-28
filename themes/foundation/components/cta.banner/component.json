@@ -20,13 +20,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Consultations",
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Bring us the room that isn’t working",
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,7 +68,8 @@
 			"label": "Supporting text",
 			"default": "A two-hour visit, a written summary and honest budget guidance, for a fixed $350. We reply within two working days.",
 			"multiline": true,
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"primaryLabel": {
 			"type": "string",

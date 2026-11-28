@@ -21,7 +21,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A consultation at a glance"
+			"default": "A consultation at a glance",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -64,13 +65,15 @@
 					"type": "string",
 					"label": "Label",
 					"default": "Label",
-					"required": true
+					"required": true,
+					"sampleDefault": true
 				},
 				"value": {
 					"type": "string",
 					"label": "Value",
 					"default": "Value",
-					"multiline": true
+					"multiline": true,
+					"sampleDefault": true
 				},
 				"link": {
 					"type": "link",
@@ -122,7 +125,8 @@
 			],
 			"max": 16,
 			"titleField": "label",
-			"min": 1
+			"min": 1,
+			"sampleDefault": true
 		}
 	},
 	"parts": {

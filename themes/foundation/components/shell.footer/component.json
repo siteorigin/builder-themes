@@ -19,13 +19,15 @@
 		"siteName": {
 			"type": "string",
 			"label": "Site name",
-			"default": "Studio"
+			"default": "Studio",
+			"sampleDefault": true
 		},
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
 			"default": "Thoughtful design for homes and small workplaces.",
-			"multiline": true
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"linksHeading": {
 			"type": "string",
@@ -40,7 +42,8 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Page"
+					"default": "Page",
+					"sampleDefault": true
 				},
 				"link": {
 					"type": "link",
@@ -68,7 +71,8 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "hello@example.com"
+					"default": "hello@example.com",
+					"sampleDefault": true
 				},
 				"link": {
 					"type": "link",
@@ -106,13 +110,15 @@
 				}
 			],
 			"max": 8,
-			"titleField": "label"
+			"titleField": "label",
+			"sampleDefault": true
 		},
 		"copyright": {
 			"type": "string",
 			"label": "Copyright",
 			"default": "© {year} Studio. All rights reserved.",
-			"description": "{year} after the © shows the year the site is built in."
+			"description": "{year} after the © shows the year the site is built in.",
+			"sampleDefault": true
 		},
 		"legal": {
 			"type": "list",

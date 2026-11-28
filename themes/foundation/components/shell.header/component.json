@@ -18,7 +18,8 @@
 		"siteName": {
 			"type": "string",
 			"label": "Site name",
-			"default": "Studio"
+			"default": "Studio",
+			"sampleDefault": true
 		},
 		"logo": {
 			"type": "image",
@@ -62,7 +63,8 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Page"
+					"default": "Page",
+					"sampleDefault": true
 				},
 				"link": {
 					"type": "link",

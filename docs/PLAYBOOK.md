@@ -81,6 +81,8 @@ The property defaults are the Insert thumbnail, the pitch and what the reviewer 
 
 - Write the defaults in the house voice (DESIGN §3.9): a small interior design studio, real
   specifics, no promise the section cannot show. Reuse facts Foundation already ships.
+- Mark illustrative copy, seeded sample items and new-item field stubs with `"sampleDefault": true`
+  in `component.json` (`docs/SVELTE.md`), leaving reusable UI labels and control wording unmarked.
 - Write at least one entry in the component's `examples`, and one theme assistant example, from
   another kind of business (a trade, a clinic, a charity, a course).
 - Write the stress cases now, as fixtures in `catalogue/fixtures/<componentId>.json`

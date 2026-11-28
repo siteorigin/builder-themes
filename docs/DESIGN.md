@@ -385,6 +385,12 @@ findings.
 - **One house business.** Foundation's defaults read as a small interior design studio
   (fixed-fee consultations, site visits, six-to-ten-week projects). Keep new defaults
   consistent with the facts already shipped so a reviewer can check every claim.
+- **Sample vs ready-to-publish defaults.** Mark illustrative house-business copy, seeded sample
+  rows and newly-added item stubs (`"Question?"`, `"Client name"`, `"Plan"`) with
+  `"sampleDefault": true` in `component.json`, so Builder's sample-content audit can flag copy
+  an author has not replaced yet. Leave generic UI labels and domain-neutral headings
+  (`"Search this site"`, `"Send us a message"`, `"Latest articles"`, `"Monthly"`, standard form
+  field labels) unmarked: a real site should be able to publish them without a warning.
 - **Other kinds of site.** The component's `examples` and the theme's assistant examples
   (`ai-examples.ts`) carry other businesses: a trade, a garden service, a clinic, a charity.
   Every section is reviewed with at least one of them. If the layout only looks right with the

@@ -27,7 +27,8 @@
 			"type": "string",
 			"label": "Heading",
 			"default": "Good projects start with listening",
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -83,7 +84,8 @@
 				}
 			],
 			"group": "Text",
-			"codeForm": "blocks"
+			"codeForm": "blocks",
+			"sampleDefault": true
 		},
 		"points": {
 			"type": "list",
@@ -93,7 +95,8 @@
 				"text": {
 					"type": "string",
 					"label": "Point",
-					"default": "A short detail worth checking off"
+					"default": "A short detail worth checking off",
+					"sampleDefault": true
 				}
 			},
 			"default": [
@@ -112,7 +115,8 @@
 			],
 			"max": 6,
 			"titleField": "text",
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"image": {
 			"type": "image",

@@ -35,7 +35,8 @@
 			"label": "Supporting text",
 			"default": "A short note when there is something new. No spam, and you can leave at any time.",
 			"multiline": true,
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"provider": {
 			"type": "enum",
@@ -86,7 +87,8 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Field"
+					"default": "Field",
+					"sampleDefault": true
 				},
 				"name": {
 					"type": "string",

@@ -68,7 +68,8 @@
 			"label": "Supporting text",
 			"default": "Every package starts with the same site visit. Fees are fixed and agreed in writing before any work begins.",
 			"multiline": true,
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"planOne": {
 			"type": "object",
@@ -77,17 +78,20 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Consultation"
+					"default": "Consultation",
+					"sampleDefault": true
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$350"
+					"default": "$350",
+					"sampleDefault": true
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "One session"
+					"default": "One session",
+					"sampleDefault": true
 				},
 				"actionLabel": {
 					"type": "string",
@@ -123,12 +127,14 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Design"
+					"default": "Design",
+					"sampleDefault": true
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$4,800"
+					"default": "$4,800",
+					"sampleDefault": true
 				},
 				"period": {
 					"type": "string",
@@ -169,7 +175,8 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Full service"
+					"default": "Full service",
+					"sampleDefault": true
 				},
 				"price": {
 					"type": "string",
@@ -179,7 +186,8 @@
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "Quoted after the visit"
+					"default": "Quoted after the visit",
+					"sampleDefault": true
 				},
 				"actionLabel": {
 					"type": "string",
@@ -224,7 +232,8 @@
 					"type": "string",
 					"label": "Feature",
 					"default": "A feature",
-					"required": true
+					"required": true,
+					"sampleDefault": true
 				},
 				"detail": {
 					"type": "string",
@@ -395,7 +404,8 @@
 				}
 			],
 			"max": 30,
-			"titleField": "feature"
+			"titleField": "feature",
+			"sampleDefault": true
 		},
 		"includedLabel": {
 			"type": "string",
@@ -417,7 +427,8 @@
 			"default": "Fees exclude furniture and building work, which are quoted separately.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
-			"group": "Labels"
+			"group": "Labels",
+			"sampleDefault": true
 		}
 	},
 	"parts": {

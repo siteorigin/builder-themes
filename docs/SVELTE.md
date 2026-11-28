@@ -26,7 +26,12 @@ component gets a folder and an entry there; nothing else registers it.
 - `properties`: the editable properties and their defaults, in the Builder's property schema
   (`builder/src/shared/types.ts`, `PropSchema`). Rich text sets `"codeForm": "blocks"`, so the component receives
   structured blocks (headings, lists, links) rather than flattened paragraphs; `plainAs` still turns plain lines into
-  a list.
+  a list. Illustrative defaults written for the house business or as stubs for newly added items set
+  `"sampleDefault": true` (`builder/src/shared/sample-defaults.ts`): on a text, rich text, stored list (its starting
+  items) or table property, on the text or rich text fields of a list (what a new item starts with), and on individual
+  text or rich text fields of an object (marking that field's value in the object's `default`; objects themselves are
+  never marked). A computed list (`feed`) and the row fields its feed fills cannot be marked. Leave it off labels and
+  headings a real site can publish unchanged (`"Search"`, `"Send message"`, `"Latest articles"`, `"Monthly"`).
 - `parts`: the elements a site owner can style one by one, each with a label and the style controls it allows. Every
   part's `nodeId` is its own ID. `root` is the component's outer element.
 - `slots`: where other components or elements can be placed, and what they accept.

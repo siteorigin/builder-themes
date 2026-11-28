@@ -27,7 +27,8 @@
 			"type": "string",
 			"label": "Heading",
 			"default": "One studio, from first sketch to last cushion",
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,7 +68,8 @@
 			"label": "Supporting text",
 			"default": "What every project with us includes, whichever rooms you start with.",
 			"multiline": true,
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"featured": {
 			"type": "object",
@@ -76,13 +78,15 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "One designer, start to finish"
+					"default": "One designer, start to finish",
+					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "The designer who walks your rooms on the first visit draws the plans, chooses the finishes with you and is there on handover day.",
-					"multiline": true
+					"multiline": true,
+					"sampleDefault": true
 				},
 				"image": {
 					"type": "image",
@@ -129,13 +133,15 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Feature"
+					"default": "Feature",
+					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "Say what this is and who it is for, in a sentence or two.",
-					"multiline": true
+					"multiline": true,
+					"sampleDefault": true
 				},
 				"image": {
 					"type": "image",
@@ -233,7 +239,8 @@
 			],
 			"max": 8,
 			"titleField": "title",
-			"min": 2
+			"min": 2,
+			"sampleDefault": true
 		}
 	},
 	"parts": {

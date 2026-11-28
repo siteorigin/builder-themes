@@ -28,7 +28,8 @@
 			"type": "string",
 			"label": "Heading",
 			"default": "From the first visit to the last cushion",
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -68,7 +69,8 @@
 			"label": "Supporting text",
 			"default": "Most projects take six to ten weeks from the first meeting to final drawings. This is what happens along the way.",
 			"multiline": true,
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"items": {
 			"type": "list",
@@ -84,13 +86,15 @@
 					"type": "string",
 					"label": "Title",
 					"default": "Feature",
-					"required": true
+					"required": true,
+					"sampleDefault": true
 				},
 				"text": {
 					"type": "string",
 					"label": "Text",
 					"default": "Say what this is and why it matters, in two or three sentences.",
-					"multiline": true
+					"multiline": true,
+					"sampleDefault": true
 				},
 				"image": {
 					"type": "image",
@@ -182,7 +186,8 @@
 			],
 			"max": 6,
 			"titleField": "title",
-			"min": 1
+			"min": 1,
+			"sampleDefault": true
 		}
 	},
 	"parts": {

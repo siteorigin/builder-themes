@@ -35,7 +35,8 @@
 			"label": "Supporting text",
 			"default": "Tell us which rooms you are planning and roughly when, and we will reply within two working days.",
 			"multiline": true,
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"provider": {
 			"type": "enum",
@@ -86,7 +87,8 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Field"
+					"default": "Field",
+					"sampleDefault": true
 				},
 				"name": {
 					"type": "string",

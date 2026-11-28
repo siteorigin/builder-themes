@@ -21,7 +21,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A small team with a long view"
+			"default": "A small team with a long view",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -59,7 +60,8 @@
 			"type": "string",
 			"label": "Description",
 			"default": "Learn how we work, what we value and the people behind every project.",
-			"multiline": true
+			"multiline": true,
+			"sampleDefault": true
 		}
 	},
 	"parts": {

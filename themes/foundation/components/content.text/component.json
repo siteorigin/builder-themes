@@ -19,7 +19,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "The studio"
+			"default": "The studio",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
@@ -94,7 +95,8 @@
 					]
 				}
 			],
-			"codeForm": "blocks"
+			"codeForm": "blocks",
+			"sampleDefault": true
 		}
 	},
 	"parts": {

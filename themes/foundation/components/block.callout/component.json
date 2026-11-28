@@ -30,7 +30,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Free first consultation"
+			"default": "Free first consultation",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -68,7 +69,8 @@
 			"type": "string",
 			"label": "Text",
 			"default": "Tell us about the rooms you have in mind and we will suggest a sensible next step, with no obligation.",
-			"multiline": true
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"actionLabel": {
 			"type": "string",

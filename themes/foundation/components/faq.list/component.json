@@ -22,7 +22,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "What clients ask before we start"
+			"default": "What clients ask before we start",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,7 +61,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "If yours is not here, email the studio and we will reply within two working days.",
-			"multiline": true
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"items": {
 			"type": "list",
@@ -71,14 +73,16 @@
 					"type": "string",
 					"label": "Question",
 					"default": "Question?",
-					"required": true
+					"required": true,
+					"sampleDefault": true
 				},
 				"answer": {
 					"type": "string",
 					"label": "Answer",
 					"default": "Answer.",
 					"multiline": true,
-					"required": true
+					"required": true,
+					"sampleDefault": true
 				}
 			},
 			"default": [
@@ -109,7 +113,8 @@
 				}
 			],
 			"max": 30,
-			"titleField": "question"
+			"titleField": "question",
+			"sampleDefault": true
 		}
 	},
 	"parts": {

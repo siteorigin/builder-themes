@@ -65,7 +65,8 @@
 			"label": "Supporting text",
 			"default": "The quickest way to reach us is by email or phone. We reply to every inquiry within two working days.",
 			"multiline": true,
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"items": {
 			"type": "list",
@@ -85,7 +86,8 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "hello@example.com"
+					"default": "hello@example.com",
+					"sampleDefault": true
 				},
 				"link": {
 					"type": "link",
@@ -139,7 +141,8 @@
 				}
 			],
 			"max": 8,
-			"titleField": "label"
+			"titleField": "label",
+			"sampleDefault": true
 		},
 		"actionLabel": {
 			"type": "string",

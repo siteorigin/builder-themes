@@ -26,7 +26,8 @@
 			"type": "string",
 			"label": "Heading",
 			"default": "What happens after you get in touch",
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,7 +67,8 @@
 			"label": "Supporting text",
 			"default": "Four steps from a first call to a finished room. Each has a fixed fee, agreed before it starts.",
 			"multiline": true,
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"steps": {
 			"type": "list",
@@ -81,13 +83,15 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step"
+					"default": "Step",
+					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "Say what happens at this step and what the client gets from it.",
-					"multiline": true
+					"multiline": true,
+					"sampleDefault": true
 				}
 			},
 			"default": [
@@ -118,13 +122,15 @@
 			],
 			"max": 6,
 			"titleField": "title",
-			"min": 2
+			"min": 2,
+			"sampleDefault": true
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "Book a home visit",
-			"group": "Action"
+			"group": "Action",
+			"sampleDefault": true
 		},
 		"actionLink": {
 			"type": "link",

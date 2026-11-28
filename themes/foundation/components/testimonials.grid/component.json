@@ -22,7 +22,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "What clients say once the builders have gone"
+			"default": "What clients say once the builders have gone",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,7 +61,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "Illustrative quotes for a sample studio. Replace them with your clients’ own words, and say where each one came from.",
-			"multiline": true
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"items": {
 			"type": "list",
@@ -72,12 +74,14 @@
 					"label": "Quote",
 					"default": "A short quote from a client, in their own words.",
 					"multiline": true,
-					"required": true
+					"required": true,
+					"sampleDefault": true
 				},
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Client name"
+					"default": "Client name",
+					"sampleDefault": true
 				},
 				"role": {
 					"type": "string",
@@ -168,7 +172,8 @@
 				}
 			],
 			"max": 12,
-			"titleField": "name"
+			"titleField": "name",
+			"sampleDefault": true
 		}
 	},
 	"parts": {

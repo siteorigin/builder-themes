@@ -23,13 +23,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "The design pack",
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Every room drawn, specified and priced before work begins",
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -69,7 +71,8 @@
 			"label": "Supporting text",
 			"default": "One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.",
 			"multiline": true,
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"primaryLabel": {
 			"type": "string",
@@ -90,7 +93,8 @@
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "See a sample pack",
-			"group": "Actions"
+			"group": "Actions",
+			"sampleDefault": true
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -116,14 +120,16 @@
 			"label": "Window title",
 			"default": "Sample design pack",
 			"description": "Shown in the window frame’s title bar, such as the page or project name. Leave it empty for a bar with only its dots.",
-			"group": "Picture"
+			"group": "Picture",
+			"sampleDefault": true
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
 			"default": "Pages from a sample pack. The project shown is illustrative.",
 			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
-			"group": "Picture"
+			"group": "Picture",
+			"sampleDefault": true
 		}
 	},
 	"parts": {

@@ -20,7 +20,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Before your first visit"
+			"default": "Before your first visit",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -63,7 +64,8 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Price list",
-					"required": true
+					"required": true,
+					"sampleDefault": true
 				},
 				"format": {
 					"type": "string",
@@ -130,7 +132,8 @@
 			],
 			"max": 12,
 			"titleField": "title",
-			"min": 1
+			"min": 1,
+			"sampleDefault": true
 		}
 	},
 	"parts": {

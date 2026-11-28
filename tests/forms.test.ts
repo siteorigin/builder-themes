@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { compile } from 'svelte/compiler';
-import { formRefusesClashes, formRefusesUnchoosable, namesFormFields, offersFormChoices, readsFormServices } from '@catalogue/foundation/form';
+import { formRefusesClashes, formRefusesUnchoosable, namesFormFields, offersFormChoices, readsFormServices } from '@shared/form-contract';
 import { loadComponent } from '@themes/foundation/components';
 
 const contactForm = loadComponent('contact.form');

@@ -17,12 +17,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "The studio in numbers"
+			"default": "The studio in numbers",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A small studio with a long record"
+			"default": "A small studio with a long record",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -70,7 +72,8 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "100"
+					"default": "100",
+					"sampleDefault": true
 				},
 				"unit": {
 					"type": "string",
@@ -80,7 +83,8 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "What this figure counts"
+					"default": "What this figure counts",
+					"sampleDefault": true
 				},
 				"context": {
 					"type": "string",
@@ -119,13 +123,15 @@
 				}
 			],
 			"max": 8,
-			"titleField": "label"
+			"titleField": "label",
+			"sampleDefault": true
 		},
 		"note": {
 			"type": "string",
 			"label": "Source note",
 			"default": "Typical figures, not promises: your schedule and fee are agreed in writing before work begins.",
-			"multiline": true
+			"multiline": true,
+			"sampleDefault": true
 		}
 	},
 	"parts": {
