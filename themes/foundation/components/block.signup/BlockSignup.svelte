@@ -123,7 +123,8 @@
 
 	// The field's own control: its input, or the first radio button of its group, whose validity is the group's.
 	const controlOf = (form, i) => form.querySelector('[data-field="' + i + '"]');
-	// What the browser says is wrong with a field's answer, in the visitor's own language, or '' when nothing is.
+	// What the browser says is wrong with a field's answer, or '' when nothing is. Its words are in the browser's
+	// language, which the page cannot read, so where they show they claim none and take their own direction.
 	function problemOf(form, i) {
 		const control = controlOf(form, i);
 		return control && !control.validity.valid ? control.validationMessage : '';
@@ -200,7 +201,7 @@
 {#snippet required(field)}{#if field.required}<span class="so-form__required" aria-hidden="true">*</span>{/if}{/snippet}
 
 <!-- Under the control, and read with it: the visitor hears it when the form moves them back to the field. -->
-{#snippet fieldError(i)}{#if problems[i]}<p class="so-form__error" id={uid + '-' + i + '-error'}>{@render mark('error')}<span>{problems[i]}</span></p>{/if}{/snippet}
+{#snippet fieldError(i)}{#if problems[i]}<p class="so-form__error" id={uid + '-' + i + '-error'}>{@render mark('error')}<span lang="" dir="auto">{problems[i]}</span></p>{/if}{/snippet}
 
 {#snippet control(field, i)}
 	{#if field.type === 'textarea'}
