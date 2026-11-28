@@ -200,7 +200,7 @@
 {#snippet required(field)}{#if field.required}<span class="so-form__required" aria-hidden="true">*</span>{/if}{/snippet}
 
 <!-- Under the control, and read with it: the visitor hears it when the form moves them back to the field. -->
-{#snippet fieldError(i)}{#if problems[i]}<p class="so-form__error" id={uid + '-' + i + '-error'}>{@render mark('error')}<span lang="" dir="auto">{problems[i]}</span></p>{/if}{/snippet}
+{#snippet fieldError(i)}{#if problems[i]}<p class="so-form__error" id={uid + '-' + i + '-error'}>{@render mark('error')}<span><bdi lang="" dir="auto">{problems[i]}</bdi></span></p>{/if}{/snippet}
 
 {#snippet control(field, i)}
 	{#if field.type === 'textarea'}
