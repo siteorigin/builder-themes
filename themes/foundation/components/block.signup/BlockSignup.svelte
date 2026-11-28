@@ -379,6 +379,8 @@
 		--so-form-raised: color-mix(in srgb, var(--so-color-text) 5%, var(--so-color-surface));
 		--so-form-tick: var(--so-color-brand);
 		--so-form-on-tick: var(--so-color-on-brand);
+		/* What is wrong: the words, their mark and the edges of what to put right. */
+		--so-form-error: var(--so-color-error);
 		/* Measured by the card, not the screen: a block is as narrow as the column it sits in. */
 		container: so-form / inline-size;
 		width: 100%;
@@ -404,6 +406,7 @@
 		--so-form-raised: color-mix(in srgb, var(--so-color-on-inverse) 13%, var(--so-color-inverse));
 		--so-form-tick: var(--so-color-on-inverse);
 		--so-form-on-tick: var(--so-color-inverse);
+		--so-form-error: var(--so-color-error-on-inverse);
 		border: 0;
 		background: var(--so-color-inverse);
 		box-shadow: inset 0 1px 0 color-mix(in srgb, var(--so-color-on-inverse) 10%, transparent);
@@ -540,11 +543,11 @@
 	.so-form__control:where(.so-form__field > [readonly]) {
 		background: var(--so-form-raised);
 	}
-	/* Wrong: a two-pixel edge in the ink (the second pixel inset, so nothing moves), with the words and a mark below.
-	   The palette has no error colour yet (docs/builder-gaps.md), so the edge never relies on one. */
+	/* Wrong: a two-pixel edge in the error colour (the second pixel inset, so nothing moves), with the words and a mark
+	   below, so it never rests on colour alone. */
 	.so-form__control:where([aria-invalid='true']) {
-		border-color: var(--so-form-ink);
-		box-shadow: inset 0 0 0 1px var(--so-form-ink);
+		border-color: var(--so-form-error);
+		box-shadow: inset 0 0 0 1px var(--so-form-error);
 	}
 	/* The browser's autofill keeps the field's own fill and ink. */
 	.so-form__control:where(:autofill) {
@@ -569,7 +572,7 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: 550;
-		color: var(--so-form-ink);
+		color: var(--so-form-error);
 	}
 	/* A mark one line tall, level with the first line of a message that wraps. */
 	.so-form__mark {
@@ -669,7 +672,7 @@
 	/* Hover anywhere on the row: an empty box's edge a step darker and its fill raised, a ticked one's fill a step
 	   lighter, so the pointer always shows what a click would change. In forced colours the system's colours stay. */
 	@media (hover: hover) and (forced-colors: none) {
-		.so-form__box:where(.so-form__option:hover .so-form__toggle:not(:checked, :disabled, [aria-invalid='true']) + *) {
+		.so-form__box:where(.so-form__option:hover .so-form__toggle:not(:checked, :disabled, [aria-invalid='true'], .so-form__choices[aria-invalid='true'] *) + *) {
 			border-color: var(--so-form-edge-hover);
 			background: var(--so-form-raised);
 		}
@@ -690,8 +693,8 @@
 		}
 	}
 	.so-form__box:where(:is(.so-form__toggle[aria-invalid='true'], .so-form__choices[aria-invalid='true'] .so-form__toggle):not(:checked) + *) {
-		border-color: var(--so-form-ink);
-		box-shadow: inset 0 0 0 1px var(--so-form-ink);
+		border-color: var(--so-form-error);
+		box-shadow: inset 0 0 0 1px var(--so-form-error);
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.so-form__box:where(.so-form__option:active .so-form__toggle + *) {
@@ -839,6 +842,9 @@
 	.so-form__status:where(.so-form__status--sent, .so-form__status--error) {
 		font-weight: 550;
 	}
+	.so-form__status:where(.so-form__status--error) {
+		color: var(--so-form-error);
+	}
 
 	/* Narrow, the field and its button stack, each full width; the button sits close under the field it sends. */
 	.so-form__row {
@@ -884,8 +890,8 @@
 			background: var(--so-form-raised);
 		}
 		.so-form__row:where(:has(.so-form__control[aria-invalid='true'])) {
-			border-color: var(--so-form-ink);
-			box-shadow: inset 0 0 0 1px var(--so-form-ink);
+			border-color: var(--so-form-error);
+			box-shadow: inset 0 0 0 1px var(--so-form-error);
 		}
 		/* The field keeps room to type in; a long button label wraps before the field gives that up. */
 		:where(.so-form__row) .so-form__control {
