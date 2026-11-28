@@ -865,7 +865,7 @@
 			gap: var(--so-space-2xs);
 			padding: var(--so-space-2xs);
 			border: 1px solid var(--so-form-edge);
-			border-radius: var(--so-radius-pill);
+			border-radius: var(--so-radius-button);
 			background: var(--so-form-field);
 			transition:
 				border-color 150ms cubic-bezier(0.2, 0, 0, 1),
@@ -908,7 +908,7 @@
 			flex: 0 1 auto;
 			min-width: 0;
 			width: auto;
-			border-radius: max(0px, calc(var(--so-radius-pill) - var(--so-space-2xs) - 1px));
+			border-radius: max(0px, calc(var(--so-radius-button) - var(--so-space-2xs) - 1px));
 			translate: none;
 			box-shadow: none;
 		}

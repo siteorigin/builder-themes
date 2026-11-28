@@ -297,7 +297,7 @@
 		padding: var(--so-space-2xs);
 		padding-inline-start: var(--so-space-md);
 		border: 1px solid var(--so-search-edge);
-		border-radius: var(--so-radius-pill);
+		border-radius: var(--so-radius-button);
 		background: var(--so-search-field);
 		cursor: text;
 	}
@@ -390,7 +390,7 @@
 		flex: 0 1 auto;
 		max-width: 40%;
 		min-height: 46px;
-		border-radius: max(0px, calc(var(--so-radius-pill) - var(--so-space-2xs) - 1px));
+		border-radius: max(0px, calc(var(--so-radius-button) - var(--so-space-2xs) - 1px));
 		box-shadow: none;
 	}
 	.so-search__button:where(:focus-visible) {

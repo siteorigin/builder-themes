@@ -175,13 +175,13 @@
 		opacity: 0.78;
 	}
 
-	/* One pill-shaped track around both options; the theme's choice group fills the one chosen. */
+	/* One track around both options, its corners the buttons'; the theme's choice group fills the one chosen. */
 	.billing__switch {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--so-space-2xs);
 		padding: var(--so-space-2xs);
-		border-radius: var(--so-radius-pill);
+		border-radius: var(--so-radius-button);
 		background: color-mix(in srgb, currentColor 5%, transparent);
 	}
 	:where(.billing__switch) :global(.billing__option) {

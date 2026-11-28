@@ -229,8 +229,10 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
   min-height: 46px; padding: 0.7em 1.35em;
-  border: 1px solid transparent; border-radius: var(--so-radius-pill);
-  font-family: var(--so-font-body); font-size: 0.97rem; font-weight: 550; line-height: 1.2; letter-spacing: -0.005em;
+  border: 1px solid transparent; border-radius: var(--so-radius-button);
+  /* Site styles > Buttons: the label's type, and with its size the padding, which is in em. */
+  font-family: var(--so-text-button-family); font-size: var(--so-text-button-size); font-weight: var(--so-text-button-weight);
+  line-height: var(--so-text-button-line-height); letter-spacing: var(--so-text-button-tracking); text-transform: var(--so-text-button-transform);
   text-align: center; text-decoration: none; cursor: pointer;
   background: var(--so-btn-bg, transparent); color: var(--so-btn-fg, currentColor);
   /* Tone changes settle quickly and decelerate; a press (below) is quicker still. */

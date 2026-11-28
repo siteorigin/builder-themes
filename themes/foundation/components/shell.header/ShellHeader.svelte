@@ -971,7 +971,7 @@
 		min-height: 40px;
 		padding-block: 0.55em;
 		padding-inline: 1.15em;
-		font-size: 0.92rem;
+		font-size: var(--so-text-button-size);
 	}
 	/* Under a finger (a tablet, a touch laptop) every control in the bar clears 44 px. */
 	@media (pointer: coarse) {
@@ -1144,7 +1144,7 @@
 			justify-content: center;
 			min-height: 48px;
 			margin-inline: var(--so-space-sm);
-			font-size: 1rem;
+			font-size: var(--so-text-button-size);
 		}
 	}
 	:where(.so-header--compact) .so-header__menu {
@@ -1249,7 +1249,7 @@
 		justify-content: center;
 		min-height: 48px;
 		margin-inline: var(--so-space-sm);
-		font-size: 1rem;
+		font-size: var(--so-text-button-size);
 	}
 	/* The dark header's menu has no hairline under it, wherever it hangs. */
 	:where(.so-header--surface-inverse) .so-header__nav {
