@@ -56,7 +56,7 @@
 				</div>
 			{/if}
 			<figure class="hero__figure">
-				<SoImage {image} eager={so_eager} class={['hero__media', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 59vw, 100vw" class={['hero__media', so_o?.media]} />
 			</figure>
 		</div>
 	</div>
