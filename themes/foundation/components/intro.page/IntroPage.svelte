@@ -125,7 +125,6 @@
 	}
 	.intro__crumb-sep {
 		color: var(--so-color-muted);
-		opacity: 0.6;
 	}
 	:where(.intro--tone-inverse) .intro__crumb-link,
 	:where(.intro--tone-inverse) .intro__crumb-sep {
@@ -168,6 +167,15 @@
 	:where(.intro--tone-inverse) .intro__lead {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
+	}
+
+	/* At phone width a step's link is a fingertip wide and tall however short its name (WCAG 2.5.5's 44 px). */
+	@media (max-width: 767.98px) {
+		.intro__crumb-link {
+			min-width: 44px;
+			min-height: 44px;
+			align-content: center;
+		}
 	}
 
 	@media (min-width: 1024px) {
