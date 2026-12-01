@@ -48,10 +48,10 @@
 			{#if hasActions}
 				<div class="cta__actions">
 					{#if has(primaryLabel)}
-						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="light" class="cta__primary">{primaryLabel}</SoLink>
+						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="light" class={['cta__primary', so_o?.action]}>{primaryLabel}</SoLink>
 					{/if}
 					{#if has(secondaryLabel)}
-						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class="cta__secondary">{secondaryLabel}</SoLink>
+						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['cta__secondary', so_o?.link]}>{secondaryLabel}</SoLink>
 					{/if}
 				</div>
 			{/if}
