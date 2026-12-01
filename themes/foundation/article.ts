@@ -7,8 +7,8 @@
 import type { NodeTree } from '@shared/types';
 import { TreeBuilder, tok } from '@catalogue/dsl';
 
-/** A link a full 44px tap target tall (WCAG 2.5.5), its words centred in it. Its label ("Previous: …") is always wider than that. */
-const TAP_TARGET = 'display: inline-flex; align-items: center; min-height: 44px';
+/** A link that fills a 44px tap target (WCAG 2.5.5), its words centred in it, however short an author's link text makes it. */
+const TAP_TARGET = 'display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px';
 
 export function foundationArticleTemplate(): NodeTree {
   const b = new TreeBuilder();
