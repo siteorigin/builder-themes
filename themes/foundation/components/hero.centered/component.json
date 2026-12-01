@@ -163,8 +163,8 @@
 				"justify"
 			]
 		},
-		"primary": {
-			"nodeId": "primary",
+		"action": {
+			"nodeId": "action",
 			"label": "Primary button",
 			"styleControls": [
 				"textStyle",
@@ -182,8 +182,8 @@
 				"minHeight"
 			]
 		},
-		"secondary": {
-			"nodeId": "secondary",
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
 			"label": "Secondary button",
 			"styleControls": [
 				"textStyle",

@@ -48,10 +48,10 @@
 					{#if hasActions}
 						<div class={['hero__actions', so_o?.actions]}>
 							{#if has(primaryLabel)}
-								<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.primary]}>{primaryLabel}</SoLink>
+								<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
 							{/if}
 							{#if has(secondaryLabel)}
-								<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__secondary', so_o?.secondary]}>{secondaryLabel}</SoLink>
+								<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 							{/if}
 						</div>
 					{/if}
