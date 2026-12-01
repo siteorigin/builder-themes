@@ -27,6 +27,8 @@
 
 	const uid = $props.id();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Each tab's heading sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 
 	/** The tab the visitor chose; until then (or once it is removed) the first is open. */
 	let chosen = $state(null);
@@ -80,7 +82,7 @@
 						data-tab-label={label(tab, i)}
 					>
 						<div class="tabs__content">
-							{#if has(tab.heading)}<h3 data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</h3>{/if}
+							{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
 							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
 							{#if has(tab.actionLabel)}
 								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>

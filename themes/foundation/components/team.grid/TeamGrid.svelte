@@ -24,6 +24,8 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 </script>
 
 <section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
@@ -48,13 +50,13 @@
 								class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]}
 							/>
 						{/if}
-						<h3 class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
+						<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
 							{#if has(person.link)}
 								<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
 							{:else}
 								<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
 							{/if}
-						</h3>
+						</svelte:element>
 						{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
 						{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
 					</li>

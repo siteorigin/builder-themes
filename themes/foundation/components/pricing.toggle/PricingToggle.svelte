@@ -31,6 +31,8 @@
 	let billing = $state('monthly');
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Each plan's name sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const periods = $derived([
 		{ id: 'monthly', label: has(monthlyLabel) ? monthlyLabel : 'Monthly' },
 		{ id: 'annual', label: has(annualLabel) ? annualLabel : 'Annual' }
@@ -82,7 +84,7 @@
 					<li class={['billing__plan', 'so-surface', featured && 'billing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
 						<div class="billing__plan-head">
 							<div class="billing__title-row">
-								<h3 data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</h3>
+								<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</svelte:element>
 								{#if featured}<span data-so-text={so_text?.('plans.badge', plan.id)} class="billing__badge">{plan.badge}</span>{/if}
 							</div>
 							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="billing__description">{plan.description}</p>{/if}
