@@ -7,6 +7,9 @@
 import type { NodeTree } from '@shared/types';
 import { TreeBuilder, tok } from '@catalogue/dsl';
 
+/** A link that fills a 44px tap target (WCAG 2.5.5), its words centred in it, however short its label is. */
+const TAP_TARGET = 'display: inline-flex; align-items: center; min-height: 44px; min-width: 44px';
+
 export function foundationArticleTemplate(): NodeTree {
   const b = new TreeBuilder();
   const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), marginInline: 'auto', ...extra });
@@ -39,9 +42,10 @@ export function foundationArticleTemplate(): NodeTree {
       'div',
       { name: 'Links', collapseEmpty: true, styles: { base: column({ layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.lg'), paddingBlock: tok('space.lg'), borderBlockStart: tok('border.default') }) } },
       [
-        // Two links of one kind: their labels already say which way each goes ("Previous: …", "Next: …").
-        b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous entry', when: { $entry: 'prevEntry' } }),
-        b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next entry', when: { $entry: 'nextEntry' } })
+        // Two links of one kind: their labels already say which way each goes ("Previous: …", "Next: …"). Each is a
+        // full fingertip tall, its label centred, so a phone's tap-target check passes on a new collection's page.
+        b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous entry', when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } }),
+        b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next entry', when: { $entry: 'nextEntry' }, styles: { customCss: TAP_TARGET } })
       ]
     )
   ]);
