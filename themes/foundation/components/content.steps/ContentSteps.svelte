@@ -22,6 +22,8 @@
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 
@@ -30,7 +32,7 @@
 
 <section
 	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class="steps__inner">
 		{#if hasIntro}

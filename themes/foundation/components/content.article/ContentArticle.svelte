@@ -12,13 +12,15 @@
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 
 	const page = $derived(article[0]);
 </script>
 
-<section class={['article', 'so-section', `article--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+<section class={['article', 'so-section', `article--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="article__inner">
 		<div class="article__content">
 			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['article__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}

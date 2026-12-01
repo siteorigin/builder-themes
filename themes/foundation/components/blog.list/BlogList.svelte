@@ -20,6 +20,8 @@
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 
@@ -27,7 +29,7 @@
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 </script>
 
-<section class={['post-list', 'so-section', `post-list--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+<section class={['post-list', 'so-section', `post-list--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="post-list__inner">
 		{#if hasIntro}
 			<div class="post-list__intro">
@@ -181,6 +183,15 @@
 	@media (min-width: 1024px) {
 		.post-list__lead {
 			margin-block-start: var(--so-space-md);
+		}
+	}
+
+	/* At phone width the title is a fingertip tall however short it is (WCAG 2.5.5's 44 px). */
+	@media (max-width: 767.98px) {
+		:where(.post-list__row) :global(a.post-list__title) {
+			display: block;
+			min-height: 44px;
+			align-content: center;
 		}
 	}
 </style>

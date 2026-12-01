@@ -1,0 +1,149 @@
+<script>
+	/**
+	 * Compact audio: one recording in the browser's own player, sized to its column, with its title, an artist or
+	 * subtitle, an optional transcript to open and an optional download link. Foundation theme code component (a block).
+	 *
+	 * The player loads only the recording's length until a visitor presses Play (preload="metadata"), and its keyboard
+	 * controls are the browser's own. A library recording is a file of the site, under its base path; an https://
+	 * address plays from where it is. With nothing to play, no player shows (Project health says so).
+	 */
+	import { resolve } from '$app/paths';
+	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoLink from '../runtime/Link.svelte';
+	import SoRichText from '../runtime/RichText.svelte';
+
+	let {
+		title = 'Episode 12: Building with light',
+		artist = '',
+		audio = null,
+		transcript = [],
+		transcriptLabel = 'Transcript',
+		showDownload = false,
+		downloadLabel = 'Download',
+		variant_tone = 'default',
+		so_text,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const raw = $derived(typeof audio?.src === 'string' ? audio.src : '');
+	const src = $derived(/^\/(?!\/)/.test(raw) ? resolve(raw) : /^https:\/\//i.test(raw) ? raw : '');
+	// Only a library recording has a file name to save it under; the link downloads it rather than opening it.
+	const download = $derived(showDownload && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
+</script>
+
+<figure class={['so-audio-block', `so-audio-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	{#if has(title) || has(artist)}
+		<figcaption class="so-audio-block__caption">
+			{#if has(title)}<p data-so-text={so_text?.('title')} class={['so-audio-block__title', so_o?.title]}>{title}</p>{/if}
+			{#if has(artist)}<p data-so-text={so_text?.('artist')} class="so-audio-block__artist">{artist}</p>{/if}
+		</figcaption>
+	{/if}
+	{#if src}
+		<audio class="so-audio-block__player" controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
+	{/if}
+	{#if has(transcript) || download}
+		<div class="so-audio-block__extras">
+			{#if has(transcript)}
+				<details class="so-audio-block__transcript">
+					<summary class="so-audio-block__summary"><SoIcon name="plus" class="so-audio-block__toggle-icon" /><span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span></summary>
+					<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class="so-audio-block__transcript-text" />
+				</details>
+			{/if}
+			{#if download}
+				<SoLink link={download} class="so-audio-block__download"><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
+			{/if}
+		</div>
+	{/if}
+</figure>
+
+<style>
+	/* Plain has no background of its own: its words take the colour of the text around it, so it reads on a dark
+	   section as on a light one, and the root's Color sets it. Card and Dark paint their own and set their text. */
+	.so-audio-block {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+		margin: 0;
+	}
+	.so-audio-block:where(.so-audio-block--tone-card) {
+		padding: var(--so-space-md);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	.so-audio-block:where(.so-audio-block--tone-inverse) {
+		padding: var(--so-space-md);
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	.so-audio-block__caption {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		min-width: 0;
+	}
+	.so-audio-block__title {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: 600;
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+		overflow-wrap: anywhere;
+	}
+	.so-audio-block__artist {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		opacity: 0.78;
+		overflow-wrap: anywhere;
+	}
+	/* The browser's own player, as wide as the column: its controls fit a phone's width. */
+	.so-audio-block__player {
+		display: block;
+		width: 100%;
+		min-width: 0;
+	}
+	.so-audio-block__extras {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: start;
+		gap: var(--so-space-sm) var(--so-space-md);
+	}
+	.so-audio-block__transcript {
+		flex: 1 1 16rem;
+		min-width: 0;
+	}
+	/* The theme hides the browser's own marker: a plus turns to a cross when the transcript is open. */
+	.so-audio-block__summary {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		min-height: 44px;
+		font-weight: 600;
+	}
+	:where(.so-audio-block__summary) :global(.so-audio-block__toggle-icon) {
+		flex: none;
+		width: 1em;
+		height: 1em;
+	}
+	:where(.so-audio-block__transcript) :global(.so-audio-block__transcript-text) {
+		padding-block-start: var(--so-space-xs);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:where(.so-audio-block__extras) :global(.so-audio-block__download) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+</style>

@@ -147,7 +147,13 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"heading": {
@@ -171,7 +177,14 @@
 			"styleControls": [
 				"background",
 				"border",
-				"radius"
+				"radius",
+				"shadow",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"title": {

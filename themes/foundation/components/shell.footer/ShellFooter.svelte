@@ -4,6 +4,7 @@
 	 * under a hairline, and a bottom row for the copyright and legal links. "One row" sets the name beside a single
 	 * row of links instead. Dark by default.
 	 */
+	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -25,9 +26,14 @@
 		so_id = undefined,
 		class: className = ''
 	} = $props();
+
+	// Route IDs ("/about") do not depend on the base path the site is published under.
+	const current = $derived(page.route.id);
+	/** Whether a link goes to the page being shown, as the header marks its own. */
+	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && (link.href.length > 1 && link.href.endsWith('/') ? link.href.slice(0, -1) : link.href) === current;
 </script>
 
-<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id}>
+<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class="footer__inner">
 		<div class="footer__top">
 			<div class="footer__brand">
@@ -52,7 +58,7 @@
 					{#if has(linksHeading)}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>{/if}
 					<ul class="footer__list">
 						{#each links as item (item.id)}
-							<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" class="footer__link">{item.label}</SoLink></li>
+							<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 						{/each}
 					</ul>
 				</nav>
@@ -62,7 +68,7 @@
 					{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
 					<ul class="footer__list">
 						{#each contact as item (item.id)}
-							<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" class="footer__link">{item.label}</SoLink></li>
+							<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 						{/each}
 					</ul>
 				</div>
@@ -73,7 +79,7 @@
 			{#if has(legal)}
 				<ul class="footer__legal">
 					{#each legal as item (item.id)}
-						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" class="footer__link">{item.label}</SoLink></li>
+						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 					{/each}
 				</ul>
 			{/if}
@@ -357,6 +363,15 @@
 			transition-property: color, background-color;
 			transition-duration: 150ms;
 			transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+		}
+	}
+	/* Printed, the footer keeps who the publisher is, how to reach them and the copyright. Its page, social and legal
+	   links only lead around the site, which a sheet of paper cannot. */
+	@media print {
+		.footer__social,
+		.footer__explore,
+		.footer__legal {
+			display: none;
 		}
 	}
 </style>

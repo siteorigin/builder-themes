@@ -19,13 +19,15 @@
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+<section class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="pricing__inner">
 		{#if hasIntro}
 			<div class="pricing__intro">

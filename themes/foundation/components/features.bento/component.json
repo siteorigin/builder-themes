@@ -276,14 +276,24 @@
 				"background",
 				"border",
 				"radius",
-				"shadow"
+				"shadow",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"featuredImage": {
 			"nodeId": "featuredImage",
 			"label": "Featured picture",
 			"styleControls": [
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"card": {
@@ -295,7 +305,13 @@
 				"background",
 				"border",
 				"radius",
-				"shadow"
+				"shadow",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},
@@ -313,8 +329,13 @@
 			"label": "Card picture",
 			"styleControls": [
 				"aspectRatio",
-				"objectPosition"
-			]
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {

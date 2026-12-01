@@ -1,10 +1,11 @@
 <script>
 	/**
-	 * Team: the people a client will work with, each a tall portrait over a name, a role and a line about them, one to
-	 * three across.
+	 * Team: the people a client will work with, each a tall portrait over a name (a link to their profile when they have one), a
+	 * role and a line about them, one to three across.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		eyebrow = 'The team',
@@ -17,13 +18,15 @@
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+<section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="team__inner">
 		{#if hasIntro}
 			<div class="team__intro">
@@ -37,15 +40,21 @@
 		{#if has(people)}
 			<ul class={['team__grid', so_o?.grid]}>
 				{#each people as person (person.id)}
-					<li class="team__member">
+					<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if has(person.portrait)}
 							<SoImage
 								image={person.portrait}
 								sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-								class={['team__portrait', so_o?.portrait]}
+								class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]}
 							/>
 						{/if}
-						<h3 data-so-text={so_text?.('people.name', person.id)} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>{person.name}</h3>
+						<h3 class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
+							{#if has(person.link)}
+								<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
+							{:else}
+								<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+							{/if}
+						</h3>
 						{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
 						{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
 					</li>
@@ -143,6 +152,19 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
+	}
+	:where(.team__name) :global(.team__link) {
+		display: inline;
+		min-height: 0;
+		padding: 0;
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		text-decoration: none;
+	}
+	:where(.team__name) :global(.team__link:hover) {
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
 	}
 	.team__role {
 		font-size: calc(var(--so-text-body-size) * 0.95);

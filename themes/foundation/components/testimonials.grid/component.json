@@ -209,8 +209,15 @@
 				"background",
 				"border",
 				"radius",
-				"shadow"
-			]
+				"shadow",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
 		},
 		"quote": {
 			"nodeId": "quote",
@@ -218,7 +225,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"featuredCard": {
 			"nodeId": "featuredCard",
@@ -227,8 +235,15 @@
 				"background",
 				"border",
 				"radius",
-				"shadow"
-			]
+				"shadow",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
 		},
 		"featuredQuote": {
 			"nodeId": "featuredQuote",
@@ -237,7 +252,8 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {

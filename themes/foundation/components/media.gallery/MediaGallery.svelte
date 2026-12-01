@@ -15,8 +15,11 @@
 		images = [],
 		variant_tone = 'default',
 		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 
@@ -24,7 +27,7 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+<section class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="gallery__inner">
 		{#if hasIntro}
 			<div class="gallery__intro">
@@ -40,12 +43,12 @@
 				{#each images as item (item.id)}
 					<li class="gallery__item">
 						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
-							<figure class="gallery__figure">
+							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
 								<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
 								<SoImage
 									image={item.action === 'image' ? thumbnail(item.image) : item.image}
 									sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-									class={['gallery__image', so_o?.image]}
+									class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
 								/>
 								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
 							</figure>

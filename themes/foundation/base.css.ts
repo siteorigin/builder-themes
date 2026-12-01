@@ -87,7 +87,19 @@ body {
   text-rendering: optimizeLegibility;
 }
 h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
-h1, h2, h3, h4, h5, h6 { font-weight: inherit; font-size: inherit; text-wrap: balance; }
+/* A word too long for its line (a German compound in a display heading) hyphenates where the page's language allows,
+   in browsers with a dictionary for it. Only words of 12 letters or more, at least 5 from either end, so a shorter
+   word still moves to the next line whole; the body's overflow-wrap stays the last resort. */
+h1, h2, h3, h4, h5, h6 { font-weight: inherit; font-size: inherit; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+/* Narrow boxes that hold a word or two, a submenu link or a table cell, hyphenate long words on the same terms. */
+nav, th, td { hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+/* WebKit (the only engine with the prefixed hyphenation limits) breaks at a word's first hyphenation point even when
+   the letters before it are wider than the line, and never wraps those letters, so at an enlarged text size a heading
+   ran past the page's edge. Its headings, navigation and table cells wrap long words by the body's overflow-wrap alone. */
+@supports (-webkit-hyphenate-limit-before: 5) {
+  h1, h2, h3, h4, h5, h6 { -webkit-hyphens: manual; hyphens: manual; }
+  nav, th, td { -webkit-hyphens: manual; hyphens: manual; }
+}
 p { text-wrap: pretty; }
 /* What a component's own state hides (a tab's panel while another is chosen, a step that is not open, the other
    billing period), while scripts run: without them its buttons do nothing, so everything shows. Hidden on screen
@@ -122,6 +134,10 @@ address, cite { font-style: normal; }
 /* Jump links land 1rem below the sticky site header instead of under it. The header publishes the height it
    occupies (0 when it does not stick); before it has, the default assumes one 72px row. */
 [id] { scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 1rem); }
+/* So does whatever takes focus, even when it is already on screen behind the header. The header's own controls are
+   left out, so moving through them never moves the page (which is why this is a margin on the target: scroll
+   padding on the page would move it for them too), and so is a dialog's content, which the header never covers. */
+:where(:focus:not(.so-header *, dialog *)) { scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 1rem); }
 /* Dark and brand sections set the colours drawn on them (--so-surface-ink and its pair); elsewhere the theme's own apply. */
 ${SURFACES}
 :focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; border-radius: 4px; }
@@ -180,27 +196,37 @@ ${SURFACES}
    The page behind it does not scroll while it is open. */
 html:has(.so-viewer[open]) { overflow: hidden; }
 .so-viewer {
-  width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: 0.75rem;
+  /* Close and the arrows keep a 44 px target but stop growing with the visitor's text size once the screen is small,
+     and the padding stays put, so enlarged text leaves the photo its room. */
+  --so-viewer-control: max(44px, min(2.75rem, 12vmin)); --so-viewer-nav-gap: 1.25rem; --so-viewer-figure-gap: 0.75rem;
+  width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: min(0.75rem, 12px);
   border: 0; background: rgb(12 12 14 / 0.94); color: #f4f4f5; font-family: var(--so-font-body);
 }
-.so-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 0.5rem; }
+/* One column no wider than the screen: nothing inside can widen the viewer and make it pan sideways. */
+.so-viewer[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 0.5rem; }
 .so-viewer::backdrop { background: rgb(0 0 0 / 0.5); }
 .so-viewer__close, .so-viewer__step {
-  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; width: var(--so-viewer-control); height: var(--so-viewer-control); padding: 0; border: 0; border-radius: 50%;
   background: rgb(255 255 255 / 0.12); color: inherit; cursor: pointer;
 }
 .so-viewer__close { justify-self: end; }
 .so-viewer__close:hover, .so-viewer__step:hover { background: rgb(255 255 255 / 0.24); }
-.so-viewer svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.so-viewer svg { width: min(1.4rem, 28px); height: min(1.4rem, 28px); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .so-viewer :focus-visible { outline-color: #fff; }
-.so-viewer__figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; place-items: center; gap: 0.75rem; min-height: 0; }
+/* The caption takes at most half the figure and scrolls within it, so a long caption never squeezes the photo away. */
+.so-viewer__figure {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) fit-content(max(0px, 50% - var(--so-viewer-figure-gap)));
+  place-items: center; gap: var(--so-viewer-figure-gap); min-height: 0;
+}
 .so-viewer__img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
-.so-viewer__caption { max-width: 60ch; max-height: 25vh; overflow-y: auto; text-align: center; font-size: 0.95rem; line-height: 1.5; color: rgb(244 244 245 / 0.86); }
-.so-viewer__nav { display: flex; align-items: center; justify-content: center; gap: 1.25rem; }
+.so-viewer__caption { align-self: stretch; max-width: min(60ch, 100%); max-height: 25vh; overflow-y: auto; text-align: center; font-size: 0.95rem; line-height: 1.5; color: rgb(244 244 245 / 0.86); }
+.so-viewer__caption:focus-visible { outline-offset: 2px; }
+.so-viewer__nav { display: flex; align-items: center; justify-content: center; gap: var(--so-viewer-nav-gap); }
+.so-viewer__step { flex: none; }
 /* Previous sits at the start of the row: right to left, its arrow and Next's point the other way. */
 .so-viewer__step:dir(rtl) svg { transform: scaleX(-1); }
-.so-viewer__count { min-width: 4.5em; text-align: center; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-@media (min-width: 768px) { .so-viewer { padding: 1.5rem; } }
+.so-viewer__count { min-width: clamp(0px, calc(100% - 2 * (var(--so-viewer-control) + var(--so-viewer-nav-gap))), 4.5em); text-align: center; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+@media (min-width: 768px) { .so-viewer { padding: min(1.5rem, 24px); } }
 
 /* A carousel's count of the slides showing, and its Previous and Next buttons, in the colours of the ground they sit on. */
 .so-carousel__status { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
@@ -221,6 +247,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
 .so-filter__pill:disabled { cursor: default; }
+/* At phone width each pill is a fingertip tall (WCAG 2.5.5's 44 px). */
+@media (max-width: 767.98px) { .so-filter__pill { min-width: 44px; min-height: max(44px, 2.5rem); } }
 .so-filter__pill:not([aria-pressed='true']):not(:disabled):hover { border-color: currentColor; }
 .so-filter__pill[aria-pressed='true'] {
   border-color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-surface-ink, var(--so-color-brand)); color: var(--so-surface-ink-text, var(--so-color-on-brand));
@@ -229,8 +257,10 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
   min-height: 46px; padding: 0.7em 1.35em;
-  border: 1px solid transparent; border-radius: var(--so-radius-pill);
-  font-family: var(--so-font-body); font-size: 0.97rem; font-weight: 550; line-height: 1.2; letter-spacing: -0.005em;
+  border: 1px solid transparent; border-radius: var(--so-radius-button);
+  /* Site styles > Buttons: the label's type, and with its size the padding, which is in em. */
+  font-family: var(--so-text-button-family); font-size: var(--so-text-button-size); font-weight: var(--so-text-button-weight);
+  line-height: var(--so-text-button-line-height); letter-spacing: var(--so-text-button-tracking); text-transform: var(--so-text-button-transform);
   text-align: center; text-decoration: none; cursor: pointer;
   background: var(--so-btn-bg, transparent); color: var(--so-btn-fg, currentColor);
   /* Tone changes settle quickly and decelerate; a press (below) is quicker still. */
@@ -259,10 +289,10 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */
 .so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; }
-.so-btn--text::after { content: '→'; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
+.so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
 :is(a, button).so-btn--text:hover::after { inset-inline-start: 3px; }
 /* Right to left, the arrow points the way the text runs and moves that way. */
-.so-btn--text:dir(rtl)::after { content: '←'; }
+.so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
 .so-btn--light { --so-btn-bg: var(--so-color-on-brand); --so-btn-fg: var(--so-color-brand-strong); --so-btn-bg-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand)); }
 :is(a, button).so-btn--light:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 88%, var(--so-btn-fg))); }
 /* The tab chosen, or a choice that is on, is marked by more than its state: its border, an inner ring on a filled
@@ -328,12 +358,13 @@ ${ALL_PANELS(':root:not(.so-js)')}
   /* The FAQ's open/close icon, in any copy of it (whose classes start differently). An icon of an author's own
      that tells something stays. */
   details > summary :is([class$='__toggle-icon'], [class*='__toggle-icon ']) { display: none; }
-  /* Controls that only work on screen: submit and reset buttons (a button whose label is content, such as an
-     address it copies, stays), the skip link, the menu button and phone menu, and the contact form's actions and
-     service messages. Components' own (scoped) styles show some of them, hence !important, and a placement's styles
-     for a code component are important too, hence the weight of an id no element has (":not(#so-print)"). */
+  /* Controls and ways around the site that only work on screen: submit and reset buttons (a button whose label is
+     content, such as an address it copies, stays), the skip link, the menu button and phone menu, the header's search
+     link, an entry's links to the entries beside it, and the contact form's actions and service messages. Components'
+     own (scoped) styles show some of them, hence !important, and a placement's styles for a code component are
+     important too, hence the weight of an id no element has (":not(#so-print)"). */
   :is(:is(button, input):is([type='submit'], [type='reset']), form button:not([type]),
-  .so-skip-link, .so-header__menu, .so-header__toggle, .so-header__nav, .so-form__actions, .so-form__messages, .so-form__trap, .so-viewer):not(#so-print) { display: none !important; }
+  .so-skip-link, .so-header__menu, .so-header__toggle, .so-header__nav, .so-header__search, .so-entry-nav, .so-form__actions, .so-form__messages, .so-form__trap, .so-viewer):not(#so-print) { display: none !important; }
   .so-action--image::after { display: none; }
   .so-header:not(#so-print) { position: static !important; }
   /* A component's tabs print every panel (the generated rule hiding the others applies on screen only), each under
@@ -385,6 +416,18 @@ ${ALL_PANELS()}
 .so-tablist > .so-plain-link[role='tab'][aria-selected='true']::after { border-color: var(--so-surface-ink, var(--so-color-brand)); }
 .so-tablist > .so-plain-link[role='tab'][aria-selected='true']:active::after { border-color: var(--so-surface-ink-hover, var(--so-color-brand-strong)); }
 .so-tablist > .so-plain-link[role='tab']:focus-visible { outline-offset: -4px; }
+/* With forced colours every bar and fill takes the same system colour, so the chosen tab and the choice that is on
+   are marked by shape instead (#1911): only the chosen tab keeps its bar, and the choice that is on gains one inside
+   its foot, clear of the focus ring outside it. */
+@media (forced-colors: active) {
+  .so-tablist > .so-plain-link[role='tab']:not([aria-selected='true'])::after { display: none; }
+  .so-tablist > .so-plain-link[role='tab'][aria-selected='true']::after,
+  .so-tablist > .so-plain-link[role='tab'][aria-selected='true']:active::after { border-block-end-color: CanvasText; }
+  .so-choice-group > .so-btn--secondary[aria-pressed='true'] { position: relative; }
+  .so-choice-group > .so-btn--secondary[aria-pressed='true']::after {
+    content: ''; position: absolute; inset-inline: 25%; inset-block-end: 4px; border-block-end: 2px solid ButtonText; pointer-events: none;
+  }
+}
 
 /* Two neighbouring sections on the same tone read as one band (from PageSugar's section wrapper, with the Section
    component): the second drops its top padding, so the space between their content is one section's padding rather

@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "Site name or logo, navigation links, an optional action, an optional notice bar shown on every page with the header (a closure, holiday hours or an announcement) and a working mobile menu.",
+	"description": "Site name or logo, navigation links, an optional action, an optional search link to the site's search page (also opened with Cmd+K or Ctrl+K), an optional notice bar shown on every page with the header (a closure, holiday hours or an announcement) and a working mobile menu.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -11,7 +11,8 @@
 		"nav",
 		"logo",
 		"notice",
-		"announcement"
+		"announcement",
+		"search"
 	],
 	"icon": "panel-top",
 	"properties": {
@@ -82,7 +83,8 @@
 				}
 			},
 			"default": [],
-			"max": 10,
+			"max": 40,
+			"maxTopLevel": 10,
 			"titleField": "label"
 		},
 		"ctaLabel": {
@@ -116,6 +118,12 @@
 			],
 			"group": "Action"
 		},
+		"showSearch": {
+			"type": "boolean",
+			"label": "Show search",
+			"default": false,
+			"description": "A search icon in the header that leads to the site's search page, also opened with Cmd+K or Ctrl+K. It shows once a page of the site has a Site search section."
+		},
 		"notice": {
 			"type": "string",
 			"label": "Notice text",
@@ -138,6 +146,14 @@
 				"type": "none",
 				"target": ""
 			},
+			"group": "Notice"
+		},
+		"noticeEndDate": {
+			"type": "string",
+			"label": "End date",
+			"default": "",
+			"format": "date",
+			"description": "The notice's last day, as a reminder: once it has passed, Project health and the export say so, so you can update or clear the notice. The website keeps showing it until you do. Leave it empty for a notice that stays.",
 			"group": "Notice"
 		},
 		"surface": {
@@ -181,6 +197,56 @@
 				"shadow",
 				"backdropBlur",
 				"hidden"
+			]
+		},
+		"brand": {
+			"nodeId": "brand",
+			"label": "Site name",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Menu links",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color",
+				"background"
+			]
+		},
+		"linkCurrent": {
+			"nodeId": "linkCurrent",
+			"label": "Current page link",
+			"styleControls": [
+				"fontWeight",
+				"color",
+				"background"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action button",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color",
+				"background"
 			]
 		}
 	}

@@ -39,9 +39,9 @@ export function foundationArticleTemplate(): NodeTree {
       'div',
       { name: 'Links', collapseEmpty: true, styles: { base: column({ layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.lg'), paddingBlock: tok('space.lg'), borderBlockStart: tok('border.default') }) } },
       [
-        // A text button gets the theme's arrow after it, pointing the way the text runs: only Next is one.
+        // Two links of one kind: their labels already say which way each goes ("Previous: …", "Next: …").
         b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous entry', when: { $entry: 'prevEntry' } }),
-        b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'text', { name: 'Next entry', when: { $entry: 'nextEntry' } })
+        b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next entry', when: { $entry: 'nextEntry' } })
       ]
     )
   ]);

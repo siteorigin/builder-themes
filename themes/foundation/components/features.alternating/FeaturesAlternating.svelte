@@ -19,6 +19,8 @@
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 
@@ -34,7 +36,7 @@
 		so_o?.root,
 		className
 	]}
-	id={so_id}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class="alternating__inner">
 		{#if hasIntro}
@@ -62,7 +64,7 @@
 							image={item.image}
 							sizes="(min-width: 1024px) 700px, (min-width: 768px) 100vw, 100vw"
 							fallbackAlt=""
-							class="alternating__picture"
+							class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]}
 						/>
 					</figure>
 				</li>

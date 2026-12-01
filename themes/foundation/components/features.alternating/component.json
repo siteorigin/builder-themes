@@ -231,6 +231,14 @@
 				"color"
 			],
 			"list": "items"
+		},
+		"rowImage": {
+			"nodeId": "rowImage",
+			"label": "Row image",
+			"styleControls": [
+				"objectPosition"
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {

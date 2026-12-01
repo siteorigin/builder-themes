@@ -361,9 +361,30 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
   {
     id: 'video-studio-tour',
     componentId: 'media.video',
-    keywords: ['video', 'youtube', 'vimeo', 'embed', 'film', 'tour', 'demo', 'watch', 'clip'],
-    description: "One YouTube or Vimeo video under a heading. The url is the author's own video: leave it empty and ask them for the address of a single video. Never make one up or reuse one from elsewhere",
-    props: { heading: 'Take a tour of the studio', lead: 'Two minutes inside the workshop, from the bench to the kiln.', title: 'Tour of our studio', url: '' }
+    keywords: ['video', 'youtube', 'vimeo', 'embed', 'film', 'tour', 'demo', 'watch', 'clip', 'mp4'],
+    description: "One video under a heading. The url is the author's own video: leave it empty and ask them for a video from Assets or the address of a single YouTube or Vimeo video or MP4 or WebM file. Never make one up or reuse one from elsewhere",
+    props: { heading: 'Take a tour of the studio', lead: 'Two minutes inside the workshop, from the bench to the kiln.', title: 'Tour of our studio', url: { url: '' } }
+  },
+  {
+    id: 'audio-podcast-episode',
+    componentId: 'media.audio',
+    keywords: ['audio', 'podcast', 'episode', 'music', 'song', 'mp3', 'sermon', 'interview', 'recording', 'listen', 'pronunciation'],
+    description: "One recording under a heading, with its title and who made it. The recording is the author's own: choose one search_assets lists as kind audio, or leave it empty and ask them to add one in Assets. Never make up an address. Add a transcript only from words the author gives you",
+    props: { heading: 'Listen to the latest episode', lead: 'New conversations from the studio every other Thursday.', title: 'Episode 12: Building with light', artist: 'The Studio Podcast' }
+  },
+  {
+    id: 'map-find-us',
+    componentId: 'media.map',
+    keywords: ['map', 'location', 'directions', 'find us', 'address', 'visit', 'where'],
+    description: 'Where the business is, on a map with its address and a Get directions link. The address and coordinates are the author’s own: leave them empty and ask for them, never make them up. Google Maps needs only the address; OpenStreetMap needs the latitude and longitude',
+    props: { heading: 'Find us', lead: 'Two minutes’ walk from the station, with parking behind the building.', provider: 'google', address: '', title: '' }
+  },
+  {
+    id: 'embed-booking',
+    componentId: 'media.embed',
+    keywords: ['booking', 'book', 'appointment', 'calendar', 'scheduler', 'embed', 'reservation', 'calendly', 'spotify', 'newsletter'],
+    description: 'A booking calendar, player or form from another service in a sandboxed frame. The url is the author’s own booking page or embed code: leave it empty and ask for it, never make one up. Booking calendars need size fixed with a height around 650',
+    props: { heading: 'Book a consultation', lead: 'Choose a time that suits you. You’ll get a confirmation by email.', title: 'Book a consultation', url: '', size: 'fixed', height: 650 }
   },
   {
     id: 'cta-contact',
@@ -429,7 +450,7 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     componentId: 'site.search',
     keywords: ['search', 'find', 'look up', 'lookup', 'portfolio', 'projects', 'archive', 'directory'],
     description: 'A search box visitors use to find a page by its name or the words on it',
-    props: { eyebrow: 'Portfolio', heading: 'Find a project', lead: 'Search every project by name, place or material.', label: 'Search projects', placeholder: 'For example: walnut table', buttonLabel: 'Search' }
+    props: { eyebrow: 'Portfolio', heading: 'Find a project', lead: 'Search every project by name, place or material.', label: 'Search projects', placeholder: 'For example: walnut table' }
   },
   {
     id: 'block-download-menus',

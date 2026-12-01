@@ -16,11 +16,13 @@
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 </script>
 
-<div class={['download', `download--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+<div class={['download', `download--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(heading)}
 		<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['download__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}

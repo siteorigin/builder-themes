@@ -333,7 +333,13 @@
 				"background",
 				"border",
 				"radius",
-				"shadow"
+				"shadow",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "plans"
 		}

@@ -23,6 +23,8 @@
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		so_eager = false,
 		class: className = ''
 	} = $props();
@@ -32,7 +34,7 @@
 
 <figure
 	class={['testimonial', `testimonial--size-${variant_size}`, `testimonial--tone-${variant_tone}`, so_o?.root, className]}
-	id={so_id}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<blockquote class="testimonial__body">
 		<SoIcon name="quote" class="testimonial__mark" />

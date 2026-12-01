@@ -12,6 +12,8 @@
 		slot_secondary = undefined,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 </script>
@@ -27,7 +29,7 @@
 		so_o?.root,
 		className
 	]}
-	id={so_id}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['split__inner', so_o?.container]}>
 		<div class={['split__primary', so_o?.primary]}>

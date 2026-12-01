@@ -126,7 +126,13 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"image": {
@@ -134,8 +140,13 @@
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
-			]
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "slides"
 		},
 		"caption": {
 			"nodeId": "caption",

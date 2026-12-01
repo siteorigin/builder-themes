@@ -15,11 +15,13 @@
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 </script>
 
-<div class={['stat', `stat--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+<div class={['stat', `stat--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<dl class="stat__figure">
 		{#if has(label)}<dt data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</dt>{/if}
 		<dd class="stat__reading">

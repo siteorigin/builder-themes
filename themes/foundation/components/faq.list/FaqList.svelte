@@ -12,18 +12,21 @@
 		headingLevel = 'h2',
 		lead = 'If yours is not here, email the studio and we will reply within two working days.',
 		items,
+		structuredData = true,
 		variant_tone = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+<section class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="faq__inner">
 		{#if hasIntro}
 			<div class="faq__intro">
@@ -111,6 +114,10 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		color: var(--so-color-muted);
 	}
+	:where(.faq--tone-inverse) .faq__lead {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
 
 	/* Rows under one hairline, each ruled off below: rows, not boxes. */
 	.faq__list {
@@ -173,11 +180,19 @@
 			transition: none;
 		}
 	}
+	/* An open row pulls its answer up by closing the question's bottom padding by the same amount, and starts the
+	   answer below the focus ring (3px offset + 2px line), so the ring never crosses the answer's first line. */
+	.faq__item[open] > .faq__summary {
+		padding-block-end: max(0px, calc(var(--so-space-lg) - var(--so-space-md) - 5px));
+	}
 	.faq__answer {
 		margin-block: calc(var(--so-space-md) * -1) var(--so-space-lg);
 		max-width: 30em;
 		color: var(--so-color-muted);
 		white-space: pre-line;
+	}
+	.faq__item[open] > .faq__answer {
+		margin-block-start: 5px;
 	}
 	:where(.faq--tone-inverse) .faq__answer {
 		color: var(--so-color-on-inverse);

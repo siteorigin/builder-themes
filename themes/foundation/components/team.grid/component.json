@@ -94,6 +94,15 @@
 					"label": "Bio",
 					"default": "",
 					"multiline": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Profile link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Where the name goes when it is clicked: a profile page, a mailto: address or a professional profile. Leave it empty for a name that is not a link."
 				}
 			},
 			"default": [
@@ -105,7 +114,11 @@
 					},
 					"name": "Hannah Wells",
 					"role": "Founder & lead designer",
-					"bio": "Fifteen years designing homes and small workplaces."
+					"bio": "Fifteen years designing homes and small workplaces.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
@@ -115,7 +128,11 @@
 					},
 					"name": "Marcus Lee",
 					"role": "Project manager",
-					"bio": "Keeps every schedule, budget and contractor on track."
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
@@ -125,7 +142,11 @@
 					},
 					"name": "Sofia Alvarez",
 					"role": "Interior designer",
-					"bio": "Specializes in materials, color and lighting."
+					"bio": "Specializes in materials, color and lighting.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 16,
@@ -160,13 +181,35 @@
 				"gap"
 			]
 		},
+		"card": {
+			"nodeId": "card",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "people"
+		},
 		"portrait": {
 			"nodeId": "portrait",
 			"label": "Portrait",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
-			]
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "people"
 		},
 		"name": {
 			"nodeId": "name",

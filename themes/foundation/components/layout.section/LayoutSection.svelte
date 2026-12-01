@@ -13,6 +13,8 @@
 		slot_content = undefined,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 </script>
@@ -29,7 +31,7 @@
 		so_o?.root,
 		className
 	]}
-	id={so_id}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['section__inner', so_o?.container]}>
 		{@render slot_content?.()}

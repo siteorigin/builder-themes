@@ -30,6 +30,39 @@
 			"default": "Search this site",
 			"group": "Text"
 		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
@@ -40,7 +73,8 @@
 		"label": {
 			"type": "string",
 			"label": "Search box label",
-			"default": "Search for",
+			"default": "",
+			"description": "Empty: the search box label of the site’s visitor text, in the page’s language.",
 			"group": "Search box"
 		},
 		"placeholder": {
@@ -52,15 +86,15 @@
 		"buttonLabel": {
 			"type": "string",
 			"label": "Button label",
-			"default": "Search",
-			"description": "In a narrow box the button shows an arrow, and this stays its name for screen readers.",
+			"default": "",
+			"description": "In a narrow box the button shows an arrow, and this stays its name for screen readers. Empty: the search button of the site’s visitor text, in the page’s language.",
 			"group": "Search box"
 		},
 		"clearLabel": {
 			"type": "string",
 			"label": "Clear button name",
-			"default": "Clear search",
-			"description": "What screen readers call the button that empties the box once something is typed.",
+			"default": "",
+			"description": "What screen readers call the button that empties the box once something is typed. Empty: the clear search button of the site’s visitor text, in the page’s language.",
 			"group": "Search box"
 		},
 		"emptyMessage": {

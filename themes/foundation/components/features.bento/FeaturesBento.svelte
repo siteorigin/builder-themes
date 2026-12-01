@@ -27,6 +27,8 @@
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		so_eager = false,
 		class: className = ''
 	} = $props();
@@ -36,7 +38,7 @@
 
 <section
 	class={['bento', 'so-section', `bento--tone-${variant_tone}`, `bento--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class="bento__inner">
 		{#if hasIntro}
@@ -57,7 +59,7 @@
 						<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
 					{/if}
 				</div>
-				<SoImage image={featured?.image} eager={so_eager} class={['bento__featured-image', so_o?.featuredImage]} />
+				<SoImage image={featured?.image} eager={so_eager} sizes="(min-width: 1280px) 793px, (min-width: 1024px) 62vw, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
 			</li>
 			{#each items as item (item.id)}
 				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
@@ -72,7 +74,7 @@
 						<SoImage
 							image={item.image}
 							sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-							class={['bento__card-image', so_o?.cardImage]}
+							class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]}
 						/>
 					{/if}
 				</li>

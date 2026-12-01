@@ -21,6 +21,8 @@
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 
@@ -28,7 +30,7 @@
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 </script>
 
-<section class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, so_o?.root, className]} id={so_id}>
+<section class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="featured-post__inner">
 		{#if hasIntro}
 			<div class="featured-post__intro">
@@ -42,11 +44,11 @@
 		{#each entries as item (item.id)}
 			<article class={['featured-post__card', so_o?.card]}>
 				{#if has(item.image)}
-					<SoImage image={item.image} class={['featured-post__image', so_o?.cardImage]} />
+					<SoImage image={item.image} sizes={variant_layout === 'default' ? '(min-width: 1280px) 584px, (min-width: 768px) 45vw, 100vw' : '(min-width: 1280px) 1200px, 100vw'} class={['featured-post__image', so_o?.cardImage]} />
 				{/if}
 				<div class="featured-post__body">
 					{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-					<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
+					<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>
 					{#if has(item.dateLabel) || has(item.byline)}
 						<p class={['featured-post__meta', so_o?.cardMeta]}>
 							{#if has(item.dateLabel)}
@@ -204,6 +206,28 @@
 	@media (min-width: 1024px) {
 		.featured-post__lead {
 			margin-block-start: var(--so-space-md);
+		}
+	}
+
+	/* At phone width the title is a fingertip tall however short it is (WCAG 2.5.5's 44 px). */
+	@media (max-width: 767.98px) {
+		:where(.featured-post__body) :global(a.featured-post__title) {
+			display: block;
+			min-height: 44px;
+			align-content: center;
+		}
+	}
+	/* Wherever a finger can tap, the whole card follows its title's link; under a mouse alone its picture and text stay their own. */
+	@media (any-pointer: coarse) {
+		.featured-post__card {
+			position: relative;
+			isolation: isolate;
+		}
+		:where(.featured-post__card) :global(a.featured-post__title.so-stretched-link)::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: 1;
 		}
 	}
 </style>

@@ -115,6 +115,12 @@
 			"max": 30,
 			"titleField": "question",
 			"sampleDefault": true
+		},
+		"structuredData": {
+			"type": "boolean",
+			"label": "Include in FAQ structured data",
+			"default": true,
+			"description": "Tells search engines these are questions and answers. Turn it off when the drawers hold something else, such as a syllabus, an itinerary or specifications."
 		}
 	},
 	"parts": {

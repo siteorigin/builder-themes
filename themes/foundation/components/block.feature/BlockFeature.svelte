@@ -22,15 +22,17 @@
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		so_eager = false,
 		class: className = ''
 	} = $props();
 </script>
 
-<div class={['feature', `feature--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+<div class={['feature', `feature--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(image)}
 		<div class="feature__media">
-			<SoImage {image} eager={so_eager} fallbackAlt="" class={['feature__image', so_o?.image]} />
+			<SoImage {image} eager={so_eager} sizes="auto, 100vw" fallbackAlt="" class={['feature__image', so_o?.image]} />
 		</div>
 	{:else if has(icon)}
 		<SoIcon name={icon} class={['feature__icon', so_o?.icon]} />

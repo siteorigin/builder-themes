@@ -5,6 +5,7 @@
 	 * pills above them that shows one category at a time.
 	 */
 	import { filterCategories, filterKey, has } from '../runtime/util.js';
+	import { rememberSearch } from '../runtime/search-history.js';
 	import { fill, visitorText } from '../runtime/visitor-text.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -18,14 +19,18 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 
 	const text = visitorText();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	// A card shows once it links somewhere and has a title.
+	// A card shows once it links somewhere and has a title. The grid repeats every item and skips the rest, so each
+	// card takes its own item's class.
 	const cards = $derived(items.filter((item) => has(item.pageLink) && has(item.title)));
 
 	// The category filter: its pills show once the cards name two categories or more.
@@ -34,6 +39,16 @@
 	const filtering = $derived(categories.length > 1);
 	const active = $derived(filtering && categories.some((c) => c.key === chosen) ? chosen : null);
 	const shown = $derived(active === null ? cards.length : cards.filter((item) => filterKey(item.group) === active).length);
+	// Back and Forward bring the category back as the visitor left it in that history entry (search-history.js keeps it
+	// from the layout), so a visitor comparing pages goes on from where they were; a fresh visit begins at All.
+	function remember(bar) {
+		return rememberSearch(bar, {
+			capture: () => ({ category: chosen }),
+			restore: (saved) => {
+				chosen = typeof saved.category === 'string' ? saved.category : null;
+			}
+		});
+	}
 	// The pills wait for the page's script, so a click before it runs is never lost.
 	let ready = $state(false);
 	$effect(() => {
@@ -41,7 +56,7 @@
 	});
 </script>
 
-<section class={['page-list', 'so-section', `page-list--tone-${variant_tone}`, `page-list--layout-${variant_layout}`, so_o?.root, className]} id={so_id}>
+<section class={['page-list', 'so-section', `page-list--tone-${variant_tone}`, `page-list--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="page-list__inner">
 		{#if hasIntro}
 			<div class="page-list__intro">
@@ -54,7 +69,7 @@
 		{/if}
 		{#if cards.length > 0}
 			{#if filtering}
-				<div class="so-filter page-list__filter" role="group" aria-label={text().filterLabel}>
+				<div class="so-filter page-list__filter" role="group" aria-label={text().filterLabel} {@attach remember}>
 					<button type="button" class="so-filter__pill" aria-pressed={active === null} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
 					{#each categories as category (category.key)}
 						<button type="button" class="so-filter__pill" aria-pressed={active === category.key} disabled={!ready} onclick={() => (chosen = category.key)}>{category.label}</button>
@@ -63,16 +78,18 @@
 				</div>
 			{/if}
 			<ul class={['page-list__grid', so_o?.grid]}>
-				{#each cards as item (item.id)}
-					<li class={['page-list__item', active !== null && filterKey(item.group) !== active && 'so-state-off']}>
-						<div class={['page-list__card', so_o?.card]}>
-							{#if has(item.image)}
-								<SoImage image={item.image} sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['page-list__image', so_o?.cardImage]} />
-							{/if}
-							<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle]}>{item.title}</SoLink>
-							{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{item.description}</p>{/if}
-						</div>
-					</li>
+				{#each items as item (item.id)}
+					{#if has(item.pageLink) && has(item.title)}
+						<li class={['page-list__item', active !== null && filterKey(item.group) !== active && 'so-state-off']}>
+							<div class={['page-list__card', so_o?.card]}>
+								{#if has(item.image)}
+									<SoImage image={item.image} sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+								{/if}
+								<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>
+								{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{item.description}</p>{/if}
+							</div>
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
@@ -199,6 +216,28 @@
 		}
 		:where(.page-list--layout-two-columns) .page-list__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	/* At phone width the title is a fingertip tall however short it is (WCAG 2.5.5's 44 px). */
+	@media (max-width: 767.98px) {
+		:where(.page-list__card) :global(a.page-list__title) {
+			display: block;
+			min-height: 44px;
+			align-content: center;
+		}
+	}
+	/* Wherever a finger can tap, the whole card follows its title's link; under a mouse alone its picture and text stay their own. */
+	@media (any-pointer: coarse) {
+		.page-list__card {
+			position: relative;
+			isolation: isolate;
+		}
+		:where(.page-list__card) :global(a.page-list__title.so-stretched-link)::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: 1;
 		}
 	}
 </style>

@@ -2,7 +2,7 @@
 	"componentId": "data.table",
 	"contractVersion": 1,
 	"name": "Data table",
-	"description": "A table of plain text with named columns: timetables, schedules, opening hours, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
+	"description": "A table with named columns: timetables, schedules, opening hours, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -30,6 +30,38 @@
 			"label": "Heading",
 			"default": "Workshop timetable",
 			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
 		"lead": {
 			"type": "string",
@@ -66,25 +98,61 @@
 					{
 						"id": "row_1",
 						"cells": {
-							"col_day": "Monday",
-							"col_workshop": "Wheel throwing",
-							"col_time": "10:00"
+							"col_day": [
+								{
+									"text": "Monday"
+								}
+							],
+							"col_workshop": [
+								{
+									"text": "Wheel throwing"
+								}
+							],
+							"col_time": [
+								{
+									"text": "10:00"
+								}
+							]
 						}
 					},
 					{
 						"id": "row_2",
 						"cells": {
-							"col_day": "Wednesday",
-							"col_workshop": "Hand building",
-							"col_time": "18:30"
+							"col_day": [
+								{
+									"text": "Wednesday"
+								}
+							],
+							"col_workshop": [
+								{
+									"text": "Hand building"
+								}
+							],
+							"col_time": [
+								{
+									"text": "18:30"
+								}
+							]
 						}
 					},
 					{
 						"id": "row_3",
 						"cells": {
-							"col_day": "Saturday",
-							"col_workshop": "Glazing",
-							"col_time": "09:30"
+							"col_day": [
+								{
+									"text": "Saturday"
+								}
+							],
+							"col_workshop": [
+								{
+									"text": "Glazing"
+								}
+							],
+							"col_time": [
+								{
+									"text": "09:30"
+								}
+							]
 						}
 					}
 				]

@@ -1,9 +1,12 @@
 <script>
 	/**
 	 * Page introduction: the title of an inner page with an eyebrow and a line of copy, set against the start edge on a
-	 * soft band, shorter than a hero.
+	 * soft band, shorter than a hero, with an optional breadcrumb above it that leads back up to Home.
 	 */
+	import { getContext } from 'svelte';
+	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
+	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
 		eyebrow = 'About us',
@@ -11,16 +14,46 @@
 		headingLevel = 'h1',
 		lead = 'Learn how we work, what we value and the people behind every project.',
 		variant_tone = 'muted',
+		showBreadcrumbs = false,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	// The trail from Home to the page, as the page hands it down ({ name, route } from Home to the page itself): the
+	// same steps its structured data gives search engines. Nothing on Home, or where no page hands one down.
+	const trail = getContext('siteorigin:breadcrumb');
+	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
+	// The breadcrumb's name and Home's, in the language of the page.
+	const text = visitorText();
+	const textLang = visitorTextLang();
+	const uid = $props.id();
+	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="intro__inner">
 		<div class="intro__content">
+			{#if steps.length}
+				<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
+				<nav class="intro__breadcrumb" aria-labelledby={nameId}>
+					<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
+					<ol class="intro__crumbs">
+						{#each steps as step, i (i)}
+							<li class="intro__crumb">
+								{#if i < steps.length - 1}
+									<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a><span class="intro__crumb-sep" aria-hidden="true">/</span>
+								{:else}
+									<span aria-current="page">{step.name}</span>
+								{/if}
+							</li>
+						{/each}
+					</ol>
+				</nav>
+			{/if}
 			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 			{#if has(heading)}
 				<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -56,6 +89,47 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		max-width: 780px;
+	}
+
+	/* The breadcrumb: small and quiet above the eyebrow, each step a link back up, wrapping between steps on a phone. */
+	.intro__breadcrumb {
+		margin-block-end: var(--so-space-sm);
+		font-size: 0.875rem;
+		line-height: 1.5;
+	}
+	.intro__crumbs {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0 var(--so-space-xs);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.intro__crumb {
+		display: inline-flex;
+		align-items: baseline;
+		gap: var(--so-space-xs);
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+	.intro__crumb-link {
+		color: var(--so-color-muted);
+		text-decoration: underline;
+		text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+		text-underline-offset: 0.2em;
+	}
+	.intro__crumb-link:hover {
+		color: inherit;
+		text-decoration-color: currentColor;
+	}
+	.intro__crumb-sep {
+		color: var(--so-color-muted);
+		opacity: 0.6;
+	}
+	:where(.intro--tone-inverse) .intro__crumb-link,
+	:where(.intro--tone-inverse) .intro__crumb-sep {
+		color: var(--so-color-on-inverse);
 	}
 
 	.intro__eyebrow {

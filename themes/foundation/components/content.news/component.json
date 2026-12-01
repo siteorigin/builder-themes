@@ -152,7 +152,13 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap"
+				"gap",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"cardTitle": {

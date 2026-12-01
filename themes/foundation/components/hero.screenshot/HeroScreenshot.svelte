@@ -26,6 +26,8 @@
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		so_eager = false,
 		class: className = ''
 	} = $props();
@@ -45,7 +47,7 @@
 		so_o?.root,
 		className
 	]}
-	id={so_id}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__inner', so_o?.container]}>
 		{#if hasTitle || hasCopy}
@@ -87,7 +89,7 @@
 						{#if has(frameTitle)}<span data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</span>{/if}
 					</div>
 				{/if}
-				<SoImage {image} eager={so_eager} class={['hero__media', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1200px, 100vw" class={['hero__media', so_o?.media]} />
 			</div>
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>

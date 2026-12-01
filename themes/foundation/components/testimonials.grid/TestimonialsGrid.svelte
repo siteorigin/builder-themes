@@ -16,15 +16,18 @@
 		items = [],
 		variant_tone = 'muted',
 		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section class={['testimonials', 'so-section', `testimonials--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+<section class={['testimonials', 'so-section', `testimonials--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="testimonials__inner">
 		{#if hasIntro}
 			<div class="testimonials__intro">
@@ -42,15 +45,16 @@
 						class={[
 							'testimonials__card',
 							item.featured && 'testimonials__card--featured',
-							item.featured ? so_o?.featuredCard : so_o?.card
+							item.featured ? so_o?.featuredCard : so_o?.card,
+							item.featured ? so_oi?.[item.id]?.featuredCard : so_oi?.[item.id]?.card
 						]}
 					>
 						<blockquote class="testimonials__quote-block">
 							<SoIcon name="quote" class="testimonials__mark" />
-							<p data-so-text={so_text?.('items.quote', item.id)} class={['testimonials__quote', item.featured ? so_o?.featuredQuote : so_o?.quote]}>{item.quote}</p>
+							<p data-so-text={so_text?.('items.quote', item.id)} class={['testimonials__quote', item.featured ? so_o?.featuredQuote : so_o?.quote, item.featured ? so_oi?.[item.id]?.featuredQuote : so_oi?.[item.id]?.quote]}>{item.quote}</p>
 						</blockquote>
 						<div class="testimonials__person">
-							{#if has(item.portrait)}<SoImage image={item.portrait} class="testimonials__portrait" />{/if}
+							{#if has(item.portrait)}<SoImage image={item.portrait} sizes="44px" class="testimonials__portrait" />{/if}
 							<div class="testimonials__signature">
 								<cite data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</cite>
 								{#if has(item.role)}<span data-so-text={so_text?.('items.role', item.id)} class="testimonials__role">{item.role}</span>{/if}

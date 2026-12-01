@@ -2,14 +2,16 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title and description for the top of inner pages.",
+	"description": "A compact title and description for the top of inner pages, with an optional breadcrumb that leads back up to Home from the pages above it.",
 	"category": "hero",
 	"tags": [
 		"intro",
 		"title",
 		"page header",
 		"heading",
-		"inner page"
+		"inner page",
+		"breadcrumb",
+		"breadcrumbs"
 	],
 	"icon": "heading-1",
 	"properties": {
@@ -62,6 +64,12 @@
 			"default": "Learn how we work, what we value and the people behind every project.",
 			"multiline": true,
 			"sampleDefault": true
+		},
+		"showBreadcrumbs": {
+			"type": "boolean",
+			"label": "Show breadcrumb",
+			"default": false,
+			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
 		}
 	},
 	"parts": {

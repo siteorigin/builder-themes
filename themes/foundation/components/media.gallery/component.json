@@ -83,7 +83,7 @@
 				"action": {
 					"type": "enum",
 					"label": "When clicked",
-					"default": "none",
+					"default": "image",
 					"options": [
 						{
 							"value": "none",
@@ -132,13 +132,35 @@
 				"gap"
 			]
 		},
+		"item": {
+			"nodeId": "item",
+			"label": "Item",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "images"
+		},
 		"image": {
 			"nodeId": "image",
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
-			]
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "images"
 		},
 		"caption": {
 			"nodeId": "caption",

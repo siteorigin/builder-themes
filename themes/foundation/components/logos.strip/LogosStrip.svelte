@@ -14,11 +14,13 @@
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 </script>
 
-<section class={['logos', 'so-section', `logos--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+<section class={['logos', 'so-section', `logos--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="logos__inner">
 		{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
 		{#if has(logos)}
@@ -26,7 +28,7 @@
 				{#each logos as logo (logo.id)}
 					<li class="logos__item">
 						{#if has(logo.logo)}
-							<SoImage image={logo.logo} fallbackAlt={logo.name} class="logos__image" />
+							<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 120px, (min-width: 768px) 108px, 96px" class="logos__image" />
 						{:else}
 							<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
 						{/if}

@@ -27,6 +27,8 @@
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		so_eager = false,
 		class: className = ''
 	} = $props();
@@ -34,7 +36,7 @@
 
 <section
 	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class="media__inner">
 		<div class="media__content">
@@ -65,7 +67,7 @@
 			{/if}
 		</div>
 		<figure class={['media__frame', so_o?.frame]}>
-			<SoImage {image} eager={so_eager} class={['media__image', so_o?.media]} />
+			<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw" class={['media__image', so_o?.media]} />
 		</figure>
 	</div>
 </section>

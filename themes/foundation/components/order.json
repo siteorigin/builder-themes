@@ -31,6 +31,9 @@
 	"media.gallery",
 	"media.carousel",
 	"media.video",
+	"media.audio",
+	"media.map",
+	"media.embed",
 	"cta.banner",
 	"contact.details",
 	"contact.form",
@@ -44,5 +47,8 @@
 	"block.download",
 	"block.facts",
 	"block.signup",
-	"block.video"
+	"block.video",
+	"block.audio",
+	"block.map",
+	"block.embed"
 ]

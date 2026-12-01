@@ -19,11 +19,13 @@
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 </script>
 
-<div class={['callout', `callout--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+<div class={['callout', `callout--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="callout__eyebrow">{eyebrow}</p>{/if}
 	<div class={['callout__gutter', so_o?.icon]}>
 		{#if has(icon)}

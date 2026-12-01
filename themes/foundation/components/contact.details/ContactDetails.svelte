@@ -20,13 +20,15 @@
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+<section class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="contact__inner">
 		{#if hasIntro || has(actionLabel)}
 			<div class="contact__content">
@@ -193,6 +195,14 @@
 		}
 		.contact__lead {
 			margin-block-start: var(--so-space-md);
+		}
+	}
+
+	/* At phone width a short value is still a fingertip wide and tall. */
+	@media (max-width: 767.98px) {
+		:where(.contact__text) :global(a.contact__value) {
+			min-width: 44px;
+			min-height: 44px;
 		}
 	}
 </style>

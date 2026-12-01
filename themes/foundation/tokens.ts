@@ -18,6 +18,8 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
   { id: 'color.on-inverse', label: 'Text on dark sections', group: 'color', value: '#f1eee6' },
   { id: 'color.border', label: 'Border', group: 'color', value: '#e3dfd5' },
   { id: 'color.focus', label: 'Keyboard focus outline', group: 'color', value: '#2f6fed' },
+  { id: 'color.error', label: 'Errors', group: 'color', value: '#b3261e' },
+  { id: 'color.error-on-inverse', label: 'Errors on dark sections', group: 'color', value: '#ff8a80' },
 
   // Font families
   { id: 'font.body', label: 'Body font', group: 'font', value: "'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif" },
@@ -33,6 +35,13 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
   { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '0.875rem', lineHeight: '1.5', weight: 400, tracking: '0em' } },
   { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: body, size: '0.75rem', lineHeight: '1.35', weight: 560, tracking: '0.08em', transform: 'uppercase' } },
   { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2.4rem, 1.8rem + 2vw, 3.4rem)', lineHeight: '1', weight: 460, tracking: '-0.03em' } },
+  {
+    id: 'text.button',
+    label: 'Button label',
+    group: 'text',
+    value: { family: body, size: '0.97rem', lineHeight: '1.2', weight: 550, tracking: '-0.005em', transform: 'none' },
+    description: "The label of every button the theme draws. Its size sets the button's size too: the padding is in em."
+  },
 
   // Spacing
   { id: 'space.2xs', label: '2XS', group: 'space', value: '4px' },
@@ -55,6 +64,13 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
   { id: 'radius.md', label: 'Medium', group: 'radius', value: '12px' },
   { id: 'radius.lg', label: 'Large', group: 'radius', value: '22px' },
   { id: 'radius.pill', label: 'Pill', group: 'radius', value: '999px' },
+  {
+    id: 'radius.button',
+    label: 'Button corners',
+    group: 'radius',
+    value: { token: 'radius.pill' },
+    description: 'The corners of every button the theme draws. Follows Pill until it is given a value of its own.'
+  },
 
   // Borders and shadows
   { id: 'border.default', label: 'Standard border', group: 'border', value: '1px solid var(--so-color-border)' },

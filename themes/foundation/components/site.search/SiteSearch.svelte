@@ -1,29 +1,35 @@
 <script>
 	/**
 	 * Site search: visitors search the titles and content of the site's pages and go to the one they want. The pages
-	 * it finds are the site's pages that are not hidden from site search, indexed each time the site is generated.
+	 * it finds are the site's pages that are not hidden from site search, indexed each time the site is generated, or
+	 * those the SearchSocket service the site's settings name finds. The search form and its results are no content of
+	 * the page, so search services that index the site leave them out (data-search-ignore).
 	 */
 	import { onDestroy, onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
-	import { loadPages, searchPages, searchWords } from '../runtime/site-search.js';
-	import { fill, fillParts, visitorText } from '../runtime/visitor-text.js';
+	import { searchSite, searchWords } from '../runtime/site-search.js';
+	import { rememberSearch } from '../runtime/search-history.js';
+	import { fill, fillParts, visitorLanguage, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
 		eyebrow = '',
 		heading = 'Search this site',
+		headingLevel = 'h2',
 		lead = 'Find a page by its title, or by words you remember from it.',
-		label = 'Search for',
+		label = '',
 		placeholder = '',
-		buttonLabel = 'Search',
-		clearLabel = 'Clear search',
+		buttonLabel = '',
+		clearLabel = '',
 		emptyMessage = '',
 		noResultsMessage = '',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 
@@ -33,11 +39,25 @@
 	let status = $state('idle');
 	/** What the last search found: the words searched for, how many pages matched, and the first of them. */
 	let found = $state(null);
+	/** The words of the last search sent, while there is one: what Back searches for again if it had not finished. */
+	let sent = null;
 	// Every search and reset counts up, so a search that finishes after a newer one (or after leaving) is dropped.
 	let run = 0;
+	// What stops the request of a search still on its way, when a newer search, a reset or leaving drops it.
+	let asking = null;
+
+	// The language of the page: the pages in it are what its search finds, while any of them match.
+	const language = visitorLanguage();
+
+	function stopAsking() {
+		asking?.abort();
+		asking = null;
+	}
 
 	function reset() {
 		run++;
+		stopAsking();
+		sent = null;
 		status = 'idle';
 		found = null;
 	}
@@ -47,9 +67,10 @@
 		search();
 	}
 
-	async function search() {
-		const words = query.trim();
+	async function search(words = query.trim()) {
 		const mine = ++run;
+		stopAsking();
+		sent = words;
 		// Nothing to search for: no words, or only marks and spaces that search leaves out.
 		if (!searchWords(words).length) {
 			found = null;
@@ -57,13 +78,16 @@
 			return;
 		}
 		status = 'searching';
+		const mineAsking = (asking = new AbortController());
 		try {
-			const pages = await loadPages();
+			const answer = await searchSite(words, { signal: mineAsking.signal, language: language() });
 			if (mine !== run) return;
-			found = { words, ...searchPages(pages, words) };
+			found = { words, ...answer };
 			status = 'done';
 		} catch {
 			if (mine === run) status = 'failed';
+		} finally {
+			if (asking === mineAsking) asking = null;
 		}
 	}
 
@@ -103,7 +127,28 @@
 		}
 		searchedOn = path;
 	});
-	onDestroy(() => run++);
+	onDestroy(() => {
+		run++;
+		stopAsking();
+	});
+
+	// Back and Forward bring the search back as the visitor left it in that entry: the words in the box and what the
+	// last search found, ready to open another result (search-history.js keeps it from the layout).
+	function capture() {
+		return { query, sent, status, found: status === 'done' ? $state.snapshot(found) : null };
+	}
+	function restore(kept) {
+		query = typeof kept.query === 'string' ? kept.query : '';
+		if (kept.status === 'done' && kept.found) {
+			run++;
+			stopAsking();
+			sent = kept.sent;
+			found = kept.found;
+			status = 'done';
+		} else if (typeof kept.sent === 'string') search(kept.sent);
+		else reset();
+	}
+	onMount(() => rememberSearch(input, { capture, restore }));
 
 	// A search sent before the page's scripts started (or a link to one) arrives in the address as ?q=: run it now.
 	onMount(() => {
@@ -117,22 +162,36 @@
 	const shown = $derived(found ? found.results.length : 0);
 	// What the search says on its own, in the language of the page.
 	const text = visitorText();
+	// The pieces of that wording in English on a page in another language are marked as English.
+	const textLang = visitorTextLang();
 	// How many pages matched, in pieces: the words searched for are set apart, keeping their own direction.
 	const outcome = $derived(
 		found ? fillParts(found.total === 0 ? text().searchNone : found.total === 1 ? text().searchOne : found.total > shown ? text().searchLimited : text().searchMany, { count: found.total, query: found.words, shown }) : []
 	);
 </script>
 
-<section class={['so-search', 'so-section', `so-search--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+<section class={['so-search', 'so-section', `so-search--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="so-search__inner">
 		{#if hasIntro}
 			<div class="so-search__intro">
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="so-search__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}<h2 data-so-text={so_text?.('heading')} class="so-search__heading" id={uid + '-heading'}>{heading}</h2>{/if}
+				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
+				{#if has(heading)}
+					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class="so-search__heading" id={uid + '-heading'}>{heading}</h1>
+					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class="so-search__heading" id={uid + '-heading'}>{heading}</h3>
+					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class="so-search__heading" id={uid + '-heading'}>{heading}</h4>
+					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class="so-search__heading" id={uid + '-heading'}>{heading}</h5>
+					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class="so-search__heading" id={uid + '-heading'}>{heading}</h6>
+					{:else}<h2 data-so-text={so_text?.('heading')} class="so-search__heading" id={uid + '-heading'}>{heading}</h2>
+					{/if}
+				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="so-search__lead">{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="so-search__body">
+		<!-- Where the page's scripts never run, the search cannot either: this says so in place of a form that finds
+		     nothing, so a visitor who followed a link to search is not left on an empty page. -->
+		<p class="so-search__unavailable" data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
+		<div class="so-search__body" data-search-ignore>
 			<form class="so-search__form" role="search" aria-labelledby={has(heading) ? uid + '-heading' : undefined} aria-label={has(heading) ? undefined : text().searchLandmark} onsubmit={submit}>
 				<label class="so-search__label" for={uid + '-q'}>{label || text().searchLabel}</label>
 				<!-- The magnifier, the query, the clear button and the submit are one shape, as PageSugar's search-query-field. -->
@@ -154,7 +213,7 @@
 						onkeydown={keydown}
 					/>
 					<!-- Only while there is something to clear; Escape does the same from the keyboard. -->
-					{#if query}<button class="so-search__clear" type="button" aria-label={String(clearLabel ?? '').trim() || 'Clear search'} onclick={clear}
+					{#if query}<button class="so-search__clear" type="button" aria-label={String(clearLabel ?? '').trim() || text().searchClear} onclick={clear}
 						><span class="so-search__clear-mark"
 							><svg class="so-search__cross" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m4.5 4.5 7 7m0-7-7 7" /></svg></span
 						></button
@@ -171,12 +230,13 @@
 				<ol class="so-search__results" aria-label={fill(text().searchResults, { query: found.words })}>
 					{#each found.results as result (result.route)}
 						<li class="so-search__result">
-							<a class="so-search__link" href={resolve(result.route)}>
+							<!-- A result found by a search service can open its page at the words found, which takes a fresh load. -->
+							<a class="so-search__link" href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined}>
 								<!-- One span, so the title's words and its marks flow as one line of text inside the link. -->
-								<span>{#each result.title as part}{#if part.mark}<mark class="so-search__mark">{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
+								<span lang={result.lang} dir={result.dir}>{#each result.title as part}{#if part.mark}<mark class="so-search__mark">{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
 							</a>
 							{#if result.excerpt.length}
-								<p class="so-search__excerpt">
+								<p class="so-search__excerpt" lang={result.lang} dir={result.dir}>
 									{#each result.excerpt as part}{#if part.mark}<mark class="so-search__mark">{part.text}</mark>{:else}{part.text}{/if}{/each}
 								</p>
 							{/if}
@@ -206,8 +266,17 @@
 		color: var(--so-search-ink);
 	}
 	/* Searching needs the page's scripts: where none run (<html> never takes so-js), a form that finds nothing is left
-	   out. The weight of an id no element has outweighs a placement's own (important) styles. */
-	:where(:global(:root:not(.so-js))) .so-search:not(#so-no-js) {
+	   out, and the section says that search needs them instead. The weight of an id no element has outweighs a
+	   placement's own (important) styles. */
+	.so-search__unavailable:not(#so-no-js) {
+		display: none;
+	}
+	@media not print {
+		:where(:global(:root:not(.so-js))) .so-search__unavailable:not(#so-no-js) {
+			display: block;
+		}
+	}
+	:where(:global(:root:not(.so-js))) .so-search__body:not(#so-no-js) {
 		display: none !important;
 	}
 	.so-search:where(.so-search--tone-muted) {
@@ -297,7 +366,7 @@
 		padding: var(--so-space-2xs);
 		padding-inline-start: var(--so-space-md);
 		border: 1px solid var(--so-search-edge);
-		border-radius: var(--so-radius-pill);
+		border-radius: var(--so-radius-button);
 		background: var(--so-search-field);
 		cursor: text;
 	}
@@ -390,7 +459,7 @@
 		flex: 0 1 auto;
 		max-width: 40%;
 		min-height: 46px;
-		border-radius: max(0px, calc(var(--so-radius-pill) - var(--so-space-2xs) - 1px));
+		border-radius: max(0px, calc(var(--so-radius-button) - var(--so-space-2xs) - 1px));
 		box-shadow: none;
 	}
 	.so-search__button:where(:focus-visible) {

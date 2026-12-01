@@ -17,6 +17,8 @@
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 
@@ -24,7 +26,7 @@
 	const articles = $derived(items.filter((item) => has(item.pageLink)));
 </script>
 
-<section class={['news', 'so-section', `news--tone-${variant_tone}`, `news--layout-${variant_layout}`, so_o?.root, className]} id={so_id}>
+<section class={['news', 'so-section', `news--tone-${variant_tone}`, `news--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="news__inner">
 		{#if hasIntro}
 			<div class="news__intro">
@@ -40,7 +42,7 @@
 				{#each articles as item (item.id)}
 					<li class="news__item">
 						<article class={['news__card', so_o?.card]}>
-							<SoLink link={item.pageLink} appearance="plain" class={['news__title', so_o?.cardTitle]}>{item.title}</SoLink>
+							<SoLink link={item.pageLink} appearance="plain" class={['news__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>
 							{#if has(item.dateLabel) || has(item.byline)}
 								<p class={['news__meta', so_o?.cardMeta]}>
 									{#if has(item.dateLabel)}
@@ -183,5 +185,27 @@
 	/* Last, so it holds at every width. */
 	:where(.news--layout-one-column) .news__grid {
 		grid-template-columns: repeat(1, minmax(0, 1fr));
+	}
+
+	/* At phone width the title is a fingertip tall however short it is (WCAG 2.5.5's 44 px). */
+	@media (max-width: 767.98px) {
+		:where(.news__card) :global(a.news__title) {
+			display: block;
+			min-height: 44px;
+			align-content: center;
+		}
+	}
+	/* Wherever a finger can tap, the whole card follows its title's link; under a mouse alone its picture and text stay their own. */
+	@media (any-pointer: coarse) {
+		.news__card {
+			position: relative;
+			isolation: isolate;
+		}
+		:where(.news__card) :global(a.news__title.so-stretched-link)::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: 1;
+		}
 	}
 </style>

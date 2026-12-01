@@ -22,6 +22,8 @@
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		so_eager = false,
 		class: className = ''
 	} = $props();
@@ -32,7 +34,7 @@
 
 <section
 	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__inner', so_o?.container]}>
 		<div class="hero__grid">
@@ -56,7 +58,7 @@
 				</div>
 			{/if}
 			<figure class="hero__figure">
-				<SoImage {image} eager={so_eager} class={['hero__media', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 59vw, 100vw" class={['hero__media', so_o?.media]} />
 			</figure>
 		</div>
 	</div>
@@ -188,6 +190,18 @@
 		}
 		.hero__lead {
 			margin-block-start: var(--so-space-sm);
+		}
+	}
+
+	/* Printed stacked, the copy and the picture are a column, not a one-column grid. Chromium never breaks between a
+	   grid's rows when only the section's padding below them runs past the sheet, so a hero that just misses the first
+	   sheet with the header moved whole to the next one and left the site name alone on the first (#1432). A column
+	   breaks between the copy and the picture. The side-by-side layout stays a grid. */
+	@media print and (not (min-width: 1024px)) {
+		.hero__grid {
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
 		}
 	}
 </style>

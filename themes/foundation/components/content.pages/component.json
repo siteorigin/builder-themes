@@ -154,7 +154,13 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap"
+				"gap",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"cardImage": {
@@ -162,8 +168,13 @@
 			"label": "Card image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
-			]
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",

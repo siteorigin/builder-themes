@@ -22,6 +22,8 @@
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 
@@ -29,7 +31,7 @@
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 </script>
 
-<section class={['post-grid', 'so-section', `post-grid--tone-${variant_tone}`, `post-grid--layout-${variant_layout}`, so_o?.root, className]} id={so_id}>
+<section class={['post-grid', 'so-section', `post-grid--tone-${variant_tone}`, `post-grid--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="post-grid__inner">
 		{#if hasIntro}
 			<div class="post-grid__intro">
@@ -49,7 +51,7 @@
 								<SoImage image={item.image} sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['post-grid__image', so_o?.cardImage]} />
 							{/if}
 							{#if has(item.category)}<p class={['post-grid__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-							<SoLink link={item.pageLink} appearance="plain" class={['post-grid__title', so_o?.cardTitle]}>{item.title}</SoLink>
+							<SoLink link={item.pageLink} appearance="plain" class={['post-grid__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>
 							{#if has(item.dateLabel) || has(item.byline)}
 								<p class={['post-grid__meta', so_o?.cardMeta]}>
 									{#if has(item.dateLabel)}
@@ -208,6 +210,28 @@
 		}
 		:where(.post-grid--layout-four-columns) .post-grid__grid {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	/* At phone width the title is a fingertip tall however short it is (WCAG 2.5.5's 44 px). */
+	@media (max-width: 767.98px) {
+		:where(.post-grid__card) :global(a.post-grid__title) {
+			display: block;
+			min-height: 44px;
+			align-content: center;
+		}
+	}
+	/* Wherever a finger can tap, the whole card follows its title's link; under a mouse alone its picture and text stay their own. */
+	@media (any-pointer: coarse) {
+		.post-grid__card {
+			position: relative;
+			isolation: isolate;
+		}
+		:where(.post-grid__card) :global(a.post-grid__title.so-stretched-link)::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: 1;
 		}
 	}
 </style>

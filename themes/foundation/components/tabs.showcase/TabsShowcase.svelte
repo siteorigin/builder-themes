@@ -19,6 +19,8 @@
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		so_eager = false,
 		class: className = ''
 	} = $props();
@@ -35,7 +37,7 @@
 	const label = (tab, i) => (has(tab.label) ? tab.label : `Tab ${i + 1}`);
 </script>
 
-<section class={['tabs', 'so-section', `tabs--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+<section class={['tabs', 'so-section', `tabs--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="tabs__inner">
 		{#if hasIntro}
 			<div class="tabs__intro">
@@ -70,7 +72,7 @@
 			<div class={['tabs__panels', so_o?.panels]}>
 				{#each tabs as tab, i (tab.id)}
 					<div
-						class={['tabs__panel', open !== tab.id && 'so-state-off']}
+						class={['tabs__panel', !has(tab.image) && 'tabs__panel--text', open !== tab.id && 'so-state-off']}
 						id={panelId(tab)}
 						role="tabpanel"
 						aria-labelledby={tabId(tab)}
@@ -84,9 +86,11 @@
 								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
 							{/if}
 						</div>
-						<figure class="tabs__frame">
-							<SoImage image={tab.image} eager={so_eager} class="tabs__image" />
-						</figure>
+						{#if has(tab.image)}
+							<figure class="tabs__frame">
+								<SoImage image={tab.image} eager={so_eager} sizes="(min-width: 1280px) 654px, (min-width: 768px) 50vw, 100vw" class="tabs__image" />
+							</figure>
+						{/if}
 					</div>
 				{/each}
 			</div>
@@ -267,6 +271,9 @@
 		}
 		.tabs__panel {
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		}
+		.tabs__panel--text {
+			grid-template-columns: minmax(0, 1fr);
 		}
 		.tabs__content {
 			padding-block-start: var(--so-space-xs);

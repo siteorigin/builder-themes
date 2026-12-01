@@ -1,9 +1,10 @@
 <script>
 	/**
-	 * Video: one YouTube or Vimeo video under an optional heading.
+	 * Video: one video under an optional heading, a YouTube or Vimeo video or an MP4 or WebM video file.
 	 *
-	 * The player (../runtime/VideoPlayer.svelte) shows a Play button that names the video and its host, and loads the
-	 * host's player only when a visitor presses it. An empty or unsupported address shows no player.
+	 * The player (../runtime/VideoPlayer.svelte) shows a hosted video's Play button, naming the video and its host over
+	 * the poster, and loads the host's player only when a visitor presses it; a video file plays in the browser's own
+	 * player, with controls or as a muted loop (playback). An empty or unsupported video shows no player.
 	 */
 	import { has } from '../runtime/util.js';
 	import VideoPlayer from '../runtime/VideoPlayer.svelte';
@@ -11,29 +12,43 @@
 	let {
 		eyebrow = '',
 		heading = 'Take a look around',
+		headingLevel = 'h2',
 		lead = '',
 		title = '',
 		url = '',
+		poster = null,
+		playback = 'controls',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section class={['video', 'so-section', `video--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+<section class={['video', 'so-section', `video--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="video__inner">
 		{#if hasIntro}
 			<div class="video__intro">
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="video__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}<h2 data-so-text={so_text?.('heading')} class="video__heading">{heading}</h2>{/if}
+				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
+				{#if has(heading)}
+					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class="video__heading">{heading}</h1>
+					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class="video__heading">{heading}</h3>
+					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class="video__heading">{heading}</h4>
+					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class="video__heading">{heading}</h5>
+					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class="video__heading">{heading}</h6>
+					{:else}<h2 data-so-text={so_text?.('heading')} class="video__heading">{heading}</h2>
+					{/if}
+				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="video__lead">{lead}</p>{/if}
 			</div>
 		{/if}
-		<VideoPlayer {url} {title} />
+		<VideoPlayer {url} {title} {poster} {playback} />
 	</div>
 </section>
 
