@@ -645,7 +645,7 @@
 	.so-header:where(.so-header--surface-subtle) {
 		background: var(--so-color-surface-alt);
 	}
-	/* Dark: what is drawn straight on it (focus rings, the current link's mark, the action) takes its light ink. */
+	/* Dark: what is drawn straight on it (focus rings, the action) takes its light ink. */
 	.so-header:where(.so-header--surface-inverse) {
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
@@ -884,7 +884,6 @@
 		display: inline;
 	}
 
-	/* The links stand the full height of the row, so the mark under the current one sits on the header's hairline. */
 	.so-header__nav {
 		display: flex;
 		flex-wrap: wrap;
@@ -940,9 +939,9 @@
 		line-height: 1.35;
 		text-decoration: none;
 	}
-	/* The current page, or the section holding it, is set in the ink at the title weight. Every label reserves its
-	   heavier width (an invisible copy at that weight sharing its cell), so marking another page never moves the
-	   links after it. */
+	/* The current page, or the section holding it, is set in the ink at the title weight (and filled: see the end).
+	   Every label reserves its heavier width (an invisible copy at that weight sharing its cell), so marking another
+	   page never moves the links after it. */
 	.so-header__link:where([aria-current='page']),
 	:where(.so-header__group--current) > .so-header__link {
 		color: inherit;
@@ -963,19 +962,6 @@
 		overflow: hidden;
 		visibility: hidden;
 		font-weight: 600;
-	}
-	/* The current page (or the section holding it) is a 2 px rule standing on the header's bottom hairline, under the
-	   link's words. A border, so forced colours keep it. Under a section's link, it ends where the words do, before
-	   the submenu button. */
-	.so-header__item:where(.so-header__item--current, .so-header__group--current)::after {
-		content: '';
-		position: absolute;
-		inset-inline: var(--so-header-link-x);
-		inset-block-end: -1px;
-		border-block-end: 2px solid var(--so-surface-ink, var(--so-color-brand));
-	}
-	.so-header__item:where(.so-header__group--current)::after {
-		inset-inline-end: calc(var(--so-header-sub-toggle) + 4px);
 	}
 
 	/* A link with others under it: the link, then a button that shows them in a panel hanging below it. */
@@ -1077,10 +1063,6 @@
 		border-radius: max(0px, calc(var(--so-radius-md) - var(--so-space-xs)));
 		color: inherit;
 		overflow-wrap: anywhere;
-	}
-	:where(.so-header__sub) .so-header__link:where([aria-current='page']) {
-		background: color-mix(in srgb, currentColor 8%, transparent);
-		font-weight: 600;
 	}
 	/* The panel opens over 200 ms from 4 px above on the enter curve, and closes faster on the exit curve. */
 	@media (prefers-reduced-motion: no-preference) {
@@ -1222,9 +1204,6 @@
 			color: inherit;
 			font-size: 1.0625rem;
 		}
-		.so-header__item:where(.so-header__item--current, .so-header__group--current)::after {
-			display: none;
-		}
 		.so-header__group {
 			display: flex;
 			flex-wrap: wrap;
@@ -1267,11 +1246,6 @@
 			color: color-mix(in srgb, currentColor 72%, transparent);
 			font-size: 1rem;
 			font-weight: 400;
-		}
-		.so-header__link:where([aria-current='page']) {
-			background: color-mix(in srgb, currentColor 8%, transparent);
-			color: inherit;
-			font-weight: 600;
 		}
 		.so-header__cta {
 			align-self: stretch;
@@ -1334,9 +1308,6 @@
 		color: inherit;
 		font-size: 1.0625rem;
 	}
-	:where(.so-header--compact) .so-header__item:where(.so-header__item--current, .so-header__group--current)::after {
-		display: none;
-	}
 	:where(.so-header--compact) .so-header__group {
 		display: flex;
 		flex-wrap: wrap;
@@ -1379,11 +1350,6 @@
 		color: color-mix(in srgb, currentColor 72%, transparent);
 		font-size: 1rem;
 		font-weight: 400;
-	}
-	:where(.so-header--compact) .so-header__link:where([aria-current='page']) {
-		background: color-mix(in srgb, currentColor 8%, transparent);
-		color: inherit;
-		font-weight: 600;
 	}
 	:where(.so-header--compact) .so-header__cta {
 		align-self: stretch;
@@ -1458,6 +1424,49 @@
 		}
 		:where(.so-header__notice-action:hover) .so-header__notice-words {
 			text-decoration: underline;
+		}
+	}
+	/* The current page is marked one way in every menu (the row, the phone menu and a submenu): the hover's fill a step
+	   deeper, in the ink at the title weight, and kept under the pointer. In the row, where a submenu folds away, the
+	   section holding the current page is filled too; in the phone menu its open submenu shows the page itself. Here,
+	   after every arrangement and the hover, so neither a submenu's muted links nor the pointer take it down a step;
+	   pressing still goes deeper. */
+	.so-header__link:where([aria-current='page']) {
+		background: color-mix(in srgb, currentColor 8%, transparent);
+		color: inherit;
+		font-weight: 600;
+	}
+	@media (min-width: 768px) {
+		:where(.so-header:not(.so-header--compact) .so-header__group--current) > .so-header__link {
+			background: color-mix(in srgb, currentColor 8%, transparent);
+		}
+	}
+	/* Forced colours drop the fill, so the current link is outlined in the text colour: a border drawn over its own
+	   box, which takes no room and leaves the focus ring outside it. */
+	@media (forced-colors: active) {
+		.so-header__link:where([aria-current='page']) {
+			position: relative;
+		}
+		.so-header__link:where([aria-current='page'])::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			border: 1px solid CanvasText;
+			border-radius: inherit;
+			pointer-events: none;
+		}
+		@media (min-width: 768px) {
+			:where(.so-header:not(.so-header--compact) .so-header__group--current) > .so-header__link {
+				position: relative;
+			}
+			:where(.so-header:not(.so-header--compact) .so-header__group--current) > .so-header__link::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				border: 1px solid CanvasText;
+				border-radius: inherit;
+				pointer-events: none;
+			}
 		}
 	}
 	.so-header__link:where([href]:active),
