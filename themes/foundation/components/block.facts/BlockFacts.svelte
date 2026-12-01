@@ -137,6 +137,9 @@
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: var(--so-text-body-transform, none);
 	}
+	/* A value runs the way its own words do, not the page: on a right-to-left page "1,250 R", "TOUR-42", "09:00–17:00"
+	   and a phone number read as written, while an Arabic date still reads right to left. The cell keeps the page's
+	   direction, so every value starts on the same edge. */
 	.facts__value-cell {
 		min-width: 0;
 		max-width: 30em;
@@ -151,6 +154,7 @@
 		text-transform: var(--so-text-body-transform, none);
 		font-variant-numeric: tabular-nums;
 		white-space: pre-line;
+		unicode-bidi: plaintext;
 	}
 	/* Padded to a comfortable target without moving the line. */
 	:where(.facts__value-cell) :global(.facts__value-link) {
@@ -165,6 +169,7 @@
 		text-align: start;
 		font-variant-numeric: tabular-nums;
 		white-space: pre-line;
+		unicode-bidi: plaintext;
 	}
 	.facts__empty {
 		color: var(--so-color-muted);
