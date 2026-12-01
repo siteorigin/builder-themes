@@ -842,6 +842,10 @@
 		background: color-mix(in srgb, currentColor 6%, transparent);
 		color: inherit;
 	}
+	/* On the search page it is marked as the current link is: a step deeper, under the pointer too. */
+	.so-header__search:where([aria-current='page']) {
+		background: color-mix(in srgb, currentColor 8%, transparent);
+	}
 	.so-header__search-icon {
 		width: 22px;
 		height: 22px;
@@ -1441,13 +1445,15 @@
 			background: color-mix(in srgb, currentColor 8%, transparent);
 		}
 	}
-	/* Forced colours drop the fill, so the current link is outlined in the text colour: a border drawn over its own
-	   box, which takes no room and leaves the focus ring outside it. */
+	/* Forced colours drop the fill, so the current link (or the search link, on the search page) is outlined in the
+	   text colour: a border drawn over its own box, which takes no room and leaves the focus ring outside it. */
 	@media (forced-colors: active) {
-		.so-header__link:where([aria-current='page']) {
+		.so-header__link:where([aria-current='page']),
+		.so-header__search:where([aria-current='page']) {
 			position: relative;
 		}
-		.so-header__link:where([aria-current='page'])::after {
+		.so-header__link:where([aria-current='page'])::after,
+		.so-header__search:where([aria-current='page'])::after {
 			content: '';
 			position: absolute;
 			inset: 0;
