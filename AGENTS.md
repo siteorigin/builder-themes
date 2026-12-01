@@ -71,8 +71,9 @@ npm test
   styles on the theme's tokens, one class of specificity with context in `:where()`, the manifest and the source in
   step. It is what the Builder places and exports, what the assistant edits, and what the project's model learns from,
   so it is written for a reader.
-- **This repository is the source of truth** for Foundation. The Builder still carries an older copy until
-  siteorigin/builder#998 deletes it; never copy design changes back into it.
+- **This repository is the source of truth** for Foundation. The Builder carries only the built releases, which
+  its `npm run build:packs` refreshes from a pushed commit here; a change made to those releases in the Builder is
+  undone by the next refresh. Every Foundation change is made here first.
 - **No fabricated proof.** No invented testimonials, ratings, client logos, counts or scarcity in defaults,
   fixtures or starter pages.
 - **No AI attribution** in commits, PRs, code comments or docs.
