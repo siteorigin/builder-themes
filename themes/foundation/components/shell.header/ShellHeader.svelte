@@ -842,7 +842,6 @@
 		background: color-mix(in srgb, currentColor 6%, transparent);
 		color: inherit;
 	}
-	/* On the search page it is marked as the current link is: a step deeper, under the pointer too. */
 	.so-header__search:where([aria-current='page']) {
 		background: color-mix(in srgb, currentColor 8%, transparent);
 	}
@@ -943,7 +942,7 @@
 		line-height: 1.35;
 		text-decoration: none;
 	}
-	/* The current page, or the section holding it, is set in the ink at the title weight (and filled: see the end).
+	/* The current page, or the section holding it, is set in the ink at the title weight (filled: see the end).
 	   Every label reserves its heavier width (an invisible copy at that weight sharing its cell), so marking another
 	   page never moves the links after it. */
 	.so-header__link:where([aria-current='page']),
@@ -1430,11 +1429,8 @@
 			text-decoration: underline;
 		}
 	}
-	/* The current page is marked one way in every menu (the row, the phone menu and a submenu): the hover's fill a step
-	   deeper, in the ink at the title weight, and kept under the pointer. In the row, where a submenu folds away, the
-	   section holding the current page is filled too; in the phone menu its open submenu shows the page itself. Here,
-	   after every arrangement and the hover, so neither a submenu's muted links nor the pointer take it down a step;
-	   pressing still goes deeper. */
+	/* The current page is marked one way in every menu: the hover's fill a step deeper, kept under the pointer and over
+	   a submenu's muted links (so after both). In the row, where a submenu folds away, its section is filled too. */
 	.so-header__link:where([aria-current='page']) {
 		background: color-mix(in srgb, currentColor 8%, transparent);
 		color: inherit;
@@ -1445,33 +1441,27 @@
 			background: color-mix(in srgb, currentColor 8%, transparent);
 		}
 	}
-	/* Forced colours drop the fill, so the current link (or the search link, on the search page) is outlined in the
-	   text colour: a border drawn over its own box, which takes no room and leaves the focus ring outside it. */
+	/* Forced colours drop the fill: a border over the current link's box marks it, taking no room. */
 	@media (forced-colors: active) {
-		.so-header__link:where([aria-current='page']),
-		.so-header__search:where([aria-current='page']) {
+		.so-header__link,
+		.so-header__search {
 			position: relative;
 		}
-		.so-header__link:where([aria-current='page'])::after,
-		.so-header__search:where([aria-current='page'])::after {
-			content: '';
+		.so-header__link::after,
+		.so-header__search::after {
 			position: absolute;
 			inset: 0;
 			border: 1px solid CanvasText;
 			border-radius: inherit;
 			pointer-events: none;
 		}
+		.so-header__link:where([aria-current='page'])::after,
+		.so-header__search:where([aria-current='page'])::after {
+			content: '';
+		}
 		@media (min-width: 768px) {
-			:where(.so-header:not(.so-header--compact) .so-header__group--current) > .so-header__link {
-				position: relative;
-			}
 			:where(.so-header:not(.so-header--compact) .so-header__group--current) > .so-header__link::after {
 				content: '';
-				position: absolute;
-				inset: 0;
-				border: 1px solid CanvasText;
-				border-radius: inherit;
-				pointer-events: none;
 			}
 		}
 	}
