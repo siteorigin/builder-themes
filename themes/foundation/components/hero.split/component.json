@@ -165,6 +165,44 @@
 				"justify"
 			]
 		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Secondary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
 		"media": {
 			"nodeId": "media",
 			"label": "Image",
