@@ -188,6 +188,16 @@
 		opacity: 0.78;
 	}
 
+	/* At phone width a linked name is a fingertip wide and tall however short it is (WCAG 2.5.5's 44 px). */
+	@media (max-width: 767.98px) {
+		:where(.team__name) :global(a.team__link) {
+			display: inline-block;
+			min-width: 44px;
+			min-height: 44px;
+			align-content: center;
+		}
+	}
+
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		.team__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
