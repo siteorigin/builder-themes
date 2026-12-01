@@ -8,9 +8,11 @@ import type { ContrastPair } from '@shared/contrast';
  * sections and the accent on Dark sections. The keyboard focus outline is drawn in the focus colour on the three
  * light grounds; on dark and brand ones it takes their text colour instead, as do links, text buttons and check
  * marks there, and a primary button there reverses: Dark sections on Text on dark sections, hovering to a mix of
- * the two. Its fill lands on the section, not the page, hence the varying ground.
+ * the two. Its fill lands on the section, not the page, hence the varying ground. A form's error messages, and the
+ * edges of the fields to put right, are drawn in Errors on the three light grounds and in Errors on dark sections
+ * in dark ones; an edge needs 3:1, as a focus outline does.
  */
-/** The Callout box's tinted ground: a few percent of the brand colour in the card surface (./blocks.ts). */
+/** The Callout box's tinted ground: a few percent of the brand colour in the card surface (components/block.callout). */
 const calloutTint = { mix: ['color.brand', 6, 'color.surface'] as [string, number, string] };
 
 const grounds: Array<[token: string, label: string]> = [
