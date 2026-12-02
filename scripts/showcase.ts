@@ -48,7 +48,7 @@ const PAGES: Array<{ title: string; route: string; match: (id: string) => boolea
   { title: 'Proof', route: '/proof/', match: (id) => ['logos.strip', 'stats.row', 'testimonials.grid', 'team.grid'].includes(id) },
   { title: 'Pricing', route: '/pricing/', match: (id) => id.startsWith('pricing.') || id === 'faq.list' },
   { title: 'Contact', route: '/contact/', match: (id) => id.startsWith('contact.') || id === 'cta.banner' },
-  { title: 'Blog', route: '/blog/', match: (id) => id.startsWith('blog.') || ['content.news', 'content.pages', 'content.article', 'site.search'].includes(id) },
+  { title: 'Blog', route: '/blog/', match: (id) => id.startsWith('blog.') || ['content.pages', 'site.search'].includes(id) },
   { title: 'Blocks', route: '/blocks/', match: (id) => id.startsWith('block.') },
   { title: 'More', route: '/more/', match: () => true }
 ];

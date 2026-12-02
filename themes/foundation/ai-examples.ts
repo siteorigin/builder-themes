@@ -293,13 +293,6 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     props: { eyebrow: 'Our work', heading: 'Selected projects', items: [{ pageLink: '/about/' }, { pageLink: '/contact/', description: 'Tell us about your project and we will reply within two days.' }] }
   },
   {
-    id: 'news-latest',
-    componentId: 'content.news',
-    keywords: ['news', 'articles', 'posts', 'blog', 'announcements', 'updates', 'latest', 'recent', 'journal'],
-    description: "The latest dated articles, newest first. The cards fill themselves from the site's article pages: never send items. Make a page an article with page.create starter \"article\" or page.update articleDate",
-    props: { eyebrow: 'News', heading: 'Latest from the market' }
-  },
-  {
     id: 'blog-featured',
     componentId: 'blog.featured',
     keywords: ['featured', 'blog', 'posts', 'lead', 'highlight', 'spotlight'],
@@ -319,13 +312,6 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     keywords: ['blog', 'posts', 'recent', 'headlines', 'archive', 'list'],
     description: "A compact list of recent blog posts without pictures. It fills itself from a collection's published entries: never send items. Choose which with collection, category (a term ID or name), tag and count",
     props: { heading: 'Recent posts', count: 5 }
-  },
-  {
-    id: 'article-header',
-    componentId: 'content.article',
-    keywords: ['article', 'news', 'post', 'announcement', 'byline', 'date', 'published'],
-    description: "The top of a dated article page. Its title, date, byline and excerpt come from the page's article settings (page.update articleDate, byline, excerpt): never send them as props",
-    props: { eyebrow: 'Announcement' }
   },
   {
     id: 'gallery-work',
