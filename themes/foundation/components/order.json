@@ -36,6 +36,11 @@
 	"contact.details",
 	"contact.form",
 	"site.search",
+	"shop.product-grid",
+	"shop.product-card",
+	"shop.collection-grid",
+	"shop.search",
+	"shop.product-details",
 	"layout.section",
 	"layout.split",
 	"block.feature",
@@ -48,5 +53,10 @@
 	"block.video",
 	"block.audio",
 	"block.map",
-	"block.embed"
+	"block.embed",
+	"shop.collection-filters",
+	"shop.product-gallery",
+	"shop.variant-selector",
+	"shop.price",
+	"shop.purchase"
 ]

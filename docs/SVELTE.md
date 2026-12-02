@@ -134,6 +134,8 @@ component, never in the theme's stylesheet keyed on its class names.
 | `../runtime/Icon.svelte` (`SoIcon`) | icons by name |
 | `../runtime/util.js` | `has(value)` (is a resolved value worth showing), `tabKey`, `stepItem`, `activeItem`, `richList` and the other small helpers |
 | `../runtime/visitor-text.js` | words the visitor reads that the site translates ("Close", "Next") |
+| `../runtime/shop.svelte.js` | the Shopify store, for `shop.*` components only: `productGrid`, `productCard`, `productDetails`, `collectionList` and `productSearch` read it, `gridAround` and `productAround` give a block the section it is in, and `productHref`, `collectionHref` and `picture` draw what they return. Each is called as the component starts |
+| `../runtime/Shop*.svelte` | the pieces the `shop.*` components share (`ShopCard`, `ShopNote`, `ShopGallery`, `ShopOptions`, `ShopPrice`, `ShopPurchase`, `ShopFilters`, `ShopDescription`, `ShopHint`): pass a part's class to the prop named for the element (`imageClass={so_o?.image}`). `ShopDescription` is the only way a merchant's HTML is shown |
 
 **State.** Interactive state is `$state` in the component. Content the state hides gets the `so-state-off` class
 rather than being removed, so it still prints and still shows when scripts don't run (the theme hides it while they
