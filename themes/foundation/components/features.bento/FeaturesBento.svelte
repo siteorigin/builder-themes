@@ -36,7 +36,12 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
+	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 </script>
+
+{#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
 	class={['bento', 'so-section', `bento--tone-${variant_tone}`, `bento--layout-${variant_layout}`, so_o?.root, className]}
@@ -56,7 +61,7 @@
 			<li class={['bento__featured', so_o?.featured]}>
 				<div class="bento__body">
 					<svelte:element this={itemHeading} class="bento__title">{featured?.title}</svelte:element>
-					{#if has(featured?.description)}<p class="bento__text bento__text--featured">{featured.description}</p>{/if}
+					{#if has(featured?.description)}<p class="bento__text bento__text--featured">{@render prose(featured.description)}</p>{/if}
 					{#if has(featured?.linkLabel)}
 						<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
 					{/if}
@@ -67,7 +72,7 @@
 				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
 					<div class="bento__body">
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{item.description}</p>{/if}
+						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{@render prose(item.description)}</p>{/if}
 						{#if has(item.linkLabel)}
 							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
 						{/if}
