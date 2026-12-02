@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * Footer: the site's name and tagline with its social links, then columns of page links and contact details, each
-	 * under a hairline, and a bottom row for the copyright and legal links. "One row" sets the name beside a single
-	 * row of links instead. Dark by default.
+	 * Footer: the site's name and tagline with its social links, then up to four titled columns of page links (each link
+	 * in the column its `column` names) and one of contact details, each under a hairline, and a bottom row for the
+	 * copyright and legal links. "One row" sets the name beside a single row of every link instead. Dark by default.
 	 */
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
@@ -13,6 +13,9 @@
 		siteName = 'Studio',
 		tagline = 'Thoughtful design for homes and small workplaces.',
 		linksHeading = 'Explore',
+		links2Heading = '',
+		links3Heading = '',
+		links4Heading = '',
 		links = [],
 		contactHeading = 'Contact',
 		contact = [],
@@ -31,9 +34,29 @@
 	const current = $derived(page.route.id);
 	/** Whether a link goes to the page being shown, as the header marks its own. */
 	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && (link.href.length > 1 && link.href.endsWith('/') ? link.href.slice(0, -1) : link.href) === current;
+
+	/**
+	 * The columns of page links the footer shows: each column that has links, in order, under its heading and named by
+	 * it for screen readers (by its number while it has none). A link without a column of its own is in the first.
+	 * "One row" shows every link in one row, in list order, named by the first column's heading.
+	 */
+	const columns = $derived.by(() => {
+		const all = [
+			{ key: '1', prop: 'linksHeading', heading: linksHeading, name: 'Explore' },
+			{ key: '2', prop: 'links2Heading', heading: links2Heading, name: 'Links, column 2' },
+			{ key: '3', prop: 'links3Heading', heading: links3Heading, name: 'Links, column 3' },
+			{ key: '4', prop: 'links4Heading', heading: links4Heading, name: 'Links, column 4' }
+		];
+		const items = Array.isArray(links) ? links : [];
+		if (variant_layout === 'minimal') return items.length ? [{ ...all[0], items }] : [];
+		const columnOf = (item) => (all.some((c) => c.key === item.column) ? item.column : '1');
+		return all.map((c) => ({ ...c, items: items.filter((item) => columnOf(item) === c.key) })).filter((c) => c.items.length);
+	});
+	/** How many groups of links stand beside the brand: the columns, and the contact details. */
+	const groups = $derived(columns.length + (has(contact) ? 1 : 0));
 </script>
 
-<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
+<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, columns.length > 1 && 'footer--columns', columns.length > 1 && groups === 4 && 'footer--groups-4', so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class="footer__inner">
 		<div class="footer__top">
 			<div class="footer__brand">
@@ -53,16 +76,16 @@
 					</ul>
 				{/if}
 			</div>
-			{#if has(links)}
-				<nav class="footer__group footer__explore" aria-label={has(linksHeading) ? linksHeading : 'Explore'}>
-					{#if has(linksHeading)}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>{/if}
+			{#each columns as column (column.key)}
+				<nav class="footer__group footer__explore" aria-label={has(column.heading) ? column.heading : column.name}>
+					{#if has(column.heading)}<h2 data-so-text={so_text?.(column.prop)} class="footer__heading">{column.heading}</h2>{/if}
 					<ul class="footer__list">
-						{#each links as item (item.id)}
+						{#each column.items as item (item.id)}
 							<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 						{/each}
 					</ul>
 				</nav>
-			{/if}
+			{/each}
 			{#if has(contact)}
 				<div class="footer__group footer__contact">
 					{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
@@ -220,6 +243,7 @@
 	.footer__list {
 		display: flex;
 		flex-direction: column;
+		overflow-wrap: break-word;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -304,13 +328,21 @@
 		.footer__top {
 			grid-template-columns: minmax(0, 1fr);
 		}
+		/* Several columns of links pair up on a phone; the contact details keep a row of their own. */
+		:where(.footer--columns) .footer__top {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-lg);
+		}
+		:where(.footer--columns) .footer__contact {
+			grid-column: 1 / -1;
+		}
 		:where(.footer--layout-minimal) .footer__top {
 			flex-direction: column;
 			align-items: start;
 			gap: var(--so-space-xl);
 		}
 		.footer__brand {
-			grid-column: auto;
+			grid-column: 1 / -1;
 		}
 		:where(.footer--layout-minimal) .footer__brand {
 			max-width: none;
@@ -325,6 +357,13 @@
 	}
 
 	@media (min-width: 768px) and (max-width: 1023.98px) {
+		/* Several columns of links take three to a row under the brand, or four when there are four groups in all. */
+		:where(.footer--columns) .footer__top {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.footer--groups-4) .footer__top {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
 		.footer__bottom {
 			flex-wrap: wrap;
 		}
@@ -336,6 +375,10 @@
 	@media (min-width: 1024px) {
 		.footer__top {
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+		}
+		/* The brand, four columns of links and the contact details fit one row of the content width. */
+		:where(.footer--columns) .footer__top {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
 		}
 		.footer__brand {
 			grid-column: auto;
