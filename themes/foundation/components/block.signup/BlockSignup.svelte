@@ -517,7 +517,7 @@
 						<!-- Web3Forms' trap is a checkbox, which is only sent when ticked. -->
 						<input class="so-form__bait" type="checkbox" name={honeypot} tabindex="-1" autocomplete="off" />
 					{:else}
-						<label>Leave this field empty <input class="so-form__bait" type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
+						<label>{text().formHoneypot} <input class="so-form__bait" type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
 					{/if}
 				</div>
 				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
