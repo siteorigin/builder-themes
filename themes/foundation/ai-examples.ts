@@ -439,6 +439,41 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     props: { eyebrow: 'Portfolio', heading: 'Find a project', lead: 'Search every project by name, place or material.', label: 'Search projects', placeholder: 'For example: walnut table' }
   },
   {
+    id: 'shop-product-grid-new',
+    componentId: 'shop.product-grid',
+    keywords: ['shop', 'shopify', 'products', 'grid', 'browse', 'catalogue', 'catalog'],
+    description: 'A product grid, newest first. Choose a collection from the connected shop in the Inspector.',
+    props: { heading: 'Browse the shop', source: 'collection', sort: 'newest', pageSize: 12 }
+  },
+  {
+    id: 'shop-product-card-spotlight',
+    componentId: 'shop.product-card',
+    keywords: ['shopify', 'product', 'card', 'spotlight', 'featured'],
+    description: 'A card for one product. Place the card, then choose the product in the Inspector.',
+    props: { showVendor: true }
+  },
+  {
+    id: 'shop-collection-grid-browse',
+    componentId: 'shop.collection-grid',
+    keywords: ['shop', 'shopify', 'collections', 'categories', 'browse'],
+    description: 'Links to collections from the connected shop. Choose collections in the Inspector to show a particular selection.',
+    props: { heading: 'Shop by collection', count: 6 }
+  },
+  {
+    id: 'shop-search-products',
+    componentId: 'shop.search',
+    keywords: ['shop', 'shopify', 'search', 'find', 'products'],
+    description: 'A search box for finding products in the connected shop.',
+    props: { heading: 'Find a product', label: 'Search products', placeholder: 'Search by name', pageSize: 12 }
+  },
+  {
+    id: 'shop-product-details-buy',
+    componentId: 'shop.product-details',
+    keywords: ['shopify', 'product', 'details', 'variants', 'buy', 'purchase'],
+    description: 'A product gallery, options and a purchase button. Place it on a product layout or choose a product in the Inspector.',
+    props: { showThumbnails: true, showQuantity: true, showDescription: true }
+  },
+  {
     id: 'block-download-menus',
     componentId: 'block.download',
     keywords: ['download', 'downloads', 'file', 'files', 'pdf', 'menu', 'menus', 'brochure', 'price list', 'form', 'document'],
