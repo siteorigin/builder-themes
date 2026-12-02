@@ -33,7 +33,9 @@ export function foundationArticleTemplate(): NodeTree {
   const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
     b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, [
       b.image('image', { $entry: 'featuredImage' }, { name: 'Featured image', when: { $entry: 'featuredImage' }, styles: { width: 'fill', radius: tok('radius.md') } }),
-      b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } })
+      b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } }),
+      // The post's tags, each linking to its archive while there is one; nothing for a post without tags.
+      b.rich('tags', { $entry: 'tags.links' }, { name: 'Tags', when: { $entry: 'tags.links' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
     ])
   ]);
   const nav = b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
