@@ -20,7 +20,12 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	// A clock range in the text ("16:30–17:30", in any digits) reads from its start time whichever way the page runs:
+	// in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
+	const CLOCK_RANGE = /(?<![\p{L}\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{L}\p{N}:])/u;
 </script>
+
+{#snippet prose(text)}{#if CLOCK_RANGE.test(text)}{#each String(text).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{text}{/if}{/snippet}
 
 <div class={['download', `download--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(heading)}
@@ -45,7 +50,7 @@
 						<div class="download__text">
 							<p data-so-text={so_text?.('files.title', item.id)} class={['download__title', so_o?.title]}>{item.title}</p>
 							{#if has(item.size)}<p data-so-text={so_text?.('files.size', item.id)} class="download__size">{item.size}</p>{/if}
-							{#if has(item.description)}<p data-so-text={so_text?.('files.description', item.id)} class="download__description">{item.description}</p>{/if}
+							{#if has(item.description)}<p data-so-text={so_text?.('files.description', item.id)} class="download__description">{@render prose(item.description)}</p>{/if}
 						</div>
 						{#if has(item.file)}
 							<div class="download__glyph-line"><SoIcon name="arrow-right" class="download__glyph" /></div>

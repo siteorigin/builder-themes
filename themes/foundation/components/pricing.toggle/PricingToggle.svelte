@@ -37,7 +37,12 @@
 		{ id: 'monthly', label: has(monthlyLabel) ? monthlyLabel : 'Monthly' },
 		{ id: 'annual', label: has(annualLabel) ? annualLabel : 'Annual' }
 	]);
+	// A clock range in the text ("16:30–17:30", in any digits) reads from its start time whichever way the page runs:
+	// in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
+	const CLOCK_RANGE = /(?<![\p{L}\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{L}\p{N}:])/u;
 </script>
+
+{#snippet prose(text)}{#if CLOCK_RANGE.test(text)}{#each String(text).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{text}{/if}{/snippet}
 
 {#snippet price(period, amount, note)}
 	{#if has(amount) || has(note)}
@@ -87,7 +92,7 @@
 								<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</svelte:element>
 								{#if featured}<span data-so-text={so_text?.('plans.badge', plan.id)} class="billing__badge">{plan.badge}</span>{/if}
 							</div>
-							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="billing__description">{plan.description}</p>{/if}
+							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="billing__description">{@render prose(plan.description)}</p>{/if}
 						</div>
 						<div class="billing__prices">
 							{@render price('monthly', plan.monthlyPrice, plan.monthlyNote)}

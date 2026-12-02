@@ -26,7 +26,19 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// A value that is one email address, in the parts a narrow card may break it between: its name with the "@", then
+	// each part of its domain from its dot on. Null for any other value.
+	function emailParts(value) {
+		const address = typeof value === 'string' ? value.trim() : '';
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(address)) return null;
+		const at = address.indexOf('@') + 1;
+		return [address.slice(0, at), ...address.slice(at).split(/(?=\.)/)];
+	}
 </script>
+
+<!-- An email address too long for its card breaks after its "@" or before a dot, never inside a part, so a line never
+     ends in the middle of ".example". The breaks add nothing to the text a visitor copies. -->
+{#snippet value(text)}{@const parts = emailParts(text)}{#if parts}{#each parts as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{text}{/if}{/snippet}
 
 <section class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="contact__inner">
@@ -52,7 +64,7 @@
 					<div class="contact__icon"><SoIcon name={item.icon} /></div>
 					<div class="contact__text">
 						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
-						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
+						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{@render value(item.value)}</SoLink>
 					</div>
 				</li>
 			{/each}
