@@ -37,12 +37,12 @@
 		{ id: 'monthly', label: has(monthlyLabel) ? monthlyLabel : 'Monthly' },
 		{ id: 'annual', label: has(annualLabel) ? annualLabel : 'Annual' }
 	]);
-	// A clock range in the text ("16:30–17:30", in any digits) reads from its start time whichever way the page runs:
-	// in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
-	const CLOCK_RANGE = /(?<![\p{L}\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{L}\p{N}:])/u;
+	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
+	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 </script>
 
-{#snippet prose(text)}{#if CLOCK_RANGE.test(text)}{#each String(text).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{text}{/if}{/snippet}
+{#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 {#snippet price(period, amount, note)}
 	{#if has(amount) || has(note)}

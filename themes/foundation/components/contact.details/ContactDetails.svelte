@@ -38,7 +38,7 @@
 
 <!-- An email address too long for its card breaks after its "@" or before a dot, never inside a part, so a line never
      ends in the middle of ".example". The breaks add nothing to the text a visitor copies. -->
-{#snippet value(text)}{@const parts = emailParts(text)}{#if parts}{#each parts as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{text}{/if}{/snippet}
+{#snippet value(copy)}{@const parts = emailParts(copy)}{#if parts}{#each parts as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{copy}{/if}{/snippet}
 
 <section class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="contact__inner">
