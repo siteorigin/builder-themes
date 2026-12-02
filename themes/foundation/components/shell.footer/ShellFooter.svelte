@@ -42,10 +42,10 @@
 	 */
 	const columns = $derived.by(() => {
 		const all = [
-			{ key: '1', prop: 'linksHeading', heading: linksHeading, name: 'Explore' },
-			{ key: '2', prop: 'links2Heading', heading: links2Heading, name: 'Links, column 2' },
-			{ key: '3', prop: 'links3Heading', heading: links3Heading, name: 'Links, column 3' },
-			{ key: '4', prop: 'links4Heading', heading: links4Heading, name: 'Links, column 4' }
+			{ key: '1', heading: linksHeading, name: 'Explore' },
+			{ key: '2', heading: links2Heading, name: 'Links, column 2' },
+			{ key: '3', heading: links3Heading, name: 'Links, column 3' },
+			{ key: '4', heading: links4Heading, name: 'Links, column 4' }
 		];
 		const items = Array.isArray(links) ? links : [];
 		if (variant_layout === 'minimal') return items.length ? [{ ...all[0], items }] : [];
@@ -56,7 +56,7 @@
 	const groups = $derived(columns.length + (has(contact) ? 1 : 0));
 </script>
 
-<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, columns.length > 1 && 'footer--columns', columns.length > 1 && groups === 4 && 'footer--groups-4', so_o?.root, className]} id={so_id} data-search-ignore>
+<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, columns.length > 1 && ['footer--columns', `footer--groups-${groups}`], so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class="footer__inner">
 		<div class="footer__top">
 			<div class="footer__brand">
@@ -78,7 +78,12 @@
 			</div>
 			{#each columns as column (column.key)}
 				<nav class="footer__group footer__explore" aria-label={has(column.heading) ? column.heading : column.name}>
-					{#if has(column.heading)}<h2 data-so-text={so_text?.(column.prop)} class="footer__heading">{column.heading}</h2>{/if}
+					{#if has(column.heading)}
+						{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
+						{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
+						{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
+						{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
+					{/if}
 					<ul class="footer__list">
 						{#each column.items as item (item.id)}
 							<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
@@ -243,7 +248,7 @@
 	.footer__list {
 		display: flex;
 		flex-direction: column;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -357,9 +362,12 @@
 	}
 
 	@media (min-width: 768px) and (max-width: 1023.98px) {
-		/* Several columns of links take three to a row under the brand, or four when there are four groups in all. */
+		/* Several columns of links take three to a row under the brand: two or four when there are that many groups. */
 		:where(.footer--columns) .footer__top {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.footer--groups-2) .footer__top {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		:where(.footer--groups-4) .footer__top {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -376,9 +384,9 @@
 		.footer__top {
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 		}
-		/* The brand, four columns of links and the contact details fit one row of the content width. */
+		/* The brand, four columns of links and the contact details fit one row from the narrowest desktop up. */
 		:where(.footer--columns) .footer__top {
-			grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
 		}
 		.footer__brand {
 			grid-column: auto;
