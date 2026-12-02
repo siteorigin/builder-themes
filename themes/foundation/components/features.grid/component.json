@@ -2,7 +2,7 @@
 	"componentId": "features.grid",
 	"contractVersion": 1,
 	"name": "Services grid",
-	"description": "A heading followed by repeatable cards, each with an icon, title, description and optional link. Use for services, features or benefits.",
+	"description": "A heading followed by repeatable cards, each with an icon or its own picture (a full-colour logo, app icon or thumbnail), a title, description and optional link. Use for services, features, benefits or products.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -75,6 +75,15 @@
 					"label": "Icon",
 					"default": "sparkles"
 				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "A full-colour logo, app icon or thumbnail shown in place of the icon. A picture of a photo’s shape runs across the card; a logo, icon or wordmark shows as a mark."
+				},
 				"title": {
 					"type": "string",
 					"label": "Title",
@@ -106,6 +115,10 @@
 				{
 					"id": "item-1",
 					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
 					"title": "Design consultation",
 					"description": "A two-hour visit to your home. We walk each room with you and leave a written list of priorities.",
 					"linkLabel": "",
@@ -117,6 +130,10 @@
 				{
 					"id": "item-2",
 					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
 					"title": "Space planning",
 					"description": "Measured drawings and furniture layouts, so you can see how a room works before anything is moved.",
 					"linkLabel": "",
@@ -128,6 +145,10 @@
 				{
 					"id": "item-3",
 					"icon": "pen-tool",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
 					"title": "Interior design",
 					"description": "Materials, colour and lighting chosen with you over focused reviews, then set out in one schedule.",
 					"linkLabel": "",
@@ -139,6 +160,10 @@
 				{
 					"id": "item-4",
 					"icon": "house",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
 					"title": "Kitchens and bathrooms",
 					"description": "Joinery, tiling and fittings drawn to the millimetre and priced by the trades we work with.",
 					"linkLabel": "",
@@ -150,6 +175,10 @@
 				{
 					"id": "item-5",
 					"icon": "sofa",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
 					"title": "Sourcing",
 					"description": "Furniture, fabrics and lamps ordered at trade prices, with every delivery tracked for you.",
 					"linkLabel": "",
@@ -161,6 +190,10 @@
 				{
 					"id": "item-6",
 					"icon": "hammer",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
 					"title": "Project management",
 					"description": "We coordinate the builders and makers and send you a short update every week until handover.",
 					"linkLabel": "",

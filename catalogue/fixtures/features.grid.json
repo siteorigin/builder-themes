@@ -351,5 +351,107 @@
         }
       ]
     }
+  },
+  "pictures": {
+    "props": {
+      "eyebrow": "Our rooms",
+      "heading": "Pictures in place of icons",
+      "lead": "A card can show its own picture: a wide one runs across the card, any other stands as a mark beside the cards that keep their icons.",
+      "items": [
+        {
+          "id": "c1",
+          "icon": "compass",
+          "image": {
+            "assetId": "a_studio",
+            "alt": "Material samples on a studio table"
+          },
+          "title": "Design consultation",
+          "description": "A two-hour visit to your home, with a written list of priorities.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "c2",
+          "icon": "ruler",
+          "image": {
+            "assetId": "a_kitchen",
+            "alt": "A kitchen with timber cabinets"
+          },
+          "title": "Kitchens",
+          "description": "Joinery, tiling and fittings drawn to the millimetre.",
+          "linkLabel": "See kitchens",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/kitchens"
+          }
+        },
+        {
+          "id": "c3",
+          "icon": "pen-tool",
+          "title": "Interior design",
+          "description": "Materials, colour and lighting chosen with you over focused reviews.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "marks": {
+    "props": {
+      "heading": "A portrait stands as a mark",
+      "lead": "",
+      "items": [
+        {
+          "id": "m1",
+          "icon": "users",
+          "image": {
+            "assetId": "a_person1",
+            "alt": "Hannah Wells"
+          },
+          "title": "Hannah Wells",
+          "description": "Founder and lead designer.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "m2",
+          "icon": "users",
+          "image": {
+            "assetId": "a_person2",
+            "alt": "Marcus Lee"
+          },
+          "title": "Marcus Lee",
+          "description": "Project manager.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "m3",
+          "icon": "sofa",
+          "title": "Sourcing",
+          "description": "Furniture, fabrics and lamps at trade prices.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
   }
 }

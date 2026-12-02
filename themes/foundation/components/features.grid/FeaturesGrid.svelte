@@ -2,10 +2,12 @@
 	/**
 	 * Services grid: cards in one bordered panel, ruled off from each other by hairlines, their icon, title, text and
 	 * link lined up row by row across the panel. Options give two, three or four columns, or the heading pinned beside a
-	 * single column of cards as they scroll past.
+	 * single column of cards as they scroll past. A card's own picture (a logo, an app icon or a thumbnail) takes the
+	 * icon's place in its own colours.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
@@ -31,6 +33,12 @@
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+	/**
+	 * A picture of a photo's shape (from 4:3 to 5:2: a thumbnail or a screenshot) runs across the card at its own shape.
+	 * Any other stands as a mark of one height in every card: a square app icon or logo, a portrait, a wordmark or
+	 * banner far wider than tall, or one whose size is unknown.
+	 */
+	const wide = (image) => Number(image?.width) >= Number(image?.height) * 1.3 && Number(image?.width) <= Number(image?.height) * 2.5;
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -54,7 +62,15 @@
 				{#each items as item (item.id)}
 					<li class={['features__card', 'so-surface', so_o?.card, so_oi?.[item.id]?.card]}>
 						<div class="features__mark">
-							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+							{#if has(item.image)}
+								{#if wide(item.image)}
+									<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide']} />
+								{:else}
+									<SoImage image={item.image} sizes="auto, 4rem" class="features__image" />
+								{/if}
+							{:else}
+								<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+							{/if}
 						</div>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
 						<p data-so-text={so_text?.('items.description', item.id)} class="features__text">{@render prose(item.description)}</p>
@@ -164,6 +180,19 @@
 		margin-block-end: var(--so-space-md);
 		font-size: 1.2rem;
 		color: var(--so-color-brand);
+	}
+	/* A card's own picture keeps its colours, untouched by the icon's tint, and never stretches: a mark stands 3rem tall
+	   at its own width, and a wide picture runs the card's width at its own height. */
+	:where(.features__mark) :global(.features__image) {
+		width: auto;
+		max-width: 100%;
+		height: 3rem;
+		object-fit: contain;
+	}
+	:where(.features__mark) :global(.features__image--wide) {
+		width: 100%;
+		height: auto;
+		border-radius: var(--so-radius-md);
 	}
 	.features__title {
 		font-family: var(--so-text-h3-family);

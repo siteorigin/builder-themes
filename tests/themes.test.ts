@@ -42,6 +42,18 @@ describe('themes', () => {
       }
   });
 
+  it('lets every theme\'s Services grid card show its own picture in place of its icon, empty by default (#3284)', () => {
+    for (const t of THEMES) {
+      const items = componentOf(t, 'features.grid')!.properties.items;
+      expect(items.type, t.id).toBe('list');
+      if (items.type !== 'list') continue;
+      expect(Object.keys(items.fields).slice(0, 2), t.id).toEqual(['icon', 'image']);
+      expect(items.fields.image, t.id).toMatchObject({ type: 'image', default: { assetId: null, alt: '' } });
+      expect((items.default as unknown[]).length, t.id).toBeGreaterThan(0);
+      for (const card of items.default as Record<string, unknown>[]) expect(card.image, `${t.id}: ${card.id}`).toEqual({ assetId: null, alt: '' });
+    }
+  });
+
   it('keeps every dependency inside its own theme', () => {
     for (const t of THEMES)
       for (const c of t.components)
