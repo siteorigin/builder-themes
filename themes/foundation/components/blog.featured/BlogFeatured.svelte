@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Featured post: the newest entry of a collection, shown large. The Builder fills `items` with that one entry from
-	 * the collection, category and tag chosen; the component only draws it.
+	 * the collection, category and tag chosen, or with the entry `entry` pins; the component only draws it.
 	 */
 	import { has, isDate } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -15,6 +15,7 @@
 		collection = '',
 		category = '',
 		tag = '',
+		entry = '',
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'default',

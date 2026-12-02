@@ -296,7 +296,7 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     id: 'blog-featured',
     componentId: 'blog.featured',
     keywords: ['featured', 'blog', 'posts', 'lead', 'highlight', 'spotlight'],
-    description: "The newest blog post shown large. It fills itself from a collection's published entries: never send items. Choose which with collection, category and tag",
+    description: "The newest blog post shown large. It fills itself from a collection's published entries: never send items. Choose which with collection, category and tag, or pin one post to lead with by its entryId with entry",
     props: { heading: 'From the journal' }
   },
   {
