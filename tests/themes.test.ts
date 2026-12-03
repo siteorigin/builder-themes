@@ -1,14 +1,17 @@
 /**
- * Every theme builds into a release that SiteOrigin Builder's own loader accepts, and the development fixture
- * implements Foundation's component contracts exactly, both ways, so theme switching stays exercised.
+ * Every theme builds into a release that SiteOrigin Builder's own loader accepts, the Builder's list of bundled themes
+ * is the free ones, and the development fixture implements Foundation's component contracts exactly, both ways, so
+ * theme switching stays exercised. Other themes own their components, and their contracts, outright.
  */
 import { afterAll, describe, expect, it } from 'vitest';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { buildPack, writeRelease } from '@builder/main/packs/build';
 import { loadPackDir } from '@builder/main/packs/loader';
-import { THEMES } from '@themes/index';
+import { BUNDLED_PACK_IDS } from '@catalogue/pack';
+import { BUNDLED_THEMES, FOUNDATION_ALT_PACK, FOUNDATION_PACK, PRIVATE_THEMES, THEMES } from '@themes/index';
+import { componentFolder } from '../shared/fixtures';
 import { componentOf, contract } from './helpers/contract';
 
 const dirs: string[] = [];
@@ -30,20 +33,25 @@ describe('themes', () => {
     expect(new Set(THEMES.map((t) => t.id)).size).toBe(THEMES.length);
   });
 
-  it('implements every contract of every other theme, both ways', () => {
-    // Foundation ships; foundation-alt is the development fixture that exercises switching against it, so it must
-    // implement every contract Foundation does, and nothing more.
-    expect(THEMES.length).toBeGreaterThanOrEqual(2);
-    for (const a of THEMES)
-      for (const b of THEMES) {
-        if (a === b) continue;
-        expect(b.components.map((c) => c.componentId), `${a.id} → ${b.id}`).toEqual(a.components.map((c) => c.componentId));
-        for (const c of a.components) expect(contract(componentOf(b, c.componentId!)!), `${a.id} → ${b.id}: ${c.componentId}`).toEqual(contract(c));
-      }
+  it('lists every theme once: the bundled ones first, Foundation and its fixture among them, then the private ones', () => {
+    expect(THEMES).toEqual([...BUNDLED_THEMES, ...PRIVATE_THEMES]);
+    // The Builder ships exactly these, in this order (its first non-fixture is the default theme).
+    expect(BUNDLED_THEMES.map((t) => t.id)).toEqual(BUNDLED_PACK_IDS);
+    expect(BUNDLED_THEMES.filter((t) => !t.devOnly).every((t) => t.license === 'MIT-0')).toBe(true);
+    expect(PRIVATE_THEMES.some((t) => t.devOnly)).toBe(false);
   });
 
-  it('lets every theme\'s Services grid card show its own picture in place of its icon, empty by default (#3284)', () => {
-    for (const t of THEMES) {
+  it('keeps the development fixture to every contract of Foundation, both ways', () => {
+    // foundation-alt exercises switching against Foundation, so it implements every contract Foundation does, and
+    // nothing more. Other themes own different components.
+    for (const [a, b] of [[FOUNDATION_PACK, FOUNDATION_ALT_PACK], [FOUNDATION_ALT_PACK, FOUNDATION_PACK]]) {
+      expect(b.components.map((c) => c.componentId), `${a.id} → ${b.id}`).toEqual(a.components.map((c) => c.componentId));
+      for (const c of a.components) expect(contract(componentOf(b, c.componentId!)!), `${a.id} → ${b.id}: ${c.componentId}`).toEqual(contract(c));
+    }
+  });
+
+  it('lets Foundation\'s Services grid card show its own picture in place of its icon, empty by default (#3284)', () => {
+    for (const t of [FOUNDATION_PACK, FOUNDATION_ALT_PACK]) {
       const items = componentOf(t, 'features.grid')!.properties.items;
       expect(items.type, t.id).toBe('list');
       if (items.type !== 'list') continue;
@@ -58,5 +66,28 @@ describe('themes', () => {
     for (const t of THEMES)
       for (const c of t.components)
         for (const dep of c.dependencies ?? []) expect(t.components.some((x) => x.id === dep), `${c.id} needs ${dep}`).toBe(true);
+  });
+
+  it("keeps each component's review fixtures in its own folder, naming only options it has", () => {
+    expect(existsSync(join('catalogue', 'fixtures'))).toBe(false);
+    let checked = 0;
+    for (const t of THEMES)
+      for (const c of t.components) {
+        const dir = componentFolder(process.cwd(), t.id, c);
+        expect(dir, `${t.id}: ${c.componentId}`).toBeDefined();
+        if (!existsSync(join(dir!, 'fixtures.json'))) continue;
+        const fixtures = JSON.parse(readFileSync(join(dir!, 'fixtures.json'), 'utf8')) as Record<string, { variants?: Record<string, string> }>;
+        for (const [name, f] of Object.entries(fixtures))
+          for (const [axis, option] of Object.entries(f.variants ?? {})) expect(c.variantAxes?.[axis]?.options[option], `${t.id}: ${c.componentId} ${name} ${axis}=${option}`).toBeDefined();
+        checked++;
+      }
+    expect(checked).toBeGreaterThan(0);
+    // Every theme folder with components of its own has a folder for each of them, and nothing else.
+    for (const t of THEMES) {
+      const dir = join('themes', t.id, 'components');
+      if (!existsSync(dir)) continue;
+      const folders = readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+      expect(folders, t.id).toEqual(t.components.map((c) => c.componentId!).sort());
+    }
   });
 });

@@ -5,7 +5,7 @@ import { FOUNDATION_BASE_CSS } from './base.css';
 import { FOUNDATION_CONTRAST_PAIRS } from './contrast';
 import { FOUNDATION_FONTS } from './fonts';
 import { FOUNDATION_EXAMPLES } from './ai-examples';
-import { foundationArticleTemplate } from './article';
+import { foundationArticleTemplate } from './collections/article';
 
 export const FOUNDATION = createPack({
   id: 'foundation',

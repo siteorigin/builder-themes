@@ -5,6 +5,7 @@
 import type { TokenDef } from '@shared/types';
 import { createPack } from '@catalogue/dsl';
 import type { AuthoredPack } from '@catalogue/pack';
+import { FOUNDATION_PACK } from '../foundation';
 
 const TOKEN_CHANGES: Record<string, TokenDef['value']> = {
   'color.background': '#f6f7fb',
@@ -32,3 +33,6 @@ export function makeAltPack(base: AuthoredPack): AuthoredPack {
   const components = baseComponents.map((d) => alt.adopt(d));
   return alt.define(components);
 }
+
+/** Development-only: Foundation's components with other tokens, for exercising theme switches. */
+export const FOUNDATION_ALT_PACK: AuthoredPack = makeAltPack(FOUNDATION_PACK);

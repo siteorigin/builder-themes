@@ -1,17 +1,17 @@
 /**
- * The themes authored in this repository. `npm run build` builds them into the release files SiteOrigin Builder
- * loads; tests register them directly.
+ * Every theme authored in this repository: the bundled ones (bundled.ts), then the private, paid ones, which stay in
+ * this repository and are built separately. `npm run build` builds them all into the release files SiteOrigin Builder
+ * loads; the tests and scripts here read them from this list. `npm run new-theme` adds a theme to PRIVATE_THEMES.
  */
 import type { AuthoredPack } from '@catalogue/pack';
-import { FOUNDATION } from './foundation/pack';
-import { loadComponents } from './foundation/components';
-import { makeAltPack } from './foundation-alt';
+import { BUNDLED_THEMES } from './bundled';
 
-/** Foundation: every component a real Svelte component, read from `foundation/components/`. */
-export const FOUNDATION_PACK: AuthoredPack = FOUNDATION.define(loadComponents());
+export { BUNDLED_THEMES };
+export { FOUNDATION_PACK } from './foundation';
+export { FOUNDATION_ALT_PACK } from './foundation-alt';
 
-/** Development-only: the same components with other tokens, for exercising theme switches. */
-export const FOUNDATION_ALT_PACK: AuthoredPack = makeAltPack(FOUNDATION_PACK);
+/** The private themes, sold rather than bundled. */
+export const PRIVATE_THEMES: AuthoredPack[] = [];
 
-/** The shipped theme, then the development fixture that exercises theme switching against it. */
-export const THEMES: AuthoredPack[] = [FOUNDATION_PACK, FOUNDATION_ALT_PACK];
+/** Every theme: bundled, then private. */
+export const THEMES: AuthoredPack[] = [...BUNDLED_THEMES, ...PRIVATE_THEMES];

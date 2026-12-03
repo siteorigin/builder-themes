@@ -10,11 +10,12 @@
  *   npm run capture -- ... --states                               also hover and focus of the first link or button
  *
  * Fixtures can use the Builder's sample photos by asset ID (`a_hero`, `a_studio`, ...: STARTER_ASSETS in
- * builder/src/catalogue/starters.ts). Fixtures for a component live in `catalogue/fixtures/<componentId>.json`: `{ "<name>": { "props": {...},
- * "variants": {"<axis>": "<option>"} } }`, with optional `overrides` (the placement's own styles by part, such as a
- * background image on `root`), `slots` (content for the component's slots) and `after` (sections placed after it on the
- * page), each a list of component placements or element nodes (see PageEntry). Every shipped
- * theme shares the contract, so fixtures are theme-independent.
+ * builder/src/catalogue/starters.ts). Fixtures for a component live beside it, in
+ * `themes/<theme>/components/<componentId>/fixtures.json`: `{ "<name>": { "props": {...}, "variants": {"<axis>":
+ * "<option>"} } }`, with optional `overrides` (the placement's own styles by part, such as a background image on
+ * `root`), `slots` (content for the component's slots) and `after` (sections placed after it on the page), each a list
+ * of component placements or element nodes (see PageEntry). Each theme owns its components' fixtures; the development
+ * fixture, which adopts Foundation's components, is captured with Foundation's.
  *
  * The page bundling mirrors `bundlePages` in the Builder's scripts/packs/previews.ts, which is not exported.
  */
@@ -32,6 +33,7 @@ import { installComponent, makeInstance } from '@engine/install';
 import { STYLES_DIR, generateProject, pageFile } from '@generator/index';
 import { buildPack } from '@builder/main/packs/build';
 import { THEMES } from '../themes/index';
+import { loadFixtures as fixturesOf } from '../shared/fixtures';
 
 const ORIGIN = 'http://capture.local';
 const GEN = '\0gen:';
@@ -71,10 +73,6 @@ interface Case {
 }
 const RTL = new Set(['ar', 'he', 'fa', 'ur', 'yi']);
 
-function loadFixtures(id: string): Record<string, Fixture> {
-  const file = join(root, 'catalogue', 'fixtures', `${id}.json`);
-  return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Record<string, Fixture>) : {};
-}
 
 /** A project holding one page per case: the component's defaults, each variant option, then each fixture. */
 async function componentProject(themeId: string, id: string): Promise<{ state: ProjectState; cases: Case[] }> {
@@ -87,7 +85,8 @@ async function componentProject(themeId: string, id: string): Promise<{ state: P
   const runs: Array<[string, Fixture]> = [['default', {}]];
   for (const [axis, a] of Object.entries(def.variantAxes ?? {}))
     for (const option of Object.keys(a.options)) if (option !== a.default) runs.push([`${axis}-${option}`, { variants: { [axis]: option } }]);
-  runs.push(...Object.entries(loadFixtures(id)));
+  const authored = THEMES.find((t) => t.id === themeId)?.components.find((c) => c.componentId === id);
+  runs.push(...Object.entries(authored ? fixturesOf<Fixture>(root, themeId, authored) : {}));
   const cases: Case[] = [];
   for (const [name, f] of runs) {
     const pageId = `pg_capture${cases.length}`;
