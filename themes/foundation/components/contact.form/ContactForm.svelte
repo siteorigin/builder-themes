@@ -10,6 +10,10 @@
 	 * a name, whose answers the service could not tell apart, and for a single-choice question or dropdown with
 	 * nothing to choose from.
 	 *
+	 * With a Cloudflare Turnstile site key, a form that sends to a form service's endpoint or Web3Forms shows Turnstile's
+	 * check and sends its token, which the service verifies with the secret key in its own settings. Without a token
+	 * nothing is sent, and the check says why. Netlify Forms and the site's own API endpoints take no check.
+	 *
 	 * A single-choice field is a group of radio buttons, each sent as the value its choice was given when it was
 	 * first named. A checkbox is sent as "yes" when ticked and not at all otherwise; a required one must be ticked.
 	 * A dropdown asks the same question in one control: until the visitor picks, it shows its placeholder or the
@@ -39,6 +43,7 @@
 	import { has } from '../runtime/util.js';
 	import { visitorText } from '../runtime/visitor-text.js';
 	import SoRichText from '../runtime/RichText.svelte';
+	import SoTurnstile from '../runtime/Turnstile.svelte';
 
 	let {
 		eyebrow = 'Contact',
@@ -48,6 +53,7 @@
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',
+		turnstileSiteKey = '',
 		formName = 'contact',
 		fields,
 		submitLabel = '',
@@ -81,7 +87,7 @@
 
 	const HONEYPOT = { endpoint: '_gotcha', web3forms: 'botcheck', netlify: 'bot-field' };
 	// Names the services or the form itself use; a visible field never takes one of them.
-	const RESERVED = ['_gotcha', 'botcheck', 'bot-field', 'form-name', 'access_key', 'subject', 'from_name', 'redirect'];
+	const RESERVED = ['_gotcha', 'botcheck', 'bot-field', 'form-name', 'access_key', 'subject', 'from_name', 'redirect', 'cf-turnstile-response'];
 	const AUTOCOMPLETE = { email: 'email', tel: 'tel', url: 'url' };
 	// The short answers an input of their own type takes; any other is text.
 	const INPUT_TYPES = ['email', 'tel', 'url', 'number', 'date', 'time'];
@@ -92,6 +98,11 @@
 	const netlifyName = $derived(String(formName ?? '').trim());
 	const action = $derived(provider === 'web3forms' ? 'https://api.web3forms.com/submit' : provider === 'endpoint' ? endpointAction(endpoint) : undefined);
 	const connected = $derived(provider === 'netlify' ? !!netlifyName : provider === 'web3forms' ? !!key : !!action);
+	// Turnstile's site key, while the form sends to a service that can verify its token. The check itself, once it is there.
+	const siteKey = $derived(connected && /^https:\/\//i.test(action ?? '') ? String(turnstileSiteKey ?? '').trim() : '');
+	let check = $state();
+	// Until the page is live a form with the check cannot send: the browser would post it without a token.
+	const unchecked = $derived(!!siteKey && !live);
 	// The key each answer is sent under. Two answers under one key reach the service as one field twice.
 	// Netlify Forms keeps every answer to a group of checkboxes only under a list's name, which ends in [].
 	const names = $derived((fields ?? []).map((field, i) => fieldName(field, i) + (provider === 'netlify' && field?.type === 'checkboxes' ? '[]' : '')));
@@ -248,6 +259,14 @@
 			controlOf(form, first)?.focus();
 			return;
 		}
+		// With Turnstile's check, nothing goes without a token of its own: the check says what is missing, and has focus.
+		const token = siteKey ? check?.take() : '';
+		if (siteKey && !token) {
+			if (status === 'sent' || status === 'error') status = 'idle';
+			await tick();
+			check?.focus();
+			return;
+		}
 		// The site's layout keeps the message as on its way from here until the reset, or draftsendfailed, says how it went.
 		EventTarget.prototype.dispatchEvent.call(form, new Event('draftsendstart', { bubbles: true }));
 		// The message as sent. The fields stay read-only until the reply, so the reset after a successful
@@ -257,6 +276,7 @@
 		if (data.get(honeypot)) {
 			HTMLFormElement.prototype.reset.call(form);
 			status = 'sent';
+			check?.renew();
 			return;
 		}
 		if (provider === 'web3forms') {
@@ -269,6 +289,7 @@
 		// still takes the message (#2159); a chosen file keeps its name and goes, empty or not.
 		const sent = new FormData();
 		for (const [key, value] of data) if (typeof value === 'string' || value.name || value.size) sent.append(key, value);
+		if (token) sent.set('cf-turnstile-response', token);
 		const attached = [...sent.values()].some((value) => typeof value !== 'string');
 		status = 'sending';
 		try {
@@ -290,6 +311,9 @@
 			// is named "dispatchEvent".
 			EventTarget.prototype.dispatchEvent.call(form, new Event('draftsendfailed'));
 			return;
+		} finally {
+			// The service has used the token, however it answered.
+			check?.renew();
 		}
 		leave(form, from);
 	}
@@ -384,7 +408,7 @@
 
 <!-- While a message sends the button keeps its place and its focus; both labels share one cell, so it keeps its width. -->
 {#snippet send()}
-	<button class="so-btn so-btn--primary so-form__send" type="submit" disabled={!ready} aria-disabled={status === 'sending' ? 'true' : undefined}>
+	<button class="so-btn so-btn--primary so-form__send" type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
 		<span class={['so-form__send-label', status === 'sending' && 'so-form__send-label--off']} aria-hidden={status === 'sending' ? 'true' : undefined}>{submitLabel || text().formSubmit}</span>
 		<span class={['so-form__send-label', status !== 'sending' && 'so-form__send-label--off']} aria-hidden={status !== 'sending' ? 'true' : undefined}>{text().formSending}</span>
 	</button>
@@ -509,6 +533,7 @@
 					{/if}
 				</div>
 				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
+				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
 				<div class="so-form__actions">{@render send()}</div>
 			</form>
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced. Empty, they take no room. -->

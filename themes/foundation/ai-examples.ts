@@ -271,6 +271,25 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     }
   },
   {
+    id: 'price-list-salon',
+    componentId: 'pricing.menu',
+    keywords: ['menu', 'price', 'prices', 'list', 'dishes', 'food', 'drinks', 'services', 'treatments', 'restaurant', 'cafe', 'bakery', 'salon', 'spa', 'clinic'],
+    description: 'A salon’s services and prices in two columns by category. A restaurant’s menu works the same way: each item names its course in category, and tags holds its badges, separated by commas',
+    variants: { layout: 'columns' },
+    props: {
+      eyebrow: 'Services',
+      heading: 'Cuts, colour and care',
+      lead: 'Colour appointments need a patch test two days before.',
+      items: [
+        { category: 'Cuts', name: 'Wash and cut', price: '$65', description: 'Includes a short consultation.', tags: '45 min' },
+        { category: 'Cuts', name: 'Fringe trim', price: '$15', tags: '10 min' },
+        { category: 'Colour', name: 'Root tint', price: 'From $85', description: 'Price depends on length.', tags: '90 min, Patch test' },
+        { category: 'Colour', name: 'Full head highlights', price: 'From $160', description: 'Includes a toner and blow-dry.', tags: '2 hr 30 min, Patch test' },
+        { category: 'Treatments', name: 'Deep conditioning', price: '$30', tags: '15 min' }
+      ]
+    }
+  },
+  {
     id: 'faq-common',
     componentId: 'faq.list',
     keywords: ['faq', 'faqs', 'questions', 'answers', 'help'],
