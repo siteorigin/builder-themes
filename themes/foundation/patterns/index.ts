@@ -4,41 +4,47 @@
  */
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
+import { defaultItems } from '../defaults';
 
 const muted = { variant: { tone: 'muted' } };
 const dark = { variant: { tone: 'inverse' } };
 
+/** Where the sections' own buttons go, as in the page layouts: a site without the page gets no button. */
+const ctaLinks = { primaryLink: pageLink('contact'), secondaryLink: pageLink('pricing') };
+const heroLinks = { primaryLink: pageLink('contact'), secondaryLink: pageLink('work') };
+const mediaLinks = { actionLink: pageLink('contact'), link: pageLink('about') };
+
 export const FOUNDATION_PATTERNS: Pattern[] = [
   // Openings.
   pattern({ id: 'hero-with-logos', name: 'Hero with logos', description: 'A split hero with a picture, then the names of the people you work with.', category: 'hero', tags: ['hero', 'logos', 'opening'] }, (b) => [
-    b.place('hero.split', { primaryLink: pageLink('contact'), secondaryLink: pageLink('about'), image: sampleImage('hero') }),
+    b.place('hero.split', { ...heroLinks, image: sampleImage('hero') }),
     b.place('logos.strip')
   ]),
   pattern({ id: 'hero-with-numbers', name: 'Hero with numbers', description: 'A centred hero, then a row of the numbers that back it up on a dark band.', category: 'hero', tags: ['hero', 'stats', 'numbers'] }, (b) => [
-    b.place('hero.centered', { primaryLink: pageLink('contact'), secondaryLink: pageLink('about') }),
+    b.place('hero.centered', heroLinks),
     b.place('stats.row', {}, dark)
   ]),
 
   // Content.
   pattern({ id: 'services-with-call', name: 'Services and a call to action', description: 'A grid of services, then a banner asking the visitor to get in touch.', category: 'content', tags: ['services', 'features', 'cta'] }, (b) => [
     b.place('features.grid'),
-    b.place('cta.banner', { primaryLink: pageLink('contact') }, muted)
+    b.place('cta.banner', ctaLinks, muted)
   ]),
   pattern({ id: 'story-and-numbers', name: 'Story and numbers', description: 'Your story beside a picture, then the numbers behind it.', category: 'content', tags: ['story', 'about', 'stats'] }, (b) => [
-    b.place('content.media', { image: sampleImage('studio'), actionLink: pageLink('about') }, { variant: { layout: 'media-end' } }),
+    b.place('content.media', { image: sampleImage('studio'), ...mediaLinks }, { variant: { layout: 'media-end' } }),
     b.place('stats.row', {}, muted)
   ]),
   pattern({ id: 'process-and-call', name: 'Process and a call to action', description: 'The steps of the work, then a banner to start.', category: 'content', tags: ['process', 'steps', 'how it works', 'cta'] }, (b) => [
-    b.place('content.steps'),
-    b.place('cta.banner', { primaryLink: pageLink('contact') }, dark)
+    b.place('content.steps', { actionLink: pageLink('contact') }),
+    b.place('cta.banner', ctaLinks, dark)
   ]),
   pattern({ id: 'latest-posts', name: 'Latest posts', description: "The latest posts from the site's blog in a grid, then a call to action.", category: 'content', tags: ['blog', 'news', 'posts'] }, (b) => [
     b.place('blog.grid'),
-    b.place('cta.banner', { primaryLink: pageLink('contact') }, muted)
+    b.place('cta.banner', ctaLinks, muted)
   ]),
   pattern({ id: 'questions-and-call', name: 'Questions and a call to action', description: 'The questions people ask, then a banner for the ones that are left.', category: 'content', tags: ['faq', 'questions', 'cta'] }, (b) => [
     b.place('faq.list'),
-    b.place('cta.banner', { primaryLink: pageLink('contact') }, dark)
+    b.place('cta.banner', ctaLinks, dark)
   ]),
 
   // Proof.
@@ -54,7 +60,8 @@ export const FOUNDATION_PATTERNS: Pattern[] = [
 
   // Conversion.
   pattern({ id: 'pricing-and-questions', name: 'Pricing and questions', description: 'The plans side by side, then the questions people ask about them.', category: 'conversion', tags: ['pricing', 'plans', 'faq'] }, (b) => [
-    b.place('pricing.plans'),
+    // The plans' buttons start as an email to an example address: they go to Contact.
+    b.place('pricing.plans', { plans: defaultItems('pricing.plans', 'plans', () => ({ actionLink: pageLink('contact') })) }),
     b.place('faq.list', { heading: 'Questions about pricing' }, muted)
   ]),
   pattern({ id: 'contact-and-form', name: 'Contact details and form', description: 'The ways to get in touch, then a contact form on a soft background.', category: 'conversion', tags: ['contact', 'form', 'enquiry'] }, (b) => [
@@ -62,7 +69,7 @@ export const FOUNDATION_PATTERNS: Pattern[] = [
     // Not connected to any form service until the author connects it.
     b.place('contact.form', { endpoint: '', accessKey: '' }, muted)
   ]),
-  pattern({ id: 'dark-call', name: 'Closing call to action', description: 'A call to action on a dark band, to end a page.', category: 'conversion', tags: ['cta', 'banner', 'closing'] }, (b) => [b.place('cta.banner', { primaryLink: pageLink('contact') }, dark)]),
+  pattern({ id: 'dark-call', name: 'Closing call to action', description: 'A call to action on a dark band, to end a page.', category: 'conversion', tags: ['cta', 'banner', 'closing'] }, (b) => [b.place('cta.banner', ctaLinks, dark)]),
 
   // Media.
   pattern({ id: 'gallery-and-quote', name: 'Gallery and a quote', description: 'A gallery of recent work, then what clients say about it.', category: 'media', tags: ['gallery', 'portfolio', 'testimonials'] }, (b) => [

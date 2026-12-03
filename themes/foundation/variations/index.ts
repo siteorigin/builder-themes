@@ -1,15 +1,19 @@
 /**
  * Foundation's style variations: other values for some of its tokens, the same design in another look, chosen in Site
- * styles. Each sets only Foundation's own tokens; what it leaves out keeps Foundation's value. Every pair in
- * contrast.ts still reads in each of them.
+ * styles. Each sets only Foundation's own tokens, and every pair in contrast.ts still reads in each of them.
+ *
+ * Applying a variation sets its tokens over the site's current values, so one chosen after another would keep what
+ * the first set and the second leaves out (Night's light text on Terracotta's light ground). Each variation is
+ * therefore completed below with Foundation's own value for every token any of them sets.
  */
 import type { StyleVariation } from '@catalogue/content';
 import { styleVariation } from '@catalogue/content-dsl';
+import { FOUNDATION_TOKENS } from '../tokens';
 
 const SANS = "'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif";
 const SERIF = "'Lora Variable', 'Lora', Georgia, 'Times New Roman', serif";
 
-export const FOUNDATION_VARIATIONS: StyleVariation[] = [
+const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'night',
     name: 'Night',
@@ -85,3 +89,10 @@ export const FOUNDATION_VARIATIONS: StyleVariation[] = [
     }
   })
 ];
+
+/** Every token any variation sets, at Foundation's own value: what a variation that leaves one out goes back to. */
+const RESET = Object.fromEntries(
+  [...new Set(VARIATIONS.flatMap((v) => Object.keys(v.tokens)))].map((id) => [id, FOUNDATION_TOKENS.find((t) => t.id === id)!.value])
+);
+
+export const FOUNDATION_VARIATIONS: StyleVariation[] = VARIATIONS.map((v) => ({ ...v, tokens: { ...RESET, ...v.tokens } }));

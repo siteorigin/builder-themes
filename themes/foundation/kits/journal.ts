@@ -26,8 +26,7 @@ export const JOURNAL_KIT: SiteKit = siteKit(
           secondaryLink: pageLink('about'),
           note: ''
         }),
-        b.place('blog.featured', { collection: JOURNAL, heading: 'Latest', eyebrow: '' }),
-        b.place('blog.grid', { collection: JOURNAL, heading: 'More from the journal', eyebrow: '' }, { variant: { tone: 'muted' } }),
+        b.place('blog.grid', { collection: JOURNAL, heading: 'Latest from the journal', eyebrow: '' }, { variant: { tone: 'muted' } }),
         b.place('block.signup', { endpoint: '', accessKey: '' })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', layout: 'about', description: 'Who writes {siteName}.' }),
@@ -41,7 +40,7 @@ export const JOURNAL_KIT: SiteKit = siteKit(
         inMenu: true,
         entries: [
           {
-            title: 'Five questions to ask before you plan a kitchen',
+            title: 'Three questions to ask before you plan a kitchen',
             publishedAt: '2026-10-14',
             draft: false,
             author: 'Hannah Wells',
