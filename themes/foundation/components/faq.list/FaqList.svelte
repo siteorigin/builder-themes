@@ -1,10 +1,12 @@
 <script>
 	/**
-	 * FAQ: questions that open to their answers, under a heading that sits beside them from desktop up. Each question
-	 * is a native disclosure, so it opens with the keyboard and reads correctly without any script.
+	 * FAQ: rows that open to their formatted text (questions and answers, a syllabus, an itinerary), under a heading
+	 * that sits beside them from desktop up. Each row is a native disclosure, so it opens with the keyboard and reads
+	 * correctly without any script.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
+	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
 		eyebrow = 'Questions',
@@ -45,7 +47,9 @@
 							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
 							<span class="faq__mark" aria-hidden="true"><SoIcon name="plus" class="faq__icon" /></span>
 						</summary>
-						<p data-so-text={so_text?.('items.answer', item.id)} class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>{item.answer}</p>
+						<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+							<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+						</div>
 					</details>
 				{/each}
 			</div>
@@ -189,7 +193,6 @@
 		margin-block: calc(var(--so-space-md) * -1) var(--so-space-lg);
 		max-width: 30em;
 		color: var(--so-color-muted);
-		white-space: pre-line;
 	}
 	.faq__item[open] > .faq__answer {
 		margin-block-start: 5px;

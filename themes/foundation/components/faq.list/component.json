@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "FAQ",
-	"description": "Frequently asked questions with accessible expandable answers, the heading beside the list on wide screens.",
+	"description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications. The section heading sits beside the rows on wide screens.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -10,7 +10,11 @@
 		"answers",
 		"accordion",
 		"help",
-		"support"
+		"support",
+		"syllabus",
+		"curriculum",
+		"itinerary",
+		"specifications"
 	],
 	"icon": "circle-question-mark",
 	"properties": {
@@ -66,21 +70,30 @@
 		},
 		"items": {
 			"type": "list",
-			"label": "Questions",
-			"itemLabel": "Question",
+			"label": "Items",
+			"itemLabel": "Item",
 			"fields": {
 				"question": {
 					"type": "string",
-					"label": "Question",
+					"label": "Heading",
 					"default": "Question?",
 					"required": true,
 					"sampleDefault": true
 				},
 				"answer": {
-					"type": "string",
-					"label": "Answer",
-					"default": "Answer.",
-					"multiline": true,
+					"type": "richtext",
+					"label": "Content",
+					"default": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Answer."
+								}
+							]
+						}
+					],
+					"codeForm": "blocks",
 					"required": true,
 					"sampleDefault": true
 				}
@@ -89,27 +102,72 @@
 				{
 					"id": "item-1",
 					"question": "What happens at a consultation visit?",
-					"answer": "After a free first call, we spend two hours in your home, looking at the space and how you use it. Within the week you get a written summary and guidance on budget, for a fixed $350."
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "After a free first call, we spend two hours in your home, looking at the space and how you use it. Within the week you get a written summary and guidance on budget, for a fixed $350."
+								}
+							]
+						}
+					]
 				},
 				{
 					"id": "item-2",
 					"question": "How long does a typical project take?",
-					"answer": "Most design projects take six to ten weeks from the first meeting to final drawings. We agree a schedule with you at the start."
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Most design projects take six to ten weeks from the first meeting to final drawings. We agree a schedule with you at the start."
+								}
+							]
+						}
+					]
 				},
 				{
 					"id": "item-3",
 					"question": "How are your fees calculated?",
-					"answer": "We quote a fixed fee for each stage once we understand the scope, so you always know the cost before work begins."
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We quote a fixed fee for each stage once we understand the scope, so you always know the cost before work begins."
+								}
+							]
+						}
+					]
 				},
 				{
 					"id": "item-4",
 					"question": "Do you work outside the local area?",
-					"answer": "Yes. We regularly work across the region and can arrange remote consultations for early planning."
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. We regularly work across the region and can arrange remote consultations for early planning."
+								}
+							]
+						}
+					]
 				},
 				{
 					"id": "item-5",
 					"question": "Can you recommend builders?",
-					"answer": "We work with a small group of trusted contractors and are happy to introduce them, or to work with your own builder."
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We work with a small group of trusted contractors and are happy to introduce them, or to work with your own builder."
+								}
+							]
+						}
+					]
 				}
 			],
 			"max": 30,
@@ -120,7 +178,7 @@
 			"type": "boolean",
 			"label": "Include in FAQ structured data",
 			"default": true,
-			"description": "Tells search engines these are questions and answers. Turn it off when the drawers hold something else, such as a syllabus, an itinerary or specifications."
+			"description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications."
 		}
 	},
 	"parts": {
@@ -142,7 +200,7 @@
 		},
 		"item": {
 			"nodeId": "item",
-			"label": "Question",
+			"label": "Item",
 			"styleControls": [
 				"background",
 				"border",
@@ -152,7 +210,7 @@
 		},
 		"question": {
 			"nodeId": "question",
-			"label": "Question text",
+			"label": "Item heading",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -161,7 +219,7 @@
 		},
 		"answer": {
 			"nodeId": "answer",
-			"label": "Answer",
+			"label": "Item content",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -201,6 +259,25 @@
 					{
 						"question": "What should I wear?",
 						"answer": "Something you can move in. We may need to see the joint we are treating, so shorts help for knees and hips."
+					}
+				]
+			}
+		},
+		{
+			"description": "A pottery school's course outline, week by week",
+			"props": {
+				"eyebrow": "Course outline",
+				"heading": "What you will make in six weeks",
+				"lead": "",
+				"structuredData": false,
+				"items": [
+					{
+						"question": "Weeks 1 and 2: Hand building",
+						"answer": "You start with **pinch pots and coils**, and finish with a lidded jar.\n\n- Wedging and preparing clay\n- Joining with slip\n- Smoothing and burnishing"
+					},
+					{
+						"question": "Weeks 3 to 6: Throwing on the wheel",
+						"answer": "Centering first, then cylinders and bowls. You choose two pieces for the [kiln](/kiln/)."
 					}
 				]
 			}

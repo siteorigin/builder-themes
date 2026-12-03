@@ -286,6 +286,22 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     }
   },
   {
+    id: 'faq-syllabus',
+    componentId: 'faq.list',
+    keywords: ['accordion', 'syllabus', 'curriculum', 'course', 'itinerary', 'schedule', 'specifications'],
+    description: 'An accordion that is not questions and answers: a course outline, an itinerary or specifications',
+    props: {
+      eyebrow: 'Course outline',
+      heading: 'What you will learn',
+      lead: '',
+      items: [
+        { question: 'Week 1: Hand building', answer: 'You make **pinch pots and coils**.\n\n- Preparing clay\n- Joining with slip' },
+        { question: 'Week 2: The wheel', answer: 'Centering first, then your first bowls.' }
+      ],
+      structuredData: false
+    }
+  },
+  {
     id: 'pages-portfolio',
     componentId: 'content.pages',
     keywords: ['portfolio', 'projects', 'case', 'studies', 'study', 'directory', 'index', 'pages', 'work', 'list'],
