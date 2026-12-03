@@ -70,7 +70,7 @@ Content names things a project has not got yet, and the Builder fills them in wh
 | `collectionLink('journal')` | a link to the kit's collection with that key |
 | `sampleImage('hero')` | the theme's sample picture, with its alternative text |
 | `sampleRef('hero')` / `'@media:hero'` | the picture's asset ID, for a field that takes one (an entry's featured image) |
-| `'@collection:journal'` | the collection's ID, for a field that takes one (a blog grid's source) |
+| `'@collection:journal'` | the collection's ID, for a field that takes one (a Posts section's source) |
 
 A link to a page the project does not have becomes no link, and the label paired with it is cleared
 (`actionLink` → `actionLabel`, `link` → `label`/`linkLabel`), so a button never goes nowhere. `{year}` in a footer's

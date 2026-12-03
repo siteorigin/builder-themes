@@ -132,6 +132,6 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
   // One feed: a featured post above a grid of the latest would show the newest post twice.
   pageLayout({ id: 'blog', name: 'Blog', description: "An introduction, then the latest posts in a grid: the site's journal or news page.", category: 'blog', tags: ['blog', 'news', 'journal', 'posts', 'articles'] }, (b) => [
     intro(b),
-    b.place('blog.grid', { heading: '', count: 6 })
+    b.place('blog.posts', { heading: '', count: 6 })
   ])
 ];

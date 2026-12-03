@@ -1,8 +1,8 @@
 {
-	"componentId": "blog.grid",
+	"componentId": "blog.posts",
 	"contractVersion": 1,
-	"name": "Post grid",
-	"description": "The newest entries of a collection (the blog unless you choose another) as cards in a grid, filled in automatically: each card shows the featured image, category, title (its link), date, author and excerpt. Choose a category or tag, and how many to show. Use for a “Latest articles” strip, a blog index or “Related posts”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"name": "Posts",
+	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, in the layout you choose: Standard, Image left, Image right, Alternating, Grid, Masonry, Featured first or Text only. Each entry shows its title (its link) and, as you choose, its featured image, categories, date, author, excerpt and a Read more cue. Choose a category or tag, and how many to show. Use for a “Latest articles” strip, a list of recent posts, a blog index or “Related posts”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -17,10 +17,20 @@
 		"entries",
 		"case studies",
 		"related posts",
+		"latest articles",
+		"latest posts",
+		"recent posts",
+		"post grid",
+		"post list",
 		"grid",
 		"cards",
-		"latest articles",
-		"latest posts"
+		"list",
+		"compact",
+		"headlines",
+		"archive",
+		"masonry",
+		"featured first",
+		"text only"
 	],
 	"icon": "layout-grid",
 	"properties": {
@@ -102,6 +112,97 @@
 			"description": "The most entries shown, newest first.",
 			"group": "Entries shown"
 		},
+		"columns": {
+			"type": "enum",
+			"label": "Columns",
+			"default": "3",
+			"options": [
+				{
+					"value": "2",
+					"label": "Two"
+				},
+				{
+					"value": "3",
+					"label": "Three"
+				},
+				{
+					"value": "4",
+					"label": "Four"
+				}
+			],
+			"description": "How many columns on a wide screen, for Grid, Masonry and Featured first. Fewer where the section is narrow.",
+			"group": "Layout options"
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Layout default"
+				},
+				{
+					"value": "16/9",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "3/2",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "4/3",
+					"label": "Classic (4:3)"
+				},
+				{
+					"value": "1/1",
+					"label": "Square (1:1)"
+				},
+				{
+					"value": "3/4",
+					"label": "Portrait (3:4)"
+				}
+			],
+			"description": "The shape every featured image is cropped to. Layout default: wide for Standard, landscape for the others. Masonry keeps each picture's own shape, and Text only shows none.",
+			"group": "Layout options"
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"label": "Excerpt",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showDate": {
+			"type": "boolean",
+			"label": "Date",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showAuthor": {
+			"type": "boolean",
+			"label": "Author",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showCategories": {
+			"type": "boolean",
+			"label": "Categories",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showReadMore": {
+			"type": "boolean",
+			"label": "Read more",
+			"default": false,
+			"description": "A “Read more” cue under each entry. The whole card follows its title’s link.",
+			"group": "Each entry shows"
+		},
+		"readMoreLabel": {
+			"type": "string",
+			"label": "Read more wording",
+			"default": "Read more",
+			"group": "Each entry shows"
+		},
 		"items": {
 			"type": "list",
 			"label": "Entries",
@@ -179,14 +280,12 @@
 				"color"
 			]
 		},
-		"grid": {
-			"nodeId": "grid",
-			"label": "Card grid",
+		"list": {
+			"nodeId": "list",
+			"label": "Entries",
 			"styleControls": [
-				"columns",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gap"
+				"gap",
+				"maxWidth"
 			]
 		},
 		"card": {
@@ -251,6 +350,14 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"cardReadMore": {
+			"nodeId": "cardReadMore",
+			"label": "Read more",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -273,16 +380,31 @@
 		"layout": {
 			"label": "Layout",
 			"prop": "variant_layout",
-			"default": "default",
+			"default": "grid",
 			"options": {
-				"default": {
-					"label": "Three columns"
+				"standard": {
+					"label": "Standard"
 				},
-				"two-columns": {
-					"label": "Two columns"
+				"image-left": {
+					"label": "Image left"
 				},
-				"four-columns": {
-					"label": "Four columns"
+				"image-right": {
+					"label": "Image right"
+				},
+				"alternating": {
+					"label": "Alternating"
+				},
+				"grid": {
+					"label": "Grid"
+				},
+				"masonry": {
+					"label": "Masonry"
+				},
+				"featured": {
+					"label": "Featured first"
+				},
+				"text": {
+					"label": "Text only"
 				}
 			}
 		}

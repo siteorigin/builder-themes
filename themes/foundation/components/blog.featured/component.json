@@ -262,13 +262,13 @@
 		"layout": {
 			"label": "Layout",
 			"prop": "variant_layout",
-			"default": "default",
+			"default": "image-left",
 			"options": {
-				"default": {
-					"label": "Image beside text"
+				"image-left": {
+					"label": "Image left"
 				},
-				"stacked": {
-					"label": "Image above text"
+				"standard": {
+					"label": "Standard"
 				}
 			}
 		}

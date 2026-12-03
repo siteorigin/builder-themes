@@ -335,18 +335,20 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     props: { heading: 'From the journal' }
   },
   {
-    id: 'blog-grid-latest',
-    componentId: 'blog.grid',
-    keywords: ['blog', 'posts', 'latest', 'related', 'articles', 'journal', 'studies', 'stories'],
-    description: "Cards for the newest blog posts. They fill themselves from a collection's published entries, newest first: never send items. Choose which with collection, category, tag and count; in a collection's layout it lists the other posts",
+    id: 'blog-posts-latest',
+    componentId: 'blog.posts',
+    keywords: ['blog', 'posts', 'latest', 'related', 'articles', 'journal', 'studies', 'stories', 'grid', 'cards'],
+    description: "Cards for the newest blog posts. They fill themselves from a collection's published entries, newest first: never send items. Choose which with collection, category, tag and count, and how with the layout (standard, image-left, image-right, alternating, grid, masonry, featured, text); in a collection's layout it lists the other posts",
+    variants: { layout: 'grid' },
     props: { heading: 'Latest articles', count: 3 }
   },
   {
-    id: 'blog-list-recent',
-    componentId: 'blog.list',
-    keywords: ['blog', 'posts', 'recent', 'headlines', 'archive', 'list'],
-    description: "A compact list of recent blog posts without pictures. It fills itself from a collection's published entries: never send items. Choose which with collection, category (a term ID or name), tag and count",
-    props: { heading: 'Recent posts', count: 5 }
+    id: 'blog-posts-headlines',
+    componentId: 'blog.posts',
+    keywords: ['blog', 'posts', 'recent', 'headlines', 'archive', 'list', 'text', 'compact', 'announcements', 'notices'],
+    description: "A compact list of recent posts without pictures (layout text): title, date and excerpt. It fills itself from a collection's published entries: never send items. Choose which with collection, category (a term ID or name), tag and count",
+    variants: { layout: 'text' },
+    props: { heading: 'Recent posts', count: 5, showAuthor: false, showCategories: false }
   },
   {
     id: 'gallery-work',

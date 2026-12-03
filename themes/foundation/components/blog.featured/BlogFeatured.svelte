@@ -18,7 +18,7 @@
 		entry = '',
 		items = [],
 		variant_tone = 'default',
-		variant_layout = 'default',
+		variant_layout = 'image-left',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -45,7 +45,7 @@
 		{#each entries as item (item.id)}
 			<article class={['featured-post__card', so_o?.card]}>
 				{#if has(item.image)}
-					<SoImage image={item.image} sizes={variant_layout === 'default' ? '(min-width: 1280px) 584px, (min-width: 768px) 45vw, 100vw' : '(min-width: 1280px) 1200px, 100vw'} class={['featured-post__image', so_o?.cardImage]} />
+					<SoImage image={item.image} sizes={variant_layout === 'image-left' ? '(min-width: 1280px) 584px, (min-width: 768px) 45vw, 100vw' : '(min-width: 1280px) 1200px, 100vw'} class={['featured-post__image', so_o?.cardImage]} />
 				{/if}
 				<div class="featured-post__body">
 					{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
@@ -124,7 +124,7 @@
 		color: var(--so-color-muted);
 	}
 
-	/* The picture above the text, and beside it from tablets up unless the layout keeps it above (see the end). */
+	/* The picture above the text, and beside it from tablets up in Image left (see the end). */
 	.featured-post__card {
 		display: flex;
 		flex-direction: column;
@@ -192,14 +192,20 @@
 		opacity: 0.78;
 	}
 
-	/* Side by side from tablets up, each half the card; an entry without a picture has its text across the whole card. */
+	/*
+	 * Image left: side by side from tablets up, each half the card, the picture on the left whichever way the text runs;
+	 * an entry without a picture has its text across the whole card.
+	 */
 	@media (min-width: 768px) {
-		:where(.featured-post--layout-default) .featured-post__card {
+		:where(.featured-post--layout-image-left) .featured-post__card {
 			flex-direction: row;
 			align-items: center;
 		}
-		:where(.featured-post--layout-default .featured-post__card) :global(.featured-post__image),
-		:where(.featured-post--layout-default) .featured-post__body {
+		:where(.featured-post--layout-image-left) .featured-post__card:where(:dir(rtl)) {
+			flex-direction: row-reverse;
+		}
+		:where(.featured-post--layout-image-left .featured-post__card) :global(.featured-post__image),
+		:where(.featured-post--layout-image-left) .featured-post__body {
 			flex: 1 1 0;
 			min-width: 0;
 		}

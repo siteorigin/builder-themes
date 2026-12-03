@@ -39,7 +39,7 @@ export const FOUNDATION_PATTERNS: Pattern[] = [
     b.place('cta.banner', ctaLinks, dark)
   ]),
   pattern({ id: 'latest-posts', name: 'Latest posts', description: "The latest posts from the site's blog in a grid, then a call to action.", category: 'content', tags: ['blog', 'news', 'posts'] }, (b) => [
-    b.place('blog.grid'),
+    b.place('blog.posts'),
     b.place('cta.banner', ctaLinks, muted)
   ]),
   pattern({ id: 'questions-and-call', name: 'Questions and a call to action', description: 'The questions people ask, then a banner for the ones that are left.', category: 'content', tags: ['faq', 'questions', 'cta'] }, (b) => [

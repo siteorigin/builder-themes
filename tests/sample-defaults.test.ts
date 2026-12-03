@@ -147,7 +147,8 @@ describe('sample-default annotations', () => {
     expect((toggle.switchLabel as { sampleDefault?: true }).sampleDefault).toBeUndefined();
 
     expect((get('content.text').properties.heading as { sampleDefault?: true }).sampleDefault).toBeUndefined();
-    expect((get('blog.grid').properties.heading as { sampleDefault?: true }).sampleDefault).toBeUndefined();
+    expect((get('blog.posts').properties.heading as { sampleDefault?: true }).sampleDefault).toBeUndefined();
+    expect((get('blog.posts').properties.readMoreLabel as { sampleDefault?: true }).sampleDefault).toBeUndefined();
     expect((get('shell.footer').properties.linksHeading as { sampleDefault?: true }).sampleDefault).toBeUndefined();
     expect((get('shell.footer').properties.siteName as { sampleDefault?: true }).sampleDefault).toBe(true);
   });

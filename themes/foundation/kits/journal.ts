@@ -26,7 +26,7 @@ export const JOURNAL_KIT: SiteKit = siteKit(
           secondaryLink: pageLink('about'),
           note: ''
         }),
-        b.place('blog.grid', { collection: JOURNAL, heading: 'Latest from the journal', eyebrow: '' }, { variant: { tone: 'muted' } }),
+        b.place('blog.posts', { collection: JOURNAL, heading: 'Latest from the journal', eyebrow: '' }, { variant: { tone: 'muted' } }),
         b.place('block.signup', { endpoint: '', accessKey: '' })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', layout: 'about', description: 'Who writes {siteName}.' }),
