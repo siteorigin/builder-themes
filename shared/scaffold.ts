@@ -119,6 +119,8 @@ export const ${C}_PACK: AuthoredPack = ${C}.define(loadComponents());
   );
   for (const componentId of SHELL) {
     cpSync(join(foundation, 'components', componentId), join(dir, 'components', componentId), { recursive: true });
+    // Foundation's review cases show Foundation's sample pictures, which the new theme does not have.
+    writeFileSync(join(dir, 'components', componentId, 'fixtures.json'), json({}));
     written.push(`themes/${id}/components/${componentId}/`);
   }
   write('components/order.json', json(SHELL));

@@ -43,6 +43,8 @@ describe('new-theme and new-component', () => {
     for (const folder of Object.keys(CONTENT_FOLDERS)) expect(existsSync(join(root, 'themes', 'studio-north', folder, 'README.md')), folder).toBe(true);
     // Its own header and footer, so the Builder can make a site on it.
     expect(JSON.parse(readFileSync(join(root, 'themes', 'studio-north', 'components', 'order.json'), 'utf8'))).toEqual(['shell.header', 'shell.footer']);
+    // Without Foundation's review cases, which show Foundation's sample pictures.
+    for (const shell of ['shell.header', 'shell.footer']) expect(JSON.parse(readFileSync(join(root, 'themes', 'studio-north', 'components', shell, 'fixtures.json'), 'utf8'))).toEqual({});
     const index = readFileSync(join(root, 'themes', 'index.ts'), 'utf8');
     expect(index).toContain("import { BUNDLED_THEMES } from './bundled';\nimport { STUDIO_NORTH_PACK } from './studio-north';\n");
     expect(index).toContain('export const PRIVATE_THEMES: AuthoredPack[] = [\n  STUDIO_NORTH_PACK,\n];');

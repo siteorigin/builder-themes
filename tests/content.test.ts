@@ -17,6 +17,7 @@ import { applyOperations } from '@engine/apply';
 import { sampleAssetId } from '@engine/theme-content';
 import { evaluatePairs, isFailing } from '@shared/contrast';
 import { generateProject } from '@generator/index';
+import { missingSectionLinks, unlinkedButtons } from '@generator/checks';
 import { FOUNDATION_PACK, THEMES } from '@themes/index';
 import { loadedRelease } from './helpers/release';
 
@@ -42,7 +43,10 @@ const WITH_CONTENT = THEMES.filter((t) => t.siteKits?.length).map((t) => t.id);
 const instances = (s: ProjectState, pageId: string) => Object.values(s.pages[pageId].nodes).filter((n): n is InstanceNode => n.kind === 'instance');
 const pageAt = (s: ProjectState, route: string) => Object.values(s.pages).find((p) => p.route === route)!;
 
-/** What content leaves behind when it was not placed properly: a placeholder still in the text, or a link to nowhere. */
+/**
+ * What content leaves behind when it was not placed properly: a placeholder still in the text, a link to nowhere, or
+ * a button with a label and no destination (the site leaves it out; the editor flags it).
+ */
 function leftovers(s: ProjectState): string[] {
   const out: string[] = [];
   const json = JSON.stringify({ pages: s.pages, shell: s.site.shell, collections: s.collections, site: s.site.description });
@@ -57,6 +61,12 @@ function leftovers(s: ProjectState): string[] {
     Object.values(o).forEach(walk);
   };
   walk([s.pages, s.site.shell, s.collections]);
+  const trees = [...Object.values(s.pages).map((p) => [p.route, p] as const), ['header', s.site.shell.header] as const, ['footer', s.site.shell.footer] as const];
+  for (const [where, tree] of trees) {
+    if (!tree) continue;
+    for (const b of unlinkedButtons(s, tree)) out.push(`${where}: ${(tree.nodes[b.nodeId] as InstanceNode).definitionId} "${b.label}" goes nowhere`);
+  }
+  for (const issue of missingSectionLinks(s)) out.push(`a link to a missing section: ${JSON.stringify(issue)}`);
   return out;
 }
 
@@ -125,6 +135,15 @@ describe.each(WITH_CONTENT)('%s', (themeId) => {
     expect(leftovers(r.state)).toEqual([]);
   });
 
+  it('sends the plans’ buttons to Contact, or shows none without it', () => {
+    const plansOf = (st: ProjectState, pageId: string) => instances(st, pageId).find((n) => n.definitionId.endsWith('pricing.plans'))!.props.plans as Array<{ actionLabel: string; actionLink: LinkValue }>;
+    const withContact = applyOperations(siteWithPages(themeId), [{ type: 'page.create', title: 'Prices', route: '/prices/', layoutId: 'pricing' }]);
+    const contact = pageAt(withContact.state, '/contact/');
+    expect(plansOf(withContact.state, withContact.results[0].pageId as string).map((p) => p.actionLink)).toEqual([0, 1, 2].map(() => ({ type: 'page', target: contact.id })));
+    const without = applyOperations(createStarterState('blank', 'Harbor Studio', false, themeId), [{ type: 'page.create', title: 'Prices', route: '/prices/', layoutId: 'pricing' }]);
+    expect(plansOf(without.state, without.results[0].pageId as string).map((p) => [p.actionLabel, p.actionLink.type])).toEqual([0, 1, 2].map(() => ['', 'none']));
+  });
+
   it.each(FOUNDATION_PACK.patterns!.map((p) => [p.id, p] as const))('inserts the %s pattern', (_id, p) => {
     const s = siteWithPages(themeId);
     const home = s.site.homePageId;
@@ -145,6 +164,19 @@ describe.each(WITH_CONTENT)('%s', (themeId) => {
     expect(results.filter((x) => x.status === 'unknown').map((x) => x.pair.id)).toEqual([]);
     // A font it sets is one the theme ships, so the published site has its files.
     for (const [id, value] of Object.entries(v.tokens)) if (id.startsWith('font.')) expect(p.fonts.map((f) => f.stack), id).toContain(value);
+  });
+
+  it('applies any style variation over another and reads as the second alone', () => {
+    const variations = FOUNDATION_PACK.styleVariations!;
+    const p = pack(themeId);
+    for (const first of variations)
+      for (const second of variations) {
+        const blank = createStarterState('blank', 'Harbor Studio', false, themeId);
+        const r = applyOperations(blank, [first, second].map((v) => ({ type: 'theme.applyVariation', variationId: v.id })));
+        expect(r.state.tokens.overrides, `${first.id} then ${second.id}`).toEqual(second.tokens);
+        const failing = evaluatePairs(p.tokens, p.contrastPairs ?? [], undefined, r.state.tokens.overrides as Record<string, string>).filter(isFailing);
+        expect(failing.map((f) => `${first.id} then ${second.id}: ${f.pair.use}`)).toEqual([]);
+      }
   });
 
   it.each(FOUNDATION_PACK.siteKits!.map((k) => [k.id, k] as const))('makes a whole site from the %s kit, with and without sample pictures', (_id, kit) => {
@@ -232,7 +264,7 @@ describe('the Journal kit', () => {
     const journal = s.collections.journal;
     expect(journal.settings).toMatchObject({ name: 'Journal', route: '/journal/', kind: 'editorial' });
     const entries = Object.values(journal.entries);
-    expect(entries.map((e) => e.title).sort()).toEqual(['A reading corner in a square metre', 'Choosing a white that stays white', 'Five questions to ask before you plan a kitchen']);
+    expect(entries.map((e) => e.title).sort()).toEqual(['A reading corner in a square metre', 'Choosing a white that stays white', 'Three questions to ask before you plan a kitchen']);
     expect(entries.every((e) => !e.draft)).toBe(true);
     const home = pageAt(s, '/');
     const hero = instances(s, home.id).find((n) => n.definitionId.endsWith('hero.centered'))!;

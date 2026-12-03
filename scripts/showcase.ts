@@ -88,7 +88,8 @@ async function showcaseState(): Promise<ProjectState> {
   const links: Array<{ id: string; label: string; link: { type: 'page'; target: string } }> = [];
   for (const [i, p] of PAGES.entries()) {
     const nodes = byPage.get(p.route)!;
-    if (!nodes.length) continue;
+    // Home stays even with nothing on it (a theme of only a header and footer): the site needs its first page.
+    if (!nodes.length && i > 0) continue;
     const id = i === 0 ? home.id : `pg_showcase${i}`;
     state.pages[id] = { ...structuredClone(home), id, title: p.title, route: p.route, rootIds: nodes.map((n) => n.id), nodes: Object.fromEntries(nodes.map((n) => [n.id, n])) };
     state.site.pageOrder.push(id);

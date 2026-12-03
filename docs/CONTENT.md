@@ -46,6 +46,11 @@ pageLayout({ id: 'services', name: 'Services', description: '…', category: 'se
   component's, so it improves in one place. Every prop given must exist in the component's manifest, and list
   items get new IDs when placed.
 - **Variants** go by axis: `{ variant: { tone: 'muted', layout: 'media-end' } }`.
+- **Buttons need somewhere to go.** A component's sample labels often come without a link ("See our packages").
+  Give each one its natural page (`secondaryLink: pageLink('pricing')`), clear its label (`secondaryLabel: ''`), or,
+  on a page of its own, point it at a section on the page (`{ type: 'anchor', target: 'plans' }` with
+  `{ anchor: 'plans' }` on that section). A list's items are given whole: `defaultItems()` in `themes/foundation/defaults.ts`
+  restates a component's own items with only their links changed.
 - **Slots** take the node IDs of other placements:
   `b.place('layout.split', {}, { slots: { primary: [facts], secondary: [callout] } })`.
 - Elements (`b.el`, `b.text`, `b.image`, `b.link`, `b.rich`) are for collection layouts, which bind to the entry
@@ -88,9 +93,9 @@ siteKit(
   marked `inMenu`, in order.
 - Routes must be valid site routes (`/`, `/about/`); the first page with route `/` is Home.
 - A collection's `settings` and `entries` are read through the `collection.create` and `entry.create` operations:
-  unknown fields are dropped and an invalid one fails, naming the field. Set `draft: false` and a `publishedAt` on
-  sample entries, or they start as drafts. An entry or setting may name only collections declared before it, or its
-  own.
+  unknown fields are dropped and an invalid one fails, naming the field. New entries are drafts: set `draft: false`
+  on sample entries. Without a `publishedAt` an entry is dated the day the project is made. An entry or setting may
+  name only collections declared before it, or its own.
 - A kit that shows sample pictures makes a library record for each one it uses; the editor imports the files when
   the project is created. Without sample pictures, those fields are left empty.
 
@@ -121,7 +126,13 @@ real person's quote, an award or a statistic stated as fact.
 
 ## Checking it
 
-`npm test` builds every theme into a release, loads it with the Builder's own loader (which refuses unknown
-components, props, variants, references and licences), registers it, and then uses every layout, pattern, variation
-and kit through the Builder's operations, generating each result (`tests/content.test.ts`). To see a kit,
-`npm run capture -- --starter <kit>` photographs its pages; `npm run showcase` builds the component showcase.
+Content is checked in two places. The Builder's pack loader refuses a pack whose content places a component, or uses
+a page layout or sample picture, that the pack does not have; a kit that links to a page or collection it does not
+make; and a picture whose licence does not allow publishing. Placing the content refuses a prop or variant the
+component's manifest does not have.
+
+`npm test` does both: it builds every theme into a release, loads it with the Builder's own loader, registers it, and
+then uses every layout, pattern, variation and kit through the Builder's operations, generating each result
+(`tests/content.test.ts`). Whatever it makes must keep no placeholder, link to no missing page or section, and leave no
+button with a label and nowhere to go. To see a kit, `npm run capture -- --starter <kit>` photographs its pages (the
+pages only: not the header and footer, or a collection's entries). `npm run showcase` builds the component showcase.

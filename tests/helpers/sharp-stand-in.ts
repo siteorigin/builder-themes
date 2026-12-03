@@ -3,6 +3,9 @@
  * to WebP with sharp, and the Builder's own tests cover that encoder. Here each picture becomes the smallest file the
  * pack loader accepts as WebP (a RIFF container with an extended header giving its size), at the source's own size,
  * so the tests need no native image library. Used with `vi.mock('sharp', () => import('./helpers/sharp-stand-in'))`.
+ *
+ * It has no pixels: a browser could not show it. The tests check what a release lists and that the loader accepts
+ * it; the Builder's own tests and its `npm run build:packs` encode real pictures.
  */
 import { imageSize } from '../../shared/media';
 
@@ -21,7 +24,7 @@ function webp(width: number, height: number): Buffer {
 
 export default function sharp(input: Buffer) {
   const size = imageSize(input);
-  let box = { width: Infinity, height: Infinity };
+  let box: { width: number; height: number } = { width: Infinity, height: Infinity };
   const chain = {
     rotate: () => chain,
     resize: (o: { width: number; height: number }) => ((box = o), chain),

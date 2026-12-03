@@ -61,6 +61,7 @@ themes/
     collections/        collection entry and archive layouts
     media/              sample pictures (index.ts) and their licence (NOTICE.md)
     content.ts          the content above, spread into the pack with its defaults and switchFamily
+    defaults.ts         a component's own list items, restated with other links for content
   foundation-alt/       the development fixture: Foundation's components with other tokens
 shared/                 build-time helpers shared between themes (never Svelte components)
 catalogue/port-plan.json  every PageSugar component and what becomes of it here
