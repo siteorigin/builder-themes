@@ -7,7 +7,7 @@
   },
   "picture": {
     "props": {
-      "image": { "assetId": "a_studio", "alt": "" },
+      "image": { "assetId": "@media:studio", "alt": "" },
       "title": "Samples you can hold",
       "badge": "",
       "description": "Fabric, timber and tile samples arrive in a box for each room, so you choose them in your own light rather than ours.",
@@ -46,7 +46,7 @@
   },
   "dark-picture": {
     "props": {
-      "image": { "assetId": "a_kitchen", "alt": "" },
+      "image": { "assetId": "@media:kitchen", "alt": "" },
       "title": "Kitchens planned around how you cook",
       "badge": "Lighting plan",
       "description": "Worktop heights, storage and lighting are drawn to your routine before a single cabinet is ordered.",

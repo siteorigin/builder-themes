@@ -2,7 +2,7 @@
   "portrait-and-source": {
     "props": {
       "portrait": {
-        "assetId": "a_person1",
+        "assetId": "@media:person-1",
         "alt": ""
       },
       "sourceLabel": "Read the project story",
@@ -54,7 +54,7 @@
   "featured": {
     "props": {
       "portrait": {
-        "assetId": "a_person2",
+        "assetId": "@media:person-2",
         "alt": ""
       },
       "quote": "Our youngest used to dread check-ups. Dr Okafor let her hold the mirror and count her own teeth, and now she asks when the next visit is.",
@@ -73,7 +73,7 @@
   "featured-dark": {
     "props": {
       "portrait": {
-        "assetId": "a_person3",
+        "assetId": "@media:person-3",
         "alt": ""
       },
       "name": "Amelia Hart",

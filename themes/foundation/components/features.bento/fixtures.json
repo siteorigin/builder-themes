@@ -5,7 +5,7 @@
         "title": "One designer, start to finish",
         "description": "The designer who walks your rooms on the first visit draws the plans, chooses the finishes with you and is there on handover day.",
         "image": {
-          "assetId": "a_studio",
+          "assetId": "@media:studio",
           "alt": "A designer's desk with fabric and tile samples"
         },
         "linkLabel": "Meet the designers",
@@ -45,7 +45,7 @@
           "title": "Kitchens",
           "description": "Joinery and worktops drawn to the millimetre.",
           "image": {
-            "assetId": "a_kitchen",
+            "assetId": "@media:kitchen",
             "alt": "A finished oak kitchen"
           },
           "linkLabel": "",
@@ -58,7 +58,7 @@
           "title": "Bedrooms",
           "description": "Wardrobes built into the awkward corners.",
           "image": {
-            "assetId": "a_bedroom",
+            "assetId": "@media:bedroom",
             "alt": "A calm bedroom with built-in wardrobes"
           },
           "linkLabel": "",
@@ -71,7 +71,7 @@
           "title": "Reading rooms",
           "description": "Shelving and lighting for the room you read in.",
           "image": {
-            "assetId": "a_reading",
+            "assetId": "@media:reading",
             "alt": "A reading corner with shelves and a lamp"
           },
           "linkLabel": "",
@@ -92,7 +92,7 @@
         "title": "Breakfast at the long table",
         "description": "Porridge, eggs and toast on our own sourdough from 7am, and coffee roasted across the road.",
         "image": {
-          "assetId": "a_dining",
+          "assetId": "@media:dining",
           "alt": "A long wooden table set for breakfast"
         },
         "linkLabel": "See the menu",
@@ -143,7 +143,7 @@
         "title": "The glasshouse café",
         "description": "Breakfast from 9, lunch until 3, and cakes baked in our own kitchen each morning.",
         "image": {
-          "assetId": "a_dining",
+          "assetId": "@media:dining",
           "alt": "Wooden tables laid for lunch in the café"
         },
         "linkLabel": "",
@@ -360,7 +360,7 @@
         "title": "A single designer who stays with your project from the first measured survey to the final snagging visit a year after handover",
         "description": "You will never be passed between departments. The person who listens to how you live is the person who draws the plans, chooses every material with you, briefs the builders, checks their work every week and comes back a year later to put right anything that has moved, cracked or come loose since.",
         "image": {
-          "assetId": "a_studio",
+          "assetId": "@media:studio",
           "alt": "A designer's desk with drawings and samples"
         },
         "linkLabel": "Read about how a renovation runs, week by week",
@@ -470,7 +470,7 @@
         "title": "مصمم واحد من البداية إلى النهاية",
         "description": "المصمم الذي يزور غرفك في المرة الأولى يرسم المخططات ويختار معك التشطيبات ويكون حاضرًا يوم التسليم.",
         "image": {
-          "assetId": "a_studio",
+          "assetId": "@media:studio",
           "alt": "مكتب مصمم عليه عينات الأقمشة والبلاط"
         },
         "linkLabel": "تعرّف إلى المصممين",
@@ -558,7 +558,7 @@
         "title": "最初から最後まで、一人のデザイナー",
         "description": "初回訪問でお部屋を歩いたデザイナーが図面を描き、仕上げを一緒に選び、お引き渡しの日にも立ち会います。",
         "image": {
-          "assetId": "a_studio",
+          "assetId": "@media:studio",
           "alt": "生地やタイルの見本が並ぶデザイナーの机"
         },
         "linkLabel": "",

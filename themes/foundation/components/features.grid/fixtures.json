@@ -362,7 +362,7 @@
           "id": "c1",
           "icon": "compass",
           "image": {
-            "assetId": "a_studio",
+            "assetId": "@media:studio",
             "alt": "Material samples on a studio table"
           },
           "title": "Design consultation",
@@ -377,7 +377,7 @@
           "id": "c2",
           "icon": "ruler",
           "image": {
-            "assetId": "a_kitchen",
+            "assetId": "@media:kitchen",
             "alt": "A kitchen with timber cabinets"
           },
           "title": "Kitchens",
@@ -411,7 +411,7 @@
           "id": "m1",
           "icon": "users",
           "image": {
-            "assetId": "a_person1",
+            "assetId": "@media:person-1",
             "alt": "Hannah Wells"
           },
           "title": "Hannah Wells",
@@ -426,7 +426,7 @@
           "id": "m2",
           "icon": "users",
           "image": {
-            "assetId": "a_person2",
+            "assetId": "@media:person-2",
             "alt": "Marcus Lee"
           },
           "title": "Marcus Lee",

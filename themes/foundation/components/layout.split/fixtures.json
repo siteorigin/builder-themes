@@ -992,7 +992,7 @@
         {
           "kind": "image",
           "image": {
-            "assetId": "a_kitchen",
+            "assetId": "@media:kitchen",
             "alt": "A calm kitchen with timber cabinets and a stone worktop"
           },
           "styles": {

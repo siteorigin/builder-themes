@@ -15,7 +15,7 @@
         "target": "https://example.com/about"
       },
       "image": {
-        "assetId": "a_hero",
+        "assetId": "@media:hero",
         "alt": "A bright living room with oak furniture and linen curtains"
       }
     }
@@ -36,7 +36,7 @@
         "target": "https://example.com/hours"
       },
       "image": {
-        "assetId": "a_kitchen",
+        "assetId": "@media:kitchen",
         "alt": "A calm kitchen with timber cabinets and a stone worktop"
       }
     },
@@ -60,7 +60,7 @@
         "target": "https://example.com/register"
       },
       "image": {
-        "assetId": "a_reading",
+        "assetId": "@media:reading",
         "alt": "A reading corner with an armchair and shelves of books"
       }
     }
@@ -77,7 +77,7 @@
       },
       "secondaryLabel": "",
       "image": {
-        "assetId": "a_studio",
+        "assetId": "@media:studio",
         "alt": "Material samples and drawings spread across a studio table"
       }
     }
@@ -99,7 +99,7 @@
         "target": "https://example.com/about"
       },
       "image": {
-        "assetId": "a_hero",
+        "assetId": "@media:hero",
         "alt": "غرفة معيشة مشرقة بأثاث من خشب البلوط"
       }
     }
@@ -121,7 +121,7 @@
         "target": "https://example.com/about"
       },
       "image": {
-        "assetId": "a_hero",
+        "assetId": "@media:hero",
         "alt": "オーク材の家具とリネンのカーテンがある明るいリビング"
       }
     }

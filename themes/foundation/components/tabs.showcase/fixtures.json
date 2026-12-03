@@ -23,7 +23,7 @@
             "target": "https://example.com/projects"
           },
           "image": {
-            "assetId": "a_studio",
+            "assetId": "@media:studio",
             "alt": "Material samples and drawings spread across a studio table"
           }
         },
@@ -48,7 +48,7 @@
             "target": ""
           },
           "image": {
-            "assetId": "a_kitchen",
+            "assetId": "@media:kitchen",
             "alt": "A calm kitchen with timber cabinets and a stone worktop"
           }
         },
@@ -73,7 +73,7 @@
             "target": ""
           },
           "image": {
-            "assetId": "a_reading",
+            "assetId": "@media:reading",
             "alt": "A reading corner with an armchair and shelves of books"
           }
         }
@@ -107,7 +107,7 @@
             "target": "https://example.com/book"
           },
           "image": {
-            "assetId": "a_person1",
+            "assetId": "@media:person-1",
             "alt": "Portrait of Hannah Wells, physiotherapist"
           }
         },
@@ -132,7 +132,7 @@
             "target": ""
           },
           "image": {
-            "assetId": "a_person2",
+            "assetId": "@media:person-2",
             "alt": "Portrait of Marcus Lee, physiotherapist"
           }
         },
@@ -157,7 +157,7 @@
             "target": ""
           },
           "image": {
-            "assetId": "a_person3",
+            "assetId": "@media:person-3",
             "alt": "Portrait of Sofia Alvarez, rehabilitation lead"
           }
         }
@@ -418,7 +418,7 @@
             "target": "https://example.com/design"
           },
           "image": {
-            "assetId": "a_hero",
+            "assetId": "@media:hero",
             "alt": "A bright living room with oak furniture"
           }
         },
@@ -503,7 +503,7 @@
             "target": "https://example.com/projects"
           },
           "image": {
-            "assetId": "a_studio",
+            "assetId": "@media:studio",
             "alt": "عينات مواد ورسومات على طاولة المكتب"
           }
         },
@@ -528,7 +528,7 @@
             "target": ""
           },
           "image": {
-            "assetId": "a_kitchen",
+            "assetId": "@media:kitchen",
             "alt": "مطبخ هادئ بخزائن خشبية وسطح من الحجر"
           }
         },
@@ -553,7 +553,7 @@
             "target": ""
           },
           "image": {
-            "assetId": "a_reading",
+            "assetId": "@media:reading",
             "alt": "ركن قراءة فيه كرسي ورفوف كتب"
           }
         }
@@ -588,7 +588,7 @@
             "target": ""
           },
           "image": {
-            "assetId": "a_studio",
+            "assetId": "@media:studio",
             "alt": "机に広げた素材見本と図面"
           }
         },
@@ -613,7 +613,7 @@
             "target": ""
           },
           "image": {
-            "assetId": "a_kitchen",
+            "assetId": "@media:kitchen",
             "alt": "木の収納と石の天板のある落ち着いたキッチン"
           }
         },
@@ -638,7 +638,7 @@
             "target": ""
           },
           "image": {
-            "assetId": "a_reading",
+            "assetId": "@media:reading",
             "alt": "肘掛け椅子と本棚のある読書コーナー"
           }
         }
