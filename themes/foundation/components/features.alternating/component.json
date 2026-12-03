@@ -145,7 +145,7 @@
 						"alt": ""
 					},
 					"side": "end",
-					"linkLabel": "What the visit covers",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""

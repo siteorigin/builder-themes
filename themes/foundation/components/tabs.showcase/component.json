@@ -242,7 +242,7 @@
 							]
 						}
 					],
-					"actionLabel": "See recent projects",
+					"actionLabel": "",
 					"actionLink": {
 						"type": "none",
 						"target": ""

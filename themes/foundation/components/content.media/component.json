@@ -130,7 +130,7 @@
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
-			"default": "Book a first visit",
+			"default": "",
 			"group": "Actions"
 		},
 		"actionLink": {
@@ -145,7 +145,7 @@
 		"linkLabel": {
 			"type": "string",
 			"label": "Text link label",
-			"default": "More about us",
+			"default": "",
 			"group": "Actions"
 		},
 		"link": {

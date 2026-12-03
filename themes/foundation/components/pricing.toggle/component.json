@@ -156,7 +156,7 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": "Get started"
+					"default": ""
 				},
 				"actionLink": {
 					"type": "link",

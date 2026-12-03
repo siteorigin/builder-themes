@@ -1,0 +1,384 @@
+{
+  "portraits": {
+    "props": {
+      "items": [
+        {
+          "quote": "We had three builders price the drawings, and their figures came back within two per cent of each other. On our last renovation they were thousands apart. That is what the design fee paid for.",
+          "name": "Amelia Hart",
+          "role": "Homeowner, Ashford",
+          "source": "Client survey, March 2026",
+          "portrait": {
+            "assetId": "@media:person-1",
+            "alt": ""
+          },
+          "featured": true
+        },
+        {
+          "quote": "The fee we agreed at the first meeting was the fee on the final invoice.",
+          "name": "Daniel Okafor",
+          "role": "Owner, Copperline Café",
+          "source": "Client survey, January 2026",
+          "portrait": {
+            "assetId": "@media:person-2",
+            "alt": ""
+          }
+        },
+        {
+          "quote": "Eight weeks from the first site visit to final drawings, which is what they told us at the start.",
+          "name": "Priya Raman",
+          "role": "Founder, Fernhill Yoga",
+          "source": "Email to the studio, May 2026",
+          "portrait": {
+            "assetId": "@media:person-3",
+            "alt": ""
+          }
+        },
+        {
+          "quote": "They asked how we actually cook before drawing a single cupboard. The kitchen works because of it.",
+          "name": "Ruth Avery",
+          "role": "Homeowner, Millbrook",
+          "source": "Client survey, April 2026",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          }
+        },
+        {
+          "quote": "Calm, organised and honest about what our budget could and could not do.",
+          "name": "Sofia Brennan",
+          "role": "Practice manager, Old Mill Physio",
+          "source": "Client survey, February 2026",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          }
+        }
+      ]
+    }
+  },
+  "clinic-no-portraits": {
+    "props": {
+      "eyebrow": "Patient feedback",
+      "heading": "What patients tell us after the first visit",
+      "lead": "Sample feedback for a fictional practice, Merri Creek Dental, published with each patient's first name and suburb.",
+      "items": [
+        {
+          "quote": "I'd put off a check-up for three years. The hygienist explained every step before she did it, and I was in and out in forty minutes.",
+          "name": "Grace",
+          "role": "Patient since 2024, Brunswick",
+          "source": "Feedback form, June 2026",
+          "featured": true
+        },
+        {
+          "quote": "They answered the phone on a Saturday when my son chipped a tooth, and saw us that morning.",
+          "name": "Ahmed",
+          "role": "Parent, Coburg",
+          "source": "Feedback form, May 2026"
+        },
+        {
+          "quote": "Clear prices before any treatment. The quote for my crown was the amount I paid.",
+          "name": "Liz",
+          "role": "Patient since 2019, Northcote",
+          "source": "Feedback form, April 2026"
+        },
+        {
+          "quote": "The reminder texts come a week ahead and again the day before. I haven't missed an appointment since I joined.",
+          "name": "Peter",
+          "role": "Patient, Fitzroy North",
+          "source": "Feedback form, April 2026"
+        },
+        {
+          "quote": "Dr Nguyen took the time to show me the X-ray and talked through two options, including waiting. No pressure either way.",
+          "name": "Rosa",
+          "role": "Patient since 2021, Brunswick East",
+          "source": "Feedback form, March 2026"
+        }
+      ]
+    },
+    "variants": {
+      "tone": "default"
+    }
+  },
+  "six-even": {
+    "props": {
+      "eyebrow": "Customer notes",
+      "heading": "What regulars say about the bakery",
+      "lead": "Sample quotes for a fictional bakery and café.",
+      "items": [
+        {
+          "quote": "The rye is the only bread my father will eat now.",
+          "name": "Hannah Cole",
+          "role": "Regular since 2022"
+        },
+        {
+          "quote": "I order a loaf the night before and it is on the counter with my name on it at seven. It has never once not been there.",
+          "name": "Marcus Lee",
+          "role": "Regular, Mill Lane"
+        },
+        {
+          "quote": "Good coffee, no fuss, and they remember how I take it.",
+          "name": "Jo Li",
+          "role": "Lives around the corner"
+        },
+        {
+          "quote": "They baked our wedding loaves, forty of them, and delivered them warm to a field two villages away.",
+          "name": "Isla and Ben Hart",
+          "role": "Married in June 2026"
+        },
+        {
+          "quote": "Pastries sell out by ten, which is the right amount of pastries.",
+          "name": "Tom Becker",
+          "role": "Owner, Becker Bikes next door"
+        },
+        {
+          "quote": "The staff explained which loaves were made without seeds without making it a big deal.",
+          "name": "Priya Nair",
+          "role": "Allergic to sesame"
+        }
+      ]
+    },
+    "variants": {
+      "tone": "default"
+    }
+  },
+  "dark": {
+    "props": {
+      "items": [
+        {
+          "quote": "We had three builders price the drawings, and their figures came back within two per cent of each other. On our last renovation they were thousands apart. That is what the design fee paid for.",
+          "name": "Amelia Hart",
+          "role": "Homeowner, Ashford",
+          "source": "Client survey, March 2026",
+          "portrait": {
+            "assetId": "@media:person-1",
+            "alt": ""
+          },
+          "featured": true
+        },
+        {
+          "quote": "The fee we agreed at the first meeting was the fee on the final invoice.",
+          "name": "Daniel Okafor",
+          "role": "Owner, Copperline Café",
+          "source": "Client survey, January 2026",
+          "portrait": {
+            "assetId": "@media:person-2",
+            "alt": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "two-items": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Two gardens, one season",
+      "lead": "Sample quotes for a fictional garden service.",
+      "items": [
+        {
+          "quote": "They planted in October and by May the whole slope had filled in. No bare soil anywhere.",
+          "name": "Nadia Shah",
+          "role": "Garden owner, Westbury"
+        },
+        {
+          "quote": "A drawn plan, a fixed quote, and a crew that turned up on the day it said. I have used three garden firms and this is the first that did all three.",
+          "name": "Colin Moore",
+          "role": "Garden owner, Hill Top"
+        }
+      ]
+    },
+    "variants": {
+      "tone": "default"
+    }
+  },
+  "single": {
+    "props": {
+      "eyebrow": "",
+      "heading": "From a client",
+      "lead": "A sample quote for a fictional studio.",
+      "items": [
+        {
+          "quote": "We had three builders price the drawings, and their figures came back within two per cent of each other. That is what the design fee paid for.",
+          "name": "Amelia Hart",
+          "role": "Homeowner, Ashford"
+        }
+      ]
+    }
+  },
+  "long-content": {
+    "props": {
+      "eyebrow": "Client notes from homeowners, cafés, clinics, studios and small offices across the county",
+      "heading": "What a long renovation looked like from the inside, in the words of the people who lived through it",
+      "items": [
+        {
+          "quote": "We lived in the house the whole way through, with two children and a dog, and I expected it to be miserable. It wasn't. Every Friday we got a one-page note saying what had been done, what was next, and anything we needed to decide, and the decisions always came with a recommendation. By the end I trusted the recommendation more than I trusted myself.",
+          "name": "Maximiliane Oberhauser-Castellanos",
+          "role": "Homeowner and director of programme management, Coldharbour Energy Transition Partners",
+          "source": "Interview with the studio, 14 May 2026",
+          "featured": true
+        },
+        {
+          "quote": "Exactly as described.",
+          "name": "Jo Li",
+          "role": ""
+        },
+        {
+          "quote": "The shared drawings link looked like https://studio.example/projects/old-mill-physio-ground-floor-final-v3 and it still opened on my phone on site.",
+          "name": "Sofia Brennan",
+          "role": "Practice manager, Old Mill Physio",
+          "source": "Email, March 2026"
+        },
+        {
+          "quote": "Clear, kind and on time.",
+          "name": "Tom Becker",
+          "role": "Owner, Becker Bikes"
+        },
+        {
+          "quote": "They found us a joiner who could match the 1930s skirting boards, which three other firms told us was impossible.",
+          "name": "Ruth Avery",
+          "role": "Homeowner, Millbrook"
+        }
+      ]
+    }
+  },
+  "max": {
+    "props": {
+      "items": [
+        {
+          "quote": "The fee we agreed at the first meeting was the fee on the final invoice.",
+          "name": "Daniel Okafor",
+          "role": "Owner, Copperline Café"
+        },
+        {
+          "quote": "Eight weeks from the first site visit to final drawings, which is what they told us at the start.",
+          "name": "Priya Raman",
+          "role": "Founder, Fernhill Yoga"
+        },
+        {
+          "quote": "They asked how we actually cook before drawing a single cupboard.",
+          "name": "Ruth Avery",
+          "role": "Homeowner, Millbrook"
+        },
+        {
+          "quote": "Calm, organised and honest about our budget.",
+          "name": "Sofia Brennan",
+          "role": "Practice manager, Old Mill Physio"
+        },
+        {
+          "quote": "The lighting plan alone was worth the fee.",
+          "name": "Amelia Hart",
+          "role": "Homeowner, Ashford"
+        },
+        {
+          "quote": "They talked us out of the extension and into a better layout. Cheaper, and better.",
+          "name": "Nadia Shah",
+          "role": "Homeowner, Westbury"
+        },
+        {
+          "quote": "Drawings our builder could actually price.",
+          "name": "Colin Moore",
+          "role": "Homeowner, Hill Top"
+        },
+        {
+          "quote": "Patient with every one of our questions, including the repeated ones.",
+          "name": "Isla Hart",
+          "role": "Homeowner, Old Mill"
+        },
+        {
+          "quote": "The reading room is the best room in the house now.",
+          "name": "Ben Hart",
+          "role": "Homeowner, Old Mill"
+        },
+        {
+          "quote": "Our clinic finally feels calm to wait in.",
+          "name": "Rosa Grant",
+          "role": "Owner, Grant Physiotherapy"
+        },
+        {
+          "quote": "Every visitor asks who designed the studio.",
+          "name": "Hannah Cole",
+          "role": "Founder, Cole Ceramics"
+        },
+        {
+          "quote": "Fixed fee, fixed dates, and both held.",
+          "name": "Marcus Lee",
+          "role": "Director, Lee Architects"
+        }
+      ]
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "آراء العملاء",
+      "heading": "ما يقوله العملاء بعد أن يغادر البنّاؤون",
+      "lead": "اقتباسات توضيحية لاستوديو افتراضي. استبدلها بكلمات عملائك، واذكر مصدر كل منها.",
+      "items": [
+        {
+          "quote": "طلبنا من ثلاثة مقاولين تسعير الرسومات، فجاءت أسعارهم متقاربة بفارق اثنين في المئة فقط. في تجديدنا السابق كان الفرق بالآلاف.",
+          "name": "أميليا هارت",
+          "role": "صاحبة منزل، آشفورد",
+          "featured": true
+        },
+        {
+          "quote": "الأتعاب التي اتفقنا عليها في الاجتماع الأول هي نفسها في الفاتورة النهائية.",
+          "name": "دانيال أوكافور",
+          "role": "صاحب مقهى كوبرلاين"
+        },
+        {
+          "quote": "ثمانية أسابيع من أول زيارة للموقع حتى الرسومات النهائية، كما وعدونا في البداية.",
+          "name": "بريا رامان",
+          "role": "مؤسسة فيرنهيل يوغا"
+        },
+        {
+          "quote": "سألونا كيف نطبخ فعلاً قبل أن يرسموا خزانة واحدة.",
+          "name": "روث أفيري",
+          "role": "صاحبة منزل، ميلبروك"
+        },
+        {
+          "quote": "هادئون ومنظمون وصادقون بشأن ما تسمح به ميزانيتنا.",
+          "name": "صوفيا برينان",
+          "role": "مديرة عيادة أولد ميل"
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "お客様の声",
+      "heading": "工事が終わったあとに、お客様が語ること",
+      "lead": "架空のスタジオのための見本の声です。実際のお客様の言葉に差し替え、それぞれの出典を添えてください。",
+      "items": [
+        {
+          "quote": "3社の施工会社に図面の見積もりを依頼したところ、金額の差はわずか2パーセントでした。前回のリフォームでは数十万円も違ったのに。",
+          "name": "岡田 真理",
+          "role": "住宅オーナー",
+          "featured": true
+        },
+        {
+          "quote": "最初の打ち合わせで決めた料金が、そのまま最後の請求額でした。",
+          "name": "佐藤 健",
+          "role": "カフェ経営"
+        },
+        {
+          "quote": "最初の現地調査から最終図面まで8週間。最初に聞いたとおりでした。",
+          "name": "ブラント 愛子",
+          "role": "ヨガスタジオ代表"
+        },
+        {
+          "quote": "棚を一つ描く前に、私たちが実際にどう料理するかを聞いてくれました。",
+          "name": "岡本 大輔",
+          "role": "住宅オーナー"
+        },
+        {
+          "quote": "落ち着いていて、予算でできることとできないことを正直に話してくれました。",
+          "name": "リンドクヴィスト 花",
+          "role": "クリニック事務長"
+        }
+      ]
+    }
+  }
+}

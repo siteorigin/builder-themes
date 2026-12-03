@@ -10,10 +10,11 @@
  */
 import { renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { buildPack, writeRelease } from '@builder/main/packs/build';
+import { writeRelease } from '@builder/main/packs/build';
 import { loadPackDir } from '@builder/main/packs/loader';
 import { renderPreviews } from '@builder-scripts/packs/previews';
 import { THEMES } from '../themes/index';
+import { releaseOf } from '../shared/release';
 
 const root = process.cwd();
 const args = process.argv.slice(2);
@@ -24,13 +25,14 @@ const started = Date.now();
 const selected = THEMES.filter((t) => !only || t.id === only);
 if (!selected.length) throw new Error(`No theme has the ID "${only}".`);
 for (const authored of selected) {
-  const { pack, files } = buildPack(authored, root);
-  const { previews, bytes, drawn } = noPreviews
+  const { pack, files, bytes: media } = await releaseOf(authored, root);
+  const { previews, bytes: thumbs, drawn } = noPreviews
     ? { previews: undefined, bytes: new Map<string, Buffer>(), drawn: 0 }
     : await renderPreviews(pack, files, join(root, '.tmp', 'pack-previews'), { require: requirePreviews });
   const dir = join(root, 'dist', authored.devOnly ? 'packs-dev' : 'packs');
   // Named after the pack, as the loader requires, inside a folder the app skips.
   const stage = join(dir, '.staging', pack.id);
+  const bytes = new Map([...media, ...thumbs]);
   const digest = writeRelease(stage, { ...pack, ...(previews ? { previews } : {}) }, files, bytes);
   // The release must load exactly as the app will load it, or it is not put in place.
   await loadPackDir(stage, { dir, source: 'bundled' }).catch((e: Error) => {
@@ -40,6 +42,6 @@ for (const authored of selected) {
   rmSync(join(dir, pack.id), { recursive: true, force: true });
   renameSync(stage, join(dir, pack.id));
   rmSync(join(dir, '.staging'), { recursive: true, force: true });
-  console.log(`${pack.id} ${pack.version}: ${files.size} font files, ${bytes.size} previews (${drawn} drawn), digest ${digest.slice(0, 12)}`);
+  console.log(`${pack.id} ${pack.version}: ${files.size} font files, ${media.size} sample pictures, ${thumbs.size} previews (${drawn} drawn), digest ${digest.slice(0, 12)}`);
 }
 console.log(`Themes built in ${((Date.now() - started) / 1000).toFixed(1)}s.`);

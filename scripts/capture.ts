@@ -5,33 +5,38 @@
  *
  *   npm run capture -- --component hero.split                     Foundation: default + each variant option + fixtures
  *   npm run capture -- --component hero.split --theme foundation-alt   the switching fixture instead
- *   npm run capture -- --starter business --theme foundation      every page of a starter site
+ *   npm run capture -- --starter business --theme foundation      every page of a site kit (or blank, showcase)
  *   npm run capture -- ... --widths 360,1280                      other widths
  *   npm run capture -- ... --states                               also hover and focus of the first link or button
  *
- * Fixtures can use the Builder's sample photos by asset ID (`a_hero`, `a_studio`, ...: STARTER_ASSETS in
- * builder/src/catalogue/starters.ts). Fixtures for a component live in `catalogue/fixtures/<componentId>.json`: `{ "<name>": { "props": {...},
- * "variants": {"<axis>": "<option>"} } }`, with optional `overrides` (the placement's own styles by part, such as a
- * background image on `root`), `slots` (content for the component's slots) and `after` (sections placed after it on the
- * page), each a list of component placements or element nodes (see PageEntry). Every shipped
- * theme shares the contract, so fixtures are theme-independent.
+ * Fixtures can show the theme's sample pictures as `@media:<id>` (`@media:hero`, `@media:studio`, ...: the theme's
+ * media/index.ts). Fixtures for a component live beside it, in
+ * `themes/<theme>/components/<componentId>/fixtures.json`: `{ "<name>": { "props": {...}, "variants": {"<axis>":
+ * "<option>"} } }`, with optional `overrides` (the placement's own styles by part, such as a background image on
+ * `root`), `slots` (content for the component's slots) and `after` (sections placed after it on the page), each a list
+ * of component placements or element nodes (see PageEntry). Each theme owns its components' fixtures; the development
+ * fixture, which adopts Foundation's components, is captured with Foundation's.
  *
  * The page bundling mirrors `bundlePages` in the Builder's scripts/packs/previews.ts, which is not exported.
  */
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import sharp from 'sharp';
 import { compile } from 'svelte/compiler';
 import { build, type Rolldown } from 'vite';
 import type { GraphNode, ProjectState, ResponsiveStyles } from '@shared/types';
 import { registerPacks } from '@catalogue/index';
-import { createStarterState, STARTER_ASSETS, type StarterId } from '@catalogue/starters';
+import { createStarterState, type StarterId } from '@catalogue/starters';
+import { resolveRefs } from '@engine/theme-content';
+import { provisionalSamples } from '@engine/site-kits';
 import { installComponent, makeInstance } from '@engine/install';
 import { STYLES_DIR, generateProject, pageFile } from '@generator/index';
-import { buildPack } from '@builder/main/packs/build';
-import { THEMES } from '../themes/index';
+import type { ThemePack } from '@catalogue/pack';
+import { ADOPTED_COMPONENTS, THEMES } from '../themes/index';
+import { loadFixtures as fixturesOf } from '../shared/fixtures';
+import { sampleFiles } from '../shared/media';
+import { packOf } from '../shared/release';
 
 const ORIGIN = 'http://capture.local';
 const GEN = '\0gen:';
@@ -71,23 +76,20 @@ interface Case {
 }
 const RTL = new Set(['ar', 'he', 'fa', 'ur', 'yi']);
 
-function loadFixtures(id: string): Record<string, Fixture> {
-  const file = join(root, 'catalogue', 'fixtures', `${id}.json`);
-  return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Record<string, Fixture>) : {};
-}
 
 /** A project holding one page per case: the component's defaults, each variant option, then each fixture. */
-async function componentProject(themeId: string, id: string): Promise<{ state: ProjectState; cases: Case[] }> {
+async function componentProject(pack: ThemePack, id: string): Promise<{ state: ProjectState; cases: Case[] }> {
+  const themeId = pack.id;
   const state = createStarterState('blank', 'Studio', false, themeId);
-  state.site.themeId = themeId;
-  // Fixtures can show the sample photos by their asset IDs (a_hero, a_studio, a_kitchen, ...: see STARTER_ASSETS).
-  await addStarterAssets(state);
+  // Fixtures show the theme's sample pictures as `@media:<id>`, recorded as a site kit records them.
+  provisionalSamples(state, pack, (pack.media ?? []).map((m) => m.id));
+  const resolve = (props: Record<string, unknown> = {}) => resolveRefs(state, pack, props, {}) as Record<string, unknown>;
   const template = state.pages[state.site.homePageId];
   const def = state.components[installComponent(state, id)];
   const runs: Array<[string, Fixture]> = [['default', {}]];
   for (const [axis, a] of Object.entries(def.variantAxes ?? {}))
     for (const option of Object.keys(a.options)) if (option !== a.default) runs.push([`${axis}-${option}`, { variants: { [axis]: option } }]);
-  runs.push(...Object.entries(loadFixtures(id)));
+  runs.push(...Object.entries(fixturesOf<Fixture>(root, themeId, id, ADOPTED_COMPONENTS[themeId])));
   const cases: Case[] = [];
   for (const [name, f] of runs) {
     const pageId = `pg_capture${cases.length}`;
@@ -98,16 +100,16 @@ async function componentProject(themeId: string, id: string): Promise<{ state: P
       const id = `n_fx${cases.length}x${n++}`;
       if ('component' in entry && typeof entry.component === 'string') {
         const placed = entry as { component: string; props?: Record<string, unknown>; variants?: Record<string, string>; overrides?: Record<string, ResponsiveStyles>; slots?: Record<string, PageEntry[]> };
-        const child = makeInstance(state.components[installComponent(state, placed.component)], placed.props ?? {}, placed.variants);
+        const child = makeInstance(state.components[installComponent(state, placed.component)], resolve(placed.props), placed.variants);
         nodes[id] = { ...child, id, ...(placed.overrides ? { overrides: placed.overrides } : {}), ...(placed.slots ? { slots: Object.fromEntries(Object.entries(placed.slots).map(([k, v]) => [k, v.map(add)])) } : {}) };
       } else {
-        const { children, ...rest } = entry as { children?: PageEntry[] } & Record<string, unknown>;
+        const { children, ...rest } = resolve(entry as Record<string, unknown>) as { children?: PageEntry[] } & Record<string, unknown>;
         nodes[id] = { ...rest, id, ...(children ? { children: children.map(add) } : {}) } as unknown as GraphNode;
       }
       return id;
     };
-    const node = makeInstance(def, f.props ?? {}, f.variants);
-    if (f.overrides) node.overrides = f.overrides;
+    const node = makeInstance(def, resolve(f.props), f.variants);
+    if (f.overrides) node.overrides = resolve(f.overrides) as Record<string, ResponsiveStyles>;
     if (f.slots) node.slots = Object.fromEntries(Object.entries(f.slots).map(([k, v]) => [k, v.map(add)]));
     nodes[node.id] = node;
     const rootIds = [node.id, ...(f.after ?? []).map(add)];
@@ -118,21 +120,8 @@ async function componentProject(themeId: string, id: string): Promise<{ state: P
   return { state, cases };
 }
 
-const STARTER_ASSET_DIR = join(root, 'builder', 'resources', 'starter-assets');
-
-/** The sample photos as the app records them when it creates a project (originals only, no responsive copies). */
-async function addStarterAssets(state: ProjectState): Promise<void> {
-  for (const a of STARTER_ASSETS) {
-    const abs = join(STARTER_ASSET_DIR, a.source);
-    if (!existsSync(abs)) continue;
-    const { width, height } = await sharp(abs).metadata();
-    state.assets.assets[a.id] = { id: a.id, name: a.name, file: `static/images/${a.source}`, mime: 'image/jpeg', bytes: readFileSync(abs).length, width, height, hash: a.id, kind: 'image', createdAt: '2026-01-01T00:00:00.000Z' };
-  }
-}
-
 async function starterProject(themeId: string, id: StarterId): Promise<{ state: ProjectState; cases: Case[] }> {
   const state = createStarterState(id, 'Studio', true, themeId);
-  await addStarterAssets(state);
   return { state, cases: state.site.pageOrder.map((pageId) => ({ name: state.pages[pageId].route.replace(/^\/|\/$/g, '') || 'home', pageId })) };
 }
 
@@ -197,14 +186,15 @@ const { chromium } = await import('playwright');
 const browser = await chromium.launch();
 try {
   for (const theme of themes) {
-    const { pack, files } = buildPack(theme, root);
-    registerPacks(THEMES.map((t) => (t.id === pack.id ? pack : buildPack(t, root).pack)));
-    const { state, cases } = componentId ? await componentProject(theme.id, componentId) : await starterProject(theme.id, starter!);
+    const { pack, files } = packOf(theme, root);
+    registerPacks(THEMES.map((t) => (t.id === pack.id ? pack : packOf(t, root).pack)));
+    const { state, cases } = componentId ? await componentProject(pack, componentId) : await starterProject(theme.id, starter!);
     const generated = generateProject(state);
     const css = ['tokens.css', 'theme.css', 'components.css', 'site.css'].map((f) => generated.get(`${STYLES_DIR}/${f}`) ?? '').join('\n');
     const { module, dir } = await bundlePages(generated, cases.map((c) => pageFile(state.pages[c.pageId])));
     const fonts = new Map([...files].filter(([rel]) => rel.startsWith('fonts/')).map(([rel, abs]) => [rel.slice('fonts/'.length), readFileSync(abs)]));
-    const images = new Map(existsSync(STARTER_ASSET_DIR) ? readdirSync(STARTER_ASSET_DIR).map((f) => [f, join(STARTER_ASSET_DIR, f)] as const) : []);
+    // The sample pictures' records name the release's WebP copies; their source photos stand in for them.
+    const images = sampleFiles(pack.id, theme.media);
     const out = join(root, '.tmp', 'captures', theme.id, (componentId ?? `starter-${starter}`).replace(/[^a-z0-9.-]/gi, '-'));
     rmSync(out, { recursive: true, force: true });
     mkdirSync(out, { recursive: true });
@@ -218,7 +208,7 @@ try {
       if (url.pathname === '/page.html') return route.fulfill({ contentType: 'text/html; charset=utf-8', body: current });
       const font = url.pathname.startsWith('/fonts/') ? fonts.get(url.pathname.slice('/fonts/'.length)) : undefined;
       if (font) return route.fulfill({ contentType: 'font/woff2', body: font });
-      // Sample photos: served by file name, whatever folder the generated site puts them in.
+      // Sample pictures: served by file name, whatever folder the generated site puts them in.
       const image = images.get(posix.basename(url.pathname));
       if (image) return route.fulfill({ path: image });
       missing.add(url.pathname);

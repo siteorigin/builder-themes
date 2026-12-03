@@ -84,8 +84,7 @@
 		"linkLabel": {
 			"type": "string",
 			"label": "Link label",
-			"default": "What the visit covers",
-			"sampleDefault": true
+			"default": ""
 		},
 		"link": {
 			"type": "link",

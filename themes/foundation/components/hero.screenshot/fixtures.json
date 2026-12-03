@@ -1,0 +1,103 @@
+{
+  "photo": {
+    "props": {
+      "eyebrow": "The design pack",
+      "heading": "Every room drawn, specified and priced before work begins",
+      "lead": "One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.",
+      "primaryLabel": "Book a consultation",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See a sample pack",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": { "assetId": "@media:studio", "alt": "A floor plan laid out with fabric, timber and stone samples for one room" },
+      "frameTitle": "Sample design pack · Living room",
+      "caption": "Pages from a sample pack. The project shown is illustrative."
+    }
+  },
+  "kitchen-plain": {
+    "props": {
+      "eyebrow": "Joinery workshop",
+      "heading": "Kitchens made in oak and ash, twelve miles from your door",
+      "lead": "Every cabinet is built to your room’s measurements in our workshop on Station Road, finished by hand and fitted by the people who made it.",
+      "primaryLabel": "Arrange a measuring visit",
+      "primaryLink": { "type": "url", "target": "https://example.com/visit" },
+      "secondaryLabel": "Price guide",
+      "secondaryLink": { "type": "url", "target": "https://example.com/prices" },
+      "image": { "assetId": "@media:kitchen", "alt": "An oak kitchen with open shelves, a stone worktop and a brass tap" },
+      "frameTitle": "",
+      "caption": "An oak kitchen with open shelves and a stone worktop, made in the workshop."
+    },
+    "variants": { "frame": "plain" }
+  },
+  "software-no-image": {
+    "props": {
+      "eyebrow": "Clinic diary",
+      "heading": "Appointments, reminders and notes in one calm screen",
+      "lead": "Made for small physiotherapy and osteopathy practices. Patients book online, get a reminder the day before, and you see the week at a glance.",
+      "primaryLabel": "Try it for 30 days",
+      "primaryLink": { "type": "url", "target": "https://example.com/trial" },
+      "secondaryLabel": "Book a walkthrough",
+      "secondaryLink": { "type": "url", "target": "https://example.com/demo" },
+      "image": { "assetId": null, "alt": "The week view: appointments in columns by practitioner" },
+      "frameTitle": "Week of 14 April · Clinic diary",
+      "caption": ""
+    },
+    "variants": { "layout": "centered" }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Secondhand bookshop and reading room, open late on Thursdays and every Sunday afternoon",
+      "heading": "Search thirty thousand secondhand books from your sofa, then come and read the first chapter in ours",
+      "lead": "Our whole stock is catalogued online with photographs of every spine, the condition of each copy and which floor it lives on. Reserve up to five books at once and we’ll hold them at the counter for a week, or ask us to post them anywhere in the country for a flat fee.",
+      "primaryLabel": "Search the catalogue online",
+      "primaryLink": { "type": "url", "target": "https://example.com/catalogue" },
+      "secondaryLabel": "How reservations and postage work",
+      "secondaryLink": { "type": "url", "target": "https://example.com/reservations" },
+      "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+      "frameTitle": "Catalogue · Poetry, first floor, shelves twelve to nineteen",
+      "caption": "The reading room on the first floor, where reserved books wait for you beside the armchair by the window."
+    }
+  },
+  "sparse": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Book a table in two taps",
+      "lead": "",
+      "primaryLabel": "Book a table",
+      "primaryLink": { "type": "url", "target": "https://example.com/book" },
+      "secondaryLabel": "",
+      "image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" },
+      "frameTitle": "",
+      "caption": ""
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "ملف التصميم",
+      "heading": "كل غرفة مرسومة ومحددة ومسعّرة قبل بدء العمل",
+      "lead": "مخططات الأرضيات والواجهات وجدول التشطيبات وقائمة مشتريات بأسعارها، في مكان واحد لتتفق أنت والمقاول والميزانية منذ البداية.",
+      "primaryLabel": "احجز استشارة",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "شاهد ملفاً نموذجياً",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": { "assetId": "@media:studio", "alt": "مخطط أرضية مع عينات من القماش والخشب والحجر لغرفة واحدة" },
+      "frameTitle": "ملف تصميم نموذجي · غرفة المعيشة",
+      "caption": "صفحات من ملف نموذجي. المشروع المعروض للتوضيح فقط."
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "デザインパック",
+      "heading": "工事の前に、すべての部屋を図面と仕様と見積りで",
+      "lead": "平面図、展開図、仕上げ表、価格付きの購入リストを一か所で共有。施主様、施工会社、ご予算が最初から同じ前提に立てます。",
+      "primaryLabel": "相談を予約する",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "サンプルを見る",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": { "assetId": "@media:studio", "alt": "ひと部屋分の布、木材、石のサンプルを並べた平面図" },
+      "frameTitle": "サンプルデザインパック・リビング",
+      "caption": "サンプルパックの一部です。掲載のプロジェクトは説明用です。"
+    }
+  }
+}

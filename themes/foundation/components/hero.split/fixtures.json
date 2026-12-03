@@ -1,0 +1,129 @@
+{
+  "photo": {
+    "props": {
+      "eyebrow": "Interior design studio",
+      "heading": "Calm, considered spaces for everyday life",
+      "lead": "We design homes and small workplaces that feel good to live and work in, with clear plans, honest materials and no surprises.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:hero",
+        "alt": "A bright living room with oak furniture and linen curtains"
+      }
+    }
+  },
+  "photo-media-start": {
+    "props": {
+      "eyebrow": "Bakery and café",
+      "heading": "Bread from the oven at seven, every morning",
+      "lead": "Sourdough, pastries and good coffee on the corner of Mill Lane. Order a loaf the night before and it will be waiting.",
+      "primaryLabel": "Order for tomorrow",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/order"
+      },
+      "secondaryLabel": "Opening hours",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/hours"
+      },
+      "image": {
+        "assetId": "@media:kitchen",
+        "alt": "A calm kitchen with timber cabinets and a stone worktop"
+      }
+    },
+    "variants": {
+      "layout": "media-start"
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Secondhand bookshop and reading room, open late on Thursdays",
+      "heading": "Thirty thousand secondhand books, a quiet reading room and coffee that's better than it needs to be",
+      "lead": "Browse three floors of fiction, history and poetry, settle into an armchair for as long as you like, or ask us to find the out-of-print title you've been looking for. We buy collections too, and we'll come to you.",
+      "primaryLabel": "Search the catalogue online",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      },
+      "secondaryLabel": "Sell us your books",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/register"
+      },
+      "image": {
+        "assetId": "@media:reading",
+        "alt": "A reading corner with an armchair and shelves of books"
+      }
+    }
+  },
+  "single-action": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Portraits for people who hate having their photo taken",
+      "lead": "Relaxed sessions in a quiet studio, with time to warm up and no pressure to perform.",
+      "primaryLabel": "See available dates",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/dates"
+      },
+      "secondaryLabel": "",
+      "image": {
+        "assetId": "@media:studio",
+        "alt": "Material samples and drawings spread across a studio table"
+      }
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "استوديو تصميم داخلي",
+      "heading": "مساحات هادئة ومدروسة للحياة اليومية",
+      "lead": "نصمّم منازل وأماكن عمل صغيرة مريحة للعيش والعمل، بخطط واضحة ومواد صادقة ومن دون مفاجآت.",
+      "primaryLabel": "ابدأ مشروعاً",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "عن الاستوديو",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:hero",
+        "alt": "غرفة معيشة مشرقة بأثاث من خشب البلوط"
+      }
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "インテリアデザインスタジオ",
+      "heading": "毎日の暮らしに、穏やかで考え抜かれた空間を",
+      "lead": "住まいと小さな職場を、明快な計画と誠実な素材で設計します。最初の打ち合わせから引き渡しまで、驚きのない進め方で。",
+      "primaryLabel": "相談を申し込む",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "スタジオについて",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:hero",
+        "alt": "オーク材の家具とリネンのカーテンがある明るいリビング"
+      }
+    }
+  }
+}

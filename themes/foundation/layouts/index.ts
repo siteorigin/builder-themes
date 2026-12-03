@@ -1,0 +1,137 @@
+/**
+ * Foundation's page layouts: whole pages of its sections, offered when a page is added. Each placement gives only what
+ * differs from the component's own defaults (its sample copy stays the component's), `{pageTitle}` is the new page's
+ * title, and `pageLink('<key>')` reaches the project's page at `/<key>/` (`home`: Home), or no link when there is none.
+ *
+ * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name.
+ */
+import type { PageLayout } from '@catalogue/content';
+import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
+import type { ContentBuilder } from '@catalogue/content-dsl';
+import { defaultItems } from '../defaults';
+
+/** A page's own title over its introduction, with nothing else said yet. */
+const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
+
+const muted = { variant: { tone: 'muted' } };
+const dark = { variant: { tone: 'inverse' } };
+
+/**
+ * The sections' buttons. A component starts with none (a button needs a destination, which only the site knows), so
+ * content gives each its label and its natural page ("Book a consultation": Contact, "See recent projects": Work,
+ * "See our packages": Pricing); a site without that page gets no link and no label, so no button goes nowhere.
+ */
+const ctaLinks = { primaryLink: pageLink('contact'), secondaryLabel: 'See our packages', secondaryLink: pageLink('pricing') };
+const heroLinks = { primaryLabel: 'Book a consultation', primaryLink: pageLink('contact'), secondaryLabel: 'See recent projects', secondaryLink: pageLink('work') };
+const mediaLinks = { actionLabel: 'Book a first visit', actionLink: pageLink('contact'), linkLabel: 'More about us', link: pageLink('about') };
+/** The plans' buttons, which start as an email to an example address, go to Contact. */
+const plans = (componentId: 'pricing.plans' | 'pricing.toggle') => ({ plans: defaultItems(componentId, 'plans', () => ({ actionLink: pageLink('contact') })) });
+
+export const FOUNDATION_LAYOUTS: PageLayout[] = [
+  // The page starters every theme offered before layouts: the same sections, in the same order.
+  pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title over a short introduction, ready for its first section.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
+  pageLayout({ id: 'services', name: 'Services', description: 'An introduction, a grid of services and a passage of text on a soft background.', category: 'services', tags: ['services', 'what we do', 'offer'] }, (b) => [
+    intro(b),
+    b.place('features.grid'),
+    b.place('content.text', {}, muted)
+  ]),
+  pageLayout({ id: 'about', name: 'About', description: 'An introduction, the story beside a picture, and the team.', category: 'about', tags: ['about', 'story', 'team', 'who we are'] }, (b) => [
+    intro(b),
+    // Its button and link would have nowhere to go from the About page itself.
+    b.place('content.media', { eyebrow: 'Our story', actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
+    b.place('team.grid', {}, muted)
+  ]),
+  pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, the ways to get in touch, and a contact form.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry'] }, (b) => [
+    intro(b),
+    b.place('contact.details', { eyebrow: '' }),
+    // Not connected to any form service until the author connects it.
+    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, muted)
+  ]),
+  pageLayout({ id: 'pricing', name: 'Pricing', description: 'An introduction, the plans side by side, and the questions people ask about them.', category: 'pricing', tags: ['pricing', 'plans', 'prices', 'packages'] }, (b) => [
+    intro(b),
+    b.place('pricing.plans', { eyebrow: '', ...plans('pricing.plans') }),
+    b.place('faq.list', { eyebrow: '', heading: 'Questions about pricing' }, muted)
+  ]),
+  pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
+
+  // Home pages.
+  pageLayout({ id: 'home-studio', name: 'Home: studio', description: 'A split hero with a picture, services, the story beside a picture, what clients say and a call to action.', category: 'home', tags: ['home', 'studio', 'agency', 'business'] }, (b) => [
+    b.place('hero.split', { ...heroLinks, image: sampleImage('hero') }),
+    b.place('features.grid'),
+    b.place('content.media', { image: sampleImage('studio'), ...mediaLinks }, { variant: { layout: 'media-end' } }),
+    b.place('testimonials.grid'),
+    b.place('cta.banner', ctaLinks)
+  ]),
+  pageLayout({ id: 'home-centered', name: 'Home: centred', description: 'A centred hero on the brand colour, the names you work with, highlights in a bento grid, the numbers, questions and a call to action.', category: 'home', tags: ['home', 'landing', 'centred', 'bold'] }, (b) => [
+    b.place('hero.centered', heroLinks, { variant: { tone: 'brand' } }),
+    b.place('logos.strip'),
+    b.place('features.bento'),
+    b.place('stats.row', {}, dark),
+    b.place('faq.list'),
+    b.place('cta.banner', ctaLinks, muted)
+  ]),
+  pageLayout({ id: 'home-product', name: 'Home: product', description: 'A hero with a screenshot, features in alternating rows, a tour in tabs, plans with a monthly and yearly switch and a call to action.', category: 'home', tags: ['home', 'product', 'software', 'app', 'saas'] }, (b) => [
+    b.place('hero.screenshot', { primaryLabel: 'Book a consultation', primaryLink: pageLink('contact') }),
+    b.place('features.alternating', { items: defaultItems('features.alternating', 'items', (_item, i) => (i === 0 ? { linkLabel: 'What the visit covers', link: pageLink('services') } : {})) }),
+    b.place('tabs.showcase', { tabs: defaultItems('tabs.showcase', 'tabs', (_tab, i) => (i === 0 ? { actionLabel: 'See recent projects', actionLink: pageLink('work') } : {})) }, muted),
+    b.place('pricing.toggle', plans('pricing.toggle')),
+    b.place('cta.banner', ctaLinks, dark)
+  ]),
+
+  // Other kinds of page.
+  pageLayout({ id: 'landing', name: 'Landing page', description: 'A focused page for one offer: a centred hero, how it works, what people say, the plans, questions and one call to action. No shared menu.', category: 'landing', tags: ['landing', 'campaign', 'offer', 'launch'], showHeader: false }, (b) => [
+    // A page of its own, without the shared menu: its buttons go to its plans, and the plans to Contact.
+    b.place('hero.centered', { primaryLabel: 'See the plans', primaryLink: { type: 'anchor', target: 'plans' } }, { variant: { tone: 'brand' } }),
+    b.place('content.steps'),
+    b.place('testimonials.grid'),
+    b.place('pricing.plans', plans('pricing.plans'), { anchor: 'plans' }),
+    b.place('faq.list', {}, muted),
+    b.place('cta.banner', { primaryLabel: 'See the plans', primaryLink: { type: 'anchor', target: 'plans' }, secondaryLabel: '' }, dark)
+  ]),
+  pageLayout({ id: 'process', name: 'How we work', description: 'An introduction, the steps of the work with a picture for each, the questions people ask and a call to action.', category: 'services', tags: ['process', 'how it works', 'method', 'steps'] }, (b) => [
+    intro(b),
+    b.place('content.steps', { actionLabel: 'Book a home visit', actionLink: pageLink('contact') }),
+    b.place('content.steps-media', {}, muted),
+    b.place('faq.list'),
+    b.place('cta.banner', ctaLinks, dark)
+  ]),
+  pageLayout({ id: 'team', name: 'Team', description: 'An introduction, the people, a passage about how they work together and a call to action.', category: 'team', tags: ['team', 'people', 'staff', 'who we are'] }, (b) => [
+    intro(b),
+    b.place('team.grid'),
+    b.place('content.text', {}, muted),
+    b.place('cta.banner', ctaLinks)
+  ]),
+  pageLayout({ id: 'portfolio', name: 'Portfolio', description: 'An introduction, a gallery of work, projects in alternating rows and a call to action.', category: 'portfolio', tags: ['portfolio', 'work', 'projects', 'gallery', 'case studies'] }, (b) => [
+    intro(b),
+    b.place('media.gallery', {
+      images: [
+        { image: sampleImage('kitchen'), caption: 'Kitchen', action: 'image' },
+        { image: sampleImage('bedroom'), caption: 'Bedroom', action: 'image' },
+        { image: sampleImage('reading'), caption: 'Reading room', action: 'image' },
+        { image: sampleImage('dining'), caption: 'Dining room', action: 'image' }
+      ]
+    }),
+    b.place('features.alternating', { items: defaultItems('features.alternating', 'items', (_item, i) => (i === 0 ? { linkLabel: 'What the visit covers', link: pageLink('services') } : {})) }, muted),
+    b.place('cta.banner', ctaLinks)
+  ]),
+  pageLayout({ id: 'legal', name: 'Policy', description: 'A plain page for a privacy policy, terms or another policy: the title and the text in one reading column.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal', 'cookies'] }, (b) => [
+    intro(b),
+    b.place('content.text', {
+      eyebrow: '',
+      heading: '',
+      body: [
+        '## Who we are',
+        'Say who runs this website and how to reach you about this policy.',
+        '## What we collect',
+        'List what the site collects (messages sent through its forms, for example) and why.',
+        '## How long we keep it',
+        'Say how long you keep each kind of information, and how someone can ask you to remove theirs.'
+      ].join('\n\n')
+    }, { variant: { layout: 'stacked' } })
+  ]),
+  // One feed: a featured post above a grid of the latest would show the newest post twice.
+  pageLayout({ id: 'blog', name: 'Blog', description: "An introduction, then the latest posts in a grid: the site's journal or news page.", category: 'blog', tags: ['blog', 'news', 'journal', 'posts', 'articles'] }, (b) => [
+    intro(b),
+    b.place('blog.grid', { heading: '', count: 6 })
+  ])
+];

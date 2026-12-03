@@ -13,7 +13,7 @@
 		heading = 'Free first consultation',
 		headingLevel = 'h3',
 		text = 'Tell us about the rooms you have in mind and we will suggest a sensible next step, with no obligation.',
-		actionLabel = 'Book a call',
+		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
 		so_text,

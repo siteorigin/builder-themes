@@ -85,11 +85,11 @@ The property defaults are the Insert thumbnail, the pitch and what the reviewer 
   in `component.json` (`docs/SVELTE.md`), leaving reusable UI labels and control wording unmarked.
 - Write at least one entry in the component's `examples`, and one theme assistant example, from
   another kind of business (a trade, a clinic, a charity, a course).
-- Write the stress cases now, as fixtures in `catalogue/fixtures/<componentId>.json`
-  (`{ "<name>": { "props": {...}, "variants": {...} } }`, theme-independent): long copy, one
+- Write the stress cases now, as fixtures in the component's own `fixtures.json`
+  (`{ "<name>": { "props": {...}, "variants": {...} } }`): long copy, one
   item, the list's `max`, a missing image, another kind of business, and Japanese for
-  type-heavy sections. Fixtures may use Builder's sample photos by asset ID (`a_hero`,
-  `a_studio`, ...). Decide what an empty list renders.
+  type-heavy sections. Fixtures may show the theme's sample pictures as `@media:<id>`
+  (`@media:hero`, `@media:studio`, ...). Decide what an empty list renders.
 
 _Skipped, this cost:_ every one of PageSugar's first seven components lost at least one review
 round to copy.

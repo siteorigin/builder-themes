@@ -1,6 +1,6 @@
 # Writing a component in Svelte
 
-Every Foundation component is a real Svelte 5 component. It is what SiteOrigin Builder places, previews and exports,
+Every component of every theme is a real Svelte 5 component. It is what SiteOrigin Builder places, previews and exports,
 what the assistant reads and edits, and what the project's own model learns to write. So the source is written for
 a reader: idiomatic, small, consistent from one component to the next. This document is the contract and the house
 style; `docs/DESIGN.md` is how it should look, `docs/PLAYBOOK.md` the order of work.
@@ -8,14 +8,15 @@ style; `docs/DESIGN.md` is how it should look, `docs/PLAYBOOK.md` the order of w
 ## The files
 
 ```
-themes/foundation/components/<componentId>/
+themes/<theme>/components/<componentId>/
   <Name>.svelte      the component (Name is the ID in PascalCase: features.grid → FeaturesGrid.svelte)
   component.json     its manifest
-catalogue/fixtures/<componentId>.json   the review fixtures (see AGENTS.md)
+  fixtures.json      its review cases (scripts/capture.ts documents the format)
 ```
 
-`themes/foundation/components/order.json` lists every component in the order the Insert panel offers them. A new
-component gets a folder and an entry there; nothing else registers it.
+`themes/<theme>/components/order.json` lists every component in the order the Insert panel offers them. A new
+component gets a folder and an entry there; nothing else registers it. `npm run new-component -- <theme>
+<componentId>` writes all four, with a stub that follows this document.
 
 ## The manifest
 
@@ -32,6 +33,10 @@ component gets a folder and an entry there; nothing else registers it.
   text or rich text fields of an object (marking that field's value in the object's `default`; objects themselves are
   never marked). A computed list (`feed`) and the row fields its feed fills cannot be marked. Leave it off labels and
   headings a real site can publish unchanged (`"Search"`, `"Send message"`, `"Latest articles"`, `"Monthly"`).
+  A button's label never defaults to words without its link: a default link of type `none` comes with an empty label
+  (`actionLink` → `actionLabel`, `link` → `linkLabel`, in props, list items, new items and objects alike), so the
+  button stays hidden until the author gives it both. Only the site knows where "Book a consultation" goes; layouts
+  and kits give the label and the page together (`docs/CONTENT.md`). `tests/content.test.ts` holds every theme to it.
 - `parts`: the elements a site owner can style one by one, each with a label and the style controls it allows. Every
   part's `nodeId` is its own ID. `root` is the component's outer element.
 - `slots`: where other components or elements can be placed, and what they accept.
@@ -104,7 +109,7 @@ the editor: the styles a site owner sets on a part arrive as a class rule one st
 component's own rules still beat the theme's element reset (`h2 { font-size: inherit }`). Read every
 colour, size, space, radius, shadow and font from the theme's tokens (`var(--so-color-…)`, `var(--so-space-…)`,
 `var(--so-radius-…)`, `var(--so-shadow-…)`, text styles as `--so-text-<style>-family | size | line-height | weight |
-tracking | transform`); the token list is `themes/foundation/tokens.ts`. No hex values or literal type sizes: a
+tracking | transform`) of the core set every theme defines (below). No hex values or literal type sizes: a
 theme restyles every component by changing tokens. Logical properties only (`margin-inline`, `inset-inline-start`),
 so right-to-left pages mirror. Motion goes under `@media (prefers-reduced-motion: no-preference)`; hover under
 `@media (hover: hover)`. No Tailwind.
@@ -120,7 +125,7 @@ names are part of the contract:
 - A card, plan or panel that is its own light surface inside a toned section carries `so-surface`, so its buttons and
   links take the light ground's colours.
 
-**The theme's stylesheet** (`themes/foundation/base.css.ts`) holds primitives every component shares: the reset,
+**The theme's stylesheet** (`themes/<theme>/base.css.ts`) holds primitives every component shares: the reset,
 buttons (`so-btn`), links, rich text, focus, the right-to-left and CJK resets. A rule for one component belongs in that
 component, never in the theme's stylesheet keyed on its class names.
 
@@ -144,6 +149,23 @@ do). Keyboard behaviour follows the WAI-ARIA pattern for the widget (tabs, discl
 **Markup.** Semantic elements first (`section`, `h1`–`h6` from `headingLevel`, `ul`/`ol`, `dl`, `table`,
 `details`/`summary`, `figure`). Lists render with `{#each items as item (item.id)}`. Empty values render nothing (`{#if
 has(x)}`), never an empty wrapper. Unique IDs come from `$props.id()`.
+
+## Portability: the theme contract
+
+A site can place a component from any installed theme, so a component renders on a site whose theme is not its own.
+It relies on its site's theme only for what every theme provides (`shared/core-contract.ts`):
+
+- **Core tokens** (`CORE_TOKEN_IDS`, Foundation's 49): read them freely, without a fallback.
+- **Core classes** (`CORE_CLASSES`): `so-section`, `so-surface`, `so-btn` and its appearances, `so-link`,
+  `so-plain-link`, `so-rich*`, `so-state-off`, `so-visually-hidden`, `so-choice-*`, `so-tablist`, `so-filter*`, the
+  `so-form*` and `so-header*` hooks, and the classes the runtime helpers draw. Every theme's base stylesheet styles
+  them all.
+- **Anything else** a component reads from the theme it reads with a fallback (`var(--so-surface-ink,
+  var(--so-color-brand))`) or sets itself (`--so-form-edge: …` in its own rules). It never depends on a class only its
+  own theme's stylesheet styles, and its manifest refers to no token outside the core.
+
+`tests/portability.test.ts` checks every component of every theme against this. A theme that needs a token the core
+lacks keeps it to its own base stylesheet, or its components read it with a fallback.
 
 ## Where the components came from
 

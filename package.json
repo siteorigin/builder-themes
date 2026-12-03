@@ -1,9 +1,9 @@
 {
-  "name": "siteorigin-builder-components",
+  "name": "siteorigin-builder-themes",
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "Theme packs and component authoring for SiteOrigin Builder.",
+  "description": "Themes for SiteOrigin Builder, and the tooling for making their components.",
   "license": "UNLICENSED",
   "scripts": {
     "setup": "git submodule update --init && npm ci",
@@ -12,7 +12,9 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "capture": "tsx --tsconfig tsconfig.json scripts/capture.ts",
-    "showcase": "tsx --tsconfig tsconfig.json scripts/showcase.ts"
+    "showcase": "tsx --tsconfig tsconfig.json scripts/showcase.ts",
+    "new-theme": "tsx --tsconfig tsconfig.json scripts/new-theme.ts",
+    "new-component": "tsx --tsconfig tsconfig.json scripts/new-component.ts"
   },
   "devDependencies": {
     "@fontsource-variable/dm-sans": "5.3.0",
