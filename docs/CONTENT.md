@@ -46,11 +46,12 @@ pageLayout({ id: 'services', name: 'Services', description: '…', category: 'se
   component's, so it improves in one place. Every prop given must exist in the component's manifest, and list
   items get new IDs when placed.
 - **Variants** go by axis: `{ variant: { tone: 'muted', layout: 'media-end' } }`.
-- **Buttons need somewhere to go.** A component's sample labels often come without a link ("See our packages").
-  Give each one its natural page (`secondaryLink: pageLink('pricing')`), clear its label (`secondaryLabel: ''`), or,
-  on a page of its own, point it at a section on the page (`{ type: 'anchor', target: 'plans' }` with
-  `{ anchor: 'plans' }` on that section). A list's items are given whole: `defaultItems()` in `themes/foundation/defaults.ts`
-  restates a component's own items with only their links changed.
+- **Buttons need somewhere to go.** A component starts with no label on a button it cannot link (only the site knows
+  where "Book a consultation" goes), so content gives the label and its natural page together:
+  `{ secondaryLabel: 'See our packages', secondaryLink: pageLink('pricing') }`. A site without that page gets neither.
+  On a page of its own, point it at a section on the page (`{ type: 'anchor', target: 'plans' }` with
+  `{ anchor: 'plans' }` on that section). A list's items are given whole: `defaultItems()` in
+  `themes/foundation/defaults.ts` restates a component's own items with only some of their fields changed.
 - **Slots** take the node IDs of other placements:
   `b.place('layout.split', {}, { slots: { primary: [facts], secondary: [callout] } })`.
 - Elements (`b.el`, `b.text`, `b.image`, `b.link`, `b.rich`) are for collection layouts, which bind to the entry

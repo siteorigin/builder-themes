@@ -73,7 +73,7 @@
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
-			"default": "Book a consultation",
+			"default": "",
 			"group": "Actions"
 		},
 		"primaryLink": {
@@ -88,7 +88,7 @@
 		"secondaryLabel": {
 			"type": "string",
 			"label": "Secondary button label",
-			"default": "See recent projects",
+			"default": "",
 			"group": "Actions"
 		},
 		"secondaryLink": {

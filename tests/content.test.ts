@@ -15,6 +15,7 @@ import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState, startersFor } from '@catalogue/starters';
 import { applyOperations } from '@engine/apply';
 import { sampleAssetId } from '@engine/theme-content';
+import { installComponent, makeInstance } from '@engine/install';
 import { evaluatePairs, isFailing } from '@shared/contrast';
 import { generateProject } from '@generator/index';
 import { missingSectionLinks, unlinkedButtons } from '@generator/checks';
@@ -196,6 +197,44 @@ describe.each(WITH_CONTENT)('%s', (themeId) => {
   });
 });
 
+describe('component defaults', () => {
+  /** The label each link field pairs with: `actionLink` → `actionLabel`, `link` → `linkLabel`. */
+  const labelOf = (key: string) => (key === 'link' ? 'linkLabel' : key.endsWith('Link') ? `${key.slice(0, -4)}Label` : undefined);
+  const isNone = (v: unknown) => !!v && typeof v === 'object' && (v as { type?: unknown }).type === 'none';
+  /** Labels set beside a link to nowhere, in a value (a prop's default, a list's items, an object's fields). */
+  const strandedIn = (v: unknown, where: string): string[] => {
+    if (Array.isArray(v)) return v.flatMap((x, i) => strandedIn(x, `${where}[${i}]`));
+    if (!v || typeof v !== 'object') return [];
+    const o = v as Record<string, unknown>;
+    return Object.entries(o).flatMap(([k, x]) => {
+      const label = labelOf(k);
+      const own = label && isNone(x) && typeof o[label] === 'string' && (o[label] as string).trim() ? [`${where}.${label} "${o[label]}"`] : [];
+      return [...own, ...strandedIn(x, `${where}.${k}`)];
+    });
+  };
+  /** The same in a manifest: each prop's default, the defaults a new list item or an object starts with, and theirs. */
+  const strandedSchema = (props: Record<string, { default?: unknown; fields?: Record<string, never> }>, where: string): string[] => {
+    const defaults = Object.fromEntries(Object.entries(props).filter(([, p]) => p.default !== undefined).map(([k, p]) => [k, p.default]));
+    return [...strandedIn(defaults, where), ...Object.entries(props).flatMap(([k, p]) => (p.fields ? strandedSchema(p.fields, `${where}.${k}`) : []))];
+  };
+
+  it.each(THEMES.map((t) => [t.id, t] as const))('%s: no default gives a button label without its link', (_id, theme) => {
+    expect(theme.components.flatMap((c) => strandedSchema(c.properties as never, c.componentId))).toEqual([]);
+  });
+
+  // A button with a label and no destination is left out of the site and flagged in the editor: a component placed as
+  // it comes must have none, so its sample buttons either go somewhere in any site or wait for the author to fill both.
+  it.each(THEMES.map((t) => [t.id] as const))('%s: no component starts with a button that goes nowhere', (themeId) => {
+    const s = createStarterState('blank', 'Harbor Studio', false, themeId);
+    const found: string[] = [];
+    for (const c of pack(themeId).components) {
+      const node = makeInstance(s.components[installComponent(s, c.componentId)]);
+      for (const b of unlinkedButtons(s, { rootIds: [node.id], nodes: { [node.id]: node } })) found.push(`${c.componentId}: "${b.label}"`);
+    }
+    expect(found).toEqual([]);
+  });
+});
+
 describe('the Business kit', () => {
   it('is the original Business starter: its pages, words, sections and pictures', () => {
     const s = createStarterState('business', 'Harbor Studio', true, 'foundation');
@@ -255,6 +294,23 @@ describe('the Business kit', () => {
     expect((header.props.links as Array<{ label: string }>).map((l) => l.label)).toEqual(['Home', 'About', 'Contact']);
     const footer = Object.values(s.site.shell.footer!.nodes)[0] as InstanceNode;
     expect(footer.props).toMatchObject({ tagline: s.site.description, copyright: '© {year} Harbor Studio. All rights reserved.' });
+  });
+});
+
+describe('the Studio kit', () => {
+  it('keeps the buttons its layouts give, each to its page, and drops the one to a page it has not got', () => {
+    const s = createStarterState('studio', 'Harbor Studio', false, 'foundation');
+    const home = pageAt(s, '/');
+    const hero = instances(s, home.id).find((n) => n.definitionId.endsWith('hero.split'))!;
+    expect(hero.props).toMatchObject({
+      primaryLabel: 'Book a consultation',
+      primaryLink: { type: 'page', target: pageAt(s, '/contact/').id },
+      secondaryLabel: 'See recent projects',
+      secondaryLink: { type: 'page', target: pageAt(s, '/work/').id }
+    });
+    // No Pricing page: "See our packages" is not there at all.
+    const cta = instances(s, home.id).find((n) => n.definitionId.endsWith('cta.banner'))!;
+    expect(cta.props).toMatchObject({ primaryLink: { type: 'page', target: pageAt(s, '/contact/').id }, secondaryLabel: '', secondaryLink: { type: 'none' } });
   });
 });
 

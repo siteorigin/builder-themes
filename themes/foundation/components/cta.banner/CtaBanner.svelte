@@ -14,7 +14,7 @@
 		lead = 'A two-hour visit, a written summary and honest budget guidance, for a fixed $350. We reply within two working days.',
 		primaryLabel = 'Book a consultation',
 		primaryLink = { href: 'mailto:hello@example.com' },
-		secondaryLabel = 'See our packages',
+		secondaryLabel = '',
 		secondaryLink = null,
 		variant_tone = 'default',
 		variant_layout = 'default',

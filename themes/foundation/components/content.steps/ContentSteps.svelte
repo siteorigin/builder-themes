@@ -14,7 +14,7 @@
 		headingLevel = 'h2',
 		lead = 'Four steps from a first call to a finished room. Each has a fixed fee, agreed before it starts.',
 		steps,
-		actionLabel = 'Book a home visit',
+		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
 		variant_layout = 'default',

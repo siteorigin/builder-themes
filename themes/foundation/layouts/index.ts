@@ -17,13 +17,13 @@ const muted = { variant: { tone: 'muted' } };
 const dark = { variant: { tone: 'inverse' } };
 
 /**
- * Where the sections' own buttons go. Each label the component starts with is given its natural page ("Book a
- * consultation": Contact, "See recent projects": Work, "See our packages": Pricing); a site without that page gets
- * no link and no label, so no button is left going nowhere.
+ * The sections' buttons. A component starts with none (a button needs a destination, which only the site knows), so
+ * content gives each its label and its natural page ("Book a consultation": Contact, "See recent projects": Work,
+ * "See our packages": Pricing); a site without that page gets no link and no label, so no button goes nowhere.
  */
-const ctaLinks = { primaryLink: pageLink('contact'), secondaryLink: pageLink('pricing') };
-const heroLinks = { primaryLink: pageLink('contact'), secondaryLink: pageLink('work') };
-const mediaLinks = { actionLink: pageLink('contact'), link: pageLink('about') };
+const ctaLinks = { primaryLink: pageLink('contact'), secondaryLabel: 'See our packages', secondaryLink: pageLink('pricing') };
+const heroLinks = { primaryLabel: 'Book a consultation', primaryLink: pageLink('contact'), secondaryLabel: 'See recent projects', secondaryLink: pageLink('work') };
+const mediaLinks = { actionLabel: 'Book a first visit', actionLink: pageLink('contact'), linkLabel: 'More about us', link: pageLink('about') };
 /** The plans' buttons, which start as an email to an example address, go to Contact. */
 const plans = (componentId: 'pricing.plans' | 'pricing.toggle') => ({ plans: defaultItems(componentId, 'plans', () => ({ actionLink: pageLink('contact') })) });
 
@@ -71,10 +71,9 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
     b.place('cta.banner', ctaLinks, muted)
   ]),
   pageLayout({ id: 'home-product', name: 'Home: product', description: 'A hero with a screenshot, features in alternating rows, a tour in tabs, plans with a monthly and yearly switch and a call to action.', category: 'home', tags: ['home', 'product', 'software', 'app', 'saas'] }, (b) => [
-    // Its second button would show a sample pack the site does not have.
-    b.place('hero.screenshot', { primaryLink: pageLink('contact'), secondaryLabel: '' }),
-    b.place('features.alternating', { items: defaultItems('features.alternating', 'items', (item) => (item.linkLabel ? { link: pageLink('services') } : {})) }),
-    b.place('tabs.showcase', { tabs: defaultItems('tabs.showcase', 'tabs', (tab) => (tab.actionLabel ? { actionLink: pageLink('work') } : {})) }, muted),
+    b.place('hero.screenshot', { primaryLabel: 'Book a consultation', primaryLink: pageLink('contact') }),
+    b.place('features.alternating', { items: defaultItems('features.alternating', 'items', (_item, i) => (i === 0 ? { linkLabel: 'What the visit covers', link: pageLink('services') } : {})) }),
+    b.place('tabs.showcase', { tabs: defaultItems('tabs.showcase', 'tabs', (_tab, i) => (i === 0 ? { actionLabel: 'See recent projects', actionLink: pageLink('work') } : {})) }, muted),
     b.place('pricing.toggle', plans('pricing.toggle')),
     b.place('cta.banner', ctaLinks, dark)
   ]),
@@ -82,8 +81,8 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
   // Other kinds of page.
   pageLayout({ id: 'landing', name: 'Landing page', description: 'A focused page for one offer: a centred hero, how it works, what people say, the plans, questions and one call to action. No shared menu.', category: 'landing', tags: ['landing', 'campaign', 'offer', 'launch'], showHeader: false }, (b) => [
     // A page of its own, without the shared menu: its buttons go to its plans, and the plans to Contact.
-    b.place('hero.centered', { primaryLabel: 'See the plans', primaryLink: { type: 'anchor', target: 'plans' }, secondaryLabel: '' }, { variant: { tone: 'brand' } }),
-    b.place('content.steps', { actionLabel: '' }),
+    b.place('hero.centered', { primaryLabel: 'See the plans', primaryLink: { type: 'anchor', target: 'plans' } }, { variant: { tone: 'brand' } }),
+    b.place('content.steps'),
     b.place('testimonials.grid'),
     b.place('pricing.plans', plans('pricing.plans'), { anchor: 'plans' }),
     b.place('faq.list', {}, muted),
@@ -91,7 +90,7 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
   ]),
   pageLayout({ id: 'process', name: 'How we work', description: 'An introduction, the steps of the work with a picture for each, the questions people ask and a call to action.', category: 'services', tags: ['process', 'how it works', 'method', 'steps'] }, (b) => [
     intro(b),
-    b.place('content.steps', { actionLink: pageLink('contact') }),
+    b.place('content.steps', { actionLabel: 'Book a home visit', actionLink: pageLink('contact') }),
     b.place('content.steps-media', {}, muted),
     b.place('faq.list'),
     b.place('cta.banner', ctaLinks, dark)
@@ -112,7 +111,7 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
         { image: sampleImage('dining'), caption: 'Dining room', action: 'image' }
       ]
     }),
-    b.place('features.alternating', { items: defaultItems('features.alternating', 'items', (item) => (item.linkLabel ? { link: pageLink('services') } : {})) }, muted),
+    b.place('features.alternating', { items: defaultItems('features.alternating', 'items', (_item, i) => (i === 0 ? { linkLabel: 'What the visit covers', link: pageLink('services') } : {})) }, muted),
     b.place('cta.banner', ctaLinks)
   ]),
   pageLayout({ id: 'legal', name: 'Policy', description: 'A plain page for a privacy policy, terms or another policy: the title and the text in one reading column.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal', 'cookies'] }, (b) => [

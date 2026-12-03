@@ -96,7 +96,7 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": "Book a session"
+					"default": ""
 				},
 				"actionLink": {
 					"type": "link",
@@ -111,7 +111,7 @@
 				"name": "Consultation",
 				"price": "$350",
 				"period": "One session",
-				"actionLabel": "Book a session",
+				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
 					"target": ""
@@ -144,7 +144,7 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": "Start a project"
+					"default": ""
 				},
 				"actionLink": {
 					"type": "link",
@@ -159,7 +159,7 @@
 				"name": "Design",
 				"price": "$4,800",
 				"period": "From, per project",
-				"actionLabel": "Start a project",
+				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
 					"target": ""
@@ -192,7 +192,7 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": "Talk to us"
+					"default": ""
 				},
 				"actionLink": {
 					"type": "link",
@@ -207,7 +207,7 @@
 				"name": "Full service",
 				"price": "Custom",
 				"period": "Quoted after the visit",
-				"actionLabel": "Talk to us",
+				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
 					"target": ""

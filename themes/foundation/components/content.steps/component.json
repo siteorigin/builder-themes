@@ -128,9 +128,8 @@
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
-			"default": "Book a home visit",
-			"group": "Action",
-			"sampleDefault": true
+			"default": "",
+			"group": "Action"
 		},
 		"actionLink": {
 			"type": "link",

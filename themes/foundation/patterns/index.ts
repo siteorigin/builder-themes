@@ -9,10 +9,10 @@ import { defaultItems } from '../defaults';
 const muted = { variant: { tone: 'muted' } };
 const dark = { variant: { tone: 'inverse' } };
 
-/** Where the sections' own buttons go, as in the page layouts: a site without the page gets no button. */
-const ctaLinks = { primaryLink: pageLink('contact'), secondaryLink: pageLink('pricing') };
-const heroLinks = { primaryLink: pageLink('contact'), secondaryLink: pageLink('work') };
-const mediaLinks = { actionLink: pageLink('contact'), link: pageLink('about') };
+/** The sections' buttons, each with its label and natural page, as in the page layouts: a site without the page gets none. */
+const ctaLinks = { primaryLink: pageLink('contact'), secondaryLabel: 'See our packages', secondaryLink: pageLink('pricing') };
+const heroLinks = { primaryLabel: 'Book a consultation', primaryLink: pageLink('contact'), secondaryLabel: 'See recent projects', secondaryLink: pageLink('work') };
+const mediaLinks = { actionLabel: 'Book a first visit', actionLink: pageLink('contact'), linkLabel: 'More about us', link: pageLink('about') };
 
 export const FOUNDATION_PATTERNS: Pattern[] = [
   // Openings.
@@ -35,7 +35,7 @@ export const FOUNDATION_PATTERNS: Pattern[] = [
     b.place('stats.row', {}, muted)
   ]),
   pattern({ id: 'process-and-call', name: 'Process and a call to action', description: 'The steps of the work, then a banner to start.', category: 'content', tags: ['process', 'steps', 'how it works', 'cta'] }, (b) => [
-    b.place('content.steps', { actionLink: pageLink('contact') }),
+    b.place('content.steps', { actionLabel: 'Book a home visit', actionLink: pageLink('contact') }),
     b.place('cta.banner', ctaLinks, dark)
   ]),
   pattern({ id: 'latest-posts', name: 'Latest posts', description: "The latest posts from the site's blog in a grid, then a call to action.", category: 'content', tags: ['blog', 'news', 'posts'] }, (b) => [
@@ -86,7 +86,7 @@ export const FOUNDATION_PATTERNS: Pattern[] = [
   // Layouts with blocks in them.
   pattern({ id: 'facts-and-callout', name: 'Facts beside a callout', description: 'Two columns: the key facts on one side, a callout with a button on the other.', category: 'layout', tags: ['split', 'facts', 'callout', 'columns'] }, (b) => {
     const facts = b.place('block.facts');
-    const callout = b.place('block.callout', { actionLink: pageLink('contact') });
+    const callout = b.place('block.callout', { actionLabel: 'Book a call', actionLink: pageLink('contact') });
     return [b.place('layout.split', {}, { slots: { primary: [facts], secondary: [callout] } })];
   }),
   pattern({ id: 'signup-section', name: 'Newsletter sign-up', description: 'A sign-up form in a section of its own, at reading width.', category: 'layout', tags: ['newsletter', 'signup', 'email', 'subscribe'] }, (b) => {

@@ -89,7 +89,7 @@
 		"secondaryLabel": {
 			"type": "string",
 			"label": "Text link label",
-			"default": "See our packages",
+			"default": "",
 			"description": "A quieter second action, shown as a text link with an arrow.",
 			"group": "Actions"
 		},

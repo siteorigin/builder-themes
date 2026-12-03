@@ -118,7 +118,9 @@ describe('sample-default annotations', () => {
       question: { sampleDefault: true },
       answer: { sampleDefault: true }
     });
-    expect(get('content.steps').properties.actionLabel).toMatchObject({ sampleDefault: true });
+    // A button with no destination by default starts with no label (it would go nowhere), and so is unmarked.
+    expect(get('content.steps').properties.actionLabel).toMatchObject({ default: '' });
+    expect((get('content.steps').properties.actionLabel as { sampleDefault?: true }).sampleDefault).toBeUndefined();
     expect((get('block.stat').properties.unit as { sampleDefault?: true }).sampleDefault).toBeUndefined();
 
     // Reusable UI labels and standard form fields stay unmarked, while sample leads and new-field stubs are marked.

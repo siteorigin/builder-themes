@@ -16,7 +16,7 @@
 		headingLevel = 'h3',
 		badge = 'Fixed fee',
 		description = 'We measure every room, photograph what is there and talk through how you use the space, then send a written summary within the week.',
-		linkLabel = 'What the visit covers',
+		linkLabel = '',
 		link = null,
 		variant_tone = 'default',
 		so_text,

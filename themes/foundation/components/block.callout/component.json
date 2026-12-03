@@ -75,7 +75,7 @@
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
-			"default": "Book a call"
+			"default": ""
 		},
 		"actionLink": {
 			"type": "link",
