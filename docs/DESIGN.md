@@ -16,8 +16,8 @@ It is read in three places:
 - **When two rules collide.** This document outranks sibling precedent. If Foundation's
   existing components disagree with a rule here, the rule wins and they get refined.
 
-The product ships one theme, Foundation; this document covers one component in it, and
-`npm run showcase` shows every component together as a site.
+Foundation is the first theme, and the others follow it; this document covers one component in
+one theme, and `npm run showcase` shows every component of a theme together as a site.
 
 ### Theme-level and component-level rules
 
@@ -398,7 +398,7 @@ findings.
 - **No fabricated proof.** No invented ratings, customer counts, press quotes or scarcity.
   Testimonial defaults are clearly illustrative and structured so real provenance fits; logo
   defaults are fictional wordmarks.
-- **Stress cases.** Every section has fixtures (`catalogue/fixtures/<componentId>.json`) for
+- **Stress cases.** Every section has fixtures (its folder's `fixtures.json`) for
   long copy, one item, the list's maximum, a missing image and right-to-left text. Stress
   fixtures can be blunt; the defaults cannot.
 - **Imagery** is the owner's. Defaults use Builder's empty-image placeholder or the starter's
@@ -507,8 +507,9 @@ labels above, one column unless fields are genuinely paired, one primary action.
 ## 5. Judged inside each theme
 
 PageSugar's components are brand-neutral so that a consumer can make one theirs. Ours are
-theme-neutral for the same reason: one theme ships now, but later themes will restyle the same
-contracts and a site owner who switches will keep every placement.
+theme-neutral for the same reason: a site can place any theme's component, so each one has to sit
+well among another theme's sections, and the development fixture restyles Foundation's contracts
+so a site owner who switches keeps every placement.
 
 **Shared across themes.** The contract, and the craft in §3 and §4: hierarchy, one strong move,
 proximity, bounded measure, one elevation, hover only where a click lands. A component should

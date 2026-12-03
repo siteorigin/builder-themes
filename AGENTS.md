@@ -1,12 +1,25 @@
-# SiteOrigin Builder components
+# SiteOrigin Builder themes
 
-The themes and components for [SiteOrigin Builder](https://github.com/siteorigin/builder), authored here and built
-into the theme packs the app loads. Private repository: the built releases are synced into the public Builder
-repository.
+The themes for [SiteOrigin Builder](https://github.com/siteorigin/builder): their components, and the tooling for
+making components and themes. Private repository. Every theme is authored here and built into the release files the
+app loads.
 
-**One theme for now.** The product ships with a single theme, Foundation, while the whole system is proven. Don't
-plan, scaffold or restyle for other themes, and don't build anything for selling or installing themes; that comes
-later. `foundation-alt` is a development fixture that exists only so theme switching stays tested.
+## Themes
+
+SiteOrigin Builder sells themes. A theme is a big, coherent starting point: a set of components, page layouts,
+patterns, complete demo websites (site kits), style variations, collection layouts and sample media, all in one design
+language. It is not a cage: a site can place a component from **any installed theme**, so every theme's components
+keep to the theme contract (below) and render on any other theme's site. Moving a site to an unrelated theme is a
+Redesign (a new project from one of that theme's kits, carrying the content over), not a remapping of components.
+
+- **Bundled themes** are free, open source (MIT-0) and ship inside the app: Foundation now, more later. They are
+  listed in `themes/bundled.ts` (`BUNDLED_THEMES`), with `foundation-alt`, the development fixture that keeps theme
+  switching tested. The Builder's `npm run build:packs` imports that file, and only that file, and commits the
+  releases it builds into the public Builder repository.
+- **Private themes** are the paid ones. They stay in this repository, are listed in `themes/index.ts`
+  (`PRIVATE_THEMES`), and will be built and signed separately; nothing about them reaches the Builder repository.
+- `themes/index.ts` exports `THEMES`: every theme, bundled then private. This repository's build, scripts and tests
+  use it.
 
 ## How this repository relates to the Builder
 
@@ -16,6 +29,9 @@ later. `foundation-alt` is a development fixture that exists only so theme switc
   (`@generator/*`), and the pack build, preview and loader code
   (`@builder/main/packs/*`, `@builder-scripts/packs/previews`). A release built here is validated by the same
   `loadPackDir` the app runs, so if it builds here it loads there.
+- The Builder finds this checkout through `SITEORIGIN_BUILDER_THEMES`, or a `builder-themes` folder beside its own,
+  and builds `BUNDLED_THEMES` with its own copy of the modules above. So a bundled theme's files import only
+  relatively (`../../shared/…`) or through the Builder's aliases (`@shared/*`, `@catalogue/*`), never `@themes/*`.
 - When this repository needs something the Builder can't do (an editing capability for Svelte components, a
   pack-format field), the change is made in the Builder through an issue on `siteorigin/builder`, and the submodule is
   moved forward once it lands. Never patch `builder/` in place. `docs/builder-gaps.md` lists what is open.
@@ -26,26 +42,66 @@ later. `foundation-alt` is a development fixture that exists only so theme switc
 
 ## Where things live
 
-- `themes/foundation/`: the theme. `pack.ts` (tokens, fonts, contrast pairs, base CSS, AI profile, licence), and
-  `components/<componentId>/`: every component, a real Svelte 5 file beside its `component.json` manifest, offered in
-  the order `components/order.json` lists. `components.ts` loads them; nothing else registers a component.
-- `themes/foundation-alt/`: the development fixture: Foundation's components with other tokens.
-- `themes/index.ts`: Foundation, then the fixture.
-- `catalogue/port-plan.json`: every PageSugar component and what becomes of it here (upgrade a Foundation
-  component, add a new one, add a block, or skip).
+```
+themes/
+  bundled.ts            BUNDLED_THEMES: the free themes the Builder ships
+  index.ts              THEMES: bundled, then PRIVATE_THEMES
+  <theme>/
+    index.ts            the theme's AuthoredPack (<THEME>_PACK)
+    pack.ts             identity, licence, tokens, contrast pairs, base CSS, fonts, AI profile
+    tokens.ts  base.css.ts  contrast.ts  fonts.ts
+    components.ts       reads components/ (shared/components.ts)
+    components/
+      order.json        the order Insert offers them in; a component not listed fails the build
+      <componentId>/    <Name>.svelte, component.json (its manifest), fixtures.json (its review cases)
+    layouts/            page layouts
+    patterns/           patterns: a section or a few, inserted into a page
+    kits/               site kits: complete demo websites
+    variations/         style variations: other token values for the whole theme
+    collections/        collection entry and archive layouts
+    media/              sample photos and their licences
+  foundation-alt/       the development fixture: Foundation's components with other tokens
+shared/                 build-time helpers shared between themes (never Svelte components)
+catalogue/port-plan.json  every PageSugar component and what becomes of it here
+scripts/                build, capture, showcase, new-theme, new-component
+tests/
+docs/
+```
+
+- Each theme owns its components. Two themes never share a Svelte file: a theme that wants another's component copies
+  it into its own folder and makes it its own. Runtime helpers (links, images, rich text, icons) come from the
+  Builder's generated `../runtime/*`, never from another theme.
+- `shared/` holds what the themes' build and this repository's tooling share: the theme contract
+  (`core-contract.ts`) and its checks (`portability.ts`), the component folder loader (`components.ts`), fixture
+  lookup (`fixtures.ts`) and the scaffolding (`scaffold.ts`). Nothing in it reaches a release except through a theme's
+  own definitions.
+- The content folders (`layouts/` … `media/`) hold the theme's content in the Builder's pack format. Foundation's
+  article layout lives in `collections/article.ts`.
 - `docs/SVELTE.md`: **how a component is written**: the manifest, the props the editor passes, class names, styles
-  and specificity, tokens, runtime helpers. `docs/DESIGN.md`: the design language and review rubric.
-  `docs/PLAYBOOK.md`: how to port or refine one component. `docs/builder-gaps.md`: what the Builder still needs.
-- `scripts/build.ts`: builds every theme into `dist/packs/<id>/` (`dist/packs-dev/` for fixtures).
-- `scripts/showcase.ts`: generates a complete multi-page site with every Foundation component (filled from its first
-  fixture), builds it with the Builder's real SvelteKit template and serves it: the way to see the theme as a visitor
-  would. `--dev` runs the dev server instead; `--no-serve` only builds.
-- `scripts/capture.ts`: renders a component's defaults, variant options and fixtures (`catalogue/fixtures/<componentId>.json`,
-  which can use the Builder's sample photos by asset ID), or a whole starter site, through the Builder's generator, and
-  photographs them to `.tmp/captures/<theme>/<subject>/` with a `measurements.json` of overflow and small touch targets.
-  These captures are what a design review scores.
-- `tests/`: every theme builds and loads; the fixture shares every Foundation contract; dependencies stay inside a
-  theme.
+  and specificity, tokens, the theme contract, runtime helpers. `docs/DESIGN.md`: the design language and review
+  rubric. `docs/PLAYBOOK.md`: how to port or refine one component. `docs/builder-gaps.md`: what the Builder still
+  needs.
+
+## The theme contract
+
+So that any theme's component renders on any theme's site, `shared/core-contract.ts` fixes what every theme provides
+and what every component may rely on:
+
+- **Core tokens** (`CORE_TOKEN_IDS`): the 49 tokens Foundation defines, from `color.background` to `shadow.lg`.
+  Every theme defines all of them; it may define more.
+- **Core classes** (`CORE_CLASSES`): the classes every theme's base stylesheet styles: buttons (`so-btn`,
+  `so-btn--primary|secondary|light|text`), links (`so-link`, `so-plain-link`, `so-link__icon*`, `so-card-link`),
+  section hooks (`so-section`, `so-surface`, `so-container`, `so-divider`), rich text (`so-rich*`), state and
+  accessibility helpers (`so-state-off`, `so-visually-hidden`, `so-choice-*`, `so-tablist`, `so-filter*`), the form
+  and header hooks (`so-form*`, `so-header*`), and what the Builder's runtime draws (images, icons, dialogs, the image
+  viewer, carousel controls, entry navigation).
+- **A component relies on nothing else.** It reads core tokens freely; any other `--so-*` property it reads with a
+  fallback (`var(--so-x, <fallback>)`) or sets itself. It uses no class from a theme's base stylesheet outside the
+  core, and its manifest refers to no other token.
+
+`tests/portability.test.ts` holds every theme and every component to this. Changing the contract is changing every
+theme: do it in `shared/core-contract.ts`, in every theme, and (for the token list) in the Builder's
+`CORE_TOKEN_IDS` together.
 
 ## Commands
 
@@ -55,27 +111,50 @@ npx playwright install chromium        # once, for preview thumbnails
 npm run build                          # every theme, with thumbnails drawn by the Builder's real generator
 npm run build -- --only foundation     # one theme
 npm run build:fast                     # no thumbnails: format and validation only
-npm run capture -- --component hero.split            # review captures at 360/768/1280
-npm run capture -- --starter business               # every page of the starter site
-npm run showcase                       # a whole site from Foundation, built and served at http://localhost:4173
+npm run capture -- --component hero.split                     # review captures at 360/768/1280
+npm run capture -- --component hero.split --theme <theme>     # another theme's component
+npm run capture -- --starter business                         # every page of the starter site
+npm run showcase                       # a whole site from a theme (Foundation by default), served at http://localhost:4173
+npm run new-theme -- <id> "<Name>"     # a new private theme, registered in themes/index.ts
+npm run new-component -- <theme> <componentId>   # a component stub in a theme
 npm run typecheck
 npm test
 ```
 
+`npm run build` writes `dist/packs/<id>/` (`dist/packs-dev/<id>/` for the fixture). The Builder does not read
+`dist/`: its `npm run build:packs` builds `BUNDLED_THEMES` from a committed, pushed commit of this repository and
+records that commit in its `resources/packs.lock.json`.
+
+## Making a theme
+
+1. `npm run new-theme -- <id> "<Name>"` creates `themes/<id>/` from Foundation's tokens, base stylesheet, contrast
+   pairs and fonts (so it meets the contract from its first build), an empty `components/order.json` and the content
+   folders, and adds it to `PRIVATE_THEMES`. A theme is private until it is moved into `BUNDLED_THEMES`, which also
+   needs the Builder to list its ID among the bundled packs.
+2. Restyle `tokens.ts` and `base.css.ts` within the contract, set its fonts and AI guidance in `pack.ts`.
+3. Add components with `npm run new-component -- <id> <componentId>`, or copy one from another theme into its own
+   folder and make it the theme's own. Component IDs name the job (`hero.split`), so two themes may each have a
+   `hero.split` of their own design.
+4. `npm run build:fast`, `npm test`, then `npm run capture` and `npm run showcase -- --theme <id>` to look at it.
+
 ## Rules that are easy to break
 
-- **Contracts are shared.** `foundation-alt` adopts Foundation's components, so it implements the same component
-  IDs, properties, parts, slots and variant options and keeps theme switching tested. `tests/themes.test.ts` enforces
-  it.
+- **Components are portable.** A component relies only on the theme contract (above), so it renders on another
+  theme's site. `tests/portability.test.ts` enforces it.
+- **The fixture's contracts are Foundation's.** `foundation-alt` adopts Foundation's components, so it implements the
+  same component IDs, properties, parts, slots and variant options and keeps theme switching tested.
+  `tests/themes.test.ts` enforces it for that pair only; other themes own their components and contracts.
 - **Always Svelte.** Every component is a hand-written Svelte 5 component following `docs/SVELTE.md`: runes, scoped
   styles on the theme's tokens, one class of specificity with context in `:where()`, the manifest and the source in
   step. It is what the Builder places and exports, what the assistant edits, and what the project's model learns from,
   so it is written for a reader.
-- **This repository is the source of truth** for Foundation. The Builder carries only the built releases, which
-  its `npm run build:packs` refreshes from a pushed commit here; a change made to those releases in the Builder is
-  undone by the next refresh. Every Foundation change is made here first.
+- **This repository is the source of truth** for every theme. The Builder carries only the bundled themes' built
+  releases, which its `npm run build:packs` refreshes from a pushed commit here; a change made to those releases in
+  the Builder is undone by the next refresh. Every theme change is made here first.
+- **Bundled themes stay open.** A bundled theme is MIT-0 and may use nothing private: no private theme's files, no
+  paid fonts or photos. A private theme may start from a bundled theme's files (they are MIT-0), never the reverse.
 - **No fabricated proof.** No invented testimonials, ratings, client logos, counts or scarcity in defaults,
-  fixtures or starter pages.
+  fixtures, layouts, kits or starter pages.
 - **No AI attribution** in commits, PRs, code comments or docs.
 - Temporary output goes in `.tmp/` (gitignored).
 

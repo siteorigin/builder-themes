@@ -1,6 +1,6 @@
 # What the Builder still needs
 
-Foundation's components are Svelte 5 components (`docs/SVELTE.md`). SiteOrigin Builder already places, previews,
+Every theme's components are Svelte 5 components (`docs/SVELTE.md`). SiteOrigin Builder already places, previews,
 exports and theme-switches them: they load as code components, their parts take the styles a site owner sets through
 `so_o`, and slots arrive as `slot_<name>` snippets. What a component can look like is no longer limited by the Builder:
 anything Svelte and CSS can do, a component can do.
@@ -21,8 +21,6 @@ Theme-level needs, open on their own:
 
 - [#1006](https://github.com/siteorigin/builder/issues/1006): the built-in fonts ship no italic faces, so italics are
   synthesised. Don't set an italic in a component's CSS until it lands.
-- [#1016](https://github.com/siteorigin/builder/issues/1016): the palette has no error colour, so a form marks a wrong
-  field with a heavier edge and a mark in the text colour, never colour alone.
 
 When something new turns up, check the Builder really can't do it, open an issue on `siteorigin/builder` under #1071,
 and add it here.
