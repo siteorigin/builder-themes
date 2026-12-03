@@ -1,0 +1,68 @@
+/**
+ * The theme contract (shared/core-contract.ts): every theme defines the core tokens and styles the core classes, and
+ * every component relies on nothing else from its site's theme, so a site can place any theme's component.
+ */
+import { describe, expect, it } from 'vitest';
+import { FOUNDATION_TOKENS } from '@themes/foundation/tokens';
+import { FOUNDATION_BASE_CSS } from '@themes/foundation/base.css';
+import { THEMES } from '@themes/index';
+import { CORE_CLASSES, CORE_TOKEN_IDS } from '../shared/core-contract';
+import { classesIn, componentPortabilityProblems, themeContractProblems } from '../shared/portability';
+
+/** Every class any theme's base stylesheet names: a component relying on one outside the core would break elsewhere. */
+const themeClasses = new Set(THEMES.flatMap((t) => [...classesIn(t.baseCss)]));
+
+describe('the theme contract', () => {
+  it('is taken from Foundation: its tokens are the core tokens, and its stylesheet styles every core class', () => {
+    expect(FOUNDATION_TOKENS.map((t) => t.id).sort()).toEqual([...CORE_TOKEN_IDS].sort());
+    const styled = classesIn(FOUNDATION_BASE_CSS);
+    expect(CORE_CLASSES.filter((c) => !styled.has(c))).toEqual([]);
+    expect(new Set(CORE_CLASSES).size).toBe(CORE_CLASSES.length);
+  });
+
+  it.each(THEMES.map((t) => [t.id, t] as const))('%s defines every core token and styles every core class', (_id, theme) => {
+    expect(themeContractProblems(theme)).toEqual([]);
+  });
+
+  it.each(THEMES.map((t) => [t.id, t] as const))("%s's components rely only on the core tokens and classes", (_id, theme) => {
+    const problems = theme.components.flatMap((c) => componentPortabilityProblems(c, themeClasses).map((p) => `${c.componentId}: ${p}`));
+    expect(problems).toEqual([]);
+  });
+});
+
+describe('the contract checks', () => {
+  const base = { componentId: 'demo.section', properties: {} };
+  const own = '<style>\n\t.demo { color: var(--so-color-text); }\n</style>';
+
+  it('accepts core tokens, fallbacks and custom properties the component sets itself', () => {
+    const source = `<section class={['demo', 'so-section']}></section>
+<style>
+	.demo { --so-demo-ink: var(--so-color-text); color: var(--so-demo-ink); font-size: var(--so-text-h2-size); background: var(--so-surface-ink, var(--so-color-brand)); }
+</style>`;
+    expect(componentPortabilityProblems({ ...base, source }, new Set(['so-section']))).toEqual([]);
+  });
+
+  it('refuses a token outside the core read without a fallback', () => {
+    const source = `<section class="demo"></section>\n<style>\n\t.demo { color: var(--so-color-sparkle); }\n</style>`;
+    expect(componentPortabilityProblems({ ...base, source }, new Set())).toEqual([expect.stringContaining('--so-color-sparkle')]);
+  });
+
+  it("refuses a class a theme's base stylesheet styles outside the core, but not the component's own classes", () => {
+    const source = `<section class={['demo', 'so-sparkle', 'so-own']}></section>\n<style>\n\t.so-own { color: var(--so-color-text); }\n</style>${own}`;
+    expect(componentPortabilityProblems({ ...base, source }, new Set(['so-sparkle', 'so-own']))).toEqual([expect.stringContaining('.so-sparkle')]);
+  });
+
+  it('refuses a class named through :global() that only a theme styles', () => {
+    const source = `<section class="demo"><span class="demo__x"></span></section>\n<style>\n\t:where(:global(.so-sparkle)) .demo__x { color: var(--so-color-text); }\n</style>`;
+    expect(componentPortabilityProblems({ ...base, source }, new Set(['so-sparkle']))).toEqual([expect.stringContaining('.so-sparkle')]);
+  });
+
+  it('refuses a manifest token outside the core', () => {
+    expect(componentPortabilityProblems({ ...base, source: own, properties: { tone: { default: { token: 'color.sparkle' } } } }, new Set())).toEqual([expect.stringContaining('color.sparkle')]);
+  });
+
+  it('reports a theme missing a core token or class', () => {
+    const problems = themeContractProblems({ tokens: CORE_TOKEN_IDS.filter((id) => id !== 'color.error').map((id) => ({ id })), baseCss: CORE_CLASSES.filter((c) => c !== 'so-btn').map((c) => `.${c}{}`).join('\n') });
+    expect(problems).toEqual(['defines no color.error token', 'its base stylesheet does not style .so-btn']);
+  });
+});

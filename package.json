@@ -12,7 +12,9 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "capture": "tsx --tsconfig tsconfig.json scripts/capture.ts",
-    "showcase": "tsx --tsconfig tsconfig.json scripts/showcase.ts"
+    "showcase": "tsx --tsconfig tsconfig.json scripts/showcase.ts",
+    "new-theme": "tsx --tsconfig tsconfig.json scripts/new-theme.ts",
+    "new-component": "tsx --tsconfig tsconfig.json scripts/new-component.ts"
   },
   "devDependencies": {
     "@fontsource-variable/dm-sans": "5.3.0",
