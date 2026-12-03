@@ -59,7 +59,8 @@ themes/
     kits/               site kits: complete demo websites
     variations/         style variations: other token values for the whole theme
     collections/        collection entry and archive layouts
-    media/              sample photos and their licences
+    media/              sample pictures (index.ts) and their licence (NOTICE.md)
+    content.ts          the content above, spread into the pack with its defaults and switchFamily
   foundation-alt/       the development fixture: Foundation's components with other tokens
 shared/                 build-time helpers shared between themes (never Svelte components)
 catalogue/port-plan.json  every PageSugar component and what becomes of it here
@@ -75,8 +76,9 @@ docs/
   (`core-contract.ts`) and its checks (`portability.ts`), the component folder loader (`components.ts`), fixture
   lookup (`fixtures.ts`) and the scaffolding (`scaffold.ts`). Nothing in it reaches a release except through a theme's
   own definitions.
-- The content folders (`layouts/` … `media/`) hold the theme's content in the Builder's pack format. Foundation's
-  article layout lives in `collections/article.ts`.
+- The content folders (`layouts/` … `media/`) hold the theme's content in the Builder's pack format, gathered in
+  the theme's `content.ts`. `docs/CONTENT.md`: **how content is written** (placing components, placeholders, kits,
+  variations, sample pictures).
 - `docs/SVELTE.md`: **how a component is written**: the manifest, the props the editor passes, class names, styles
   and specificity, tokens, the theme contract, runtime helpers. `docs/DESIGN.md`: the design language and review
   rubric. `docs/PLAYBOOK.md`: how to port or refine one component. `docs/builder-gaps.md`: what the Builder still
@@ -87,8 +89,8 @@ docs/
 So that any theme's component renders on any theme's site, `shared/core-contract.ts` fixes what every theme provides
 and what every component may rely on:
 
-- **Core tokens** (`CORE_TOKEN_IDS`): the 49 tokens Foundation defines, from `color.background` to `shadow.lg`.
-  Every theme defines all of them; it may define more.
+- **Core tokens** (`CORE_TOKEN_IDS`, the Builder's list in `catalogue/pack.ts`): the 49 tokens Foundation defines,
+  from `color.background` to `shadow.lg`. Every theme defines all of them; it may define more.
 - **Core classes** (`CORE_CLASSES`): the classes every theme's base stylesheet styles: buttons (`so-btn`,
   `so-btn--primary|secondary|light|text`), links (`so-link`, `so-plain-link`, `so-link__icon*`, `so-card-link`),
   section hooks (`so-section`, `so-surface`, `so-container`, `so-divider`), rich text (`so-rich*`), state and
@@ -100,8 +102,8 @@ and what every component may rely on:
   core, and its manifest refers to no other token.
 
 `tests/portability.test.ts` holds every theme and every component to this. Changing the contract is changing every
-theme: do it in `shared/core-contract.ts`, in every theme, and (for the token list) in the Builder's
-`CORE_TOKEN_IDS` together.
+theme: do it in `shared/core-contract.ts` (the classes) or the Builder's `CORE_TOKEN_IDS` (the tokens), and in every
+theme, together.
 
 ## Commands
 
@@ -113,7 +115,7 @@ npm run build -- --only foundation     # one theme
 npm run build:fast                     # no thumbnails: format and validation only
 npm run capture -- --component hero.split                     # review captures at 360/768/1280
 npm run capture -- --component hero.split --theme <theme>     # another theme's component
-npm run capture -- --starter business                         # every page of the starter site
+npm run capture -- --starter business                         # every page of a site kit (or blank, showcase)
 npm run showcase                       # a whole site from a theme (Foundation by default), served at http://localhost:4173
 npm run new-theme -- <id> "<Name>"     # a new private theme, registered in themes/index.ts
 npm run new-component -- <theme> <componentId>   # a component stub in a theme
