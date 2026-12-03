@@ -3,16 +3,18 @@
  * is the free ones, and the development fixture implements Foundation's component contracts exactly, both ways, so
  * theme switching stays exercised. Other themes own their components, and their contracts, outright.
  */
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { buildPack, writeRelease } from '@builder/main/packs/build';
-import { loadPackDir } from '@builder/main/packs/loader';
 import { BUNDLED_PACK_IDS } from '@catalogue/pack';
 import { ADOPTED_COMPONENTS, BUNDLED_THEMES, FOUNDATION_ALT_PACK, FOUNDATION_PACK, PRIVATE_THEMES, THEMES } from '@themes/index';
 import { componentFolder } from '../shared/fixtures';
+import { loadedRelease } from './helpers/release';
 import { componentOf, contract } from './helpers/contract';
+
+// Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
+vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
 
 const dirs: string[] = [];
 afterAll(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
@@ -21,12 +23,10 @@ describe('themes', () => {
   it.each(THEMES.map((t) => [t.id, t] as const))('%s builds into a release the Builder loads', async (_id, authored) => {
     const root = mkdtempSync(join(tmpdir(), 'so-theme-'));
     dirs.push(root);
-    const { pack, files } = buildPack(authored, process.cwd());
-    const dir = join(root, pack.id);
-    writeRelease(dir, pack, files);
-    const loaded = await loadPackDir(dir, { dir: root, source: 'bundled' });
-    expect(loaded.pack.id).toBe(authored.id);
-    expect(loaded.pack.components.map((c) => c.componentId)).toEqual(authored.components.map((c) => c.componentId));
+    const loaded = await loadedRelease(authored, root);
+    expect(loaded.id).toBe(authored.id);
+    expect(loaded.components.map((c) => c.componentId)).toEqual(authored.components.map((c) => c.componentId));
+    expect(loaded.media?.map((m) => m.id)).toEqual(authored.media?.map((m) => m.id));
   });
 
   it('gives every theme a unique ID', () => {

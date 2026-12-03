@@ -3,7 +3,7 @@
  * pack build and load on every theme, leaves existing placements compatible across theme updates, and distinguishes
  * illustrative studio copy and item stubs from ready-to-publish UI labels.
  */
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -13,10 +13,12 @@ import { sampleDefaultProblem } from '@shared/sample-defaults';
 import { createStarterState } from '@catalogue/starters';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { contractConflicts, themeUpdates } from '@engine/theme-updates';
-import { buildPack, writeRelease } from '@builder/main/packs/build';
-import { loadPackDir } from '@builder/main/packs/loader';
 import { FOUNDATION_PACK, THEMES } from '@themes/index';
+import { loadedRelease } from './helpers/release';
 import { componentOf } from './helpers/contract';
+
+// Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
+vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
 
 const dirs: string[] = [];
 afterAll(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
@@ -155,12 +157,9 @@ describe('sample-default annotations', () => {
       for (const authored of THEMES) {
         const root = mkdtempSync(join(tmpdir(), 'so-sample-pack-'));
         dirs.push(root);
-        const { pack, files } = buildPack(authored, process.cwd());
-        const dir = join(root, pack.id);
-        writeRelease(dir, pack, files);
-        const loaded = await loadPackDir(dir, { dir: root, source: 'bundled' });
-        expect(loaded.pack.components.map((c) => c.properties)).toEqual(authored.components.map((c) => c.properties));
-        loadedPacks.push(loaded.pack);
+        const loaded = await loadedRelease(authored, root);
+        expect(loaded.components.map((c) => c.properties)).toEqual(authored.components.map((c) => c.properties));
+        loadedPacks.push(loaded);
       }
 
       const unannotated = loadedPacks.map((p) => ({ ...p, components: p.components.map(stripSampleMarks) }));

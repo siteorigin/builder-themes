@@ -6,70 +6,17 @@
  * styles. Anything else it reads from a theme it reads with a fallback (`var(--so-x, <fallback>)`), or declares
  * itself. `tests/portability.test.ts` holds every theme and every component to this.
  *
- * The lists were taken from Foundation, the first theme: all 49 of its tokens, and every class its base stylesheet
- * defines (each one either drawn by the Builder's runtime or relied on by a component). A change here is a change to
- * every theme.
+ * The token list is the Builder's. The classes were taken from Foundation, the first theme: every class its base
+ * stylesheet defines (each one either drawn by the Builder's runtime or relied on by a component). A change here is a
+ * change to every theme.
  */
+import { CORE_TOKEN_IDS } from '@catalogue/pack';
 
-/** The tokens every theme defines. Components may read any of them without a fallback. */
-export const CORE_TOKEN_IDS = [
-  // Colours
-  'color.background',
-  'color.surface',
-  'color.surface-alt',
-  'color.text',
-  'color.muted',
-  'color.brand',
-  'color.brand-strong',
-  'color.on-brand',
-  'color.accent',
-  'color.inverse',
-  'color.on-inverse',
-  'color.border',
-  'color.focus',
-  'color.error',
-  'color.error-on-inverse',
-  // Font families
-  'font.body',
-  'font.display',
-  // Text styles (each read as --so-text-<style>-family | size | line-height | weight | tracking | transform)
-  'text.display',
-  'text.h1',
-  'text.h2',
-  'text.h3',
-  'text.lead',
-  'text.body',
-  'text.small',
-  'text.eyebrow',
-  'text.stat',
-  'text.button',
-  // Spacing
-  'space.2xs',
-  'space.xs',
-  'space.sm',
-  'space.md',
-  'space.lg',
-  'space.xl',
-  'space.2xl',
-  'space.3xl',
-  'space.section',
-  // Containers
-  'container.reading',
-  'container.content',
-  'container.gutter',
-  // Radii
-  'radius.sm',
-  'radius.md',
-  'radius.lg',
-  'radius.pill',
-  'radius.button',
-  // Borders and shadows
-  'border.default',
-  'border.strong',
-  'shadow.sm',
-  'shadow.md',
-  'shadow.lg'
-] as const;
+/**
+ * The tokens every theme defines (the Builder's own list, `CORE_TOKEN_IDS` in its catalogue/pack.ts). Components may
+ * read any of them without a fallback.
+ */
+export { CORE_TOKEN_IDS };
 
 export type CoreTokenId = (typeof CORE_TOKEN_IDS)[number];
 
