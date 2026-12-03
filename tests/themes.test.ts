@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { buildPack, writeRelease } from '@builder/main/packs/build';
 import { loadPackDir } from '@builder/main/packs/loader';
 import { BUNDLED_PACK_IDS } from '@catalogue/pack';
-import { BUNDLED_THEMES, FOUNDATION_ALT_PACK, FOUNDATION_PACK, PRIVATE_THEMES, THEMES } from '@themes/index';
+import { ADOPTED_COMPONENTS, BUNDLED_THEMES, FOUNDATION_ALT_PACK, FOUNDATION_PACK, PRIVATE_THEMES, THEMES } from '@themes/index';
 import { componentFolder } from '../shared/fixtures';
 import { componentOf, contract } from './helpers/contract';
 
@@ -73,8 +73,11 @@ describe('themes', () => {
     let checked = 0;
     for (const t of THEMES)
       for (const c of t.components) {
-        const dir = componentFolder(process.cwd(), t.id, c);
+        const dir = componentFolder(process.cwd(), t.id, c.componentId!, ADOPTED_COMPONENTS[t.id]);
         expect(dir, `${t.id}: ${c.componentId}`).toBeDefined();
+        // The folder holds this very component: an adopted one is unchanged from the theme it came from.
+        const svelte = readdirSync(dir!).find((f) => f.endsWith('.svelte'))!;
+        expect(readFileSync(join(dir!, svelte), 'utf8'), `${t.id}: ${c.componentId}`).toBe(c.source);
         if (!existsSync(join(dir!, 'fixtures.json'))) continue;
         const fixtures = JSON.parse(readFileSync(join(dir!, 'fixtures.json'), 'utf8')) as Record<string, { variants?: Record<string, string> }>;
         for (const [name, f] of Object.entries(fixtures))

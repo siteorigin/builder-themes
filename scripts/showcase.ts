@@ -26,7 +26,7 @@ import { generateProject, packFileCopies } from '@generator/index';
 import { buildPack } from '@builder/main/packs/build';
 import { SiteIconMaker, setSiteIconRenderer } from '@builder/main/project/site-icons';
 import { renderSiteIcons } from '@builder/main/project/image-variants';
-import { THEMES } from '../themes/index';
+import { ADOPTED_COMPONENTS, THEMES } from '../themes/index';
 import { loadFixtures } from '../shared/fixtures';
 
 const root = process.cwd();
@@ -59,9 +59,7 @@ const PAGES: Array<{ title: string; route: string; match: (id: string) => boolea
 ];
 
 function firstFixture(componentId: string): { props: Record<string, unknown>; variants?: Record<string, string> } {
-  const def = theme!.components.find((c) => c.componentId === componentId);
-  if (!def) return { props: {} };
-  const fixtures = Object.values(loadFixtures<{ props?: Record<string, unknown>; variants?: Record<string, string>; lang?: string }>(root, THEME, def));
+  const fixtures = Object.values(loadFixtures<{ props?: Record<string, unknown>; variants?: Record<string, string>; lang?: string }>(root, THEME, componentId, ADOPTED_COMPONENTS[THEME]));
   // The first one written for an English page: fixtures in other languages are for other captures.
   const f = fixtures.find((x) => !x.lang) ?? {};
   return { props: f.props ?? {}, variants: f.variants };

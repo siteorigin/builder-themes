@@ -10,8 +10,12 @@ export { BUNDLED_THEMES };
 export { FOUNDATION_PACK } from './foundation';
 export { FOUNDATION_ALT_PACK } from './foundation-alt';
 
-/** The private themes, sold rather than bundled. */
-export const PRIVATE_THEMES: AuthoredPack[] = [];
+/** The private themes, sold rather than bundled. `npm run new-theme` adds each new one on a line of its own. */
+export const PRIVATE_THEMES: AuthoredPack[] = [
+];
+
+/** Themes whose components are another theme's, adopted unchanged: their sources and fixtures are that theme's. */
+export const ADOPTED_COMPONENTS: Record<string, string> = { 'foundation-alt': 'foundation' };
 
 /** Every theme: bundled, then private. */
 export const THEMES: AuthoredPack[] = [...BUNDLED_THEMES, ...PRIVATE_THEMES];

@@ -32,7 +32,7 @@ import { createStarterState, STARTER_ASSETS, type StarterId } from '@catalogue/s
 import { installComponent, makeInstance } from '@engine/install';
 import { STYLES_DIR, generateProject, pageFile } from '@generator/index';
 import { buildPack } from '@builder/main/packs/build';
-import { THEMES } from '../themes/index';
+import { ADOPTED_COMPONENTS, THEMES } from '../themes/index';
 import { loadFixtures as fixturesOf } from '../shared/fixtures';
 
 const ORIGIN = 'http://capture.local';
@@ -85,8 +85,7 @@ async function componentProject(themeId: string, id: string): Promise<{ state: P
   const runs: Array<[string, Fixture]> = [['default', {}]];
   for (const [axis, a] of Object.entries(def.variantAxes ?? {}))
     for (const option of Object.keys(a.options)) if (option !== a.default) runs.push([`${axis}-${option}`, { variants: { [axis]: option } }]);
-  const authored = THEMES.find((t) => t.id === themeId)?.components.find((c) => c.componentId === id);
-  runs.push(...Object.entries(authored ? fixturesOf<Fixture>(root, themeId, authored) : {}));
+  runs.push(...Object.entries(fixturesOf<Fixture>(root, themeId, id, ADOPTED_COMPONENTS[themeId])));
   const cases: Case[] = [];
   for (const [name, f] of runs) {
     const pageId = `pg_capture${cases.length}`;

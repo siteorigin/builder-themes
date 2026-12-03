@@ -139,5 +139,6 @@ export const TEXT_STYLE_FIELDS = ['family', 'size', 'line-height', 'weight', 'tr
 
 /** Every custom property the core tokens are read through. */
 export const CORE_TOKEN_VARS: ReadonlySet<string> = new Set(
-  CORE_TOKEN_IDS.flatMap((id) => (id.startsWith('text.') ? [tokenVar(id), ...TEXT_STYLE_FIELDS.map((f) => `${tokenVar(id)}-${f}`)] : [tokenVar(id)]))
+  // A text style is read only through its parts: the generator writes no `--so-text-h2` of its own.
+  CORE_TOKEN_IDS.flatMap((id) => (id.startsWith('text.') ? TEXT_STYLE_FIELDS.map((f) => `${tokenVar(id)}-${f}`) : [tokenVar(id)]))
 );

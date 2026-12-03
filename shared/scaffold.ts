@@ -2,7 +2,7 @@
  * Scaffolding for new themes and components (`npm run new-theme`, `npm run new-component`). Each writes a small,
  * working starting point that follows the theme contract and docs/SVELTE.md, ready to be restyled and filled in.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PACK_ID_RE } from '@catalogue/pack';
 
@@ -33,29 +33,32 @@ export const constantCase = (id: string): string => id.toUpperCase().replace(/-/
 const json = (value: unknown) => JSON.stringify(value, null, '\t') + '\n';
 
 /** The files Foundation's tokens, base stylesheet, contrast pairs and fonts live in, copied as a new theme's start. */
-const FROM_FOUNDATION: Array<[file: string, exportName: string, newName: string]> = [
-  ['tokens.ts', 'FOUNDATION_TOKENS', 'TOKENS'],
-  ['base.css.ts', 'FOUNDATION_BASE_CSS', 'BASE_CSS'],
-  ['contrast.ts', 'FOUNDATION_CONTRAST_PAIRS', 'CONTRAST_PAIRS'],
-  ['fonts.ts', 'FOUNDATION_FONTS', 'FONTS']
-];
+const FROM_FOUNDATION = ['tokens.ts', 'base.css.ts', 'contrast.ts', 'fonts.ts'];
 
-/** The private themes' list in `themes/index.ts`, which a new theme joins. */
-const PRIVATE_LIST = /(export const PRIVATE_THEMES: AuthoredPack\[\] = \[)([^\]]*)(\];)/;
+/**
+ * Foundation's components a new theme starts with, copied as its own: every site has a shared header and footer, so
+ * the Builder cannot make a site (nor `npm run capture` a page) on a theme without them.
+ */
+const SHELL = ['shell.header', 'shell.footer'];
+
+/** The private themes' list in `themes/index.ts`, one theme a line, which a new theme joins at the end. */
+const PRIVATE_LIST = /(^export const PRIVATE_THEMES: AuthoredPack\[\] = \[\n)([\s\S]*?)(^\];)/m;
 
 /**
  * A new theme in `themes/<id>/`: its pack (Foundation's tokens, base stylesheet, contrast pairs and fonts to start
- * from, so it meets the theme contract from the first build), an empty `components/` and the content folders, and an
- * entry in `themes/index.ts`'s private themes. Returns the files written.
+ * from, so it meets the theme contract from the first build), its own copies of Foundation's header and footer, the
+ * content folders, and an entry in `themes/index.ts`'s private themes. Returns the files written.
  */
 export function newTheme(root: string, id: string, name: string, opts: { license?: string; description?: string } = {}): string[] {
   if (!PACK_ID_RE.test(id)) throw new Error(`"${id}" is not a theme ID: lowercase letters, digits and hyphens, starting with a letter.`);
   if (!name.trim()) throw new Error('Give the theme a name.');
   const dir = join(root, 'themes', id);
   if (existsSync(dir)) throw new Error(`themes/${id} already exists.`);
+  // `./<id>` must reach the new folder, not a module of the same name beside it (themes/bundled.ts).
+  if (existsSync(`${dir}.ts`)) throw new Error(`"${id}" would clash with themes/${id}.ts: choose another ID.`);
   const index = join(root, 'themes', 'index.ts');
   const indexSource = readFileSync(index, 'utf8');
-  if (!PRIVATE_LIST.test(indexSource)) throw new Error('themes/index.ts has no PRIVATE_THEMES list to add the theme to.');
+  if (!PRIVATE_LIST.test(indexSource)) throw new Error('themes/index.ts has no PRIVATE_THEMES list (one theme a line, `];` on a line of its own) to add the theme to.');
   const C = constantCase(id);
   const written: string[] = [];
   const write = (rel: string, content: string) => {
@@ -66,18 +69,18 @@ export function newTheme(root: string, id: string, name: string, opts: { license
   };
 
   const foundation = join(root, 'themes', 'foundation');
-  for (const [file, from, to] of FROM_FOUNDATION) {
-    const source = readFileSync(join(foundation, file), 'utf8').replaceAll(from, to);
+  for (const file of FROM_FOUNDATION) {
+    const source = readFileSync(join(foundation, file), 'utf8').replaceAll('FOUNDATION_', `${C}_`);
     write(file, `/* Started from Foundation's ${file}: restyle it freely, within the theme contract (shared/core-contract.ts). */\n${source}`);
   }
   write(
     'pack.ts',
     `/** ${name}'s identity, tokens, base CSS and fonts. Its component modules are written with these helpers. */
 import { createPack } from '@catalogue/dsl';
-import { TOKENS } from './tokens';
-import { BASE_CSS } from './base.css';
-import { CONTRAST_PAIRS } from './contrast';
-import { FONTS } from './fonts';
+import { ${C}_TOKENS } from './tokens';
+import { ${C}_BASE_CSS } from './base.css';
+import { ${C}_CONTRAST_PAIRS } from './contrast';
+import { ${C}_FONTS } from './fonts';
 
 export const ${C} = createPack({
   id: ${JSON.stringify(id)},
@@ -85,10 +88,10 @@ export const ${C} = createPack({
   version: '0.1.0',
   license: ${JSON.stringify(opts.license ?? 'MIT-0')},
   description: ${JSON.stringify(opts.description ?? `${name}, a theme for SiteOrigin Builder.`)},
-  tokens: TOKENS,
-  contrastPairs: CONTRAST_PAIRS,
-  baseCss: BASE_CSS,
-  fonts: FONTS,
+  tokens: ${C}_TOKENS,
+  contrastPairs: ${C}_CONTRAST_PAIRS,
+  baseCss: ${C}_BASE_CSS,
+  fonts: ${C}_FONTS,
   aiProfile: { guidance: [] }
 });
 `
@@ -114,15 +117,17 @@ import { loadComponents } from './components';
 export const ${C}_PACK: AuthoredPack = ${C}.define(loadComponents());
 `
   );
-  write('components/order.json', json([]));
+  for (const componentId of SHELL) {
+    cpSync(join(foundation, 'components', componentId), join(dir, 'components', componentId), { recursive: true });
+    written.push(`themes/${id}/components/${componentId}/`);
+  }
+  write('components/order.json', json(SHELL));
   for (const [folder, about] of Object.entries(CONTENT_FOLDERS)) write(`${folder}/README.md`, `${about}\n`);
 
-  const registered = indexSource
-    .replace(/((?:^import .*\n)+)/m, `$1import { ${C}_PACK } from './${id}';\n`)
-    .replace(PRIVATE_LIST, (_m, open: string, items: string, close: string) => {
-      const entries = items.split(',').map((s) => s.trim()).filter(Boolean);
-      return `${open}${[...entries, `${C}_PACK`].join(', ')}${close}`;
-    });
+  const lines = indexSource.split('\n');
+  const lastImport = lines.reduce((at, line, i) => (line.startsWith('import ') ? i : at), -1);
+  lines.splice(lastImport + 1, 0, `import { ${C}_PACK } from './${id}';`);
+  const registered = lines.join('\n').replace(PRIVATE_LIST, (_m, open: string, items: string, close: string) => `${open}${items}  ${C}_PACK,\n${close}`);
   writeFileSync(index, registered);
   written.push('themes/index.ts');
   return written;
@@ -217,7 +222,8 @@ function svelteStub(block: string, name: string): string {
 		text-transform: var(--so-text-h2-transform);
 	}
 
-	.${block}__body {
+	/* The text is SoRichText's element, so it is reached through :global() from the section's own scoped element. */
+	:where(.${block}__inner) :global(.${block}__body) {
 		max-width: var(--so-container-reading);
 	}
 </style>

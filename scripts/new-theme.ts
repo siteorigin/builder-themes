@@ -1,7 +1,7 @@
 /**
  * Start a new theme: `themes/<id>/` from Foundation's tokens, base stylesheet, contrast pairs and fonts (so it meets
- * the theme contract from its first build), an empty components list and the content folders, registered among the
- * private themes in `themes/index.ts`.
+ * the theme contract from its first build), its own copies of Foundation's header and footer, and the content folders,
+ * registered among the private themes in `themes/index.ts`.
  *
  *   npm run new-theme -- <id> "<Name>"                     a private theme
  *   npm run new-theme -- <id> "<Name>" --license MIT        another licence for its components (SPDX; one the

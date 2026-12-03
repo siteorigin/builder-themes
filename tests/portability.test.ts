@@ -48,13 +48,32 @@ describe('the contract checks', () => {
   });
 
   it("refuses a class a theme's base stylesheet styles outside the core, but not the component's own classes", () => {
-    const source = `<section class={['demo', 'so-sparkle', 'so-own']}></section>\n<style>\n\t.so-own { color: var(--so-color-text); }\n</style>${own}`;
+    const source = `<section class={['demo', 'so-sparkle', 'so-own']}></section>\n<style>\n\t.so-own { color: var(--so-color-text); }\n</style>`;
     expect(componentPortabilityProblems({ ...base, source }, new Set(['so-sparkle', 'so-own']))).toEqual([expect.stringContaining('.so-sparkle')]);
   });
 
   it('refuses a class named through :global() that only a theme styles', () => {
     const source = `<section class="demo"><span class="demo__x"></span></section>\n<style>\n\t:where(:global(.so-sparkle)) .demo__x { color: var(--so-color-text); }\n</style>`;
     expect(componentPortabilityProblems({ ...base, source }, new Set(['so-sparkle']))).toEqual([expect.stringContaining('.so-sparkle')]);
+  });
+
+  it('reads past comments, strings and nested :global() arguments, and counts a style: directive as setting a property', () => {
+    const commented = `<section class="demo"></section>\n<style>\n\t/* --so-sparkle: set by the theme */\n\t.demo { color: var(/* accent */ --so-sparkle); }\n</style>`;
+    expect(componentPortabilityProblems({ ...base, source: commented }, new Set())).toEqual([expect.stringContaining('--so-sparkle')]);
+    const directive = `<section class="demo" style:--so-demo-ink={ink}></section>\n<style>\n\t.demo { color: var(--so-demo-ink); }\n</style>`;
+    expect(componentPortabilityProblems({ ...base, source: directive }, new Set())).toEqual([]);
+    const nested = `<section class="demo"><span class="demo__x"></span></section>\n<style>\n\t:where(:global(.so-sparkle:is(:not([hidden])))) .demo__x { color: var(--so-color-text); }\n</style>`;
+    expect(componentPortabilityProblems({ ...base, source: nested }, new Set(['so-sparkle']))).toEqual([expect.stringContaining('.so-sparkle')]);
+    expect(classesIn('.so-link::after { content: ".so-btn"; }')).toEqual(new Set(['so-link']));
+  });
+
+  it('refuses a text style read whole: only its parts are written', () => {
+    const source = `<section class="demo"></section>\n<style>\n\t.demo { font-size: var(--so-text-h2); }\n</style>`;
+    expect(componentPortabilityProblems({ ...base, source }, new Set())).toEqual([expect.stringContaining('--so-text-h2')]);
+  });
+
+  it('refuses a token outside the core in an example, too', () => {
+    expect(componentPortabilityProblems({ ...base, source: own, examples: [{ props: { accent: { token: 'color.sparkle' } } }] }, new Set())).toEqual([expect.stringContaining('color.sparkle')]);
   });
 
   it('refuses a manifest token outside the core', () => {

@@ -128,8 +128,8 @@ records that commit in its `resources/packs.lock.json`.
 ## Making a theme
 
 1. `npm run new-theme -- <id> "<Name>"` creates `themes/<id>/` from Foundation's tokens, base stylesheet, contrast
-   pairs and fonts (so it meets the contract from its first build), an empty `components/order.json` and the content
-   folders, and adds it to `PRIVATE_THEMES`. A theme is private until it is moved into `BUNDLED_THEMES`, which also
+   pairs and fonts (so it meets the contract from its first build), its own copies of Foundation's header and footer
+   (a site cannot be made without them), and the content folders, and adds it to `PRIVATE_THEMES`. A theme is private until it is moved into `BUNDLED_THEMES`, which also
    needs the Builder to list its ID among the bundled packs.
 2. Restyle `tokens.ts` and `base.css.ts` within the contract, set its fonts and AI guidance in `pack.ts`.
 3. Add components with `npm run new-component -- <id> <componentId>`, or copy one from another theme into its own
