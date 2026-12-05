@@ -10,6 +10,7 @@
 		eyebrow = 'Interior design studio',
 		heading = 'Designed for living in, not just for photographs',
 		headingLevel = 'h1',
+		headingEntrance = 'none',
 		lead = 'We plan homes and small workplaces around the way you use them, with fixed fees and drawings your builder can price.',
 		primaryLabel = '',
 		primaryLink = null,
@@ -39,7 +40,12 @@
 			<div class="hero__content">
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['hero__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element
+						data-so-text={so_text?.('heading')}
+						this={headingLevel}
+						class={['hero__heading', so_o?.heading]}
+						data-appear={headingEntrance === 'words' ? 'words' : undefined}
+					>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if hasActions}

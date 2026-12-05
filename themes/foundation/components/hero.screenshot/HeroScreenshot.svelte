@@ -12,6 +12,7 @@
 		eyebrow = 'The design pack',
 		heading = 'Every room drawn, specified and priced before work begins',
 		headingLevel = 'h1',
+		headingEntrance = 'none',
 		lead = 'One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.',
 		primaryLabel = '',
 		primaryLink = null,
@@ -56,7 +57,12 @@
 					<div class="hero__title">
 						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 						{#if has(heading)}
-							<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['hero__heading', so_o?.heading]}>{heading}</svelte:element>
+							<svelte:element
+								data-so-text={so_text?.('heading')}
+								this={headingLevel}
+								class={['hero__heading', so_o?.heading]}
+								data-appear={headingEntrance === 'words' ? 'words' : undefined}
+							>{heading}</svelte:element>
 						{/if}
 					</div>
 				{/if}
