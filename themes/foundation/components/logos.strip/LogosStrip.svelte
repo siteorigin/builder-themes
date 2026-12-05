@@ -5,13 +5,13 @@
 	 *
 	 * The Ticker layout moves the row past slowly, looping without a seam, but only once the page's scripts run and the
 	 * logos are wider than the strip; until then, for a visitor who asks for reduced motion, in print and in the editor's
-	 * Edit mode it is the wrapping row. While it moves, a button beside it pauses and plays it (WCAG 2.2.2), and pointing
+	 * Edit mode it is the wrapping row. While it moves, a button under it pauses and plays it (WCAG 2.2.2), and pointing
 	 * at it or moving focus into the section holds it still. The second copy of the row that closes the loop is a picture
 	 * of the first: hidden from assistive technology, out of the tab order, and without the editor's text markers.
 	 */
 	import { onMount } from 'svelte';
 	import { has } from '../runtime/util.js';
-	import { visitorText } from '../runtime/visitor-text.js';
+	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
@@ -31,6 +31,7 @@
 	} = $props();
 
 	const words = visitorText();
+	const textLang = visitorTextLang();
 
 	/** How far the row travels each second, by Ticker speed: slow enough to read every name as it passes. */
 	const PACE = { slow: 24, standard: 40 };
@@ -38,26 +39,43 @@
 	const MOTION = 'screen and (prefers-reduced-motion: no-preference)';
 
 	const ticker = $derived(variant_layout === 'ticker');
-	/** The page runs, and the visitor's screen and settings allow the ticker to move. */
-	let live = $state(false);
+	/** The page runs, the browser can measure the row, and the visitor's screen and settings allow the ticker to move. */
+	let motion = $state(false);
+	/** The editor's Edit mode, where the row holds still to be selected and typed into. */
+	let editing = $state(false);
+	const live = $derived(motion && !editing);
 	/** The strip, and the one row of logos laid out at its own width while the ticker is live. */
 	let viewport = $state();
 	let row = $state();
 	/** The row's width with no seam after it, in pixels, while it is wider than the strip; 0 while it fits. */
 	let span = $state(0);
-	/** The visitor's own choice with the button: 'pause', 'play' (moving even while focus is in the section), or none. */
+	/** The space between the row and its copy: the same gap the row leaves between its logos, so the join never shows. */
+	let seam = $state(0);
+	/**
+	 * The visitor's own choice with the button: 'pause', which holds until they play it again, however often the strip
+	 * stops and starts meanwhile; 'play', moving even while focus stays in the section, until focus leaves it; or none.
+	 */
 	let choice = $state('');
 
 	const moving = $derived(ticker && live && span > 0);
-	const duration = $derived(`${(span / (PACE[speed] ?? PACE.standard)).toFixed(2)}s`);
+	/** One row and its seam, the distance the track travels before it starts again, at the chosen pace. */
+	const duration = $derived(`${((span + seam) / (PACE[speed] ?? PACE.standard)).toFixed(2)}s`);
 
 	onMount(() => {
-		const motion = window.matchMedia?.(MOTION);
-		if (!motion) return;
-		live = motion.matches;
-		const change = (e) => (live = e.matches);
-		motion.addEventListener('change', change);
-		return () => motion.removeEventListener('change', change);
+		const media = window.matchMedia?.(MOTION);
+		// Without a way to measure the row, the ticker never takes the strip from its wrapping row.
+		if (!media || typeof ResizeObserver !== 'function') return;
+		motion = media.matches;
+		const change = (e) => (motion = e.matches);
+		media.addEventListener('change', change);
+		const root = document.documentElement;
+		const mode = new MutationObserver(() => (editing = root.hasAttribute('data-so-editing')));
+		editing = root.hasAttribute('data-so-editing');
+		mode.observe(root, { attributes: true, attributeFilter: ['data-so-editing'] });
+		return () => {
+			media.removeEventListener('change', change);
+			mode.disconnect();
+		};
 	});
 
 	// While the ticker is live, the row is one line as wide as its logos: it moves only while that is wider than the
@@ -66,13 +84,15 @@
 	$effect(() => {
 		const strip = viewport;
 		const line = row;
-		if (!ticker || !live || !strip || !line || typeof ResizeObserver !== 'function') {
+		if (!ticker || !live || !strip || !line) {
 			span = 0;
 			return;
 		}
+		// Layout sizes, which a scaled or entering section leaves as they are.
 		const measure = () => {
-			const seam = parseFloat(getComputedStyle(line).paddingInlineEnd) || 0;
-			const width = line.getBoundingClientRect().width - seam;
+			const style = getComputedStyle(line);
+			const width = line.offsetWidth - (parseFloat(style.paddingInlineEnd) || 0);
+			seam = parseFloat(style.columnGap) || 0;
 			span = width > strip.clientWidth + 1 ? width : 0;
 		};
 		const observer = new ResizeObserver(measure);
@@ -82,10 +102,10 @@
 		return () => observer.disconnect();
 	});
 
-	// A strip that stops moving forgets the visitor's choice: the next time it moves, it starts as any other.
-	$effect(() => {
-		if (!moving) choice = '';
-	});
+	/** Focus that leaves the section ends a Play that let the strip move while focus stayed in it. */
+	function left(e) {
+		if (choice === 'play' && !e.currentTarget.contains(e.relatedTarget)) choice = '';
+	}
 </script>
 
 <section
@@ -102,10 +122,10 @@
 		so_o?.root,
 		className
 	]}
-	id={so_id}
-	data-appear={so_appear}
-	data-appear-stagger={so_stagger}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	style:--logos-duration={moving ? duration : undefined}
+	style:--logos-seam={moving ? `${seam}px` : undefined}
+	onfocusout={left}
 >
 	<div class="logos__inner">
 		{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
@@ -139,16 +159,13 @@
 				</div>
 			</div>
 			{#if moving}
-				<button
-					type="button"
-					class="logos__toggle"
-					aria-label={choice === 'pause' ? words().tickerPlay : words().tickerPause}
-					onclick={() => (choice = choice === 'pause' ? 'play' : 'pause')}
-				>
+				<button type="button" class="logos__toggle" onclick={() => (choice = choice === 'pause' ? 'play' : 'pause')}>
 					{#if choice === 'pause'}
 						<svg class="logos__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+						<span lang={textLang('tickerPlay')}>{words().tickerPlay}</span>
 					{:else}
 						<svg class="logos__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg>
+						<span lang={textLang('tickerPause')}>{words().tickerPause}</span>
 					{/if}
 				</button>
 			{/if}
@@ -320,7 +337,7 @@
 			mask-image: linear-gradient(to right, transparent, black var(--so-space-xl), black calc(100% - var(--so-space-xl)), transparent);
 		}
 		:where(:global(:root:not([data-so-editing])) .logos--moving) .logos__row {
-			padding-inline-end: var(--so-space-2xl);
+			padding-inline-end: var(--logos-seam, var(--so-space-2xl));
 		}
 		:where(:global(:root:not([data-so-editing])) .logos--moving) .logos__copy {
 			display: flex;
@@ -339,13 +356,19 @@
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
-			align-self: flex-end;
-			width: 44px;
-			height: 44px;
-			padding: 0;
+			gap: var(--so-space-2xs);
+			align-self: center;
+			min-height: 44px;
+			padding-block: 0;
+			padding-inline: var(--so-space-sm) var(--so-space-md);
 			border: 1px solid currentColor;
 			border-radius: 999px;
 			background: transparent;
+			font-family: var(--so-text-small-family);
+			font-size: var(--so-text-small-size);
+			line-height: var(--so-text-small-line-height);
+			font-weight: var(--so-text-small-weight);
+			letter-spacing: var(--so-text-small-tracking);
 			color: var(--so-color-muted);
 			cursor: pointer;
 		}
@@ -353,8 +376,9 @@
 			color: var(--so-color-on-inverse);
 		}
 		.logos__glyph {
-			width: 18px;
-			height: 18px;
+			flex: none;
+			width: 16px;
+			height: 16px;
 		}
 	}
 
