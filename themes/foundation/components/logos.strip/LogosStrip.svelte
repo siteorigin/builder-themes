@@ -94,8 +94,8 @@
 			const scale = strip.offsetWidth ? strip.getBoundingClientRect().width / strip.offsetWidth : 1;
 			const width = line.getBoundingClientRect().width / (scale || 1) - (parseFloat(style.paddingInlineEnd) || 0);
 			// The gap between two logos as laid out, whichever way the row runs and however its gap is written.
-			const [a, b] = line.children;
-			seam = a && b ? Math.max(b.offsetLeft - a.offsetLeft - a.offsetWidth, a.offsetLeft - b.offsetLeft - b.offsetWidth, 0) : parseFloat(style.columnGap) || 0;
+			const [a, b] = [...line.children].map((item) => item.getBoundingClientRect());
+			seam = a && b ? Math.max(b.left - a.right, a.left - b.right, 0) / (scale || 1) : parseFloat(style.columnGap) || 0;
 			span = width > strip.clientWidth + 0.5 ? width : 0;
 		};
 		const observer = new ResizeObserver(measure);
