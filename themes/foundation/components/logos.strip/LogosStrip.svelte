@@ -88,12 +88,15 @@
 			span = 0;
 			return;
 		}
-		// Layout sizes, which a scaled or entering section leaves as they are.
+		// Layout sizes, to the fraction of a pixel, which a scaled or entering section leaves as they are.
 		const measure = () => {
 			const style = getComputedStyle(line);
-			const width = line.offsetWidth - (parseFloat(style.paddingInlineEnd) || 0);
-			seam = parseFloat(style.columnGap) || 0;
-			span = width > strip.clientWidth + 1 ? width : 0;
+			const scale = strip.offsetWidth ? strip.getBoundingClientRect().width / strip.offsetWidth : 1;
+			const width = line.getBoundingClientRect().width / (scale || 1) - (parseFloat(style.paddingInlineEnd) || 0);
+			// The gap between two logos as laid out, whichever way the row runs and however its gap is written.
+			const [a, b] = line.children;
+			seam = a && b ? Math.max(b.offsetLeft - a.offsetLeft - a.offsetWidth, a.offsetLeft - b.offsetLeft - b.offsetWidth, 0) : parseFloat(style.columnGap) || 0;
+			span = width > strip.clientWidth + 0.5 ? width : 0;
 		};
 		const observer = new ResizeObserver(measure);
 		observer.observe(strip);
@@ -102,8 +105,11 @@
 		return () => observer.disconnect();
 	});
 
-	/** Focus that leaves the button, the section's one stop for the keyboard, ends a Play that let it move meanwhile. */
-	function left() {
+	/**
+	 * A Play lets the strip move while focus stays on the button, the section's one stop for the keyboard: focus that
+	 * leaves it ends that, and so does focus that arrives at it later, however the last visit ended.
+	 */
+	function settle() {
 		if (choice === 'play') choice = '';
 	}
 </script>
@@ -158,7 +164,7 @@
 				</div>
 			</div>
 			{#if moving}
-				<button type="button" class="logos__toggle" onclick={() => (choice = choice === 'pause' ? 'play' : 'pause')} onfocusout={left}>
+				<button type="button" class="logos__toggle" onclick={() => (choice = choice === 'pause' ? 'play' : 'pause')} onfocusin={settle} onfocusout={settle}>
 					{#if choice === 'pause'}
 						<svg class="logos__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
 						<span lang={textLang('tickerPlay')}>{words().tickerPlay}</span>
