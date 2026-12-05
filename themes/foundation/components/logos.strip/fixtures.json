@@ -226,5 +226,88 @@
         }
       ]
     }
+  },
+  "ticker": {
+    "props": {
+      "heading": "Studio clients include",
+      "logos": [
+        {
+          "name": "Fernhill Yoga"
+        },
+        {
+          "name": "Copperline Café"
+        },
+        {
+          "name": "Marlow & Co"
+        },
+        {
+          "name": "Old Mill Physio"
+        },
+        {
+          "name": "Bright Harbor"
+        },
+        {
+          "name": "Oakhurst"
+        },
+        {
+          "name": "Kiln Coffee"
+        },
+        {
+          "name": "The Corner Larder"
+        },
+        {
+          "name": "Mill Lane Deli"
+        },
+        {
+          "name": "Westbury Studio"
+        },
+        {
+          "name": "Harbour Trust"
+        },
+        {
+          "name": "Northfield Bakery"
+        }
+      ]
+    },
+    "variants": {
+      "layout": "ticker"
+    }
+  },
+  "ticker-slow-end": {
+    "props": {
+      "heading": "Stocked by",
+      "logos": [
+        {
+          "name": "Fernhill Yoga"
+        },
+        {
+          "name": "Copperline Café"
+        },
+        {
+          "name": "Marlow & Co"
+        },
+        {
+          "name": "Old Mill Physio"
+        },
+        {
+          "name": "Bright Harbor"
+        },
+        {
+          "name": "Oakhurst"
+        },
+        {
+          "name": "Kiln Coffee"
+        },
+        {
+          "name": "The Corner Larder"
+        }
+      ],
+      "speed": "slow",
+      "direction": "end"
+    },
+    "variants": {
+      "layout": "ticker",
+      "tone": "inverse"
+    }
   }
 }

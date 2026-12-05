@@ -2,7 +2,7 @@
 	"componentId": "logos.strip",
 	"contractVersion": 1,
 	"name": "Logo strip",
-	"description": "A row of client, partner or stockist logos under a short label, in one grey at one optical size. Logos without an image show the name as a wordmark.",
+	"description": "A row of client, partner or stockist logos under a short label, in one grey at one optical size, that wraps or moves past as a slow ticker. Logos without an image show the name as a wordmark.",
 	"category": "social-proof",
 	"tags": [
 		"logos",
@@ -11,7 +11,9 @@
 		"brands",
 		"trusted by",
 		"press",
-		"stockists"
+		"stockists",
+		"ticker",
+		"marquee"
 	],
 	"icon": "gallery-horizontal",
 	"properties": {
@@ -86,6 +88,36 @@
 			"max": 12,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"speed": {
+			"type": "enum",
+			"label": "Ticker speed",
+			"default": "standard",
+			"options": [
+				{
+					"value": "slow",
+					"label": "Slow"
+				},
+				{
+					"value": "standard",
+					"label": "Standard"
+				}
+			]
+		},
+		"direction": {
+			"type": "enum",
+			"label": "Ticker direction",
+			"default": "start",
+			"options": [
+				{
+					"value": "start",
+					"label": "Toward the start"
+				},
+				{
+					"value": "end",
+					"label": "Toward the end"
+				}
+			]
 		}
 	},
 	"parts": {
@@ -139,6 +171,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "wrap",
+			"options": {
+				"wrap": {
+					"label": "Wrapping row"
+				},
+				"ticker": {
+					"label": "Ticker"
 				}
 			}
 		}

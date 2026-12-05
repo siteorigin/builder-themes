@@ -62,6 +62,19 @@ describe('themes', () => {
     }
   });
 
+  it("offers Foundation's Logo strip a Ticker layout with its speed and direction, wrapping by default (#3496)", () => {
+    for (const t of [FOUNDATION_PACK, FOUNDATION_ALT_PACK]) {
+      const strip = componentOf(t, 'logos.strip')!;
+      expect(strip.variantAxes?.layout, t.id).toMatchObject({ prop: 'variant_layout', default: 'wrap' });
+      expect(Object.keys(strip.variantAxes!.layout.options), t.id).toEqual(['wrap', 'ticker']);
+      expect(strip.properties.speed, t.id).toMatchObject({ type: 'enum', default: 'standard', options: [{ value: 'slow' }, { value: 'standard' }] });
+      expect(strip.properties.direction, t.id).toMatchObject({ type: 'enum', default: 'start', options: [{ value: 'start' }, { value: 'end' }] });
+      // The copy that closes the loop is hidden from assistive technology, out of the tab order and unmarked for the editor.
+      expect(strip.source, t.id).toMatch(/aria-hidden="true" inert/);
+      expect(strip.source, t.id).toMatch(/data-so-text=\{copy \? undefined :/);
+    }
+  });
+
   it('keeps every dependency inside its own theme', () => {
     for (const t of THEMES)
       for (const c of t.components)

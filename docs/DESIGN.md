@@ -331,6 +331,10 @@ Foundation's space tokens: `space.2xs` 4, `space.xs` 8, `space.sm` 12, `space.md
   close 150 to 180 ms. Never 500 ms on a hover. Easing `cubic-bezier(0.2, 0, 0, 1)` for state
   changes and `cubic-bezier(0.16, 1, 0.3, 1)` to enter, written directly in the component's
   styles. Never `linear`.
+- **[Component]** The one exception to both rules is the Logo strip's Ticker layout, chosen by
+  the author: a constant, `linear` drift of the row, slow enough to read every name, that moves
+  only while the page runs and the logos overflow the strip, pauses on hover, on focus and from
+  its own button, and is the wrapping row for reduced motion, in print and without scripts.
 - **[Component]** Transition only the properties that change: `color` and `background-color`
   for a tone, `box-shadow` for an elevation. List several only when they really change
   together.
@@ -497,7 +501,8 @@ a strong split, one control row as a single object, microcopy that says what hap
 elevation (never a full-width sheet), and a phone menu that is opaque, because navigation text
 over a blurred page fails contrast. **FAQ:** a hairline list with the question spanning the row
 and a single glyph at the end. **Stats:** numerals at 48 px and above, labels small and muted
-below. **Logos:** monochrome marks at one optical size, a static wrap. **Team:** one aspect
+below. **Logos:** monochrome marks at one optical size, a static wrap; the Ticker layout an author chooses is the one
+looping motion (section 3.6). **Team:** one aspect
 ratio, names flush below. **Footer:** columns hung from a strong top rule, one small-print row.
 **Testimonials:** structured for real provenance, quotes set large, never stars. **Forms:**
 labels above, one column unless fields are genuinely paired, one primary action.
