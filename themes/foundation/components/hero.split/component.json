@@ -225,6 +225,7 @@
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
+				"parallax",
 				"radius",
 				"shadow"
 			]

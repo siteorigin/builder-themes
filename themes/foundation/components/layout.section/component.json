@@ -24,6 +24,8 @@
 				"paddingBlock",
 				"paddingInline",
 				"background",
+				"backgroundImage",
+				"parallax",
 				"color",
 				"minHeight"
 			]
