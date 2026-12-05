@@ -21,6 +21,7 @@
 		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
+		so_px = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -32,9 +33,10 @@
 </script>
 
 <section
-	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_o?.root, className]}
+	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_px?.root && 'so-px', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
+	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
 	<div class={['hero__inner', so_o?.container]}>
 		{#if hasContent}
 			<div class="hero__content">

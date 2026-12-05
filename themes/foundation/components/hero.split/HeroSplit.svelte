@@ -22,6 +22,7 @@
 		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
+		so_px = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -64,7 +65,7 @@
 				</div>
 			{/if}
 			<figure class="hero__figure">
-				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 59vw, 100vw" class={['hero__media', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 59vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
 			</figure>
 		</div>
 	</div>

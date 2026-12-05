@@ -87,6 +87,12 @@ property's default in the source matches the manifest's.
 - `so_o`: a map from part ID to the class that carries the styles the site owner set on that part. Put
   `so_o?.<partId>` in the class list of every element the manifest declares as a part, and `so_o?.root` plus `class`
   on the root.
+- `so_px`: a map from part ID to `true` for each part whose picture drifts as the page scrolls (the Builder's
+  Parallax style), set only on a placement that turns it on for a part listing `parallax` in its `styleControls`. A
+  picture part passes it to the image as `frame={so_px?.<partId>}`. A part whose background image drifts (one that
+  also lists `backgroundImage`) takes the `so-px` class (`so_px?.<partId> && 'so-px'`) and, as its first child,
+  `{#if so_px?.<partId>}<span class="so-px-layer" aria-hidden="true"></span>{/if}`. The site's own stylesheet moves
+  them, in CSS alone; everywhere it doesn't, the picture is still and framed as set.
 - `so_id`: the section's anchor, on the root element.
 - `so_text`: in the editor's preview only, the hook that marks the element showing a text property, or one field of
   the list item it is showing, so the canvas can be typed into: `<h2 data-so-text={so_text?.('heading')}>{heading}</h2>`,
