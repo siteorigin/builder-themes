@@ -76,7 +76,10 @@
 	const uid = $props.id();
 	// Each arrival on a page, the form's first included: a form in the header or footer stays as the visitor moves on.
 	let visits = 0;
-	afterNavigate(() => visits++);
+	// Set while the page after sending waits for the analytics' reports (count).
+	let leaving = null;
+	// The visitor moved on: a send's wait for the page after sending no longer holds this form back.
+	afterNavigate(() => (visits++, (leaving = null)));
 	let status = $state('idle');
 	// What is wrong with each field, by its position, from the last attempt to send.
 	let problems = $state({});
@@ -169,8 +172,6 @@
 	 * the form's name, never by an answer. A service may hand over its report as a promise: the page after sending waits
 	 * for those a moment, so leaving does not cut a report off, and never longer.
 	 */
-	// Set while the page after sending waits for those reports.
-	let leaving = false;
 	function count() {
 		const reports = [];
 		const detail = { form: netlifyName || 'contact', waitUntil: (report) => void reports.push(report) };
@@ -337,9 +338,9 @@
 		const reported = count();
 		if (reported && destination) {
 			// The visitor is on their way to the page after sending: nothing else is sent meanwhile.
-			leaving = true;
+			const wait = (leaving = {});
 			await reported;
-			leaving = false;
+			if (leaving === wait) leaving = null;
 		}
 		leave(form, from);
 	}
