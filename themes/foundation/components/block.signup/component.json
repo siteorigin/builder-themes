@@ -109,7 +109,7 @@
 			"type": "string",
 			"label": "Netlify form name",
 			"default": "newsletter",
-			"description": "Only used with Netlify Forms.",
+			"description": "Netlify Forms lists messages under it, and the site’s analytics name the form’s submissions by it.",
 			"group": "Sending"
 		},
 		"turnstileSiteKey": {

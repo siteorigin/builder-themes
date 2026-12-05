@@ -35,6 +35,9 @@
 	 * its place in the tab's history (src/lib/siteorigin/runtime/drafts.js), so Back brings it back. The form tells
 	 * it when a send starts (draftsendstart) and when it fails (draftsendfailed), and shows a message it gives back as sending while that message's
 	 * first send is still on its way (draftsendstate), so the visitor cannot send it twice.
+	 *
+	 * Once a service has taken a message, a siteorigin:form-submitted event on the document tells the site's analytics,
+	 * with the form's name (the Netlify form name, which every service's form keeps) and never an answer.
 	 */
 	import { tick } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -164,6 +167,18 @@
 	function sitePath(address) {
 		const url = new URL(address, page.url);
 		return url.pathname + url.search + url.hash;
+	}
+
+	/**
+	 * Tells the site's analytics that a message went (the published website's integrations listen on the document), by
+	 * the form's name, never by an answer. A service may hand over its report as a promise: the page after sending waits
+	 * for those a moment, so leaving does not cut a report off, and never longer.
+	 */
+	function count() {
+		const reports = [];
+		const detail = { form: netlifyName || 'newsletter', waitUntil: (report) => void reports.push(report) };
+		document.dispatchEvent(new CustomEvent('siteorigin:form-submitted', { detail }));
+		return reports.length ? Promise.race([Promise.allSettled(reports), new Promise((done) => setTimeout(done, 1000))]) : null;
 	}
 
 	// Takes the visitor to the page after sending, unless they have since moved on: to another page, or away and back to
@@ -320,6 +335,9 @@
 			// The service has used the token, however it answered.
 			check?.renew();
 		}
+		// Only a message the service took: never a failed send, a refused one, or the honeypot's quiet drop above.
+		const reported = count();
+		if (reported && destination) await reported;
 		leave(form, from);
 	}
 </script>
