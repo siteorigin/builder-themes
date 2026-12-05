@@ -79,6 +79,7 @@
 		"table": {
 			"type": "table",
 			"label": "Table",
+			"published": true,
 			"default": {
 				"columns": [
 					{
