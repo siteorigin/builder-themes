@@ -37,7 +37,7 @@
 	 * first send is still on its way (draftsendstate), so the visitor cannot send it twice.
 	 *
 	 * Once a service has taken a message, a siteorigin:form-submitted event on the document tells the site's analytics,
-	 * with the form's name (the Netlify form name, which every service's form keeps) and never an answer.
+	 * with the form's name (formName, which also names a Netlify form) and never an answer.
 	 */
 	import { tick } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -174,10 +174,13 @@
 	 * the form's name, never by an answer. A service may hand over its report as a promise: the page after sending waits
 	 * for those a moment, so leaving does not cut a report off, and never longer.
 	 */
+	// Set while the page after sending waits for those reports.
+	let leaving = false;
 	function count() {
 		const reports = [];
 		const detail = { form: netlifyName || 'newsletter', waitUntil: (report) => void reports.push(report) };
-		document.dispatchEvent(new CustomEvent('siteorigin:form-submitted', { detail }));
+		// The prototype method, in case a form on the page is named "dispatchEvent" (the document's named forms outweigh it).
+		EventTarget.prototype.dispatchEvent.call(document, new CustomEvent('siteorigin:form-submitted', { detail }));
 		return reports.length ? Promise.race([Promise.allSettled(reports), new Promise((done) => setTimeout(done, 1000))]) : null;
 	}
 
@@ -261,7 +264,7 @@
 
 	async function submit(event) {
 		event.preventDefault();
-		if (!ready || status === 'sending') return;
+		if (!ready || status === 'sending' || leaving) return;
 		const form = event.currentTarget;
 		// The visit the message is sent from: a reply that comes once the visitor has moved on never takes them elsewhere.
 		const from = { href: location.href, visits };
@@ -337,7 +340,12 @@
 		}
 		// Only a message the service took: never a failed send, a refused one, or the honeypot's quiet drop above.
 		const reported = count();
-		if (reported && destination) await reported;
+		if (reported && destination) {
+			// The visitor is on their way to the page after sending: nothing else is sent meanwhile.
+			leaving = true;
+			await reported;
+			leaving = false;
+		}
 		leave(form, from);
 	}
 </script>
