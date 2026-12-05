@@ -141,6 +141,7 @@ component, never in the theme's stylesheet keyed on its class names.
 | `../runtime/Link.svelte` (`SoLink`) | every link and button: it resolves page links, email and phone, and draws the theme's link and button appearances (`appearance` is `primary`, `secondary`, `light` or `text` for a button, `plain` or `link` for a link) |
 | `../runtime/Image.svelte` (`SoImage`) | every picture from a property: responsive sources, sizes, focal point, alt |
 | `../runtime/RichText.svelte` (`SoRichText`) | rich text properties |
+| `../runtime/Table.svelte` (`SoTable`) | every table property: see Tables, below |
 | `../runtime/Icon.svelte` (`SoIcon`) | icons by name |
 | `../runtime/util.js` | `has(value)` (is a resolved value worth showing), `tabKey`, `stepItem`, `activeItem`, `richList` and the other small helpers |
 | `../runtime/visitor-text.js` | words the visitor reads that the site translates ("Close", "Next") |
@@ -154,6 +155,35 @@ do). Keyboard behaviour follows the WAI-ARIA pattern for the widget (tabs, discl
 **Markup.** Semantic elements first (`section`, `h1`–`h6` from `headingLevel`, `ul`/`ol`, `dl`, `table`,
 `details`/`summary`, `figure`). Lists render with `{#each items as item (item.id)}`. Empty values render nothing (`{#if
 has(x)}`), never an empty wrapper. Unique IDs come from `$props.id()`.
+
+## Tables
+
+A table property (`"type": "table"`) arrives as `{ columns: [{ id, label, align? }], rows: [{ id, cells: { [columnId]:
+spans } }] }`, each cell a line of spans (`{ text, strong?, em?, link? }`) whose links the Builder has already resolved.
+Draw it with the runtime's `SoTable`, never with markup of the component's own: the helper gives every column heading
+`scope="col"` (and the first column `scope="row"` with `rowHeaders`), scrolls a wide table inside a focusable region
+named by its caption (else `label`, else the site's word for a table), keeps figures readable on right-to-left pages,
+pins row headings while the other columns scroll, and prints every column on the sheet.
+
+```svelte
+<SoTable {table} {caption} {rowHeaders} tableClass={so_o?.table} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
+```
+
+- **Props.** `table`, `caption` (shown above the table; leave it empty where a heading beside the table names it),
+  `label` (names the region when there is no caption), `rowHeaders`, and `class`, which goes on the scrolling region.
+- **Parts.** `tableClass`, `columnHeadClass`, `rowHeadClass` and `cellClass` give a part's class to the table, every
+  column heading, every row heading and every other cell. Declare those parts in the manifest and pass `so_o?.<partId>`
+  to them, as `block.table` does. A part's styles then win over the helper's own, pinned row headings included.
+- **Its look.** The helper reads custom properties the component sets on its own elements:
+  `--so-table-cell-padding-block` and `--so-table-cell-padding-inline` (a cell's padding; `block.table`'s Compact
+  sets them from the space tokens), `--so-table-pin-fill` and `--so-table-pin-text` (the pinned row headings' ground
+  and text). The theme's stylesheet sets the pin fill to a soft, dark or brand ground's own colour; a component that
+  paints a ground of its own sets it to match, as Data table does for its tones.
+- **Shown to visitors in full.** Mark the table property `"published": true` in the manifest, so search, checks and
+  the site's Markdown read every cell of it as page content.
+- **In a design.** `block.table` is the table a managed design places: an element with no heading, band or padding of
+  its own. The design binds its whole table to one of its own properties (`"table": { "$prop": "rates" }`), supplies
+  the heading, layout and spacing around it, and styles the table's parts through the placement's overrides.
 
 ## Portability: the theme contract
 

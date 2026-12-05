@@ -8,6 +8,7 @@ import { FOUNDATION_BASE_CSS } from '@themes/foundation/base.css';
 import { THEMES } from '@themes/index';
 import { CORE_CLASSES, CORE_TOKEN_IDS } from '../shared/core-contract';
 import { classesIn, componentPortabilityProblems, themeContractProblems } from '../shared/portability';
+import { componentOf } from './helpers/contract';
 
 /** Every class any theme's base stylesheet names: a component relying on one outside the core would break elsewhere. */
 const themeClasses = new Set(THEMES.flatMap((t) => [...classesIn(t.baseCss)]));
@@ -27,6 +28,24 @@ describe('the theme contract', () => {
   it.each(THEMES.map((t) => [t.id, t] as const))("%s's components rely only on the core tokens and classes", (_id, theme) => {
     const problems = theme.components.flatMap((c) => componentPortabilityProblems(c, themeClasses).map((p) => `${c.componentId}: ${p}`));
     expect(problems).toEqual([]);
+  });
+});
+
+describe('a table from the runtime, on any theme and any ground', () => {
+  it('fills pinned row headings with a soft, dark or brand ground’s own colour, from core tokens', () => {
+    for (const [tone, token] of [['muted', 'surface-alt'], ['inverse', 'inverse'], ['brand', 'brand']])
+      expect(FOUNDATION_BASE_CSS, tone).toMatch(new RegExp(`--tone-${tone} '\\]\\)\\) \\{[^}]*--so-table-pin-fill: var\\(--so-color-${token}\\);`));
+    // Any other section or light card starts afresh, on the page's colour.
+    expect(FOUNDATION_BASE_CSS).toMatch(/\.so-surface,[^{]*\{[^}]*--so-table-pin-fill: initial;/);
+  });
+
+  it.each(THEMES.filter((t) => componentOf(t, 'block.table')).map((t) => [t.id, t] as const))('%s’s Table block draws the runtime Table and gives it each of its parts', (_id, theme) => {
+    const block = componentOf(theme, 'block.table')!;
+    expect(Object.keys(block.parts)).toEqual(['root', 'table', 'columnHead', 'rowHead', 'cell']);
+    expect(block.source).toContain("import SoTable from '../runtime/Table.svelte';");
+    for (const [prop, part] of [['tableClass', 'table'], ['columnHeadClass', 'columnHead'], ['rowHeadClass', 'rowHead'], ['cellClass', 'cell']])
+      expect(block.source).toContain(`${prop}={so_o?.${part}}`);
+    expect(block.source).not.toMatch(/<(table|th|td|caption)\b/);
   });
 });
 
