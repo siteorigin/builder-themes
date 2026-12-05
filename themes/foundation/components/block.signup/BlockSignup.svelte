@@ -35,6 +35,9 @@
 	 * its place in the tab's history (src/lib/siteorigin/runtime/drafts.js), so Back brings it back. The form tells
 	 * it when a send starts (draftsendstart) and when it fails (draftsendfailed), and shows a message it gives back as sending while that message's
 	 * first send is still on its way (draftsendstate), so the visitor cannot send it twice.
+	 *
+	 * Once a service has taken a message, a siteorigin:form-submitted event on the document tells the site's analytics,
+	 * with the form's name (formName, which also names a Netlify form) and never an answer.
 	 */
 	import { tick } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -73,7 +76,10 @@
 	const uid = $props.id();
 	// Each arrival on a page, the form's first included: a form in the header or footer stays as the visitor moves on.
 	let visits = 0;
-	afterNavigate(() => visits++);
+	// Set while the page after sending waits for the analytics' reports (count).
+	let leaving = null;
+	// The visitor moved on: a send's wait for the page after sending no longer holds this form back.
+	afterNavigate(() => (visits++, (leaving = null)));
 	let status = $state('idle');
 	// What is wrong with each field, by its position, from the last attempt to send.
 	let problems = $state({});
@@ -166,6 +172,19 @@
 		return url.pathname + url.search + url.hash;
 	}
 
+	/**
+	 * Tells the site's analytics that a message went (the published website's integrations listen on the document), by
+	 * the form's name, never by an answer. A service may hand over its report as a promise: the page after sending waits
+	 * for those a moment, so leaving does not cut a report off, and never longer.
+	 */
+	function count() {
+		const reports = [];
+		const detail = { form: netlifyName || 'newsletter', waitUntil: (report) => void reports.push(report) };
+		// The prototype method, in case a form on the page is named "dispatchEvent" (the document's named forms outweigh it).
+		EventTarget.prototype.dispatchEvent.call(document, new CustomEvent('siteorigin:form-submitted', { detail }));
+		return reports.length ? Promise.race([Promise.allSettled(reports), new Promise((done) => setTimeout(done, 1000))]) : null;
+	}
+
 	// Takes the visitor to the page after sending, unless they have since moved on: to another page, or away and back to
 	// this one.
 	function leave(form, from) {
@@ -246,7 +265,7 @@
 
 	async function submit(event) {
 		event.preventDefault();
-		if (!ready || status === 'sending') return;
+		if (!ready || status === 'sending' || leaving) return;
 		const form = event.currentTarget;
 		// The visit the message is sent from: a reply that comes once the visitor has moved on never takes them elsewhere.
 		const from = { href: location.href, visits };
@@ -319,6 +338,14 @@
 		} finally {
 			// The service has used the token, however it answered.
 			check?.renew();
+		}
+		// Only a message the service took: never a failed send, a refused one, or the honeypot's quiet drop above.
+		const reported = count();
+		if (reported && destination) {
+			// The visitor is on their way to the page after sending: nothing else is sent meanwhile.
+			const wait = (leaving = {});
+			await reported;
+			if (leaving === wait) leaving = null;
 		}
 		leave(form, from);
 	}
