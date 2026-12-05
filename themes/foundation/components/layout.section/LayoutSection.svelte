@@ -12,6 +12,7 @@
 		variant_position = 'end',
 		slot_content = undefined,
 		so_o = undefined,
+		so_px = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -28,11 +29,13 @@
 		`section--width-${variant_width}`,
 		`section--height-${variant_height}`,
 		`section--position-${variant_position}`,
+		so_px?.root && 'so-px',
 		so_o?.root,
 		className
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
+	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
 	<div class={['section__inner', so_o?.container]}>
 		{@render slot_content?.()}
 	</div>

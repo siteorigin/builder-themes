@@ -132,6 +132,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
+				"backgroundImage",
+				"parallax",
 				"color",
 				"minHeight"
 			]

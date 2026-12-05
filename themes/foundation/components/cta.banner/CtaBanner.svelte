@@ -20,6 +20,7 @@
 		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
+		so_px = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -35,7 +36,8 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class="cta__inner">
-		<div class={['cta__panel', so_o?.panel]}>
+		<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel]}>
+			{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
 			{#if hasCopy}
 				<div class="cta__copy">
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="cta__eyebrow">{eyebrow}</p>{/if}
