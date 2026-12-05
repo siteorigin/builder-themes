@@ -11,21 +11,26 @@ const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '
  * contact methods), which a copy of the section keeps, in the part class the generator writes first; the sections'
  * transparent listing cards are not list items, and a code component's own list items keep the ground's colours.
  * A Call to action, whose tone paints its panel rather than its band, sets these on its own panel.
- * All three lists match with no specificity, in this order: light, dark, brand.
+ * The ground's colour itself is the fill of a runtime table's pinned row headings (--so-table-pin-fill), which must
+ * hide the values scrolling under them: a soft, dark or brand ground's own colour, and the page's elsewhere.
+ * All four lists match with no specificity, in this order: light, soft, dark, brand.
  */
 const SURFACES = `:where(
   [class*='--tone-'], .so-surface,
   .so-form, .so-overlay
-) { --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; }
+) { --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; --so-table-pin-fill: initial; }
+:where(${ends('--tone-muted')}) { --so-table-pin-fill: var(--so-color-surface-alt); }
 :where(${ends('--tone-inverse')}) {
   --so-surface-ink: var(--so-color-on-inverse);
   --so-surface-ink-text: var(--so-color-inverse);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+  --so-table-pin-fill: var(--so-color-inverse);
 }
 :where(${ends('--tone-brand')}) {
   --so-surface-ink: var(--so-color-on-brand);
   --so-surface-ink-text: var(--so-color-brand-strong);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
+  --so-table-pin-fill: var(--so-color-brand);
 }`;
 
 

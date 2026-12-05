@@ -2,6 +2,9 @@
 	/**
 	 * Gallery: pictures in a grid, each with an optional caption. A picture can open full size in the page's image
 	 * viewer (one viewer for the whole gallery, stepping from picture to picture), follow a link, or do nothing.
+	 * With the Settle in image entrance, each picture settles in the first time it scrolls into view, the ones that
+	 * come into view together one after another (the site's entrances: one still on screen as the page opens, a
+	 * printout, a page without scripts and a visitor who asks for reduced motion simply show it).
 	 */
 	import { has, thumbnail } from '../runtime/util.js';
 	import SoAction from '../runtime/Action.svelte';
@@ -13,6 +16,7 @@
 		headingLevel = 'h2',
 		lead = '',
 		images = [],
+		imageEntrance = 'none',
 		variant_tone = 'default',
 		so_text,
 		so_oi,
@@ -49,6 +53,8 @@
 									image={item.action === 'image' ? thumbnail(item.image) : item.image}
 									sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
 									class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
+									data-appear={imageEntrance === 'settle' ? 'settle' : undefined}
+									data-appear-stagger={imageEntrance === 'settle' ? `${uid} ${item.id}` : undefined}
 								/>
 								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
 							</figure>

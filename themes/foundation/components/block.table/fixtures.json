@@ -1,0 +1,263 @@
+{
+  "hours-row-headings": {
+    "props": {
+      "caption": "Opening hours",
+      "rowHeaders": true,
+      "table": {
+        "columns": [
+          {
+            "id": "col_day",
+            "label": "Day"
+          },
+          {
+            "id": "col_open",
+            "label": "Opens",
+            "align": "end"
+          },
+          {
+            "id": "col_close",
+            "label": "Closes",
+            "align": "end"
+          },
+          {
+            "id": "col_note",
+            "label": "Note"
+          }
+        ],
+        "rows": [
+          {
+            "id": "row_weekdays",
+            "cells": {
+              "col_day": [
+                {
+                  "text": "Monday to Thursday"
+                }
+              ],
+              "col_open": [
+                {
+                  "text": "8am"
+                }
+              ],
+              "col_close": [
+                {
+                  "text": "8pm"
+                }
+              ],
+              "col_note": [
+                {
+                  "text": "Late appointments by booking"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_friday",
+            "cells": {
+              "col_day": [
+                {
+                  "text": "Friday"
+                }
+              ],
+              "col_open": [
+                {
+                  "text": "8am"
+                }
+              ],
+              "col_close": [
+                {
+                  "text": "5pm"
+                }
+              ],
+              "col_note": [
+                {
+                  "text": "Call "
+                },
+                {
+                  "text": "+1 555 0177",
+                  "link": {
+                    "type": "tel",
+                    "target": "+15550177"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_saturday",
+            "cells": {
+              "col_day": [
+                {
+                  "text": "Saturday"
+                }
+              ],
+              "col_open": [
+                {
+                  "text": "9am"
+                }
+              ],
+              "col_close": [
+                {
+                  "text": "1pm"
+                }
+              ],
+              "col_note": [
+                {
+                  "text": "Emergencies only",
+                  "strong": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "variants": {
+      "density": "compact"
+    }
+  },
+  "one-column": {
+    "props": {
+      "rowHeaders": true,
+      "table": {
+        "columns": [
+          {
+            "id": "col_what",
+            "label": "What to bring"
+          }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_what": [
+                {
+                  "text": "An apron"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_what": [
+                {
+                  "text": "Shoes you don’t mind getting clay on"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "wide-rtl": {
+    "lang": "ar",
+    "props": {
+      "caption": "مواعيد الورش",
+      "rowHeaders": true,
+      "table": {
+        "columns": [
+          {
+            "id": "col_day",
+            "label": "اليوم"
+          },
+          {
+            "id": "col_workshop",
+            "label": "الورشة"
+          },
+          {
+            "id": "col_teacher",
+            "label": "المدرّس"
+          },
+          {
+            "id": "col_time",
+            "label": "الوقت",
+            "align": "end"
+          },
+          {
+            "id": "col_price",
+            "label": "السعر",
+            "align": "end"
+          },
+          {
+            "id": "col_phone",
+            "label": "الهاتف",
+            "align": "end"
+          }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_day": [
+                {
+                  "text": "الاثنين"
+                }
+              ],
+              "col_workshop": [
+                {
+                  "text": "تشكيل الطين على الدولاب"
+                }
+              ],
+              "col_teacher": [
+                {
+                  "text": "سارة"
+                }
+              ],
+              "col_time": [
+                {
+                  "text": "10:00"
+                }
+              ],
+              "col_price": [
+                {
+                  "text": "$45"
+                }
+              ],
+              "col_phone": [
+                {
+                  "text": "+961 1 555 0142"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_day": [
+                {
+                  "text": "الأربعاء"
+                }
+              ],
+              "col_workshop": [
+                {
+                  "text": "التشكيل اليدوي"
+                }
+              ],
+              "col_teacher": [
+                {
+                  "text": "رامي"
+                }
+              ],
+              "col_time": [
+                {
+                  "text": "18:30"
+                }
+              ],
+              "col_price": [
+                {
+                  "text": "$40"
+                }
+              ],
+              "col_phone": [
+                {
+                  "text": "+961 1 555 0199"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

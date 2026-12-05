@@ -114,6 +114,13 @@ describe('sample-default annotations', () => {
     expect((compare.excludedLabel as { sampleDefault?: true }).sampleDefault).toBeUndefined();
 
     expect(get('data.table').properties.table).toMatchObject({ sampleDefault: true });
+    // The Table block's sample table is marked and shown in full. Its caption starts empty, for the column or design
+    // around it to name the table, and so is unmarked, as is its switch.
+    const table = get('block.table').properties;
+    expect(table.table).toMatchObject({ type: 'table', sampleDefault: true, published: true });
+    expect(table.caption).toMatchObject({ type: 'string', default: '' });
+    expect((table.caption as { sampleDefault?: true }).sampleDefault).toBeUndefined();
+    expect((table.rowHeaders as { sampleDefault?: true }).sampleDefault).toBeUndefined();
     expect((get('faq.list').properties.items as ListProp).fields).toMatchObject({
       question: { sampleDefault: true },
       answer: { sampleDefault: true }

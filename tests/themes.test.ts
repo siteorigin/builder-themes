@@ -75,6 +75,18 @@ describe('themes', () => {
     }
   });
 
+  it("lets Foundation's Gallery settle its images in, staggered, and keeps them still by default (#3502)", () => {
+    for (const t of [FOUNDATION_PACK, FOUNDATION_ALT_PACK]) {
+      const gallery = componentOf(t, 'media.gallery')!;
+      expect(gallery.properties.imageEntrance, t.id).toMatchObject({ type: 'enum', default: 'none', options: [{ value: 'none' }, { value: 'settle', label: 'Settle in' }] });
+      // The Builder turns the site's entrances on for a placement only while this exact gate says settle.
+      expect(gallery.source, t.id).toContain("data-appear={imageEntrance === 'settle' ? 'settle' : undefined}");
+      expect(gallery.source, t.id).toContain("data-appear-stagger={imageEntrance === 'settle' ? `${uid} ${item.id}` : undefined}");
+      // The section's own entrance is still its placement's.
+      expect(gallery.source, t.id).toContain('data-appear={so_appear} data-appear-stagger={so_stagger}');
+    }
+  });
+
   it('keeps every dependency inside its own theme', () => {
     for (const t of THEMES)
       for (const c of t.components)

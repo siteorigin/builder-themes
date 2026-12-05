@@ -49,6 +49,7 @@
 	"block.callout",
 	"block.download",
 	"block.facts",
+	"block.table",
 	"block.signup",
 	"block.video",
 	"block.audio",
