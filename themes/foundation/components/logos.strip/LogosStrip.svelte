@@ -102,9 +102,9 @@
 		return () => observer.disconnect();
 	});
 
-	/** Focus that leaves the section ends a Play that let the strip move while focus stayed in it. */
-	function left(e) {
-		if (choice === 'play' && !e.currentTarget.contains(e.relatedTarget)) choice = '';
+	/** Focus that leaves the button, the section's one stop for the keyboard, ends a Play that let it move meanwhile. */
+	function left() {
+		if (choice === 'play') choice = '';
 	}
 </script>
 
@@ -125,7 +125,6 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	style:--logos-duration={moving ? duration : undefined}
 	style:--logos-seam={moving ? `${seam}px` : undefined}
-	onfocusout={left}
 >
 	<div class="logos__inner">
 		{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
@@ -159,7 +158,7 @@
 				</div>
 			</div>
 			{#if moving}
-				<button type="button" class="logos__toggle" onclick={() => (choice = choice === 'pause' ? 'play' : 'pause')}>
+				<button type="button" class="logos__toggle" onclick={() => (choice = choice === 'pause' ? 'play' : 'pause')} onfocusout={left}>
 					{#if choice === 'pause'}
 						<svg class="logos__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
 						<span lang={textLang('tickerPlay')}>{words().tickerPlay}</span>
