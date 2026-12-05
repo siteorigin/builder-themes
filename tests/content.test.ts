@@ -94,8 +94,8 @@ describe("Foundation's content", () => {
     for (const p of FOUNDATION_PACK.patterns!) expect(categories, p.id).toContain(p.category);
   });
 
-  it('starts new projects from the Business kit and new blogs on the article layout, and shares all of it with its fixture', () => {
-    expect(FOUNDATION_PACK.defaults).toEqual({ siteKit: 'business', entryLayout: 'article' });
+  it('starts new projects from the Business kit, new blogs on the article layout and sections lifting in, and shares all of it with its fixture', () => {
+    expect(FOUNDATION_PACK.defaults).toEqual({ siteKit: 'business', entryLayout: 'article', motion: { entrance: 'lift', speed: 'standard' } });
     expect(FOUNDATION_PACK.collectionLayouts!.find((l) => l.id === 'article')).toMatchObject({ target: 'entry', kind: 'editorial' });
     expect(WITH_CONTENT).toEqual(['foundation', 'foundation-alt']);
     for (const id of WITH_CONTENT) expect(pack(id).switchFamily).toBe('foundation');

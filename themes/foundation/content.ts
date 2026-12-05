@@ -18,7 +18,9 @@ export const FOUNDATION_CONTENT: Omit<ThemeContent, 'media'> & { media: PackMedi
   styleVariations: FOUNDATION_VARIATIONS,
   collectionLayouts: FOUNDATION_COLLECTION_LAYOUTS,
   media: FOUNDATION_MEDIA,
-  defaults: { siteKit: 'business', entryLayout: 'article' },
+  // Foundation was designed with its sections lifting in at the presets' own pace: a new site starts with that motion
+  // style until its author chooses another or turns it off in Site styles.
+  defaults: { siteKit: 'business', entryLayout: 'article', motion: { entrance: 'lift', speed: 'standard' } },
   // Foundation and its development fixture implement the same contracts: a project moves between them in place.
   switchFamily: 'foundation'
 };
