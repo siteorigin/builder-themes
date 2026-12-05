@@ -88,16 +88,6 @@
 	});
 </script>
 
-{#snippet logo(item, copy)}
-	<li class="logos__item">
-		{#if has(item.logo)}
-			<SoImage image={item.logo} fallbackAlt={item.name} sizes="auto, (min-width: 1024px) 120px, (min-width: 768px) 108px, 96px" class="logos__image" />
-		{:else}
-			<span data-so-text={copy ? undefined : so_text?.('logos.name', item.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[item.id]?.wordmark]}>{item.name}</span>
-		{/if}
-	</li>
-{/snippet}
-
 <section
 	class={[
 		'logos',
@@ -123,14 +113,26 @@
 			<div class="logos__viewport" bind:this={viewport}>
 				<div class="logos__track">
 					<ul class={['logos__row', so_o?.row]} bind:this={row}>
-						{#each logos as item (item.id)}
-							{@render logo(item, false)}
+						{#each logos as logo (logo.id)}
+							<li class="logos__item">
+								{#if has(logo.logo)}
+									<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 120px, (min-width: 768px) 108px, 96px" class="logos__image" />
+								{:else}
+									<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+								{/if}
+							</li>
 						{/each}
 					</ul>
 					{#if moving}
 						<ul class={['logos__row', 'logos__copy', so_o?.row]} aria-hidden="true" inert>
-							{#each logos as item (item.id)}
-								{@render logo(item, true)}
+							{#each logos as logo (logo.id)}
+								<li class="logos__item">
+									{#if has(logo.logo)}
+										<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 120px, (min-width: 768px) 108px, 96px" class="logos__image" />
+									{:else}
+										<span class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+									{/if}
+								</li>
 							{/each}
 						</ul>
 					{/if}

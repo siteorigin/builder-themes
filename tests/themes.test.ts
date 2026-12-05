@@ -71,7 +71,7 @@ describe('themes', () => {
       expect(strip.properties.direction, t.id).toMatchObject({ type: 'enum', default: 'start', options: [{ value: 'start' }, { value: 'end' }] });
       // The copy that closes the loop is hidden from assistive technology, out of the tab order and unmarked for the editor.
       expect(strip.source, t.id).toMatch(/aria-hidden="true" inert/);
-      expect(strip.source, t.id).toMatch(/data-so-text=\{copy \? undefined :/);
+      expect(strip.source.match(/so_text\?\.\('logos\.name'/g), t.id).toHaveLength(1);
     }
   });
 
