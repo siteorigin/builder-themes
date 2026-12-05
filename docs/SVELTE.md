@@ -92,6 +92,11 @@ property's default in the source matches the manifest's.
   the list item it is showing, so the canvas can be typed into: `<h2 data-so-text={so_text?.('heading')}>{heading}</h2>`,
   `<h3 data-so-text={so_text?.('items.title', item.id)}>{item.title}</h3>` inside `{#each items as item (item.id)}`.
   Take it from `$props()` with no default: the published site is given none and carries no marker.
+- `so_editing`: in the editor's preview only, true while the editor shows the page in Edit, where sections hold still
+  to be selected and typed into, and false in its Preview, which shows the page as visitors get it. Use it to keep
+  motion of the component's own (a ticker, an autoplay) still in Edit: `const live = $derived(motion && !so_editing)`.
+  Take it from `$props()` with no default, and never read the editor's attributes on the page for this: the
+  published site is given none, so its code knows nothing of the editor.
 - `so_oi`: one item's part classes, keyed by item ID, for a part the manifest repeats per item of a list (`"list":
   "items"` on the part). Put `so_oi?.[item.id]?.<partId>` beside `so_o?.<partId>`, optional at every step, inside
   `{#each items as item (item.id)}` and no other list, snippet or component.

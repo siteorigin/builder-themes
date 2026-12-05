@@ -8,6 +8,7 @@
 	 * Edit mode it is the wrapping row. While it moves, a button under it pauses and plays it (WCAG 2.2.2), and pointing
 	 * at it or moving focus into the section holds it still. The second copy of the row that closes the loop is a picture
 	 * of the first: hidden from assistive technology, out of the tab order, and without the editor's text markers.
+	 * The editor's preview says when it shows the page in Edit (so_editing); the published site is given nothing.
 	 */
 	import { onMount } from 'svelte';
 	import { has } from '../runtime/util.js';
@@ -22,6 +23,7 @@
 		variant_tone = 'default',
 		variant_layout = 'wrap',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -41,9 +43,8 @@
 	const ticker = $derived(variant_layout === 'ticker');
 	/** The page runs, the browser can measure the row, and the visitor's screen and settings allow the ticker to move. */
 	let motion = $state(false);
-	/** The editor's Edit mode, where the row holds still to be selected and typed into. */
-	let editing = $state(false);
-	const live = $derived(motion && !editing);
+	/** Not in the editor's Edit mode, where the row holds still to be selected and typed into. */
+	const live = $derived(motion && !so_editing);
 	/** The strip, and the one row of logos laid out at its own width while the ticker is live. */
 	let viewport = $state();
 	let row = $state();
@@ -68,14 +69,7 @@
 		motion = media.matches;
 		const change = (e) => (motion = e.matches);
 		media.addEventListener('change', change);
-		const root = document.documentElement;
-		const mode = new MutationObserver(() => (editing = root.hasAttribute('data-so-editing')));
-		editing = root.hasAttribute('data-so-editing');
-		mode.observe(root, { attributes: true, attributeFilter: ['data-so-editing'] });
-		return () => {
-			media.removeEventListener('change', change);
-			mode.disconnect();
-		};
+		return () => media.removeEventListener('change', change);
 	});
 
 	// While the ticker is live, the row is one line as wide as its logos: it moves only while that is wider than the
@@ -316,16 +310,16 @@
 	 * same seam after it, travel one row's width and start again where they began, so the loop never shows a join.
 	 */
 	@media screen and (prefers-reduced-motion: no-preference) {
-		:where(:global(:root:not([data-so-editing])) .logos--live) .logos__viewport {
+		:where(.logos--live) .logos__viewport {
 			display: flex;
 			justify-content: center;
 			overflow: hidden;
 		}
-		:where(:global(:root:not([data-so-editing])) .logos--live) .logos__track {
+		:where(.logos--live) .logos__track {
 			display: flex;
 			flex: none;
 		}
-		:where(:global(:root:not([data-so-editing])) .logos--live) .logos__row {
+		:where(.logos--live) .logos__row {
 			flex: none;
 			flex-wrap: nowrap;
 			width: max-content;
@@ -333,31 +327,31 @@
 			margin-inline: 0;
 			column-gap: var(--so-space-2xl);
 		}
-		:where(:global(:root:not([data-so-editing])) .logos--live) .logos__item {
+		:where(.logos--live) .logos__item {
 			width: auto;
 			padding-inline: 0;
 		}
-		:where(:global(:root:not([data-so-editing])) .logos--moving) .logos__viewport {
+		:where(.logos--moving) .logos__viewport {
 			justify-content: flex-start;
 			mask-image: linear-gradient(to right, transparent, black var(--so-space-xl), black calc(100% - var(--so-space-xl)), transparent);
 		}
-		:where(:global(:root:not([data-so-editing])) .logos--moving) .logos__row {
+		:where(.logos--moving) .logos__row {
 			padding-inline-end: var(--logos-seam, var(--so-space-2xl));
 		}
-		:where(:global(:root:not([data-so-editing])) .logos--moving) .logos__copy {
+		:where(.logos--moving) .logos__copy {
 			display: flex;
 		}
-		:where(:global(:root:not([data-so-editing])) .logos--moving) .logos__track {
+		:where(.logos--moving) .logos__track {
 			animation: logos-ticker var(--logos-duration, 40s) linear infinite;
 		}
-		:where(:global(:root:not([data-so-editing])) .logos--moving.logos--toward-end) .logos__track {
+		:where(.logos--moving.logos--toward-end) .logos__track {
 			animation-direction: reverse;
 		}
 		/* Held still while the visitor paused it, points at it, or has moved focus into the section without playing it. */
 		:where(.logos--paused, .logos--moving:focus-within:not(.logos--playing)) .logos__track {
 			animation-play-state: paused;
 		}
-		:where(:global(:root:not([data-so-editing])) .logos--moving) .logos__toggle {
+		:where(.logos--moving) .logos__toggle {
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
