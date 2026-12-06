@@ -1,0 +1,300 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"price": "$20",
+					"period": "per month",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"badge": "",
+					"features": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							]
+						},
+						{
+							"type": "h3",
+							"spans": [
+								{
+									"text": "A subheading inside the text"
+								}
+							]
+						},
+						{
+							"type": "bullet",
+							"items": [
+								[
+									{
+										"text": "A first point in a list"
+									}
+								],
+								[
+									{
+										"text": "A second point, a little longer than the first"
+									}
+								],
+								[
+									{
+										"text": "A third point with "
+									},
+									{
+										"text": "a link",
+										"link": {
+											"type": "url",
+											"target": "https://example.com/"
+										}
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Second plan",
+					"price": "$40",
+					"period": "per month",
+					"description": "A sentence or two about the second plan.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								],
+								[
+									{
+										"text": "Fourth feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Third plan",
+					"price": "By quote",
+					"period": "",
+					"description": "A sentence or two about the third plan.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Fourth plan",
+					"price": "$20",
+					"period": "per month",
+					"description": "A sentence or two about the first plan.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Fifth plan",
+					"price": "$40",
+					"period": "per month",
+					"description": "A sentence or two about the second plan.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								],
+								[
+									{
+										"text": "Fourth feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Sixth plan",
+					"price": "By quote",
+					"period": "",
+					"description": "A sentence or two about the third plan.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "First plan",
+					"price": "$20",
+					"period": "per month",
+					"description": "A sentence or two about the first plan.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"plans": []
+		}
+	}
+}

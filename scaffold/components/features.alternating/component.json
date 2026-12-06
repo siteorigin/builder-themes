@@ -1,0 +1,278 @@
+{
+	"componentId": "features.alternating",
+	"contractVersion": 1,
+	"name": "Alternating features",
+	"description": "A tour of features or services under one heading: each row a short title and text with a large picture, each row saying which side its picture takes.",
+	"category": "content",
+	"tags": [
+		"features",
+		"alternating",
+		"zigzag",
+		"tour",
+		"services",
+		"image",
+		"photo",
+		"rows",
+		"how it works",
+		"split"
+	],
+	"icon": "arrow-left-right",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "A heading for this section",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A sentence or two that introduces this section and says who it is for.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Rows",
+			"itemLabel": "Row",
+			"fields": {
+				"eyebrow": {
+					"type": "string",
+					"label": "Eyebrow",
+					"default": ""
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Feature",
+					"required": true,
+					"sampleDefault": true
+				},
+				"text": {
+					"type": "string",
+					"label": "Text",
+					"default": "Say what this is and why it matters, in two or three sentences.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"side": {
+					"type": "enum",
+					"label": "Picture side",
+					"default": "end",
+					"options": [
+						{
+							"value": "end",
+							"label": "After the text"
+						},
+						{
+							"value": "start",
+							"label": "Before the text"
+						}
+					],
+					"description": "Which side of the text the picture takes on wide screens; alternate it from row to row. On a phone the picture always follows the text."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"eyebrow": "Short label",
+					"title": "First row",
+					"text": "A sentence or two about the first row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Short label",
+					"title": "Second row",
+					"text": "A sentence or two about the second row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Short label",
+					"title": "Third row",
+					"text": "A sentence or two about the third row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 6,
+			"titleField": "title",
+			"min": 1,
+			"sampleDefault": true
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"rows": {
+			"nodeId": "rows",
+			"label": "Rows",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"rowTitle": {
+			"nodeId": "rowTitle",
+			"label": "Row title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"rowText": {
+			"nodeId": "rowText",
+			"label": "Row text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"rowImage": {
+			"nodeId": "rowImage",
+			"label": "Row image",
+			"styleControls": [
+				"objectPosition"
+			],
+			"list": "items"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Landscape"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"wide": {
+					"label": "Wide"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,336 @@
+{
+	"componentId": "pricing.plans",
+	"contractVersion": 1,
+	"name": "Pricing",
+	"description": "Simple static pricing plans with features and a call to action, the recommended plan marked. There is no checkout.",
+	"category": "conversion",
+	"tags": [
+		"pricing",
+		"plans",
+		"packages",
+		"rates",
+		"fees",
+		"cost"
+	],
+	"icon": "tag",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "A heading for this section",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A sentence or two that introduces this section and says who it is for.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"plans": {
+			"type": "list",
+			"label": "Plans",
+			"itemLabel": "Plan",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Plan",
+					"sampleDefault": true
+				},
+				"pricePrefix": {
+					"type": "string",
+					"label": "Before the price",
+					"default": "",
+					"description": "A word before the amount, such as From, for a price that starts there."
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "$0",
+					"sampleDefault": true
+				},
+				"period": {
+					"type": "string",
+					"label": "Period",
+					"default": "",
+					"description": "What the price covers, such as per month or one visit."
+				},
+				"priceNote": {
+					"type": "string",
+					"label": "Price note",
+					"default": "",
+					"description": "A short qualifier after the period, such as plus GST or billed yearly."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"badge": {
+					"type": "string",
+					"label": "Badge",
+					"default": "",
+					"description": "A short label such as Recommended. The plan with one is lifted and gets the filled button: give it to one plan."
+				},
+				"features": {
+					"type": "richtext",
+					"label": "Features",
+					"default": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A feature"
+									}
+								]
+							]
+						}
+					],
+					"plainAs": "check",
+					"codeForm": "blocks",
+					"sampleDefault": true
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"name": "First plan",
+					"price": "$20",
+					"period": "per month",
+					"description": "A sentence or two about the first plan.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Second plan",
+					"price": "$40",
+					"period": "per month",
+					"description": "A sentence or two about the second plan.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								],
+								[
+									{
+										"text": "Fourth feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Third plan",
+					"price": "By quote",
+					"period": "",
+					"description": "A sentence or two about the third plan.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"max": 6,
+			"titleField": "name",
+			"sampleDefault": true
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Grid",
+			"styleControls": [
+				"columns",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gap"
+			]
+		},
+		"plan": {
+			"nodeId": "plan",
+			"label": "Plan card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "plans"
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

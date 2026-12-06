@@ -1,0 +1,17 @@
+{
+	"long-copy": {
+		"props": {
+			"siteName": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"ctaLabel": "An action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/cta"
+			},
+			"noticeLabel": "An action",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/notice"
+			}
+		}
+	}
+}

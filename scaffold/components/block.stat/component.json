@@ -1,0 +1,117 @@
+{
+	"componentId": "block.stat",
+	"contractVersion": 1,
+	"name": "Stat card",
+	"description": "One large figure with an optional unit, a short label and a footnote for its source or date. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"category": "social-proof",
+	"tags": [
+		"stat",
+		"statistic",
+		"number",
+		"figure",
+		"metric",
+		"result",
+		"fact",
+		"card",
+		"block"
+	],
+	"icon": "chart-no-axes-column",
+	"properties": {
+		"value": {
+			"type": "string",
+			"label": "Value",
+			"default": "0",
+			"sampleDefault": true
+		},
+		"unit": {
+			"type": "string",
+			"label": "Unit",
+			"default": ""
+		},
+		"label": {
+			"type": "string",
+			"label": "Label",
+			"default": "What this figure measures",
+			"sampleDefault": true
+		},
+		"footnote": {
+			"type": "string",
+			"label": "Footnote",
+			"default": "Where the figure comes from, or when it was measured.",
+			"multiline": true,
+			"sampleDefault": true
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"unit": {
+			"nodeId": "unit",
+			"label": "Unit",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"footnote": {
+			"nodeId": "footnote",
+			"label": "Footnote",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Card"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"insertAs": "element"
+}

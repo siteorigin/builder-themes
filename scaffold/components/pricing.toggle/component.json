@@ -1,0 +1,366 @@
+{
+	"componentId": "pricing.toggle",
+	"contractVersion": 1,
+	"name": "Pricing with billing switch",
+	"description": "Subscription plans with a Monthly and Annual switch that changes every plan’s price and billing note, the recommended plan marked. There is no checkout.",
+	"category": "conversion",
+	"tags": [
+		"pricing",
+		"plans",
+		"subscription",
+		"monthly",
+		"annual",
+		"yearly",
+		"billing",
+		"toggle",
+		"switch",
+		"membership"
+	],
+	"icon": "toggle-right",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "A heading for this section",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A sentence or two that introduces this section and says who it is for.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"monthlyLabel": {
+			"type": "string",
+			"label": "Monthly button",
+			"default": "Monthly",
+			"group": "Billing switch"
+		},
+		"annualLabel": {
+			"type": "string",
+			"label": "Annual button",
+			"default": "Annual",
+			"group": "Billing switch"
+		},
+		"switchLabel": {
+			"type": "string",
+			"label": "Switch name",
+			"default": "Billing period",
+			"description": "What screen readers call the pair of buttons.",
+			"group": "Billing switch"
+		},
+		"plans": {
+			"type": "list",
+			"label": "Plans",
+			"itemLabel": "Plan",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Plan",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"badge": {
+					"type": "string",
+					"label": "Badge",
+					"default": "",
+					"description": "A short label such as Recommended. The plan with one is lifted and gets the filled button: give it to one plan."
+				},
+				"monthlyPrice": {
+					"type": "string",
+					"label": "Monthly price",
+					"default": ""
+				},
+				"monthlyNote": {
+					"type": "string",
+					"label": "Monthly billing note",
+					"default": "per month"
+				},
+				"annualPrice": {
+					"type": "string",
+					"label": "Annual price",
+					"default": ""
+				},
+				"annualNote": {
+					"type": "string",
+					"label": "Annual billing note",
+					"default": "per year"
+				},
+				"features": {
+					"type": "richtext",
+					"label": "Features",
+					"default": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A feature"
+									}
+								]
+							]
+						}
+					],
+					"plainAs": "check",
+					"codeForm": "blocks",
+					"sampleDefault": true
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"name": "First plan",
+					"description": "A sentence or two about the first plan.",
+					"badge": "",
+					"monthlyPrice": "$10",
+					"monthlyNote": "per month",
+					"annualPrice": "$100",
+					"annualNote": "per year, billed once",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Second plan",
+					"description": "A sentence or two about the second plan.",
+					"badge": "Recommended",
+					"monthlyPrice": "$20",
+					"monthlyNote": "per month",
+					"annualPrice": "$200",
+					"annualNote": "per year, billed once",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								],
+								[
+									{
+										"text": "Fourth feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Third plan",
+					"description": "A sentence or two about the third plan.",
+					"badge": "",
+					"monthlyPrice": "$40",
+					"monthlyNote": "per month",
+					"annualPrice": "$400",
+					"annualNote": "per year, billed once",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"max": 6,
+			"titleField": "name",
+			"sampleDefault": true
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"switch": {
+			"nodeId": "switch",
+			"label": "Billing switch",
+			"styleControls": [
+				"gap",
+				"background",
+				"radius"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Grid",
+			"styleControls": [
+				"columns",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gap"
+			]
+		},
+		"plan": {
+			"nodeId": "plan",
+			"label": "Plan card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "plans"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"fullListingOnly": true
+}

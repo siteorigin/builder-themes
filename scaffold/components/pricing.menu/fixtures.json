@@ -1,0 +1,94 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "First group",
+					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"price": "$10",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-2",
+					"category": "First group",
+					"name": "Second item",
+					"price": "$20",
+					"description": "A sentence or two about the second item.",
+					"tags": "Online"
+				},
+				{
+					"id": "item-3",
+					"category": "First group",
+					"name": "Third item",
+					"price": "$30",
+					"description": "A sentence or two about the third item.",
+					"tags": ""
+				},
+				{
+					"id": "item-4",
+					"category": "Second group",
+					"name": "Fourth item",
+					"price": "$40",
+					"description": "A sentence or two about the fourth item.",
+					"tags": ""
+				},
+				{
+					"id": "item-5",
+					"category": "Second group",
+					"name": "Fifth item",
+					"price": "$50",
+					"description": "A sentence or two about the fifth item.",
+					"tags": ""
+				},
+				{
+					"id": "item-6",
+					"category": "Second group",
+					"name": "Sixth item",
+					"price": "By quote",
+					"description": "A sentence or two about the sixth item.",
+					"tags": ""
+				},
+				{
+					"id": "item-7",
+					"category": "First group",
+					"name": "Seventh item",
+					"price": "$10",
+					"description": "A sentence or two about the first item.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-8",
+					"category": "First group",
+					"name": "Eighth item",
+					"price": "$20",
+					"description": "A sentence or two about the second item.",
+					"tags": "Online"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "First group",
+					"name": "First item",
+					"price": "$10",
+					"description": "A sentence or two about the first item.",
+					"tags": "45 min"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	}
+}

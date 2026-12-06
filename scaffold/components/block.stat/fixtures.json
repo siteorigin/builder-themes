@@ -1,0 +1,12 @@
+{
+	"long-copy": {
+		"props": {
+			"footnote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"empty": {
+		"props": {
+			"footnote": ""
+		}
+	}
+}

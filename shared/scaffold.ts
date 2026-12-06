@@ -1,19 +1,24 @@
 /**
- * Scaffolding for new themes and components (`npm run new-theme`, `npm run new-component`). Each writes a small,
- * working starting point that follows the theme contract and docs/SVELTE.md, ready to be restyled and filled in.
+ * Scaffolding for new themes and components (`npm run new-theme`, `npm run new-component`). A new theme starts from
+ * Foundation's whole component set as plain templates (scaffold/README.md): every component ID with its contract and
+ * review fixtures, rendered plainly, for the theme to redesign in its own language. A new component starts from a stub
+ * that follows docs/SVELTE.md.
  */
 import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PACK_ID_RE } from '@catalogue/pack';
 
-/** The content kinds every theme folder holds, each with what goes there. */
-export const CONTENT_FOLDERS: Record<string, string> = {
-  layouts: 'Page layouts: whole pages of placed components an author starts a page from.',
-  patterns: 'Patterns: small arrangements of components (a section or a few) an author inserts into a page.',
-  kits: 'Site kits: complete demo websites (pages, navigation, collections and media) a new site starts from.',
-  variations: 'Style variations: alternative sets of token values (colours, fonts, spacing) for the whole theme.',
-  collections: "Collection layouts: the entry and archive layouts a site's collections (a blog, a portfolio) start with.",
-  media: 'Sample media: the photos and other files the layouts, patterns and kits show, with their licences.'
+/**
+ * The content kinds every theme folder holds: what goes there, and the list its `index.ts` exports (`<THEME>_<list>`,
+ * typed as the Builder's content types) for the theme's content.ts to gather. A new theme's lists start empty.
+ */
+export const CONTENT_FOLDERS: Record<string, { about: string; list: string; type: string; from: string }> = {
+  layouts: { about: 'Page layouts: whole pages of placed components an author starts a page from.', list: 'LAYOUTS', type: 'PageLayout', from: '@catalogue/content' },
+  patterns: { about: 'Patterns: small arrangements of components (a section or a few) an author inserts into a page.', list: 'PATTERNS', type: 'Pattern', from: '@catalogue/content' },
+  kits: { about: 'Site kits: complete demo websites (pages, navigation, collections and media) a new site starts from.', list: 'KITS', type: 'SiteKit', from: '@catalogue/content' },
+  variations: { about: 'Style variations: alternative sets of token values (colours, fonts, spacing) for the whole theme.', list: 'VARIATIONS', type: 'StyleVariation', from: '@catalogue/content' },
+  collections: { about: "Collection layouts: the entry and archive layouts a site's collections (a blog, a portfolio) start with.", list: 'COLLECTION_LAYOUTS', type: 'CollectionLayout', from: '@catalogue/content' },
+  media: { about: 'Sample media: the photos and other files the layouts, patterns and kits show, with their licences.', list: 'MEDIA', type: 'PackMediaSource', from: '@catalogue/pack' }
 };
 
 /** A component ID: a family and a name, lowercase, such as `hero.split` or `shop.product-grid`. */
@@ -36,18 +41,20 @@ const json = (value: unknown) => JSON.stringify(value, null, '\t') + '\n';
 const FROM_FOUNDATION = ['tokens.ts', 'base.css.ts', 'contrast.ts', 'fonts.ts'];
 
 /**
- * Foundation's components a new theme starts with, copied as its own: every site has a shared header and footer, so
- * the Builder cannot make a site (nor `npm run capture` a page) on a theme without them.
+ * The plain templates a new theme's components start from, one folder for each of Foundation's component IDs
+ * (scaffold/README.md). Never Foundation's own components: a theme handed finished components restyles them, where it
+ * should redesign them.
  */
-const SHELL = ['shell.header', 'shell.footer'];
+export const TEMPLATES_DIR = join('scaffold', 'components');
 
 /** The private themes' list in `themes/index.ts`, one theme a line, which a new theme joins at the end. */
 const PRIVATE_LIST = /(^export const PRIVATE_THEMES: AuthoredPack\[\] = \[\n)([\s\S]*?)(^\];)/m;
 
 /**
  * A new theme in `themes/<id>/`: its pack (Foundation's tokens, base stylesheet, contrast pairs and fonts to start
- * from, so it meets the theme contract from the first build), its own copies of Foundation's header and footer, the
- * content folders, and an entry in `themes/index.ts`'s private themes. Returns the files written.
+ * from, so it meets the theme contract from the first build), every one of Foundation's component IDs from its plain
+ * template, in Foundation's order, its content, defaults and assistant examples wired into the pack (all empty), and an
+ * entry in `themes/index.ts`'s private themes. Returns the files written.
  */
 export function newTheme(root: string, id: string, name: string, opts: { license?: string; description?: string } = {}): string[] {
   if (!PACK_ID_RE.test(id)) throw new Error(`"${id}" is not a theme ID: lowercase letters, digits and hyphens, starting with a letter.`);
@@ -61,6 +68,11 @@ export function newTheme(root: string, id: string, name: string, opts: { license
   const index = join(root, 'themes', 'index.ts');
   const indexSource = readFileSync(index, 'utf8');
   if (!PRIVATE_LIST.test(indexSource)) throw new Error('themes/index.ts has no PRIVATE_THEMES list (one theme a line, `];` on a line of its own) to add the theme to.');
+  const foundation = join(root, 'themes', 'foundation');
+  const order = JSON.parse(readFileSync(join(foundation, 'components', 'order.json'), 'utf8')) as string[];
+  const templates = join(root, TEMPLATES_DIR);
+  const untemplated = order.filter((componentId) => !existsSync(join(templates, componentId, 'component.json')));
+  if (untemplated.length) throw new Error(`${TEMPLATES_DIR} has no plain template for ${untemplated.join(', ')}, which Foundation has: add one (scaffold/README.md) before scaffolding a theme.`);
   const C = constantCase(id);
   const written: string[] = [];
   const write = (rel: string, content: string) => {
@@ -70,19 +82,20 @@ export function newTheme(root: string, id: string, name: string, opts: { license
     written.push(`themes/${id}/${rel}`);
   };
 
-  const foundation = join(root, 'themes', 'foundation');
   for (const file of FROM_FOUNDATION) {
     const source = readFileSync(join(foundation, file), 'utf8').replaceAll('FOUNDATION_', `${C}_`);
     write(file, `/* Started from Foundation's ${file}: restyle it freely, within the theme contract (shared/core-contract.ts). */\n${source}`);
   }
   write(
     'pack.ts',
-    `/** ${name}'s identity, tokens, base CSS and fonts. Its component modules are written with these helpers. */
+    `/** ${name}'s identity, tokens, base CSS, fonts, content and assistant profile. Its component modules are written with these helpers. */
 import { createPack } from '@catalogue/dsl';
 import { ${C}_TOKENS } from './tokens';
 import { ${C}_BASE_CSS } from './base.css';
 import { ${C}_CONTRAST_PAIRS } from './contrast';
 import { ${C}_FONTS } from './fonts';
+import { ${C}_EXAMPLES } from './ai-examples';
+import { ${C}_CONTENT } from './content';
 
 export const ${C} = createPack({
   id: ${JSON.stringify(id)},
@@ -94,7 +107,12 @@ export const ${C} = createPack({
   contrastPairs: ${C}_CONTRAST_PAIRS,
   baseCss: ${C}_BASE_CSS,
   fonts: ${C}_FONTS,
-  aiProfile: { guidance: [] }
+  ...${C}_CONTENT,
+  aiProfile: {
+    examples: ${C}_EXAMPLES,
+    // How the site assistant should use the theme: its rhythm of tones, how pages begin and end, how long copy runs.
+    guidance: []
+  }
 });
 `
   );
@@ -119,14 +137,18 @@ import { loadComponents } from './components';
 export const ${C}_PACK: AuthoredPack = ${C}.define(loadComponents());
 `
   );
-  for (const componentId of SHELL) {
-    cpSync(join(foundation, 'components', componentId), join(dir, 'components', componentId), { recursive: true });
-    // Foundation's review cases show Foundation's sample pictures, which the new theme does not have.
-    writeFileSync(join(dir, 'components', componentId, 'fixtures.json'), json({}));
+  write('content.ts', contentModule(name, C));
+  write('defaults.ts', defaultsModule(name));
+  write('ai-examples.ts', examplesModule(name, C));
+  for (const [folder, { about, list, type, from }] of Object.entries(CONTENT_FOLDERS)) {
+    write(`${folder}/README.md`, `${about}\n`);
+    write(`${folder}/index.ts`, `/** ${name}'s ${about[0].toLowerCase()}${about.slice(1, about.indexOf(':'))}: none yet (docs/CONTENT.md). */\nimport type { ${type} } from '${from}';\n\nexport const ${C}_${list}: ${type}[] = [];\n`);
+  }
+  for (const componentId of order) {
+    cpSync(join(templates, componentId), join(dir, 'components', componentId), { recursive: true });
     written.push(`themes/${id}/components/${componentId}/`);
   }
-  write('components/order.json', json(SHELL));
-  for (const [folder, about] of Object.entries(CONTENT_FOLDERS)) write(`${folder}/README.md`, `${about}\n`);
+  write('components/order.json', json(order));
 
   const lines = indexSource.split('\n');
   const lastImport = lines.reduce((at, line, i) => (line.startsWith('import ') ? i : at), -1);
@@ -135,6 +157,71 @@ export const ${C}_PACK: AuthoredPack = ${C}.define(loadComponents());
   writeFileSync(index, registered);
   written.push('themes/index.ts');
   return written;
+}
+
+/** A new theme's content.ts: its content folders' lists gathered for the pack, every one empty to start with. */
+function contentModule(name: string, C: string): string {
+  return `/**
+ * ${name}'s content beside its components (the Builder's catalogue/content.ts): page layouts, patterns, site kits,
+ * style variations, collection layouts and the sample pictures they show, each kind in its own folder. All empty to
+ * start with; docs/CONTENT.md says how each is written.
+ */
+import type { PackMediaSource } from '@catalogue/pack';
+import type { ThemeContent } from '@catalogue/content';
+import { ${C}_LAYOUTS } from './layouts';
+import { ${C}_PATTERNS } from './patterns';
+import { ${C}_KITS } from './kits';
+import { ${C}_VARIATIONS } from './variations';
+import { ${C}_COLLECTION_LAYOUTS } from './collections';
+import { ${C}_MEDIA } from './media';
+
+export const ${C}_CONTENT: Omit<ThemeContent, 'media'> & { media: PackMediaSource[] } = {
+  pageLayouts: ${C}_LAYOUTS,
+  patterns: ${C}_PATTERNS,
+  siteKits: ${C}_KITS,
+  styleVariations: ${C}_VARIATIONS,
+  collectionLayouts: ${C}_COLLECTION_LAYOUTS,
+  media: ${C}_MEDIA,
+  // What a new project or collection starts with when nobody chooses: the site kit New project selects first and the
+  // entry layout a new blog starts with, once the theme has them.
+  defaults: {}
+};
+`;
+}
+
+/** A new theme's defaults.ts: the helper its layouts and patterns restate a component's own list items with. */
+function defaultsModule(name: string): string {
+  return `/**
+ * A list's own default items, read from one of ${name}'s component manifests and changed where content needs them to
+ * be: content gives a list whole, so a layout that only links the plans' buttons restates the plans this way rather
+ * than copying their sample text. (Read from the manifest file, not the loaded components, which import the pack.)
+ */
+import { readFileSync } from 'node:fs';
+
+type Item = Record<string, unknown>;
+
+export function defaultItems(componentId: string, prop: string, change: (item: Item, index: number) => Item): Item[] {
+  const manifest = JSON.parse(readFileSync(new URL(\`./components/\${componentId}/component.json\`, import.meta.url), 'utf8')) as { properties: Record<string, { default?: unknown }> };
+  const items = manifest.properties[prop]?.default;
+  if (!Array.isArray(items)) throw new Error(\`\${componentId} has no list "\${prop}" with default items.\`);
+  // Placed lists get new item IDs.
+  return (items as Item[]).map(({ id: _id, ...item }, i) => ({ ...item, ...change(item, i) }));
+}
+`;
+}
+
+/** A new theme's ai-examples.ts: the site assistant's examples, none until the components are designed. */
+function examplesModule(name: string, C: string): string {
+  return `/**
+ * ${name}'s examples for the site assistant: one of its components filled in for one kind of request, found by the
+ * words in it. Each names a component of this theme, its props as the inspector would hold them, and the variant
+ * options it suits. Write them as the components are designed, for kinds of site other than the theme's own house
+ * business (docs/DESIGN.md, "Other kinds of site"), and with no invented proof.
+ */
+import type { AiExample } from '@catalogue/pack';
+
+export const ${C}_EXAMPLES: AiExample[] = [];
+`;
 }
 
 /**
