@@ -7,6 +7,10 @@
 	 * and carries no design: redesign it in the theme's own language.
 	 *
 	 * The footer is on every page, so search services that index the site leave it out (data-search-ignore).
+	 *
+	 * Its Dark tone (the default) sits on the page's ground until the theme paints it: the base stylesheet gives the
+	 * default tone the light ground's link and button colours, so a footer that paints it dark also sets the dark
+	 * ground's (the --so-surface-ink properties), as Foundation's does.
 	 */
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
