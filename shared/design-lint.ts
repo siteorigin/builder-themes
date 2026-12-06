@@ -215,7 +215,7 @@ function guaranteed(prelude: string, feature: RegExp): boolean {
 function wherever(prelude: string, feature: RegExp): boolean {
   if (!/^@media\b/i.test(prelude)) return false;
   return topLevel(prelude.slice('@media'.length), /,/).some((q) => {
-    let query = q.trim();
+    let query = q.trim().replace(/^(?:only\s+)?all\s+and\s+/i, '');
     while (wrapped(query) && !feature.test(query)) query = query.slice(1, -1).trim();
     return feature.test(query);
   });
@@ -302,7 +302,10 @@ function resolvedSelectors(block: CssBlock): string[] {
     if (ch === '(' || ch === '[') depth++;
     else if (ch === ')' || ch === ']') depth--;
     else if (i === blank.length || (ch === ',' && depth === 0)) {
-      own.push([written.slice(start, i).trim(), blank.slice(start, i).trim()]);
+      // Trimmed where the blanked text has spaces, so a comment at either end goes with them.
+      const lead = blank.slice(start, i).search(/\S|$/);
+      const end = start + blank.slice(start, i).trimEnd().length;
+      own.push([written.slice(start + lead, end), blank.slice(start + lead, end)]);
       start = i + 1;
     }
   }
@@ -379,7 +382,7 @@ function words(value: string): string[] {
 
 /** Milliseconds of a time (`150ms`, `.2s`), or undefined. */
 const millis = (word: string) => {
-  const m = /^([+-]?\d*\.?\d+)(ms|s)$/i.exec(word);
+  const m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(ms|s)$/i.exec(word);
   return m ? Number(m[1]) * (m[2].toLowerCase() === 's' ? 1000 : 1) : undefined;
 };
 /** A duration short enough to be no movement: the theme's own reduced-motion reset uses 0.01ms. */
@@ -518,15 +521,15 @@ function motionOf(declarations: CssDeclaration[], kind: 'transition' | 'animatio
   let names: Array<string | undefined> | undefined;
   let durations: Array<number | undefined> | undefined;
   let last: CssDeclaration | undefined;
-  let named = false;
+  let namer: CssDeclaration | undefined;
   for (const d of declarations) {
     const value = withoutFallbacks(d.value);
     if (d.property === kind) {
       const layers = layersOf(value, kind);
       names = layers.map((l) => l.property);
       durations = layers.map((l) => l.duration);
-      named = true;
-    } else if (d.property === nameProperty) (named = true), (names = splitValues(value).map((v) => (/^var\(/i.test(v) ? undefined : v.toLowerCase())));
+      namer = d;
+    } else if (d.property === nameProperty) (namer = d), (names = splitValues(value).map((v) => (/^var\(/i.test(v) ? undefined : v.toLowerCase())));
     else if (d.property === `${kind}-duration`) durations = splitValues(value).map((v) => (HIDDEN.test(v) ? undefined : (millis(v) ?? 0)));
     else continue;
     last = d;
@@ -535,14 +538,14 @@ function motionOf(declarations: CssDeclaration[], kind: 'transition' | 'animatio
   const n = names ?? [kind === 'transition' ? 'all' : 'none'];
   const t = durations?.length ? durations : [0];
   const moved = n.filter((name, i): name is string => name !== undefined && name !== 'none' && moves(t[i % t.length]) && (kind === 'animation' || MOVEMENT.test(name)));
-  return { moved, last, named };
+  return { moved, last, named: !!namer, at: namer ?? last };
 }
 
 function checkMotionGuard(block: CssBlock, kind: 'transition' | 'animation', byBlock: Map<CssBlock, CssDeclaration[]>, all: CssDeclaration[], emit: Emit) {
   if (block.prelude.startsWith('@') || inKeyframes(block) || guardedBy(block, NO_PREFERENCE)) return;
   const motion = motionOf(byBlock.get(block) ?? [], kind);
   if (!motion?.moved.length) return;
-  const { moved, last, named } = motion;
+  const { moved, last, named, at } = motion;
   const selectors = resolvedSelectors(block);
   const nameProperty = kind === 'transition' ? 'transition-property' : 'animation-name';
   // A state that only retimes what its element's own rule names (`:active { transition-duration: 80ms }`) is that
@@ -573,7 +576,8 @@ function checkMotionGuard(block: CssBlock, kind: 'transition' | 'animation', byB
     return setters.length > 0 && setters.every((s) => resets.some((r) => r.property === name && r.value === 'none' && wins(r, s) && coversAll(resolvedSelectors(r.block), resolvedSelectors(s.block))));
   };
   if (moved.every(propertyReset)) return;
-  emit('motion-guard', last.offset, `${last.property}: ${last.written} moves (${[...new Set(moved)].join(', ')}) outside @media (prefers-reduced-motion: no-preference), with no reset under reduce that cancels it; move it inside`, { declaration: last });
+  // Reported where the movement is named, where an allowance for it is written.
+  emit('motion-guard', at.offset, `${at.property}: ${at.written} moves (${[...new Set(moved)].join(', ')}) outside @media (prefers-reduced-motion: no-preference), with no reset under reduce that cancels it; move it inside`, { declaration: at });
 }
 
 function checkShadow(value: string, written: string, at: (rule: DesignRuleId, message: string) => void) {

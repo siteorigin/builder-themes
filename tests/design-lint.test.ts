@@ -177,6 +177,7 @@ describe('the rules', () => {
     expect(only('selector-weight', '.demo { & + & { color: var(--so-color-text); } }')).toHaveLength(1);
     expect(only('selector-weight', '.demo { .demo__x { color: var(--so-color-text); } }')).toHaveLength(1);
     expect(only('selector-weight', '.demo { :nth-child(2 of &) { color: var(--so-color-text); } }')).toHaveLength(1);
+    expect(only('selector-weight', '.demo { &, /**/ :where(&) .demo__x { color: var(--so-color-text); } }')).toEqual([]);
     expect(only('selector-weight', '.demo__x { :where(&) .demo__y { color: var(--so-color-text); } }')).toEqual([]);
   });
 
@@ -238,6 +239,10 @@ describe('the rules', () => {
     expect(only('motion-guard', '.demo { transition: width 1s; }')).toHaveLength(1);
     expect(only('motion-guard', '.demo { transition-property: color, opacity, transform; transition-duration: 1s, 0s; }')).toHaveLength(1);
     expect(only('motion-guard', '.demo { transition-property: transform; transition-duration: +0s; }')).toEqual([]);
+    expect(only('motion-guard', '.demo { transition-property: transform; transition-duration: 1e0s; }')).toHaveLength(1);
+    expect(only('motion-guard', '.demo { transition: scale 150ms; }\n@media all and (prefers-reduced-motion: reduce) { .demo { transition: none; } }')).toEqual([]);
+    // Found, and allowed, where the movement is named, though a later longhand retimes it.
+    expect(rules('.demo {\n\t/* design-lint-allow motion-guard: a press that must be felt */\n\ttransition: transform 150ms;\n\ttransition-duration: 80ms;\n}')).toEqual([]);
     // A state that only retimes its element's own transition is that rule's movement.
     expect(only('motion-guard', '.demo { transition: color 150ms; }\n.demo:where(:active) { transition-duration: 80ms; }')).toEqual([]);
     // A literal delay beside a hidden duration, or a duration in calc() with no property, still moves.
