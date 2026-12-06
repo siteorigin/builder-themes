@@ -1,8 +1,8 @@
 # Component design language
 
-This is the standard every component in this repository is built to and scored against. It is
-adapted from PageSugar's `catalogue/DESIGN.md` (`reference/pagesugar/`), whose craft we are
-porting, translated from Svelte and Tailwind into Builder's world: Svelte 5 components with
+This is the standard every component in this repository is built to and scored against, in
+every theme. It is adapted from PageSugar's `catalogue/DESIGN.md`
+(`reference/pagesugar/catalogue/DESIGN.md`), whose craft we are porting, translated from Svelte and Tailwind into Builder's world: Svelte 5 components with
 scoped styles on a theme's `--so-*` tokens and a manifest of properties, parts and variant axes
 (`docs/SVELTE.md`).
 
@@ -13,16 +13,23 @@ It is read in three places:
 - **During the design review.** The reviewer receives this document as the standard, its brief
   is written from §7, and it scores against §7, never against whatever components happen to
   ship already.
-- **When two rules collide.** This document outranks sibling precedent. If Foundation's
+- **When two rules collide.** This document outranks sibling precedent. If a theme's
   existing components disagree with a rule here, the rule wins and they get refined.
 
-Foundation is the first theme, and the others follow it; this document covers one component in
-one theme, and `npm run showcase` shows every component of a theme together as a site.
+This document covers one component in one theme, and `npm run showcase` shows every component of
+a theme together as a site. Foundation is the first theme, so its tokens and components are the
+worked examples; they are examples, not the template other themes follow.
 
 ### Theme-level and component-level rules
 
-A component here is one contract (ID, properties, parts, slots, variant axes, UI state) with
-one design per theme. So every rule below is one of two kinds, and is marked:
+Each theme owns its components: their designs and their contracts (ID, properties, parts,
+slots, variant axes, UI state). Two themes may each have a component for the same job, even
+under the same ID, and their contracts may differ. Only themes in one switch family (a theme's
+`switchFamily`, `docs/CONTENT.md`) keep the same contracts, so a project can switch between them
+in place; `foundation-alt`, the development fixture, is Foundation's. What every component
+shares is the theme contract (`AGENTS.md`): it reads only core tokens and core classes, so a
+site can place it whatever theme the site is on. So every rule below is one of two kinds, and
+is marked:
 
 - **[Theme]** rules are kept by a theme's `tokens.ts`, `contrast.ts`, `fonts.ts` and its
   stylesheet (`base.css.ts`).
@@ -31,9 +38,9 @@ one design per theme. So every rule below is one of two kinds, and is marked:
 - **[Component]** rules are kept by the component's markup, its scoped styles, its variant
   classes and its state: structure, hierarchy, spacing choices, which token each element reads.
 
-A component is judged in Foundation, but its structure must not depend on Foundation's look: a
-structure that only works with Foundation's serif display face has failed the component rules,
-so that later themes can carry it.
+A component is judged in the theme that owns it, but its structure must not depend on that
+theme's look: a structure that only works with its serif display face has failed the component
+rules, because a site on another theme can place it.
 
 ---
 
@@ -68,7 +75,7 @@ with every colour, surface and piece of copy replaceable. The test is the one th
 at a glance: "that looks nice, and I can make it mine."
 
 The bar, in one sentence: **a senior product designer at a company known for craft would look
-at the section, in every shipped theme, and not find a change worth making.** That is a 10 in
+at the section, in its theme and on another theme's site, and not find a change worth making.** That is a 10 in
 §7. Merely correct is a 6.
 
 ### What "placeholder" means here
@@ -82,7 +89,8 @@ the tells in full.
 
 The build produces a component that keeps the contract, uses these foundations and has a
 compositional idea. The design review then runs rounds of capture, adversarial review against
-§7, fix and re-score, in every shipped theme, until the score stops moving. That loop is where
+§7, fix and re-score, in the component's theme (and its switch family), until the score stops
+moving. That loop is where
 the quality comes from. Nobody should expect a first build to be excellent, and nobody should
 let a review end while it is merely fine.
 
@@ -92,8 +100,10 @@ let a review end while it is merely fine.
 
 ### Quiet foundations, expressive moments
 
-The position is centre-left on the axis from restrained to expressive, and mid-way on the axis
-from flat to layered. The foundations are quiet: one neutral family, hairline boundaries, a
+Where a theme sits on the axis from restrained to expressive, and on the axis from flat to
+layered, is the theme's choice (see Moods below). Foundation's position, and the default for a
+theme that has not chosen another, is centre-left on the first and mid-way on the second. The
+foundations are quiet: one neutral family, hairline boundaries, a
 disciplined type scale, generous space. On top of that, each component makes **one strong,
 structural move**: an oversized numeral, an editorial split, an asymmetric grid, a dark band, a
 framed picture, a dense hairline list. Personality comes from layout, typography and rhythm,
@@ -122,13 +132,16 @@ familiar; depth and translucency are allowed where a surface genuinely floats.
    detail, in Rams' phrase.
 8. **Honest content.** Defaults read like a real business. No fabricated proof, no hype, no
    lorem ipsum, no "John Doe".
-9. **Theme-neutral, never bland.** The structure survives every shipped theme's tokens. Within
-   each, the component is unmistakably designed.
+9. **Portable, never bland.** The structure survives another theme's tokens, because a site
+   on any theme can place it. In its own theme, the component is unmistakably designed.
 
 ### Moods
 
-PageSugar lets a component choose a mood. Here the **theme** chooses it [Theme], and a
-component keeps its structure mood-neutral so that every theme can carry it.
+PageSugar lets a component choose a mood. Here the **theme** chooses it [Theme]: one of these,
+a blend, or a direction of its own, carried through its tokens, its base stylesheet and the way
+its components are composed. A component expresses its theme's mood in its structure and takes
+its materials (faces, colours, radii, shadows) from tokens, so that on another theme's site it
+still reads. The table is a vocabulary, not a menu every theme picks from.
 
 | Mood          | Character                                                                         | In Foundation                       |
 | ------------- | --------------------------------------------------------------------------------- | ----------------------------------- |
@@ -149,6 +162,8 @@ Each one was learned by shipping the opposite and having it rejected.
   asks for a more distinctive _structure_ (a full-width sheet instead of a dropdown, an
   unusual grid), decline and improve type, spacing, states and copy instead. The full-width
   header sheet that scored higher was "ugly … I'm not using that".
+  This is about novelty for its own sake: a theme's main sections still need a structure of
+  their own rather than another theme's (§4, "Made for this theme").
 - **Keep presence.** Removing an element to raise a score reads as losing personality. Fix what
   is wrong with the eyebrow, badge or mark; do not delete it.
 - **Open with air.** Do not tighten vertical space because a reviewer priced it. Heroes and
@@ -175,10 +190,12 @@ Each one was learned by shipping the opposite and having it rejected.
 
 ## 3. Foundations
 
-The numbers below are the defaults. A component or theme departs from them only for a reason
-it can state, and the review will ask for it. Token IDs are Foundation's
-(`themes/foundation/tokens.ts`); every shipped theme uses the same IDs with its own values, so
-a component that reads a token reads the right value in every theme.
+The numbers below are the defaults, with Foundation's values as the worked example. A
+component or theme departs from them only for a reason it can state, and the review will ask
+for it. The core token IDs are the theme contract's (`CORE_TOKEN_IDS`, first defined by
+Foundation's `themes/foundation/tokens.ts`); every theme defines them all with its own values,
+so a component that reads a core token reads the right value on any site. A theme may add
+tokens of its own, which its components read with a fallback (`AGENTS.md`).
 
 ### 3.1 Typography
 
@@ -239,7 +256,7 @@ Foundation's colour tokens: `color.background`, `color.surface`, `color.surface-
   Metadata is `text.small` in `color.muted`, not a paler grey. A third tone exists only as a
   token that the theme lists in its contrast pairs. Never make a tone with `opacity`: a text
   tone lightened with `opacity` is one no contrast pair checks.
-- **The brand colour's jobs [Component].** `color.brand` is PageSugar's accent: the primary
+- **The brand colour's jobs [Component].** `color.brand` is for the primary
   action, the selected or active state, links, check marks and eyebrows. It never washes a
   surface except as a deliberate brand tone (a `brand` hero, a Call to action panel), and never
   appears on secondary actions. `color.accent` is a second voice for small marks, chiefly where
@@ -250,7 +267,7 @@ Foundation's colour tokens: `color.background`, `color.surface`, `color.surface-
   (`color-mix(in oklch, var(--so-color-brand) 88%, black)`). Never a hex value in a component.
 - **Contrast pairs [Theme].** `contrast.ts` lists every pairing the theme sets, at rest and on
   hover, and Site styles warns the owner when one fails. A component that introduces a new
-  pairing (text on a tinted pill, a badge on a card) adds it to every shipped theme's pairs in
+  pairing (text on a tinted pill, a badge on a card) adds it to every theme's pairs in
   the same pull request.
 - **Meaning colours** are semantic, contrast-checked and always paired with text or an icon.
   Colour is never the only signal.
@@ -386,9 +403,12 @@ findings.
   thumbnail shows and what a new placement starts with, so they read like a real business
   with a name, a concrete offer and specific numbers. Never "Card title", "Lorem ipsum",
   "Transform your workflow", "99.9% efficiency" or "10x output".
-- **One house business.** Foundation's defaults read as a small interior design studio
-  (fixed-fee consultations, site visits, six-to-ten-week projects). Keep new defaults
-  consistent with the facts already shipped so a reviewer can check every claim.
+- **One house business per theme.** Each theme has a fictional business of its own, and its
+  defaults read as that business, so its sections hang together as one site. Foundation's is a
+  small interior design studio (fixed-fee consultations, site visits, six-to-ten-week
+  projects); a new theme picks its own, suited to the sites it is for, and names it in its
+  `pack.ts` AI guidance. Keep new defaults consistent with the facts the theme already ships so
+  a reviewer can check every claim.
 - **Sample vs ready-to-publish defaults.** Mark illustrative house-business copy, seeded sample
   rows and newly-added item stubs (`"Question?"`, `"Client name"`, `"Plan"`) with
   `"sampleDefault": true` in `component.json`, so Builder's sample-content audit can flag copy
@@ -398,7 +418,7 @@ findings.
 - **Other kinds of site.** The component's `examples` and the theme's assistant examples
   (`ai-examples.ts`) carry other businesses: a trade, a garden service, a clinic, a charity.
   Every section is reviewed with at least one of them. If the layout only looks right with the
-  studio's copy, that is a finding.
+  house business's copy, that is a finding.
 - **No fabricated proof.** No invented ratings, customer counts, press quotes or scarcity.
   Testimonial defaults are clearly illustrative and structured so real provenance fits; logo
   defaults are fictional wordmarks.
@@ -425,7 +445,7 @@ In order of preference:
    declares. Each option is part of the contract.
 4. **Parts [Component].** What a placement may restyle, and with which controls, declared in
    the manifest and hooked with `so_o`. A part is contract: adding or removing one changes
-   every theme.
+   the component's contract, and every theme in its switch family with it.
 5. **The theme's stylesheet [Theme]** (`base.css.ts`) for primitives every component shares:
    buttons, links, rich text, focus, dialogs, carousels, filters, print, reduced motion, and the
    right-to-left and CJK resets. A rule for one component belongs in that component, never in
@@ -460,6 +480,20 @@ this list or a better one:
 
 A section that is "a heading, a paragraph and a card" has not made a move. A section with a
 bento grid, a gradient, a marquee and a badge has made four and reads as noise.
+
+### Made for this theme
+
+A theme's main sections (heroes, features, showcases, calls to action, the sections that carry
+its character) are composed for that theme [Component]. A section that keeps another theme's
+structure (its layout, hierarchy and rhythm) and only swaps the materials (faces, colours,
+radii, pictures) is a composition finding, however well it is made: a site owner comparing two
+themes should not find the same page in a new coat. Copying a component from another theme is
+allowed (AGENTS.md); shipping it unchanged in structure is not.
+
+Conventional primitives are the exception. A contact form, a footer, a FAQ list, a search field
+and small blocks (a button group, a badge, a quote) may stay conventional and close to another
+theme's, because a visitor should recognise them at once; they are judged on clarity,
+alignment, spacing and states, not on novelty.
 
 ### Alignment
 
@@ -512,23 +546,27 @@ labels above, one column unless fields are genuinely paired, one primary action.
 ## 5. Judged inside each theme
 
 PageSugar's components are brand-neutral so that a consumer can make one theirs. Ours are
-theme-neutral for the same reason: a site can place any theme's component, so each one has to sit
-well among another theme's sections, and the development fixture restyles Foundation's contracts
-so a site owner who switches keeps every placement.
+portable for a like reason: a site can place a component from any installed theme, so each one
+has to sit well among another theme's sections.
 
-**Shared across themes.** The contract, and the craft in §3 and §4: hierarchy, one strong move,
-proximity, bounded measure, one elevation, hover only where a click lands. A component should
-feel made by the same hands in every theme.
+**Shared by every theme.** The theme contract (core tokens and core classes), and the craft in
+§3 and §4: hierarchy, one strong move, proximity, bounded measure, one elevation, hover only
+where a click lands.
 
-**Not shared.** Faces, colours, radii, shadows and the theme's own movement. A component
-never names a theme's identity (no "Fraunces" in a component, no hex colour), so a new theme
-can change all of it from tokens and a small set of restyles.
+**Shared within a switch family.** The component contracts. Themes with the same `switchFamily`
+implement the same IDs, properties, parts, slots and variant options, so a site owner who
+switches between them keeps every placement; Foundation and its development fixture are one
+family (`tests/themes.test.ts`).
 
-**What that means for a review.** A component review captures Foundation. A finding that comes
-from a token (a colour, a face, a radius) is a theme finding, fixed in the token; one that comes
-from the structure is a component finding. A structure that depends on Foundation's look (a
-layout that only balances with a serif display, a card that only separates because of a tint)
-fails §7 dimension 2.
+**A theme's own.** Its components' designs and contracts, its mood, its house business, and its
+faces, colours, radii, shadows and movement. A component never names a theme's identity (no
+"Fraunces" in a component, no hex colour), so it reads on another theme's site.
+
+**What that means for a review.** A component review captures the theme that owns it (and the
+other themes of its switch family). A finding that comes from a token (a colour, a face, a
+radius) is a theme finding, fixed in the token; one that comes from the structure is a component
+finding. A structure that depends on its theme's look (a layout that only balances with a serif
+display, a card that only separates because of a tint) fails §7 dimension 2.
 
 ---
 
@@ -567,8 +605,8 @@ Each of these is a finding in the review, and several together cap the score at 
 ## 7. Measuring it: the review rubric
 
 This section is written to be pasted into the design review's brief. The reviewer is
-adversarial, sees real pixels at 360, 768 and 1280 px in every shipped theme, and commits to a
-number.
+adversarial, sees real pixels at 360, 768 and 1280 px in the component's theme (and every other
+theme of its switch family), and commits to a number.
 
 ### Dimensions
 
@@ -578,7 +616,7 @@ most of the weight because they are where placeholders fail.
 | #   | Dimension                  | The question                                                                                                                                         |
 | --- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Hierarchy and focus        | Blur the capture. Is exactly one thing dominant, and is it the right thing? Is there exactly one primary action per state?                           |
-| 2   | Composition and the move   | Can you name the one structural move in a sentence? Does it survive at 360 px, and in every theme? Does the layout use the width at 1280 px?        |
+| 2   | Composition and the move   | Can you name the one structural move in a sentence? Does it survive at 360 px, and with another theme's tokens? Does the layout use the width at 1280 px? Is it this theme's own (§4)? |
 | 3   | Typography                 | Is every element's type from a text style, with weight contrast, tracking that tightens with size, bounded measure, balanced headings, tabular numerals? |
 | 4   | Spacing and rhythm         | Five or fewer space values? Do gaps group by proximity at 1:3 or better? Does everything share one start edge?                                      |
 | 5   | Colour, surfaces and depth | Every colour a token, two text tones, the brand colour only where §3.2 allows, hairlines not shadows, at most one elevation, lit from above?        |
@@ -586,9 +624,11 @@ most of the weight because they are where placeholders fail.
 | 7   | Responsiveness             | Reflowed, not scaled. No overflow at 360 px. Buttons full width when labels are long. Touch targets clear 44 px.                                   |
 | 8   | Content and honesty        | Defaults read like a real business, no fabricated proof, no copy vacuum, imagery per §3.9, the defaults are the best state?                         |
 
-Accessibility and the contract are **gates, not dimensions**. A contrast failure, a missing
-name, a broken keyboard path, or a contract that differs between shipped themes is a finding
-the round does not close without, and it does not trade against a beautiful composition.
+Accessibility and the contracts are **gates, not dimensions**. A contrast failure, a missing
+name, a broken keyboard path, a component that relies on something outside the theme contract,
+or a contract that differs between themes of one switch family is a finding the round does not
+close without, and it does not trade against a beautiful composition. Contracts that differ
+between independent themes are not a finding: each theme owns its own.
 
 ### Score bands
 
@@ -609,13 +649,14 @@ The reviewer applies these before writing the number.
 2. **Conventional is not generic.** A familiar structure is the brief (§1), and fitting an
    unrelated business without friction is a strength. What caps at 6 is an _unrefined_
    default. Never recommend a less conventional structure to lift a score; recommend the
-   craft that is missing (§2 House taste).
+   craft that is missing (§2 House taste). The one exception is a main section that copies
+   another theme's structure with new materials (§4, "Made for this theme").
 3. **Copy vacuum caps at 5.** Placeholder headlines, meaningless metrics or lorem ipsum in the
    defaults or examples cap the score at 5, regardless of the layout.
 4. **Scaled, not reflowed, caps at 6.**
 5. **Three §6 tells cap at 5**, counted in the defaults in any one theme.
-6. **The weakest theme sets the score.** A component that is an 8 in one theme and a 5 in
-   another scores 5, and the review says which theme dragged it down and whether the fix is
+6. **The weakest theme sets the score.** A component is captured in its own theme and the
+   other themes of its switch family; one that is an 8 in one of them and a 5 in another scores 5, and the review says which theme dragged it down and whether the fix is
    the component's or the theme's.
 7. **Sibling consistency is not a virtue.** Matching the other components earns nothing.
    Matching this document does.
@@ -661,13 +702,13 @@ before claiming overflow, small targets or a height change from a screenshot.
 - **Overflow and targets.** `measurements.json` reports no horizontal overflow at 360 px and no
   touch target under 44 px in any fixture.
 - **Other business.** Render one of the component's examples from outside the house business.
-  If the layout only works with the studio's copy, that is a composition finding.
+  If the layout only works with the house business's copy, that is a composition finding.
 
 ### What the reviewer is told
 
 The brief always includes: this document as the standard; the component's stated strong move;
 the issue's requirements as commitments rather than the rubric; the §6 list as a checklist; the
-calibration rules; the captures for every shipped theme; and the instruction that existing
+calibration rules; the captures in the component's theme and the rest of its switch family; and the instruction that existing
 components are not the reference. It is told to rank findings by what they would move the
 score, to write each as a change with a predicted delta, to say whether each is a theme or a
 component finding, and to run the one-change test before awarding a 10. It receives §2 House

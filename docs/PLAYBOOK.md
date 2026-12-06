@@ -1,11 +1,11 @@
 # Component build playbook
 
-The order to port or refine one component in, so the design review starts from a good
-component instead of spending its rounds on things we already know. `docs/DESIGN.md` is the
-standard; `catalogue/port-plan.json` says what to port and where it lands; this file is the
-sequence in between. It is adapted from PageSugar's `catalogue/PLAYBOOK.md` and
-`catalogue/AUTHORING.md`, and keeps their lessons: each step lists what reviews kept catching
-when it was skipped.
+The order to make, port or refine one component in, for any theme, so the design review starts
+from a good component instead of spending its rounds on things we already know. `docs/DESIGN.md`
+is the standard; this file is the sequence. It is adapted from PageSugar's
+`reference/pagesugar/catalogue/PLAYBOOK.md` and `AUTHORING.md` beside it, and keeps their
+lessons: each step lists what reviews kept catching when it was skipped.
+`catalogue/port-plan.json` is history: the plan Foundation's first ports were made from.
 
 Keep the mission in view the whole way: a person who is not a designer will insert this
 section, type their own copy into it and publish, and their site might be a clinic, a bakery,
@@ -14,60 +14,66 @@ builder's default.
 
 ## Before you start
 
-- **One issue per target.** The port plan maps several PageSugar components onto one target
-  (five footers onto `shell.footer`, six form controls onto `contact.form`). Work a target as
-  one issue with every source listed, so it gets one design, not five patches.
+- **Name the theme.** Every component belongs to one theme (`themes/<theme>/components/`), and
+  the issue says which. Two themes can each have a `hero.split` of their own design.
+- **One issue per target.** Several references often land on one component (the port plan put
+  five PageSugar footers onto Foundation's `shell.footer`). Work a target as one issue with
+  every source listed, so it gets one design, not five patches.
 - **Branch** from `develop`; open the pull request against `develop`. Do not edit `builder/`
-  or `reference/` (pinned submodules).
-- **Parity with Builder.** Until siteorigin/builder#163 lands, `tests/builder-parity.test.ts`
-  requires the themes here to equal the pinned Builder's copy. The first pull request that
-  changes a theme on purpose deletes that test and says so on #163.
+  (the pinned Builder submodule) or `reference/` (PageSugar, kept as it was).
 - **Tooling** is `npm run typecheck`, `npm test` (every theme builds into a release Builder
   loads, and the fixture shares every contract), `npm run build` (releases and
   Insert thumbnails in `dist/`; `-- --only <theme>` for one) and `npm run capture` (design
   review captures, step 10).
 
-## Step 1: Read the PageSugar component
+## Step 1: Read the reference
 
-Everything is under `reference/pagesugar/catalogue/components/<category>/<slug>/`.
+When the component ports or draws on a PageSugar component, everything about it is under
+`reference/pagesugar/catalogue/components/<category>/<slug>/` (`reference/pagesugar/README.md`
+maps the rest). A component with no PageSugar reference starts from DESIGN §4's family notes and
+the theme's own sections instead.
 
 - `component.json`: the description, props, states, `knownLimitations` and the customisation
   guide. The props are a list of what a real use needs, not a contract to copy.
 - `source/`: read it for the decisions, not the syntax. Note each structural choice (rail,
   subgrid, one control row), each state, each RTL and CJK rule, and each comment explaining
   why. Comments that record an owner override are House taste: carry them over.
-- `preview/fixtures.json`: the default content and the stress cases. Its Halcyon copy is
-  PageSugar's house product; ours is Foundation's studio (DESIGN §3.9), so translate the
-  content, do not copy it.
+- `preview/fixtures.json` and `preview/Preview.svelte`: the default content, the stress cases
+  and how the preview puts them together. Its Halcyon copy is PageSugar's house product; the
+  target theme has its own house business (DESIGN §3.9), so translate the content, do not copy
+  it. The pictures it shows are in `reference/pagesugar/preview-media/<slug>/`.
 - `usage.md`: what the component deliberately does not do.
-- The thumbnail, `reference/pagesugar/src/lib/assets/thumbnails/<slug>.webp`, is the reviewed
-  result at 1100 px. For other widths and states, PageSugar's capture harness
-  (`scripts/design-capture/component-preview.ts`) renders every fixture at 360, 768 and 1280 px
-  with hover, focus and pressed states; it needs that repository's own install, so run it
-  there if the thumbnail is not enough.
+- The thumbnail, `reference/pagesugar/thumbnails/<slug>.webp`, is the reviewed result at
+  1100 px. It is the only capture there is: PageSugar's capture harness stayed behind. Other
+  widths and states are seen once the port exists, with this repository's capture (step 10).
 
 Write down, in the issue, the component's strong move in one sentence and the list of
 techniques it uses. For each technique, find the Builder equivalent now (DESIGN §3.10), or mark
-it as a gap (see "When the style system can't express it").
+it as a gap (see "When the editor can't do something").
 
 _Skipped, this cost:_ PageSugar's reviews repeatedly spent their first round on things the
 reference already solved.
 
 ## Step 2: Decide upgrade or new, and the contract
 
-The port plan has a decision; confirm it against the code before building.
+Decide inside the target theme, against its code.
 
-- **Upgrade** when an existing component already has the anatomy: same kind of content, same
-  author-facing properties. Read the Foundation component (`themes/foundation/components/<id>/`) in full:
-  its `component.json` (properties, parts, slots, variant axes, examples) and its Svelte.
-- **New** only when no existing component can carry the structure without becoming two
-  components in one. A new section must be worth carrying into every future theme. Name it
+- **Upgrade** when one of the theme's components already has the anatomy: same kind of content,
+  same author-facing properties. Read it (`themes/<theme>/components/<id>/`) in full: its
+  `component.json` (properties, parts, slots, variant axes, examples) and its Svelte.
+- **New** only when no component of the theme can carry the structure without becoming two
+  components in one. A theme does not need every job another theme covers, and a component it
+  copies from another theme becomes its own (AGENTS.md) and is redesigned for it. Name it
   in the dotted style (`hero.screenshot`, `features.bento`); a compact block that goes inside a
   column or slot is `block.*` with `insertAs: 'element'`.
-- **Contract.** Prefer a port that keeps the contract (IDs, properties, parts, slots, variant
-  axes and options, UI state, examples) exactly as it is, so the port is a change to the
-  component's Svelte alone. When it needs a contract change (a new property, part or layout option), make it in
-  `component.json` and the source together, with the fixtures and examples. Nothing has shipped, so change the contract
+- **Contract.** The contract (ID, properties, parts, slots, variant axes and options, UI state,
+  examples) is the theme's own, and may differ from another theme's component with the same ID.
+  Prefer a refinement that keeps it as it is, so the change is to the component's Svelte alone.
+  When it needs a contract change (a new property, part or layout option), make it in
+  `component.json` and the source together, with the fixtures and examples. Themes in one
+  `switchFamily` keep the same contracts, so a project can switch between them in place: change
+  every theme in the family together (for Foundation, `foundation-alt` adopts its components,
+  and `tests/themes.test.ts` checks the pair). Nothing has shipped, so change the contract
   directly, with no migration or compatibility shim, but say why in the pull request.
 - **Every component is Svelte** (`docs/SVELTE.md`). A new one is a new folder with its
   `.svelte` file and `component.json`, and an entry in `components/order.json`.
@@ -79,8 +85,9 @@ reverted (DESIGN §2 House taste).
 
 The property defaults are the Insert thumbnail, the pitch and what the reviewer scores first.
 
-- Write the defaults in the house voice (DESIGN §3.9): a small interior design studio, real
-  specifics, no promise the section cannot show. Reuse facts Foundation already ships.
+- Write the defaults in the theme's house voice (DESIGN §3.9): its own fictional business
+  (Foundation's is a small interior design studio), real specifics, no promise the section
+  cannot show. Reuse facts the theme already ships.
 - Mark illustrative copy, seeded sample items and new-item field stubs with `"sampleDefault": true`
   in `component.json` (`docs/SVELTE.md`), leaving reusable UI labels and control wording unmarked.
 - Write at least one entry in the component's `examples`, and one theme assistant example, from
@@ -96,11 +103,14 @@ round to copy.
 
 ## Step 4: Name the structure and the refinement
 
-- Pick the **conventional** structure a visitor already understands (DESIGN §4 family notes).
+- Pick a structure a visitor already understands (DESIGN §4 family notes).
+- Make it the theme's own. A main section (a hero, features, a showcase) that keeps another
+  theme's layout and only swaps its faces, colours and pictures is a review finding (DESIGN §4,
+  "Made for this theme"). Forms, footers, FAQ lists and small blocks may stay conventional.
 - Name, in one sentence, the refinement that lifts it above a page builder's version: the price
   set large on a shared baseline, the questions as one hairline list beside a heading rail, the
   tab panel holding a framed picture. That sentence goes in the pull request.
-- Check it against §2 House taste before writing markup.
+- Check it against the theme's mood and §2 House taste before writing markup.
 
 ## Step 5: Write the Svelte, on the foundations
 
@@ -131,8 +141,8 @@ two ways each and needed a cleanup pass across the whole catalogue.
 - **Focus** is the theme's (DESIGN §3.8). Check it on every tone, including inside cards.
 - **Pressed** is the theme's `.so-btn` rule for buttons. Other elements cannot move in their own
   state (`docs/builder-gaps.md` §4); do not fake it.
-- **UI state** (tabs, steps, disclosures, billing period) through the definition's `state` and
-  `when` conditions. Give tab and step media a fixed `aspectRatio` so switching does not move
+- **UI state** (tabs, steps, disclosures, billing period) in the component, with `$state`
+  (`docs/SVELTE.md`). Give tab and step media a fixed `aspectRatio` so switching does not move
   the page.
 - **Tones and layouts:** every option of every axis is a state. Check the dark tone's ink on
   every part, including icons and eyebrows.
@@ -144,7 +154,7 @@ reduced motion; four components shipped a layout shift to review.
 ## Step 7: Make it work in other languages
 
 - Read type only from text tokens, so the theme's right-to-left reset (no tracking, no capitals)
-  reaches every element. Foundation's baseCss already has it.
+  reaches every element. Foundation's baseCss has one; a new theme starts with a copy.
 - Check a right-to-left page: the start edge flips, directional icons point the way the text
   runs (the theme's baseCss flips `.so-btn--text` arrows and carousel steps), and phone numbers
   and emails keep their own order.
@@ -168,16 +178,17 @@ fixes on its FAQ and pricing grid.
 
 ## Step 9: Tests
 
-- `npm run typecheck` and `npm test` pass: every theme builds into a release Builder loads, and
-  the fixture implements Foundation's contracts both ways.
-- A new component has its entry in `themes/foundation/components/order.json`, in catalogue order.
+- `npm run typecheck` and `npm test` pass: every theme builds into a release Builder loads,
+  every component keeps the theme contract, and the fixture implements Foundation's contracts
+  both ways.
+- A new component has its entry in `themes/<theme>/components/order.json`, in catalogue order.
 - Add a test for behaviour that can break: a contract change, a
   dependency between components, a property default that another part of the theme reads.
-- `npm run build -- --only foundation` draws the Insert thumbnails; look at every one.
+- `npm run build -- --only <theme>` draws the Insert thumbnails; look at every one.
 
 ## Step 10: Capture, check, then review
 
-1. `npm run capture -- --component <componentId> --states` renders the defaults, every variant
+1. `npm run capture -- --component <componentId> --theme <theme> --states` renders the defaults, every variant
    option and every fixture through Builder's real generator, at 360,
    768 and 1280 px with hover and focus of the first link, into
    `.tmp/captures/<theme>/<componentId>/`. Read its `measurements.json` (horizontal overflow,
@@ -187,10 +198,10 @@ fixes on its FAQ and pricing grid.
 2. Run DESIGN §7's measurable checks by hand and fix what they find, or write down why it
    stays.
 3. Then the design review against DESIGN §7, with §2 House taste as constraints, the captures
-   and the PageSugar thumbnail as the bar to meet or beat. Re-score the final
+   and, for a port, the PageSugar thumbnail as the bar to meet or beat. Re-score the final
    round's fixes before ending.
 4. Pull request into `develop` with the strong move, the before and after captures at 360 and
-   1280 px, the PageSugar sources ported, any contract change, and any gap filed.
+   1280 px, the PageSugar sources it draws on, any contract change, and any gap filed.
 
 ## When the editor can't do something
 
