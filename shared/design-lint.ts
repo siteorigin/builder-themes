@@ -1,7 +1,7 @@
 /**
  * The design lint: the mechanical checks of `docs/DESIGN.md` §7, run on a component's Svelte source before any scored
  * design review, so the review spends its rounds on composition instead of rediscovering a hex colour. Adapted from
- * PageSugar's design lint (`reference/pagesugar/scripts/lib/catalogue/design-lint.ts`), written for scoped CSS on
+ * PageSugar's design lint (its catalogue scripts' `design-lint.ts`), written for scoped CSS on
  * `--so-*` tokens and `docs/SVELTE.md`'s conventions rather than Tailwind classes. Build-time only, like the rest of
  * `shared/`; `npm run lint:design` runs it.
  *
