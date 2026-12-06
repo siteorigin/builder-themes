@@ -1,0 +1,359 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Halcyon sign-up, three of four",
+			"description": "Halcyon's choose-a-password step with the meter on: north-harbour-24 meets three rules and lacks a capital. Each rules[].check names the test function the preview builds.",
+			"props": {
+				"password": "north-harbour-24",
+				"heading": "Your password needs",
+				"showMeter": true,
+				"rules": [
+					{
+						"id": "length",
+						"label": "At least 12 characters",
+						"check": "min:12"
+					},
+					{
+						"id": "number",
+						"label": "A number",
+						"check": "digit"
+					},
+					{
+						"id": "capital",
+						"label": "A capital letter",
+						"check": "upper"
+					},
+					{
+						"id": "email",
+						"label": "Something other than your email address",
+						"check": "not-email"
+					}
+				],
+				"note": "We also check it against known breached passwords when you save."
+			},
+			"simulated": false
+		},
+		{
+			"id": "empty",
+			"label": "Before typing",
+			"description": "The same four rules with an empty password: every rule neutral, nothing red, the meter at 0 of 4.",
+			"props": {
+				"password": "",
+				"showMeter": true,
+				"rules": [
+					{
+						"id": "length",
+						"label": "At least 12 characters",
+						"check": "min:12"
+					},
+					{
+						"id": "number",
+						"label": "A number",
+						"check": "digit"
+					},
+					{
+						"id": "capital",
+						"label": "A capital letter",
+						"check": "upper"
+					},
+					{
+						"id": "email",
+						"label": "Something other than your email address",
+						"check": "not-email"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "partial",
+			"label": "Dental patient portal, two of four",
+			"description": "Outside software: Harbourside Dental's patient portal. 'sunflower' meets the length and lowercase rules and is still missing a capital and a number. Checklist only.",
+			"props": {
+				"password": "sunflower",
+				"heading": "Your portal password needs",
+				"rules": [
+					{
+						"id": "length",
+						"label": "At least 8 characters",
+						"check": "min:8"
+					},
+					{
+						"id": "lower",
+						"label": "A lowercase letter",
+						"check": "lower"
+					},
+					{
+						"id": "capital",
+						"label": "A capital letter",
+						"check": "upper"
+					},
+					{
+						"id": "number",
+						"label": "A number",
+						"check": "digit"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "all-met",
+			"label": "Every rule met",
+			"description": "A long passphrase that meets all four rules: every mark filled, the meter full at 4 of 4. The list stays in place.",
+			"props": {
+				"password": "Saltwater lanterns 1987",
+				"showMeter": true,
+				"rules": [
+					{
+						"id": "length",
+						"label": "At least 12 characters",
+						"check": "min:12"
+					},
+					{
+						"id": "number",
+						"label": "A number",
+						"check": "digit"
+					},
+					{
+						"id": "capital",
+						"label": "A capital letter",
+						"check": "upper"
+					},
+					{
+						"id": "email",
+						"label": "Something other than your email address",
+						"check": "not-email"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "with-meter",
+			"label": "Meter with labels",
+			"description": "meterLabels replace the count with words. The last label appears only when every rule is met, so it can never call a password ready that a rule would reject.",
+			"props": {
+				"password": "harbour-24",
+				"showMeter": true,
+				"meterLabels": ["Just started", "Getting there", "Ready to save"],
+				"rules": [
+					{
+						"id": "length",
+						"label": "At least 12 characters",
+						"check": "min:12"
+					},
+					{
+						"id": "number",
+						"label": "A number",
+						"check": "digit"
+					},
+					{
+						"id": "capital",
+						"label": "A capital letter",
+						"check": "upper"
+					},
+					{
+						"id": "email",
+						"label": "Something other than your email address",
+						"check": "not-email"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "note",
+			"label": "Breach-check note",
+			"description": "A length-first policy in the NIST style, with a note saying the breach check happens when the person saves.",
+			"props": {
+				"password": "copper kettle",
+				"rules": [
+					{
+						"id": "length",
+						"label": "At least 15 characters",
+						"check": "min:15"
+					},
+					{
+						"id": "max",
+						"label": "No more than 64 characters",
+						"check": "max:64"
+					},
+					{
+						"id": "email",
+						"label": "Something other than your email address",
+						"check": "not-email"
+					}
+				],
+				"note": "We also check it against known breached passwords when you save."
+			},
+			"simulated": false
+		},
+		{
+			"id": "server-rejected",
+			"label": "Rejected by the server",
+			"description": "Every local rule is met, but the server's breach check rejected the password on submit. The consumer passes the reply as an error note.",
+			"props": {
+				"password": "Sunshine2024!",
+				"showMeter": true,
+				"rules": [
+					{
+						"id": "length",
+						"label": "At least 12 characters",
+						"check": "min:12"
+					},
+					{
+						"id": "number",
+						"label": "A number",
+						"check": "digit"
+					},
+					{
+						"id": "capital",
+						"label": "A capital letter",
+						"check": "upper"
+					},
+					{
+						"id": "email",
+						"label": "Something other than your email address",
+						"check": "not-email"
+					}
+				],
+				"note": "This password has appeared in a known data breach. Choose a different one.",
+				"noteTone": "error",
+				"reserveNote": 2
+			},
+			"simulated": false
+		},
+		{
+			"id": "compact",
+			"label": "Compact",
+			"description": "layout compact: short rules in two columns once the block is 20rem wide, one column on a phone.",
+			"props": {
+				"password": "Tidepool",
+				"layout": "compact",
+				"rules": [
+					{
+						"id": "length",
+						"label": "8 or more characters",
+						"check": "min:8"
+					},
+					{
+						"id": "capital",
+						"label": "A capital letter",
+						"check": "upper"
+					},
+					{
+						"id": "number",
+						"label": "A number",
+						"check": "digit"
+					},
+					{
+						"id": "symbol",
+						"label": "A symbol",
+						"check": "symbol"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-rules",
+			"label": "Six long rules",
+			"description": "Six rules with long labels, some wrapping to two lines: the marks stay level with each first line and the meter has six segments.",
+			"props": {
+				"password": "Northwind roadmap",
+				"showMeter": true,
+				"heading": "Your new password has to meet every one of these requirements",
+				"rules": [
+					{
+						"id": "length",
+						"label": "At least 12 characters, and longer is better: a short sentence is easier to remember than a jumble",
+						"check": "min:12"
+					},
+					{
+						"id": "max",
+						"label": "No more than 64 characters in total",
+						"check": "max:64"
+					},
+					{
+						"id": "capital",
+						"label": "At least one capital letter anywhere in the password",
+						"check": "upper"
+					},
+					{
+						"id": "number",
+						"label": "At least one number, which can be part of a date or a street address",
+						"check": "digit"
+					},
+					{
+						"id": "email",
+						"label": "Something other than your email address or the part before the @",
+						"check": "not-email-name"
+					},
+					{
+						"id": "ends",
+						"label": "No spaces at the very start or the very end, which are easy to miss when you type",
+						"check": "no-edge-space"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "single",
+			"label": "One rule",
+			"description": "A single rule with the meter on: one segment, one row.",
+			"props": {
+				"password": "lantern",
+				"showMeter": true,
+				"rules": [
+					{
+						"id": "length",
+						"label": "At least 15 characters",
+						"check": "min:15"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left (Hebrew)",
+			"description": "Hebrew copy under dir=rtl: marks on the right, the meter filling from the right, the count on the left.",
+			"props": {
+				"password": "migdalor-77",
+				"showMeter": true,
+				"heading": "הסיסמה צריכה לכלול",
+				"metLabel": "מתקיים:",
+				"unmetLabel": "עדיין לא מתקיים:",
+				"rules": [
+					{
+						"id": "length",
+						"label": "לפחות 12 תווים",
+						"check": "min:12"
+					},
+					{
+						"id": "number",
+						"label": "ספרה אחת לפחות",
+						"check": "digit"
+					},
+					{
+						"id": "capital",
+						"label": "אות גדולה באנגלית",
+						"check": "upper"
+					},
+					{
+						"id": "email",
+						"label": "משהו שאינו כתובת הדוא״ל שלך",
+						"check": "not-email"
+					}
+				],
+				"note": "נבדוק גם מול סיסמאות שדלפו כשתשמרו."
+			},
+			"simulated": false
+		}
+	]
+}

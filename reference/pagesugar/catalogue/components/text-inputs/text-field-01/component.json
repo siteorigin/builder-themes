@@ -1,0 +1,339 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_text_field_01",
+	"slug": "text-field-01",
+	"aliases": [],
+	"title": "Text field",
+	"description": "A single-line text field with an always-visible label, Required or Optional marker, hint, consumer-set error, and prefix or suffix adornments inside one border. A native input that submits before hydration.",
+	"version": "1.0.2",
+	"status": "published",
+	"publishedAt": "2026-09-30T16:05:29Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 510,
+	"primaryCategoryId": "text-inputs",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C281"],
+	"tags": [
+		"input",
+		"text-field",
+		"form",
+		"label",
+		"validation",
+		"autocomplete",
+		"prefix",
+		"suffix"
+	],
+	"search": {
+		"useCases": [
+			"Collect a name, company, username or any other single line of text in a form",
+			"Show a validation message from your own form library or server beside the field it belongs to",
+			"Put a fixed prefix or suffix, such as @, https:// or .com, inside the field's border",
+			"Lay out settings rows with the label and hint in a rail beside the input on wide screens"
+		],
+		"synonyms": [
+			"text input",
+			"input field",
+			"form field",
+			"text box",
+			"input",
+			"labelled input",
+			"form control"
+		],
+		"features": [
+			"Label always visible, with an optional Required or Optional marker in the label",
+			"Hint and error wired through aria-describedby in that order, only when present",
+			"Error shown with an icon and a visually hidden 'Error:' prefix, never by colour alone",
+			"Prefix and suffix snippets inside the one border; a press on either focuses the input",
+			"sm, md and lg sizes matching button heights, 44 px and 16 px text on touch screens",
+			"Label above, or in a rail beside the input once the field is 32rem wide (container query)",
+			"Every native input attribute passes through: autocomplete, inputmode, pattern, maxlength",
+			"Read-only, disabled and autofilled states designed; no runtime dependencies"
+		]
+	},
+	"source": {
+		"entry": "source/TextField.svelte",
+		"files": ["source/TextField.svelte"],
+		"roles": {
+			"source/TextField.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/text-field-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Give it a label and a name and it renders a labelled native input that submits with its form before any script runs. Bind value, pass a hint, and set error when your own validation fails; the field sets aria-invalid and shows the message with an icon. It does not validate, sanitise or submit anything, and it holds no form state.",
+		"example": "<script lang=\"ts\">\n\timport TextField from '$lib/components/text-field-01/TextField.svelte';\n\n\tlet company = $state('');\n\tlet error = $state<string | null>(null);\n\n\tfunction check(event: SubmitEvent) {\n\t\terror = company.trim() ? null : 'Enter your company name, or switch to a personal workspace.';\n\t\tif (error) event.preventDefault();\n\t}\n</script>\n\n<form method=\"POST\" class=\"max-w-sm\" onsubmit={check}>\n\t<TextField\n\t\tlabel=\"Company name\"\n\t\tname=\"organization\"\n\t\tautocomplete=\"organization\"\n\t\trequired\n\t\thint=\"Printed on invoices and the guest sign-in page.\"\n\t\tbind:value={company}\n\t\t{error}\n\t/>\n</form>",
+		"requiredProps": ["label"],
+		"limitations": [
+			"The component never validates. The native required and pattern attributes still trigger the browser's own validation on submit unless the form sets novalidate.",
+			"The error appears below the input when you set it and the field grows to fit it. Set reserveError to hold one line for it; a longer error still grows the field.",
+			"Adornments do not shrink; keep them short (a symbol, a domain, a unit or a small button). The input keeps at least 80 px.",
+			"Adornments are not part of the label or description. If a prefix or suffix carries meaning a screen reader user needs, say it in the label or hint as well.",
+			"type accepts text-like inputs only (text, email, tel, url, search, password); numbers, dates and files are separate controls.",
+			"Pressing an adornment focuses the input once the page has hydrated; before that only the label and the input itself do."
+		]
+	},
+	"props": [
+		{
+			"name": "label",
+			"type": "string",
+			"required": true,
+			"description": "Visible label, always shown. The placeholder never stands in for it."
+		},
+		{
+			"name": "value",
+			"type": "string",
+			"required": false,
+			"description": "Bindable value. Undefined renders an empty field."
+		},
+		{
+			"name": "name",
+			"type": "string",
+			"required": false,
+			"description": "Form field name, so native submission includes the field."
+		},
+		{
+			"name": "hint",
+			"type": "string",
+			"required": false,
+			"description": "Help text under the label, linked first in aria-describedby."
+		},
+		{
+			"name": "error",
+			"type": "string | null",
+			"required": false,
+			"default": "null",
+			"description": "Validation message from your code. When set, the field shows it with an icon, turns its edge and focus ring to the danger colour and sets aria-invalid."
+		},
+		{
+			"name": "autocomplete",
+			"type": "HTMLInputAttributes['autocomplete']",
+			"required": false,
+			"description": "Autofill token, for example 'name', 'organization', 'email' or 'tel'."
+		},
+		{
+			"name": "type",
+			"type": "'text' | 'email' | 'tel' | 'url' | 'search' | 'password'",
+			"required": false,
+			"default": "'text'",
+			"description": "Native input type, text-like types only."
+		},
+		{
+			"name": "required",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Native required attribute. Shows the Required marker unless requiredIndicator says otherwise."
+		},
+		{
+			"name": "requiredIndicator",
+			"type": "'required' | 'optional' | 'none'",
+			"required": false,
+			"description": "Which marker follows the label. Defaults to 'required' for required fields and 'none' otherwise. When most fields are required, mark only the optional ones."
+		},
+		{
+			"name": "requiredLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Required'",
+			"description": "Marker text for required fields."
+		},
+		{
+			"name": "optionalLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Optional'",
+			"description": "Marker text for optional fields."
+		},
+		{
+			"name": "errorPrefix",
+			"type": "string",
+			"required": false,
+			"default": "'Error:'",
+			"description": "Visually hidden text read before the error."
+		},
+		{
+			"name": "size",
+			"type": "'sm' | 'md' | 'lg'",
+			"required": false,
+			"default": "'md'",
+			"description": "32, 36 or 40 px tall with 13, 14 or 16 px text, matching buttons of the same size. Every size is 44 px with 16 px text on touch screens."
+		},
+		{
+			"name": "labelPosition",
+			"type": "'top' | 'start'",
+			"required": false,
+			"default": "'top'",
+			"description": "'start' moves the label and hint into a rail beside the input once the field is 32rem wide, with the label level with the input's text. Narrower, it stacks."
+		},
+		{
+			"name": "prefix",
+			"type": "Snippet",
+			"required": false,
+			"description": "Leading adornment inside the border: an icon, '@' or 'halcyon.app/'. See adornmentStyle."
+		},
+		{
+			"name": "suffix",
+			"type": "Snippet",
+			"required": false,
+			"description": "Trailing adornment inside the border: a unit, a domain or a small button. See adornmentStyle."
+		},
+		{
+			"name": "adornmentStyle",
+			"type": "'inline' | 'attached'",
+			"required": false,
+			"default": "'inline'",
+			"description": "'inline' sets adornments in the field's own fill, running straight into the value (@mira, halcyon.app/northwind). 'attached' gives fixed text its own tinted segment behind a divider, for endings like .com or a unit."
+		},
+		{
+			"name": "reserveError",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Hold one line under the field for the error, so setting a one-line error moves nothing below. Longer errors still grow the field."
+		},
+		{
+			"name": "id",
+			"type": "string",
+			"required": false,
+			"description": "Input id. Defaults to one generated per instance. The hint and error always take generated ids, so a supplied id never collides with them; keep it unique on the page."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes on the outer wrapper, for placement."
+		}
+	],
+	"customization": {
+		"summary": "Change the copy and markers through props and retone the field through seven --text-field-* CSS variables. Hover and the read-only fill are mixed from those, so they follow any retone.",
+		"guide": [
+			"Accent: --text-field-accent colours the focus edge and its halo, and tints the autofilled fill. Keep it at 3:1 against the page.",
+			"Danger: --text-field-danger colours the error edge, the error focus ring, the icon and the message. The default is red-700 (6.5:1 on white).",
+			"Neutrals: --text-field-ink is the label and value, --text-field-muted the hint, marker and adornments, --text-field-placeholder the placeholder, --text-field-hairline the resting edge (keep it at 3:1 against the page and the fill, since it is the only thing marking an empty field) and --text-field-surface the fill.",
+			"Worked retone for a #09090b band: --text-field-accent: #fafafa; --text-field-ink: #fafafa; --text-field-muted: #a1a1aa; --text-field-placeholder: #a1a1aa; --text-field-hairline: rgb(255 255 255 / 0.35) (3:1 on the fill); --text-field-surface: #18181b; --text-field-danger: #f87171. Add color-scheme: dark on the band.",
+			"Cream page such as a bakery's #fbf7f0: leave the hairline alone (it is alpha black, so it tints with the page) and set --text-field-surface: #fffdf9.",
+			"Sizes: sm for dense tables and filters, md for app forms, lg for marketing and checkout forms. Match the size of any button in the same row.",
+			"Adornments: inline for text that joins the value (@, a path such as halcyon.app/, an icon); attached for a fixed ending the person should read as separate (.com, kg, per month). A small button in a suffix works with either.",
+			"Layout: the field fills its container. Stack fields with a 20 to 24 px gap; use labelPosition 'start' for settings rows, and pass class for placement.",
+			"Markers: when most fields are required, set requiredIndicator 'none' on them and 'optional' on the rest. Translate requiredLabel, optionalLabel and errorPrefix with the page."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--text-field-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".text-field"
+				}
+			},
+			{
+				"key": "danger",
+				"publicVariable": "--text-field-danger",
+				"localVariable": "--_danger",
+				"targets": {
+					"light": ".text-field"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--text-field-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".text-field"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--text-field-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".text-field"
+				}
+			},
+			{
+				"key": "placeholder",
+				"publicVariable": "--text-field-placeholder",
+				"localVariable": "--_placeholder",
+				"targets": {
+					"light": ".text-field"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--text-field-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".text-field"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--text-field-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".text-field"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "centered"
+	},
+	"accessibility": {
+		"notes": [
+			"A native <label for> names the input. Its id comes from $props.id() or your id prop; the hint and error ids are always generated per instance, so they never collide with a supplied id.",
+			"aria-describedby lists the hint id, then the error id, then any aria-describedby you pass (a character counter, for example), each only when present. aria-invalid is set only while error is set.",
+			"The Required marker is visible text beside the label and hidden from assistive technology, because the native required attribute already announces it. The Optional marker is part of the label's name.",
+			"The error is never colour alone: it has an icon, text, and a visually hidden errorPrefix. It is not a live region; move focus or announce a summary when a submit fails, as your form decides.",
+			"Focus draws a two-pixel edge in the accent (the danger colour while invalid) around the whole shape, adornments included, plus a soft halo; in forced-colours mode it becomes a two-pixel Highlight outline. Keep the accent at 3:1 against the page.",
+			"Read-only fields stay in the tab order and submit their value; disabled fields leave the tab order and do not submit. Explain a disabled field in its hint.",
+			"Inputs use 16 px text and grow to 44 px on touch screens, so iOS does not zoom and targets clear 44 px."
+		],
+		"knownLimitations": []
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

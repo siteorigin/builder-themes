@@ -6,7 +6,7 @@
   "description": "Themes for SiteOrigin Builder, and the tooling for making their components.",
   "license": "UNLICENSED",
   "scripts": {
-    "setup": "git submodule update --init && npm ci",
+    "setup": "git submodule update --init -- builder && npm ci",
     "build": "tsx --tsconfig tsconfig.json scripts/build.ts",
     "build:fast": "tsx --tsconfig tsconfig.json scripts/build.ts --no-previews",
     "typecheck": "tsc --noEmit -p tsconfig.json",

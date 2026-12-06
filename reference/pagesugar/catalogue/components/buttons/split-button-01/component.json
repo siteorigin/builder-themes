@@ -1,0 +1,293 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_split_button_01",
+	"slug": "split-button-01",
+	"aliases": [],
+	"title": "Split button",
+	"description": "A default action joined to a chevron that opens a menu of related alternatives, such as Save beside Save as draft and Save and share. Two tab stops in one group; the menu stays inside the viewport.",
+	"version": "1.0.0",
+	"status": "published",
+	"publishedAt": "2026-10-21T23:52:06Z",
+	"updatedAt": "2026-10-21",
+	"editorialOrder": 515,
+	"primaryCategoryId": "buttons",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C255"],
+	"tags": ["split-button", "buttons", "menu-button", "dropdown", "actions", "save"],
+	"search": {
+		"useCases": [
+			"Offer Save as the default with Save as draft and Save and share one click away",
+			"Put Publish beside Schedule for later in an editor's toolbar",
+			"Export as CSV by default, with PDF and image exports in the menu",
+			"Let a clinic's front desk book an appointment, or book it with a reminder or a recall"
+		],
+		"synonyms": [
+			"split button",
+			"split dropdown button",
+			"button with dropdown",
+			"dropdown button",
+			"menu button",
+			"save options",
+			"action menu button",
+			"combo button"
+		],
+		"features": [
+			"Primary and secondary variants: one filled shape, or one outline, split by a short inset seam",
+			"Both halves are separate tab stops inside role=\"group\" named by the label",
+			"APG menu button: Enter, Space and ArrowDown open on the first enabled item, ArrowUp on the last",
+			"Menu anchored to the group: aligned to its start or end, at least its width, kept inside the viewport",
+			"Item descriptions, 16 px icons on one shared edge, groups with separators, a destructive item in the danger colour",
+			"Disabled items stay in the menu with aria-disabled",
+			"Pending holds the primary's width, announces once and leaves the trigger usable",
+			"Closes on outside click, Escape, Tab or when the group scrolls out of view"
+		]
+	},
+	"source": {
+		"entry": "source/SplitButton.svelte",
+		"files": ["source/SplitButton.svelte"],
+		"roles": {
+			"source/SplitButton.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/split-button-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": true
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [
+		{
+			"name": "bits-ui",
+			"range": "^2.19.3",
+			"purpose": "Headless DropdownMenu: menu roles, roving focus, typeahead, outside-press and Escape dismissal, focus return, portal and collision-aware positioning."
+		}
+	],
+	"services": [],
+	"usage": {
+		"summary": "Give it the default action's label and callback, the alternatives and a select callback. It reports which action was chosen and nothing more: it does not run, confirm or undo the actions, and it does not remember a new default when someone picks an alternative.",
+		"example": "<script lang=\"ts\">\n\timport SplitButton from '$lib/components/split-button-01/SplitButton.svelte';\n\n\tlet saving = $state(false);\n\n\tasync function save() {\n\t\tsaving = true;\n\t\tawait new Promise((resolve) => setTimeout(resolve, 800));\n\t\tsaving = false;\n\t}\n</script>\n\n<SplitButton\n\tlabel=\"Save\"\n\tmenuLabel=\"More save options\"\n\tpending={saving}\n\tpendingLabel=\"Saving\"\n\tonAction={save}\n\titems={[\n\t\t{ id: 'draft', label: 'Save as draft', description: 'Only you and other editors can see it' },\n\t\t{ id: 'share', label: 'Save and share with guests' },\n\t\t{ id: 'delete', label: 'Delete draft', destructive: true, group: 'danger' }\n\t]}\n\tonSelect={(id) => console.log('chose', id)}\n/>",
+		"requiredProps": ["label", "onAction", "items", "onSelect"],
+		"limitations": [
+			"The control is 36 px tall (44 px on touch screens) with one label size. For a marketing-sized action, change min-h-9, w-9, px-4 and text-sm on the two halves.",
+			"Item icons are snippets, so a menu built from JSON maps icon names to snippets itself, as the preview does.",
+			"The menu is portalled to the body. Tokens set on an ancestor of the group are copied onto it when it opens; a token changed while the menu is open reaches it the next time it opens.",
+			"There are no submenus, checkbox or radio items; use a full dropdown menu for those.",
+			"Pressing a half tints it rather than scaling it, because a shrinking half would open a gap in the shape."
+		]
+	},
+	"props": [
+		{
+			"name": "label",
+			"type": "string",
+			"required": true,
+			"description": "The default action's label, e.g. 'Save'. Also names the group."
+		},
+		{
+			"name": "onAction",
+			"type": "() => void",
+			"required": true,
+			"description": "Called when the primary half is activated. Not called while pending or disabled."
+		},
+		{
+			"name": "items",
+			"type": "SplitButtonItem[]",
+			"required": true,
+			"description": "The alternatives, in order: { id, label, description?, icon?: Snippet, disabled?, destructive?, group? }. A separator is drawn where group changes. Empty, only the primary half renders."
+		},
+		{
+			"name": "onSelect",
+			"type": "(id: string) => void",
+			"required": true,
+			"description": "Called with the chosen item's id. The menu then closes and focus returns to the trigger."
+		},
+		{
+			"name": "menuLabel",
+			"type": "string",
+			"required": false,
+			"default": "`${label} options`",
+			"description": "Accessible name for the trigger. Defaults to the label plus 'options' ('Save options'); pass one with more context, or a translation, e.g. 'More save options'."
+		},
+		{
+			"name": "variant",
+			"type": "'primary' | 'secondary'",
+			"required": false,
+			"default": "'primary'",
+			"description": "Visual priority shared by both halves: an accent fill, or a surface fill inside a hairline."
+		},
+		{
+			"name": "pending",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Busy state on the primary half: a spinner takes the label's place, the width holds exactly, aria-busy is set and clicks are ignored. The trigger stays usable."
+		},
+		{
+			"name": "pendingLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Working'",
+			"description": "Announced once, politely, when pending starts, e.g. 'Saving'."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Disables both halves."
+		},
+		{
+			"name": "align",
+			"type": "'start' | 'end'",
+			"required": false,
+			"default": "'end'",
+			"description": "Which edge of the group the menu lines up with. It flips when that would leave the viewport."
+		},
+		{
+			"name": "open",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Whether the menu is open. Bindable."
+		},
+		{
+			"name": "class",
+			"type": "ClassValue",
+			"required": false,
+			"description": "Extra classes on the group, for margins or a full width (the primary half takes the extra room)."
+		}
+	],
+	"customization": {
+		"summary": "Change the labels, alternatives and priority through props, and retone both halves and the menu through eight --split-button-* CSS variables. Hover and press tones are mixed from the fill and its label colour, so they follow any accent.",
+		"guide": [
+			"Priority: one primary split button per view. Beside another filled button, use variant='secondary'.",
+			"Accent: --split-button-accent fills the primary variant and colours the focus ring; --split-button-on-accent is its label, chevron and seam. Keep the pair above 4.5:1.",
+			"Menu: --split-button-menu-surface is the menu's fill, --split-button-ink its labels, --split-button-muted its descriptions and icons, --split-button-hairline its separators and the secondary variant's edge and seam.",
+			"Danger: --split-button-danger colours destructive items. The default is red-700 (6.5:1 on white).",
+			"Worked retone for a #09090b band: --split-button-accent: #fafafa; --split-button-on-accent: #09090b; --split-button-ink: #fafafa; --split-button-muted: #a1a1aa; --split-button-surface: #18181b; --split-button-menu-surface: #18181b; --split-button-hairline: rgb(255 255 255 / 0.12); --split-button-danger: #f87171.",
+			"Alternatives: keep them to verbs on the same object as the default (Save as draft, Save and share). Put a destructive item last with its own group so a separator sets it apart.",
+			"Width: pass class='w-full' on a phone or in a narrow column; the primary half grows and the menu matches the new width.",
+			"Size: the halves are min-h-9 (36 px) and the trigger w-9; change both together, and keep the 44 px touch sizes."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--split-button-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".split-button, :global(.split-button__menu)"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--split-button-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".split-button, :global(.split-button__menu)"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--split-button-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".split-button, :global(.split-button__menu)"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--split-button-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".split-button, :global(.split-button__menu)"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--split-button-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".split-button, :global(.split-button__menu)"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--split-button-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".split-button, :global(.split-button__menu)"
+				}
+			},
+			{
+				"key": "menuSurface",
+				"publicVariable": "--split-button-menu-surface",
+				"localVariable": "--_menu-surface",
+				"targets": {
+					"light": ".split-button, :global(.split-button__menu)"
+				}
+			},
+			{
+				"key": "danger",
+				"publicVariable": "--split-button-danger",
+				"localVariable": "--_danger",
+				"targets": {
+					"light": ".split-button, :global(.split-button__menu)"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8",
+						"onAccent": "#ffffff"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "centered"
+	},
+	"accessibility": {
+		"notes": [
+			"Renders role=\"group\" named by the primary half's label. The primary half and the trigger are separate tab stops, in that order.",
+			"The trigger follows the WAI-ARIA menu button pattern: aria-haspopup=\"menu\", aria-expanded and aria-controls. Enter, Space and ArrowDown open the menu on the first enabled item; ArrowUp opens it on the last.",
+			"Inside the menu, items are role=\"menuitem\" with roving focus: arrows move and wrap, Home and End jump, typing a letter jumps to the next match. Escape closes and returns focus to the trigger; Tab closes and moves on.",
+			"Disabled items stay in the menu and in arrow-key order with aria-disabled, so people learn the action exists. Say why in its description.",
+			"The trigger's name is menuLabel, which defaults to the label plus 'options' ('Save options') so two controls on a page never share a name. Pass a translated one on a page that is not in English.",
+			"Pending keeps the primary half focusable with aria-busy and aria-disabled, and a polite live region announces pendingLabel once.",
+			"Destructive items are marked by colour and should say what they remove in their label; colour is not the only signal you should rely on."
+		],
+		"knownLimitations": ["Typeahead matches the item label only, not its description."]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

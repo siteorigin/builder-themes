@@ -1,0 +1,240 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_alternating_features_01",
+	"slug": "alternating-features-01",
+	"aliases": [],
+	"title": "Alternating feature sections",
+	"description": "A product tour as a run of text-and-media rows: a compact text column beside a larger framed image, the image swapping sides row by row from lg and stacking under the copy on phones.",
+	"version": "1.0.2",
+	"status": "published",
+	"publishedAt": "2026-09-30T17:45:08Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 260,
+	"primaryCategoryId": "features",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "section",
+	"coverageIds": ["C050"],
+	"tags": ["features", "zig-zag", "alternating", "media", "product-tour", "landing-page"],
+	"search": {
+		"useCases": [
+			"Walk a SaaS landing page through three or four capabilities, each with its own screenshot",
+			"Present a bakery’s, clinic’s or venue’s services one at a time, each with a picture and a link",
+			"Follow a hero with a numbered product tour that each row links out from"
+		],
+		"synonyms": [
+			"zig-zag features",
+			"zigzag section",
+			"alternating image and text",
+			"feature rows",
+			"left right features",
+			"product tour section",
+			"image text rows"
+		],
+		"features": [
+			"Asymmetric split: five parts copy to seven parts media from the lg breakpoint",
+			"Media alternates sides from startWith, counting only rows that have media",
+			"Copy always comes first in the DOM, so phones stack text then image on every row",
+			"A row without media spans the full width as a heading-left, copy-right split",
+			"mediaAspect holds every frame to the file’s own ratio, 16:9 or 1:1",
+			"Optional numbering renders the rows as an ordered list with 01, 02, 03 kickers"
+		]
+	},
+	"source": {
+		"entry": "source/AlternatingFeatures.svelte",
+		"files": ["source/AlternatingFeatures.svelte"],
+		"roles": {
+			"source/AlternatingFeatures.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/alternating-features-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Presentational: renders your rows, images and links exactly as supplied. It ships no images and does not resize or optimise them; supply files about 1400 px wide for a 2x screen. Images load lazily, so it is meant for sections below the hero. Each row has at most one text link; there are no buttons, video or scroll animation.",
+		"example": "<script lang=\"ts\">\n\timport AlternatingFeatures from '$lib/components/alternating-features-01/AlternatingFeatures.svelte';\n</script>\n\n<AlternatingFeatures\n\ttitle=\"Bread, classes and a morning round\"\n\tstartWith=\"media-start\"\n\titems={[\n\t\t{\n\t\t\teyebrow: 'Order ahead',\n\t\t\ttitle: 'Your Saturday loaf, set aside',\n\t\t\tbody: 'Order by 6 pm on Thursday and collect from 8 am.',\n\t\t\tpoints: ['Sourdough, rye and spelt', 'Change or cancel until Thursday'],\n\t\t\tmedia: { src: '/images/order.jpg', alt: 'A Saturday order slip.', width: 1200, height: 900 },\n\t\t\tlink: { label: 'Place an order', href: '/order' }\n\t\t},\n\t\t{\n\t\t\teyebrow: 'Bread school',\n\t\t\ttitle: 'Learn to bake it at home',\n\t\t\tbody: 'Saturday classes of eight in the bakehouse.',\n\t\t\tmedia: { src: '/images/class.jpg', alt: 'The November class list.', width: 1200, height: 900 }\n\t\t}\n\t]}\n/>",
+		"requiredProps": ["items"],
+		"limitations": [
+			"Ships no media. The preview’s illustrations are preview-only and are not part of the export.",
+			"Images only: no video, picture element or snippet in the frame. Rows needing art direction or a clip are a different section.",
+			"Images use loading=\"lazy\". If the section sits at the very top of a page, change the first image to loading=\"eager\".",
+			"With mediaAspect \"auto\" each frame takes its own file’s ratio, so mixed images give rows of different heights. Supply one shape or set \"video\" or \"square\", which crop with object-cover from the centre.",
+			"Past five or six rows the zig-zag gets long; a grid or tabs suit a longer list better.",
+			"Light appearance only. The tokens retone it for a dark or tinted page, but no dark mode is declared."
+		]
+	},
+	"props": [
+		{
+			"name": "items",
+			"type": "AlternatingFeature[]",
+			"required": true,
+			"description": "Rows in order: { title, body, eyebrow?, points?, media?: { src, alt, width, height }, link?: { label, href } }. Width and height are the file’s intrinsic size. A row without media spans the full width. An empty array renders nothing."
+		},
+		{
+			"name": "title",
+			"type": "string",
+			"required": false,
+			"description": "Section heading, left-aligned above the rows. Omitted, the rows start the section."
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"required": false,
+			"description": "One or two sentences under the section heading. Shown only with a title."
+		},
+		{
+			"name": "startWith",
+			"type": "'media-start' | 'media-end'",
+			"required": false,
+			"default": "'media-end'",
+			"description": "Which side the first row’s media takes from the lg breakpoint; later media rows alternate. Start and end follow the text direction."
+		},
+		{
+			"name": "headingLevel",
+			"type": "2 | 3",
+			"required": false,
+			"default": "2",
+			"description": "Level of the section heading. Row headings are one level below it, or at this level when there is no title."
+		},
+		{
+			"name": "mediaAspect",
+			"type": "'auto' | 'video' | 'square'",
+			"required": false,
+			"default": "'auto'",
+			"description": "Frame shape for every row: the file’s own ratio, 16:9 or 1:1. The last two crop with object-cover."
+		},
+		{
+			"name": "numbered",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Numbers the rows 01, 02, 03 before the eyebrow and renders them as an ordered list. Use it for a tour that reads in order."
+		}
+	],
+	"customization": {
+		"summary": "Change content through props, retone the section through six --alternating-features-* CSS variables, and edit Tailwind classes in the source for the column split, the row rhythm or the type scale.",
+		"guide": [
+			"Accent: --alternating-features-accent colours the eyebrows, the point marks, the row links and the focus ring. Keep it at 4.5:1 against your page, since it sets text.",
+			"Text: --alternating-features-ink sets the headings and points; --alternating-features-muted sets the descriptions and the row numbers. Keep muted at 4.5:1.",
+			"Frames: --alternating-features-frame-radius rounds every media frame (16px by default; 0 for square corners), --alternating-features-hairline draws the one-pixel edge over each image, and --alternating-features-surface fills the frame while an image loads or behind a transparent one (retone it with ink on a dark page). Frames sit flat, with no shadow.",
+			"Dark page retone: ink #fafafa, muted #a1a1aa, hairline rgb(255 255 255 / 0.1), surface rgb(255 255 255 / 0.04), accent #93c5fd (all --alternating-features-*).",
+			"Column split: the rows use lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] (and 7fr 5fr when the media is on the start side). Change both pairs to 1fr for an even split.",
+			"Rhythm: rows sit 80 px apart on phones and 128 px apart from lg (gap-20 lg:gap-32 on the list), and each row keeps its image 24 px under its copy until lg. Change the list gaps together if the page around it is denser.",
+			"Media: supply width and height from the file itself. Product screenshots read best as framed surfaces on a quiet field; photographs work with mediaAspect \"square\" or \"video\".",
+			"Links: each link label should make sense on its own, such as \"See how timelines work\" rather than \"Learn more\". The row heading is added as the link’s description, but a links list usually shows only the label, so the label has to stand alone.",
+			"Headings: set headingLevel to 3 when the section sits under another h2."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--alternating-features-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".alternating-features"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--alternating-features-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".alternating-features"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--alternating-features-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".alternating-features"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--alternating-features-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".alternating-features"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--alternating-features-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".alternating-features"
+				}
+			},
+			{
+				"key": "frameRadius",
+				"publicVariable": "--alternating-features-frame-radius",
+				"localVariable": "--_frame-radius",
+				"targets": {
+					"light": ".alternating-features"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"With a title, the section is labelled by its heading (h2 by default) and each row heading is one level below it. Without a title the rows take headingLevel themselves.",
+			"Rows are list items: an unordered list, or an ordered list when numbered is set. The visible 01, 02 numbers are hidden from assistive technology because the list already announces them.",
+			"The copy comes before the media in the DOM at every width, so reading and tab order are heading, copy, link, image on every row. startWith and the alternation move the media with grid placement only.",
+			"Alt text comes from you. Describe what the image shows when it carries meaning; pass alt: \"\" only when the row’s copy already says it.",
+			"Each row link is a 44 px tall target with a two-pixel accent focus ring on :focus-visible. It also takes the row heading as its description (aria-describedby). Screen reader links lists usually show only the name, so every visible label still has to make sense on its own.",
+			"Neutral text measures 17.7:1 (ink #18181b) and 7.7:1 (muted #52525b) on white; the blue accent #1d4ed8 measures 6.7:1. Ratios use the WCAG relative-luminance formula.",
+			"Layout uses logical properties and text-start, so it mirrors under dir=\"rtl\"; tracking resets to 0 for right-to-left and CJK text, and Japanese and Chinese headings break between phrases.",
+			"Element IDs come from $props.id(), so two sections on one page stay unique. Hover and press motion are removed under prefers-reduced-motion."
+		],
+		"knownLimitations": [
+			"Contrast ratios are computed for the shipped palettes only; re-check any changed token.",
+			"The component cannot check that alt text is accurate or that link labels are descriptive."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original",
+		"notes": "The preview illustrations (static/preview-media/alternating-features-01/) are original drawings made for this preview; the two timeline drawings are copied from hero-split-media-01’s preview. They are preview-only and are not exported."
+	}
+}

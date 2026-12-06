@@ -1,0 +1,371 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Default, three columns",
+			"description": "Halcyon's features in three columns: a 2x2 roadmap lead with a timeline surface, two cards stacked beside it and a row of three below. Media is drawn by the preview.",
+			"props": {
+				"eyebrow": "Halcyon",
+				"title": "Plan in boards. Present in timelines.",
+				"description": "Every card lives in one place, and Halcyon draws the board, the timeline and Monday’s summary from it. Nobody updates the same date twice.",
+				"columns": 3,
+				"items": [
+					{
+						"id": "timeline",
+						"span": "2x2",
+						"title": "Roadmap timeline",
+						"description": "Quarters across the top and one lane per team. Drag an initiative to a new week and its dates, its dependencies and its board card move with it.",
+						"art": "timeline"
+					},
+					{
+						"id": "boards",
+						"title": "Boards",
+						"description": "To do, In progress, Review and Done, or columns of your own. Every card has an owner and a due date.",
+						"art": "board"
+					},
+					{
+						"id": "guests",
+						"title": "Guest access",
+						"description": "Invite a client to one board. They can comment on its cards and see nothing else in your workspace.",
+						"art": "guests"
+					},
+					{
+						"id": "summary",
+						"title": "Monday summary",
+						"description": "At 9 am each lane gets a short list of what moved, what slipped and what is due this week.",
+						"art": "list"
+					},
+					{
+						"id": "dependencies",
+						"title": "Dependencies",
+						"description": "Mark a card as blocked by another. It carries a lock on the board and the timeline until the first is done.",
+						"art": "dependency"
+					},
+					{
+						"id": "exports",
+						"title": "Exports",
+						"description": "Download any board or timeline as CSV. Business plans keep 400 days of change history.",
+						"art": "table"
+					}
+				]
+			}
+		},
+		{
+			"id": "four-columns",
+			"label": "Four columns, eight items",
+			"description": "A council swimming pool in four columns: a 2x2 lead, two cards and a 2x1 timetable beside it, four single cards below. Two in between 768 and 1024 px.",
+			"props": {
+				"eyebrow": "Northside Pool",
+				"title": "Open seven days, from 6 am",
+				"description": "A 50 m outdoor pool, a 25 m indoor pool and a learner pool, run by the city council. Prices are per visit unless marked.",
+				"columns": 4,
+				"items": [
+					{
+						"id": "lanes",
+						"span": "2x2",
+						"title": "Lane swimming",
+						"description": "Eight lanes split slow, medium and fast. Indoor lanes open 6 to 9 am and 5 to 9 pm on weekdays, $7.50 a swim.",
+						"art": "lanes"
+					},
+					{
+						"id": "lessons",
+						"title": "Learn to swim",
+						"description": "Ten-week terms for ages 4 to 12, in groups of five."
+					},
+					{
+						"id": "aqua",
+						"title": "Aqua fitness",
+						"description": "45-minute classes in the shallow end, Tuesdays and Thursdays at 10 am."
+					},
+					{
+						"id": "timetable",
+						"span": "2x1",
+						"title": "This week’s timetable",
+						"description": "Lane splits, lessons and closures, updated every Friday afternoon.",
+						"art": "calendar"
+					},
+					{
+						"id": "family",
+						"title": "Family swim",
+						"description": "Weekend afternoons in the 25 m pool, with the inflatables out."
+					},
+					{
+						"id": "sauna",
+						"title": "Sauna and steam",
+						"description": "Over-16s only, included with any adult swim."
+					},
+					{
+						"id": "access",
+						"title": "Step-free entry",
+						"description": "A hoist and a ramp into the learner pool. Ask at reception."
+					},
+					{
+						"id": "passes",
+						"title": "Passes",
+						"description": "Ten-swim passes and monthly plans, paused free for up to two months."
+					}
+				]
+			}
+		},
+		{
+			"id": "linked",
+			"label": "Linked cards, dental clinic",
+			"description": "A dental clinic's treatments as linked cards: each title is the card's one link, and its hit area covers the card. A 2x2 lead, a stack of two and a 2x1 card.",
+			"props": {
+				"eyebrow": "Harbour Street Dental",
+				"title": "Treatments and prices",
+				"description": "Prices are for patients without insurance. Every course of treatment starts with a free 15-minute consultation.",
+				"columns": 3,
+				"items": [
+					{
+						"id": "check-up",
+						"span": "2x2",
+						"title": "Check-up and clean",
+						"description": "A 45-minute exam, scale and polish, with X-rays every second visit. From $145.",
+						"href": "/treatments/check-up",
+						"art": "calendar"
+					},
+					{
+						"id": "children",
+						"title": "Children’s check-up",
+						"description": "For under-12s, with a fluoride varnish and time to get used to the chair. $85.",
+						"href": "/treatments/children"
+					},
+					{
+						"id": "emergency",
+						"title": "Emergency appointments",
+						"description": "Same-day slots held each morning for pain, swelling or a broken tooth.",
+						"href": "/treatments/emergency"
+					},
+					{
+						"id": "whitening",
+						"title": "Whitening",
+						"description": "Custom trays made from a scan, with gel for two weeks at home. $480.",
+						"href": "/treatments/whitening"
+					},
+					{
+						"id": "night-guard",
+						"span": "2x1",
+						"title": "Night guards",
+						"description": "A hard acrylic guard for grinding, fitted at one visit and adjusted at a second. $520 for both.",
+						"href": "/treatments/night-guard"
+					}
+				]
+			}
+		},
+		{
+			"id": "no-media",
+			"label": "Missing media",
+			"description": "The default cards with no media. Each card is its text alone, and the 2x2 lead keeps its larger title.",
+			"props": {
+				"eyebrow": "Halcyon",
+				"title": "Plan in boards. Present in timelines.",
+				"columns": 3,
+				"items": [
+					{
+						"id": "timeline",
+						"span": "2x2",
+						"title": "Roadmap timeline",
+						"description": "Quarters across the top and one lane per team. Drag an initiative to a new week and its dates, its dependencies and its board card move with it."
+					},
+					{
+						"id": "boards",
+						"title": "Boards",
+						"description": "To do, In progress, Review and Done, or columns of your own. Every card has an owner and a due date."
+					},
+					{
+						"id": "guests",
+						"title": "Guest access",
+						"description": "Invite a client to one board. They can comment on its cards and see nothing else in your workspace."
+					},
+					{
+						"id": "summary",
+						"title": "Monday summary",
+						"description": "At 9 am each lane gets a short list of what moved, what slipped and what is due this week."
+					},
+					{
+						"id": "dependencies",
+						"title": "Dependencies",
+						"description": "Mark a card as blocked by another. It carries a lock on the board and the timeline until the first is done."
+					},
+					{
+						"id": "exports",
+						"title": "Exports",
+						"description": "Download any board or timeline as CSV. Business plans keep 400 days of change history."
+					}
+				]
+			}
+		},
+		{
+			"id": "mobile-order",
+			"label": "Phone reading order",
+			"description": "The default with mobileOrder on Guest access and Boards, which lead on phones. Visual only: tab and screen reader order stay as given. Desktop is unchanged.",
+			"props": {
+				"eyebrow": "Halcyon",
+				"title": "Plan in boards. Present in timelines.",
+				"columns": 3,
+				"items": [
+					{
+						"id": "timeline",
+						"span": "2x2",
+						"title": "Roadmap timeline",
+						"description": "Quarters across the top and one lane per team. Drag an initiative to a new week and its dates, its dependencies and its board card move with it.",
+						"art": "timeline"
+					},
+					{
+						"id": "boards",
+						"title": "Boards",
+						"description": "To do, In progress, Review and Done, or columns of your own. Every card has an owner and a due date.",
+						"mobileOrder": 2,
+						"art": "board"
+					},
+					{
+						"id": "guests",
+						"title": "Guest access",
+						"description": "Invite a client to one board. They can comment on its cards and see nothing else in your workspace.",
+						"mobileOrder": 1,
+						"art": "guests"
+					},
+					{
+						"id": "summary",
+						"title": "Monday summary",
+						"description": "At 9 am each lane gets a short list of what moved, what slipped and what is due this week.",
+						"art": "list"
+					},
+					{
+						"id": "dependencies",
+						"title": "Dependencies",
+						"description": "Mark a card as blocked by another. It carries a lock on the board and the timeline until the first is done.",
+						"art": "dependency"
+					},
+					{
+						"id": "exports",
+						"title": "Exports",
+						"description": "Download any board or timeline as CSV. Business plans keep 400 days of change history.",
+						"art": "table"
+					}
+				]
+			}
+		},
+		{
+			"id": "long-content",
+			"label": "Long content",
+			"description": "A long description in a single card, an unbroken filename as a title and a long 2x1 card. Rows grow to fit; nothing is clipped.",
+			"props": {
+				"eyebrow": "Halcyon",
+				"title": "Bring your plan in from wherever it lives today, without retyping a single date",
+				"description": "Imports keep owners, dates, labels and comments, and every imported card links back to the row or ticket it came from, so the old plan stays checkable for as long as you need it.",
+				"columns": 3,
+				"items": [
+					{
+						"id": "import",
+						"span": "2x2",
+						"title": "Spreadsheet import",
+						"description": "Paste a sheet or upload a CSV. Halcyon matches the columns to fields and shows the first ten cards before anything is created.",
+						"art": "table"
+					},
+					{
+						"id": "mapping",
+						"title": "Field mapping that remembers what you chose last time",
+						"description": "Columns called Owner, Assignee or DRI all map to the card owner. Dates in day-first, month-first and ISO formats are read the way your workspace region writes them. If a column cannot be matched, it becomes a text field rather than being dropped, and you can rename or delete it once the import has finished.",
+						"art": "list"
+					},
+					{
+						"id": "file",
+						"title": "halcyon-roadmap-export-2026-09-12-final-v4-approved.csv",
+						"description": "The most recent import, 184 KB, finished on 12 September 2026."
+					},
+					{
+						"id": "trackers",
+						"span": "2x1",
+						"title": "Issue trackers, connected both ways rather than copied once and left to drift",
+						"description": "Link a board to a project in your issue tracker and status changes travel in both directions: close the issue and the card moves to Done, move the card back and the issue reopens. Comments stay where they were written.",
+						"art": "dependency"
+					},
+					{
+						"id": "undo",
+						"title": "Undo an import",
+						"description": "Every import can be rolled back for seven days."
+					}
+				]
+			}
+		},
+		{
+			"id": "single",
+			"label": "Single item",
+			"description": "One card. It fills the row instead of standing alone in the first column.",
+			"props": {
+				"eyebrow": "Halcyon",
+				"title": "New in October",
+				"columns": 3,
+				"items": [
+					{
+						"id": "timeline",
+						"span": "2x2",
+						"title": "Roadmap timeline",
+						"description": "Quarters across the top and one lane per team. Drag an initiative to a new week and its dates, its dependencies and its board card move with it.",
+						"art": "timeline"
+					}
+				]
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left (Arabic)",
+			"description": "Arabic copy under dir=\"rtl\": the lead sits on the right, titles lose their tracking and the grid mirrors.",
+			"props": {
+				"eyebrow": "هالسيون",
+				"title": "خطّط على اللوحات، واعرض على المخطط الزمني",
+				"description": "كل بطاقة في مكان واحد، ومنها يرسم هالسيون اللوحة والمخطط الزمني وملخّص يوم الاثنين.",
+				"columns": 3,
+				"items": [
+					{
+						"id": "timeline",
+						"span": "2x2",
+						"title": "المخطط الزمني",
+						"description": "الأرباع في الأعلى ومسار لكل فريق. اسحب أي مبادرة إلى أسبوع جديد فتنتقل معها مواعيدها وبطاقتها على اللوحة.",
+						"art": "timeline"
+					},
+					{
+						"id": "boards",
+						"title": "اللوحات",
+						"description": "«للتنفيذ» و«قيد العمل» و«المراجعة» و«منجز»، أو أعمدة من اختيارك.",
+						"art": "board"
+					},
+					{
+						"id": "guests",
+						"title": "وصول الضيوف",
+						"description": "ادعُ عميلًا إلى لوحة واحدة ليعلّق على بطاقاتها دون أن يرى شيئًا آخر.",
+						"art": "guests"
+					},
+					{
+						"id": "summary",
+						"title": "ملخّص الاثنين",
+						"description": "في التاسعة صباحًا يصل كل مسار قائمة بما تقدّم وما تأخّر.",
+						"art": "list"
+					},
+					{
+						"id": "exports",
+						"span": "2x1",
+						"title": "التصدير",
+						"description": "نزّل أي لوحة أو مخطط زمني كملف CSV.",
+						"art": "table"
+					}
+				]
+			}
+		},
+		{
+			"id": "empty",
+			"label": "Empty",
+			"description": "No items: the introduction renders and the grid does not.",
+			"props": {
+				"eyebrow": "Halcyon",
+				"title": "New in October",
+				"description": "Nothing has shipped this month yet. Release notes appear here on the first Tuesday after a release.",
+				"items": []
+			}
+		}
+	]
+}

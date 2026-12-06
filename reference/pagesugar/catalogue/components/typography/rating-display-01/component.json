@@ -1,0 +1,261 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_rating_display_01",
+	"slug": "rating-display-01",
+	"aliases": [],
+	"title": "Rating display",
+	"description": "A supplied rating as stars or a bar, the score with its scale in words, and an optional label, review count link and source. Floors partial fills, clamps to the scale, and shows text when there are no reviews.",
+	"version": "1.0.0",
+	"status": "published",
+	"publishedAt": "2026-10-21T22:52:44Z",
+	"updatedAt": "2026-10-21",
+	"editorialOrder": 615,
+	"primaryCategoryId": "typography",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C249"],
+	"tags": ["typography", "rating", "stars", "reviews", "score", "social-proof"],
+	"search": {
+		"useCases": [
+			"Show a product's average rating and review count on a listing card",
+			"Head a reviews section with the overall score",
+			"Show a ten-point guest score for a hotel or venue",
+			"Rate templates, courses or menu items in a list"
+		],
+		"synonyms": [
+			"star rating",
+			"review stars",
+			"rating summary",
+			"review score",
+			"average rating",
+			"score badge"
+		],
+		"features": [
+			"Stars or a bar, with half-star or tenth-of-a-star fill",
+			"Fills always round down, so 4.9 never shows five full stars",
+			"Score and scale written out: 4.6 out of 5",
+			"5- or 10-point scales; values outside 0..max are clamped with a development warning",
+			"Review count formatted and pluralised for the locale, optionally linked",
+			"No reviews shows text instead of empty stars",
+			"One screen-reader sentence: Rated 4.6 out of 5 from 128 reviews",
+			"Three sizes, and colours that follow the surrounding text on light, cream and dark pages"
+		]
+	},
+	"source": {
+		"entry": "source/RatingDisplay.svelte",
+		"files": ["source/RatingDisplay.svelte"],
+		"roles": {
+			"source/RatingDisplay.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/rating-display-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass the average your review source gives you, the locale and, ideally, the count and a link to the reviews. It renders static text and SVG only. It does not collect ratings, compute averages, fetch reviews, output schema.org markup or round a score up; the numbers must come from real reviews.",
+		"example": "<script lang=\"ts\">\n\timport RatingDisplay from '$lib/components/rating-display-01/RatingDisplay.svelte';\n</script>\n\n<RatingDisplay value={4.6} locale=\"en-US\" count={128} href=\"#reviews\" />\n\n<RatingDisplay\n\tvalue={4.6}\n\tlocale=\"en-US\"\n\tcount={128}\n\thref=\"#reviews\"\n\tlabel=\"Excellent\"\n\tsource=\"Verified buyers\"\n\tsize=\"lg\"\n/>\n\n<RatingDisplay value={8.4} max={10} locale=\"en-GB\" visual=\"bar\" precision={0.1} label=\"Very good\" />",
+		"requiredProps": ["value", "locale"],
+		"limitations": [
+			"The score is cut to one decimal (4.96 shows 4.9), and the gauge floors to its precision. Pass a value already rounded the way your review source states it if you need to match it exactly.",
+			"Up to ten whole stars are drawn for an integer max of 10 or less; any other max (100, 7.5) is shown on five stars in proportion. A bar suits ten-point and percentage scales better.",
+			"Plural forms come from the labels.reviews map keyed by Intl.PluralRules categories. For languages with more forms than one and other (Arabic, Polish, Russian), supply each form.",
+			"Light pages, cream pages and dark bands work through currentColor; the amber fill is fixed until you set --rating-display-fill. Dark mode is not declared as a separate design.",
+			"No schema.org AggregateRating output. Add it in your page if search results should show the rating, and only for reviews you actually collected."
+		]
+	},
+	"props": [
+		{
+			"name": "value",
+			"type": "number",
+			"required": true,
+			"description": "The supplied average, e.g. 4.6. Clamped to 0..max with a development warning; never rounded up."
+		},
+		{
+			"name": "max",
+			"type": "number",
+			"required": false,
+			"default": "5",
+			"description": "Top of the scale. 5 by default; 10 for ten-point scores."
+		},
+		{
+			"name": "locale",
+			"type": "string",
+			"required": true,
+			"description": "BCP 47 locale for the score, scale and count, e.g. 'en-GB'. Explicit, so the server and the browser format with the same rules; digit-group spaces are pinned to one character."
+		},
+		{
+			"name": "count",
+			"type": "number",
+			"required": false,
+			"description": "Number of reviews behind the rating. 0 shows the no-reviews text instead of stars and score; omitted, no count shows."
+		},
+		{
+			"name": "href",
+			"type": "string",
+			"required": false,
+			"description": "Link to the reviews. The count becomes the link; ignored when there is no count or the count is 0."
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"required": false,
+			"description": "Descriptive word for the score, e.g. 'Excellent'. Supply it from your own score bands."
+		},
+		{
+			"name": "source",
+			"type": "string",
+			"required": false,
+			"description": "Where the ratings come from, e.g. 'Verified buyers'."
+		},
+		{
+			"name": "visual",
+			"type": "'stars' | 'bar'",
+			"required": false,
+			"default": "'stars'",
+			"description": "Stars or a bar as the gauge."
+		},
+		{
+			"name": "precision",
+			"type": "0.5 | 0.1",
+			"required": false,
+			"default": "0.5",
+			"description": "Steps the gauge fills in. Always rounds down, so 4.9 at 0.5 fills four and a half stars."
+		},
+		{
+			"name": "size",
+			"type": "'sm' | 'md' | 'lg'",
+			"required": false,
+			"default": "'sm'",
+			"description": "sm (14 px) and md (16 px) are one row for cards and lists; lg sets the score as a 48 px numeral above the gauge, for review summaries."
+		},
+		{
+			"name": "labels",
+			"type": "Partial<RatingDisplayLabels>",
+			"required": false,
+			"default": "English: 'out of {max}', 'Rated {value} out of {max}', 'Rated {value} out of {max} from {count}', '{count} review(s)', 'No reviews yet', separator '·'",
+			"description": "Every string the component writes, with {value}, {max} and {count} placeholders, and the separator between label, count and source. Pass only the keys you want to change."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes on the root, for margins or alignment."
+		}
+	],
+	"customization": {
+		"summary": "Pick visual, precision and size through props, and the wording through labels. The rating follows the surrounding text colour; --rating-display-fill colours the stars and bar, and --rating-display-track, -ink, -muted and -accent retone the rest. Edit the SIZES map to change the scale.",
+		"guide": [
+			"Star colour: set --rating-display-fill on the component or any ancestor. The default amber (#f59e0b) is the convention shoppers recognise; the neutral palette uses near-black for a monochrome site.",
+			"Empty stars: --rating-display-track defaults to an 18% mix of the surrounding text colour, so it stays visible on white, cream and dark pages. Raise the mix if your page is busier.",
+			"Dark or tinted page: set the container's text colour (text-zinc-50 on bg-zinc-950, or a warm brown on cream) and the score, notes and empty stars follow. Set --rating-display-muted only if the notes need a different tone, and check it clears 4.5:1.",
+			"Focus ring: the review link's ring is --rating-display-accent, the text colour by default. Set it to your brand colour if that clears 3:1 against the page.",
+			"Wording and language: pass labels with the strings in your language. reviews is keyed by plural category (zero, one, two, few, many, other), so supply the forms your language needs.",
+			"Score bands: label is plain text you choose. Map your own bands, such as 9+ Superb and 8+ Very good, before passing it; the component never invents one.",
+			"Sizes: the SIZES map at the top of the script holds each size's classes as complete Tailwind strings. lg's numeral is text-5xl; change it there and keep the tracking tightening as it grows.",
+			"Search results: add schema.org AggregateRating JSON-LD in your page from the same numbers if you want rich results. It is not output by default."
+		],
+		"tokens": [
+			{
+				"key": "fill",
+				"publicVariable": "--rating-display-fill",
+				"localVariable": "--_fill",
+				"targets": {
+					"light": ".rating-display"
+				}
+			},
+			{
+				"key": "track",
+				"publicVariable": "--rating-display-track",
+				"localVariable": "--_track",
+				"targets": {
+					"light": ".rating-display"
+				}
+			},
+			{
+				"key": "accent",
+				"publicVariable": "--rating-display-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".rating-display"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--rating-display-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".rating-display"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--rating-display-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".rating-display"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "amber",
+		"variants": [
+			{
+				"id": "amber",
+				"label": "Amber stars",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "neutral",
+				"label": "Neutral monochrome",
+				"overrides": {
+					"light": {
+						"fill": "#27272a"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"Stars, bar, score and scale are aria-hidden. One visually hidden sentence stands in for them: 'Rated 4.6 out of 5 from 128 reviews', in the labels you pass.",
+			"Read-only text, not a slider or radio group: nothing is focusable except the optional review link.",
+			"The review link's name is the count phrase ('128 reviews'), so it makes sense out of context in a links list. Its hit area is extended to 44 px tall without moving the text.",
+			"The label and source are read as plain text after the sentence. Write the label as a word a listener understands without the stars.",
+			"No reviews renders the no-reviews text alone, so an unrated item is never announced as rated zero.",
+			"The score clears 4.5:1 wherever the surrounding text does; notes are a 72% mix of it, which clears 4.5:1 on a strong text colour (about 7:1 or better). Check retoned pages."
+		],
+		"knownLimitations": [
+			"The amber fill is decorative: the score in text carries the rating, so the fill is not held to 3:1 against the page.",
+			"Contrast is checked for the default colours on white, cream and zinc-950 pages; other retones are the consumer's to check."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original",
+		"notes": "Star outline drawn for this component."
+	}
+}

@@ -1,0 +1,190 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Contact sales",
+			"description": "Halcyon's talk-to-sales form: a five-row Message field, filled, with a hint and a character counter at the end edge of the footer (supplied by the preview as the footer snippet).",
+			"props": {
+				"label": "Message",
+				"name": "message",
+				"rows": 5,
+				"required": true,
+				"requiredIndicator": "none",
+				"hint": "Your team size and current tools help us bring the right examples.",
+				"value": "We're 14 people planning two launches a quarter in a spreadsheet. Can the timeline show dependencies between boards, and can our agency comment as guests?"
+			},
+			"simulated": false
+		},
+		{
+			"id": "error",
+			"label": "Required, missing (dental clinic)",
+			"description": "Outside software: a dental clinic's booking form. The required reason was left empty, so the consumer set an error: red edge, icon and message in the footer row, described after the hint.",
+			"props": {
+				"label": "Reason for your visit",
+				"name": "reason",
+				"rows": 4,
+				"required": true,
+				"value": "",
+				"hint": "A sentence is enough, such as a chipped tooth or a check-up and clean.",
+				"error": "Tell us why you're coming in, so we can book the right length of appointment."
+			},
+			"simulated": false
+		},
+		{
+			"id": "maxlength",
+			"label": "Hard limit with hint (charity)",
+			"description": "A volunteer application with maxlength 500. The hint states the limit before anyone types, so a long paste is not cut off without warning.",
+			"props": {
+				"label": "Why would you like to volunteer?",
+				"name": "motivation",
+				"rows": 5,
+				"maxlength": 500,
+				"hint": "A few sentences is plenty.",
+				"value": "I've lived by the river for nine years and walk the towpath most mornings. I'd like to help with the Saturday litter picks and, once I know the routes, lead a small group of my own."
+			},
+			"simulated": false
+		},
+		{
+			"id": "at-maxlength",
+			"label": "At the limit",
+			"description": "The same field holding exactly 500 characters. The browser accepts no more, so the limit sentence in the hint steps up to the ink tone and weight.",
+			"props": {
+				"label": "Why would you like to volunteer?",
+				"name": "motivation",
+				"rows": 5,
+				"maxlength": 500,
+				"hint": "A few sentences is plenty.",
+				"value": "I have volunteered with the Saturday litter picks since March and would like to help more regularly. I walk the towpath between the lock and the old mill most mornings, so I know where rubbish collects after a busy weekend and where the bank is too steep for a group. I hold a first aid certificate, renewed in June, and I am happy to lead a small team once I have shadowed someone for a few weeks. I can also bring a car for moving bags to the collection point, which seemed to be the slowest part o"
+			},
+			"simulated": false
+		},
+		{
+			"id": "with-footer",
+			"label": "Counter in the footer",
+			"description": "A board update for guests with a soft 280-character limit: the preview passes a counter as the footer snippet and reserveError={2}, so an error that wraps at 360 px appears beside the counter without moving anything below.",
+			"props": {
+				"label": "Update for guests",
+				"name": "guest-update",
+				"rows": 3,
+				"hint": "Shown at the top of the shared board.",
+				"value": "Pricing page copy is in review with legal until Thursday. Leave comments on the card, not in the channel, so we can find them."
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-content",
+			"label": "Long content",
+			"description": "About 2,000 words of sprint retro notes pre-filled into a six-row field. The text scrolls inside the field; nothing is clipped and the field does not grow.",
+			"props": {
+				"label": "Retro notes",
+				"name": "notes",
+				"rows": 6,
+				"hint": "Shared with everyone on the launch board.",
+				"value": "Sprint 1 retro\n\nWhat went well: the launch board held. Every card that moved to Done this sprint had an owner and a date, and the timeline view caught the clash between the pricing page and the billing migration two days before it would have hurt.\n\nWhat slowed us down: guest comments arrived in three places. The agency left notes on cards, in the shared channel and in a document nobody linked back to the board, so Priya spent most of Thursday copying them across by hand.\n\nDecision: guests comment on cards only. We will pin a short note to the top of the shared board saying so, and turn off notifications for the old channel at the end of next week.\n\nEstimates: we under-called the onboarding checklist by roughly half. The copy took one day; the review with legal took three, because the data retention section changed twice while we were drafting it.\n\nDependencies: the timeline only shows a dependency when both cards sit on the same board. Two of ours crossed boards, so they were invisible until standup. Mateo will raise it with the Halcyon team and, until then, we mirror cross-board cards with a link.\n\nCarried over: the export to CSV for the finance board, the archive rule for cards untouched for 60 days, and the tidy-up of labels that nobody has used since the spring planning cycle.\n\nNext sprint: start with the help centre articles for guest access, then the seat count page, then whatever the support queue says is most confusing about moving cards between boards.\n\nActions: Priya writes the board note by Monday. Mateo files the cross-board dependency request. Lena books thirty minutes with legal before drafting starts, not after.\n\nSprint 2 retro\n\nWhat went well: the launch board held. Every card that moved to Done this sprint had an owner and a date, and the timeline view caught the clash between the pricing page and the billing migration two days before it would have hurt.\n\nWhat slowed us down: guest comments arrived in three places. The agency left notes on cards, in the shared channel and in a document nobody linked back to the board, so Priya spent most of Thursday copying them across by hand.\n\nDecision: guests comment on cards only. We will pin a short note to the top of the shared board saying so, and turn off notifications for the old channel at the end of next week.\n\nEstimates: we under-called the onboarding checklist by roughly half. The copy took one day; the review with legal took three, because the data retention section changed twice while we were drafting it.\n\nDependencies: the timeline only shows a dependency when both cards sit on the same board. Two of ours crossed boards, so they were invisible until standup. Mateo will raise it with the Halcyon team and, until then, we mirror cross-board cards with a link.\n\nCarried over: the export to CSV for the finance board, the archive rule for cards untouched for 60 days, and the tidy-up of labels that nobody has used since the spring planning cycle.\n\nNext sprint: start with the help centre articles for guest access, then the seat count page, then whatever the support queue says is most confusing about moving cards between boards.\n\nActions: Priya writes the board note by Monday. Mateo files the cross-board dependency request. Lena books thirty minutes with legal before drafting starts, not after.\n\nSprint 3 retro\n\nWhat went well: the launch board held. Every card that moved to Done this sprint had an owner and a date, and the timeline view caught the clash between the pricing page and the billing migration two days before it would have hurt.\n\nWhat slowed us down: guest comments arrived in three places. The agency left notes on cards, in the shared channel and in a document nobody linked back to the board, so Priya spent most of Thursday copying them across by hand.\n\nDecision: guests comment on cards only. We will pin a short note to the top of the shared board saying so, and turn off notifications for the old channel at the end of next week.\n\nEstimates: we under-called the onboarding checklist by roughly half. The copy took one day; the review with legal took three, because the data retention section changed twice while we were drafting it.\n\nDependencies: the timeline only shows a dependency when both cards sit on the same board. Two of ours crossed boards, so they were invisible until standup. Mateo will raise it with the Halcyon team and, until then, we mirror cross-board cards with a link.\n\nCarried over: the export to CSV for the finance board, the archive rule for cards untouched for 60 days, and the tidy-up of labels that nobody has used since the spring planning cycle.\n\nNext sprint: start with the help centre articles for guest access, then the seat count page, then whatever the support queue says is most confusing about moving cards between boards.\n\nActions: Priya writes the board note by Monday. Mateo files the cross-board dependency request. Lena books thirty minutes with legal before drafting starts, not after.\n\nSprint 4 retro\n\nWhat went well: the launch board held. Every card that moved to Done this sprint had an owner and a date, and the timeline view caught the clash between the pricing page and the billing migration two days before it would have hurt.\n\nWhat slowed us down: guest comments arrived in three places. The agency left notes on cards, in the shared channel and in a document nobody linked back to the board, so Priya spent most of Thursday copying them across by hand.\n\nDecision: guests comment on cards only. We will pin a short note to the top of the shared board saying so, and turn off notifications for the old channel at the end of next week.\n\nEstimates: we under-called the onboarding checklist by roughly half. The copy took one day; the review with legal took three, because the data retention section changed twice while we were drafting it.\n\nDependencies: the timeline only shows a dependency when both cards sit on the same board. Two of ours crossed boards, so they were invisible until standup. Mateo will raise it with the Halcyon team and, until then, we mirror cross-board cards with a link.\n\nCarried over: the export to CSV for the finance board, the archive rule for cards untouched for 60 days, and the tidy-up of labels that nobody has used since the spring planning cycle.\n\nNext sprint: start with the help centre articles for guest access, then the seat count page, then whatever the support queue says is most confusing about moving cards between boards.\n\nActions: Priya writes the board note by Monday. Mateo files the cross-board dependency request. Lena books thirty minutes with legal before drafting starts, not after.\n\nSprint 5 retro\n\nWhat went well: the launch board held. Every card that moved to Done this sprint had an owner and a date, and the timeline view caught the clash between the pricing page and the billing migration two days before it would have hurt.\n\nWhat slowed us down: guest comments arrived in three places. The agency left notes on cards, in the shared channel and in a document nobody linked back to the board, so Priya spent most of Thursday copying them across by hand.\n\nDecision: guests comment on cards only. We will pin a short note to the top of the shared board saying so, and turn off notifications for the old channel at the end of next week.\n\nEstimates: we under-called the onboarding checklist by roughly half. The copy took one day; the review with legal took three, because the data retention section changed twice while we were drafting it.\n\nDependencies: the timeline only shows a dependency when both cards sit on the same board. Two of ours crossed boards, so they were invisible until standup. Mateo will raise it with the Halcyon team and, until then, we mirror cross-board cards with a link.\n\nCarried over: the export to CSV for the finance board, the archive rule for cards untouched for 60 days, and the tidy-up of labels that nobody has used since the spring planning cycle.\n\nNext sprint: start with the help centre articles for guest access, then the seat count page, then whatever the support queue says is most confusing about moving cards between boards.\n\nActions: Priya writes the board note by Monday. Mateo files the cross-board dependency request. Lena books thirty minutes with legal before drafting starts, not after.\n\nSprint 6 retro\n\nWhat went well: the launch board held. Every card that moved to Done this sprint had an owner and a date, and the timeline view caught the clash between the pricing page and the billing migration two days before it would have hurt.\n\nWhat slowed us down: guest comments arrived in three places. The agency left notes on cards, in the shared channel and in a document nobody linked back to the board, so Priya spent most of Thursday copying them across by hand.\n\nDecision: guests comment on cards only. We will pin a short note to the top of the shared board saying so, and turn off notifications for the old channel at the end of next week.\n\nEstimates: we under-called the onboarding checklist by roughly half. The copy took one day; the review with legal took three, because the data retention section changed twice while we were drafting it.\n\nDependencies: the timeline only shows a dependency when both cards sit on the same board. Two of ours crossed boards, so they were invisible until standup. Mateo will raise it with the Halcyon team and, until then, we mirror cross-board cards with a link.\n\nCarried over: the export to CSV for the finance board, the archive rule for cards untouched for 60 days, and the tidy-up of labels that nobody has used since the spring planning cycle.\n\nNext sprint: start with the help centre articles for guest access, then the seat count page, then whatever the support queue says is most confusing about moving cards between boards.\n\nActions: Priya writes the board note by Monday. Mateo files the cross-board dependency request. Lena books thirty minutes with legal before drafting starts, not after.\n\nSprint 7 retro\n\nWhat went well: the launch board held. Every card that moved to Done this sprint had an owner and a date, and the timeline view caught the clash between the pricing page and the billing migration two days before it would have hurt.\n\nWhat slowed us down: guest comments arrived in three places. The agency left notes on cards, in the shared channel and in a document nobody linked back to the board, so Priya spent most of Thursday copying them across by hand.\n\nDecision: guests comment on cards only. We will pin a short note to the top of the shared board saying so, and turn off notifications for the old channel at the end of next week.\n\nEstimates: we under-called the onboarding checklist by roughly half. The copy took one day; the review with legal took three, because the data retention section changed twice while we were drafting it.\n\nDependencies: the timeline only shows a dependency when both cards sit on the same board. Two of ours crossed boards, so they were invisible until standup. Mateo will raise it with the Halcyon team and, until then, we mirror cross-board cards with a link.\n\nCarried over: the export to CSV for the finance board, the archive rule for cards untouched for 60 days, and the tidy-up of labels that nobody has used since the spring planning cycle.\n\nNext sprint: start with the help centre articles for guest access, then the seat count page, then whatever the support queue says is most confusing about moving cards between boards.\n\nActions: Priya writes the board note by Monday. Mateo files the cross-board dependency request. Lena books thirty minutes with legal before drafting starts, not after."
+			},
+			"simulated": false
+		},
+		{
+			"id": "empty",
+			"label": "Empty with placeholder",
+			"description": "No value: the placeholder shows an example in the placeholder tone, while the label and hint carry the instructions.",
+			"props": {
+				"label": "Question for the team",
+				"name": "question",
+				"rows": 4,
+				"requiredIndicator": "optional",
+				"value": "",
+				"placeholder": "Can guests see archived cards?",
+				"hint": "We reply within one working day."
+			},
+			"simulated": false
+		},
+		{
+			"id": "disabled",
+			"label": "Disabled",
+			"description": "A board description only owners can edit: value in the muted tone on a raised fill, no resize grip, out of the tab order, and not submitted. The hint says why.",
+			"props": {
+				"label": "Board description",
+				"name": "description",
+				"rows": 3,
+				"disabled": true,
+				"hint": "Only board owners can change the description.",
+				"value": "Everything for the autumn launch: pricing page, billing migration and the help centre articles for guest access."
+			},
+			"simulated": false
+		},
+		{
+			"id": "readonly",
+			"label": "Read-only (bakery)",
+			"description": "Outside software: a bakery order's notes as submitted. Read-only keeps the text focusable, selectable and submitted, on a raised fill.",
+			"props": {
+				"label": "Order notes",
+				"name": "order-notes",
+				"rows": 3,
+				"readonly": true,
+				"hint": "Sent with your order on 14 October. Call the shop to change them.",
+				"value": "Lemon drizzle, 20 cm, no nuts please, it's for a school event.\nWriting on top: Happy 10th, Ines."
+			},
+			"simulated": false
+		},
+		{
+			"id": "resize",
+			"label": "Resize options",
+			"description": "resize 'vertical' (these props, the default), beside 'none' for a fixed panel and 'both' for a free-standing notes box.",
+			"props": {
+				"label": "Vertical (default)",
+				"name": "notes-vertical",
+				"rows": 3,
+				"resize": "vertical",
+				"value": "Drag the corner to make room for longer notes."
+			},
+			"simulated": false
+		},
+		{
+			"id": "sizes",
+			"label": "Sizes",
+			"description": "sm (13 px text) for dense panels and md (14 px) for forms. Both step up to 16 px text on touch screens.",
+			"props": {
+				"label": "Card description",
+				"name": "card-description",
+				"rows": 3,
+				"value": "Draft the guest access article and link it from the shared board."
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-label",
+			"label": "Long label and error",
+			"description": "A label, hint and error long enough to wrap at 360 px, with an unbroken web address in the value.",
+			"props": {
+				"label": "Anything the pool's lifeguards should know before your child's first lesson, such as medical conditions or a fear of water",
+				"name": "lesson-notes",
+				"rows": 4,
+				"requiredIndicator": "optional",
+				"hint": "We share this only with your child's instructor and the duty lifeguard, and delete it at the end of the term.",
+				"value": "See the care plan at https://harbourside-community-pool.example.org/members/forms/swim-lesson-medical-care-plan-2026.pdf",
+				"error": "Write the details here rather than linking to a file, so the lifeguard can read them at the poolside."
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Hebrew label, hint, value and error under dir=rtl. The marker, error icon and footer follow the reading direction; the counter sits at the end edge, on the left.",
+			"props": {
+				"label": "הערות להזמנה",
+				"name": "order-notes",
+				"rows": 4,
+				"required": true,
+				"requiredLabel": "חובה",
+				"optionalLabel": "רשות",
+				"errorPrefix": "שגיאה:",
+				"hint": "למשל אלרגיות או כיתוב על העוגה.",
+				"value": "עוגת לימון, 20 ס״מ, בלי אגוזים. כיתוב: יום הולדת שמח, נועה."
+			},
+			"simulated": false
+		}
+	]
+}

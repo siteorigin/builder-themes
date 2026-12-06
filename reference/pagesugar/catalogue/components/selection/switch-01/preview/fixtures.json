@@ -1,0 +1,139 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Notification settings",
+			"description": "Halcyon's email notification settings: Mentions and replies is on, Weekly digest is off, each a row with a description and the switch on the end edge. Props apply to Mentions and replies.",
+			"props": {
+				"label": "Mentions and replies",
+				"description": "Email me when someone mentions me or replies on a card I follow.",
+				"checked": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "description",
+			"label": "With and without description",
+			"description": "Two rows of a board's settings: Guest access with a description that says what it changes, and Show weekends with the label alone. Props apply to Guest access.",
+			"props": {
+				"label": "Guest access",
+				"description": "People outside your workspace can view this board and comment on cards. They can't edit or see other boards.",
+				"checked": false
+			},
+			"simulated": false
+		},
+		{
+			"id": "pending",
+			"label": "Pending",
+			"description": "Weekly digest has just been switched on and the save has not come back: the thumb holds a spinner, the switch is aria-busy and ignores clicks. The save never settles in this demonstration. Props apply to Weekly digest.",
+			"props": {
+				"label": "Weekly digest",
+				"description": "A Monday summary of what moved on your boards last week.",
+				"checked": false
+			},
+			"simulated": true
+		},
+		{
+			"id": "failed",
+			"label": "Failed and reverted",
+			"description": "Desktop notifications was switched on, the save failed, and the switch has moved back to off with the reason in place of the description. Every save fails in this demonstration. Props apply to Desktop notifications.",
+			"props": {
+				"label": "Desktop notifications",
+				"description": "Show a notification on this computer when a card you follow changes.",
+				"checked": false
+			},
+			"simulated": true
+		},
+		{
+			"id": "disabled",
+			"label": "Disabled",
+			"description": "Two settings an admin has locked, one on and one off, under a line saying who manages them. Props apply to Single sign-on only.",
+			"props": {
+				"label": "Single sign-on only",
+				"description": "Members sign in through Okta. Password sign-in is turned off.",
+				"checked": true,
+				"disabled": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "settings-list",
+			"label": "Settings list",
+			"description": "Five switches in one panel of hairline-divided rows: Halcyon's board settings. Props apply to the first row.",
+			"props": {
+				"label": "Show weekends",
+				"description": "Add Saturday and Sunday columns to the timeline.",
+				"checked": false
+			},
+			"simulated": false
+		},
+		{
+			"id": "sizes",
+			"label": "Sizes",
+			"description": "sm (36 × 20 track, 13 px label) and md (44 × 24 track, 14 px label), off and on. Props apply to every switch.",
+			"props": {
+				"label": "Show card IDs"
+			},
+			"simulated": false
+		},
+		{
+			"id": "label-end",
+			"label": "Label after the switch",
+			"description": "labelPosition end, for a switch inside a form or a filter column where it leads its label: two options above a card search. Props apply to the first.",
+			"props": {
+				"label": "Include archived cards",
+				"checked": true,
+				"labelPosition": "end",
+				"size": "sm"
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-content",
+			"label": "Long content",
+			"description": "A label that wraps onto two lines and a long description in a narrow panel: the switch stays level with the label's first line. Props apply to the switch.",
+			"props": {
+				"label": "Notify everyone on the board when a milestone's date moves by more than a week",
+				"description": "Sends one email per change to every member and guest, including people who have muted the board. Use it for dates customers have been told about.",
+				"checked": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "form",
+			"label": "In a form",
+			"description": "With name set, a hidden input posts the value while the switch is on; the line below shows what the form would send. Props apply to the switch.",
+			"props": {
+				"label": "Send a copy to my email",
+				"name": "send_copy",
+				"value": "yes",
+				"checked": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "clinic",
+			"label": "Dental clinic",
+			"description": "Outside software: a dental clinic's patient account, with appointment reminders by text on and recall emails off. Props apply to Text reminders.",
+			"props": {
+				"label": "Text reminders",
+				"description": "A text the day before each appointment, with the time and which room to go to.",
+				"checked": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "The notification settings in Arabic under dir=\"rtl\": the label leads on the right, the switch sits on the left edge, and the thumb rests on the right when off and moves left when on. Props apply to the first row.",
+			"props": {
+				"label": "الإشارات والردود",
+				"description": "أرسل لي بريدًا عندما يذكرني أحد أو يرد على بطاقة أتابعها.",
+				"checked": true
+			},
+			"simulated": false
+		}
+	]
+}

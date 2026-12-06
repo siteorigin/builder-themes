@@ -1,0 +1,331 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_newsletter_signup_001",
+	"slug": "newsletter-signup-01",
+	"title": "Newsletter signup",
+	"description": "A dark newsletter band that splits the offer from a single control row holding the field and its button. Connect your own email service to accept subscriptions.",
+	"version": "2.1.2",
+	"status": "published",
+	"publishedAt": "2026-09-16T15:41:02Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 400,
+	"primaryCategoryId": "calls-to-action",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "section",
+	"coverageIds": ["C107"],
+	"tags": ["newsletter", "email", "signup", "form"],
+	"search": {
+		"useCases": [
+			"Close a marketing page with a newsletter band rather than another pale card",
+			"Collect subscribers through your own email provider",
+			"Show clear pending, success and error feedback for a subscribe request"
+		],
+		"synonyms": ["email signup", "mailing list form", "subscribe form", "email capture"],
+		"features": [
+			"Dark band at section width with an editorial split",
+			"Field and button share one bordered shell and one focus ring",
+			"Async onSubscribe callback contract",
+			"Pending, success and recoverable error states announced politely, each with a mark as well as a colour",
+			"Feedback clears as soon as the address is edited, in space reserved ahead of time",
+			"Optional required consent checkbox",
+			"Ten CSS variables cover the band, the field, the type, the state colours and the browser's own colour scheme",
+			"Makes no network requests itself"
+		]
+	},
+	"source": {
+		"entry": "source/NewsletterSignup.svelte",
+		"files": ["source/NewsletterSignup.svelte"],
+		"roles": {
+			"source/NewsletterSignup.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/newsletter-signup-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": true
+	},
+	"integrationLevel": "service-required",
+	"dependencies": [],
+	"services": [
+		{
+			"category": "Email subscription provider",
+			"description": "A mailing list or email marketing service, reached through your own server endpoint, that stores subscribers and sends messages. This component only collects the address and calls onSubscribe.",
+			"configuration": [
+				"Implement onSubscribe to call your own endpoint (for example a SvelteKit +server.ts route or form action) that talks to the provider.",
+				"Keep provider API keys on the server; never pass them to this component or the browser.",
+				"Return { ok: true } on success or { ok: false, message } with a user-facing, recoverable message."
+			],
+			"responsibilities": [
+				"Storing subscriber addresses and list membership",
+				"Server-side email validation, rate limiting and abuse or bot protection",
+				"Double opt-in confirmation emails where required",
+				"Recording consent: timestamp, source and the wording the subscriber agreed to",
+				"Unsubscribe links and processing, plus data deletion requests"
+			]
+		}
+	],
+	"usage": {
+		"summary": "Service-required: nothing is subscribed until you implement onSubscribe. The component validates the address format with the browser, calls onSubscribe(email) once per submission, holds the button's width while it waits, then shows successMessage or the returned error beside a mark. Editing the address clears that feedback. It makes no requests of its own and records no consent; the optional checkbox only blocks submission until it is ticked.",
+		"example": "<!-- Implement /api/newsletter first. Replace the copy with your own and set successMessage to the real outcome, including double opt-in if you use it. -->\n<script lang=\"ts\">\n\timport NewsletterSignup, { type SubscribeResult } from '$lib/components/newsletter-signup-01/NewsletterSignup.svelte';\n\n\tasync function subscribe(email: string): Promise<SubscribeResult> {\n\t\tconst response = await fetch('/api/newsletter', {\n\t\t\tmethod: 'POST',\n\t\t\theaders: { 'content-type': 'application/json' },\n\t\t\tbody: JSON.stringify({ email })\n\t\t});\n\t\tif (response.ok) return { ok: true };\n\t\treturn { ok: false, message: 'We could not subscribe that address. Please try again.' };\n\t}\n</script>\n\n<NewsletterSignup\n\teyebrow=\"Ship notes\"\n\ttitle=\"Every release, explained by the people who shipped it\"\n\tdescription=\"One email each Tuesday: what changed, the migration steps, and the bugs we have not fixed yet.\"\n\tnote=\"We use your address for this newsletter and nothing else. Unsubscribe from any email.\"\n\tonSubscribe={subscribe}\n/>",
+		"requiredProps": ["onSubscribe", "title"],
+		"limitations": [
+			"No backend: storage, double opt-in, consent records and unsubscribe handling are your provider's and server's responsibility.",
+			"Submission requires JavaScript: the submit button stays disabled until the component hydrates, so there is no native form fallback. Add a server form action if you need one.",
+			"Only browser-level email format validation is performed; validate again on the server.",
+			"Feedback is reserved for two lines, measured against the shipped defaults and the documented provider messages. Arbitrary length, unrestricted growth and zero layout shift cannot all hold at once: a longer message grows the region, and on a wide band the offer column absorbs that only while it is the taller column. Keep the strings returned to onSubscribe short.",
+			"The consent checkbox (consentLabel) only requires a tick before submission. Its wording, timestamp and source are not passed to onSubscribe; record them on your server.",
+			"The band is a dark surface by default. It is one appearance, not a light and dark pair: set the surface, field, ink, muted and color-scheme variables to place it on a light page.",
+			"No typeface is set: the component inherits the fonts of the page you place it on."
+		]
+	},
+	"props": [
+		{
+			"name": "onSubscribe",
+			"type": "(email: string) => Promise<{ ok: true } | { ok: false; message: string }>",
+			"required": true,
+			"description": "Called with the trimmed address on submit. Resolve { ok: true } for success or { ok: false, message } to show a recoverable error. A rejected promise or an empty message shows errorMessage."
+		},
+		{
+			"name": "title",
+			"type": "string",
+			"required": true,
+			"description": "Section heading text."
+		},
+		{
+			"name": "eyebrow",
+			"type": "string",
+			"required": false,
+			"description": "Optional short label above the heading, set small, uppercase and tracked. Use it to name the newsletter, not to advertise it."
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"required": false,
+			"description": "Optional paragraph under the heading, e.g. what subscribers receive and how often."
+		},
+		{
+			"name": "headingLevel",
+			"type": "2 | 3 | 4 | 5",
+			"required": false,
+			"default": "2",
+			"description": "Level of the section heading."
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"required": false,
+			"default": "'Email address'",
+			"description": "Visible label for the email input."
+		},
+		{
+			"name": "placeholder",
+			"type": "string",
+			"required": false,
+			"default": "'you@example.com'",
+			"description": "Input placeholder; supplementary only, never a replacement for the label."
+		},
+		{
+			"name": "submitLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Subscribe'",
+			"description": "Submit button text."
+		},
+		{
+			"name": "pendingLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Subscribing…'",
+			"description": "Submit button text while onSubscribe is pending."
+		},
+		{
+			"name": "successMessage",
+			"type": "string",
+			"required": false,
+			"default": "'Thanks for subscribing.'",
+			"description": "Message shown after onSubscribe resolves { ok: true }. Mention confirmation emails here if you use double opt-in."
+		},
+		{
+			"name": "errorMessage",
+			"type": "string",
+			"required": false,
+			"default": "'Something went wrong. Please try again.'",
+			"description": "Fallback error text used when onSubscribe rejects or returns an empty message."
+		},
+		{
+			"name": "note",
+			"type": "string",
+			"required": false,
+			"description": "Optional small print under the form, such as a privacy statement; linked to the input with aria-describedby."
+		},
+		{
+			"name": "consentLabel",
+			"type": "string",
+			"required": false,
+			"description": "Optional label for a required consent checkbox rendered under the input. When set, the browser blocks submission until the box is ticked; the checkbox resets after success."
+		}
+	],
+	"customization": {
+		"summary": "Connect onSubscribe to your provider, set the copy through props, and restyle the band through ten CSS variables. The accent drives the button and its hover; everything else is the band, the field, the two state colours and the colour scheme the browser paints its own controls from.",
+		"guide": [
+			"Integration: implement onSubscribe to POST to your own server route; keep provider credentials on the server and map provider errors to short, recoverable messages.",
+			"Double opt-in: if your provider sends a confirmation email, set successMessage to say so.",
+			"Consent: set consentLabel to add a required checkbox with that wording, and record the wording, time and source on the server when onSubscribe is called.",
+			"Copy: eyebrow names the newsletter, title states what arrives, description says how often and what is in it. Keep the description under about 46 characters a line by leaving it short.",
+			"Accent: set --newsletter-signup-accent and --newsletter-signup-on-accent. The default is near-white on the dark band, so the band renders monochrome until you choose a colour. The hover shade is mixed from the accent, so it stays in step.",
+			"Light band: set --newsletter-signup-surface to a pale colour, --newsletter-signup-field a step above it, --newsletter-signup-ink to near-black and --newsletter-signup-muted to a mid grey that clears 4.5:1. Set the accent to your dark brand colour and on-accent to white.",
+			"Colour scheme: --newsletter-signup-color-scheme is dark because the band is. The browser paints the consent checkbox, the caret and the autofill fill from it, and none of them take a background-color from CSS. Set it to light whenever you set a pale surface.",
+			"Field boundary: --newsletter-signup-control-border draws the shell and the checkbox. Keep it at 3:1 against both the band and the field, because it is what identifies the control; it is drawn as a 1px inset ring so the shell's corners stay concentric with the button's.",
+			"State colours: --newsletter-signup-success and --newsletter-signup-error carry the two messages. Each is paired with a mark, so colour is never the only signal. Keep both at 4.5:1 against the band.",
+			"Layout: the band splits into two columns from lg:; below that the offer sits above the form. The shell wraps its button under the field below sm:."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--newsletter-signup-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".newsletter-signup"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--newsletter-signup-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".newsletter-signup"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--newsletter-signup-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".newsletter-signup"
+				}
+			},
+			{
+				"key": "field",
+				"publicVariable": "--newsletter-signup-field",
+				"localVariable": "--_field",
+				"targets": {
+					"light": ".newsletter-signup"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--newsletter-signup-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".newsletter-signup"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--newsletter-signup-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".newsletter-signup"
+				}
+			},
+			{
+				"key": "controlBorder",
+				"publicVariable": "--newsletter-signup-control-border",
+				"localVariable": "--_control-border",
+				"targets": {
+					"light": ".newsletter-signup"
+				}
+			},
+			{
+				"key": "success",
+				"publicVariable": "--newsletter-signup-success",
+				"localVariable": "--_success",
+				"targets": {
+					"light": ".newsletter-signup"
+				}
+			},
+			{
+				"key": "error",
+				"publicVariable": "--newsletter-signup-error",
+				"localVariable": "--_error",
+				"targets": {
+					"light": ".newsletter-signup"
+				}
+			},
+			{
+				"key": "colorScheme",
+				"publicVariable": "--newsletter-signup-color-scheme",
+				"localVariable": "--_scheme",
+				"targets": {
+					"light": ".newsletter-signup"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#60a5fa",
+						"onAccent": "#09090b"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "subscribe-success",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"The email input has a visible, programmatically associated label, type=email and autocomplete=email.",
+			"Pending (visually hidden), success and error text is rendered in a persistent polite live region; the submit button's label also changes to pendingLabel while waiting.",
+			"While pending the button and the consent checkbox use aria-disabled rather than disabled so keyboard focus is not lost, the input is read-only and the checkbox ignores activation so the submitted values cannot change, and repeat submissions are ignored.",
+			"On a failed submission the input is described by the error message (alongside the optional note) and the entered address is kept so the user can retry; aria-invalid is not set because a service failure does not mean the address is invalid.",
+			"Success and error each carry an aria-hidden mark beside the text, so the state is never signalled by colour alone.",
+			"Editing the address or changing the consent checkbox clears the previous success or error message, so feedback never describes a submission that no longer matches the form.",
+			"The component declares color-scheme, so the browser paints the consent checkbox, the caret and the autofill fill to suit the band. A native checkbox takes neither background-color nor border-radius from CSS, so under a light scheme it is drawn in the browser's own white and reads as already ticked. Autofill is also pinned to the field and ink tokens for Blink and WebKit.",
+			"The field and its button sit in one shell. The shell takes the focus ring when the field is focused and the button carries its own outline, so focusing either shows exactly one indicator. Where the pointer is coarse, the field, the button and the whole consent row each clear a 44px target.",
+			"Default contrast on the #09090b band: ink #fafafa about 19.1:1, muted #a1a1aa about 7.8:1, success #4ade80 about 11.4:1, error #f87171 about 7.2:1. The near-white accent carries #09090b text at about 18.4:1; the blue palette's #60a5fa carries it at about 7.8:1.",
+			"The field boundary #6b6b70 clears 3:1 against both the band (about 3.8:1) and the #18181b field (about 3.3:1), which is what identifies the control rather than merely decorating it.",
+			"The feedback region reserves two lines of height at every width, which is what the shipped defaults and the documented provider messages wrap to in this column, so those messages appear without moving the note or the band's edge. A longer message from onSubscribe grows the region rather than being clipped.",
+			"Headings reset their negative letter-spacing and relax their line height under dir=\"rtl\", because cursive scripts join their letters. No typeface is imposed; the component inherits yours.",
+			"IDs come from $props.id(), so several signup bands on one page remain uniquely labelled."
+		],
+		"knownLimitations": [
+			"Browser-native validation bubbles are used for empty or malformed addresses and an unticked consent box; their wording and styling vary by browser.",
+			"Contrast is computed for the shipped token defaults and the two palettes only; any changed colour must be re-checked at 4.5:1 for text and 3:1 for the field border.",
+			"The button's hover shade is mixed with color-mix(), which needs Chrome 111, Safari 16.2 or Firefox 113 and newer. Older browsers keep the resting accent on hover, which stays legible.",
+			"The pressed state uses a transform, which is removed under prefers-reduced-motion.",
+			"The shell scopes its focus ring to the field with :has(). In browsers without it (Firefox before 121) the ring also appears while the button is focused, alongside the button's own outline."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

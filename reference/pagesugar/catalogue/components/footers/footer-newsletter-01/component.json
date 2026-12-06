@@ -1,0 +1,410 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_footer_newsletter_01",
+	"slug": "footer-newsletter-01",
+	"aliases": [],
+	"title": "Newsletter footer",
+	"description": "A site footer led by a newsletter signup, one field-and-button row under a short title, with link columns beside or below it and a copyright bar. Connect your own email service.",
+	"version": "1.0.1",
+	"status": "published",
+	"publishedAt": "2026-09-30T23:47:02Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 310,
+	"primaryCategoryId": "footers",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "section",
+	"coverageIds": ["C224"],
+	"tags": ["footer", "newsletter", "email", "signup", "navigation", "legal"],
+	"search": {
+		"useCases": [
+			"Close a blog, publication or product site with a newsletter signup and its sitemap links",
+			"Collect subscribers in the footer through your own email provider",
+			"Give a bakery, shop or charity a footer that invites a weekly email"
+		],
+		"synonyms": [
+			"newsletter footer",
+			"footer with signup",
+			"footer email capture",
+			"subscribe footer",
+			"site-footer",
+			"fat footer"
+		],
+		"features": [
+			"Signup leads the footer beside the link columns, or spans the width above them",
+			"The signup and every link column hang from one ink rule",
+			"Field and button form one shape with one focus ring",
+			"Async onSubscribe callback with pending, success and error states in a persistent polite live region",
+			"Submit stays disabled until hydration; every link and the bottom bar work without JavaScript",
+			"Twelve CSS variables retone the surface, text, rules, field, button, state colours and colour scheme",
+			"Makes no network requests itself"
+		]
+	},
+	"source": {
+		"entry": "source/FooterNewsletter.svelte",
+		"files": ["source/FooterNewsletter.svelte"],
+		"roles": {
+			"source/FooterNewsletter.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/footer-newsletter-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": true
+	},
+	"integrationLevel": "service-required",
+	"dependencies": [],
+	"services": [
+		{
+			"category": "Email subscription provider",
+			"description": "A mailing list or email marketing service, reached through your own server endpoint, that stores subscribers and sends messages. This component only collects the address and calls onSubscribe.",
+			"configuration": [
+				"Implement onSubscribe to call your own endpoint (for example a SvelteKit +server.ts route) that talks to the provider.",
+				"Keep provider API keys on the server; never pass them to this component or the browser.",
+				"Return { ok: true } on success or { ok: false, message } with a short, recoverable, user-facing message."
+			],
+			"responsibilities": [
+				"Storing subscriber addresses and list membership",
+				"Server-side email validation, rate limiting and abuse or bot protection",
+				"Double opt-in confirmation emails where required",
+				"Recording consent: timestamp, source and the wording the subscriber saw",
+				"Unsubscribe links and processing, plus data deletion requests"
+			]
+		}
+	],
+	"usage": {
+		"summary": "Service-required: nothing is subscribed until you implement onSubscribe. The component checks the address format with the browser, calls onSubscribe(email) once per submission with the trimmed address, holds the button's width while it waits, then shows successMessage or the returned error beside a mark. Editing the address clears that feedback. It makes no requests, stores nothing, collects no consent and computes no copyright year.",
+		"example": "<!-- Implement /api/newsletter first. Set successMessage to the real outcome, including double opt-in if you use it. -->\n<script lang=\"ts\">\n\timport FooterNewsletter, { type SubscribeResult } from '$lib/components/footer-newsletter-01/FooterNewsletter.svelte';\n\n\tasync function subscribe(email: string): Promise<SubscribeResult> {\n\t\tconst response = await fetch('/api/newsletter', {\n\t\t\tmethod: 'POST',\n\t\t\theaders: { 'content-type': 'application/json' },\n\t\t\tbody: JSON.stringify({ email })\n\t\t});\n\t\tif (response.ok) return { ok: true };\n\t\treturn { ok: false, message: 'We could not subscribe that address. Please try again.' };\n\t}\n</script>\n\n<FooterNewsletter\n\tsignupTitle=\"Planning notes, once a month\"\n\tsignupDescription=\"What shipped, one template worth copying and a short read on running roadmaps. The first Tuesday of each month.\"\n\tprivacyNote=\"We use your address for this letter and nothing else. Every issue has a one-click unsubscribe.\"\n\tsuccessMessage=\"Almost done. We have sent a link to confirm your address.\"\n\tonSubscribe={subscribe}\n\tcolumns={[\n\t\t{ heading: 'Product', links: [{ label: 'Boards', href: '/product/boards' }, { label: 'Pricing', href: '/pricing' }] },\n\t\t{ heading: 'Company', links: [{ label: 'About', href: '/about' }, { label: 'Careers', href: '/careers' }] }\n\t]}\n\tcopyright=\"© 2026 Your Company Ltd. All rights reserved.\"\n\tlegalLinks={[{ label: 'Privacy', href: '/privacy' }, { label: 'Terms', href: '/terms' }]}\n/>",
+		"requiredProps": ["onSubscribe", "signupTitle", "copyright"],
+		"limitations": [
+			"No backend: storage, double opt-in, consent records and unsubscribe handling belong to your provider and server.",
+			"Subscribing needs JavaScript: the submit button stays disabled until the component hydrates, so the form never falls back to a GET with the address in the URL. The links and bottom bar work without JavaScript. Add a server form action if you need a no-script signup.",
+			"Only browser-level email format validation is performed; validate again on the server.",
+			"Feedback reserves two lines. A longer message from onSubscribe grows the region rather than being clipped, so keep returned messages short.",
+			"No consent checkbox. Add one in the source if your jurisdiction requires explicit consent, and record it on the server.",
+			"Beside the signup, one row holds up to four link groups (five across the width); more wrap onto further rows, and a single group left on the last row spans it.",
+			"No typeface is set: the component inherits the fonts of the page you place it on.",
+			"The button takes at most 45% of the control row; long submit or pending labels wrap onto a second line inside it rather than squeezing the field."
+		]
+	},
+	"props": [
+		{
+			"name": "onSubscribe",
+			"type": "(email: string) => Promise<{ ok: true } | { ok: false; message: string }>",
+			"required": true,
+			"description": "Called with the trimmed address on submit. Resolve { ok: true } for success or { ok: false, message } to show a recoverable error. A rejected promise or an empty message shows errorMessage."
+		},
+		{
+			"name": "signupTitle",
+			"type": "string",
+			"required": true,
+			"description": "Heading for the signup region. Say what arrives, not that there is a newsletter."
+		},
+		{
+			"name": "copyright",
+			"type": "string",
+			"required": true,
+			"description": "Copyright line in the bottom bar, including the year; the component does not compute it."
+		},
+		{
+			"name": "signupDescription",
+			"type": "string",
+			"required": false,
+			"description": "What subscribers get and how often."
+		},
+		{
+			"name": "privacyNote",
+			"type": "string",
+			"required": false,
+			"description": "Small print under the field, such as how the address is used; linked to the input with aria-describedby."
+		},
+		{
+			"name": "columns",
+			"type": "{ heading: string; links: { label: string; href: string; external?: boolean }[] }[]",
+			"required": false,
+			"description": "Footer link groups. Groups with no links are skipped; with none, the signup spans the width.",
+			"default": "[]"
+		},
+		{
+			"name": "legalLinks",
+			"type": "{ label: string; href: string; external?: boolean }[]",
+			"required": false,
+			"description": "Policy links in the bottom bar.",
+			"default": "[]"
+		},
+		{
+			"name": "signupPlacement",
+			"type": "'side-column' | 'top-band'",
+			"required": false,
+			"description": "From lg, the signup sits in the start column beside the link groups, or spans the width above them with its offer and form side by side. Below lg it always leads.",
+			"default": "'side-column'"
+		},
+		{
+			"name": "headingLevel",
+			"type": "2 | 3 | 4",
+			"required": false,
+			"description": "Level of the signup heading and the link group headings.",
+			"default": "2"
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"required": false,
+			"description": "Visible label for the email input.",
+			"default": "'Email address'"
+		},
+		{
+			"name": "placeholder",
+			"type": "string",
+			"required": false,
+			"description": "Input placeholder; supplementary only.",
+			"default": "'you@example.com'"
+		},
+		{
+			"name": "submitLabel",
+			"type": "string",
+			"required": false,
+			"description": "Submit button text.",
+			"default": "'Subscribe'"
+		},
+		{
+			"name": "pendingLabel",
+			"type": "string",
+			"required": false,
+			"description": "Button text and announcement while onSubscribe is pending.",
+			"default": "'Subscribing…'"
+		},
+		{
+			"name": "successMessage",
+			"type": "string",
+			"required": false,
+			"description": "Shown after { ok: true }. Mention the confirmation email if you use double opt-in.",
+			"default": "'Thanks for subscribing.'"
+		},
+		{
+			"name": "errorMessage",
+			"type": "string",
+			"required": false,
+			"description": "Fallback error text when onSubscribe rejects or returns an empty message.",
+			"default": "'Something went wrong. Please try again.'"
+		},
+		{
+			"name": "navLabel",
+			"type": "string",
+			"required": false,
+			"description": "Accessible name of the link navigation landmark.",
+			"default": "'Footer'"
+		},
+		{
+			"name": "legalLabel",
+			"type": "string",
+			"required": false,
+			"description": "Accessible name of the legal links list.",
+			"default": "'Legal'"
+		},
+		{
+			"name": "newTabLabel",
+			"type": "string",
+			"required": false,
+			"description": "Screen-reader text appended to links marked external.",
+			"default": "'(opens in new tab)'"
+		}
+	],
+	"customization": {
+		"summary": "Connect onSubscribe to your provider, set the copy and links through props, and retone the footer through twelve --footer-newsletter-* variables. The accent drives the button, its hover, the focus ring and text selection.",
+		"guide": [
+			"Integration: implement onSubscribe to POST to your own server route, keep provider credentials on the server, and map provider errors to short, recoverable messages.",
+			"Double opt-in: if your provider sends a confirmation email, say so in successMessage.",
+			"Copy: signupTitle says what arrives, signupDescription says what is in it and how often, privacyNote says what the address is used for.",
+			"Placement: signupPlacement='side-column' puts the signup beside the links from lg; 'top-band' spans it across the width above them. With no columns, the signup always spans.",
+			"Accent: --footer-newsletter-accent and --footer-newsletter-on-accent colour the button. Keep on-accent at 4.5:1 against the accent and the accent at 3:1 against the surface for the focus ring. The hover shade is mixed from the accent.",
+			"Rules: --footer-newsletter-rule draws the line the signup and every link group hang from; --footer-newsletter-hairline draws the footer's top edge and the small-print divider.",
+			"Field: --footer-newsletter-field fills the input and --footer-newsletter-control-border draws its boundary; keep the border at 3:1 against both the surface and the field.",
+			"Dark palette: surface #09090b, field #18181b, ink #fafafa, muted #a1a1aa, rule #fafafa, hairline rgb(255 255 255 / 0.1), accent #fafafa, on-accent #09090b, control-border #6b6b70, success #4ade80, error #f87171, color-scheme dark.",
+			"Colour scheme: set --footer-newsletter-color-scheme to dark on a dark surface so the caret and autofill fill follow it.",
+			"Columns: the lgCols map and the tracks value in the script decide the lg column count (four beside the signup, five across the width); below lg two groups share a row. A group left alone on the last lg row spans it and flows its links across the tracks."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--footer-newsletter-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".footer-newsletter"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--footer-newsletter-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".footer-newsletter"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--footer-newsletter-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".footer-newsletter"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--footer-newsletter-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".footer-newsletter"
+				}
+			},
+			{
+				"key": "rule",
+				"publicVariable": "--footer-newsletter-rule",
+				"localVariable": "--_rule",
+				"targets": {
+					"light": ".footer-newsletter"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--footer-newsletter-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".footer-newsletter"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--footer-newsletter-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".footer-newsletter"
+				}
+			},
+			{
+				"key": "field",
+				"publicVariable": "--footer-newsletter-field",
+				"localVariable": "--_field",
+				"targets": {
+					"light": ".footer-newsletter"
+				}
+			},
+			{
+				"key": "controlBorder",
+				"publicVariable": "--footer-newsletter-control-border",
+				"localVariable": "--_control-border",
+				"targets": {
+					"light": ".footer-newsletter"
+				}
+			},
+			{
+				"key": "success",
+				"publicVariable": "--footer-newsletter-success",
+				"localVariable": "--_success",
+				"targets": {
+					"light": ".footer-newsletter"
+				}
+			},
+			{
+				"key": "error",
+				"publicVariable": "--footer-newsletter-error",
+				"localVariable": "--_error",
+				"targets": {
+					"light": ".footer-newsletter"
+				}
+			},
+			{
+				"key": "colorScheme",
+				"publicVariable": "--footer-newsletter-color-scheme",
+				"localVariable": "--_scheme",
+				"targets": {
+					"light": ".footer-newsletter"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "dark",
+				"label": "Dark",
+				"overrides": {
+					"light": {
+						"surface": "#09090b",
+						"field": "#18181b",
+						"ink": "#fafafa",
+						"muted": "#a1a1aa",
+						"rule": "#fafafa",
+						"hairline": "#ffffff1a",
+						"accent": "#fafafa",
+						"onAccent": "#09090b",
+						"controlBorder": "#6b6b70",
+						"success": "#4ade80",
+						"error": "#f87171"
+					}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8",
+						"onAccent": "#ffffff"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"The root is a <footer> (contentinfo). The signup is a <section> labelled by its heading, and the link groups sit in one <nav> named by navLabel; each list is labelled by its group heading.",
+			"The email input has a visible label, type=email, autocomplete=email and spellcheck off.",
+			"Pending (visually hidden), success and error text is rendered in a persistent polite live region; the button label also changes to pendingLabel.",
+			"While pending the button uses aria-disabled rather than disabled so focus stays on it, the input is read-only and repeat submissions are ignored.",
+			"After a failed submission the input is described by the error (alongside the privacy note) and the address is kept for a retry; aria-invalid is not set, because a service failure does not mean the address is invalid.",
+			"Success and error each carry an aria-hidden mark beside the text, so state is never signalled by colour alone.",
+			"The submit button is disabled until hydration so the form cannot submit natively; links and the bottom bar need no JavaScript.",
+			"The shell takes a two-pixel accent ring when the field has keyboard or pointer focus; the button carries its own outline. Links show a two-pixel accent outline on focus-visible.",
+			"Where the pointer is coarse, the field, the button and every link clear a 44 px target.",
+			"Default contrast on white: ink #18181b about 17.7:1, muted #52525b about 7.7:1, success #15803d about 5.0:1, error #b91c1c about 6.5:1, field boundary #8b8b94 about 3.4:1. On the dark palette: muted #a1a1aa about 7.8:1 and the field boundary #6b6b70 about 3.8:1 against the surface.",
+			"Tracked headings reset letter-spacing under dir=rtl and the measures tighten for Arabic. External links announce that they open a new tab through newTabLabel.",
+			"IDs come from $props.id(), so two footers on one page stay uniquely labelled. Consumers own the heading level (headingLevel) and the landmark name when the page already has another footer navigation.",
+			"In forced-colours mode the shell's boundary and focus ring, drawn with box-shadow elsewhere, come back as a CanvasText border and a Highlight outline, and the button gains a ButtonText border."
+		],
+		"knownLimitations": [
+			"Browser-native validation bubbles are used for empty or malformed addresses; their wording and styling vary by browser.",
+			"Contrast is computed for the shipped defaults and the two palettes; any changed colour needs re-checking.",
+			"The hover shade uses color-mix(), which needs Chrome 111, Safari 16.2 or Firefox 113; older browsers keep the resting accent on hover.",
+			"Without :has() (Firefox before 121) the shell's ring also shows while the button has focus, alongside the button's own outline.",
+			"The Dark palette variant retones colours only; variants cannot set --footer-newsletter-color-scheme. Set it to dark yourself on a dark surface. The caret follows the ink colour and the autofill fill is pinned to the field tokens either way."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

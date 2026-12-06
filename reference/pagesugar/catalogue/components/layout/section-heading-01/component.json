@@ -1,0 +1,241 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_section_heading_01",
+	"slug": "section-heading-01",
+	"aliases": [],
+	"title": "Section heading",
+	"description": "A section introduction: optional eyebrow, a heading whose level is set apart from its size, a description held to about 70 characters a line and an optional action that sits on the text's last line.",
+	"version": "1.0.2",
+	"status": "published",
+	"publishedAt": "2026-09-30T13:15:42Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 300,
+	"primaryCategoryId": "layout",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "control",
+	"coverageIds": ["C004"],
+	"tags": ["heading", "section-intro", "eyebrow", "layout", "typography"],
+	"search": {
+		"useCases": [
+			"Introduce a features, pricing or FAQ section with a title and a short description",
+			"Head a list of items with a link to the full collection",
+			"Set a page's h1 at display size or a subsection's h3 at a small size without breaking the outline"
+		],
+		"synonyms": [
+			"section header",
+			"section title",
+			"section-intro",
+			"heading block",
+			"kicker and title",
+			"eyebrow heading"
+		],
+		"features": [
+			"Heading level 1 to 4 set independently of four size presets",
+			"Action sits on the text's last baseline from md and drops below it on phones",
+			"Built-in outline link with a direction-aware arrow, or your own link or button through a snippet",
+			"Start or centred alignment; description held to 48ch, under 70 characters a line (40ch in Arabic)",
+			"Five CSS variables retone the eyebrow, text, outline and focus ring"
+		]
+	},
+	"source": {
+		"entry": "source/SectionHeading.svelte",
+		"files": ["source/SectionHeading.svelte"],
+		"roles": {
+			"source/SectionHeading.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/section-heading-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Presentational only: it renders the text and action you pass and adds no section spacing, background or container, so put it inside your own section and give that section aria-labelledby pointing at the heading id. The built-in link is an ordinary anchor; anything else, such as a button that opens a dialog, goes through the action snippet.",
+		"example": "<script lang=\"ts\">\n\timport SectionHeading from '$lib/components/section-heading-01/SectionHeading.svelte';\n</script>\n\n<section aria-labelledby=\"templates-heading\" class=\"mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24\">\n\t<SectionHeading\n\t\tid=\"templates-heading\"\n\t\teyebrow=\"Templates\"\n\t\ttitle=\"Start with a board, not a blank page\"\n\t\tdescription=\"Launch plans, hiring pipelines and sprint boards, set up and ready to copy.\"\n\t\tactionLink={{ label: 'Browse templates', href: '/templates' }}\n\t/>\n</section>",
+		"requiredProps": ["title"],
+		"limitations": [
+			"Adds no section padding, background or max width; the parent section owns those.",
+			"Heading levels 1 to 4 only. Pick the level that fits your page outline; the size preset never changes it.",
+			"One action. For a pair of buttons, render both inside the action snippet.",
+			"Beside the text, the action column is at most 20rem wide, so a long label or a pair of buttons wraps inside it.",
+			"Centred alignment always places the action below the description, never beside it.",
+			"Light appearance by default. The tokens retone it for a dark or tinted page, but no dark mode is declared or selected automatically."
+		]
+	},
+	"props": [
+		{
+			"name": "title",
+			"type": "string",
+			"required": true,
+			"description": "Heading text."
+		},
+		{
+			"name": "level",
+			"type": "1 | 2 | 3 | 4",
+			"required": false,
+			"default": "2",
+			"description": "Semantic heading level. It changes the tag only, never the visual size."
+		},
+		{
+			"name": "size",
+			"type": "'sm' | 'md' | 'lg' | 'xl'",
+			"required": false,
+			"default": "'md'",
+			"description": "Visual size preset: 24, 36, 48 and 60 px titles on wide screens, with leading, tracking and description size stepping with them."
+		},
+		{
+			"name": "eyebrow",
+			"type": "string",
+			"required": false,
+			"description": "Short label set small and uppercase in a paragraph before the heading, so the heading text stays clean."
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"required": false,
+			"description": "One or two sentences under the title, held to 48ch, under 70 characters a line (40ch in Arabic)."
+		},
+		{
+			"name": "align",
+			"type": "'start' | 'center'",
+			"required": false,
+			"default": "'start'",
+			"description": "Text alignment. Centred places the action below the description."
+		},
+		{
+			"name": "action",
+			"type": "Snippet",
+			"required": false,
+			"description": "Your own link or button. Start-aligned, it sits beside the text from md on the text's last baseline, at most 20rem wide, and below it on phones. Takes precedence over actionLink."
+		},
+		{
+			"name": "actionLink",
+			"type": "SectionHeadingLink",
+			"required": false,
+			"description": "{ label, href } for the built-in outline link with an arrow, used when no action snippet is given. Make the label specific, such as \"Browse templates\"."
+		},
+		{
+			"name": "id",
+			"type": "string",
+			"required": false,
+			"description": "Heading id, for aria-labelledby on your section. Generated with $props.id() when omitted."
+		}
+	],
+	"customization": {
+		"summary": "Change content through props, retone it through five --section-heading-* CSS variables (accent, ink, muted, eyebrow and hairline), and edit the size map at the top of the script for a different type ramp.",
+		"guide": [
+			"Eyebrow: --section-heading-eyebrow colours the eyebrow on its own, so a brand colour can mark it without tinting the title. Keep it at 4.5:1 against the page.",
+			"Text: --section-heading-ink sets the title and the link label; --section-heading-muted sets the description.",
+			"Link: --section-heading-hairline outlines the built-in link and --section-heading-accent draws its focus ring. The hover fill is mixed from ink, so it follows.",
+			"Dark page retone: ink #fafafa, muted #a1a1aa, eyebrow #a1a1aa (or #93c5fd for blue), hairline rgb(255 255 255 / 0.16), accent #fafafa (all --section-heading-*). usage.md has the snippet.",
+			"Sizes: the titleClass, eyebrowClass and descriptionClass maps at the top of the script hold every size decision. Change a row to change a preset.",
+			"Levels: set level to fit the page outline (an h1 for the page intro, h2 for sections, h3 for subsections) and size for how it should look.",
+			"Section: wrap it in your own section with padding and a container, and point aria-labelledby at the id you pass.",
+			"Action: pass actionLink for a single link, or an action snippet for a button, a filled primary or two links."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--section-heading-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".section-heading"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--section-heading-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".section-heading"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--section-heading-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".section-heading"
+				}
+			},
+			{
+				"key": "eyebrow",
+				"publicVariable": "--section-heading-eyebrow",
+				"localVariable": "--_eyebrow",
+				"targets": {
+					"light": ".section-heading"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--section-heading-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".section-heading"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue eyebrow",
+				"overrides": {
+					"light": {
+						"eyebrow": "#1d4ed8",
+						"accent": "#1d4ed8"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"The heading is a real h1 to h4 set by level; size only changes how it looks, so the page outline stays correct at any size.",
+			"The eyebrow is a paragraph before the heading, not part of it, so the heading's accessible name is the title alone.",
+			"Pass id and point your section's aria-labelledby at it to name the section after the heading.",
+			"The built-in link's accessible name is its label alone, so write a label that makes sense out of context, such as \"Browse templates\" rather than \"Learn more\".",
+			"The link is at least 44 px tall and shows a two-pixel accent outline, offset by two pixels, on :focus-visible only. Its press scale and arrow nudge are removed under prefers-reduced-motion.",
+			"The arrow is decorative, hidden from assistive technology, and points along the reading direction under dir=\"rtl\".",
+			"Muted text (#52525b) measures 7.7:1 on white and the blue eyebrow (#1d4ed8) 6.7:1; the title (#18181b) 17.7:1.",
+			"Letter-spacing and the uppercase eyebrow reset under right-to-left text. Japanese, Chinese and Korean text drops the Latin tracking and uses word-break: keep-all with strict line breaking, so lines break at spaces and punctuation rather than between any two characters; an unbroken run longer than the line still wraps."
+		],
+		"knownLimitations": [
+			"Contrast is computed for the shipped palettes on white; re-check any retoned token (4.5:1 for text, 3:1 for the focus ring).",
+			"The link's outline (12% black) is a decorative boundary under 3:1; the link is identified by its label and arrow.",
+			"Content passed through the action snippet is yours to make accessible."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

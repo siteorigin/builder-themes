@@ -1,0 +1,237 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Default",
+			"description": "Six Halcyon questions with an eyebrow and description, single expansion, the first answer open.",
+			"props": {
+				"eyebrow": "Help centre",
+				"title": "Questions teams ask before moving to Halcyon",
+				"description": "Billing, trials, imports and access. If yours is not here, write to us from Settings, Help and a person replies within one working day.",
+				"defaultOpen": [0],
+				"items": [
+					{
+						"question": "How does per-seat billing work?",
+						"answer": "You pay for each member with edit access, billed monthly or yearly. Guests who only view and comment are free, and removing a member credits the unused days to your next invoice."
+					},
+					{
+						"question": "Can we try Halcyon before we pay?",
+						"answer": "Every workspace starts with a 14-day trial of the Team plan, and no card is needed to begin. When the trial ends you choose a plan or move to Free, and nothing you made is deleted."
+					},
+					{
+						"question": "Can we bring our work across from another tool?",
+						"answer": "Boards import from CSV, Trello and Asana, and issues sync both ways with GitHub or Linear. Imports keep assignees, due dates and comments; attachments over 250 MB are linked rather than copied."
+					},
+					{
+						"question": "Who can see a project?",
+						"answer": "Projects are private to the members you add. Admins can open a project to the whole workspace, or share a read-only timeline by link that expires after 30 days."
+					},
+					{
+						"question": "How do we get our data out?",
+						"answer": "Admins can export a workspace as JSON or CSV from Settings, Export at any time, including after you cancel. Finished exports stay available to download for 90 days."
+					},
+					{
+						"question": "Do you support single sign-on?",
+						"answer": "SAML single sign-on with Okta, Microsoft Entra ID and Google Workspace is included on the Business plan, along with SCIM provisioning and an audit log."
+					}
+				]
+			}
+		},
+		{
+			"id": "all-collapsed",
+			"label": "All collapsed",
+			"description": "The same questions with nothing open on first render.",
+			"props": {
+				"eyebrow": "Help centre",
+				"title": "Questions teams ask before moving to Halcyon",
+				"description": "Billing, trials, imports and access. If yours is not here, write to us from Settings, Help and a person replies within one working day.",
+				"items": [
+					{
+						"question": "How does per-seat billing work?",
+						"answer": "You pay for each member with edit access, billed monthly or yearly. Guests who only view and comment are free, and removing a member credits the unused days to your next invoice."
+					},
+					{
+						"question": "Can we try Halcyon before we pay?",
+						"answer": "Every workspace starts with a 14-day trial of the Team plan, and no card is needed to begin. When the trial ends you choose a plan or move to Free, and nothing you made is deleted."
+					},
+					{
+						"question": "Can we bring our work across from another tool?",
+						"answer": "Boards import from CSV, Trello and Asana, and issues sync both ways with GitHub or Linear. Imports keep assignees, due dates and comments; attachments over 250 MB are linked rather than copied."
+					},
+					{
+						"question": "Who can see a project?",
+						"answer": "Projects are private to the members you add. Admins can open a project to the whole workspace, or share a read-only timeline by link that expires after 30 days."
+					},
+					{
+						"question": "How do we get our data out?",
+						"answer": "Admins can export a workspace as JSON or CSV from Settings, Export at any time, including after you cancel. Finished exports stay available to download for 90 days."
+					},
+					{
+						"question": "Do you support single sign-on?",
+						"answer": "SAML single sign-on with Okta, Microsoft Entra ID and Google Workspace is included on the Business plan, along with SCIM provisioning and an audit log."
+					}
+				]
+			}
+		},
+		{
+			"id": "single",
+			"label": "Single question",
+			"description": "One question and answer: the FAQ item on its own (C187).",
+			"props": {
+				"title": "Is there a limit on boards?",
+				"items": [
+					{
+						"question": "How many boards can a workspace have?",
+						"answer": "There is no limit on boards on any plan. Free workspaces are limited to three members and 1 GB of file storage; paid plans remove the member limit and include 100 GB per workspace."
+					}
+				],
+				"defaultOpen": [0]
+			}
+		},
+		{
+			"id": "many",
+			"label": "Many questions",
+			"description": "Sixteen questions with several answers open at once.",
+			"props": {
+				"eyebrow": "Billing and accounts",
+				"title": "Everything about plans, billing and data in Halcyon",
+				"multiple": true,
+				"defaultOpen": [0, 6],
+				"items": [
+					{
+						"question": "How does per-seat billing work?",
+						"answer": "You pay for each member with edit access, billed monthly or yearly. Guests who only view and comment are free, and removing a member credits the unused days to your next invoice."
+					},
+					{
+						"question": "Can we try Halcyon before we pay?",
+						"answer": "Every workspace starts with a 14-day trial of the Team plan, and no card is needed to begin. When the trial ends you choose a plan or move to Free, and nothing you made is deleted."
+					},
+					{
+						"question": "Can we bring our work across from another tool?",
+						"answer": "Boards import from CSV, Trello and Asana, and issues sync both ways with GitHub or Linear. Imports keep assignees, due dates and comments; attachments over 250 MB are linked rather than copied."
+					},
+					{
+						"question": "Who can see a project?",
+						"answer": "Projects are private to the members you add. Admins can open a project to the whole workspace, or share a read-only timeline by link that expires after 30 days."
+					},
+					{
+						"question": "How do we get our data out?",
+						"answer": "Admins can export a workspace as JSON or CSV from Settings, Export at any time, including after you cancel. Finished exports stay available to download for 90 days."
+					},
+					{
+						"question": "Do you support single sign-on?",
+						"answer": "SAML single sign-on with Okta, Microsoft Entra ID and Google Workspace is included on the Business plan, along with SCIM provisioning and an audit log."
+					},
+					{
+						"question": "What counts as a member?",
+						"answer": "Anyone who can create or edit boards, timelines or docs. People you invite as guests can view and comment, and they never appear on your invoice."
+					},
+					{
+						"question": "Can we switch between monthly and yearly billing?",
+						"answer": "Yes. Moving to yearly takes effect straight away and the remaining monthly days are credited. Moving to monthly takes effect at the end of the current year."
+					},
+					{
+						"question": "Which currencies can we pay in?",
+						"answer": "US dollars, euros and pounds sterling. The currency is set when the workspace first subscribes and can be changed by contacting support before your next renewal."
+					},
+					{
+						"question": "Do you offer discounts for non-profits and schools?",
+						"answer": "Registered non-profits and accredited schools get the Team plan at half price. Apply from Settings, Billing with a registration number and we reply within five working days."
+					},
+					{
+						"question": "How does the Slack integration work?",
+						"answer": "Connect a Slack workspace once and choose which projects post to which channels. Status changes, new comments and due-date reminders arrive as threads you can reply to from Slack."
+					},
+					{
+						"question": "Can Halcyon show our Google Calendar?",
+						"answer": "Each member can connect their own calendar. Events appear on the timeline as busy blocks without their titles, so plans account for time off without exposing details."
+					},
+					{
+						"question": "Is there an API?",
+						"answer": "A REST API and webhooks are available on every paid plan. Tokens are scoped to a workspace, rate-limited to 600 requests a minute, and can be revoked from Settings at any time."
+					},
+					{
+						"question": "Where is our data stored?",
+						"answer": "Workspaces are hosted in the EU (Frankfurt) or the US (Virginia), chosen when the workspace is created. Backups stay in the same region and are kept for 35 days."
+					},
+					{
+						"question": "What happens if we cancel?",
+						"answer": "The workspace becomes read-only at the end of the paid period. You can still export everything for 90 days, after which the workspace and its backups are deleted."
+					},
+					{
+						"question": "How do we reach support?",
+						"answer": "Write to us from Settings, Help. A person replies within one working day on paid plans, and Business workspaces can book a call with their account contact."
+					}
+				]
+			}
+		},
+		{
+			"id": "long-content-multiple",
+			"label": "Long content, multiple open",
+			"description": "Long questions, a multi-paragraph answer and an unbroken string, with two panels open at once and a level-3 heading.",
+			"props": {
+				"title": "Questions about moving a large organisation's planning, billing and records into Halcyon partway through a financial year",
+				"description": "Written for the admins and finance leads who handle the move. The answers assume a Business workspace with more than one team and an existing contract with another planning tool.",
+				"multiple": true,
+				"defaultOpen": [0, 1],
+				"headingLevel": 3,
+				"items": [
+					{
+						"question": "What happens to the projects, timelines and shared docs in our workspace if we move to a smaller plan partway through a billing period?",
+						"answer": "Nothing is deleted. Projects above the new plan's limit become read-only until you archive some of them or move back to the larger plan.\n\nShared docs keep their members and comments, but new invitations pause until the workspace is within the plan's member limit again."
+					},
+					{
+						"question": "Why won't halcyon_workspace_export_2026_09_01_finance_and_operations_planning.json import into our reporting tool?",
+						"answer": "Exports over 50 MB are split into numbered parts. Import the part ending in _manifest.json first; it lists the others in order."
+					},
+					{
+						"question": "Can we pay by invoice?",
+						"answer": "Yes, on yearly Business plans."
+					}
+				]
+			}
+		},
+		{
+			"id": "empty",
+			"label": "Empty",
+			"description": "No questions: the heading and description render and the list is omitted.",
+			"props": {
+				"eyebrow": "Help centre",
+				"title": "Questions about Halcyon for schools",
+				"description": "We are still collecting questions from the schools on our pilot. Until they are here, write to us from Settings, Help and a person replies within one working day.",
+				"items": []
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Arabic copy rendered under dir=\"rtl\": text starts on the right and the chevron sits on the left.",
+			"props": {
+				"eyebrow": "مركز المساعدة",
+				"title": "أسئلة تطرحها الفرق قبل الانتقال إلى Halcyon",
+				"description": "الفوترة والتجارب والاستيراد والصلاحيات، بإجابات من فريق الدعم.",
+				"defaultOpen": [0],
+				"items": [
+					{
+						"question": "كيف تعمل الفوترة لكل مقعد؟",
+						"answer": "تدفع مقابل كل عضو لديه صلاحية التعديل، شهريًا أو سنويًا. الضيوف الذين يشاهدون ويعلّقون فقط مجانيون."
+					},
+					{
+						"question": "هل يمكننا تجربة Halcyon قبل الدفع؟",
+						"answer": "تبدأ كل مساحة عمل بتجربة لمدة 14 يومًا لخطة Team دون الحاجة إلى بطاقة."
+					},
+					{
+						"question": "كيف نصدّر بياناتنا؟",
+						"answer": "يمكن للمسؤولين تصدير مساحة العمل بصيغة JSON أو CSV من الإعدادات في أي وقت."
+					},
+					{
+						"question": "هل تدعمون تسجيل الدخول الموحّد؟",
+						"answer": "يتوفر تسجيل الدخول الموحّد عبر SAML في خطة Business مع سجل تدقيق."
+					}
+				]
+			}
+		}
+	]
+}

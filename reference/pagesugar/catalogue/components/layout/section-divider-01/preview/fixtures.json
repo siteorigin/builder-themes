@@ -1,0 +1,126 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Wave into a muted band",
+			"description": "Halcyon's timelines introduction on the page tone, then a wave that carries it into the plans band on the muted tone.",
+			"props": {
+				"variant": "wave",
+				"fromTone": "default",
+				"toTone": "muted"
+			}
+		},
+		{
+			"id": "rule",
+			"label": "Rule",
+			"description": "A hairline between two releases in Halcyon's changelog, exposed as a separator.",
+			"props": {
+				"variant": "rule"
+			}
+		},
+		{
+			"id": "label-or",
+			"label": "Label: or",
+			"description": "The 'or' between single sign-on and an emailed link on Halcyon's sign-in panel, at the small spacing.",
+			"props": {
+				"variant": "label",
+				"label": "or",
+				"spacing": "sm"
+			}
+		},
+		{
+			"id": "slant-inverse",
+			"label": "Slant into a dark band",
+			"description": "Halcyon's guest access section on the page tone, then a slant into the dark band that closes the page.",
+			"props": {
+				"variant": "slant",
+				"fromTone": "default",
+				"toTone": "inverse"
+			}
+		},
+		{
+			"id": "course",
+			"label": "Bread course chapters",
+			"description": "A bakery's weekend bread course outline, with a labelled divider opening its second week.",
+			"props": {
+				"variant": "label",
+				"label": "Week 2 · Shaping and proofing"
+			}
+		},
+		{
+			"id": "clinic",
+			"label": "Dental clinic",
+			"description": "A dental clinic's opening hours on the muted tone, then a wave back to the page tone for its booking line.",
+			"props": {
+				"variant": "wave",
+				"fromTone": "muted",
+				"toTone": "default",
+				"spacing": "sm"
+			}
+		},
+		{
+			"id": "tones",
+			"label": "Tone pairs",
+			"description": "Page to muted, muted to inverse and inverse back to the page, each joined by the fixture's variant, so every edge shows its seam (or none).",
+			"props": {
+				"variant": "wave"
+			}
+		},
+		{
+			"id": "spacing",
+			"label": "Spacing presets",
+			"description": "The label variant at sm, md and lg between short paragraphs, then a slant at each depth.",
+			"props": {
+				"variant": "label"
+			}
+		},
+		{
+			"id": "long-label",
+			"label": "Long label",
+			"description": "A label long enough to wrap on a phone: it wraps to two lines at 1280 px and three at 360 px, its lines filling the box so the gap to each rule stays even, while each rule keeps 32 px.",
+			"props": {
+				"variant": "label",
+				"label": "Everything below applies only to workspaces created before the billing change on 1 March 2026"
+			}
+		},
+		{
+			"id": "unbroken-label",
+			"label": "Unbroken label",
+			"description": "A label that is one long address with no spaces: it breaks inside the label at 360 px instead of pushing the rules off the page.",
+			"props": {
+				"variant": "label",
+				"label": "halcyon.app/workspaces/northwind-studio/settings/billing-history"
+			}
+		},
+		{
+			"id": "decorative",
+			"label": "Decorative rule",
+			"description": "A rule that only gives a long article a breath: hidden from assistive tech, identical on screen.",
+			"props": {
+				"variant": "rule",
+				"decorative": true
+			}
+		},
+		{
+			"id": "empty",
+			"label": "Label variant, no label",
+			"description": "The label variant with no text falls back to a plain rule rather than drawing two rules with a gap between them.",
+			"props": {
+				"variant": "label",
+				"label": ""
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "The guest access section and dark band in Arabic, inside a right-to-left page: the slant mirrors, so the dark tone still rises toward the end of the line.",
+			"props": {
+				"variant": "slant",
+				"fromTone": "default",
+				"toTone": "inverse"
+			}
+		}
+	]
+}

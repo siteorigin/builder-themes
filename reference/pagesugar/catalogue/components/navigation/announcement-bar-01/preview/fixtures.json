@@ -1,0 +1,105 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Default",
+			"description": "A release announcement with a badge, a link and the dismiss button, above the site header.",
+			"props": {
+				"id": "halcyon-3-release",
+				"badge": "New",
+				"message": "Halcyon 3 ships on 14 October, with timelines that span every team’s board.",
+				"link": { "label": "Read what’s changing", "href": "/changelog/halcyon-3" }
+			}
+		},
+		{
+			"id": "no-link",
+			"label": "Without a link",
+			"description": "A maintenance notice with nothing to follow: the message alone, still dismissible.",
+			"props": {
+				"id": "maintenance-2026-10-11",
+				"message": "Halcyon will be read-only on Sunday 11 October from 02:00 to 02:30 UTC while we move the Frankfurt region."
+			}
+		},
+		{
+			"id": "not-dismissible",
+			"label": "Not dismissible",
+			"description": "A legal notice that stays until it expires: no dismiss button, so the sentence centres on the full band.",
+			"props": {
+				"id": "terms-2026-11",
+				"message": "Our Terms of Service change on 1 November 2026.",
+				"link": { "label": "Read the changes", "href": "/legal/terms/changes" },
+				"dismissible": false
+			}
+		},
+		{
+			"id": "bakery",
+			"label": "Bakery",
+			"description": "A neighbourhood bakery’s seasonal notice, to show the bar outside software.",
+			"props": {
+				"id": "christmas-cakes-2026",
+				"message": "Christmas cake orders open on 1 November, for collection from 18 December at Harbour Street.",
+				"link": { "label": "Order a cake", "href": "/christmas" }
+			}
+		},
+		{
+			"id": "start-aligned",
+			"label": "Start aligned",
+			"description": "The sentence starts at the page gutter, lining up with a left-aligned header below it.",
+			"props": {
+				"id": "halcyon-3-release-start",
+				"badge": "New",
+				"message": "Halcyon 3 ships on 14 October, with timelines that span every team’s board.",
+				"link": { "label": "Read what’s changing", "href": "/changelog/halcyon-3" },
+				"align": "start"
+			}
+		},
+		{
+			"id": "leading-icon",
+			"label": "Leading icon",
+			"description": "An icon passed through the leading snippet instead of a badge.",
+			"props": {
+				"id": "soc2-report-2026",
+				"message": "Our 2026 SOC 2 Type II report is ready for customers on the Business plan.",
+				"link": { "label": "Request the report", "href": "/security/soc-2" }
+			}
+		},
+		{
+			"id": "long-message",
+			"label": "Long message",
+			"description": "A 200-character message, to check wrapping at 360 px and the arrow staying with the link.",
+			"props": {
+				"id": "migration-2026",
+				"badge": "Action needed",
+				"message": "Classic boards move to the new board format on 30 November. Your cards, comments and attachments carry over, but automations built on the old column names need to be reconnected first.",
+				"link": { "label": "See the migration guide", "href": "/docs/migrate-boards" }
+			}
+		},
+		{
+			"id": "expired",
+			"label": "Expired",
+			"description": "expiresAt 1 January 2026 with a request time of 17 September 2026: the server renders nothing.",
+			"props": {
+				"id": "new-year-offer-2025",
+				"message": "Annual plans are 20% off until 31 December.",
+				"link": { "label": "See plans", "href": "/pricing" },
+				"expiresAt": "2026-01-01T00:00:00Z",
+				"now": "2026-09-17T09:00:00Z"
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "A Hebrew announcement: the badge leads on the right, the arrow flips and the dismiss button sits at the inline end.",
+			"props": {
+				"id": "halcyon-3-release-he",
+				"badge": "חדש",
+				"message": "‏Halcyon 3 יוצא ב־14 באוקטובר, עם צירי זמן שעוברים על פני כל הלוחות של הצוות.",
+				"link": { "label": "מה משתנה", "href": "/he/changelog/halcyon-3" },
+				"label": "הודעה",
+				"dismissLabel": "סגירת ההודעה"
+			}
+		}
+	]
+}

@@ -1,0 +1,292 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_bounded_meter_01",
+	"slug": "bounded-meter-01",
+	"aliases": [],
+	"title": "Bounded meter",
+	"description": "A measurement within a known range, such as storage used or a password score: label, value text and a bar on role=\"meter\", toned by the HTML meter regions, with the track cut at its thresholds.",
+	"version": "1.0.0",
+	"status": "published",
+	"publishedAt": "2026-10-21T23:13:54Z",
+	"updatedAt": "2026-10-22",
+	"editorialOrder": 620,
+	"primaryCategoryId": "typography",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C251"],
+	"tags": ["typography", "meter", "gauge", "usage", "quota", "bar"],
+	"search": {
+		"useCases": [
+			"Show storage used against a plan limit on an account page",
+			"Show how much of a monthly quota is left on a billing or usage panel",
+			"Show a password strength score where higher is better",
+			"Show a reading such as water temperature that should stay inside a band"
+		],
+		"synonyms": [
+			"meter",
+			"gauge",
+			"usage bar",
+			"quota bar",
+			"capacity bar",
+			"level indicator",
+			"strength meter"
+		],
+		"features": [
+			"role=\"meter\" with aria-valuemin, max, now and valuetext; never a progressbar",
+			"Tone from the HTML meter algorithm: low, high and optimum decide the good, warning and critical regions",
+			"Optional cuts at low and high, with a tick at each threshold the fill has not reached",
+			"Value on the label's line or under the bar, in tabular numerals; stacks in a narrow container",
+			"Optional region word with a shape mark, so the state is never colour alone",
+			"Thin (4 px) and regular (8 px) bars; out-of-range values clamp",
+			"Fills from the right in right-to-left text",
+			"Good, warning, bad and track colours are CSS variables"
+		]
+	},
+	"source": {
+		"entry": "source/Meter.svelte",
+		"files": ["source/Meter.svelte"],
+		"roles": {
+			"source/Meter.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/bounded-meter-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass a label, value and max, plus low, high and optimum to say which region is good; give valueText with units and regionLabels for the words. It renders one static measurement. It is not a progress bar for loading or uploads, does not compute or fetch usage, and does not animate on load.",
+		"example": "<script lang=\"ts\">\n\timport Meter from '$lib/components/bounded-meter-01/Meter.svelte';\n</script>\n\n<Meter\n\tlabel=\"File storage\"\n\tvalue={7.2}\n\tmax={10}\n\tlow={8}\n\thigh={9.5}\n\toptimum={0}\n\tvalueText=\"7.2 GB of 10 GB\"\n\tregionLabels={{ suboptimal: 'Nearly full', critical: 'Full' }}\n\tdescription=\"Attachments and exports across every board.\"\n\tmarkers\n/>",
+		"requiredProps": ["label", "value", "max"],
+		"limitations": [
+			"Without regionLabels, a warning or critical region shows its colour, a shape mark and the value text, but no word, and screen readers hear only the value. Give a word for every region your thresholds can reach.",
+			"Without valueText, the visible text and aria-valuetext are a rounded percentage. Pass valueText with units in the reader's language; the component does not format numbers.",
+			"The value clamps to min and max for the bar and aria-valuenow, as the HTML meter does. Say an over-limit figure in valueText; the bar cannot show it.",
+			"Threshold cuts are a 2 px CSS mask, so they show whatever is behind the meter. Direction comes from Tailwind's rtl: variant (a dir=\"rtl\" ancestor).",
+			"Light pages by default. On a dark page set --bounded-meter-good, -ink, -muted and -track to light values."
+		]
+	},
+	"props": [
+		{
+			"name": "label",
+			"type": "string",
+			"required": true,
+			"description": "What is measured. Shown above the bar and used as the meter's accessible name."
+		},
+		{
+			"name": "value",
+			"type": "number",
+			"required": true,
+			"description": "The current value. Clamped to min and max for the bar and aria-valuenow."
+		},
+		{
+			"name": "min",
+			"type": "number",
+			"required": false,
+			"default": "0",
+			"description": "Lower bound of the range."
+		},
+		{
+			"name": "max",
+			"type": "number",
+			"required": true,
+			"description": "Upper bound of the range. A max below min is raised to min."
+		},
+		{
+			"name": "low",
+			"type": "number",
+			"required": false,
+			"default": "min",
+			"description": "Upper edge of the low region. Defaults to min; clamped into the range."
+		},
+		{
+			"name": "high",
+			"type": "number",
+			"required": false,
+			"default": "max",
+			"description": "Lower edge of the high region. Defaults to max; clamped between low and max."
+		},
+		{
+			"name": "optimum",
+			"type": "number",
+			"required": false,
+			"default": "midpoint of min and max",
+			"description": "The preferred value. Below low means low is good (a quota), above high means high is good (a strength score), between them means both ends warn."
+		},
+		{
+			"name": "valueText",
+			"type": "string",
+			"required": false,
+			"description": "Visible value with units, such as \"7.2 GB of 10 GB\". Also the aria-valuetext. Omitted, a rounded percentage is shown."
+		},
+		{
+			"name": "regionLabels",
+			"type": "Partial<Record<'optimum' | 'suboptimal' | 'critical', string>>",
+			"required": false,
+			"description": "A word for each region, shown after the value with a shape mark and appended to aria-valuetext. Regions without a word show none."
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"required": false,
+			"description": "One short line under the bar, such as when the quota resets. Linked with aria-describedby."
+		},
+		{
+			"name": "markers",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Cut the track at low and high so the regions show; a threshold ahead of the fill also gets a tick in the muted tone. Thresholds at min or max are not cut."
+		},
+		{
+			"name": "size",
+			"type": "'thin' | 'regular'",
+			"required": false,
+			"default": "'regular'",
+			"description": "Bar height: thin is 4 px for dense lists, regular is 8 px."
+		},
+		{
+			"name": "placement",
+			"type": "'inline' | 'below'",
+			"required": false,
+			"default": "'inline'",
+			"description": "Value text at the end of the label's line, or under the bar."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes on the root, for width or margins."
+		}
+	],
+	"customization": {
+		"summary": "Retone through six --bounded-meter-* CSS variables: one per region tone, the track, and two text tones. Thresholds, size and placement are props.",
+		"guide": [
+			"Brand colour for the good region: set --bounded-meter-good (near-black by default, so a healthy quota reads as plain ink). A green suits scores where high is good; keep it at 3:1 against the track and 4.5:1 as text.",
+			"Warning and critical: --bounded-meter-warn (amber-700) and --bounded-meter-bad (red-700) colour the fill, the mark and the region word.",
+			"Track: --bounded-meter-track is an 8% black tint, so it works on white, zinc-50 or a cream page.",
+			"Text: --bounded-meter-ink is the label, --bounded-meter-muted the value text and description.",
+			"Dark or tinted page: set --bounded-meter-good to #fafafa, --bounded-meter-warn to #fbbf24, --bounded-meter-bad to #f87171, --bounded-meter-track to rgb(255 255 255 / 0.12), --bounded-meter-ink to #fafafa and --bounded-meter-muted to #a1a1aa.",
+			"Thresholds: a quota sets optimum below low (optimum={0}); a strength score sets it above high; a reading that should stay in a band puts it between low and high.",
+			"Dense lists: size=\"thin\" and no markers; one meter on its own: regular with markers and a description.",
+			"Width: the meter fills its parent. Pass class=\"max-w-sm\" or put it in a grid cell to bound it.",
+			"Threshold ticks use --bounded-meter-muted, so they follow the value text's tone."
+		],
+		"tokens": [
+			{
+				"key": "good",
+				"publicVariable": "--bounded-meter-good",
+				"localVariable": "--_good",
+				"targets": {
+					"light": ".bounded-meter"
+				}
+			},
+			{
+				"key": "warn",
+				"publicVariable": "--bounded-meter-warn",
+				"localVariable": "--_warn",
+				"targets": {
+					"light": ".bounded-meter"
+				}
+			},
+			{
+				"key": "bad",
+				"publicVariable": "--bounded-meter-bad",
+				"localVariable": "--_bad",
+				"targets": {
+					"light": ".bounded-meter"
+				}
+			},
+			{
+				"key": "track",
+				"publicVariable": "--bounded-meter-track",
+				"localVariable": "--_track",
+				"targets": {
+					"light": ".bounded-meter"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--bounded-meter-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".bounded-meter"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--bounded-meter-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".bounded-meter"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "green",
+				"label": "Green good region",
+				"overrides": {
+					"light": {
+						"good": "#047857"
+					}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue good region",
+				"overrides": {
+					"light": {
+						"good": "#1d4ed8"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"The bar is a div with role=\"meter\" (WAI-ARIA 1.2), named by the visible label through aria-labelledby, with aria-valuemin, aria-valuemax, aria-valuenow and aria-valuetext. It is not a progressbar and is not focusable.",
+			"aria-valuetext is valueText plus the current region word, so units and state are announced. Write valueText in words a screen reader reads well (\"GB\" is fine; avoid symbols only).",
+			"The region is shown by colour and a shape mark (a triangle for warning, a filled circle for critical, a check for good when it has a word), plus a word from regionLabels. Give words for every reachable region; the marks are hidden from assistive technology.",
+			"The description line is linked with aria-describedby.",
+			"Default tones clear 3:1 against the track and 4.5:1 as text on white. Re-check any colour you set.",
+			"The fill's width transition is turned off under prefers-reduced-motion, and nothing animates on first render."
+		],
+		"knownLimitations": [
+			"Support for role=\"meter\" varies by screen reader; older ones announce it as a generic element or a progress bar. The visible value text keeps the meaning available either way."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

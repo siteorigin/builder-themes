@@ -1,0 +1,296 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_mobile_nav_drawer_01",
+	"slug": "mobile-nav-drawer-01",
+	"aliases": [],
+	"title": "Mobile navigation drawer",
+	"description": "A Menu button that opens a native modal drawer: large primary links, smaller secondary links and one call to action pinned to the foot, with focus handling, scroll lock and close on link.",
+	"version": "1.0.2",
+	"status": "published",
+	"publishedAt": "2026-09-30T12:55:16Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 110,
+	"primaryCategoryId": "navigation",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "control",
+	"coverageIds": ["C023"],
+	"tags": ["navigation", "mobile-menu", "drawer", "off-canvas", "dialog", "hamburger"],
+	"search": {
+		"useCases": [
+			"Small-screen navigation for a marketing or product website",
+			"A Menu button in a site header that opens the site's links in a side panel",
+			"An off-canvas container for a nested mobile navigation accordion"
+		],
+		"synonyms": [
+			"hamburger menu",
+			"off-canvas menu",
+			"mobile menu",
+			"side drawer",
+			"slide-out navigation",
+			"nav sheet"
+		],
+		"features": [
+			"Native <dialog> opened with showModal(): the page behind is inert and Escape closes it",
+			"Focus starts on the close button and returns to the Menu button",
+			"Background scroll locked without shifting the page, restored on close and on destroy",
+			"Closes when any link inside is chosen, and on a press on the backdrop",
+			"Primary links set large with the call to action pinned to the foot",
+			"Start or end side, 360 px panel or full screen, flips in right-to-left text",
+			"Reduced motion fades instead of sliding",
+			"Works before hydration through a :target fallback panel"
+		]
+	},
+	"source": {
+		"entry": "source/MobileNavDrawer.svelte",
+		"files": ["source/MobileNavDrawer.svelte"],
+		"roles": {
+			"source/MobileNavDrawer.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/mobile-nav-drawer-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": true
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Place it in your header where the Menu button should sit, pass the links, and hide it at the width where your inline navigation takes over. It does not choose the breakpoint, does not read the router (pass currentPath yourself), does not render nested groups itself (supply them through the content snippet) and closes on a link click rather than on navigation.",
+		"example": "<!-- Illustrative content: replace the links and labels with your own routes. -->\n<script lang=\"ts\">\n\timport { page } from '$app/state';\n\timport MobileNavDrawer from '$lib/components/mobile-nav-drawer-01/MobileNavDrawer.svelte';\n\n\tconst items = [\n\t\t{ label: 'Features', href: '/features' },\n\t\t{ label: 'Pricing', href: '/pricing' },\n\t\t{ label: 'Docs', href: '/docs' }\n\t];\n</script>\n\n<header class=\"flex items-center justify-between px-4\">\n\t<a href=\"/\">Example</a>\n\t<div class=\"lg:hidden\">\n\t\t<MobileNavDrawer\n\t\t\t{items}\n\t\t\tsecondaryItems={[{ label: 'Sign in', href: '/signin' }]}\n\t\t\tcta={{ label: 'Get started', href: '/signup' }}\n\t\t\tcurrentPath={page.url.pathname}\n\t\t>\n\t\t\t{#snippet brand()}\n\t\t\t\t<a href=\"/\" class=\"font-semibold\">Example</a>\n\t\t\t{/snippet}\n\t\t</MobileNavDrawer>\n\t</div>\n</header>",
+		"requiredProps": [],
+		"limitations": [
+			"Before hydration the Menu control is a link to a full-screen list the browser reveals with :target. It has no backdrop, animation or scroll lock, and it cannot make the page behind it inert, so Tab can still reach the hidden page; its close control is a link back to the Menu link.",
+			"currentPath is compared with each href as a pathname (query, hash and a trailing slash are ignored); absolute URLs never match.",
+			"With no items, secondary items, content, footer or call to action the component renders nothing, not even the Menu button.",
+			"The slide and backdrop fade rely on @starting-style and transition-behavior: allow-discrete; older browsers open and close the dialog without the animation.",
+			"The backdrop colour is inherited by ::backdrop from the dialog, which needs a current browser; older ones fall back to the default dim."
+		]
+	},
+	"props": [
+		{
+			"name": "items",
+			"type": "DrawerLink[]",
+			"required": false,
+			"default": "[]",
+			"description": "Primary destinations, { label, href }, set large. Omit when the content snippet supplies the body."
+		},
+		{
+			"name": "secondaryItems",
+			"type": "DrawerLink[]",
+			"required": false,
+			"default": "[]",
+			"description": "Smaller links under the primary list, such as sign in, help and contact."
+		},
+		{
+			"name": "cta",
+			"type": "DrawerLink",
+			"required": false,
+			"description": "The one primary action, { label, href }, pinned full width to the foot of the panel."
+		},
+		{
+			"name": "content",
+			"type": "Snippet<[{ close: () => void }]>",
+			"required": false,
+			"description": "Custom body in place of items, for example a mobile navigation accordion. Receives close for controls that are not links."
+		},
+		{
+			"name": "footer",
+			"type": "Snippet",
+			"required": false,
+			"description": "Extra content above the call to action: a language chooser, a phone number, opening hours."
+		},
+		{
+			"name": "brand",
+			"type": "Snippet",
+			"required": false,
+			"description": "The site's mark in the panel header. Without it the title is shown there instead; with it the title stays as the dialog's hidden heading."
+		},
+		{
+			"name": "currentPath",
+			"type": "string",
+			"required": false,
+			"description": "Current URL pathname, for example page.url.pathname. The matching link gets aria-current=\"page\", a fill and a heavier weight."
+		},
+		{
+			"name": "open",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Whether the drawer is open. Bindable, so a parent can open or close it."
+		},
+		{
+			"name": "side",
+			"type": "'start' | 'end'",
+			"required": false,
+			"default": "'end'",
+			"description": "Inline side the panel enters from. End is the right in left-to-right text and the left in right-to-left text."
+		},
+		{
+			"name": "width",
+			"type": "'panel' | 'full'",
+			"required": false,
+			"default": "'panel'",
+			"description": "A 360 px panel over a dimmed page, or the full width of the screen."
+		},
+		{
+			"name": "title",
+			"type": "string",
+			"required": false,
+			"default": "'Menu'",
+			"description": "The dialog's accessible name, shown in the panel header when there is no brand."
+		},
+		{
+			"name": "triggerLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Menu'",
+			"description": "Visible text of the Menu button."
+		},
+		{
+			"name": "closeLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Close menu'",
+			"description": "Accessible name of the close button."
+		},
+		{
+			"name": "navLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Main'",
+			"description": "Accessible name of the nav landmark inside the panel."
+		}
+	],
+	"customization": {
+		"summary": "Change content through props and snippets, retone the panel through seven --mobile-nav-drawer-* variables, and hide the component at your navigation breakpoint from its parent.",
+		"guide": [
+			"Content: items are the large primary links, secondaryItems the smaller ones under them, cta the pinned action. Put anything else for the foot (a language chooser, a phone number) in the footer snippet.",
+			"Colours: set --mobile-nav-drawer-surface, -ink, -muted, -hairline, -accent, -on-accent and -backdrop on any ancestor. Row hover, current and pressed fills are mixed from the ink, and the call to action's hover from the accent, so they follow a retone.",
+			"Dark or tinted page: for a dark panel set surface #18181b, ink #fafafa, muted #a1a1aa, hairline #ffffff1a, accent #fafafa, on-accent #18181b and backdrop #00000099; the dark palette is exactly that.",
+			"Menu button: it takes the text colour of the header it sits in (currentColor), so it needs no token; its hover and pressed fills are mixed from that colour.",
+			"Breakpoint: wrap the component in an element with lg:hidden (or your breakpoint). Close the drawer from the parent (bind:open) if the viewport can grow past the breakpoint while it is open.",
+			"Width and side: width=\"full\" fills the screen; the 360 px panel is the max-w-90 utility on the dialog. side=\"start\" moves it to the other edge.",
+			"Nested navigation: pass a mobile navigation accordion in the content snippet. Links inside close the drawer on their own; call close from the snippet argument for anything else that should.",
+			"Motion: durations and curves live in the component's style block (250 ms in, 180 ms out); reduced motion swaps the slide for a fade."
+		],
+		"tokens": [
+			{
+				"key": "surface",
+				"publicVariable": "--mobile-nav-drawer-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".mobile-nav-drawer"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--mobile-nav-drawer-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".mobile-nav-drawer"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--mobile-nav-drawer-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".mobile-nav-drawer"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--mobile-nav-drawer-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".mobile-nav-drawer"
+				}
+			},
+			{
+				"key": "accent",
+				"publicVariable": "--mobile-nav-drawer-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".mobile-nav-drawer"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--mobile-nav-drawer-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".mobile-nav-drawer"
+				}
+			},
+			{
+				"key": "backdrop",
+				"publicVariable": "--mobile-nav-drawer-backdrop",
+				"localVariable": "--_backdrop",
+				"targets": {
+					"light": ".mobile-nav-drawer"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Light",
+				"overrides": {}
+			},
+			{
+				"id": "dark",
+				"label": "Dark surface",
+				"overrides": {
+					"light": {
+						"surface": "#18181b",
+						"ink": "#fafafa",
+						"muted": "#a1a1aa",
+						"hairline": "#ffffff1a",
+						"accent": "#fafafa",
+						"onAccent": "#18181b",
+						"backdrop": "#00000099"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"The Menu button is a native button with visible text, aria-expanded and aria-controls pointing at the dialog.",
+			"The panel is a native modal dialog opened with showModal(), labelled by its title heading: the page behind is inert, so Tab never leaves the panel, and Escape closes it.",
+			"Focus moves to the close button, labelled by closeLabel, when the drawer opens and returns to the Menu button whenever it closes: Escape, the close button, a press on the backdrop or a link.",
+			"The links sit in a nav landmark named by navLabel. The current link gets aria-current=\"page\" and is marked by a fill and a heavier weight, not colour alone.",
+			"Rows, the close button, the Menu button and the call to action are at least 44 px tall; built-in controls show a 2 px focus outline in the accent colour.",
+			"Controls you place in the brand, content and footer snippets need their own accessible names and focus styles.",
+			"IDs come from $props.id(), so two drawers on one page stay independent."
+		],
+		"knownLimitations": [
+			"Relies on the browser's native modal dialog for inertness and focus containment rather than a scripted focus trap.",
+			"Focus returns to the Menu button when the drawer closes, unless something else on the page has already taken it (for example a router moving focus after a link click)."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

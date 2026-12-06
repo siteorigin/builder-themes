@@ -1,0 +1,837 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Underline",
+			"description": "A Halcyon card with four tabs; Overview is selected and the other three carry counts.",
+			"props": {
+				"ariaLabel": "Card details",
+				"tabs": [
+					{
+						"id": "overview",
+						"label": "Overview",
+						"panel": {
+							"lede": "Filter the timeline by team, owner or label, and keep the filter when you switch to the board. It ships to Business workspaces first, behind a setting.",
+							"rows": [
+								["Status", "Doing"],
+								["Owner", "Timeline team"],
+								["Due", "14 Oct"],
+								["Board", "Q4 roadmap"],
+								["Checklist", "3 of 5 done"]
+							]
+						}
+					},
+					{
+						"id": "activity",
+						"label": "Activity",
+						"badge": "12",
+						"badgeLabel": "12 updates",
+						"panel": {
+							"list": [
+								["Moved from Backlog to Doing", "7 Oct"],
+								["Due date set to 14 Oct", "6 Oct"],
+								["Checklist item done: owner filter", "4 Oct"],
+								["Linked to Board templates", "2 Oct"]
+							],
+							"note": "The 4 most recent of 12 updates."
+						}
+					},
+					{
+						"id": "files",
+						"label": "Files",
+						"badge": "4",
+						"badgeLabel": "4 files",
+						"panel": {
+							"list": [
+								["filter-spec.md", "12 KB · 3 Oct"],
+								["timeline-filters.fig", "2.4 MB · 1 Oct"],
+								["empty-state.png", "184 KB · 1 Oct"],
+								["research-notes.pdf", "620 KB · 28 Sep"]
+							]
+						}
+					},
+					{
+						"id": "guests",
+						"label": "Guests",
+						"badge": "2",
+						"badgeLabel": "2 guests",
+						"panel": {
+							"lede": "Guests see this card and its comments, and nothing else in the workspace.",
+							"list": [
+								["studio@northwind.example", "Can comment"],
+								["finance@northwind.example", "Can view"]
+							],
+							"note": "Guest links expire on 24 Oct."
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "other-active",
+			"label": "Other tab selected",
+			"description": "The same card with Activity selected, so its count badge takes the accent.",
+			"props": {
+				"ariaLabel": "Card details",
+				"value": "activity",
+				"tabs": [
+					{
+						"id": "overview",
+						"label": "Overview",
+						"panel": {
+							"lede": "Filter the timeline by team, owner or label, and keep the filter when you switch to the board. It ships to Business workspaces first, behind a setting.",
+							"rows": [
+								["Status", "Doing"],
+								["Owner", "Timeline team"],
+								["Due", "14 Oct"],
+								["Board", "Q4 roadmap"],
+								["Checklist", "3 of 5 done"]
+							]
+						}
+					},
+					{
+						"id": "activity",
+						"label": "Activity",
+						"badge": "12",
+						"badgeLabel": "12 updates",
+						"panel": {
+							"list": [
+								["Moved from Backlog to Doing", "7 Oct"],
+								["Due date set to 14 Oct", "6 Oct"],
+								["Checklist item done: owner filter", "4 Oct"],
+								["Linked to Board templates", "2 Oct"]
+							],
+							"note": "The 4 most recent of 12 updates."
+						}
+					},
+					{
+						"id": "files",
+						"label": "Files",
+						"badge": "4",
+						"badgeLabel": "4 files",
+						"panel": {
+							"list": [
+								["filter-spec.md", "12 KB · 3 Oct"],
+								["timeline-filters.fig", "2.4 MB · 1 Oct"],
+								["empty-state.png", "184 KB · 1 Oct"],
+								["research-notes.pdf", "620 KB · 28 Sep"]
+							]
+						}
+					},
+					{
+						"id": "guests",
+						"label": "Guests",
+						"badge": "2",
+						"badgeLabel": "2 guests",
+						"panel": {
+							"lede": "Guests see this card and its comments, and nothing else in the workspace.",
+							"list": [
+								["studio@northwind.example", "Can comment"],
+								["finance@northwind.example", "Can view"]
+							],
+							"note": "Guest links expire on 24 Oct."
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "pills",
+			"label": "Pills",
+			"description": "A dental clinic’s treatments and prices as a segmented control.",
+			"props": {
+				"ariaLabel": "Treatments",
+				"variant": "pills",
+				"tabs": [
+					{
+						"id": "check-ups",
+						"label": "Check-ups",
+						"panel": {
+							"lede": "A full check of teeth, gums and jaw, with two bitewing x-rays once a year.",
+							"rows": [
+								["Adult check-up", "£65 · 30 min"],
+								["Child check-up, under 16", "Free · 20 min"],
+								["Emergency appointment", "£95 · 30 min"]
+							],
+							"note": "Same-day emergency slots open at 8am, Monday to Saturday.",
+							"layout": "prices"
+						}
+					},
+					{
+						"id": "hygiene",
+						"label": "Hygiene",
+						"panel": {
+							"lede": "Cleaning with our hygienist, booked on its own or straight after a check-up.",
+							"rows": [
+								["Scale and polish", "£75 · 40 min"],
+								["Airflow stain removal", "£90 · 45 min"],
+								["Gum health review", "£60 · 30 min"]
+							],
+							"layout": "prices"
+						}
+					},
+					{
+						"id": "whitening",
+						"label": "Whitening",
+						"panel": {
+							"lede": "Whitening starts with a check of your gums and existing fillings.",
+							"rows": [
+								["Home whitening trays", "£350 · 2 visits"],
+								["In-surgery whitening", "£550 · 90 min"]
+							],
+							"note": "Whitening does not lighten crowns or fillings.",
+							"layout": "prices"
+						}
+					},
+					{
+						"id": "implants",
+						"label": "Implants",
+						"panel": {
+							"lede": "A titanium post and a crown to replace a single missing tooth.",
+							"rows": [
+								["Consultation and 3D scan", "£120 · 45 min"],
+								["Single implant and crown", "From £2,400"]
+							],
+							"note": "Paid in three stages; your plan lists each one before treatment starts.",
+							"layout": "prices"
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "vertical",
+			"label": "Vertical",
+			"description": "Halcyon workspace settings in a rail beside the panel; it becomes a scrolling row in a narrow container.",
+			"props": {
+				"ariaLabel": "Workspace settings",
+				"orientation": "vertical",
+				"value": "members",
+				"tabs": [
+					{
+						"id": "general",
+						"label": "General",
+						"panel": {
+							"rows": [
+								["Workspace name", "Northwind Studio"],
+								["Address", "halcyon.app/northwind"],
+								["Week starts on", "Monday"],
+								["Time zone", "Europe/London"]
+							]
+						}
+					},
+					{
+						"id": "members",
+						"label": "Members",
+						"badge": "8",
+						"badgeLabel": "8 members",
+						"panel": {
+							"lede": "Everyone here can create boards and invite guests. Admins also manage billing.",
+							"list": [
+								["Product team", "4 people · Can edit"],
+								["Design", "3 people · Can edit"],
+								["Finance", "1 person · Admin"]
+							],
+							"note": "Team plan: 8 of 10 seats used, at $12 per seat per month."
+						}
+					},
+					{
+						"id": "guests",
+						"label": "Guests",
+						"badge": "2",
+						"badgeLabel": "2 guests",
+						"panel": {
+							"lede": "Guests see only the boards they are invited to.",
+							"list": [
+								["studio@northwind.example", "Q4 roadmap · Can comment"],
+								["finance@northwind.example", "Budget 2027 · Can view"]
+							]
+						}
+					},
+					{
+						"id": "billing",
+						"label": "Billing",
+						"panel": {
+							"rows": [
+								["Plan", "Team"],
+								["Seats", "8 of 10"],
+								["Price", "$12 per seat per month"],
+								["Next invoice", "1 Nov, $96"]
+							]
+						}
+					},
+					{
+						"id": "notifications",
+						"label": "Notifications",
+						"panel": {
+							"rows": [
+								["Mentions", "Email and in app"],
+								["Due dates", "1 day before"],
+								["Weekly summary", "Mondays at 9:00"]
+							]
+						}
+					},
+					{
+						"id": "integrations",
+						"label": "Integrations",
+						"panel": {
+							"list": [
+								["Slack", "Posts the weekly summary to #roadmap"],
+								["GitHub", "Links pull requests to cards"],
+								["Google Calendar", "Not connected"]
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "vertical-pills",
+			"label": "Vertical pills",
+			"description": "A community pool’s timetable by day, with the selected day filled.",
+			"props": {
+				"ariaLabel": "Timetable by day",
+				"orientation": "vertical",
+				"variant": "pills",
+				"value": "tuesday",
+				"tabs": [
+					{
+						"id": "monday",
+						"label": "Monday",
+						"panel": {
+							"rows": [
+								["06:30–08:00", "Lane swimming, 6 lanes"],
+								["12:00–13:30", "Lane swimming, 4 lanes"],
+								["17:00–19:00", "Children’s lessons, stages 1–4"],
+								["19:30–21:00", "Adults only"]
+							]
+						}
+					},
+					{
+						"id": "tuesday",
+						"label": "Tuesday",
+						"panel": {
+							"rows": [
+								["06:30–08:00", "Lane swimming, 6 lanes"],
+								["10:00–11:00", "Aqua fit"],
+								["16:00–18:00", "Family swim, inflatable out"],
+								["19:00–21:00", "Swim club"]
+							],
+							"note": "The pool closes at 21:30, after swim club."
+						}
+					},
+					{
+						"id": "wednesday",
+						"label": "Wednesday",
+						"panel": {
+							"rows": [
+								["06:30–08:00", "Lane swimming, 6 lanes"],
+								["12:00–13:30", "Lane swimming, 4 lanes"],
+								["17:00–19:00", "Children’s lessons, stages 5–7"]
+							]
+						}
+					},
+					{
+						"id": "thursday",
+						"label": "Thursday",
+						"panel": {
+							"rows": [
+								["06:30–08:00", "Lane swimming, 6 lanes"],
+								["10:00–11:00", "Aqua fit"],
+								["18:00–19:00", "Adult lessons"],
+								["19:00–21:00", "Swim club"]
+							]
+						}
+					},
+					{
+						"id": "friday",
+						"label": "Friday",
+						"panel": {
+							"rows": [
+								["06:30–08:00", "Lane swimming, 6 lanes"],
+								["12:00–13:30", "Lane swimming, 4 lanes"],
+								["16:00–18:30", "Family swim"]
+							]
+						}
+					},
+					{
+						"id": "saturday",
+						"label": "Saturday",
+						"panel": {
+							"rows": [
+								["08:00–10:00", "Children’s lessons, all stages"],
+								["10:00–13:00", "Family swim, inflatable out"],
+								["13:00–16:00", "Public swim"]
+							]
+						}
+					},
+					{
+						"id": "sunday",
+						"label": "Sunday",
+						"panel": {
+							"rows": [
+								["09:00–12:00", "Public swim"],
+								["12:00–13:00", "Quiet swim, no music"],
+								["14:00–16:00", "Family swim"]
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "manual-activation",
+			"label": "Manual activation",
+			"description": "Halcyon reports; arrow keys move focus and Enter or Space opens a report, because each one is expensive to draw.",
+			"props": {
+				"ariaLabel": "Reports",
+				"activationMode": "manual",
+				"tabs": [
+					{
+						"id": "throughput",
+						"label": "Throughput",
+						"panel": {
+							"lede": "Cards moved to Done each week, across every board.",
+							"rows": [
+								["Week of 29 Sep", "41 cards"],
+								["Week of 22 Sep", "36 cards"],
+								["Week of 15 Sep", "38 cards"],
+								["Week of 8 Sep", "33 cards"]
+							]
+						}
+					},
+					{
+						"id": "cycle-time",
+						"label": "Cycle time",
+						"panel": {
+							"lede": "Days from Doing to Done, for cards finished in the last six weeks.",
+							"rows": [
+								["Median", "3.2 days"],
+								["75th percentile", "5.8 days"],
+								["Longest open", "Audit log export, 19 days"]
+							]
+						}
+					},
+					{
+						"id": "workload",
+						"label": "Workload",
+						"panel": {
+							"list": [
+								["Timeline team", "9 open cards · 2 overdue"],
+								["Design", "6 open cards"],
+								["Platform", "11 open cards · 1 overdue"]
+							]
+						}
+					},
+					{
+						"id": "forecast",
+						"label": "Forecast",
+						"panel": {
+							"lede": "At the last six weeks’ pace, Q4 roadmap finishes in the week of 17 Nov."
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "overflow",
+			"label": "Twelve tabs",
+			"description": "A bakery menu in twelve categories, Seasonal selected and scrolled into view.",
+			"props": {
+				"ariaLabel": "Menu",
+				"value": "seasonal",
+				"tabs": [
+					{
+						"id": "bread",
+						"label": "Bread",
+						"panel": {
+							"rows": [
+								["Country sourdough, 800 g", "£5.20"],
+								["Seeded rye", "£4.80"],
+								["Baguette", "£2.40"]
+							],
+							"layout": "prices"
+						}
+					},
+					{
+						"id": "pastries",
+						"label": "Pastries",
+						"panel": {
+							"rows": [
+								["Butter croissant", "£2.60"],
+								["Pain au chocolat", "£2.90"],
+								["Cardamom bun", "£3.20"]
+							],
+							"layout": "prices"
+						}
+					},
+					{
+						"id": "cakes",
+						"label": "Cakes",
+						"panel": {
+							"rows": [
+								["Lemon drizzle, slice", "£3.40"],
+								["Carrot cake, slice", "£3.80"]
+							],
+							"layout": "prices"
+						}
+					},
+					{
+						"id": "tarts",
+						"label": "Tarts",
+						"panel": {
+							"rows": [
+								["Custard tart", "£3.20"],
+								["Frangipane with pear", "£3.60"]
+							],
+							"layout": "prices"
+						}
+					},
+					{
+						"id": "cookies",
+						"label": "Cookies",
+						"panel": {
+							"rows": [
+								["Brown butter chocolate chip", "£2.20"],
+								["Oat and raisin", "£2.00"]
+							],
+							"layout": "prices"
+						}
+					},
+					{
+						"id": "savoury",
+						"label": "Savoury",
+						"panel": {
+							"rows": [
+								["Cheese and onion roll", "£3.40"],
+								["Spinach and feta slice", "£3.90"]
+							],
+							"layout": "prices"
+						}
+					},
+					{
+						"id": "gluten-free",
+						"label": "Gluten-free",
+						"panel": {
+							"rows": [
+								["Almond and orange cake, slice", "£3.60"],
+								["Buckwheat loaf", "£5.60"]
+							],
+							"layout": "prices"
+						}
+					},
+					{
+						"id": "vegan",
+						"label": "Vegan",
+						"panel": {
+							"rows": [
+								["Cinnamon swirl", "£3.00"],
+								["Banana bread, slice", "£2.80"]
+							],
+							"layout": "prices"
+						}
+					},
+					{
+						"id": "seasonal",
+						"label": "Seasonal",
+						"panel": {
+							"rows": [
+								["Apple and blackberry crumble tart", "£3.80"],
+								["Pumpkin spice bun", "£3.20"],
+								["Parkin, slice", "£2.60"]
+							],
+							"layout": "prices"
+						}
+					},
+					{
+						"id": "celebration",
+						"label": "Celebration cakes",
+						"panel": {
+							"rows": [
+								["Victoria sponge, serves 12", "£32"],
+								["Chocolate layer cake, serves 16", "£45"]
+							],
+							"layout": "prices"
+						}
+					},
+					{
+						"id": "drinks",
+						"label": "Drinks",
+						"panel": {
+							"rows": [
+								["Filter coffee", "£2.60"],
+								["Flat white", "£3.20"],
+								["Pot of tea", "£2.80"]
+							],
+							"layout": "prices"
+						}
+					},
+					{
+						"id": "gift-boxes",
+						"label": "Gift boxes",
+						"panel": {
+							"rows": [
+								["Six pastries in a box", "£15"],
+								["Cookie tin, 12 cookies", "£20"]
+							],
+							"layout": "prices"
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "disabled-tab",
+			"label": "Disabled tab",
+			"description": "Automations is disabled and says which plan includes it.",
+			"props": {
+				"ariaLabel": "Card details",
+				"tabs": [
+					{
+						"id": "overview",
+						"label": "Overview",
+						"panel": {
+							"lede": "Filter the timeline by team, owner or label, and keep the filter when you switch to the board. It ships to Business workspaces first, behind a setting.",
+							"rows": [
+								["Status", "Doing"],
+								["Owner", "Timeline team"],
+								["Due", "14 Oct"],
+								["Board", "Q4 roadmap"],
+								["Checklist", "3 of 5 done"]
+							]
+						}
+					},
+					{
+						"id": "activity",
+						"label": "Activity",
+						"badge": "12",
+						"badgeLabel": "12 updates",
+						"panel": {
+							"list": [
+								["Moved from Backlog to Doing", "7 Oct"],
+								["Due date set to 14 Oct", "6 Oct"],
+								["Checklist item done: owner filter", "4 Oct"],
+								["Linked to Board templates", "2 Oct"]
+							],
+							"note": "The 4 most recent of 12 updates."
+						}
+					},
+					{
+						"id": "files",
+						"label": "Files",
+						"badge": "4",
+						"badgeLabel": "4 files",
+						"panel": {
+							"list": [
+								["filter-spec.md", "12 KB · 3 Oct"],
+								["timeline-filters.fig", "2.4 MB · 1 Oct"],
+								["empty-state.png", "184 KB · 1 Oct"],
+								["research-notes.pdf", "620 KB · 28 Sep"]
+							]
+						}
+					},
+					{
+						"id": "automations",
+						"label": "Automations",
+						"badge": "Business",
+						"badgeLabel": "on the Business plan",
+						"disabled": true,
+						"panel": {
+							"lede": "Automations move cards when a rule matches."
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "long-content",
+			"label": "Long labels",
+			"description": "A watercolour course whose module names are long and whose panels hold a long address.",
+			"props": {
+				"ariaLabel": "Course modules",
+				"tabs": [
+					{
+						"id": "module-1",
+						"label": "Module 1: Foundations of watercolour",
+						"badge": "6",
+						"badgeLabel": "6 lessons",
+						"panel": {
+							"lede": "Paper, brushes and pigments, how much water to carry, and why a wash dries lighter than it looks when it goes down. Six lessons of about 25 minutes, each with a short exercise to post for feedback from the tutor.",
+							"rows": [
+								[
+									"Materials list",
+									"watercolour-course.example/materials/foundations-module-1-materials.pdf"
+								],
+								["Lessons", "6, about 25 minutes each"]
+							]
+						}
+					},
+					{
+						"id": "module-2",
+						"label": "Module 2: Colour mixing and glazing",
+						"badge": "5",
+						"badgeLabel": "5 lessons",
+						"panel": {
+							"rows": [
+								["Lessons", "5, about 30 minutes each"],
+								["Exercise", "A twelve-colour mixing chart"]
+							]
+						}
+					},
+					{
+						"id": "module-3",
+						"label": "Module 3: Landscapes, skies and water",
+						"badge": "7",
+						"badgeLabel": "7 lessons",
+						"panel": {
+							"rows": [["Lessons", "7, about 30 minutes each"]]
+						}
+					},
+					{
+						"id": "module-4",
+						"label": "Module 4: Final project and portfolio review",
+						"badge": "3",
+						"badgeLabel": "3 lessons",
+						"panel": {
+							"rows": [["Lessons", "3, plus a one-to-one review"]]
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "single",
+			"label": "Single tab",
+			"description": "One tab: the row still marks it and the panel still has a name.",
+			"props": {
+				"ariaLabel": "Card details",
+				"tabs": [
+					{
+						"id": "overview",
+						"label": "Overview",
+						"panel": {
+							"lede": "Filter the timeline by team, owner or label, and keep the filter when you switch to the board. It ships to Business workspaces first, behind a setting.",
+							"rows": [
+								["Status", "Doing"],
+								["Owner", "Timeline team"],
+								["Due", "14 Oct"],
+								["Board", "Q4 roadmap"],
+								["Checklist", "3 of 5 done"]
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "empty",
+			"label": "No tabs",
+			"description": "An empty list renders nothing, so no empty tab list is announced.",
+			"props": {
+				"ariaLabel": "Card details",
+				"tabs": []
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "The Halcyon card in Arabic; the row starts at the right and the arrow keys follow it.",
+			"props": {
+				"ariaLabel": "تفاصيل البطاقة",
+				"tabs": [
+					{
+						"id": "overview",
+						"label": "نظرة عامة",
+						"panel": {
+							"lede": "صفّ الجدول الزمني حسب الفريق أو المسؤول أو الوسم، واحتفظ بالتصفية عند الانتقال إلى اللوحة.",
+							"rows": [
+								["الحالة", "قيد التنفيذ"],
+								["المسؤول", "فريق الجدول الزمني"],
+								["الموعد", "14 أكتوبر"]
+							]
+						}
+					},
+					{
+						"id": "activity",
+						"label": "النشاط",
+						"badge": "12",
+						"badgeLabel": "12 تحديثًا",
+						"panel": {
+							"list": [["نُقلت من المهام المؤجلة إلى قيد التنفيذ", "7 أكتوبر"]]
+						}
+					},
+					{
+						"id": "files",
+						"label": "الملفات",
+						"badge": "4",
+						"badgeLabel": "4 ملفات",
+						"panel": {
+							"list": [["filter-spec.md", "12 KB"]]
+						}
+					},
+					{
+						"id": "guests",
+						"label": "الضيوف",
+						"badge": "2",
+						"badgeLabel": "ضيفان",
+						"panel": {
+							"lede": "يرى الضيوف هذه البطاقة وتعليقاتها فقط."
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "cjk",
+			"label": "Japanese",
+			"description": "The Halcyon card in Japanese, pills variant.",
+			"props": {
+				"ariaLabel": "カードの詳細",
+				"variant": "pills",
+				"tabs": [
+					{
+						"id": "overview",
+						"label": "概要",
+						"panel": {
+							"lede": "タイムラインをチーム、担当者、ラベルで絞り込み、ボードに切り替えても絞り込みを保持します。",
+							"rows": [
+								["ステータス", "進行中"],
+								["担当", "タイムラインチーム"],
+								["期限", "10月14日"]
+							]
+						}
+					},
+					{
+						"id": "activity",
+						"label": "アクティビティ",
+						"badge": "12",
+						"badgeLabel": "12件の更新",
+						"panel": {
+							"list": [["バックログから進行中に移動", "10月7日"]]
+						}
+					},
+					{
+						"id": "files",
+						"label": "ファイル",
+						"badge": "4",
+						"badgeLabel": "4件のファイル",
+						"panel": {
+							"list": [["filter-spec.md", "12 KB"]]
+						}
+					},
+					{
+						"id": "guests",
+						"label": "ゲスト",
+						"badge": "2",
+						"badgeLabel": "2人のゲスト",
+						"panel": {
+							"lede": "ゲストはこのカードとコメントだけを閲覧できます。"
+						}
+					}
+				]
+			}
+		}
+	]
+}

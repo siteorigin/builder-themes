@@ -1,0 +1,168 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Default",
+			"description": "Halcyon's timeline hero: image on the end side, two actions. The illustration is preview-only.",
+			"props": {
+				"eyebrow": "Halcyon timelines",
+				"title": "Move a card. The roadmap moves with it.",
+				"description": "Boards, timelines and the weekly summary all read from the same cards, so the plan your team opens on Monday is the plan they are working to. Free for up to three people.",
+				"primaryAction": { "label": "Start free", "href": "/signup" },
+				"secondaryAction": { "label": "Take the timeline tour", "href": "/tour/timelines" },
+				"media": {
+					"type": "image",
+					"src": "/preview-media/hero-split-media-01/halcyon-timeline.svg",
+					"alt": "A Halcyon quarter timeline: six projects as bars across October, November and December, with a marker at today.",
+					"width": 1200,
+					"height": 900
+				}
+			}
+		},
+		{
+			"id": "media-start",
+			"label": "Media on the start side",
+			"description": "A community pool's hero with the illustration on the start side and a caption.",
+			"props": {
+				"eyebrow": "Riverside Lido",
+				"title": "Fifty metres of heated water, open all year.",
+				"description": "Lane swimming from 6:30 every morning, family sessions at weekends and lessons for children from four. The main pool is kept at 26 °C from January to December.",
+				"primaryAction": { "label": "Book a lane", "href": "/book" },
+				"secondaryAction": { "label": "See the timetable", "href": "/timetable" },
+				"mediaPosition": "start",
+				"mediaCaption": "The main pool: eight lanes, 50 m, open 6:30 am to 9 pm.",
+				"media": {
+					"type": "image",
+					"src": "/preview-media/hero-split-media-01/lido-lanes.svg",
+					"alt": "Illustration of the main pool from above: eight lanes divided by lane ropes, with numbered starting blocks along the deck.",
+					"width": 1200,
+					"height": 960
+				}
+			}
+		},
+		{
+			"id": "video",
+			"label": "Video with poster",
+			"description": "A muted looping clip with a poster and a pause control. Under reduced motion the poster stays.",
+			"props": {
+				"eyebrow": "Halcyon timelines",
+				"title": "Drag a date. Everything linked to it follows.",
+				"description": "Move a bar on the timeline and the cards behind it update, along with every board that shows them. Nobody re-types a date in three places.",
+				"primaryAction": { "label": "Start free", "href": "/signup" },
+				"secondaryAction": { "label": "Read how linking works", "href": "/docs/timelines" },
+				"media": {
+					"type": "video",
+					"src": "/preview-media/hero-split-media-01/halcyon-timeline.mp4",
+					"poster": "/preview-media/hero-split-media-01/halcyon-timeline-poster.webp",
+					"alt": "A Halcyon timeline where the Guest seats bar slides two weeks later, then back.",
+					"width": 1440,
+					"height": 1080
+				}
+			}
+		},
+		{
+			"id": "long-copy",
+			"label": "Long copy, tall image",
+			"description": "A bakery with a three-line headline and a long paragraph beside a portrait image.",
+			"props": {
+				"eyebrow": "Hartley's Bakery, Stokes Croft",
+				"title": "Bread baked from four in the morning, on the counter by seven and sold until the last loaf goes",
+				"description": "Every loaf starts the afternoon before, with a slow overnight rise in the cold room. We bake sourdough, rye, spelt and a rotating loaf in small batches through the morning, so the shelves are full at seven and again at eleven. Order before 2 pm to collect the next day, or come in and take what is on the board. Cafés and restaurants within three miles can order wholesale, delivered by bike before 8 am.",
+				"primaryAction": { "label": "Order for tomorrow", "href": "/order" },
+				"secondaryAction": { "label": "Wholesale enquiries", "href": "/wholesale" },
+				"mediaCaption": "The board by the till, rewritten each morning.",
+				"media": {
+					"type": "image",
+					"src": "/preview-media/hero-split-media-01/bakery-board.svg",
+					"alt": "A cream menu board of today's bread and prices, from white sourdough at £4.60 to four cardamom buns at £6.00.",
+					"width": 960,
+					"height": 1200
+				}
+			}
+		},
+		{
+			"id": "missing-media",
+			"label": "No media",
+			"description": "Media omitted: the copy keeps its start edge and a readable measure.",
+			"props": {
+				"eyebrow": "Halcyon timelines",
+				"title": "Move a card. The roadmap moves with it.",
+				"description": "Boards, timelines and the weekly summary all read from the same cards, so the plan your team opens on Monday is the plan they are working to. Free for up to three people.",
+				"primaryAction": { "label": "Start free", "href": "/signup" },
+				"secondaryAction": { "label": "Take the timeline tour", "href": "/tour/timelines" }
+			}
+		},
+		{
+			"id": "custom-media",
+			"label": "Custom media slot",
+			"description": "The preview passes a picture element through mediaSlot: a wide crop from lg, a square one below.",
+			"props": {
+				"eyebrow": "Riverside Lido",
+				"title": "Swimming lessons for every age, all year round.",
+				"description": "Groups of six, taught in lanes one and two on weekday evenings. Twelve-week terms start in January, April and September.",
+				"primaryAction": { "label": "Find a class", "href": "/lessons" },
+				"secondaryAction": { "label": "Ask about adult lessons", "href": "/lessons/adults" },
+				"mediaCaption": "Lanes one and two are kept for lessons from 5 pm to 7 pm."
+			}
+		},
+		{
+			"id": "single-action",
+			"label": "One action, heading level 2",
+			"description": "No eyebrow and no secondary action, set as an h2 under a page that already has an h1.",
+			"props": {
+				"title": "Fifty metres of heated water, open all year.",
+				"description": "Lane swimming from 6:30 every morning and lessons for children from four.",
+				"primaryAction": { "label": "Book a lane", "href": "/book" },
+				"headingLevel": 2,
+				"media": {
+					"type": "image",
+					"src": "/preview-media/hero-split-media-01/lido-lanes.svg",
+					"alt": "",
+					"width": 1200,
+					"height": 960
+				}
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left (Hebrew)",
+			"description": "Hebrew copy in a right-to-left page: the media side and the arrow mirror.",
+			"props": {
+				"eyebrow": "בריכת ריברסייד",
+				"title": "חמישים מטר של מים מחוממים, פתוח כל השנה.",
+				"description": "שחיית מסלולים מ־6:30 בכל בוקר, שעות משפחה בסופי שבוע ושיעורי שחייה לילדים מגיל ארבע. הבריכה הראשית מחוממת ל־26 מעלות מינואר ועד דצמבר.",
+				"primaryAction": { "label": "הזמנת מסלול", "href": "/book" },
+				"secondaryAction": { "label": "לוח הזמנים", "href": "/timetable" },
+				"mediaCaption": "הבריכה הראשית: שמונה מסלולים, 50 מטר, פתוחה מ־6:30 עד 21:00.",
+				"media": {
+					"type": "image",
+					"src": "/preview-media/hero-split-media-01/lido-lanes.svg",
+					"alt": "איור של הבריכה הראשית ממבט על: שמונה מסלולים המופרדים בחבלי מסלול.",
+					"width": 1200,
+					"height": 960
+				}
+			}
+		},
+		{
+			"id": "cjk",
+			"label": "Japanese",
+			"description": "Japanese copy: the headline keeps its phrases whole and breaks at the comma.",
+			"props": {
+				"eyebrow": "Halcyon タイムライン",
+				"title": "カードを動かせば、ロードマップも動く。",
+				"description": "ボード、タイムライン、週次まとめはすべて同じカードを参照します。月曜に開く計画が、チームが実際に進めている計画です。3人までは無料です。",
+				"primaryAction": { "label": "無料で始める", "href": "/signup" },
+				"secondaryAction": { "label": "タイムラインを見る", "href": "/tour/timelines" },
+				"media": {
+					"type": "image",
+					"src": "/preview-media/hero-split-media-01/halcyon-timeline-ja.svg",
+					"alt": "10月から12月までの6つのプロジェクトを並べた第4四半期のタイムライン。今日の位置に印がある。",
+					"width": 1200,
+					"height": 900
+				}
+			}
+		}
+	]
+}

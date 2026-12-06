@@ -1,0 +1,324 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Delivery speed",
+			"description": "A coffee roaster's checkout: three delivery speeds with arrival dates and prices on the label's line, Standard selected. The preview sets it in the delivery step with the order total and a continue button.",
+			"props": {
+				"legend": "Delivery speed",
+				"name": "delivery",
+				"value": "standard",
+				"required": true,
+				"options": [
+					{
+						"value": "standard",
+						"label": "Standard",
+						"description": "Arrives Thu 29 Oct to Mon 2 Nov. Tracked, letterbox-sized.",
+						"meta": "Free"
+					},
+					{
+						"value": "express",
+						"label": "Express",
+						"description": "Arrives Wed 28 Oct if you order by 2 pm.",
+						"meta": "$9.00"
+					},
+					{
+						"value": "courier",
+						"label": "Same-day courier",
+						"description": "Inner suburbs only. Delivered between 4 and 7 pm today.",
+						"meta": "$18.00"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "unselected",
+			"label": "Nothing selected",
+			"description": "The same delivery choice before the shopper picks one: every radio empty, a Required marker after the legend.",
+			"props": {
+				"legend": "Delivery speed",
+				"name": "delivery",
+				"required": true,
+				"options": [
+					{
+						"value": "standard",
+						"label": "Standard",
+						"description": "Arrives Thu 29 Oct to Mon 2 Nov.",
+						"meta": "Free"
+					},
+					{
+						"value": "express",
+						"label": "Express",
+						"description": "Arrives Wed 28 Oct if you order by 2 pm.",
+						"meta": "$9.00"
+					},
+					{
+						"value": "courier",
+						"label": "Same-day courier",
+						"description": "Delivered between 4 and 7 pm today.",
+						"meta": "$18.00"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "descriptions",
+			"label": "Billing interval with price notes",
+			"description": "Halcyon's Team plan: monthly or annual billing, each with its per-seat price as the note and what it costs as the description. Annual is selected.",
+			"props": {
+				"legend": "Billing",
+				"name": "interval",
+				"value": "annual",
+				"description": "Team plan. Change it from Settings at any time.",
+				"options": [
+					{
+						"value": "monthly",
+						"label": "Monthly",
+						"description": "Billed each month. Add or remove seats whenever you like.",
+						"meta": "$12 per seat"
+					},
+					{
+						"value": "annual",
+						"label": "Annual",
+						"description": "Billed $115.20 per seat once a year, 20% less than monthly.",
+						"meta": "$9.60 per seat"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "plain",
+			"label": "Without descriptions",
+			"description": "Labels only: Halcyon's board visibility setting, one line per option.",
+			"props": {
+				"legend": "Who can see this board",
+				"name": "visibility",
+				"value": "workspace",
+				"options": [
+					{
+						"value": "private",
+						"label": "Only people I invite"
+					},
+					{
+						"value": "workspace",
+						"label": "Everyone in Northwind Studio"
+					},
+					{
+						"value": "link",
+						"label": "Anyone with the link, including guests"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "horizontal",
+			"label": "Horizontal (survey)",
+			"description": "A charity's volunteer sign-up asks one short question with three answers in a row. Below 24rem the row stacks.",
+			"props": {
+				"legend": "Can you help at the river clean-up on Sat 7 Nov?",
+				"name": "attending",
+				"orientation": "horizontal",
+				"value": "maybe",
+				"options": [
+					{
+						"value": "yes",
+						"label": "Yes"
+					},
+					{
+						"value": "no",
+						"label": "No"
+					},
+					{
+						"value": "maybe",
+						"label": "Maybe"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "error",
+			"label": "Required, unanswered",
+			"description": "A dental clinic's booking form after a submit with no time of day chosen: the error sits under the options and every radio is described by it.",
+			"props": {
+				"legend": "Preferred appointment time",
+				"name": "time-of-day",
+				"required": true,
+				"description": "Northside Dental opens 8 am to 7 pm, Monday to Saturday.",
+				"error": "Choose a time of day so we can offer you a slot.",
+				"options": [
+					{
+						"value": "morning",
+						"label": "Morning",
+						"meta": "8 am to 12 pm"
+					},
+					{
+						"value": "afternoon",
+						"label": "Afternoon",
+						"meta": "12 to 4 pm"
+					},
+					{
+						"value": "evening",
+						"label": "Evening",
+						"meta": "4 to 7 pm"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "disabled",
+			"label": "One unavailable option",
+			"description": "Same-day courier is unavailable to this postcode: faded, skipped by arrow keys, with the reason in its description.",
+			"props": {
+				"legend": "Delivery speed",
+				"name": "delivery",
+				"value": "express",
+				"options": [
+					{
+						"value": "standard",
+						"label": "Standard",
+						"description": "Arrives Thu 29 Oct to Mon 2 Nov.",
+						"meta": "Free"
+					},
+					{
+						"value": "express",
+						"label": "Express",
+						"description": "Arrives Wed 28 Oct if you order by 2 pm.",
+						"meta": "$9.00"
+					},
+					{
+						"value": "courier",
+						"label": "Same-day courier",
+						"description": "Not available to 3220. Courier runs to inner suburbs only.",
+						"meta": "$18.00",
+						"disabled": true
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "long",
+			"label": "Long translated labels",
+			"description": "German delivery options: long compound words, a label that wraps to three lines at 360 px, and a note that holds its line.",
+			"props": {
+				"legend": "Versandart für Ihre Bestellung",
+				"name": "versand",
+				"value": "standard",
+				"required": true,
+				"requiredLabel": "Pflichtfeld",
+				"options": [
+					{
+						"value": "standard",
+						"label": "Standardversand mit Sendungsverfolgung und Zustellbenachrichtigung",
+						"description": "Zustellung voraussichtlich Donnerstag, 29. Oktober, bis Montag, 2. November.",
+						"meta": "Kostenlos"
+					},
+					{
+						"value": "express",
+						"label": "Expresszustellung am nächsten Werktag",
+						"description": "Bei Bestellung bis 14 Uhr. Lieferung an Packstationen nicht möglich.",
+						"meta": "9,00 €"
+					},
+					{
+						"value": "pickup",
+						"label": "Abholung in der Rösterei Kreuzberg",
+						"meta": "Kostenlos"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "many",
+			"label": "Many options",
+			"description": "A swim school's term enrolment: seven class times, each named by day and time, and one full Saturday class disabled with the reason.",
+			"props": {
+				"legend": "Class time",
+				"name": "class-time",
+				"value": "wed-1600",
+				"description": "Term 4 runs ten weeks from Mon 12 Oct. Classes are 30 minutes.",
+				"options": [
+					{
+						"value": "mon-1600",
+						"label": "Monday, 4:00 pm"
+					},
+					{
+						"value": "mon-1630",
+						"label": "Monday, 4:30 pm"
+					},
+					{
+						"value": "tue-1600",
+						"label": "Tuesday, 4:00 pm"
+					},
+					{
+						"value": "wed-1600",
+						"label": "Wednesday, 4:00 pm"
+					},
+					{
+						"value": "thu-1700",
+						"label": "Thursday, 5:00 pm"
+					},
+					{
+						"value": "sat-0900",
+						"label": "Saturday, 9:00 am",
+						"description": "Class full. Ask at reception about the waitlist.",
+						"disabled": true
+					},
+					{
+						"value": "sat-0930",
+						"label": "Saturday, 9:30 am"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "empty",
+			"label": "No options",
+			"description": "An empty options list renders the legend and help line only, so a list that loads later has its question in place.",
+			"props": {
+				"legend": "Pickup location",
+				"name": "pickup",
+				"description": "Locations near you appear here.",
+				"options": []
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Hebrew delivery options in a right-to-left page: the radios sit on the right, the notes on the left.",
+			"props": {
+				"legend": "מהירות משלוח",
+				"name": "delivery",
+				"value": "standard",
+				"required": true,
+				"requiredLabel": "חובה",
+				"errorPrefix": "שגיאה:",
+				"options": [
+					{
+						"value": "standard",
+						"label": "רגיל",
+						"description": "יגיע בין יום חמישי 29.10 ליום שני 2.11.",
+						"meta": "חינם"
+					},
+					{
+						"value": "express",
+						"label": "אקספרס",
+						"description": "יגיע ביום רביעי 28.10 בהזמנה עד 14:00.",
+						"meta": "₪35"
+					}
+				]
+			},
+			"simulated": false
+		}
+	]
+}

@@ -1,0 +1,244 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_toggle_button_01",
+	"slug": "toggle-button-01",
+	"aliases": [],
+	"title": "Toggle button",
+	"description": "A button that holds an on or off state with aria-pressed and a label that never changes. Off is a quiet outlined surface; on fills with the accent and its leading mark fills and ticks, so the state reads in shape as well as colour.",
+	"version": "1.0.0",
+	"status": "published",
+	"publishedAt": "2026-10-21T23:47:39Z",
+	"updatedAt": "2026-10-22",
+	"editorialOrder": 520,
+	"primaryCategoryId": "buttons",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C256"],
+	"tags": ["button", "toggle", "aria-pressed", "toolbar", "favourite", "view-options"],
+	"search": {
+		"useCases": [
+			"Turn a view option on and off in an app toolbar: show grid, show today, show weekends",
+			"Make Bold, Italic and Underline toggles for a small text editor",
+			"Let a visitor save a product, recipe or listing to their favourites",
+			"Filter a search with on-or-off options that stay visible as buttons"
+		],
+		"synonyms": [
+			"toggle button",
+			"pressed button",
+			"aria-pressed",
+			"stateful button",
+			"on off button",
+			"favourite button",
+			"ToggleButton",
+			"toggle"
+		],
+		"features": [
+			"Native button with aria-pressed=\"true\" or \"false\" and a constant label",
+			"Pressed state shown by fill, edge and a mark that fills and ticks, not by colour alone",
+			"bind:pressed or pressed with onPressedChange; the callback never fires while disabled",
+			"Icon snippet receives the pressed state, so a star or heart can swap to a filled glyph",
+			"Icon-only mode uses the label as aria-label",
+			"sm 32 px and md 36 px, growing to 44 px on touch screens; the width never moves when it flips",
+			"Server render reflects the initial state, so nothing flashes on hydration",
+			"Neutral and blue palettes through six CSS variables; no runtime dependencies"
+		]
+	},
+	"source": {
+		"entry": "source/ToggleButton.svelte",
+		"files": ["source/ToggleButton.svelte"],
+		"roles": {
+			"source/ToggleButton.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/toggle-button-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": true
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass a label and bind pressed (or pass pressed with onPressedChange). It renders a native button with aria-pressed that flips on click, Enter and Space. It does not store the state anywhere, group with sibling toggles into a single or multiple choice, render a link, or act as a settings switch; use a toggle group for exclusive choices and a switch for a setting that takes effect at once.",
+		"example": "<script lang=\"ts\">\n\timport ToggleButton from '$lib/components/toggle-button-01/ToggleButton.svelte';\n\n\tlet showGrid = $state(true);\n\tlet favourite = $state(false);\n</script>\n\n{#snippet star(on: boolean)}\n\t<svg viewBox=\"0 0 16 16\" fill=\"none\">\n\t\t<path\n\t\t\td=\"m8 2.25 1.75 3.6 3.95.55-2.87 2.77.7 3.93L8 11.22 4.47 13.1l.7-3.93L2.3 6.4l3.95-.55z\"\n\t\t\tfill={on ? 'currentColor' : 'none'}\n\t\t\tstroke=\"currentColor\"\n\t\t\tstroke-width=\"1.5\"\n\t\t\tstroke-linejoin=\"round\"\n\t\t/>\n\t</svg>\n{/snippet}\n\n<div class=\"flex items-center gap-2\">\n\t<ToggleButton label=\"Show grid\" bind:pressed={showGrid} />\n\t<ToggleButton\n\t\tlabel=\"Add to favourites\"\n\t\ticonOnly\n\t\ticon={star}\n\t\tpressed={favourite}\n\t\tonPressedChange={(next) => (favourite = next)}\n\t/>\n</div>",
+		"requiredProps": ["label"],
+		"limitations": [
+			"It does not persist the state; the consumer stores it and passes it back.",
+			"pressed is bindable. Passed without bind and without onPressedChange, the button still flips locally, and the parent's value wins again the next time it changes.",
+			"It is a single toggle. A set of toggles with single or multiple selection belongs in a toggle group, which adds arrow-key navigation.",
+			"Without an icon, a ring mark leads the label and fills with a tick when on. With an icon, the icon replaces the mark: swap it to a filled glyph when pressed so the state is not carried by fill alone.",
+			"class goes on the button, so placement utilities such as w-full or margins work; other attributes pass through, but type, aria-pressed, aria-label and onclick are owned by the component.",
+			"A blank label throws when the component is created, so an unnamed toggle fails in development instead of shipping."
+		]
+	},
+	"props": [
+		{
+			"name": "pressed",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Current state, rendered as aria-pressed. $bindable: use bind:pressed, or pass it with onPressedChange."
+		},
+		{
+			"name": "onPressedChange",
+			"type": "(pressed: boolean) => void",
+			"required": false,
+			"description": "Called with the new state after every click, Enter or Space. Never called while disabled."
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"required": true,
+			"description": "The visible label, or the aria-label when iconOnly is set. Must not be blank. Keep it the same in both states: 'Show grid', not 'Hide grid'."
+		},
+		{
+			"name": "iconOnly",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Hide the label visually and use it as the aria-label, for a square 32 or 36 px toggle. Pass an icon with it."
+		},
+		{
+			"name": "icon",
+			"type": "Snippet<[boolean]>",
+			"required": false,
+			"description": "Leading icon, decorative, in place of the ring mark. Receives the pressed state, so it can swap to a filled glyph. Inline SVG with currentColor, sized 14 px at sm and 16 px at md, and 16 px in an icon-only square at either size."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Native disabled. The state still shows, dimmed, and onPressedChange is not called."
+		},
+		{
+			"name": "size",
+			"type": "'sm' | 'md'",
+			"required": false,
+			"default": "'md'",
+			"description": "sm is 32 px tall with 13 px text, md 36 px with 14 px text, matching action-button-01. Both grow to 44 px on coarse pointers."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes on the button, for placement such as margins, w-full or grid placement."
+		}
+	],
+	"customization": {
+		"summary": "Change the label, icon and size through props, and retone both states through six --toggle-button-* CSS variables. Hover tones are mixed from the fill and its label colour, so they follow any accent.",
+		"guide": [
+			"Accent: --toggle-button-accent is the pressed fill and the focus ring; --toggle-button-on-accent is the pressed label, icon and the filled mark. Keep the pair at 4.5:1 for the label.",
+			"Neutrals: --toggle-button-surface is the unpressed fill, --toggle-button-ink its label, --toggle-button-muted its icon and the empty ring, and --toggle-button-hairline its edge.",
+			"Worked retone for a #09090b band: --toggle-button-accent: #fafafa; --toggle-button-on-accent: #09090b; --toggle-button-surface: #18181b; --toggle-button-ink: #fafafa; --toggle-button-muted: #a1a1aa; --toggle-button-hairline: rgb(255 255 255 / 0.12).",
+			"Icons: pass a snippet that takes the pressed state and returns an inline SVG on a 16 px viewBox, outlined when off and filled when on (a star, a heart, a bookmark). Without an icon, the ring mark carries the state.",
+			"Layout: put several in a flex row with gap-2, so the two-pixel focus ring never touches the next button. In a narrow filter column, pass class=\"w-full\" and the mark stays on the start edge while a long label wraps.",
+			"Behaviour: if the action is a setting that takes effect at once and reads as on or off rather than as an action (Airplane mode, Email notifications), a switch is clearer than a toggle button."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--toggle-button-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".toggle-button"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--toggle-button-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".toggle-button"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--toggle-button-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".toggle-button"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--toggle-button-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".toggle-button"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--toggle-button-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".toggle-button"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--toggle-button-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".toggle-button"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8",
+						"onAccent": "#ffffff"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "centered"
+	},
+	"accessibility": {
+		"notes": [
+			"Follows the WAI-ARIA APG button pattern, toggle variant: a native <button type=\"button\"> with aria-pressed=\"true\" or \"false\", so Enter and Space flip it with no extra handlers.",
+			"The label is the accessible name and does not change with the state; assistive technology announces 'Show grid, toggle button, pressed'. Do not pass a label such as 'Hide grid' when on.",
+			"With iconOnly the label becomes aria-label. The mark and icon box are aria-hidden; pass a plain SVG with nothing focusable inside.",
+			"On and off differ in fill, edge and mark shape (an empty ring against a filled disc with a tick), so the state does not rely on colour. With an icon, swap it to a filled glyph when on for the same reason.",
+			"Focus shows a two-pixel ring in the accent, two pixels outside the button's radius. Keep the accent at 3:1 against the page.",
+			"Targets are 32 and 36 px, above the 24 px of WCAG 2.2 2.5.8, and grow to 44 px on coarse pointers.",
+			"Disabled uses the native attribute, which removes the button from the tab order. Explain nearby why the option is locked.",
+			"If the control is really a setting that takes effect immediately, a switch (role=\"switch\") may be clearer to users of assistive technology."
+		],
+		"knownLimitations": []
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

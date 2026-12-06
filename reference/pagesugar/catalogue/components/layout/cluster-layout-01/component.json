@@ -1,0 +1,168 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_cluster_layout_01",
+	"slug": "cluster-layout-01",
+	"aliases": [],
+	"title": "Inline cluster",
+	"description": "A wrapping flex row for tags, buttons, links and meta items. Four gap presets tuned to what they hold, start/center/end/between justification and baseline alignment. No client JavaScript.",
+	"version": "1.0.1",
+	"status": "published",
+	"publishedAt": "2026-10-01T05:26:11Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 750,
+	"primaryCategoryId": "layout",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "control",
+	"coverageIds": ["C006"],
+	"tags": ["layout", "cluster", "inline", "flex-wrap", "tags", "buttons", "wrap"],
+	"search": {
+		"useCases": [
+			"Lay out a row of tags, chips or labels that wraps onto more lines on a phone",
+			"Put a set of buttons in a form or card footer that wraps instead of overflowing at 360 px",
+			"Line up a price, its unit and a link, or a status and dates, on one text baseline"
+		],
+		"synonyms": [
+			"cluster",
+			"inline",
+			"inline stack",
+			"wrap",
+			"group",
+			"hstack",
+			"flex wrap",
+			"tag list",
+			"button group",
+			"chip row"
+		],
+		"features": [
+			"flex-wrap with a row and column gap, no negative margins",
+			"Gap presets: 4 px for avatars, 8 px for tags, 12 px for buttons, 24 px across and 12 px down for text links and meta",
+			"justify start, center, end or between; start and end follow the page direction",
+			"align start, center or baseline, for items of different sizes",
+			"Items shrink to the line and long unbroken words wrap, so nothing overflows 360 px",
+			"List semantics with as=\"ul\", kept in Safari with role=\"list\"",
+			"Every class a static string; no client JavaScript"
+		]
+	},
+	"source": {
+		"entry": "source/Cluster.svelte",
+		"files": ["source/Cluster.svelte"],
+		"roles": {
+			"source/Cluster.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/cluster-layout-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass items as children; each direct child is one item, and with as=\"ul\" each must be an li. The cluster paints nothing of its own: no colour, border, separator or empty state. It does no truncation, no overflow menu and no reordering; items always appear in source order.",
+		"example": "<script lang=\"ts\">\n\timport Cluster from '$lib/components/cluster-layout-01/Cluster.svelte';\n\n\tconst labels = ['Guest access', 'Timeline', 'Permissions', 'Q4 2026'];\n</script>\n\n<Cluster as=\"ul\" gap=\"sm\" aria-label=\"Labels\">\n\t{#each labels as label (label)}\n\t\t<li class=\"rounded-md bg-zinc-100 px-2.5 py-1 text-[13px] text-zinc-600\">{label}</li>\n\t{/each}\n</Cluster>\n\n<Cluster gap=\"md\" justify=\"end\" class=\"mt-8\">\n\t<button type=\"button\" class=\"h-11 rounded-lg px-4 text-sm font-medium ring-1 ring-black/12\">Back</button>\n\t<button type=\"submit\" class=\"h-11 rounded-lg bg-zinc-900 px-4 text-sm font-medium text-white\">Confirm booking</button>\n</Cluster>",
+		"requiredProps": ["children"],
+		"limitations": [
+			"justify=\"between\" spreads every line, a short last one included. A line with one item starts at the start edge, so a heading and one link degrade to start when they wrap; with three or more items, two left on the last line sit at opposite edges. CSS cannot detect a wrapped line, so for longer rows keep start and give the item that should push away ms-auto.",
+			"No separators. A dot or slash between items would be stranded at the start of a wrapped line; space between items does the separating instead.",
+			"No truncation and no overflow menu. Every item is always shown; a row that must stay on one line is a different component.",
+			"Each direct child gets min-width: 0 and max-width: 100%, so it can shrink to the line, and the cluster sets overflow-wrap: break-word, which its items inherit. That wraps a long word in plain text. Text inside a nested flex or grid item inside the child needs its own min-w-0, and an item with white-space: nowrap or a fixed width still overflows.",
+			"An empty cluster renders an empty element. Render your own empty state instead of the cluster when there are no items.",
+			"Gaps are fixed per preset and do not step up with the viewport. For another gap, add a preset to the GAP map in the script; a second gap class passed through class conflicts with the preset rather than replacing it."
+		]
+	},
+	"props": [
+		{
+			"name": "gap",
+			"type": "'xs' | 'sm' | 'md' | 'lg'",
+			"required": false,
+			"default": "'md'",
+			"description": "Space between items: 4 px (avatars, icon buttons), 8 px (tags, chips), 12 px (buttons), or 24 px across and 12 px down (text links and meta)."
+		},
+		{
+			"name": "justify",
+			"type": "'start' | 'center' | 'end' | 'between'",
+			"required": false,
+			"default": "'start'",
+			"description": "Where items sit along each line. start and end follow the page direction. between spreads each line to both edges; a line with one item starts at the start edge."
+		},
+		{
+			"name": "align",
+			"type": "'start' | 'center' | 'baseline'",
+			"required": false,
+			"default": "'center'",
+			"description": "How items of different heights line up within a line. baseline sets their first lines of text on one baseline."
+		},
+		{
+			"name": "as",
+			"type": "'div' | 'ul'",
+			"required": false,
+			"default": "'div'",
+			"description": "Element to render. ul adds list-style: none and role=\"list\" (not overridable) so Safari keeps list semantics; its children must be li."
+		},
+		{
+			"name": "class",
+			"type": "ClassValue",
+			"required": false,
+			"description": "Extra classes on the cluster element, for margins or a width cap."
+		},
+		{
+			"name": "children",
+			"type": "Snippet",
+			"required": true,
+			"description": "The items. Each direct child is one item."
+		}
+	],
+	"customization": {
+		"summary": "The cluster has no colours or surfaces, so it declares no tokens. Change layout through props; anything else (aria-label, id, data attributes) passes through to the element.",
+		"guide": [
+			"Pick the gap by what the cluster holds: xs for avatars and icon buttons, sm for tags, md for buttons, lg for text links and meta.",
+			"Mixed sizes on one line (a large price and its unit, a heading and a link): set align=\"baseline\".",
+			"A heading with one action pushed to the far edge: justify=\"between\". With three or more items, keep start and give the item that should push away ms-auto.",
+			"Other gaps: add a preset to the GAP map at the top of the script as one complete class string, for example xl: 'gap-x-8 gap-y-4', and add it to the gap prop's type. Passing a second gap class through class conflicts with the preset rather than replacing it.",
+			"Labelling: with as=\"ul\", pass aria-label or aria-labelledby so the list has a name."
+		],
+		"tokens": []
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "default",
+		"variants": [
+			{
+				"id": "default",
+				"label": "Default",
+				"overrides": {}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "full-width-section"
+	},
+	"accessibility": {
+		"notes": [
+			"Items render in source order: no row-reverse and no order utilities, so reading order, tab order and visual order match. Under dir=\"rtl\" the row mirrors on its own.",
+			"as=\"ul\" renders a list with role=\"list\", because Safari drops list semantics from a ul whose list-style is none. Name it with aria-label or aria-labelledby when the page has more than one.",
+			"The cluster is not interactive and adds no roles beyond the list. Buttons, links, focus styles and touch target sizes inside it are the consumer's; the md preset's 12 px gap keeps 44 px buttons from touching.",
+			"A div cluster is a generic element: an aria-label on it names nothing. Add role=\"group\" with the label when the items form a named group, such as a set of related buttons."
+		],
+		"knownLimitations": [
+			"No keyboard navigation between items; they are reached with Tab in the usual way. A toolbar with arrow keys is a different pattern."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

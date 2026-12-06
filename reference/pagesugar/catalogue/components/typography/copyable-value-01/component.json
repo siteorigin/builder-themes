@@ -1,0 +1,340 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_copyable_value_01",
+	"slug": "copyable-value-01",
+	"aliases": [],
+	"title": "Copyable value",
+	"description": "One value such as an order number, API key or wallet address with a Copy button attached, a polite confirmation, middle truncation that never changes what is copied, and an optional mask with a Show toggle.",
+	"version": "1.0.0",
+	"status": "published",
+	"publishedAt": "2026-10-21T22:13:23Z",
+	"updatedAt": "2026-10-21",
+	"editorialOrder": 620,
+	"primaryCategoryId": "typography",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C248"],
+	"tags": [
+		"copy",
+		"clipboard",
+		"identifier",
+		"api-key",
+		"order-number",
+		"truncation",
+		"mask",
+		"receipt"
+	],
+	"search": {
+		"useCases": [
+			"Show an order or invoice number on a receipt with a one-click copy",
+			"Let developers copy a workspace ID, publishable key or masked secret key from a settings page",
+			"Display a long wallet address or hash shortened in the middle, while copying the full value",
+			"Hand out a discount, coupon or invite code people paste somewhere else",
+			"Put a copyable ID inside a details list or table row with the inline layout"
+		],
+		"synonyms": [
+			"copy to clipboard",
+			"clipboard copy",
+			"copy button",
+			"copy field",
+			"snippet",
+			"copyable text",
+			"api key field",
+			"copy code"
+		],
+		"features": [
+			"Value and Copy button as one boxed field, or inline in a row with a small icon button",
+			"Copy mark turns into a check and the label into Copied at the same width; nothing moves",
+			"Polite live region announces Copied or the failure; one line is held for the failure message",
+			"Falls back to execCommand when the Clipboard API is missing, then selects the value for a manual copy",
+			"Middle truncation by CSS: the ellipsis is never copied and screen readers hear the whole value",
+			"Mask with a Show toggle (aria-pressed); masked dots are hidden from assistive technology",
+			"Monospace or proportional, tabular figures, value kept left to right on right-to-left pages",
+			"Confirmation resets after 2 seconds, timer cleared on unmount; no dependencies"
+		]
+	},
+	"source": {
+		"entry": "source/CopyableValue.svelte",
+		"files": ["source/CopyableValue.svelte", "source/copy-text.ts"],
+		"roles": {
+			"source/CopyableValue.svelte": "entry",
+			"source/copy-text.ts": "helper"
+		},
+		"suggestedDirectory": "src/lib/components/copyable-value-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": true
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass a label and the value; the component renders it as selectable text with a Copy button that writes exactly that value, confirms in place and announces the result. Masking only hides the value on screen: it is still in the page source and the DOM, so never use it to protect a secret the viewer should not have. It does not generate, rotate or fetch keys.",
+		"example": "<script lang=\"ts\">\n\timport CopyableValue from '$lib/components/copyable-value-01/CopyableValue.svelte';\n</script>\n\n<div class=\"max-w-sm\">\n\t<CopyableValue label=\"Order number\" value=\"HAL-2026-08417\" />\n\t<CopyableValue\n\t\tlabel=\"API key\"\n\t\tvalue=\"hlc_live_4fT9kQ2mX8vR1nB7cW3zP6\"\n\t\tmono\n\t\tmask\n\t\tonCopy={({ ok }) => console.log(ok ? 'copied' : 'copy failed')}\n\t/>\n</div>",
+		"requiredProps": ["value", "label"],
+		"limitations": [
+			"Copying needs JavaScript. Before hydration, or with scripts off, the value is still ordinary text that can be selected and copied by hand.",
+			"Browsers only allow clipboard writes from a user action on a secure (https or localhost) page. Elsewhere the execCommand fallback is tried, and if that is blocked too the failure message shows and the value is selected.",
+			"Masking is visual only. The value is in the HTML and the DOM, and Copy writes it without revealing it.",
+			"Middle truncation is by width: the start shortens with an ellipsis and the last tailLength characters stay. Pass display for a fixed short form instead; manual selection then copies the display text.",
+			"The boxed layout lays out the failure message invisibly from the first render, so a failure moves nothing below. The inline layout keeps its row compact: a copy shows a check in the button, and a failure adds its message on a line under the row.",
+			"A revealed masked value is shown whole on one line that scrolls sideways (and takes keyboard focus to scroll), rather than truncated."
+		]
+	},
+	"props": [
+		{
+			"name": "value",
+			"type": "string",
+			"required": true,
+			"description": "The exact text written to the clipboard. An empty string shows emptyLabel and disables Copy."
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"required": true,
+			"description": "Names the value and both buttons: 'Copy {label}' and 'Show {label}'. Visible unless hideLabel is set."
+		},
+		{
+			"name": "display",
+			"type": "string",
+			"required": false,
+			"description": "Shown instead of value when they differ, such as a shortened form. Copy still writes value, and screen readers hear value."
+		},
+		{
+			"name": "mono",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Monospace type for identifiers, keys and addresses."
+		},
+		{
+			"name": "mask",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Shows dots and a Show toggle (aria-pressed). Revealed, the value is shown whole on one line that scrolls. Visual only: the value is still in the page."
+		},
+		{
+			"name": "revealed",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Whether a masked value is showing. Bindable."
+		},
+		{
+			"name": "layout",
+			"type": "'boxed' | 'inline'",
+			"required": false,
+			"default": "'boxed'",
+			"description": "'boxed' sets the value in a field with Copy attached; 'inline' runs it in a row of text with a small icon button."
+		},
+		{
+			"name": "truncate",
+			"type": "'middle' | 'end' | 'wrap'",
+			"required": false,
+			"default": "'middle'",
+			"description": "How a value too long for its width shortens. 'middle' keeps the start and the last tailLength characters; 'wrap' breaks it across lines."
+		},
+		{
+			"name": "tailLength",
+			"type": "number",
+			"required": false,
+			"default": "6",
+			"description": "Characters kept at the end when truncate is 'middle'."
+		},
+		{
+			"name": "hideLabel",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Keep the label for assistive technology only, when the row or heading already names the value."
+		},
+		{
+			"name": "copyLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Copy'",
+			"description": "Visible button text and the start of its accessible name."
+		},
+		{
+			"name": "copiedLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Copied'",
+			"description": "Confirmation after a successful copy, shown in the button (and in its name) and announced."
+		},
+		{
+			"name": "failedLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Copy failed. Copy the text manually.'",
+			"description": "Message after a failed copy, shown under the field and announced. The value is selected when it is visible."
+		},
+		{
+			"name": "emptyLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Not available yet'",
+			"description": "Shown in the field, muted, when value is empty, such as a tracking number not issued yet."
+		},
+		{
+			"name": "showLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Show'",
+			"description": "Start of the reveal toggle's name: 'Show {label}'."
+		},
+		{
+			"name": "hiddenLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Hidden'",
+			"description": "Read by screen readers in place of a masked value."
+		},
+		{
+			"name": "resetAfter",
+			"type": "number",
+			"required": false,
+			"default": "2000",
+			"description": "Milliseconds before Copied returns to rest; 0 keeps it. A failure stays until the next attempt."
+		},
+		{
+			"name": "valueDir",
+			"type": "'ltr' | 'rtl' | 'auto'",
+			"required": false,
+			"default": "'ltr'",
+			"description": "Direction of the value itself. Identifiers stay left to right on a right-to-left page."
+		},
+		{
+			"name": "onCopy",
+			"type": "(result: { ok: boolean }) => void",
+			"required": false,
+			"description": "Called after every copy attempt with whether the text reached the clipboard."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes on the root, for placement."
+		}
+	],
+	"customization": {
+		"summary": "Change every word through props and retone the field through six --copyable-value-* CSS variables. The well, hover and press fills are mixed from surface and ink, so they follow any retone.",
+		"guide": [
+			"Accent: --copyable-value-accent colours the focus ring and the Copied check. The blue palette sets it to #1d4ed8; keep it at 3:1 against the surface.",
+			"Danger: --copyable-value-danger colours the failure mark and message. The default is red-700 (6.5:1 on white).",
+			"Neutrals: --copyable-value-ink is the label, value and button text, --copyable-value-muted the inline label and icon buttons, --copyable-value-hairline the field's edge and the divider before each button, --copyable-value-surface the button fill (the value well is surface mixed 3% toward ink).",
+			"Worked retone for a #09090b band: --copyable-value-surface: #18181b; --copyable-value-ink: #fafafa; --copyable-value-muted: #a1a1aa; --copyable-value-hairline: rgb(255 255 255 / 0.12); --copyable-value-accent: #fafafa; --copyable-value-danger: #f87171.",
+			"Cream page such as a bakery's #fbf7f0: set --copyable-value-surface: #fffdf9 and leave the hairline alone; it is alpha black, so it tints with the page.",
+			"Width: the boxed field fills its container. Put it in a max-w-sm or max-w-md column, or a grid cell; stack several with a 12 px gap (the held message line adds the rest).",
+			"Inline: use layout 'inline' inside a details list, table cell or sentence, and hideLabel when the row already names the value.",
+			"Long values: keep truncate 'middle' for hashes and addresses, raise tailLength when the end is what people check, or use 'wrap' for links people should read in full.",
+			"Languages: translate copyLabel, copiedLabel, failedLabel, showLabel and hiddenLabel with the page. Keep valueDir 'ltr' for identifiers on right-to-left pages."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--copyable-value-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".copyable-value"
+				}
+			},
+			{
+				"key": "danger",
+				"publicVariable": "--copyable-value-danger",
+				"localVariable": "--_danger",
+				"targets": {
+					"light": ".copyable-value"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--copyable-value-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".copyable-value"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--copyable-value-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".copyable-value"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--copyable-value-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".copyable-value"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--copyable-value-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".copyable-value"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue confirmation",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "centered"
+	},
+	"accessibility": {
+		"notes": [
+			"The root is a group named by the label, which stays in the accessibility tree when hideLabel hides it visually.",
+			"The Copy button is named 'Copy {label}' (copyLabel then label), and 'Copied {label}' while the boxed button shows Copied, so the name always starts with the visible text. Focus stays on it after a copy.",
+			"A polite role=status region is in the page from the first render; it announces copiedLabel or failedLabel after each attempt, and a second copy is announced again.",
+			"Success is a check mark and the word Copied, and failure an icon and a sentence, never colour alone.",
+			"Middle-truncated or display text is hidden from assistive technology and the whole value is read from a visually hidden copy, which is excluded from manual selection so a drag-copy is not doubled.",
+			"A masked value is hidden from assistive technology, which hears hiddenLabel; the Show toggle keeps one name and reports its state with aria-pressed.",
+			"Buttons are 40 px tall in the boxed field (44 px on touch screens) and 28 px inline (44 px on touch screens), with a two-pixel accent focus ring.",
+			"Your responsibility: do not rely on mask to keep a value secret, and translate the labels with the page."
+		],
+		"knownLimitations": []
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

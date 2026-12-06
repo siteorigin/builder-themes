@@ -1,0 +1,267 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_download_link_01",
+	"slug": "download-link-01",
+	"aliases": [],
+	"title": "Download link",
+	"description": "A native download link that shows the file's name, format and size before the click, as a list row, a card with a description or a filled button. A document tile carries the format; rows divide themselves inside a list.",
+	"version": "1.0.0",
+	"status": "published",
+	"publishedAt": "2026-10-22T00:43:28Z",
+	"updatedAt": "2026-10-22",
+	"editorialOrder": 520,
+	"primaryCategoryId": "buttons",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C261"],
+	"tags": ["download", "file", "attachment", "pdf", "link", "resources", "release-assets"],
+	"search": {
+		"useCases": [
+			"Offer a brochure, whitepaper or price list as a PDF with its size shown before the download",
+			"List release assets (installers, archives, checksums) with format and size on each row",
+			"Put the forms a patient or customer must print on a page as a divided list",
+			"Feature a guide as a card with a one-line description and its file size",
+			"Make a price list download the one primary button under a short pitch",
+			"Link a previewable PDF that opens in a new tab instead of downloading"
+		],
+		"synonyms": [
+			"download button",
+			"file download",
+			"attachment",
+			"file link",
+			"download list",
+			"resources list",
+			"release assets",
+			"document link",
+			"pdf link"
+		],
+		"features": [
+			"Native <a download> with an optional suggested filename; no JavaScript",
+			"Document tile showing the format in small capitals, or text lines when no format is given",
+			"Meta line of format and size in tabular numerals, with no empty separators",
+			"Accessible name reads 'title, PDF, 2.4 MB'; the description is attached as a description",
+			"Row, card and filled button treatments from one prop",
+			"Rows inside a <ul> draw inset hairlines that step aside next to a hovered row",
+			"newTab opens the file in a new tab, swaps the glyph and says so in text",
+			"Long titles wrap and the tile and glyph stay level with the first line"
+		]
+	},
+	"source": {
+		"entry": "source/DownloadLink.svelte",
+		"files": ["source/DownloadLink.svelte"],
+		"roles": {
+			"source/DownloadLink.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/download-link-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass href and a human-readable title, plus the format and size you already know. It renders one native <a download>, so the browser's own download handling, link copying and context menu all work with no script. It does not measure the file, detect its format, check that the URL exists, gate the download behind a form or track it. Wrap several rows in a <ul> with one <li> each for a divided list.",
+		"example": "<script lang=\"ts\">\n\timport DownloadLink from '$lib/components/download-link-01/DownloadLink.svelte';\n</script>\n\n<ul>\n\t<li>\n\t\t<DownloadLink\n\t\t\thref=\"/files/product-brochure-2026.pdf\"\n\t\t\ttitle=\"2026 product brochure\"\n\t\t\tfilename=\"product-brochure-2026.pdf\"\n\t\t\tformat=\"PDF\"\n\t\t\tsize=\"2.4 MB\"\n\t\t/>\n\t</li>\n\t<li>\n\t\t<DownloadLink href=\"/files/price-list.xlsx\" title=\"Price list\" format=\"XLSX\" size=\"48 KB\" />\n\t</li>\n</ul>\n\n<DownloadLink\n\thref=\"/files/price-list.pdf\"\n\ttitle=\"Download the price list\"\n\tformat=\"PDF\"\n\tsize=\"640 KB\"\n\tvariant=\"button\"\n/>",
+		"requiredProps": ["href", "title"],
+		"limitations": [
+			"Browsers honour the download attribute (and filename) only for same-origin URLs, blob: and data: URLs. A cross-origin file, such as one on a CDN or object storage, opens or navigates as a normal link unless its server sends Content-Disposition: attachment.",
+			"format and size are shown as given. Pass a pre-formatted size such as '2.4 MB', not a byte count.",
+			"The divided list needs each row to be the direct child of an <li>; the <ul> and any panel around it are yours to style.",
+			"The button treatment ignores description. Use one button per view; use rows for several files.",
+			"Formats longer than six characters overflow the tile; the meta line still shows them in full."
+		]
+	},
+	"props": [
+		{
+			"name": "href",
+			"type": "string",
+			"required": true,
+			"description": "File URL. Same-origin for the download attribute to take effect."
+		},
+		{
+			"name": "title",
+			"type": "string",
+			"required": true,
+			"description": "Human-readable name, such as '2026 product brochure'. Wraps; never truncated."
+		},
+		{
+			"name": "filename",
+			"type": "string",
+			"required": false,
+			"description": "Suggested saved filename, set as the download attribute's value. Omitted, the attribute is present and empty, so the browser names the file."
+		},
+		{
+			"name": "format",
+			"type": "string",
+			"required": false,
+			"description": "Display format, such as 'PDF'. Shown in the tile and the meta line, and read in the link's name."
+		},
+		{
+			"name": "size",
+			"type": "string",
+			"required": false,
+			"description": "Pre-formatted size, such as '2.4 MB'. Shown in the meta line and read in the link's name."
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"required": false,
+			"description": "One line under the title in the row and card treatments, attached to the link with aria-describedby. The button ignores it."
+		},
+		{
+			"name": "variant",
+			"type": "'row' | 'button' | 'card'",
+			"required": false,
+			"default": "'row'",
+			"description": "row for lists, card for a featured file in a grid, button for one primary download."
+		},
+		{
+			"name": "newTab",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Open the file in a new tab instead of downloading it, for previewable PDFs. Drops the download attribute, adds target=\"_blank\" with noopener and noreferrer, and shows and reads newTabText."
+		},
+		{
+			"name": "newTabText",
+			"type": "string",
+			"required": false,
+			"default": "'Opens in new tab'",
+			"description": "The words that announce a new tab. Translate it with the page. A blank value falls back to the default."
+		},
+		{
+			"name": "rel",
+			"type": "string",
+			"required": false,
+			"description": "rel tokens, kept alongside the noopener and noreferrer a new tab adds."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes for placement."
+		}
+	],
+	"customization": {
+		"summary": "Pick a treatment per context and retone through six --download-link-* CSS variables. Hover fills, the tile outline and the button's hover are mixed from them, so they follow any palette.",
+		"guide": [
+			"Treatment: row in lists and resource panels, card for two or three featured files in a grid, button for the single download a section exists to offer.",
+			"Accent: --download-link-accent colours the format in the tile, the glyph on hover, the focus ring and the button fill. Keep it at 4.5:1 on the page; --download-link-on-accent is the button's label.",
+			"Neutrals: --download-link-ink is the title, --download-link-muted the meta line, the description and the glyph at rest, --download-link-hairline the list dividers and card edge, --download-link-surface the card and tile fill.",
+			"Worked retone for a #09090b band: --download-link-accent: #fafafa; --download-link-on-accent: #09090b; --download-link-ink: #fafafa; --download-link-muted: #a1a1aa; --download-link-hairline: rgb(255 255 255 / 0.1); --download-link-surface: #18181b.",
+			"A divided list: <ul> with one <li> per row. Put the list in a panel with 4 px of padding and a 12 px radius so the rows' 8 px hover fill nests concentrically.",
+			"Cards in a grid: give each <li> display: flex (or the grid stretch) so cards in one row share a height and their meta lines align at the foot.",
+			"Cross-origin files: serve them with Content-Disposition: attachment; filename=\"…\", or proxy them through your own origin, if they must download rather than open."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--download-link-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".download-link"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--download-link-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".download-link"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--download-link-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".download-link"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--download-link-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".download-link"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--download-link-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".download-link"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--download-link-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".download-link"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8",
+						"onAccent": "#ffffff"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "centered"
+	},
+	"accessibility": {
+		"notes": [
+			"A native <a href download>: Enter follows it, it sits in the tab order, and the browser's download handling and context menu work without script.",
+			"The accessible name is the title followed by the format and size, comma-separated, such as '2026 product brochure, PDF, 2.4 MB'. Parts not supplied are left out, so no empty separator is read.",
+			"The visible meta line (joined with middle dots) and the format in the tile are aria-hidden, so the format is not announced twice.",
+			"If you set aria-label or aria-labelledby, the format, size and new-tab note are appended to it, so an override never drops them. Your own aria-describedby is kept beside the description.",
+			"description is attached with aria-describedby rather than added to the name, so the name stays short in a list of links.",
+			"newTab adds newTabText to both the meta line and the name, so a new tab is announced in words, not only by the glyph.",
+			"Focus shows a two-pixel accent ring with a two-pixel offset that follows each treatment's radius. Rows are at least 68 px tall and the button grows to 44 px on touch screens.",
+			"Default colours: ink #18181b and muted #52525b clear 7:1 on white. The button's label and meta line are on-accent at full strength, so they clear 4.5:1 on the neutral and blue accents at rest and on hover. Keep a retoned accent at 4.5:1 on the page and 3:1 for the focus ring.",
+			"Write titles that make sense out of context ('2026 product brochure', not 'Download'), because a screen reader's links list reads them alone."
+		],
+		"knownLimitations": [
+			"The download attribute is ignored for cross-origin URLs, which then open or navigate as ordinary links; the component cannot detect this."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

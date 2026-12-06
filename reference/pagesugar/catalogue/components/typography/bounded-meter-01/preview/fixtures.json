@@ -1,0 +1,414 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Workspace usage",
+			"description": "Storage on a Halcyon Team usage panel, beside automation runs nearing their monthly limit and guests well inside theirs. The track is cut at each warning threshold.",
+			"props": {
+				"label": "File storage",
+				"value": 7.2,
+				"max": 10,
+				"low": 8,
+				"high": 9.5,
+				"optimum": 0,
+				"valueText": "7.2 GB of 10 GB",
+				"regionLabels": {
+					"suboptimal": "Nearly full",
+					"critical": "Full"
+				},
+				"markers": true,
+				"description": "Attachments and exports across every board.",
+				"scene": {
+					"title": "Usage this cycle",
+					"intro": "Halcyon Team, 14 seats. Runs reset on 1 November; storage and guests carry over.",
+					"rows": [
+						{
+							"label": "Automation runs",
+							"value": 4410,
+							"max": 5000,
+							"low": 4000,
+							"high": 4750,
+							"optimum": 0,
+							"valueText": "4,410 of 5,000",
+							"regionLabels": {
+								"suboptimal": "Near limit",
+								"critical": "Almost out"
+							},
+							"markers": true,
+							"description": "Resets on 1 November."
+						},
+						{
+							"label": "Guests",
+							"value": 9,
+							"max": 25,
+							"low": 20,
+							"high": 24,
+							"optimum": 0,
+							"valueText": "9 of 25",
+							"regionLabels": {
+								"suboptimal": "Nearly full",
+								"critical": "Full"
+							},
+							"markers": true,
+							"description": "Clients who read and comment without a paid seat."
+						}
+					]
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "optimum-high",
+			"label": "Password strength (high is good)",
+			"description": "Optimum above high, as for a password score: the top region is good and the bottom one critical. Value below the bar.",
+			"props": {
+				"label": "Password strength",
+				"value": 3,
+				"min": 0,
+				"max": 4,
+				"low": 2,
+				"high": 3,
+				"optimum": 4,
+				"valueText": "Score 3 of 4",
+				"regionLabels": {
+					"optimum": "Strong",
+					"suboptimal": "Fair",
+					"critical": "Weak"
+				},
+				"markers": true,
+				"placement": "below",
+				"description": "Four unrelated words make a strong passphrase.",
+				"scene": {
+					"title": "Choose a password",
+					"intro": "You sign in to Halcyon with this on every device."
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "critical",
+			"label": "Critical: 98% of quota",
+			"description": "Automation runs past the high threshold, in the even-less-good region.",
+			"props": {
+				"label": "Automation runs",
+				"value": 4900,
+				"max": 5000,
+				"low": 4000,
+				"high": 4750,
+				"optimum": 0,
+				"valueText": "4,900 of 5,000",
+				"regionLabels": {
+					"suboptimal": "Near limit",
+					"critical": "Almost out"
+				},
+				"markers": true,
+				"description": "Resets on 1 November. Runs past 5,000 wait until then.",
+				"scene": {
+					"title": "Automation usage",
+					"intro": "Halcyon Team, billed monthly. Runs count every rule that fires."
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "at-max",
+			"label": "At max",
+			"description": "Storage exactly full: the fill meets the end of the track.",
+			"props": {
+				"label": "File storage",
+				"value": 10,
+				"max": 10,
+				"low": 8,
+				"high": 9.5,
+				"optimum": 0,
+				"valueText": "10 GB of 10 GB",
+				"regionLabels": {
+					"suboptimal": "Nearly full",
+					"critical": "Full"
+				},
+				"markers": true,
+				"description": "New uploads are paused until you free space or change plan.",
+				"scene": {
+					"title": "Storage",
+					"intro": "Halcyon Team includes 10 GB for the whole workspace."
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "clamped",
+			"label": "Clamped above max",
+			"description": "A value over max: the bar and aria-valuenow clamp to 10, while the text keeps the true figure.",
+			"props": {
+				"label": "File storage",
+				"value": 11.4,
+				"max": 10,
+				"low": 8,
+				"high": 9.5,
+				"optimum": 0,
+				"valueText": "11.4 GB of 10 GB",
+				"regionLabels": {
+					"suboptimal": "Nearly full",
+					"critical": "Over limit"
+				},
+				"markers": true,
+				"scene": {
+					"title": "Storage",
+					"intro": "Halcyon Team includes 10 GB. A large import can carry a workspace past it."
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "below-min",
+			"label": "Clamped below min",
+			"description": "Water at 22.5 °C on a 24 to 32 °C scale: the fill is empty and the middle-optimum algorithm reads it as suboptimal.",
+			"props": {
+				"label": "Main pool temperature",
+				"value": 22.5,
+				"min": 24,
+				"max": 32,
+				"low": 26,
+				"high": 29,
+				"optimum": 27.5,
+				"valueText": "22.5 °C",
+				"regionLabels": {
+					"optimum": "Comfortable",
+					"suboptimal": "Outside range"
+				},
+				"markers": true,
+				"description": "Target 26 to 29 °C. Heating came back on at 06:10.",
+				"scene": {
+					"title": "Eastside Pool, 06:30 readings",
+					"intro": "Checked before the early lane swim. Anything outside range is fixed before doors open."
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "pool",
+			"label": "Community pool (outside software)",
+			"description": "A leisure centre's morning readings. Optimum sits between low and high, so both ends warn.",
+			"props": {
+				"label": "Main pool temperature",
+				"value": 27.8,
+				"min": 24,
+				"max": 32,
+				"low": 26,
+				"high": 29,
+				"optimum": 27.5,
+				"valueText": "27.8 °C",
+				"regionLabels": {
+					"optimum": "Comfortable",
+					"suboptimal": "Outside range"
+				},
+				"markers": true,
+				"scene": {
+					"title": "Eastside Pool, 07:00 readings",
+					"intro": "Checked before the early lane swim. Anything outside range is fixed before doors open.",
+					"rows": [
+						{
+							"label": "Free chlorine",
+							"value": 1.6,
+							"min": 0,
+							"max": 5,
+							"low": 1,
+							"high": 3,
+							"optimum": 2,
+							"valueText": "1.6 ppm",
+							"regionLabels": {
+								"optimum": "In range",
+								"suboptimal": "Outside range"
+							},
+							"markers": true,
+							"description": "Target 1 to 3 ppm on a 0 to 5 ppm scale."
+						},
+						{
+							"label": "Lane bookings, 07:00 to 08:00",
+							"value": 22,
+							"max": 24,
+							"low": 18,
+							"high": 23,
+							"optimum": 0,
+							"valueText": "22 of 24 lanes",
+							"regionLabels": {
+								"suboptimal": "Filling up",
+								"critical": "Full"
+							},
+							"markers": true,
+							"description": "Unclaimed lanes free up 15 minutes before the session."
+						}
+					]
+				},
+				"description": "Target 26 to 29 °C on a 24 to 32 °C scale."
+			},
+			"simulated": false
+		},
+		{
+			"id": "thin",
+			"label": "Thin, many rows",
+			"description": "Six thin meters in one panel, storage per board, without markers.",
+			"props": {
+				"label": "Q4 roadmap",
+				"value": 2.1,
+				"max": 10,
+				"low": 8,
+				"high": 9.5,
+				"optimum": 0,
+				"valueText": "2.1 GB",
+				"size": "thin",
+				"scene": {
+					"title": "Storage by board",
+					"intro": "Each board's share of the 10 GB workspace limit.",
+					"rows": [
+						{
+							"label": "Website relaunch",
+							"value": 1.8,
+							"max": 10,
+							"low": 8,
+							"high": 9.5,
+							"optimum": 0,
+							"valueText": "1.8 GB",
+							"size": "thin"
+						},
+						{
+							"label": "Hiring",
+							"value": 1.2,
+							"max": 10,
+							"low": 8,
+							"high": 9.5,
+							"optimum": 0,
+							"valueText": "1.2 GB",
+							"size": "thin"
+						},
+						{
+							"label": "Design system",
+							"value": 0.9,
+							"max": 10,
+							"low": 8,
+							"high": 9.5,
+							"optimum": 0,
+							"valueText": "0.9 GB",
+							"size": "thin"
+						},
+						{
+							"label": "Customer research",
+							"value": 0.7,
+							"max": 10,
+							"low": 8,
+							"high": 9.5,
+							"optimum": 0,
+							"valueText": "0.7 GB",
+							"size": "thin"
+						},
+						{
+							"label": "Archive",
+							"value": 0.05,
+							"max": 10,
+							"low": 8,
+							"high": 9.5,
+							"optimum": 0,
+							"valueText": "50 MB",
+							"size": "thin"
+						}
+					]
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "empty",
+			"label": "Empty",
+			"description": "Value at min: no fill, only the track and the cuts.",
+			"props": {
+				"label": "File storage",
+				"value": 0,
+				"max": 10,
+				"low": 8,
+				"high": 9.5,
+				"optimum": 0,
+				"valueText": "0 GB of 10 GB",
+				"markers": true,
+				"description": "Nothing uploaded yet.",
+				"scene": {
+					"title": "Storage",
+					"intro": "Halcyon Team includes 10 GB for the whole workspace."
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "no-text",
+			"label": "Without value text",
+			"description": "No valueText: the meter shows and announces the rounded percentage.",
+			"props": {
+				"label": "Monthly import quota",
+				"value": 312,
+				"max": 1000,
+				"low": 800,
+				"high": 950,
+				"optimum": 0,
+				"scene": {
+					"title": "Imports",
+					"intro": "CSV and spreadsheet imports this month, across every board."
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-label",
+			"label": "Long localised label",
+			"description": "A German label that wraps at 360 px; the value moves under it rather than squeezing it.",
+			"props": {
+				"label": "Speicherplatz für Anhänge, Exporte und Versionsverläufe aller Boards",
+				"value": 8.6,
+				"max": 10,
+				"low": 8,
+				"high": 9.5,
+				"optimum": 0,
+				"valueText": "8,6 GB von 10 GB",
+				"regionLabels": {
+					"suboptimal": "Fast voll",
+					"critical": "Voll"
+				},
+				"markers": true,
+				"description": "Ältere Versionen werden nach 90 Tagen gelöscht.",
+				"lang": "de",
+				"scene": {
+					"title": "Speicher",
+					"intro": "Halcyon Team enthält 10 GB für den gesamten Workspace."
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Arabic storage meter: the fill and the threshold cuts run from the right.",
+			"props": {
+				"label": "مساحة التخزين",
+				"value": 7.2,
+				"max": 10,
+				"low": 6,
+				"high": 9.5,
+				"optimum": 0,
+				"valueText": "7.2 غيغابايت من 10",
+				"regionLabels": {
+					"suboptimal": "توشك على الامتلاء",
+					"critical": "ممتلئة"
+				},
+				"markers": true,
+				"description": "المرفقات والملفات المصدّرة في جميع اللوحات.",
+				"dir": "rtl",
+				"lang": "ar",
+				"scene": {
+					"title": "الاستخدام",
+					"intro": "تشمل خطة Halcyon Team مساحة 10 غيغابايت لمساحة العمل كلها."
+				}
+			},
+			"simulated": false
+		}
+	]
+}

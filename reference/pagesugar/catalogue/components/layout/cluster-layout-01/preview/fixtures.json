@@ -1,0 +1,78 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Three clusters on one card",
+			"description": "A Halcyon roadmap initiative. Its labels are a small-gap list; the details line above uses the large gap on a shared baseline, and the actions below use the medium gap.",
+			"props": { "gap": "sm", "as": "ul" }
+		},
+		{
+			"id": "tags",
+			"label": "Tags",
+			"description": "A bakery's loaf labels: allergens and bake times as a list with the small gap.",
+			"props": { "gap": "sm", "as": "ul" }
+		},
+		{
+			"id": "buttons",
+			"label": "Buttons, end-justified",
+			"description": "A dental clinic's booking form footer. The medium gap, pushed to the end edge; on a phone the primary wraps onto its own line, still at the end.",
+			"props": { "gap": "md", "justify": "end" }
+		},
+		{
+			"id": "baseline",
+			"label": "Baseline alignment",
+			"description": "A pool's price line: a large price, its unit and a link on one baseline, whatever their sizes.",
+			"props": { "gap": "lg", "align": "baseline" }
+		},
+		{
+			"id": "between",
+			"label": "Between, wrapping",
+			"description": "A heading and a link spread to opposite edges. When the row is too narrow, the link wraps to its own line and starts at the start edge.",
+			"props": { "gap": "md", "justify": "between", "align": "baseline" }
+		},
+		{
+			"id": "center",
+			"label": "Centred links",
+			"description": "A charity's footer links, centred with the large gap.",
+			"props": { "gap": "lg", "justify": "center", "as": "ul" }
+		},
+		{
+			"id": "avatars",
+			"label": "Extra-small gap",
+			"description": "Halcyon assignees as initials, packed with the extra-small gap and closed by a count.",
+			"props": { "gap": "xs", "as": "ul" }
+		},
+		{
+			"id": "many",
+			"label": "Many items",
+			"description": "Twenty-six labels from a Halcyon workspace. At 360 px they wrap over several lines with a ragged end edge and no overflow.",
+			"props": { "gap": "sm", "as": "ul" }
+		},
+		{
+			"id": "long-content",
+			"label": "Long unbroken items",
+			"description": "Attachments with a long filename, a URL and a 64-character checksum with no break opportunity. Each shrinks to the line and wraps inside itself rather than overflowing at 360 px.",
+			"props": { "gap": "sm", "as": "ul" }
+		},
+		{
+			"id": "single",
+			"label": "Single item",
+			"description": "One label. The gap has nothing to separate, so the cluster is the item's own size.",
+			"props": { "gap": "sm", "as": "ul" }
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "The default card in Arabic. Items fill from the right edge and the order mirrors.",
+			"props": { "gap": "sm", "as": "ul" }
+		},
+		{
+			"id": "empty",
+			"label": "Empty",
+			"description": "No labels. The page renders its own empty line instead of an empty list.",
+			"props": { "gap": "sm", "as": "ul" }
+		}
+	]
+}

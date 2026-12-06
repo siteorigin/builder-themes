@@ -1,0 +1,112 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Email notifications",
+			"description": "Halcyon's email settings: three checkboxes, two ticked, two with help text. The box stays level with each label's first line and every line of text shares one edge. Props apply to the first checkbox.",
+			"props": {
+				"label": "A card I own changes date",
+				"description": "Includes moves on the timeline and dates changed by guests.",
+				"name": "notify",
+				"value": "date-changes",
+				"checked": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "indeterminate",
+			"label": "Select-all row",
+			"description": "A select-all row over four cards with two selected, so the box shows the dash. Ticking it selects every card; the preview computes the mixed state from the rows, as a consumer would.",
+			"props": {
+				"label": "Select all 4 cards",
+				"indeterminate": true,
+				"size": "sm"
+			},
+			"simulated": false
+		},
+		{
+			"id": "description",
+			"label": "Description with a link",
+			"description": "Help text under the label with a link in it. The help text is outside the label, so the link opens without toggling the box.",
+			"props": {
+				"label": "Let guests export this board",
+				"description": "Guests can download every card as a CSV, comments included. See what guests can do.",
+				"name": "guest-export"
+			},
+			"simulated": false
+		},
+		{
+			"id": "error",
+			"label": "Required consent, unchecked",
+			"description": "A required consent line left unticked on submit: the box takes a two-pixel error edge, the message names what to do with a mark and a hidden 'Error:' prefix, and the input gets aria-invalid.",
+			"props": {
+				"label": "I agree to the Halcyon terms of service and the data processing addendum",
+				"name": "terms",
+				"value": "accepted",
+				"required": true,
+				"error": "Tick the box to agree to the terms before you create the workspace"
+			},
+			"simulated": false
+		},
+		{
+			"id": "disabled",
+			"label": "Disabled, both states",
+			"description": "Two disabled checkboxes, one ticked and one not, each with a description that says why it can't change.",
+			"props": {
+				"label": "Single sign-on with SAML",
+				"description": "Available on the Business plan, $24 per seat per month.",
+				"disabled": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-label",
+			"label": "Long label",
+			"description": "A 200-character label wrapping over several lines at 360 px. The box stays level with the first line and the text keeps one edge.",
+			"props": {
+				"label": "Send me a weekly digest of every card that changed date, every new comment on a card I own and every guest who joined one of my boards, grouped by board and sent at 08:00 on Mondays",
+				"description": "Digests skip any week with nothing to report. Unsubscribe from the footer of any digest or from notifications.halcyon.app/settings/email-digest-preferences.",
+				"checked": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "size-sm",
+			"label": "Small, in a settings panel",
+			"description": "size='sm': 16 px box and 14 px labels for a dense settings panel.",
+			"props": {
+				"label": "Show weekends on the timeline",
+				"description": "Saturdays and Sundays take a narrower column.",
+				"size": "sm",
+				"checked": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "clinic",
+			"label": "Dental clinic booking",
+			"description": "A booking form outside software: a reminder opt-in ticked and a required consent line.",
+			"props": {
+				"label": "Text me a reminder the day before my appointment",
+				"description": "One message at 9:00 from Harbour Street Dental. Reply STOP to opt out.",
+				"name": "reminder",
+				"checked": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "The email settings in Arabic. The box sits at the start of the row and the text edge follows it.",
+			"props": {
+				"label": "عند تغيير موعد بطاقة أملكها",
+				"description": "يشمل النقل على المخطط الزمني والمواعيد التي يغيّرها الضيوف.",
+				"checked": true,
+				"errorPrefix": "خطأ:"
+			},
+			"simulated": false
+		}
+	]
+}

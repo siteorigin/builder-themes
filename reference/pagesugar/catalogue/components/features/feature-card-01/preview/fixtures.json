@@ -1,0 +1,158 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "icon-card",
+			"label": "Icon card",
+			"description": "The default: a Halcyon feature with its icon, a New badge and a detail link, shown in a row beside two other Halcyon cards.",
+			"props": {
+				"title": "Timelines that follow the board",
+				"description": "Change a due date on the board and its bar moves on the timeline. Linked cards keep their order, so a late design review pushes the build behind it.",
+				"badge": "New",
+				"link": {
+					"label": "See how timelines work",
+					"href": "/features/timelines"
+				}
+			}
+		},
+		{
+			"id": "image-card",
+			"label": "Image card",
+			"description": "A framed product surface above the text; the image is cropped to 3:2 and sits in an inset frame.",
+			"props": {
+				"title": "Every deadline on one calendar",
+				"description": "The timeline lays out every board by week. Drag a bar to move a date, and the cards linked to it move too.",
+				"image": {
+					"src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22%23fafafa%22%2F%3E%3Crect%20width%3D%221200%22%20height%3D%2296%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20y%3D%2296%22%20width%3D%221200%22%20height%3D%222%22%20fill%3D%22%23e4e4e7%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%2238%22%20width%3D%22200%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%2318181b%22%2F%3E%3Crect%20x%3D%22860%22%20y%3D%2240%22%20width%3D%2272%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%22960%22%20y%3D%2240%22%20width%3D%2272%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%2352525b%22%2F%3E%3Crect%20x%3D%221060%22%20y%3D%2240%22%20width%3D%2272%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%22128%22%20width%3D%222%22%20height%3D%22672%22%20fill%3D%22%23e4e4e7%22%2F%3E%3Crect%20x%3D%22237%22%20y%3D%22128%22%20width%3D%222%22%20height%3D%22672%22%20fill%3D%22%23e4e4e7%22%2F%3E%3Crect%20x%3D%22419%22%20y%3D%22128%22%20width%3D%222%22%20height%3D%22672%22%20fill%3D%22%23e4e4e7%22%2F%3E%3Crect%20x%3D%22600%22%20y%3D%22128%22%20width%3D%222%22%20height%3D%22672%22%20fill%3D%22%23e4e4e7%22%2F%3E%3Crect%20x%3D%22781%22%20y%3D%22128%22%20width%3D%222%22%20height%3D%22672%22%20fill%3D%22%23e4e4e7%22%2F%3E%3Crect%20x%3D%22963%22%20y%3D%22128%22%20width%3D%222%22%20height%3D%22672%22%20fill%3D%22%23e4e4e7%22%2F%3E%3Crect%20x%3D%221144%22%20y%3D%22128%22%20width%3D%222%22%20height%3D%22672%22%20fill%3D%22%23e4e4e7%22%2F%3E%3Crect%20x%3D%2272%22%20y%3D%22140%22%20width%3D%2264%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%22253%22%20y%3D%22140%22%20width%3D%2264%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%22435%22%20y%3D%22140%22%20width%3D%2264%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%22616%22%20y%3D%22140%22%20width%3D%2264%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%22797%22%20y%3D%22140%22%20width%3D%2264%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%22979%22%20y%3D%22140%22%20width%3D%2264%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%22491%22%20y%3D%22176%22%20width%3D%222%22%20height%3D%22624%22%20fill%3D%22%2371717a%22%2F%3E%3Ccircle%20cx%3D%22492%22%20cy%3D%22176%22%20r%3D%226%22%20fill%3D%22%2371717a%22%2F%3E%3Crect%20x%3D%2268%22%20y%3D%22196%22%20width%3D%22339%22%20height%3D%2272%22%20rx%3D%2212%22%20fill%3D%22%23fff%22%20stroke%3D%22%23e4e4e7%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2292%22%20y%3D%22218%22%20width%3D%22170%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%233f3f46%22%2F%3E%3Crect%20x%3D%2292%22%20y%3D%22240%22%20width%3D%2295%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%22249%22%20y%3D%22308%22%20width%3D%22339%22%20height%3D%2272%22%20rx%3D%2212%22%20fill%3D%22%23f4f4f5%22%20stroke%3D%22%2352525b%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22273%22%20y%3D%22330%22%20width%3D%22170%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%2318181b%22%2F%3E%3Crect%20x%3D%22273%22%20y%3D%22352%22%20width%3D%2295%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%2371717a%22%2F%3E%3Crect%20x%3D%22431%22%20y%3D%22420%22%20width%3D%22339%22%20height%3D%2272%22%20rx%3D%2212%22%20fill%3D%22%23fff%22%20stroke%3D%22%23e4e4e7%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22455%22%20y%3D%22442%22%20width%3D%22170%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%233f3f46%22%2F%3E%3Crect%20x%3D%22455%22%20y%3D%22464%22%20width%3D%2295%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%22612%22%20y%3D%22532%22%20width%3D%22339%22%20height%3D%2272%22%20rx%3D%2212%22%20fill%3D%22%23fff%22%20stroke%3D%22%23e4e4e7%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22636%22%20y%3D%22554%22%20width%3D%22170%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%233f3f46%22%2F%3E%3Crect%20x%3D%22636%22%20y%3D%22576%22%20width%3D%2295%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%22793%22%20y%3D%22644%22%20width%3D%22339%22%20height%3D%2272%22%20rx%3D%2212%22%20fill%3D%22%23fff%22%20stroke%3D%22%23e4e4e7%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22817%22%20y%3D%22666%22%20width%3D%22170%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%233f3f46%22%2F%3E%3Crect%20x%3D%22817%22%20y%3D%22688%22%20width%3D%2295%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%23d4d4d8%22%2F%3E%3Cpath%20d%3D%22M588%20344%20h24%20v76%20h12%22%20fill%3D%22none%22%20stroke%3D%22%2371717a%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+					"alt": "",
+					"width": 1200,
+					"height": 800
+				},
+				"link": {
+					"label": "Explore the timeline",
+					"href": "/features/timelines"
+				}
+			}
+		},
+		{
+			"id": "no-media",
+			"label": "No media",
+			"description": "Title, description and link with no icon or image; no empty media wrapper renders.",
+			"props": {
+				"title": "Guest access for one board",
+				"description": "Invite a client or a contractor to a single board. They see its cards and comments, and nothing else in your workspace.",
+				"link": {
+					"label": "Read about guest access",
+					"href": "/features/guests"
+				}
+			}
+		},
+		{
+			"id": "long-title",
+			"label": "Long title",
+			"description": "A long title and description that wrap, beside two short cards, to show the links staying level at the bottom of the row.",
+			"props": {
+				"title": "Weekly summaries that land in Slack, email or both, written from what actually moved on your boards",
+				"description": "Every Monday at 9:00 Halcyon posts what shipped, what slipped and what is due this week, one line per card, with a link back to each board. Owners can mute a board or change the day in Settings → Notifications.",
+				"badge": "Beta",
+				"link": {
+					"label": "Set up summaries",
+					"href": "/features/summaries"
+				}
+			}
+		},
+		{
+			"id": "with-badge",
+			"label": "Plain with badge",
+			"description": "The plain variant: no container, the icon and badge on the page surface, as in a dense grid with dividers.",
+			"props": {
+				"title": "Audit log export",
+				"description": "Download every change to a workspace as CSV, filtered by person, board or date range. Business plans keep 400 days of history.",
+				"badge": "Business",
+				"variant": "plain",
+				"link": {
+					"label": "How exports work",
+					"href": "/features/audit-log"
+				}
+			}
+		},
+		{
+			"id": "filled",
+			"label": "Filled",
+			"description": "The filled variant: a raised fill instead of a hairline, for cards on a white page with no borders nearby.",
+			"props": {
+				"title": "Card dependencies",
+				"description": "Mark one card as blocked by another. The blocked card shows a lock until the first one is done, on the board and the timeline.",
+				"variant": "filled",
+				"link": {
+					"label": "Learn more",
+					"href": "/features/dependencies"
+				}
+			}
+		},
+		{
+			"id": "bakery",
+			"label": "Bakery",
+			"description": "A card from outside software: a bakery explaining next-day collection, beside two other services.",
+			"props": {
+				"title": "Order by 2 pm, collect tomorrow",
+				"description": "Choose loaves and pastries online before 2 pm and they are baked overnight for you. Collect from Market Street from 7 am.",
+				"link": {
+					"label": "Start an order",
+					"href": "/order"
+				}
+			}
+		},
+		{
+			"id": "generic-link",
+			"label": "Generic link label",
+			"description": "A Learn more link with no media; the title is added to the link name as visually hidden text.",
+			"props": {
+				"title": "Board templates",
+				"description": "Start a board from a template with its columns, labels and checklists already set. Save any board as a template for your team.",
+				"link": {
+					"label": "Learn more",
+					"href": "/features/templates"
+				}
+			}
+		},
+		{
+			"id": "minimal",
+			"label": "Title and description",
+			"description": "Only the two required props: no media, badge or link.",
+			"props": {
+				"title": "Calendar sync",
+				"description": "Due dates appear in Google Calendar or Outlook as all-day events, and update when the card moves."
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Arabic copy in a right-to-left container; the badge and arrow mirror and tracking resets.",
+			"props": {
+				"title": "جداول زمنية تتبع اللوحة",
+				"description": "غيّر تاريخ الاستحقاق على اللوحة فيتحرك شريطه على الجدول الزمني. تحافظ البطاقات المرتبطة على ترتيبها، فإذا تأخرت مراجعة التصميم تأخر ما بعدها.",
+				"badge": "جديد",
+				"link": {
+					"label": "اعرف المزيد",
+					"href": "/features/timelines"
+				}
+			}
+		},
+		{
+			"id": "cjk",
+			"label": "Japanese",
+			"description": "Japanese copy with no spaces, to check the title keeps words whole when it wraps.",
+			"props": {
+				"title": "ボードと連動するタイムライン",
+				"description": "ボードで期日を変えると、タイムライン上のバーも動きます。リンクしたカードは順序を保つので、デザインレビューが遅れれば後続の作業も一緒にずれます。",
+				"badge": "新機能",
+				"link": {
+					"label": "詳しく見る",
+					"href": "/features/timelines"
+				}
+			}
+		}
+	]
+}

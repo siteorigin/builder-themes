@@ -1,0 +1,298 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_copy_button_01",
+	"slug": "copy-button-01",
+	"aliases": [],
+	"title": "Copy button",
+	"description": "Copies a supplied string and confirms it inline, as a standalone or icon-only button or joined to a read-only mono field showing the value, with a check that keeps the button's width and a manual-copy note on failure.",
+	"version": "1.0.0",
+	"status": "published",
+	"publishedAt": "2026-10-22T00:57:10Z",
+	"updatedAt": "2026-10-22",
+	"editorialOrder": 520,
+	"primaryCategoryId": "buttons",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C262"],
+	"tags": [
+		"button",
+		"copy",
+		"clipboard",
+		"code",
+		"install-command",
+		"api-key",
+		"coupon",
+		"share-link"
+	],
+	"search": {
+		"useCases": [
+			"Let readers copy an install or setup command from a docs page in one click",
+			"Show an API token or webhook secret in a read-only field with a copy button",
+			"Put a copy button beside a coupon or referral code on an offer card",
+			"Copy a share link from a share panel with a compact icon-only button"
+		],
+		"synonyms": [
+			"copy to clipboard",
+			"clipboard button",
+			"copy button",
+			"CopyButton",
+			"ClipboardCopy",
+			"copy field",
+			"copy code",
+			"code snippet copy"
+		],
+		"features": [
+			"Writes exactly the value with navigator.clipboard.writeText inside the click, with a guard when the API is missing",
+			"Optional read-only mono field joined to the button as one control; focus selects the whole value",
+			"Copy mark crossfades to a check; both labels share one grid cell, so the button never changes width",
+			"Result announced through an always-present status region; the name follows the visible label",
+			"On failure the value is focused and selected, and a manual-copy note floats under the control without moving the page",
+			"Icon-only compact mode, custom labels, a reset timer that restarts on each click and is cleared on unmount",
+			"A dark code-block palette, and seven --copy-button-* variables for any other retone",
+			"No runtime dependencies"
+		]
+	},
+	"source": {
+		"entry": "source/CopyButton.svelte",
+		"files": ["source/CopyButton.svelte"],
+		"roles": {
+			"source/CopyButton.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/copy-button-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": true
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass the exact text as value. Set showValue to show it in a read-only field joined to the button, or iconOnly for a square button whose label becomes its aria-label. It copies plain text only: no rich text, no images, and no document.execCommand fallback; when the Clipboard API is missing or refuses, it selects the value and asks the reader to copy it themselves.",
+		"example": "<script lang=\"ts\">\n\timport CopyButton from '$lib/components/copy-button-01/CopyButton.svelte';\n</script>\n\n<CopyButton\n\tvalue=\"npm install --global @halcyon/cli\"\n\tshowValue\n\tvalueLabel=\"Install command\"\n\tonCopy={({ ok }) => console.log(ok ? 'copied' : 'failed')}\n/>\n\n<CopyButton value=\"FIRSTLOAF\" label=\"Copy code\" copiedLabel=\"Code copied\" />\n\n<CopyButton value=\"https://example.com/share/q4\" iconOnly label=\"Copy share link\" />",
+		"requiredProps": ["value"],
+		"limitations": [
+			"navigator.clipboard needs a secure context (HTTPS or localhost) and a click; on plain HTTP, or in an iframe without clipboard-write permission, every attempt takes the failure path.",
+			"Plain text only. Rich text, HTML and images are out of scope, and there is no document.execCommand('copy') fallback.",
+			"The failure note is absolutely positioned under the control; an overflow-hidden ancestor can clip it. It closes on the next attempt, Escape anywhere on the page, or focus or a click moving outside the control.",
+			"Without showValue there is no field to select on failure, so keep the value visible nearby when you use the button on its own.",
+			"The value field is a single line: long values end in an ellipsis at rest and scroll when focused. It does not wrap code.",
+			"The field is a text input, which drops line breaks, so showValue suits single-line values: a multi-line value is still copied exactly by the button, but reads and copies by hand as one line."
+		]
+	},
+	"props": [
+		{
+			"name": "value",
+			"type": "string",
+			"required": true,
+			"description": "The exact text written to the clipboard. An empty string disables the button."
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"required": false,
+			"default": "'Copy'",
+			"description": "The button's visible label and its accessible name at rest. In icon-only mode it is the aria-label in every state, so name the object: 'Copy install command'."
+		},
+		{
+			"name": "copiedLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Copied'",
+			"description": "Shown in place of the label, and announced, after a successful copy; while it shows, it is also the button's name. The button is as wide as the longer of the two."
+		},
+		{
+			"name": "errorLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Copy failed. Select the text and copy it manually.'",
+			"description": "The note shown under the control, and announced, when copying fails or the Clipboard API is missing."
+		},
+		{
+			"name": "showValue",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Render the value in a read-only mono field joined to the button. The root then fills its container's width, and below 24rem the labelled button folds to a 44 px icon square (the label still names it) so the value keeps its room."
+		},
+		{
+			"name": "valueLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Value to copy'",
+			"description": "The accessible name of the field and of the group around it, when showValue is set: 'Install command', 'API token'."
+		},
+		{
+			"name": "placeholder",
+			"type": "string",
+			"required": false,
+			"description": "Shown in the field while value is empty."
+		},
+		{
+			"name": "resetAfter",
+			"type": "number",
+			"required": false,
+			"default": "2000",
+			"description": "Milliseconds before a successful copy returns to idle. Another click restarts the timer; Infinity keeps the copied state until the next click."
+		},
+		{
+			"name": "iconOnly",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "A square icon button. label becomes its aria-label and copiedLabel is announced, not shown."
+		},
+		{
+			"name": "onCopy",
+			"type": "(result: { ok: boolean }) => void",
+			"required": false,
+			"description": "Called after every press with whether that write succeeded, including presses overtaken by a later one."
+		},
+		{
+			"name": "writeText",
+			"type": "(text: string) => Promise<void>",
+			"required": false,
+			"description": "Replaces navigator.clipboard.writeText, for a desktop shell's clipboard or a test. A rejected promise takes the failure path."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes on the root, for width and placement, such as max-w-md or a margin."
+		}
+	],
+	"customization": {
+		"summary": "Change the copy, labels and layout through props, and retone the field, the button, the note and the status marks through seven --copy-button-* CSS variables. The field fill and the hover tones are mixed from surface and ink, so they follow any retone.",
+		"guide": [
+			"Content: pass the exact string as value; what is shown is what is copied. Give the field a valueLabel that names the thing ('Install command'), and an icon-only button a label that names the action and the thing ('Copy board link').",
+			"Labels: keep label and copiedLabel short and close in length ('Copy' / 'Copied', 'Copy code' / 'Code copied'); the button reserves the longer one's width. Write errorLabel as what to do next.",
+			"Width: with showValue the control fills its container, so cap it with class (max-w-md) or put it in a column. It is a size container: below 24rem the labelled button folds to an icon square so a phone still sees most of the value. Without showValue it is an inline button.",
+			"Colours: --copy-button-surface is the page the control sits on and the note's fill; the field fill is mixed 3% toward --copy-button-ink from it. --copy-button-ink is the value and the label, --copy-button-muted the copy mark and placeholder, --copy-button-hairline the outline and the divider.",
+			"Status: --copy-button-success colours the check and --copy-button-error the failure mark. Both are paired with words, so they can be retoned to neutrals for a monochrome page.",
+			"Focus: --copy-button-accent is the focus ring. It is the only accent this control paints, because a copy button is never the primary action.",
+			"Worked retone, a dark code block on a light docs page (the code palette): --copy-button-surface: #09090b; --copy-button-ink: #fafafa; --copy-button-muted: #a1a1aa; --copy-button-hairline: #ffffff2e; --copy-button-accent: #fafafa; --copy-button-success: #4ade80; --copy-button-error: #f87171.",
+			"Behaviour: resetAfter sets how long Copied stays (2000 ms by default). Pass writeText to use a desktop shell's clipboard, and onCopy to log or count copies yourself."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--copy-button-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".copy-button"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--copy-button-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".copy-button"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--copy-button-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".copy-button"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--copy-button-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".copy-button"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--copy-button-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".copy-button"
+				}
+			},
+			{
+				"key": "success",
+				"publicVariable": "--copy-button-success",
+				"localVariable": "--_success",
+				"targets": {
+					"light": ".copy-button"
+				}
+			},
+			{
+				"key": "error",
+				"publicVariable": "--copy-button-error",
+				"localVariable": "--_error",
+				"targets": {
+					"light": ".copy-button"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "code",
+				"label": "Dark code block",
+				"overrides": {
+					"light": {
+						"surface": "#09090b",
+						"ink": "#fafafa",
+						"muted": "#a1a1aa",
+						"hairline": "#ffffff2e",
+						"accent": "#fafafa",
+						"success": "#4ade80",
+						"error": "#f87171"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "centered"
+	},
+	"accessibility": {
+		"notes": [
+			"A native <button type=\"button\">, so Enter and Space copy with no extra handlers. A labelled button is named by the label it shows (label in name), so it reads 'Copied' while that is on screen; the icons are aria-hidden.",
+			"The result is announced through a role=\"status\" region that is always rendered, so the first copy is announced as reliably as the tenth. Repeated copies are announced each time.",
+			"Icon-only mode keeps a constant aria-label ('Copy board link') and announces copiedLabel separately; it never relies on the icon swap alone.",
+			"With showValue the field is a readonly <input> named by valueLabel, inside a group with the same name, so keyboard users can reach, select and copy the value themselves. Focus selects all of it.",
+			"On failure the field is focused and selected, ready for Ctrl+C or Cmd+C, and errorLabel is announced; the visible note repeats it and is hidden from the tree to avoid a double reading.",
+			"An empty value disables the button with the native attribute, which removes it from the tab order; say nearby why there is nothing to copy (the placeholder can).",
+			"The focus ring is two pixels in --copy-button-accent: outside a standalone button, inside the field and the joined button so it follows the shared outline. Keep it at 3:1 against the surface.",
+			"Targets are 36 px tall at app density, growing to 44 px on coarse pointers.",
+			"The success and error marks are always paired with words; colour is never the only signal."
+		],
+		"knownLimitations": [
+			"Screen readers do not announce the copied text itself; name what is being copied with label or valueLabel."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

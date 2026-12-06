@@ -1,0 +1,527 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Workspace settings",
+			"description": "Six Halcyon settings in one bordered panel, each row showing its current value. Single mode, collapsible, billing open, single sign-on disabled.",
+			"props": {
+				"items": [
+					{
+						"id": "billing",
+						"title": "Plan and billing",
+						"meta": "Team · 14 seats",
+						"content": "Team is $12 per seat per month, billed yearly. The next invoice is on 1 October 2026 for 14 seats; guests who only view and comment are free and never count as seats."
+					},
+					{
+						"id": "members",
+						"title": "Members and guests",
+						"meta": "14 members, 6 guests",
+						"content": "Members edit boards and timelines. Guests view and comment on the projects they are invited to. Invite by email, or share a link that expires after 7 days."
+					},
+					{
+						"id": "notifications",
+						"title": "Notifications",
+						"meta": "Daily digest at 09:00",
+						"content": "One email a day at 09:00 in each person's time zone, listing what moved on their boards. Mentions and assignments arrive straight away."
+					},
+					{
+						"id": "integrations",
+						"title": "Integrations",
+						"meta": "GitHub, Slack",
+						"content": "Issues sync both ways with GitHub. Slack posts to #roadmap when a milestone moves or a date slips."
+					},
+					{
+						"id": "export",
+						"title": "Export and backups",
+						"meta": "Last export 12 Sep",
+						"content": "Export the workspace as JSON or CSV at any time, including after you cancel. Finished exports stay available to download for 90 days."
+					},
+					{
+						"id": "sso",
+						"title": "Single sign-on",
+						"meta": "Needs the Business plan",
+						"content": "SAML single sign-on with Okta, Microsoft Entra ID and Google Workspace comes with the Business plan, along with SCIM provisioning and an audit log.",
+						"disabled": true
+					}
+				],
+				"value": ["billing"]
+			},
+			"simulated": false
+		},
+		{
+			"id": "multiple",
+			"label": "Multiple open",
+			"description": "The same settings with type multiple and two panels open at once.",
+			"props": {
+				"items": [
+					{
+						"id": "billing",
+						"title": "Plan and billing",
+						"meta": "Team · 14 seats",
+						"content": "Team is $12 per seat per month, billed yearly. The next invoice is on 1 October 2026 for 14 seats; guests who only view and comment are free and never count as seats."
+					},
+					{
+						"id": "members",
+						"title": "Members and guests",
+						"meta": "14 members, 6 guests",
+						"content": "Members edit boards and timelines. Guests view and comment on the projects they are invited to. Invite by email, or share a link that expires after 7 days."
+					},
+					{
+						"id": "notifications",
+						"title": "Notifications",
+						"meta": "Daily digest at 09:00",
+						"content": "One email a day at 09:00 in each person's time zone, listing what moved on their boards. Mentions and assignments arrive straight away."
+					},
+					{
+						"id": "integrations",
+						"title": "Integrations",
+						"meta": "GitHub, Slack",
+						"content": "Issues sync both ways with GitHub. Slack posts to #roadmap when a milestone moves or a date slips."
+					},
+					{
+						"id": "export",
+						"title": "Export and backups",
+						"meta": "Last export 12 Sep",
+						"content": "Export the workspace as JSON or CSV at any time, including after you cancel. Finished exports stay available to download for 90 days."
+					},
+					{
+						"id": "sso",
+						"title": "Single sign-on",
+						"meta": "Needs the Business plan",
+						"content": "SAML single sign-on with Okta, Microsoft Entra ID and Google Workspace comes with the Business plan, along with SCIM provisioning and an audit log.",
+						"disabled": true
+					}
+				],
+				"type": "multiple",
+				"value": ["billing", "integrations"]
+			},
+			"simulated": false
+		},
+		{
+			"id": "all-closed",
+			"label": "All closed",
+			"description": "Every panel closed on first render; the rows read as a list of current values.",
+			"props": {
+				"items": [
+					{
+						"id": "billing",
+						"title": "Plan and billing",
+						"meta": "Team · 14 seats",
+						"content": "Team is $12 per seat per month, billed yearly. The next invoice is on 1 October 2026 for 14 seats; guests who only view and comment are free and never count as seats."
+					},
+					{
+						"id": "members",
+						"title": "Members and guests",
+						"meta": "14 members, 6 guests",
+						"content": "Members edit boards and timelines. Guests view and comment on the projects they are invited to. Invite by email, or share a link that expires after 7 days."
+					},
+					{
+						"id": "notifications",
+						"title": "Notifications",
+						"meta": "Daily digest at 09:00",
+						"content": "One email a day at 09:00 in each person's time zone, listing what moved on their boards. Mentions and assignments arrive straight away."
+					},
+					{
+						"id": "integrations",
+						"title": "Integrations",
+						"meta": "GitHub, Slack",
+						"content": "Issues sync both ways with GitHub. Slack posts to #roadmap when a milestone moves or a date slips."
+					},
+					{
+						"id": "export",
+						"title": "Export and backups",
+						"meta": "Last export 12 Sep",
+						"content": "Export the workspace as JSON or CSV at any time, including after you cancel. Finished exports stay available to download for 90 days."
+					},
+					{
+						"id": "sso",
+						"title": "Single sign-on",
+						"meta": "Needs the Business plan",
+						"content": "SAML single sign-on with Okta, Microsoft Entra ID and Google Workspace comes with the Business plan, along with SCIM provisioning and an audit log.",
+						"disabled": true
+					}
+				],
+				"value": []
+			},
+			"simulated": false
+		},
+		{
+			"id": "non-collapsible",
+			"label": "Non-collapsible",
+			"description": "A four-step setup guide in single mode with collapsible off: the open step's trigger is aria-disabled until another step opens.",
+			"props": {
+				"items": [
+					{
+						"id": "board",
+						"title": "Create your first board",
+						"meta": "2 minutes",
+						"content": "Start from the Roadmap template or a blank board. Columns become the stages your work moves through, and you can rename them later."
+					},
+					{
+						"id": "invite",
+						"title": "Invite your team",
+						"meta": "3 minutes",
+						"content": "Add members by email. Anyone who only needs to follow along can join as a guest, and guests are free."
+					},
+					{
+						"id": "github",
+						"title": "Connect GitHub",
+						"meta": "5 minutes",
+						"content": "Pick the repositories to sync. New issues land in the board's first column, and closing one on GitHub moves its card to Done."
+					},
+					{
+						"id": "timeline",
+						"title": "Plan a timeline",
+						"meta": "10 minutes",
+						"content": "Drag cards onto the timeline to give them dates. Halcyon draws dependencies and warns you when a date slips past a milestone."
+					}
+				],
+				"collapsible": false,
+				"value": ["board"]
+			},
+			"simulated": false
+		},
+		{
+			"id": "bakery",
+			"label": "Bakery (separated, plus)",
+			"description": "A bakery's celebration-cake questions as separated cards with plus and minus marks; the open card is lifted.",
+			"props": {
+				"items": [
+					{
+						"id": "sizes",
+						"title": "Sizes and prices",
+						"meta": "From £38",
+						"content": "A 6‑inch cake serves 8 to 10 and costs £38. An 8‑inch serves 14 to 18 for £52, and a 10‑inch serves 24 to 30 for £74. Tiered cakes are priced when you order."
+					},
+					{
+						"id": "flavours",
+						"title": "Flavours",
+						"meta": "7 sponges",
+						"content": "Vanilla bean, chocolate and sour cherry, lemon and elderflower, carrot and walnut, coffee and hazelnut, red velvet, and a gluten-free almond sponge."
+					},
+					{
+						"id": "allergens",
+						"title": "Allergens",
+						"meta": "Nuts used in the kitchen",
+						"content": "Every cake is made in a kitchen that handles nuts, sesame, eggs, milk and wheat. We can leave an ingredient out, but we cannot promise a cake free of traces."
+					},
+					{
+						"id": "collection",
+						"title": "Collection and delivery",
+						"meta": "48 hours’ notice",
+						"content": "Order at least 48 hours ahead. Collect from the shop on Mill Street from 08:00, or we deliver within 5 miles for £6."
+					},
+					{
+						"id": "changes",
+						"title": "Changes and cancellations",
+						"meta": "Up to 24 hours before",
+						"content": "Change the size, flavour or message up to 24 hours before collection. Cancel inside that window and we refund the deposit less £10."
+					}
+				],
+				"variant": "separated",
+				"icon": "plus",
+				"value": ["sizes"]
+			},
+			"simulated": false
+		},
+		{
+			"id": "disabled-item",
+			"label": "Disabled items",
+			"description": "One disabled item held open (locked) and one disabled and closed; arrow keys skip both.",
+			"props": {
+				"items": [
+					{
+						"id": "billing",
+						"title": "Plan and billing",
+						"meta": "Managed by the workspace owner",
+						"content": "Team is $12 per seat per month, billed yearly. The next invoice is on 1 October 2026 for 14 seats; guests who only view and comment are free and never count as seats.",
+						"disabled": true
+					},
+					{
+						"id": "members",
+						"title": "Members and guests",
+						"meta": "14 members, 6 guests",
+						"content": "Members edit boards and timelines. Guests view and comment on the projects they are invited to. Invite by email, or share a link that expires after 7 days."
+					},
+					{
+						"id": "notifications",
+						"title": "Notifications",
+						"meta": "Daily digest at 09:00",
+						"content": "One email a day at 09:00 in each person's time zone, listing what moved on their boards. Mentions and assignments arrive straight away."
+					},
+					{
+						"id": "sso",
+						"title": "Single sign-on",
+						"meta": "Needs the Business plan",
+						"content": "SAML single sign-on with Okta, Microsoft Entra ID and Google Workspace comes with the Business plan, along with SCIM provisioning and an audit log.",
+						"disabled": true
+					}
+				],
+				"type": "multiple",
+				"value": ["billing", "members"]
+			},
+			"simulated": false
+		},
+		{
+			"id": "many",
+			"label": "Many (20 items)",
+			"description": "Twenty workspace settings in one panel. With more than six panels the regions are dropped, per the APG.",
+			"props": {
+				"items": [
+					{
+						"id": "s1",
+						"title": "Workspace name and address",
+						"meta": "halcyon.app/northwind",
+						"content": "Workspace name and address applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					},
+					{
+						"id": "s2",
+						"title": "Default board template",
+						"meta": "Roadmap",
+						"content": "Default board template applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					},
+					{
+						"id": "s3",
+						"title": "Working days",
+						"meta": "Monday to Friday",
+						"content": "Working days applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					},
+					{
+						"id": "s4",
+						"title": "Time zone",
+						"meta": "Europe/London",
+						"content": "Time zone applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					},
+					{
+						"id": "s5",
+						"title": "Week starts on",
+						"meta": "Monday",
+						"content": "Week starts on applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					},
+					{
+						"id": "s6",
+						"title": "Date format",
+						"meta": "30 Sep 2026",
+						"content": "Date format applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					},
+					{
+						"id": "s7",
+						"title": "Card numbering",
+						"meta": "NW-1, NW-2, …",
+						"content": "Card numbering applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					},
+					{
+						"id": "s8",
+						"title": "Estimates",
+						"meta": "Story points",
+						"content": "Estimates applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					},
+					{
+						"id": "s9",
+						"title": "Labels",
+						"meta": "12 labels",
+						"content": "Labels applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					},
+					{
+						"id": "s10",
+						"title": "Custom fields",
+						"meta": "4 fields",
+						"content": "Custom fields applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					},
+					{
+						"id": "s11",
+						"title": "Milestones",
+						"meta": "6 active",
+						"content": "Milestones applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					},
+					{
+						"id": "s12",
+						"title": "Guest access",
+						"meta": "View and comment",
+						"content": "Guest access applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					},
+					{
+						"id": "s13",
+						"title": "Public links",
+						"meta": "Expire after 30 days",
+						"content": "Public links applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					},
+					{
+						"id": "s14",
+						"title": "Two-step sign-in",
+						"meta": "Required",
+						"content": "Two-step sign-in applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					},
+					{
+						"id": "s15",
+						"title": "Session length",
+						"meta": "14 days",
+						"content": "Session length applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					},
+					{
+						"id": "s16",
+						"title": "API tokens",
+						"meta": "3 tokens",
+						"content": "API tokens applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					},
+					{
+						"id": "s17",
+						"title": "Webhooks",
+						"meta": "2 endpoints",
+						"content": "Webhooks applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					},
+					{
+						"id": "s18",
+						"title": "Audit log",
+						"meta": "Needs the Business plan",
+						"content": "Audit log applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when.",
+						"disabled": true
+					},
+					{
+						"id": "s19",
+						"title": "Data residency",
+						"meta": "EU (Frankfurt)",
+						"content": "Data residency applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					},
+					{
+						"id": "s20",
+						"title": "Delete workspace",
+						"meta": "Admins only",
+						"content": "Delete workspace applies to everyone in the Northwind workspace. Only admins can change it, and every change is recorded with who made it and when."
+					}
+				],
+				"value": ["s4"]
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-titles",
+			"label": "Long titles",
+			"description": "Titles that wrap to three lines at 360 px, a long meta value, an unbroken URL, and a line break in the content.",
+			"props": {
+				"items": [
+					{
+						"id": "retention",
+						"title": "What happens to boards, comments and attachments when a member leaves the workspace or their seat is removed at renewal?",
+						"meta": "Unassigned work passes to the owner after 30 days",
+						"content": "Their boards stay where they are and keep every comment. Cards assigned to them become unassigned, and attachments they uploaded stay in place. Admins can reassign their work in bulk from Settings, Members for 30 days after they leave; after that the owner inherits anything still unassigned."
+					},
+					{
+						"id": "url",
+						"title": "Webhook endpoint",
+						"meta": "https://hooks.northwind-example.internal/halcyon/v2/events/board-updated",
+						"content": "Halcyon posts every board event to https://hooks.northwind-example.internal/halcyon/v2/events/board-updated with a signature header, and retries a failed delivery five times over 24 hours."
+					},
+					{
+						"id": "short",
+						"title": "Time zone",
+						"meta": "Europe/London",
+						"content": "Due dates and the daily digest follow this time zone.\nEach member can override it for their own notifications."
+					}
+				],
+				"type": "multiple",
+				"value": ["retention", "url"]
+			},
+			"simulated": false
+		},
+		{
+			"id": "single",
+			"label": "Single item",
+			"description": "One item, closed.",
+			"props": {
+				"items": [
+					{
+						"id": "export",
+						"title": "Export and backups",
+						"meta": "Last export 12 Sep",
+						"content": "Export the workspace as JSON or CSV at any time, including after you cancel. Finished exports stay available to download for 90 days."
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "empty",
+			"label": "Empty",
+			"description": "No items: the component renders nothing.",
+			"props": {
+				"items": []
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Arabic (RTL)",
+			"description": "The settings in Arabic, rendered right to left.",
+			"props": {
+				"items": [
+					{
+						"id": "billing",
+						"title": "الخطة والفوترة",
+						"meta": "فريق · 14 مقعدًا",
+						"content": "تبلغ تكلفة خطة الفريق 12 دولارًا لكل مقعد شهريًا، وتُدفع سنويًا. الفاتورة التالية في 1 أكتوبر 2026 عن 14 مقعدًا، والضيوف الذين يشاهدون ويعلّقون فقط مجانيون."
+					},
+					{
+						"id": "members",
+						"title": "الأعضاء والضيوف",
+						"meta": "14 عضوًا، 6 ضيوف",
+						"content": "يعدّل الأعضاء اللوحات والجداول الزمنية، ويشاهد الضيوف المشاريع التي دُعوا إليها ويعلّقون عليها."
+					},
+					{
+						"id": "notifications",
+						"title": "الإشعارات",
+						"meta": "ملخص يومي في 09:00",
+						"content": "رسالة بريد واحدة يوميًا في الساعة 09:00 بتوقيت كل شخص، تسرد ما تغيّر في لوحاته."
+					},
+					{
+						"id": "sso",
+						"title": "تسجيل الدخول الموحّد",
+						"meta": "يتطلب خطة الأعمال",
+						"content": "يتوفر تسجيل الدخول الموحّد عبر SAML مع خطة الأعمال.",
+						"disabled": true
+					}
+				],
+				"value": ["billing"]
+			},
+			"simulated": false
+		},
+		{
+			"id": "ja",
+			"label": "Japanese",
+			"description": "The settings in Japanese, breaking at phrase boundaries.",
+			"simulated": false,
+			"props": {
+				"value": ["billing"],
+				"items": [
+					{
+						"id": "billing",
+						"title": "プランと請求",
+						"meta": "チーム · 14席",
+						"content": "チームプランは1席あたり月額12ドルで、年払いです。次回の請求は2026年10月1日、14席分です。閲覧とコメントのみのゲストは無料で、席数には含まれません。"
+					},
+					{
+						"id": "members",
+						"title": "メンバーとゲスト",
+						"meta": "メンバー14人、ゲスト6人",
+						"content": "メンバーはボードとタイムラインを編集できます。ゲストは招待されたプロジェクトを閲覧し、コメントできます。"
+					},
+					{
+						"id": "notifications",
+						"title": "通知",
+						"meta": "毎日09:00にダイジェスト",
+						"content": "各自のタイムゾーンで毎日09:00に、ボードの変更をまとめたメールを1通お送りします。"
+					},
+					{
+						"id": "sso",
+						"title": "シングルサインオン",
+						"meta": "ビジネスプランが必要",
+						"content": "SAMLによるシングルサインオンはビジネスプランに含まれます。",
+						"disabled": true
+					}
+				]
+			}
+		}
+	]
+}

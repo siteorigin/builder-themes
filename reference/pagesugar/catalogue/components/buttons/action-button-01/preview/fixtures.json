@@ -1,0 +1,90 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Board settings",
+			"description": "All four priorities where they belong: Halcyon's board settings footer holds a ghost Discard, a secondary Preview as guest and the one primary Save changes; the danger row below holds a small Delete board. Props apply to Save changes.",
+			"props": {},
+			"simulated": false
+		},
+		{
+			"id": "sizes",
+			"label": "Sizes and icons",
+			"description": "sm, md and lg, each as a primary with a leading icon, a secondary with a leading icon and a ghost with a trailing chevron. Props apply to every button.",
+			"props": {},
+			"simulated": false
+		},
+		{
+			"id": "pending",
+			"label": "Pending",
+			"description": "Save changes mid-request: a spinner and 'Saving…' replace its label in the same box, announced once. Export as CSV shows the spinner in its icon's slot with 'Exporting…'. Both keep their width.",
+			"props": {
+				"pending": true,
+				"pendingLabel": "Saving"
+			},
+			"simulated": false
+		},
+		{
+			"id": "disabled",
+			"label": "Disabled",
+			"description": "A disabled Publish roadmap button with the reason beside it, and a disabled link rendering with no href and aria-disabled.",
+			"props": {
+				"disabled": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "destructive",
+			"label": "Destructive confirmation",
+			"description": "The confirmation step for deleting a board: Delete board is the only filled button, named for its action, with Cancel as a ghost.",
+			"props": {
+				"variant": "destructive"
+			},
+			"simulated": false
+		},
+		{
+			"id": "as-link",
+			"label": "Link and button",
+			"description": "An <a> rendering (Open the roadmap, with a trailing arrow) beside a <button> rendering (Duplicate board). They are the same shape; only the element differs.",
+			"props": {
+				"href": "#q4-roadmap"
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-label",
+			"label": "Long label",
+			"description": "A 60-character label in a 200 px column wraps onto start-aligned lines, with the leading icon level with the first line.",
+			"props": {},
+			"simulated": false
+		},
+		{
+			"id": "block",
+			"label": "Full width",
+			"description": "block fills the column: a stacked primary and secondary pair at the end of a sign-up step.",
+			"props": {
+				"block": true,
+				"size": "lg"
+			},
+			"simulated": false
+		},
+		{
+			"id": "clinic",
+			"label": "Dental clinic",
+			"description": "Outside software: a dental clinic's booking prompt with a large primary and a secondary phone link.",
+			"props": {
+				"size": "lg"
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Arabic labels in a right-to-left page: the footer order mirrors and the trailing arrow points the reading direction.",
+			"props": {},
+			"simulated": false
+		}
+	]
+}

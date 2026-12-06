@@ -1,0 +1,288 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_text_link_01",
+	"slug": "text-link-01",
+	"aliases": [],
+	"title": "Text link",
+	"description": "A native text link for prose, footers, navigation and card actions: a drawn underline that thickens on hover, a focus ring on every wrapped line, current-page and visited states, arrows, external links and stretched rows.",
+	"version": "1.0.1",
+	"status": "published",
+	"publishedAt": "2026-10-01T07:31:37Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 510,
+	"primaryCategoryId": "buttons",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C258", "C259", "C260"],
+	"tags": [
+		"link",
+		"anchor",
+		"text-link",
+		"external-link",
+		"arrow-link",
+		"navigation",
+		"footer",
+		"aria-current"
+	],
+	"search": {
+		"useCases": [
+			"Link to another page from a sentence in a help article, blog post or form hint",
+			"Build a footer or sidebar link list with quiet links that underline on hover",
+			"Mark the current page in a navigation list with aria-current",
+			"End a card or section with an action link and an arrow, such as 'Read the guest access guide'",
+			"Make a whole card or list row clickable through its title link",
+			"Link to another site, announcing in text when it opens a new tab"
+		],
+		"synonyms": [
+			"link",
+			"anchor",
+			"hyperlink",
+			"inline link",
+			"action link",
+			"arrow link",
+			"external link",
+			"stretched link",
+			"nav link",
+			"footer link"
+		],
+		"features": [
+			"Inherits size and weight from the surrounding text",
+			"Underline set clear of descenders, tinted at rest, full strength and twice as thick on hover",
+			"Focus ring cloned onto every line of a wrapped link",
+			"accent, inherit and muted tones, with a visited colour for accent links",
+			"Hover-only underline for lists and standalone actions; current page marked by ink and weight 500",
+			"Arrow, back and chevron icons joined to the last word and mirrored in RTL; external mark fixed",
+			"newTab adds target, noopener noreferrer and '(opens in new tab)' text; stretched makes a whole card the link",
+			"No JavaScript, no dependencies"
+		]
+	},
+	"source": {
+		"entry": "source/TextLink.svelte",
+		"files": ["source/TextLink.svelte"],
+		"roles": {
+			"source/TextLink.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/text-link-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass href and the link text as children. It renders a plain <a>, so SvelteKit client navigation, prefetching and middle-click work as they do for any link, with no script. It takes its size and weight from the text around it. It does not detect external URLs (set icon='external' and newTab yourself), validate or rewrite URLs, configure route prefetching, or make other controls inside a stretched card clickable.",
+		"example": "<script lang=\"ts\">\n\timport TextLink from '$lib/components/text-link-01/TextLink.svelte';\n</script>\n\n<p>\n\tInvite guests from <TextLink href=\"/settings/board\">board settings</TextLink>, or read the\n\t<TextLink href=\"https://example.com/guide\" icon=\"external\" newTab>guest access guide</TextLink>.\n</p>\n\n<nav aria-label=\"Guides\">\n\t<TextLink href=\"/guides/timelines\" tone=\"muted\" underline=\"hover\" current>Timelines</TextLink>\n</nav>\n\n<TextLink href=\"/guides\" icon=\"arrow\" underline=\"hover\">Read every guide</TextLink>",
+		"requiredProps": ["href", "children"],
+		"limitations": [
+			"underline='hover' is for links that stand on their own (lists, an action link under a paragraph). Inside a sentence keep the default, because colour alone does not mark a link (WCAG 1.4.1).",
+			"The visited colour applies to accent links only. Browsers let :visited change colours and nothing else, so a visited link keeps its underline weight.",
+			"stretched needs a positioned ancestor (position: relative) to cover, and any other link or button inside that ancestor must sit above the overlay (position: relative; z-index: 2) to stay clickable.",
+			"The 44 px touch hit area for standalone links is an invisible box; keep at least 44 px between rows on touch screens or neighbouring areas overlap.",
+			"target='_blank' is treated like newTab: it is announced and gets noopener and noreferrer. Use a button for actions that do not navigate."
+		]
+	},
+	"props": [
+		{
+			"name": "href",
+			"type": "string",
+			"required": true,
+			"description": "Destination URL. Always rendered, so the link works before any script runs."
+		},
+		{
+			"name": "children",
+			"type": "Snippet",
+			"required": true,
+			"description": "The link text. Name the destination ('Read the guest access guide'), not 'Learn more'."
+		},
+		{
+			"name": "tone",
+			"type": "'accent' | 'inherit' | 'muted'",
+			"required": false,
+			"default": "'accent'",
+			"description": "accent for links in copy, inherit to match the surrounding text colour, muted for quiet footer and navigation lists (ink on hover)."
+		},
+		{
+			"name": "underline",
+			"type": "'always' | 'hover'",
+			"required": false,
+			"default": "'always'",
+			"description": "always in running text. hover hides the resting underline and is for links that stand on their own: footer and navigation lists, an action link under a paragraph. Those also get a 44 px hit area on touch screens."
+		},
+		{
+			"name": "current",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Marks the current page: aria-current=\"page\", the ink colour and weight 500. In running text it keeps a solid underline; in a hover-underline list it has none at rest, like its siblings."
+		},
+		{
+			"name": "icon",
+			"type": "'arrow' | 'back' | 'chevron' | 'external' | Snippet",
+			"required": false,
+			"description": "A decorative icon joined to the neighbouring word. arrow, back and chevron mirror in right-to-left text and nudge 2 px on hover; external does neither. A snippet supplies your own inline SVG, sized to 1em."
+		},
+		{
+			"name": "iconPosition",
+			"type": "'start' | 'end'",
+			"required": false,
+			"description": "Which side of the text the icon sits on. Defaults to start for back and end for everything else."
+		},
+		{
+			"name": "newTab",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Opens in a new tab: target=\"_blank\", rel gains noopener and noreferrer, and newTabText is added to the link's name."
+		},
+		{
+			"name": "newTabText",
+			"type": "string",
+			"required": false,
+			"default": "'(opens in new tab)'",
+			"description": "The words that announce a new tab. Translate it with the page."
+		},
+		{
+			"name": "showNewTabText",
+			"type": "boolean",
+			"required": false,
+			"default": "true",
+			"description": "Shows newTabText on screen after the link, small, muted and kept on one line, so sighted visitors are told too (WCAG G201). false keeps it for screen readers only."
+		},
+		{
+			"name": "stretched",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Stretches the click area over the nearest positioned ancestor, such as a card or list row, and moves the focus ring to that box."
+		},
+		{
+			"name": "rel",
+			"type": "string",
+			"required": false,
+			"description": "rel tokens, kept alongside the noopener and noreferrer a new tab adds."
+		},
+		{
+			"name": "target",
+			"type": "string",
+			"required": false,
+			"description": "Passed through. target=\"_blank\" is treated as newTab, so it is announced and gets the safe rel tokens."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes for placement."
+		}
+	],
+	"customization": {
+		"summary": "Choose a tone per context and retone through five --text-link-* CSS variables. The underline is mixed from the link's own colour, so it follows any accent you set.",
+		"guide": [
+			"Tone: accent in body copy, muted for footer and sidebar lists, inherit inside a note or banner that sets its own text colour.",
+			"Accent: --text-link-accent colours accent links and the focus ring. Keep it at 4.5:1 on the page. Hover mixes 20% of --text-link-ink into it.",
+			"Visited: --text-link-visited is the colour of visited accent links. The neutral default is the muted grey; the blue palette uses violet.",
+			"Neutrals: --text-link-ink is the current page and the muted tone's hover colour; --text-link-muted is the muted tone at rest.",
+			"Stretched cards: set --text-link-card-radius on the card to the card's radius so the focus ring follows its corners (12px by default; '12px 12px 0 0' for the first row of a list).",
+			"Worked retone for a #09090b band: --text-link-accent: #fafafa; --text-link-ink: #fafafa; --text-link-muted: #a1a1aa; --text-link-visited: #d4d4d8.",
+			"Size and weight come from the parent: set font-size and font-weight on the paragraph or list, not on the link. Action links read well at weight 500.",
+			"External links: set icon='external' and newTab together; the arrow alone does not tell anyone a new tab will open."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--text-link-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".text-link"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--text-link-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".text-link"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--text-link-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".text-link"
+				}
+			},
+			{
+				"key": "visited",
+				"publicVariable": "--text-link-visited",
+				"localVariable": "--_visited",
+				"targets": {
+					"light": ".text-link"
+				}
+			},
+			{
+				"key": "cardRadius",
+				"publicVariable": "--text-link-card-radius",
+				"localVariable": "--_card-radius",
+				"targets": {
+					"light": ".text-link"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8",
+						"visited": "#6d28d9"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "centered"
+	},
+	"accessibility": {
+		"notes": [
+			"A native <a href>: Enter follows it, it sits in the tab order, and it is never rendered without href.",
+			"In running text the underline is always on, so colour is never the only thing that marks a link (WCAG 1.4.1). underline='hover' is for standalone lists only, where the list itself marks the links.",
+			"current sets aria-current=\"page\" and is marked by weight as well as colour.",
+			"Focus shows a two-pixel accent ring and an 8% accent fill on every line of a wrapped link, plus a transparent outline that forced-colours mode turns visible. A stretched link rings its whole card instead.",
+			"Icons and word joiners are aria-hidden. newTab adds newTabText to the link's name and, by default, shows it on screen too, so a new tab is announced in words (WCAG G201), not by the icon. If you set aria-label or aria-labelledby, the announcement is carried into it.",
+			"Default colours: accent #18181b and visited #52525b clear 4.5:1 on white; the blue palette's #1d4ed8 and #6d28d9 clear 6:1. Keep a retoned accent at 4.5:1 on the page and 3:1 for the focus ring.",
+			"Write link text that makes sense out of context. If a card's link must stay short, put the card title in the link, as the stretched rows fixture does."
+		],
+		"knownLimitations": []
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

@@ -1,0 +1,233 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_feature_tabs_001",
+	"slug": "feature-tabs-01",
+	"title": "Feature tabs",
+	"description": "A tabbed feature section: an introduction, an underline tab row, and a panel with the feature copy beside a framed screenshot or product surface, or a points list when there is no media.",
+	"version": "1.1.3",
+	"status": "published",
+	"publishedAt": "2026-09-16T15:41:02Z",
+	"updatedAt": "2026-10-02",
+	"primaryCategoryId": "features",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "section",
+	"coverageIds": ["C051"],
+	"tags": ["features", "tabs", "showcase"],
+	"search": {
+		"useCases": [
+			"Present several product capabilities without a long scrolling page",
+			"Group feature details by audience or workflow",
+			"Show one feature at a time with supporting points",
+			"Show a screenshot or product surface for each capability"
+		],
+		"synonyms": ["tabbed features", "feature switcher", "capability tabs", "tabbed showcase"],
+		"features": [
+			"Optional per-tab media in a framed, elevated area beside the copy",
+			"Points list as a fallback when a tab has no media",
+			"Keyboard-accessible tabs from Bits UI, following reading direction in RTL",
+			"Bindable selected tab that falls back to the first feature when the value is unknown",
+			"Retone with seven --feature-tabs-* variables",
+			"Split into entry, panel part and shared types"
+		]
+	},
+	"source": {
+		"entry": "source/FeatureTabs.svelte",
+		"files": ["source/FeatureTabs.svelte", "source/parts/FeaturePanel.svelte", "source/types.ts"],
+		"roles": {
+			"source/FeatureTabs.svelte": "entry",
+			"source/parts/FeaturePanel.svelte": "component",
+			"source/types.ts": "types"
+		},
+		"suggestedDirectory": "src/lib/components/feature-tabs-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": true
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [
+		{
+			"name": "bits-ui",
+			"range": "^2.0.0",
+			"purpose": "Headless Tabs primitive providing tab/tablist/tabpanel roles, roving focus and arrow-key navigation."
+		}
+	],
+	"services": [],
+	"usage": {
+		"summary": "Supply feature tabs as data, with an optional media snippet per tab. The selected tab is local state; bind value or pass onValueChange to observe or control it. An unknown value selects the first feature. Requires the bits-ui package; no backend, no data fetching, and it does not load or lazy-load media for you.",
+		"example": "<script lang=\"ts\">\n\timport FeatureTabs from '$lib/components/feature-tabs-01/FeatureTabs.svelte';\n\timport type { FeatureTab } from '$lib/components/feature-tabs-01/types';\n\n\tlet selected = $state('boards');\n</script>\n\n{#snippet boardShot()}\n\t<img src=\"/screens/board.png\" alt=\"A board with Backlog, Doing, Review and Done columns\" width=\"1200\" height=\"800\" class=\"block h-auto w-full\" />\n{/snippet}\n\n<FeatureTabs\n\teyebrow=\"Halcyon 3\"\n\ttitle=\"Plan, track and share work in one place\"\n\tdescription=\"Boards, timelines and guest access all read from the same cards.\"\n\tfeatures={[\n\t\t{\n\t\t\tvalue: 'boards',\n\t\t\tlabel: 'Boards',\n\t\t\ttitle: 'Every project on one board',\n\t\t\tdescription: 'Cards carry an owner, a due date and a status.',\n\t\t\tpoints: ['Your own columns', 'Board, list or calendar views'],\n\t\t\tmedia: boardShot\n\t\t},\n\t\t{\n\t\t\tvalue: 'timelines',\n\t\t\tlabel: 'Timelines',\n\t\t\ttitle: 'Every deadline on one calendar',\n\t\t\tdescription: 'Drag a bar to move a date.',\n\t\t\tpoints: ['Week, month or quarter zoom']\n\t\t}\n\t] satisfies FeatureTab[]}\n\tbind:value={selected}\n/>",
+		"requiredProps": ["features", "title"],
+		"limitations": [
+			"Install bits-ui (npm install bits-ui@^2) before using the component.",
+			"Every feature value must be unique; it is used as the tab key.",
+			"Tab switching needs JavaScript; before hydration only the initially selected panel is visible.",
+			"Media is whatever the snippet renders. The component frames and clips it but does not size, lazy-load or pause it; give images width, height and alt text, and pause video on inactive tabs yourself.",
+			"All panels share one grid cell, so the section is as tall as its tallest panel; a much longer panel leaves space under the shorter ones."
+		]
+	},
+	"props": [
+		{
+			"name": "features",
+			"type": "FeatureTab[]",
+			"required": true,
+			"description": "Tabs in display order: { value, label, title, description, points?, media? }. value must be unique; media is a snippet shown in a frame beside the copy."
+		},
+		{
+			"name": "title",
+			"type": "string",
+			"required": true,
+			"description": "Section heading text; also labels the tab list."
+		},
+		{
+			"name": "eyebrow",
+			"type": "string",
+			"required": false,
+			"description": "Optional short label above the heading, set small, uppercase and muted."
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"required": false,
+			"description": "Optional introductory paragraph under the heading."
+		},
+		{
+			"name": "headingLevel",
+			"type": "2 | 3 | 4 | 5",
+			"required": false,
+			"default": "2",
+			"description": "Level of the section heading; panel titles use the next level down."
+		},
+		{
+			"name": "value",
+			"type": "string",
+			"required": false,
+			"default": "features[0].value",
+			"description": "Selected tab value. Bindable with bind:value. When it is missing or names no feature (including after the selected feature is removed), the first feature is selected and a bound value is updated to match; onValueChange is not called for that correction. With no features it is an empty string."
+		},
+		{
+			"name": "onValueChange",
+			"type": "(value: string) => void",
+			"required": false,
+			"description": "Called with the new value when the user selects a different tab. Not called when the component corrects an unknown value. Local UI callback only."
+		}
+	],
+	"customization": {
+		"summary": "Change tabs and media through the features prop, and retone the section through seven --feature-tabs-* CSS variables. The accent marks the active tab, the focus ring and the point marks; everything else is text, hairlines, the media frame and the section background.",
+		"guide": [
+			"Content: add, remove or reorder entries in features; keep each value unique and stable. Keep labels to one or two words so the row fits without scrolling on phones.",
+			"Media: give a feature a media snippet (an img, a video or a product surface in markup). It fills a framed area in the wider column and is clipped to 8px corners. Features without media show their points beside the copy instead.",
+			"Accent: set --feature-tabs-accent for the active underline, the focus ring and the point marks, and --feature-tabs-on-accent for the tick drawn on it. The default is near-black, so the section renders monochrome until you choose a colour.",
+			"Text: --feature-tabs-ink is titles, active tabs and points; --feature-tabs-muted is the eyebrow, descriptions and resting tabs. Keep both at 4.5:1 against the surface.",
+			"Worked retone for a dark page: --feature-tabs-surface: #09090b; --feature-tabs-ink: #fafafa; --feature-tabs-muted: #a1a1aa; --feature-tabs-hairline: rgb(255 255 255 / 0.1); --feature-tabs-frame: #18181b; --feature-tabs-accent: #fafafa; --feature-tabs-on-accent: #09090b. The frame keeps its shadow; on a dark page it reads as a hairline edge.",
+			"Panel layout: edit parts/FeaturePanel.svelte to change the 5/7 split, or add a link under the description; extend FeatureTab in types.ts to match.",
+			"Activation: Bits UI activates tabs on focus; add activationMode=\"manual\" to Tabs.Root if media is expensive to render.",
+			"Headings: set headingLevel to fit the page outline; panel titles use the next level."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--feature-tabs-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".feature-tabs"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--feature-tabs-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".feature-tabs"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--feature-tabs-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".feature-tabs"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--feature-tabs-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".feature-tabs"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--feature-tabs-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".feature-tabs"
+				}
+			},
+			{
+				"key": "frame",
+				"publicVariable": "--feature-tabs-frame",
+				"localVariable": "--_frame",
+				"targets": {
+					"light": ".feature-tabs"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--feature-tabs-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".feature-tabs"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"Implements the WAI-ARIA tabs pattern through Bits UI: tablist, tab and tabpanel roles with aria-selected, aria-controls and aria-labelledby.",
+			"Arrow keys move between tabs (looping) and activate them, Home and End jump to the first and last tab, and exactly one tab is in the Tab order, including when value is unknown. Arrow keys follow the reading direction under dir=\"rtl\".",
+			"The tab list is labelled by the section heading; the selected tab is marked by ink text and an underline, not colour alone.",
+			"Panels are focusable so keyboard users reach panel content directly after the tab list; focus shows as a ring in the accent colour.",
+			"Media is the consumer's responsibility: give images meaningful alt text, or mark a decorative surface aria-hidden when the panel copy already says what it shows.",
+			"Tab and panel IDs, aria-controls, aria-labelledby and the roving tabindex are set explicitly from $props.id() and the selected value, so server-rendered markup is complete before hydration and multiple instances never collide.",
+			"Panel switches settle in over 220ms; under prefers-reduced-motion they only fade."
+		],
+		"knownLimitations": [
+			"On narrow screens the tab row scrolls horizontally; the edges with more tabs behind them fade, the selected tab is scrolled into view, and there are no scroll buttons."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original",
+		"notes": "Uses the bits-ui package (MIT) as an installed dependency; no Bits UI source is copied."
+	},
+	"editorialOrder": 300
+}

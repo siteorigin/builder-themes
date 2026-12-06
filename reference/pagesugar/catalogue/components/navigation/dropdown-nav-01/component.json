@@ -1,0 +1,256 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_dropdown_nav_01",
+	"slug": "dropdown-nav-01",
+	"aliases": [],
+	"title": "Dropdown navigation",
+	"description": "A row of top-level links where some items are buttons that open a compact panel of related links, with optional one-line descriptions, an overview link for the section's own page and a footer shelf.",
+	"version": "1.0.1",
+	"status": "published",
+	"publishedAt": "2026-09-30T23:47:21Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 120,
+	"primaryCategoryId": "navigation",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "control",
+	"coverageIds": ["C021"],
+	"tags": ["navigation", "nav", "dropdown", "flyout", "disclosure", "menu", "header"],
+	"search": {
+		"useCases": [
+			"Top-level site navigation where Product or Resources opens a short list of pages",
+			"Grouping five to ten related destinations under one header item",
+			"Keeping a section's landing page reachable from a dropdown trigger"
+		],
+		"synonyms": [
+			"dropdown menu",
+			"flyout menu",
+			"nav dropdown",
+			"disclosure navigation",
+			"submenu",
+			"header dropdown"
+		],
+		"features": [
+			"APG disclosure navigation: buttons with aria-expanded, plain links, no menu roles",
+			"One panel open at a time; Escape, Tab past the last link and an outside press close it",
+			"Optional hover opening with a 150 ms intent delay, a hover bridge and a 200 ms grace on leaving",
+			"Overview link for the group's own page, led with an arrow",
+			"Optional one-line descriptions and a footer shelf per panel",
+			"Current page marked in the panel and its section marked on the button",
+			"Flips to the trigger's end edge, or clamps, to stay inside the viewport",
+			"Light and dark modes, retoned through --dropdown-nav-* variables"
+		]
+	},
+	"source": {
+		"entry": "source/DropdownNav.svelte",
+		"files": ["source/DropdownNav.svelte", "source/parts/NavGroup.svelte", "source/types.ts"],
+		"roles": {
+			"source/DropdownNav.svelte": "entry",
+			"source/parts/NavGroup.svelte": "component",
+			"source/types.ts": "types"
+		},
+		"suggestedDirectory": "src/lib/components/dropdown-nav-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": true
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass top-level links and groups, and the current pathname. Each group is a button that opens a single-column panel of its children; a group with an href gets an overview link as its first row. It does not render nested submenus, multi-column mega-menu panels or a mobile drawer: pair it with a drawer or accordion below your breakpoint.",
+		"example": "<!-- Illustrative content: replace the links with your own routes. -->\n<script lang=\"ts\">\n\timport { page } from '$app/state';\n\timport DropdownNav from '$lib/components/dropdown-nav-01/DropdownNav.svelte';\n\timport type { NavItem } from '$lib/components/dropdown-nav-01/types';\n\n\tconst items: NavItem[] = [\n\t\t{\n\t\t\tlabel: 'Product',\n\t\t\thref: '/product',\n\t\t\tchildren: [\n\t\t\t\t{ label: 'Boards', href: '/product/boards', description: 'Plan work in columns.' },\n\t\t\t\t{ label: 'Timelines', href: '/product/timelines', description: 'Milestones on one schedule.' }\n\t\t\t]\n\t\t},\n\t\t{ label: 'Pricing', href: '/pricing' },\n\t\t{ label: 'Blog', href: '/blog' }\n\t];\n</script>\n\n<header class=\"mx-auto flex min-h-16 max-w-7xl items-center gap-10 px-4 sm:px-6\">\n\t<a href=\"/\" class=\"font-semibold\">Example</a>\n\t<DropdownNav {items} currentPath={page.url.pathname} />\n</header>",
+		"requiredProps": ["items"],
+		"limitations": [
+			"One level only: a group's children are links, never groups of their own.",
+			"Panels need JavaScript to open. Before hydration, or without it, group buttons do nothing and only top-level links and the overview pages you link elsewhere are reachable; link each section's page from somewhere else on the site too.",
+			"The row wraps rather than collapsing into a menu button; at phone widths show a drawer or accordion instead.",
+			"currentPath is compared as a pathname (query, hash and a trailing slash are ignored) and only exactly; a group is the current section when its own href or one of its children matches.",
+			"Items and children with a blank label are skipped, and a group with no children renders as a plain link when it has an href, or not at all.",
+			"Renders nothing when items is empty.",
+			"Dark colours apply inside an ancestor with the class dark; a media-query setup needs its own rule that sets the --dropdown-nav-* variables.",
+			"The open panel follows its group by id (or label when there is no id); if items change so that a different group sits in its place, the panel closes."
+		]
+	},
+	"props": [
+		{
+			"name": "items",
+			"type": "NavItem[]",
+			"required": true,
+			"description": "Top-level items: { label, href } links, and { label, href?, description?, id?, children } groups whose children ({ label, href, description? }) open in a panel."
+		},
+		{
+			"name": "currentPath",
+			"type": "string",
+			"required": false,
+			"description": "Current URL pathname, for example page.url.pathname. The matching link gets aria-current=\"page\" and its group button the current-section mark: semibold with a small accent dot."
+		},
+		{
+			"name": "openOnHover",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Also opens a group when a mouse rests on it for 150 ms, and closes it 200 ms after the pointer leaves. Click, touch and keyboard work the same either way."
+		},
+		{
+			"name": "overviewLabel",
+			"type": "(groupLabel: string) => string",
+			"required": false,
+			"default": "(groupLabel) => `${groupLabel} overview`",
+			"description": "Text of the overview link, the first row of a group's panel when the group has an href. Translate it with the rest of the nav."
+		},
+		{
+			"name": "panelFooter",
+			"type": "Snippet<[NavGroup]>",
+			"required": false,
+			"description": "Content for the shelf at the foot of each panel, given the group. Render nothing for a group and its shelf is hidden."
+		},
+		{
+			"name": "currentSectionLabel",
+			"type": "string",
+			"required": false,
+			"default": "'current section'",
+			"description": "Visually hidden suffix on a group button whose panel holds the current page."
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"required": false,
+			"default": "'Main'",
+			"description": "Accessible name of the nav landmark."
+		}
+	],
+	"customization": {
+		"summary": "Change content through props and the panelFooter snippet, and recolour through six --dropdown-nav-* CSS variables on any ancestor.",
+		"guide": [
+			"Colours: --dropdown-nav-accent is the current dot and focus ring; -ink is labels and hovered text; -muted is resting top-level text and descriptions; -hairline is the panel ring, overview divider and shelf edge; -surface is the panel; -hover is the hover fill. Current, pressed and shelf fills mix from the ink.",
+			"Dark header: on a zinc-950 band set --dropdown-nav-ink: #fafafa, --dropdown-nav-muted: #a1a1aa, --dropdown-nav-hairline: rgb(255 255 255 / 0.1), --dropdown-nav-surface: #18181b, --dropdown-nav-hover: rgb(255 255 255 / 0.07) and --dropdown-nav-accent: #fafafa on the header element.",
+			"Cream or tinted page: set --dropdown-nav-surface to a lighter step of the page colour and --dropdown-nav-hover to a darker one, for example #fffdf8 and rgb(120 80 20 / 0.06).",
+			"Panel width: w-80 (320 px) on the panel in parts/NavGroup.svelte; it is capped at the viewport less 16 px.",
+			"Overview link: omit a group's href for no overview row, or pass overviewLabel to change its text, for example (label) => `All ${label.toLowerCase()}`.",
+			"Footer shelf: pass panelFooter and switch on group.id (or group.label); keep it to one line and at most one link.",
+			"Hover opening: openOnHover={true} adds it for a mouse; the 150 ms and 200 ms delays are in NavGroup.svelte's hover handlers.",
+			"Density: top-level items and rows are 36 px tall (44 px under a coarse pointer), set by min-h-9 and pointer-coarse:min-h-11."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--dropdown-nav-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".dropdown-nav",
+					"dark": ":global(.dark) .dropdown-nav"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--dropdown-nav-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".dropdown-nav",
+					"dark": ":global(.dark) .dropdown-nav"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--dropdown-nav-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".dropdown-nav",
+					"dark": ":global(.dark) .dropdown-nav"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--dropdown-nav-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".dropdown-nav",
+					"dark": ":global(.dark) .dropdown-nav"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--dropdown-nav-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".dropdown-nav",
+					"dark": ":global(.dark) .dropdown-nav"
+				}
+			},
+			{
+				"key": "hover",
+				"publicVariable": "--dropdown-nav-hover",
+				"localVariable": "--_hover",
+				"targets": {
+					"light": ".dropdown-nav",
+					"dark": ":global(.dark) .dropdown-nav"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light", "dark"],
+		"modeSelection": "Dark values apply when an ancestor has the class dark (for example <html class=\"dark\">). Without that class the light values apply regardless of the system setting.",
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {},
+					"dark": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue",
+				"overrides": {
+					"light": {
+						"accent": "#2563eb"
+					},
+					"dark": {
+						"accent": "#60a5fa"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"One nav landmark named by label; give it a distinct name if the page has other nav regions.",
+			"Follows the APG disclosure navigation pattern: each group is a button with aria-expanded and aria-controls, and its panel is a plain list of links. No menu or menuitem roles.",
+			"A group's own page is never on its button; it is the overview link, the first row of the panel.",
+			"Enter or Space toggles a panel; Down Arrow on a button opens it and moves into the links; Up and Down move between links (Up from the first returns to the button); Home and End jump to the first or last link. On the top-level row, Left and Right move between items (mirrored right to left) and Home and End jump to the ends. Tab is never trapped.",
+			"Escape closes the open panel and returns focus to its button; focus leaving the item (tabbing past the last link) or a press outside closes it. Opening one group closes any other.",
+			"Closed panels carry the hidden and inert attributes, so their links leave the tab order and the accessibility tree the moment they close, even while the panel fades out.",
+			"The current link gets aria-current=\"page\" and a fill and heavier weight; its group button is set semibold with a 4 px accent dot under its label (a border, so forced colours keep it) and a visually hidden currentSectionLabel suffix; a current top-level link gets the same mark. Labels reserve their semibold width, so the mark never moves the row. Translate that suffix.",
+			"Chevrons and the overview arrow are aria-hidden. Items show a 2 px focus outline in the accent colour with a 2 px offset and grow to 44 px under a coarse pointer.",
+			"With openOnHover, a panel opened by the mouse is kept, not closed, by the click that confirms it, and any key pressed inside it keeps it open when the pointer leaves. A pending hover never overrides a click, a key or Escape.",
+			"IDs come from $props.id(), so two navs on one page keep distinct aria-controls targets."
+		],
+		"knownLimitations": [
+			"Hover opening is for a mouse only; there is no safe-triangle path prediction, only a bridge over the gap under the trigger and a 200 ms grace period.",
+			"Panel content in the footer shelf is yours: keep its links accessible and its text inside 4.5:1."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

@@ -1,0 +1,323 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_choice_cards_01",
+	"slug": "choice-cards-01",
+	"aliases": [],
+	"title": "Choice cards",
+	"description": "Radio or checkbox choices set as cards in a fieldset: title, description, a price at the foot, optional media and badge. Native inputs, so it submits without JavaScript; rows share their lines through subgrid.",
+	"version": "1.0.0",
+	"status": "published",
+	"publishedAt": "2026-10-22T05:21:38Z",
+	"updatedAt": "2026-10-22",
+	"editorialOrder": 500,
+	"primaryCategoryId": "selection",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C308"],
+	"tags": [
+		"selection",
+		"radio",
+		"checkbox",
+		"choice",
+		"cards",
+		"tiles",
+		"form",
+		"shipping",
+		"delivery",
+		"plan",
+		"add-ons",
+		"onboarding"
+	],
+	"search": {
+		"useCases": [
+			"Let a shopper choose a delivery method at checkout, with the price of each option at the foot of its card",
+			"Pick a plan or add-ons on a billing page, where each choice needs a sentence and a price",
+			"Ask an onboarding question with a picture for each answer, one answer or several",
+			"Book an appointment type at a clinic, with the length and fee on each card"
+		],
+		"synonyms": [
+			"choice cards",
+			"radio cards",
+			"checkbox cards",
+			"selectable cards",
+			"selection tiles",
+			"option cards",
+			"tile picker",
+			"card radio group",
+			"RadioCards",
+			"CheckboxCards",
+			"shipping options",
+			"plan picker"
+		],
+		"features": [
+			"A native radio or checkbox in each card's label: click anywhere, arrow keys, submits without JavaScript",
+			"Rows share their lines through subgrid, so titles, descriptions and prices sit level",
+			"The chosen card takes a two-pixel accent edge, a filled mark and one elevation; nothing changes size",
+			"Round marks for radios, square marks for checkboxes",
+			"Title as the accessible name; badge, description and meta read after it",
+			"Optional media above (stacked) or beside (row), from an image or a snippet",
+			"Group error with a mark, error-coloured edges and aria-invalid",
+			"Container-query reflow from one column to four; focus ring round the whole card"
+		]
+	},
+	"source": {
+		"entry": "source/ChoiceCards.svelte",
+		"files": ["source/ChoiceCards.svelte"],
+		"roles": {
+			"source/ChoiceCards.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/choice-cards-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass a legend, a name and the options; bind value to read the choice. The cards render native inputs inside a fieldset, so a plain form submits them. It does not calculate prices or totals, check stock or availability, validate the choice, or decide when to show an error: prices are display strings you supply and the error is the message you pass.",
+		"example": "<script lang=\"ts\">\n\timport ChoiceCards from '$lib/components/choice-cards-01/ChoiceCards.svelte';\n\n\tlet delivery = $state('standard');\n</script>\n\n<form method=\"post\">\n\t<ChoiceCards\n\t\tlegend=\"How should we get your order to you?\"\n\t\tname=\"delivery\"\n\t\tbind:value={delivery}\n\t\trequired\n\t\toptions={[\n\t\t\t{ value: 'standard', title: 'Standard delivery', description: 'Two to three working days.', meta: '£3.95' },\n\t\t\t{ value: 'express', title: 'Next-day delivery', description: 'Order by 2 pm for delivery tomorrow.', meta: '£7.50' },\n\t\t\t{ value: 'collect', title: 'Collect from the shop', description: 'Ready from 10 am.', meta: 'Free' }\n\t\t]}\n\t/>\n\t<button type=\"submit\">Continue to payment</button>\n</form>",
+		"requiredProps": ["legend", "name", "options"],
+		"limitations": [
+			"Subgrid row alignment needs a browser with CSS subgrid (all current engines); older ones show equal-height cards whose inner lines do not align.",
+			"required is native only for radios. HTML has no group-level required for checkboxes, so with type='checkbox' it adds the legend marker and you check the count yourself.",
+			"Do not put links or buttons inside option text: the whole card is a label, so a click on them would also toggle the input.",
+			"Give every option media or none; a card without media in a media set keeps its media area empty so the row's lines still line up.",
+			"Option values key the list and must be unique.",
+			"A form reset restores the value the component was first rendered with and reports it through onValueChange."
+		]
+	},
+	"props": [
+		{
+			"name": "legend",
+			"type": "string",
+			"required": true,
+			"description": "The question, rendered as the fieldset's legend."
+		},
+		{
+			"name": "name",
+			"type": "string",
+			"required": true,
+			"description": "The inputs' name, so the choice submits with the form."
+		},
+		{
+			"name": "options",
+			"type": "ChoiceCardsOption[]",
+			"required": true,
+			"description": "The cards, in reading order: { value, title, description?, meta?, badge?, image?: { src, alt? }, disabled? }. meta is the price or fact at the foot."
+		},
+		{
+			"name": "type",
+			"type": "'radio' | 'checkbox'",
+			"required": false,
+			"default": "'radio'",
+			"description": "radio for one choice, checkbox for any number."
+		},
+		{
+			"name": "value",
+			"type": "string | string[]",
+			"required": false,
+			"description": "The chosen value (radio, any string including '') or values (checkbox, an array in option order). undefined is nothing chosen. Bindable; a parent that rejects or rewrites a change wins over the click."
+		},
+		{
+			"name": "onValueChange",
+			"type": "(value: string | string[]) => void",
+			"required": false,
+			"description": "Called with the new value after every change."
+		},
+		{
+			"name": "hint",
+			"type": "string",
+			"required": false,
+			"description": "Guidance under the legend, read when focus enters the group."
+		},
+		{
+			"name": "columns",
+			"type": "1 | 2 | 3 | 4",
+			"required": false,
+			"default": "3",
+			"description": "Most columns the cards reflow up to as the component's own width grows, and never more than the number of options; always one column under 448 px."
+		},
+		{
+			"name": "layout",
+			"type": "'stacked' | 'row'",
+			"required": false,
+			"default": "'stacked'",
+			"description": "stacked: media fills the top of each card at 16:9. row: media sits beside the text, 96 px wide at the same 16:9."
+		},
+		{
+			"name": "media",
+			"type": "Snippet<[ChoiceCardsOption]>",
+			"required": false,
+			"description": "Renders each card's media in place of option.image, for icons or picture elements."
+		},
+		{
+			"name": "required",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Radios: native required on every input. Both types: shows requiredLabel after the legend and holds the error line open from the first render, so the cards do not move when an error arrives."
+		},
+		{
+			"name": "requiredLabel",
+			"type": "string",
+			"required": false,
+			"default": "'(required)'",
+			"description": "Marker after a required legend. Set '' when your form marks optional questions instead."
+		},
+		{
+			"name": "error",
+			"type": "string",
+			"required": false,
+			"description": "The current validation message. Set, it shows under the legend, every card edge takes the error colour and each input gets aria-invalid."
+		},
+		{
+			"name": "errorPrefix",
+			"type": "string",
+			"required": false,
+			"default": "'Error:'",
+			"description": "Visually hidden text read before the error. Translate it with the page."
+		},
+		{
+			"name": "class",
+			"type": "ClassValue",
+			"required": false,
+			"description": "Extra classes on the fieldset, for width or placement."
+		}
+	],
+	"customization": {
+		"summary": "Change the words and media through props and retone the cards through eight --choice-cards-* CSS variables. Hover edges and the raised disabled fill are mixed from those, so they follow any retone.",
+		"guide": [
+			"Content: put the price or the one fact people compare in meta; it sits at the foot of every card on a shared line. Keep descriptions to one sentence and say why a disabled option is unavailable.",
+			"Accent: --choice-cards-accent colours the chosen edge, the filled mark and the focus ring; --choice-cards-on-accent is the tick. Keep the accent 3:1 against the surface.",
+			"Neutrals: --choice-cards-ink is titles and prices, --choice-cards-muted descriptions and the hint, --choice-cards-hairline the resting card edge, --choice-cards-border the mark's ring (keep it 3:1), --choice-cards-surface the card fill.",
+			"Error: --choice-cards-error colours the message and the card edges. The default is red-700 (6.5:1 on white).",
+			"Worked retone for a cream bakery page: --choice-cards-accent: #7c2d12; --choice-cards-surface: #fffdf8; --choice-cards-hairline: rgb(68 32 8 / 0.14); --choice-cards-border: rgb(68 32 8 / 0.5).",
+			"Columns: set columns to the most a row should hold; the grid steps down by the component's own width, so the same group works in a sidebar and a full checkout column.",
+			"Media: image fills the top at 16:9 (stacked) or sits beside the text (row). Use a media snippet for icons; give every option media or none."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--choice-cards-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".choice-cards"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--choice-cards-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".choice-cards"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--choice-cards-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".choice-cards"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--choice-cards-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".choice-cards"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--choice-cards-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".choice-cards"
+				}
+			},
+			{
+				"key": "border",
+				"publicVariable": "--choice-cards-border",
+				"localVariable": "--_border",
+				"targets": {
+					"light": ".choice-cards"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--choice-cards-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".choice-cards"
+				}
+			},
+			{
+				"key": "error",
+				"publicVariable": "--choice-cards-error",
+				"localVariable": "--_error",
+				"targets": {
+					"light": ".choice-cards"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "centered"
+	},
+	"accessibility": {
+		"notes": [
+			"The group is a fieldset with the question as its legend; the hint is the fieldset's aria-describedby, so it is read when focus enters the group.",
+			"Each card is a label around a native radio or checkbox, visually hidden but focusable. Radios sharing a name give the platform's arrow-key movement and one tab stop; checkboxes are one tab stop each.",
+			"The input is named by the title alone (aria-labelledby); the badge, description and meta follow through aria-describedby, so the name stays short.",
+			"The chosen state is shown by a filled mark with a tick, a two-pixel edge and an elevation, not colour alone. Radios have round marks and checkboxes square ones.",
+			"Focus draws a two-pixel accent ring two pixels outside the whole card, via :has(:focus-visible).",
+			"With an error every input gets aria-invalid and the message joins each input's aria-describedby, so it is read with whichever card has focus. It carries a hidden prefix ('Error:', translate with errorPrefix) and a mark. It is not a live region: announce errors on submit with an error summary and move focus yourself.",
+			"Disabled options keep their place and text so people can read why; they are skipped by the arrow keys.",
+			"In forced-colours mode the edges and marks become real system-colour borders, with Highlight for the chosen card.",
+			"Media is decorative by default (empty alt). Give it alt text when it carries information the title does not."
+		],
+		"knownLimitations": []
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original",
+		"notes": "The preview drawings in static/preview-media/choice-cards-01/ (board, timeline, list) were drawn for this component as abstract SVG diagrams. They are preview-only and never exported."
+	}
+}

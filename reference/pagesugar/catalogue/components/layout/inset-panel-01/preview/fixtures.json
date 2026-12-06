@@ -1,0 +1,325 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Note in a help article",
+			"description": "An info panel with an icon and a title, inset between two paragraphs of a Halcyon help article. The title says \"Note\" so the tone is in the words as well as the colour.",
+			"props": {
+				"scene": "article",
+				"article": {
+					"eyebrow": "Sharing",
+					"title": "Invite guests to a board",
+					"before": [
+						"Open the board, choose Share and type the email addresses of the people you are working with. Each guest gets a link that opens the board straight away, with no account to set up until they want one."
+					],
+					"after": [
+						"To remove a guest, open Share again and choose Remove next to their name. Their comments stay on the cards."
+					]
+				},
+				"panels": [
+					{
+						"tone": "info",
+						"icon": "info",
+						"title": "Note: guests don't take a seat",
+						"body": [
+							"Guests are free on Team and Business. They can comment on cards and tick off the tasks assigned to them, and they never see a board you haven't shared with them."
+						]
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "tones",
+			"label": "Every tone",
+			"description": "Neutral, info, success, warning and accent, each with its icon and a title that names the tone in words.",
+			"props": {
+				"scene": "stack",
+				"panels": [
+					{
+						"tone": "neutral",
+						"icon": "note",
+						"title": "Note: timelines start on Monday",
+						"body": [
+							"Change the first day of the week under Settings, General. Every timeline in the workspace follows it."
+						]
+					},
+					{
+						"tone": "info",
+						"icon": "info",
+						"title": "Info: exports include comments",
+						"body": [
+							"A CSV export carries every card, its dates, its assignee and its comment thread."
+						]
+					},
+					{
+						"tone": "success",
+						"icon": "check",
+						"title": "Done when the status reads Synced",
+						"body": [
+							"Once the calendar shows Synced, milestones appear in Google Calendar within a minute of any change."
+						]
+					},
+					{
+						"tone": "warning",
+						"icon": "warning",
+						"title": "Warning: archiving removes guest access",
+						"body": [
+							"Guests lose the board as soon as it is archived. Restore it from Archive within 30 days to give them access again."
+						]
+					},
+					{
+						"tone": "accent",
+						"icon": "spark",
+						"title": "Tip: press N to add a card",
+						"body": [
+							"The shortcut works on any board or timeline, and the card lands in the lane you hovered last."
+						]
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "neutral",
+			"label": "Neutral, no icon",
+			"description": "The neutral tone with a title and no icon: the rail starts level with the title's cap height.",
+			"props": {
+				"scene": "stack",
+				"panels": [
+					{
+						"tone": "neutral",
+						"title": "In short",
+						"body": [
+							"Starter is free for three people. Team is $12 and Business is $24 per seat per month, and guests never count as seats."
+						]
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "warning",
+			"label": "Warning aside",
+			"description": "A warning rendered as an aside, so it is a complementary landmark named by its title.",
+			"props": {
+				"scene": "stack",
+				"panels": [
+					{
+						"tone": "warning",
+						"icon": "warning",
+						"as": "aside",
+						"title": "Warning: deleting a workspace can't be undone",
+						"body": [
+							"Every board, timeline and file in the workspace is removed for everyone, including guests. Export what you need first from Settings, Data."
+						]
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "key-figure",
+			"label": "Key figure",
+			"description": "An accent pull-out holding one figure set large in tabular numerals, as a section of a pricing page.",
+			"props": {
+				"scene": "stack",
+				"panels": [
+					{
+						"tone": "accent",
+						"as": "section",
+						"padding": "lg",
+						"title": "Team plan",
+						"titleLevel": 3,
+						"body": [
+							{ "figure": "$12", "unit": "per seat per month" },
+							"Billed yearly. Guests are free, and you can move between plans at any time."
+						]
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "title-only",
+			"label": "Title only",
+			"description": "An icon and a one-line title with no body.",
+			"props": {
+				"scene": "stack",
+				"panels": [
+					{
+						"tone": "accent",
+						"icon": "spark",
+						"title": "Tip: press N on any board to add a card"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "body-only",
+			"label": "Body only",
+			"description": "A neutral panel with body copy only: no icon, no title.",
+			"props": {
+				"scene": "stack",
+				"panels": [
+					{
+						"tone": "neutral",
+						"body": [
+							"Dates on timelines are shown in your workspace's time zone. Change it under Settings, General; guests see the same dates you do."
+						]
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "padding",
+			"label": "Padding presets",
+			"description": "The same info panel at sm, md and lg padding; the type and the icon step with it.",
+			"props": {
+				"scene": "stack",
+				"panels": [
+					{
+						"tone": "info",
+						"icon": "info",
+						"padding": "sm",
+						"title": "Small: 12 px padding",
+						"body": ["Fits a sidebar or a dense settings page."]
+					},
+					{
+						"tone": "info",
+						"icon": "info",
+						"padding": "md",
+						"title": "Medium: 16 px padding",
+						"body": ["The default, for notes inside an article or a form."]
+					},
+					{
+						"tone": "info",
+						"icon": "info",
+						"padding": "lg",
+						"title": "Large: 24 px padding",
+						"body": ["For a pull-out that carries a section of a page on its own."]
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-content",
+			"label": "Long content",
+			"description": "A two-line title, three paragraphs, a link, inline code and an unbroken URL, to check wrapping and the rail's length.",
+			"props": {
+				"scene": "stack",
+				"panels": [
+					{
+						"tone": "info",
+						"icon": "info",
+						"as": "aside",
+						"title": "Note: boards stay read-only for a few minutes while a workspace moves to a new region",
+						"body": [
+							"Halcyon copies every board, timeline, file and comment to the new region, then switches the workspace over. Boards are read-only while the copy runs, which takes about two minutes for a workspace of 200 boards.",
+							"Integrations keep their settings, but webhooks start sending from the new region's addresses. If your firewall allows Halcyon by address, add the new range before you start: https://status.halcyon.app/regions/eu-central-1/ip-ranges-for-webhooks-and-calendar-sync.json",
+							{
+								"html": "Run <code>halcyon region status</code> from the CLI to follow the move, or read <a href=\"/docs/regions\">how regions work</a>."
+							}
+						]
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "clinic",
+			"label": "Dental clinic, with a list",
+			"description": "A dental clinic's first-visit page with an info panel holding an ordered list: the cross-site fixture.",
+			"props": {
+				"scene": "article",
+				"article": {
+					"eyebrow": "New patients",
+					"title": "Your first visit to Riverside Dental",
+					"before": [
+						"Your first appointment takes about 45 minutes. We check your teeth and gums, take X-rays if you have not had any in the last two years, and talk through any treatment before anything is booked."
+					],
+					"after": [
+						"Parking is free behind the practice on Mill Lane. The entrance has step-free access and a lift to the first floor."
+					]
+				},
+				"panels": [
+					{
+						"tone": "info",
+						"icon": "list",
+						"title": "Before you come in",
+						"titleLevel": 3,
+						"body": [
+							{
+								"list": [
+									"Bring a list of any medicines you take, including inhalers and supplements.",
+									"Arrive ten minutes early to fill in a short health form.",
+									{
+										"text": "If you need to rearrange, tell us at least 24 hours ahead:",
+										"list": ["call 020 7946 0321", "or reply to your reminder text"]
+									}
+								],
+								"ordered": true
+							}
+						]
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Arabic copy under dir=\"rtl\": the icon and rail move to the right, the inline start.",
+			"props": {
+				"scene": "article",
+				"dir": "rtl",
+				"lang": "ar",
+				"article": {
+					"eyebrow": "المشاركة",
+					"title": "دعوة الضيوف إلى لوحة",
+					"before": [
+						"افتح اللوحة واختر «مشاركة» ثم اكتب عناوين البريد الإلكتروني للأشخاص الذين تعمل معهم. يحصل كل ضيف على رابط يفتح اللوحة مباشرة."
+					],
+					"after": ["لإزالة ضيف، افتح «مشاركة» مرة أخرى واختر «إزالة» بجوار اسمه."]
+				},
+				"panels": [
+					{
+						"tone": "info",
+						"icon": "info",
+						"as": "aside",
+						"title": "ملاحظة: الضيوف لا يشغلون مقعدًا",
+						"body": [
+							"الضيوف مجانيون في خطتي Team وBusiness. يمكنهم التعليق على البطاقات وإنهاء المهام المسندة إليهم، ولا يرون أي لوحة لم تشاركها معهم."
+						]
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "cjk",
+			"label": "Japanese",
+			"description": "Japanese copy: the title and body break at phrases, not mid-word.",
+			"props": {
+				"scene": "stack",
+				"lang": "ja",
+				"panels": [
+					{
+						"tone": "warning",
+						"icon": "warning",
+						"title": "注意：ボードをアーカイブするとゲストはアクセスできなくなります",
+						"body": [
+							"アーカイブした時点で、ゲストはボードを開けなくなります。30日以内にアーカイブから復元すれば、ゲストのアクセスも元に戻ります。"
+						]
+					}
+				]
+			},
+			"simulated": false
+		}
+	]
+}

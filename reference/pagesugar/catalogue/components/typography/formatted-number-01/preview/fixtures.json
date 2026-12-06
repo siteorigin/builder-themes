@@ -1,0 +1,184 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "One value, five locales",
+			"description": "1234567.891 formatted for en-GB at display size, with the fraction set apart through the parts snippet, then the same value in four more locales.",
+			"props": {
+				"value": 1234567.891,
+				"locale": "en-GB",
+				"scene": "specimen",
+				"caption": "Decimal, en-GB",
+				"locales": ["en-GB", "de-DE", "fr-FR", "hi-IN", "ar-EG"]
+			}
+		},
+		{
+			"id": "percent",
+			"label": "Percent in a sentence",
+			"description": "0.256 as 25.6%, inline in running text at body size.",
+			"props": {
+				"value": 0.256,
+				"locale": "en-GB",
+				"options": {
+					"style": "percent",
+					"maximumFractionDigits": 1
+				},
+				"scene": "prose",
+				"title": "Q3 launch board",
+				"before": "The board is",
+				"after": "done: 32 of 125 tasks are closed, and the next milestone is the beta on 14 October."
+			}
+		},
+		{
+			"id": "currency-eur-de",
+			"label": "Currency, de-DE",
+			"description": "1234.5 EUR in de-DE: the symbol follows the number and the decimal comma, as German readers expect.",
+			"props": {
+				"value": 1234.5,
+				"locale": "de-DE",
+				"options": {
+					"style": "currency",
+					"currency": "EUR"
+				},
+				"scene": "stat",
+				"label": "Rechnungsbetrag",
+				"lang": "de",
+				"note": "Business, 50 Plätze, Abrechnung am 1. November"
+			}
+		},
+		{
+			"id": "unit",
+			"label": "Unit, from a pool notice",
+			"description": "42 kilometres per hour with the short unit on screen and the long unit for screen readers, on a community pool's closure notice.",
+			"props": {
+				"value": 42,
+				"locale": "en-GB",
+				"options": {
+					"style": "unit",
+					"unit": "kilometer-per-hour",
+					"unitDisplay": "short"
+				},
+				"scene": "stat",
+				"label": "Wind at the lido",
+				"note": "The outdoor pool closes above 40 km/h. The indoor pool stays open until 21:00."
+			}
+		},
+		{
+			"id": "compact",
+			"label": "Compact",
+			"description": "1500000 in en-US compact notation: 1.5M on screen, 1,500,000 for screen readers.",
+			"props": {
+				"value": 1500000,
+				"locale": "en-US",
+				"options": {
+					"notation": "compact"
+				},
+				"scene": "stat",
+				"label": "Tasks per workspace",
+				"note": "The Business plan limit. Archived tasks do not count towards it."
+			}
+		},
+		{
+			"id": "price-list",
+			"label": "Bakery price list",
+			"description": "Pounds sterling in a right-aligned column of tabular figures, so the pence line up.",
+			"props": {
+				"value": 4.8,
+				"locale": "en-GB",
+				"options": {
+					"style": "currency",
+					"currency": "GBP"
+				},
+				"scene": "table",
+				"title": "Saturday bake",
+				"rows": [
+					{ "label": "Sourdough loaf", "value": 4.8 },
+					{ "label": "Seeded rye", "value": 5.2 },
+					{ "label": "Cinnamon bun", "value": 3.1 },
+					{ "label": "Almond croissant", "value": 3.65 },
+					{ "label": "Lemon tart, whole", "value": 24 }
+				]
+			}
+		},
+		{
+			"id": "signs",
+			"label": "Change with signs",
+			"description": "signDisplay exceptZero on percentages: a plus on gains, a minus on losses, and no sign on zero.",
+			"props": {
+				"value": 0.125,
+				"locale": "en-GB",
+				"options": {
+					"style": "percent",
+					"maximumFractionDigits": 1,
+					"signDisplay": "exceptZero"
+				},
+				"scene": "table",
+				"title": "Change since last sprint",
+				"rows": [
+					{ "label": "Tasks closed", "value": 0.125 },
+					{ "label": "Open dependencies", "value": -0.031 },
+					{ "label": "Guests invited", "value": 0 }
+				]
+			}
+		},
+		{
+			"id": "invalid",
+			"label": "Invalid values",
+			"description": "NaN and a missing value render the muted dash, announced as Not available, and a row with its own fallback text.",
+			"props": {
+				"value": "NaN",
+				"locale": "en-GB",
+				"options": {
+					"style": "unit",
+					"unit": "hour",
+					"maximumFractionDigits": 1
+				},
+				"scene": "table",
+				"title": "Average time to close",
+				"rows": [
+					{ "label": "Design", "value": 18.5 },
+					{ "label": "Engineering", "value": "NaN" },
+					{ "label": "Guests", "value": null },
+					{ "label": "Support", "value": null, "fallback": "Not tracked" }
+				]
+			}
+		},
+		{
+			"id": "rtl-ar",
+			"label": "Arabic, right to left",
+			"description": "ar-EG output with Arabic-Indic digits and separators, isolated so the number keeps its order inside right-to-left text.",
+			"props": {
+				"value": 1234.5,
+				"locale": "ar-EG",
+				"options": {
+					"style": "currency",
+					"currency": "EGP"
+				},
+				"scene": "table",
+				"title": "الفاتورة",
+				"dir": "rtl",
+				"lang": "ar",
+				"rows": [
+					{ "label": "خطة الفريق، ١٠ مقاعد", "value": 1234.5 },
+					{ "label": "الضيوف", "value": 0 },
+					{ "label": "الضريبة", "value": 172.83 }
+				]
+			}
+		},
+		{
+			"id": "bigint",
+			"label": "BigInt",
+			"description": "A twenty-digit bigint formatted without losing precision, in a 320 px column.",
+			"props": {
+				"value": "98765432109876543210n",
+				"locale": "en-GB",
+				"scene": "stat",
+				"column": "narrow",
+				"label": "Events recorded",
+				"note": "A bigint keeps every digit; a number would round after the sixteenth."
+			}
+		}
+	]
+}

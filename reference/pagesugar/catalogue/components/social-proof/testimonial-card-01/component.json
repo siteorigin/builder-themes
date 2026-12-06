@@ -1,0 +1,230 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_testimonial_card_01",
+	"slug": "testimonial-card-01",
+	"aliases": [],
+	"title": "Testimonial card",
+	"description": "One customer quote with name, role, company, portrait or initials, optional logo and source link. A card for grids and rows, or a large featured quote set in display type mid-page.",
+	"version": "1.0.2",
+	"status": "published",
+	"publishedAt": "2026-09-30T12:47:59Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 450,
+	"primaryCategoryId": "social-proof",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "section",
+	"coverageIds": ["C067"],
+	"tags": ["testimonial", "quote", "social-proof", "customer", "blockquote"],
+	"search": {
+		"useCases": [
+			"Show one customer quote mid-page on a marketing site",
+			"Build a grid or carousel of testimonials from one card",
+			"Quote a patient, customer or volunteer on a clinic, shop or charity site"
+		],
+		"synonyms": [
+			"testimonial",
+			"customer quote",
+			"pull quote",
+			"endorsement",
+			"quote card",
+			"review quote"
+		],
+		"features": [
+			"figure, blockquote and figcaption semantics",
+			"Opening mark hung outside the text edge in the accent, in the page language's quotation marks",
+			"Two sizes: an 18 px card quote and a 24 to 36 px featured quote",
+			"Card on a hairline surface or plain with no container",
+			"Portrait with an initials fallback, optional logo, source link and disclosure line",
+			"Long quotes never truncated; blank lines become paragraphs",
+			"Five CSS variables retone the accent, text, hairline and card surface"
+		]
+	},
+	"source": {
+		"entry": "source/TestimonialCard.svelte",
+		"files": ["source/TestimonialCard.svelte"],
+		"roles": {
+			"source/TestimonialCard.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/testimonial-card-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Presentational only: renders the quote and attribution exactly as supplied. It does not verify that a quote is genuine, that you have permission to publish it, or that a rating exists; it does not fetch reviews and has no star rating. Publish only quotes the speaker approved, and use disclosure for any material connection.",
+		"example": "<!-- Illustrative content: replace with a quote the speaker has approved for publication. -->\n<script lang=\"ts\">\n\timport TestimonialCard from '$lib/components/testimonial-card-01/TestimonialCard.svelte';\n</script>\n\n<TestimonialCard\n\tsize=\"lg\"\n\tvariant=\"plain\"\n\tquote=\"Monday planning used to mean rebuilding the roadmap in a spreadsheet. Now the board is the roadmap.\"\n\tauthor={{ name: 'Sam Rivera', role: 'Head of delivery', company: 'Larkspur Housing Co-op' }}\n\tsource={{ label: 'Read the case study', href: '/customers/larkspur' }}\n/>",
+		"requiredProps": ["quote", "author"],
+		"limitations": [
+			"Does not verify, source or moderate quotes, and renders no star rating; a rated review from a review platform is a different component.",
+			"The opening quotation mark hangs outside the text edge by about half an em. Give the component at least that much room at its start (the card's padding does; a plain quote needs the page gutter) or an ancestor with overflow: hidden will clip it.",
+			"The figure is a CSS size container (container-type: inline-size), so it takes its width from its parent: fine in a block, grid cell or stretched flex item, but give it an explicit width inside a shrink-to-fit parent such as an inline-flex row. Below 26rem the role and company stack on separate lines.",
+			"Quotation marks come from the page language through CSS open-quote and close-quote. Set lang on the page or an ancestor; older browsers without alt text for generated content may announce the marks.",
+			"The logo is an image drawn as supplied: it is not recoloured to match the palette, so supply a monochrome mark for the quiet look.",
+			"Light appearance only. The tokens retone it for a dark or tinted page, but no dark mode is declared or selected automatically."
+		]
+	},
+	"props": [
+		{
+			"name": "quote",
+			"type": "string",
+			"required": true,
+			"description": "The quotation exactly as approved. A blank line starts a new paragraph; nothing is truncated."
+		},
+		{
+			"name": "author",
+			"type": "TestimonialAuthor",
+			"required": true,
+			"description": "{ name, role?, company?, avatar?: { src, alt? }, initials? }. Without an avatar, initials from the first and last word of the name are drawn; initials overrides them."
+		},
+		{
+			"name": "logo",
+			"type": "TestimonialLogo",
+			"required": false,
+			"description": "{ src, alt, width, height }. Organisation logo above the quote, 24 px tall (32 px at lg). Use alt \"\" when the caption already names the company."
+		},
+		{
+			"name": "source",
+			"type": "TestimonialSource",
+			"required": false,
+			"description": "{ label, href }. Link to where the quote first appeared. An absolute href is also set as the blockquote's cite attribute."
+		},
+		{
+			"name": "disclosure",
+			"type": "string",
+			"required": false,
+			"description": "A material connection to disclose under the attribution, e.g. a free subscription given for the feedback."
+		},
+		{
+			"name": "size",
+			"type": "'md' | 'lg'",
+			"required": false,
+			"default": "'md'",
+			"description": "md sets the quote at 18 px for grids and rows; lg sets it at 24 to 36 px as a featured quote."
+		},
+		{
+			"name": "variant",
+			"type": "'card' | 'plain'",
+			"required": false,
+			"default": "'card'",
+			"description": "card sits on the surface colour inside a one-pixel hairline with a 16 px radius; plain has no container or padding."
+		}
+	],
+	"customization": {
+		"summary": "Change content through props, retone through five --testimonial-card-* variables (accent, ink, muted, hairline, surface), and edit Tailwind classes in the source for type size, spacing or width.",
+		"guide": [
+			"Accent: --testimonial-card-accent colours the quotation marks and the source link's focus ring. It is the one place the brand colour appears; keep it at 3:1 or better against the surface for the focus ring.",
+			"Text: --testimonial-card-ink sets the quote, the name and the source link; --testimonial-card-muted sets the role, company, initials and disclosure. Keep muted at 4.5:1 against the surface.",
+			"Surface: --testimonial-card-surface fills the card variant; --testimonial-card-hairline draws its one-pixel edge and the avatar's inner ring. The plain variant paints no background.",
+			"Dark page retone: surface #18181b, ink #fafafa, muted #a1a1aa, hairline rgb(255 255 255 / 0.1), accent #fafafa (all --testimonial-card-*). usage.md has the snippet.",
+			"Width: the card caps at max-w-xl and the featured quote at max-w-4xl. In a grid, the cell width wins; remove the cap in the source to let a single card fill a wider column.",
+			"Quote size: change text-lg/7 (md) or the text-2xl/8 sm:text-3xl/9 lg:text-4xl/11 ladder (lg) on the blockquote; keep the negative tracking with the size.",
+			"Portraits: pass a square image of at least 96 px; it is cropped to a circle. Leave avatar.alt empty unless the portrait adds something the name does not.",
+			"Grids and carousels: render several cards in your own list; each figure is self-contained and its ids are unique per instance."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--testimonial-card-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".testimonial-card"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--testimonial-card-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".testimonial-card"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--testimonial-card-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".testimonial-card"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--testimonial-card-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".testimonial-card"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--testimonial-card-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".testimonial-card"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "warm",
+				"label": "Warm accent",
+				"overrides": {
+					"light": {
+						"accent": "#c2410c",
+						"surface": "#fdf8f3",
+						"hairline": "#00000014"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "centered",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"A figure holds the quote in a blockquote and the attribution in a figcaption, so the speaker is never read as part of the quotation.",
+			"Quotation marks are generated content with empty alternative text, so screen readers read the words without announcing the marks.",
+			"The portrait's alt is empty by default and the initials disc is hidden from assistive technology, because the name sits beside them.",
+			"The source link is described by the speaker's name (aria-describedby), so repeated labels such as \"Read the full review\" stay distinguishable in a grid. Its target is at least 44 px tall.",
+			"The link shows a two-pixel focus outline in the accent colour, offset by two pixels, on :focus-visible only. The arrow's hover nudge is removed under prefers-reduced-motion.",
+			"Muted text (#52525b) measures 7.7:1 on white; ink (#18181b) measures 17.7:1. Under the warm palette the focus ring (#c2410c) measures about 5:1 on its surface.",
+			"Logical properties throughout: under dir=\"rtl\" the mark hangs on the right, the arrow flips and negative tracking resets to 0.",
+			"Consumer's responsibility: supply the logo's alt text (or \"\" when the caption names the company), and publish only quotes the speaker approved, with any material connection disclosed."
+		],
+		"knownLimitations": [
+			"Contrast is checked for the shipped palettes only; re-check any changed token (4.5:1 for text, 3:1 for the focus ring).",
+			"The hanging mark sits outside the component's box; an ancestor with overflow: hidden and no padding will clip it."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

@@ -1,0 +1,340 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_quantity_stepper_01",
+	"slug": "quantity-stepper-01",
+	"aliases": [],
+	"title": "Quantity stepper",
+	"description": "A whole-number stepper: decrease and increase buttons joined to an editable value in one shape, following the APG spinbutton, with a bound message that explains a reached limit.",
+	"version": "1.0.0",
+	"status": "published",
+	"publishedAt": "2026-10-22T04:19:50Z",
+	"updatedAt": "2026-10-22",
+	"editorialOrder": 520,
+	"primaryCategoryId": "text-inputs",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C289"],
+	"tags": ["quantity", "stepper", "spinbutton", "number", "cart", "counter", "form", "input"],
+	"search": {
+		"useCases": [
+			"Let shoppers change a cart or product quantity with buttons or by typing",
+			"Pick a guest, ticket or seat count inside a booking or checkout form",
+			"Explain an order limit such as 'Limit 5 per order' at the moment it is reached",
+			"Step through values in fixed increments, such as raffle books of five or print runs of 25"
+		],
+		"synonyms": [
+			"number stepper",
+			"quantity selector",
+			"quantity input",
+			"counter input",
+			"spin button",
+			"plus minus input",
+			"increment decrement",
+			"numeric stepper"
+		],
+		"features": [
+			"APG spinbutton on a text input: arrows step, Page Up and Down move ten steps, Home and End jump to the bounds",
+			"Typing is free until blur or Enter, then the value is clamped and committed once",
+			"onChange fires once per press, key or typed commit, never per keystroke, and nothing auto-repeats on hold",
+			"Buttons stay in the tab order with aria-disabled at a bound, named with itemName and described by the bound message",
+			"Bound messages announced politely and laid out in a reserved line, so reaching a limit moves nothing",
+			"Field sized for the longest bound in tabular digits, so the shape never changes width",
+			"sm and md sizes, outline or filled buttons, visible or screen-reader-only label; 44 px targets on touch screens",
+			"Pending and disabled states, RTL mirroring, no runtime dependencies"
+		]
+	},
+	"source": {
+		"entry": "source/QuantityStepper.svelte",
+		"files": ["source/QuantityStepper.svelte"],
+		"roles": {
+			"source/QuantityStepper.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/quantity-stepper-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": true
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Give it a label and bind a whole number. The buttons, arrow keys and typed values all clamp to min and max, and onChange runs once per committed change so you can update a cart or booking. It does not check stock, update a cart or accept decimals: limits come from you, and your server must enforce them.",
+		"example": "<script lang=\"ts\">\n\timport QuantityStepper from '$lib/components/quantity-stepper-01/QuantityStepper.svelte';\n\n\tlet quantity = $state(1);\n\tlet saving = $state(false);\n\n\tasync function save(next: number) {\n\t\tsaving = true;\n\t\ttry {\n\t\t\tawait fetch('/cart/linen-shirt', { method: 'PATCH', body: JSON.stringify({ quantity: next }) });\n\t\t} finally {\n\t\t\tsaving = false;\n\t\t}\n\t}\n</script>\n\n<QuantityStepper\n\tlabel=\"Quantity\"\n\titemName=\"Linen shirt\"\n\tbind:value={quantity}\n\tmin={1}\n\tmax={5}\n\tmaxMessage=\"Limit 5 per order\"\n\tpending={saving}\n\tonChange={save}\n/>",
+		"requiredProps": ["label", "value"],
+		"limitations": [
+			"Whole numbers only. Decimals, units and currency belong in a number or measurement input.",
+			"Typed values are clamped to min and max but not snapped to step; a typed 7 with step 5 stays 7 and the buttons move it to 2 or 12.",
+			"The value submits as text under name; parse it on the server and enforce the same bounds there.",
+			"Holding a button does not repeat. Use the keyboard or type for large jumps.",
+			"Home and End set the value rather than moving the caret, as the spinbutton pattern asks.",
+			"Changing value, min or max from your code is not written back: the stepper shows and steps from the value clamped to the new bounds, but value keeps what you set until the next committed change.",
+			"The line under the control is reserved whenever hint, minMessage or maxMessage is set, so it holds its height across states. With none of them set, the range message for an out-of-range typed number adds a line while it shows."
+		]
+	},
+	"props": [
+		{
+			"name": "label",
+			"type": "string",
+			"required": true,
+			"description": "Accessible label, such as 'Quantity', 'Guests' or 'Seats'. Also builds the button names."
+		},
+		{
+			"name": "value",
+			"type": "number",
+			"required": true,
+			"description": "Bindable whole number. Changes from buttons, keys and typed commits are clamped to min and max."
+		},
+		{
+			"name": "min",
+			"type": "number",
+			"required": false,
+			"default": "0",
+			"description": "Lowest value. Home jumps here; the decrease button is out of reach at it."
+		},
+		{
+			"name": "max",
+			"type": "number",
+			"required": false,
+			"description": "Highest value. Omitted, there is no upper bound and End does nothing."
+		},
+		{
+			"name": "step",
+			"type": "number",
+			"required": false,
+			"default": "1",
+			"description": "How far one press or arrow key moves the value; Page Up and Down move ten steps."
+		},
+		{
+			"name": "onChange",
+			"type": "(value: number) => void",
+			"required": false,
+			"description": "Called once per committed change: a button press, a key, or a typed value on blur or Enter. Never per keystroke, and not when the value is unchanged."
+		},
+		{
+			"name": "maxMessage",
+			"type": "string",
+			"required": false,
+			"description": "Shown under the control, announced politely and attached to the increase button once the value reaches max, e.g. 'Limit 5 per order'."
+		},
+		{
+			"name": "minMessage",
+			"type": "string",
+			"required": false,
+			"description": "Shown, announced and attached to the decrease button once the value reaches min."
+		},
+		{
+			"name": "hint",
+			"type": "string",
+			"required": false,
+			"description": "Muted line under the control while the value is in range, linked with aria-describedby: 'Up to 10 seats per change.' A bound message takes its place at a bound."
+		},
+		{
+			"name": "rangeMessage",
+			"type": "string",
+			"required": false,
+			"description": "Shown in the danger colour while a typed number is outside the bounds and that bound has no message of its own. Defaults to 'Enter a number from {min} to {max}' (or 'Enter {min} or more'). Set it to translate."
+		},
+		{
+			"name": "pendingLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Updating'",
+			"description": "Announced politely when pending starts. Set it to translate."
+		},
+		{
+			"name": "size",
+			"type": "'sm' | 'md'",
+			"required": false,
+			"default": "'md'",
+			"description": "32 or 40 px tall with square buttons; the value is 14 or 18 px semibold. Both sizes are 44 px on touch screens."
+		},
+		{
+			"name": "labelVisibility",
+			"type": "'visible' | 'hidden'",
+			"required": false,
+			"default": "'visible'",
+			"description": "'hidden' keeps the label for screen readers only, for a row that already names the item."
+		},
+		{
+			"name": "buttonStyle",
+			"type": "'outline' | 'filled'",
+			"required": false,
+			"default": "'outline'",
+			"description": "'outline' divides the buttons from the value with hairlines; 'filled' gives them a tinted fill instead."
+		},
+		{
+			"name": "itemName",
+			"type": "string",
+			"required": false,
+			"description": "Added to the button names: 'Decrease quantity of Linen shirt'. When step is above 1 the names end 'by 5'."
+		},
+		{
+			"name": "decreaseLabel",
+			"type": "string",
+			"required": false,
+			"description": "Full name for the decrease button, replacing the one built from label and itemName. Set it to translate."
+		},
+		{
+			"name": "increaseLabel",
+			"type": "string",
+			"required": false,
+			"description": "Full name for the increase button. Set it to translate."
+		},
+		{
+			"name": "valueText",
+			"type": "(value: number) => string",
+			"required": false,
+			"description": "Spoken form of the value, set as aria-valuetext and used in announcements: (n) => `${n} tickets`."
+		},
+		{
+			"name": "name",
+			"type": "string",
+			"required": false,
+			"description": "Form field name, so the value submits with a form."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Takes the whole control out of use and out of the tab order. Say why beside it."
+		},
+		{
+			"name": "pending",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Set while your update is in flight: the value is muted and read-only, the button last pressed shows a spinner, both buttons stay focusable but do nothing, and pendingLabel is announced."
+		},
+		{
+			"name": "id",
+			"type": "string",
+			"required": false,
+			"description": "Input id. Defaults to one generated per instance."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes on the outer wrapper, for placement."
+		}
+	],
+	"customization": {
+		"summary": "Change the copy through props and retone the stepper through six --quantity-stepper-* CSS variables. The button fills, hover and press are mixed from them, so they follow any retone.",
+		"guide": [
+			"Accent: --quantity-stepper-accent colours the focus edge and its halo and tints the button hover and press fills. Keep it at 3:1 against the page.",
+			"Neutrals: --quantity-stepper-ink is the label, value and glyphs, --quantity-stepper-muted the bound message and the pending value, --quantity-stepper-hairline the outer edge (keep it at 3:1, since it marks the field) and --quantity-stepper-surface the fill.",
+			"Danger: --quantity-stepper-danger colours the edge and message while a typed value is past a bound.",
+			"Worked retone for a #09090b band: --quantity-stepper-accent: #fafafa; --quantity-stepper-ink: #fafafa; --quantity-stepper-muted: #a1a1aa; --quantity-stepper-hairline: rgb(255 255 255 / 0.35); --quantity-stepper-surface: #18181b; --quantity-stepper-danger: #f87171.",
+			"Cream page such as a bakery's #fbf7f0: leave the hairline alone (it is alpha black) and set --quantity-stepper-surface: #fffdf9.",
+			"Sizes: sm for cart rows and tables, md for product pages and booking forms. Hide the label only where the row names the item, and pass itemName so the buttons still say which.",
+			"Limits: pass the same min and max your server enforces, and a message that says why ('Limit 5 per order', 'A lane takes up to six swimmers').",
+			"Behaviour: bind value for local state and use onChange to save. Set pending while the save runs so a second press cannot race it."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--quantity-stepper-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".quantity-stepper"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--quantity-stepper-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".quantity-stepper"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--quantity-stepper-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".quantity-stepper"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--quantity-stepper-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".quantity-stepper"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--quantity-stepper-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".quantity-stepper"
+				}
+			},
+			{
+				"key": "danger",
+				"publicVariable": "--quantity-stepper-danger",
+				"localVariable": "--_danger",
+				"targets": {
+					"light": ".quantity-stepper"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "centered"
+	},
+	"accessibility": {
+		"notes": [
+			"The value is an <input role=\"spinbutton\"> named by a native <label for>, with aria-valuenow, aria-valuemin, aria-valuemax and, when valueText is set, aria-valuetext. inputmode numeric brings up a number pad without type=number's wheel and letter quirks.",
+			"Keys follow the APG spinbutton: Up and Down arrows step, Page Up and Page Down move ten steps, Home and End jump to min and max. Enter commits typing and still submits the form.",
+			"Both buttons stay in the tab order. At a bound, or while pending, they take aria-disabled rather than disabled, so focus is never dropped, and the bound message is their accessible description.",
+			"Button presses happen away from the value, so a polite status announces the new value and any bound message after each press. Keys in the field announce only a bound message; the screen reader reads the value itself.",
+			"The line under the control is the field's description: the hint in range, the bound's reason at a bound, the range while a typed number is outside it. Leaving the field with an out-of-range number corrects it and announces the corrected value and the reason.",
+			"A typed value past a bound sets aria-invalid until it is committed and clamped. Colour is never the only signal: the bound message says what the limit is.",
+			"Targets are 44 px on touch screens at both sizes, and the field uses 16 px text there so iOS does not zoom.",
+			"Your responsibility: keep the label meaningful when hidden, pass itemName in lists of items, translate decreaseLabel and increaseLabel, and explain a disabled stepper in nearby text."
+		],
+		"knownLimitations": []
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

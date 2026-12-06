@@ -1,0 +1,208 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "In a site header",
+			"description": "Halcyon's mark and name at the medium size, linked home, at the start of a site header bar.",
+			"props": {
+				"scene": "header",
+				"name": "Halcyon",
+				"logo": {
+					"src": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2318181b%22/%3E%3Cpath d=%22M9.5 19.5a6.5 6.5 0 0 1 13 0Z%22 fill=%22%23fafafa%22/%3E%3Crect x=%227%22 y=%2221.5%22 width=%2218%22 height=%222%22 rx=%221%22 fill=%22%23fafafa%22/%3E%3C/svg%3E",
+					"width": 32,
+					"height": 32
+				},
+				"href": "/",
+				"size": "md",
+				"framed": true
+			}
+		},
+		{
+			"id": "stacked",
+			"label": "Stacked on a sign-in card",
+			"description": "The large size stacked and centred above a sign-in form, with a tagline under the name.",
+			"props": {
+				"scene": "auth",
+				"name": "Halcyon",
+				"logo": {
+					"src": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2318181b%22/%3E%3Cpath d=%22M9.5 19.5a6.5 6.5 0 0 1 13 0Z%22 fill=%22%23fafafa%22/%3E%3Crect x=%227%22 y=%2221.5%22 width=%2218%22 height=%222%22 rx=%221%22 fill=%22%23fafafa%22/%3E%3C/svg%3E",
+					"width": 32,
+					"height": 32
+				},
+				"href": "/",
+				"size": "lg",
+				"orientation": "stacked",
+				"align": "center",
+				"tagline": "Roadmaps and timelines for teams"
+			}
+		},
+		{
+			"id": "sizes",
+			"label": "Sizes",
+			"description": "Small, medium and large: the mark, the gap and the name scale together.",
+			"props": {
+				"scene": "rows",
+				"name": "Halcyon",
+				"logo": {
+					"src": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2318181b%22/%3E%3Cpath d=%22M9.5 19.5a6.5 6.5 0 0 1 13 0Z%22 fill=%22%23fafafa%22/%3E%3Crect x=%227%22 y=%2221.5%22 width=%2218%22 height=%222%22 rx=%221%22 fill=%22%23fafafa%22/%3E%3C/svg%3E",
+					"width": 32,
+					"height": 32
+				},
+				"href": "/",
+				"tagline": "Roadmaps and timelines for teams",
+				"rows": [
+					{
+						"label": "sm",
+						"note": "24 px mark · 16 px name",
+						"size": "sm"
+					},
+					{
+						"label": "md",
+						"note": "32 px mark · 18 px name",
+						"size": "md"
+					},
+					{
+						"label": "lg",
+						"note": "40 px mark · 24 px name",
+						"size": "lg"
+					},
+					{
+						"label": "lg · stacked",
+						"note": "Sign-in screens and footers",
+						"size": "lg",
+						"orientation": "stacked"
+					}
+				]
+			}
+		},
+		{
+			"id": "with-tagline",
+			"label": "Bakery with a tagline",
+			"description": "A neighbourhood bakery's round mark, name and opening line in a site header.",
+			"props": {
+				"scene": "header",
+				"name": "Fernhill Bakery",
+				"logo": {
+					"src": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%237c2d12%22/%3E%3Cg fill=%22%23fffbeb%22%3E%3Crect x=%2215.25%22 y=%229%22 width=%221.5%22 height=%2216%22 rx=%22.75%22/%3E%3Cellipse cx=%2213%22 cy=%2212%22 rx=%222%22 ry=%223.4%22 transform=%22rotate(-30 13 12)%22/%3E%3Cellipse cx=%2219%22 cy=%2212%22 rx=%222%22 ry=%223.4%22 transform=%22rotate(30 19 12)%22/%3E%3Cellipse cx=%2213%22 cy=%2217%22 rx=%222%22 ry=%223.4%22 transform=%22rotate(-30 13 17)%22/%3E%3Cellipse cx=%2219%22 cy=%2217%22 rx=%222%22 ry=%223.4%22 transform=%22rotate(30 19 17)%22/%3E%3Cellipse cx=%2216%22 cy=%227.5%22 rx=%221.8%22 ry=%223%22/%3E%3C/g%3E%3C/svg%3E",
+					"width": 32,
+					"height": 32
+				},
+				"href": "/",
+				"tagline": "Sourdough out of the oven at 7"
+			}
+		},
+		{
+			"id": "mark-only",
+			"label": "Mark only",
+			"description": "The name is visually hidden but still names the link, read as \"Halcyon home\".",
+			"props": {
+				"scene": "header",
+				"name": "Halcyon",
+				"logo": {
+					"src": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2318181b%22/%3E%3Cpath d=%22M9.5 19.5a6.5 6.5 0 0 1 13 0Z%22 fill=%22%23fafafa%22/%3E%3Crect x=%227%22 y=%2221.5%22 width=%2218%22 height=%222%22 rx=%221%22 fill=%22%23fafafa%22/%3E%3C/svg%3E",
+					"width": 32,
+					"height": 32
+				},
+				"href": "/",
+				"showWordmark": false,
+				"linkSuffix": "home"
+			}
+		},
+		{
+			"id": "no-logo",
+			"label": "Name only",
+			"description": "No mark: the name is the whole lockup, unlinked, in a footer.",
+			"props": {
+				"scene": "footer",
+				"name": "Fernhill Bakery",
+				"size": "sm",
+				"tagline": "14 Fernhill Road · open Tuesday to Sunday"
+			}
+		},
+		{
+			"id": "long-name",
+			"label": "Long name",
+			"description": "A four-word organisation name with a tagline. It wraps beside the mark rather than truncating.",
+			"props": {
+				"scene": "header",
+				"name": "Riverside Community Swimming Trust",
+				"logo": {
+					"src": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23155e75%22/%3E%3Cg fill=%22none%22 stroke=%22%23ecfeff%22 stroke-width=%222%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M7 13c2.25-2 4.5-2 6.75 0s4.5 2 6.75 0 4.5-2 4.5-2%22/%3E%3Cpath d=%22M7 19c2.25-2 4.5-2 6.75 0s4.5 2 6.75 0 4.5-2 4.5-2%22/%3E%3C/g%3E%3C/svg%3E",
+					"width": 32,
+					"height": 32
+				},
+				"href": "/",
+				"tagline": "Lane swimming, lessons and family sessions"
+			}
+		},
+		{
+			"id": "wide-mark",
+			"label": "Wide logo image",
+			"description": "A 4:1 logo that already contains the name. The wordmark is hidden and the image keeps its ratio.",
+			"props": {
+				"scene": "header",
+				"name": "Fernhill Bakery",
+				"logo": {
+					"src": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%237c2d12%22/%3E%3Cg fill=%22%23fffbeb%22%3E%3Crect x=%2215.25%22 y=%229%22 width=%221.5%22 height=%2216%22 rx=%22.75%22/%3E%3Cellipse cx=%2213%22 cy=%2212%22 rx=%222%22 ry=%223.4%22 transform=%22rotate(-30 13 12)%22/%3E%3Cellipse cx=%2219%22 cy=%2212%22 rx=%222%22 ry=%223.4%22 transform=%22rotate(30 19 12)%22/%3E%3Cellipse cx=%2213%22 cy=%2217%22 rx=%222%22 ry=%223.4%22 transform=%22rotate(-30 13 17)%22/%3E%3Cellipse cx=%2219%22 cy=%2217%22 rx=%222%22 ry=%223.4%22 transform=%22rotate(30 19 17)%22/%3E%3Cellipse cx=%2216%22 cy=%227.5%22 rx=%221.8%22 ry=%223%22/%3E%3C/g%3E%3Ctext x=%2240%22 y=%2222.5%22 font-family=%22Georgia, 'Times New Roman', serif%22 font-size=%2216%22 textLength=%2284%22 lengthAdjust=%22spacingAndGlyphs%22 fill=%22%237c2d12%22%3EFERNHILL%3C/text%3E%3C/svg%3E",
+					"width": 128,
+					"height": 32
+				},
+				"href": "/",
+				"showWordmark": false
+			}
+		},
+		{
+			"id": "dark-band",
+			"label": "Inline SVG on a dark footer",
+			"description": "An inline SVG mark drawn in currentColor, so the whole lockup follows a dark band's text colour.",
+			"props": {
+				"scene": "dark",
+				"name": "Halcyon",
+				"logoSnippet": "halcyon",
+				"href": "/",
+				"size": "sm",
+				"tagline": "Roadmaps and timelines for teams"
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "An Arabic bakery name and tagline. The mark leads from the right.",
+			"props": {
+				"scene": "header",
+				"dir": "rtl",
+				"lang": "ar",
+				"name": "مخبز التلّة",
+				"logo": {
+					"src": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%237c2d12%22/%3E%3Cg fill=%22%23fffbeb%22%3E%3Crect x=%2215.25%22 y=%229%22 width=%221.5%22 height=%2216%22 rx=%22.75%22/%3E%3Cellipse cx=%2213%22 cy=%2212%22 rx=%222%22 ry=%223.4%22 transform=%22rotate(-30 13 12)%22/%3E%3Cellipse cx=%2219%22 cy=%2212%22 rx=%222%22 ry=%223.4%22 transform=%22rotate(30 19 12)%22/%3E%3Cellipse cx=%2213%22 cy=%2217%22 rx=%222%22 ry=%223.4%22 transform=%22rotate(-30 13 17)%22/%3E%3Cellipse cx=%2219%22 cy=%2217%22 rx=%222%22 ry=%223.4%22 transform=%22rotate(30 19 17)%22/%3E%3Cellipse cx=%2216%22 cy=%227.5%22 rx=%221.8%22 ry=%223%22/%3E%3C/g%3E%3C/svg%3E",
+					"width": 32,
+					"height": 32
+				},
+				"href": "/",
+				"tagline": "خبز العجين المخمّر كل صباح عند السابعة"
+			}
+		},
+		{
+			"id": "cjk",
+			"label": "Japanese",
+			"description": "A neighbourhood bathhouse's name and hours in Japanese, stacked.",
+			"props": {
+				"scene": "auth",
+				"lang": "ja",
+				"name": "森の湯",
+				"logo": {
+					"src": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%233f6212%22/%3E%3Cpath d=%22M6 18h20v2.5a4.5 4.5 0 0 1-4.5 4.5h-11A4.5 4.5 0 0 1 6 20.5Z%22 fill=%22%23f7fee7%22/%3E%3Cg fill=%22none%22 stroke=%22%23f7fee7%22 stroke-width=%221.75%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M11 15c-1-1.3 1-2.5 0-3.8s1-2.5 0-3.7%22/%3E%3Cpath d=%22M16 15c-1-1.3 1-2.5 0-3.8s1-2.5 0-3.7%22/%3E%3Cpath d=%22M21 15c-1-1.3 1-2.5 0-3.8s1-2.5 0-3.7%22/%3E%3C/g%3E%3C/svg%3E",
+					"width": 32,
+					"height": 32
+				},
+				"href": "/",
+				"size": "lg",
+				"orientation": "stacked",
+				"align": "center",
+				"tagline": "地域の銭湯、毎日15時から23時まで"
+			}
+		}
+	]
+}

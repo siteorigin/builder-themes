@@ -1,0 +1,115 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Invite form",
+			"description": "Halcyon's invite dialog over the Roadmap 2027 board: an email field, a Member or Guest choice with what each costs, and Send invites in the footer band.",
+			"props": {
+				"open": true,
+				"title": "Invite people to Roadmap 2027",
+				"description": "Members can edit every card and take a seat on your Team plan at $12\u00a0a\u00a0month. Guests are free and can only comment.",
+				"size": "md"
+			},
+			"simulated": false
+		},
+		{
+			"id": "closed",
+			"label": "Closed",
+			"description": "The same dialog at rest: the board with its Invite button, which opens it.",
+			"props": {
+				"open": false,
+				"title": "Invite people to Roadmap 2027",
+				"description": "Members can edit every card and take a seat on your Team plan at $12\u00a0a\u00a0month. Guests are free and can only comment.",
+				"size": "md"
+			},
+			"simulated": false
+		},
+		{
+			"id": "pending",
+			"label": "Sending",
+			"description": "The invite form while a request is in flight, shown as a still state: the close button, Escape and the backdrop are held, and Send invites keeps its width while it reads Sending.",
+			"props": {
+				"open": true,
+				"title": "Invite people to Roadmap 2027",
+				"description": "Members can edit every card and take a seat on your Team plan at $12\u00a0a\u00a0month. Guests are free and can only comment.",
+				"size": "md",
+				"dismissible": false
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-content",
+			"label": "Long content",
+			"description": "Board notification settings, long enough that the body scrolls between the fixed title and footer.",
+			"props": {
+				"open": true,
+				"title": "Notifications for Roadmap 2027",
+				"description": "Choose what reaches you by email. In-app notifications always stay on.",
+				"size": "md"
+			},
+			"simulated": false
+		},
+		{
+			"id": "size-sm",
+			"label": "Small",
+			"description": "The small width for a single field: renaming a board.",
+			"props": {
+				"open": true,
+				"title": "Rename board",
+				"size": "sm"
+			},
+			"simulated": false
+		},
+		{
+			"id": "size-lg",
+			"label": "Large, no footer",
+			"description": "The large width holding details rather than a form: Halcyon's keyboard shortcuts in two columns, with no footer.",
+			"props": {
+				"open": true,
+				"title": "Keyboard shortcuts",
+				"description": "Press ? on any board to open this list again.",
+				"size": "lg"
+			},
+			"simulated": false
+		},
+		{
+			"id": "full-mobile",
+			"label": "Full",
+			"description": "The full size: a CSV import with a column mapping table. Below 640 px it becomes a full-screen sheet.",
+			"props": {
+				"open": true,
+				"title": "Import cards from a spreadsheet",
+				"description": "Match each column in q3-roadmap.csv to a card field. Columns you skip are left out.",
+				"size": "full"
+			},
+			"simulated": false
+		},
+		{
+			"id": "no-description",
+			"label": "Dental clinic",
+			"description": "A dental clinic's appointment request with no description under the title, and a backdrop press that does not close it.",
+			"props": {
+				"open": true,
+				"title": "Request a check-up",
+				"size": "md",
+				"closeOnOutsideClick": false
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Arabic (RTL)",
+			"description": "The invite dialog in Arabic, laid out right to left: the close button on the left and the primary action at the left end of the footer.",
+			"props": {
+				"open": true,
+				"title": "دعوة أشخاص إلى خارطة طريق 2027",
+				"description": "يمكن للأعضاء تعديل كل بطاقة، ويشغل كل منهم مقعدًا في خطة Team مقابل 12\u00a0دولارًا\u00a0شهريًا. الضيوف مجانًا ويمكنهم التعليق فقط.",
+				"size": "md",
+				"closeLabel": "إغلاق"
+			},
+			"simulated": false
+		}
+	]
+}

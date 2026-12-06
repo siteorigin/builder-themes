@@ -35,10 +35,12 @@ Redesign (a new project from one of that theme's kits, carrying the content over
 - When this repository needs something the Builder can't do (an editing capability for Svelte components, a
   pack-format field), the change is made in the Builder through an issue on `siteorigin/builder`, and the submodule is
   moved forward once it lands. Never patch `builder/` in place. `docs/builder-gaps.md` lists what is open.
-- `reference/pagesugar/` is a submodule of PageSugar, an earlier catalogue of hand-written Svelte + Tailwind
-  components with a strong design process. Its components are the reference for ports: their structure, states,
-  fixtures and polish are carried over, rewritten to this repository's conventions (scoped CSS on theme tokens, no
-  Tailwind).
+- `builder/` is the only submodule. `reference/pagesugar/` holds PageSugar, an earlier catalogue of hand-written
+  Svelte + Tailwind components with a strong design process, as plain files: its component sources, manifests, usage
+  notes and previews, its reviewed thumbnails, and its design, playbook and authoring documents (its `README.md` maps
+  them). It is reading material, never built, shipped or tested (`tests/reference.test.ts`). Its components are the
+  reference for ports: their structure, states, fixtures and polish are carried over into the theme that owns the
+  port, rewritten to this repository's conventions (scoped CSS on theme tokens, no Tailwind).
 
 ## Where things live
 
@@ -64,7 +66,8 @@ themes/
     defaults.ts         a component's own list items, restated with other links for content
   foundation-alt/       the development fixture: Foundation's components with other tokens
 shared/                 build-time helpers shared between themes (never Svelte components)
-catalogue/port-plan.json  every PageSugar component and what becomes of it here
+catalogue/port-plan.json  history: how PageSugar's components were first mapped onto Foundation
+reference/pagesugar/     PageSugar's catalogue, thumbnails and design docs: reading material, never built
 scripts/                build, capture, showcase, foundations, new-theme, new-component
 tests/
 docs/
@@ -110,7 +113,7 @@ theme, together.
 ## Commands
 
 ```sh
-npm run setup                          # submodules + dependencies (first time, and after a submodule move)
+npm run setup                          # the Builder submodule + dependencies (first time, and after a submodule move)
 npx playwright install chromium        # once, for preview thumbnails
 npm run build                          # every theme, with thumbnails drawn by the Builder's real generator
 npm run build -- --only foundation     # one theme

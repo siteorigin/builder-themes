@@ -1,0 +1,258 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_feature_spotlight_01",
+	"slug": "feature-spotlight-01",
+	"aliases": [],
+	"title": "Feature spotlight",
+	"description": "One capability given a full section: eyebrow, heading, detailed copy, check-marked points and up to two actions beside a large screenshot or video set in a quiet frame. Media swaps sides at lg; copy stays first.",
+	"version": "1.0.2",
+	"status": "published",
+	"publishedAt": "2026-09-30T17:33:50Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 270,
+	"primaryCategoryId": "features",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "section",
+	"coverageIds": ["C049"],
+	"tags": ["features", "spotlight", "split", "screenshot", "media", "video", "product-page"],
+	"search": {
+		"useCases": [
+			"Give one headline capability of a SaaS product its own section with a large screenshot",
+			"Explain a clinic's, bakery's or venue's main service beside a photograph or illustration",
+			"Pair a product page's key feature with a short video demonstration"
+		],
+		"synonyms": [
+			"feature section",
+			"feature highlight",
+			"feature with screenshot",
+			"product screenshot section",
+			"text and image section",
+			"media split feature",
+			"spotlight section"
+		],
+		"features": [
+			"Asymmetric split: copy takes five parts and media seven from the lg breakpoint",
+			"Media sits in an 8 px bezel of quiet fill with the section's one layered elevation",
+			"Width and height reserve the image's shape; portrait images narrow instead of running screens tall",
+			"mediaPosition swaps sides with CSS alone; the copy stays first in reading order",
+			"Body and media accept snippets for rich copy, a video or a picture element",
+			"Points carry check marks level with the first line; at most two actions render"
+		]
+	},
+	"source": {
+		"entry": "source/FeatureSpotlight.svelte",
+		"files": ["source/FeatureSpotlight.svelte"],
+		"roles": {
+			"source/FeatureSpotlight.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/feature-spotlight-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Presentational: renders your heading, copy, points, links and media exactly as supplied. It ships no images and no video player; pass a video element through the media snippet with its own controls and captions. The image loads lazily, since a spotlight usually sits below the fold. Actions are ordinary links, and only the first two render.",
+		"example": "<script lang=\"ts\">\n\timport FeatureSpotlight from '$lib/components/feature-spotlight-01/FeatureSpotlight.svelte';\n</script>\n\n<FeatureSpotlight\n\teyebrow=\"Emergency appointments\"\n\ttitle=\"Toothache at 7 am? We keep four slots free every weekday.\"\n\tbody=\"Ring before 10 am and we will hold the next open slot while you travel in.\"\n\tpoints={['Pain relief and a diagnosis at the first visit', 'X-rays on site, with no referral needed']}\n\tactions={[\n\t\t{ label: 'Call 020 7946 0321', href: 'tel:+442079460321' },\n\t\t{ label: 'What an emergency visit costs', href: '/fees#emergency' }\n\t]}\n\tmedia={{\n\t\tsrc: '/images/emergency-slots.png',\n\t\talt: 'Today\\'s emergency slots: 8:30, 12:30, 13:30 and 17:15 are open.',\n\t\twidth: 1200,\n\t\theight: 900\n\t}}\n\tmediaPosition=\"start\"\n/>",
+		"requiredProps": ["title", "body", "media"],
+		"limitations": [
+			"Ships no media. The preview's screenshots, illustration and clip are preview-only and are not part of the export.",
+			"No video player. A video goes through the media snippet with native controls; it must not autoplay with sound, and a clip with speech needs a captions track (see usage.md).",
+			"A media snippet sets its own size and aspect ratio; only the built-in image reserves its shape from width and height.",
+			"Points are plain strings. For a lead-in term or links inside a point, edit the list markup in the source.",
+			"At most two actions: the first is filled, the second is a text link. Further entries are ignored.",
+			"Light appearance by default. The tokens retone it for a dark or tinted page, but no dark mode is declared or selected automatically."
+		]
+	},
+	"props": [
+		{
+			"name": "title",
+			"type": "string",
+			"required": true,
+			"description": "Section heading, set at section-title size."
+		},
+		{
+			"name": "body",
+			"type": "string | Snippet",
+			"required": true,
+			"description": "The detailed copy. A string renders as one paragraph held to a readable measure; a snippet renders as written, with its paragraphs spaced and its links underlined."
+		},
+		{
+			"name": "media",
+			"type": "FeatureSpotlightImage | Snippet",
+			"required": true,
+			"description": "{ src, alt, width, height } for an image, or a snippet (a video with controls, a picture element) set inside the same frame. Width and height are the file's intrinsic size and reserve its shape; alt may be empty only when the image is decorative."
+		},
+		{
+			"name": "points",
+			"type": "string[]",
+			"required": false,
+			"default": "[]",
+			"description": "Short supporting details, each beside a check mark in the accent colour. Empty or omitted, no list renders."
+		},
+		{
+			"name": "mediaPosition",
+			"type": "'start' | 'end'",
+			"required": false,
+			"default": "'end'",
+			"description": "Which side the media takes from the lg breakpoint. Start and end follow the text direction, and the copy always comes first in the DOM."
+		},
+		{
+			"name": "actions",
+			"type": "FeatureSpotlightAction[]",
+			"required": false,
+			"default": "[]",
+			"description": "Up to two links, { label, href }: the first is the filled action, the second a text link with an arrow. Further entries are ignored."
+		},
+		{
+			"name": "eyebrow",
+			"type": "string",
+			"required": false,
+			"description": "Short uppercase label above the heading. Omitted, no eyebrow renders."
+		},
+		{
+			"name": "headingLevel",
+			"type": "2 | 3",
+			"required": false,
+			"default": "2",
+			"description": "2 for a section on the page; 3 when the spotlight sits inside a larger section with its own h2."
+		}
+	],
+	"customization": {
+		"summary": "Change content through props, retone the section through seven --feature-spotlight-* CSS variables, and edit Tailwind classes in the source for the column split, spacing or type scale.",
+		"guide": [
+			"Accent: set --feature-spotlight-accent and --feature-spotlight-on-accent together, keeping on-accent at 4.5:1 or better. The accent fills the primary action, colours the check marks and draws focus rings.",
+			"Hover: the primary's hover fill mixes 12% of --feature-spotlight-accent-hover-mix into the accent. White (the default) lightens a near-black accent; set #000000 for a mid-tone accent such as the blue palette, because lightening it lowers contrast with white text.",
+			"Text: --feature-spotlight-ink sets the heading, points and the text link; --feature-spotlight-muted sets the eyebrow and body. Keep muted at 4.5:1 against your page.",
+			"Media frame: --feature-spotlight-surface fills the 8 px bezel around the media and --feature-spotlight-hairline draws its edge and the edge over the media. Both are translucent by default, so they follow a tinted page.",
+			"Dark page retone: ink #fafafa, muted #a1a1aa, hairline rgb(255 255 255 / 0.1), surface rgb(255 255 255 / 0.04), accent #fafafa, on-accent #18181b (all --feature-spotlight-*). The black shadow under the frame disappears on dark; the hairline carries the edge.",
+			"Column split: the grid's lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gives the media the larger share. Change both fractions (and the mirrored pair for mediaPosition start) to 1fr for an even split.",
+			"Portrait media: --_media-max-block (36rem) is the height a portrait image may reach before its frame narrows. Raise it for tall phone screenshots.",
+			"Phone crop: a full-screen screenshot shrinks to a third of its size on phones. Pass a picture element through the media snippet with a close-up for small screens and the full image from 1024px; give each source its own width and height.",
+			"Video: pass a video element through the media snippet with class=\"block h-auto w-full\", width, height, a poster, controls and no autoplay. Add <track kind=\"captions\"> when the clip has speech.",
+			"Alternating sections: render several spotlights in a stack and alternate mediaPosition; set headingLevel to 3 under a section heading."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--feature-spotlight-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".feature-spotlight"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--feature-spotlight-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".feature-spotlight"
+				}
+			},
+			{
+				"key": "accentHoverMix",
+				"publicVariable": "--feature-spotlight-accent-hover-mix",
+				"localVariable": "--_accent-hover-mix",
+				"targets": {
+					"light": ".feature-spotlight"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--feature-spotlight-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".feature-spotlight"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--feature-spotlight-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".feature-spotlight"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--feature-spotlight-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".feature-spotlight"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--feature-spotlight-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".feature-spotlight"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8",
+						"onAccent": "#ffffff",
+						"accentHoverMix": "#000000"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"The section is labelled by its heading, an h2 by default; set headingLevel to 3 when the spotlight sits under another section's h2.",
+			"The copy comes before the media in the DOM at every width, so reading and tab order put the heading and actions first. mediaPosition moves the media with CSS only, from the lg breakpoint.",
+			"Image alt text comes from you. Say what the screenshot shows that the copy does not; pass alt: '' only when the image is decoration.",
+			"A video passed through the media snippet is yours to make accessible: native controls, no autoplay with sound, a captions track when it has speech, and an accessible name.",
+			"Points are a list (role=\"list\" keeps list semantics where list-style is removed); the check marks are decorative and hidden from assistive technology.",
+			"Actions are links with a two-pixel accent focus ring on :focus-visible, at least 44 px tall. The text link's arrow is decorative and flips under right-to-left text.",
+			"White on-accent text measures 17.7:1 on the neutral accent (#18181b) and 6.7:1 on blue (#1d4ed8); the hover fills keep it above 4.5:1. Muted text (#52525b) measures 7.7:1 on white. Ratios use the WCAG relative-luminance formula.",
+			"The layout uses logical properties and text-start, so it mirrors under dir=\"rtl\"; tracking resets to 0 for right-to-left and CJK text, and Japanese and Chinese break between phrases.",
+			"Element IDs come from $props.id(), so two spotlights on one page stay unique."
+		],
+		"knownLimitations": [
+			"Contrast ratios are computed for the shipped palettes only; re-check any changed token (4.5:1 for text, 3:1 for the focus ring and check marks).",
+			"The component cannot check that alt text is accurate or that a video has captions; both are the consumer's responsibility."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original",
+		"notes": "The preview's screenshots, illustrations and clip (static/preview-media/feature-spotlight-01/) are original drawings made for this catalogue; the timeline, clip and bread board are shared with hero-split-media-01's preview. They are preview-only and are not exported."
+	}
+}

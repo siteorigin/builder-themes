@@ -1,0 +1,190 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_heading_01",
+	"slug": "heading-01",
+	"aliases": [],
+	"title": "Heading",
+	"description": "An h1 to h6 whose visual size is chosen separately from its outline level, on an eight-step scale where leading and tracking tighten as the type grows. Optional eyebrow; inherits the page's font and colour.",
+	"version": "1.0.2",
+	"status": "published",
+	"publishedAt": "2026-09-30T13:25:17Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 600,
+	"primaryCategoryId": "typography",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C232"],
+	"tags": ["typography", "heading", "title", "type-scale", "eyebrow"],
+	"search": {
+		"useCases": [
+			"Give a card title the right outline level without making it look large",
+			"Set a landing page section title large while keeping it an h2",
+			"Keep one heading scale across sections, cards and app panels",
+			"Put a short eyebrow label above a section title"
+		],
+		"synonyms": ["title", "headline", "display heading", "section title", "h1", "h2", "kicker"],
+		"features": [
+			"Level picks the element; size picks the look, and changing one never changes the other",
+			"Eight size steps, each with its own leading and tracking",
+			"The three largest steps grow at the sm and lg breakpoints",
+			"Balanced wrapping from xl up, pretty wrapping below",
+			"Optional eyebrow in an hgroup, outside the heading's accessible name",
+			"Long words and addresses wrap instead of overflowing",
+			"Tracking and caps removed for right-to-left scripts; phrase breaking for Japanese and Korean",
+			"Inherits font and colour; two CSS variables retone the heading and eyebrow"
+		]
+	},
+	"source": {
+		"entry": "source/Heading.svelte",
+		"files": ["source/Heading.svelte"],
+		"roles": {
+			"source/Heading.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/heading-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass a level for the outline and, when the default does not suit, a size for the look; the content goes in as children. It renders one native h1 to h6 (inside an hgroup when there is an eyebrow). It does not choose the level from its nesting, set a font family, add anchor links or build a table of contents.",
+		"example": "<script lang=\"ts\">\n\timport Heading from '$lib/components/heading-01/Heading.svelte';\n</script>\n\n<Heading level={2} size=\"3xl\" eyebrow=\"Timelines\" id=\"timelines\">\n\tPlan the quarter on one timeline.\n</Heading>\n\n<Heading level={3} size=\"md\">Guest access</Heading>",
+		"requiredProps": ["level", "children"],
+		"limitations": [
+			"The level is always yours to choose: the component cannot see where it sits in the page, so it never infers or corrects the outline.",
+			"No font family is set; the heading inherits font-sans from the page. The leading and tracking are tuned for a neo-grotesque such as Inter and may want adjusting for a serif or a condensed face.",
+			"Colour is inherited from the surrounding text unless --heading-ink is set; there is no separate dark mode because the heading follows whatever colour its container sets.",
+			"The eyebrow is plain text. For a pill, an icon or a link above the heading, drop the eyebrow prop and render your own element before the component.",
+			"text-wrap: balance and pretty are progressive: browsers without them wrap normally. Phrase breaking for Japanese uses word-break: auto-phrase where supported (Chromium) and ordinary CJK breaking elsewhere."
+		]
+	},
+	"props": [
+		{
+			"name": "level",
+			"type": "1 | 2 | 3 | 4 | 5 | 6",
+			"required": true,
+			"description": "Outline level. Picks the element (h1 to h6) and never the size. An out-of-range value renders an h2."
+		},
+		{
+			"name": "size",
+			"type": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl'",
+			"required": false,
+			"description": "Visual size step. Omitted, the level decides: h1 3xl, h2 2xl, h3 xl, h4 lg, h5 md, h6 sm. Changing it never changes the element."
+		},
+		{
+			"name": "weight",
+			"type": "'medium' | 'semibold' | 'bold'",
+			"required": false,
+			"default": "'semibold'",
+			"description": "Font weight. Semibold suits most headings; medium reads calmer at display sizes."
+		},
+		{
+			"name": "balance",
+			"type": "boolean",
+			"required": false,
+			"description": "Balance the lengths of wrapped lines. Defaults to true for xl and larger, where a lone last word shows most; false uses text-wrap: pretty."
+		},
+		{
+			"name": "eyebrow",
+			"type": "string",
+			"required": false,
+			"description": "Short label set small and uppercase above the heading. It is a separate paragraph inside an hgroup, so it is not part of the heading's accessible name."
+		},
+		{
+			"name": "id",
+			"type": "string",
+			"required": false,
+			"description": "Id on the heading element itself (not the hgroup), for anchor links and aria-labelledby."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes on the outermost element: the heading, or the hgroup when there is an eyebrow. Use it for margins and max-width."
+		},
+		{
+			"name": "children",
+			"type": "Snippet",
+			"required": true,
+			"description": "The heading's content: its text, plus inline pieces such as a badge."
+		}
+	],
+	"customization": {
+		"summary": "Choose level, size and weight through props; retone the heading and eyebrow with --heading-ink and --heading-muted, or leave them to inherit the surrounding text colour. Edit the SIZES map in the source to change the scale.",
+		"guide": [
+			"Colour: by default the heading is the surrounding text colour and the eyebrow is a 72% mix of it, so the pair works on white, on a dark band and on a tinted card without changes. Set --heading-ink for a brand or muted heading and --heading-muted for the eyebrow, on the component or any ancestor.",
+			"Dark or tinted page: set the container's text colour (for example text-zinc-50 on bg-zinc-950) and the heading follows. Only set --heading-ink when the heading should differ from the body text.",
+			"Level and size: pick the level from the outline (one h1 per page, no skipped levels) and the size from the design. A card title is often level 3 at size md or lg; a hero is level 1 at 4xl.",
+			"Scale: the SIZES map at the top of the script holds each step's font size, leading and tracking as complete Tailwind classes. Edit a step there to change it everywhere; keep the leading and tracking tightening as size grows.",
+			"Eyebrow: it sits 8 px above the heading in the heading's own hgroup. For a coloured eyebrow set --heading-muted; keep it at 4.5:1 against the background.",
+			"Badges and other inline content: put them in children after the text, as an inline-block with vertical-align about 0.3em and an 8 px gap so they sit level with the first line. usage.md has an example.",
+			"Width: pass class=\"max-w-[20ch]\" or similar for display headings so balanced lines stay short."
+		],
+		"tokens": [
+			{
+				"key": "ink",
+				"publicVariable": "--heading-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".heading__title"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--heading-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".heading__eyebrow"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "default",
+		"variants": [
+			{
+				"id": "default",
+				"label": "Inherited colour",
+				"overrides": {}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"Renders a native h1 to h6 chosen by the required level prop, so assistive technology reads the level from the element; no role or aria-level is added.",
+			"Changing size or weight never changes the element, so a visual choice cannot break the outline. Choosing a level that fits the page (no skipped levels, one h1) is the consumer's responsibility.",
+			"The eyebrow is a paragraph before the heading inside an hgroup. It is read as ordinary text and is not part of the heading's accessible name; put it in children instead if it should be.",
+			"The id prop lands on the heading element, so aria-labelledby on a section names it by the heading text alone.",
+			"The default colour is inherited, so contrast is whatever the page sets for its text. The eyebrow mixes that colour at 72%: about 8:1 for zinc-950 on white and 10:1 for zinc-50 on zinc-950. Re-check both if you set --heading-ink or --heading-muted.",
+			"Long words and addresses wrap with overflow-wrap: anywhere, so a heading never forces horizontal scrolling at 320 px.",
+			"Letter-spacing and uppercase are removed under dir=\"rtl\", and letter-spacing is removed for Chinese, Japanese and Korean."
+		],
+		"knownLimitations": [
+			"An eyebrow inside hgroup is exposed as generic text in current browsers; some older screen readers announce the hgroup as a group.",
+			"Contrast is not checked by the component; it follows the colour of the surrounding text."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

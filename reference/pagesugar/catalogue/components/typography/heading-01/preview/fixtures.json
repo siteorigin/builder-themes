@@ -1,0 +1,223 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Section title",
+			"description": "An h2 set at 3xl with an eyebrow, opening a section of a product page.",
+			"props": {
+				"level": 2,
+				"size": "3xl",
+				"eyebrow": "Timelines",
+				"text": "Plan the quarter on one timeline. Share it with guests who never need a seat.",
+				"context": "Boards, milestones and dependencies sit on the same timeline, so a slipped date moves everything that waits on it. Guests can read and comment without joining a paid plan."
+			}
+		},
+		{
+			"id": "size-matrix",
+			"label": "Size scale",
+			"description": "Every size step on the same h3, from 4xl down to xs. Leading and tracking tighten as the size grows.",
+			"props": {
+				"level": 3,
+				"rows": [
+					{
+						"label": "4xl",
+						"note": "40 · 60 · 72 px",
+						"size": "4xl"
+					},
+					{
+						"label": "3xl",
+						"note": "36 · 44 · 48 px",
+						"size": "3xl"
+					},
+					{
+						"label": "2xl",
+						"note": "28 · 30 · 36 px",
+						"size": "2xl"
+					},
+					{
+						"label": "xl",
+						"note": "24 px",
+						"size": "xl"
+					},
+					{
+						"label": "lg",
+						"note": "20 px",
+						"size": "lg"
+					},
+					{
+						"label": "md",
+						"note": "18 px",
+						"size": "md"
+					},
+					{
+						"label": "sm",
+						"note": "16 px",
+						"size": "sm"
+					},
+					{
+						"label": "xs",
+						"note": "14 px",
+						"size": "xs"
+					}
+				],
+				"text": "Milestones for the Q3 launch"
+			}
+		},
+		{
+			"id": "level-size-mismatch",
+			"label": "Level and size apart",
+			"description": "An h4 set large and an h2 set small: the outline and the scale are separate decisions.",
+			"props": {
+				"rows": [
+					{
+						"label": "h4 · 2xl",
+						"note": "A plan name inside a pricing card",
+						"level": 4,
+						"size": "2xl",
+						"text": "Team, $12 per seat"
+					},
+					{
+						"label": "h2 · sm",
+						"note": "A sidebar section in a dense app",
+						"level": 2,
+						"size": "sm",
+						"text": "Guests on this board"
+					}
+				]
+			}
+		},
+		{
+			"id": "weights",
+			"label": "Weights",
+			"description": "Medium, semibold (the default) and bold at the same size.",
+			"props": {
+				"level": 2,
+				"size": "2xl",
+				"rows": [
+					{
+						"label": "medium",
+						"weight": "medium"
+					},
+					{
+						"label": "semibold",
+						"weight": "semibold"
+					},
+					{
+						"label": "bold",
+						"weight": "bold"
+					}
+				],
+				"text": "Roadmap reviews every other Thursday"
+			}
+		},
+		{
+			"id": "balance",
+			"label": "Balanced and normal wrap",
+			"description": "The same heading with balanced lines (the default from xl up) and with ordinary wrapping.",
+			"props": {
+				"level": 2,
+				"size": "3xl",
+				"column": "narrow",
+				"rows": [
+					{
+						"label": "balance",
+						"balance": true
+					},
+					{
+						"label": "no balance",
+						"balance": false
+					}
+				],
+				"text": "Move a milestone and every dependent task follows it."
+			}
+		},
+		{
+			"id": "with-badge",
+			"label": "With a badge",
+			"description": "Inline content in the heading: a badge that sits level with the first line.",
+			"props": {
+				"level": 3,
+				"size": "xl",
+				"text": "Guest access",
+				"badge": "New",
+				"context": "Invite clients and contractors to a single board. They can comment and follow milestones without a seat."
+			}
+		},
+		{
+			"id": "bakery",
+			"label": "Bakery, retoned",
+			"description": "A neighbourhood bakery page on a cream background, with the heading ink set to a warm brown through --heading-ink.",
+			"props": {
+				"level": 2,
+				"size": "3xl",
+				"eyebrow": "Saturday mornings",
+				"text": "Sourdough out of the oven at 7, usually gone by noon.",
+				"context": "We bake 120 loaves on Saturdays. Order by Thursday evening and we will hold yours at the counter until 11.",
+				"scene": "cream"
+			}
+		},
+		{
+			"id": "on-dark",
+			"label": "On a dark band",
+			"description": "No tokens set: the heading and eyebrow take their colour from the dark band around them.",
+			"props": {
+				"level": 2,
+				"size": "2xl",
+				"eyebrow": "Pricing",
+				"text": "Starter is free for three people. Team is $12 per seat.",
+				"context": "Guests are free on every plan. Change seats at any time and the next invoice is prorated.",
+				"scene": "dark"
+			}
+		},
+		{
+			"id": "long-title",
+			"label": "Long heading",
+			"description": "A thirty-word heading in a 320 px column.",
+			"props": {
+				"level": 3,
+				"size": "2xl",
+				"column": "narrow",
+				"text": "Every milestone, dependency and guest comment on the board is kept in one timeline, so the person planning next quarter can see what slipped last time and why it slipped."
+			}
+		},
+		{
+			"id": "unbroken-token",
+			"label": "Unbroken token",
+			"description": "A 68-character file name with no break opportunities in a 320 px column; it wraps instead of scrolling.",
+			"props": {
+				"level": 2,
+				"size": "2xl",
+				"column": "narrow",
+				"text": "roadmap_q3_guest_timeline_export_2026_09_30_final_review_halcyon.csv"
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "An Arabic heading and eyebrow in a right-to-left context, with tracking and caps removed.",
+			"props": {
+				"level": 2,
+				"size": "3xl",
+				"eyebrow": "الجداول الزمنية",
+				"text": "خطّط للربع كله على جدول زمني واحد، وشاركه مع ضيوف لا يحتاجون إلى مقعد.",
+				"context": "اللوحات والمراحل والاعتماديات على جدول زمني واحد، فإذا تأخر موعد تحرّك معه كل ما ينتظره.",
+				"dir": "rtl",
+				"lang": "ar"
+			}
+		},
+		{
+			"id": "cjk",
+			"label": "Japanese",
+			"description": "A Japanese heading that breaks at phrase boundaries rather than mid-word.",
+			"props": {
+				"level": 2,
+				"size": "3xl",
+				"eyebrow": "タイムライン",
+				"text": "四半期の計画をひとつのタイムラインにまとめて、ゲストとも共有できます。",
+				"lang": "ja"
+			}
+		}
+	]
+}

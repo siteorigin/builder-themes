@@ -1,0 +1,195 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_responsive_grid_01",
+	"slug": "responsive-grid-01",
+	"aliases": [],
+	"title": "Responsive grid",
+	"description": "A CSS grid that fits as many columns as a minimum item width allows, or takes explicit counts per breakpoint. Works in sidebars through container queries and lines card parts up with subgrid.",
+	"version": "1.0.1",
+	"status": "published",
+	"publishedAt": "2026-09-30T13:08:58Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 700,
+	"primaryCategoryId": "layout",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "control",
+	"coverageIds": ["C007"],
+	"tags": ["layout", "grid", "responsive", "container-queries", "subgrid", "cards"],
+	"search": {
+		"useCases": [
+			"Lay out a set of cards, products, services or files that reflows from one column to several",
+			"Put a card grid in a sidebar or narrow column where viewport breakpoints give the wrong count",
+			"Keep titles, descriptions and prices level across a row of cards with different copy lengths"
+		],
+		"synonyms": [
+			"card grid",
+			"auto-fit grid",
+			"RAM grid",
+			"simple grid",
+			"tiles",
+			"responsive columns",
+			"container query grid"
+		],
+		"features": [
+			"Auto mode: repeat(auto-fit or auto-fill, minmax(min(100%, X), 1fr)), so a 24rem minimum never overflows 360 px",
+			"Columns mode: explicit counts at base, 640, 768 and 1024 px",
+			"Container mode measures the grid's own box instead of the viewport, at the same widths",
+			"itemRows lines each item's parts up on shared rows with CSS subgrid",
+			"Three gap presets that step up once the grid has room",
+			"List semantics with as=\"ul\", kept in Safari with role=\"list\"",
+			"Every class a static string; no client JavaScript"
+		]
+	},
+	"source": {
+		"entry": "source/ResponsiveGrid.svelte",
+		"files": ["source/ResponsiveGrid.svelte"],
+		"roles": {
+			"source/ResponsiveGrid.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/responsive-grid-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass items as children; each direct child is one grid item, and with as=\"ul\" each must be an li. The grid paints nothing of its own: no card, colour, heading or empty state. It does no masonry, no mixed spans and no reordering; items always appear in source order.",
+		"example": "<script lang=\"ts\">\n\timport ResponsiveGrid from '$lib/components/responsive-grid-01/ResponsiveGrid.svelte';\n\n\tconst templates = [\n\t\t{ title: 'Product roadmap', body: 'Quarters across the top, one lane per team.', meta: 'Timeline · 4 lanes' },\n\t\t{ title: 'Sprint board', body: 'To do, In progress, Review and Done.', meta: 'Board · 4 columns' },\n\t\t{ title: 'Launch plan', body: 'Every step from beta to general availability.', meta: 'Checklist · 18 tasks' }\n\t];\n</script>\n\n<ResponsiveGrid as=\"ul\" minItemWidth=\"16rem\" itemRows={3} aria-label=\"Templates\">\n\t{#each templates as t (t.title)}\n\t\t<li class=\"gap-y-2 rounded-xl bg-white p-5 ring-1 ring-black/8\">\n\t\t\t<h3 class=\"text-base font-semibold\">{t.title}</h3>\n\t\t\t<p class=\"text-sm text-zinc-600\">{t.body}</p>\n\t\t\t<p class=\"text-xs text-zinc-500\">{t.meta}</p>\n\t\t</li>\n\t{/each}\n</ResponsiveGrid>",
+		"requiredProps": ["children"],
+		"limitations": [
+			"No masonry and no items spanning several columns; an asymmetric layout is a bento grid, a different component.",
+			"itemRows needs every item to have exactly that many direct children, in the same order. A subgrid cannot add rows, so an extra child overlaps the last row; group optional content inside an existing part.",
+			"With itemRows, the grid's gap also separates the rows inside an item unless the item sets its own row gap (gap-y-*), which the example does.",
+			"itemRows uses CSS subgrid (Chrome 117, Safari 16, Firefox 71). In older browsers each item still spans its rows as its own grid, so the layout holds but parts no longer line up across items.",
+			"Container mode wraps the grid in a div with container-type: inline-size and queries that div's width. The class prop lands on the wrapper in this mode, so a width cap or flex-1 there sizes what is measured; inside a flex row the wrapper has no intrinsic width until you give it one.",
+			"In auto mode with repeat=\"fit\", columns that no item occupies collapse, so one or two items widen to fill the row. Once a row is full, a short last row keeps the column width. Use repeat=\"fill\" to keep every item one column wide.",
+			"An empty grid renders an empty element. Render your own empty state instead of the grid when there are no items.",
+			"With itemRows, each direct child's display is set to grid, which overrides a flex or hidden class on it. Wrap an item that needs its own layout in a plain element, and filter hidden items out rather than hiding them."
+		]
+	},
+	"props": [
+		{
+			"name": "mode",
+			"type": "'auto' | 'columns'",
+			"required": false,
+			"default": "'auto'",
+			"description": "auto fits as many columns as minItemWidth allows; columns uses the counts in columns."
+		},
+		{
+			"name": "minItemWidth",
+			"type": "'12rem' | '16rem' | '20rem' | '24rem'",
+			"required": false,
+			"default": "'16rem'",
+			"description": "Auto mode: the narrowest an item may get before the grid drops a column. Capped at the grid's width, so it never overflows."
+		},
+		{
+			"name": "repeat",
+			"type": "'fit' | 'fill'",
+			"required": false,
+			"default": "'fit'",
+			"description": "Auto mode: fit collapses columns no item occupies, so a single item widens to fill the row; fill keeps them, so every item stays one column wide."
+		},
+		{
+			"name": "columns",
+			"type": "{ base?: 1 | 2; sm?: 1 | 2 | 3; md?: 2 | 3 | 4; lg?: 2 | 3 | 4 | 6 }",
+			"required": false,
+			"default": "{ base: 1, sm: 2, lg: 3 }",
+			"description": "Columns mode: count per breakpoint (base, 640, 768 and 1024 px). Unset steps inherit the one below."
+		},
+		{
+			"name": "gap",
+			"type": "'sm' | 'md' | 'lg'",
+			"required": false,
+			"default": "'md'",
+			"description": "Space between items: 12 to 16 px, 16 to 24 px or 24 to 32 px, stepping up from 640 px."
+		},
+		{
+			"name": "container",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Take breakpoints and gap steps from the grid's own width (container queries) instead of the viewport, for sidebars and unknown columns."
+		},
+		{
+			"name": "itemRows",
+			"type": "2 | 3 | 4 | 5",
+			"required": false,
+			"description": "Each item spans this many rows as a subgrid, so its first N children line up with the same parts of its neighbours. Omitted, items share a height only."
+		},
+		{
+			"name": "as",
+			"type": "'div' | 'ul'",
+			"required": false,
+			"default": "'div'",
+			"description": "Element to render. ul adds role=\"list\" (not overridable) so Safari keeps list semantics; its children must be li."
+		},
+		{
+			"name": "class",
+			"type": "ClassValue",
+			"required": false,
+			"description": "Extra classes on the outermost element: the grid, or the query wrapper in container mode, so a width cap limits what the container query measures."
+		},
+		{
+			"name": "children",
+			"type": "Snippet",
+			"required": true,
+			"description": "The items. Each direct child is one grid item."
+		}
+	],
+	"customization": {
+		"summary": "The grid has no colours or surfaces, so it declares no tokens. Change layout through props; anything else (aria-label, id, data attributes) passes through to the grid element.",
+		"guide": [
+			"Pick auto mode when items should be about the same width wherever they land; pick columns mode when the design fixes a count per breakpoint.",
+			"Sidebars and unknown columns: set container so the column count follows the space the grid actually has.",
+			"Aligned cards: give each item the same N parts (media, title, text, footer) and set itemRows to N. Set the item's own gap-y-* for the spacing inside it.",
+			"Other widths: the class maps at the top of the script are plain lookups. Add a width by adding one complete class string, for example 'grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))]'.",
+			"Labelling: with as=\"ul\", pass aria-label or aria-labelledby so the list has a name."
+		],
+		"tokens": []
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "default",
+		"variants": [
+			{
+				"id": "default",
+				"label": "Default",
+				"overrides": {}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "full-width-section"
+	},
+	"accessibility": {
+		"notes": [
+			"Items render in source order: no dense packing, no order or placement utilities. Reading order, tab order and visual order match.",
+			"as=\"ul\" renders a list with role=\"list\", because Safari drops list semantics from a ul whose list-style is none. Name it with aria-label or aria-labelledby when the page has more than one.",
+			"The grid is not interactive and adds no roles beyond the list. Headings, links and focus styles inside the items are the consumer's.",
+			"Items can shrink below their content width, so long words wrap only if the item's text allows it; add break-words or overflow-wrap: anywhere to titles that may hold filenames or URLs.",
+			"A div grid is a generic element: an aria-label on it names nothing. Add role=\"group\" with the label when the items form a named group."
+		],
+		"knownLimitations": [
+			"No keyboard grid navigation; items are reached with Tab in the usual way. A widget grid with arrow keys is a different pattern."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

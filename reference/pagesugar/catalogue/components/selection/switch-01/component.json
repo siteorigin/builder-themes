@@ -1,0 +1,274 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_switch_01",
+	"slug": "switch-01",
+	"aliases": [],
+	"title": "Switch",
+	"description": "An on-or-off setting that takes effect at once, as a role=\"switch\" button with a fixed label and optional description. Off is an outlined track with a cross; on fills with a check. Async saves show pending and move back on failure.",
+	"version": "1.0.0",
+	"status": "published",
+	"publishedAt": "2026-10-22T05:20:04Z",
+	"updatedAt": "2026-10-22",
+	"editorialOrder": 530,
+	"primaryCategoryId": "selection",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C302"],
+	"tags": ["switch", "toggle", "settings", "role-switch", "aria-checked", "preferences", "form"],
+	"search": {
+		"useCases": [
+			"Turn an email or push notification setting on and off in account settings",
+			"Build a settings panel of on-or-off preferences that save as soon as they change",
+			"Show a pending state and move the switch back when saving a setting fails",
+			"Add an on-or-off option to a form that posts a value when it is on"
+		],
+		"synonyms": [
+			"switch",
+			"toggle switch",
+			"toggle",
+			"on off switch",
+			"setting toggle",
+			"role switch",
+			"Switch",
+			"preference toggle"
+		],
+		"features": [
+			"Native button with role=\"switch\" and aria-checked, named by a visible label that never changes",
+			"Off and on differ in fill, outline and a cross or check in the thumb, not by colour alone",
+			"Return a promise from onCheckedChange to save: pending spinner, aria-busy, and a move back with a message on failure",
+			"A failed save's message takes the description's place instead of adding a row below it",
+			"Clicking the label toggles; Space and Enter toggle through the native button",
+			"Thumb moves toward the end edge, so it mirrors in right-to-left pages",
+			"sm and md sizes, label before or after the switch, hidden input for form posts",
+			"Neutral and blue palettes through seven CSS variables; no runtime dependencies"
+		]
+	},
+	"source": {
+		"entry": "source/Switch.svelte",
+		"files": ["source/Switch.svelte"],
+		"roles": {
+			"source/Switch.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/switch-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": true
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass a label and bind checked (or pass checked with onCheckedChange). It renders a settings row: the label and optional description, and a role=\"switch\" button that flips on click, Space, Enter or a click on the label. Return a promise from onCheckedChange to save the change; the switch waits, and moves back with a message if the save fails. It does not store the setting, call any service, or belong in a form that needs a submit step; use a checkbox there.",
+		"example": "<script lang=\"ts\">\n\timport Switch from '$lib/components/switch-01/Switch.svelte';\n\n\tlet digest = $state(false);\n\n\tasync function saveMentions(on: boolean) {\n\t\tconst res = await fetch('/api/settings/mentions', {\n\t\t\tmethod: 'PUT',\n\t\t\tbody: JSON.stringify({ on })\n\t\t});\n\t\treturn res.ok ? { ok: true } : { ok: false, message: 'Couldn’t save. Try again.' };\n\t}\n</script>\n\n<div class=\"grid max-w-lg gap-4\">\n\t<Switch\n\t\tlabel=\"Mentions and replies\"\n\t\tdescription=\"Email me when someone mentions me or replies on a card I follow.\"\n\t\tchecked\n\t\tonCheckedChange={saveMentions}\n\t/>\n\t<Switch label=\"Weekly digest\" bind:checked={digest} />\n</div>",
+		"requiredProps": ["label"],
+		"limitations": [
+			"It does not persist the setting; the consumer saves it in onCheckedChange and passes checked back.",
+			"For an async save, bind checked. With checked and onCheckedChange alone, a failed save moves the switch back but the parent's own variable keeps whatever the callback set; set it back there too, or bind.",
+			"Without JavaScript the switch renders its state but cannot change, so it needs client-side hydration.",
+			"While a save is pending the switch ignores clicks; a second change waits for the first to settle.",
+			"The failure message shares the description's cell. With no description, or a message longer than the description, the row grows while the message shows.",
+			"With name set, the hidden input posts only while the switch is on and enabled, the way a checkbox does; an off switch posts nothing.",
+			"A blank label throws when the component is created, so an unnamed switch fails in development instead of shipping."
+		]
+	},
+	"props": [
+		{
+			"name": "checked",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Current state, rendered as aria-checked. $bindable: use bind:checked, or pass it with onCheckedChange."
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"required": true,
+			"description": "The visible label and accessible name. Name the setting ('Weekly digest'), not the action, and keep it the same in both states. Must not be blank."
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"required": false,
+			"description": "Help text under the label, wired as the switch's aria-describedby."
+		},
+		{
+			"name": "onCheckedChange",
+			"type": "(checked: boolean) => void | Promise<{ ok: boolean; message?: string }>",
+			"required": false,
+			"description": "Called with the new state after every flip, never while disabled or pending. Return a promise to save: the switch shows pending until it settles and moves back with the message if it resolves { ok: false }, rejects or throws. Bind checked when saving, so a move back reaches the parent."
+		},
+		{
+			"name": "errorMessage",
+			"type": "string",
+			"required": false,
+			"default": "'That change was not saved, so the switch has moved back.'",
+			"description": "Shown when a save fails without a message of its own."
+		},
+		{
+			"name": "name",
+			"type": "string",
+			"required": false,
+			"description": "Form field name. When set, a hidden input posts value while the switch is on and enabled."
+		},
+		{
+			"name": "value",
+			"type": "string",
+			"required": false,
+			"default": "'on'",
+			"description": "The value the hidden input posts while the switch is on."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Native disabled. The state still shows, dimmed, and onCheckedChange is not called."
+		},
+		{
+			"name": "size",
+			"type": "'sm' | 'md'",
+			"required": false,
+			"default": "'md'",
+			"description": "sm is a 36 × 20 track with a 13 px label, md a 44 × 24 track with a 14 px label. Both have a target at least 44 px tall."
+		},
+		{
+			"name": "labelPosition",
+			"type": "'start' | 'end'",
+			"required": false,
+			"default": "'start'",
+			"description": "start puts the label first and the switch on the end edge, as in a settings row; end leads with the switch, as in a form or filter column."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes on the row, for placement such as margins or grid placement."
+		}
+	],
+	"customization": {
+		"summary": "Change the copy, size and label placement through props, and retone both states through seven --switch-* CSS variables. Hover tones are mixed from each state's colours, so they follow any accent.",
+		"guide": [
+			"Accent: --switch-accent is the on track and the focus ring; --switch-on-accent is the thumb when on, and the cross on the off thumb. Keep the accent at 3:1 against the page.",
+			"Off: --switch-hairline draws the off track's outline and --switch-track its thumb and faint wash. Keep both at 3:1 against the page, or the off state is hard to see.",
+			"Text: --switch-ink is the label, --switch-muted the description, --switch-error the failure message and its mark.",
+			"Worked retone for a #09090b band: --switch-accent: #fafafa; --switch-on-accent: #09090b; --switch-track: #a1a1aa; --switch-hairline: #a1a1aa; --switch-ink: #fafafa; --switch-muted: #a1a1aa; --switch-error: #fca5a5.",
+			"Layout: put several in a list with a hairline between rows and 16 px of padding, so each row reads as one setting with its switch on the end edge. Stacked without row padding, leave at least 24 px between switches so their 44 px targets do not overlap. Use labelPosition=\"end\" in a narrow form or filter column.",
+			"Saving: return a promise from onCheckedChange that resolves { ok: true } once saved, or { ok: false, message } with a sentence that says what happened and what is still set.",
+			"Behaviour: if the choice is only applied when a form is submitted, use a checkbox; a switch promises the change happens now."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--switch-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".switch"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--switch-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".switch"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--switch-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".switch"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--switch-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".switch"
+				}
+			},
+			{
+				"key": "track",
+				"publicVariable": "--switch-track",
+				"localVariable": "--_track",
+				"targets": {
+					"light": ".switch"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--switch-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".switch"
+				}
+			},
+			{
+				"key": "error",
+				"publicVariable": "--switch-error",
+				"localVariable": "--_error",
+				"targets": {
+					"light": ".switch"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8",
+						"onAccent": "#ffffff"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "centered"
+	},
+	"accessibility": {
+		"notes": [
+			"Follows the WAI-ARIA APG switch pattern: a native <button type=\"button\" role=\"switch\"> with aria-checked=\"true\" or \"false\". Space and Enter toggle through the button's own activation.",
+			"A visible <label for> names the switch through aria-labelledby, and clicking it toggles. The label stays the same in both states; assistive technology announces 'Weekly digest, switch, off'.",
+			"The description, and the failure message while it shows, are wired with aria-describedby.",
+			"On and off differ by outline against fill, thumb position and a cross or check in the thumb, so the state does not rely on colour. The off outline and thumb default to #71717a, 4.8:1 on white.",
+			"While a save is pending the switch keeps focus, sets aria-busy and aria-disabled, and ignores clicks. The failure message is written into a persistent role=\"status\" region, so it is announced politely.",
+			"Focus shows a two-pixel accent ring two pixels outside the pill. The track is 24 or 20 px tall, with an invisible box that makes the target at least 44 px tall; the label is a target too. Stack switches at least 24 px apart so neighbouring targets do not overlap.",
+			"Under forced colours the track gets a system border and the thumb is painted in system colours. Under reduced motion the thumb snaps and the spinner pulses instead of turning.",
+			"Disabled uses the native attribute, which removes the switch from the tab order. Say nearby why the setting is locked."
+		],
+		"knownLimitations": []
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

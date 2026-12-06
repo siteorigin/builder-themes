@@ -1,0 +1,92 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "A page of sections",
+			"description": "A slice of Halcyon's timelines page: a sticky header, an introduction on the page tone and the plans band in the inverse tone, both on one left edge.",
+			"props": {
+				"id": "plans",
+				"tone": "inverse",
+				"spacing": "sm"
+			}
+		},
+		{
+			"id": "tones",
+			"label": "Each tone",
+			"description": "Default, inverse, muted and accent sections stacked, so the two dark tones never touch; each holds a title, a line of copy and three facts in the tone's text colours.",
+			"props": {
+				"spacing": "sm"
+			}
+		},
+		{
+			"id": "spacing",
+			"label": "Each spacing",
+			"description": "The none, sm, md and lg presets on alternating tones, starting on muted so even none shows its extent.",
+			"props": {}
+		},
+		{
+			"id": "widths",
+			"label": "Each width",
+			"description": "The prose, default and wide containers on alternating tones, each outlining the box its content gets, then full, which hands the whole width to its content.",
+			"props": {}
+		},
+		{
+			"id": "stacked",
+			"label": "Same-tone neighbours",
+			"description": "Two sections on the page tone, then two on the muted tone: the second of each pair drops its top padding, so each pair reads as one band.",
+			"props": {
+				"spacing": "sm"
+			}
+		},
+		{
+			"id": "anchor-target",
+			"label": "Anchor link target",
+			"description": "A sticky 64 px header whose links jump to section ids; the header offset token stops each jump below the header.",
+			"props": {
+				"id": "guests",
+				"tone": "muted",
+				"spacing": "sm"
+			}
+		},
+		{
+			"id": "clinic",
+			"label": "Dental clinic",
+			"description": "A dental clinic's opening hours on the page tone, then its same-day appointment line in the accent tone.",
+			"props": {
+				"id": "urgent",
+				"tone": "accent",
+				"spacing": "sm"
+			}
+		},
+		{
+			"id": "long-content",
+			"label": "Long content",
+			"description": "A long heading, a long paragraph and an unbroken address in a prose-width section at 360 px.",
+			"props": {
+				"tone": "muted",
+				"width": "prose"
+			}
+		},
+		{
+			"id": "empty",
+			"label": "Empty",
+			"description": "No children: the section renders its padding and tone only, a band with nothing in it.",
+			"props": {
+				"tone": "muted",
+				"spacing": "sm"
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "The introduction and plans band in Arabic, inside a right-to-left page.",
+			"props": {
+				"id": "plans",
+				"tone": "inverse",
+				"spacing": "sm"
+			}
+		}
+	]
+}

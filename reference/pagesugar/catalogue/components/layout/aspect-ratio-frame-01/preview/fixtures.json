@@ -1,0 +1,276 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "16:9 image with caption",
+			"description": "A Halcyon screenshot in a 16:9 frame, with its caption hung on the same left edge below it. This is the thumbnail.",
+			"props": {
+				"scene": "figure",
+				"ratio": "16/9",
+				"media": {
+					"type": "image",
+					"src": "/preview-media/aspect-ratio-frame-01/halcyon-templates-wide.svg",
+					"alt": "Halcyon's New board screen: six templates, from Product launch to Hiring pipeline, and a blank board."
+				},
+				"caption": "New board in Halcyon. Every template opens with its columns already set up: five for a sprint board, six for a hiring pipeline."
+			},
+			"simulated": false
+		},
+		{
+			"id": "square",
+			"label": "1:1",
+			"description": "A square board screenshot in a medium column.",
+			"props": {
+				"scene": "medium",
+				"ratio": "1/1",
+				"media": {
+					"type": "image",
+					"src": "/preview-media/aspect-ratio-frame-01/halcyon-board-square.svg",
+					"alt": "The Website relaunch board in Halcyon, with cards in Backlog, Doing, Review and Done columns."
+				},
+				"caption": "The Website relaunch board: 12 cards across four columns, each with an owner and a due date."
+			},
+			"simulated": false
+		},
+		{
+			"id": "video",
+			"label": "Video (4:3)",
+			"description": "A 4:3 frame holding a native video with controls and a poster, matching the clip's own shape. The poster fills the frame before the video loads.",
+			"props": {
+				"scene": "figure",
+				"ratio": "4/3",
+				"media": {
+					"type": "video",
+					"src": "/preview-media/aspect-ratio-frame-01/halcyon-timeline.mp4",
+					"poster": "/preview-media/aspect-ratio-frame-01/halcyon-timeline-poster.webp",
+					"label": "Halcyon timeline: moving a launch moves the work that depends on it"
+				},
+				"caption": "Drag a launch on the timeline and everything that depends on it moves too."
+			},
+			"simulated": false
+		},
+		{
+			"id": "iframe",
+			"label": "Embedded map (iframe)",
+			"description": "A 16:9 frame holding an iframe with a title. The preview draws the map inside the iframe itself, since the preview allows no third-party frames.",
+			"props": {
+				"scene": "figure",
+				"ratio": "16/9",
+				"media": {
+					"type": "iframe",
+					"title": "Map: Brook Street Lido, 2 Brook Street"
+				},
+				"caption": "Brook Street Lido is a five-minute walk from the station. The entrance is on the park side."
+			},
+			"simulated": false
+		},
+		{
+			"id": "contain",
+			"label": "Contain",
+			"description": "A portrait chalkboard photo in a 16:9 frame with fit set to contain: the whole board shows and the frame fill takes the sides.",
+			"props": {
+				"scene": "figure",
+				"ratio": "16/9",
+				"fit": "contain",
+				"media": {
+					"type": "image",
+					"src": "/preview-media/aspect-ratio-frame-01/hartleys-bread-board.svg",
+					"alt": "Hartley's bread board: white sourdough £4.60, seeded rye £4.90, spelt and honey £4.40, baguette £2.20, focaccia £3.80, cardamom buns £6.00 for four."
+				},
+				"caption": "Today's bread at Hartley's, chalked up at 7 am. Loaves are priced singly; cardamom buns come in fours."
+			},
+			"simulated": false
+		},
+		{
+			"id": "missing-media",
+			"label": "Missing media",
+			"description": "No media yet: the frame keeps its 16:9 space and shows the built-in placeholder with a label, above a caption.",
+			"props": {
+				"scene": "figure",
+				"ratio": "16/9",
+				"placeholderLabel": "Photos follow when the refit finishes",
+				"caption": "The new changing rooms at Brook Street Lido, open from March."
+			},
+			"simulated": false
+		},
+		{
+			"id": "empty",
+			"label": "Empty",
+			"description": "No media, no label, no caption: only the reserved space and its crop marks.",
+			"props": {
+				"scene": "medium",
+				"ratio": "4/3"
+			},
+			"simulated": false
+		},
+		{
+			"id": "portrait",
+			"label": "9:16 in a narrow column",
+			"description": "A phone screenshot at 9:16 in a narrow column, set to contain so the whole screen shows. The frame caps its width so it never runs past the screen.",
+			"props": {
+				"scene": "narrow",
+				"ratio": "9/16",
+				"media": {
+					"type": "image",
+					"src": "/preview-media/aspect-ratio-frame-01/northfield-booking.svg",
+					"alt": "Northfield Dental's booking screen on a phone, step 2 of 3: choose a time in October 2026."
+				},
+				"caption": "Booking a check-up at Northfield Dental takes three steps on a phone.",
+				"fit": "contain"
+			},
+			"simulated": false
+		},
+		{
+			"id": "wide",
+			"label": "21:9",
+			"description": "A cinema-wide pool photo, as a banner in an article.",
+			"props": {
+				"scene": "figure",
+				"ratio": "21/9",
+				"media": {
+					"type": "image",
+					"src": "/preview-media/aspect-ratio-frame-01/lido-lanes-wide.svg",
+					"alt": "An outdoor pool seen from above, with lane ropes and a paved deck."
+				},
+				"caption": "Lanes 4 to 6 are kept for length swimming before 9 am on weekdays."
+			},
+			"simulated": false
+		},
+		{
+			"id": "ratios",
+			"label": "Every ratio",
+			"description": "All six ratio presets side by side, each with real media and its ratio in the caption.",
+			"props": {
+				"scene": "grid",
+				"frames": [
+					{
+						"ratio": "16/9",
+						"media": {
+							"type": "image",
+							"src": "/preview-media/aspect-ratio-frame-01/halcyon-templates-wide.svg",
+							"alt": "Halcyon's New board screen: six templates, from Product launch to Hiring pipeline, and a blank board."
+						},
+						"caption": "16:9. Screenshots, video and embeds."
+					},
+					{
+						"ratio": "4/3",
+						"media": {
+							"type": "image",
+							"src": "/preview-media/aspect-ratio-frame-01/halcyon-guests.svg",
+							"alt": "Halcyon's share dialog for the Website relaunch board, with two guests."
+						},
+						"caption": "4:3. Product shots and slides."
+					},
+					{
+						"ratio": "3/2",
+						"media": {
+							"type": "image",
+							"src": "/preview-media/aspect-ratio-frame-01/bakery-classes.svg",
+							"alt": "Bread School's November classes: sourdough, laminated doughs, rye and spelt, £85 each."
+						},
+						"caption": "3:2. Photographs."
+					},
+					{
+						"ratio": "1/1",
+						"media": {
+							"type": "image",
+							"src": "/preview-media/aspect-ratio-frame-01/halcyon-timeline-square.svg",
+							"alt": "Halcyon's Q4 roadmap timeline for a product team of six."
+						},
+						"caption": "1:1. Grids of products or people."
+					},
+					{
+						"ratio": "21/9",
+						"media": {
+							"type": "image",
+							"src": "/preview-media/aspect-ratio-frame-01/lido-lanes-wide.svg",
+							"alt": "An outdoor pool seen from above, with lane ropes."
+						},
+						"caption": "21:9. Banners."
+					},
+					{
+						"ratio": "9/16",
+						"media": {
+							"type": "image",
+							"src": "/preview-media/aspect-ratio-frame-01/northfield-booking.svg",
+							"alt": "Northfield Dental's booking screen on a phone."
+						},
+						"caption": "9:16. Phone screens and stories.",
+						"fit": "contain"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "square-corners",
+			"label": "Square corners",
+			"description": "rounded set to false, for media that runs edge to edge in a layout of its own.",
+			"props": {
+				"scene": "figure",
+				"ratio": "3/2",
+				"rounded": false,
+				"media": {
+					"type": "image",
+					"src": "/preview-media/aspect-ratio-frame-01/bakery-classes.svg",
+					"alt": "Bread School's November classes: sourdough, laminated doughs, rye and spelt, £85 each."
+				},
+				"caption": "November classes at the Bread School. Eight bakers a class, lunch included."
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-content",
+			"label": "Long caption",
+			"description": "A long caption with an unbroken address: it wraps at a readable measure and breaks the address rather than overflowing at 360 px.",
+			"props": {
+				"scene": "figure",
+				"ratio": "4/3",
+				"media": {
+					"type": "image",
+					"src": "/preview-media/aspect-ratio-frame-01/halcyon-guests.svg",
+					"alt": "Halcyon's share dialog for the Website relaunch board, with two guests."
+				},
+				"caption": "Sharing the Website relaunch board with a guest from Northlight Design. Guests see this board and its comments, and nothing else in your workspace; they never take up a paid seat, and removing them from the share menu ends their access straight away. A second invite, to accounts@northlight-design-and-brand-partners.example.com, goes out once their contract is signed and expires after seven days."
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "An Arabic caption in a right-to-left page: the caption starts on the right edge with the frame.",
+			"props": {
+				"scene": "figure",
+				"dir": "rtl",
+				"lang": "ar",
+				"ratio": "21/9",
+				"media": {
+					"type": "image",
+					"src": "/preview-media/aspect-ratio-frame-01/lido-lanes-wide.svg",
+					"alt": "مسبح خارجي من الأعلى مع حبال الممرات."
+				},
+				"caption": "الممرات من ٤ إلى ٦ مخصصة للسباحة الطويلة قبل الساعة التاسعة صباحاً في أيام الأسبوع."
+			},
+			"simulated": false
+		},
+		{
+			"id": "cjk",
+			"label": "Japanese caption",
+			"description": "A Japanese caption, which breaks at phrase boundaries rather than mid-word.",
+			"props": {
+				"scene": "figure",
+				"lang": "ja",
+				"ratio": "16/9",
+				"media": {
+					"type": "image",
+					"src": "/preview-media/aspect-ratio-frame-01/halcyon-templates-wide.svg",
+					"alt": "Halcyon の新規ボード画面。テンプレートが六つ並んでいます。"
+				},
+				"caption": "Halcyon の新規ボード。どのテンプレートも列があらかじめ用意されていて、スプリントボードなら五列、採用パイプラインなら六列で始まります。"
+			},
+			"simulated": false
+		}
+	]
+}
