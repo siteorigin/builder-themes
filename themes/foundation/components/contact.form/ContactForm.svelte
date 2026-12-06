@@ -45,6 +45,7 @@
 	import { afterNavigate } from '$app/navigation';
 	import { has } from '../runtime/util.js';
 	import { visitorText } from '../runtime/visitor-text.js';
+	import { siteAddress } from '../runtime/site-address.js';
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
 
@@ -146,7 +147,7 @@
 	// Without JavaScript the service answers the post itself. Netlify Forms shows the page of the site the form's action
 	// names, and Web3Forms goes to a full HTTPS address it is given; the form never posts the answers anywhere else.
 	const nativeAction = $derived(provider === 'netlify' && destination && !/^https?:/i.test(destination) ? sitePath(destination) : action);
-	const nativeRedirect = $derived(provider === 'web3forms' && destination && /^https:\/\//i.test(destination) ? destination : undefined);
+	const nativeRedirect = $derived(provider === 'web3forms' ? fullAddress(redirect) : undefined);
 
 	// A page of the site (through resolve(), so the site also works under a sub-path) or a web address. An email address,
 	// a phone number or a place on this page is nowhere to go after sending.
@@ -156,6 +157,20 @@
 		try {
 			const url = new URL(address);
 			return (url.protocol === 'https:' || url.protocol === 'http:') && !!url.hostname ? url.href : undefined;
+		} catch {
+			return undefined;
+		}
+	}
+
+	// The page after sending as a full HTTPS address, for Web3Forms: a web address as it is, or a page of the site at the
+	// site's address (its Public URL, with any sub-path), which a site without one has none of. The link's own path, not
+	// resolve()'s, so the sub-path comes from the address alone, in the editor's preview too.
+	function fullAddress(link) {
+		const address = typeof link?.href === 'string' ? link.href.trim() : '';
+		const ofSite = address.startsWith('/') && !address.startsWith('//');
+		try {
+			const url = new URL(ofSite ? (siteAddress ? siteAddress.replace(/\/+$/, '') + address : '') : address);
+			return url.protocol === 'https:' && !!url.hostname ? url.href : undefined;
 		} catch {
 			return undefined;
 		}
