@@ -49,10 +49,10 @@ describe('themes', () => {
     expect(bundledListProblems(BUNDLED_THEMES, PRIVATE_THEMES, { ids: BUNDLED_PACK_IDS, locked: LOCKED_RELEASES })).toEqual([]);
   });
 
-  it('keeps everything a bundled theme imports to what the Builder can import with it: no private theme, no alias of ours', () => {
+  it('keeps everything a bundled theme imports or reads to what the Builder can take with it: no private theme, no alias of ours', () => {
     const localAliases = tsconfigAliases('tsconfig.json').filter((a) => !tsconfigAliases(join('builder', 'tsconfig.base.json')).includes(a));
-    expect(localAliases).toEqual(expect.arrayContaining(['@themes/', '@builder/']));
-    expect(bundledImportProblems(process.cwd(), BUNDLED_THEMES.map((t) => t.id), localAliases)).toEqual([]);
+    expect(localAliases).toEqual(expect.arrayContaining(['@themes/', '@builder/', '@builder-scripts/']));
+    expect(bundledImportProblems(process.cwd(), BUNDLED_THEMES, localAliases)).toEqual([]);
   });
 
   it('keeps the development fixture to every contract of Foundation, both ways', () => {

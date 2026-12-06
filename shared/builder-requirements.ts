@@ -24,13 +24,12 @@ import { codeContractNames, packManifestProblems } from '@builder/main/codecheck
 import { buildPack, packTokenProblems } from '@builder/main/packs/build';
 
 type Kind = PropSchema['type'];
-/** A list the Builder writes items into: the fields every item has, and those it fills only when they are there. */
+/** A list the Builder writes items into, with the fields each item has. */
 interface ListShape {
   list: Record<string, Kind>;
-  optional?: Record<string, Kind>;
 }
-/** The kind of value the Builder writes into a property. */
-type Shape = Kind | ListShape;
+/** The kind of value the Builder writes into a property: one kind, either of several, or a list. */
+type Shape = Kind | readonly Kind[] | ListShape;
 
 export interface ComponentRequirement {
   /** What the Builder does with the component, and where. */
@@ -39,11 +38,10 @@ export interface ComponentRequirement {
   category?: ComponentCategory;
   /** The properties the Builder writes, and the kind of value it writes into each. */
   props?: Record<string, Shape>;
-  /**
-   * The properties the Builder writes only when the component has them, often empty (a sample text it clears, a list it
-   * starts empty): when there, each is of this kind and may be left empty.
-   */
+  /** The properties the Builder writes only when the component has them, and empty: when there, of this kind, and not required. */
   optional?: Record<string, Shape>;
+  /** The text the Builder empties when the component has it as a string (sample copy it clears): such a property is not required. */
+  cleared?: string[];
   /** The slots the Builder fills: each takes any component, as many as it is given, and shows them. */
   slots?: string[];
   /** Anything else the Builder needs of it. */
@@ -67,17 +65,17 @@ export const BUILDER_COMPONENTS: Record<string, ComponentRequirement> = {
     use: "A new blank or showcase site gets its footer from it, with the site's name, a menu and a copyright line, its tagline and contact links empty (src/catalogue/starters.ts, src/agent/brand.ts).",
     category: 'shell',
     props: { siteName: 'string', links: MENU, copyright: 'string' },
-    optional: { tagline: 'string', contact: MENU }
+    optional: { tagline: ['string', 'richtext'], contact: MENU }
   },
   'content.text': {
     use: "A WordPress import puts each page's text in it, clearing its sample eyebrow and heading, and skips pages when there is none (src/main/posts-import/plan.ts).",
     props: { body: 'richtext' },
-    optional: { eyebrow: 'string', heading: 'string' }
+    cleared: ['eyebrow', 'heading']
   },
   'intro.page': {
     use: "A WordPress import writes a page's title in it, clearing its sample eyebrow and lead, and the canvas knows a page that has only its title by it (src/main/posts-import/plan.ts, src/renderer/src/lib/page-start.ts).",
     props: { heading: 'string' },
-    optional: { eyebrow: 'string', lead: 'string' },
+    cleared: ['eyebrow', 'lead'],
     more: (def) => {
       const heading = def.properties.heading;
       const most = heading?.type === 'string' ? heading.maxLength : undefined;
@@ -85,9 +83,9 @@ export const BUILDER_COMPONENTS: Record<string, ComponentRequirement> = {
     }
   },
   'media.gallery': {
-    use: "A WordPress import puts a page's pictures in it, with their captions, and Insert picks several pictures at once for it (src/main/posts-import/plan.ts, src/shared/image-lists.ts).",
-    props: { images: { list: { image: 'image' }, optional: { caption: 'string' } } },
-    optional: { heading: 'string' },
+    use: "A WordPress import puts a page's pictures in it, clearing its sample eyebrow, heading and lead, and Insert picks several pictures at once for it (src/main/posts-import/plan.ts, src/shared/image-lists.ts).",
+    props: { images: { list: { image: 'image' } } },
+    cleared: ['eyebrow', 'heading', 'lead'],
     more: (def) => {
       const images = def.properties.images;
       if (images?.type !== 'list') return [];
@@ -108,36 +106,40 @@ const BUILDER_PAGE_LAYOUTS_USE = `Every site theme offers ${BUILDER_PAGE_LAYOUTS
 
 const article = (word: string) => (/^[aeiou]/.test(word) ? `an ${word}` : `a ${word}`);
 
+const kinds = (shape: Kind | readonly Kind[]) => (typeof shape === 'string' ? [shape] : shape).map(article).join(' or ');
+
 /**
  * What is wrong with a property for the Builder to write `shape` into it, or null. `empty`: the Builder may leave it
  * empty, so it may not be required.
  */
 function shapeProblem(schema: PropSchema | undefined, shape: Shape, empty: boolean): string | null {
   if (!schema) return 'is missing';
-  const kind = typeof shape === 'string' ? shape : 'list';
-  if (schema.type !== kind) return `is ${article(schema.type)}, not ${article(kind)}`;
+  const wanted: readonly Kind[] = typeof shape === 'string' ? [shape] : 'list' in shape ? ['list'] : (shape as readonly Kind[]);
+  if (!wanted.includes(schema.type)) return `is ${article(schema.type)}, not ${kinds(wanted)}`;
   if (empty && schema.required) return 'is required, and the Builder may leave it empty';
   if (empty && schema.type === 'list' && (schema.min ?? 0) > 0) return `needs at least ${schema.min} items, and the Builder may leave it empty`;
-  if (typeof shape === 'string' || schema.type !== 'list') return null;
-  const wanted = [...Object.entries(shape.list).map(([id, k]) => [id, k, false] as const), ...Object.entries(shape.optional ?? {}).map(([id, k]) => [id, k, true] as const)];
-  const fields = wanted.flatMap(([id, k, optional]) => {
+  if (typeof shape === 'string' || !('list' in shape) || schema.type !== 'list') return null;
+  const fields = Object.entries(shape.list).flatMap(([id, kind]) => {
     const field = Object.hasOwn(schema.fields, id) ? schema.fields[id] : undefined;
-    if (!field) return optional ? [] : [`no ${id} field`];
-    if (field.type !== k) return [`${article(field.type)} ${id} field, not ${article(k)}`];
-    return optional && field.required ? [`a required ${id} field, which the Builder may leave empty`] : [];
+    if (!field) return [`no ${id} field`];
+    return field.type === kind ? [] : [`${article(field.type)} ${id} field, not ${article(kind)}`];
   });
   return fields.length ? `is a list whose items have ${fields.join(' and ')}` : null;
 }
 
-/** The nodes of a tree its roots reach, through children and slots. */
+/**
+ * The nodes of a tree its roots always show, through children and slots: not those under a repeat (which may show
+ * nothing) or a condition.
+ */
 function reached(tree: NodeTree): Set<string> {
   const seen = new Set<string>();
   const stack = [...tree.rootIds];
   while (stack.length) {
     const id = stack.pop()!;
     if (seen.has(id) || !Object.hasOwn(tree.nodes, id)) continue;
+    const n = tree.nodes[id] as { kind: string; when?: unknown; children?: string[]; slots?: Record<string, string[]> };
+    if (n.kind === 'repeat' || n.when !== undefined) continue;
     seen.add(id);
-    const n = tree.nodes[id] as { children?: string[]; slots?: Record<string, string[]> };
     stack.push(...(n.children ?? []), ...Object.values(n.slots ?? {}).flat());
   }
   return seen;
@@ -177,6 +179,10 @@ export async function siteThemeProblems(theme: Pick<AuthoredPack, 'components' |
       if (optional && !schema) continue;
       const problem = shapeProblem(schema, shape, optional);
       if (problem) out.push(`${id}: its ${prop} property ${problem}. ${want.use}`);
+    }
+    for (const prop of want.cleared ?? []) {
+      const schema = Object.hasOwn(def.properties, prop) ? def.properties[prop] : undefined;
+      if (schema?.type === 'string' && schema.required) out.push(`${id}: its ${prop} property is required, and the Builder may leave it empty. ${want.use}`);
     }
     for (const slot of want.slots ?? []) {
       const problem = await slotProblem(def, slot);
@@ -245,7 +251,8 @@ export function tsconfigAliases(file: string): string[] {
 
 /**
  * Every module a source file names: its imports and re-exports (type-only ones too), `import x = require(…)`, `import(…)`
- * types, and `import(…)` and `require(…)` calls. null for a call whose path is worked out as it runs.
+ * types, `import(…)` calls, and `require(…)` calls with a written path. null for an `import(…)` whose path is worked out
+ * as it runs. (A `require` with a computed path is left alone: these are ES modules, so it is a function of the file's.)
  */
 function moduleSpecifiers(file: string): (string | null)[] {
   const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, false, /x$/.test(file) ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
@@ -255,35 +262,48 @@ function moduleSpecifiers(file: string): (string | null)[] {
     if ((ts.isImportDeclaration(n) || ts.isExportDeclaration(n)) && n.moduleSpecifier) out.push(literal(n.moduleSpecifier));
     else if (ts.isImportEqualsDeclaration(n) && ts.isExternalModuleReference(n.moduleReference)) out.push(literal(n.moduleReference.expression));
     else if (ts.isImportTypeNode(n) && ts.isLiteralTypeNode(n.argument)) out.push(literal(n.argument.literal));
-    else if (ts.isCallExpression(n) && (n.expression.kind === ts.SyntaxKind.ImportKeyword || (ts.isIdentifier(n.expression) && n.expression.text === 'require'))) out.push(literal(n.arguments[0]));
+    else if (ts.isCallExpression(n) && n.expression.kind === ts.SyntaxKind.ImportKeyword) out.push(literal(n.arguments[0]));
+    else if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'require' && literal(n.arguments[0]) !== null) out.push(literal(n.arguments[0]));
     ts.forEachChild(n, visit);
   };
   visit(source);
   return out;
 }
 
-/** The file a relative import names, as the Builder's tsx finds it: as written, with a TypeScript extension, or a folder's index.ts. */
+/** The file a relative import names, as the Builder's tsx finds it: as written, with a TypeScript extension, or a folder's index. */
 function resolveRelative(from: string, specifier: string): string | undefined {
   const base = join(dirname(from), specifier.replace(/[?#].*$/, ''));
-  const candidates = [base, ...['.ts', '.tsx', '.mts'].map((x) => base + x), base.replace(/\.js$/, '.ts'), base.replace(/\.jsx$/, '.tsx'), base.replace(/\.mjs$/, '.mts'), join(base, 'index.ts')];
+  const candidates = [base, ...['.ts', '.tsx', '.mts'].map((x) => base + x), base.replace(/\.js$/, '.ts'), base.replace(/\.jsx$/, '.tsx'), base.replace(/\.mjs$/, '.mts'), join(base, 'index.ts'), join(base, 'index.tsx')];
   const found = candidates.find((f) => ts.sys.fileExists(f));
   return found && realpathSync(found);
 }
 
+/** Every link under a folder, without following links or going into node_modules or hidden folders. */
+function linksUnder(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const path = join(dir, e.name);
+    if (e.isSymbolicLink()) return [path];
+    return e.isDirectory() && e.name !== 'node_modules' && !e.name.startsWith('.') ? linksUnder(path) : [];
+  });
+}
+
 /**
- * What a bundled theme reaches that the Builder's `npm run build:packs` cannot, or must not, take with it: through an
- * import from any file reachable from `themes/bundled.ts`, or through a link among the bundled themes' own files (which
- * a theme reads, as its components are), a private theme, or themes/index.ts which lists them, or anything else outside
- * the bundled themes' folders and shared/; a module through an alias only this repository has (`localAliases`, such as
- * `@themes/`); a module whose path is worked out as it runs, which this check cannot follow; or a file that is not
- * there. Each message names the file, what it imports or links to, and what that reaches.
+ * What a bundled theme reaches that the Builder's `npm run build:packs` cannot, or must not, take with it, through an
+ * import from any file reachable from `themes/bundled.ts`, a link among the bundled themes' files or shared/ (which a
+ * theme reads, as its components are), or a sample picture's source: a private theme, or themes/index.ts which lists
+ * them, or anything else outside the bundled themes' folders and shared/; a module through an alias only this
+ * repository has (`localAliases`, such as `@themes/`); a module whose path is worked out as it runs, which this check
+ * cannot follow; or a file that is not there. Each message names the file, what it imports or links to, and what that
+ * reaches.
  */
-export function bundledImportProblems(root: string, bundledIds: readonly string[], localAliases: readonly string[]): string[] {
+export function bundledImportProblems(root: string, bundled: readonly { id: string; media?: readonly { id: string; src: string }[] }[], localAliases: readonly string[]): string[] {
   const top = realpathSync(root);
   const rel = (f: string) => relative(top, f).split(sep).join('/');
+  const bundledIds = bundled.map((t) => t.id);
+  const within = (r: string, dir: string) => r === dir || r.startsWith(`${dir}/`);
   const allowed = (f: string) => {
     const r = rel(f);
-    return r === 'themes/bundled.ts' || r.startsWith('shared/') || bundledIds.some((id) => r.startsWith(`themes/${id}/`));
+    return r === 'themes/bundled.ts' || within(r, 'shared') || bundledIds.some((id) => within(r, `themes/${id}`));
   };
   const where = (f: string) => {
     const r = rel(f);
@@ -319,11 +339,15 @@ export function bundledImportProblems(root: string, bundledIds: readonly string[
     }
   }
   // A bundled theme reads its own files as well as importing them (its components' sources, its sample pictures).
-  for (const dir of bundledIds.map((id) => join(top, 'themes', id))) {
+  for (const t of bundled)
+    for (const m of t.media ?? []) {
+      const target = existsSync(m.src) ? realpathSync(m.src) : undefined;
+      if (!target) out.push(`${t.id}'s sample picture ${m.id} is ${m.src}, which is not there.`);
+      else if (!allowed(target)) out.push(`${t.id}'s sample picture ${m.id} is ${where(target)}.`);
+    }
+  for (const dir of [...bundledIds.map((id) => join(top, 'themes', id)), join(top, 'shared')]) {
     if (!existsSync(dir)) continue;
-    for (const entry of readdirSync(dir, { recursive: true, withFileTypes: true })) {
-      if (!entry.isSymbolicLink()) continue;
-      const link = join(entry.parentPath, entry.name);
+    for (const link of linksUnder(dir)) {
       const target = existsSync(link) ? realpathSync(link) : undefined;
       if (!target) out.push(`${rel(link)} is a link to nothing.`);
       else if (!allowed(target)) out.push(`${rel(link)} is a link to ${where(target)}.`);
