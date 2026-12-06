@@ -1,8 +1,8 @@
 name: CI
 
 # Every push to a pull request: the type check, the tests and a release build without thumbnails, as one check,
-# `Check`. It needs only the public `builder` submodule: PageSugar (`reference/pagesugar`, private) is never fetched,
-# and nothing here uses a secret or a signing key.
+# `Check`. It needs only the public `builder` submodule (the repository's only one), and nothing here uses a secret
+# or a signing key.
 on:
   pull_request:
 
