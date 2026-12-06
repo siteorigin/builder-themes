@@ -47,4 +47,4 @@ Before Gate A2: no failing pair, no horizontal overflow at 360 px, no missing co
 --states`). So are form fields: the base stylesheet gives forms only their colour and print hooks, and a field's look,
 focus and error states are drawn by the components that have fields (`contact.form`, `block.signup`). A capture shows
 a field at rest, so in stage 4 also open those sections in the showcase, tab into a field and send the form empty,
-and look at the focus ring and the error messages on each tone.
+and look at the focus ring and the error messages.

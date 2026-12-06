@@ -44,7 +44,7 @@ come back to the gate. An approval is recorded in the brief's Progress section w
 approved.
 
 **An approval covers what it showed.** Later work that changes what a gate approved reopens it: the brief after A1
-(`themes/<id>/BRIEF.md`'s sections above Progress), the foundations after A2 (`tokens.ts`, `base.css.ts`,
+(`themes/<id>/BRIEF.md`'s sections above Progress; edits to Progress itself do not count), the foundations after A2 (`tokens.ts`, `base.css.ts`,
 `fonts.ts`, `contrast.ts`, `pack.ts`, the motion default), the theme after B. Check with `git diff <approved
 commit>..HEAD -- <those files>` before each later gate: a changed brief or foundations go back in front of the author
 at the next gate (the new sheet beside the approved one), and any change after Gate B goes back to Gate B before the
@@ -95,6 +95,10 @@ missing (an unapproved gate before it, a stage before it not done) says what is 
   to avoid.
 - **The design loop (#74).** Stages 4 and 6 need `.claude/skills/recursive-design-improvement/SKILL.md`. Without it,
   stop before stage 4 and say so. Stages 1 to 3 run without either.
+- **A green `develop`.** Before stage 2, `npx vitest run tests/content.test.ts tests/portability.test.ts` on
+  `develop`. If they fail there (for example, the pinned Builder submodule behind a field Foundation's pack already
+  uses), the repository needs that fixed first, through its own pull request: every stage's checks would fail for
+  reasons that are not the theme's. Say so and stop.
 - Node with this repository's dependencies (`npm run setup`), Playwright's Chromium (`npx playwright install
   chromium`), and a signed-in Codex CLI (`codex exec`). Codex calls go through `scripts/codex.sh` in this skill
   (`references/codex.md`).
@@ -122,8 +126,10 @@ to say whether a capture keeps it.
 
 ## Stage 2: scaffold
 
-1. `npm run new-theme -- <id> "<Name>"` (add `--license <SPDX>` only if the author chose one; bundled themes stay
-   MIT-0). The theme's folder already holds `BRIEF.md`; the scaffold keeps it.
+1. `npm run new-theme -- <id> "<Name>"`. The theme's folder already holds `BRIEF.md`; the scaffold keeps it. Leave
+   the licence as the scaffold sets it (MIT-0), for a paid theme too: this repository's build checks every theme as a
+   bundled pack, which takes only open licences, and a paid theme's commercial licence comes with the separate signed
+   build private themes will get (`AGENTS.md`, Themes). Record in the brief that its licence is still to be set.
 2. Check the scaffold (Prerequisites above), then `npm run build:fast -- --only <id>` and `npx vitest run
    tests/portability.test.ts`. Record it in Progress and commit.
 
@@ -137,7 +143,8 @@ to say whether a capture keeps it.
    yourself. Fix every failing contrast pair, every overflow and every missing core token before anyone else looks.
 3. One Codex review of the sheet against the brief and DESIGN.md §3 (`references/codex.md`, "Foundations"), with
    Foundation's sheet beside it (`npm run foundations -- --theme foundation`) so a theme that is Foundation in other
-   colours is caught now. Fix what holds.
+   colours is caught now. Fix what holds, then draw the sheet again: the author approves the sheet of the committed
+   foundations, never one drawn before the last fix.
 4. `npm run build:fast -- --only <id>` and `npx vitest run tests/portability.test.ts tests/content.test.ts`.
 5. **Gate A2.** Show the sheet, the focus captures and the contrast summary. On approval, record it and commit.
 

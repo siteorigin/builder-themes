@@ -97,6 +97,7 @@ describe('new-theme and new-component', () => {
     writeFileSync(join(root, 'themes', 'loud', 'tokens.ts'), '// mine\n');
     expect(() => newTheme(root, 'loud', 'Loud')).toThrow(/already exists/);
     expect(readFileSync(join(root, 'themes', 'loud', 'tokens.ts'), 'utf8')).toBe('// mine\n');
+    expect(readFileSync(join(root, 'themes', 'loud', 'BRIEF.md'), 'utf8')).toBe('# Loud\n');
     expect(existsSync(join(root, 'themes', 'loud', 'pack.ts'))).toBe(false);
     mkdirSync(join(root, 'elsewhere'));
     writeFileSync(join(root, 'elsewhere', 'BRIEF.md'), '# Linked\n');

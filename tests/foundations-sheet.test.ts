@@ -3,7 +3,7 @@
  * a generated site has, puts the core actions on every ground the way a section does, and says what fails.
  */
 import { describe, expect, it } from 'vitest';
-import { tokenVarNames } from '@shared/styles';
+import { tokenVar, tokenVarNames } from '@shared/styles';
 import { THEMES } from '@themes/index';
 import { FOUNDATION_TOKENS } from '@themes/foundation/tokens';
 import { FOUNDATION_CONTRAST_PAIRS } from '@themes/foundation/contrast';
@@ -23,7 +23,7 @@ describe('the foundations sheet', () => {
     expect([...new Set(varsRead(css + body))].filter((name) => !defined.has(name))).toEqual([]);
     // Each specimen is set in its own style, through every one of its parts.
     for (const t of theme.tokens.filter((x) => x.group === 'text')) {
-      const name = `--so-${t.id.replace('.', '-')}`;
+      const name = tokenVar(t.id);
       expect(body, t.id).toContain(`font-family:var(${name}-family);font-size:var(${name}-size);line-height:var(${name}-line-height);font-weight:var(${name}-weight);letter-spacing:var(${name}-tracking);text-transform:var(${name}-transform)`);
     }
   });

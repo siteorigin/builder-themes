@@ -8,7 +8,7 @@
  *   npm run foundations -- --theme <id>              at 360 and 1280 px
  *   npm run foundations -- --theme <id> --widths 360,768,1280
  */
-import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
@@ -74,8 +74,12 @@ try {
     await band.locator('.fs-actions .so-btn--primary').focus();
     await band.screenshot({ path: join(out, `focus--${tone}.png`) });
   }
-  rmSync(final, { recursive: true, force: true });
+  // The last sheet steps aside before the new one takes its name, and is removed only once it has.
+  const old = `${final}.old`;
+  rmSync(old, { recursive: true, force: true });
+  if (existsSync(final)) renameSync(final, old);
   renameSync(out, final);
+  rmSync(old, { recursive: true, force: true });
   const failing = contrast.filter((c) => c.status === 'fail');
   console.log(`Foundations sheet for ${theme.name} in .tmp/foundations/${theme.id}/ (${widths.map((w) => `sheet--${w}.png`).join(', ')}).`);
   if (failing.length) console.log(`Failing contrast pairs: ${failing.map((c) => c.id).join(', ')}.`);

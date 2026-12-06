@@ -198,10 +198,10 @@ describe.each(WITH_CONTENT)('%s', (themeId) => {
       expect(s.manifest.starterKit).toEqual({ theme: themeId, kit: kit.id });
       expect(leftovers(s)).toEqual([]);
       if (!samples) expect(Object.keys(s.assets.assets)).toEqual([]);
-      // Every page is in the header's menu, in order.
+      // Every page the kit keeps in its menus is in the header's menu, in order.
       const header = Object.values(s.site.shell.header!.nodes)[0] as InstanceNode;
       const links = (header.props.links as Array<{ label: string; link: LinkValue }>).filter((l) => l.link.type === 'page');
-      expect(links.map((l) => l.link.target)).toEqual(s.site.pageOrder);
+      expect(links.map((l) => l.link.target)).toEqual(s.site.pageOrder.filter((_, i) => kit.pages[i].inMenu !== false));
       expect(generateProject(s).size).toBeGreaterThan(0);
     }
   });

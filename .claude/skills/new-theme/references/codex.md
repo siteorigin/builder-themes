@@ -70,7 +70,8 @@ the components its brief names as closest. Split a large family (`block`, `shop`
 >
 > Images: <list each by number, path, theme and component ID>.
 >
-> For each component of this theme, compare its structure with the same component ID in every other theme:
+> For each component of this theme, compare its structure with the same component ID in every other theme (for a
+> component of this theme's own, with the components its brief names as closest, under "Its own components"):
 > hierarchy, grouping, proportions, where the eye lands, and how it reflows at 360 px. Different colours, faces,
 > radii or shadows on the same structure is a `restyle`. A shared convention (a header with navigation, a form with
 > labels above) is not; what must differ is the move that makes it the theme's own. For a restyle, give a structural

@@ -51,8 +51,9 @@ how it differs from the same family's move in every theme in `docs/THEMES.md`.
 
 ## Its own components
 
-New component IDs this theme adds beyond Foundation's, each with the job it does and why no existing ID can do it
-(PLAYBOOK step 2). None is a fine answer.
+New component IDs this theme adds beyond Foundation's, each with the job it does, why no existing ID can do it
+(PLAYBOOK step 2), and the existing components closest to it (any theme's), which its distinctness review compares
+it with. None is a fine answer.
 
 ## Kits
 
