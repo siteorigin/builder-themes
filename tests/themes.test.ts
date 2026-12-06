@@ -30,7 +30,8 @@ describe('themes', () => {
     const loaded = await loadedRelease(authored, root);
     expect(loaded.id).toBe(authored.id);
     expect(loaded.components.map((c) => c.componentId)).toEqual(authored.components.map((c) => c.componentId));
-    expect(loaded.media?.map((m) => m.id)).toEqual(authored.media?.map((m) => m.id));
+    // A release lists no sample pictures when the theme has none (a new theme's `media: []`).
+    expect((loaded.media ?? []).map((m) => m.id)).toEqual((authored.media ?? []).map((m) => m.id));
   });
 
   it('gives every theme a unique ID', () => {
