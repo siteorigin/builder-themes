@@ -8,5 +8,8 @@ import type { releaseOf } from './release';
 
 /** The thumbnails of every component and variant option of `release`, cached in `cacheDir`. */
 export function releasePreviews(release: Awaited<ReturnType<typeof releaseOf>>, cacheDir: string, opts: { require?: boolean } = {}): ReturnType<typeof renderPreviews> {
+  // A picture the pack lists but the release does not carry would draw as a hole: fail naming it instead.
+  const absent = (release.pack.media ?? []).filter((m) => !release.bytes.has(m.file)).map((m) => m.id);
+  if (absent.length) throw new Error(`The ${release.pack.id} release lists sample pictures it does not carry: ${absent.join(', ')}.`);
   return renderPreviews(release.pack, release.files, cacheDir, { ...opts, media: release.bytes });
 }
