@@ -9,7 +9,7 @@ import { listThemes, registerPacks } from '@catalogue/index';
 import { sampleAssetId } from '@engine/theme-content';
 import { defFile, generateProject } from '@generator/index';
 import { THEMES } from '@themes/index';
-import { MIXED_PAGE, PAGES, firstFixture, mixedPlacements, showcasePages, showcaseState } from '../scripts/showcase-state';
+import { HOME, MIXED_PAGE, firstFixture, mixedPlacements, showcasePages, showcaseState } from '../scripts/showcase-state';
 import { packOf } from '../shared/release';
 
 // The packs as the showcase registers them: built in memory from this checkout, sample pictures listed.
@@ -29,6 +29,12 @@ const sections = (s: ProjectState, route: string) =>
     const def = s.components[(pageAt(s, route)!.nodes[id] as InstanceNode).definitionId];
     return `${def.provenance?.pack}/${def.componentId}`;
   });
+
+/** The pages a header's or footer's menu links, in order. */
+const menuTargets = (shell: { nodes: Record<string, unknown> }) =>
+  Object.values(shell.nodes as ProjectState['pages'][string]['nodes']).flatMap((n) =>
+    n.kind === 'instance' && Array.isArray(n.props.links) ? (n.props.links as Array<{ link: { target: string } }>).map((l) => l.link.target) : []
+  );
 
 /** Another theme made from Foundation's pack: its own ID, and only the components `keep` returns, renamed by `rename`. */
 function variantPack(id: string, keep: (componentId: string) => boolean, rename: (componentId: string) => string = (c) => c): ThemePack {
@@ -57,10 +63,18 @@ function withPacks<T>(extra: ThemePack[], run: () => T): T {
 describe('the showcase', () => {
   it('shows one theme as before when no themes are mixed', () => {
     const state = showcaseState({ site: 'foundation', packs, fixture });
-    const routes = showcasePages(state).map((p) => p.route);
-    expect(routes).toEqual(PAGES.map((p) => p.route).filter((r) => routes.includes(r)));
-    expect(routes).toContain('/shop/');
-    expect(routes).not.toContain(MIXED_PAGE.route);
+    // Foundation's pages as the showcase has always made them (it puts nothing on More).
+    expect(showcasePages(state).map((p) => `${p.title} ${p.route}`)).toEqual([
+      'Home /', 'Heroes /heroes/', 'Features /features/', 'Content /content/', 'Media /media/', 'Proof /proof/',
+      'Pricing /pricing/', 'Contact /contact/', 'Blog /blog/', 'Shop /shop/', 'Blocks /blocks/'
+    ]);
+    expect(sections(state, '/')).toEqual(HOME.map((id) => `foundation/${id}`));
+    expect(new Set(sections(state, '/heroes/'))).toEqual(new Set(['hero.split', 'hero.centered', 'hero.screenshot', 'intro.page'].map((id) => `foundation/${id}`)));
+    // Every section the theme ships is on one of its pages.
+    const placed = new Set(state.site.pageOrder.slice(1).flatMap((id) => sections(state, state.pages[id].route)));
+    for (const c of packs.find((p) => p.id === 'foundation')!.components) if (c.category !== 'shell') expect(placed).toContain(`foundation/${c.componentId}`);
+    // The header and footer link every page, in order.
+    for (const shell of [state.site.shell.header!, state.site.shell.footer!]) expect(menuTargets(shell)).toEqual(state.site.pageOrder);
     const packsUsed = new Set(Object.values(state.components).map((d) => d.provenance?.pack));
     expect([...packsUsed]).toEqual(['foundation']);
   });
@@ -72,17 +86,18 @@ describe('the showcase', () => {
     const mixed = sections(state, MIXED_PAGE.route);
     expect(mixed[0]).toBe('foundation/hero.split');
     expect(mixed.at(-1)).toBe('foundation/cta.banner');
-    const middle = mixed.slice(1, -1);
-    // The themes take turns, so no two neighbours come from the same theme.
-    expect(middle.map((s) => s.split('/')[0])).toEqual(middle.map((_, i) => (i % 2 ? 'foundation-alt' : 'foundation')));
-    expect(middle.length).toBeGreaterThan(3);
+    // The themes take turns through Home's middle, so no two neighbours come from the same theme.
+    expect(mixed).toEqual([
+      'foundation/hero.split',
+      'foundation/logos.strip', 'foundation-alt/features.grid', 'foundation/content.media', 'foundation-alt/stats.row',
+      'foundation/testimonials.grid', 'foundation-alt/pricing.plans', 'foundation/faq.list',
+      'foundation/cta.banner'
+    ]);
     // The other pages are the site theme's alone.
-    expect(sections(state, '/').every((s) => s.startsWith('foundation/'))).toBe(true);
-    const mixedId = state.site.pageOrder.find((id) => state.pages[id].route === MIXED_PAGE.route)!;
-    for (const shell of [state.site.shell.header!, state.site.shell.footer!]) {
-      const linked = Object.values(shell.nodes).flatMap((n) => (n.kind === 'instance' && Array.isArray(n.props.links) ? (n.props.links as Array<{ link: { target: string } }>) : []));
-      expect(linked.map((l) => l.link.target)).toContain(mixedId);
-    }
+    for (const id of state.site.pageOrder.slice(0, -1)) expect(sections(state, state.pages[id].route).every((s) => s.startsWith('foundation/'))).toBe(true);
+    const mixedId = state.site.pageOrder.at(-1)!;
+    expect(state.pages[mixedId].route).toBe(MIXED_PAGE.route);
+    for (const shell of [state.site.shell.header!, state.site.shell.footer!]) expect(menuTargets(shell).at(-1)).toBe(mixedId);
     // Each theme's sample pictures are recorded for its own sections.
     const media = (id: string) => packs.find((p) => p.id === id)!.media ?? [];
     for (const id of ['foundation', 'foundation-alt']) for (const m of media(id)) expect(state.assets.assets[sampleAssetId(id, m.id)]).toBeTruthy();
@@ -98,13 +113,40 @@ describe('the showcase', () => {
     expect(page![1]).toContain(defFile(alt).split('/').pop()!.replace('.svelte', ''));
   });
 
-  it('shows a theme that has none of Home’s sections by its own first section', () => {
-    const odd = variantPack('odd', (c) => c === 'gallery.grid' || c === 'media.gallery', (c) => `odd.${c}`);
+  it('shows a theme that has none of Home’s sections by its first section that is not a hero or call to action', () => {
+    // In catalogue order: a hero known only by its category, a call to action, then two sections Home does not use.
+    const odd = variantPack('odd', (c) => ['intro.page', 'cta.banner', 'contact.details', 'site.search', 'block.stat'].includes(c));
     withPacks([odd], () => {
-      const oddSections = odd.components.filter((c) => c.category !== 'shell');
-      expect(oddSections.length).toBeGreaterThan(0);
+      expect(odd.components.filter((c) => c.category !== 'shell').map((c) => c.componentId)).toEqual(['intro.page', 'cta.banner', 'contact.details', 'site.search', 'block.stat']);
       const placed = mixedPlacements('foundation', ['foundation', 'odd']);
-      expect(placed.filter((p) => p.pack === 'odd')).toEqual([{ pack: 'odd', componentId: oddSections[0].componentId }]);
+      expect(placed.filter((p) => p.pack === 'odd')).toEqual([{ pack: 'odd', componentId: 'contact.details' }]);
+      // It comes after the turns through Home's middle, before the call to action.
+      expect(placed.at(-2)).toEqual({ pack: 'odd', componentId: 'contact.details' });
+    });
+  });
+
+  it('opens with the site theme’s hero when its only hero is not called hero.*', () => {
+    const plain = variantPack('plain', (c) => ['intro.page', 'cta.banner', 'features.grid'].includes(c));
+    withPacks([plain], () => {
+      const placed = mixedPlacements('plain', ['plain', 'foundation']);
+      expect(placed[0]).toEqual({ pack: 'plain', componentId: 'intro.page' });
+      expect(placed.at(-1)).toEqual({ pack: 'plain', componentId: 'cta.banner' });
+    });
+  });
+
+  it('takes turns among three themes, passing a turn on when a theme lacks the section, with the site theme left out of the mix', () => {
+    // `few` has only Home's features grid and stats row, so every turn that falls to it passes on.
+    const few = variantPack('few', (c) => c === 'features.grid' || c === 'stats.row');
+    withPacks([few], () => {
+      const placed = mixedPlacements('foundation', ['few', 'foundation-alt', 'foundation-alt', 'foundation']).map((p) => `${p.pack}/${p.componentId}`);
+      expect(placed).toEqual([
+        'foundation/hero.split',
+        'foundation-alt/logos.strip', 'foundation/features.grid', 'foundation-alt/content.media', 'foundation/stats.row',
+        'foundation-alt/testimonials.grid', 'foundation/pricing.plans', 'foundation-alt/faq.list',
+        // No turn landed on a section `few` has, so it shows its first one.
+        `few/${few.components.find((c) => c.category !== 'shell')!.componentId}`,
+        'foundation/cta.banner'
+      ]);
     });
   });
 

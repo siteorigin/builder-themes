@@ -5,7 +5,7 @@
  */
 import type { GraphNode, ProjectState } from '@shared/types';
 import type { ThemePack } from '@catalogue/pack';
-import { catalogueEntries } from '@catalogue/index';
+import { catalogueEntries, findTheme } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
 import { resolveRefs } from '@engine/theme-content';
 import { provisionalSamples } from '@engine/site-kits';
@@ -46,9 +46,6 @@ export const PAGES: Array<{ title: string; route: string; match: (id: string) =>
 /** The page that mixes themes, after the others. */
 export const MIXED_PAGE = { title: 'Mixed', route: '/mixed/' };
 
-const isHero = (id: string) => id.startsWith('hero.');
-const isCta = (id: string) => id.startsWith('cta.');
-
 /** A section placed on the Mixed page: the component, and the theme it comes from. */
 export type Placement = { pack: string; componentId: string };
 
@@ -56,21 +53,26 @@ export type Placement = { pack: string; componentId: string };
  * The Mixed page's sections: the site theme's hero, then the chosen themes' sections taking turns through Home's
  * middle (each slot from the next theme that has that component), then the site theme's call to action. A chosen
  * theme that has none of Home's middle sections still shows its first section that is not a hero, call to action or
- * block, so every theme chosen is on the page.
+ * block, so every theme chosen is on the page. Every theme named must be registered.
  */
-export function mixedPlacements(site: string, mix: readonly string[]): Placement[] {
-  const sections = (pack: string) => catalogueEntries(pack).filter((e) => !e.block && !e.componentId.startsWith('shell.')).map((e) => e.componentId);
+export function mixedPlacements(site: string, chosen: readonly string[]): Placement[] {
+  const mix = [...new Set(chosen)];
+  if (mix.length < 2) throw new Error('The Mixed page needs two or more different themes.');
+  for (const id of [site, ...mix]) if (!findTheme(id)) throw new Error(`No theme has the ID "${id}".`);
+  // A page's sections, less the shell and blocks; heroes are known by their category (`intro.page` is one too).
+  const sections = (pack: string) => catalogueEntries(pack).filter((e) => !e.block && !e.componentId.startsWith('shell.'));
+  const isEnd = (e: { componentId: string; category: string }) => e.category === 'hero' || e.componentId.startsWith('cta.');
   const siteSections = sections(site);
-  const hero = siteSections.includes('hero.split') ? 'hero.split' : siteSections.find(isHero);
-  const cta = siteSections.includes('cta.banner') ? 'cta.banner' : siteSections.find(isCta);
+  const hero = siteSections.find((e) => e.componentId === 'hero.split') ?? siteSections.find((e) => e.category === 'hero');
+  const cta = siteSections.find((e) => e.componentId === 'cta.banner') ?? siteSections.find((e) => e.componentId.startsWith('cta.'));
   if (!hero || !cta) throw new Error(`The Mixed page needs a hero and a call to action from the site theme "${site}".`);
-  const has = new Map(mix.map((pack) => [pack, new Set(sections(pack))]));
+  const own = new Map(mix.map((pack) => [pack, sections(pack).filter((e) => !isEnd(e)).map((e) => e.componentId)]));
   const middle: Placement[] = [];
   let turn = 0;
-  for (const componentId of HOME.filter((id) => !isHero(id) && !isCta(id))) {
+  for (const componentId of HOME.filter((id) => id !== hero.componentId && id !== cta.componentId && !id.startsWith('hero.') && !id.startsWith('cta.'))) {
     for (let k = 0; k < mix.length; k++) {
       const pack = mix[(turn + k) % mix.length];
-      if (!has.get(pack)!.has(componentId)) continue;
+      if (!own.get(pack)!.includes(componentId)) continue;
       middle.push({ pack, componentId });
       turn = (turn + k + 1) % mix.length;
       break;
@@ -78,11 +80,11 @@ export function mixedPlacements(site: string, mix: readonly string[]): Placement
   }
   for (const pack of mix) {
     if (middle.some((p) => p.pack === pack)) continue;
-    const own = [...has.get(pack)!].find((id) => !isHero(id) && !isCta(id));
-    if (!own) throw new Error(`The theme "${pack}" has no section to show on the Mixed page.`);
-    middle.push({ pack, componentId: own });
+    const first = own.get(pack)![0];
+    if (!first) throw new Error(`The theme "${pack}" has no section to show on the Mixed page.`);
+    middle.push({ pack, componentId: first });
   }
-  return [{ pack: site, componentId: hero }, ...middle, { pack: site, componentId: cta }];
+  return [{ pack: site, componentId: hero.componentId }, ...middle, { pack: site, componentId: cta.componentId }];
 }
 
 /**
@@ -96,7 +98,6 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     if (!pack) throw new Error(`No theme has the ID "${id}".`);
     return pack;
   };
-  if (mix && new Set(mix).size < 2) throw new Error('The Mixed page needs two or more different themes.');
   const sitePack = packOf(site);
   const state = createStarterState('blank', `${sitePack.name} showcase`, false, site);
   // Each theme's sample pictures, as a site kit records them; fixtures name them `@media:<id>`.
@@ -121,7 +122,7 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
   const pages: Array<{ title: string; route: string }> = [...PAGES];
   if (mix) {
     pages.push(MIXED_PAGE);
-    byPage.set(MIXED_PAGE.route, mixedPlacements(site, [...new Set(mix)]).map((p) => place(p.componentId, p.pack)));
+    byPage.set(MIXED_PAGE.route, mixedPlacements(site, mix).map((p) => place(p.componentId, p.pack)));
   }
   state.site.pageOrder = [];
   const links: Array<{ id: string; label: string; link: { type: 'page'; target: string } }> = [];

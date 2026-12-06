@@ -1,37 +1,61 @@
 // Photograph every page of a built showcase (.tmp/showcase/build) at phone and desktop widths into the folder given,
-// for comparing two builds of the theme (see compare-shots.mjs). The pages are the ones the showcase generated, read
-// from the list it writes beside the site (.tmp/showcase/pages.json), so a page added there is shot here too.
+// for comparing two builds of the theme (see compare-shots.mjs). The pages are the ones the showcase built, read from
+// the list it writes beside the site after a successful build (.tmp/showcase/pages.json), so a page added there is
+// shot here too.
 //   node scripts/shoot-showcase.mjs <out-dir> [port]
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+const site = '.tmp/showcase';
 const out = process.argv[2];
 const port = process.argv[3] ?? '4174';
 if (!out) throw new Error('Usage: node scripts/shoot-showcase.mjs <out-dir> [port]');
+const list = join(site, 'pages.json');
+if (!existsSync(list)) throw new Error(`${list} is missing: build the showcase first (npm run showcase -- --no-serve).`);
 /** @type {Array<{ title: string; route: string }>} */
-const pages = JSON.parse(readFileSync('.tmp/showcase/pages.json', 'utf8'));
+const pages = JSON.parse(readFileSync(list, 'utf8'));
+if (!Array.isArray(pages) || !pages.length || pages.some((p) => typeof p?.route !== 'string' || !p.route.startsWith('/'))) throw new Error(`${list} lists no pages: build the showcase again.`);
+const nameOf = (route) => route.replace(/^\/|\/$/g, '').replace(/\//g, '--') || 'home';
+const names = pages.map((p) => nameOf(p.route));
+if (new Set(names).size !== names.length) throw new Error(`Two pages in ${list} would be shot to one file.`);
 mkdirSync(out, { recursive: true });
-const server = spawn('npx', ['vite', 'preview', '--port', port, '--strictPort'], { cwd: '.tmp/showcase', stdio: 'ignore' });
-for (let i = 0; i < 60; i++) { try { await fetch(`http://localhost:${port}/`); break; } catch { await new Promise((r) => setTimeout(r, 500)); } }
-const browser = await chromium.launch();
+
+// The site's own preview server: if it cannot start (the port is taken), nothing else is photographed in its place.
+const server = spawn(join('node_modules', '.bin', 'vite'), ['preview', '--port', port, '--strictPort'], { cwd: site, stdio: 'ignore' });
+const exited = new Promise((resolve) => server.once('exit', resolve));
 const failed = [];
-// The widths DESIGN.md reviews at: a small phone and a desktop.
-for (const w of [360, 1280]) {
-  const page = await browser.newPage({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' });
-  for (const { route } of pages) {
-    const res = await page.goto(`http://localhost:${port}${route}`, { waitUntil: 'networkidle' });
-    if (!res?.ok()) failed.push(`${route} ${w} ${res?.status()}`);
-    await page.evaluate(() => Promise.all([...document.images].map((i) => { i.loading = 'eager'; return i.complete ? 0 : new Promise((ok) => (i.onload = i.onerror = ok)); })));
-    await page.evaluate('document.fonts.ready.then(() => undefined)');
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-    const name = route.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home';
-    await page.screenshot({ path: `${out}/${name}-${w}.png`, fullPage: true });
-    console.log(`${route} ${w} ${res?.status()}${overflow > 0 ? ` overflow ${overflow}px` : ''}`);
+let browser;
+try {
+  let up = false;
+  for (let i = 0; i < 60 && !up; i++) {
+    if (server.exitCode !== null || server.signalCode !== null) throw new Error(`The preview server stopped before serving (is port ${port} taken?).`);
+    try { up = (await fetch(`http://localhost:${port}/`)).ok; } catch { await new Promise((r) => setTimeout(r, 500)); }
   }
-  await page.close();
+  if (!up) throw new Error(`The preview server did not answer on port ${port}.`);
+  browser = await chromium.launch();
+  // The widths DESIGN.md reviews at: a small phone and a desktop.
+  for (const w of [360, 1280]) {
+    const page = await browser.newPage({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' });
+    for (const [i, { route }] of pages.entries()) {
+      const res = await page.goto(`http://localhost:${port}${route}`, { waitUntil: 'networkidle' });
+      if (!res?.ok()) {
+        failed.push(`${route} ${w} ${res?.status()}`);
+        continue;
+      }
+      await page.evaluate(() => Promise.all([...document.images].map((i) => { i.loading = 'eager'; return i.complete ? 0 : new Promise((ok) => (i.onload = i.onerror = ok)); })));
+      await page.evaluate('document.fonts.ready.then(() => undefined)');
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      await page.screenshot({ path: `${out}/${names[i]}-${w}.png`, fullPage: true });
+      console.log(`${route} ${w} ${res.status()}${overflow > 0 ? ` overflow ${overflow}px` : ''}`);
+    }
+    await page.close();
+  }
+} finally {
+  await browser?.close().catch(() => {});
+  if (server.exitCode === null && server.signalCode === null) server.kill();
+  await exited;
 }
-await browser.close();
-server.kill();
 if (failed.length) {
   console.error(`Pages that did not load: ${failed.join(', ')}`);
   process.exitCode = 1;

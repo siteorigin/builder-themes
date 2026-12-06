@@ -73,8 +73,6 @@ registerPacks(registered);
 const { files } = releases.find((r) => r.pack.id === THEME)!;
 const state = showcaseState({ site: THEME, packs: registered, fixture: (pack, id) => firstFixture(root, pack, id), mix: MIX });
 writeProject(state, files);
-// The pages in order, for the screenshot script (shoot-showcase.mjs).
-writeFileSync(join(out, 'pages.json'), JSON.stringify(showcasePages(state), null, 2) + '\n');
 // The favicon and home-screen icons, drawn from the site's monogram as every save in the app draws them.
 setSiteIconRenderer(async (data, mime, icons, opts) => ({ ok: true, icons: await renderSiteIcons(data, mime, icons, opts) }));
 const made = await new SiteIconMaker().make(out, state, 60_000);
@@ -92,6 +90,8 @@ if (args.includes('--dev')) {
   spawn('npx', ['vite', 'dev', '--port', '5173'], { cwd: out, stdio: 'inherit' });
 } else {
   run('npm', ['run', 'build']);
+  // The pages in order, for the screenshot script (shoot-showcase.mjs): written only once the site they list is built.
+  writeFileSync(join(out, 'pages.json'), JSON.stringify(showcasePages(state), null, 2) + '\n');
   console.log(`Built the static site in ${join(out, 'build')}`);
   if (!args.includes('--no-serve')) spawn('npx', ['vite', 'preview', '--port', '4173', '--strictPort'], { cwd: out, stdio: 'inherit' });
 }
