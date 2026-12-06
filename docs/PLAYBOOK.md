@@ -192,15 +192,15 @@ fixes on its FAQ and pricing grid.
    that can be read from the source: literal colours, type sizes and tracking, heavy selectors,
    hover outside `@media (hover: hover)`, movement without a reduced-motion guard, physical
    directions, and the counts (space values, weights, radii, and primaries written in the
-   source, which the review still checks state by state). Fix every error, or,
-   where the exception is deliberate, record it in the component's styles with its reason
+   source, which the review still checks state by state). Fix every error, or, where the
+   exception is deliberate, record it in the component's styles with its reason
    (`/* design-lint-allow <rule>: <reason> */` before the declaration or rule it is for, or
    `/* design-lint-allow-component <rule>: <reason> */` anywhere in the styles for a count that
-   belongs to no one declaration), so the review reads why rather than filing it again. Read the warnings: they are the review's first
-   questions, and each one fixed or explained saves it a round. `npm test` holds every theme to
-   no errors.
-2. `npm run capture -- --component <componentId> --theme <theme> --states` renders the defaults, every variant
-   option and every fixture through Builder's real generator, at 360,
+   belongs to no one declaration), so the review reads why rather than filing it again. Read
+   the warnings: they are the review's first questions, and each one fixed or explained saves
+   it a round. `npm test` holds every theme to no errors.
+2. `npm run capture -- --component <componentId> --theme <theme> --states` renders the
+   defaults, every variant option and every fixture through Builder's real generator, at 360,
    768 and 1280 px with hover and keyboard focus on the first visible link or button, into
    `.tmp/captures/<theme>/<componentId>/`. Read its `measurements.json` (horizontal overflow,
    touch targets under 44 px, page height) before claiming any of those from a screenshot.
