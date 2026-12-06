@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "recursive-design-improvement review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["score", "justification", "to_reach_10", "dimensions", "caps_applied", "weakest_host", "gates", "parts", "findings", "must_not_change", "nothing_left"],
+  "properties": {
+    "score": { "type": "number", "minimum": 0, "maximum": 10, "description": "The round score to one decimal: the eight dimensions averaged, then every calibration cap applied, the weakest host setting it." },
+    "justification": { "type": "string", "description": "Two or three sentences: why this number." },
+    "to_reach_10": { "type": "string", "description": "What would have to change to reach 10.0, or the one-change test's answer." },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hierarchy", "composition", "typography", "spacing", "colour", "detail", "responsiveness", "content"],
+      "properties": {
+        "hierarchy": { "type": "number", "minimum": 0, "maximum": 10 },
+        "composition": { "type": "number", "minimum": 0, "maximum": 10 },
+        "typography": { "type": "number", "minimum": 0, "maximum": 10 },
+        "spacing": { "type": "number", "minimum": 0, "maximum": 10 },
+        "colour": { "type": "number", "minimum": 0, "maximum": 10 },
+        "detail": { "type": "number", "minimum": 0, "maximum": 10 },
+        "responsiveness": { "type": "number", "minimum": 0, "maximum": 10 },
+        "content": { "type": "number", "minimum": 0, "maximum": 10 }
+      }
+    },
+    "caps_applied": {
+      "type": "array",
+      "description": "Each DESIGN.md §7 calibration rule or distinctness cap that lowered the score, as 'rule N: why' (or 'distinctness: why'). Empty when none applied.",
+      "items": { "type": "string" }
+    },
+    "weakest_host": { "type": "string", "description": "The host theme whose captures set the score, and whether its fix is the component's or the theme's. Empty when only one host was shown." },
+    "gates": {
+      "type": "array",
+      "description": "Every gate that fails: accessibility (contrast, a missing name, a broken keyboard path) or the contract. Empty when all pass.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["gate", "screenshot", "evidence"],
+        "properties": {
+          "gate": { "type": "string", "enum": ["contrast", "name", "keyboard", "contract", "overflow", "targets"] },
+          "screenshot": { "type": "string", "description": "The image label that shows it, or 'source' when it is in the code." },
+          "evidence": { "type": "string" }
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "description": "One row per part the brief lists, each with its own calibrated score: at component and family scope a row per host ('host:<theme>') and, for a family, per component; at kit and theme scope a row per page and look, child component and foreign host.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "score", "note"],
+        "properties": {
+          "name": { "type": "string", "description": "As the brief names it: 'host:<theme>', a component ID, a page ('studio/home@harbour'), or 'foreign:<theme>'." },
+          "score": { "type": "number", "minimum": 0, "maximum": 10 },
+          "note": { "type": "string", "description": "One sentence: what holds it there." }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "description": "Ranked by predicted_delta, largest first. Only what is genuinely still wrong: no padding.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "layer", "target", "screenshot", "evidence", "fix", "file", "predicted_delta"],
+        "properties": {
+          "id": { "type": "string", "description": "Short and stable across rounds, such as 'F3'." },
+          "title": { "type": "string" },
+          "layer": { "type": "string", "enum": ["theme", "component", "content"] },
+          "target": { "type": "string", "description": "theme: the theme ID; component: the component ID; content: the kit, layout or pattern ID (and page)." },
+          "screenshot": { "type": "string", "description": "The image label that shows it, or 'source'." },
+          "evidence": { "type": "string", "description": "What is visible in the pixels or the code, concretely." },
+          "fix": { "type": "string", "description": "The specific change." },
+          "file": { "type": "string", "description": "The file to change, repository-relative." },
+          "predicted_delta": { "type": "number", "minimum": 0, "maximum": 10, "description": "What the fix is worth in points of the round score." }
+        }
+      }
+    },
+    "must_not_change": { "type": "array", "items": { "type": "string" }, "description": "What this round got right that the next may not break." },
+    "nothing_left": { "type": "boolean", "description": "True when nothing remaining would move the score by 0.1 or more." }
+  }
+}

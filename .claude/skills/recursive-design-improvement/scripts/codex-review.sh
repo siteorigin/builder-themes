@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+# One Codex design review: stateless, read-only, the brief on stdin, the captures attached, the answer held to
+# references/review.schema.json.
+#
+# Usage: codex-review.sh run   <out.json> <effort> <prompt.md> [image.png ...]
+#          The call itself. Launch it in the background (Claude Code: run_in_background) and wait with `wait`.
+#          Writes <out.json> (the answer), <out>.log (Codex's transcript) and <out>.exit (its status, written last).
+#          Exit 3 when Codex succeeded but its answer isn't the schema's JSON, 4 when it wrote no answer.
+#        codex-review.sh wait  <out.json> [seconds]
+#          Sleeps until <out>.exit exists or the seconds (default 300, at most 540) pass, then prints
+#          REVIEW_DONE exit=<n> score=<x> findings=<n> | REVIEW_PENDING <elapsed>s. Run it again while pending.
+#        codex-review.sh probe <image.png> <prompt.md> <out.txt>
+#          The vision probe: the image alone in an empty folder (so a blind model has no source to read instead),
+#          at low effort, in the foreground. Grade the answer yourself.
+#
+# Environment: RDI_CODEX_MODEL (default gpt-6.2-sol). At most 30 images a call; tile with sheet.sh past that.
+set -euo pipefail
+
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+schema="$here/../references/review.schema.json"
+model=${RDI_CODEX_MODEL:-gpt-6.2-sol}
+repo=$(git -C "$here" rev-parse --show-toplevel)
+usage() {
+  sed -n '2,17p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
+  exit 2
+}
+[[ $# -ge 2 ]] || usage
+cmd=$1
+shift
+
+# The answer checked against the schema with the repository's own ajv; prints a one-line summary.
+summary() {
+  local file
+  file=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
+  (cd "$repo" && node -e '
+    const fs = require("fs");
+    const Ajv = require("ajv").default;
+    const [file, schemaFile] = process.argv.slice(1);
+    let review;
+    try { review = JSON.parse(fs.readFileSync(file, "utf8")); } catch { console.log("invalid: not JSON"); process.exit(3); }
+    const validate = new Ajv({ allErrors: true, strict: false }).compile(JSON.parse(fs.readFileSync(schemaFile, "utf8")));
+    if (!validate(review)) { console.log("invalid: " + validate.errors.slice(0, 3).map((e) => `${e.instancePath || "/"} ${e.message}`).join("; ")); process.exit(3); }
+    console.log(`score=${review.score} findings=${review.findings.length} gates=${review.gates.length} nothing_left=${review.nothing_left}`);
+  ' "$file" "$schema")
+}
+
+case $cmd in
+  run)
+    [[ $# -ge 3 ]] || usage
+    out=$1 effort=$2 prompt=$3
+    shift 3
+    [[ $effort =~ ^(low|medium|high|xhigh|max)$ ]] || { echo "REVIEW_ERROR effort must be low|medium|high|xhigh|max" >&2; exit 2; }
+    [[ -f $prompt ]] || { echo "REVIEW_ERROR missing prompt: $prompt" >&2; exit 2; }
+    [[ $# -le 30 ]] || { echo "REVIEW_ERROR $# images: at most 30 a call; tile them with sheet.sh" >&2; exit 2; }
+    images=()
+    for f in "$@"; do
+      [[ -f $f ]] || { echo "REVIEW_ERROR missing image: $f" >&2; exit 2; }
+      images+=("--image=$(cd "$(dirname "$f")" && pwd)/$(basename "$f")")
+    done
+    rm -f "$out.exit"
+    mkdir -p "$(dirname "$out")"
+    status=0
+    rm -f "$out"
+    # The final message alone goes to <out.json> (-o); stdout and the transcript go to the log.
+    codex exec -m "$model" -c model_reasoning_effort="$effort" -s read-only -C "$repo" --ephemeral \
+      --output-schema "$schema" -o "$out" ${images[@]+"${images[@]}"} - <"$prompt" >"${out%.json}.log" 2>&1 || status=$?
+    [[ $status -ne 0 || -s $out ]] || status=4
+    if [[ $status -eq 0 ]] && ! summary "$out" >/dev/null; then status=3; fi
+    echo "$status" >"$out.exit"
+    exit "$status"
+    ;;
+  wait)
+    out=$1 limit=${2:-300}
+    [[ $limit =~ ^[0-9]+$ ]] || usage
+    ((limit > 540)) && limit=540
+    start=$SECONDS
+    until [[ -f $out.exit ]] || ((SECONDS - start >= limit)); do sleep 15; done
+    if [[ -f $out.exit ]]; then
+      code=$(cat "$out.exit")
+      if [[ $code == 0 ]]; then echo "REVIEW_DONE exit=0 $(summary "$out")"; else echo "REVIEW_DONE exit=$code $(summary "$out" 2>/dev/null || true) (read ${out%.json}.log)"; fi
+    else
+      echo "REVIEW_PENDING $((SECONDS - start))s"
+    fi
+    ;;
+  probe)
+    [[ $# -eq 3 ]] || usage
+    image=$1 prompt=$2 out=$3
+    [[ -f $image && -f $prompt ]] || { echo "REVIEW_ERROR missing image or prompt" >&2; exit 2; }
+    alone=$(mktemp -d "${TMPDIR:-/tmp}/rdi-probe.XXXXXX")
+    cp "$image" "$alone/capture.png"
+    mkdir -p "$(dirname "$out")"
+    codex exec -m "$model" -c model_reasoning_effort="low" -s read-only -C "$alone" --skip-git-repo-check --ephemeral \
+      "--image=$alone/capture.png" - <"$prompt" >"$out" 2>"$out.log"
+    rm -rf "$alone"
+    echo "PROBE $out"
+    ;;
+  *)
+    usage
+    ;;
+esac

@@ -136,5 +136,6 @@ component's manifest does not have.
 then uses every layout, pattern, variation and kit through the Builder's operations, generating each result
 (`tests/content.test.ts`, each theme on its own content, with the checks in `tests/helpers/theme-checks.ts`; a theme
 with no content yet has nothing to fail). Whatever it makes must keep no placeholder, link to no missing page or section, and leave no
-button with a label and nowhere to go. To see a kit, `npm run capture -- --starter <kit>` photographs its pages (the
-pages only: not the header and footer, or a collection's entries). `npm run showcase` builds the component showcase.
+button with a label and nowhere to go. To see a kit, `npm run capture -- --starter <kit>` photographs its pages (its
+sections only, not a collection's entries); add `--shell` for the shared header and footer around each page, and
+`--variation <id>` for one of the theme's style variations. `npm run showcase` builds the component showcase.

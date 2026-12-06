@@ -199,7 +199,10 @@ fixes on its FAQ and pricing grid.
    stays.
 3. Then the design review against DESIGN §7, with §2 House taste as constraints, the captures
    and, for a port, the PageSugar thumbnail as the bar to meet or beat. Re-score the final
-   round's fixes before ending.
+   round's fixes before ending. `/recursive-design-improvement <theme> --component <componentId>`
+   (`.claude/skills/recursive-design-improvement/`) runs this step: it captures the component on its own theme
+   and on the other themes' sites (`npm run capture -- --site <theme>`), runs the measurable gates, has Codex
+   score each round, and lands one commit.
 4. Pull request into `develop` with the strong move, the before and after captures at 360 and
    1280 px, the PageSugar sources it draws on, any contract change, and any gap filed.
 

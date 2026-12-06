@@ -94,6 +94,10 @@ docs/
   rubric. `docs/THEMES.md`: every theme side by side (audience, mood, faces, surfaces, the move in each family), which
   a new theme is checked against. `docs/PLAYBOOK.md`: how to port or refine one component. `docs/builder-gaps.md`: what the Builder still
   needs.
+- **The design step** is the `/recursive-design-improvement` skill (`.claude/skills/recursive-design-improvement/`):
+  Codex scores captures of a component, a family, a site kit or a whole theme against `docs/DESIGN.md` §7, on every
+  theme it can be placed on, and Claude Code fixes what holds up, round after round, landing one commit per subject.
+  It needs only Node, Playwright's Chromium and a signed-in Codex CLI.
 
 ## The theme contract
 
@@ -126,7 +130,9 @@ npm run build -- --only foundation     # one theme
 npm run build:fast                     # no thumbnails: format and validation only
 npm run capture -- --component hero.split                     # review captures at 360/768/1280
 npm run capture -- --component hero.split --theme <theme>     # another theme's component
+npm run capture -- --component hero.split --theme <theme> --site foundation   # on another theme's site
 npm run capture -- --starter business                         # every page of a site kit (or blank, showcase)
+npm run capture -- --starter studio --shell --variation night  # with the header and footer, in a style variation
 npm run showcase                       # a whole site from a theme (Foundation by default), served at http://localhost:4173
 npm run showcase -- --mix foundation,<theme>   # plus a Mixed page: those themes' sections between the site theme's own
 node scripts/shoot-showcase.mjs <dir>  # every page of the built showcase at 360 and 1280 px
@@ -164,7 +170,8 @@ time. By hand:
    theme's markup, and add components of its own with `npm run new-component -- <id> <componentId>`. Component IDs
    name the job (`hero.split`), so two themes each have a `hero.split` of their own design.
 4. `npm run build:fast`, `npm test`, then `npm run capture` and `npm run showcase -- --theme <id>` to look at it.
-5. When it is finished, add its ID to `READY_PRIVATE_THEME_IDS` (`themes/index.ts`): `npm test` then holds it to
+5. Design it with `/recursive-design-improvement <id> --component <componentId>` (or `--family`, `--kit`, `--theme`).
+6. When it is finished, add its ID to `READY_PRIVATE_THEME_IDS` (`themes/index.ts`): `npm test` then holds it to
    everything the Builder requires of a theme it ships (below), as it holds every bundled theme.
 
 ## Bringing a theme into the Builder
