@@ -1,0 +1,214 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_section_divider_01",
+	"slug": "section-divider-01",
+	"aliases": [],
+	"title": "Section divider",
+	"description": "A divider between content areas: a hairline rule, a rule split by a visible label such as 'or' or 'Week 2', or a wave or slant that carries one section tone into the next without a seam.",
+	"version": "1.0.1",
+	"status": "published",
+	"publishedAt": "2026-10-01T07:29:36Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 610,
+	"primaryCategoryId": "layout",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "control",
+	"coverageIds": ["C015"],
+	"tags": ["layout", "divider", "separator", "hr", "wave", "slant"],
+	"search": {
+		"useCases": [
+			"Separate two topics in an article or changelog with a hairline",
+			"Put 'or' between single sign-on and an email field",
+			"Carry a white section into a grey or dark band with a wave or slant instead of a hard edge"
+		],
+		"synonyms": [
+			"divider",
+			"separator",
+			"horizontal rule",
+			"hr",
+			"section break",
+			"shape divider",
+			"wave divider",
+			"or divider"
+		],
+		"features": [
+			"Rule, label, wave and slant variants",
+			"Labelled divider exposed as a separator named by its visible text",
+			"Shapes drawn from two tone tokens, either of which can be transparent, with no seam against the sections they join",
+			"Shape depth steps up with the viewport; rule and label margins in three presets",
+			"Shapes mirror in right-to-left pages",
+			"decorative hides any variant from assistive tech"
+		]
+	},
+	"source": {
+		"entry": "source/SectionDivider.svelte",
+		"files": ["source/SectionDivider.svelte"],
+		"roles": {
+			"source/SectionDivider.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/section-divider-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Presentational only. It draws a rule, a labelled rule or a tone-to-tone shape and nothing else: it paints no section backgrounds, so the sections on either side of a wave or slant keep their own, and their colours have to match the divider's surface tokens. It renders no heading; a label is separator text, not a title.",
+		"example": "<script lang=\"ts\">\n\timport SectionDivider from '$lib/components/section-divider-01/SectionDivider.svelte';\n</script>\n\n<section class=\"px-4 py-16\">\n\t<h2 class=\"text-3xl font-semibold tracking-tight\">See every launch on one line</h2>\n</section>\n<SectionDivider variant=\"wave\" fromTone=\"default\" toTone=\"muted\" />\n<section class=\"bg-zinc-100 px-4 py-16\">\n\t<h2 class=\"text-3xl font-semibold tracking-tight\">Starter is free for up to three people</h2>\n\t<SectionDivider variant=\"label\" label=\"or\" spacing=\"sm\" />\n</section>",
+		"requiredProps": [],
+		"limitations": [
+			"A wave or slant only looks seamless when the sections beside it use the same colours as its surface tokens; set --section-divider-surface, -muted-surface and -inverse-surface to your section backgrounds.",
+			"Shapes overlap each neighbour by one pixel to hide sub-pixel cracks, and keep their edge clear of that pixel. Put them directly between two full-width sections; inside padding or a gap they show as a band of their own.",
+			"A translucent surface token blends with the page and with the one-pixel stroke that hides the seam between two solid tones; use opaque colours or transparent.",
+			"There is one wave and one slant, both rising toward the end of the line. To run one the other way, wrap it in an element with a horizontal flip.",
+			"A label is read as the separator's name, not as a heading. For a real chapter title that should appear in a heading list, use a heading.",
+			"The label variant without label text draws a plain rule.",
+			"Light appearance only. Retone the tokens for a dark page; no dark mode is declared."
+		]
+	},
+	"props": [
+		{
+			"name": "variant",
+			"type": "'rule' | 'label' | 'wave' | 'slant'",
+			"required": false,
+			"default": "'rule'",
+			"description": "A hairline rule, a rule split by a label, or a wave or slant shape that joins two section tones."
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"required": false,
+			"description": "Visible text for the label variant, also used as the separator's accessible name. Wraps at about 75 characters a line. Without it the label variant draws a plain rule."
+		},
+		{
+			"name": "decorative",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Hide the rule or label from assistive tech, for a break that separates nothing in meaning. Wave and slant are always hidden."
+		},
+		{
+			"name": "fromTone",
+			"type": "'default' | 'muted' | 'inverse'",
+			"required": false,
+			"default": "'default'",
+			"description": "Wave and slant: the tone of the section above, painted from the matching surface token."
+		},
+		{
+			"name": "toTone",
+			"type": "'default' | 'muted' | 'inverse'",
+			"required": false,
+			"default": "'muted'",
+			"description": "Wave and slant: the tone of the section below."
+		},
+		{
+			"name": "spacing",
+			"type": "'sm' | 'md' | 'lg'",
+			"required": false,
+			"default": "'md'",
+			"description": "Rule and label: margin above and below (sm 32 px; md 48/64 px; lg 64/96 px). Wave and slant: the shape's depth (sm 24/32/40 px; md 32/48/64 px; lg 48/64/96 px at phone, sm and lg breakpoints)."
+		}
+	],
+	"customization": {
+		"summary": "Pick a variant, tones and spacing through props. Retone the label, rule and the three shape surfaces through five --section-divider-* variables.",
+		"guide": [
+			"Section colours: set --section-divider-surface, --section-divider-muted-surface and --section-divider-inverse-surface to the backgrounds of your default, muted and dark sections. surface is transparent by default so a wave from the page tone shows whatever the page is.",
+			"With section-wrapper-01: on a shared ancestor set --section-divider-muted-surface: var(--section-wrapper-muted-surface) and --section-divider-inverse-surface: var(--section-wrapper-inverse-surface), so retoning the sections retones the shapes.",
+			"Rule and label on a dark band: set --section-divider-hairline to rgb(255 255 255 / 0.12) and --section-divider-muted to #a1a1aa on that band.",
+			"Cream or tinted page: set --section-divider-muted-surface to the tinted band (for example #f5efe6) and --section-divider-hairline to rgb(68 40 0 / 0.12), so the rule takes the page's warmth.",
+			"Shape geometry: the paths object at the top of the script holds the wave and slant in a 1440 by 64 box. Edit the curve there; keep the lower region one unit higher than the upper one so solid tones never leave a seam.",
+			"Spacing: the margin and depth maps hold the Tailwind classes for each preset."
+		],
+		"tokens": [
+			{
+				"key": "muted",
+				"publicVariable": "--section-divider-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".section-divider"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--section-divider-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".section-divider"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--section-divider-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".section-divider"
+				}
+			},
+			{
+				"key": "mutedSurface",
+				"publicVariable": "--section-divider-muted-surface",
+				"localVariable": "--_muted-surface",
+				"targets": {
+					"light": ".section-divider"
+				}
+			},
+			{
+				"key": "inverseSurface",
+				"publicVariable": "--section-divider-inverse-surface",
+				"localVariable": "--_inverse-surface",
+				"targets": {
+					"light": ".section-divider"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"The rule is an hr, exposed as a separator. With decorative it carries aria-hidden.",
+			"The label variant is a div with role separator and aria-label set to the label; the same text stays visible. The separator role makes its children presentational, so its accessible name is the label alone; how often a screen reader speaks it depends on the reader.",
+			"Wave and slant are always aria-hidden, with focusable false on the SVG: a change of background tone carries no meaning.",
+			"Use a separator only where the content actually changes topic. Between items that space already separates, pass decorative.",
+			"Label contrast: #52525b on white 7.7:1 and on #f4f4f5 7.0:1. The hairline is decorative and needs no contrast ratio.",
+			"Layout uses logical properties; shapes mirror under dir=\"rtl\"."
+		],
+		"knownLimitations": [
+			"Screen reader support for a named separator varies: some announce the label with the separator, some announce only the separator. If the label carries information a reader must not miss, put it in the content as well.",
+			"Contrast figures cover the default tokens only; re-check retoned ones."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

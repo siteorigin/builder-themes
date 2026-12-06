@@ -1,0 +1,256 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_site_header_01",
+	"slug": "site-header-01",
+	"aliases": [],
+	"title": "Site header",
+	"description": "A responsive site header with a brand link, primary links with one level of dropdowns, a call to action, optional actions and a small-screen drawer.",
+	"version": "1.0.3",
+	"status": "published",
+	"publishedAt": "2026-09-19T13:45:20Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 100,
+	"primaryCategoryId": "navigation",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "section",
+	"coverageIds": ["C017"],
+	"tags": ["header", "navigation", "navbar", "dropdown", "mobile-menu"],
+	"search": {
+		"useCases": [
+			"Top-of-page header for a marketing or product website",
+			"Primary navigation with one level of dropdown links",
+			"Brand, links and a call to action that stay usable on phones"
+		],
+		"synonyms": ["navbar", "top bar", "main menu", "site navigation", "header with dropdown"],
+		"features": [
+			"Dropdown disclosures following the APG disclosure navigation pattern",
+			"Native dialog drawer below the lg breakpoint",
+			"Current location as a 2 px rule on the bar hairline; aria-current on the exact page",
+			"Works before hydration through a :target fallback list",
+			"Neutral and inverted palettes, dark mode, four colour tokens",
+			"No runtime dependencies"
+		]
+	},
+	"source": {
+		"entry": "source/SiteHeader.svelte",
+		"files": [
+			"source/SiteHeader.svelte",
+			"source/parts/MobileDrawer.svelte",
+			"source/parts/NavDropdown.svelte",
+			"source/types.ts"
+		],
+		"roles": {
+			"source/SiteHeader.svelte": "entry",
+			"source/parts/MobileDrawer.svelte": "component",
+			"source/parts/NavDropdown.svelte": "component",
+			"source/types.ts": "types"
+		},
+		"suggestedDirectory": "src/lib/components/site-header-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": true
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Supply the brand, items and an optional call to action; pass the current pathname so the matching link is marked. Dropdown and drawer state is local. The header does not read the router, does not handle search, account or cart state (put those in the actions snippet), and supports one level of dropdowns only.",
+		"example": "<!-- Illustrative content: replace the links and labels with your own routes. -->\n<script lang=\"ts\">\n\timport { page } from '$app/state';\n\timport SiteHeader from '$lib/components/site-header-01/SiteHeader.svelte';\n\timport type { NavItem } from '$lib/components/site-header-01/types';\n\n\tconst items: NavItem[] = [\n\t\t{\n\t\t\tlabel: 'Product',\n\t\t\tchildren: [\n\t\t\t\t{ label: 'Features', href: '/product/features', description: 'What the product does.' },\n\t\t\t\t{ label: 'Security', href: '/product/security' }\n\t\t\t]\n\t\t},\n\t\t{ label: 'Pricing', href: '/pricing' },\n\t\t{ label: 'Docs', href: '/docs' }\n\t];\n</script>\n\n<SiteHeader\n\tbrand={{ name: 'Example', href: '/' }}\n\t{items}\n\tcta={{ label: 'Get started', href: '/signup' }}\n\tcurrentPath={page.url.pathname}\n>\n\t{#snippet logo()}\n\t\t<img src=\"/logo.svg\" alt=\"\" width=\"28\" height=\"28\" />\n\t\t<span>Example</span>\n\t{/snippet}\n\t{#snippet actions()}\n\t\t<a href=\"/signin\" class=\"text-sm font-medium\">Sign in</a>\n\t{/snippet}\n</SiteHeader>",
+		"requiredProps": ["brand", "items"],
+		"limitations": [
+			"Before hydration the small-screen menu control is an anchor that reveals a flat list of the navigation links (not the actions snippet); dropdown buttons on wide screens open only once JavaScript has run.",
+			"currentPath is compared with each href as a pathname (query, hash and a trailing slash are ignored); absolute URLs never match, and two items that normalise to the same pathname are both marked.",
+			"A group with no children renders as a plain link when it has an href and is omitted otherwise.",
+			"The breakpoint is the lg: utilities in the source plus one matching media query, not a prop; the actions snippet joins the bar at sm and is always in the drawer footer.",
+			"The actions snippet renders in the header bar from sm up and in the drawer footer at every width below lg, so it is mounted twice at once.",
+			"Dark colours apply inside an ancestor with the class dark; a media-query setup needs its own rule that sets the --site-header-* variables."
+		]
+	},
+	"props": [
+		{
+			"name": "brand",
+			"type": "Brand",
+			"required": true,
+			"description": "{ name, href }. The site name is the brand link’s accessible name and its text when no logo snippet is given."
+		},
+		{
+			"name": "items",
+			"type": "NavItem[]",
+			"required": true,
+			"description": "Primary items in order: { label, href, description? } for a link, or { label, href?, children: NavLink[] } for a dropdown. A group href is listed first inside its dropdown; a group with no children renders as a link or is omitted."
+		},
+		{
+			"name": "logo",
+			"type": "Snippet",
+			"required": false,
+			"description": "Logo markup rendered inside the brand link (inline SVG, img with empty alt, or text). Decorative: the link is named by brand.name."
+		},
+		{
+			"name": "currentPath",
+			"type": "string",
+			"required": false,
+			"description": "Current URL pathname, for example page.url.pathname. The exact match gets aria-current=\"page\"; a dropdown containing it gets a visible indicator."
+		},
+		{
+			"name": "cta",
+			"type": "HeaderLink",
+			"required": false,
+			"description": "{ label, href }. Primary action link shown at every width and repeated in the drawer."
+		},
+		{
+			"name": "actions",
+			"type": "Snippet",
+			"required": false,
+			"description": "Extra actions such as a sign-in link or mini cart. Shown in the bar from sm up and always in the drawer footer."
+		},
+		{
+			"name": "sticky",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Sticks the header to the top with a translucent, blurred surface. Add scroll-padding-top to html so anchors are not hidden under it."
+		},
+		{
+			"name": "align",
+			"type": "'center' | 'end'",
+			"required": false,
+			"default": "'end'",
+			"description": "Where the link list sits between the brand and the actions on wide screens."
+		},
+		{
+			"name": "navLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Main'",
+			"description": "Accessible name of the nav landmarks (inline list, fallback list and drawer)."
+		},
+		{
+			"name": "labels",
+			"type": "Partial<HeaderLabels>",
+			"required": false,
+			"default": "{ menu: 'Menu', close: 'Close menu', currentSection: '(current section)' }",
+			"description": "Text of the menu button, the drawer close button’s accessible name and the hidden suffix on a current dropdown. Override for other languages."
+		}
+	],
+	"customization": {
+		"summary": "Change content through props and snippets, recolour through four CSS variables on any ancestor, and edit the lg: utilities in the source (with the matching media query) to move the breakpoint.",
+		"guide": [
+			"Colours: set --site-header-surface, --site-header-text, --site-header-accent and --site-header-on-accent on an ancestor. Keep text on surface and on-accent on accent at 4.5:1 or better; the hairline, the secondary text tone, the hover, selected and pressed fills and the shadow rings are mixed from the text colour, and the accent hover is mixed from the accent.",
+			"Inverted header: the inverted palette swaps the surface and text fallbacks; setting the four variables achieves the same on any page.",
+			"Dark mode: an ancestor with the class dark switches the fallbacks. For a prefers-color-scheme setup, add a media query that sets the four variables.",
+			"Breakpoint: the inline list uses hidden lg:flex and the menu button lg:hidden; change every lg: utility in SiteHeader.svelte together with the (min-width: 64rem) query in its onMount. The actions snippet switches between the bar and the drawer with sm:flex and sm:hidden; keep that below the navigation breakpoint.",
+			"Sticky: pass sticky for a translucent, blurred bar (80% surface over backdrop-blur-md) and add html { scroll-padding-top: 4rem } so focused elements and anchor targets are not hidden under it.",
+			"Width: the bar is capped at max-w-7xl on the inner wrapper; change it there.",
+			"Dropdown panel: width and alignment live in parts/NavDropdown.svelte (w-72, end-0 or start-0); it is the one elevated surface, with the layered popover shadow declared as --_shadow-popover in SiteHeader.svelte; descriptions render when a child has one.",
+			"Drawer: width and side are the max-w-sm and end-0 utilities on the dialog in parts/MobileDrawer.svelte.",
+			"Links: every href is rendered as given; pass real routes and keep labels short enough for one row at 1280 px, or accept a wrapped second row."
+		],
+		"tokens": [
+			{
+				"key": "surface",
+				"publicVariable": "--site-header-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".site-header",
+					"dark": ":global(.dark) .site-header"
+				}
+			},
+			{
+				"key": "text",
+				"publicVariable": "--site-header-text",
+				"localVariable": "--_text",
+				"targets": {
+					"light": ".site-header",
+					"dark": ":global(.dark) .site-header"
+				}
+			},
+			{
+				"key": "accent",
+				"publicVariable": "--site-header-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".site-header",
+					"dark": ":global(.dark) .site-header"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--site-header-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".site-header",
+					"dark": ":global(.dark) .site-header"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light", "dark"],
+		"modeSelection": "Dark values apply when an ancestor has the class dark (for example <html class=\"dark\">), matching a class-based Tailwind dark variant. Without that class the light values apply regardless of the system setting.",
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {},
+					"dark": {}
+				}
+			},
+			{
+				"id": "inverted",
+				"label": "Inverted",
+				"overrides": {
+					"light": {
+						"surface": "#18181b",
+						"text": "#fafafa",
+						"accent": "#fafafa",
+						"onAccent": "#18181b"
+					},
+					"dark": {
+						"surface": "#fafafa",
+						"text": "#18181b",
+						"accent": "#18181b",
+						"onAccent": "#fafafa"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"A header landmark containing the brand link and a nav landmark named by navLabel; the drawer holds a second nav with the same name, and the pre-hydration fallback list a third, only one of which is displayed at a time.",
+			"Dropdowns follow the APG disclosure navigation pattern: a button with aria-expanded and aria-controls, a plain link list, no menu roles. Enter or Space toggles, Escape closes and returns focus to the button, Down Arrow opens and enters the list, Up and Down move between links, focus leaving or a press outside closes it. Opening one closes the others.",
+			"The exact currentPath match gets aria-current=\"page\" (once per navigation region when destinations are unique). In the bar the current link, or the dropdown containing the current page, carries a 2 px accent rule on the bar’s bottom hairline plus a visually hidden currentSection suffix on the dropdown; in the panel and the drawer the current link is marked by a fill and a heavier weight.",
+			"The small-screen drawer is a native modal dialog labelled by the menu label: focus moves into it on open, Escape or a press on the scrim closes it, and focus returns to the menu button on close. Activating any link inside it, including links from the actions snippet, closes it.",
+			"The brand link is named by brand.name through aria-label when a logo snippet is supplied, so logo images should carry empty alt text.",
+			"Built-in links and buttons show a 2 px focus outline in the accent colour with an offset, visible on both palettes. Controls you place in the logo and actions snippets need their own focus styles and accessible names, and any ids inside the actions snippet must stay unique across its two mounted copies.",
+			"IDs come from $props.id(), so two headers on one page keep distinct aria-controls targets and dialog ids."
+		],
+		"knownLimitations": [
+			"On wide screens the dropdown buttons do nothing until JavaScript runs; the fallback list only exists below the breakpoint.",
+			"Hover does not open a dropdown; it opens on click and keyboard only.",
+			"The drawer is not a focus-trapping custom widget; it relies on the browser’s native modal dialog, which needs a browser with <dialog> support."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

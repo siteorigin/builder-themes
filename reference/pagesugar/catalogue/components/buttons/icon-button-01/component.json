@@ -1,0 +1,277 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_icon_button_01",
+	"slug": "icon-button-01",
+	"aliases": [],
+	"title": "Icon button",
+	"description": "A square or round icon-only button in primary, secondary and ghost priorities and three sizes, with a required accessible name that doubles as a hover and focus hint, and an optional pressed state for toggles.",
+	"version": "1.0.1",
+	"status": "published",
+	"publishedAt": "2026-10-01T07:30:26Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 510,
+	"primaryCategoryId": "buttons",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C253"],
+	"tags": ["button", "icon", "icon-only", "toolbar", "tooltip", "toggle", "close"],
+	"search": {
+		"useCases": [
+			"Give a panel, card or dialog a compact toolbar: edit, bookmark, more options, close",
+			"Label an icon-only action so screen readers and sighted users both learn what it does",
+			"Make a bookmark, mute or pin control that stays on until pressed again",
+			"Put call, directions or calendar actions on touch-sized circles on a mobile page"
+		],
+		"synonyms": [
+			"icon button",
+			"icon-only button",
+			"toolbar button",
+			"close button",
+			"tooltip button",
+			"IconButton",
+			"action icon",
+			"circle button"
+		],
+		"features": [
+			"Required label: the aria-label and the visible hint text, so the button never ships without a name",
+			"Hint on hover after 500 ms and at once on focus, flipping below at the viewport top through CSS anchor positioning",
+			"Escape hides the hint without moving focus; a tap on a touch screen never shows it",
+			"Primary, secondary and ghost priorities, square or round, 32, 40 and 48 px with the icon at half the square",
+			"Optional pressed prop renders aria-pressed and a toggled look in every variant",
+			"sm and md grow to 44 px on touch screens",
+			"Retone through seven CSS variables, including the focus ring",
+			"No runtime dependencies"
+		]
+	},
+	"source": {
+		"entry": "source/IconButton.svelte",
+		"files": ["source/IconButton.svelte"],
+		"roles": {
+			"source/IconButton.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/icon-button-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass a label that names the action and an icon snippet holding an inline SVG. It renders a native button with the label as its aria-label, and shows the same label as a small hint on hover and keyboard focus. Set pressed to make it a toggle. It does not ship icons, show rich or interactive tooltips, render links, or show a pending state; use a labelled button for those.",
+		"example": "<script lang=\"ts\">\n\timport IconButton from '$lib/components/icon-button-01/IconButton.svelte';\n\n\tlet bookmarked = $state(false);\n</script>\n\n{#snippet bookmark()}\n\t<svg viewBox=\"0 0 24 24\" fill={bookmarked ? 'currentColor' : 'none'}>\n\t\t<path d=\"M6.5 4.5h11v15L12 15.5l-5.5 4v-15Z\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" />\n\t</svg>\n{/snippet}\n\n{#snippet close()}\n\t<svg viewBox=\"0 0 24 24\" fill=\"none\">\n\t\t<path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" />\n\t</svg>\n{/snippet}\n\n<div class=\"flex items-center gap-2\">\n\t<IconButton\n\t\tlabel=\"Bookmark card\"\n\t\ticon={bookmark}\n\t\tpressed={bookmarked}\n\t\tonclick={() => (bookmarked = !bookmarked)}\n\t/>\n\t<IconButton label=\"Close panel\" icon={close} variant=\"secondary\" />\n</div>",
+		"requiredProps": ["label", "icon"],
+		"limitations": [
+			"The hint flips below through CSS anchor positioning. Browsers without it (or without position-area and position-try-fallbacks) place the hint above the button, absolutely positioned: it does not flip, an overflow-hidden ancestor can clip it, and a long hint beside a viewport edge can run past it.",
+			"With anchor positioning the hint is position: fixed with z-index 50, so overflow cannot clip it, but it stays inside its ancestors' stacking contexts: a toolbar under a higher sibling can have its hint covered, and an ancestor with a transform, filter or contain: paint becomes its containing block instead of the viewport.",
+			"Escape hides the hint only after hydration: on the focused button, or anywhere while the pointer is over the button or its hint. It does not stop the key event, so a dialog that closes on Escape still closes.",
+			"The button sits inside an inline-flex wrapper that holds the hint; class goes on that wrapper, and other attributes go on the button.",
+			"The label is shown verbatim in the hint. Keep it short and name the action; a pressed toggle keeps the same label in both states.",
+			"Icons are sized to half the square (16, 20 or 24 px) through a descendant svg selector; an icon that is not an <svg> needs its own size.",
+			"A blank label throws when the component is created, so an unnamed button fails in development instead of shipping."
+		]
+	},
+	"props": [
+		{
+			"name": "label",
+			"type": "string",
+			"required": true,
+			"description": "The accessible name (aria-label) and the hint's text. Must not be blank: a blank label throws. Name the action, 'Close panel' rather than 'Close', and keep it the same while pressed changes."
+		},
+		{
+			"name": "icon",
+			"type": "Snippet",
+			"required": true,
+			"description": "The icon, usually an inline SVG using currentColor. Rendered in an aria-hidden box sized to half the button."
+		},
+		{
+			"name": "variant",
+			"type": "'primary' | 'secondary' | 'ghost'",
+			"required": false,
+			"default": "'ghost'",
+			"description": "Visual priority: an accent fill, a surface with a hairline, or no fill until hover. Same names as action-button-01."
+		},
+		{
+			"name": "size",
+			"type": "'sm' | 'md' | 'lg'",
+			"required": false,
+			"default": "'md'",
+			"description": "32, 40 or 48 px square with a 16, 20 or 24 px icon. sm and md grow to 44 px on coarse pointers."
+		},
+		{
+			"name": "shape",
+			"type": "'square' | 'round'",
+			"required": false,
+			"default": "'square'",
+			"description": "A rounded square (6 px radius at sm, 8 px at md and lg) or a circle."
+		},
+		{
+			"name": "showHint",
+			"type": "boolean",
+			"required": false,
+			"default": "true",
+			"description": "Show the label as a hint above the button on hover (after 500 ms, devices with hover only) and on keyboard focus (at once). A tap never shows it."
+		},
+		{
+			"name": "pressed",
+			"type": "boolean",
+			"required": false,
+			"description": "When set, renders aria-pressed and the toggled look: ghost and secondary take an accent tint when on, a primary is tonal when off and filled when on. Leave undefined for a plain action."
+		},
+		{
+			"name": "type",
+			"type": "'button' | 'submit' | 'reset'",
+			"required": false,
+			"default": "'button'",
+			"description": "Native button type, so it never submits a form by accident."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Native disabled. The hint still shows on hover."
+		},
+		{
+			"name": "onclick",
+			"type": "(event: MouseEvent) => void",
+			"required": false,
+			"description": "Click handler."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes on the outer wrapper, for placement such as margins or grid placement."
+		}
+	],
+	"customization": {
+		"summary": "Change the icon, label, priority, size and shape through props, and retone every variant, the hint and the focus ring through seven --icon-button-* CSS variables. Hover and toggled tones are mixed from the accent and ink, so they follow any colour you set.",
+		"guide": [
+			"Priority: icon buttons usually sit inside other components, so ghost is the default. Use secondary for a close or dismiss that needs an edge, and primary only for the one action the view exists for, such as sending a comment.",
+			"Accent: --icon-button-accent fills primary buttons and tints pressed toggles; --icon-button-on-accent is the primary icon. Keep the pair above 3:1 for the icon, with margin.",
+			"Ring: --icon-button-ring colours the focus ring (near-black by default). Set it with the accent, and keep it at 3:1 against the page.",
+			"Neutrals: --icon-button-ink is the secondary icon, the ghost hover icon and the hint's fill; --icon-button-surface is the secondary fill and the hint's text; --icon-button-muted is the ghost icon at rest; --icon-button-hairline is the secondary edge.",
+			"Worked retone for a #09090b band: --icon-button-accent: #fafafa; --icon-button-on-accent: #09090b; --icon-button-ring: #fafafa; --icon-button-ink: #fafafa; --icon-button-muted: #a1a1aa; --icon-button-surface: #18181b; --icon-button-hairline: rgb(255 255 255 / 0.12). The hint turns into a light chip with dark text.",
+			"Icons: pass an inline SVG with currentColor strokes on a 24 px viewBox. The button sizes it; a stroke of about 1.8 renders near 1.5 px at md. For a toggle, swap to a filled icon when pressed so the state is not carried by colour alone.",
+			"Hint: set showHint={false} where the label is already visible nearby, such as a close button beside a dialog title that names it.",
+			"Layout: place several in a flex row with gap-2 for a toolbar, so the focus ring (two pixels, two pixels out) never touches the neighbouring button; pass class for margins."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--icon-button-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".icon-button"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--icon-button-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".icon-button"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--icon-button-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".icon-button"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--icon-button-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".icon-button"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--icon-button-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".icon-button"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--icon-button-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".icon-button"
+				}
+			},
+			{
+				"key": "ring",
+				"publicVariable": "--icon-button-ring",
+				"localVariable": "--_ring",
+				"targets": {
+					"light": ".icon-button"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8",
+						"onAccent": "#ffffff",
+						"ring": "#1d4ed8"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "centered"
+	},
+	"accessibility": {
+		"notes": [
+			"Follows the WAI-ARIA APG button pattern with a native <button>, so Enter and Space activate it with no extra handlers. type defaults to 'button'.",
+			"label is required by the Props type, a blank label throws, and the label becomes aria-label. The hint repeats it visually and is aria-hidden, so the name is announced once; no title attribute is rendered, so there is no second native tooltip.",
+			"The icon box is aria-hidden, which hides it from the tree but does not stop focus. Pass a plain SVG (no tabindex, no <a> inside) so nothing in the button can take focus.",
+			"With pressed set, aria-pressed reflects it. Keep the label constant ('Bookmark card', not 'Remove bookmark'); assistive technology announces the state.",
+			"The hint appears on keyboard focus at once and, on devices with hover, after 500 ms of hover. It stays while the pointer moves onto it, and Escape hides it without moving focus, whether focus is on the button or elsewhere while the pointer is over it (WCAG 1.4.13). A tap never shows it; the name still applies.",
+			"Targets are 32, 40 and 48 px, above the 24 px of WCAG 2.2 2.5.8; sm and md grow to 44 px on coarse pointers.",
+			"Focus shows a two-pixel ring in --icon-button-ring, two pixels outside the button's radius. Keep it at 3:1 against the page.",
+			"The icon and the name together must explain the action; the hint is a convenience, not the only way to learn the purpose.",
+			"Disabled uses the native attribute, which removes the button from the tab order. Explain nearby why the action is unavailable."
+		],
+		"knownLimitations": []
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

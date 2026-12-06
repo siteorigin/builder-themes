@@ -1,0 +1,656 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "In context",
+			"description": "Four places an icon is used on a Halcyon board: a button, a list item, a status line and a milestone flagged as overdue. The rail states each accessibility decision.",
+			"props": {
+				"rows": [
+					{
+						"rail": "label={null}",
+						"note": "Decorative. The button text names the action.",
+						"context": "button",
+						"text": "Invite a guest",
+						"icon": {
+							"label": null,
+							"path": "M10 11.5a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5ZM3.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6",
+							"strokeMode": true,
+							"size": "sm"
+						}
+					},
+					{
+						"rail": "label=\"Overdue\"",
+						"note": "Meaningful. Read as an image named “Overdue”.",
+						"context": "alone",
+						"text": "Q3 launch review",
+						"icon": {
+							"label": "Overdue",
+							"path": "M12.76 4.29 21.24 18.71Q22 20 20.5 20H3.5Q2 20 2.76 18.71L11.24 4.29Q12 3 12.76 4.29ZM11 9v5h2V9ZM12 15.75a1.125 1.125 0 1 0 0 2.25 1.125 1.125 0 1 0 0-2.25Z",
+							"size": "sm"
+						},
+						"tone": "warning"
+					},
+					{
+						"rail": "label={null}",
+						"note": "Decorative. The sentence carries the meaning.",
+						"context": "item",
+						"text": "Guests can comment on milestones and follow the timeline without taking a paid seat.",
+						"icon": {
+							"label": null,
+							"path": "M5 12.5l4.5 4.5L19 7.5",
+							"strokeMode": true
+						}
+					},
+					{
+						"rail": "label={null}",
+						"note": "Decorative. 1em, so it tracks the 14 px text.",
+						"context": "status",
+						"text": "Due Thursday 9 October",
+						"icon": {
+							"label": null,
+							"path": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7.5V12l3 2",
+							"strokeMode": true
+						}
+					}
+				],
+				"title": "Every icon says whether it means anything"
+			}
+		},
+		{
+			"id": "meaningful",
+			"label": "Meaningful",
+			"description": "Icons that stand alone after a milestone name, each with its own accessible name.",
+			"props": {
+				"rows": [
+					{
+						"rail": "label=\"Overdue\"",
+						"note": "Filled warning, 16 px.",
+						"context": "alone",
+						"text": "Q3 launch review",
+						"icon": {
+							"label": "Overdue",
+							"path": "M12.76 4.29 21.24 18.71Q22 20 20.5 20H3.5Q2 20 2.76 18.71L11.24 4.29Q12 3 12.76 4.29ZM11 9v5h2V9ZM12 15.75a1.125 1.125 0 1 0 0 2.25 1.125 1.125 0 1 0 0-2.25Z",
+							"size": "sm"
+						},
+						"tone": "warning"
+					},
+					{
+						"rail": "label=\"Done\"",
+						"note": "Outline check, 16 px.",
+						"context": "alone",
+						"text": "Guest access beta",
+						"icon": {
+							"label": "Done",
+							"path": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM8 12.25l2.75 2.75L16 9.5",
+							"strokeMode": true,
+							"size": "sm"
+						}
+					},
+					{
+						"rail": "label=\"Has comments\"",
+						"note": "Filled speech bubble, 16 px.",
+						"context": "alone",
+						"text": "Timeline export to CSV",
+						"icon": {
+							"label": "Has comments",
+							"path": "M5 3.5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6.5L7 21.5v-4H5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z",
+							"size": "sm"
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "sizes",
+			"label": "Sizes",
+			"description": "Every fixed step and the 1em default, with the stroke weight each step draws at.",
+			"props": {
+				"rows": [
+					{
+						"rail": "xs",
+						"note": "12 px · stroke 1.25",
+						"context": "set",
+						"icons": [
+							{
+								"label": null,
+								"path": "M5 12.5l4.5 4.5L19 7.5",
+								"strokeMode": true,
+								"size": "xs"
+							},
+							{
+								"label": null,
+								"path": "M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM4 10h16M8 3v4M16 3v4",
+								"strokeMode": true,
+								"size": "xs"
+							},
+							{
+								"label": null,
+								"path": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7.5V12l3 2",
+								"strokeMode": true,
+								"size": "xs"
+							},
+							{
+								"label": null,
+								"path": "M5 21V4M5 4h11l-2 4 2 4H5",
+								"strokeMode": true,
+								"size": "xs"
+							},
+							{
+								"label": null,
+								"path": "M5 4.5h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l-4 3.5v-3.5H5a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Z",
+								"strokeMode": true,
+								"size": "xs"
+							},
+							{
+								"label": null,
+								"path": "M12 21s7-6.1 7-11.25a7 7 0 0 0-14 0C5 14.9 12 21 12 21ZM12 12.25a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+								"strokeMode": true,
+								"size": "xs"
+							}
+						]
+					},
+					{
+						"rail": "sm",
+						"note": "16 px · stroke 1.75",
+						"context": "set",
+						"icons": [
+							{
+								"label": null,
+								"path": "M5 12.5l4.5 4.5L19 7.5",
+								"strokeMode": true,
+								"size": "sm"
+							},
+							{
+								"label": null,
+								"path": "M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM4 10h16M8 3v4M16 3v4",
+								"strokeMode": true,
+								"size": "sm"
+							},
+							{
+								"label": null,
+								"path": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7.5V12l3 2",
+								"strokeMode": true,
+								"size": "sm"
+							},
+							{
+								"label": null,
+								"path": "M5 21V4M5 4h11l-2 4 2 4H5",
+								"strokeMode": true,
+								"size": "sm"
+							},
+							{
+								"label": null,
+								"path": "M5 4.5h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l-4 3.5v-3.5H5a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Z",
+								"strokeMode": true,
+								"size": "sm"
+							},
+							{
+								"label": null,
+								"path": "M12 21s7-6.1 7-11.25a7 7 0 0 0-14 0C5 14.9 12 21 12 21ZM12 12.25a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+								"strokeMode": true,
+								"size": "sm"
+							}
+						]
+					},
+					{
+						"rail": "md",
+						"note": "20 px · stroke 1.5",
+						"context": "set",
+						"icons": [
+							{
+								"label": null,
+								"path": "M5 12.5l4.5 4.5L19 7.5",
+								"strokeMode": true,
+								"size": "md"
+							},
+							{
+								"label": null,
+								"path": "M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM4 10h16M8 3v4M16 3v4",
+								"strokeMode": true,
+								"size": "md"
+							},
+							{
+								"label": null,
+								"path": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7.5V12l3 2",
+								"strokeMode": true,
+								"size": "md"
+							},
+							{
+								"label": null,
+								"path": "M5 21V4M5 4h11l-2 4 2 4H5",
+								"strokeMode": true,
+								"size": "md"
+							},
+							{
+								"label": null,
+								"path": "M5 4.5h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l-4 3.5v-3.5H5a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Z",
+								"strokeMode": true,
+								"size": "md"
+							},
+							{
+								"label": null,
+								"path": "M12 21s7-6.1 7-11.25a7 7 0 0 0-14 0C5 14.9 12 21 12 21ZM12 12.25a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+								"strokeMode": true,
+								"size": "md"
+							}
+						]
+					},
+					{
+						"rail": "lg",
+						"note": "24 px · stroke 1.5",
+						"context": "set",
+						"icons": [
+							{
+								"label": null,
+								"path": "M5 12.5l4.5 4.5L19 7.5",
+								"strokeMode": true,
+								"size": "lg"
+							},
+							{
+								"label": null,
+								"path": "M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM4 10h16M8 3v4M16 3v4",
+								"strokeMode": true,
+								"size": "lg"
+							},
+							{
+								"label": null,
+								"path": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7.5V12l3 2",
+								"strokeMode": true,
+								"size": "lg"
+							},
+							{
+								"label": null,
+								"path": "M5 21V4M5 4h11l-2 4 2 4H5",
+								"strokeMode": true,
+								"size": "lg"
+							},
+							{
+								"label": null,
+								"path": "M5 4.5h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l-4 3.5v-3.5H5a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Z",
+								"strokeMode": true,
+								"size": "lg"
+							},
+							{
+								"label": null,
+								"path": "M12 21s7-6.1 7-11.25a7 7 0 0 0-14 0C5 14.9 12 21 12 21ZM12 12.25a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+								"strokeMode": true,
+								"size": "lg"
+							}
+						]
+					},
+					{
+						"rail": "xl",
+						"note": "32 px · stroke 2",
+						"context": "set",
+						"icons": [
+							{
+								"label": null,
+								"path": "M5 12.5l4.5 4.5L19 7.5",
+								"strokeMode": true,
+								"size": "xl"
+							},
+							{
+								"label": null,
+								"path": "M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM4 10h16M8 3v4M16 3v4",
+								"strokeMode": true,
+								"size": "xl"
+							},
+							{
+								"label": null,
+								"path": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7.5V12l3 2",
+								"strokeMode": true,
+								"size": "xl"
+							},
+							{
+								"label": null,
+								"path": "M5 21V4M5 4h11l-2 4 2 4H5",
+								"strokeMode": true,
+								"size": "xl"
+							},
+							{
+								"label": null,
+								"path": "M5 4.5h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l-4 3.5v-3.5H5a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Z",
+								"strokeMode": true,
+								"size": "xl"
+							},
+							{
+								"label": null,
+								"path": "M12 21s7-6.1 7-11.25a7 7 0 0 0-14 0C5 14.9 12 21 12 21ZM12 12.25a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+								"strokeMode": true,
+								"size": "xl"
+							}
+						]
+					},
+					{
+						"rail": "default",
+						"note": "1em · stroke scales with the text",
+						"context": "status",
+						"text": "Due Thursday 9 October",
+						"icon": {
+							"label": null,
+							"path": "M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM4 10h16M8 3v4M16 3v4",
+							"strokeMode": true
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "stroke-icon",
+			"label": "Stroke and fill",
+			"description": "The same drawings as outline icons (strokeMode) and as filled shapes, both at 20 px.",
+			"props": {
+				"rows": [
+					{
+						"rail": "strokeMode",
+						"note": "Round caps and joins, no fill.",
+						"context": "set",
+						"icons": [
+							{
+								"label": null,
+								"path": "M5 12.5l4.5 4.5L19 7.5",
+								"strokeMode": true,
+								"size": "md"
+							},
+							{
+								"label": null,
+								"path": "M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM4 10h16M8 3v4M16 3v4",
+								"strokeMode": true,
+								"size": "md"
+							},
+							{
+								"label": null,
+								"path": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7.5V12l3 2",
+								"strokeMode": true,
+								"size": "md"
+							},
+							{
+								"label": null,
+								"path": "M5 21V4M5 4h11l-2 4 2 4H5",
+								"strokeMode": true,
+								"size": "md"
+							},
+							{
+								"label": null,
+								"path": "M5 4.5h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l-4 3.5v-3.5H5a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Z",
+								"strokeMode": true,
+								"size": "md"
+							},
+							{
+								"label": null,
+								"path": "M12 21s7-6.1 7-11.25a7 7 0 0 0-14 0C5 14.9 12 21 12 21ZM12 12.25a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+								"strokeMode": true,
+								"size": "md"
+							}
+						]
+					},
+					{
+						"rail": "fill",
+						"note": "The default: currentColor fill.",
+						"context": "set",
+						"icons": [
+							{
+								"label": null,
+								"path": "M12.76 4.29 21.24 18.71Q22 20 20.5 20H3.5Q2 20 2.76 18.71L11.24 4.29Q12 3 12.76 4.29ZM11 9v5h2V9ZM12 15.75a1.125 1.125 0 1 0 0 2.25 1.125 1.125 0 1 0 0-2.25Z",
+								"size": "md"
+							},
+							{
+								"label": null,
+								"path": "M5 3h1.75v18H5ZM6.75 3.5H19l-2.75 4.5L19 12.5H6.75Z",
+								"size": "md"
+							},
+							{
+								"label": null,
+								"path": "M12 22s7.5-6.5 7.5-12.25a7.5 7.5 0 0 0-15 0C4.5 15.5 12 22 12 22ZM12 12.5a2.75 2.75 0 1 1 0-5.5 2.75 2.75 0 1 1 0 5.5Z",
+								"size": "md"
+							},
+							{
+								"label": null,
+								"path": "M5 3.5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6.5L7 21.5v-4H5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z",
+								"size": "md"
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "inline-in-heading",
+			"label": "Inline in a heading",
+			"description": "A 1em icon inside a large section heading and a lead paragraph, scaling with each.",
+			"props": {
+				"rows": [
+					{
+						"rail": "1em in a heading",
+						"note": "Grows with the 36 to 48 px type.",
+						"context": "heading",
+						"text": "Plan the quarter on one timeline",
+						"icon": {
+							"label": null,
+							"path": "M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM4 10h16M8 3v4M16 3v4",
+							"strokeMode": true
+						}
+					},
+					{
+						"rail": "1em in a lead",
+						"note": "Mirrors in right-to-left text.",
+						"context": "lead",
+						"text": "Read how milestones and dependencies move together",
+						"icon": {
+							"label": null,
+							"path": "M5 12h14M13 6l6 6-6 6",
+							"strokeMode": true,
+							"mirror": true
+						},
+						"trailing": true
+					}
+				]
+			}
+		},
+		{
+			"id": "children",
+			"label": "Several shapes",
+			"description": "A multi-shape icon passed as children: an outline calendar with today filled in.",
+			"props": {
+				"rows": [
+					{
+						"rail": "children",
+						"note": "Two paths; the second is filled.",
+						"context": "status",
+						"text": "Today, 1 October",
+						"icon": {
+							"label": null,
+							"strokeMode": true
+						},
+						"shapes": [
+							{
+								"d": "M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM4 10h16M8 3v4M16 3v4"
+							},
+							{
+								"d": "M7.5 12.5h4v4h-4Z",
+								"fill": "currentColor"
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "clinic",
+			"label": "Dental clinic, retoned",
+			"description": "A clinic’s contact block on a warm page: the icons take the brown text colour with no token set.",
+			"props": {
+				"scene": "cream",
+				"rows": [
+					{
+						"rail": "label={null}",
+						"note": "Hours",
+						"context": "item",
+						"text": "Open today, 8:00 to 18:00. Late appointments on Thursdays until 20:00.",
+						"icon": {
+							"label": null,
+							"path": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7.5V12l3 2",
+							"strokeMode": true
+						}
+					},
+					{
+						"rail": "label={null}",
+						"note": "Address",
+						"context": "item",
+						"text": "Level 2, 14 Harbour Street. Step-free entrance from the car park.",
+						"icon": {
+							"label": null,
+							"path": "M12 21s7-6.1 7-11.25a7 7 0 0 0-14 0C5 14.9 12 21 12 21ZM12 12.25a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+							"strokeMode": true
+						}
+					},
+					{
+						"rail": "label={null}",
+						"note": "Call",
+						"context": "button",
+						"text": "Call the front desk",
+						"icon": {
+							"label": null,
+							"path": "M5 4h3.5l1.5 4.5-2 1.5a11 11 0 0 0 6 6l1.5-2 4.5 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z",
+							"strokeMode": true,
+							"size": "sm"
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "on-dark",
+			"label": "On a dark band",
+			"description": "No props change on a dark surface: every icon follows the band’s text colour.",
+			"props": {
+				"scene": "dark",
+				"rows": [
+					{
+						"rail": "label={null}",
+						"note": "Decorative. The button text names the action.",
+						"context": "button",
+						"text": "Invite a guest",
+						"icon": {
+							"label": null,
+							"path": "M10 11.5a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5ZM3.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6",
+							"strokeMode": true,
+							"size": "sm"
+						}
+					},
+					{
+						"rail": "label={null}",
+						"note": "Decorative. 1em, so it tracks the 14 px text.",
+						"context": "status",
+						"text": "Due Thursday 9 October",
+						"icon": {
+							"label": null,
+							"path": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7.5V12l3 2",
+							"strokeMode": true
+						}
+					},
+					{
+						"rail": "label=\"Overdue\"",
+						"note": "Meaningful. Read as an image named “Overdue”.",
+						"context": "alone",
+						"text": "Q3 launch review",
+						"icon": {
+							"label": "Overdue",
+							"path": "M12.76 4.29 21.24 18.71Q22 20 20.5 20H3.5Q2 20 2.76 18.71L11.24 4.29Q12 3 12.76 4.29ZM11 9v5h2V9ZM12 15.75a1.125 1.125 0 1 0 0 2.25 1.125 1.125 0 1 0 0-2.25Z",
+							"size": "sm"
+						},
+						"tone": "warning"
+					}
+				]
+			}
+		},
+		{
+			"id": "long-content",
+			"label": "Long text",
+			"description": "A list item that wraps to several lines in a 320 px column; the icon stays level with the first line.",
+			"props": {
+				"column": "narrow",
+				"rows": [
+					{
+						"rail": "label={null}",
+						"note": "Level with the first line.",
+						"context": "item",
+						"text": "Every milestone, dependency and guest comment stays on one timeline, so whoever plans next quarter can see what slipped last time and why.",
+						"icon": {
+							"label": null,
+							"path": "M5 12.5l4.5 4.5L19 7.5",
+							"strokeMode": true
+						}
+					},
+					{
+						"rail": "label={null}",
+						"note": "An unbroken file name wraps.",
+						"context": "item",
+						"text": "roadmap_q3_guest_timeline_export_2026_09_30_final.csv",
+						"icon": {
+							"label": null,
+							"path": "M5 4.5h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l-4 3.5v-3.5H5a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Z",
+							"strokeMode": true
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "empty",
+			"label": "No shape",
+			"description": "Neither path nor children: the svg keeps its 1em box, so the text beside it does not move.",
+			"props": {
+				"rows": [
+					{
+						"rail": "no path",
+						"note": "An empty 1em box holds the space.",
+						"context": "item",
+						"text": "Guests can comment on milestones without a seat.",
+						"icon": {
+							"label": null
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Arabic text: the arrow passes mirror and flips with the text; the check is not directional and does not.",
+			"props": {
+				"dir": "rtl",
+				"lang": "ar",
+				"rows": [
+					{
+						"rail": "mirror",
+						"note": "Flips under dir=\"rtl\".",
+						"context": "button",
+						"text": "افتح الجدول الزمني",
+						"icon": {
+							"label": null,
+							"path": "M5 12h14M13 6l6 6-6 6",
+							"strokeMode": true,
+							"size": "sm",
+							"mirror": true
+						},
+						"trailing": true
+					},
+					{
+						"rail": "label={null}",
+						"note": "Not directional.",
+						"context": "item",
+						"text": "يمكن للضيوف التعليق على المراحل دون الحاجة إلى مقعد مدفوع.",
+						"icon": {
+							"label": null,
+							"path": "M5 12.5l4.5 4.5L19 7.5",
+							"strokeMode": true
+						}
+					}
+				]
+			}
+		}
+	]
+}

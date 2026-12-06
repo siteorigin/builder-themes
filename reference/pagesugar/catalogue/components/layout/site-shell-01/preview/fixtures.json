@@ -1,0 +1,87 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Default",
+			"description": "Halcyon's changelog page in the shell: a sticky header, a short page and the footer resting on the floor of the frame.",
+			"props": {
+				"stickyHeader": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "short-content",
+			"label": "Short page",
+			"description": "A not-found page with two lines of content; the footer still sits at the bottom of the viewport.",
+			"props": {},
+			"simulated": false
+		},
+		{
+			"id": "sticky-anchors",
+			"label": "Sticky header with anchors",
+			"description": "A long security page with in-page links. Each anchored heading lands below the sticky header, not under it.",
+			"props": {
+				"stickyHeader": true,
+				"mainId": "content"
+			},
+			"simulated": false
+		},
+		{
+			"id": "with-banner",
+			"label": "With banner",
+			"description": "An announcement bar above a sticky header. The bar scrolls away; the header stays.",
+			"props": {
+				"stickyHeader": true,
+				"bannerLabel": "Release announcement"
+			},
+			"simulated": false
+		},
+		{
+			"id": "no-footer",
+			"label": "No footer",
+			"description": "A sign-in page with a header and no footer.",
+			"props": {},
+			"simulated": false
+		},
+		{
+			"id": "clinic",
+			"label": "Dental clinic",
+			"description": "A dental practice's opening-hours page, with a static header and the practice address in the footer.",
+			"props": {
+				"skipLabel": "Skip to main content"
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-content",
+			"label": "Long content",
+			"description": "A long banner, a long skip label and a long page with an unbroken file name.",
+			"props": {
+				"stickyHeader": true,
+				"skipLabel": "Skip the navigation and go straight to the page content",
+				"bannerLabel": "Scheduled maintenance notice"
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Arabic, right to left, with a banner and a sticky header.",
+			"props": {
+				"stickyHeader": true,
+				"skipLabel": "انتقل إلى المحتوى",
+				"bannerLabel": "إعلان"
+			},
+			"simulated": false
+		},
+		{
+			"id": "empty",
+			"label": "Content only",
+			"description": "No header, banner or footer: the shell renders the skip link and main, and nothing else.",
+			"props": {},
+			"simulated": false
+		}
+	]
+}

@@ -1,0 +1,89 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Image with a gradient scrim",
+			"description": "Halcyon's timelines band under a sticky header: a drawn quarter of roadmap bars runs edge to edge, and the copy sits low on the header's left edge over a scrim that rises from the bottom.",
+			"props": {
+				"id": "timelines",
+				"overlay": "gradient",
+				"minHeight": "md"
+			}
+		},
+		{
+			"id": "colour",
+			"label": "Colour only",
+			"description": "No media: the inverse surface fills the band, between two sections on the page tone.",
+			"props": {
+				"id": "plans",
+				"tone": "inverse"
+			}
+		},
+		{
+			"id": "lido",
+			"label": "Community pool, dark overlay",
+			"description": "A lido's lane timetable over an aerial drawing of the pool, with an even dark tint and the copy centred in the band's height.",
+			"props": {
+				"overlay": "dark",
+				"minHeight": "md",
+				"contentAlign": "center"
+			}
+		},
+		{
+			"id": "overlay-light",
+			"label": "Light overlay",
+			"description": "The same pool washed toward the surface colour, with dark text on the default tone.",
+			"props": {
+				"overlay": "light",
+				"minHeight": "sm"
+			}
+		},
+		{
+			"id": "missing-media",
+			"label": "Missing media",
+			"description": "The background clip fails to load; the inverse surface stands in, so the text keeps its contrast.",
+			"props": {
+				"overlay": "gradient",
+				"minHeight": "md"
+			}
+		},
+		{
+			"id": "breakout",
+			"label": "Breakout from an article",
+			"description": "A Halcyon blog post in a 672 px column. The timeline band breaks out to the viewport edges while its copy stays on the article's edge.",
+			"props": {
+				"breakout": true,
+				"width": "prose",
+				"overlay": "gradient",
+				"minHeight": "sm"
+			}
+		},
+		{
+			"id": "long-content",
+			"label": "Long content",
+			"description": "A long heading, a long paragraph and an unbroken address in a short band: the band grows past its minimum height instead of clipping.",
+			"props": {
+				"overlay": "gradient",
+				"minHeight": "sm"
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "The timelines band in Arabic, inside a right-to-left page.",
+			"props": {
+				"id": "timelines",
+				"overlay": "gradient",
+				"minHeight": "md"
+			}
+		},
+		{
+			"id": "empty",
+			"label": "Empty",
+			"description": "No children: the band renders its padding and surface only.",
+			"props": {}
+		}
+	]
+}

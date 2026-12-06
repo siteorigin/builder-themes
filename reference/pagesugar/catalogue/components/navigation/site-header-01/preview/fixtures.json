@@ -1,0 +1,687 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Default",
+			"description": "Brand with a logo, five items including one dropdown of four links, a call to action and a sign-in action; the features page is current and its dropdown is shown open.",
+			"props": {
+				"brand": {
+					"name": "Halcyon",
+					"href": "/"
+				},
+				"items": [
+					{
+						"label": "Product",
+						"children": [
+							{
+								"label": "Features",
+								"href": "/product/features",
+								"description": "Boards, timelines and shared docs."
+							},
+							{
+								"label": "Integrations",
+								"href": "/product/integrations",
+								"description": "Slack, GitHub, Linear and Google Calendar."
+							},
+							{
+								"label": "Security",
+								"href": "/product/security",
+								"description": "Encryption, backups, SSO and audit logs."
+							},
+							{
+								"label": "Changelog",
+								"href": "/product/changelog",
+								"description": "What shipped, week by week."
+							}
+						]
+					},
+					{
+						"label": "Pricing",
+						"href": "/pricing"
+					},
+					{
+						"label": "Docs",
+						"href": "/docs"
+					},
+					{
+						"label": "Blog",
+						"href": "/blog"
+					},
+					{
+						"label": "About",
+						"href": "/about"
+					}
+				],
+				"cta": {
+					"label": "Get started",
+					"href": "/signup"
+				},
+				"currentPath": "/product/features"
+			}
+		},
+		{
+			"id": "current-in-dropdown",
+			"label": "Current page inside a dropdown",
+			"description": "The current page is a dropdown child, so the parent button carries the indicator.",
+			"props": {
+				"brand": {
+					"name": "Halcyon",
+					"href": "/"
+				},
+				"items": [
+					{
+						"label": "Product",
+						"children": [
+							{
+								"label": "Features",
+								"href": "/product/features",
+								"description": "Boards, timelines and shared docs."
+							},
+							{
+								"label": "Integrations",
+								"href": "/product/integrations",
+								"description": "Slack, GitHub, Linear and Google Calendar."
+							},
+							{
+								"label": "Security",
+								"href": "/product/security",
+								"description": "Encryption, backups, SSO and audit logs."
+							},
+							{
+								"label": "Changelog",
+								"href": "/product/changelog",
+								"description": "What shipped, week by week."
+							}
+						]
+					},
+					{
+						"label": "Pricing",
+						"href": "/pricing"
+					},
+					{
+						"label": "Docs",
+						"href": "/docs"
+					},
+					{
+						"label": "Blog",
+						"href": "/blog"
+					},
+					{
+						"label": "About",
+						"href": "/about"
+					}
+				],
+				"cta": {
+					"label": "Get started",
+					"href": "/signup"
+				},
+				"currentPath": "/product/security"
+			}
+		},
+		{
+			"id": "dropdown-open",
+			"label": "Dropdown open",
+			"description": "The dropdown opened on a group that does not hold the current page, so open and current read as separate states.",
+			"props": {
+				"brand": {
+					"name": "Halcyon",
+					"href": "/"
+				},
+				"items": [
+					{
+						"label": "Product",
+						"children": [
+							{
+								"label": "Features",
+								"href": "/product/features",
+								"description": "Boards, timelines and shared docs."
+							},
+							{
+								"label": "Integrations",
+								"href": "/product/integrations",
+								"description": "Slack, GitHub, Linear and Google Calendar."
+							},
+							{
+								"label": "Security",
+								"href": "/product/security",
+								"description": "Encryption, backups, SSO and audit logs."
+							},
+							{
+								"label": "Changelog",
+								"href": "/product/changelog",
+								"description": "What shipped, week by week."
+							}
+						]
+					},
+					{
+						"label": "Pricing",
+						"href": "/pricing"
+					},
+					{
+						"label": "Docs",
+						"href": "/docs"
+					},
+					{
+						"label": "Blog",
+						"href": "/blog"
+					},
+					{
+						"label": "About",
+						"href": "/about"
+					}
+				],
+				"cta": {
+					"label": "Get started",
+					"href": "/signup"
+				},
+				"currentPath": "/pricing"
+			}
+		},
+		{
+			"id": "drawer-open",
+			"label": "Drawer open",
+			"description": "The default header with the small-screen drawer opened after hydration by the preview wrapper; nothing changes above the breakpoint.",
+			"props": {
+				"brand": {
+					"name": "Halcyon",
+					"href": "/"
+				},
+				"items": [
+					{
+						"label": "Product",
+						"children": [
+							{
+								"label": "Features",
+								"href": "/product/features",
+								"description": "Boards, timelines and shared docs."
+							},
+							{
+								"label": "Integrations",
+								"href": "/product/integrations",
+								"description": "Slack, GitHub, Linear and Google Calendar."
+							},
+							{
+								"label": "Security",
+								"href": "/product/security",
+								"description": "Encryption, backups, SSO and audit logs."
+							},
+							{
+								"label": "Changelog",
+								"href": "/product/changelog",
+								"description": "What shipped, week by week."
+							}
+						]
+					},
+					{
+						"label": "Pricing",
+						"href": "/pricing"
+					},
+					{
+						"label": "Docs",
+						"href": "/docs"
+					},
+					{
+						"label": "Blog",
+						"href": "/blog"
+					},
+					{
+						"label": "About",
+						"href": "/about"
+					}
+				],
+				"cta": {
+					"label": "Get started",
+					"href": "/signup"
+				},
+				"currentPath": "/product/security"
+			}
+		},
+		{
+			"id": "centered-links",
+			"label": "Centred links",
+			"description": "The same items with the link list centred between the brand and the actions.",
+			"props": {
+				"brand": {
+					"name": "Halcyon",
+					"href": "/"
+				},
+				"align": "center",
+				"items": [
+					{
+						"label": "Product",
+						"children": [
+							{
+								"label": "Features",
+								"href": "/product/features"
+							},
+							{
+								"label": "Integrations",
+								"href": "/product/integrations"
+							},
+							{
+								"label": "Security",
+								"href": "/product/security"
+							},
+							{
+								"label": "Changelog",
+								"href": "/product/changelog"
+							}
+						]
+					},
+					{
+						"label": "Pricing",
+						"href": "/pricing"
+					},
+					{
+						"label": "Docs",
+						"href": "/docs"
+					},
+					{
+						"label": "Blog",
+						"href": "/blog"
+					},
+					{
+						"label": "About",
+						"href": "/about"
+					}
+				],
+				"cta": {
+					"label": "Get started",
+					"href": "/signup"
+				},
+				"currentPath": "/docs"
+			}
+		},
+		{
+			"id": "long-labels",
+			"label": "Long labels",
+			"description": "Labels long enough that the links form their own band at 1280 px and to give the call to action its own row on a phone, with custom control labels.",
+			"props": {
+				"brand": {
+					"name": "Meridian Freight",
+					"href": "/"
+				},
+				"navLabel": "Primary navigation",
+				"labels": {
+					"menu": "Browse",
+					"close": "Close navigation",
+					"currentSection": "(current section)"
+				},
+				"items": [
+					{
+						"label": "Platform overview",
+						"children": [
+							{
+								"label": "Shipment tracking",
+								"href": "/product/features",
+								"description": "Live positions, milestones and delay alerts."
+							},
+							{
+								"label": "Carrier and customs integrations",
+								"href": "/product/integrations",
+								"description": "Carrier APIs, customs filing and accounting exports."
+							},
+							{
+								"label": "Security and data protection",
+								"href": "/product/security",
+								"description": "Encryption, backups and single sign-on."
+							},
+							{
+								"label": "Release history",
+								"href": "/product/changelog"
+							}
+						]
+					},
+					{
+						"label": "Pricing and plans",
+						"href": "/pricing"
+					},
+					{
+						"label": "Documentation",
+						"href": "/docs"
+					},
+					{
+						"label": "Announcements",
+						"href": "/blog"
+					},
+					{
+						"label": "Company history",
+						"href": "/about"
+					},
+					{
+						"label": "Contact and support",
+						"href": "/contact"
+					}
+				],
+				"cta": {
+					"label": "Start your free trial",
+					"href": "/signup"
+				},
+				"currentPath": "/docs"
+			}
+		},
+		{
+			"id": "few-items",
+			"label": "Few items, no call to action",
+			"description": "Two links, no dropdown, no call to action and no actions.",
+			"props": {
+				"brand": {
+					"name": "Ledger Notes",
+					"href": "/"
+				},
+				"items": [
+					{
+						"label": "Docs",
+						"href": "/docs"
+					},
+					{
+						"label": "Blog",
+						"href": "/blog"
+					}
+				],
+				"currentPath": "/docs"
+			}
+		},
+		{
+			"id": "single-item",
+			"label": "Single item",
+			"description": "One link and a call to action.",
+			"props": {
+				"brand": {
+					"name": "Ledger Notes",
+					"href": "/"
+				},
+				"items": [
+					{
+						"label": "Docs",
+						"href": "/docs"
+					}
+				],
+				"cta": {
+					"label": "Get started",
+					"href": "/signup"
+				},
+				"currentPath": "/docs"
+			}
+		},
+		{
+			"id": "many-items",
+			"label": "Many items",
+			"description": "Nine top-level items, two of them dropdowns, one with its own overview page.",
+			"props": {
+				"brand": {
+					"name": "Halcyon",
+					"href": "/"
+				},
+				"items": [
+					{
+						"label": "Product",
+						"href": "/product",
+						"children": [
+							{
+								"label": "Features",
+								"href": "/product/features"
+							},
+							{
+								"label": "Integrations",
+								"href": "/product/integrations"
+							},
+							{
+								"label": "Security",
+								"href": "/product/security"
+							}
+						]
+					},
+					{
+						"label": "Solutions",
+						"children": [
+							{
+								"label": "For small teams",
+								"href": "/solutions/teams"
+							},
+							{
+								"label": "For agencies",
+								"href": "/solutions/agencies"
+							},
+							{
+								"label": "For education",
+								"href": "/solutions/education"
+							}
+						]
+					},
+					{
+						"label": "Pricing",
+						"href": "/pricing"
+					},
+					{
+						"label": "Docs",
+						"href": "/docs"
+					},
+					{
+						"label": "Guides",
+						"href": "/guides"
+					},
+					{
+						"label": "Blog",
+						"href": "/blog"
+					},
+					{
+						"label": "Community",
+						"href": "/community"
+					},
+					{
+						"label": "About",
+						"href": "/about"
+					},
+					{
+						"label": "Contact",
+						"href": "/contact"
+					}
+				],
+				"cta": {
+					"label": "Get started",
+					"href": "/signup"
+				},
+				"currentPath": "/guides"
+			}
+		},
+		{
+			"id": "no-logo",
+			"label": "Text brand",
+			"description": "No logo snippet: the brand renders as text.",
+			"props": {
+				"brand": {
+					"name": "Halcyon",
+					"href": "/"
+				},
+				"items": [
+					{
+						"label": "Product",
+						"children": [
+							{
+								"label": "Features",
+								"href": "/product/features"
+							},
+							{
+								"label": "Integrations",
+								"href": "/product/integrations"
+							},
+							{
+								"label": "Security",
+								"href": "/product/security"
+							},
+							{
+								"label": "Changelog",
+								"href": "/product/changelog"
+							}
+						]
+					},
+					{
+						"label": "Pricing",
+						"href": "/pricing"
+					},
+					{
+						"label": "Docs",
+						"href": "/docs"
+					},
+					{
+						"label": "Blog",
+						"href": "/blog"
+					},
+					{
+						"label": "About",
+						"href": "/about"
+					}
+				],
+				"cta": {
+					"label": "Get started",
+					"href": "/signup"
+				},
+				"currentPath": "/pricing"
+			}
+		},
+		{
+			"id": "empty",
+			"label": "No items",
+			"description": "An empty item list: brand and call to action only.",
+			"props": {
+				"brand": {
+					"name": "Halcyon",
+					"href": "/"
+				},
+				"items": [],
+				"cta": {
+					"label": "Get started",
+					"href": "/signup"
+				},
+				"currentPath": "/"
+			}
+		},
+		{
+			"id": "sticky",
+			"label": "Sticky",
+			"description": "Sticky header above a long product page, so the backdrop shows while scrolling.",
+			"props": {
+				"brand": {
+					"name": "Halcyon",
+					"href": "/"
+				},
+				"sticky": true,
+				"items": [
+					{
+						"label": "Product",
+						"children": [
+							{
+								"label": "Features",
+								"href": "/product/features",
+								"description": "Boards, timelines and shared docs."
+							},
+							{
+								"label": "Integrations",
+								"href": "/product/integrations",
+								"description": "Slack, GitHub, Linear and Google Calendar."
+							},
+							{
+								"label": "Security",
+								"href": "/product/security",
+								"description": "Encryption, backups, SSO and audit logs."
+							},
+							{
+								"label": "Changelog",
+								"href": "/product/changelog",
+								"description": "What shipped, week by week."
+							}
+						]
+					},
+					{
+						"label": "Pricing",
+						"href": "/pricing"
+					},
+					{
+						"label": "Docs",
+						"href": "/docs"
+					},
+					{
+						"label": "Blog",
+						"href": "/blog"
+					},
+					{
+						"label": "About",
+						"href": "/about"
+					}
+				],
+				"cta": {
+					"label": "Get started",
+					"href": "/signup"
+				},
+				"currentPath": "/product/features"
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right-to-left",
+			"description": "Arabic labels in a right-to-left document; the dropdown aligns to the inline end.",
+			"props": {
+				"brand": {
+					"name": "شركة الأفق",
+					"href": "/"
+				},
+				"navLabel": "الرئيسية",
+				"labels": {
+					"menu": "القائمة",
+					"close": "إغلاق القائمة",
+					"currentSection": "(القسم الحالي)"
+				},
+				"items": [
+					{
+						"label": "المنتج",
+						"children": [
+							{
+								"label": "الميزات",
+								"href": "/product/features",
+								"description": "اللوحات والجداول الزمنية والمستندات."
+							},
+							{
+								"label": "التكاملات",
+								"href": "/product/integrations",
+								"description": "Slack وGitHub وLinear وتقويم Google."
+							},
+							{
+								"label": "الأمان",
+								"href": "/product/security",
+								"description": "التشفير والنسخ الاحتياطي وSSO."
+							},
+							{
+								"label": "سجل التغييرات",
+								"href": "/product/changelog"
+							}
+						]
+					},
+					{
+						"label": "الأسعار",
+						"href": "/pricing"
+					},
+					{
+						"label": "المستندات",
+						"href": "/docs"
+					},
+					{
+						"label": "المدونة",
+						"href": "/blog"
+					},
+					{
+						"label": "من نحن",
+						"href": "/about"
+					}
+				],
+				"cta": {
+					"label": "ابدأ الآن",
+					"href": "/signup"
+				},
+				"currentPath": "/product/security"
+			}
+		}
+	]
+}

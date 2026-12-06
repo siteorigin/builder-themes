@@ -1,0 +1,247 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_footer_minimal_01",
+	"slug": "footer-minimal-01",
+	"aliases": [],
+	"title": "Minimal footer",
+	"description": "A single-band site footer: the brand and a short row of links on one line, with the copyright and policy links beneath a hairline on the same two edges. Inline or centred.",
+	"version": "1.0.1",
+	"status": "published",
+	"publishedAt": "2026-09-30T23:46:34Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 290,
+	"primaryCategoryId": "footers",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "section",
+	"coverageIds": ["C222"],
+	"tags": ["footer", "site-footer", "minimal", "navigation", "links", "legal", "copyright"],
+	"search": {
+		"useCases": [
+			"Close a landing page or small SaaS site with a few links and the legal small print",
+			"Give a portfolio, clinic or local shop a tidy one-band footer",
+			"Keep privacy and terms links on every page without a large sitemap footer"
+		],
+		"synonyms": [
+			"simple footer",
+			"slim footer",
+			"small footer",
+			"page footer",
+			"copyright footer",
+			"footer bar"
+		],
+		"features": [
+			"Brand and links on one row from 768 px, the copyright and policies on the same two edges below a hairline",
+			"Centred layout that stacks brand, links, policies and copyright",
+			"Brand as text or your own logo snippet, linked home when brandHref is set",
+			"Two navigation landmarks with distinct names, and none rendered when their links are empty",
+			"Copyright passed in whole, so server and browser renders never disagree about the year",
+			"Six CSS variables retone the text, hairline, focus ring, selection and surface"
+		]
+	},
+	"source": {
+		"entry": "source/FooterMinimal.svelte",
+		"files": ["source/FooterMinimal.svelte"],
+		"roles": {
+			"source/FooterMinimal.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/footer-minimal-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Presentational only: the brand, links and copyright are rendered as supplied. It does not write policy content, include social links (compose a social links group beside it), check that links resolve or work out the copyright year; pass the complete copyright text. No runtime packages beyond Svelte and Tailwind CSS.",
+		"example": "<script lang=\"ts\">\n\timport FooterMinimal from '$lib/components/footer-minimal-01/FooterMinimal.svelte';\n</script>\n\n<FooterMinimal\n\tbrand=\"Example Co\"\n\tbrandHref=\"/\"\n\tlinks={[\n\t\t{ label: 'Features', href: '/features' },\n\t\t{ label: 'Pricing', href: '/pricing' },\n\t\t{ label: 'Contact', href: '/contact' }\n\t]}\n\tlegalLinks={[\n\t\t{ label: 'Privacy', href: '/privacy' },\n\t\t{ label: 'Terms', href: '/terms' }\n\t]}\n\tcopyright=\"© 2026 Example Co Ltd.\"\n/>",
+		"requiredProps": ["brand", "copyright"],
+		"limitations": [
+			"Built for a handful of links. Past about eight destinations the row wraps onto several lines; a multi-column footer suits a larger set.",
+			"With no links and no legal links, the copyright moves onto the brand's row and the hairline is dropped.",
+			"Every link opens in the same tab; there is no external-link treatment.",
+			"Light appearance by default with a transparent surface, so it takes the page's background. The dark palette retones it through its variables; no dark mode is declared or selected automatically."
+		]
+	},
+	"props": [
+		{
+			"name": "brand",
+			"type": "string | Snippet",
+			"required": true,
+			"description": "The organisation's name as text, or your own logo snippet. The snippet renders inside the brand link (with brandHref) or a div, so keep it non-interactive and give a logo image a text alternative."
+		},
+		{
+			"name": "copyright",
+			"type": "string",
+			"required": true,
+			"description": "Complete copyright text, year included, such as '© 2026 Example Co Ltd.'. The component never reads the clock."
+		},
+		{
+			"name": "brandHref",
+			"type": "string",
+			"required": false,
+			"description": "Where the brand links, usually '/'. Omitted, the brand is plain content, not a link."
+		},
+		{
+			"name": "links",
+			"type": "FooterLink[]",
+			"required": false,
+			"default": "[]",
+			"description": "Main destinations as { label, href }. Four to six read best. Empty, no navigation renders."
+		},
+		{
+			"name": "legalLinks",
+			"type": "FooterLink[]",
+			"required": false,
+			"default": "[]",
+			"description": "Policy destinations such as Privacy and Terms, set in the small print. Empty, no legal navigation renders."
+		},
+		{
+			"name": "layout",
+			"type": "'inline' | 'centered'",
+			"required": false,
+			"default": "'inline'",
+			"description": "Brand at the start and links at the end from 768 px, stacked below; or everything centred and stacked."
+		},
+		{
+			"name": "navLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Footer'",
+			"description": "Accessible name of the navigation holding links."
+		},
+		{
+			"name": "legalLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Legal'",
+			"description": "Accessible name of the navigation holding legalLinks. Keep it different from navLabel."
+		}
+	],
+	"customization": {
+		"summary": "Change content through props, retone the footer through six --footer-minimal-* variables (accent, on-accent, ink, muted, hairline, surface), and edit Tailwind classes in the source for spacing or the breakpoint.",
+		"guide": [
+			"Text: --footer-minimal-ink sets the brand and link hover; --footer-minimal-muted sets the links and small print. Keep muted at 4.5:1 against the surface.",
+			"Hairline: --footer-minimal-hairline draws the footer's top edge and the line above the small print.",
+			"Accent: --footer-minimal-accent is the focus ring and the text-selection fill, with --footer-minimal-on-accent as the selected text. Keep the accent at 3:1 against the surface.",
+			"Surface: --footer-minimal-surface is the footer background, transparent by default so it takes the page's colour.",
+			"Dark band: surface #09090b, ink #fafafa, muted #a1a1aa, hairline #ffffff1a, accent #fafafa, on-accent #18181b. usage.md has the snippet.",
+			"Cream page: leave surface transparent and set hairline to rgb(68 64 60 / 0.12) so the lines warm with the page.",
+			"Logo: pass a snippet as brand for a mark beside the name; keep it about 24 px tall so it sits in the 28 px brand row.",
+			"Layout: layout='centered' stacks everything on the centre line; the inline layout switches to one row at the md breakpoint (768 px).",
+			"Copyright: pass the full string, including the year; the component does not compute it, so server and client renders always agree."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--footer-minimal-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".footer-minimal"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--footer-minimal-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".footer-minimal"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--footer-minimal-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".footer-minimal"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--footer-minimal-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".footer-minimal"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--footer-minimal-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".footer-minimal"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--footer-minimal-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".footer-minimal"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "dark",
+				"label": "Dark band",
+				"overrides": {
+					"light": {
+						"surface": "#09090b",
+						"ink": "#fafafa",
+						"muted": "#a1a1aa",
+						"hairline": "#ffffff1a",
+						"accent": "#fafafa",
+						"onAccent": "#18181b"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"The root is a footer element, which is the contentinfo landmark when it is not inside an article, aside, main, nav or section.",
+			"links sit in a nav named by navLabel ('Footer') and legalLinks in a second nav named by legalLabel ('Legal'), each holding a list. A nav whose links are empty is not rendered.",
+			"No separator characters sit between links; spacing separates them, so screen readers read only the labels.",
+			"Links are muted at rest (#52525b, 7.7:1 on white) and turn ink on hover; focus shows a two-pixel accent outline offset by two pixels on :focus-visible only.",
+			"Every link, and the brand when linked, is at least 28 px tall on a fine pointer (WCAG 2.5.8 asks for 24) and at least 44 by 44 px on a coarse pointer.",
+			"When brand is a snippet, it renders as given inside the brand link when brandHref is set, and inside a plain div otherwise. Keep it non-interactive (no links or buttons of its own) and give any logo image a text alternative, or mark the image aria-hidden and put the name beside it as text, so the link has a name.",
+			"The layout uses logical properties and mirrors under dir=\"rtl\"; the brand name's tracking resets there."
+		],
+		"knownLimitations": [
+			"Contrast ratios are computed for the shipped palettes; re-check any retoned token (4.5:1 for text, 3:1 for the focus ring).",
+			"The surface is transparent by default, so text contrast depends on your page background until you set --footer-minimal-surface."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

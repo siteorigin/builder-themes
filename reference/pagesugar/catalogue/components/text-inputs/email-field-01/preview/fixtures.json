@@ -1,0 +1,147 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Sign-up with a typo",
+			"description": "Halcyon's create-an-account step. The address was typed as gmial.com, so once the field is checked the line under it offers gmail.com without changing anything. Applying it puts the address back in the field and focus with it.",
+			"props": {
+				"label": "Email address",
+				"name": "email",
+				"value": "mira.castellanos@gmial.com",
+				"hint": "We'll send your sign-in link here.",
+				"required": true,
+				"requiredIndicator": "none",
+				"reserveFeedback": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "empty",
+			"label": "Empty",
+			"description": "The same sign-up field before anything is typed: label, hint and an empty input, no suggestion.",
+			"props": {
+				"label": "Email address",
+				"name": "email",
+				"value": "",
+				"hint": "We'll send your sign-in link here.",
+				"required": true,
+				"requiredIndicator": "none",
+				"reserveFeedback": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "typo",
+			"label": "Typo suggestion (bakery)",
+			"description": "Outside software: Harbour Street Bakery's pickup order form. sam@gmial.com gets a 'Did you mean sam@gmail.com?' line; the order still submits as typed if Sam ignores it.",
+			"props": {
+				"label": "Email for your receipt",
+				"name": "email",
+				"value": "sam@gmial.com",
+				"hint": "We'll send your receipt and pickup time here.",
+				"required": true,
+				"requiredIndicator": "none",
+				"reserveFeedback": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "multiple",
+			"label": "Several addresses",
+			"description": "Halcyon's invite field with the native multiple attribute and three comma-separated addresses. The hint says how to separate them, because the field itself does not.",
+			"props": {
+				"label": "Invite teammates",
+				"name": "invites",
+				"multiple": true,
+				"autocomplete": "off",
+				"value": "ana.ruiz@northwind.example, tomas@northwind.example, li.wei@northwind.example",
+				"hint": "Separate addresses with commas. Each person gets their own invite."
+			},
+			"simulated": false
+		},
+		{
+			"id": "error",
+			"label": "Error",
+			"description": "A consumer-set format error after a submit: danger edge, icon and message, described after the hint.",
+			"props": {
+				"label": "Email address",
+				"name": "email",
+				"value": "mira.castellanos.gmail.com",
+				"hint": "We'll send your sign-in link here.",
+				"required": true,
+				"requiredIndicator": "none",
+				"error": "Enter an email address in the correct format, like name@example.com"
+			},
+			"simulated": false
+		},
+		{
+			"id": "sign-in",
+			"label": "Sign-in (username)",
+			"description": "A sign-in form: autocomplete username so password managers pair it with the password, and suggestions off because the account already exists.",
+			"props": {
+				"label": "Email address",
+				"name": "username",
+				"autocomplete": "username",
+				"suggestDomains": false,
+				"value": "mira.castellanos@northwind.example"
+			},
+			"simulated": false
+		},
+		{
+			"id": "disabled",
+			"label": "Disabled",
+			"description": "A billing contact managed by an organisation admin: disabled, explained in the hint, no suggestion.",
+			"props": {
+				"label": "Billing email",
+				"name": "billing-email",
+				"value": "accounts@northwind.example",
+				"disabled": true,
+				"hint": "Managed by your organisation's admin."
+			},
+			"simulated": false
+		},
+		{
+			"id": "sizes",
+			"label": "Sizes",
+			"description": "sm, md and lg, each beside a button of the same height: 32, 36 and 40 px, all 44 px on touch screens.",
+			"props": {
+				"label": "Email address",
+				"value": "mira.castellanos@northwind.example",
+				"suggestDomains": false
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-address",
+			"label": "Long address",
+			"description": "A 58-character address with a hotmial.com typo at 360 px: the value scrolls inside the field, and the suggestion wraps under its mark without overflowing.",
+			"props": {
+				"label": "Volunteer coordinator's email",
+				"name": "coordinator-email",
+				"value": "saturday.swim-club.volunteer.teams.harbourside@hotmial.com",
+				"hint": "Lane bookings for the Saturday swim club go to this address."
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Hebrew copy under dir=rtl. The address stays left to right inside the field, which sits on the start edge, and the suggestion sentence wraps the address in its own direction.",
+			"props": {
+				"label": "כתובת אימייל",
+				"name": "email",
+				"value": "dana@gmial.com",
+				"hint": "נשלח לכאן את אישור ההזמנה.",
+				"required": true,
+				"requiredLabel": "חובה",
+				"optionalLabel": "רשות",
+				"errorPrefix": "שגיאה:",
+				"suggestionText": "האם התכוונת ל־{email}?",
+				"suggestionAction": "להשתמש ב־{email}"
+			},
+			"simulated": false
+		}
+	]
+}

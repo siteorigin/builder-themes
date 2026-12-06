@@ -1,0 +1,1395 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Default",
+			"description": "Halcyon: brand, tagline and contact on the start third beside four columns of four or five links, one external link per column where it belongs, social links and four legal links.",
+			"props": {
+				"brand": {
+					"name": "Halcyon",
+					"href": "/",
+					"tagline": "Boards, timelines and shared docs for teams of two to two hundred. Made in Lisbon and Cape Town."
+				},
+				"columns": [
+					{
+						"heading": "Product",
+						"links": [
+							{
+								"label": "Features",
+								"href": "/product/features"
+							},
+							{
+								"label": "Integrations",
+								"href": "/product/integrations"
+							},
+							{
+								"label": "Security",
+								"href": "/product/security"
+							},
+							{
+								"label": "Pricing",
+								"href": "/pricing"
+							},
+							{
+								"label": "Changelog",
+								"href": "/product/changelog"
+							}
+						]
+					},
+					{
+						"heading": "Resources",
+						"links": [
+							{
+								"label": "Documentation",
+								"href": "/docs"
+							},
+							{
+								"label": "API reference",
+								"href": "/docs/api"
+							},
+							{
+								"label": "Guides",
+								"href": "/guides"
+							},
+							{
+								"label": "Templates",
+								"href": "/templates"
+							},
+							{
+								"label": "System status",
+								"href": "https://status.halcyon.example",
+								"external": true
+							}
+						]
+					},
+					{
+						"heading": "Company",
+						"links": [
+							{
+								"label": "About",
+								"href": "/about"
+							},
+							{
+								"label": "Careers",
+								"href": "/careers"
+							},
+							{
+								"label": "Blog",
+								"href": "/blog"
+							},
+							{
+								"label": "Press kit",
+								"href": "/press"
+							}
+						]
+					},
+					{
+						"heading": "Support",
+						"links": [
+							{
+								"label": "Help centre",
+								"href": "/help"
+							},
+							{
+								"label": "Contact support",
+								"href": "/support"
+							},
+							{
+								"label": "Community forum",
+								"href": "https://community.halcyon.example",
+								"external": true
+							},
+							{
+								"label": "Book a demo",
+								"href": "/demo"
+							}
+						]
+					}
+				],
+				"contact": {
+					"email": "hello@halcyon.example",
+					"phone": "+351 21 555 0142",
+					"addressLines": ["Rua da Prata 80, 3rd floor", "1100-415 Lisbon, Portugal"]
+				},
+				"copyright": "© 2026 Halcyon Labs, Lda. All rights reserved.",
+				"legalLinks": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/accessibility"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "uneven",
+			"label": "Uneven columns",
+			"description": "Three columns of two, nine and five links; every column hangs from the same rule and ends where its list ends.",
+			"props": {
+				"brand": {
+					"name": "Halcyon",
+					"href": "/",
+					"tagline": "Boards, timelines and shared docs for teams of two to two hundred. Made in Lisbon and Cape Town."
+				},
+				"columns": [
+					{
+						"heading": "Company",
+						"links": [
+							{
+								"label": "About",
+								"href": "/about"
+							},
+							{
+								"label": "Careers",
+								"href": "/careers"
+							}
+						]
+					},
+					{
+						"heading": "Guides",
+						"links": [
+							{
+								"label": "Sprint planning",
+								"href": "/guides/sprint-planning"
+							},
+							{
+								"label": "Release checklists",
+								"href": "/guides/release-checklists"
+							},
+							{
+								"label": "Weekly reporting",
+								"href": "/guides/reporting"
+							},
+							{
+								"label": "Roadmap reviews",
+								"href": "/guides/roadmap-reviews"
+							},
+							{
+								"label": "Onboarding a team",
+								"href": "/guides/onboarding"
+							},
+							{
+								"label": "Guest access",
+								"href": "/guides/guest-access"
+							},
+							{
+								"label": "Automations",
+								"href": "/guides/automations"
+							},
+							{
+								"label": "Importing from Trello",
+								"href": "/guides/import-trello"
+							},
+							{
+								"label": "Importing from Jira",
+								"href": "/guides/import-jira"
+							}
+						]
+					},
+					{
+						"heading": "Product",
+						"links": [
+							{
+								"label": "Features",
+								"href": "/product/features"
+							},
+							{
+								"label": "Integrations",
+								"href": "/product/integrations"
+							},
+							{
+								"label": "Security",
+								"href": "/product/security"
+							},
+							{
+								"label": "Pricing",
+								"href": "/pricing"
+							},
+							{
+								"label": "Changelog",
+								"href": "/product/changelog"
+							}
+						]
+					}
+				],
+				"contact": {
+					"email": "hello@halcyon.example",
+					"phone": "+351 21 555 0142",
+					"addressLines": ["Rua da Prata 80, 3rd floor", "1100-415 Lisbon, Portugal"]
+				},
+				"copyright": "© 2026 Halcyon Labs, Lda. All rights reserved.",
+				"legalLinks": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/accessibility"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "single-column",
+			"label": "Single column",
+			"description": "One group of links beside the brand.",
+			"props": {
+				"brand": {
+					"name": "Halcyon",
+					"href": "/",
+					"tagline": "Boards, timelines and shared docs for teams of two to two hundred. Made in Lisbon and Cape Town."
+				},
+				"columns": [
+					{
+						"heading": "Product",
+						"links": [
+							{
+								"label": "Features",
+								"href": "/product/features"
+							},
+							{
+								"label": "Integrations",
+								"href": "/product/integrations"
+							},
+							{
+								"label": "Security",
+								"href": "/product/security"
+							},
+							{
+								"label": "Pricing",
+								"href": "/pricing"
+							},
+							{
+								"label": "Changelog",
+								"href": "/product/changelog"
+							}
+						]
+					}
+				],
+				"contact": {
+					"email": "hello@halcyon.example",
+					"phone": "+351 21 555 0142",
+					"addressLines": ["Rua da Prata 80, 3rd floor", "1100-415 Lisbon, Portugal"]
+				},
+				"copyright": "© 2026 Halcyon Labs, Lda. All rights reserved.",
+				"legalLinks": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/accessibility"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "no-contact",
+			"label": "No contact",
+			"description": "Contact omitted: no empty address renders and the brand block ends at its tagline.",
+			"props": {
+				"brand": {
+					"name": "Halcyon",
+					"href": "/",
+					"tagline": "Boards, timelines and shared docs for teams of two to two hundred. Made in Lisbon and Cape Town."
+				},
+				"columns": [
+					{
+						"heading": "Product",
+						"links": [
+							{
+								"label": "Features",
+								"href": "/product/features"
+							},
+							{
+								"label": "Integrations",
+								"href": "/product/integrations"
+							},
+							{
+								"label": "Security",
+								"href": "/product/security"
+							},
+							{
+								"label": "Pricing",
+								"href": "/pricing"
+							},
+							{
+								"label": "Changelog",
+								"href": "/product/changelog"
+							}
+						]
+					},
+					{
+						"heading": "Resources",
+						"links": [
+							{
+								"label": "Documentation",
+								"href": "/docs"
+							},
+							{
+								"label": "API reference",
+								"href": "/docs/api"
+							},
+							{
+								"label": "Guides",
+								"href": "/guides"
+							},
+							{
+								"label": "Templates",
+								"href": "/templates"
+							},
+							{
+								"label": "System status",
+								"href": "https://status.halcyon.example",
+								"external": true
+							}
+						]
+					},
+					{
+						"heading": "Company",
+						"links": [
+							{
+								"label": "About",
+								"href": "/about"
+							},
+							{
+								"label": "Careers",
+								"href": "/careers"
+							},
+							{
+								"label": "Blog",
+								"href": "/blog"
+							},
+							{
+								"label": "Press kit",
+								"href": "/press"
+							}
+						]
+					},
+					{
+						"heading": "Support",
+						"links": [
+							{
+								"label": "Help centre",
+								"href": "/help"
+							},
+							{
+								"label": "Contact support",
+								"href": "/support"
+							},
+							{
+								"label": "Community forum",
+								"href": "https://community.halcyon.example",
+								"external": true
+							},
+							{
+								"label": "Book a demo",
+								"href": "/demo"
+							}
+						]
+					}
+				],
+				"copyright": "© 2026 Halcyon Labs, Lda. All rights reserved.",
+				"legalLinks": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/accessibility"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "brand-top",
+			"label": "Brand above columns",
+			"description": "brandPlacement top: the brand spans the width with its contact on the end third, and the four columns share the full row below.",
+			"props": {
+				"brand": {
+					"name": "Halcyon",
+					"href": "/",
+					"tagline": "Boards, timelines and shared docs for teams of two to two hundred. Made in Lisbon and Cape Town."
+				},
+				"columns": [
+					{
+						"heading": "Product",
+						"links": [
+							{
+								"label": "Features",
+								"href": "/product/features"
+							},
+							{
+								"label": "Integrations",
+								"href": "/product/integrations"
+							},
+							{
+								"label": "Security",
+								"href": "/product/security"
+							},
+							{
+								"label": "Pricing",
+								"href": "/pricing"
+							},
+							{
+								"label": "Changelog",
+								"href": "/product/changelog"
+							}
+						]
+					},
+					{
+						"heading": "Resources",
+						"links": [
+							{
+								"label": "Documentation",
+								"href": "/docs"
+							},
+							{
+								"label": "API reference",
+								"href": "/docs/api"
+							},
+							{
+								"label": "Guides",
+								"href": "/guides"
+							},
+							{
+								"label": "Templates",
+								"href": "/templates"
+							},
+							{
+								"label": "System status",
+								"href": "https://status.halcyon.example",
+								"external": true
+							}
+						]
+					},
+					{
+						"heading": "Company",
+						"links": [
+							{
+								"label": "About",
+								"href": "/about"
+							},
+							{
+								"label": "Careers",
+								"href": "/careers"
+							},
+							{
+								"label": "Blog",
+								"href": "/blog"
+							},
+							{
+								"label": "Press kit",
+								"href": "/press"
+							}
+						]
+					},
+					{
+						"heading": "Support",
+						"links": [
+							{
+								"label": "Help centre",
+								"href": "/help"
+							},
+							{
+								"label": "Contact support",
+								"href": "/support"
+							},
+							{
+								"label": "Community forum",
+								"href": "https://community.halcyon.example",
+								"external": true
+							},
+							{
+								"label": "Book a demo",
+								"href": "/demo"
+							}
+						]
+					}
+				],
+				"contact": {
+					"email": "hello@halcyon.example",
+					"phone": "+351 21 555 0142",
+					"addressLines": ["Rua da Prata 80, 3rd floor", "1100-415 Lisbon, Portugal"]
+				},
+				"copyright": "© 2026 Halcyon Labs, Lda. All rights reserved.",
+				"legalLinks": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/accessibility"
+					}
+				],
+				"brandPlacement": "top"
+			},
+			"simulated": false
+		},
+		{
+			"id": "many",
+			"label": "Five columns",
+			"description": "Five columns, the most one row holds at lg.",
+			"props": {
+				"brand": {
+					"name": "Halcyon",
+					"href": "/",
+					"tagline": "Boards, timelines and shared docs for teams of two to two hundred. Made in Lisbon and Cape Town."
+				},
+				"columns": [
+					{
+						"heading": "Product",
+						"links": [
+							{
+								"label": "Features",
+								"href": "/product/features"
+							},
+							{
+								"label": "Integrations",
+								"href": "/product/integrations"
+							},
+							{
+								"label": "Security",
+								"href": "/product/security"
+							},
+							{
+								"label": "Pricing",
+								"href": "/pricing"
+							},
+							{
+								"label": "Changelog",
+								"href": "/product/changelog"
+							}
+						]
+					},
+					{
+						"heading": "Solutions",
+						"links": [
+							{
+								"label": "Engineering",
+								"href": "/solutions/engineering"
+							},
+							{
+								"label": "Product teams",
+								"href": "/solutions/product"
+							},
+							{
+								"label": "Agencies",
+								"href": "/solutions/agencies"
+							},
+							{
+								"label": "Non-profits",
+								"href": "/solutions/non-profits"
+							}
+						]
+					},
+					{
+						"heading": "Resources",
+						"links": [
+							{
+								"label": "Documentation",
+								"href": "/docs"
+							},
+							{
+								"label": "API reference",
+								"href": "/docs/api"
+							},
+							{
+								"label": "Guides",
+								"href": "/guides"
+							},
+							{
+								"label": "Templates",
+								"href": "/templates"
+							},
+							{
+								"label": "System status",
+								"href": "https://status.halcyon.example",
+								"external": true
+							}
+						]
+					},
+					{
+						"heading": "Company",
+						"links": [
+							{
+								"label": "About",
+								"href": "/about"
+							},
+							{
+								"label": "Careers",
+								"href": "/careers"
+							},
+							{
+								"label": "Blog",
+								"href": "/blog"
+							},
+							{
+								"label": "Press kit",
+								"href": "/press"
+							}
+						]
+					},
+					{
+						"heading": "Support",
+						"links": [
+							{
+								"label": "Help centre",
+								"href": "/help"
+							},
+							{
+								"label": "Contact support",
+								"href": "/support"
+							},
+							{
+								"label": "Community forum",
+								"href": "https://community.halcyon.example",
+								"external": true
+							},
+							{
+								"label": "Book a demo",
+								"href": "/demo"
+							}
+						]
+					}
+				],
+				"contact": {
+					"email": "hello@halcyon.example",
+					"phone": "+351 21 555 0142",
+					"addressLines": ["Rua da Prata 80, 3rd floor", "1100-415 Lisbon, Portugal"]
+				},
+				"copyright": "© 2026 Halcyon Labs, Lda. All rights reserved.",
+				"legalLinks": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/accessibility"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-labels",
+			"label": "Long labels",
+			"description": "Long headings and link labels, a long tagline, a long email address and a long copyright line.",
+			"props": {
+				"brand": {
+					"name": "Halcyon Planning and Roadmaps",
+					"href": "/",
+					"tagline": "Boards, timelines and shared docs for teams of two to two hundred, with guest access for clients and contractors and per-seat plans billed monthly or yearly."
+				},
+				"columns": [
+					{
+						"heading": "Product and platform capabilities",
+						"links": [
+							{
+								"label": "Boards, timelines and shared documents",
+								"href": "/product/features"
+							},
+							{
+								"label": "Integrations with Slack, GitHub and Google Calendar",
+								"href": "/product/integrations"
+							},
+							{
+								"label": "Security, encryption and data residency",
+								"href": "/product/security"
+							},
+							{
+								"label": "Pricing",
+								"href": "/pricing"
+							}
+						]
+					},
+					{
+						"heading": "Documentation and learning resources",
+						"links": [
+							{
+								"label": "Ten-minute setup for new workspaces",
+								"href": "/docs/setup"
+							},
+							{
+								"label": "REST API reference and webhooks",
+								"href": "/docs/api"
+							},
+							{
+								"label": "Public system status and incident history",
+								"href": "https://status.halcyon.example",
+								"external": true
+							}
+						]
+					},
+					{
+						"heading": "Company",
+						"links": [
+							{
+								"label": "About",
+								"href": "/about"
+							},
+							{
+								"label": "Careers",
+								"href": "/careers"
+							},
+							{
+								"label": "Blog",
+								"href": "/blog"
+							},
+							{
+								"label": "Press kit",
+								"href": "/press"
+							}
+						]
+					},
+					{
+						"heading": "Support",
+						"links": [
+							{
+								"label": "Help centre",
+								"href": "/help"
+							},
+							{
+								"label": "Contact support",
+								"href": "/support"
+							},
+							{
+								"label": "Community forum",
+								"href": "https://community.halcyon.example",
+								"external": true
+							},
+							{
+								"label": "Book a demo",
+								"href": "/demo"
+							}
+						]
+					}
+				],
+				"contact": {
+					"email": "partnerships-and-procurement@halcyon-planning.example",
+					"phone": "+351 21 555 0142",
+					"addressLines": ["Rua da Prata 80, 3rd floor", "1100-415 Lisbon, Portugal"]
+				},
+				"copyright": "© 2026 Halcyon Labs, Lda. Registered office: Rua da Prata 80, 1100-415 Lisbon, Portugal. Halcyon is a registered trademark of Halcyon Labs.",
+				"legalLinks": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/accessibility"
+					},
+					{
+						"label": "Data processing agreement",
+						"href": "/legal/dpa"
+					},
+					{
+						"label": "Subprocessors",
+						"href": "/legal/subprocessors"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "disclosure",
+			"label": "Mobile disclosure",
+			"description": "mobileBehaviour disclosure: below 640 px each column folds into a native disclosure, all closed; from 640 px the columns render as plain headed lists.",
+			"props": {
+				"brand": {
+					"name": "Halcyon",
+					"href": "/",
+					"tagline": "Boards, timelines and shared docs for teams of two to two hundred. Made in Lisbon and Cape Town."
+				},
+				"columns": [
+					{
+						"heading": "Product",
+						"links": [
+							{
+								"label": "Features",
+								"href": "/product/features"
+							},
+							{
+								"label": "Integrations",
+								"href": "/product/integrations"
+							},
+							{
+								"label": "Security",
+								"href": "/product/security"
+							},
+							{
+								"label": "Pricing",
+								"href": "/pricing"
+							},
+							{
+								"label": "Changelog",
+								"href": "/product/changelog"
+							}
+						]
+					},
+					{
+						"heading": "Resources",
+						"links": [
+							{
+								"label": "Documentation",
+								"href": "/docs"
+							},
+							{
+								"label": "API reference",
+								"href": "/docs/api"
+							},
+							{
+								"label": "Guides",
+								"href": "/guides"
+							},
+							{
+								"label": "Templates",
+								"href": "/templates"
+							},
+							{
+								"label": "System status",
+								"href": "https://status.halcyon.example",
+								"external": true
+							}
+						]
+					},
+					{
+						"heading": "Company",
+						"links": [
+							{
+								"label": "About",
+								"href": "/about"
+							},
+							{
+								"label": "Careers",
+								"href": "/careers"
+							},
+							{
+								"label": "Blog",
+								"href": "/blog"
+							},
+							{
+								"label": "Press kit",
+								"href": "/press"
+							}
+						]
+					},
+					{
+						"heading": "Support",
+						"links": [
+							{
+								"label": "Help centre",
+								"href": "/help"
+							},
+							{
+								"label": "Contact support",
+								"href": "/support"
+							},
+							{
+								"label": "Community forum",
+								"href": "https://community.halcyon.example",
+								"external": true
+							},
+							{
+								"label": "Book a demo",
+								"href": "/demo"
+							}
+						]
+					}
+				],
+				"contact": {
+					"email": "hello@halcyon.example",
+					"phone": "+351 21 555 0142",
+					"addressLines": ["Rua da Prata 80, 3rd floor", "1100-415 Lisbon, Portugal"]
+				},
+				"copyright": "© 2026 Halcyon Labs, Lda. All rights reserved.",
+				"legalLinks": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/accessibility"
+					}
+				],
+				"mobileBehaviour": "disclosure"
+			},
+			"simulated": false
+		},
+		{
+			"id": "disclosure-open",
+			"label": "Disclosure, one open",
+			"description": "The disclosure mode with the first group opened, as a visitor would after tapping it.",
+			"props": {
+				"brand": {
+					"name": "Halcyon",
+					"href": "/",
+					"tagline": "Boards, timelines and shared docs for teams of two to two hundred. Made in Lisbon and Cape Town."
+				},
+				"columns": [
+					{
+						"heading": "Product",
+						"links": [
+							{
+								"label": "Features",
+								"href": "/product/features"
+							},
+							{
+								"label": "Integrations",
+								"href": "/product/integrations"
+							},
+							{
+								"label": "Security",
+								"href": "/product/security"
+							},
+							{
+								"label": "Pricing",
+								"href": "/pricing"
+							},
+							{
+								"label": "Changelog",
+								"href": "/product/changelog"
+							}
+						]
+					},
+					{
+						"heading": "Resources",
+						"links": [
+							{
+								"label": "Documentation",
+								"href": "/docs"
+							},
+							{
+								"label": "API reference",
+								"href": "/docs/api"
+							},
+							{
+								"label": "Guides",
+								"href": "/guides"
+							},
+							{
+								"label": "Templates",
+								"href": "/templates"
+							},
+							{
+								"label": "System status",
+								"href": "https://status.halcyon.example",
+								"external": true
+							}
+						]
+					},
+					{
+						"heading": "Company",
+						"links": [
+							{
+								"label": "About",
+								"href": "/about"
+							},
+							{
+								"label": "Careers",
+								"href": "/careers"
+							},
+							{
+								"label": "Blog",
+								"href": "/blog"
+							},
+							{
+								"label": "Press kit",
+								"href": "/press"
+							}
+						]
+					},
+					{
+						"heading": "Support",
+						"links": [
+							{
+								"label": "Help centre",
+								"href": "/help"
+							},
+							{
+								"label": "Contact support",
+								"href": "/support"
+							},
+							{
+								"label": "Community forum",
+								"href": "https://community.halcyon.example",
+								"external": true
+							},
+							{
+								"label": "Book a demo",
+								"href": "/demo"
+							}
+						]
+					}
+				],
+				"contact": {
+					"email": "hello@halcyon.example",
+					"phone": "+351 21 555 0142",
+					"addressLines": ["Rua da Prata 80, 3rd floor", "1100-415 Lisbon, Portugal"]
+				},
+				"copyright": "© 2026 Halcyon Labs, Lda. All rights reserved.",
+				"legalLinks": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/accessibility"
+					}
+				],
+				"mobileBehaviour": "disclosure"
+			},
+			"simulated": false
+		},
+		{
+			"id": "community-pool",
+			"label": "Community pool",
+			"description": "A site outside software: a community pool with a charity number in the small print, brand above the columns.",
+			"props": {
+				"brand": {
+					"name": "Northfield Community Pool",
+					"href": "/",
+					"tagline": "A 25-metre pool and teaching pool run by a charity since 1974. Open every day except Christmas Day."
+				},
+				"contact": {
+					"email": "swim@northfieldpool.example",
+					"phone": "0161 555 0187",
+					"addressLines": ["14 Mill Lane", "Northfield, Manchester M20 4QT"]
+				},
+				"columns": [
+					{
+						"heading": "Visit",
+						"links": [
+							{
+								"label": "Timetable",
+								"href": "/timetable"
+							},
+							{
+								"label": "Prices",
+								"href": "/prices"
+							},
+							{
+								"label": "Getting here",
+								"href": "/visit"
+							},
+							{
+								"label": "Accessibility",
+								"href": "/accessibility"
+							}
+						]
+					},
+					{
+						"heading": "Lessons",
+						"links": [
+							{
+								"label": "Children, stages 1 to 7",
+								"href": "/lessons/children"
+							},
+							{
+								"label": "Adult beginners",
+								"href": "/lessons/adults"
+							},
+							{
+								"label": "Private lessons",
+								"href": "/lessons/private"
+							}
+						]
+					},
+					{
+						"heading": "Club",
+						"links": [
+							{
+								"label": "Squads",
+								"href": "/club/squads"
+							},
+							{
+								"label": "Masters",
+								"href": "/club/masters"
+							},
+							{
+								"label": "Gala results",
+								"href": "/club/results"
+							}
+						]
+					},
+					{
+						"heading": "Support us",
+						"links": [
+							{
+								"label": "Volunteer",
+								"href": "/volunteer"
+							},
+							{
+								"label": "Donate",
+								"href": "/donate"
+							},
+							{
+								"label": "Hire the pool",
+								"href": "/hire"
+							}
+						]
+					}
+				],
+				"legalLinks": [
+					{
+						"label": "Privacy",
+						"href": "/privacy"
+					},
+					{
+						"label": "Safeguarding",
+						"href": "/safeguarding"
+					},
+					{
+						"label": "Terms of entry",
+						"href": "/terms"
+					}
+				],
+				"copyright": "© 2026 Northfield Community Pool. Run by volunteers as a registered charity.",
+				"brandPlacement": "top"
+			},
+			"simulated": false
+		},
+		{
+			"id": "empty",
+			"label": "No columns",
+			"description": "An empty columns array: the navigation is omitted and the brand, contact and small print still render.",
+			"props": {
+				"brand": {
+					"name": "Halcyon",
+					"href": "/",
+					"tagline": "Boards, timelines and shared docs for teams of two to two hundred. Made in Lisbon and Cape Town."
+				},
+				"columns": [],
+				"contact": {
+					"email": "hello@halcyon.example",
+					"phone": "+351 21 555 0142",
+					"addressLines": ["Rua da Prata 80, 3rd floor", "1100-415 Lisbon, Portugal"]
+				},
+				"copyright": "© 2026 Halcyon Labs, Lda. All rights reserved.",
+				"legalLinks": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/accessibility"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Arabic (RTL)",
+			"description": "Arabic content in a right-to-left page: the grid, rules and the external-link arrow mirror.",
+			"props": {
+				"brand": {
+					"name": "هالسيون",
+					"href": "/",
+					"tagline": "لوحات وجداول زمنية ومستندات مشتركة لفرق من شخصين إلى مئتي شخص."
+				},
+				"contact": {
+					"email": "hello@halcyon.example",
+					"phone": "+351 21 555 0142",
+					"addressLines": ["روا دا براتا 80، الطابق الثالث", "لشبونة ⁦1100-415⁩، البرتغال"]
+				},
+				"columns": [
+					{
+						"heading": "المنتج",
+						"links": [
+							{
+								"label": "الميزات",
+								"href": "/product/features"
+							},
+							{
+								"label": "التكاملات",
+								"href": "/product/integrations"
+							},
+							{
+								"label": "الأمان",
+								"href": "/product/security"
+							},
+							{
+								"label": "الأسعار",
+								"href": "/pricing"
+							}
+						]
+					},
+					{
+						"heading": "الموارد",
+						"links": [
+							{
+								"label": "التوثيق",
+								"href": "/docs"
+							},
+							{
+								"label": "مرجع الواجهة البرمجية",
+								"href": "/docs/api"
+							},
+							{
+								"label": "الأدلة",
+								"href": "/guides"
+							},
+							{
+								"label": "حالة النظام",
+								"href": "https://status.halcyon.example",
+								"external": true
+							}
+						]
+					},
+					{
+						"heading": "الشركة",
+						"links": [
+							{
+								"label": "من نحن",
+								"href": "/about"
+							},
+							{
+								"label": "الوظائف",
+								"href": "/careers"
+							},
+							{
+								"label": "المدونة",
+								"href": "/blog"
+							}
+						]
+					},
+					{
+						"heading": "الدعم",
+						"links": [
+							{
+								"label": "مركز المساعدة",
+								"href": "/help"
+							},
+							{
+								"label": "تواصل مع الدعم",
+								"href": "/support"
+							},
+							{
+								"label": "احجز عرضاً توضيحياً",
+								"href": "/demo"
+							}
+						]
+					}
+				],
+				"legalLinks": [
+					{
+						"label": "الخصوصية",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "الشروط",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "ملفات تعريف الارتباط",
+						"href": "/legal/cookies"
+					}
+				],
+				"copyright": "© 2026 هالسيون لابز. جميع الحقوق محفوظة.",
+				"navLabel": "تذييل الصفحة",
+				"legalLabel": "روابط قانونية",
+				"newTabLabel": "(يفتح في علامة تبويب جديدة)"
+			},
+			"simulated": false
+		}
+	]
+}

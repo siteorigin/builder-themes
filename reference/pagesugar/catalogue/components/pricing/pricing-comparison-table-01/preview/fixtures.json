@@ -1,0 +1,852 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Three plans",
+			"description": "Halcyon's three published plans across three feature groups, with Team highlighted and every cell kind present: included, not included, not included with a reason, limited and written values.",
+			"props": {
+				"eyebrow": "Compare plans",
+				"title": "Everything in each Halcyon plan",
+				"description": "Every plan includes unlimited boards and shared docs. The differences are in timelines, guests and the controls larger organisations ask for.",
+				"plans": [
+					{
+						"id": "starter",
+						"label": "Starter",
+						"price": "$0",
+						"period": "up to three people",
+						"cta": {
+							"label": "Start with Starter",
+							"href": "/signup?plan=starter"
+						}
+					},
+					{
+						"id": "team",
+						"label": "Team",
+						"price": "$12",
+						"period": "per seat per month",
+						"cta": {
+							"label": "Try Team free",
+							"href": "/signup?plan=team"
+						},
+						"highlighted": true
+					},
+					{
+						"id": "business",
+						"label": "Business",
+						"price": "$24",
+						"period": "per seat per month",
+						"cta": {
+							"label": "Choose Business",
+							"href": "/signup?plan=business"
+						}
+					}
+				],
+				"groups": [
+					{
+						"label": "Planning",
+						"rows": [
+							{
+								"feature": "Boards and shared docs",
+								"values": {
+									"starter": "Unlimited",
+									"team": "Unlimited",
+									"business": "Unlimited"
+								}
+							},
+							{
+								"feature": "Board and list views",
+								"values": {
+									"starter": true,
+									"team": true,
+									"business": true
+								}
+							},
+							{
+								"feature": "Timelines with dependencies",
+								"description": "Drag a task and everything after it moves.",
+								"values": {
+									"starter": false,
+									"team": true,
+									"business": true
+								}
+							},
+							{
+								"feature": "Version history",
+								"values": {
+									"starter": "30 days",
+									"team": "1 year",
+									"business": "Unlimited"
+								}
+							}
+						]
+					},
+					{
+						"label": "Collaboration",
+						"rows": [
+							{
+								"feature": "Members",
+								"description": "People with an editing seat.",
+								"values": {
+									"starter": "Up to 3",
+									"team": "Unlimited",
+									"business": "Unlimited"
+								}
+							},
+							{
+								"feature": "Guest seats",
+								"description": "View and comment, never edit.",
+								"values": {
+									"starter": false,
+									"team": {
+										"limited": "Up to 10 guests"
+									},
+									"business": "Unlimited"
+								}
+							},
+							{
+								"feature": "Automations",
+								"values": {
+									"starter": false,
+									"team": {
+										"limited": "250 runs a month"
+									},
+									"business": "Unlimited"
+								}
+							},
+							{
+								"feature": "Slack summaries",
+								"values": {
+									"starter": false,
+									"team": true,
+									"business": true
+								}
+							}
+						]
+					},
+					{
+						"label": "Security and support",
+						"rows": [
+							{
+								"feature": "SAML single sign‑on and SCIM",
+								"values": {
+									"starter": false,
+									"team": {
+										"excluded": "Google sign-in only"
+									},
+									"business": true
+								}
+							},
+							{
+								"feature": "Audit log",
+								"description": "Every change, exportable as CSV.",
+								"values": {
+									"starter": false,
+									"team": false,
+									"business": true
+								}
+							},
+							{
+								"feature": "Support",
+								"values": {
+									"starter": "Help centre",
+									"team": "Email, two-day response",
+									"business": "Priority, one-day response"
+								}
+							}
+						]
+					}
+				],
+				"footnotes": [
+					"Prices are in US dollars, billed monthly per seat, and exclude tax. Starter is free for up to three people."
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "two-plans",
+			"label": "Two plans",
+			"description": "The minimal comparison: free against paid, one group per theme, with the sticky header turned off.",
+			"props": {
+				"eyebrow": "Compare plans",
+				"title": "Starter or Team",
+				"description": "Start free with up to three people. Move to Team when you need timelines or want to bring in guests.",
+				"stickyHeader": false,
+				"plans": [
+					{
+						"id": "starter",
+						"label": "Starter",
+						"price": "$0",
+						"period": "up to three people",
+						"cta": {
+							"label": "Start with Starter",
+							"href": "/signup?plan=starter"
+						}
+					},
+					{
+						"id": "team",
+						"label": "Team",
+						"price": "$12",
+						"period": "per seat per month",
+						"cta": {
+							"label": "Try Team free",
+							"href": "/signup?plan=team"
+						},
+						"highlighted": true
+					}
+				],
+				"groups": [
+					{
+						"label": "Planning",
+						"rows": [
+							{
+								"feature": "Boards and shared docs",
+								"values": {
+									"starter": "Unlimited",
+									"team": "Unlimited"
+								}
+							},
+							{
+								"feature": "Timelines with dependencies",
+								"values": {
+									"starter": false,
+									"team": true
+								}
+							},
+							{
+								"feature": "Version history",
+								"values": {
+									"starter": "30 days",
+									"team": "1 year"
+								}
+							}
+						]
+					},
+					{
+						"label": "Collaboration",
+						"rows": [
+							{
+								"feature": "Members",
+								"values": {
+									"starter": "Up to 3",
+									"team": "Unlimited"
+								}
+							},
+							{
+								"feature": "Guest seats",
+								"values": {
+									"starter": false,
+									"team": {
+										"limited": "Up to 10 guests"
+									}
+								}
+							}
+						]
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "five-plans",
+			"label": "Five plans (community pool)",
+			"description": "A community pool's five memberships: the widest table, which scrolls sideways below lg with the feature column held in place. Content from outside software.",
+			"props": {
+				"eyebrow": "Memberships",
+				"title": "Swim as often as suits you",
+				"description": "All memberships include the 25-metre pool and the learner pool. Concession rates apply to students, over-65s and anyone receiving a qualifying benefit.",
+				"highlightLabel": "Best for weekly swimmers",
+				"plans": [
+					{
+						"id": "casual",
+						"label": "Casual swim",
+						"price": "£6.20",
+						"period": "per visit",
+						"cta": {
+							"label": "Buy a swim",
+							"href": "/swim/casual"
+						}
+					},
+					{
+						"id": "offpeak",
+						"label": "Off-peak",
+						"price": "£24",
+						"period": "per month",
+						"cta": {
+							"label": "Join off-peak",
+							"href": "/join/off-peak"
+						}
+					},
+					{
+						"id": "adult",
+						"label": "Adult",
+						"price": "£36",
+						"period": "per month",
+						"cta": {
+							"label": "Join as an adult",
+							"href": "/join/adult"
+						},
+						"highlighted": true
+					},
+					{
+						"id": "concession",
+						"label": "Concession",
+						"price": "£22",
+						"period": "per month",
+						"cta": {
+							"label": "Check eligibility",
+							"href": "/join/concession"
+						}
+					},
+					{
+						"id": "family",
+						"label": "Family",
+						"price": "£78",
+						"period": "per month, two adults and up to three children",
+						"cta": {
+							"label": "Join as a family",
+							"href": "/join/family"
+						}
+					}
+				],
+				"groups": [
+					{
+						"label": "Swimming",
+						"rows": [
+							{
+								"feature": "Lane swimming",
+								"values": {
+									"casual": true,
+									"offpeak": {
+										"limited": "Weekdays before 4pm"
+									},
+									"adult": true,
+									"concession": true,
+									"family": true
+								}
+							},
+							{
+								"feature": "Family fun sessions",
+								"description": "Saturday and Sunday afternoons, floats out.",
+								"values": {
+									"casual": true,
+									"offpeak": false,
+									"adult": true,
+									"concession": true,
+									"family": true
+								}
+							},
+							{
+								"feature": "Advance booking",
+								"values": {
+									"casual": "Same day",
+									"offpeak": "3 days ahead",
+									"adult": "7 days ahead",
+									"concession": "7 days ahead",
+									"family": "7 days ahead"
+								}
+							}
+						]
+					},
+					{
+						"label": "Classes and extras",
+						"rows": [
+							{
+								"feature": "Aqua fit classes",
+								"values": {
+									"casual": "£5.50 each",
+									"offpeak": false,
+									"adult": "Included",
+									"concession": "Included",
+									"family": "Included"
+								}
+							},
+							{
+								"feature": "Sauna and steam room",
+								"values": {
+									"casual": false,
+									"offpeak": false,
+									"adult": true,
+									"concession": {
+										"limited": "Off-peak only"
+									},
+									"family": true
+								}
+							},
+							{
+								"feature": "Guest passes",
+								"values": {
+									"casual": false,
+									"offpeak": false,
+									"adult": "2 a month",
+									"concession": "1 a month",
+									"family": "4 a month"
+								}
+							}
+						]
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-feature-names",
+			"label": "Long feature names",
+			"description": "Wrapping row headers with descriptions, a long plan name and a long price period.",
+			"props": {
+				"eyebrow": "Compare plans",
+				"title": "What each Halcyon plan covers for security reviews and procurement",
+				"description": "Security teams usually ask the same questions. Each row answers one, so you can forward this table instead of filling in a questionnaire from scratch.",
+				"plans": [
+					{
+						"id": "starter",
+						"label": "Starter",
+						"price": "$0",
+						"period": "up to three people",
+						"cta": {
+							"label": "Start with Starter",
+							"href": "/signup?plan=starter"
+						}
+					},
+					{
+						"id": "team",
+						"label": "Team",
+						"price": "$12",
+						"period": "per seat per month",
+						"cta": {
+							"label": "Try Team free",
+							"href": "/signup?plan=team"
+						},
+						"highlighted": true
+					},
+					{
+						"id": "business",
+						"label": "Business with the Compliance add‑on",
+						"price": "$24",
+						"period": "per seat per month, plus $4 per seat for the add‑on",
+						"cta": {
+							"label": "Talk to our sales team",
+							"href": "/contact/sales"
+						}
+					}
+				],
+				"groups": [
+					{
+						"label": "Identity and access management",
+						"rows": [
+							{
+								"feature": "SAML single sign‑on with Okta, Microsoft Entra ID, Google Workspace and OneLogin",
+								"description": "Enforce single sign‑on for every member, with a break-glass owner account that keeps password login.",
+								"values": {
+									"starter": false,
+									"team": false,
+									"business": true
+								}
+							},
+							{
+								"feature": "SCIM provisioning and automatic deprovisioning when someone leaves the directory",
+								"values": {
+									"starter": false,
+									"team": false,
+									"business": true
+								}
+							},
+							{
+								"feature": "Guest access restricted to an allowlist of email domains",
+								"values": {
+									"starter": false,
+									"team": {
+										"limited": "Allowlist of up to three domains"
+									},
+									"business": "Unlimited domains, with per-board overrides"
+								}
+							}
+						]
+					},
+					{
+						"label": "Data retention, export and audit",
+						"rows": [
+							{
+								"feature": "Version history for boards, timelines and shared docs",
+								"values": {
+									"starter": "30 days",
+									"team": "1 year",
+									"business": "Unlimited, with legal hold"
+								}
+							},
+							{
+								"feature": "Audit log of every change, sign-in and permission update",
+								"description": "Exportable as CSV or streamed to your SIEM over a webhook signed with a shared secret.",
+								"values": {
+									"starter": false,
+									"team": false,
+									"business": true
+								}
+							},
+							{
+								"feature": "Data residency in the European Union or the United States",
+								"values": {
+									"starter": false,
+									"team": false,
+									"business": {
+										"limited": "Chosen when the workspace is created"
+									}
+								}
+							}
+						]
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "missing-values",
+			"label": "Missing values",
+			"description": "Some plans have no value for some rows; those cells read 'Not listed', distinct from a not-included dash.",
+			"props": {
+				"eyebrow": "Compare plans",
+				"title": "Everything in each Halcyon plan",
+				"description": "Business terms for these rows are agreed per contract, so they are not listed here.",
+				"plans": [
+					{
+						"id": "starter",
+						"label": "Starter",
+						"price": "$0",
+						"period": "up to three people",
+						"cta": {
+							"label": "Start with Starter",
+							"href": "/signup?plan=starter"
+						}
+					},
+					{
+						"id": "team",
+						"label": "Team",
+						"price": "$12",
+						"period": "per seat per month",
+						"cta": {
+							"label": "Try Team free",
+							"href": "/signup?plan=team"
+						},
+						"highlighted": true
+					},
+					{
+						"id": "business",
+						"label": "Business",
+						"price": "$24",
+						"period": "per seat per month",
+						"cta": {
+							"label": "Choose Business",
+							"href": "/signup?plan=business"
+						}
+					}
+				],
+				"groups": [
+					{
+						"label": "Planning",
+						"rows": [
+							{
+								"feature": "Boards and shared docs",
+								"values": {
+									"starter": "Unlimited",
+									"team": "Unlimited",
+									"business": "Unlimited"
+								}
+							},
+							{
+								"feature": "Timelines with dependencies",
+								"values": {
+									"starter": false,
+									"team": true,
+									"business": true
+								}
+							}
+						]
+					},
+					{
+						"label": "Contract terms",
+						"rows": [
+							{
+								"feature": "Uptime commitment",
+								"values": {
+									"starter": false,
+									"team": "99.9% monthly"
+								}
+							},
+							{
+								"feature": "Invoice billing",
+								"values": {
+									"team": {
+										"limited": "Annual plans only"
+									}
+								}
+							},
+							{
+								"feature": "Onboarding sessions",
+								"values": {
+									"starter": false,
+									"team": false
+								}
+							}
+						]
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "single-group",
+			"label": "Single group",
+			"description": "One group, so no group heading row is shown, and the dental clinic's own labels for the marks. Content from outside software.",
+			"props": {
+				"eyebrow": "Membership plans",
+				"title": "Care at Northgate Dental, paid monthly",
+				"description": "Essential and Complete cover routine care for one person; Family covers up to four people at the same address. Treatment outside a plan is charged at our standard fees, which we always quote before we begin.",
+				"highlightLabel": "Recommended",
+				"labels": {
+					"included": "Covered",
+					"excluded": "Not covered",
+					"limited": "Partly covered",
+					"notListed": "Ask the practice"
+				},
+				"plans": [
+					{
+						"id": "essential",
+						"label": "Essential",
+						"price": "£14.50",
+						"period": "per month",
+						"cta": {
+							"label": "Join Essential",
+							"href": "/plans/essential"
+						}
+					},
+					{
+						"id": "complete",
+						"label": "Complete",
+						"price": "£22",
+						"period": "per month",
+						"cta": {
+							"label": "Join Complete",
+							"href": "/plans/complete"
+						},
+						"highlighted": true
+					},
+					{
+						"id": "family",
+						"label": "Family",
+						"price": "£52",
+						"period": "per month, up to four people",
+						"cta": {
+							"label": "Join as a family",
+							"href": "/plans/family"
+						}
+					}
+				],
+				"groups": [
+					{
+						"label": "Routine care",
+						"rows": [
+							{
+								"feature": "Check-ups",
+								"values": {
+									"essential": "1 a year",
+									"complete": "2 a year",
+									"family": "2 a year each"
+								}
+							},
+							{
+								"feature": "Hygienist visits",
+								"description": "Scale and polish, about 30 minutes.",
+								"values": {
+									"essential": {
+										"limited": "1 a year"
+									},
+									"complete": "2 a year",
+									"family": "2 a year each"
+								}
+							},
+							{
+								"feature": "Routine X-rays",
+								"values": {
+									"essential": true,
+									"complete": true,
+									"family": true
+								}
+							},
+							{
+								"feature": "Emergency appointments",
+								"description": "Seen the same working day.",
+								"values": {
+									"essential": false,
+									"complete": true,
+									"family": true
+								}
+							},
+							{
+								"feature": "Discount on treatment",
+								"values": {
+									"essential": "10%",
+									"complete": "15%",
+									"family": "15%"
+								}
+							}
+						]
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "empty",
+			"label": "Empty",
+			"description": "No groups: the introduction renders and the table, hint and footnotes are omitted.",
+			"props": {
+				"eyebrow": "Compare plans",
+				"title": "Plan comparison coming soon",
+				"description": "We are finalising the new plans. The full comparison will appear here once they are ready.",
+				"plans": [
+					{
+						"id": "starter",
+						"label": "Starter",
+						"price": "$0",
+						"period": "up to three people",
+						"cta": {
+							"label": "Start with Starter",
+							"href": "/signup?plan=starter"
+						}
+					},
+					{
+						"id": "team",
+						"label": "Team",
+						"price": "$12",
+						"period": "per seat per month",
+						"cta": {
+							"label": "Try Team free",
+							"href": "/signup?plan=team"
+						},
+						"highlighted": true
+					},
+					{
+						"id": "business",
+						"label": "Business",
+						"price": "$24",
+						"period": "per seat per month",
+						"cta": {
+							"label": "Choose Business",
+							"href": "/signup?plan=business"
+						}
+					}
+				],
+				"groups": []
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left (Arabic)",
+			"description": "The default comparison in Arabic, inside a right-to-left container: the feature column, band and scroll hint mirror.",
+			"props": {
+				"eyebrow": "قارن الخطط",
+				"title": "كل ما تتضمنه خطط Halcyon",
+				"description": "تتضمن كل خطة لوحات ومستندات مشتركة بلا حدود. تختلف الخطط في الجداول الزمنية والضيوف وأدوات التحكم التي تحتاجها المؤسسات الكبيرة.",
+				"highlightLabel": "موصى بها",
+				"labels": {
+					"included": "متضمن",
+					"excluded": "غير متضمن",
+					"limited": "محدود",
+					"notListed": "غير مذكور",
+					"scrollHint": "مرّر أفقيًا لمقارنة كل الخطط"
+				},
+				"plans": [
+					{
+						"id": "starter",
+						"label": "المبتدئ",
+						"price": "$0",
+						"period": "حتى ثلاثة أشخاص",
+						"cta": {
+							"label": "ابدأ مجانًا",
+							"href": "/signup?plan=starter"
+						}
+					},
+					{
+						"id": "team",
+						"label": "الفريق",
+						"price": "$12",
+						"period": "لكل مقعد شهريًا",
+						"cta": {
+							"label": "جرّب خطة الفريق",
+							"href": "/signup?plan=team"
+						},
+						"highlighted": true
+					},
+					{
+						"id": "business",
+						"label": "الأعمال",
+						"price": "$24",
+						"period": "لكل مقعد شهريًا",
+						"cta": {
+							"label": "اختر خطة الأعمال",
+							"href": "/signup?plan=business"
+						}
+					}
+				],
+				"groups": [
+					{
+						"label": "التخطيط",
+						"rows": [
+							{
+								"feature": "لوحات ومستندات مشتركة",
+								"values": {
+									"starter": "بلا حدود",
+									"team": "بلا حدود",
+									"business": "بلا حدود"
+								}
+							},
+							{
+								"feature": "جداول زمنية مع التبعيات",
+								"description": "اسحب مهمة فيتحرك كل ما بعدها.",
+								"values": {
+									"starter": false,
+									"team": true,
+									"business": true
+								}
+							},
+							{
+								"feature": "سجل الإصدارات",
+								"values": {
+									"starter": "30 يومًا",
+									"team": "سنة واحدة",
+									"business": "بلا حدود"
+								}
+							}
+						]
+					},
+					{
+						"label": "التعاون",
+						"rows": [
+							{
+								"feature": "مقاعد الضيوف",
+								"values": {
+									"starter": false,
+									"team": {
+										"limited": "حتى 10 ضيوف"
+									},
+									"business": "بلا حدود"
+								}
+							},
+							{
+								"feature": "ملخصات Slack",
+								"values": {
+									"starter": false,
+									"team": true,
+									"business": true
+								}
+							}
+						]
+					}
+				]
+			},
+			"simulated": false
+		}
+	]
+}

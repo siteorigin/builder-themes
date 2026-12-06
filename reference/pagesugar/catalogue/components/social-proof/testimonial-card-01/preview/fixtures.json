@@ -1,0 +1,232 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Featured quote",
+			"description": "Illustrative. The large plain quote with a logo, initials and a source link, as it sits mid-page. Sam Rivera and Larkspur are invented.",
+			"props": {
+				"size": "lg",
+				"variant": "plain",
+				"quote": "Monday planning used to mean rebuilding the roadmap in a spreadsheet. Now the Halcyon board is the roadmap, and the council’s housing officers follow the timeline as guests instead of emailing us for an update.",
+				"author": {
+					"name": "Sam Rivera",
+					"role": "Head of delivery",
+					"company": "Larkspur Housing Co-op"
+				},
+				"logo": {
+					"src": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 118 32%22%3E%3Cg fill=%22%2318181b%22%3E%3Cpath d=%22M0 27 10 5l10 22Z%22/%3E%3Ctext x=%2230%22 y=%2222%22 font-family=%22Inter, system-ui, sans-serif%22 font-size=%2217%22 font-weight=%22600%22 letter-spacing=%22-0.3%22%3ELarkspur%3C/text%3E%3C/g%3E%3C/svg%3E",
+					"alt": "",
+					"width": 118,
+					"height": 32
+				},
+				"source": {
+					"label": "Read how Larkspur plans with Halcyon",
+					"href": "https://example.com/customers/larkspur"
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "card",
+			"label": "Card",
+			"description": "Illustrative. The md card with a portrait, role and company: the building block for grids and rows.",
+			"props": {
+				"quote": "Guest access is what sold it. Our clients follow the same Halcyon timeline we do, so the Friday status email has quietly disappeared.",
+				"author": {
+					"name": "Maya Lindqvist",
+					"role": "Studio director",
+					"company": "Fernhill Architects",
+					"avatar": {
+						"src": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Crect width=%2296%22 height=%2296%22 fill=%22%23e4ddd3%22/%3E%3Ccircle cx=%2230%22 cy=%2274%22 r=%2246%22 fill=%22%23cbbba8%22/%3E%3Ccircle cx=%2272%22 cy=%2228%22 r=%2216%22 fill=%22%23f5f0ea%22/%3E%3C/svg%3E"
+					}
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "with-logo",
+			"label": "With logo",
+			"description": "Illustrative. The md card with the company’s logo above the quote.",
+			"props": {
+				"quote": "We run forty-two depots from one Halcyon board. Each site lead owns their lane on the timeline, and head office stopped asking for the weekly spreadsheet.",
+				"author": {
+					"name": "Daniel Osei",
+					"role": "Operations lead",
+					"company": "Brightwater Logistics",
+					"avatar": {
+						"src": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Crect width=%2296%22 height=%2296%22 fill=%22%23d6dde3%22/%3E%3Ccircle cx=%2270%22 cy=%2270%22 r=%2244%22 fill=%22%23aebbc6%22/%3E%3Ccircle cx=%2228%22 cy=%2230%22 r=%2214%22 fill=%22%23eef1f4%22/%3E%3C/svg%3E"
+					}
+				},
+				"logo": {
+					"src": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 142 32%22%3E%3Cg fill=%22%2318181b%22%3E%3Cpath d=%22M0 20a11 11 0 0 1 22 0Z%22/%3E%3Crect x=%220%22 y=%2223%22 width=%2222%22 height=%223%22 rx=%221.5%22/%3E%3Ctext x=%2230%22 y=%2222%22 font-family=%22Inter, system-ui, sans-serif%22 font-size=%2217%22 font-weight=%22600%22 letter-spacing=%22-0.3%22%3EBrightwater%3C/text%3E%3C/g%3E%3C/svg%3E",
+					"alt": "",
+					"width": 142,
+					"height": 32
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "no-avatar",
+			"label": "No avatar (initials)",
+			"description": "Illustrative. No portrait supplied, so the initials disc stands in.",
+			"props": {
+				"quote": "Moving a milestone used to mean updating three documents. Now we drag it once on the timeline and everyone sees the new date.",
+				"author": {
+					"name": "Tomás Ferreira",
+					"role": "Product manager",
+					"company": "Quayside Games"
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "no-company",
+			"label": "Dental clinic, no company",
+			"description": "Illustrative, from outside software: a patient’s parent with a role and no company.",
+			"props": {
+				"quote": "Our youngest used to dread check-ups. Dr Okafor let her hold the mirror and count her own teeth, and now she asks when the next visit is.",
+				"author": {
+					"name": "Priya Nair",
+					"role": "Parent of two patients"
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-quote",
+			"label": "Long quote (120 words)",
+			"description": "Illustrative. A two-paragraph, 120-word quote from a food bank, shown in full with a source link.",
+			"props": {
+				"quote": "We coordinate about ninety volunteers across three sites, and until last spring the rota lived in a shared spreadsheet that nobody trusted. Shifts were double-booked, drivers turned up to locked doors, and I spent most Sunday evenings on the phone untangling it.\n\nNow each site has its own board in Halcyon and the delivery rounds sit on one timeline. Volunteers join as guests, so they see their own shifts without a paid seat, and drivers check the whole week’s collections on their phones before they leave home. Sunday evenings are mine again. What I did not expect is how much calmer the Friday handover has become: everyone can see what is already covered, so nobody chases me for it.",
+				"author": {
+					"name": "Hannah Brooks",
+					"role": "Volunteer coordinator",
+					"company": "Riverside Food Bank"
+				},
+				"source": {
+					"label": "Read the full story",
+					"href": "https://example.com/stories/riverside"
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "short-quote",
+			"label": "Short quote",
+			"description": "Illustrative. A one-line quote; the card keeps its proportions.",
+			"props": {
+				"quote": "Our Monday meeting takes twenty minutes now.",
+				"author": {
+					"name": "Leah Kaplan",
+					"role": "Founder",
+					"company": "Kaplan & Wu Bookbinders"
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "large-card",
+			"label": "Large, card",
+			"description": "Illustrative. The lg size on the hairline card surface with a portrait.",
+			"props": {
+				"size": "lg",
+				"quote": "Halcyon is the first planning tool our engineers open without being asked. The roadmap is a board they already work in, not a slide someone updates the night before a review.",
+				"author": {
+					"name": "Inès Moreau",
+					"role": "Head of product",
+					"company": "Tessel",
+					"avatar": {
+						"src": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Crect width=%2296%22 height=%2296%22 fill=%22%23e4ddd3%22/%3E%3Ccircle cx=%2230%22 cy=%2274%22 r=%2246%22 fill=%22%23cbbba8%22/%3E%3Ccircle cx=%2272%22 cy=%2228%22 r=%2216%22 fill=%22%23f5f0ea%22/%3E%3C/svg%3E"
+					}
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "with-source",
+			"label": "With source link",
+			"description": "Illustrative. A source link beside the attribution, pointing at where the quote first appeared.",
+			"props": {
+				"quote": "We trialled four roadmap tools with clients in the room. Halcyon was the only one they could read without a walkthrough.",
+				"author": {
+					"name": "Ravi Menon",
+					"role": "Engineering manager",
+					"company": "Loom & Lathe"
+				},
+				"source": {
+					"label": "Read the full review",
+					"href": "https://example.com/reviews/loom-and-lathe"
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "plain-bakery",
+			"label": "Plain, bakery",
+			"description": "Illustrative, from outside software: the md size with no container, as it would sit on a bakery’s page.",
+			"props": {
+				"variant": "plain",
+				"quote": "We ordered the lemon and elderflower cake for sixty guests. It arrived on time, tall and perfectly level, and three people asked for the bakery’s name before the speeches.",
+				"author": {
+					"name": "Ellie Hart",
+					"role": "Wedding cake, June 2026",
+					"avatar": {
+						"src": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Crect width=%2296%22 height=%2296%22 fill=%22%23d6dde3%22/%3E%3Ccircle cx=%2270%22 cy=%2270%22 r=%2244%22 fill=%22%23aebbc6%22/%3E%3Ccircle cx=%2228%22 cy=%2230%22 r=%2214%22 fill=%22%23eef1f4%22/%3E%3C/svg%3E"
+					}
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "disclosure",
+			"label": "With disclosure",
+			"description": "Illustrative. A material connection disclosed under the attribution, as endorsement rules require.",
+			"props": {
+				"quote": "I plan six productions a year across three time zones. Halcyon’s timeline is the one view the whole crew reads the same way.",
+				"author": {
+					"name": "Jonah Weiss",
+					"role": "Freelance producer"
+				},
+				"disclosure": "Jonah received a free year of Halcyon Team for sharing this feedback."
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "RTL (Arabic)",
+			"description": "Illustrative Arabic quote with a source link, rendered under dir=\"rtl\"; the opening mark hangs on the right.",
+			"props": {
+				"quote": "كنا نعيد بناء خطة العمل في جدول بيانات كل يوم اثنين. الآن أصبحت لوحة Halcyon هي الخطة نفسها، ويتابع عملاؤنا الجدول الزمني بأنفسهم كضيوف.",
+				"author": {
+					"name": "ليلى حداد",
+					"role": "مديرة المشاريع",
+					"company": "دار النخيل للتصميم"
+				},
+				"source": {
+					"label": "اقرأ القصة كاملة",
+					"href": "https://example.com/ar/customers/nakheel"
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "cjk",
+			"label": "CJK (Japanese), large",
+			"description": "Illustrative Japanese quote at the lg size, rendered with lang=\"ja\" to check wrapping and the corner-bracket marks.",
+			"props": {
+				"size": "lg",
+				"variant": "plain",
+				"quote": "毎週月曜日にスプレッドシートでロードマップを作り直していました。今は Halcyon のボードがそのままロードマップになり、取引先もゲストとしてタイムラインを確認しています。",
+				"author": {
+					"name": "佐藤 美咲",
+					"role": "デリバリー責任者",
+					"company": "港北デザイン事務所"
+				}
+			},
+			"simulated": false
+		}
+	]
+}

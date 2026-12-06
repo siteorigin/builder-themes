@@ -1,0 +1,384 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Four figures with notes",
+			"description": "Halcyon's four headline figures in one row, each dated and linked to a methodology note.",
+			"props": {
+				"eyebrow": "Halcyon in numbers",
+				"title": "Four numbers, and how we counted them",
+				"description": "Each figure says what it measures and when. The notes underneath say where it came from.",
+				"stats": [
+					{
+						"value": "12,400",
+						"label": "Teams planning in Halcyon",
+						"context": "Paid workspaces on 30 June 2026",
+						"noteId": "teams"
+					},
+					{
+						"value": "99.95%",
+						"label": "Uptime in 2025",
+						"context": "Checked every minute from three regions",
+						"noteId": "uptime"
+					},
+					{
+						"value": "14",
+						"label": "p99 board load",
+						"context": "Boards up to 500 cards, April to June 2026",
+						"noteId": "latency",
+						"unit": "ms"
+					},
+					{
+						"value": "38%",
+						"label": "Fewer status meetings",
+						"context": "Survey of 212 team leads, May 2026",
+						"noteId": "survey"
+					}
+				],
+				"notes": [
+					{
+						"id": "teams",
+						"text": "Workspaces on a paid Team or Business plan at the end of 30 June 2026. Free Starter workspaces are not counted."
+					},
+					{
+						"id": "uptime",
+						"text": "Availability of the Halcyon web app from 1 January to 31 December 2025. Planned maintenance counts as downtime."
+					},
+					{
+						"id": "latency",
+						"text": "99th percentile time to first render of a board, measured in customers' browsers from 1 April to 30 June 2026."
+					},
+					{
+						"id": "survey",
+						"text": "Median change in weekly status meetings, the month before moving into Halcyon against the sixth month after. Self-reported by 212 team leads in May 2026; not independently verified."
+					}
+				]
+			}
+		},
+		{
+			"id": "split",
+			"label": "Split layout with intro",
+			"description": "A food bank's annual figures beside its heading, with a link to the full report under the description.",
+			"props": {
+				"layout": "split",
+				"eyebrow": "2025 annual report",
+				"title": "What your donations did last year",
+				"description": "Riverside Food Bank runs on gifts from about 900 local households. This is where they went.",
+				"stats": [
+					{
+						"value": "18,640",
+						"label": "Food parcels handed out",
+						"context": "January to December 2025",
+						"noteId": "parcels"
+					},
+					{
+						"value": "£6.20",
+						"label": "Average cost of a parcel",
+						"context": "Including food we bought, not donated stock",
+						"noteId": "cost"
+					},
+					{
+						"value": "412",
+						"label": "Volunteers on the rota",
+						"context": "Gave at least one shift in 2025"
+					},
+					{
+						"value": "91p",
+						"label": "Of every £1 spent on food",
+						"context": "The rest covers rent, vans and fuel",
+						"noteId": "cost"
+					}
+				],
+				"notes": [
+					{
+						"id": "parcels",
+						"text": "A parcel is three days of food for one household. Counted from our distribution log."
+					},
+					{
+						"id": "cost",
+						"text": "From our 2025 accounts, examined by an independent examiner in March 2026."
+					}
+				]
+			}
+		},
+		{
+			"id": "panel-grid",
+			"label": "Panel tone, two by two",
+			"description": "A dental clinic's waiting-time figures, two by two on a raised panel.",
+			"props": {
+				"layout": "grid",
+				"tone": "panel",
+				"eyebrow": "Harbour Dental",
+				"title": "How long you will wait, measured",
+				"description": "We publish these every quarter so you can plan your visit.",
+				"stats": [
+					{
+						"value": "6",
+						"label": "To a new-patient appointment",
+						"context": "Average, July to September 2026",
+						"noteId": "wait",
+						"unit": "days"
+					},
+					{
+						"value": "94%",
+						"label": "Appointments that started on time",
+						"context": "Within 10 minutes of the slot, July to September 2026",
+						"noteId": "wait"
+					},
+					{
+						"value": "1 in 3",
+						"label": "Check-ups booked online",
+						"context": "July to September 2026"
+					},
+					{
+						"value": "Same day",
+						"label": "Emergency appointments",
+						"context": "For patients who call before 10 a.m."
+					}
+				],
+				"notes": [
+					{
+						"id": "wait",
+						"text": "From our booking system, 1 July to 30 September 2026. Cancelled appointments are excluded."
+					}
+				]
+			}
+		},
+		{
+			"id": "inverted",
+			"label": "Inverted band",
+			"description": "Three Halcyon figures on a dark band.",
+			"props": {
+				"tone": "inverted",
+				"eyebrow": "Reliability",
+				"title": "The status page, summarised",
+				"description": "Numbers from our public status history. The notes say how each one is measured.",
+				"stats": [
+					{
+						"value": "99.95%",
+						"label": "Uptime in 2025",
+						"context": "Checked every minute from three regions",
+						"noteId": "uptime"
+					},
+					{
+						"value": "4",
+						"label": "Incidents over 15 minutes",
+						"context": "January to December 2025",
+						"noteId": "incidents"
+					},
+					{
+						"value": "11",
+						"label": "Median time to first update",
+						"context": "From alert to status page post, 2025",
+						"noteId": "incidents",
+						"unit": "min"
+					}
+				],
+				"notes": [
+					{
+						"id": "uptime",
+						"text": "Availability of the Halcyon web app from 1 January to 31 December 2025. Planned maintenance counts as downtime."
+					},
+					{
+						"id": "incidents",
+						"text": "Incidents that degraded boards, timelines or sign-in for any customer, as posted on the status page."
+					}
+				]
+			}
+		},
+		{
+			"id": "single",
+			"label": "Single figure",
+			"description": "One figure from a bakery, with no notes; a single figure sits beside its heading.",
+			"props": {
+				"eyebrow": "Dock Street Bakery",
+				"title": "Baked before you wake up",
+				"stats": [
+					{
+						"value": "1,200",
+						"label": "Loaves out of the oven by 6 a.m.",
+						"context": "Every weekday, from one wood-fired oven on Dock Street"
+					}
+				]
+			}
+		},
+		{
+			"id": "long-values",
+			"label": "Long values",
+			"description": "Values that run to words, and long labels and context lines.",
+			"props": {
+				"eyebrow": "Northgate Community Learning",
+				"title": "Ten years of evening classes across the borough's libraries and community halls",
+				"description": "A decade of courses for adults, run by volunteers and part-time tutors in eleven venues across the borough.",
+				"stats": [
+					{
+						"value": "1.2 million",
+						"label": "Of teaching attended since the first term in September 2016",
+						"context": "Class hours multiplied by the learners in the room, from the registers kept at every venue",
+						"noteId": "hours",
+						"unit": "learner-hours"
+					},
+					{
+						"value": "38,000",
+						"label": "Learners enrolled",
+						"context": "September 2016 to July 2026"
+					},
+					{
+						"value": "Eleven",
+						"label": "Venues",
+						"context": "Libraries and halls, July 2026"
+					},
+					{
+						"value": "£0",
+						"label": "Course fees for learners on benefits",
+						"context": "Since 2019"
+					}
+				],
+				"notes": [
+					{
+						"id": "hours",
+						"text": "Counted from class registers, which record attendance at the start of each session. Learners who left part-way through a term are counted for the sessions they attended, and sessions cancelled for weather or tutor illness are excluded from the total even when they were rescheduled later in the same term."
+					}
+				]
+			}
+		},
+		{
+			"id": "no-notes",
+			"label": "No notes",
+			"description": "Three figures from a community pool, with their context lines and no methodology notes.",
+			"props": {
+				"eyebrow": "Eastfield Lido",
+				"title": "The 2026 season",
+				"stats": [
+					{
+						"value": "96",
+						"label": "Days open",
+						"context": "31 May to 4 September 2026"
+					},
+					{
+						"value": "21°C",
+						"label": "Average water temperature",
+						"context": "Taken at 7 a.m. each morning"
+					},
+					{
+						"value": "2,140",
+						"label": "Children taught to swim",
+						"context": "Free lessons for under-11s, 2026 season"
+					}
+				]
+			}
+		},
+		{
+			"id": "many",
+			"label": "Eight figures",
+			"description": "Eight Halcyon figures wrap into two rows of four.",
+			"props": {
+				"eyebrow": "Halcyon in numbers",
+				"title": "Everything we measure in public",
+				"stats": [
+					{
+						"value": "12,400",
+						"label": "Teams",
+						"context": "Paid workspaces, 30 June 2026"
+					},
+					{
+						"value": "99.95%",
+						"label": "Uptime",
+						"context": "Calendar year 2025"
+					},
+					{
+						"value": "14",
+						"label": "p99 board load",
+						"context": "April to June 2026",
+						"unit": "ms"
+					},
+					{
+						"value": "38%",
+						"label": "Fewer status meetings",
+						"context": "Survey, May 2026"
+					},
+					{
+						"value": "3",
+						"label": "Hosting regions",
+						"context": "Frankfurt, Virginia, Sydney; 30 June 2026"
+					},
+					{
+						"value": "4",
+						"label": "Median support reply",
+						"context": "Business plan, 2025",
+						"unit": "h"
+					},
+					{
+						"value": "27",
+						"label": "Integrations",
+						"context": "Listed on 30 June 2026"
+					},
+					{
+						"value": "$12",
+						"label": "Team plan, per seat",
+						"context": "Monthly billing, 30 June 2026"
+					}
+				]
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left (Arabic)",
+			"description": "The default content in Arabic, laid out right to left.",
+			"props": {
+				"eyebrow": "هالسيون بالأرقام",
+				"title": "أربعة أرقام، وكيف حسبناها",
+				"description": "كل رقم يوضح ما يقيسه ومتى. والملاحظات أسفله تبين مصدره.",
+				"noteLabel": "ملاحظة",
+				"backLabel": "العودة إلى",
+				"notesLabel": "ملاحظات",
+				"stats": [
+					{
+						"value": "12,400",
+						"label": "فريق يخطط في هالسيون",
+						"context": "مساحات عمل مدفوعة في 30 يونيو 2026",
+						"noteId": "teams"
+					},
+					{
+						"value": "99.95%",
+						"label": "نسبة التشغيل في 2025",
+						"context": "فحص كل دقيقة من ثلاث مناطق",
+						"noteId": "uptime"
+					},
+					{
+						"value": "14",
+						"label": "زمن تحميل اللوحة (p99)",
+						"context": "لوحات حتى 500 بطاقة، أبريل إلى يونيو 2026",
+						"unit": "ms"
+					},
+					{
+						"value": "38%",
+						"label": "اجتماعات حالة أقل",
+						"context": "استطلاع 212 من قادة الفرق، مايو 2026"
+					}
+				],
+				"notes": [
+					{
+						"id": "teams",
+						"text": "مساحات العمل على خطة مدفوعة في نهاية 30 يونيو 2026. لا تُحتسب المساحات المجانية."
+					},
+					{
+						"id": "uptime",
+						"text": "توفر تطبيق هالسيون من 1 يناير إلى 31 ديسمبر 2025. الصيانة المخطط لها تُحتسب توقفًا."
+					}
+				]
+			}
+		},
+		{
+			"id": "empty",
+			"label": "Empty",
+			"description": "No figures: the component renders nothing.",
+			"props": {
+				"title": "Halcyon in numbers",
+				"stats": []
+			}
+		}
+	]
+}

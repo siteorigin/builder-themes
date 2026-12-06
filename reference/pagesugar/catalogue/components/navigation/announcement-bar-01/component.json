@@ -1,0 +1,285 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_announcement_bar_01",
+	"slug": "announcement-bar-01",
+	"aliases": [],
+	"title": "Announcement bar",
+	"description": "A thin band above the site header with one short message, an optional badge and link, an optional dismiss button remembered per message id, and an expiry the server can decide.",
+	"version": "1.0.1",
+	"status": "published",
+	"publishedAt": "2026-09-30T23:47:36Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 110,
+	"primaryCategoryId": "navigation",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "section",
+	"coverageIds": ["C018"],
+	"tags": ["announcement", "banner", "top-bar", "notice", "dismissible"],
+	"search": {
+		"useCases": [
+			"Announce a release, event or policy change above the site header",
+			"Show a maintenance or service notice that expires on its own",
+			"A dismissible promotion that stays hidden once a visitor closes it"
+		],
+		"synonyms": [
+			"announcement banner",
+			"top banner",
+			"site banner",
+			"notification bar",
+			"promo bar",
+			"hello bar",
+			"sitewide notice"
+		],
+		"features": [
+			"Dismissal remembered per message id in localStorage, hidden before its markup paints on reload",
+			"Expiry decided on the server from a supplied request time, never Date.now during SSR",
+			"Sentence centred on the band by a spacer that mirrors the dismiss button",
+			"Arrow joined to the link's last word so it never wraps alone",
+			"Focus moves to the next focusable element on dismiss",
+			"Neutral, blue and amber palettes through six colour tokens",
+			"No runtime dependencies"
+		]
+	},
+	"source": {
+		"entry": "source/AnnouncementBar.svelte",
+		"files": ["source/AnnouncementBar.svelte"],
+		"roles": {
+			"source/AnnouncementBar.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/announcement-bar-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Supply a stable message id, the message and an optional link; place the bar above your site header. Dismissal is stored in localStorage and expiry is checked against the now prop. The bar does not fetch or schedule announcements, track views or clicks, or rotate several messages, and it does not set cookies itself: do that in onDismiss if the server should stop rendering it.",
+		"example": "<script lang=\"ts\">\n\timport AnnouncementBar from '$lib/components/announcement-bar-01/AnnouncementBar.svelte';\n\n\tlet { data } = $props();\n</script>\n\n{#if !data.announcementDismissed}\n\t<AnnouncementBar\n\t\tid=\"spring-release\"\n\t\tbadge=\"New\"\n\t\tmessage=\"Version 3 ships on 14 October.\"\n\t\tlink={{ label: 'Read the release notes', href: '/changelog' }}\n\t\texpiresAt=\"2026-11-01T00:00:00Z\"\n\t\tnow={data.now}\n\t\tonDismiss={(id) => {\n\t\t\tdocument.cookie = `announcement-dismissed=${encodeURIComponent(id)}; path=/; max-age=31536000; samesite=lax`;\n\t\t}}\n\t/>\n{/if}",
+		"requiredProps": ["id", "message"],
+		"limitations": [
+			"Before hydration the dismiss button does nothing; the message and link work without JavaScript.",
+			"A bar dismissed on an earlier visit is hidden before its markup is parsed by a small inline script placed ahead of it. A Content Security Policy that forbids inline scripts blocks it, and the bar then hides only after hydration; read a cookie set in onDismiss on the server and skip rendering to avoid that.",
+			"Without the now prop (or with an unparseable one), an expired bar is rendered by the server and removed after hydration. Expiry is checked against one moment: a page left open does not hide the bar when the deadline passes.",
+			"Dismissal is per browser (localStorage key announcement-bar:dismissed:<id>); it does not follow a signed-in person across devices.",
+			"One message only; the link label is kept whole with its arrow and wraps inside itself only when it is longer than the line."
+		]
+	},
+	"props": [
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "Stable message id, used as the dismissal key. Change it, on the same instance or a new one, to show a new announcement to people who dismissed the last one."
+		},
+		{
+			"name": "message",
+			"type": "string",
+			"required": true,
+			"description": "The announcement text, ideally one sentence under about 90 characters. Wraps rather than truncates."
+		},
+		{
+			"name": "link",
+			"type": "{ label: string; href: string }",
+			"required": false,
+			"description": "Optional link after the message, with a trailing arrow. The label must make sense out of context."
+		},
+		{
+			"name": "badge",
+			"type": "string",
+			"required": false,
+			"description": "Short label in a filled pill before the message, such as \"New\". Ignored when leading is given."
+		},
+		{
+			"name": "leading",
+			"type": "Snippet",
+			"required": false,
+			"description": "Badge or icon markup before the message, sitting on the first line. Replaces badge."
+		},
+		{
+			"name": "dismissible",
+			"type": "boolean",
+			"required": false,
+			"default": "true",
+			"description": "Shows the dismiss button and remembers dismissal per id. False for notices that should stay until they expire."
+		},
+		{
+			"name": "expiresAt",
+			"type": "string",
+			"required": false,
+			"description": "ISO timestamp after which the bar is not rendered. Compared with now, never with Date.now during SSR."
+		},
+		{
+			"name": "now",
+			"type": "string",
+			"required": false,
+			"description": "Request time from the server (ISO) for the expiry check. Omitted, expiry is checked after hydration."
+		},
+		{
+			"name": "onDismiss",
+			"type": "(id: string) => void",
+			"required": false,
+			"description": "Called after dismissal with the message id, for example to set a cookie so the server can skip rendering."
+		},
+		{
+			"name": "align",
+			"type": "'center' | 'start'",
+			"required": false,
+			"default": "'center'",
+			"description": "Where the sentence sits from the sm breakpoint up. Below it the text always starts at the gutter so it keeps the width."
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"required": false,
+			"default": "'Announcement'",
+			"description": "Accessible name of the region. Translate for other languages."
+		},
+		{
+			"name": "dismissLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Dismiss announcement'",
+			"description": "Accessible name of the dismiss button. Translate for other languages."
+		}
+	],
+	"customization": {
+		"summary": "Change content through props and the leading snippet, retone through six --announcement-bar-* variables on any ancestor, and edit the grid columns in the source for a different width or control size.",
+		"guide": [
+			"Colours: set --announcement-bar-surface, -ink, -muted, -accent, -on-accent and -hairline on an ancestor. Keep ink and accent on surface at 4.5:1 or better, and on-accent on accent at 4.5:1; the dismiss hover fill is mixed from ink.",
+			"Brand band: a mid-tone brand colour works as the surface with white ink and accent, as the blue palette shows; a pale tint wants dark ink, as in the amber palette.",
+			"On a dark page: keep the default dark surface and set --announcement-bar-hairline to rgb(255 255 255 / 0.12) so the band still separates from a dark header below it.",
+			"Alignment: align=\"start\" lines the sentence up with a left-aligned header; center balances it with a spacer the width of the dismiss button.",
+			"Width: content is capped at max-w-7xl with the page gutters (px-4 sm:px-6 lg:px-8); match your header. A normal sentence is capped at max-w-4xl; a message and link over 110 characters are set as a 36em paragraph with one start edge. Change the threshold in the long constant.",
+			"Server-side dismissal: in onDismiss set a cookie with the id, read it in your root layout's load and skip rendering the bar. Pass now={new Date().toISOString()} from the same load for expiry.",
+			"Links: link.href is rendered as given; the label reads as a destination (\"Read the release notes\"), not \"Click here\"."
+		],
+		"tokens": [
+			{
+				"key": "surface",
+				"publicVariable": "--announcement-bar-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".announcement-bar"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--announcement-bar-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".announcement-bar"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--announcement-bar-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".announcement-bar"
+				}
+			},
+			{
+				"key": "accent",
+				"publicVariable": "--announcement-bar-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".announcement-bar"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--announcement-bar-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".announcement-bar"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--announcement-bar-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".announcement-bar"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue",
+				"overrides": {
+					"light": {
+						"surface": "#1d4ed8",
+						"ink": "#ffffff",
+						"muted": "#dbeafe",
+						"accent": "#ffffff",
+						"onAccent": "#1d4ed8",
+						"hairline": "#ffffff29"
+					}
+				}
+			},
+			{
+				"id": "amber",
+				"label": "Amber",
+				"overrides": {
+					"light": {
+						"surface": "#fde68a",
+						"ink": "#451a03",
+						"muted": "#78350f",
+						"accent": "#451a03",
+						"onAccent": "#fef3c7",
+						"hairline": "#451a0324"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"Rendered as a section named by label (\"Announcement\"), so it is a region landmark. It is not role=alert or a live region, because it is present on load.",
+			"The dismiss button is named by dismissLabel (\"Dismiss announcement\"); its icon is hidden from assistive technology.",
+			"On dismiss, focus moves to the first element after the bar that accepts focus (usually a skip link or the header brand), skipping disabled, inert and hidden elements, else to the nearest one before it. A page with no other focusable element has nowhere to send it.",
+			"Link text must make sense out of context; that is the consumer's responsibility. The trailing arrow and the separator dot are decorative.",
+			"The link and the dismiss button show a 2 px focus outline in the accent colour with a 2 px offset; the dismiss button's hit area is 44 px square.",
+			"The collapse on dismiss runs 160 ms on the exit curve and is instant under prefers-reduced-motion.",
+			"Set lang and dir on the page (or an ancestor) for other languages, and translate label and dismissLabel."
+		],
+		"knownLimitations": [
+			"The dismiss button has no effect until JavaScript has run.",
+			"A strict Content Security Policy blocks the inline script that hides a previously dismissed bar before first paint."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

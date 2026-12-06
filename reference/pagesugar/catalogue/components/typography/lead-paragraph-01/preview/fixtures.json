@@ -1,0 +1,122 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Under a page title",
+			"description": "A one-sentence lead at the default size and muted tone, between a page title and the body copy it introduces.",
+			"props": {
+				"eyebrow": "Guest access",
+				"title": "Bring clients into the plan without buying them a seat.",
+				"text": "Guests read the roadmap, comment on milestones and follow the dates that affect them, without taking a seat.",
+				"body": "Invite a guest from the share menu on any board. They get a link by email, see only the boards you share with them, and lose access in one click when the project ends. Guests are free on every plan, Starter included."
+			}
+		},
+		{
+			"id": "centered",
+			"label": "Centred under a hero",
+			"description": "A two-line lead at the xl size, centred under a hero headline, with --lead-paragraph-measure shortened to 22em. Centring also centres the measure and balances the lines.",
+			"props": {
+				"size": "xl",
+				"align": "center",
+				"scene": "hero",
+				"title": "Plan the quarter on one timeline.",
+				"text": "Boards, milestones and dependencies share one timeline.",
+				"measure": "22em"
+			}
+		},
+		{
+			"id": "variations",
+			"label": "Sizes and tones",
+			"description": "The same lead at lg and xl, in the muted tone (the default) and in the surrounding text colour.",
+			"props": {
+				"text": "Guests can read the roadmap and comment on milestones without taking a seat.",
+				"rows": [
+					{
+						"label": "lg · muted",
+						"note": "18 · 20 px, the default"
+					},
+					{
+						"label": "xl · muted",
+						"note": "20 · 24 px",
+						"size": "xl"
+					},
+					{
+						"label": "lg · default",
+						"note": "Surrounding text colour",
+						"tone": "default"
+					}
+				]
+			}
+		},
+		{
+			"id": "long-lead",
+			"label": "Long lead",
+			"description": "A ninety-word lead that wraps to about eight lines on desktop and twelve on a phone; the measure holds and the last line keeps more than one word.",
+			"props": {
+				"title": "How Halcyon counts seats",
+				"text": "Every plan is priced per seat, and a seat is anyone who can create or edit work: boards, milestones, timelines and the dependencies between them. Starter is free for up to three people. Team is $12 and Business is $24 per seat each month, billed for the seats in use on the day the invoice is drawn. Guests who only read and comment are never counted, so you can bring in clients, contractors and auditors for as long as a project runs without moving to a larger plan.",
+				"body": "Add or remove seats at any time from Settings, Billing. The next invoice is prorated to the day."
+			}
+		},
+		{
+			"id": "bakery",
+			"label": "Bakery, retoned",
+			"description": "A neighbourhood bakery's ordering page on a cream background, with the muted tone set to a warm brown through --lead-paragraph-muted.",
+			"props": {
+				"scene": "cream",
+				"eyebrow": "Saturday bake",
+				"title": "Sourdough out of the oven at 7 every Saturday.",
+				"text": "Order by Thursday evening and pick up your loaf at the counter any time before 11 on Saturday.",
+				"body": "We bake a country white, a seeded rye and a spelt loaf. Pay when you collect. If your plans change, call us before 5pm on Friday and we will cancel the order."
+			}
+		},
+		{
+			"id": "on-dark",
+			"label": "On a dark band",
+			"description": "No tokens set: the lead and its muted tone come from the dark band's text colour.",
+			"props": {
+				"scene": "dark",
+				"size": "xl",
+				"eyebrow": "Pricing",
+				"title": "Starter is free for three people.",
+				"text": "Team is $12 and Business is $24 per seat each month. Guests are free on every plan."
+			}
+		},
+		{
+			"id": "unbroken-token",
+			"label": "Unbroken token",
+			"description": "A lead holding a long export file name in a 320 px column; the name wraps instead of scrolling.",
+			"props": {
+				"column": "narrow",
+				"title": "Your export is ready",
+				"text": "Download roadmap_q3_guest_timeline_export_2026_09_30_final_review.csv from the email link; it expires in a week."
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "An Arabic lead under an Arabic title, start-aligned, so it sits on the right edge with its tracking removed and its measure tightened to 24em.",
+			"props": {
+				"dir": "rtl",
+				"lang": "ar",
+				"eyebrow": "وصول الضيوف",
+				"title": "أشرك عملاءك في الخطة دون أن تشتري لهم مقعدًا.",
+				"text": "يستطيع الضيوف قراءة خريطة الطريق والتعليق على المراحل ومتابعة المواعيد التي تخصّهم، ولا يُحتسبون أبدًا ضمن مقاعدك.",
+				"body": "ادعُ ضيفًا من قائمة المشاركة في أي لوحة. يصله رابط بالبريد الإلكتروني، ولا يرى إلا اللوحات التي تشاركها معه، ويفقد الوصول بنقرة واحدة عند انتهاء المشروع."
+			}
+		},
+		{
+			"id": "cjk",
+			"label": "Japanese",
+			"description": "A Japanese lead that breaks at phrase boundaries rather than mid-word, with no Latin tracking.",
+			"props": {
+				"lang": "ja",
+				"eyebrow": "ゲストアクセス",
+				"title": "席を増やさずに、クライアントを計画に招待できます。",
+				"text": "ゲストはロードマップを閲覧し、マイルストーンにコメントし、自分に関わる日程を追うことができます。ゲストが席数に数えられることはありません。"
+			}
+		}
+	]
+}

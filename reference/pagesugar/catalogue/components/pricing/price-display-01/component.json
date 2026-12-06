@@ -1,0 +1,232 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_price_display_01",
+	"slug": "price-display-01",
+	"aliases": [],
+	"title": "Price display",
+	"description": "One price, formatted from a number with Intl.NumberFormat for an explicit locale and currency, with an optional From prefix, billing unit and tax qualifier on the amount's baseline, and one full phrase for screen readers.",
+	"version": "1.0.2",
+	"status": "published",
+	"publishedAt": "2026-09-30T16:06:18Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 110,
+	"primaryCategoryId": "pricing",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "control",
+	"coverageIds": ["C083"],
+	"tags": ["pricing", "price", "currency", "intl", "number-format", "billing"],
+	"search": {
+		"useCases": [
+			"Show a plan's monthly price in a pricing card from a number rather than a pre-formatted string",
+			"Format euro, yen or riyal prices in the right order for the visitor's locale",
+			"Show a From price with a tax qualifier on a product tile or rate card",
+			"Show a free plan as Free instead of $0"
+		],
+		"synonyms": [
+			"price",
+			"price tag",
+			"amount",
+			"currency format",
+			"money",
+			"cost",
+			"rate",
+			"plan price"
+		],
+		"features": [
+			"Formats with Intl.NumberFormat for the locale and ISO currency you pass, so the server and browser agree",
+			"Symbol position, separators and digits come from the locale: 49,50 € in German, ￥1,500 in Japanese",
+			"Currency symbol set small and raised to the cap height at md and lg, so the number leads",
+			"Unit and qualifiers sit on the amount's baseline and wrap as whole groups",
+			"'auto' drops .00 from whole amounts; zero-decimal currencies such as JPY never show decimals",
+			"Optional freeLabel for a zero amount",
+			"One visually hidden phrase, such as \"From 20 British pounds per user per month\", for screen readers",
+			"Inherits colour from its container; --price-display-accent colours the amount"
+		]
+	},
+	"source": {
+		"entry": "source/PriceDisplay.svelte",
+		"files": ["source/PriceDisplay.svelte"],
+		"roles": {
+			"source/PriceDisplay.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/price-display-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass a number, an ISO 4217 currency and a locale, plus optional unit, prefix and qualifier text. It renders one inline price lockup. It does not convert currencies, calculate tax, detect the visitor's locale or take payment; the amount is a display value only.",
+		"example": "<script lang=\"ts\">\n\timport PriceDisplay from '$lib/components/price-display-01/PriceDisplay.svelte';\n</script>\n\n<PriceDisplay amount={12} currency=\"USD\" locale=\"en-US\" unit=\"per seat per month\" size=\"lg\" />\n\n<PriceDisplay\n\tamount={20}\n\tcurrency=\"GBP\"\n\tlocale=\"en-GB\"\n\tprefix=\"From\"\n\tunit=\"per user per month\"\n\tqualifier=\"excl. VAT\"\n/>",
+		"requiredProps": ["amount", "currency", "locale"],
+		"limitations": [
+			"Formatting comes from the JavaScript engine's ICU data, and ECMA-402 lets engines differ. Spaces are pinned so the commonest difference (which no-break space) cannot change the bytes, but server and browser only print identical output when their locale data agrees on symbols, digits and bidi marks; current Node and evergreen browsers agree on every fixture here.",
+			"A locale the engine does not support falls back to 'en' rather than the host's default. A malformed currency code shows the number followed by the code; a well-formed but unknown three-letter code is shown as the code itself (for example ZZZ 12).",
+			"A non-finite amount (NaN or Infinity, usually a failed calculation) renders as an em dash instead of a formatted price.",
+			"The raised symbol is tuned for fonts whose cap height is about 0.72 em (Inter and most neo-grotesques). A serif or condensed face may want the align value in the SIZES map adjusted.",
+			"fractionDigits={0} rounds (12.5 shows as 13). Use it only for amounts that are whole or where rounding is acceptable.",
+			"Unit and qualifier are plain text read as written. Write them in words (\"per month\", not \"/mo\") so screen readers do not say \"slash\".",
+			"There is no separate dark mode: the price follows the text colour of its container."
+		]
+	},
+	"props": [
+		{
+			"name": "amount",
+			"type": "number",
+			"required": true,
+			"description": "Amount in major units, e.g. 12.5. Display only; never parsed back or charged."
+		},
+		{
+			"name": "currency",
+			"type": "string",
+			"required": true,
+			"description": "ISO 4217 code such as 'USD', 'EUR' or 'JPY'. A malformed code falls back to the plain number followed by the code."
+		},
+		{
+			"name": "locale",
+			"type": "string",
+			"required": true,
+			"description": "BCP 47 locale for Intl.NumberFormat, e.g. 'en-GB'. Required so server and browser format alike; the visitor's locale is never detected, and an unsupported locale falls back to 'en'."
+		},
+		{
+			"name": "unit",
+			"type": "string",
+			"required": false,
+			"description": "Billing unit after the amount, e.g. 'per month' or 'per seat per month'."
+		},
+		{
+			"name": "prefix",
+			"type": "string",
+			"required": false,
+			"description": "Qualifier before the amount, e.g. 'From' or 'Starting at'."
+		},
+		{
+			"name": "qualifier",
+			"type": "string",
+			"required": false,
+			"description": "Qualifier after the unit, e.g. 'excl. VAT' or 'billed annually'."
+		},
+		{
+			"name": "freeLabel",
+			"type": "string",
+			"required": false,
+			"description": "Shown in place of the amount when it is zero, e.g. 'Free'. Omitted or blank, zero is formatted like any other amount."
+		},
+		{
+			"name": "fractionDigits",
+			"type": "0 | 2 | 'auto'",
+			"required": false,
+			"default": "'auto'",
+			"description": "'auto' drops .00 from whole amounts and keeps minor units otherwise; 2 always shows the currency's minor units (none for JPY); 0 rounds to whole units."
+		},
+		{
+			"name": "size",
+			"type": "'sm' | 'md' | 'lg'",
+			"required": false,
+			"default": "'md'",
+			"description": "Visual scale: sm (18 px) sits in a line of text, md (36 px) in a comparison row, lg (48 to 60 px) in a plan card. From md up the currency symbol is set small and raised."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes on the root span, for margins or alignment."
+		}
+	],
+	"customization": {
+		"summary": "Pick size and fractionDigits through props. The price inherits its container's text colour; --price-display-accent colours the amount, --price-display-ink and --price-display-muted retone the amount and notes. Edit the SIZES map to change the scale.",
+		"guide": [
+			"Colour: by default the amount is the surrounding text colour and the notes a 72% mix of it, so the price works in a white card, on a dark band or on a cream page without changes. The mix clears 4.5:1 only when the surrounding colour is strong (about 7:1 or better, such as zinc-900 on white); on a softer text colour set --price-display-muted.",
+			"Accent: set --price-display-accent for a brand-coloured amount and check it against every background it sits on: 3:1 for md and lg, 4.5:1 at sm and for the md symbol. #2563eb clears white, cream and zinc-950 at lg.",
+			"Dark or tinted page: set the container's text colour (text-zinc-50 on bg-zinc-950, or a warm brown on cream) and the price follows. Set --price-display-muted only if the notes need a different tone, and check it clears 4.5:1.",
+			"Sizes: the SIZES map at the top of the script holds each size's amount, symbol and note classes as complete Tailwind strings. Change a step there; keep the tracking tightening as the size grows.",
+			"Raised symbol: md and lg set the symbol at 0.5em with vertical-align 0.72em so its top meets the digits' cap height. For a font with a different cap height, adjust 0.72em; for a full-size symbol, clear the symbol string.",
+			"Copy: write the unit and qualifier in the page's language and in words. For a free plan, pass freeLabel and a unit that reads with it (\"Free for up to three people\").",
+			"Alignment: the root is an inline-flex row. Pass class=\"justify-end\" to right-align in a price list, or wrap it in a block element."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--price-display-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".price-display"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--price-display-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".price-display"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--price-display-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".price-display"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Inherited colour",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "accent",
+				"label": "Accent amount",
+				"overrides": {
+					"light": {
+						"accent": "#2563eb"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"Renders inline spans, not a heading or a paragraph; place it inside your own heading, paragraph or card structure.",
+			"The visual fragments are aria-hidden and a visually hidden span carries the whole price as one phrase, e.g. \"From 20 British pounds per user per month billed annually, excl. VAT\", using the locale's spoken currency name. aria-label is not used because it is not allowed on a generic span.",
+			"Unit and qualifier text default to a 72% mix of the surrounding colour: about 8:1 for zinc-950 on white and 10:1 for zinc-50 on zinc-950. A weaker surrounding colour drops the mix below 4.5:1 (#767676 on white gives about 2.7:1), so set --price-display-muted there.",
+			"The amount never wraps between the symbol and the number; the unit and qualifier wrap as whole groups on narrow widths.",
+			"The amount is isolated for bidirectional text, so in a right-to-left page the number and currency keep the locale's order.",
+			"The spoken phrase is in the language of the page. When the price is in a different language from its surroundings, set lang (and dir for Arabic or Hebrew) on an ancestor so screen readers pronounce it correctly."
+		],
+		"knownLimitations": [
+			"Screen readers read the unit and qualifier exactly as written, so abbreviations such as \"excl.\" or \"/mo\" are read literally.",
+			"Text copied from the page includes the visual fragments, not the spoken phrase."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

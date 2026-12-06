@@ -1,0 +1,289 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_pricing_comparison_table_01",
+	"slug": "pricing-comparison-table-01",
+	"aliases": [],
+	"title": "Pricing comparison table",
+	"description": "A feature matrix comparing two to five plans across grouped rows. Every cell is included, not included, limited with a note, or a written value, and the highlighted plan runs as one band from header to last row.",
+	"version": "1.1.0",
+	"status": "published",
+	"publishedAt": "2026-09-30T17:38:52Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 210,
+	"primaryCategoryId": "pricing",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "section",
+	"coverageIds": ["C087"],
+	"tags": ["pricing", "plans", "comparison", "table", "feature-matrix"],
+	"search": {
+		"useCases": [
+			"Compare plan features row by row under a pricing grid",
+			"Show which membership or service package includes what",
+			"Answer procurement and security questions per plan in one table",
+			"Compare your product against competitors, with a reason where one falls short"
+		],
+		"synonyms": [
+			"feature comparison table",
+			"plan comparison",
+			"pricing matrix",
+			"compare plans",
+			"feature-matrix",
+			"competitor comparison"
+		],
+		"features": [
+			"Native table with a caption, column and row headers, and row groups",
+			"Included, not included (optionally with a reason), limited and written values, each with a text equivalent",
+			"Highlighted plan held as one raised column band, named in text as well as colour",
+			"Plan row sticks to the page from lg; below lg the table scrolls sideways with the feature column held in place",
+			"Nine CSS variables retone the accent, text, hairlines, surfaces and sticky offset"
+		]
+	},
+	"source": {
+		"entry": "source/PricingComparisonTable.svelte",
+		"files": ["source/PricingComparisonTable.svelte"],
+		"roles": {
+			"source/PricingComparisonTable.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/pricing-comparison-table-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Presentational only: renders the plans and feature rows you pass, in the order of plans, with ordinary links for each plan's action. It does not compute eligibility or recommendations, switch billing periods or currencies, or check that feature claims match your product. No runtime packages beyond Svelte and Tailwind CSS, no client JavaScript required.",
+		"example": "<!-- Illustrative content: replace example plans, claims and links before publishing. -->\n<script lang=\"ts\">\n\timport PricingComparisonTable, {\n\t\ttype ComparisonGroup,\n\t\ttype ComparisonPlan\n\t} from '$lib/components/pricing-comparison-table-01/PricingComparisonTable.svelte';\n\n\tconst plans: ComparisonPlan[] = [\n\t\t{ id: 'starter', label: 'Starter', price: '$0', cta: { label: 'Start free', href: '/signup?plan=starter' } },\n\t\t{ id: 'team', label: 'Team', price: '$12', period: 'per seat per month', cta: { label: 'Try Team', href: '/signup?plan=team' }, highlighted: true }\n\t];\n\n\tconst groups: ComparisonGroup[] = [\n\t\t{\n\t\t\tlabel: 'Planning',\n\t\t\trows: [\n\t\t\t\t{ feature: 'Timelines', values: { starter: false, team: true } },\n\t\t\t\t{ feature: 'Single sign-on', values: { starter: { excluded: 'Google sign-in only' }, team: true } },\n\t\t\t\t{ feature: 'Version history', values: { starter: '30 days', team: '1 year' } },\n\t\t\t\t{ feature: 'Guest seats', values: { starter: false, team: { limited: 'Up to 10 guests' } } }\n\t\t\t]\n\t\t}\n\t];\n</script>\n\n<PricingComparisonTable title=\"Compare plans\" {plans} {groups} />",
+		"requiredProps": ["plans", "groups", "title"],
+		"limitations": [
+			"Display only: prices are strings and are never parsed, totalled or converted.",
+			"No billing-period or currency switch; render a second table or swap the data yourself.",
+			"Below the lg breakpoint the table scrolls sideways inside its region. For phones, a stacked presentation of the same data (pattern C088) reads better than a wide table.",
+			"The sticky plan row works from lg, where the table is not inside a scroll container. If your page has a fixed header, set --pricing-comparison-table-sticky-top to its height.",
+			"Cells with no value for a plan render the notListed label, not the excluded mark. With no plans or no rows, only the heading and description render.",
+			"Light appearance by default. The tokens retone it for a dark or tinted page, but no dark mode is declared."
+		]
+	},
+	"props": [
+		{
+			"name": "plans",
+			"type": "ComparisonPlan[]",
+			"required": true,
+			"description": "Plan columns in display order: { id, label, price?, period?, cta?: { label, href }, highlighted? }. Column order always follows this array, whatever the key order in each row's values."
+		},
+		{
+			"name": "groups",
+			"type": "ComparisonGroup[]",
+			"required": true,
+			"description": "Feature rows grouped under a label: { label, rows: { feature, description?, values } [] }. values is keyed by plan id; each value is true, false, a string, { limited: string } or { excluded: string } (not included, with the reason or the alternative). Group labels are hidden when there is only one group; empty groups are skipped."
+		},
+		{
+			"name": "title",
+			"type": "string",
+			"required": true,
+			"description": "Section heading text."
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"required": false,
+			"description": "Optional introductory paragraph under the heading."
+		},
+		{
+			"name": "eyebrow",
+			"type": "string",
+			"required": false,
+			"description": "Optional short label set small and uppercase above the heading."
+		},
+		{
+			"name": "headingLevel",
+			"type": "2 | 3 | 4 | 5",
+			"required": false,
+			"default": "2",
+			"description": "Level of the section heading."
+		},
+		{
+			"name": "labels",
+			"type": "Partial<ComparisonLabels>",
+			"required": false,
+			"default": "{ included: 'Included', excluded: 'Not included', limited: 'Limited', notListed: 'Not listed', scrollHint: 'Scroll sideways to compare every plan' }",
+			"description": "Text equivalents for the marks, the missing-value text and the scroll hint. Pass only the keys you want to change."
+		},
+		{
+			"name": "stickyHeader",
+			"type": "boolean",
+			"required": false,
+			"default": "true",
+			"description": "Keep the plan-name row in view while the page scrolls past the table, from the lg breakpoint. Prices and links scroll with the table."
+		},
+		{
+			"name": "highlightLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Recommended'",
+			"description": "Text shown above the highlighted plan's name, so the highlight is named in text and not only by the band. Keep it factual: 'Recommended' or 'Best for growing teams', not a popularity claim you cannot support. Below lg it also leads the scroll hint, paired with the plan name, because the highlighted column may start off screen."
+		},
+		{
+			"name": "caption",
+			"type": "string",
+			"required": false,
+			"description": "Visually hidden table caption, which also names the scroll region. Defaults to the title."
+		},
+		{
+			"name": "footnotes",
+			"type": "string[]",
+			"required": false,
+			"default": "[]",
+			"description": "Notes set small under the table: one note as a paragraph, several as a numbered list."
+		}
+	],
+	"customization": {
+		"summary": "Change content through props, retone the section through CSS variables (accent, on-accent, ink, muted, hairline, control border, surface, band and sticky offset), and edit Tailwind classes in the source for spacing or column widths.",
+		"guide": [
+			"Accent: set --pricing-comparison-table-accent and --pricing-comparison-table-on-accent together. The accent fills the highlighted plan's link and draws the check and limited marks, the highlight label and the focus ring.",
+			"Text: --pricing-comparison-table-ink sets the title, plan names, prices, feature names and values; --pricing-comparison-table-muted sets the description, periods, feature notes, the not-included mark and its reason, 'Not listed' and the footnotes.",
+			"Boundaries: --pricing-comparison-table-hairline draws the row rules and the band's outline; --pricing-comparison-table-control-border outlines the secondary links.",
+			"Surfaces: --pricing-comparison-table-surface fills the sticky header and the held feature column, so set it to your page background. --pricing-comparison-table-band fills the highlighted column.",
+			"Dark page retone: surface #09090b, band #18181b, ink #fafafa, muted #a1a1aa, hairline rgb(255 255 255 / 0.1), control-border rgb(255 255 255 / 0.2), accent #fafafa, on-accent #18181b. usage.md has the snippet.",
+			"Sticky header: if your site has a fixed header, set --pricing-comparison-table-sticky-top to its height (for example 4rem) so the plan row stops beneath it. Pass stickyHeader={false} to turn it off.",
+			"Links: replace each cta.href with your real signup, checkout or contact route. Keep labels short; plan columns are narrow on tablets.",
+			"Labels: pass labels to rename the marks for your trade, for example { included: 'Covered', excluded: 'Not covered' } for a clinic.",
+			"Columns: the feature column is w-34, sm:w-48 and lg:w-[30%] on the first col element; plan columns share the rest equally, at least 9rem each on phones and 10rem from sm."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--pricing-comparison-table-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".pricing-comparison-table"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--pricing-comparison-table-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".pricing-comparison-table"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--pricing-comparison-table-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".pricing-comparison-table"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--pricing-comparison-table-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".pricing-comparison-table"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--pricing-comparison-table-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".pricing-comparison-table"
+				}
+			},
+			{
+				"key": "controlBorder",
+				"publicVariable": "--pricing-comparison-table-control-border",
+				"localVariable": "--_control-border",
+				"targets": {
+					"light": ".pricing-comparison-table"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--pricing-comparison-table-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".pricing-comparison-table"
+				}
+			},
+			{
+				"key": "band",
+				"publicVariable": "--pricing-comparison-table-band",
+				"localVariable": "--_band",
+				"targets": {
+					"light": ".pricing-comparison-table"
+				}
+			},
+			{
+				"key": "stickyTop",
+				"publicVariable": "--pricing-comparison-table-sticky-top",
+				"localVariable": "--_sticky-top",
+				"targets": {
+					"light": ".pricing-comparison-table"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8",
+						"onAccent": "#ffffff"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"A native table with a visually hidden caption, a column header per plan (scope=col) holding the plan name and, for the highlighted plan, the highlight label as visually hidden text, a row header per feature (scope=row) and one tbody per group whose label is a rowgroup header.",
+			"Every mark carries text: checks read 'Included', dashes 'Not included' (or 'Not included: <reason>'), limited cells 'Limited: <note>', and missing values show 'Not listed' as visible text. All four strings can be replaced through labels.",
+			"The highlighted plan is named in text by highlightLabel as well as by the band and the filled link.",
+			"The table sits in a region named by the caption with tabindex=0, so keyboard users can focus it and scroll it with the arrow keys when it overflows. It shows a two-pixel accent outline on :focus-visible.",
+			"Plan links are described by their plan name through aria-describedby, and are at least 44 px tall. Their pressed state moves one pixel and is removed under prefers-reduced-motion.",
+			"The scroll hint is decorative (aria-hidden); the region itself is focusable and named.",
+			"White on-accent text measures about 17.7:1 on the neutral accent and 6.7:1 on the blue accent; muted text (#52525b) measures about 7.3:1 on the band fill (#fafafa). Ratios use the WCAG relative-luminance formula.",
+			"The layout uses logical properties, so the held column, band edges and hint arrow mirror under dir=\"rtl\"; letter-spacing resets to 0 in right-to-left text.",
+			"Element IDs come from $props.id(), so several tables on one page stay unique."
+		],
+		"knownLimitations": [
+			"Contrast ratios are for the shipped palettes only; re-check after changing any token.",
+			"The secondary link outline (#d4d4d8) is a decorative boundary under 3:1; the link is identified by its label."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

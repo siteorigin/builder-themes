@@ -1,0 +1,87 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Words",
+			"description": "A hero heading whose words rise in one staggered pass on load.",
+			"props": {
+				"as": "h1",
+				"effect": "words",
+				"text": "Trace every deploy from commit to edge in one timeline."
+			}
+		},
+		{
+			"id": "lines",
+			"label": "Lines",
+			"description": "A section title revealed a row at a time; two rows at desktop width, more on a phone.",
+			"props": {
+				"as": "h2",
+				"effect": "lines",
+				"text": "Two regions, one config file. Failover to fra1 finishes in under a minute."
+			}
+		},
+		{
+			"id": "typewriter",
+			"label": "Typewriter",
+			"description": "A short status line typed behind a caret.",
+			"props": {
+				"as": "p",
+				"effect": "typewriter",
+				"text": "Now serving from fra1, iad1 and syd1."
+			}
+		},
+		{
+			"id": "long",
+			"label": "Long heading",
+			"description": "Thirty words that still finish inside the 900 ms cap.",
+			"props": {
+				"as": "h2",
+				"effect": "words",
+				"text": "Every build, every environment variable change and every rollback is recorded against the commit that caused it, so the person on call can see what changed before they start guessing."
+			}
+		},
+		{
+			"id": "reduced-motion",
+			"label": "Static",
+			"description": "What visitors who prefer reduced motion see: the text, immediately, with no split.",
+			"props": {
+				"as": "h1",
+				"animate": false,
+				"text": "Trace every deploy from commit to edge in one timeline."
+			}
+		},
+		{
+			"id": "cjk",
+			"label": "Japanese",
+			"description": "Japanese split into words by Intl.Segmenter; the words fade in place so the wrap never changes.",
+			"props": {
+				"as": "h1",
+				"effect": "words",
+				"text": "コミットからエッジまで、すべてのデプロイを時系列で追跡します。"
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "A Hebrew heading in a right-to-left context; words still rise in reading order.",
+			"props": {
+				"as": "h1",
+				"effect": "words",
+				"text": "עקבו אחרי כל פריסה, מהקומיט ועד הקצה, בציר זמן אחד."
+			}
+		},
+		{
+			"id": "start-on-view",
+			"label": "Start on view",
+			"description": "Starts below the fold and waits for the viewport; scroll down to see it reveal.",
+			"props": {
+				"as": "h2",
+				"effect": "words",
+				"startOnView": true,
+				"text": "Rollbacks take one click and keep the build cache warm."
+			}
+		}
+	]
+}

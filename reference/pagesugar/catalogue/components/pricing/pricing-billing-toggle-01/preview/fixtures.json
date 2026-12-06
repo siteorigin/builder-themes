@@ -1,0 +1,271 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Annual selected",
+			"description": "Halcyon's pricing header with annual billing chosen: the saving sits in the Annual segment and the commitment line states what a year costs per seat. The preview pairs it with the three plan prices it switches.",
+			"props": {
+				"label": "Billing period",
+				"value": "annual",
+				"name": "billing",
+				"align": "center",
+				"announce": true,
+				"periods": [
+					{
+						"id": "monthly",
+						"label": "Monthly",
+						"commitment": "Billed every month, per seat: Team\u00a0$12, Business\u00a0$24.",
+						"announcement": "Prices now shown billed monthly."
+					},
+					{
+						"id": "annual",
+						"label": "Annual",
+						"note": "Save 20%",
+						"commitment": "Billed once a year, per seat: Team\u00a0$115.20, Business\u00a0$230.40.",
+						"announcement": "Prices now shown billed annually."
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "monthly",
+			"label": "Monthly selected",
+			"description": "The same switcher with monthly billing chosen; the saving stays visible on the option not taken.",
+			"props": {
+				"label": "Billing period",
+				"value": "monthly",
+				"name": "billing",
+				"align": "center",
+				"announce": true,
+				"periods": [
+					{
+						"id": "monthly",
+						"label": "Monthly",
+						"commitment": "Billed every month, per seat: Team\u00a0$12, Business\u00a0$24.",
+						"announcement": "Prices now shown billed monthly."
+					},
+					{
+						"id": "annual",
+						"label": "Annual",
+						"note": "Save 20%",
+						"commitment": "Billed once a year, per seat: Team\u00a0$115.20, Business\u00a0$230.40.",
+						"announcement": "Prices now shown billed annually."
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "three-periods",
+			"label": "Three periods",
+			"description": "Monthly, quarterly and annual, each with its own saving and commitment; quarterly is selected.",
+			"props": {
+				"label": "Billing period",
+				"value": "quarterly",
+				"align": "center",
+				"periods": [
+					{
+						"id": "monthly",
+						"label": "Monthly",
+						"commitment": "Billed every month, per seat: Team\u00a0$12, Business\u00a0$24."
+					},
+					{
+						"id": "quarterly",
+						"label": "Quarterly",
+						"note": "Save 10%",
+						"commitment": "Billed every three months, per seat: Team\u00a0$32.40, Business\u00a0$64.80."
+					},
+					{
+						"id": "annual",
+						"label": "Annual",
+						"note": "Save 20%",
+						"commitment": "Billed once a year, per seat: Team\u00a0$115.20, Business\u00a0$230.40."
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "disabled-period",
+			"label": "Disabled period",
+			"description": "Halcyon for schools is invoiced yearly, so Monthly is shown but cannot be chosen, and its note says why.",
+			"props": {
+				"label": "Billing period",
+				"value": "annual",
+				"periods": [
+					{
+						"id": "monthly",
+						"label": "Monthly",
+						"note": "Not for schools",
+						"disabled": true
+					},
+					{
+						"id": "annual",
+						"label": "Annual",
+						"commitment": "Invoiced once a year to your school: $96 per teacher, students free."
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "pool",
+			"label": "Community pool",
+			"description": "A community pool's membership page, outside software: monthly or yearly payment, with the saving given in months.",
+			"props": {
+				"label": "Pay for your membership",
+				"value": "monthly",
+				"periods": [
+					{
+						"id": "monthly",
+						"label": "Monthly",
+						"commitment": "Paid on the 1st of each month: £38 an adult, £19 a junior. One month's notice to cancel."
+					},
+					{
+						"id": "yearly",
+						"label": "Yearly",
+						"note": "Two months free",
+						"commitment": "Paid once, at the start of your membership year: £380 an adult, £190 a junior."
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-labels",
+			"label": "German labels",
+			"description": "Translated German labels and notes, three periods, to check wrapping in each segment and at 360 px.",
+			"props": {
+				"label": "Abrechnungszeitraum",
+				"value": "annual",
+				"periods": [
+					{
+						"id": "monthly",
+						"label": "Monatlich",
+						"commitment": "Monatliche Abrechnung pro Nutzer: Team\u00a012\u00a0$, Business\u00a024\u00a0$."
+					},
+					{
+						"id": "quarterly",
+						"label": "Viertel\u00adjährlich",
+						"note": "10\u00a0% sparen",
+						"commitment": "Abrechnung alle drei Monate pro Nutzer: Team\u00a032,40\u00a0$, Business\u00a064,80\u00a0$."
+					},
+					{
+						"id": "annual",
+						"label": "Jährlich",
+						"note": "20\u00a0% sparen",
+						"commitment": "Jährliche Abrechnung pro Nutzer: Team\u00a0115,20\u00a0$, Business\u00a0230,40\u00a0$."
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "hidden-label",
+			"label": "Hidden label",
+			"description": "Compact placement beside a plan heading: the label is visually hidden but still names the group.",
+			"props": {
+				"label": "Billing period",
+				"hideLabel": true,
+				"value": "annual",
+				"periods": [
+					{
+						"id": "monthly",
+						"label": "Monthly",
+						"commitment": "Billed every month, per seat: Team\u00a0$12, Business\u00a0$24."
+					},
+					{
+						"id": "annual",
+						"label": "Annual",
+						"note": "Save 20%",
+						"commitment": "Billed once a year: $115.20 per seat."
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Arabic labels in a right-to-left page; the thumb travels towards the start edge.",
+			"props": {
+				"label": "فترة الفوترة",
+				"value": "annual",
+				"periods": [
+					{
+						"id": "monthly",
+						"label": "شهريًا",
+						"commitment": "تُحتسب الفاتورة كل شهر لكل مستخدم."
+					},
+					{
+						"id": "annual",
+						"label": "سنويًا",
+						"note": "وفّر ٢٠٪",
+						"commitment": "تُحتسب الفاتورة مرة واحدة في السنة لكل مستخدم: ‎$115.20 لخطة Team."
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "with-grid",
+			"label": "With plan cards",
+			"description": "Preview only: the switcher above Halcyon's three plan cards, with each card's price, period line and checkout link following the chosen period.",
+			"props": {
+				"label": "Billing period",
+				"hideLabel": true,
+				"value": "annual",
+				"name": "billing",
+				"align": "center",
+				"announce": true,
+				"periods": [
+					{
+						"id": "monthly",
+						"label": "Monthly",
+						"commitment": "Billed every month, per seat: Team\u00a0$12, Business\u00a0$24.",
+						"announcement": "Prices now shown billed monthly."
+					},
+					{
+						"id": "annual",
+						"label": "Annual",
+						"note": "Save 20%",
+						"commitment": "Billed once a year, per seat: Team\u00a0$115.20, Business\u00a0$230.40.",
+						"announcement": "Prices now shown billed annually."
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "single",
+			"label": "Single period",
+			"description": "Only one period is offered: the lone segment renders selected with its commitment. Most pages would hide the switcher instead.",
+			"props": {
+				"label": "Billing period",
+				"value": "annual",
+				"periods": [
+					{
+						"id": "annual",
+						"label": "Annual",
+						"commitment": "Billed once a year, per seat."
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "empty",
+			"label": "No periods",
+			"description": "An empty periods list renders nothing at all.",
+			"props": {
+				"label": "Billing period",
+				"value": "",
+				"periods": []
+			},
+			"simulated": false
+		}
+	]
+}

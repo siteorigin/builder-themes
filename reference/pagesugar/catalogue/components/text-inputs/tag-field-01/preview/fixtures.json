@@ -1,0 +1,177 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Profile skills",
+			"description": "Halcyon's profile settings: three skills in soft chips, a placeholder for the next one and the count line at 3 of 10.",
+			"props": {
+				"label": "Skills",
+				"name": "skills",
+				"value": ["Roadmapping", "User research", "SQL"],
+				"maxTags": 10,
+				"maxTagLength": 32,
+				"placeholder": "Add a skill",
+				"hint": "Teammates see these on your cards when they need someone to ask."
+			},
+			"simulated": false
+		},
+		{
+			"id": "empty",
+			"label": "Empty",
+			"description": "No tags yet: the placeholder and a hint that says how to add them and how many fit.",
+			"props": {
+				"label": "Skills",
+				"name": "skills",
+				"value": [],
+				"maxTags": 10,
+				"placeholder": "Add a skill",
+				"hint": "Press Enter or type a comma after each one. Up to 10."
+			},
+			"simulated": false
+		},
+		{
+			"id": "at-limit",
+			"label": "At the limit",
+			"description": "Ten card labels out of ten: the placeholder is gone and the count line steps up to the ink colour.",
+			"props": {
+				"label": "Card labels",
+				"name": "labels",
+				"value": [
+					"Mobile",
+					"Web",
+					"API",
+					"Billing",
+					"Onboarding",
+					"Q4",
+					"Bug",
+					"Design",
+					"Research",
+					"Blocked"
+				],
+				"maxTags": 10,
+				"placeholder": "Add a label",
+				"hint": "Labels filter the board and the timeline."
+			},
+			"simulated": false
+		},
+		{
+			"id": "paste",
+			"label": "Pasted list",
+			"description": "Demonstration: the preview pastes 'svelte, tailwind, kit' into the field, which splits it into three tags after the one already there.",
+			"props": {
+				"label": "Stack",
+				"name": "stack",
+				"value": ["vite"],
+				"maxTags": 10,
+				"placeholder": "Add a tool",
+				"hint": "Paste a list separated by commas or line breaks."
+			},
+			"simulated": true
+		},
+		{
+			"id": "duplicate",
+			"label": "Refused duplicate",
+			"description": "Demonstration: the preview types 'sql' and presses Enter. The tag is refused, the message says why and the matching chip is outlined.",
+			"props": {
+				"label": "Skills",
+				"name": "skills",
+				"value": ["Roadmapping", "User research", "SQL"],
+				"maxTags": 10,
+				"placeholder": "Add a skill",
+				"hint": "Teammates see these on your cards when they need someone to ask."
+			},
+			"simulated": true
+		},
+		{
+			"id": "editing",
+			"label": "Editing a tag",
+			"description": "Demonstration: the preview double-clicks 'User research', whose text returns to the input selected. Enter puts it back in its place.",
+			"props": {
+				"label": "Skills",
+				"name": "skills",
+				"value": ["Roadmapping", "User research", "SQL"],
+				"maxTags": 10,
+				"placeholder": "Add a skill",
+				"hint": "Double-click a skill, or press Enter on it, to change it."
+			},
+			"simulated": true
+		},
+		{
+			"id": "bakery",
+			"label": "Allergies (bakery)",
+			"description": "Outside software: a bakery's custom cake order, with outline chips and no count line.",
+			"props": {
+				"label": "Allergies in your group",
+				"name": "allergies",
+				"value": ["Peanuts", "Sesame", "Dairy"],
+				"chipStyle": "outline",
+				"placeholder": "Add an allergy",
+				"hint": "We bake allergy orders in a separate batch and list these on the box."
+			},
+			"simulated": false
+		},
+		{
+			"id": "error",
+			"label": "Error from your form",
+			"description": "A consumer-set error on an empty required list: red edge, icon and message, with the count beside it.",
+			"props": {
+				"label": "Skills",
+				"name": "skills",
+				"value": [],
+				"maxTags": 10,
+				"placeholder": "Add a skill",
+				"hint": "Teammates see these on your cards when they need someone to ask.",
+				"error": "Add at least one skill so teammates can find you."
+			},
+			"simulated": false
+		},
+		{
+			"id": "disabled",
+			"label": "Disabled",
+			"description": "Labels managed by a workspace admin: chips without remove buttons, faded, out of the tab order and not submitted.",
+			"props": {
+				"label": "Workspace labels",
+				"name": "workspace-labels",
+				"value": ["Q4", "Billing", "Mobile"],
+				"disabled": true,
+				"hint": "Your workspace admin manages these."
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-tags",
+			"label": "Long tags",
+			"description": "Tags long enough to wrap at 360 px, including an unbroken repository name, with the input dropping to its own line.",
+			"props": {
+				"label": "Topics",
+				"name": "topics",
+				"value": [
+					"Accessibility audits for public sector services",
+					"Right-to-left layouts",
+					"halcyon-roadmap-export-scheduler",
+					"SQL"
+				],
+				"maxTags": 12,
+				"placeholder": "Add a topic",
+				"hint": "Shown on the project page under Areas of focus."
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Hebrew tags under dir=rtl with Hebrew messages. The chips run from the right, the remove buttons sit at each chip's end and the count sits at the field's end.",
+			"props": {
+				"label": "תחומי מומחיות",
+				"name": "skills",
+				"value": ["עיצוב מוצר", "מחקר משתמשים", "נגישות"],
+				"maxTags": 10,
+				"placeholder": "הוספת תחום",
+				"hint": "חברי הצוות יראו את התחומים האלה בכרטיסים שלך."
+			},
+			"simulated": false
+		}
+	]
+}

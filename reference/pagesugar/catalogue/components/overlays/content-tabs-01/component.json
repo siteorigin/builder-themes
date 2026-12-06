@@ -1,0 +1,272 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_content_tabs_01",
+	"slug": "content-tabs-01",
+	"aliases": [],
+	"title": "Content tabs",
+	"description": "Tabs that switch between related panels: an underline row or a segmented pill track, horizontal or as a vertical rail, with optional icons and count badges, overflow scrolling and manual activation.",
+	"version": "1.0.2",
+	"status": "published",
+	"publishedAt": "2026-09-30T16:06:27Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 320,
+	"primaryCategoryId": "overlays",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C269"],
+	"tags": ["tabs", "tablist", "segmented-control", "disclosure", "settings"],
+	"search": {
+		"useCases": [
+			"Switch between overview, activity and files on a product or record page",
+			"Group settings into sections with a vertical rail",
+			"Show prices or timetables by category without a long page",
+			"Let a visitor pick one view of related content with the keyboard"
+		],
+		"synonyms": [
+			"tabs",
+			"tab panel",
+			"tab bar",
+			"segmented control",
+			"pill tabs",
+			"vertical tabs",
+			"tabbed content"
+		],
+		"features": [
+			"Underline or pills variant, horizontal or vertical orientation",
+			"Automatic or manual activation",
+			"Optional icon and count badge per tab, with a spoken badge label",
+			"Disabled tabs that stay visible",
+			"Overflowing rows scroll with faded edges and keep the selected tab in view",
+			"Vertical rail becomes a scrolling row in containers under 42rem",
+			"Panels share one grid cell, so switching never moves the page",
+			"Light and dark, retoned through seven --content-tabs-* variables"
+		]
+	},
+	"source": {
+		"entry": "source/ContentTabs.svelte",
+		"files": ["source/ContentTabs.svelte", "source/types.ts"],
+		"roles": {
+			"source/ContentTabs.svelte": "entry",
+			"source/types.ts": "types"
+		},
+		"suggestedDirectory": "src/lib/components/content-tabs-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": true
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [
+		{
+			"name": "bits-ui",
+			"range": "^2.0.0",
+			"purpose": "Headless Tabs primitive: tablist, tab and tabpanel roles, roving focus, arrow keys that follow orientation and reading direction, and manual activation."
+		}
+	],
+	"services": [],
+	"usage": {
+		"summary": "Pass tabs as data, each with a content snippet for its panel. The selected tab is local state; bind value or pass onValueChange to follow it. It is not page navigation (use links for route changes), and it does not fetch or lazy-load panel content: every panel is rendered, and only the selected one is visible.",
+		"example": "<script lang=\"ts\">\n\timport ContentTabs from '$lib/components/content-tabs-01/ContentTabs.svelte';\n\n\tlet selected = $state('overview');\n</script>\n\n{#snippet overview()}\n\t<p>Filter the timeline by team, owner or label.</p>\n{/snippet}\n\n{#snippet activity()}\n\t<p>Moved from Backlog to Doing on 7 Oct.</p>\n{/snippet}\n\n{#snippet files()}\n\t<p>filter-spec.md, 12 KB</p>\n{/snippet}\n\n<ContentTabs\n\tariaLabel=\"Card details\"\n\tbind:value={selected}\n\ttabs={[\n\t\t{ id: 'overview', label: 'Overview', content: overview },\n\t\t{ id: 'activity', label: 'Activity', badge: '12', badgeLabel: '12 updates', content: activity },\n\t\t{ id: 'files', label: 'Files', badge: '4', badgeLabel: '4 files', content: files }\n\t]}\n/>",
+		"requiredProps": ["tabs", "ariaLabel"],
+		"limitations": [
+			"Install bits-ui (npm install bits-ui@^2) before using the component.",
+			"Every tab id must be unique; it is the key and the selected value.",
+			"Switching tabs needs JavaScript; before hydration the selected panel shows and the others are hidden.",
+			"All panels are rendered and share one grid cell, so the component is as tall as its tallest panel. Keep panels of similar length, or expect space under the short ones.",
+			"A disabled tab cannot be focused, so say why it is disabled in its badge or nearby copy.",
+			"There are no scroll buttons on an overflowing row; it scrolls by touch, trackpad or the arrow keys."
+		]
+	},
+	"props": [
+		{
+			"name": "tabs",
+			"type": "ContentTab[]",
+			"required": true,
+			"description": "Tabs in display order: { id, label, content, icon?, badge?, badgeLabel?, disabled? }. content is the panel snippet; icon is an optional 16 px snippet; badgeLabel is read in place of the badge. An empty list renders nothing."
+		},
+		{
+			"name": "ariaLabel",
+			"type": "string",
+			"required": true,
+			"description": "Accessible name for the tab list, such as \"Card details\"."
+		},
+		{
+			"name": "value",
+			"type": "string",
+			"required": false,
+			"default": "first enabled tab",
+			"description": "Selected tab id. Bindable. When it names no enabled tab, the first enabled tab is selected and a bound value is corrected without calling onValueChange. When every tab is disabled, no tab is selected and value is an empty string."
+		},
+		{
+			"name": "onValueChange",
+			"type": "(id: string) => void",
+			"required": false,
+			"description": "Called with the new id when the visitor selects a different tab."
+		},
+		{
+			"name": "orientation",
+			"type": "'horizontal' | 'vertical'",
+			"required": false,
+			"default": "'horizontal'",
+			"description": "A row above the panel, or a rail beside it. The rail becomes a scrolling row when its container is narrower than 42rem, and the arrow keys follow whichever is on screen."
+		},
+		{
+			"name": "activationMode",
+			"type": "'automatic' | 'manual'",
+			"required": false,
+			"default": "'automatic'",
+			"description": "automatic selects a tab when it receives focus; manual moves focus with the arrow keys and selects on click, Enter or Space. Use manual when a panel is expensive to draw."
+		},
+		{
+			"name": "variant",
+			"type": "'underline' | 'pills'",
+			"required": false,
+			"default": "'underline'",
+			"description": "underline marks the selected tab with an accent bar on a hairline; pills sets the tabs in a recessed track with the selected one raised and marked by a short accent line."
+		}
+	],
+	"customization": {
+		"summary": "Change tabs and panels through the tabs prop and retone through seven --content-tabs-* variables. The accent marks the selected tab (the bar, or the badge on the selected segment) and the focus ring; everything else is ink, muted text, hairlines and the pill track.",
+		"guide": [
+			"Content: add, remove or reorder entries in tabs, keeping ids unique and stable. Keep labels to one or two words; long labels scroll the row on phones, and wrap in a vertical rail.",
+			"Badges: badge is short visible text, a count or a word such as \"New\". Give badgeLabel (\"12 updates\") so a screen reader hears what the number means.",
+			"Icons: pass a 16 px inline SVG with stroke=\"currentColor\" as icon; it takes the tab's text colour.",
+			"Accent: set --content-tabs-accent for the selected bar or mark, the selected badge and the focus ring, and --content-tabs-on-accent for the badge text on it. The default is near-black, so the component is monochrome until you choose a colour.",
+			"Text: --content-tabs-ink is the selected label; --content-tabs-muted is resting labels and badges. Keep both at 4.5:1 on your page.",
+			"Pills: --content-tabs-track is the recessed track and --content-tabs-raised the selected segment, which also carries a short accent mark so the selection reads without relying on the faint surface change. A vertical rail keeps the track, running the full height of the rail.",
+			"Worked retone for a cream page: --content-tabs-ink: #292524; --content-tabs-muted: #57534e; --content-tabs-hairline: rgb(41 37 36 / 0.12); --content-tabs-track: #efe9df; --content-tabs-raised: #fffdf8; --content-tabs-accent: #9a3412; --content-tabs-on-accent: #ffffff.",
+			"Layout: the vertical rail is 13rem wide with 40px to the panel; change @2xl:grid-cols-[13rem_minmax(0,1fr)] in the entry. The rail turns into a row below the @2xl container width (42rem)."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--content-tabs-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".content-tabs",
+					"dark": ":global(.dark) .content-tabs"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--content-tabs-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".content-tabs",
+					"dark": ":global(.dark) .content-tabs"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--content-tabs-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".content-tabs",
+					"dark": ":global(.dark) .content-tabs"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--content-tabs-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".content-tabs",
+					"dark": ":global(.dark) .content-tabs"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--content-tabs-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".content-tabs",
+					"dark": ":global(.dark) .content-tabs"
+				}
+			},
+			{
+				"key": "track",
+				"publicVariable": "--content-tabs-track",
+				"localVariable": "--_track",
+				"targets": {
+					"light": ".content-tabs",
+					"dark": ":global(.dark) .content-tabs"
+				}
+			},
+			{
+				"key": "raised",
+				"publicVariable": "--content-tabs-raised",
+				"localVariable": "--_raised",
+				"targets": {
+					"light": ".content-tabs",
+					"dark": ":global(.dark) .content-tabs"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light", "dark"],
+		"modeSelection": "Dark values apply when an ancestor has the class dark (for example <html class=\"dark\">). Without that class the light values apply regardless of the system setting.",
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {},
+					"dark": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue",
+				"overrides": {
+					"light": {
+						"accent": "#2563eb",
+						"onAccent": "#ffffff"
+					},
+					"dark": {
+						"accent": "#60a5fa",
+						"onAccent": "#09090b"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"Implements the WAI-ARIA APG tabs pattern through Bits UI: tablist, tab and tabpanel roles, aria-selected, aria-controls, aria-labelledby and aria-orientation.",
+			"Left and Right move between tabs in a row, Up and Down in a vertical rail, following reading direction under dir=\"rtl\"; Home and End jump to the ends and focus loops. When a vertical rail is shown as a row in a narrow container, the arrow keys follow the row.",
+			"In manual mode the arrow keys move focus only; Enter, Space or a click selects. Exactly one tab is in the Tab order, the selected one.",
+			"The tab list is named by ariaLabel. Supply one that says what the tabs choose between.",
+			"A badge is part of its tab's name. With badgeLabel, the tab is named \"label, badgeLabel\" (for example \"Activity, 12 updates\"), so badgeLabel must carry the count itself.",
+			"A panel keeps its own Tab stop unless its first meaningful content is a control, rechecked when the content changes, so keyboard users can reach and scroll panels that open with text; focus shows as a ring in the accent.",
+			"Inactive panels stay in the layout but are inert and invisible, including any descendant that sets its own visibility, so they are neither focusable nor read.",
+			"The selected tab is marked by ink text and a bar or a raised segment, not by colour alone. Disabled tabs are skipped by the keyboard and cannot be selected.",
+			"Panel changes settle in over 200 ms after the first switch; under prefers-reduced-motion they only fade."
+		],
+		"knownLimitations": [
+			"A disabled tab is not focusable, so a screen-reader user in focus mode does not hear it; say why it is disabled in text outside the tab list if that matters.",
+			"An overflowing row has no scroll buttons; tabs past the edge are reached by scrolling or the arrow keys, and the faded edge signals them."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original",
+		"notes": "Uses the bits-ui package (MIT) as an installed dependency; no Bits UI source is copied."
+	}
+}

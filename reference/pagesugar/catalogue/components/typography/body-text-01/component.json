@@ -1,0 +1,213 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_body_text_01",
+	"slug": "body-text-01",
+	"aliases": [],
+	"title": "Body text",
+	"description": "Body type for one run of ordinary text: three size steps with their own leading and tracking, three tones mixed from the page colour, an em measure, and a p, span or div of your choosing.",
+	"version": "1.0.1",
+	"status": "published",
+	"publishedAt": "2026-10-01T08:05:30Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 610,
+	"primaryCategoryId": "typography",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C233"],
+	"tags": ["typography", "body", "paragraph", "text", "prose", "measure"],
+	"search": {
+		"useCases": [
+			"Set a card or section description at a readable size and measure",
+			"Write a form field's help text as a div or p with an id for aria-describedby",
+			"Put a muted price or note inside a heading line without changing its size",
+			"Keep one body style across cards, forms and sections without a rich-text wrapper"
+		],
+		"synonyms": [
+			"text",
+			"paragraph",
+			"body copy",
+			"description",
+			"caption",
+			"help text",
+			"prose",
+			"Text component"
+		],
+		"features": [
+			"Renders a p, span or div; never forces a paragraph",
+			"Three size steps (14, 16 and 18 px), each with its own leading and tracking",
+			"Default, muted and subtle tones mixed from the surrounding colour, so they work on light, dark and tinted pages",
+			"Measure set in em, about 65 or 48 characters at every size step",
+			"A span inherits the line's size and leading unless given a size, and never takes a measure",
+			"Links inside keep the text colour with a 1 px underline at rest, 2 px on hover, and an accent focus ring",
+			"Pretty wrapping, hanging punctuation, and long words or URLs that wrap instead of overflowing",
+			"Tracking removed for right-to-left scripts, more leading for Arabic and CJK, phrase breaking for Japanese"
+		]
+	},
+	"source": {
+		"entry": "source/BodyText.svelte",
+		"files": ["source/BodyText.svelte"],
+		"roles": {
+			"source/BodyText.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/body-text-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Wrap a run of text in it and choose the element, size, tone and measure; links and emphasis go inside as ordinary markup. It does not render Markdown or HTML strings, truncate or clamp text, set a font family or space paragraphs apart: margins between blocks are yours, through class or a parent gap.",
+		"example": "<script lang=\"ts\">\n\timport BodyText from '$lib/components/body-text-01/BodyText.svelte';\n</script>\n\n<BodyText>\n\tGuests can open a single board and comment on any task.\n\t<a href=\"/help/guests\">Change what a guest can do</a> at any time.\n</BodyText>\n\n<BodyText as=\"div\" size=\"sm\" tone=\"muted\" id=\"workspace-url-help\">\n\tLowercase letters, numbers and hyphens.\n</BodyText>",
+		"requiredProps": ["children"],
+		"limitations": [
+			"Tones are mixes of the surrounding text colour: muted is 70% and subtle 60% of it. On a page whose text is zinc-900 or darker they clear 4.5:1 on white; on a lighter body colour, check them or set --body-text-muted and --body-text-subtle.",
+			"The mixes use transparency, so over a photograph or a pattern the background shows through muted and subtle text. Set opaque values through the tokens there.",
+			"No font family is set; the text inherits the surrounding font family. Leading, tracking and the em measure are tuned for a neo-grotesque such as Inter.",
+			"A span cannot hold block content. Pass as=\"div\" when the children include lists or other blocks; as=\"p\" cannot hold them either.",
+			"text-wrap: pretty, hanging-punctuation and word-break: auto-phrase are progressive: browsers without them wrap and set punctuation normally.",
+			"Right-to-left, Arabic and CJK corrections (no letter-spacing, more leading on paragraphs) are scoped CSS, so they beat a tracking or leading utility passed through class in those languages."
+		]
+	},
+	"props": [
+		{
+			"name": "as",
+			"type": "'p' | 'span' | 'div'",
+			"required": false,
+			"default": "'p'",
+			"description": "Element to render. A span sits inside someone else's line; p and div are blocks. Any other value renders a p."
+		},
+		{
+			"name": "size",
+			"type": "'sm' | 'base' | 'lg'",
+			"required": false,
+			"description": "Size step: sm 14/21 px, base 16/26 px, lg 18/29 px, each with its own tracking. Blocks default to base. A span without a size inherits the size and leading of its line; with one it changes the size but not the line height."
+		},
+		{
+			"name": "tone",
+			"type": "'default' | 'muted' | 'subtle'",
+			"required": false,
+			"default": "'default'",
+			"description": "Colour role. Default is the surrounding text colour (or --body-text-ink); muted and subtle are 70% and 60% mixes of the surrounding colour, both above 4.5:1 for zinc-950 on white."
+		},
+		{
+			"name": "measure",
+			"type": "'none' | 'prose' | 'narrow'",
+			"required": false,
+			"default": "'prose'",
+			"description": "Maximum line length in em: prose about 65 characters, narrow about 48, none leaves it to the parent. Ignored on a span."
+		},
+		{
+			"name": "id",
+			"type": "string",
+			"required": false,
+			"description": "Id on the element, for aria-describedby on a field or an anchor link."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes on the element, for margins and layout. Not a reliable way to change size or colour; use the props and tokens."
+		},
+		{
+			"name": "children",
+			"type": "Snippet",
+			"required": true,
+			"description": "The text, with inline markup such as links, strong and em."
+		}
+	],
+	"customization": {
+		"summary": "Pick element, size, tone and measure through props. The tones follow the surrounding text colour, so on a dark or tinted page set that colour and leave the tokens alone; --body-text-ink, --body-text-muted, --body-text-subtle and --body-text-accent override each one. Edit the SIZES and MEASURES maps in the source to change the scale.",
+		"guide": [
+			"Colour: by default the text is the surrounding text colour, and muted and subtle are 70% and 60% mixes of it. On a dark band, set the band's text colour (for example text-zinc-50 on bg-zinc-950) and leave the tokens alone.",
+			"Tinted page: set the section's text colour (a warm brown on cream, say) and all three tones follow it, because muted and subtle are mixes of the surrounding colour. Check both still clear 4.5:1.",
+			"Ink only: --body-text-ink sets the default tone alone, for text that should differ from the page around it. Muted and subtle keep mixing the surrounding colour; set --body-text-muted and --body-text-subtle to move them too.",
+			"Fixed tones: to pin the three tones to your palette, set --body-text-ink: #18181b, --body-text-muted: #52525b and --body-text-subtle: #71717a.",
+			"Links: they keep the text colour and carry a 1 px underline in that colour at rest, so the mark has the text's own contrast. Hover thickens it to 2 px in --body-text-accent, which also colours the focus ring; set it to your brand colour to tie links to your buttons, and keep it at 3:1 against the background.",
+			"Scale: the SIZES map holds each step's font size, leading and tracking as complete Tailwind classes. INLINE_SIZES is the same scale for spans, written as arbitrary sizes because the stock text-sm, text-base and text-lg also set a line height. Edit both together.",
+			"Measure: MEASURES holds prose (30em) and narrow (22em). They are in em so every size keeps the same number of characters to the line; count rendered characters before changing them.",
+			"Spacing between paragraphs is not built in. Stack blocks in a parent with gap-4 (1rem) or pass class=\"mt-4\"."
+		],
+		"tokens": [
+			{
+				"key": "ink",
+				"publicVariable": "--body-text-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".body-text"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--body-text-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".body-text"
+				}
+			},
+			{
+				"key": "subtle",
+				"publicVariable": "--body-text-subtle",
+				"localVariable": "--_subtle",
+				"targets": {
+					"light": ".body-text"
+				}
+			},
+			{
+				"key": "accent",
+				"publicVariable": "--body-text-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".body-text"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "default",
+		"variants": [
+			{
+				"id": "default",
+				"label": "Inherited colour",
+				"overrides": {}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"Renders a native p, span or div with no role or ARIA; its semantics are the element you choose. Pick p for a paragraph, div for a description that may hold blocks, span inside another element's line.",
+			"Leading is 1.5 or more on every block step (1.625 at base), and nothing has a fixed height, so user text-spacing overrides (WCAG 1.4.12) reflow instead of clipping.",
+			"Muted and subtle are 70% and 60% of the text colour: about 7.7:1 and 5.3:1 for zinc-950 on white, and above 9:1 and 6:1 for zinc-50 on zinc-950. Re-check them if you set the tokens or a lighter body colour.",
+			"Links inside are underlined at rest in the text's own colour, so they do not rely on colour alone (WCAG 1.4.1) and the underline has the text's contrast. Focus shows a 2 px ring in the accent with a 2 px offset; if you set --body-text-accent, keep it at 3:1 against the background.",
+			"Use the id prop with aria-describedby when the text describes a form field.",
+			"Long words and URLs wrap with overflow-wrap: anywhere, so the text never forces horizontal scrolling at 320 px.",
+			"Letter-spacing is removed under dir=\"rtl\" and for Chinese, Japanese and Korean; paragraphs in Arabic and CJK get more leading."
+		],
+		"knownLimitations": [
+			"Contrast is not checked by the component; it follows the colour of the surrounding text.",
+			"The component cannot stop block content inside a span or p; invalid nesting is repaired by the browser's parser and can break hydration."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

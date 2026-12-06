@@ -1,0 +1,260 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_feature_grid_01",
+	"slug": "feature-grid-01",
+	"aliases": [],
+	"title": "Feature grid",
+	"description": "A feature section: eyebrow, heading and intro over a 2, 3 or 4 column grid of features, set as cells of one hairline-ruled panel, a filled panel or ruled cards, with rows aligned by subgrid.",
+	"version": "1.0.2",
+	"status": "published",
+	"publishedAt": "2026-09-30T12:49:08Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 250,
+	"primaryCategoryId": "features",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "section",
+	"coverageIds": ["C048"],
+	"tags": ["features", "grid", "cards", "benefits"],
+	"search": {
+		"useCases": [
+			"Show several product capabilities at once on a home or product page",
+			"List the services a clinic, studio or shop offers, each with a link",
+			"Summarise what is included on every plan",
+			"Introduce a release with a short card per change"
+		],
+		"synonyms": [
+			"features section",
+			"feature cards",
+			"capabilities grid",
+			"services grid",
+			"feature list",
+			"benefits grid"
+		],
+		"features": [
+			"Two, three or four columns at desktop; one on phones and two on tablets",
+			"Titles, descriptions and links share lines across each row through subgrid",
+			"Three card surfaces: cells of a ruled panel, cells of a filled panel, or a rule above each card",
+			"Optional icon snippet, image, badge and whole-card link per feature",
+			"Optional footer link under the grid",
+			"Retone with seven --feature-grid-* variables"
+		]
+	},
+	"source": {
+		"entry": "source/FeatureGrid.svelte",
+		"files": [
+			"source/FeatureGrid.svelte",
+			"source/parts/FeatureCard.svelte",
+			"source/types.ts",
+			"source/label.ts"
+		],
+		"roles": {
+			"source/FeatureGrid.svelte": "entry",
+			"source/parts/FeatureCard.svelte": "component",
+			"source/types.ts": "types",
+			"source/label.ts": "helper"
+		},
+		"suggestedDirectory": "src/lib/components/feature-grid-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass features as data, with an optional icon snippet, image, badge and link on each. The grid lays them out and lines their rows up; an empty list renders the introduction without a grid. Presentational only: it does not filter, sort, paginate or fetch features, and it does not load, size or lazy-load images beyond the native loading attribute.",
+		"example": "<script lang=\"ts\">\n\timport FeatureGrid from '$lib/components/feature-grid-01/FeatureGrid.svelte';\n\timport type { Feature } from '$lib/components/feature-grid-01/types';\n\n\tconst features: Feature[] = [\n\t\t{ title: 'Boards', description: 'Columns of your own, with an owner and a due date on every card.', icon: boardIcon },\n\t\t{ title: 'Timelines', description: 'Drag a bar to move a date; linked cards follow.' },\n\t\t{\n\t\t\ttitle: 'Audit log',\n\t\t\tdescription: 'See who changed what, and export it as CSV.',\n\t\t\tbadge: 'Business',\n\t\t\tlink: { label: 'About the audit log', href: '/features/audit-log' }\n\t\t}\n\t];\n</script>\n\n{#snippet boardIcon()}\n\t<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n\t\t<rect x=\"3.75\" y=\"4.75\" width=\"16.5\" height=\"14.5\" rx=\"2\" />\n\t\t<path d=\"M9.25 4.75v14.5M14.75 4.75v14.5\" />\n\t</svg>\n{/snippet}\n\n<FeatureGrid\n\teyebrow=\"Features\"\n\ttitle=\"One set of cards, three ways to work with them\"\n\tdescription=\"Boards, timelines and the audit log all read from the same cards.\"\n\t{features}\n\tcolumns={3}\n\taction={{ label: 'See every feature', href: '/features' }}\n/>",
+		"requiredProps": ["features"],
+		"limitations": [
+			"Rows line up with CSS subgrid (Chrome 117, Safari 16, Firefox 71 and later). Older browsers still show a clean grid; only the cross-card alignment is lost.",
+			"A last card alone on its row spans the row and takes the rail layout, unless it has an image; any other short last row leaves plain panel space after its cards.",
+			"Images are cropped to 16:10 with object-cover. Supply art that survives that crop, and give it width, height and alt text.",
+			"When a feature has both an image and an icon, only the image is shown.",
+			"parts/FeatureCard.svelte is an internal renderer; its positioning, padding, hover and focus styles come from the grid, so render cards through FeatureGrid, even a single one."
+		]
+	},
+	"props": [
+		{
+			"name": "features",
+			"type": "Feature[]",
+			"required": true,
+			"description": "Features in display order: { title, description, icon?, image?, link?, badge? }. icon is a snippet drawing a 24px SVG in currentColor; image is { src, alt, width, height }; link makes the whole card a link. An empty list renders the introduction and footer link without a grid."
+		},
+		{
+			"name": "eyebrow",
+			"type": "string",
+			"required": false,
+			"description": "Short label above the title, set small, uppercase and muted."
+		},
+		{
+			"name": "title",
+			"type": "string",
+			"required": false,
+			"description": "Section heading; it also names the section for assistive technology."
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"required": false,
+			"description": "One or two sentences under the title, held to a readable measure."
+		},
+		{
+			"name": "columns",
+			"type": "2 | 3 | 4",
+			"required": false,
+			"default": "3",
+			"description": "Columns from 1024px up. Phones show one column and tablets two. Never more columns than features."
+		},
+		{
+			"name": "cardVariant",
+			"type": "'plain' | 'bordered' | 'filled'",
+			"required": false,
+			"default": "'bordered'",
+			"description": "Card surface: bordered sets cards as cells of one hairline-ruled panel, filled sets them as cells of one panel on the surface fill, plain puts one rule above each card."
+		},
+		{
+			"name": "headingLevel",
+			"type": "2 | 3",
+			"required": false,
+			"default": "2",
+			"description": "Level of the section heading; card titles use the next level down."
+		},
+		{
+			"name": "action",
+			"type": "{ label: string; href: string }",
+			"required": false,
+			"description": "Optional secondary link under the grid, such as the full feature list."
+		}
+	],
+	"customization": {
+		"summary": "Change features through the features prop and retone the section through seven --feature-grid-* CSS variables. The accent colours the icons and the focus rings; everything else is text, hairlines, the control border and the filled panel surface.",
+		"guide": [
+			"Content: add, remove or reorder features. Keep titles to a few words and descriptions to one to three sentences; the grid keeps rows aligned whatever the length, but very uneven copy leaves space under the short cards.",
+			"Columns: three suits six or nine features, four suits eight short ones, two suits four longer ones or cards with images. Pick a count that divides by the columns so the last row is full.",
+			"Surface: cardVariant=\"bordered\" for a ruled panel, \"plain\" for an editorial list with a rule above each card, \"filled\" for one softer tinted panel on consumer sites.",
+			"Icons: pass an icon snippet that draws a 24px inline SVG with stroke=\"currentColor\" and stroke-width 1.5. It is drawn in the accent, without a tile behind it.",
+			"Images: give each feature an image of the same aspect; it runs to the cell edges in bordered and filled panels and is rounded in plain cards. A badge sits on the line above the title, at the end, beside the icon when there is one.",
+			"Links: a feature with link makes the whole card clickable, with the link label at the foot; the title is added to the link's accessible name so repeated labels stay distinct.",
+			"Accent: set --feature-grid-accent for icons and focus rings; links and arrows stay in the ink colour because they are secondary actions. The default is near-black, so the section renders monochrome until you choose a colour.",
+			"Worked retone for a dark page: --feature-grid-ink: #fafafa; --feature-grid-muted: #a1a1aa; --feature-grid-hairline: rgb(255 255 255 / 0.1); --feature-grid-control-border: rgb(255 255 255 / 0.5); --feature-grid-surface: #18181b; --feature-grid-accent: #fafafa; --feature-grid-on-accent: #09090b.",
+			"Layout: the column classes are written out in FeatureGrid.svelte (columnClass); edit them there to change breakpoints. Card order inside a card lives in parts/FeatureCard.svelte.",
+			"A single feature, or a last card alone on its row, spans the row and takes a rail: its mark and title in the first third, the description and link beside them."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--feature-grid-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".feature-grid"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--feature-grid-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".feature-grid"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--feature-grid-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".feature-grid"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--feature-grid-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".feature-grid"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--feature-grid-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".feature-grid"
+				}
+			},
+			{
+				"key": "controlBorder",
+				"publicVariable": "--feature-grid-control-border",
+				"localVariable": "--_control-border",
+				"targets": {
+					"light": ".feature-grid"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--feature-grid-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".feature-grid"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8",
+						"onAccent": "#ffffff"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"The section is labelled by its heading through aria-labelledby; without a title it is an unnamed section.",
+			"Cards are a list (ul with role=\"list\", so Safari keeps list semantics without bullets); card titles are headings one level below the section heading.",
+			"A linked card keeps its heading and text as plain content; only the link is interactive. Its box stretches over the card, and its accessible name is the link label followed by the card title, so repeated labels stay distinct.",
+			"Focus shows as a two-pixel accent ring inside the linked card, and on the footer link around the control; both use :focus-visible.",
+			"Icons are hidden from assistive technology; the title carries the meaning. Images need alt text from the consumer, or an empty alt when the copy already says what they show.",
+			"Headings and ids come from $props.id(), so several grids on one page never share ids.",
+			"The hover tone and arrow nudge on linked cards last 150ms; under prefers-reduced-motion the arrow does not move."
+		],
+		"knownLimitations": [
+			"Text inside a linked card cannot be selected by dragging, because the link covers the card.",
+			"A link's visible box is its label; the card is the pointer target, but automated target-size checks that read the anchor's own box report it as small."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

@@ -1,0 +1,90 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Talk to sales",
+			"description": "Halcyon's pricing page with Talk to sales held in the bottom-end corner from the first paint. It links to the sales section below the fold, so a click scrolls there and moves focus to it. Icon-only below 640 px.",
+			"props": {
+				"label": "Talk to sales",
+				"href": "#sales"
+			},
+			"simulated": false
+		},
+		{
+			"id": "back-to-top",
+			"label": "Back to top, after 400 px",
+			"description": "A long Halcyon changelog, opened part way down. Back to top stays hidden and inert until the page has scrolled 400 px and hides again above it. A click returns to the top and moves focus to the page heading.",
+			"props": {
+				"label": "Back to top",
+				"href": "#top",
+				"showAfter": 400
+			},
+			"simulated": false
+		},
+		{
+			"id": "collapsed",
+			"label": "Icon only below 768 px",
+			"description": "collapseBelow md: below 768 px (360 px here) only the icon disc shows, a 48 px circle whose accessible name is still Talk to sales. From 768 px the label returns.",
+			"props": {
+				"label": "Talk to sales",
+				"href": "#sales",
+				"collapseBelow": "md"
+			},
+			"simulated": false
+		},
+		{
+			"id": "offset",
+			"label": "Above a cookie bar",
+			"description": "A cookie notice runs along the bottom edge, so offset lifts the control by the notice's height and never covers its button. Dismiss the notice and the control settles back to the corner.",
+			"props": {
+				"label": "Talk to sales",
+				"href": "#sales",
+				"offset": "4.5rem"
+			},
+			"simulated": false
+		},
+		{
+			"id": "clinic",
+			"label": "Dental clinic",
+			"description": "Outside software: Harbourside Dental's new-patient page. Book a check-up is a button for the clinic's own onclick (unwired in this preview). collapseBelow never keeps the words on a phone, where a calendar alone would be ambiguous.",
+			"props": {
+				"label": "Book a check-up",
+				"collapseBelow": "never"
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-content",
+			"label": "Long label",
+			"description": "A community pool's 41-character button (its onclick is unwired here) with collapseBelow never: at 360 px the pill stops at the gutters and the label ends in an ellipsis; the accessible name keeps every word.",
+			"props": {
+				"label": "Ask about lane hire for clubs and schools",
+				"collapseBelow": "never"
+			},
+			"simulated": false
+		},
+		{
+			"id": "start",
+			"label": "Bottom-start, text only",
+			"description": "position bottom-start and no icon: a text-only button on the bottom-left of a left-to-right page, for a feedback form the site supplies (unwired here). Without an icon it never collapses.",
+			"props": {
+				"label": "Leave feedback",
+				"position": "bottom-start"
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "The pricing page in Arabic under dir='rtl'. position bottom-start maps to the bottom-right corner, the start side in a right-to-left page.",
+			"props": {
+				"label": "تحدث إلى المبيعات",
+				"href": "#sales",
+				"position": "bottom-start"
+			},
+			"simulated": false
+		}
+	]
+}

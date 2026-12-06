@@ -1,0 +1,164 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Card comment",
+			"description": "A comment on a Halcyon roadmap card, three lines in on a 2 to 8 line field, with a footer saying who can see it and the Comment action inside the same frame.",
+			"props": {
+				"label": "Add a comment",
+				"name": "comment",
+				"minRows": 2,
+				"maxRows": 8,
+				"value": "Moved guest access to 14 November so it lands after the billing change. Mira, can you check the timeline still clears design review on the 7th? If not, we hold the Northwind preview a week.",
+				"placeholder": "Write a comment"
+			},
+			"simulated": false
+		},
+		{
+			"id": "empty",
+			"label": "Empty at two lines",
+			"description": "The same comment box before anything is typed: two lines tall, which is also its server-rendered height.",
+			"props": {
+				"label": "Add a comment",
+				"name": "comment",
+				"minRows": 2,
+				"maxRows": 8,
+				"value": "",
+				"placeholder": "Write a comment"
+			},
+			"simulated": false
+		},
+		{
+			"id": "growing",
+			"label": "Growing",
+			"description": "Four lines of release notes, grown past the two-line floor and well under the cap, so it has no scrollbar.",
+			"props": {
+				"label": "Release notes",
+				"name": "release-notes",
+				"minRows": 2,
+				"maxRows": 10,
+				"hint": "Shown to guests on the board's changelog.",
+				"value": "Timelines now show dependencies as arrows between cards.\nGuests can comment on any card they can see.\nBoard exports include archived columns.\nFixed: due dates no longer shift by a day in UTC−10."
+			},
+			"simulated": false
+		},
+		{
+			"id": "capped",
+			"label": "Capped and scrolling",
+			"description": "Thirty lines of meeting notes in a field capped at eight lines: it stops growing and scrolls inside the frame.",
+			"props": {
+				"label": "Planning notes",
+				"name": "notes",
+				"minRows": 3,
+				"maxRows": 8,
+				"value": "Q4 planning, Northwind board\n\n1. Guest access\n- Launch moves to 14 November.\n- Billing change ships first, on the 10th.\n- Mira owns the timeline check.\n\n2. Timeline dependencies\n- Arrows are in staging.\n- Need a decision on cross-board links.\n- Defer cross-board to Q1.\n\n3. Exports\n- CSV includes archived columns.\n- PDF export stays as is.\n\n4. Per-seat pricing\n- Team stays at $12 per seat.\n- Business stays at $24 per seat.\n- No change to the free Starter plan.\n\n5. Support\n- Two open tickets on due-date shifts.\n- Fix is merged; confirm with both teams.\n\nNext review: 7 November, 10:00.\nNotes by Ade.\nShared with the whole workspace.\nGuests cannot see this board."
+			},
+			"simulated": false
+		},
+		{
+			"id": "prefilled",
+			"label": "Prefilled after mount",
+			"description": "The value is set by the page after it mounts, as a saved draft would be. The field grows to fit it without a keystroke.",
+			"props": {
+				"label": "Card description",
+				"name": "description",
+				"minRows": 2,
+				"maxRows": 8,
+				"value": ""
+			},
+			"simulated": false
+		},
+		{
+			"id": "composer",
+			"label": "Composer",
+			"description": "The composer variant at the foot of a card thread: a raised frame with a one-pixel ring and a soft lift, the label kept for screen readers, and the attach and send actions inside the frame.",
+			"props": {
+				"label": "Reply to the thread",
+				"name": "reply",
+				"variant": "composer",
+				"hideLabel": true,
+				"minRows": 1,
+				"maxRows": 6,
+				"value": "",
+				"placeholder": "Reply to Mira and Ade"
+			},
+			"simulated": false
+		},
+		{
+			"id": "clinic",
+			"label": "Clinic booking (outside software)",
+			"description": "A dental clinic's booking form: an optional notes field with a hint, starting at three lines.",
+			"props": {
+				"label": "Anything we should know before your visit?",
+				"name": "visit-notes",
+				"minRows": 3,
+				"maxRows": 8,
+				"hint": "Medications, allergies, or if you'd like each step explained.",
+				"value": "I'm on blood thinners (warfarin). The last cleaning at another practice caused some bleeding, so please go gently on the lower front teeth."
+			},
+			"simulated": false
+		},
+		{
+			"id": "error",
+			"label": "Error",
+			"description": "A required feedback field submitted empty, with the consumer's error: red edge, icon and message, described by the hint then the error.",
+			"props": {
+				"label": "What should we improve?",
+				"name": "feedback",
+				"required": true,
+				"minRows": 3,
+				"maxRows": 8,
+				"hint": "Read by the product team every Friday.",
+				"value": "",
+				"error": "Tell us what to improve, or close this form to skip it."
+			},
+			"simulated": false
+		},
+		{
+			"id": "disabled",
+			"label": "Disabled and read-only",
+			"description": "A read-only archived comment (these props), still selectable, beside a disabled field on a locked board.",
+			"props": {
+				"label": "Comment from 3 October",
+				"name": "archived",
+				"readonly": true,
+				"minRows": 2,
+				"maxRows": 6,
+				"value": "Archived with the Q3 board. Moving the open items to Q4 planning."
+			},
+			"simulated": false
+		},
+		{
+			"id": "narrow",
+			"label": "Long label and unbroken text",
+			"description": "A label, hint and error long enough to wrap at 360 px, with an unbroken link in the value that has to break inside the field.",
+			"props": {
+				"label": "Directions for the delivery driver, if the building entrance is hard to find",
+				"name": "directions",
+				"minRows": 2,
+				"maxRows": 6,
+				"hint": "Seen by the driver on arrival. Leave out door codes; they'll call.",
+				"value": "Use the loading bay on Quay Lane: https://maps.example.org/harbour-street-bakery/loading-bay-entrance-quay-lane",
+				"error": "Remove the link and describe the entrance, so the driver can scan it."
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Hebrew label, hint and text under dir=rtl: a bakery's special-requests field, growing from two lines.",
+			"props": {
+				"label": "בקשות מיוחדות להזמנה",
+				"name": "requests",
+				"minRows": 2,
+				"maxRows": 8,
+				"hint": "נחזור אליכם אם משהו לא אפשרי.",
+				"errorPrefix": "שגיאה:",
+				"value": "עוגת שוקולד ללא אגוזים, עם הכיתוב ״מזל טוב נועה״. נאסוף ביום שישי בבוקר, לפני עשר."
+			},
+			"simulated": false
+		}
+	]
+}

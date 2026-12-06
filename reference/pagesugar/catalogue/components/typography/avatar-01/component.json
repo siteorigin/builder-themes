@@ -1,0 +1,389 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_avatar_01",
+	"slug": "avatar-01",
+	"title": "Avatar",
+	"description": "One person or organisation as a fixed-size circle or rounded square: a photo, falling back to initials on a stable colour, then a generic icon. Five sizes, an optional presence dot and a decorative mode for use beside a visible name.",
+	"version": "1.0.0",
+	"status": "published",
+	"publishedAt": "2026-10-21T20:11:52Z",
+	"updatedAt": "2026-10-21",
+	"editorialOrder": 620,
+	"primaryCategoryId": "typography",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C241"],
+	"tags": ["typography", "avatar", "profile", "initials", "presence", "identity"],
+	"search": {
+		"useCases": [
+			"Show who wrote each comment in a thread",
+			"Mark the signed-in account in a header menu",
+			"List the members of a team, board or workspace beside their names",
+			"Show a client or supplier organisation with its logo or initials",
+			"Show who is online in a chat or document"
+		],
+		"synonyms": [
+			"profile picture",
+			"user photo",
+			"userpic",
+			"initials",
+			"persona",
+			"account image",
+			"org logo"
+		],
+		"features": [
+			"Photo, initials and generic icon share one frame, hairline and status dot",
+			"Initials from the first and last words, grapheme-safe; one character for CJK names",
+			"Initials fill picked from eight contrast-checked pairs by a stable hash of the name",
+			"A failed image falls back to initials with no broken icon and no size change",
+			"Five fixed sizes from 24 to 64 px; circle for people, rounded square for organisations",
+			"Presence dot cut out of the frame on its edge, with its word for screen readers",
+			"Decorative mode for an avatar beside a visible name",
+			"Works without client JS when the image loads"
+		]
+	},
+	"source": {
+		"entry": "source/Avatar.svelte",
+		"files": ["source/Avatar.svelte"],
+		"roles": {
+			"source/Avatar.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/avatar-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": true
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass the name and, when there is one, an image URL; pick a size and shape, and set decorative when the name is printed beside it. It renders one inline frame. It does not upload, crop or fetch images (no Gravatar), does not track presence (you pass status), does not link or open a menu (wrap it in your own link or button), and does not stack several people (that is an avatar group).",
+		"example": "<script lang=\"ts\">\n\timport Avatar from '$lib/components/avatar-01/Avatar.svelte';\n</script>\n\n<Avatar name=\"Hanna Lindqvist\" src=\"/people/hanna.jpg\" status=\"online\" />\n\n<p class=\"flex items-center gap-3\">\n\t<Avatar name=\"Daniel Okafor\" size=\"sm\" decorative />\n\tDaniel Okafor\n</p>\n\n<Avatar name=\"Fernhill Bakery\" shape=\"square\" size=\"lg\" />",
+		"requiredProps": ["name"],
+		"limitations": [
+			"Initials come from the first and last words, so a name written family-name-first in a Latin script (\"Okafor Daniel\") gives OD. Pass initials for names the rule gets wrong.",
+			"The status dot's cut-out is painted in --avatar-surface, white by default. On a tinted or dark page set it to the page colour, or the ring shows as a white halo.",
+			"The fill colour is a hash of the name, not of an ID, so renaming someone changes their colour and two people with the same name share one.",
+			"Light mode only. On a dark page set --avatar-fill, --avatar-muted, --avatar-hairline, --avatar-surface and the eight --avatar-tone-N pairs.",
+			"Until the browser has hydrated the component, an image that fails shows the frame's plain fill rather than the initials."
+		]
+	},
+	"props": [
+		{
+			"name": "name",
+			"type": "string",
+			"required": true,
+			"description": "The person's or organisation's name: the accessible name, and the source of the initials and the fill colour. A blank name hides the avatar from assistive technology, since there is nothing to announce."
+		},
+		{
+			"name": "src",
+			"type": "string",
+			"required": false,
+			"description": "Image URL. Omitted, or when it fails to load, the initials show instead."
+		},
+		{
+			"name": "size",
+			"type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+			"required": false,
+			"default": "'md'",
+			"description": "Fixed size step: 24, 32, 40, 48 or 64 px."
+		},
+		{
+			"name": "shape",
+			"type": "'circle' | 'square'",
+			"required": false,
+			"default": "'circle'",
+			"description": "Circle for people, rounded square for organisations. The square's corner grows with the size."
+		},
+		{
+			"name": "decorative",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Set when the name is visible beside the avatar: the frame is hidden from assistive technology so the name is read once. A status word is still read."
+		},
+		{
+			"name": "status",
+			"type": "'online' | 'away' | 'offline'",
+			"required": false,
+			"description": "Presence dot on the frame's edge, with its word for screen readers. Online is a full dot, away a crescent and offline a ring, so the state does not rest on colour."
+		},
+		{
+			"name": "statusLabel",
+			"type": "string",
+			"required": false,
+			"description": "The status word read by screen readers, for other languages. Defaults to Online, Away or Offline."
+		},
+		{
+			"name": "initials",
+			"type": "string",
+			"required": false,
+			"description": "Override the derived initials, for a name the first-and-last-word rule gets wrong."
+		},
+		{
+			"name": "fallback",
+			"type": "'initials' | 'icon'",
+			"required": false,
+			"default": "'initials'",
+			"description": "What shows without an image: initials, or a generic person icon (a building on a square avatar). The icon also shows when the name has no letters."
+		},
+		{
+			"name": "lang",
+			"type": "string",
+			"required": false,
+			"description": "Language of the name. Uppercases the initials by its rules (Turkish i becomes İ) and is set as lang on the frame, so the name is pronounced in it while the status word is not."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes on the root, for margins."
+		}
+	],
+	"customization": {
+		"summary": "Choose size, shape and status through props. Retone the fallback, hairline, cut-out, presence colours and the eight initials fills with --avatar-* variables.",
+		"guide": [
+			"Initials fills: eight pairs, --avatar-tone-1 to --avatar-tone-8 for the fill and --avatar-tone-N-ink for its letters (sky, emerald, amber, rose, violet, lime, orange, indigo by default). Set them to retone the fallback; keep each pair at 4.5:1 or better. To use fewer colours, shorten the TONES list in the source; the hash spreads names across however many there are.",
+			"Hairline: --avatar-hairline is the one-pixel edge drawn over every filling (the issue's ring), black at 8% by default. Set it to transparent to drop it, or a stronger value on a busy background.",
+			"Tinted or dark page: set --avatar-surface to the page colour so the cut-out around the status dot matches it. For a dark page also set --avatar-fill to zinc-800, --avatar-muted to zinc-400, --avatar-hairline to rgb(255 255 255 / 0.1), and each --avatar-tone-N and -ink to a dark fill with light letters.",
+			"Presence colours: --avatar-online, --avatar-away and --avatar-offline. Keep each at 3:1 against the page.",
+			"Sizes: the SIZES map in the source sets each step's box, initials size, square corner, dot and cut-out as CSS variables. Add a 2xl step by copying xl with --_box:5rem.",
+			"Linking: wrap the avatar in your own <a> or <button> with a focus ring; the avatar itself is not interactive. When the link has visible text, set decorative.",
+			"Shape for organisations: shape=\"square\" gives a 6 to 12 px corner by size; change --_corner in SIZES for a softer or squarer mark."
+		],
+		"tokens": [
+			{
+				"key": "fill",
+				"publicVariable": "--avatar-fill",
+				"localVariable": "--_fill",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--avatar-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--avatar-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--avatar-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "online",
+				"publicVariable": "--avatar-online",
+				"localVariable": "--_online",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "away",
+				"publicVariable": "--avatar-away",
+				"localVariable": "--_away",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "offline",
+				"publicVariable": "--avatar-offline",
+				"localVariable": "--_offline",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "tone1",
+				"publicVariable": "--avatar-tone-1",
+				"localVariable": "--_tone-1",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "tone1Ink",
+				"publicVariable": "--avatar-tone-1-ink",
+				"localVariable": "--_tone-1-ink",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "tone2",
+				"publicVariable": "--avatar-tone-2",
+				"localVariable": "--_tone-2",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "tone2Ink",
+				"publicVariable": "--avatar-tone-2-ink",
+				"localVariable": "--_tone-2-ink",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "tone3",
+				"publicVariable": "--avatar-tone-3",
+				"localVariable": "--_tone-3",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "tone3Ink",
+				"publicVariable": "--avatar-tone-3-ink",
+				"localVariable": "--_tone-3-ink",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "tone4",
+				"publicVariable": "--avatar-tone-4",
+				"localVariable": "--_tone-4",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "tone4Ink",
+				"publicVariable": "--avatar-tone-4-ink",
+				"localVariable": "--_tone-4-ink",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "tone5",
+				"publicVariable": "--avatar-tone-5",
+				"localVariable": "--_tone-5",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "tone5Ink",
+				"publicVariable": "--avatar-tone-5-ink",
+				"localVariable": "--_tone-5-ink",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "tone6",
+				"publicVariable": "--avatar-tone-6",
+				"localVariable": "--_tone-6",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "tone6Ink",
+				"publicVariable": "--avatar-tone-6-ink",
+				"localVariable": "--_tone-6-ink",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "tone7",
+				"publicVariable": "--avatar-tone-7",
+				"localVariable": "--_tone-7",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "tone7Ink",
+				"publicVariable": "--avatar-tone-7-ink",
+				"localVariable": "--_tone-7-ink",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "tone8",
+				"publicVariable": "--avatar-tone-8",
+				"localVariable": "--_tone-8",
+				"targets": {
+					"light": ".avatar"
+				}
+			},
+			{
+				"key": "tone8Ink",
+				"publicVariable": "--avatar-tone-8-ink",
+				"localVariable": "--_tone-8-ink",
+				"targets": {
+					"light": ".avatar"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"The frame is one role=\"img\" named by the name prop, whatever fills it, so a photo, initials and the icon all read the same way; the img inside has an empty alt so a broken image draws nothing.",
+			"Decorative mode hides the frame from assistive technology. Use it whenever the name is printed beside the avatar, so screen readers do not read it twice.",
+			"A status dot carries its word (Online, Away, Offline, or statusLabel) as visually hidden text, read even in decorative mode because the visible name does not say it. Online, away and offline differ in shape (dot, crescent, ring) as well as colour.",
+			"Every initials fill clears 7:1 with its letters, the generic icon clears 4.4:1 against its fill, and the presence colours clear 3:1 against white.",
+			"The avatar is not focusable. If it links to a profile, the link and its focus ring are yours; give the link an accessible name.",
+			"Pass lang for a name in another language so it is pronounced, and its initials uppercased, by that language's rules."
+		],
+		"knownLimitations": [
+			"Contrast is checked for the default colours on a white page; retoned or dark pages are the consumer's to check."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original",
+		"notes": "The portraits and the bakery mark in the preview (static/preview-media/avatar-01/) are flat illustrations drawn for this preview, not photographs of real people. They are preview-only and are not exported."
+	},
+	"aliases": []
+}

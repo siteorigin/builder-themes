@@ -1,0 +1,242 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_testimonial_grid_01",
+	"slug": "testimonial-grid-01",
+	"aliases": [],
+	"title": "Testimonial grid",
+	"description": "A section of customer quotes shown all at once, in equal rows or packed masonry columns, with one quote optionally set large across two columns. Attributions line up across each row.",
+	"version": "1.0.2",
+	"status": "published",
+	"publishedAt": "2026-09-30T14:48:51Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 300,
+	"primaryCategoryId": "social-proof",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "section",
+	"coverageIds": ["C068"],
+	"tags": ["testimonials", "quotes", "social-proof", "reviews", "grid", "masonry"],
+	"search": {
+		"useCases": [
+			"Show several customer quotes on a landing or pricing page",
+			"Collect patient, client or member feedback into one section",
+			"Lead a section of quotes with one featured quotation"
+		],
+		"synonyms": [
+			"testimonials section",
+			"quote wall",
+			"wall of love",
+			"customer quotes",
+			"review grid",
+			"masonry testimonials"
+		],
+		"features": [
+			"Equal rows on a subgrid, so every attribution in a row sits on one line",
+			"CSS-columns masonry for quotes of very uneven length",
+			"One featured quote set large across two columns",
+			"Initials stand in when no portrait is supplied",
+			"Language-aware quotation marks in the accent, the opening mark hung outside the text edge",
+			"Renders nothing when the list is empty"
+		]
+	},
+	"source": {
+		"entry": "source/TestimonialGrid.svelte",
+		"files": ["source/TestimonialGrid.svelte"],
+		"roles": {
+			"source/TestimonialGrid.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/testimonial-grid-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Presentational only: it shows the quotes you pass, exactly as supplied. It does not collect, source, verify or moderate testimonials, and it does not paginate or load more; publish only quotes you have permission to use, attributed as the person agreed. No runtime packages beyond Svelte and Tailwind CSS.",
+		"example": "<!-- Illustrative content: replace every quote with one you have permission to publish. -->\n<script lang=\"ts\">\n\timport TestimonialGrid, { type Testimonial } from '$lib/components/testimonial-grid-01/TestimonialGrid.svelte';\n\n\tconst testimonials: Testimonial[] = [\n\t\t{\n\t\t\tid: 'marta',\n\t\t\tquote: 'The timeline is the deck now. When a date slips, the dependent work moves with it.',\n\t\t\tauthor: { name: 'Marta Oyelaran', role: 'Head of Delivery', company: 'Northfield Labs' },\n\t\t\tfeatured: true\n\t\t},\n\t\t{\n\t\t\tid: 'tomas',\n\t\t\tquote: 'Clients comment on the board itself instead of replying to a PDF.',\n\t\t\tauthor: { name: 'Tomás Reyes', role: 'Producer', company: 'Kiln & Co.' }\n\t\t},\n\t\t{\n\t\t\tid: 'aiko',\n\t\t\tquote: 'The morning Slack summary replaced our daily status thread.',\n\t\t\tauthor: { name: 'Aiko Brandt', role: 'Engineering Manager', company: 'Parcelwise' }\n\t\t}\n\t];\n</script>\n\n<TestimonialGrid eyebrow=\"Customer notes\" title=\"What teams say about Halcyon\" {testimonials}>\n\t{#snippet footer()}\n\t\t<a href=\"/customers\">Read the customer stories</a>\n\t{/snippet}\n</TestimonialGrid>",
+		"requiredProps": ["testimonials"],
+		"limitations": [
+			"Every testimonial id must be unique within the list; it is the list key, and Svelte throws on duplicate keys in the browser.",
+			"Masonry fills each column top to bottom, so reading and focus order run down the first column before the second. Use the default rows layout when order matters.",
+			"The first quote marked featured moves to the front so it can span two columns; later featured flags are ignored.",
+			"Three columns fall back to two when the quotes (a featured one counts twice) would fill two cells, or leave one quote alone on the last row where two columns come out even (4, 10, 16 … cells). An odd count such as seven can still leave a short last row.",
+			"Quotes are plain text; a blank line starts a new paragraph. Do not include quotation marks, the component adds them for the page language.",
+			"Light appearance by default. The tokens retone it for a dark or tinted page, but no dark mode is declared or selected automatically."
+		]
+	},
+	"props": [
+		{
+			"name": "testimonials",
+			"type": "Testimonial[]",
+			"required": true,
+			"description": "Quotes in reading order. Each has a unique id, quote (plain text, blank line between paragraphs), author { name, role?, company?, avatar?: { src } }, an optional source line and an optional featured flag. An empty list renders nothing."
+		},
+		{
+			"name": "eyebrow",
+			"type": "string",
+			"required": false,
+			"description": "Short uppercase label above the title. Omitted, no eyebrow renders."
+		},
+		{
+			"name": "title",
+			"type": "string",
+			"required": false,
+			"description": "Section heading; the section is labelled by it."
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"required": false,
+			"description": "Accessible name for the section when no visible title is given, e.g. \"Customer quotes\". Ignored when title is set."
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"required": false,
+			"description": "One or two sentences under the title, held to a readable measure."
+		},
+		{
+			"name": "layout",
+			"type": "'rows' | 'masonry'",
+			"required": false,
+			"default": "'rows'",
+			"description": "rows keeps reading order across each row and lines up attributions; masonry packs quotes of uneven length into columns."
+		},
+		{
+			"name": "columns",
+			"type": "2 | 3",
+			"required": false,
+			"default": "3",
+			"description": "Columns on wide screens. Two columns from sm, three from lg; always one column on phones."
+		},
+		{
+			"name": "headingLevel",
+			"type": "2 | 3",
+			"required": false,
+			"default": "2",
+			"description": "Level of the section heading."
+		},
+		{
+			"name": "footer",
+			"type": "Snippet",
+			"required": false,
+			"description": "A link or action under the grid, such as a link to every review."
+		}
+	],
+	"customization": {
+		"summary": "Change content through props, retone the section through five --testimonial-grid-* CSS variables, and edit Tailwind classes in the source for spacing, type size or columns.",
+		"guide": [
+			"Accent: --testimonial-grid-accent colours the quotation marks. Keep it at 3:1 or better against the page; the warm palette uses #c2410c.",
+			"Text: --testimonial-grid-ink sets the title, quotes, names and initials; --testimonial-grid-muted sets the description, roles and source lines. Keep muted at 4.5:1 against the page.",
+			"Hairline: --testimonial-grid-hairline draws the rule above each quote and the edge of a portrait. The initials disc is mixed from the ink, so it follows a retone.",
+			"On-accent: --testimonial-grid-on-accent is declared for consistency with the other components; nothing is filled with the accent here, so it only matters if you add a filled action.",
+			"Dark page retone: ink #fafafa, muted #a1a1aa, hairline rgb(255 255 255 / 0.12), accent #fafafa (all --testimonial-grid-*), on a zinc-950 parent. usage.md has the snippet.",
+			"Layout: pass layout=\"masonry\" when quotes vary a lot in length and order does not matter; keep rows otherwise. columns={2} suits a narrower page or fewer quotes.",
+			"Featured: mark one quote featured to set it large across two columns. It moves to the front of the list.",
+			"Portraits: pass author.avatar.src only for images you have permission to use; the image is decorative (the name is beside it). Without one, the author's initials show.",
+			"Provenance: use source for where and when the quote was given (\"Customer interview, May 2026\"), so readers can tell a real quote from marketing copy."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--testimonial-grid-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".testimonial-grid"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--testimonial-grid-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".testimonial-grid"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--testimonial-grid-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".testimonial-grid"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--testimonial-grid-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".testimonial-grid"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--testimonial-grid-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".testimonial-grid"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "warm",
+				"label": "Warm accent",
+				"overrides": {
+					"light": {
+						"accent": "#c2410c"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"The section is labelled by its heading (aria-labelledby) when a title is given, or by the label prop when it is not. With neither, it is not a named region; give it a title or label on any page with more than one section.",
+			"Quotes are a list: each item is a figure holding a blockquote and a figcaption with the author, so the attribution is tied to the quotation.",
+			"The quotation marks are decorative punctuation drawn by CSS for the page language; the quotation itself is carried by the blockquote. Screen readers may or may not announce the marks, depending on their punctuation settings.",
+			"Portraits have empty alt text and initials are aria-hidden, because the author's name is written beside them.",
+			"In the rows layout, DOM order equals visual order, row by row. In masonry, columns read top to bottom, which is documented as a limitation.",
+			"Text tones are #18181b and #52525b on white (17.7:1 and 7.7:1). The warm accent #c2410c measures 5.2:1 on white. Ratios use the WCAG relative-luminance formula.",
+			"The layout uses logical properties and text-start, so it mirrors under dir=\"rtl\"; letter-spacing resets to 0 for right-to-left scripts.",
+			"The component has no interactive elements of its own. Whatever you pass as footer needs its own focus style and a 44 px target on touch screens.",
+			"Element IDs come from $props.id(), so several grids on one page stay unique."
+		],
+		"knownLimitations": [
+			"Contrast is computed for the shipped palettes only; re-check any changed token (4.5:1 for text).",
+			"Masonry reading order follows columns, not rows."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

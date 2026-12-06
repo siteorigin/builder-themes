@@ -1,0 +1,169 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Sign in",
+			"description": "Halcyon's sign-in form: a work email above a filled current password (these props) with a Forgot password? link in its label row and the Show button inside the field.",
+			"props": {
+				"label": "Password",
+				"purpose": "current",
+				"name": "password",
+				"value": "lantern-orbit-harbour",
+				"required": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "new-password",
+			"label": "New password with requirements",
+			"description": "Halcyon's create-account step: purpose new sets autocomplete new-password, and the hint states the one rule before anyone types.",
+			"props": {
+				"label": "Create a password",
+				"purpose": "new",
+				"name": "new-password",
+				"value": "",
+				"required": true,
+				"hint": "At least 12 characters. Three or four unrelated words work well."
+			},
+			"simulated": false
+		},
+		{
+			"id": "revealed",
+			"label": "Revealed",
+			"description": "The Show button pressed: the input switches to text, set in the consumer's mono so 0 and O, l and 1 read apart, and the button reads Hide at the same width.",
+			"props": {
+				"label": "Password",
+				"purpose": "current",
+				"name": "password",
+				"value": "lantern-orbit-harbour-07",
+				"revealed": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "caps-lock",
+			"label": "Caps Lock on",
+			"description": "Typing with Caps Lock on, simulated by the preview with a key event: a Caps Lock chip appears inside the field beside the Show button and is announced politely. Nothing below the field moves.",
+			"props": {
+				"label": "Password",
+				"purpose": "current",
+				"name": "password",
+				"value": "LANTERN"
+			},
+			"simulated": true
+		},
+		{
+			"id": "icon-toggle",
+			"label": "Eye icon toggle",
+			"description": "revealStyle icon: an eye in place of the word, for tight forms. The button's name stays Show password or Hide password.",
+			"props": {
+				"label": "Password",
+				"purpose": "current",
+				"name": "password",
+				"value": "lantern-orbit-harbour",
+				"revealStyle": "icon"
+			},
+			"simulated": false
+		},
+		{
+			"id": "no-reveal",
+			"label": "Without the reveal button",
+			"description": "allowReveal false, for a confirm-password field on a shared kiosk. The input keeps its full padding and the Caps Lock notice still works.",
+			"props": {
+				"label": "Confirm your password",
+				"purpose": "new",
+				"name": "confirm-password",
+				"value": "lantern-orbit-harbour",
+				"allowReveal": false
+			},
+			"simulated": false
+		},
+		{
+			"id": "error",
+			"label": "Error",
+			"description": "A sign-in submitted with an empty password: the consumer's error turns the edge red and shows the message with an icon, described after the field.",
+			"props": {
+				"label": "Password",
+				"purpose": "current",
+				"name": "password",
+				"value": "",
+				"required": true,
+				"error": "Enter your password",
+				"reserveError": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "disabled",
+			"label": "Disabled",
+			"description": "A password managed by single sign-on: the field and its Show button are disabled, and the hint says where to change it.",
+			"props": {
+				"label": "Password",
+				"purpose": "current",
+				"name": "password",
+				"value": "managed-by-sso",
+				"disabled": true,
+				"hint": "Your workspace signs in with single sign-on. Change your password with your organisation’s identity provider."
+			},
+			"simulated": false
+		},
+		{
+			"id": "pool-reset",
+			"label": "Password reset (community pool)",
+			"description": "Outside software: Harbourside Community Pool's member portal, choosing a new password after a reset email.",
+			"props": {
+				"label": "New password",
+				"purpose": "new",
+				"name": "new-password",
+				"value": "",
+				"hint": "Use at least 10 characters. You’ll use it to book lanes and swim classes."
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-content",
+			"label": "Long label, hint and error",
+			"description": "A label, hint and error long enough to wrap at 360 px, with a long unbroken password shown.",
+			"props": {
+				"label": "Password for the shared front-desk account at the Harbour Street and Marine Parade branches",
+				"purpose": "new",
+				"name": "new-password",
+				"value": "harbourstreetmarineparadefrontdesk2026",
+				"revealed": true,
+				"hint": "Everyone on the morning roster signs in with it. Let your password manager create one, so it isn’t shared with any other account at either branch.",
+				"error": "This is the password the branch used last year. Choose a new one that you haven’t used for any other account.",
+				"reserveError": 3
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Hebrew under dir=rtl: the reveal button and Caps Lock chip sit at the field's start-side end, the label action at the far end of the label row.",
+			"props": {
+				"label": "סיסמה",
+				"purpose": "current",
+				"name": "password",
+				"value": "lantern-orbit",
+				"revealLabels": {
+					"show": "הצג",
+					"hide": "הסתר"
+				},
+				"revealNames": {
+					"show": "הצג סיסמה",
+					"hide": "הסתר סיסמה"
+				},
+				"revealAnnouncements": {
+					"shown": "הסיסמה מוצגת",
+					"hidden": "הסיסמה מוסתרת"
+				},
+				"capsLockLabel": "Caps Lock",
+				"capsLockMessage": "Caps Lock פעיל",
+				"errorPrefix": "שגיאה:"
+			},
+			"simulated": false
+		}
+	]
+}

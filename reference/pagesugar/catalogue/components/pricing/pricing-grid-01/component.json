@@ -1,0 +1,230 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_pricing_grid_001",
+	"slug": "pricing-grid-01",
+	"title": "Simple pricing grid",
+	"description": "Compare up to three plans a row and lift the recommended one. Prices, feature lists and buttons line up across cards; each button links to your signup, checkout or contact page.",
+	"version": "1.1.2",
+	"status": "published",
+	"publishedAt": "2026-09-16T15:41:02Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 200,
+	"primaryCategoryId": "pricing",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "section",
+	"coverageIds": ["C085", "C086"],
+	"tags": ["pricing", "plans", "cards", "comparison"],
+	"search": {
+		"useCases": [
+			"Show software subscription plans side by side",
+			"Compare service packages on a marketing page",
+			"Highlight a recommended plan among several tiers"
+		],
+		"synonyms": ["plan cards", "pricing table", "pricing tiers", "price list", "packages"],
+		"features": [
+			"Recommended plan lifted by an accent hairline, the one featured shadow and a filled button",
+			"At most three plans a row; two or four plans sit two by two",
+			"Prices set large in tabular numerals, with prices, feature lists and buttons aligned across each row",
+			"Display-only prices and ordinary plan links",
+			"Seven CSS variables retone the accent, text, hairlines and card surface"
+		]
+	},
+	"source": {
+		"entry": "source/PricingGrid.svelte",
+		"files": ["source/PricingGrid.svelte"],
+		"roles": {
+			"source/PricingGrid.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/pricing-grid-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Presentational only: every label, price and feature is displayed exactly as supplied by your data, and each plan button is an ordinary link. No additional runtime packages beyond Svelte and Tailwind CSS and no backend. Point each link at your own checkout, signup or contact flow.",
+		"example": "<!-- Illustrative content: replace example claims, prices and links before publishing. -->\n<script lang=\"ts\">\n\timport PricingGrid, { type PricingPlan } from '$lib/components/pricing-grid-01/PricingGrid.svelte';\n\n\tconst plans: PricingPlan[] = [\n\t\t{\n\t\t\tlabel: 'Starter',\n\t\t\tprice: '$9',\n\t\t\tperiod: 'per month',\n\t\t\tfeatures: ['One project', 'Email support'],\n\t\t\tcta: { label: 'Choose Starter', href: '/signup?plan=starter' }\n\t\t},\n\t\t{\n\t\t\tlabel: 'Team',\n\t\t\tprice: '$29',\n\t\t\tperiod: 'per month',\n\t\t\tfeatures: ['Unlimited projects', 'Shared workspaces'],\n\t\t\tcta: { label: 'Choose Team', href: '/signup?plan=team' },\n\t\t\trecommended: true\n\t\t}\n\t];\n</script>\n\n<PricingGrid eyebrow=\"Pricing\" title=\"Plans and pricing\" {plans} />",
+		"requiredProps": ["plans", "title"],
+		"limitations": [
+			"Does not create subscriptions, calculate totals, apply tax or switch currencies; prices are display strings.",
+			"No billing-period toggle; render a second grid or edit the source if you need one.",
+			"At most three plans a row. Four plans are laid out two by two; three stack below the lg breakpoint; with five, the last row holds two cards aligned to the start.",
+			"With an empty plans array the heading and description still render and the plan list is omitted; render your own message or hide the section if that is not what you want.",
+			"Light appearance by default. The tokens retone it for a dark or tinted page, but no dark mode is declared or selected automatically."
+		]
+	},
+	"props": [
+		{
+			"name": "plans",
+			"type": "PricingPlan[]",
+			"required": true,
+			"description": "Plans in display order. Each has label, price (display string), optional period and description, features (string[], may be empty), cta { label, href } and an optional recommended flag."
+		},
+		{
+			"name": "title",
+			"type": "string",
+			"required": true,
+			"description": "Section heading text."
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"required": false,
+			"description": "Optional introductory paragraph under the heading."
+		},
+		{
+			"name": "eyebrow",
+			"type": "string",
+			"required": false,
+			"description": "Optional short label set small and uppercase above the heading, such as \"Pricing\"."
+		},
+		{
+			"name": "headingLevel",
+			"type": "2 | 3 | 4 | 5",
+			"required": false,
+			"default": "2",
+			"description": "Level of the section heading; plan names use the next level down."
+		},
+		{
+			"name": "recommendedLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Recommended'",
+			"description": "Badge text shown on plans with recommended: true."
+		}
+	],
+	"customization": {
+		"summary": "Change content through props, retone the section through seven CSS variables (accent, on-accent, ink, muted, hairline, control border and card surface), and edit Tailwind classes in the source for spacing, radius or layout.",
+		"guide": [
+			"Accent: set --pricing-grid-accent and --pricing-grid-on-accent together. The accent fills the recommended button and draws the recommended card's hairline, the check marks and the focus ring; keep the on-accent text at 4.5:1 or better against it. The button's hover shade is mixed from the pair, so it follows.",
+			"Text: --pricing-grid-ink sets the title, plan names and prices; --pricing-grid-muted sets the description, periods and features. Keep muted at 4.5:1 against the card surface.",
+			"Boundaries: --pricing-grid-hairline outlines ordinary cards and the badge; --pricing-grid-control-border outlines the secondary buttons.",
+			"Surface: --pricing-grid-surface is the card fill. The section itself has no background; set one on its parent.",
+			"Dark page retone: surface #18181b, ink #fafafa, muted #a1a1aa, hairline rgb(255 255 255 / 0.1), control-border rgb(255 255 255 / 0.2), accent #fafafa, on-accent #18181b (all --pricing-grid-*). The black featured shadow disappears on dark; the accent hairline carries the emphasis. usage.md has the snippet.",
+			"Links: replace each cta.href with your real checkout, signup or contact route and make cta.label specific (e.g. \"Choose Team\").",
+			"Headings: set headingLevel so the section heading fits the page outline; plan names automatically use the next level.",
+			"Layout: the columns value at the top of the script decides the grid: one plan keeps max-w-md; two or four use two columns from sm; three use three columns from lg; five or more use two from sm and three from lg. Change those classes to alter the column count.",
+			"Recommended plan: mark at most one plan recommended so the emphasis stays meaningful."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--pricing-grid-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".pricing-grid"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--pricing-grid-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".pricing-grid"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--pricing-grid-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".pricing-grid"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--pricing-grid-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".pricing-grid"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--pricing-grid-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".pricing-grid"
+				}
+			},
+			{
+				"key": "controlBorder",
+				"publicVariable": "--pricing-grid-control-border",
+				"localVariable": "--_control-border",
+				"targets": {
+					"light": ".pricing-grid"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--pricing-grid-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".pricing-grid"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8",
+						"onAccent": "#ffffff"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "three-plans",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"Plans are a semantic list; each plan name is a heading one level below the section heading, which is set with headingLevel.",
+			"Each plan link is described by its plan heading via aria-describedby, so repeated labels such as \"Get started\" remain distinguishable.",
+			"The recommended plan is identified by visible badge text, not by colour or elevation alone.",
+			"White (#ffffff) on-accent text measures about 17.7:1 against the neutral accent (#18181b) and about 6.7:1 against the blue accent (#1d4ed8); the hover shades stay above 11:1 and 4.8:1. Muted text (#52525b) measures 7.7:1 on white. Ratios use the WCAG relative-luminance formula.",
+			"Links show a two-pixel focus outline in the accent colour, offset by two pixels, on :focus-visible only. The pressed state moves the button one pixel and is removed under prefers-reduced-motion.",
+			"Buttons are at least 44 px tall at every width, so they clear the coarse-pointer target size.",
+			"Checkmark icons are decorative and hidden from assistive technology.",
+			"The layout uses logical properties and text-start, so it mirrors under dir=\"rtl\"; negative tracking is removed for Arabic, Persian and Urdu.",
+			"Element IDs come from $props.id(), so multiple grids on one page stay unique and hydrate deterministically."
+		],
+		"knownLimitations": [
+			"Contrast ratios are computed for the shipped palettes only; any changed token must be re-checked (4.5:1 for text, 3:1 for the focus ring against the surface).",
+			"The secondary button's outline (#d4d4d8) is a decorative boundary under 3:1; the button is identified by its label text."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

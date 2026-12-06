@@ -1,0 +1,310 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_custom_select_01",
+	"slug": "custom-select-01",
+	"aliases": [],
+	"title": "Custom select",
+	"description": "A styled select whose options carry an icon, a label and a line of detail, such as a workspace or a delivery method. Keyboard and typeahead per the APG select-only combobox; posts through a form input.",
+	"version": "1.0.0",
+	"status": "published",
+	"publishedAt": "2026-10-22T05:40:19Z",
+	"updatedAt": "2026-10-22",
+	"editorialOrder": 520,
+	"primaryCategoryId": "selection",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C304"],
+	"tags": ["select", "custom-select", "listbox", "dropdown", "forms", "picker"],
+	"search": {
+		"useCases": [
+			"Pick the workspace a new roadmap belongs to, with each workspace's size beside it",
+			"Choose a delivery method at checkout, showing when each arrives and what it costs",
+			"Set a data region from options grouped by continent",
+			"Group a board's cards by status, owner or quarter from a compact toolbar select"
+		],
+		"synonyms": [
+			"custom select",
+			"select menu",
+			"styled select",
+			"dropdown select",
+			"listbox",
+			"select-only combobox",
+			"rich select",
+			"picker",
+			"option picker",
+			"select input"
+		],
+		"features": [
+			"WAI-ARIA select-only combobox: role=\"combobox\" trigger with aria-activedescendant, role=\"listbox\" popup",
+			"Options with a 16 px icon, a label, a line of detail and a trailing check in a reserved column",
+			"The trigger shows the chosen option's icon, label and detail on one line",
+			"Typeahead from the closed or open state, and grouped options under small headings",
+			"Disabled options stay listed with aria-disabled and are skipped by the keyboard",
+			"Popup exactly the trigger's width, flips above near the bottom edge, scrolls past 320 px",
+			"Posts its value through a form input with native required validation",
+			"Label, help and error wired to the trigger; sm (32 px) and md (36 px) sizes"
+		]
+	},
+	"source": {
+		"entry": "source/CustomSelect.svelte",
+		"files": ["source/CustomSelect.svelte"],
+		"roles": {
+			"source/CustomSelect.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/custom-select-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": true
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [
+		{
+			"name": "bits-ui",
+			"range": "^2.19.3",
+			"purpose": "Headless Select: listbox roles, aria-activedescendant navigation, typeahead, outside-press and Escape dismissal, the form input, portal and collision-aware positioning."
+		}
+	],
+	"services": [],
+	"usage": {
+		"summary": "Give it a label and the options; bind the value or listen with onValueChange, and pass name to post it with a form. It chooses one value and nothing more: it does not search or filter (use a combobox), load options asynchronously, choose several values, or validate beyond required.",
+		"example": "<script lang=\"ts\">\n\timport CustomSelect from '$lib/components/custom-select-01/CustomSelect.svelte';\n\n\tlet delivery = $state<string | undefined>('standard');\n</script>\n\n<form method=\"POST\">\n\t<CustomSelect\n\t\tlabel=\"Delivery\"\n\t\tname=\"delivery\"\n\t\trequired\n\t\tbind:value={delivery}\n\t\toptions={[\n\t\t\t{ value: 'standard', label: 'Standard delivery', description: '3 to 5 working days · £3.95' },\n\t\t\t{ value: 'express', label: 'Express', description: 'Next working day · £7.50' },\n\t\t\t{ value: 'saturday', label: 'Saturday morning', description: 'Fully booked', disabled: true }\n\t\t]}\n\t\tclass=\"max-w-sm\"\n\t/>\n</form>",
+		"requiredProps": ["label", "options"],
+		"limitations": [
+			"Option icons are snippets, so options built from JSON map icon names to snippets themselves, as the preview does.",
+			"The popup is portalled to the body. Tokens set on an ancestor of the field are copied onto it when it opens; a token changed while it is open reaches it the next time it opens.",
+			"Typeahead matches the start of the option's label; it does not search descriptions. For filtering, use a combobox.",
+			"One value only. A multi-value select is a different component.",
+			"Before hydration the trigger shows the chosen option and the form input holds its value, but the listbox does not open until the page's JavaScript runs.",
+			"Options do not change weight when chosen; the check in the accent marks the chosen one.",
+			"Option values must be non-empty strings: Bits UI reserves '' for no choice."
+		]
+	},
+	"props": [
+		{
+			"name": "label",
+			"type": "string",
+			"required": true,
+			"description": "Visible label above the trigger, and the control's accessible name."
+		},
+		{
+			"name": "options",
+			"type": "CustomSelectOption[]",
+			"required": true,
+			"description": "The options, in order, each with a unique non-empty value: { value, label, description?, icon?: Snippet, disabled?, group? }. Consecutive options with the same group sit under one heading. With none, the trigger is disabled."
+		},
+		{
+			"name": "value",
+			"type": "string | undefined",
+			"required": false,
+			"description": "The chosen option's value. Bindable; undefined until something is chosen."
+		},
+		{
+			"name": "name",
+			"type": "string",
+			"required": false,
+			"description": "Name of the form input that posts the value. Omitted, nothing is posted."
+		},
+		{
+			"name": "placeholder",
+			"type": "string",
+			"required": false,
+			"default": "'Choose an option'",
+			"description": "Trigger text while nothing is chosen."
+		},
+		{
+			"name": "help",
+			"type": "string",
+			"required": false,
+			"description": "One line of guidance under the trigger, read with it through aria-describedby."
+		},
+		{
+			"name": "required",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "The form will not submit until an option is chosen; sets aria-required on the trigger."
+		},
+		{
+			"name": "error",
+			"type": "string",
+			"required": false,
+			"description": "Error message under the trigger. While set, the trigger is aria-invalid and its edge takes the error colour."
+		},
+		{
+			"name": "errorPrefix",
+			"type": "string",
+			"required": false,
+			"default": "'Error:'",
+			"description": "Read before the error message by assistive technology. Translate it with the page."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Disables the whole control."
+		},
+		{
+			"name": "size",
+			"type": "'sm' | 'md'",
+			"required": false,
+			"default": "'md'",
+			"description": "'md' is 36 px for forms, 'sm' is 32 px for toolbars and dense rows. Both are 44 px on touch screens."
+		},
+		{
+			"name": "open",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Whether the listbox is open. Bindable."
+		},
+		{
+			"name": "onValueChange",
+			"type": "(value: string) => void",
+			"required": false,
+			"description": "Called with the new value when someone chooses an option."
+		},
+		{
+			"name": "class",
+			"type": "ClassValue",
+			"required": false,
+			"description": "Extra classes on the field, for its width (max-w-sm) or margins. The trigger fills the field."
+		}
+	],
+	"customization": {
+		"summary": "Change the label, options and copy through props, and retone the trigger and the popup through nine --custom-select-* CSS variables. The hover edge, placeholder and row tint are mixed from them, so they follow any retone.",
+		"guide": [
+			"Width: the field fills its container. Pass class='max-w-sm' (or a grid column) in a form; the popup is always exactly the trigger's width, and its rows wrap to fit.",
+			"Accent: --custom-select-accent colours the check mark and the focus ring. Keep it at 3:1 or more against the popup and the page.",
+			"Text: --custom-select-ink is the label, values and option labels; --custom-select-muted the details, icons, help and group headings.",
+			"Surfaces: --custom-select-surface fills the trigger, --custom-select-popup-surface the listbox, --custom-select-hairline draws the popup's edge.",
+			"Edges: --custom-select-border is the trigger's resting edge (default black at 44%, 3:1 on white); hover and open darken it toward the ink. --custom-select-error colours the error edge and message.",
+			"Worked retone for a #09090b page: --custom-select-accent: #fafafa; --custom-select-ink: #fafafa; --custom-select-muted: #a1a1aa; --custom-select-surface: #18181b; --custom-select-popup-surface: #18181b; --custom-select-hairline: rgb(255 255 255 / 0.12); --custom-select-border: rgb(255 255 255 / 0.36); --custom-select-error: #f87171.",
+			"Options: keep labels short and lead the description with the deciding fact (£7.50 · Next working day), because the trigger truncates the description from its end.",
+			"Size: size='sm' in toolbars and table rows, 'md' in forms. Do not mix sizes in one form."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--custom-select-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".custom-select, :global(.custom-select__popup)"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--custom-select-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".custom-select, :global(.custom-select__popup)"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--custom-select-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".custom-select, :global(.custom-select__popup)"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--custom-select-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".custom-select, :global(.custom-select__popup)"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--custom-select-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".custom-select, :global(.custom-select__popup)"
+				}
+			},
+			{
+				"key": "popupSurface",
+				"publicVariable": "--custom-select-popup-surface",
+				"localVariable": "--_popup-surface",
+				"targets": {
+					"light": ".custom-select, :global(.custom-select__popup)"
+				}
+			},
+			{
+				"key": "border",
+				"publicVariable": "--custom-select-border",
+				"localVariable": "--_border",
+				"targets": {
+					"light": ".custom-select"
+				}
+			},
+			{
+				"key": "error",
+				"publicVariable": "--custom-select-error",
+				"localVariable": "--_error",
+				"targets": {
+					"light": ".custom-select"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "centered"
+	},
+	"accessibility": {
+		"notes": [
+			"Follows the WAI-ARIA APG select-only combobox: the trigger is role=\"combobox\" with aria-haspopup=\"listbox\", aria-expanded, aria-controls while open and aria-activedescendant; DOM focus stays on the trigger.",
+			"The popup is role=\"listbox\" labelled by the field label; options are role=\"option\" with aria-selected. An option's name is its label and its detail.",
+			"Closed: Enter, Space, ArrowDown and ArrowUp open the listbox; Home and End open it on the first or last option; typing opens it on the first match. Open: arrows, Home, End, PageUp and PageDown move; Enter or Space chooses and closes; Tab and Alt+ArrowUp choose and close; Escape closes without changing the value and focus stays on the trigger.",
+			"Disabled options stay listed with aria-disabled and are skipped by arrows and typeahead. Say why in the description.",
+			"The visible <label> is tied to the trigger; help and error are read with it through aria-describedby; error sets aria-invalid and is prefixed 'Error:' for assistive technology (errorPrefix).",
+			"With required, the form input carries native required validation and the trigger aria-required. Show your own error message after a failed submit; the component does not validate on its own.",
+			"Touch screens get 44 px triggers and rows."
+		],
+		"knownLimitations": [
+			"Typeahead matches the label only, not the description.",
+			"iOS VoiceOver reads aria-activedescendant listboxes less reliably than native selects; for a long plain-text list on mobile, a native select may serve better."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

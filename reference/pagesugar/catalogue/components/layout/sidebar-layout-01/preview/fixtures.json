@@ -1,0 +1,138 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Docs with section navigation",
+			"description": "A Halcyon docs page under a sticky site header: a narrow nav rail on the start side, sticky below the header, beside the article on linking dependent tasks. Stacked, the article comes first and the section navigation follows it.",
+			"props": {
+				"sidebarLabel": "Docs",
+				"sidebarElement": "nav",
+				"side": "start",
+				"sidebarWidth": "sm",
+				"sticky": true,
+				"mobilePosition": "after"
+			},
+			"simulated": false
+		},
+		{
+			"id": "table-of-contents",
+			"label": "Table of contents on the end side",
+			"description": "Halcyon's guest access article with an 'On this page' rail on the end side. Stacked, the contents follow the article.",
+			"props": {
+				"sidebarLabel": "On this page",
+				"sidebarElement": "nav",
+				"side": "end",
+				"sidebarWidth": "sm",
+				"sticky": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "filters",
+			"label": "Filters sidebar",
+			"description": "An arts centre's course listing with day, level and cost filters in an aside on the start side. The filters work on the preview's data; stacked, they come before the results.",
+			"props": {
+				"sidebarLabel": "Filter courses",
+				"sidebarElement": "aside",
+				"side": "start",
+				"sidebarWidth": "md"
+			},
+			"simulated": false
+		},
+		{
+			"id": "sticky-tall",
+			"label": "Sticky, taller than the screen",
+			"description": "Halcyon's help centre navigation, forty links long. Sticky, it stops below the header and scrolls on its own, with its edges fading while there is more to see.",
+			"props": {
+				"sidebarLabel": "Help centre",
+				"sidebarElement": "nav",
+				"side": "start",
+				"sidebarWidth": "md",
+				"sticky": true,
+				"mobilePosition": "after"
+			},
+			"simulated": false
+		},
+		{
+			"id": "wide-table",
+			"label": "Wide table in main",
+			"description": "Halcyon's API rate limits: a six-column table and a code sample wider than the main column scroll inside their own wrappers, and the contents rail stays where it is.",
+			"props": {
+				"sidebarLabel": "On this page",
+				"sidebarElement": "nav",
+				"side": "end",
+				"sidebarWidth": "sm",
+				"sticky": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "related",
+			"label": "Related details, wide aside",
+			"description": "A bakery's Saturday order page with collection details in a wide aside on the end side.",
+			"props": {
+				"sidebarLabel": "Collection details",
+				"sidebarElement": "aside",
+				"side": "end",
+				"sidebarWidth": "lg"
+			},
+			"simulated": false
+		},
+		{
+			"id": "stacked",
+			"label": "Stacked in a narrow column",
+			"description": "The bakery page inside a 36rem column. The layout measures its own width, so it stays stacked on a wide screen, with the details after the page and the hairline above them.",
+			"props": {
+				"sidebarLabel": "Collection details",
+				"sidebarElement": "aside",
+				"side": "end",
+				"sidebarWidth": "lg",
+				"mobilePosition": "after"
+			},
+			"simulated": false
+		},
+		{
+			"id": "no-divider",
+			"label": "Without the divider",
+			"description": "The course filters with divider={false}: no hairline, and a wider 48 px gutter in its place.",
+			"props": {
+				"sidebarLabel": "Filter courses",
+				"sidebarElement": "aside",
+				"side": "start",
+				"sidebarWidth": "md",
+				"divider": false
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-content",
+			"label": "Long labels and an unbroken address",
+			"description": "Navigation labels that wrap to two and three lines, and a long unbroken URL in the article.",
+			"props": {
+				"sidebarLabel": "Docs",
+				"sidebarElement": "nav",
+				"side": "start",
+				"sidebarWidth": "sm",
+				"sticky": true,
+				"mobilePosition": "after"
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "The docs page in Arabic under dir='rtl'. The start side is the right, so the rail and its hairline move there with no extra classes.",
+			"props": {
+				"sidebarLabel": "التوثيق",
+				"sidebarElement": "nav",
+				"side": "start",
+				"sidebarWidth": "sm",
+				"sticky": true,
+				"mobilePosition": "after"
+			},
+			"simulated": false
+		}
+	]
+}

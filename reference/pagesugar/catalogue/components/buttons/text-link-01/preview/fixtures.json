@@ -1,0 +1,98 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Guides page",
+			"description": "A Halcyon guides page: a rail of quiet links with Guest access current, beside an article with two inline links underlined at rest and an arrow action link. Props apply to the inline links.",
+			"props": {},
+			"simulated": false
+		},
+		{
+			"id": "tones",
+			"label": "Tones",
+			"description": "accent in body copy, inherit inside a note that sets its own colour, and muted in a footnote, each underlined at rest.",
+			"props": {},
+			"simulated": false
+		},
+		{
+			"id": "standalone",
+			"label": "Footer lists",
+			"description": "Footer-style link columns: muted links with the underline on hover only, each with a 44 px hit area on touch screens. Props apply to every link.",
+			"props": {
+				"tone": "muted",
+				"underline": "hover"
+			},
+			"simulated": false
+		},
+		{
+			"id": "current",
+			"label": "Current page",
+			"description": "A guides sidebar where Timelines is the current page: aria-current=\"page\", ink colour and weight 500, with no resting underline, so only a hovered sibling shows one.",
+			"props": {
+				"tone": "muted",
+				"underline": "hover"
+			},
+			"simulated": false
+		},
+		{
+			"id": "action",
+			"label": "Action links",
+			"description": "Standalone action links with icons, underlined on hover: a trailing arrow, a leading back arrow and a trailing chevron, each joined to its word and nudged 2 px on hover.",
+			"props": {},
+			"simulated": false
+		},
+		{
+			"id": "stretched",
+			"label": "Stretched over rows",
+			"description": "A list of guides where each row is one link: the title is stretched over its row, so a click anywhere follows it and focus rings the row.",
+			"props": {
+				"stretched": true,
+				"tone": "inherit",
+				"underline": "hover",
+				"icon": "arrow"
+			},
+			"simulated": false
+		},
+		{
+			"id": "external",
+			"label": "External links",
+			"description": "External links: same tab with the arrow, two new tabs with the note shown small and muted (one a long destination that wraps at 360 px), and one inside a paragraph.",
+			"props": {
+				"icon": "external"
+			},
+			"simulated": false
+		},
+		{
+			"id": "visited",
+			"label": "Visited",
+			"description": "Two inline links: one to this page, which the browser has in its history and so paints in the visited colour, and one to a page not yet opened. A browser with history turned off shows both unvisited.",
+			"props": {},
+			"simulated": false
+		},
+		{
+			"id": "long",
+			"label": "Long link",
+			"description": "A link that runs across three lines at 360 px, with its underline and focus ring following each line and the trailing arrow on the last word.",
+			"props": {
+				"icon": "arrow"
+			},
+			"simulated": false
+		},
+		{
+			"id": "clinic",
+			"label": "Dental clinic",
+			"description": "Outside software: a dental clinic's new-patient page with an inline form link, directions that open in a new tab, and a booking action link.",
+			"props": {},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Arabic copy under dir=\"rtl\": inline links underline the same way, and the action link's arrow points and nudges toward the reading direction.",
+			"props": {},
+			"simulated": false
+		}
+	]
+}

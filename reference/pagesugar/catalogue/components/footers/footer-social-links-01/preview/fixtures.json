@@ -1,0 +1,576 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Default",
+			"description": "Halcyon's footer: five official profiles as balanced marks under a 'Follow Halcyon' label, beside the brand line. Every URL is on a reserved .example domain.",
+			"props": {
+				"scene": "footer",
+				"profiles": [
+					{
+						"platform": "mastodon",
+						"href": "https://mastodon.example/@halcyon",
+						"label": "Halcyon on Mastodon",
+						"handle": "@halcyon@mastodon.example"
+					},
+					{
+						"platform": "bluesky",
+						"href": "https://bsky.example/profile/halcyon.example",
+						"label": "Halcyon on Bluesky",
+						"handle": "@halcyon.example"
+					},
+					{
+						"platform": "linkedin",
+						"href": "https://linkedin.example/company/halcyon",
+						"label": "Halcyon on LinkedIn",
+						"handle": "Halcyon Labs"
+					},
+					{
+						"platform": "github",
+						"href": "https://github.example/halcyon",
+						"label": "Halcyon on GitHub",
+						"handle": "halcyon"
+					},
+					{
+						"platform": "youtube",
+						"href": "https://youtube.example/@halcyon",
+						"label": "Halcyon on YouTube",
+						"handle": "@halcyon"
+					}
+				],
+				"heading": "Follow Halcyon"
+			},
+			"simulated": false
+		},
+		{
+			"id": "labels",
+			"label": "Icons with labels",
+			"description": "The same five profiles with the platform name beside each mark, wrapping as one row.",
+			"props": {
+				"scene": "plain",
+				"profiles": [
+					{
+						"platform": "mastodon",
+						"href": "https://mastodon.example/@halcyon",
+						"label": "Halcyon on Mastodon",
+						"handle": "@halcyon@mastodon.example"
+					},
+					{
+						"platform": "bluesky",
+						"href": "https://bsky.example/profile/halcyon.example",
+						"label": "Halcyon on Bluesky",
+						"handle": "@halcyon.example"
+					},
+					{
+						"platform": "linkedin",
+						"href": "https://linkedin.example/company/halcyon",
+						"label": "Halcyon on LinkedIn",
+						"handle": "Halcyon Labs"
+					},
+					{
+						"platform": "github",
+						"href": "https://github.example/halcyon",
+						"label": "Halcyon on GitHub",
+						"handle": "halcyon"
+					},
+					{
+						"platform": "youtube",
+						"href": "https://youtube.example/@halcyon",
+						"label": "Halcyon on YouTube",
+						"handle": "@halcyon"
+					}
+				],
+				"heading": "Follow Halcyon",
+				"display": "icons-with-labels"
+			},
+			"simulated": false
+		},
+		{
+			"id": "vertical",
+			"label": "Vertical with handles",
+			"description": "A labelled column with each account's handle after the platform, as in a contact page or an author box.",
+			"props": {
+				"scene": "plain",
+				"profiles": [
+					{
+						"platform": "mastodon",
+						"href": "https://mastodon.example/@halcyon",
+						"label": "Halcyon on Mastodon",
+						"handle": "@halcyon@mastodon.example"
+					},
+					{
+						"platform": "bluesky",
+						"href": "https://bsky.example/profile/halcyon.example",
+						"label": "Halcyon on Bluesky",
+						"handle": "@halcyon.example"
+					},
+					{
+						"platform": "linkedin",
+						"href": "https://linkedin.example/company/halcyon",
+						"label": "Halcyon on LinkedIn",
+						"handle": "Halcyon Labs"
+					},
+					{
+						"platform": "github",
+						"href": "https://github.example/halcyon",
+						"label": "Halcyon on GitHub",
+						"handle": "halcyon"
+					}
+				],
+				"heading": "Find us elsewhere",
+				"display": "icons-with-labels",
+				"orientation": "vertical"
+			},
+			"simulated": false
+		},
+		{
+			"id": "text-only",
+			"label": "Labels only",
+			"description": "Text links with no marks, for a footer that keeps every link in words.",
+			"props": {
+				"scene": "plain",
+				"profiles": [
+					{
+						"platform": "mastodon",
+						"href": "https://mastodon.example/@halcyon",
+						"label": "Halcyon on Mastodon",
+						"handle": "@halcyon@mastodon.example"
+					},
+					{
+						"platform": "bluesky",
+						"href": "https://bsky.example/profile/halcyon.example",
+						"label": "Halcyon on Bluesky",
+						"handle": "@halcyon.example"
+					},
+					{
+						"platform": "linkedin",
+						"href": "https://linkedin.example/company/halcyon",
+						"label": "Halcyon on LinkedIn",
+						"handle": "Halcyon Labs"
+					},
+					{
+						"platform": "github",
+						"href": "https://github.example/halcyon",
+						"label": "Halcyon on GitHub",
+						"handle": "halcyon"
+					},
+					{
+						"platform": "youtube",
+						"href": "https://youtube.example/@halcyon",
+						"label": "Halcyon on YouTube",
+						"handle": "@halcyon"
+					}
+				],
+				"heading": "Follow Halcyon",
+				"display": "labels"
+			},
+			"simulated": false
+		},
+		{
+			"id": "small",
+			"label": "Small",
+			"description": "The sm size in a dense small-print row: 16 px marks on 32 px targets, no heading.",
+			"props": {
+				"scene": "smallprint",
+				"profiles": [
+					{
+						"platform": "mastodon",
+						"href": "https://mastodon.example/@halcyon",
+						"label": "Halcyon on Mastodon",
+						"handle": "@halcyon@mastodon.example"
+					},
+					{
+						"platform": "bluesky",
+						"href": "https://bsky.example/profile/halcyon.example",
+						"label": "Halcyon on Bluesky",
+						"handle": "@halcyon.example"
+					},
+					{
+						"platform": "linkedin",
+						"href": "https://linkedin.example/company/halcyon",
+						"label": "Halcyon on LinkedIn",
+						"handle": "Halcyon Labs"
+					},
+					{
+						"platform": "github",
+						"href": "https://github.example/halcyon",
+						"label": "Halcyon on GitHub",
+						"handle": "halcyon"
+					},
+					{
+						"platform": "youtube",
+						"href": "https://youtube.example/@halcyon",
+						"label": "Halcyon on YouTube",
+						"handle": "@halcyon"
+					}
+				],
+				"size": "sm"
+			},
+			"simulated": false
+		},
+		{
+			"id": "bakery",
+			"label": "Bakery contact",
+			"description": "Marrow Bakehouse's contact block on a cream page: three profiles as a labelled column with handles.",
+			"props": {
+				"scene": "bakery",
+				"profiles": [
+					{
+						"platform": "instagram",
+						"href": "https://instagram.example/marrowbakehouse",
+						"label": "Marrow Bakehouse on Instagram",
+						"handle": "@marrowbakehouse"
+					},
+					{
+						"platform": "facebook",
+						"href": "https://facebook.example/marrowbakehouse",
+						"label": "Marrow Bakehouse on Facebook",
+						"handle": "Marrow Bakehouse"
+					},
+					{
+						"platform": "tiktok",
+						"href": "https://tiktok.example/@marrowbakehouse",
+						"label": "Marrow Bakehouse on TikTok",
+						"handle": "@marrowbakehouse"
+					}
+				],
+				"heading": "Follow the bake",
+				"headingLevel": 3,
+				"display": "icons-with-labels",
+				"orientation": "vertical"
+			},
+			"simulated": false
+		},
+		{
+			"id": "dark",
+			"label": "Dark footer",
+			"description": "The default profiles on a zinc-950 band. The group inherits the band's text colour; only the ink token is set.",
+			"props": {
+				"scene": "dark",
+				"profiles": [
+					{
+						"platform": "mastodon",
+						"href": "https://mastodon.example/@halcyon",
+						"label": "Halcyon on Mastodon",
+						"handle": "@halcyon@mastodon.example"
+					},
+					{
+						"platform": "bluesky",
+						"href": "https://bsky.example/profile/halcyon.example",
+						"label": "Halcyon on Bluesky",
+						"handle": "@halcyon.example"
+					},
+					{
+						"platform": "linkedin",
+						"href": "https://linkedin.example/company/halcyon",
+						"label": "Halcyon on LinkedIn",
+						"handle": "Halcyon Labs"
+					},
+					{
+						"platform": "github",
+						"href": "https://github.example/halcyon",
+						"label": "Halcyon on GitHub",
+						"handle": "halcyon"
+					},
+					{
+						"platform": "youtube",
+						"href": "https://youtube.example/@halcyon",
+						"label": "Halcyon on YouTube",
+						"handle": "@halcyon"
+					}
+				],
+				"heading": "Follow Halcyon"
+			},
+			"simulated": false
+		},
+		{
+			"id": "single",
+			"label": "Single",
+			"description": "One GitHub profile, no heading: the list is named 'Social media'.",
+			"props": {
+				"scene": "plain",
+				"profiles": [
+					{
+						"platform": "github",
+						"href": "https://github.example/halcyon",
+						"label": "Halcyon on GitHub",
+						"handle": "halcyon"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "empty",
+			"label": "Empty",
+			"description": "No profiles: the component renders nothing, not a heading over an empty list.",
+			"props": {
+				"scene": "plain",
+				"profiles": [],
+				"heading": "Follow Halcyon"
+			},
+			"simulated": false
+		},
+		{
+			"id": "custom-icon",
+			"label": "Custom icon",
+			"description": "An 'other' profile for Halcyon's community forum, with its own mark passed as a snippet, beside a feed with the built-in mark.",
+			"props": {
+				"scene": "plain",
+				"profiles": [
+					{
+						"platform": "other",
+						"href": "https://community.halcyon.example",
+						"label": "Halcyon community forum",
+						"handle": "community.halcyon.example",
+						"name": "Forum"
+					},
+					{
+						"platform": "rss",
+						"href": "https://halcyon.example/changelog.xml",
+						"label": "Halcyon changelog RSS feed",
+						"handle": "Changelog",
+						"name": "RSS"
+					},
+					{
+						"platform": "other",
+						"href": "https://halcyon.example/status",
+						"label": "Halcyon status page",
+						"name": "Status"
+					}
+				],
+				"heading": "Stay in the loop",
+				"display": "icons-with-labels"
+			},
+			"simulated": false
+		},
+		{
+			"id": "many",
+			"label": "Many",
+			"description": "Every built-in platform plus an 'other' profile with the fallback globe, wrapping at narrow widths with even gaps.",
+			"props": {
+				"scene": "plain",
+				"heading": "Follow Halcyon",
+				"profiles": [
+					{
+						"platform": "mastodon",
+						"href": "https://mastodon.example/@halcyon",
+						"label": "Halcyon on Mastodon",
+						"handle": "@halcyon@mastodon.example"
+					},
+					{
+						"platform": "bluesky",
+						"href": "https://bsky.example/profile/halcyon.example",
+						"label": "Halcyon on Bluesky",
+						"handle": "@halcyon.example"
+					},
+					{
+						"platform": "linkedin",
+						"href": "https://linkedin.example/company/halcyon",
+						"label": "Halcyon on LinkedIn",
+						"handle": "Halcyon Labs"
+					},
+					{
+						"platform": "github",
+						"href": "https://github.example/halcyon",
+						"label": "Halcyon on GitHub",
+						"handle": "halcyon"
+					},
+					{
+						"platform": "youtube",
+						"href": "https://youtube.example/@halcyon",
+						"label": "Halcyon on YouTube",
+						"handle": "@halcyon"
+					},
+					{
+						"platform": "instagram",
+						"href": "https://instagram.example/halcyon",
+						"label": "Halcyon on Instagram"
+					},
+					{
+						"platform": "facebook",
+						"href": "https://facebook.example/halcyon",
+						"label": "Halcyon on Facebook"
+					},
+					{
+						"platform": "x",
+						"href": "https://x.example/halcyon",
+						"label": "Halcyon on X"
+					},
+					{
+						"platform": "threads",
+						"href": "https://threads.example/@halcyon",
+						"label": "Halcyon on Threads"
+					},
+					{
+						"platform": "tiktok",
+						"href": "https://tiktok.example/@halcyon",
+						"label": "Halcyon on TikTok"
+					},
+					{
+						"platform": "rss",
+						"href": "https://halcyon.example/changelog.xml",
+						"label": "Halcyon changelog RSS feed"
+					},
+					{
+						"platform": "other",
+						"href": "https://halcyon.example/press",
+						"label": "Halcyon press kit"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-content",
+			"label": "Long handles",
+			"description": "Long names and unbroken handles in the vertical labelled column; they wrap inside the row with the mark level with the first line.",
+			"props": {
+				"scene": "narrow",
+				"heading": "Where the Halcyon engineering team posts release notes",
+				"display": "icons-with-labels",
+				"orientation": "vertical",
+				"profiles": [
+					{
+						"platform": "mastodon",
+						"href": "https://mastodon.example/@halcyonengineering",
+						"label": "Halcyon Engineering on Mastodon",
+						"handle": "@halcyonengineering@fosstodon-community-instance.example"
+					},
+					{
+						"platform": "linkedin",
+						"href": "https://linkedin.example/company/halcyon-labs-engineering",
+						"label": "Halcyon Labs Engineering on LinkedIn",
+						"handle": "Halcyon Labs Engineering and Developer Relations"
+					},
+					{
+						"platform": "github",
+						"href": "https://github.example/halcyon-labs",
+						"label": "Halcyon Labs on GitHub",
+						"handle": "halcyon-labs/roadmap-planning-open-source-toolkit"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "new-tab",
+			"label": "New tab",
+			"description": "openInNewTab: each link opens a new tab and its name ends with '(opens in new tab)' for screen readers.",
+			"props": {
+				"scene": "plain",
+				"profiles": [
+					{
+						"platform": "mastodon",
+						"href": "https://mastodon.example/@halcyon",
+						"label": "Halcyon on Mastodon",
+						"handle": "@halcyon@mastodon.example"
+					},
+					{
+						"platform": "bluesky",
+						"href": "https://bsky.example/profile/halcyon.example",
+						"label": "Halcyon on Bluesky",
+						"handle": "@halcyon.example"
+					},
+					{
+						"platform": "linkedin",
+						"href": "https://linkedin.example/company/halcyon",
+						"label": "Halcyon on LinkedIn",
+						"handle": "Halcyon Labs"
+					}
+				],
+				"heading": "Follow Halcyon",
+				"display": "icons-with-labels",
+				"openInNewTab": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Arabic labels and names in a right-to-left footer: the list starts on the right and the marks keep their shapes.",
+			"props": {
+				"scene": "footer",
+				"dir": "rtl",
+				"lang": "ar",
+				"heading": "تابعوا هالسيون",
+				"profiles": [
+					{
+						"platform": "mastodon",
+						"href": "https://mastodon.example/@halcyon",
+						"label": "هالسيون على ماستودون",
+						"handle": "@halcyon@mastodon.example",
+						"name": "ماستودون"
+					},
+					{
+						"platform": "linkedin",
+						"href": "https://linkedin.example/company/halcyon",
+						"label": "هالسيون على لينكدإن",
+						"handle": "Halcyon Labs",
+						"name": "لينكدإن"
+					},
+					{
+						"platform": "github",
+						"href": "https://github.example/halcyon",
+						"label": "هالسيون على غيت هب",
+						"handle": "halcyon",
+						"name": "غيت هب"
+					},
+					{
+						"platform": "youtube",
+						"href": "https://youtube.example/@halcyon",
+						"label": "هالسيون على يوتيوب",
+						"handle": "@halcyon",
+						"name": "يوتيوب"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl-labels",
+			"label": "Right to left, labelled",
+			"description": "The Arabic profiles as icons with labels.",
+			"props": {
+				"scene": "plain",
+				"dir": "rtl",
+				"lang": "ar",
+				"heading": "تابعوا هالسيون",
+				"display": "icons-with-labels",
+				"profiles": [
+					{
+						"platform": "mastodon",
+						"href": "https://mastodon.example/@halcyon",
+						"label": "هالسيون على ماستودون",
+						"handle": "@halcyon@mastodon.example",
+						"name": "ماستودون"
+					},
+					{
+						"platform": "linkedin",
+						"href": "https://linkedin.example/company/halcyon",
+						"label": "هالسيون على لينكدإن",
+						"handle": "Halcyon Labs",
+						"name": "لينكدإن"
+					},
+					{
+						"platform": "github",
+						"href": "https://github.example/halcyon",
+						"label": "هالسيون على غيت هب",
+						"handle": "halcyon",
+						"name": "غيت هب"
+					},
+					{
+						"platform": "youtube",
+						"href": "https://youtube.example/@halcyon",
+						"label": "هالسيون على يوتيوب",
+						"handle": "@halcyon",
+						"name": "يوتيوب"
+					}
+				]
+			},
+			"simulated": false
+		}
+	]
+}

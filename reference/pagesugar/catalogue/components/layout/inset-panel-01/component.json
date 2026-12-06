@@ -1,0 +1,256 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_inset_panel_01",
+	"slug": "inset-panel-01",
+	"aliases": [],
+	"title": "Inset panel",
+	"description": "A tinted panel that sets a note, warning, tip or key figure apart inside a page. Five tones, an optional icon hung level with the first line above a thin rail, an optional title, and three padding presets.",
+	"version": "1.0.1",
+	"status": "published",
+	"publishedAt": "2026-10-01T06:23:54Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 610,
+	"primaryCategoryId": "layout",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "control",
+	"coverageIds": ["C016"],
+	"tags": ["callout", "note", "admonition", "layout", "inset"],
+	"search": {
+		"useCases": [
+			"Call out a note, tip or warning in the middle of a help article or docs page",
+			"Pull a key figure or a short summary out of the flow of a page",
+			"Highlight what a patient, customer or guest needs to do before a visit or a booking"
+		],
+		"synonyms": [
+			"callout",
+			"admonition",
+			"note box",
+			"info box",
+			"tip",
+			"warning box",
+			"pull-out",
+			"inset text",
+			"aside"
+		],
+		"features": [
+			"Neutral, info, success, warning and accent tones; meaning tones tint the fill a few percent",
+			"Optional icon hung in the start gutter, level with the first line, with a one-pixel rail running on to the last line",
+			"Optional title as h2, h3, h4 or a plain paragraph",
+			"Renders as div, aside or section; aside and section are named by the title",
+			"sm, md and lg padding; the type and icon step with it",
+			"Default styles for paragraphs, lists, links and code inside the body, below your utilities",
+			"Logical layout: the gutter moves to the right in right-to-left text"
+		]
+	},
+	"source": {
+		"entry": "source/InsetPanel.svelte",
+		"files": ["source/InsetPanel.svelte"],
+		"roles": {
+			"source/InsetPanel.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/inset-panel-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Presentational only: the panel frames the title and body you pass and does nothing else. It is static content, not an alert: no live region, no dismiss button, no timeout. Tone is shown by colour and the icon, so put the meaning in words as well, for example \"Note:\" or \"Warning:\" at the start of the title.",
+		"example": "<script lang=\"ts\">\n\timport InsetPanel from '$lib/components/inset-panel-01/InsetPanel.svelte';\n</script>\n\n<InsetPanel tone=\"info\" title=\"Note: guests don't take a seat\" as=\"aside\">\n\t{#snippet icon()}\n\t\t<svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\">\n\t\t\t<circle cx=\"8\" cy=\"8\" r=\"6.25\" />\n\t\t\t<path d=\"M8 7.25v3.5M8 5.25h.01\" />\n\t\t</svg>\n\t{/snippet}\n\t<p>Guests are free on Team and Business, and they only see the boards you share.</p>\n</InsetPanel>",
+		"requiredProps": [],
+		"limitations": [
+			"Not a dismissible alert or toast, and not a live region: content inserted after load is not announced. Use an alert component for messages that appear in response to an action.",
+			"Tone is not conveyed by colour alone only if your copy says it: start the title (or the body, with no title) with a word such as Note, Tip or Warning.",
+			"The panel fills the width of its parent; set the measure on the column it sits in.",
+			"The rail starts at the first line's cap height using the CSS cap unit; browsers without it (Chrome before 118, Safari before 17.2) start the rail at the top of the line.",
+			"Light appearance by default. The tokens retone it for a dark or tinted page, but no dark mode is declared or selected automatically."
+		]
+	},
+	"props": [
+		{
+			"name": "children",
+			"type": "Snippet",
+			"required": false,
+			"description": "Body content. Paragraphs, lists, links, strong and code pick up the panel's body type from rules in the components cascade layer, 12 px apart. Omit it for a title-only panel."
+		},
+		{
+			"name": "tone",
+			"type": "'neutral' | 'info' | 'success' | 'warning' | 'accent'",
+			"required": false,
+			"default": "'neutral'",
+			"description": "Colours the icon, the rail and list markers. Info, success and warning also tint the fill; neutral and accent keep the neutral fill."
+		},
+		{
+			"name": "title",
+			"type": "string",
+			"required": false,
+			"description": "Title above the body. Start it with a word that says the tone (Note, Tip, Warning). On aside and section it names the landmark."
+		},
+		{
+			"name": "titleLevel",
+			"type": "2 | 3 | 4 | null",
+			"required": false,
+			"default": "null",
+			"description": "Renders the title as h2, h3 or h4 to fit your page outline, or as a plain paragraph with null."
+		},
+		{
+			"name": "icon",
+			"type": "Snippet",
+			"required": false,
+			"description": "Decorative icon, hidden from assistive technology and drawn in the tone colour in a box one line tall beside the first line. An svg is sized to 16 px (20 px at lg padding)."
+		},
+		{
+			"name": "as",
+			"type": "'div' | 'aside' | 'section'",
+			"required": false,
+			"default": "'div'",
+			"description": "Root element. aside for tangential content such as a tip; section for a pull-out that is a part of the page. Both get aria-labelledby the title when there is one."
+		},
+		{
+			"name": "padding",
+			"type": "'sm' | 'md' | 'lg'",
+			"required": false,
+			"default": "'md'",
+			"description": "Internal spacing of 12, 16 or 24 px. Title and body step from 14/14 to 16/14 to 18/16 px."
+		}
+	],
+	"customization": {
+		"summary": "Pass your own title, icon and body, retone the panel through eight --inset-panel-* variables, and edit the source for spacing or layout.",
+		"guide": [
+			"Content: everything in the body is yours. Plain p, ul, ol, a, strong and code get the panel's type from rules in the components cascade layer, so a Tailwind utility on your own markup wins.",
+			"Tone words: the title carries the meaning for people who cannot see the colour. \"Note: guests don't take a seat\" works; a colour alone does not.",
+			"Accent: --inset-panel-accent colours the accent tone's icon and rail and the focus ring on links in the body. Set it to your brand colour; the fill stays neutral.",
+			"Meaning colours: --inset-panel-info (#0369a1), --inset-panel-success (#15803d) and --inset-panel-warning (#b45309) colour each tone's icon, rail and fill tint. Keep them at 3:1 or better on the fill for the icon.",
+			"Text: --inset-panel-ink sets the title, links and strong text; --inset-panel-muted sets the body and the neutral tone's icon and rail. Keep both at 4.5:1 on every fill.",
+			"Surface: --inset-panel-surface is the page colour the tints are mixed into (white by default). On a cream page, set it to the page colour and every tone's fill follows.",
+			"Radius: --inset-panel-radius sets the corners (12 px).",
+			"Dark page retone: surface #18181b, ink #fafafa, muted #a1a1aa, accent #fafafa, info #38bdf8, success #4ade80, warning #fbbf24 (all --inset-panel-*). usage.md has the snippet.",
+			"Spacing: padding sm, md and lg are 12, 16 and 24 px; put margins on the wrapper or the column around the panel."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--inset-panel-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".inset-panel"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--inset-panel-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".inset-panel"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--inset-panel-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".inset-panel"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--inset-panel-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".inset-panel"
+				}
+			},
+			{
+				"key": "info",
+				"publicVariable": "--inset-panel-info",
+				"localVariable": "--_info",
+				"targets": {
+					"light": ".inset-panel"
+				}
+			},
+			{
+				"key": "success",
+				"publicVariable": "--inset-panel-success",
+				"localVariable": "--_success",
+				"targets": {
+					"light": ".inset-panel"
+				}
+			},
+			{
+				"key": "warning",
+				"publicVariable": "--inset-panel-warning",
+				"localVariable": "--_warning",
+				"targets": {
+					"light": ".inset-panel"
+				}
+			},
+			{
+				"key": "radius",
+				"publicVariable": "--inset-panel-radius",
+				"localVariable": "--_radius",
+				"targets": {
+					"light": ".inset-panel"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"With as=\"aside\" or as=\"section\" and a title, the panel is a landmark named by its title through aria-labelledby. As a div, or with no title, it gets no name and no landmark is announced by name.",
+			"The panel is static content, not a live region: it has no role=\"alert\" or role=\"status\", so screen readers read it in place rather than interrupting.",
+			"The icon and the rail are aria-hidden. Tone is shown by colour and shape only, so the copy must name it: start the title with Note, Tip or Warning. In the Arabic or another translation, translate that word too.",
+			"The title level is yours: titleLevel 2, 3 or 4 puts it in the page outline; null keeps it a paragraph.",
+			"Default token contrast (WCAG relative luminance): ink #18181b and muted #52525b clear 4.5:1 on every tone's fill, the weakest being muted on the warning fill at about 7:1. The tone colours (#0369a1, #15803d, #b45309, #52525b, #18181b, blue palette #1d4ed8) clear 4.5:1 on their fills, so the icon passes 3:1 with room.",
+			"Links in the body keep an underline at rest and show a two-pixel accent focus ring with a two-pixel offset on keyboard focus.",
+			"The layout uses logical properties: under dir=\"rtl\" the icon and rail move to the right and the title's letter-spacing resets to 0. In forced-colours mode the panel gets a system-colour outline and the rail stays visible."
+		],
+		"knownLimitations": [
+			"Contrast is computed for the default tokens; re-check any token you change (4.5:1 for text, 3:1 for the icon).",
+			"The fill is a faint tint with no outline; on a page coloured close to it, set --inset-panel-surface to the page colour so the tint is mixed against the right background."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

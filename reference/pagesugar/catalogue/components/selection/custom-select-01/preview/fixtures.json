@@ -1,0 +1,714 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Workspace picker",
+			"description": "Halcyon's new-roadmap form, open: each workspace with its icon, size and roadmaps, the current one checked.",
+			"props": {
+				"label": "Workspace",
+				"name": "workspace",
+				"options": [
+					{
+						"value": "platform",
+						"label": "Platform team",
+						"description": "14 members · 6 roadmaps",
+						"iconName": "stack"
+					},
+					{
+						"value": "mobile",
+						"label": "Mobile apps",
+						"description": "9 members · 3 roadmaps",
+						"iconName": "phone"
+					},
+					{
+						"value": "growth",
+						"label": "Growth",
+						"description": "6 members · Q4 launch plan",
+						"iconName": "chart"
+					},
+					{
+						"value": "design-systems",
+						"label": "Design systems",
+						"description": "4 members · 2 boards",
+						"iconName": "pen"
+					},
+					{
+						"value": "partners",
+						"label": "Partner portal",
+						"description": "Guest access · 11 guests, view only",
+						"iconName": "globe"
+					}
+				],
+				"value": "platform",
+				"open": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "closed",
+			"label": "Closed, chosen",
+			"description": "The same field at rest: the trigger carries the chosen workspace's icon, label and detail.",
+			"props": {
+				"label": "Workspace",
+				"name": "workspace",
+				"options": [
+					{
+						"value": "platform",
+						"label": "Platform team",
+						"description": "14 members · 6 roadmaps",
+						"iconName": "stack"
+					},
+					{
+						"value": "mobile",
+						"label": "Mobile apps",
+						"description": "9 members · 3 roadmaps",
+						"iconName": "phone"
+					},
+					{
+						"value": "growth",
+						"label": "Growth",
+						"description": "6 members · Q4 launch plan",
+						"iconName": "chart"
+					},
+					{
+						"value": "design-systems",
+						"label": "Design systems",
+						"description": "4 members · 2 boards",
+						"iconName": "pen"
+					},
+					{
+						"value": "partners",
+						"label": "Partner portal",
+						"description": "Guest access · 11 guests, view only",
+						"iconName": "globe"
+					}
+				],
+				"value": "platform",
+				"help": "The roadmap's boards, timeline and guests live in this workspace."
+			},
+			"simulated": false
+		},
+		{
+			"id": "placeholder",
+			"label": "Closed, nothing chosen",
+			"description": "No value yet: the placeholder in the tertiary tone.",
+			"props": {
+				"label": "Workspace",
+				"name": "workspace",
+				"options": [
+					{
+						"value": "platform",
+						"label": "Platform team",
+						"description": "14 members · 6 roadmaps",
+						"iconName": "stack"
+					},
+					{
+						"value": "mobile",
+						"label": "Mobile apps",
+						"description": "9 members · 3 roadmaps",
+						"iconName": "phone"
+					},
+					{
+						"value": "growth",
+						"label": "Growth",
+						"description": "6 members · Q4 launch plan",
+						"iconName": "chart"
+					},
+					{
+						"value": "design-systems",
+						"label": "Design systems",
+						"description": "4 members · 2 boards",
+						"iconName": "pen"
+					},
+					{
+						"value": "partners",
+						"label": "Partner portal",
+						"description": "Guest access · 11 guests, view only",
+						"iconName": "globe"
+					}
+				],
+				"placeholder": "Choose a workspace"
+			},
+			"simulated": false
+		},
+		{
+			"id": "descriptions",
+			"label": "Delivery methods",
+			"description": "A bakery's checkout: four ways to get a loaf home, each with when it arrives and what it costs.",
+			"props": {
+				"label": "Delivery",
+				"name": "delivery",
+				"options": [
+					{
+						"value": "standard",
+						"label": "Standard delivery",
+						"description": "£3.95 · 3 to 5 working days",
+						"iconName": "truck"
+					},
+					{
+						"value": "express",
+						"label": "Express",
+						"description": "£7.50 · Next working day, order by 2 pm",
+						"iconName": "bolt"
+					},
+					{
+						"value": "saturday",
+						"label": "Saturday morning",
+						"description": "£9.95 · Saturday 31 October, 8 am to 1 pm",
+						"iconName": "calendar"
+					},
+					{
+						"value": "collect",
+						"label": "Collect from Mill Lane",
+						"description": "Free · Ready from 7 am the next day",
+						"iconName": "store"
+					}
+				],
+				"value": "express",
+				"open": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "groups",
+			"label": "Grouped options",
+			"description": "Halcyon's data region setting, grouped by continent under small headings.",
+			"props": {
+				"label": "Data region",
+				"name": "region",
+				"options": [
+					{
+						"value": "fra1",
+						"label": "Frankfurt",
+						"description": "fra1 · Germany",
+						"group": "Europe"
+					},
+					{
+						"value": "lhr1",
+						"label": "London",
+						"description": "lhr1 · United Kingdom",
+						"group": "Europe"
+					},
+					{
+						"value": "iad1",
+						"label": "Washington, D.C.",
+						"description": "iad1 · United States East",
+						"group": "Americas"
+					},
+					{
+						"value": "pdx1",
+						"label": "Portland",
+						"description": "pdx1 · United States West",
+						"group": "Americas"
+					},
+					{
+						"value": "gru1",
+						"label": "São Paulo",
+						"description": "gru1 · Brazil",
+						"group": "Americas"
+					},
+					{
+						"value": "sin1",
+						"label": "Singapore",
+						"description": "sin1 · Singapore",
+						"group": "Asia Pacific"
+					},
+					{
+						"value": "syd1",
+						"label": "Sydney",
+						"description": "syd1 · Australia",
+						"group": "Asia Pacific"
+					}
+				],
+				"value": "fra1",
+				"open": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "disabled-option",
+			"label": "Sold-out method",
+			"description": "Saturday morning is fully booked: it stays in the list, dimmed and skipped by the keyboard, with the reason as its detail.",
+			"props": {
+				"label": "Delivery",
+				"name": "delivery",
+				"options": [
+					{
+						"value": "standard",
+						"label": "Standard delivery",
+						"description": "£3.95 · 3 to 5 working days",
+						"iconName": "truck"
+					},
+					{
+						"value": "express",
+						"label": "Express",
+						"description": "£7.50 · Next working day, order by 2 pm",
+						"iconName": "bolt"
+					},
+					{
+						"value": "saturday",
+						"label": "Saturday morning",
+						"description": "Fully booked for 31 October",
+						"iconName": "calendar",
+						"disabled": true
+					},
+					{
+						"value": "collect",
+						"label": "Collect from Mill Lane",
+						"description": "Free · Ready from 7 am the next day",
+						"iconName": "store"
+					}
+				],
+				"value": "standard",
+				"open": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "error",
+			"label": "Required, left empty",
+			"description": "Submitted with nothing chosen: the trigger's edge and the message turn the error colour, and the message says what to do.",
+			"props": {
+				"label": "Delivery",
+				"name": "delivery",
+				"options": [
+					{
+						"value": "standard",
+						"label": "Standard delivery",
+						"description": "£3.95 · 3 to 5 working days",
+						"iconName": "truck"
+					},
+					{
+						"value": "express",
+						"label": "Express",
+						"description": "£7.50 · Next working day, order by 2 pm",
+						"iconName": "bolt"
+					},
+					{
+						"value": "saturday",
+						"label": "Saturday morning",
+						"description": "£9.95 · Saturday 31 October, 8 am to 1 pm",
+						"iconName": "calendar"
+					},
+					{
+						"value": "collect",
+						"label": "Collect from Mill Lane",
+						"description": "Free · Ready from 7 am the next day",
+						"iconName": "store"
+					}
+				],
+				"placeholder": "Choose a delivery method",
+				"required": true,
+				"error": "Choose how you would like your order to arrive."
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-list",
+			"label": "Forty options",
+			"description": "A country list, open: the listbox stops at 320 px and scrolls, with the chosen country brought into view.",
+			"props": {
+				"label": "Country",
+				"name": "country",
+				"options": [
+					{
+						"value": "argentina",
+						"label": "Argentina"
+					},
+					{
+						"value": "australia",
+						"label": "Australia"
+					},
+					{
+						"value": "austria",
+						"label": "Austria"
+					},
+					{
+						"value": "belgium",
+						"label": "Belgium"
+					},
+					{
+						"value": "brazil",
+						"label": "Brazil"
+					},
+					{
+						"value": "canada",
+						"label": "Canada"
+					},
+					{
+						"value": "chile",
+						"label": "Chile"
+					},
+					{
+						"value": "colombia",
+						"label": "Colombia"
+					},
+					{
+						"value": "czechia",
+						"label": "Czechia"
+					},
+					{
+						"value": "denmark",
+						"label": "Denmark"
+					},
+					{
+						"value": "estonia",
+						"label": "Estonia"
+					},
+					{
+						"value": "finland",
+						"label": "Finland"
+					},
+					{
+						"value": "france",
+						"label": "France"
+					},
+					{
+						"value": "germany",
+						"label": "Germany"
+					},
+					{
+						"value": "greece",
+						"label": "Greece"
+					},
+					{
+						"value": "hungary",
+						"label": "Hungary"
+					},
+					{
+						"value": "iceland",
+						"label": "Iceland"
+					},
+					{
+						"value": "india",
+						"label": "India"
+					},
+					{
+						"value": "indonesia",
+						"label": "Indonesia"
+					},
+					{
+						"value": "ireland",
+						"label": "Ireland"
+					},
+					{
+						"value": "israel",
+						"label": "Israel"
+					},
+					{
+						"value": "italy",
+						"label": "Italy"
+					},
+					{
+						"value": "japan",
+						"label": "Japan"
+					},
+					{
+						"value": "kenya",
+						"label": "Kenya"
+					},
+					{
+						"value": "latvia",
+						"label": "Latvia"
+					},
+					{
+						"value": "lithuania",
+						"label": "Lithuania"
+					},
+					{
+						"value": "luxembourg",
+						"label": "Luxembourg"
+					},
+					{
+						"value": "malaysia",
+						"label": "Malaysia"
+					},
+					{
+						"value": "mexico",
+						"label": "Mexico"
+					},
+					{
+						"value": "netherlands",
+						"label": "Netherlands"
+					},
+					{
+						"value": "new-zealand",
+						"label": "New Zealand"
+					},
+					{
+						"value": "norway",
+						"label": "Norway"
+					},
+					{
+						"value": "poland",
+						"label": "Poland"
+					},
+					{
+						"value": "portugal",
+						"label": "Portugal"
+					},
+					{
+						"value": "singapore",
+						"label": "Singapore"
+					},
+					{
+						"value": "south-africa",
+						"label": "South Africa"
+					},
+					{
+						"value": "spain",
+						"label": "Spain"
+					},
+					{
+						"value": "sweden",
+						"label": "Sweden"
+					},
+					{
+						"value": "switzerland",
+						"label": "Switzerland"
+					},
+					{
+						"value": "united-kingdom",
+						"label": "United Kingdom"
+					}
+				],
+				"value": "new-zealand",
+				"open": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "edge",
+			"label": "Near the bottom edge",
+			"description": "The field sits at the foot of the page, so the listbox flips and opens above the trigger.",
+			"props": {
+				"label": "Workspace",
+				"name": "workspace",
+				"options": [
+					{
+						"value": "platform",
+						"label": "Platform team",
+						"description": "14 members · 6 roadmaps",
+						"iconName": "stack"
+					},
+					{
+						"value": "mobile",
+						"label": "Mobile apps",
+						"description": "9 members · 3 roadmaps",
+						"iconName": "phone"
+					},
+					{
+						"value": "growth",
+						"label": "Growth",
+						"description": "6 members · Q4 launch plan",
+						"iconName": "chart"
+					},
+					{
+						"value": "design-systems",
+						"label": "Design systems",
+						"description": "4 members · 2 boards",
+						"iconName": "pen"
+					},
+					{
+						"value": "partners",
+						"label": "Partner portal",
+						"description": "Guest access · 11 guests, view only",
+						"iconName": "globe"
+					}
+				],
+				"value": "growth",
+				"open": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "small",
+			"label": "Small, in a toolbar",
+			"description": "size='sm' in a board's toolbar: a 32 px trigger grouping cards by status, owner or quarter.",
+			"props": {
+				"label": "Group by",
+				"name": "group-by",
+				"size": "sm",
+				"options": [
+					{
+						"value": "status",
+						"label": "Status",
+						"iconName": "status"
+					},
+					{
+						"value": "owner",
+						"label": "Owner",
+						"iconName": "user"
+					},
+					{
+						"value": "quarter",
+						"label": "Quarter",
+						"iconName": "calendar"
+					},
+					{
+						"value": "none",
+						"label": "No grouping",
+						"iconName": "list"
+					}
+				],
+				"value": "status",
+				"open": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "disabled",
+			"label": "Disabled control",
+			"description": "The region is fixed once a workspace has data: the whole field is disabled and the help says why.",
+			"props": {
+				"label": "Data region",
+				"name": "region",
+				"options": [
+					{
+						"value": "fra1",
+						"label": "Frankfurt",
+						"description": "fra1 · Germany",
+						"group": "Europe"
+					},
+					{
+						"value": "lhr1",
+						"label": "London",
+						"description": "lhr1 · United Kingdom",
+						"group": "Europe"
+					},
+					{
+						"value": "iad1",
+						"label": "Washington, D.C.",
+						"description": "iad1 · United States East",
+						"group": "Americas"
+					},
+					{
+						"value": "pdx1",
+						"label": "Portland",
+						"description": "pdx1 · United States West",
+						"group": "Americas"
+					},
+					{
+						"value": "gru1",
+						"label": "São Paulo",
+						"description": "gru1 · Brazil",
+						"group": "Americas"
+					},
+					{
+						"value": "sin1",
+						"label": "Singapore",
+						"description": "sin1 · Singapore",
+						"group": "Asia Pacific"
+					},
+					{
+						"value": "syd1",
+						"label": "Sydney",
+						"description": "syd1 · Australia",
+						"group": "Asia Pacific"
+					}
+				],
+				"value": "fra1",
+				"disabled": true,
+				"help": "Fixed once a workspace holds data. Contact support to move it."
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-content",
+			"label": "Long labels",
+			"description": "Labels and details long enough to wrap in the listbox and truncate in the trigger.",
+			"props": {
+				"label": "Which of your workspaces should own this roadmap and its guest list",
+				"name": "workspace",
+				"options": [
+					{
+						"value": "a",
+						"label": "Platform infrastructure and developer experience",
+						"description": "14 members · 6 roadmaps · guests from three partner organisations",
+						"iconName": "stack"
+					},
+					{
+						"value": "b",
+						"label": "Mobile apps",
+						"description": "9 members · 3 roadmaps",
+						"iconName": "phone"
+					},
+					{
+						"value": "c",
+						"label": "Customer-success-and-onboarding-programme-2026",
+						"description": "6 members",
+						"iconName": "chart"
+					}
+				],
+				"value": "a",
+				"open": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "single",
+			"label": "One option",
+			"description": "A single workspace: still a select, so the form reads the same when a second one arrives.",
+			"props": {
+				"label": "Workspace",
+				"name": "workspace",
+				"options": [
+					{
+						"value": "platform",
+						"label": "Platform team",
+						"description": "14 members · 6 roadmaps",
+						"iconName": "stack"
+					}
+				],
+				"value": "platform"
+			},
+			"simulated": false
+		},
+		{
+			"id": "empty",
+			"label": "No options",
+			"description": "With no options the trigger is disabled and shows the placeholder.",
+			"props": {
+				"label": "Workspace",
+				"name": "workspace",
+				"options": [],
+				"placeholder": "No workspaces yet"
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "An Arabic delivery field: the icon column, label edge and check column mirror.",
+			"props": {
+				"label": "طريقة التوصيل",
+				"name": "delivery",
+				"options": [
+					{
+						"value": "standard",
+						"label": "توصيل عادي",
+						"description": "١٥ ريالًا · من ٣ إلى ٥ أيام عمل",
+						"iconName": "truck"
+					},
+					{
+						"value": "express",
+						"label": "توصيل سريع",
+						"description": "٣٠ ريالًا · يوم العمل التالي عند الطلب قبل الساعة ٢ ظهرًا",
+						"iconName": "bolt"
+					},
+					{
+						"value": "collect",
+						"label": "الاستلام من المتجر",
+						"description": "مجانًا · جاهز من الساعة ٧ صباحًا",
+						"iconName": "store"
+					}
+				],
+				"value": "express",
+				"open": true
+			},
+			"simulated": false
+		}
+	]
+}

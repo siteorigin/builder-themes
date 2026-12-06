@@ -1,0 +1,333 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Parcel weight",
+			"description": "A courier booking step: parcel weight with a fixed kg unit, sized for five digits (these props), beside the longest side with a cm / in select that converts.",
+			"props": {
+				"label": "Weight",
+				"name": "weight",
+				"value": {
+					"amount": 2.4,
+					"unit": "kg"
+				},
+				"units": [
+					{
+						"id": "kg",
+						"label": "kg",
+						"spokenLabel": "kilograms"
+					}
+				],
+				"min": 0.1,
+				"max": 30,
+				"digits": 5,
+				"hint": "Packed, up to 30 kg."
+			},
+			"simulated": false
+		},
+		{
+			"id": "select-convert",
+			"label": "Height, converted",
+			"description": "A physiotherapy clinic's intake form: height in cm, switched to inches. The consumer's convert function turns 172 into 67.72 and the line below says what it was.",
+			"props": {
+				"label": "Height",
+				"name": "height",
+				"value": {
+					"amount": 172,
+					"unit": "cm"
+				},
+				"units": [
+					{
+						"id": "cm",
+						"label": "cm",
+						"spokenLabel": "centimetres"
+					},
+					{
+						"id": "in",
+						"label": "in",
+						"spokenLabel": "inches"
+					}
+				],
+				"digits": 5,
+				"hint": "Without shoes."
+			},
+			"simulated": false
+		},
+		{
+			"id": "select-no-convert",
+			"label": "Curtain drop, not converted",
+			"description": "A made-to-measure curtain configurator with no convert function: switching cm to in keeps 210 and asks the person to check it.",
+			"props": {
+				"label": "Drop",
+				"name": "drop",
+				"value": {
+					"amount": 210,
+					"unit": "cm"
+				},
+				"units": [
+					{
+						"id": "cm",
+						"label": "cm",
+						"spokenLabel": "centimetres"
+					},
+					{
+						"id": "in",
+						"label": "in",
+						"spokenLabel": "inches"
+					}
+				],
+				"digits": 5,
+				"hint": "From the top of the track to where the hem should finish."
+			},
+			"simulated": false
+		},
+		{
+			"id": "temperature",
+			"label": "Temperature",
+			"description": "A clinic's symptom form: temperature in °C or °F, converted by the consumer.",
+			"props": {
+				"label": "Highest temperature in the last 24 hours",
+				"name": "temperature",
+				"value": {
+					"amount": 38.2,
+					"unit": "c"
+				},
+				"units": [
+					{
+						"id": "c",
+						"label": "°C",
+						"spokenLabel": "degrees Celsius"
+					},
+					{
+						"id": "f",
+						"label": "°F",
+						"spokenLabel": "degrees Fahrenheit"
+					}
+				],
+				"step": 0.1,
+				"digits": 4
+			},
+			"simulated": false
+		},
+		{
+			"id": "error",
+			"label": "Above the maximum",
+			"description": "A parcel over the 30 kg limit. The field writes its own range message with the full unit name.",
+			"props": {
+				"label": "Weight",
+				"name": "weight",
+				"value": {
+					"amount": 32.5,
+					"unit": "kg"
+				},
+				"units": [
+					{
+						"id": "kg",
+						"label": "kg",
+						"spokenLabel": "kilograms"
+					}
+				],
+				"min": 0.1,
+				"max": 30,
+				"digits": 5,
+				"hint": "Packed, up to 30 kg."
+			},
+			"simulated": false
+		},
+		{
+			"id": "unit-below",
+			"label": "Unit below",
+			"description": "unitPlacement below: a flooring quote's room width with metres or feet under the amount, as one shape.",
+			"props": {
+				"label": "Room width",
+				"name": "width",
+				"value": {
+					"amount": 3.6,
+					"unit": "m"
+				},
+				"units": [
+					{
+						"id": "m",
+						"label": "metres",
+						"spokenLabel": "metres"
+					},
+					{
+						"id": "ft",
+						"label": "feet",
+						"spokenLabel": "feet"
+					}
+				],
+				"unitPlacement": "below",
+				"digits": 6,
+				"hint": "Wall to wall, at the widest point."
+			},
+			"simulated": false
+		},
+		{
+			"id": "converted-error",
+			"label": "Converted past a bound",
+			"description": "A parcel weight of 30 kg switched to lb. The form passes a 66 lb limit once the unit is lb, and 66.14 lb breaks it: the error and the conversion note show together, error first.",
+			"props": {
+				"label": "Weight",
+				"name": "weight",
+				"value": {
+					"amount": 30,
+					"unit": "kg"
+				},
+				"units": [
+					{
+						"id": "kg",
+						"label": "kg",
+						"spokenLabel": "kilograms"
+					},
+					{
+						"id": "lb",
+						"label": "lb",
+						"spokenLabel": "pounds"
+					}
+				],
+				"digits": 5,
+				"hint": "Packed, up to 30 kg or 66 lb."
+			},
+			"simulated": false
+		},
+		{
+			"id": "narrow",
+			"label": "Narrow column",
+			"description": "A unit select in a column under 15rem, such as a 320 px phone inside a padded card: the unit stacks below the amount and the shape keeps its digits width.",
+			"props": {
+				"label": "Longest side",
+				"name": "length",
+				"value": {
+					"amount": 48,
+					"unit": "cm"
+				},
+				"units": [
+					{
+						"id": "cm",
+						"label": "cm",
+						"spokenLabel": "centimetres"
+					},
+					{
+						"id": "in",
+						"label": "in",
+						"spokenLabel": "inches"
+					}
+				],
+				"digits": 5
+			},
+			"simulated": false
+		},
+		{
+			"id": "empty",
+			"label": "Empty",
+			"description": "No amount yet: the field is empty, with no placeholder that could pass for an entered zero, and the unit is still set.",
+			"props": {
+				"label": "Weight",
+				"name": "weight",
+				"value": {
+					"amount": null,
+					"unit": "kg"
+				},
+				"units": [
+					{
+						"id": "kg",
+						"label": "kg",
+						"spokenLabel": "kilograms"
+					},
+					{
+						"id": "lb",
+						"label": "lb",
+						"spokenLabel": "pounds"
+					}
+				],
+				"digits": 5
+			},
+			"simulated": false
+		},
+		{
+			"id": "disabled",
+			"label": "Disabled",
+			"description": "A weight taken from a saved parcel template, so it cannot be edited here.",
+			"props": {
+				"label": "Weight",
+				"value": {
+					"amount": 1.2,
+					"unit": "kg"
+				},
+				"units": [
+					{
+						"id": "kg",
+						"label": "kg",
+						"spokenLabel": "kilograms"
+					},
+					{
+						"id": "lb",
+						"label": "lb",
+						"spokenLabel": "pounds"
+					}
+				],
+				"disabled": true,
+				"digits": 5,
+				"hint": "Set by the Small box template."
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-label",
+			"label": "Long label and error",
+			"description": "A long label, hint and consumer error that wrap at 360 px, with a wide field and a select.",
+			"props": {
+				"label": "Distance from the nearest road access point to where the skip bin will be placed",
+				"name": "access-distance",
+				"value": {
+					"amount": 140,
+					"unit": "m"
+				},
+				"units": [
+					{
+						"id": "m",
+						"label": "m",
+						"spokenLabel": "metres"
+					},
+					{
+						"id": "ft",
+						"label": "ft",
+						"spokenLabel": "feet"
+					}
+				],
+				"hint": "Measure along the path the truck will take, including any driveway or lane.",
+				"error": "Our trucks can reach 100 metres from the road. For longer distances, call the depot to arrange a hand-loaded collection."
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Arabic under dir=rtl: a parcel weight with a fixed كغ unit (these props) and a length with an Arabic unit select. The unit segment sits at the inline end.",
+			"props": {
+				"label": "الوزن",
+				"name": "weight",
+				"value": {
+					"amount": 2.4,
+					"unit": "kg"
+				},
+				"units": [
+					{
+						"id": "kg",
+						"label": "كغ",
+						"spokenLabel": "كيلوغرام"
+					}
+				],
+				"locale": "ar",
+				"min": 0.1,
+				"max": 30,
+				"digits": 5,
+				"hint": "مع التغليف، حتى 30 كغ."
+			},
+			"simulated": false
+		}
+	]
+}

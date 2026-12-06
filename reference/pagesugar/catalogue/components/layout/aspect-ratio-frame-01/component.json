@@ -1,0 +1,233 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_aspect_ratio_frame_01",
+	"slug": "aspect-ratio-frame-01",
+	"aliases": [],
+	"title": "Aspect-ratio frame",
+	"description": "A frame that reserves space at a fixed ratio (16:9, 4:3, 3:2, 1:1, 9:16, 21:9) for an image, video or iframe, so nothing shifts as it loads. Cover or contain, a crop-marked placeholder, an optional caption.",
+	"version": "1.0.1",
+	"status": "published",
+	"publishedAt": "2026-10-01T05:23:16Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 610,
+	"primaryCategoryId": "layout",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "control",
+	"coverageIds": ["C014"],
+	"tags": ["media", "image", "video", "embed", "aspect-ratio", "figure", "layout"],
+	"search": {
+		"useCases": [
+			"Reserve space for an image, video or embed so the page does not jump when it loads",
+			"Show screenshots, photos or a map at one consistent shape across a page",
+			"Hold the space for media that has not arrived yet, with a short note in its place",
+			"Caption an image or video as a figure"
+		],
+		"synonyms": [
+			"aspect ratio",
+			"ratio box",
+			"media frame",
+			"image frame",
+			"video embed",
+			"responsive embed",
+			"figure",
+			"media placeholder",
+			"16:9 box"
+		],
+		"features": [
+			"Six ratio presets mapped to static Tailwind aspect classes, using CSS aspect-ratio rather than the padding hack",
+			"Whatever the media snippet renders fills the frame, with object-fit cover or contain",
+			"A one-pixel hairline drawn over the media, so pale images keep an edge on a pale page",
+			"A crop-marked placeholder with an optional label when there is no media, or your own placeholder snippet",
+			"With a caption it renders a figure and figcaption, the caption on the frame's left edge",
+			"9:16 frames cap their width so a phone screen never runs past the viewport",
+			"Rounded or square corners; no client JavaScript"
+		]
+	},
+	"source": {
+		"entry": "source/AspectFrame.svelte",
+		"files": ["source/AspectFrame.svelte"],
+		"roles": {
+			"source/AspectFrame.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/aspect-ratio-frame-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Presentational only: the frame reserves space and makes your media fill it. It does not load, lazy-load or gate anything: no consent screen for embeds, no click-to-play, no error detection for a broken image (the frame's fill shows instead). Alt text and iframe titles are yours to write.",
+		"example": "<script lang=\"ts\">\n\timport AspectFrame from '$lib/components/aspect-ratio-frame-01/AspectFrame.svelte';\n</script>\n\n<AspectFrame ratio=\"16/9\" caption=\"New board in Halcyon. Every template opens with its columns set up.\">\n\t<img src=\"/images/new-board.png\" alt=\"Halcyon's New board screen with six templates.\" width=\"1600\" height=\"900\" />\n</AspectFrame>\n\n<AspectFrame ratio=\"16/9\">\n\t<iframe src=\"https://www.youtube-nocookie.com/embed/VIDEO_ID\" title=\"Halcyon in two minutes\" allowfullscreen></iframe>\n</AspectFrame>\n\n<AspectFrame ratio=\"4/3\" placeholderLabel=\"Photos follow when the refit finishes\" />",
+		"requiredProps": [],
+		"limitations": [
+			"The frame shows one piece of media. Every direct child of the frame is stretched to fill it, so wrap several layers in one element of your own if you need an overlay.",
+			"The placeholder shows when children is not passed at all. A children snippet that renders nothing (an {#if} that is false) still counts as media and leaves the frame empty, so pass children={ready ? media : undefined} instead.",
+			"fit applies object-fit, which images and video follow. An inline svg follows its own preserveAspectRatio (meet contains, slice covers), and an iframe's document lays itself out inside the frame.",
+			"Placeholder, not loader: the placeholder appears only when no media is passed. While an image loads the frame shows its fill colour; if it fails, the space stays reserved and the browser draws its own broken-image fallback (alt text, an icon). There is no shimmer and no custom error state.",
+			"No lazy-loading or consent gating for embeds. Add loading=\"lazy\" to your own img or iframe, and gate third-party embeds yourself where the law requires consent.",
+			"A 9:16 frame's width stops at 22.5rem (360 px at a 16 px root) or 45svh, whichever is smaller, so the frame is at most 40rem or 80svh tall; a long caption adds to that. It aligns to the start of its column; add class=\"mx-auto\" to centre it.",
+			"Light appearance by default. The tokens retone it for a dark or tinted page, but no dark mode is declared or selected automatically."
+		]
+	},
+	"props": [
+		{
+			"name": "ratio",
+			"type": "'16/9' | '4/3' | '3/2' | '1/1' | '9/16' | '21/9'",
+			"required": false,
+			"default": "'16/9'",
+			"description": "Width to height. Each maps to a static aspect class: aspect-video, aspect-4/3, aspect-3/2, aspect-square, aspect-9/16, aspect-21/9."
+		},
+		{
+			"name": "fit",
+			"type": "'cover' | 'contain'",
+			"required": false,
+			"default": "'cover'",
+			"description": "For images and video: cover crops the media to fill the frame; contain shows all of it, with the frame's fill on the sides or top and bottom. An svg follows its preserveAspectRatio instead."
+		},
+		{
+			"name": "children",
+			"type": "Snippet",
+			"required": false,
+			"description": "The media: one img, picture, video, iframe or svg. It is stretched to fill the frame. Omitted, the placeholder renders; pass undefined rather than an empty snippet when the media is not ready."
+		},
+		{
+			"name": "placeholder",
+			"type": "Snippet",
+			"required": false,
+			"description": "Your own placeholder, laid over the whole frame when there is no media. Replaces the built-in crop marks and label."
+		},
+		{
+			"name": "placeholderLabel",
+			"type": "string",
+			"required": false,
+			"description": "One short line centred in the built-in placeholder, such as \"Floor plan to follow\". Omitted, the placeholder shows its crop marks only."
+		},
+		{
+			"name": "caption",
+			"type": "string",
+			"required": false,
+			"description": "Turns the root into a figure with this text as its figcaption, set small and muted below the frame on its left edge."
+		},
+		{
+			"name": "rounded",
+			"type": "boolean",
+			"required": false,
+			"default": "true",
+			"description": "Rounds the frame's corners with --aspect-ratio-frame-radius (12 px). false gives square corners."
+		},
+		{
+			"name": "class",
+			"type": "ClassValue",
+			"required": false,
+			"description": "Classes for the root element, such as a max width or mx-auto."
+		}
+	],
+	"customization": {
+		"summary": "Pass any media as the child, retone the frame through five --aspect-ratio-frame-* variables (ink, muted, hairline, surface, radius), and edit the source for caption type or spacing.",
+		"guide": [
+			"Media: put one img, picture, video or iframe inside the frame. It fills the frame whatever size, margin or max-size classes it carries; object-position (object-top, for example) and filters are still yours.",
+			"Images: give img a width and height that match the file. The frame already holds the space, but the attributes help the browser pick a source from srcset.",
+			"Embeds: give every iframe a title that says what it shows (\"Map: Brook Street Lido\"). Add loading=\"lazy\" for anything below the fold.",
+			"Fit: fit=\"contain\" shows the whole picture on the frame's fill, which suits menus, diagrams and posters; cover suits photographs and screenshots. For an inline svg set preserveAspectRatio instead (xMidYMid slice to cover).",
+			"Placeholder: placeholderLabel sets one line in the built-in placeholder. Pass a placeholder snippet to draw your own, for a brand mark or a consent prompt, and pass children only once the media should show.",
+			"Text: --aspect-ratio-frame-muted sets the caption and placeholder label (#52525b, 7.7:1 on white, 7.0:1 on the fill). --aspect-ratio-frame-ink tints the crop marks at 28%.",
+			"Surfaces: --aspect-ratio-frame-surface fills the frame behind loading media, contain letterboxing and the placeholder (#f4f4f5); --aspect-ratio-frame-hairline draws the edge over the media.",
+			"Radius: --aspect-ratio-frame-radius sets the corners (12 px). Inside a card with 8 px padding and 16 px corners, keep 8 px so the corners share a centre.",
+			"Dark page retone: surface #27272a, hairline rgb(255 255 255 / 0.1), muted #a1a1aa, ink #fafafa (all --aspect-ratio-frame-*)."
+		],
+		"tokens": [
+			{
+				"key": "ink",
+				"publicVariable": "--aspect-ratio-frame-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".aspect-ratio-frame"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--aspect-ratio-frame-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".aspect-ratio-frame"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--aspect-ratio-frame-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".aspect-ratio-frame"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--aspect-ratio-frame-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".aspect-ratio-frame"
+				}
+			},
+			{
+				"key": "radius",
+				"publicVariable": "--aspect-ratio-frame-radius",
+				"localVariable": "--_radius",
+				"targets": {
+					"light": ".aspect-ratio-frame"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"With a caption the frame is a figure and the caption its figcaption, so assistive technology reads the caption with the media. Without one it is a plain div and adds nothing to the reading order.",
+			"Alt text is yours: describe what the image shows, or alt=\"\" when the caption already says it.",
+			"Every iframe needs a title naming what it shows; a video with no visible caption needs an aria-label. A figcaption describes the video; it does not replace caption tracks or a transcript where the video has speech.",
+			"The built-in placeholder's crop marks are hidden from assistive technology; its label is plain text and is read.",
+			"The frame adds no tab stops and no hover. Controls inside your media (video controls, an embed's buttons) keep their own focus; the hairline over them passes every click through.",
+			"Caption text (#52525b) measures 7.7:1 on white; the placeholder label measures 7.0:1 on the frame's fill (#f4f4f5).",
+			"The caption uses text-start and logical properties, so it follows dir=\"rtl\". Japanese captions break at phrase boundaries where the browser supports word-break: auto-phrase (Chromium) and break normally elsewhere."
+		],
+		"knownLimitations": [
+			"Contrast is computed for the default tokens only; re-check any token you change.",
+			"The hairline edge is decorative and under 3:1; the media is identified by its alt text, title or caption.",
+			"A broken image keeps its reserved space but shows the browser's own fallback (alt text, a broken-image icon); the component does not detect load errors."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original",
+		"notes": "The preview's illustrations and video (static/preview-media/aspect-ratio-frame-01/) are original drawings made for earlier PageSugar previews and reused here; the map inside the iframe fixture is drawn inline. They are preview-only and are not exported."
+	}
+}

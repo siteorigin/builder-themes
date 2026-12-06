@@ -1,0 +1,255 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_bento_grid_01",
+	"slug": "bento-grid-01",
+	"aliases": [],
+	"title": "Bento grid",
+	"description": "An asymmetric grid of feature cards with authored spans (1x1, 2x1, 1x2, 2x2) in three or four columns, media at the foot of each card, optional whole-card links and a one-column phone layout with its own order.",
+	"version": "1.0.1",
+	"status": "published",
+	"publishedAt": "2026-10-01T05:31:14Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 700,
+	"primaryCategoryId": "layout",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "section",
+	"coverageIds": ["C011"],
+	"tags": ["bento", "grid", "layout", "features", "cards", "asymmetric"],
+	"search": {
+		"useCases": [
+			"Show a product's features as a grid of mixed-size cards with one large lead card",
+			"Lay out services, treatments or facilities as cards of different sizes on a landing page",
+			"Give one feature more room than the rest without building a custom grid by hand"
+		],
+		"synonyms": [
+			"bento grid",
+			"bento box layout",
+			"mixed-size card grid",
+			"asymmetric grid",
+			"feature mosaic",
+			"masonry-style feature grid",
+			"feature bento"
+		],
+		"features": [
+			"Span presets 1x1, 2x1, 1x2 and 2x2 mapped to static Tailwind classes",
+			"Three columns from 768 px, or four from 1024 px with two in between",
+			"Auto-sized rows: cards grow with their text and never clip it",
+			"No dense packing, so on desktop (and on phones unless mobileOrder is set) visual, reading and tab order match",
+			"Optional mobileOrder for the one-column phone layout, applied as CSS order below 768 px only",
+			"Media snippet fills the foot of the card on a raised fill",
+			"Linked cards: the title is the one link and its hit area covers the card, with hover, press and a card-shaped focus ring",
+			"Intro and card snippets to replace the heading block or a card's inside"
+		]
+	},
+	"source": {
+		"entry": "source/BentoGrid.svelte",
+		"files": ["source/BentoGrid.svelte"],
+		"roles": {
+			"source/BentoGrid.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/bento-grid-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Presentational only: you author each card's span and the grid places cards in the order given. There is no packing algorithm, so a span set that does not add up to whole rows leaves a gap. Linked cards have short hover and press transitions; there are no entrance animations, tilt or spotlight effects, and nothing is fetched.",
+		"example": "<script lang=\"ts\">\n\timport BentoGrid from '$lib/components/bento-grid-01/BentoGrid.svelte';\n</script>\n\n{#snippet roadmap()}\n\t<img src=\"/images/roadmap.png\" alt=\"\" />\n{/snippet}\n\n<BentoGrid\n\teyebrow=\"Halcyon\"\n\ttitle=\"Plan in boards. Present in timelines.\"\n\titems={[\n\t\t{ id: 'timeline', span: '2x2', title: 'Roadmap timeline', description: 'One lane per team.', media: roadmap },\n\t\t{ id: 'boards', title: 'Boards', description: 'Every card has an owner and a due date.' },\n\t\t{ id: 'guests', title: 'Guest access', description: 'Invite a client to one board.' }\n\t]}\n/>",
+		"requiredProps": ["items"],
+		"limitations": [
+			"Spans are authored, not computed. In three columns, make each row's spans add up to three (a 2x2 beside two stacked 1x1 cards, then a row of three 1x1 or a 2x1 and a 1x1); in four, to four. Otherwise the grid leaves a hole rather than reordering cards.",
+			"With columns={4} the grid shows two columns between 768 and 1024 px, where a layout authored for four may leave a hole.",
+			"mobileOrder moves cards visually on phones only. Screen readers and the Tab key follow the order of items, so keep items in the order that reads best and use mobileOrder sparingly (WCAG 2.4.3).",
+			"On a linked card the stretched link covers the media, so anything interactive in the media (a video's controls, a button) cannot be reached by pointer. Keep interactive media on static cards.",
+			"A single item spans the full row, whatever its span.",
+			"Light appearance by default. The tokens retone it for a dark or tinted page, but no dark mode is declared or selected automatically."
+		]
+	},
+	"props": [
+		{
+			"name": "items",
+			"type": "BentoItem[]",
+			"required": true,
+			"description": "The cards, in reading order. Each is { id (unique within items), title, description?, media?, span?, href?, mobileOrder? }: span is '1x1' (default), '2x1', '1x2' or '2x2'; media is a Snippet; href makes the title the card's one link; mobileOrder places the card in the phone layout."
+		},
+		{
+			"name": "columns",
+			"type": "3 | 4",
+			"required": false,
+			"default": "3",
+			"description": "Desktop columns: three from 768 px, or four from 1024 px with two between 768 and 1024 px. Below 768 px every card is one column wide."
+		},
+		{
+			"name": "eyebrow",
+			"type": "string",
+			"required": false,
+			"description": "Short uppercase label above the title. Omitted, no eyebrow renders."
+		},
+		{
+			"name": "title",
+			"type": "string",
+			"required": false,
+			"description": "Section heading (h2). It names the section for assistive technology."
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"required": false,
+			"description": "One or two sentences under the title, held to a readable measure."
+		},
+		{
+			"name": "intro",
+			"type": "Snippet<[headingId: string]>",
+			"required": false,
+			"description": "Replaces the eyebrow, title and description. Put headingId on your heading's id so it names the section."
+		},
+		{
+			"name": "card",
+			"type": "Snippet<[item: BentoItem]>",
+			"required": false,
+			"description": "Replaces the inside of every card. The grid keeps each card's span and phone order; the snippet draws the surface, title, text and link itself."
+		},
+		{
+			"name": "headingLevel",
+			"type": "3 | 4",
+			"required": false,
+			"default": "3",
+			"description": "Heading level of each card title. Use 4 when the grid sits under an h3."
+		}
+	],
+	"customization": {
+		"summary": "Write the cards and their spans, pass media as snippets, retone through seven --bento-grid-* variables (accent, ink, muted, hairline, surface, raised and radius), and edit the source for spacing or layout.",
+		"guide": [
+			"Content: items is the whole grid. Keep titles to a few words and descriptions to one or two sentences; cards grow to fit longer copy rather than clipping it.",
+			"Spans: give the first card span '2x2' to make it the lead, and fill each row exactly: in three columns a 2x2 sits beside two 1x1 cards, then a row of three 1x1 or a 2x1 and a 1x1. Use at most three different spans in one grid.",
+			"Media: a snippet per card. An img, picture, video or svg placed directly in it fills the area with object-fit: cover; anything else is laid out inside a box that is at least 144 px tall and grows to fill the card. Use alt=\"\" when the title already says what the image shows. Your media can read the grid's private --_accent, --_ink and --_hairline tokens.",
+			"Links: set href on a card and its title becomes the one link, with a trailing arrow, a hit area that covers the card and a focus ring round the card. Mix linked and static cards only when the difference means something.",
+			"Phone order: set mobileOrder on the cards that should lead on phones; the rest follow in the order given. It is visual only.",
+			"Accent: --bento-grid-accent draws the linked card's focus ring, and is there for your media to use (the preview's schematics take one mark each from it). The violet palette sets it to #6d28d9.",
+			"Text: --bento-grid-ink sets titles; --bento-grid-muted sets descriptions, the eyebrow and the link arrow at rest. Keep both at 4.5:1 on the surface.",
+			"Surfaces: --bento-grid-surface fills the cards, --bento-grid-raised fills the media area, --bento-grid-hairline draws the card edge, and --bento-grid-radius sets the card corners (16 px).",
+			"Dark page retone: surface #18181b, raised #27272a, ink #fafafa, muted #a1a1aa, hairline rgb(255 255 255 / 0.1), accent #fafafa (all --bento-grid-*). usage.md has the snippet.",
+			"Custom cards: pass card to draw each card yourself; the grid still applies the span, the phone order and a full-height cell."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--bento-grid-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".bento-grid"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--bento-grid-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".bento-grid"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--bento-grid-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".bento-grid"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--bento-grid-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".bento-grid"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--bento-grid-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".bento-grid"
+				}
+			},
+			{
+				"key": "raised",
+				"publicVariable": "--bento-grid-raised",
+				"localVariable": "--_raised",
+				"targets": {
+					"light": ".bento-grid"
+				}
+			},
+			{
+				"key": "radius",
+				"publicVariable": "--bento-grid-radius",
+				"localVariable": "--_radius",
+				"targets": {
+					"light": ".bento-grid"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "violet",
+				"label": "Violet accent",
+				"overrides": {
+					"light": {
+						"accent": "#6d28d9"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"The cards are a list (ul with role=\"list\", so Safari keeps the semantics without bullets), and each card title is a heading, h3 by default or h4 with headingLevel={4}. The section is named by its title, or by the heading you mark with headingId in the intro snippet.",
+			"A linked card has exactly one link, the title, so its accessible name is the title rather than the whole card's text. The arrow after it is aria-hidden. Each linked card is one tab stop.",
+			"A linked card shows a two-pixel accent focus ring round the whole card, offset by two pixels, on :focus-visible only. Where :has() is unsupported the ring falls back to the link itself.",
+			"Hover, press and focus styling appear only on linked cards. The press scale and the arrow's nudge are removed under prefers-reduced-motion.",
+			"Cards are placed in the order of items without dense packing, so reading, tab and visual order match on desktop. mobileOrder changes only the visual order on phones; keep items in the intended reading order.",
+			"Media is yours to describe: give images alt text when they add something the title does not, otherwise alt=\"\" or aria-hidden.",
+			"Muted text (#52525b) measures 7.7:1 on white; ink (#18181b) 17.7:1. The violet focus ring (#6d28d9) measures 7.1:1 on white.",
+			"The layout uses logical properties, so it mirrors under dir=\"rtl\" (the lead card moves to the right); title and eyebrow tracking resets to 0 and the arrow flips."
+		],
+		"knownLimitations": [
+			"Contrast is computed for the default tokens only; re-check any token you change (4.5:1 for text, 3:1 for the focus ring).",
+			"The card hairline is a decorative boundary under 3:1; cards are identified by their headings, and linked cards by their title links.",
+			"Text inside a linked card cannot be selected by dragging over it, because the link covers it."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

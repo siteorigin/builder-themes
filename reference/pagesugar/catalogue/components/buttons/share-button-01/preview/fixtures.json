@@ -1,0 +1,249 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Article, fallback panel",
+			"description": "The default and the thumbnail. A Halcyon journal article with the share sheet simulated as unavailable, so a press opens the panel: the link with Copy, then email and two network links. Nothing is shared or sent.",
+			"props": {
+				"url": "https://halcyon.app/journal/plan-a-quarter-on-one-board",
+				"title": "How we plan a quarter on one Halcyon board",
+				"text": "One roadmap board, three timelines and a guest seat for the client.",
+				"align": "end",
+				"targets": [
+					{
+						"label": "Share by email",
+						"href": "mailto:?subject=How%20we%20plan%20a%20quarter%20on%20one%20Halcyon%20board&body=https%3A%2F%2Fhalcyon.app%2Fjournal%2Fplan-a-quarter-on-one-board"
+					},
+					{
+						"label": "Post to Bluesky",
+						"href": "https://bsky.app/intent/compose?text=How%20we%20plan%20a%20quarter%20on%20one%20Halcyon%20board%20https%3A%2F%2Fhalcyon.app%2Fjournal%2Fplan-a-quarter-on-one-board"
+					},
+					{
+						"label": "Share on LinkedIn",
+						"href": "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fhalcyon.app%2Fjournal%2Fplan-a-quarter-on-one-board"
+					}
+				]
+			},
+			"simulated": true
+		},
+		{
+			"id": "copied",
+			"label": "Link copied",
+			"description": "Copy pressed with the clipboard simulated accepting: the button reads Copied with a check for two seconds at the same width, and the result is announced politely. The preview presses Copy on load.",
+			"props": {
+				"url": "https://halcyon.app/journal/plan-a-quarter-on-one-board",
+				"title": "How we plan a quarter on one Halcyon board",
+				"text": "One roadmap board, three timelines and a guest seat for the client.",
+				"align": "end",
+				"targets": [
+					{
+						"label": "Share by email",
+						"href": "mailto:?subject=How%20we%20plan%20a%20quarter%20on%20one%20Halcyon%20board&body=https%3A%2F%2Fhalcyon.app%2Fjournal%2Fplan-a-quarter-on-one-board"
+					},
+					{
+						"label": "Post to Bluesky",
+						"href": "https://bsky.app/intent/compose?text=How%20we%20plan%20a%20quarter%20on%20one%20Halcyon%20board%20https%3A%2F%2Fhalcyon.app%2Fjournal%2Fplan-a-quarter-on-one-board"
+					},
+					{
+						"label": "Share on LinkedIn",
+						"href": "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fhalcyon.app%2Fjournal%2Fplan-a-quarter-on-one-board"
+					}
+				]
+			},
+			"simulated": true
+		},
+		{
+			"id": "native",
+			"label": "Share sheet, success",
+			"description": "navigator.share is simulated as present and resolving, so the press goes to the share sheet and the panel never opens. The scene logs what onShare received.",
+			"props": {
+				"url": "https://halcyon.app/journal/plan-a-quarter-on-one-board",
+				"title": "How we plan a quarter on one Halcyon board",
+				"text": "One roadmap board, three timelines and a guest seat for the client.",
+				"align": "end"
+			},
+			"simulated": true
+		},
+		{
+			"id": "cancelled",
+			"label": "Share sheet, cancelled",
+			"description": "navigator.share is simulated rejecting with AbortError, as when someone closes the sheet. No error is shown and the panel stays shut; onShare reports ok: false.",
+			"props": {
+				"url": "https://halcyon.app/journal/plan-a-quarter-on-one-board",
+				"title": "How we plan a quarter on one Halcyon board",
+				"align": "end"
+			},
+			"simulated": true
+		},
+		{
+			"id": "targets",
+			"label": "Bakery class, filled trigger",
+			"description": "A cross-site fixture: a bakery's class listing with a filled trigger, the panel opening from its start edge, and four destinations including a text message.",
+			"props": {
+				"url": "https://larderandloaf.co.uk/classes/sourdough-basics-9-may",
+				"title": "Sourdough basics: Saturday 9 May, 9:30 to 12:30",
+				"text": "Three hours at the bench, a starter to take home and lunch from the oven.",
+				"label": "Share this class",
+				"variant": "primary",
+				"preferNative": false,
+				"targets": [
+					{
+						"label": "Share by email",
+						"href": "mailto:?subject=Sourdough%20basics%20at%20Larder%20%26%20Loaf&body=https%3A%2F%2Flarderandloaf.co.uk%2Fclasses%2Fsourdough-basics-9-may"
+					},
+					{
+						"label": "Send as a text message",
+						"href": "sms:?&body=Sourdough%20basics%20at%20Larder%20%26%20Loaf%20https%3A%2F%2Flarderandloaf.co.uk%2Fclasses%2Fsourdough-basics-9-may"
+					},
+					{
+						"label": "Share on WhatsApp",
+						"href": "https://wa.me/?text=Sourdough%20basics%20at%20Larder%20%26%20Loaf%20https%3A%2F%2Flarderandloaf.co.uk%2Fclasses%2Fsourdough-basics-9-may"
+					},
+					{
+						"label": "Share on Facebook",
+						"href": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Flarderandloaf.co.uk%2Fclasses%2Fsourdough-basics-9-may"
+					}
+				]
+			},
+			"simulated": true
+		},
+		{
+			"id": "copy-failed",
+			"label": "Copy refused",
+			"description": "The clipboard is simulated refusing both the Clipboard API and the legacy copy command. The panel says so in the error colour with a mark, and leaves the link selected in its field for Ctrl+C.",
+			"props": {
+				"url": "https://halcyon.app/journal/plan-a-quarter-on-one-board",
+				"title": "How we plan a quarter on one Halcyon board",
+				"preferNative": false,
+				"align": "end"
+			},
+			"simulated": true
+		},
+		{
+			"id": "no-targets",
+			"label": "Copy link only",
+			"description": "No targets: the panel is the title and the link with Copy, nothing below. A product page for Halcyon's guest access.",
+			"props": {
+				"url": "https://halcyon.app/features/guest-access",
+				"title": "Guest access: invite clients to a board at no cost",
+				"preferNative": false,
+				"align": "end"
+			},
+			"simulated": true
+		},
+		{
+			"id": "icon-only",
+			"label": "Icon-only trigger",
+			"description": "iconOnly: a 36 px square trigger whose accessible name is the label, opening the same panel.",
+			"props": {
+				"url": "https://halcyon.app/changelog/2026-03-timeline-dependencies",
+				"title": "Changelog, March 2026: dependencies on the timeline view",
+				"label": "Share this update",
+				"iconOnly": true,
+				"preferNative": false,
+				"align": "end",
+				"targets": [
+					{
+						"label": "Share by email",
+						"href": "mailto:?subject=Halcyon%20changelog%2C%20March%202026&body=https%3A%2F%2Fhalcyon.app%2Fchangelog%2F2026-03-timeline-dependencies"
+					}
+				]
+			},
+			"simulated": true
+		},
+		{
+			"id": "long-content",
+			"label": "Long title and URL",
+			"description": "A title long enough to clamp at two lines, a URL with a long path and query that truncates in its field, and long destination labels that truncate in their rows.",
+			"props": {
+				"url": "https://halcyon.app/journal/2026/03/what-we-learned-moving-four-hundred-roadmap-boards-from-quarterly-to-continuous-planning?ref=journal-index&section=planning",
+				"title": "What we learned moving four hundred roadmap boards from quarterly to continuous planning, and the three timelines we kept anyway",
+				"preferNative": false,
+				"align": "end",
+				"targets": [
+					{
+						"label": "Share by email with your whole planning group",
+						"href": "mailto:?subject=Continuous%20planning%20in%20Halcyon&body=https%3A%2F%2Fhalcyon.app%2Fjournal%2F2026%2F03%2Fwhat-we-learned-moving-four-hundred-roadmap-boards-from-quarterly-to-continuous-planning%3Fref%3Djournal-index%26section%3Dplanning"
+					},
+					{
+						"label": "Post to Bluesky",
+						"href": "https://bsky.app/intent/compose?text=Continuous%20planning%20in%20Halcyon%20https%3A%2F%2Fhalcyon.app%2Fjournal%2F2026%2F03%2Fwhat-we-learned-moving-four-hundred-roadmap-boards-from-quarterly-to-continuous-planning%3Fref%3Djournal-index%26section%3Dplanning"
+					}
+				]
+			},
+			"simulated": true
+		},
+		{
+			"id": "many",
+			"label": "Six destinations",
+			"description": "Many targets: six rows stay one hairline list at one height each; the panel grows downward and never scrolls the page.",
+			"props": {
+				"url": "https://halcyon.app/journal/plan-a-quarter-on-one-board",
+				"title": "How we plan a quarter on one Halcyon board",
+				"preferNative": false,
+				"align": "end",
+				"targets": [
+					{
+						"label": "Share by email",
+						"href": "mailto:?subject=How%20we%20plan%20a%20quarter%20on%20one%20Halcyon%20board&body=https%3A%2F%2Fhalcyon.app%2Fjournal%2Fplan-a-quarter-on-one-board"
+					},
+					{
+						"label": "Send as a text message",
+						"href": "sms:?&body=https%3A%2F%2Fhalcyon.app%2Fjournal%2Fplan-a-quarter-on-one-board"
+					},
+					{
+						"label": "Post to Bluesky",
+						"href": "https://bsky.app/intent/compose?text=https%3A%2F%2Fhalcyon.app%2Fjournal%2Fplan-a-quarter-on-one-board"
+					},
+					{
+						"label": "Post to Mastodon",
+						"href": "https://mastodon.social/share?text=https%3A%2F%2Fhalcyon.app%2Fjournal%2Fplan-a-quarter-on-one-board"
+					},
+					{
+						"label": "Share on LinkedIn",
+						"href": "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fhalcyon.app%2Fjournal%2Fplan-a-quarter-on-one-board"
+					},
+					{
+						"label": "Share on Reddit",
+						"href": "https://www.reddit.com/submit?url=https%3A%2F%2Fhalcyon.app%2Fjournal%2Fplan-a-quarter-on-one-board"
+					}
+				]
+			},
+			"simulated": true
+		},
+		{
+			"id": "rtl",
+			"label": "Arabic, right to left",
+			"description": "Arabic labels and messages in a right-to-left page. The panel lines up with the trigger's logical end, the eyebrow drops its tracking and the new-tab arrow flips; the URL stays left to right in its field.",
+			"props": {
+				"url": "https://halcyon.app/ar/journal/plan-a-quarter-on-one-board",
+				"title": "كيف نخطط لربع السنة على لوحة واحدة في هالسيون",
+				"label": "مشاركة",
+				"preferNative": false,
+				"align": "end",
+				"messages": {
+					"copy": "نسخ",
+					"copied": "تم النسخ",
+					"linkLabel": "رابط هذه الصفحة",
+					"copiedAnnouncement": "تم نسخ الرابط إلى الحافظة",
+					"copyFailed": "تعذر النسخ تلقائيًا. الرابط محدد: اختر «نسخ» من قائمته، أو اضغط Ctrl+C أو ⌘C.",
+					"newTab": "يفتح في علامة تبويب جديدة",
+					"close": "إغلاق"
+				},
+				"targets": [
+					{
+						"label": "المشاركة عبر البريد الإلكتروني",
+						"href": "mailto:?subject=%D9%87%D8%A7%D9%84%D8%B3%D9%8A%D9%88%D9%86&body=https%3A%2F%2Fhalcyon.app%2Far%2Fjournal%2Fplan-a-quarter-on-one-board"
+					},
+					{
+						"label": "المشاركة على لينكدإن",
+						"href": "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fhalcyon.app%2Far%2Fjournal%2Fplan-a-quarter-on-one-board"
+					}
+				]
+			},
+			"simulated": true
+		}
+	]
+}

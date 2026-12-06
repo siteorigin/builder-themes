@@ -1,0 +1,349 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_url_field_01",
+	"slug": "url-field-01",
+	"aliases": [],
+	"title": "URL field",
+	"description": "A web address field that adds https:// on blur and says so, or shows a fixed https:// prefix, with scheme and host rules. javascript: and data: are always refused. A native type=url input before hydration.",
+	"version": "1.0.0",
+	"status": "published",
+	"publishedAt": "2026-10-22T04:16:33Z",
+	"updatedAt": "2026-10-22",
+	"editorialOrder": 520,
+	"primaryCategoryId": "text-inputs",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C294"],
+	"tags": ["input", "url", "website", "link", "form", "validation", "https", "prefix"],
+	"search": {
+		"useCases": [
+			"Collect a website on a profile, a directory listing or a company settings page",
+			"Accept a bare domain like example.com and save it as https://example.com",
+			"Restrict a profile link to one host, such as a GitHub or LinkedIn address",
+			"Require an HTTPS webhook or callback URL and refuse http://",
+			"Show a fixed https:// prefix so people type only the rest of the address"
+		],
+		"synonyms": [
+			"url input",
+			"website field",
+			"link input",
+			"web address input",
+			"homepage field",
+			"url text field",
+			"https input"
+		],
+		"features": [
+			"Parses with the URL constructor on blur and Enter, never while typing",
+			"add-https mode completes a bare domain and announces 'Added https://' politely",
+			"prefix-adornment mode shows a fixed https:// and strips a pasted duplicate scheme",
+			"require mode asks for the scheme; allowedProtocols limits which ones pass",
+			"javascript:, data: and vbscript: are always rejected",
+			"allowedHosts matches the parsed hostname exactly or as a subdomain, never a substring",
+			"Failed checks block native submission through setCustomValidity and call onInvalid",
+			"One reserved line holds the notice or the error; checkUrl is exported for the same rules on a server"
+		]
+	},
+	"source": {
+		"entry": "source/UrlField.svelte",
+		"files": ["source/UrlField.svelte"],
+		"roles": {
+			"source/UrlField.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/url-field-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Give it a label and a name and it renders a labelled web address field that submits with its form. On blur it trims the value, adds https:// when that is allowed and missing, and checks the scheme and host against your rules, showing a message and calling onInvalid when they fail. It never fetches the address, checks that it resolves, renders a preview or vouches for the destination; reachability and ownership checks belong on your server.",
+		"example": "<script lang=\"ts\">\n\timport UrlField from '$lib/components/url-field-01/UrlField.svelte';\n\n\tlet website = $state('');\n</script>\n\n<form method=\"POST\" class=\"max-w-sm\">\n\t<UrlField\n\t\tlabel=\"Website\"\n\t\tname=\"website\"\n\t\tplaceholder=\"example.com\"\n\t\thint=\"Linked from your public profile.\"\n\t\tbind:value={website}\n\t\tonInvalid={(reason) => console.info('website rejected:', reason)}\n\t/>\n</form>",
+		"requiredProps": ["label"],
+		"limitations": [
+			"Before the page hydrates, the field is a plain type=url input: the browser's own validation applies, so a bare domain like example.com is refused until the script runs. Set novalidate on the form if your server normalises instead.",
+			"prefix-adornment needs the script for its prefix: before hydration it renders as a plain named type=url field holding the full URL. Once hydrated it shows the fixed https://, the visible type=text input holds only the rest, and a hidden input (carrying your form attribute) submits the full URL under name.",
+			"prefix-adornment always saves https://. A pasted http:// address is saved as https://; any other scheme is kept as typed and refused.",
+			"The checks are about form, not safety: a well-formed https address can still lead anywhere. Check it again on your server.",
+			"Hosts are compared after punycode conversion, so allowedHosts ['münchen.de'] matches xn--mnchen-3ya.de. The saved value keeps what the person typed.",
+			"One line under the field is reserved for the notice or an error. The default messages fit it at 360 px; a longer error from you or your server wraps and grows the field, so keep server messages short.",
+			"The default messages are English and name the allowed schemes and hosts. Pass messages for other languages."
+		]
+	},
+	"props": [
+		{
+			"name": "label",
+			"type": "string",
+			"required": true,
+			"description": "Visible label, always shown. The placeholder never stands in for it."
+		},
+		{
+			"name": "value",
+			"type": "string",
+			"required": false,
+			"description": "Bindable value: what the person typed, normalised on blur (https:// added, whitespace trimmed). In prefix-adornment mode it is always the full URL."
+		},
+		{
+			"name": "name",
+			"type": "string",
+			"required": false,
+			"description": "Form field name, so native submission includes the full URL."
+		},
+		{
+			"name": "protocol",
+			"type": "'require' | 'add-https' | 'prefix-adornment'",
+			"required": false,
+			"default": "'add-https'",
+			"description": "'add-https' adds https:// on blur when no scheme was typed and announces it. 'require' asks the person to type the scheme. 'prefix-adornment' shows a fixed https:// and saves it in front of whatever is typed."
+		},
+		{
+			"name": "allowedProtocols",
+			"type": "string[]",
+			"required": false,
+			"default": "['https:', 'http:']",
+			"description": "Permitted schemes, with or without the colon. javascript:, data: and vbscript: are rejected even if listed."
+		},
+		{
+			"name": "allowedHosts",
+			"type": "string[]",
+			"required": false,
+			"default": "[]",
+			"description": "Restrict to these hosts and their subdomains, such as ['github.com'] for a profile link. Empty allows any host."
+		},
+		{
+			"name": "onInvalid",
+			"type": "(reason: 'unparseable' | 'protocol' | 'host') => void",
+			"required": false,
+			"description": "Called on blur, Enter or validate() when the value fails a local check."
+		},
+		{
+			"name": "hint",
+			"type": "string",
+			"required": false,
+			"description": "Help text under the label, linked first in aria-describedby."
+		},
+		{
+			"name": "error",
+			"type": "string | null",
+			"required": false,
+			"default": "null",
+			"description": "Error from your code or server. Shown instead of any local error and sets aria-invalid."
+		},
+		{
+			"name": "messages",
+			"type": "Partial<Record<'unparseable' | 'protocol' | 'host', string>>",
+			"required": false,
+			"description": "Your message for each local reason. Unset reasons use English defaults that name the allowed schemes and hosts."
+		},
+		{
+			"name": "addedNotice",
+			"type": "string",
+			"required": false,
+			"default": "'Added https://'",
+			"description": "Shown under the field and announced politely when https:// is added."
+		},
+		{
+			"name": "prefixDescription",
+			"type": "string",
+			"required": false,
+			"default": "'Starts with https://'",
+			"description": "Read as part of the field's description in prefix-adornment mode, so the fixed prefix is not visual only."
+		},
+		{
+			"name": "autocomplete",
+			"type": "HTMLInputAttributes['autocomplete']",
+			"required": false,
+			"default": "'url'",
+			"description": "Autofill token. Use 'off' for addresses that are not the person's own, such as a webhook."
+		},
+		{
+			"name": "required",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Native required attribute. Shows the Required marker unless requiredIndicator says otherwise."
+		},
+		{
+			"name": "requiredIndicator",
+			"type": "'required' | 'optional' | 'none'",
+			"required": false,
+			"description": "Which marker follows the label. Defaults to 'required' for required fields and 'none' otherwise."
+		},
+		{
+			"name": "requiredLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Required'",
+			"description": "Marker text for required fields."
+		},
+		{
+			"name": "optionalLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Optional'",
+			"description": "Marker text for optional fields."
+		},
+		{
+			"name": "errorPrefix",
+			"type": "string",
+			"required": false,
+			"default": "'Error:'",
+			"description": "Visually hidden text read before the error."
+		},
+		{
+			"name": "size",
+			"type": "'sm' | 'md'",
+			"required": false,
+			"default": "'md'",
+			"description": "32 or 36 px tall with 13 or 14 px text, matching buttons of the same size. Both are 44 px with 16 px text on touch screens."
+		},
+		{
+			"name": "reserveFeedback",
+			"type": "boolean",
+			"required": false,
+			"default": "true",
+			"description": "Hold one line under the field for the notice or a one-line error, so neither moves anything below. Set false in dense layouts."
+		},
+		{
+			"name": "id",
+			"type": "string",
+			"required": false,
+			"description": "Input id. Defaults to one generated per instance; the hint, prefix, notice and error ids are always generated."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes on the outer wrapper, for placement."
+		}
+	],
+	"customization": {
+		"summary": "Change the rules and copy through props, and retone the field through seven --url-field-* CSS variables. Hover, the disabled fill and the autofill tint are mixed from those, so they follow any retone.",
+		"guide": [
+			"Rules: protocol 'add-https' suits profile and listing websites; 'require' with allowedProtocols ['https:'] suits webhooks and callbacks; 'prefix-adornment' suits fields where the scheme is never in doubt. Add allowedHosts for profile links on one service.",
+			"Messages: pass messages={{ unparseable, protocol, host }} in your own words or language, and translate addedNotice, prefixDescription and errorPrefix with the page.",
+			"Validation on submit: bind:this to the field and call validate() before sending; it runs the blur checks and returns { ok, value } or { ok: false, reason }. checkUrl is exported from the module script for the same rules on the server.",
+			"Accent: --url-field-accent colours the focus edge and its halo, and tints the autofilled fill. Keep it at 3:1 against the page.",
+			"Danger: --url-field-danger colours the error edge, the error focus ring, the icon and the message. The default is red-700 (6.5:1 on white).",
+			"Neutrals: --url-field-ink is the label and value, --url-field-muted the hint, prefix, marker and notice, --url-field-placeholder the placeholder, --url-field-hairline the resting edge (keep it at 3:1, since it is the only thing marking an empty field) and --url-field-surface the fill.",
+			"Worked retone for a #09090b band: --url-field-accent: #fafafa; --url-field-ink: #fafafa; --url-field-muted: #a1a1aa; --url-field-placeholder: #a1a1aa; --url-field-hairline: rgb(255 255 255 / 0.35); --url-field-surface: #18181b; --url-field-danger: #f87171. Add color-scheme: dark on the band.",
+			"Cream page such as a bakery's #fbf7f0: leave the hairline alone (it is alpha black, so it tints with the page) and set --url-field-surface: #fffdf9.",
+			"Layout: the field fills its container. With reserveFeedback on, stack fields 12 to 16 px apart, since each already holds a line under it; with it off, 20 to 24 px."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--url-field-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".url-field"
+				}
+			},
+			{
+				"key": "danger",
+				"publicVariable": "--url-field-danger",
+				"localVariable": "--_danger",
+				"targets": {
+					"light": ".url-field"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--url-field-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".url-field"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--url-field-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".url-field"
+				}
+			},
+			{
+				"key": "placeholder",
+				"publicVariable": "--url-field-placeholder",
+				"localVariable": "--_placeholder",
+				"targets": {
+					"light": ".url-field"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--url-field-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".url-field"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--url-field-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".url-field"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "centered"
+	},
+	"accessibility": {
+		"notes": [
+			"A native <label for> names the input, which is type=url (type=text in prefix-adornment mode) with inputmode url, autocomplete url, and spellcheck, autocorrect and autocapitalize off.",
+			"aria-describedby lists the hint, then the prefix description (prefix-adornment mode), then the notice or the error, then any aria-describedby you pass, each only when present.",
+			"'Added https://' is announced through a polite status region that is always in the page. Errors are not live regions; on a failed submit, move focus to the first invalid field or an error summary.",
+			"The local rules set a custom validity message from the first render, touched or not, so native submission stops on a failing value and the browser reports it. Blur, Enter and validate() also show the message and call onInvalid.",
+			"The error is never colour alone: it has an icon, text and a visually hidden errorPrefix. The edge and focus ring turn to the danger colour while it shows.",
+			"The address row stays left to right in RTL pages, because URLs read that way; the label, hint and feedback follow the page direction.",
+			"Inputs use 16 px text and grow to 44 px on touch screens, so iOS does not zoom and targets clear 44 px."
+		],
+		"knownLimitations": [
+			"Normalisation, the notice and the custom checks need the script. Before hydration only native type=url validation runs."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

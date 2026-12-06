@@ -1,0 +1,261 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Team filters on a roadmap",
+			"description": "Toggle chips filtering a Halcyon roadmap by team, two selected. The leading plus turns into a check in the same slot, so selecting never moves the row.",
+			"props": {
+				"scene": "filters",
+				"title": "Q3 roadmap",
+				"intro": "Show only the cards owned by the teams you pick.",
+				"legend": "Teams",
+				"unit": "cards",
+				"items": [
+					{ "label": "Design", "count": 9 },
+					{ "label": "Platform", "count": 14, "selected": true },
+					{ "label": "Mobile", "count": 7, "selected": true },
+					{ "label": "Growth", "count": 6 },
+					{ "label": "Research", "count": 4 },
+					{ "label": "Support", "count": 2 }
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "static",
+			"label": "Static tags on a changelog entry",
+			"description": "Plain chips with no action, naming what a Halcyon release touches.",
+			"props": {
+				"scene": "tags",
+				"kicker": "Changelog · 14 October 2026",
+				"title": "Guest access for shared roadmaps",
+				"intro": "Invite clients to read and comment on a roadmap without taking a paid seat.",
+				"legend": "Areas",
+				"items": [{ "label": "Roadmaps" }, { "label": "Sharing" }, { "label": "Permissions" }]
+			},
+			"simulated": false
+		},
+		{
+			"id": "linked",
+			"label": "Linked tags on a bakery journal post",
+			"description": "Each label links to its tag page. Hover tints the chip; there is no resting underline.",
+			"props": {
+				"scene": "tags",
+				"kicker": "Bakery journal · 3 October 2026",
+				"title": "How we feed the rye starter on bake days",
+				"intro": "Two feeds, twelve hours apart, and a little more water in winter than in summer.",
+				"legend": "Tagged",
+				"items": [
+					{ "label": "Sourdough", "href": "#sourdough" },
+					{ "label": "Rye", "href": "#rye" },
+					{ "label": "Starters", "href": "#starters" },
+					{ "label": "Weekend baking", "href": "#weekend-baking" }
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "removable-list",
+			"label": "Five removable filters",
+			"description": "Active filters with a remove button each. Removing one moves focus to the next chip's remove button, then the previous one, then the heading.",
+			"props": {
+				"scene": "removable",
+				"title": "Active filters",
+				"total": 42,
+				"unit": "cards",
+				"clear": "Clear all",
+				"emptyNote": "No filters. Showing all 42 cards.",
+				"items": [
+					{ "label": "Team: Platform" },
+					{ "label": "Status: In progress" },
+					{ "label": "Due this month" },
+					{ "label": "Label: Billing" },
+					{ "label": "Unassigned" }
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "toggle-group",
+			"label": "Session filters at a community pool",
+			"description": "A site outside software: a pool timetable filtered by session type, one selected.",
+			"props": {
+				"scene": "filters",
+				"title": "This week at Harbour Road Pool",
+				"intro": "Filter by session type. Lanes open at 6:30 on weekdays.",
+				"legend": "Sessions",
+				"unit": "sessions",
+				"items": [
+					{ "label": "Lane swim", "count": 18, "selected": true },
+					{ "label": "Aqua fit", "count": 6 },
+					{ "label": "Learn to swim", "count": 9 },
+					{ "label": "Family swim", "count": 4 },
+					{ "label": "Water polo", "count": 2 }
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "sizes",
+			"label": "Sizes and modes",
+			"description": "sm (24 px) and md (32 px) in each mode: static, linked, removable, toggle at rest and selected.",
+			"props": {
+				"scene": "specimen",
+				"rows": [
+					{ "rail": "md · static", "label": "Roadmaps", "size": "md" },
+					{ "rail": "md · linked", "label": "Sourdough", "href": "#sourdough", "size": "md" },
+					{ "rail": "md · removable", "label": "Due this month", "removable": true, "size": "md" },
+					{ "rail": "md · toggle", "label": "Design", "toggle": true, "size": "md" },
+					{
+						"rail": "md · selected",
+						"label": "Platform",
+						"toggle": true,
+						"selected": true,
+						"size": "md"
+					},
+					{
+						"rail": "md · icon",
+						"label": "Billing",
+						"icon": "tag",
+						"removable": true,
+						"size": "md"
+					},
+					{ "rail": "sm · static", "label": "Roadmaps", "size": "sm" },
+					{ "rail": "sm · removable", "label": "Due this month", "removable": true, "size": "sm" },
+					{
+						"rail": "sm · selected",
+						"label": "Platform",
+						"toggle": true,
+						"selected": true,
+						"size": "sm"
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-label",
+			"label": "Long label",
+			"description": "A 60-character tag truncates at 256 px and shows the full text as a tooltip; at 360 px it truncates to the column.",
+			"props": {
+				"scene": "specimen",
+				"rows": [
+					{
+						"rail": "static",
+						"label": "Accessibility review for the shared roadmap permission screens"
+					},
+					{
+						"rail": "removable",
+						"label": "Accessibility review for the shared roadmap permission screens",
+						"removable": true
+					},
+					{
+						"rail": "selected",
+						"label": "Accessibility review for the shared roadmap permission screens",
+						"toggle": true,
+						"selected": true
+					}
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "disabled",
+			"label": "Disabled",
+			"description": "Filters a guest cannot change: the remove buttons and toggles are disabled and dimmed.",
+			"props": {
+				"scene": "removable",
+				"title": "Set by the board owner",
+				"total": 42,
+				"unit": "cards",
+				"disabled": true,
+				"items": [{ "label": "Team: Platform" }, { "label": "Status: In progress" }]
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Hebrew, right to left",
+			"description": "Removable Hebrew chips. The remove button follows the label on the inline end, which is the left in RTL.",
+			"props": {
+				"scene": "removable",
+				"dir": "rtl",
+				"lang": "he",
+				"title": "מסננים פעילים",
+				"total": 42,
+				"unit": "כרטיסים",
+				"clear": "ניקוי הכול",
+				"removeLabel": "הסרת {label}",
+				"emptyNote": "אין מסננים. מוצגים כל 42 הכרטיסים.",
+				"items": [
+					{ "label": "צוות: פלטפורמה" },
+					{ "label": "בתהליך" },
+					{ "label": "לביצוע החודש" },
+					{ "label": "חיוב" }
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "many",
+			"label": "Many filters",
+			"description": "Sixteen toggle chips wrapping across lines at every width.",
+			"props": {
+				"scene": "filters",
+				"title": "Bakery menu",
+				"intro": "Filter the counter by what is in it.",
+				"legend": "Contains",
+				"unit": "items",
+				"items": [
+					{ "label": "Sourdough", "count": 6, "selected": true },
+					{ "label": "Rye", "count": 3 },
+					{ "label": "Spelt", "count": 2 },
+					{ "label": "Wholemeal", "count": 4 },
+					{ "label": "Laminated", "count": 5 },
+					{ "label": "Enriched", "count": 3 },
+					{ "label": "Seeded", "count": 4, "selected": true },
+					{ "label": "Vegan", "count": 7 },
+					{ "label": "Gluten free", "count": 2 },
+					{ "label": "Contains nuts", "count": 3 },
+					{ "label": "Dairy free", "count": 5 },
+					{ "label": "Savoury", "count": 6 },
+					{ "label": "Sweet", "count": 8 },
+					{ "label": "Seasonal", "count": 2 },
+					{ "label": "Weekend only", "count": 3 },
+					{ "label": "Pre-order", "count": 4 }
+				]
+			},
+			"simulated": false
+		},
+		{
+			"id": "single",
+			"label": "Single filter",
+			"description": "One removable chip.",
+			"props": {
+				"scene": "removable",
+				"title": "Active filters",
+				"total": 42,
+				"unit": "cards",
+				"emptyNote": "No filters. Showing all 42 cards.",
+				"items": [{ "label": "Team: Platform" }]
+			},
+			"simulated": false
+		},
+		{
+			"id": "empty",
+			"label": "No filters",
+			"description": "An empty list renders no chips; the scene says what that means instead.",
+			"props": {
+				"scene": "removable",
+				"title": "Active filters",
+				"total": 42,
+				"unit": "cards",
+				"emptyNote": "No filters. Showing all 42 cards.",
+				"items": []
+			},
+			"simulated": false
+		}
+	]
+}

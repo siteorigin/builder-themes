@@ -1,0 +1,378 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_combobox_01",
+	"slug": "combobox-01",
+	"aliases": [],
+	"title": "Combobox",
+	"description": "A select-only combobox: type to filter a popup list by label or alternate names, choose with the arrow keys and Enter, and post the value. Local filtering by default, or a debounced, abortable onSearch.",
+	"version": "1.0.0",
+	"status": "published",
+	"publishedAt": "2026-10-22T06:01:57Z",
+	"updatedAt": "2026-10-22",
+	"editorialOrder": 530,
+	"primaryCategoryId": "selection",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C305"],
+	"tags": [
+		"combobox",
+		"autocomplete",
+		"select",
+		"search",
+		"listbox",
+		"form",
+		"country-picker",
+		"typeahead"
+	],
+	"search": {
+		"useCases": [
+			"Pick a country, time zone or currency from a long list by typing part of its name",
+			"Assign a task to a teammate by searching your own member directory",
+			"Let a patient or customer choose a practitioner, location or course from a short list with details",
+			"Replace a native select whose list is too long to scroll"
+		],
+		"synonyms": [
+			"combo box",
+			"searchable select",
+			"autocomplete select",
+			"typeahead",
+			"filterable dropdown",
+			"select with search",
+			"country picker",
+			"picker"
+		],
+		"features": [
+			"Filters by label then keywords, ignoring case and accents; matches at the start of a word rank first",
+			"The typed text is set bold in each row; a keyword match shows the matching alternate name beside the label",
+			"Only listed options can be chosen; on blur, unmatched text returns to the chosen label or empties",
+			"Optional onSearch(query, signal): debounced, previous request aborted, with loading and failure rows",
+			"Result count announced politely once typing pauses",
+			"Hidden input posts the value, never the label; native required",
+			"Clear button and Escape-to-clear; toggle button; sm and md sizes, 44 px on touch",
+			"Popup anchored to the whole field at its width, flipping above when there is no room, options on the field's text inset"
+		]
+	},
+	"source": {
+		"entry": "source/Combobox.svelte",
+		"files": ["source/Combobox.svelte", "source/match.ts"],
+		"roles": {
+			"source/Combobox.svelte": "entry",
+			"source/match.ts": "helper"
+		},
+		"suggestedDirectory": "src/lib/components/combobox-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": true
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [
+		{
+			"name": "bits-ui",
+			"range": "^2.19.3",
+			"purpose": "Headless Combobox: input and listbox coordination, aria-activedescendant, arrow-key highlight, pointer selection, outside-press and Escape dismissal, the hidden form input, portal and collision-aware positioning."
+		}
+	],
+	"services": [],
+	"usage": {
+		"summary": "Give it a label and a list of { value, label } options and it renders a field that filters them as you type; bind value to read the choice, and pass name to post it with a form. Pass onSearch to query your own endpoint instead. It only ever selects a listed option (no free text), never fetches anything without onSearch, and does not rank, cache or rate-limit your search.",
+		"example": "<script lang=\"ts\">\n\timport Combobox from '$lib/components/combobox-01/Combobox.svelte';\n\timport type { ComboboxOption } from '$lib/components/combobox-01/match';\n\n\tconst countries: ComboboxOption[] = [\n\t\t{ value: 'DE', label: 'Germany', keywords: ['Deutschland'] },\n\t\t{ value: 'NZ', label: 'New Zealand', keywords: ['Aotearoa'] },\n\t\t{ value: 'SE', label: 'Sweden', keywords: ['Sverige'] }\n\t];\n\tlet country = $state<string | undefined>('NZ');\n</script>\n\n<form method=\"POST\" class=\"max-w-sm\">\n\t<Combobox\n\t\tlabel=\"Billing country\"\n\t\tname=\"country\"\n\t\toptions={countries}\n\t\tbind:value={country}\n\t\trequired\n\t\thint=\"Sets the tax on your invoices.\"\n\t/>\n</form>",
+		"requiredProps": ["label", "options"],
+		"limitations": [
+			"Select-only: text that matches no option is never kept. Use an autocomplete input when free text is allowed.",
+			"required is enforced through the hidden input, which renders only when name is set. Without a name, required only sets aria-required; validate the value yourself.",
+			"Every option is rendered while the popup is open. A few hundred is fine (the long-list fixture has all 418 time zones); for thousands, use onSearch and return a page of results.",
+			"onSearch replaces local filtering entirely: your endpoint decides ranking, accents and keywords. The component only marks the typed text in the labels you return. It is called with '' when the popup opens, so return suggestions or an empty list for that.",
+			"With onSearch, the label of an initial value comes from options; pass the chosen option there, or the field shows the raw value until a search returns it.",
+			"Needs JavaScript to filter and choose. Server-rendered, the field shows the chosen label and the hidden input posts its value.",
+			"The popup is portalled to the body; tokens, direction and language are copied from the field each time it opens, so a retone made while it is open applies on the next open.",
+			"Options are a flat list: no groups or headings."
+		]
+	},
+	"props": [
+		{
+			"name": "label",
+			"type": "string",
+			"required": true,
+			"description": "Visible label, always shown. Also names the clear button."
+		},
+		{
+			"name": "options",
+			"type": "ComboboxOption[]",
+			"required": true,
+			"description": "{ value, label, keywords?, description?, disabled? }. Every option for local filtering; with onSearch, the options the field may need a label for before any search runs, usually just the initial value, or []."
+		},
+		{
+			"name": "value",
+			"type": "string | undefined",
+			"required": false,
+			"description": "The chosen option's value. Bindable; undefined when nothing is chosen."
+		},
+		{
+			"name": "onSearch",
+			"type": "(query: string, signal: AbortSignal) => Promise<ComboboxOption[]>",
+			"required": false,
+			"description": "Search your own endpoint instead of filtering locally. Debounced; a newer query aborts the signal of the last one, and only the latest answer is shown. A rejection shows errorText."
+		},
+		{
+			"name": "name",
+			"type": "string",
+			"required": false,
+			"description": "Name of the hidden input that posts the value (never the label) with the form."
+		},
+		{
+			"name": "placeholder",
+			"type": "string",
+			"required": false,
+			"description": "Placeholder in the empty field. Never a substitute for the label."
+		},
+		{
+			"name": "hint",
+			"type": "string",
+			"required": false,
+			"description": "Help text under the label, first in aria-describedby."
+		},
+		{
+			"name": "emptyText",
+			"type": "string",
+			"required": false,
+			"default": "'No matches'",
+			"description": "Shown in the popup and announced when nothing matches."
+		},
+		{
+			"name": "debounce",
+			"type": "number",
+			"required": false,
+			"default": "200",
+			"description": "Milliseconds after the last keystroke before onSearch runs."
+		},
+		{
+			"name": "required",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Native required on the hidden input (needs name), and aria-required on the field."
+		},
+		{
+			"name": "requiredLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Required'",
+			"description": "Muted marker after the label of a required field, hidden from assistive technology (aria-required already says it). Translate it, or pass '' to hide it when every field on the form is required."
+		},
+		{
+			"name": "error",
+			"type": "string | null",
+			"required": false,
+			"default": "null",
+			"description": "Validation message from your code: danger edge, icon and message, aria-invalid. The component never validates."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Disables the field and its buttons; the hidden input posts nothing."
+		},
+		{
+			"name": "clearable",
+			"type": "boolean",
+			"required": false,
+			"default": "true",
+			"description": "Shows a clear button while something is chosen or typed. Escape clears either way."
+		},
+		{
+			"name": "size",
+			"type": "'sm' | 'md'",
+			"required": false,
+			"default": "'md'",
+			"description": "32 or 36 px tall with 13 or 14 px text; both are 44 px with 16 px text on touch screens."
+		},
+		{
+			"name": "open",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Whether the popup is open. Bindable."
+		},
+		{
+			"name": "clearLabel",
+			"type": "string",
+			"required": false,
+			"description": "Accessible name of the clear button. Defaults to 'Clear' and the label in lower case ('Clear billing country'); set it for languages with capitalised nouns."
+		},
+		{
+			"name": "toggleLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Show options'",
+			"description": "Accessible name of the button that opens the list."
+		},
+		{
+			"name": "loadingText",
+			"type": "string",
+			"required": false,
+			"default": "'Searching…'",
+			"description": "Shown while onSearch has not answered and there is nothing to show yet."
+		},
+		{
+			"name": "errorText",
+			"type": "string",
+			"required": false,
+			"default": "'Search failed. Edit the text to try again.'",
+			"description": "Shown and announced when onSearch rejects."
+		},
+		{
+			"name": "countText",
+			"type": "(count: number) => string",
+			"required": false,
+			"default": "'1 result' / 'N results'",
+			"description": "The polite announcement once filtering settles. Translate it with the page."
+		},
+		{
+			"name": "errorPrefix",
+			"type": "string",
+			"required": false,
+			"default": "'Error:'",
+			"description": "Visually hidden text read before the error."
+		},
+		{
+			"name": "id",
+			"type": "string",
+			"required": false,
+			"description": "Input id. Defaults to one generated per instance; the other ids are always generated."
+		},
+		{
+			"name": "class",
+			"type": "ClassValue",
+			"required": false,
+			"description": "Extra classes on the outer wrapper, for placement and width."
+		}
+	],
+	"customization": {
+		"summary": "Change copy through props and retone the field and its popup through eight --combobox-* CSS variables. Hover, highlight and the popup edge are mixed from those, so they follow any retone.",
+		"guide": [
+			"Accent: --combobox-accent colours the focus edge and its halo and the check on the chosen option. Keep it at 3:1 against the page.",
+			"Neutrals: --combobox-ink is the label, value and options; --combobox-muted the hint, buttons, keyword and descriptions; --combobox-placeholder the placeholder; --combobox-hairline the field's resting edge (keep it at 3:1, it is the only thing marking an empty field; the popup edge is a 30% mix of it); --combobox-surface the field and popup fill.",
+			"Danger: --combobox-danger colours the error edge, ring, icon and message, and the search-failed row.",
+			"Worked retone for a #09090b band: --combobox-accent: #fafafa; --combobox-ink: #fafafa; --combobox-muted: #a1a1aa; --combobox-placeholder: #a1a1aa; --combobox-hairline: rgb(255 255 255 / 0.35); --combobox-surface: #18181b; --combobox-danger: #f87171. The popup shadow is black and will not show on a dark page, so the popup edge carries the boundary.",
+			"Cream page such as a bakery's #fbf7f0: leave the hairline alone (alpha black tints with the page) and set --combobox-surface: #fffdf9.",
+			"Options: put other names people type in keywords (local names, codes, old names); put one short fact in description (a role, opening days). Keep labels the thing people read on the receipt.",
+			"Search: with onSearch, pass the signal to fetch so aborted requests stop; return at most a page of results; return suggestions (recent, popular) for ''.",
+			"Sizes: sm for toolbars and dense filters beside 32 px buttons, md for forms. Set clearable false where a value is always required and a clear would only empty it.",
+			"Copy: translate emptyText, loadingText, errorText, countText, clearLabel, toggleLabel and errorPrefix with the page."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--combobox-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".combobox, :global(.combobox__popup)"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--combobox-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".combobox, :global(.combobox__popup)"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--combobox-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".combobox, :global(.combobox__popup)"
+				}
+			},
+			{
+				"key": "placeholder",
+				"publicVariable": "--combobox-placeholder",
+				"localVariable": "--_placeholder",
+				"targets": {
+					"light": ".combobox, :global(.combobox__popup)"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--combobox-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".combobox, :global(.combobox__popup)"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--combobox-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".combobox, :global(.combobox__popup)"
+				}
+			},
+			{
+				"key": "danger",
+				"publicVariable": "--combobox-danger",
+				"localVariable": "--_danger",
+				"targets": {
+					"light": ".combobox, :global(.combobox__popup)"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "centered"
+	},
+	"accessibility": {
+		"notes": [
+			"WAI-ARIA APG combobox with list autocomplete: the input has role combobox, aria-autocomplete list, aria-expanded, aria-controls and aria-activedescendant; focus never leaves the input. Options are role option with aria-selected.",
+			"Keys: typing opens and filters; ArrowDown and ArrowUp open the list or move the highlight; Enter chooses the highlighted option and closes; Escape closes, and a second Escape clears the field and the value; Home and End move the caret; Tab leaves and closes.",
+			"The result count ('7 results', or the empty text) is announced through a polite status region half a second after typing pauses, not on every keystroke. A failed search announces errorText.",
+			"While only a status line shows (no matches, searching, failed), the popup drops the listbox role so it never reads as an empty list.",
+			"The clear and toggle buttons are named ('Clear billing country', 'Show options') and kept out of the tab order, so the field is one tab stop; Escape clears from the keyboard.",
+			"A native <label for> names the input. Hint then error are linked through aria-describedby; aria-invalid is set only while error is set, and the error has an icon and a hidden errorPrefix, never colour alone.",
+			"Disabled options stay listed, dimmed, and the highlight skips them.",
+			"Text is 16 px and the field and option rows are 44 px on touch screens. Under reduced motion the popup fades without moving; in forced-colours mode focus and the highlighted option use system Highlight outlines."
+		],
+		"knownLimitations": []
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

@@ -1,0 +1,119 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Profile bio",
+			"description": "A Halcyon profile bio with a 280-character limit: 188 entered, 92 remaining, the ring two thirds full in the accent.",
+			"props": {
+				"value": "Product lead at Northwind Studio. I run the Q4 roadmap board and the Thursday planning review, so ask me about timelines, guest access for clients, or why every card on it needs one owner.",
+				"limit": 280
+			},
+			"simulated": false
+		},
+		{
+			"id": "used-mode",
+			"label": "Used mode",
+			"description": "mode 'used' on a Halcyon card title: '42 of 280 characters'.",
+			"props": {
+				"value": "Card titles show on the timeline at 32 px.",
+				"limit": 280,
+				"mode": "used"
+			},
+			"simulated": false
+		},
+		{
+			"id": "near",
+			"label": "Near the limit (clinic SMS)",
+			"description": "Outside software: a dental clinic's SMS reminder with a 160-character limit and 15 remaining, so the ring and text turn to the warning colour.",
+			"props": {
+				"value": "Harbour Dental: your check-up with Dr Okafor is on Tues 14 Oct at 9:40 am. Reply C to confirm, or call 03 9555 0142 to move it. Parking out back.",
+				"limit": 160
+			},
+			"simulated": false
+		},
+		{
+			"id": "at-limit",
+			"label": "At the limit (bakery)",
+			"description": "A bakery's pickup note at exactly 100 of 100 characters: '0 characters remaining', the ring full in the warning colour, not an error.",
+			"props": {
+				"value": "Two sourdough loaves, sliced, and a dozen cinnamon knots for 8 am Saturday. Pay by card at the till.",
+				"limit": 100
+			},
+			"simulated": false
+		},
+		{
+			"id": "over",
+			"label": "Over the limit",
+			"description": "A Halcyon release summary 3 characters over a 200-character limit: the ring closes into an error mark and the text says '3 characters too many'.",
+			"props": {
+				"value": "Guest access now covers timelines as well as boards. Invite a client with view-only access and they see only the dates you share. Remove a guest from Settings, then Members, and their link stops working.",
+				"limit": 200
+			},
+			"simulated": false
+		},
+		{
+			"id": "emoji",
+			"label": "Emoji counted as one",
+			"description": "A community pool notice with a family emoji, 71 graphemes against 80. Counted by grapheme (these props) it has 9 left; counted by code unit, as below it, it is 1 over.",
+			"props": {
+				"value": "Family swim every Saturday from 9 am 👨‍👩‍👧‍👦 Lanes 1 to 3 stay open for laps.",
+				"limit": 80
+			},
+			"simulated": false
+		},
+		{
+			"id": "words",
+			"label": "Word limit (course)",
+			"description": "A pottery course application counted by word against a 100-word limit: 74 words, 26 remaining.",
+			"props": {
+				"value": "I have been throwing on a borrowed wheel for about a year, mostly bowls and mugs for friends. I can centre and pull a cylinder, but my walls stay thick and I lose pieces when I trim. I would like to learn proper trimming, a few glazes that work at cone 6, and how to plan a small set that matches. I can come every Tuesday evening and help clean the studio after class.",
+				"limit": 100,
+				"countBy": "word"
+			},
+			"simulated": false
+		},
+		{
+			"id": "empty",
+			"label": "Empty field",
+			"description": "Nothing entered yet: '280 characters remaining' and an empty ring track.",
+			"props": {
+				"value": "",
+				"limit": 280
+			},
+			"simulated": false
+		},
+		{
+			"id": "alignment-start",
+			"label": "Start alignment",
+			"description": "alignment 'start', for a footer with no hint: the counter sits on the field's leading edge.",
+			"props": {
+				"value": "Card titles show on the timeline at 32 px.",
+				"limit": 120,
+				"alignment": "start"
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-content",
+			"label": "Long message",
+			"description": "A 120-character changelog line 11 over, with longer sentence-style messages that wrap at 360 px; the mark stays level with the first line.",
+			"props": {
+				"value": "Halcyon now syncs timelines both ways with your calendar. Moving a card moves the event, and the other way around, within a minute.",
+				"limit": 120
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "A Hebrew bio under dir=rtl with Hebrew messages: the counter moves to the left end of the footer and the ring fills in the reading direction.",
+			"props": {
+				"value": "מנהלת מוצר בסטודיו נורת׳ווינד. אחראית על לוח מפת הדרכים של הרבעון ועל ישיבת התכנון של יום חמישי.",
+				"limit": 160
+			},
+			"simulated": false
+		}
+	]
+}

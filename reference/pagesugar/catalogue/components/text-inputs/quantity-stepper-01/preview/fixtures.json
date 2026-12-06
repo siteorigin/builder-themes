@@ -1,0 +1,191 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Add seats",
+			"description": "Halcyon's add-seats panel: three seats on the Team plan at $12 each, 1 to 10 per change, with a hint under the control and the total following it.",
+			"props": {
+				"label": "Seats",
+				"name": "seats",
+				"value": 3,
+				"min": 1,
+				"max": 10,
+				"itemName": "Team plan",
+				"maxMessage": "10 per change. More in Billing.",
+				"hint": "Up to 10 seats per change."
+			},
+			"simulated": false
+		},
+		{
+			"id": "at-max",
+			"label": "At the limit (bakery)",
+			"description": "Outside software: a bakery's pre-order with a limit of five loaves. The increase button stays focusable, reads as out of reach, and is described by the message.",
+			"props": {
+				"label": "Quantity",
+				"name": "loaves",
+				"value": 5,
+				"min": 1,
+				"max": 5,
+				"itemName": "Seeded sourdough",
+				"maxMessage": "Limit 5 per order"
+			},
+			"simulated": false
+		},
+		{
+			"id": "at-min",
+			"label": "At the minimum",
+			"description": "A restaurant booking's children count at zero: the decrease button is out of reach and the value can only go up.",
+			"props": {
+				"label": "Children under 12",
+				"name": "children",
+				"value": 0,
+				"min": 0,
+				"max": 8
+			},
+			"simulated": false
+		},
+		{
+			"id": "large-step",
+			"label": "Steps of five",
+			"description": "A school fete raffle sold in books of five: each press moves five tickets, up to fifty, and the buttons are named 'by 5'.",
+			"props": {
+				"label": "Raffle tickets",
+				"name": "tickets",
+				"value": 10,
+				"min": 0,
+				"max": 50,
+				"step": 5,
+				"maxMessage": "Fifty tickets is the most one person can buy.",
+				"hint": "Sold in books of 5."
+			},
+			"simulated": false
+		},
+		{
+			"id": "sm-size",
+			"label": "Cart row",
+			"description": "The sm size in a cart, with the label hidden because the row already names the item. The buttons are named 'Decrease quantity of Linen shirt'.",
+			"props": {
+				"label": "Quantity",
+				"name": "qty-linen-shirt",
+				"value": 2,
+				"min": 1,
+				"max": 10,
+				"size": "sm",
+				"labelVisibility": "hidden",
+				"itemName": "Linen shirt"
+			},
+			"simulated": false
+		},
+		{
+			"id": "filled",
+			"label": "Filled buttons",
+			"description": "buttonStyle filled on a community pool's lane booking: the buttons carry a tint instead of hairline dividers.",
+			"props": {
+				"label": "Swimmers",
+				"name": "swimmers",
+				"value": 2,
+				"min": 1,
+				"max": 6,
+				"buttonStyle": "filled",
+				"maxMessage": "A lane takes up to six swimmers.",
+				"hint": "Lane bookings run for 45 minutes."
+			},
+			"simulated": false
+		},
+		{
+			"id": "pending",
+			"label": "Updating",
+			"description": "pending while your cart update is in flight: the value is muted and held, the buttons stay focusable but do nothing, and the input is read-only.",
+			"props": {
+				"label": "Quantity",
+				"name": "qty-canvas-tote",
+				"value": 3,
+				"min": 1,
+				"max": 10,
+				"size": "sm",
+				"labelVisibility": "hidden",
+				"itemName": "Canvas tote",
+				"pending": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "typed-invalid",
+			"label": "Typed past the limit",
+			"description": "A guest list where 12 has been typed against a maximum of 8 and the field has not been left yet: the edge and the range line turn to the danger colour. Leaving the field corrects it to 8 and announces why.",
+			"props": {
+				"label": "Guests",
+				"name": "guests",
+				"value": 4,
+				"min": 1,
+				"max": 8,
+				"hint": "Tables seat up to 8."
+			},
+			"simulated": false
+		},
+		{
+			"id": "disabled",
+			"label": "Disabled",
+			"description": "The whole control out of use, for a ticket type whose sales have closed, with the hint saying why. A disabled control leaves the tab order.",
+			"props": {
+				"label": "Early-bird tickets",
+				"name": "early-bird",
+				"value": 0,
+				"min": 0,
+				"max": 4,
+				"disabled": true,
+				"hint": "Early-bird sales closed on 1 March."
+			},
+			"simulated": false
+		},
+		{
+			"id": "large-range",
+			"label": "Three-digit range",
+			"description": "A print shop's copies field running to 500 in steps of 25. The field is sized for the longest bound in tabular digits, so 75 to 100 moves nothing.",
+			"props": {
+				"label": "Copies",
+				"name": "copies",
+				"value": 250,
+				"min": 25,
+				"max": 500,
+				"step": 25,
+				"minMessage": "The smallest run is 25 copies.",
+				"maxMessage": "Runs over 500 copies are quoted separately.",
+				"hint": "Steps of 25 copies."
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-content",
+			"label": "Long label and message",
+			"description": "A label and bound message long enough to wrap at 360 px; the message mark stays level with its first line.",
+			"props": {
+				"label": "People attending the Saturday sourdough workshop, including you",
+				"name": "attendees",
+				"value": 3,
+				"min": 1,
+				"max": 3,
+				"maxMessage": "Each booking covers up to three people. For a larger group, make a second booking or email the bakery."
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Hebrew under dir=rtl: the decrease button moves to the right-hand end, and the button names and message are translated.",
+			"props": {
+				"label": "כמות",
+				"name": "quantity",
+				"value": 5,
+				"min": 1,
+				"max": 5,
+				"decreaseLabel": "הפחתת הכמות",
+				"increaseLabel": "הגדלת הכמות",
+				"maxMessage": "עד 5 יחידות בהזמנה"
+			},
+			"simulated": false
+		}
+	]
+}

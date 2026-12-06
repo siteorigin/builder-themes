@@ -1,0 +1,304 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_autosize_textarea_01",
+	"slug": "autosize-textarea-01",
+	"aliases": [],
+	"title": "Autosizing textarea",
+	"description": "A labelled textarea that grows a line at a time from minRows to maxRows, then scrolls, with an optional footer for a count or actions inside the same frame. CSS field-sizing first, a measured fallback elsewhere.",
+	"version": "1.0.0",
+	"status": "published",
+	"publishedAt": "2026-10-22T03:28:39Z",
+	"updatedAt": "2026-10-22",
+	"editorialOrder": 520,
+	"primaryCategoryId": "text-inputs",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C283"],
+	"tags": [
+		"textarea",
+		"autosize",
+		"autogrow",
+		"comment",
+		"composer",
+		"form",
+		"multiline",
+		"field-sizing"
+	],
+	"search": {
+		"useCases": [
+			"A comment box on a card, ticket or post that starts small and grows as people write",
+			"A chat or reply composer with attach and send actions inside the frame",
+			"A feedback, notes or special-requests field in a form that should not open as a tall empty box",
+			"Restore a saved draft into a field and have it size to the text without a keystroke"
+		],
+		"synonyms": [
+			"auto-growing textarea",
+			"auto-resize textarea",
+			"autosize textarea",
+			"expanding textarea",
+			"elastic textarea",
+			"comment box",
+			"message composer",
+			"multiline input"
+		],
+		"features": [
+			"Grows in whole lines from minRows to maxRows, then scrolls inside the frame; no scrollbar before the cap",
+			"CSS field-sizing: content where supported, so a prefilled value is sized before hydration",
+			"Fallback re-measures on value and width changes; its ResizeObserver disconnects on unmount",
+			"The fallback holds the frame's height while it measures, so the page never scroll-jumps",
+			"Server renders rows={minRows} with an lh-based floor, so there is no shift when the script starts",
+			"Heights in line units follow text size and page zoom; 16 px text on touch screens",
+			"Footer snippet for a count, a note or actions inside the same border and focus edge",
+			"Field and composer variants; label, hint and error wired through aria-describedby"
+		]
+	},
+	"source": {
+		"entry": "source/AutosizeTextarea.svelte",
+		"files": ["source/AutosizeTextarea.svelte"],
+		"roles": {
+			"source/AutosizeTextarea.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/autosize-textarea-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Give it a label and a name and it renders a native textarea that submits with its form. It starts at minRows lines and grows with the text to maxRows, then scrolls. Bind value, pass a hint, set error when your own validation fails, and pass a footer snippet for a count or actions. It does not submit on Enter, limit length, validate, or format text.",
+		"example": "<script lang=\"ts\">\n\timport AutosizeTextarea from '$lib/components/autosize-textarea-01/AutosizeTextarea.svelte';\n\n\tlet comment = $state('');\n</script>\n\n<form method=\"POST\" class=\"max-w-lg\">\n\t<AutosizeTextarea\n\t\tlabel=\"Add a comment\"\n\t\tname=\"comment\"\n\t\tminRows={2}\n\t\tmaxRows={8}\n\t\tplaceholder=\"Write a comment\"\n\t\tbind:value={comment}\n\t>\n\t\t{#snippet footer()}\n\t\t\t<span class=\"ps-2 text-[13px] text-zinc-600\">Visible to your team</span>\n\t\t\t<button\n\t\t\t\ttype=\"submit\"\n\t\t\t\tclass=\"h-8 rounded-lg bg-zinc-900 px-3 text-[13px] font-medium text-white hover:bg-zinc-700\"\n\t\t\t>\n\t\t\t\tComment\n\t\t\t</button>\n\t\t{/snippet}\n\t</AutosizeTextarea>\n</form>",
+		"requiredProps": ["label"],
+		"limitations": [
+			"Enter inserts a new line; it never submits. Add your own keydown handler for send-on-Enter, and check event.isComposing so it does not interrupt IME input.",
+			"It does not count or limit length. Pass maxlength through, and pair it with a character counter in the footer.",
+			"In browsers without field-sizing, sizing waits for hydration: an empty field is already the right height, but a prefilled value grows once the script runs.",
+			"The fallback measures when the value or the field's width changes. A web font that loads late with different metrics is caught on the next keystroke, not immediately.",
+			"No manual resize handle; the field sizes itself.",
+			"The footer is your markup. Inside the field variant (12 px frame, 4 px footer inset) give controls an 8 px radius; inside the composer (16 px frame, 8 px inset) also 8 px."
+		]
+	},
+	"props": [
+		{
+			"name": "label",
+			"type": "string",
+			"required": true,
+			"description": "Visible label. hideLabel keeps it for screen readers only."
+		},
+		{
+			"name": "value",
+			"type": "string",
+			"required": false,
+			"description": "Bindable value. Setting it from code resizes the field, as typing does."
+		},
+		{
+			"name": "name",
+			"type": "string",
+			"required": false,
+			"description": "Form field name, so native submission includes the field."
+		},
+		{
+			"name": "minRows",
+			"type": "number",
+			"required": false,
+			"default": "2",
+			"description": "Height in lines before anything is typed. Also the server-rendered height. Rounded to a whole line, at least 1."
+		},
+		{
+			"name": "maxRows",
+			"type": "number",
+			"required": false,
+			"default": "10",
+			"description": "Height in lines at which the field stops growing and scrolls. Never below minRows."
+		},
+		{
+			"name": "hint",
+			"type": "string",
+			"required": false,
+			"description": "Help text under the label, linked first in aria-describedby."
+		},
+		{
+			"name": "error",
+			"type": "string | null",
+			"required": false,
+			"default": "null",
+			"description": "Validation message from your code. When set, the frame and focus ring turn to the danger colour, the message shows with an icon, and aria-invalid is set."
+		},
+		{
+			"name": "errorPrefix",
+			"type": "string",
+			"required": false,
+			"default": "'Error:'",
+			"description": "Visually hidden text read before the error."
+		},
+		{
+			"name": "footer",
+			"type": "Snippet",
+			"required": false,
+			"description": "Content under the text inside the same frame: a count, a note, actions. Laid out as a wrapping row with its first and last items at either end."
+		},
+		{
+			"name": "variant",
+			"type": "'field' | 'composer'",
+			"required": false,
+			"default": "'field'",
+			"description": "'field' is a form control with a 3:1 border and a 12 px radius. 'composer' is a raised 16 px frame with a one-pixel 3:1 ring and one soft shadow, for comment threads and chat."
+		},
+		{
+			"name": "hideLabel",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Keep the label for screen readers only; a hint stays visible. Use it for a composer whose surroundings and placeholder make the purpose obvious."
+		},
+		{
+			"name": "id",
+			"type": "string",
+			"required": false,
+			"description": "Textarea id. Defaults to one generated per instance. The hint and error always take generated ids."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes on the outer wrapper, for placement."
+		}
+	],
+	"customization": {
+		"summary": "Change the copy, line limits and footer through props, and retone the field through eight --autosize-textarea-* CSS variables. Hover, read-only and the focus halo are mixed from those, so they follow any retone.",
+		"guide": [
+			"Line limits: minRows is the empty height and maxRows the cap. Comment boxes suit 2 to 8, composers 1 to 6, long notes 4 to 12. The text is 14 px on a 24 px line (16 px on touch), so each row is 24 px.",
+			"Accent: --autosize-textarea-accent colours the focus edge and its halo, and --autosize-textarea-on-accent is the text on it. The field paints no accent fill itself; footer actions you pass can read both as var(--_accent) and var(--_on-accent), so one retone moves the Comment or Send button with the focus ring. Keep the accent at 3:1 against the page.",
+			"Danger: --autosize-textarea-danger colours the error edge, the error focus ring, the icon and the message. The default is red-700 (6.5:1 on white).",
+			"Neutrals: --autosize-textarea-ink is the label and text, --autosize-textarea-muted the hint and footer text, --autosize-textarea-placeholder the placeholder, --autosize-textarea-hairline the field's resting edge (keep it at 3:1, it marks an empty field) and --autosize-textarea-surface the fill.",
+			"Dark band (#09090b): --autosize-textarea-accent: #fafafa; --autosize-textarea-on-accent: #18181b; --autosize-textarea-ink: #fafafa; --autosize-textarea-muted: #a1a1aa; --autosize-textarea-placeholder: #a1a1aa; --autosize-textarea-hairline: rgb(255 255 255 / 0.35); --autosize-textarea-surface: #18181b; --autosize-textarea-danger: #f87171. Add color-scheme: dark on the band.",
+			"Cream page such as a bakery's #fbf7f0: leave the hairline alone (it is alpha black, so it tints with the page) and set --autosize-textarea-surface: #fffdf9.",
+			"Footer: two children sit at either end; put a note first and the action last, and give the action margin-inline-start: auto so it stays at the end when a narrow column wraps it onto its own row. Start footer text with ps-2 in the field variant so it lines up with the typed text. Footer controls take an 8 px radius in both variants.",
+			"Composer: use variant 'composer' with hideLabel and a placeholder that names who will read the reply, and put the send action last in the footer. It is the one raised surface in its area; do not put it inside another shadowed card.",
+			"Layout: the field fills its container. Stack fields with a 20 to 24 px gap and pass class for placement."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--autosize-textarea-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".autosize-textarea"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--autosize-textarea-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".autosize-textarea"
+				}
+			},
+			{
+				"key": "danger",
+				"publicVariable": "--autosize-textarea-danger",
+				"localVariable": "--_danger",
+				"targets": {
+					"light": ".autosize-textarea"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--autosize-textarea-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".autosize-textarea"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--autosize-textarea-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".autosize-textarea"
+				}
+			},
+			{
+				"key": "placeholder",
+				"publicVariable": "--autosize-textarea-placeholder",
+				"localVariable": "--_placeholder",
+				"targets": {
+					"light": ".autosize-textarea"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--autosize-textarea-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".autosize-textarea"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--autosize-textarea-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".autosize-textarea"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "centered"
+	},
+	"accessibility": {
+		"notes": [
+			"A native <label for> names the textarea; with hideLabel it stays in the DOM as screen-reader text. Ids come from $props.id() or your id prop; the hint and error ids are always generated per instance.",
+			"aria-describedby lists the hint id, then the error id, then any aria-describedby you pass (a counter, for example), each only when present. aria-invalid is set only while error is set.",
+			"Growth changes nothing about semantics: it is still a native textarea, nothing is announced as it grows, focus never moves, and the page does not scroll except to keep the caret in view, as the browser does for any field.",
+			"Heights are in line units (lh), so the field grows with browser text size and zoom. Text is 16 px on touch screens so iOS does not zoom.",
+			"Enter inserts a line break, as in any textarea. If you add send-on-Enter, say so near the field and skip it while event.isComposing is true.",
+			"The error is never colour alone: icon, text and a visually hidden errorPrefix. It is not a live region; move focus or announce a summary when a submit fails.",
+			"Both variants mark the control with a 3:1 edge (WCAG 1.4.11): the field with its border, the composer with a one-pixel ring of the same hairline under its shadow. In forced-colours mode the composer gets a real outline.",
+			"A capped field fades the line that scrolls into its padding rather than cutting it, so the overflow is visible even with overlay scrollbars that hide at rest.",
+			"Footer content is yours: label icon-only buttons, and keep touch targets at 44 px on coarse pointers."
+		],
+		"knownLimitations": []
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

@@ -1,0 +1,248 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Screenshot on the end side",
+			"description": "Halcyon's guest access: the share panel beside the copy, three points and two actions. The screenshot is preview-only.",
+			"props": {
+				"eyebrow": "Guest access",
+				"title": "Share one board with a client. Keep the rest of your workspace to yourself.",
+				"body": "Invite a client, contractor or agency to a single board. They see its cards, timeline and comments, and nothing else. Guest seats come with the Team plan for up to ten people and are not billed per seat.",
+				"points": [
+					"Guests see only the boards you share",
+					"Comment or view only, set per guest",
+					"Access ends on a date you choose"
+				],
+				"actions": [
+					{
+						"label": "Invite your first guest",
+						"href": "/settings/guests"
+					},
+					{
+						"label": "How guest access works",
+						"href": "/guides/guest-access"
+					}
+				],
+				"media": {
+					"src": "/preview-media/feature-spotlight-01/halcyon-guest-share.svg",
+					"alt": "Halcyon's share panel for the Client launch board: Lantern Studio can comment, Brightwell Print can view, and guest access ends on 19 December.",
+					"width": 1000,
+					"height": 750
+				}
+			}
+		},
+		{
+			"id": "media-start",
+			"label": "Media on the start side",
+			"description": "A dental clinic's emergency appointments with the day's slots on the start side. The preview passes a picture element through the media snippet: a close-up of the slots on phones, the whole booking card from lg.",
+			"props": {
+				"eyebrow": "Emergency appointments",
+				"title": "Toothache at 7 am? We keep four slots free every weekday.",
+				"body": "Brook Street Dental holds emergency appointments in the morning, at lunchtime and in the evening, for registered patients and anyone passing through. Ring before 10 am and we will hold the next open slot while you travel in.",
+				"points": [
+					"Pain relief and a diagnosis at the first visit",
+					"X-rays on site, with no referral needed",
+					"£45 for the assessment, taken off any treatment that follows"
+				],
+				"actions": [
+					{
+						"label": "Call 020 7946 0321",
+						"href": "tel:+442079460321"
+					},
+					{
+						"label": "What an emergency visit costs",
+						"href": "/fees#emergency"
+					}
+				],
+				"mediaPosition": "start",
+				"media": {
+					"src": "/preview-media/feature-spotlight-01/brook-street-slots.svg",
+					"alt": "Today's emergency slots at Brook Street Dental: 8:30, 12:30, 13:30 and 17:15 are open, and the other four are booked.",
+					"width": 1200,
+					"height": 900
+				}
+			}
+		},
+		{
+			"id": "video-snippet",
+			"label": "Video and body snippets",
+			"description": "The media and body arrive as snippets: a video with native controls that never autoplays, and two paragraphs with an inline link. Without the preview wrapper, the poster and a plain paragraph render instead.",
+			"props": {
+				"eyebrow": "Timelines",
+				"title": "Drag a date. Everything linked to it follows.",
+				"body": "Move a bar on the timeline and the cards behind it update, along with every board that shows them. Nobody re-types a date in three places.",
+				"points": [
+					"Dependent cards move with the card they wait on",
+					"Every change lands in the card's history, with who made it"
+				],
+				"actions": [
+					{
+						"label": "Start free",
+						"href": "/signup"
+					}
+				],
+				"media": {
+					"src": "/preview-media/feature-spotlight-01/halcyon-timeline-poster.webp",
+					"alt": "A Halcyon timeline with the Guest seats bar moved two weeks later.",
+					"width": 1440,
+					"height": 1080
+				}
+			}
+		},
+		{
+			"id": "tall-media",
+			"label": "Portrait media",
+			"description": "A bakery's bread board in portrait. The frame narrows so the image stays near 576 px tall instead of filling the column.",
+			"props": {
+				"eyebrow": "Hartley's Bakery",
+				"title": "Bread from the 4 am bake, on the shelf by seven.",
+				"body": "Five loaves and a tray of cardamom buns every morning, all baked on Wick Lane. The board by the door shows what came out of the oven today, priced by the loaf.",
+				"points": [
+					"Sourdough, rye and spelt, each proved for eighteen hours",
+					"Order by 2 pm to collect the next morning",
+					"Yesterday's loaves at half price from 3 pm"
+				],
+				"actions": [
+					{
+						"label": "Order for tomorrow",
+						"href": "/order"
+					},
+					{
+						"label": "Opening hours",
+						"href": "/visit"
+					}
+				],
+				"media": {
+					"src": "/preview-media/feature-spotlight-01/hartleys-bread-board.svg",
+					"alt": "Today's bread board at Hartley's: white sourdough £4.60, seeded rye £4.90, spelt and honey £4.40, baguette £2.20, focaccia £3.80 and four cardamom buns £6.00.",
+					"width": 960,
+					"height": 1200
+				}
+			}
+		},
+		{
+			"id": "no-points",
+			"label": "No points, one action",
+			"description": "Heading, body and a single action beside a timeline, with no bullet list.",
+			"props": {
+				"eyebrow": "Timelines",
+				"title": "See the whole quarter before you commit to it.",
+				"body": "Every project on one timeline, grouped by owner and marked against today. Spot the week where three launches land at once while there is still time to move one of them.",
+				"actions": [
+					{
+						"label": "Take the timeline tour",
+						"href": "/tour/timelines"
+					}
+				],
+				"media": {
+					"src": "/preview-media/feature-spotlight-01/halcyon-timeline.svg",
+					"alt": "A Halcyon quarter timeline: six projects as bars across October, November and December, with a marker at today.",
+					"width": 1200,
+					"height": 900
+				}
+			}
+		},
+		{
+			"id": "long-body",
+			"label": "Long copy",
+			"description": "A long eyebrow, heading and body, an unbroken filename, six points and two long action labels. A third action is supplied and ignored. The preview passes a picture element: three audit rows close up on phones, the full log from lg.",
+			"props": {
+				"eyebrow": "Audit log and data residency for regulated teams",
+				"title": "Every change to every card, kept for seven years and stored in the region your contracts name.",
+				"body": "The audit log records who changed a card, what the field held before and after, and when, down to the second. Business workspaces can choose to keep their data in Frankfurt, Dublin or Virginia, and the choice applies to attachments and backups as well as cards. Exports arrive as one file per month, named like halcyon-audit-export-2026-09-30-workspace-7f3c2a.csv, so they drop straight into the archive your compliance team already keeps.",
+				"points": [
+					"Field-level history for cards, comments, attachments and permission changes",
+					"Seven-year retention by default, adjustable per workspace",
+					"Data residency in Frankfurt, Dublin or Virginia, including backups",
+					"Monthly CSV exports and a read-only API for your own archive",
+					"Single sign-on with SAML and automatic removal through SCIM",
+					"A named contact for security reviews and questionnaires"
+				],
+				"actions": [
+					{
+						"label": "Talk to us about the Business plan and where your data lives",
+						"href": "/contact/sales"
+					},
+					{
+						"label": "Download the security overview (PDF, 2.4 MB)",
+						"href": "/security/overview.pdf"
+					},
+					{
+						"label": "A third action that is never shown",
+						"href": "/ignored"
+					}
+				],
+				"media": {
+					"src": "/preview-media/feature-spotlight-01/halcyon-audit-log.svg",
+					"alt": "Halcyon's audit log for the Client launch board, stored in Frankfurt: six changes with their UTC time, who made them and each field's value before and after.",
+					"width": 1200,
+					"height": 900
+				}
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left (Hebrew)",
+			"description": "The default in Hebrew inside a right-to-left page. Media on the end side sits on the left.",
+			"props": {
+				"eyebrow": "גישת אורחים",
+				"title": "שתפו לוח אחד עם לקוח. את שאר סביבת העבודה השאירו לעצמכם.",
+				"body": "הזמינו לקוח, קבלן או סוכנות ללוח אחד בלבד. הם יראו את הכרטיסים, ציר הזמן וההערות שלו, ושום דבר אחר. מקומות לאורחים כלולים בתוכנית Team, עד עשרה אנשים, ואינם מחויבים לפי משתמש.",
+				"points": [
+					"אורחים רואים רק את הלוחות שתשתפו",
+					"תגובה או צפייה בלבד, לכל אורח בנפרד",
+					"הגישה מסתיימת בתאריך שתבחרו"
+				],
+				"actions": [
+					{
+						"label": "הזמינו את האורח הראשון",
+						"href": "/settings/guests"
+					},
+					{
+						"label": "איך עובדת גישת אורחים",
+						"href": "/guides/guest-access"
+					}
+				],
+				"media": {
+					"src": "/preview-media/feature-spotlight-01/halcyon-guest-share.svg",
+					"alt": "חלונית השיתוף של Halcyon פתוחה מעל הלוח Client launch: ל-Lantern Studio יש הרשאת תגובה, ל-Brightwell Print הרשאת צפייה, והגישה מסתיימת ב-19 בדצמבר.",
+					"width": 1000,
+					"height": 750
+				}
+			}
+		},
+		{
+			"id": "cjk",
+			"label": "Japanese",
+			"description": "The default in Japanese: headings and paragraphs break between phrases, never mid-word.",
+			"props": {
+				"eyebrow": "ゲストアクセス",
+				"title": "クライアントと共有するのは、ボードひとつだけ。",
+				"body": "クライアントや外部のパートナーを、ひとつのボードだけに招待できます。見えるのはそのボードのカード、タイムライン、コメントだけです。ゲスト枠は Team プランに含まれ、10 人まで席数の料金はかかりません。",
+				"points": [
+					"ゲストが見られるのは共有したボードだけ",
+					"コメント可か閲覧のみかをゲストごとに設定",
+					"アクセスは指定した日に自動で終了"
+				],
+				"actions": [
+					{
+						"label": "最初のゲストを招待",
+						"href": "/settings/guests"
+					},
+					{
+						"label": "ゲストアクセスの仕組み",
+						"href": "/guides/guest-access"
+					}
+				],
+				"media": {
+					"src": "/preview-media/feature-spotlight-01/halcyon-guest-share.svg",
+					"alt": "Client launch ボードの上に開いた Halcyon の共有パネル。Lantern Studio はコメント可、Brightwell Print は閲覧のみ、ゲストアクセスは 12 月 19 日に終了。",
+					"width": 1000,
+					"height": 750
+				}
+			}
+		}
+	]
+}

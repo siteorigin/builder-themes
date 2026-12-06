@@ -1,0 +1,148 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Docs header",
+			"description": "Halcyon's documentation header: a wordmark, three section links and the search field with a visually hidden label, a placeholder, a / shortcut hint and the Search button inset at its end. Submits GET /docs/search?q=.",
+			"props": {
+				"label": "Search Halcyon docs",
+				"placeholder": "Search the docs",
+				"action": "/docs/search",
+				"shortcut": "/",
+				"showSubmit": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "with-query",
+			"label": "With a query",
+			"description": "Halcyon's help centre after a search for 'refund policy': the query is filled in and the clear button sits at the end of the field.",
+			"props": {
+				"label": "Search help articles",
+				"value": "refund policy",
+				"placeholder": "Search help articles",
+				"action": "/help/search",
+				"size": "lg"
+			},
+			"simulated": false
+		},
+		{
+			"id": "focused",
+			"label": "Focused",
+			"description": "The docs search with keyboard focus and a query being typed: the accent edge and halo wrap the whole shape, the shortcut hint has gone and the clear button sits at the end.",
+			"props": {
+				"label": "Search Halcyon docs",
+				"value": "timel",
+				"placeholder": "Search the docs",
+				"shortcut": "/",
+				"autofocus": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "visible-label",
+			"label": "Visible label and submit",
+			"description": "The API reference page: the label shown above the field and a Search button inset at its end. Submits GET /docs/api/search?query=.",
+			"props": {
+				"label": "Search the API reference",
+				"labelVisible": true,
+				"showSubmit": true,
+				"placeholder": "Endpoint, field or error code",
+				"action": "/docs/api/search",
+				"name": "query",
+				"size": "lg"
+			},
+			"simulated": false
+		},
+		{
+			"id": "pill",
+			"label": "Pill shape (bakery)",
+			"description": "Outside software: Harbour Street Bakery's menu page with the pill shape and a submit button.",
+			"props": {
+				"label": "Search the menu",
+				"shape": "pill",
+				"showSubmit": true,
+				"placeholder": "Bread, pastries, cakes",
+				"action": "/menu",
+				"size": "lg"
+			},
+			"simulated": false
+		},
+		{
+			"id": "live-filter",
+			"label": "Live filter",
+			"description": "A small field filtering a list of Halcyon boards as you type. onInput fires 250 ms after typing stops, never on mount, and with '' when the query is cleared. The filtering is simulated in the preview.",
+			"props": {
+				"label": "Filter boards",
+				"placeholder": "Filter by board name",
+				"size": "sm",
+				"debounceMs": 250
+			},
+			"simulated": true
+		},
+		{
+			"id": "narrow",
+			"label": "Narrow column",
+			"description": "Harbourside Community Pool's timetable search in a 20rem column: below 24rem the submit button collapses to an arrow and keeps Search as its accessible name.",
+			"props": {
+				"label": "Search the timetable",
+				"showSubmit": true,
+				"placeholder": "Lane swim, aqua, lessons",
+				"action": "/timetable"
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-query",
+			"label": "Long query",
+			"description": "A query far longer than the field: the text scrolls inside the input and stops before the clear and submit buttons.",
+			"props": {
+				"label": "Search help articles",
+				"value": "move a board with guest access and linked timelines into another workspace without losing comments",
+				"showSubmit": true,
+				"action": "/help/search"
+			},
+			"simulated": false
+		},
+		{
+			"id": "sizes",
+			"label": "Sizes",
+			"description": "sm, md and lg: 32, 36 and 40 px tall, all 46 px with 16 px text on touch screens.",
+			"props": {
+				"label": "Search boards",
+				"placeholder": "Search boards",
+				"showSubmit": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "disabled",
+			"label": "Disabled",
+			"description": "A disabled field with a query: faded, out of the tab order, with its clear and submit buttons disabled too.",
+			"props": {
+				"label": "Search Halcyon docs",
+				"value": "guest access",
+				"disabled": true,
+				"showSubmit": true
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "An Arabic help-centre search under dir=rtl with a query, translated button names, and the icon, clear and submit following the reading direction.",
+			"props": {
+				"label": "ابحث في مقالات المساعدة",
+				"value": "سياسة الاسترداد",
+				"placeholder": "ابحث في المساعدة",
+				"showSubmit": true,
+				"submitLabel": "بحث",
+				"clearLabel": "مسح البحث",
+				"size": "lg"
+			},
+			"simulated": false
+		}
+	]
+}

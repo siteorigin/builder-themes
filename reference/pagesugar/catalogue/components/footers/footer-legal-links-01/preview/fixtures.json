@@ -1,0 +1,364 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Default",
+			"description": "Halcyon's footer small print: copyright at the start, four policy links and a Cookie settings button at the end, divided by dots. The button logs to a demonstration line; nothing is stored.",
+			"props": {
+				"links": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/legal/accessibility"
+					}
+				],
+				"copyright": "© 2026 Halcyon Labs, Lda.",
+				"align": "between"
+			},
+			"simulated": true
+		},
+		{
+			"id": "links-only",
+			"label": "Links only",
+			"description": "The four policy links with no copyright and no button.",
+			"props": {
+				"links": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/legal/accessibility"
+					}
+				]
+			}
+		},
+		{
+			"id": "cookie-button",
+			"label": "Cookie settings button",
+			"description": "Links plus the Cookie settings button, which only renders because a callback is supplied. The preview logs each press.",
+			"props": {
+				"links": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/legal/accessibility"
+					}
+				],
+				"cookieSettingsLabel": "Cookie settings"
+			},
+			"simulated": true
+		},
+		{
+			"id": "with-copyright",
+			"label": "With copyright",
+			"description": "Copyright and links on one line, aligned to the start.",
+			"props": {
+				"links": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/legal/accessibility"
+					}
+				],
+				"copyright": "© 2026 Halcyon Labs, Lda."
+			}
+		},
+		{
+			"id": "current-page",
+			"label": "Current page",
+			"description": "Rendered on the privacy policy itself: currentHref matches, so Privacy carries aria-current=\"page\".",
+			"props": {
+				"links": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/legal/accessibility"
+					}
+				],
+				"copyright": "© 2026 Halcyon Labs, Lda.",
+				"align": "between",
+				"currentHref": "/legal/privacy"
+			}
+		},
+		{
+			"id": "bar-separators",
+			"label": "Bar separators",
+			"description": "The same row with thin vertical bars instead of dots.",
+			"props": {
+				"links": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/legal/accessibility"
+					}
+				],
+				"copyright": "© 2026 Halcyon Labs, Lda.",
+				"align": "between",
+				"separator": "bar"
+			},
+			"simulated": true
+		},
+		{
+			"id": "bakery-checkout",
+			"label": "Bakery checkout",
+			"description": "A bakery's checkout page: centred, with delivery, allergen and sale terms and the company line below.",
+			"props": {
+				"links": [
+					{
+						"label": "Delivery and collection",
+						"href": "/help/delivery"
+					},
+					{
+						"label": "Allergen information",
+						"href": "/allergens"
+					},
+					{
+						"label": "Terms of sale",
+						"href": "/legal/terms-of-sale"
+					},
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					}
+				],
+				"copyright": "© 2026 Rye & Crumb Bakery Ltd. Registered in England and Wales.",
+				"align": "center",
+				"label": "Shop policies"
+			},
+			"simulated": true
+		},
+		{
+			"id": "many",
+			"label": "Many links",
+			"description": "Eight policy links and the button, wrapping onto several lines at 360 px without a separator at any line start.",
+			"props": {
+				"links": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms of service",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/legal/accessibility"
+					},
+					{
+						"label": "Acceptable use",
+						"href": "/legal/acceptable-use"
+					},
+					{
+						"label": "Data processing agreement",
+						"href": "/legal/dpa"
+					},
+					{
+						"label": "Subprocessors",
+						"href": "/legal/subprocessors"
+					},
+					{
+						"label": "Modern Slavery Statement",
+						"href": "/legal/modern-slavery"
+					}
+				],
+				"copyright": "© 2026 Halcyon Labs, Lda.",
+				"align": "between"
+			},
+			"simulated": true
+		},
+		{
+			"id": "many-centered",
+			"label": "Many links, centred",
+			"description": "The eight links centred, so wrapped lines start mid-row; the line-start separators are still hidden.",
+			"props": {
+				"links": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms of service",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/legal/accessibility"
+					},
+					{
+						"label": "Acceptable use",
+						"href": "/legal/acceptable-use"
+					},
+					{
+						"label": "Data processing agreement",
+						"href": "/legal/dpa"
+					},
+					{
+						"label": "Subprocessors",
+						"href": "/legal/subprocessors"
+					},
+					{
+						"label": "Modern Slavery Statement",
+						"href": "/legal/modern-slavery"
+					}
+				],
+				"copyright": "© 2026 Halcyon Labs, Lda.",
+				"align": "center"
+			}
+		},
+		{
+			"id": "long-copyright",
+			"label": "Long copyright",
+			"description": "A registered-company line longer than the row: it holds a 30em measure and the links wrap below it instead of being squeezed.",
+			"props": {
+				"links": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					},
+					{
+						"label": "Terms",
+						"href": "/legal/terms"
+					},
+					{
+						"label": "Cookies",
+						"href": "/legal/cookies"
+					},
+					{
+						"label": "Accessibility",
+						"href": "/legal/accessibility"
+					}
+				],
+				"copyright": "© 2026 Northfield Community Pool Trust. Registered charity 1187423 and company 11482096, registered in England and Wales. Registered office: 14 Mill Lane, Northfield.",
+				"align": "between"
+			}
+		},
+		{
+			"id": "single",
+			"label": "Single link",
+			"description": "Privacy only: no separator renders.",
+			"props": {
+				"links": [
+					{
+						"label": "Privacy",
+						"href": "/legal/privacy"
+					}
+				]
+			}
+		},
+		{
+			"id": "empty",
+			"label": "No links",
+			"description": "An empty links array and no callback: the navigation is omitted and only the copyright renders.",
+			"props": {
+				"links": [],
+				"copyright": "© 2026 Halcyon Labs, Lda."
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Arabic labels under dir=\"rtl\": the copyright sits at the right, links at the left, and the separators mirror.",
+			"props": {
+				"links": [
+					{
+						"label": "الخصوصية",
+						"href": "/ar/legal/privacy"
+					},
+					{
+						"label": "الشروط",
+						"href": "/ar/legal/terms"
+					},
+					{
+						"label": "ملفات تعريف الارتباط",
+						"href": "/ar/legal/cookies"
+					},
+					{
+						"label": "إمكانية الوصول",
+						"href": "/ar/legal/accessibility"
+					}
+				],
+				"copyright": "© 2026 هالسيون لابس.",
+				"align": "between",
+				"label": "روابط قانونية",
+				"cookieSettingsLabel": "إعدادات ملفات تعريف الارتباط"
+			},
+			"simulated": true
+		}
+	]
+}

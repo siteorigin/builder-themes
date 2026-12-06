@@ -1,0 +1,296 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_action_button_01",
+	"slug": "action-button-01",
+	"aliases": [],
+	"title": "Action button",
+	"description": "A labelled action button in primary, secondary, ghost and destructive priorities and three sizes, with optional icons and a pending state that holds its width and focus. Renders a <button>, or an <a> when given href.",
+	"version": "1.0.2",
+	"status": "published",
+	"publishedAt": "2026-09-30T13:19:47Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 500,
+	"primaryCategoryId": "buttons",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C252"],
+	"tags": ["button", "action", "cta", "link", "loading", "destructive", "form"],
+	"search": {
+		"useCases": [
+			"Give a form, dialog or settings footer its primary and secondary actions",
+			"Show that a save or submit is in progress without losing keyboard focus",
+			"Style a navigation link as a call to action with the same shape as a button",
+			"Mark an action that deletes data, such as deleting a board or cancelling a plan"
+		],
+		"synonyms": [
+			"button",
+			"call to action",
+			"CTA",
+			"primary button",
+			"submit button",
+			"loading button",
+			"danger button",
+			"link button"
+		],
+		"features": [
+			"Primary, secondary, ghost and destructive priorities, with a full-width block option",
+			"Small, medium and large sizes that grow to 44 px on touch screens",
+			"Optional leading and trailing icons, level with the first line of a wrapped label",
+			"Pending state: spinner, aria-busy and one polite announcement, same width, focus kept",
+			"Renders an <a> when href is set; a disabled link loses its href",
+			"type defaults to button, so it never submits a form by accident",
+			"Retone through eight CSS variables, including a separate danger colour",
+			"No runtime dependencies"
+		]
+	},
+	"source": {
+		"entry": "source/ActionButton.svelte",
+		"files": ["source/ActionButton.svelte"],
+		"roles": {
+			"source/ActionButton.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/action-button-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass the label as children and pick a variant and size. It renders a native button (or a link when href is set), so Enter, Space and form submission work with no script. Set pending while your own request runs: the button keeps its width and focus, shows a spinner and pendingLabel in place of the label, announces it once and ignores clicks. It does not debounce or deduplicate requests, confirm destructive actions, or render icon-only buttons.",
+		"example": "<script lang=\"ts\">\n\timport ActionButton from '$lib/components/action-button-01/ActionButton.svelte';\n\n\tlet saving = $state(false);\n\n\tasync function save() {\n\t\tsaving = true;\n\t\ttry {\n\t\t\tawait fetch('/api/board', { method: 'PATCH' });\n\t\t} finally {\n\t\t\tsaving = false;\n\t\t}\n\t}\n</script>\n\n<div class=\"flex justify-end gap-2\">\n\t<ActionButton variant=\"ghost\">Discard</ActionButton>\n\t<ActionButton pending={saving} pendingLabel=\"Saving\" onclick={save}>Save changes</ActionButton>\n</div>",
+		"requiredProps": ["children"],
+		"limitations": [
+			"The pending guard (swallowing clicks) needs hydration. Before hydration a pending submit button can still submit its form.",
+			"The live region that announces pendingLabel is a visually hidden sibling of the button, so the component renders two elements; keep that in mind with :last-child or sibling selectors.",
+			"Icons are sized to the button (14, 16 or 18 px) through a descendant svg selector; an icon that is not an <svg> needs its own size.",
+			"A disabled link has no href and is left out of the tab order, like a disabled button. Explain nearby why the action is unavailable.",
+			"Icon-only buttons need an accessible name the label would give; use a dedicated icon button for those.",
+			"aria-busy and aria-disabled are owned by the component (from pending and disabled) and are not accepted as attributes; role and tabindex pass through except where a disabled or pending link needs them.",
+			"While pending, pendingLabel is shown on one line and clipped to the label's width; keep it shorter than the label (\"Saving\" for \"Save changes\")."
+		]
+	},
+	"props": [
+		{
+			"name": "children",
+			"type": "Snippet",
+			"required": true,
+			"description": "The label. Name the action (\"Delete board\", not \"OK\")."
+		},
+		{
+			"name": "variant",
+			"type": "'primary' | 'secondary' | 'ghost' | 'destructive'",
+			"required": false,
+			"default": "'primary'",
+			"description": "Visual priority. Use one primary per view; destructive for actions that remove data."
+		},
+		{
+			"name": "size",
+			"type": "'sm' | 'md' | 'lg'",
+			"required": false,
+			"default": "'md'",
+			"description": "32, 36 or 40 px tall at rest, with 13, 14 or 15 px labels. Every size grows to at least 44 px on coarse pointers."
+		},
+		{
+			"name": "type",
+			"type": "'button' | 'submit' | 'reset'",
+			"required": false,
+			"default": "'button'",
+			"description": "Native button type. Ignored when href is set."
+		},
+		{
+			"name": "href",
+			"type": "string",
+			"required": false,
+			"description": "Renders an <a> with the same styling. Removed while disabled or pending, so no click (middle-click included) can follow it."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Native disabled on a button; on a link, removes href and sets aria-disabled=\"true\"."
+		},
+		{
+			"name": "pending",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Replaces the label with a spinner and pendingLabel in the same box, sets aria-busy and aria-disabled, and ignores clicks without the disabled attribute, so focus stays on the button. A pending link keeps role=link and its place in the tab order but loses its href until pending ends."
+		},
+		{
+			"name": "pendingLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Working'",
+			"description": "Shown in place of the label while pending (with an ellipsis, clipped to the label's width) and written into a polite live region when pending starts, after hydration so a button that starts pending is announced too. For example 'Saving'."
+		},
+		{
+			"name": "block",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Fill the parent's width instead of hugging the label."
+		},
+		{
+			"name": "icon",
+			"type": "Snippet",
+			"required": false,
+			"description": "Leading icon, treated as decorative. The spinner takes its place while pending."
+		},
+		{
+			"name": "trailingIcon",
+			"type": "Snippet",
+			"required": false,
+			"description": "Trailing icon, treated as decorative: a chevron, an arrow or an external-link mark."
+		},
+		{
+			"name": "onclick",
+			"type": "(event: MouseEvent) => void",
+			"required": false,
+			"description": "Click handler. Not called while pending or while a link is disabled."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes for placement, such as margins or grid placement."
+		}
+	],
+	"customization": {
+		"summary": "Change the label, icons and priority through props, and retone every variant through eight --action-button-* CSS variables. Hover tones are mixed from the fill and its label colour, so they follow any accent you set.",
+		"guide": [
+			"Priority: use one primary per view. Secondary is for the second action, ghost for dismissive or tertiary ones (Cancel, Discard), destructive for actions that remove data. A destructive confirmation should be the only filled button in its dialog.",
+			"Accent: --action-button-accent fills primary buttons and colours the focus ring; --action-button-on-accent is their label. Keep the pair above 4.5:1 with some margin, because hover mixes 12% of the label colour into the fill.",
+			"Danger: --action-button-danger and --action-button-on-danger colour destructive buttons and their focus ring. The default is red-700 on white (6.5:1).",
+			"Neutrals: --action-button-ink is the label of secondary and ghost buttons, --action-button-muted their icons, --action-button-surface the secondary fill and --action-button-hairline its one-pixel edge.",
+			"Worked retone for a #09090b band: --action-button-accent: #fafafa; --action-button-on-accent: #09090b; --action-button-ink: #fafafa; --action-button-muted: #a1a1aa; --action-button-surface: #18181b; --action-button-hairline: rgb(255 255 255 / 0.12). On a lighter band such as #18181b, lighten --action-button-danger so its focus ring keeps 3:1.",
+			"Sizes: sm for dense rows and tables, md for app UI, lg for marketing forms and cards. Heights come from min-h and a line height, so long labels wrap instead of clipping.",
+			"Layout: set block for full-width buttons in narrow columns and on phones; pass class for margins. Put several buttons in a flex row with gap-2.",
+			"Links: set href to render an <a>. Keep it for navigation; an action that changes data belongs on a button."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--action-button-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".action-button"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--action-button-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".action-button"
+				}
+			},
+			{
+				"key": "danger",
+				"publicVariable": "--action-button-danger",
+				"localVariable": "--_danger",
+				"targets": {
+					"light": ".action-button"
+				}
+			},
+			{
+				"key": "onDanger",
+				"publicVariable": "--action-button-on-danger",
+				"localVariable": "--_on-danger",
+				"targets": {
+					"light": ".action-button"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--action-button-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".action-button"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--action-button-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".action-button"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--action-button-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".action-button"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--action-button-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".action-button"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8",
+						"onAccent": "#ffffff"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "centered"
+	},
+	"accessibility": {
+		"notes": [
+			"Follows the WAI-ARIA APG button pattern with a native <button>, so Enter and Space activate it with no extra handlers. With href it is a native link: Enter follows it and Space scrolls the page, as links do.",
+			"type defaults to 'button', so a button inside a form submits only when you set type='submit'.",
+			"Pending sets aria-busy and aria-disabled instead of the disabled attribute, so keyboard focus stays on the button. pendingLabel is written into a visually hidden polite live region beside the button once the page has hydrated, so the region exists before its text changes; the button's accessible name stays its label.",
+			"Focus ring: a two-pixel outline two pixels outside the button, so it touches the page rather than the fill. It is measured against the page (3:1 with the default accent and danger colours on white), not against the fill it surrounds.",
+			"Disabled buttons use the native attribute. A disabled link has no href, keeps role=link and sets aria-disabled='true'. Both leave the tab order, so give the reason in nearby text.",
+			"Destructive buttons must name the action in the label; the red fill is a secondary cue.",
+			"Focus shows a two-pixel ring in the accent (the danger colour on destructive buttons), two pixels outside the button's radius. Keep both tokens at 3:1 against the page.",
+			"Icons and the spinner are aria-hidden. Every size is at least 44 px tall on coarse pointers. Under reduced motion the press does not scale and the spinner pulses instead of turning."
+		],
+		"knownLimitations": []
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

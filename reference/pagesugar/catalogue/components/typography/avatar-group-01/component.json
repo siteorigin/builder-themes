@@ -1,0 +1,249 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_avatar_group_01",
+	"slug": "avatar-group-01",
+	"aliases": [],
+	"title": "Avatar group",
+	"description": "A row of avatars for the people on a board, an event or a course: overlapping or spaced, up to a limit, then a +N bubble counted from the real total, with optional caption text. Initials stand in for missing photos.",
+	"version": "1.0.0",
+	"status": "published",
+	"publishedAt": "2026-10-21T20:57:16Z",
+	"updatedAt": "2026-10-21",
+	"editorialOrder": 620,
+	"primaryCategoryId": "typography",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C242"],
+	"tags": ["typography", "avatar", "avatar-group", "facepile", "members", "attendees", "identity"],
+	"search": {
+		"useCases": [
+			"Show who is on a project board beside its title",
+			"Show who has booked a class or event",
+			"Show learners or members who have joined, from a real total",
+			"List reviewers or assignees in a dense table row"
+		],
+		"synonyms": [
+			"facepile",
+			"avatar stack",
+			"member list",
+			"attendee list",
+			"people group",
+			"participants"
+		],
+		"features": [
+			"Overlapping stack with a ring in the surface colour, first face on top, or a spaced row",
+			"A visible limit, then a +N bubble that counts total minus shown, grouped with Intl.NumberFormat",
+			"The bubble shares the avatars' height and grows into a pill for long counts",
+			"Three sizes: 24, 32 and 40 px; overlap is a quarter of the diameter",
+			"Initials fallback for a missing or broken image, at the same size",
+			"Optional profile links, lifted on hover and raised above neighbours on keyboard focus",
+			"A list with one accessible name; the bubble reads as \"3 more\"",
+			"Optional caption beside the stack, such as \"6 members\""
+		]
+	},
+	"source": {
+		"entry": "source/AvatarGroup.svelte",
+		"files": ["source/AvatarGroup.svelte"],
+		"roles": {
+			"source/AvatarGroup.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/avatar-group-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass people in display order, a limit and, when people is only a sample, the real total. It renders a list of avatars, a +N bubble and an optional caption. It does not fetch people, does not show who is hidden (no popover or tooltip), does not invent or round counts, and renders nothing when people is empty.",
+		"example": "<script lang=\"ts\">\n\timport AvatarGroup from '$lib/components/avatar-group-01/AvatarGroup.svelte';\n\n\tconst members = [\n\t\t{ name: 'Mara Lindqvist', src: '/avatars/mara.jpg', href: '/people/mara' },\n\t\t{ name: 'Theo Okafor', src: '/avatars/theo.jpg', href: '/people/theo' },\n\t\t{ name: 'Priya Raman', href: '/people/priya' },\n\t\t{ name: 'Jonas Weber', src: '/avatars/jonas.jpg', href: '/people/jonas' },\n\t\t{ name: 'Aiko Tanaka', src: '/avatars/aiko.jpg', href: '/people/aiko' }\n\t];\n</script>\n\n<AvatarGroup\n\tpeople={members}\n\tmax={4}\n\ttotal={6}\n\tsize=\"md\"\n\tlabel=\"Mobile app 2.0 members\"\n\tcaption=\"6 members\"\n/>",
+		"requiredProps": ["people"],
+		"limitations": [
+			"The ring that separates overlapping faces is a solid colour. On a photo, gradient or patterned background it shows as a coloured ring; use overlap={false} there.",
+			"Overlapping faces do not wrap: the stack is as wide as max faces, about 30 px per md face. Keep max to what fits the narrowest column (eight xs or five md faces fit 360 px beside a short caption), or use overlap={false}, which wraps.",
+			"Overlapping links are 24, 32 or 40 px wide and partly covered by the next face, so they are smaller targets than 44 px on touch screens. Use md, or spaced, where people tap faces often.",
+			"Hidden people are only counted. There is no popover, tooltip or list of who they are; link the caption to a full list if people need it.",
+			"The +N count uses the locale prop (en by default) so the server and the browser format it the same way; set it to the page's language.",
+			"Initials are the first letter of the first and last word of the name. For names where that is wrong (some East Asian orders, mononyms with particles), pass a src or a shorter display name.",
+			"Light mode only by default. On a dark surface set --avatar-group-ring to that surface and retone fill, ink, muted and hairline.",
+			"Without JavaScript everything renders, but an image that fails to load shows the browser's broken-image box with the person's name as its text instead of initials. The fallback to initials runs after hydration."
+		]
+	},
+	"props": [
+		{
+			"name": "people",
+			"type": "AvatarGroupPerson[]",
+			"required": true,
+			"description": "People in display order, each { name: string; src?: string; href?: string }. The first sits on top of the stack. An empty array renders nothing."
+		},
+		{
+			"name": "max",
+			"type": "number",
+			"required": false,
+			"default": "4",
+			"description": "How many avatars show before the +N bubble. At least 1."
+		},
+		{
+			"name": "total",
+			"type": "number",
+			"required": false,
+			"description": "The real total when people is a sample, from your data. The bubble counts total minus the faces shown. Ignored when smaller than people.length or not a finite number."
+		},
+		{
+			"name": "size",
+			"type": "'xs' | 'sm' | 'md'",
+			"required": false,
+			"default": "'sm'",
+			"description": "Avatar diameter: 24, 32 or 40 px. The bubble and the caption follow."
+		},
+		{
+			"name": "overlap",
+			"type": "boolean",
+			"required": false,
+			"default": "true",
+			"description": "Stack the faces by a quarter of their width with a ring in --avatar-group-ring, or set them apart with a small gap and no ring."
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"required": false,
+			"description": "Accessible name for the list, such as \"Project members\"."
+		},
+		{
+			"name": "overflowLabel",
+			"type": "(hidden: number) => string",
+			"required": false,
+			"description": "Accessible text for the +N bubble, given the hidden count. Defaults to \"{n} more\" with n formatted for locale."
+		},
+		{
+			"name": "caption",
+			"type": "string",
+			"required": false,
+			"description": "Text beside the group, such as \"6 members\" or \"Joined by 1,284 learners\". Write the number yourself, from the same total."
+		},
+		{
+			"name": "locale",
+			"type": "string",
+			"required": false,
+			"default": "'en'",
+			"description": "Locale for formatting the +N count and upper-casing initials."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes on the root, for margins or alignment."
+		}
+	],
+	"customization": {
+		"summary": "Pick size, overlap and max through props. Retone with --avatar-group-* variables; --avatar-group-ring must match the surface behind the group. Edit the SIZES map in the source to change diameters, overlap or caption size.",
+		"guide": [
+			"Surface: set --avatar-group-ring to the colour directly behind the group (white by default). On a zinc-50 card, set it to #fafafa; on a cream page, to that cream.",
+			"Initials and bubble: --avatar-group-fill is their background, --avatar-group-muted the initials, --avatar-group-ink the +N count. Keep each at 4.5:1 on the fill.",
+			"Edges: --avatar-group-hairline is a one-pixel inner line over every face so a pale photo keeps its edge. Set it to transparent if your photos are all dark.",
+			"Focus: --avatar-group-accent is the focus ring on linked faces.",
+			"Dark surface: set --avatar-group-ring to the surface (for example #18181b), --avatar-group-fill to #27272a, --avatar-group-ink to #fafafa, --avatar-group-muted to #a1a1aa, --avatar-group-hairline to rgb(255 255 255 / 0.1) and --avatar-group-accent to #fafafa.",
+			"Shape: faces are circles. For rounded squares, change rounded-full to rounded-lg on the face, its hairline and the link, and keep the bubble the same.",
+			"Who is hidden: wrap the caption in a link to the full member list; the group itself does not open anything."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--avatar-group-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".avatar-group"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--avatar-group-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".avatar-group"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--avatar-group-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".avatar-group"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--avatar-group-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".avatar-group"
+				}
+			},
+			{
+				"key": "fill",
+				"publicVariable": "--avatar-group-fill",
+				"localVariable": "--_fill",
+				"targets": {
+					"light": ".avatar-group"
+				}
+			},
+			{
+				"key": "ring",
+				"publicVariable": "--avatar-group-ring",
+				"localVariable": "--_ring",
+				"targets": {
+					"light": ".avatar-group"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"Renders a ul with role=\"list\" (so Safari keeps list semantics without markers), named by label, with one li per face and one for the +N bubble, so a screen reader announces the list, its name and how many items it holds.",
+			"Each face has an accessible name: the image's alt is the person's name, and the initials fallback is role=\"img\" with the name as its label. The letters themselves are hidden.",
+			"The bubble shows +N and reads its accessible text instead (\"2 more\" by default, or your overflowLabel).",
+			"Linked faces are ordinary links in reading order, named by the person. On keyboard focus a two-pixel accent ring appears two pixels out and the focused face rises above its neighbours, so the ring is never covered.",
+			"Hover lift and the press settle are turned off under prefers-reduced-motion.",
+			"Initials and the +N count clear 4.5:1 on the default fill. Re-check after retoning.",
+			"The consumer supplies honest names, image alternatives and a total from real data; the component never estimates a count."
+		],
+		"knownLimitations": [
+			"Overlapping links are below the 44 px touch target; see the usage limitations."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original",
+		"notes": "The preview's portraits (static/preview-media/avatar-group-01/) are abstract drawings made for this preview, not photographs of anyone. They are preview-only and are not exported."
+	}
+}

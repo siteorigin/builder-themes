@@ -1,0 +1,299 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_full_bleed_section_01",
+	"slug": "full-bleed-section-01",
+	"aliases": [],
+	"title": "Full-bleed section",
+	"description": "A band whose colour, image or video runs to both edges of the viewport while its content keeps the page's edge. Four overlays for text contrast, minimum heights that never clip, and a breakout mode for article columns.",
+	"version": "1.0.1",
+	"status": "published",
+	"publishedAt": "2026-10-01T06:28:16Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 610,
+	"primaryCategoryId": "layout",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "control",
+	"coverageIds": ["C010"],
+	"tags": ["layout", "full-bleed", "band", "background-image", "overlay", "breakout"],
+	"search": {
+		"useCases": [
+			"Run a photograph or illustration edge to edge behind a section's heading and copy",
+			"Break an image band out of a narrow article column to the full width of the screen",
+			"Put a dark or brand-coloured band on a page with its text on the same edge as the sections around it"
+		],
+		"synonyms": [
+			"full-width section",
+			"full bleed",
+			"edge-to-edge band",
+			"image banner",
+			"background image section",
+			"breakout section",
+			"hero band"
+		],
+		"features": [
+			"Background snippet for an img, picture or video, filled with object-cover; object-position stays yours",
+			"none, light, dark and gradient overlays, the gradient eased and darkest where the content sits",
+			"Default and inverse tones, with ink, muted, hairline and surface values published for the content inside",
+			"Breakout to the viewport edges from a constrained parent without a sideways scrollbar",
+			"auto, sm, md and screen minimum heights; the band always grows with its content",
+			"The surface colour shows through when the media is missing or fails to load"
+		]
+	},
+	"source": {
+		"entry": "source/FullBleedSection.svelte",
+		"files": ["source/FullBleedSection.svelte"],
+		"roles": {
+			"source/FullBleedSection.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/full-bleed-section-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Presentational layout only: it paints a surface, fills the band with the media you pass, lays an overlay over it and keeps your content on the page's edge. It renders no heading or copy of its own, does not optimise or lazy-load images, and builds no video controls or parallax.",
+		"example": "<script lang=\"ts\">\n\timport FullBleedSection from '$lib/components/full-bleed-section-01/FullBleedSection.svelte';\n</script>\n\n<FullBleedSection overlay=\"gradient\" minHeight=\"md\" labelledby=\"timelines-title\">\n\t{#snippet background()}\n\t\t<img src=\"/images/timeline.jpg\" alt=\"\" width=\"1600\" height=\"1000\" />\n\t{/snippet}\n\t<h2 id=\"timelines-title\" class=\"text-4xl font-semibold tracking-tight text-(--full-bleed-tone-ink)\">\n\t\tMove one date and the whole quarter follows\n\t</h2>\n\t<p class=\"mt-4 max-w-xl text-lg text-(--full-bleed-tone-muted)\">\n\t\tTimelines come with Team at $12 per seat per month.\n\t</p>\n</FullBleedSection>",
+		"requiredProps": ["children"],
+		"limitations": [
+			"Renders no heading. Pass one as a child and give its id to labelledby, or the band stays an unnamed generic container.",
+			"The overlays are tuned for typical photographs and illustrations, not guaranteed for every image: check your text against the brightest part of your media that sits behind it.",
+			"Breakout sizes the band to 100vw, which on a classic (non-overlay) scrollbar is wider than the page, so the component sets overflow-x: clip on body while a breakout band is on the page. Below the max width, the gutters there narrow by half a scrollbar. Chrome 145+ measures exactly with html { scrollbar-gutter: stable }; elsewhere set --full-bleed-section-viewport.",
+			"If media fails to load, the surface colour shows through. Chromium and Firefox show nothing else; other engines may draw their own broken-image mark, so remove failed media yourself where that matters.",
+			"Breakout centres on its parent, so the parent must be centred on the page for the band to land on both viewport edges.",
+			"A background video is yours to control: it must be muted, and anything that plays for more than five seconds needs a pause button (WCAG 2.2.2). None is built in.",
+			"In forced-colours mode the media and overlay are hidden and the band shows the system canvas, since the overlay cannot be kept and text over a bare image would be unreadable.",
+			"Light appearance by default. The tone tokens retone it for a dark page, but no dark mode is declared or selected automatically."
+		]
+	},
+	"props": [
+		{
+			"name": "children",
+			"type": "Snippet",
+			"required": true,
+			"description": "The band's content, rendered inside the inner container above the media and overlay."
+		},
+		{
+			"name": "background",
+			"type": "Snippet",
+			"required": false,
+			"description": "An img, picture or video that fills the band with object-cover. Decorative: give an img alt=\"\". Omitted, the surface colour fills the band."
+		},
+		{
+			"name": "overlay",
+			"type": "'none' | 'light' | 'dark' | 'gradient'",
+			"required": false,
+			"default": "'none'",
+			"description": "Contrast layer over the media: none, a wash toward the surface for dark text, an even dark tint, or an eased scrim darkest where the content sits. Applies only with a background."
+		},
+		{
+			"name": "tone",
+			"type": "'default' | 'inverse'",
+			"required": false,
+			"description": "Text colour and fallback surface. Unset, it is inverse under a dark or gradient overlay and default otherwise."
+		},
+		{
+			"name": "breakout",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Escape a constrained parent, such as an article column, and run to the viewport edges."
+		},
+		{
+			"name": "width",
+			"type": "'default' | 'wide' | 'prose'",
+			"required": false,
+			"default": "'default'",
+			"description": "Inner container: max-w-6xl, max-w-7xl or max-w-2xl of content inside 16/24/32 px gutters, the page container's measures."
+		},
+		{
+			"name": "minHeight",
+			"type": "'auto' | 'sm' | 'md' | 'screen'",
+			"required": false,
+			"default": "'auto'",
+			"description": "Minimum height: auto (padding and content), sm 448 px, md 512 px rising to 640 px from lg, or the small viewport height. Content always grows past it."
+		},
+		{
+			"name": "contentAlign",
+			"type": "'center' | 'end'",
+			"required": false,
+			"default": "'end'",
+			"description": "Where the content sits when the band is taller than it: anchored to the bottom, or centred in the height."
+		},
+		{
+			"name": "id",
+			"type": "string",
+			"required": false,
+			"description": "Anchor id for #links."
+		},
+		{
+			"name": "labelledby",
+			"type": "string",
+			"required": false,
+			"description": "Id of the heading inside that names the band. When set, the band is exposed as a named region; when omitted, no aria-labelledby is rendered."
+		}
+	],
+	"customization": {
+		"summary": "Pick the overlay, tone, width and height through props. Retone the surfaces, text and overlay through --full-bleed-section-* variables, and read the four --full-bleed-tone-* values inside the band so your content follows its tone.",
+		"guide": [
+			"Content colours: inside the band, use var(--full-bleed-tone-ink) for headings and body text, var(--full-bleed-tone-muted) for secondary text, var(--full-bleed-tone-hairline) for dividers and var(--full-bleed-tone-surface) for anything that must match the fallback surface. They change with the tone.",
+			"Media: pass an img, picture or video in the background snippet. It fills the band with object-cover; set the focal point with object-position on the element (object-top, object-[50%_30%]).",
+			"Overlay: --full-bleed-section-overlay is the dark and gradient overlays' colour (near-black by default). Set it to a deep brand colour to tint the image toward the brand. The light overlay is mixed from --full-bleed-section-surface.",
+			"Surfaces: --full-bleed-section-surface is the default tone's band colour and --full-bleed-section-inverse-surface the inverse tone's. Either shows when there is no media or the media fails to load, so pick the one closest to your image.",
+			"Text: --full-bleed-section-ink and --full-bleed-section-muted on the default tone; --full-bleed-section-on-inverse and --full-bleed-section-inverse-muted on the inverse tone. Keep 4.5:1 against the surface and against the overlaid media.",
+			"Native controls: --full-bleed-section-inverse-scheme sets color-scheme on the inverse tone (dark by default).",
+			"Breakout width: --full-bleed-section-viewport is the width a breakout band spans (100vw). If html is a size container, set it to 100cqi to measure without the scrollbar.",
+			"Dark page retone: on the page wrapper set surface #18181b, ink #fafafa, muted #a1a1aa, hairline rgb(255 255 255 / 0.1), inverse-surface #09090b (all --full-bleed-section-*). usage.md has the snippet.",
+			"Heights and widths: the measure and heights maps at the top of the script hold the Tailwind classes for each preset; edit them there to change the scale."
+		],
+		"tokens": [
+			{
+				"key": "surface",
+				"publicVariable": "--full-bleed-section-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".full-bleed-section"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--full-bleed-section-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".full-bleed-section"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--full-bleed-section-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".full-bleed-section"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--full-bleed-section-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".full-bleed-section"
+				}
+			},
+			{
+				"key": "inverseSurface",
+				"publicVariable": "--full-bleed-section-inverse-surface",
+				"localVariable": "--_inverse-surface",
+				"targets": {
+					"light": ".full-bleed-section"
+				}
+			},
+			{
+				"key": "onInverse",
+				"publicVariable": "--full-bleed-section-on-inverse",
+				"localVariable": "--_on-inverse",
+				"targets": {
+					"light": ".full-bleed-section"
+				}
+			},
+			{
+				"key": "inverseMuted",
+				"publicVariable": "--full-bleed-section-inverse-muted",
+				"localVariable": "--_inverse-muted",
+				"targets": {
+					"light": ".full-bleed-section"
+				}
+			},
+			{
+				"key": "overlay",
+				"publicVariable": "--full-bleed-section-overlay",
+				"localVariable": "--_overlay",
+				"targets": {
+					"light": ".full-bleed-section"
+				}
+			},
+			{
+				"key": "inverseScheme",
+				"publicVariable": "--full-bleed-section-inverse-scheme",
+				"localVariable": "--_inverse-scheme",
+				"targets": {
+					"light": ".full-bleed-section"
+				}
+			},
+			{
+				"key": "viewport",
+				"publicVariable": "--full-bleed-section-viewport",
+				"localVariable": "--_viewport",
+				"targets": {
+					"light": ".full-bleed-section"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue background",
+				"overrides": {
+					"light": {
+						"surface": "#eff6ff",
+						"ink": "#172554",
+						"muted": "#1e40af",
+						"hairline": "#1e40af24",
+						"inverseSurface": "#172554",
+						"onInverse": "#ffffff",
+						"inverseMuted": "#dbeafe",
+						"overlay": "#172554"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"The root is a section element. With labelledby it carries aria-labelledby and is exposed as a named region; without it no aria attribute is rendered, so it stays a generic container rather than an unnamed landmark.",
+			"The media and overlay layers are aria-hidden: the background is decorative. Give an img alt=\"\"; if the picture carries information, put it in the content as text or a figure instead.",
+			"The overlay exists for contrast, but the component cannot see your image. Check ink and muted text at 4.5:1 against the brightest part of the media behind them, at every width: the band reflows, so text crosses different parts of the image on a phone.",
+			"Without media the band's surface carries the contrast: ink #18181b on #f4f4f5 16.1:1, muted #52525b 7.0:1; #fafafa on #09090b 19.1:1, #e4e4e7 15.7:1.",
+			"In forced-colours mode the media and overlay are hidden, so text sits on the system canvas in system colours.",
+			"A background video must be muted, and one that plays for more than five seconds needs a visible pause control (WCAG 2.2.2); honour prefers-reduced-motion by not autoplaying it.",
+			"Layout uses logical properties and a symmetric breakout, and mirrors under dir=\"rtl\"."
+		],
+		"knownLimitations": [
+			"Contrast figures cover the shipped palettes and fixture media only; re-check with your own images and any retoned token.",
+			"Links inside the band are the consumer's markup: on the inverse tone, make inline links distinguishable by more than colour and give focus rings a colour that clears 3:1 against the band, such as var(--full-bleed-tone-ink)."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original",
+		"notes": "Preview media (the drawn timeline and pool) are original SVG drawings made for this preview, served from static/preview-media/full-bleed-section-01/ and never exported."
+	}
+}

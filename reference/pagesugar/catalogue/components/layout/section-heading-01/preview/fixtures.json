@@ -1,0 +1,127 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Full, with action",
+			"description": "Halcyon's templates section: eyebrow, title, description and a link, start-aligned, with the link on the description's last line from md. The preview sets it at the top of a section above the template list it introduces.",
+			"props": {
+				"eyebrow": "Templates",
+				"title": "Start with a board, not a blank page",
+				"description": "Launch plans, hiring pipelines, sprint boards and client roadmaps, each set up with columns, labels and a timeline. Copy one into your workspace and rename whatever doesn't fit.",
+				"actionLink": { "label": "Browse templates", "href": "/templates" }
+			},
+			"simulated": false
+		},
+		{
+			"id": "title-only",
+			"label": "Title only",
+			"description": "Just the heading, at the default level and size.",
+			"props": {
+				"title": "What shipped in October"
+			},
+			"simulated": false
+		},
+		{
+			"id": "centered",
+			"label": "Centred",
+			"description": "A short pricing introduction, centred, with the link below the description.",
+			"props": {
+				"eyebrow": "Pricing",
+				"title": "Free for three people, then per seat",
+				"description": "Starter costs nothing for up to three people. Team is $12 and Business $24 per seat each month, and you can switch plans whenever you like.",
+				"align": "center",
+				"actionLink": { "label": "Compare plans", "href": "/pricing" }
+			},
+			"simulated": false
+		},
+		{
+			"id": "with-action",
+			"label": "With action, no description",
+			"description": "Eyebrow, title and link. From md the link sits on the title's last line.",
+			"props": {
+				"eyebrow": "Guides",
+				"title": "Learn Halcyon in an afternoon",
+				"actionLink": { "label": "See all guides", "href": "/guides" }
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-title",
+			"label": "Long title",
+			"description": "A long title, a long description with an unbroken address and a long link label, to check wrapping at 360 px.",
+			"props": {
+				"eyebrow": "Timelines, dependencies and guest access",
+				"title": "Plan launches that run across product, marketing, support and the outside agencies you bring in for the last few weeks",
+				"description": "Give each agency a guest seat on the boards they need and nothing else. Share a read-only timeline at halcyon.app/share/northwind-q4-launch-plan-agency-review and it stays current as dates move, without anyone exporting a spreadsheet again.",
+				"actionLink": {
+					"label": "Read the guide to planning across departments",
+					"href": "/guides/cross-team-planning"
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "clinic",
+			"label": "Clinic, with a button",
+			"description": "A dental clinic's treatments section. The preview passes its own booking button through the action snippet instead of the built-in link.",
+			"props": {
+				"eyebrow": "Treatments",
+				"title": "Check-ups, cleans and everything after",
+				"description": "A routine check-up takes about 30 minutes. You get the cost in writing before any treatment starts, and Saturday appointments open two weeks ahead."
+			},
+			"simulated": false
+		},
+		{
+			"id": "small",
+			"label": "Small, level 3",
+			"description": "The sm preset on an h3, for a subsection inside a longer page.",
+			"props": {
+				"title": "Guest access",
+				"level": 3,
+				"size": "sm",
+				"description": "Guests can view and comment on the boards you share with them. They never see your other boards, and guest seats are free on Team and Business."
+			},
+			"simulated": false
+		},
+		{
+			"id": "display",
+			"label": "Display, level 1",
+			"description": "The xl preset on an h1, for the introduction at the top of a page.",
+			"props": {
+				"eyebrow": "Roadmaps",
+				"title": "Plan the quarter where the work happens",
+				"description": "Boards for the day to day, a timeline for the dates that matter, and one link to share with everyone who asks what's next.",
+				"level": 1,
+				"size": "xl",
+				"actionLink": { "label": "See how timelines work", "href": "/timelines" }
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "The templates heading in Arabic, rendered right to left: the link moves to the left edge and its arrow points left.",
+			"props": {
+				"eyebrow": "القوالب",
+				"title": "ابدأ بلوحة جاهزة، لا بصفحة فارغة",
+				"description": "خطط الإطلاق ومسارات التوظيف ولوحات العمل وخرائط العملاء، كلها معدّة بالأعمدة والتسميات والجدول الزمني. انسخ واحدة إلى مساحة عملك وغيّر ما لا يناسبك.",
+				"actionLink": { "label": "تصفّح القوالب", "href": "/templates" }
+			},
+			"simulated": false
+		},
+		{
+			"id": "cjk",
+			"label": "Japanese",
+			"description": "The templates heading in Japanese, to check that lines break at punctuation and spaces, not between any two characters.",
+			"props": {
+				"eyebrow": "テンプレート",
+				"title": "白紙ではなく、ボードから始めよう",
+				"description": "ローンチ計画、採用パイプライン、スプリントボード、顧客向けロードマップ。列もラベルもタイムラインも設定済みです。ワークスペースにコピーして、合わないところだけ変えてください。",
+				"actionLink": { "label": "テンプレートを見る", "href": "/templates" }
+			},
+			"simulated": false
+		}
+	]
+}

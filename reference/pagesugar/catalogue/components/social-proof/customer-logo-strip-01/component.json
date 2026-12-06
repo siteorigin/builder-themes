@@ -1,0 +1,237 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_customer_logo_strip_01",
+	"slug": "customer-logo-strip-01",
+	"aliases": [],
+	"title": "Customer logo strip",
+	"description": "One row of customer or partner logos under a short label, each sized by its proportions so wordmarks and square marks carry equal weight. Static wrap or a slow, pausable marquee.",
+	"version": "1.0.2",
+	"status": "published",
+	"publishedAt": "2026-09-30T13:26:50Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 300,
+	"primaryCategoryId": "social-proof",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "section",
+	"coverageIds": ["C065"],
+	"tags": ["logos", "social-proof", "customers", "partners", "marquee"],
+	"search": {
+		"useCases": [
+			"Show customer logos under a hero",
+			"List the partners or stockists a business works with",
+			"Add a scrolling row of client logos that visitors can pause"
+		],
+		"synonyms": [
+			"logo cloud",
+			"logo bar",
+			"trusted by",
+			"client logos",
+			"logo wall",
+			"logo marquee",
+			"brand strip"
+		],
+		"features": [
+			"Optical sizing from each logo's width and height, with a per-logo scale nudge",
+			"Static rows that wrap into centred cells on phones, or a marquee that pauses on hover, focus and a visible button",
+			"Reduced motion always shows the static wrap",
+			"Original colours or a mono tone set by one CSS filter variable",
+			"Optional link per logo, named by the company"
+		]
+	},
+	"source": {
+		"entry": "source/CustomerLogoStrip.svelte",
+		"files": ["source/CustomerLogoStrip.svelte"],
+		"roles": {
+			"source/CustomerLogoStrip.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/customer-logo-strip-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Renders the logos you pass, in order, and links the ones with an href in the same tab. The only state it keeps is the marquee's pause. It does not check that you have permission to show a company's logo, fetch logos, or ship any real ones; the preview marks are invented. The marquee needs client JavaScript to start and to pause; without it the row sits still and clipped at its first logos, so use motion=\"static\" where scripts may not run.",
+		"example": "<script lang=\"ts\">\n\timport CustomerLogoStrip, {\n\t\ttype CustomerLogo\n\t} from '$lib/components/customer-logo-strip-01/CustomerLogoStrip.svelte';\n\n\t// Only logos you have permission to display. width and height are the file's own proportions.\n\tconst logos: CustomerLogo[] = [\n\t\t{ name: 'Fernhill', src: '/logos/fernhill.svg', width: 177, height: 37 },\n\t\t{ name: 'Ledgerly', src: '/logos/ledgerly.svg', width: 48, height: 48, href: '/customers/ledgerly' }\n\t];\n</script>\n\n<CustomerLogoStrip label=\"Trusted by teams at\" {logos} tone=\"mono\" />",
+		"requiredProps": ["logos"],
+		"limitations": [
+			"Optical sizing uses only each logo's width and height. Artwork with generous padding inside its file looks small; trim the file or raise that logo's scale.",
+			"The mono tone is a CSS filter on the supplied image. Marks with light and dark parts keep their contrast; for a dark page, set --customer-logo-strip-filter (for example to brightness(0) invert(1) opacity(0.7)) or supply light versions of the logos.",
+			"The marquee measures its row and one copy of the list after mounting and lays out as many copies as the row needs. Before hydration (and during server rendering) it estimates 120 px a logo.",
+			"With an empty logos array nothing renders, not even the label.",
+			"Light appearance only. No dark mode is declared; the tokens retone it for a dark band."
+		]
+	},
+	"props": [
+		{
+			"name": "logos",
+			"type": "CustomerLogo[]",
+			"required": true,
+			"description": "Logos in display order. Each has name (alt text and link name), src, width and height (the image's proportions), optional href and optional scale (an optical nudge, default 1)."
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"required": false,
+			"description": "Short line above the row, such as \"Trusted by teams at\". It also names the list. Omitted, no label renders."
+		},
+		{
+			"name": "listLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Customers'",
+			"description": "Accessible name for the list when there is no visible label."
+		},
+		{
+			"name": "motion",
+			"type": "'static' | 'marquee'",
+			"required": false,
+			"default": "'static'",
+			"description": "static wraps into centred rows; marquee scrolls slowly and pauses on hover, focus and a visible button. Reduced motion always gets the static wrap."
+		},
+		{
+			"name": "tone",
+			"type": "'original' | 'mono'",
+			"required": false,
+			"default": "'original'",
+			"description": "original shows each logo as supplied; mono applies --customer-logo-strip-filter, and linked logos regain their colours on hover and focus."
+		},
+		{
+			"name": "align",
+			"type": "'center' | 'between'",
+			"required": false,
+			"default": "'center'",
+			"description": "center clusters the row under a centred label; between starts the label on the start edge and spreads the logos edge to edge from the lg breakpoint."
+		},
+		{
+			"name": "pauseLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Pause scrolling logos'",
+			"description": "Accessible name of the marquee button while it scrolls."
+		},
+		{
+			"name": "playLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Play scrolling logos'",
+			"description": "Accessible name of the marquee button while it is paused."
+		}
+	],
+	"customization": {
+		"summary": "Content comes through props. Retone the label, button, focus ring and mono filter through six --customer-logo-strip-* CSS variables; edit the Tailwind classes for logo size and spacing.",
+		"guide": [
+			"Logos: pass SVGs trimmed to the mark's edges with their real width and height. If one still looks too heavy or too light next to the others, set its scale (0.75 for a solid square badge, up to 1.25 for a mark stacked over small lettering).",
+			"Size: the base logo height is --_size on the section, 2rem on phones, 2.25rem from sm and 2.5rem from lg. A square mark renders at that height; wider marks render shorter by ratio^-0.4.",
+			"Mono tone: --customer-logo-strip-filter is the whole filter, default grayscale(1) contrast(1.15) opacity(0.7). Lower the opacity for a quieter row.",
+			"Label: --customer-logo-strip-muted colours it; keep 4.5:1 against the page.",
+			"Controls: --customer-logo-strip-ink sets the pause icon, --customer-logo-strip-hairline its ring and --customer-logo-strip-accent the focus ring on the button and linked logos.",
+			"Dark band retone: muted #a1a1aa, ink #fafafa, hairline rgb(255 255 255 / 0.12), accent #fafafa, filter brightness(0) invert(1) opacity(0.7). usage.md has the snippet.",
+			"Motion: motion=\"marquee\" for long lists. Speed is about 40 px a second (3.75 s per logo in duration); change that number to go faster or slower.",
+			"Links: give href only where there is a real destination, such as a case study. Unlinked logos have no hover state."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--customer-logo-strip-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".customer-logo-strip"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--customer-logo-strip-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".customer-logo-strip"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--customer-logo-strip-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".customer-logo-strip"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--customer-logo-strip-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".customer-logo-strip"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--customer-logo-strip-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".customer-logo-strip"
+				}
+			},
+			{
+				"key": "filter",
+				"publicVariable": "--customer-logo-strip-filter",
+				"localVariable": "--_filter",
+				"targets": {
+					"light": ".customer-logo-strip"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "default",
+		"variants": [
+			{
+				"id": "default",
+				"label": "Default",
+				"overrides": {
+					"light": {}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"Logos are a list named by the visible label (aria-labelledby) or, without one, by listLabel.",
+			"Each image's alt text is the company name alone; a linked logo's link takes its name from that alt text.",
+			"The marquee's extra copies are aria-hidden with empty alt text, and their links carry tabindex=\"-1\", so the list is announced once and tabbing visits each logo once. The copies stay clickable with a pointer, because a visitor can see them.",
+			"The marquee pauses while the pointer is over the logos or a logo link has focus, and a visible button pauses and resumes it (WCAG 2.2.2). The button's own focus does not hold it paused. Its accessible name switches between pauseLabel and playLabel.",
+			"Tabbing through a linked marquee stops the row and drops its edge fades, and each focused logo scrolls fully into view; the loop resumes from its start when focus leaves.",
+			"The marquee only starts once the component has hydrated, so the pause button always works while the row moves. Under prefers-reduced-motion it never moves and wraps into rows like the static layout.",
+			"Linked logos and the button have a two-pixel accent focus ring offset by two pixels on :focus-visible. Logo links are at least 44 px tall; the button is 32 px, growing to 44 px on coarse pointers.",
+			"Muted label text (#52525b) measures 7.7:1 on white.",
+			"Two instances on one page get distinct ids from $props.id()."
+		],
+		"knownLimitations": [
+			"The component cannot tell whether a logo's colours meet contrast on your page; mono logos at 70% opacity are decorative images named by alt text, not text.",
+			"Consumers are responsible for having permission to display every logo."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original",
+		"notes": "Preview marks are invented placeholders drawn for this component; their lettering is outlined from Inter and JetBrains Mono (SIL Open Font License). They are fixtures only and are not exported."
+	}
+}

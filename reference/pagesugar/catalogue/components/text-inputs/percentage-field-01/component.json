@@ -1,0 +1,361 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_percentage_field_01",
+	"slug": "percentage-field-01",
+	"aliases": [],
+	"title": "Percentage field",
+	"description": "A percentage input that stores a ratio, a whole percent or basis points while people type the percent they see. Sized to its bounds, with the % sign, the allowed range and float-free conversion.",
+	"version": "1.0.0",
+	"status": "published",
+	"publishedAt": "2026-10-22T04:11:00Z",
+	"updatedAt": "2026-10-22",
+	"editorialOrder": 520,
+	"primaryCategoryId": "text-inputs",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C291"],
+	"tags": [
+		"input",
+		"percentage",
+		"percent",
+		"number",
+		"form",
+		"discount",
+		"tax-rate",
+		"basis-points",
+		"locale"
+	],
+	"search": {
+		"useCases": [
+			"Collect a discount, tax rate, commission or tip as a percentage in a settings or checkout form",
+			"Store a percentage as a ratio (0.125), a whole percent (12.5) or basis points (1250) without float artefacts",
+			"Accept growth targets above 100% by raising the maximum",
+			"Take percentages in French, German or Turkish with their own decimal mark and sign placement"
+		],
+		"synonyms": [
+			"percentage input",
+			"percent input",
+			"percent field",
+			"rate input",
+			"discount field",
+			"tax rate field",
+			"basis points input"
+		],
+		"features": [
+			"People always type the displayed percent; value holds it as a ratio, percent or basis points",
+			"Conversion moves the decimal point in text, so 12.5% stores as exactly 0.125, never 0.12500000000000001",
+			"Field sized to the widest value its bounds allow, digits right-aligned in tabular numerals against the % sign",
+			"Allowed range stated beside the field in the locale's own format (0%–100%, 0 %–100 % in French, %0–%100 in Turkish)",
+			"Accepts a dot or a comma as the decimal mark; refuses grouping and anything it would have to guess",
+			"Out-of-range and unreadable text flagged on leaving the field, cleared as soon as it is fixed",
+			"Arrow Up and Down step within the bounds, Shift steps ten",
+			"sm and md sizes matching button heights, 44 px and 16 px text on touch screens"
+		]
+	},
+	"source": {
+		"entry": "source/PercentageField.svelte",
+		"files": ["source/PercentageField.svelte", "source/percentage.ts"],
+		"roles": {
+			"source/PercentageField.svelte": "entry",
+			"source/percentage.ts": "helper"
+		},
+		"suggestedDirectory": "src/lib/components/percentage-field-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": true
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Give it a label, a storage convention and bounds in displayed percent, and bind value. People type 12.5; value becomes 0.125, 12.5 or 1250 depending on storage, and null while the field is empty, unreadable or out of range (bind status to know which). It does not apply the percentage to any amount, explain tax rules or clamp what someone typed.",
+		"example": "<script lang=\"ts\">\n\timport PercentageField from '$lib/components/percentage-field-01/PercentageField.svelte';\n\n\tlet discount = $state<number | null>(0.15);\n</script>\n\n<form method=\"POST\" class=\"max-w-sm\">\n\t<PercentageField\n\t\tlabel=\"Annual billing discount\"\n\t\tname=\"annual-discount\"\n\t\tstorage=\"ratio\"\n\t\tmax={50}\n\t\thint=\"Taken off the per-seat price when a team pays for the year up front.\"\n\t\tbind:value={discount}\n\t/>\n</form>",
+		"requiredProps": ["label", "storage"],
+		"limitations": [
+			"min, max and step are in displayed percent whatever the storage: max={50} means 50%, not 0.5.",
+			"value is null whenever the text is empty, unreadable or outside the bounds. The field shows what was typed and its own message, but never hands an out-of-range number back.",
+			"Typed digits beyond fractionDigits round half away from zero (12.25 at one digit is 12.3). A value you pass with more precision, or out of range, is shown and flagged but not rewritten until someone edits it, the bounds change or the form resets.",
+			"A dot or a comma is read as the decimal mark in every locale. The locale's other mark followed by exactly three digits (1,000 in English) is refused as grouping rather than guessed.",
+			"name submits the stored value through a hidden input, and only while the text is valid and in range; it follows the field's disabled and form attributes and updates only once the page has hydrated. The visible input submits nothing.",
+			"locale defaults to 'en' so the server and browser render the same text. Pass the page's language; digits always display in Latin numerals, though Arabic-Indic and Persian digits are read.",
+			"fractionDigits is 0 to 2. Basis points with fewer than two digits store whole basis points of the rounded percent."
+		]
+	},
+	"props": [
+		{
+			"name": "label",
+			"type": "string",
+			"required": true,
+			"description": "Visible label, always shown."
+		},
+		{
+			"name": "value",
+			"type": "number | null",
+			"required": false,
+			"default": "null",
+			"description": "Bindable stored value in the storage unit: 0.125, 12.5 or 1250 for 12.5%. Null while the field is empty, unreadable or out of range."
+		},
+		{
+			"name": "storage",
+			"type": "'ratio' | 'percent' | 'basis-points'",
+			"required": true,
+			"description": "How value is stored: 'ratio' (0.125), 'percent' (12.5) or 'basis-points' (1250) for 12.5%."
+		},
+		{
+			"name": "min",
+			"type": "number",
+			"required": false,
+			"default": "0",
+			"description": "Lowest allowed percent, in displayed units."
+		},
+		{
+			"name": "max",
+			"type": "number",
+			"required": false,
+			"default": "100",
+			"description": "Highest allowed percent, in displayed units. Raise it for growth rates above 100%."
+		},
+		{
+			"name": "fractionDigits",
+			"type": "number",
+			"required": false,
+			"default": "0",
+			"description": "Decimals shown and kept, 0 to 2. Extra typed digits round half away from zero before conversion."
+		},
+		{
+			"name": "step",
+			"type": "number",
+			"required": false,
+			"default": "1",
+			"description": "Percent added or taken away by Arrow Up and Down; Shift steps ten times as far. Stepping stays within the bounds."
+		},
+		{
+			"name": "locale",
+			"type": "string",
+			"required": false,
+			"default": "'en'",
+			"description": "BCP 47 tag deciding the decimal mark, the sign's side and spacing, and the range text."
+		},
+		{
+			"name": "name",
+			"type": "string",
+			"required": false,
+			"description": "Form field name. A hidden input submits the stored value under it."
+		},
+		{
+			"name": "hint",
+			"type": "string",
+			"required": false,
+			"description": "Help text under the label, first in aria-describedby."
+		},
+		{
+			"name": "error",
+			"type": "string | null",
+			"required": false,
+			"default": "null",
+			"description": "Validation message from your code. Takes the place of the field's own message and sets aria-invalid."
+		},
+		{
+			"name": "required",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Native required attribute on the visible input, with a visible Required marker."
+		},
+		{
+			"name": "requiredLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Required'",
+			"description": "Marker text for required fields."
+		},
+		{
+			"name": "rangePrefix",
+			"type": "string",
+			"required": false,
+			"default": "'Percentage, allowed range'",
+			"description": "Visually hidden text read before the range, so the description names the unit and the bounds."
+		},
+		{
+			"name": "invalidMessage",
+			"type": "string",
+			"required": false,
+			"default": "'Enter the percentage as a number, such as {example}.'",
+			"description": "Message for text that is not a number. {example} becomes a sample in the locale's format."
+		},
+		{
+			"name": "rangeMessage",
+			"type": "string",
+			"required": false,
+			"default": "'Enter a percentage from {min} to {max}.'",
+			"description": "Message for a value outside the bounds. {min} and {max} become the formatted bounds."
+		},
+		{
+			"name": "errorPrefix",
+			"type": "string",
+			"required": false,
+			"default": "'Error:'",
+			"description": "Visually hidden text read before any message."
+		},
+		{
+			"name": "size",
+			"type": "'sm' | 'md'",
+			"required": false,
+			"default": "'md'",
+			"description": "32 or 36 px tall, matching buttons of the same size, with the value at 13 or 16 px. Both are 44 px with 16 px text on touch screens."
+		},
+		{
+			"name": "reserveError",
+			"type": "boolean",
+			"required": false,
+			"default": "true",
+			"description": "Hold one line under the field for a message, so showing one moves nothing below. Turn it off in dense rows; a message longer than one line still grows the field."
+		},
+		{
+			"name": "status",
+			"type": "'empty' | 'valid' | 'out-of-range' | 'invalid'",
+			"required": false,
+			"description": "Bindable and read-only: whether the field holds a value and, when it does not, why."
+		},
+		{
+			"name": "id",
+			"type": "string",
+			"required": false,
+			"description": "Input id. Defaults to one generated per instance; the hint, range and error ids are always generated."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes on the outer wrapper, for placement."
+		}
+	],
+	"customization": {
+		"summary": "Change the copy, bounds and storage through props and retone the field through seven --percentage-field-* CSS variables, the same set as text-field-01. Hover, read-only and disabled fills are mixed from them.",
+		"guide": [
+			"Storage: pick the unit your backend already uses. Ratio suits code that multiplies (price * (1 - discount)); percent suits forms that echo a rate; basis points suit money systems that keep integers.",
+			"Bounds: min and max are in displayed percent. Raise max for growth targets; set min below zero for a change that can fall.",
+			"Accent: --percentage-field-accent colours the focus edge and its halo. Keep it at 3:1 against the page.",
+			"Danger: --percentage-field-danger colours the error edge, focus ring, icon and message. The default is red-700 (6.5:1 on white).",
+			"Neutrals: --percentage-field-ink is the label and digits, --percentage-field-muted the hint, sign and range, --percentage-field-placeholder any placeholder, --percentage-field-hairline the resting edge (keep it at 3:1) and --percentage-field-surface the fill.",
+			"Worked retone for a #09090b band: --percentage-field-accent: #fafafa; --percentage-field-ink: #fafafa; --percentage-field-muted: #a1a1aa; --percentage-field-placeholder: #a1a1aa; --percentage-field-hairline: rgb(255 255 255 / 0.35); --percentage-field-surface: #18181b; --percentage-field-danger: #f87171. Add color-scheme: dark on the band.",
+			"Cream page such as a bakery's #fbf7f0: leave the hairline alone (it is alpha black) and set --percentage-field-surface: #fffdf9.",
+			"Width: the field is sized to the widest value its bounds allow, at least 96 px. Put it in a row with other short fields, or pass class for placement.",
+			"Languages: pass locale with the page's language, and translate requiredLabel, rangePrefix, invalidMessage, rangeMessage and errorPrefix."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--percentage-field-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".percentage-field"
+				}
+			},
+			{
+				"key": "danger",
+				"publicVariable": "--percentage-field-danger",
+				"localVariable": "--_danger",
+				"targets": {
+					"light": ".percentage-field"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--percentage-field-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".percentage-field"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--percentage-field-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".percentage-field"
+				}
+			},
+			{
+				"key": "placeholder",
+				"publicVariable": "--percentage-field-placeholder",
+				"localVariable": "--_placeholder",
+				"targets": {
+					"light": ".percentage-field"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--percentage-field-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".percentage-field"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--percentage-field-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".percentage-field"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "centered"
+	},
+	"accessibility": {
+		"notes": [
+			"A native <label for> names the input. It is a text input with inputmode decimal, so phones show a number pad with a decimal key and nothing strips a comma.",
+			"aria-describedby lists the hint, then the range, then any message, then any aria-describedby you pass. The range is read with rangePrefix first ('Percentage, allowed range 0%–50%'), so the unit and bounds are announced; the visible sign is hidden from assistive technology to avoid 'percent percent'.",
+			"Messages are never colour alone: an icon, text and a visually hidden errorPrefix. They are not live regions; they appear when someone leaves the field, and your form should move focus or announce a summary when a submit fails.",
+			"While the text is unreadable or out of range, the input carries a custom validity message, so a native form submit is blocked unless the form sets novalidate.",
+			"Arrow Up and Down change the value by step, within the bounds; the input keeps the textbox role, so this is a convenience rather than a promise to screen reader users.",
+			"Focus draws a two-pixel edge in the accent plus a soft halo; while invalid the danger edge stays and the accent ring sits two pixels outside it. In forced-colours mode focus becomes a two-pixel Highlight outline.",
+			"Inputs use 16 px text and grow to 44 px on touch screens, so iOS does not zoom and targets clear 44 px."
+		],
+		"knownLimitations": [
+			"The field's own messages are in English unless you pass invalidMessage and rangeMessage."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}

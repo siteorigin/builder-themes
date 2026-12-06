@@ -1,0 +1,352 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "default",
+			"label": "Service status panel",
+			"description": "Halcyon's status panel: each service row carries the badge for its supplied state. Operational leads; one degraded service and one maintenance window show the other shapes.",
+			"props": {
+				"scene": "panel",
+				"title": "Halcyon status",
+				"intro": "Each service is checked every minute from three regions.",
+				"rows": [
+					{
+						"name": "Boards and cards",
+						"note": "Creating, moving and commenting on cards.",
+						"status": "operational"
+					},
+					{
+						"name": "Timeline exports",
+						"note": "PDF and CSV exports of timelines and roadmaps.",
+						"status": "operational"
+					},
+					{
+						"name": "Guest invitations",
+						"note": "Invitation emails are arriving up to 10 minutes late.",
+						"status": "degraded"
+					},
+					{
+						"name": "Single sign-on",
+						"note": "Scheduled for 22 October, 02:00 to 02:30 UTC.",
+						"status": "maintenance"
+					},
+					{
+						"name": "Integrations",
+						"note": "Slack, GitHub and calendar sync.",
+						"status": "operational"
+					}
+				]
+			}
+		},
+		{
+			"id": "all-tones",
+			"label": "Every tone",
+			"description": "One default key per tone, with the icon indicator and the compact dot. No two tones share a shape.",
+			"props": {
+				"scene": "matrix",
+				"rows": [
+					{
+						"rail": "neutral",
+						"status": "draft"
+					},
+					{
+						"rail": "info",
+						"status": "pending"
+					},
+					{
+						"rail": "success",
+						"status": "operational"
+					},
+					{
+						"rail": "warning",
+						"status": "degraded"
+					},
+					{
+						"rail": "danger",
+						"status": "failed"
+					}
+				]
+			}
+		},
+		{
+			"id": "grayscale-check",
+			"label": "Greyscale check",
+			"description": "The same matrix with a CSS grayscale filter: every tone is still told apart by its shape and its words.",
+			"props": {
+				"scene": "matrix",
+				"grayscale": true,
+				"rows": [
+					{
+						"rail": "neutral",
+						"status": "draft"
+					},
+					{
+						"rail": "info",
+						"status": "pending"
+					},
+					{
+						"rail": "success",
+						"status": "operational"
+					},
+					{
+						"rail": "warning",
+						"status": "degraded"
+					},
+					{
+						"rail": "danger",
+						"status": "failed"
+					}
+				]
+			}
+		},
+		{
+			"id": "custom-map",
+			"label": "Bakery orders",
+			"description": "A bakery's order table with its own map (paid, awaiting payment, refunded, disputed) and a hidden \"Order status:\" prefix for screen readers.",
+			"props": {
+				"scene": "orders",
+				"title": "Orders this week",
+				"intro": "Crumb & Co. on Harbour Street. Collection from 7 am.",
+				"columns": {
+					"order": "Order",
+					"items": "Items",
+					"total": "Total",
+					"status": "Status"
+				},
+				"prefix": "Order status:",
+				"statuses": {
+					"paid": {
+						"label": "Paid",
+						"tone": "success"
+					},
+					"awaiting": {
+						"label": "Awaiting payment",
+						"tone": "info"
+					},
+					"refunded": {
+						"label": "Refunded",
+						"tone": "neutral"
+					},
+					"disputed": {
+						"label": "Disputed",
+						"tone": "warning"
+					}
+				},
+				"rows": [
+					{
+						"order": "#1048",
+						"items": "2 sourdough loaves, 1 rye",
+						"total": "$27.00",
+						"status": "paid"
+					},
+					{
+						"order": "#1047",
+						"items": "Birthday cake, 8 inch",
+						"total": "$64.00",
+						"status": "awaiting"
+					},
+					{
+						"order": "#1046",
+						"items": "6 pistachio morning buns",
+						"total": "$36.00",
+						"status": "paid"
+					},
+					{
+						"order": "#1045",
+						"items": "Rhubarb galette",
+						"total": "$7.00",
+						"status": "refunded"
+					},
+					{
+						"order": "#1044",
+						"items": "Wholesale bread, café order",
+						"total": "$212.50",
+						"status": "disputed"
+					}
+				]
+			}
+		},
+		{
+			"id": "dot-indicator",
+			"label": "Compact dot",
+			"description": "The status panel with indicator=\"dot\": smaller marks that keep one shape per tone.",
+			"props": {
+				"scene": "panel",
+				"indicator": "dot",
+				"title": "Halcyon status",
+				"intro": "Each service is checked every minute from three regions.",
+				"rows": [
+					{
+						"name": "Boards and cards",
+						"note": "Creating, moving and commenting on cards.",
+						"status": "operational"
+					},
+					{
+						"name": "Guest invitations",
+						"note": "Invitation emails are arriving up to 10 minutes late.",
+						"status": "degraded"
+					},
+					{
+						"name": "Webhooks",
+						"note": "Deliveries to your endpoints are failing.",
+						"status": "outage"
+					},
+					{
+						"name": "Single sign-on",
+						"note": "Scheduled for 22 October, 02:00 to 02:30 UTC.",
+						"status": "maintenance"
+					}
+				]
+			}
+		},
+		{
+			"id": "pulse",
+			"label": "Live pulse",
+			"description": "pulse on a live state: a ring eases out from the mark. Under reduced motion the mark stands still.",
+			"props": {
+				"scene": "specimen",
+				"statuses": {
+					"live": {
+						"label": "Live",
+						"tone": "success"
+					},
+					"syncing": {
+						"label": "Syncing",
+						"tone": "info"
+					}
+				},
+				"rows": [
+					{
+						"rail": "dot · pulse",
+						"status": "live",
+						"indicator": "dot",
+						"pulse": true
+					},
+					{
+						"rail": "icon · pulse",
+						"status": "live",
+						"pulse": true
+					},
+					{
+						"rail": "dot · pulse · info",
+						"status": "syncing",
+						"indicator": "dot",
+						"pulse": true
+					},
+					{
+						"rail": "dot · still",
+						"status": "live",
+						"indicator": "dot"
+					}
+				]
+			}
+		},
+		{
+			"id": "unknown-key",
+			"label": "Unknown key",
+			"description": "Keys the map does not know render neutral, never blank: the raw key, a fallbackLabel, and an empty value.",
+			"props": {
+				"scene": "specimen",
+				"rows": [
+					{
+						"rail": "on_hold",
+						"railNote": "raw key shown",
+						"status": "on_hold"
+					},
+					{
+						"rail": "paused",
+						"railNote": "fallbackLabel",
+						"status": "paused",
+						"fallbackLabel": "Unknown status"
+					},
+					{
+						"rail": "\"\"",
+						"railNote": "empty value",
+						"status": ""
+					}
+				]
+			}
+		},
+		{
+			"id": "long-content",
+			"label": "Long label in a narrow card",
+			"description": "A long mapped label in a 240 px card stays on one line and truncates; the full text stays in the DOM.",
+			"props": {
+				"scene": "card",
+				"name": "Harbour Street lease renewal",
+				"note": "Contract · sent 14 October",
+				"status": "signature",
+				"statuses": {
+					"signature": {
+						"label": "Awaiting signature from the landlord",
+						"tone": "info"
+					}
+				}
+			}
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left",
+			"description": "Arabic order statuses under dir=\"rtl\": the mark leads on the right and the trimmed padding follows it.",
+			"props": {
+				"scene": "orders",
+				"dir": "rtl",
+				"lang": "ar",
+				"title": "طلبات هذا الأسبوع",
+				"intro": "مخبز في شارع الميناء. الاستلام من الساعة السابعة صباحًا.",
+				"columns": {
+					"order": "الطلب",
+					"items": "الأصناف",
+					"total": "المجموع",
+					"status": "الحالة"
+				},
+				"prefix": "حالة الطلب:",
+				"statuses": {
+					"paid": {
+						"label": "مدفوع",
+						"tone": "success"
+					},
+					"awaiting": {
+						"label": "بانتظار الدفع",
+						"tone": "info"
+					},
+					"refunded": {
+						"label": "مسترد",
+						"tone": "neutral"
+					},
+					"disputed": {
+						"label": "متنازع عليه",
+						"tone": "warning"
+					}
+				},
+				"rows": [
+					{
+						"order": "#1048",
+						"items": "رغيفا خبز العجين المخمّر",
+						"total": "$27.00",
+						"status": "paid"
+					},
+					{
+						"order": "#1047",
+						"items": "كعكة عيد ميلاد",
+						"total": "$64.00",
+						"status": "awaiting"
+					},
+					{
+						"order": "#1045",
+						"items": "فطيرة الراوند",
+						"total": "$7.00",
+						"status": "refunded"
+					},
+					{
+						"order": "#1044",
+						"items": "خبز بالجملة لمقهى",
+						"total": "$212.50",
+						"status": "disputed"
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,286 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_hero_split_media_01",
+	"slug": "hero-split-media-01",
+	"aliases": [],
+	"title": "Split-media hero",
+	"description": "An opening section with the headline, copy and actions beside an image or a muted looping video. The media reserves its aspect ratio, stacks under the copy on phones and swaps sides with one prop.",
+	"version": "1.0.2",
+	"status": "published",
+	"publishedAt": "2026-09-30T13:27:32Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 150,
+	"primaryCategoryId": "heroes",
+	"additionalCategoryIds": [],
+	"applicability": "website",
+	"kind": "section",
+	"coverageIds": ["C036"],
+	"tags": ["hero", "split", "media", "image", "video", "landing-page"],
+	"search": {
+		"useCases": [
+			"Open a SaaS homepage with the headline beside a product illustration",
+			"Introduce a local business, clinic or venue with a photograph beside the offer",
+			"Pair a landing page's proposition with a short muted product clip"
+		],
+		"synonyms": [
+			"split hero",
+			"hero with image",
+			"two-column hero",
+			"image and text hero",
+			"media hero",
+			"video hero"
+		],
+		"features": [
+			"Asymmetric split: the copy takes five parts and the media seven from the lg breakpoint",
+			"Image or muted looping video, framed with a hairline and the section's one elevation",
+			"Width and height reserve the media's aspect ratio, so nothing shifts as it loads",
+			"Video autoplays only without prefers-reduced-motion, with a pause and play button once script runs",
+			"mediaPosition swaps sides with CSS alone; the copy stays first in reading order",
+			"mediaSlot takes a picture element or an illustration in place of the built-in media"
+		]
+	},
+	"source": {
+		"entry": "source/SplitMediaHero.svelte",
+		"files": ["source/SplitMediaHero.svelte"],
+		"roles": {
+			"source/SplitMediaHero.svelte": "entry"
+		},
+		"suggestedDirectory": "src/lib/components/hero-split-media-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "presentational",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Presentational: renders your headline, copy, links and media exactly as supplied. It does not host, resize, transcode or optimise media, and it ships no images; supply files sized for the column (about 1400 px wide covers a 2x screen). Both actions are ordinary links. Without JavaScript the video shows its poster and does not play.",
+		"example": "<script lang=\"ts\">\n\timport SplitMediaHero from '$lib/components/hero-split-media-01/SplitMediaHero.svelte';\n</script>\n\n<SplitMediaHero\n\teyebrow=\"Riverside Lido\"\n\ttitle=\"Fifty metres of heated water, open all year.\"\n\tdescription=\"Lane swimming from 6:30 every morning and lessons for children from four.\"\n\tprimaryAction={{ label: 'Book a lane', href: '/book' }}\n\tsecondaryAction={{ label: 'See the timetable', href: '/timetable' }}\n\tmedia={{\n\t\ttype: 'image',\n\t\tsrc: '/images/pool.jpg',\n\t\talt: 'The main pool from the gallery, eight lanes with lane ropes.',\n\t\twidth: 1600,\n\t\theight: 1200\n\t}}\n/>",
+		"requiredProps": ["title", "primaryAction"],
+		"limitations": [
+			"Ships no media. The preview's illustrations and clip are preview-only and are not part of the export.",
+			"One image or one video. For art direction (a different crop per breakpoint) pass a picture element through mediaSlot; the slot then owns its own sizing and aspect ratio.",
+			"The image loads eagerly with fetchpriority=\"high\" because a hero image is usually the page's largest paint. Below the fold, pass the image through mediaSlot with loading=\"lazy\" instead.",
+			"The video is muted and has no controls beyond pause and play. It is for short ambient loops, not for anything with speech or sound; use a video player for those.",
+			"Media with a white background may need its own dark version on a dark page; the component cannot recolour an image.",
+			"Light appearance by default. The tokens retone it for a dark or tinted page, but no dark mode is declared or selected automatically."
+		]
+	},
+	"props": [
+		{
+			"name": "title",
+			"type": "string",
+			"required": true,
+			"description": "Headline text, set at display size."
+		},
+		{
+			"name": "primaryAction",
+			"type": "SplitMediaHeroAction",
+			"required": true,
+			"description": "The one filled action: { label, href }."
+		},
+		{
+			"name": "eyebrow",
+			"type": "string",
+			"required": false,
+			"description": "Short label set small and uppercase above the headline. Omitted, no eyebrow renders."
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"required": false,
+			"description": "Supporting paragraph under the headline, held to a readable measure."
+		},
+		{
+			"name": "secondaryAction",
+			"type": "SplitMediaHeroAction",
+			"required": false,
+			"description": "Optional quieter link beside the primary action: { label, href }."
+		},
+		{
+			"name": "media",
+			"type": "SplitMediaHeroMedia",
+			"required": false,
+			"description": "{ type: 'image', src, alt, width, height } or { type: 'video', src, poster, alt, width, height }. Width and height are the file's intrinsic size and reserve its aspect ratio. alt may be empty only when the media is decorative. Omit media and mediaSlot for a text-only hero."
+		},
+		{
+			"name": "mediaPosition",
+			"type": "'start' | 'end'",
+			"required": false,
+			"default": "'end'",
+			"description": "Which side the media takes from the lg breakpoint. Start and end follow the text direction, and the copy always comes first in the DOM."
+		},
+		{
+			"name": "mediaSlot",
+			"type": "Snippet",
+			"required": false,
+			"description": "Replaces the built-in media inside the same frame, for an illustration or a picture element with art direction. The snippet sets its own size."
+		},
+		{
+			"name": "mediaCaption",
+			"type": "string",
+			"required": false,
+			"description": "Short caption set under the media."
+		},
+		{
+			"name": "headingLevel",
+			"type": "1 | 2",
+			"required": false,
+			"default": "1",
+			"description": "1 when the hero opens the page; 2 when the page already has an h1."
+		},
+		{
+			"name": "videoLabels",
+			"type": "{ pause: string; play: string }",
+			"required": false,
+			"default": "{ pause: 'Pause video', play: 'Play video' }",
+			"description": "Accessible names for the video's pause and play button. Translate them with the rest of the page."
+		}
+	],
+	"customization": {
+		"summary": "Change content through props, retone the section through seven --hero-split-media-* CSS variables, and edit Tailwind classes in the source for the column split, spacing or type scale.",
+		"guide": [
+			"Accent: set --hero-split-media-accent and --hero-split-media-on-accent together, keeping on-accent at 4.5:1 or better. The accent fills the primary action and draws focus rings.",
+			"Hover: the primary's hover fill mixes 12% of --hero-split-media-accent-hover-mix into the accent. White (the default) lightens a near-black accent; set #000000 for a mid-tone accent such as the blue and amber palettes, because lightening it lowers contrast with white text.",
+			"Text: --hero-split-media-ink sets the headline and the secondary link; --hero-split-media-muted sets the eyebrow, paragraph and caption. Keep muted at 4.5:1 against your page.",
+			"Media frame: --hero-split-media-frame-radius rounds the frame (16px by default; 0 for square corners) and --hero-split-media-hairline draws the one-pixel edge over the media. The frame's resting fill is mixed from the ink colour, so it follows a retone.",
+			"Dark page retone: ink #fafafa, muted #a1a1aa, hairline rgb(255 255 255 / 0.1), accent #fafafa, on-accent #18181b (all --hero-split-media-*). The black shadow under the frame disappears on dark; the hairline carries the edge.",
+			"Column split: the grid's lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gives the media the larger share. Change both fractions (and the mirrored pair for mediaPosition start) to 1fr for an even split.",
+			"Media: supply width and height from the file itself so the frame reserves the right space. Use object-cover crops; for a different crop on phones, pass a picture element through mediaSlot.",
+			"Video: keep clips short, silent and under a few megabytes, with a poster that works on its own, because reduced-motion visitors see the poster unless they press play.",
+			"Headings: set headingLevel to 2 when the page already has an h1."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--hero-split-media-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".hero-split-media"
+				}
+			},
+			{
+				"key": "onAccent",
+				"publicVariable": "--hero-split-media-on-accent",
+				"localVariable": "--_on-accent",
+				"targets": {
+					"light": ".hero-split-media"
+				}
+			},
+			{
+				"key": "accentHoverMix",
+				"publicVariable": "--hero-split-media-accent-hover-mix",
+				"localVariable": "--_accent-hover-mix",
+				"targets": {
+					"light": ".hero-split-media"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--hero-split-media-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".hero-split-media"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--hero-split-media-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".hero-split-media"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--hero-split-media-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".hero-split-media"
+				}
+			},
+			{
+				"key": "frameRadius",
+				"publicVariable": "--hero-split-media-frame-radius",
+				"localVariable": "--_frame-radius",
+				"targets": {
+					"light": ".hero-split-media"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8",
+						"onAccent": "#ffffff",
+						"accentHoverMix": "#000000"
+					}
+				}
+			},
+			{
+				"id": "amber",
+				"label": "Amber accent",
+				"overrides": {
+					"light": {
+						"accent": "#b45309",
+						"onAccent": "#ffffff",
+						"accentHoverMix": "#000000"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"container": "full-width-section",
+		"wrapper": "preview/Preview.svelte"
+	},
+	"accessibility": {
+		"notes": [
+			"The section is labelled by its headline, which is an h1 by default; set headingLevel to 2 when the page already has one.",
+			"The copy comes before the media in the DOM at every width, so reading and tab order put the headline and actions first. mediaPosition moves the media with CSS only.",
+			"Image alt text comes from you. Describe what the image shows when it carries meaning; pass alt: '' only when it is decoration and the copy already says everything.",
+			"A video with alt text takes it as its accessible name (aria-label); with alt: '' it is hidden from assistive technology. It has no audio track expectation and is always muted.",
+			"The video autoplays only when prefers-reduced-motion is not set, and stops and returns to its poster if the setting is switched on while it plays. With reduced motion, the poster stays until the visitor presses play (WCAG 2.2.2).",
+			"The pause and play button is a 44 px native button whose accessible name swaps between videoLabels.pause and videoLabels.play; it names the video through aria-controls. It appears once JavaScript runs, since without it the video never moves.",
+			"Links and the video button show a two-pixel accent focus ring on :focus-visible only; over media the ring sits on a white band so it shows against any image.",
+			"White on-accent text measures 17.7:1 on the neutral accent (#18181b), 6.7:1 on blue (#1d4ed8) and 5.0:1 on amber (#b45309). The hover fills keep it above 4.5:1: the neutral hover lightens (about 12:1), blue and amber darken (about 7.9:1 and 6.1:1). Muted text (#52525b) measures 7.7:1 on white. Ratios use the WCAG relative-luminance formula.",
+			"The layout uses logical properties and text-start, so it mirrors under dir=\"rtl\"; tracking resets to 0 for right-to-left and CJK text, and CJK headlines keep words whole.",
+			"Element IDs come from $props.id(), so two heroes on one page stay unique."
+		],
+		"knownLimitations": [
+			"Contrast ratios are computed for the shipped palettes only; re-check any changed token (4.5:1 for text, 3:1 for the focus ring).",
+			"The video button sits over the media on a translucent dark fill; over a very dark clip its boundary is the white/15 hairline and the white icon, not the fill.",
+			"The component cannot check that alt text is accurate or that a video is free of flashing content; both are the consumer's responsibility."
+		]
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original",
+		"notes": "The preview's illustrations and video (static/preview-media/hero-split-media-01/) are original drawings made for this preview. They are preview-only and are not exported."
+	}
+}

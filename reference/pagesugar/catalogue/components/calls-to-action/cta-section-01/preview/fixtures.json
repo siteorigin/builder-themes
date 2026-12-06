@@ -1,0 +1,228 @@
+{
+	"$schema": "../../../../schemas/fixtures.schema.json",
+	"schemaVersion": 1,
+	"fixtures": [
+		{
+			"id": "centered",
+			"label": "Centred, two actions",
+			"description": "The default and the thumbnail: the dark band, centred, with a filled primary and a text-link secondary.",
+			"props": {
+				"eyebrow": "Halcyon for teams",
+				"title": "Plan next quarter before this one ends",
+				"description": "Boards, timelines and guest access in one workspace. Starter is free for up to three people; Team is $12 per seat per month.",
+				"primaryAction": {
+					"label": "Start a free Halcyon board",
+					"href": "/signup"
+				},
+				"secondaryAction": {
+					"label": "Compare Halcyon plans",
+					"href": "/pricing"
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "start-aligned",
+			"label": "Start-aligned, one action (dental clinic)",
+			"description": "A site outside software. Start alignment sets the copy on the start edge and the single action opposite it from lg.",
+			"props": {
+				"eyebrow": "Northfield Dental",
+				"title": "Book your next appointment without the phone queue",
+				"description": "Pick a 45-minute check-up and clean online. We are open until 7 pm on Thursdays, and new patients are welcome.",
+				"primaryAction": {
+					"label": "Book a check-up online",
+					"href": "/book"
+				},
+				"align": "start"
+			},
+			"simulated": false
+		},
+		{
+			"id": "with-media",
+			"label": "With media (split)",
+			"description": "Start-aligned with a media snippet: two columns from lg, the media below the copy on phones. The preview supplies a drawn product surface.",
+			"props": {
+				"eyebrow": "Timelines",
+				"title": "See every deadline on one timeline",
+				"description": "Drag a card's bar to move its date, and Halcyon moves the cards that depend on it.",
+				"primaryAction": {
+					"label": "Try Halcyon timelines free",
+					"href": "/signup?view=timeline"
+				},
+				"secondaryAction": {
+					"label": "Read the timelines guide",
+					"href": "/docs/timelines"
+				},
+				"align": "start"
+			},
+			"simulated": false
+		},
+		{
+			"id": "centered-media",
+			"label": "Centred with media",
+			"description": "Centred with a media snippet: the media sits below the copy at every width.",
+			"props": {
+				"eyebrow": "Halcyon for teams",
+				"title": "Your roadmap, where the whole team can see it",
+				"description": "Share a timeline with the people who ask for dates, and stop answering the same question in chat.",
+				"primaryAction": {
+					"label": "Start a free Halcyon board",
+					"href": "/signup"
+				},
+				"secondaryAction": {
+					"label": "Compare Halcyon plans",
+					"href": "/pricing"
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "long-copy",
+			"label": "Long copy",
+			"description": "An 87-character headline and a four-line description. Copy this long is set start-aligned, with the actions opposite it from lg.",
+			"props": {
+				"eyebrow": "Moving from another tool",
+				"title": "Move your whole roadmap into Halcyon this week: boards, timelines, guest seats and notes",
+				"description": "Import cards from a CSV export or connect your existing tracker, and Halcyon keeps each card's owner, due date and status. Your team keeps working on the old board until you switch, and Starter stays free for up to three people.",
+				"primaryAction": {
+					"label": "Import your roadmap into Halcyon",
+					"href": "/import"
+				},
+				"secondaryAction": {
+					"label": "See what the importer keeps",
+					"href": "/docs/import"
+				},
+				"align": "start"
+			},
+			"simulated": false
+		},
+		{
+			"id": "unbroken-label",
+			"label": "Unbroken link label",
+			"description": "A filename in the action labels: the labels wrap anywhere rather than pushing the band wider at 320 px.",
+			"props": {
+				"eyebrow": "Templates",
+				"title": "Start from the Q4 roadmap template",
+				"primaryAction": {
+					"label": "Download halcyon-roadmap-template-q4.csv",
+					"href": "/templates/q4.csv"
+				},
+				"secondaryAction": {
+					"label": "Open halcyon-roadmap-template-q4 in Halcyon",
+					"href": "/templates/q4"
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "single-action",
+			"label": "Single action (bakery)",
+			"description": "Centred, no secondary action: nothing renders in its place.",
+			"props": {
+				"eyebrow": "Harbour Street Bakery",
+				"title": "Order a celebration cake five days ahead",
+				"description": "Choose the sponge, filling and lettering online, then collect it from the shop from 8 am.",
+				"primaryAction": {
+					"label": "Order a cake for collection",
+					"href": "/cakes"
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "plain",
+			"label": "Plain, start-aligned",
+			"description": "band: false. No surface; the section sits on the page and the tokens fall back to the light page defaults.",
+			"props": {
+				"eyebrow": "Guest access",
+				"title": "Bring clients into the board, not the inbox",
+				"description": "Guests see only the cards you share with them, and you choose whether they can comment.",
+				"primaryAction": {
+					"label": "Invite your first guest",
+					"href": "/settings/guests"
+				},
+				"secondaryAction": {
+					"label": "How guest access works",
+					"href": "/docs/guests"
+				},
+				"align": "start",
+				"band": false
+			},
+			"simulated": false
+		},
+		{
+			"id": "plain-centered",
+			"label": "Plain, centred, h3 (community pool)",
+			"description": "band: false, centred, rendered as an h3 under a page heading.",
+			"props": {
+				"eyebrow": "Riverside Community Pool",
+				"title": "Swim lessons for every age, every weekend",
+				"description": "Classes run in groups of six, from first splashes to lengths. The autumn term starts on 4 October.",
+				"primaryAction": {
+					"label": "See lesson times",
+					"href": "/lessons"
+				},
+				"secondaryAction": {
+					"label": "Ask about private lessons",
+					"href": "/contact"
+				},
+				"align": "center",
+				"band": false,
+				"headingLevel": 3
+			},
+			"simulated": false
+		},
+		{
+			"id": "title-only",
+			"label": "Title and one action",
+			"description": "Only the required props: no eyebrow, description, secondary action or media.",
+			"props": {
+				"title": "Start planning with Halcyon",
+				"primaryAction": {
+					"label": "Create a free Halcyon board",
+					"href": "/signup"
+				}
+			},
+			"simulated": false
+		},
+		{
+			"id": "rtl",
+			"label": "Right to left (Arabic)",
+			"description": "Arabic copy under dir=\"rtl\", start-aligned: the actions sit on the left and the arrow points left.",
+			"props": {
+				"eyebrow": "هالسيون للفرق",
+				"title": "خطّط للربع القادم قبل أن ينتهي هذا الربع",
+				"description": "لوحات وجداول زمنية ووصول للضيوف في مساحة عمل واحدة. خطة Starter مجانية لما يصل إلى ثلاثة أشخاص.",
+				"primaryAction": {
+					"label": "ابدأ لوحة مجانية في هالسيون",
+					"href": "/signup"
+				},
+				"secondaryAction": {
+					"label": "قارن خطط هالسيون",
+					"href": "/pricing"
+				},
+				"align": "start"
+			},
+			"simulated": false
+		},
+		{
+			"id": "cjk",
+			"label": "Japanese",
+			"description": "Japanese copy under lang=\"ja\": no display tracking, and the headline wraps at phrase boundaries.",
+			"props": {
+				"eyebrow": "チーム向け Halcyon",
+				"title": "今期が終わる前に、来期の計画を立てましょう",
+				"description": "ボード、タイムライン、ゲストアクセスをひとつのワークスペースに。Starter プランは3人まで無料です。",
+				"primaryAction": {
+					"label": "Halcyon のボードを無料で作成",
+					"href": "/signup"
+				},
+				"secondaryAction": {
+					"label": "Halcyon のプランを比較",
+					"href": "/pricing"
+				}
+			},
+			"simulated": false
+		}
+	]
+}

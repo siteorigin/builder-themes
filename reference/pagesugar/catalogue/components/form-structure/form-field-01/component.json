@@ -1,0 +1,349 @@
+{
+	"$schema": "../../../schemas/component.schema.json",
+	"schemaVersion": 1,
+	"id": "cmp_form_field_01",
+	"slug": "form-field-01",
+	"aliases": [],
+	"title": "Form field",
+	"description": "One form field in the GOV.UK order: label, hint, error, control, optional character count. It wires the ids so the control gets aria-describedby and aria-invalid, and hangs an error rule beside the field.",
+	"version": "1.0.2",
+	"status": "published",
+	"publishedAt": "2026-09-30T17:35:12Z",
+	"updatedAt": "2026-10-02",
+	"editorialOrder": 500,
+	"primaryCategoryId": "form-structure",
+	"additionalCategoryIds": [],
+	"applicability": "shared-ui",
+	"kind": "control",
+	"coverageIds": ["C358", "C359", "C360", "C361"],
+	"tags": [
+		"form",
+		"field",
+		"label",
+		"hint",
+		"help-text",
+		"error",
+		"validation",
+		"input",
+		"textarea",
+		"select",
+		"character-count",
+		"accessibility"
+	],
+	"search": {
+		"useCases": [
+			"Give every input, select and textarea in a sign-up, booking or settings form a label, a hint and an error that screen readers read with the control",
+			"Show a server-side validation message next to the field it belongs to after a form is submitted",
+			"Count characters under a textarea without announcing every keystroke",
+			"Ask a single question on its own page with the label as the page heading"
+		],
+		"synonyms": [
+			"form field",
+			"form group",
+			"form control wrapper",
+			"field wrapper",
+			"form item",
+			"input label",
+			"help text",
+			"hint text",
+			"field error",
+			"validation message",
+			"character count",
+			"FormField"
+		],
+		"features": [
+			"GOV.UK order: label, hint, error, then the control, so a phone keyboard never hides the error",
+			"Ids generated per instance; aria-describedby lists hint, error and limit only when they render",
+			"aria-invalid only while there is an error; the error is prefixed with a visually hidden 'Error:'",
+			"Error shown by words, a mark, a two-pixel control edge and a rule hanging in the start gutter, never colour alone",
+			"Required and optional markers in words, inside the label's accessible name",
+			"Styles a plain input, select or textarea: 16 px text on phones, a drawn select chevron, disabled and read-only",
+			"Character count with a debounced polite announcement, shown only near the limit if you want",
+			"Visually hidden label, label as page heading, and a compact size"
+		]
+	},
+	"source": {
+		"entry": "source/FormField.svelte",
+		"files": [
+			"source/FormField.svelte",
+			"source/parts/FieldLabel.svelte",
+			"source/parts/FieldHint.svelte",
+			"source/parts/FieldError.svelte",
+			"source/parts/FieldCount.svelte",
+			"source/types.ts"
+		],
+		"roles": {
+			"source/FormField.svelte": "entry",
+			"source/parts/FieldLabel.svelte": "component",
+			"source/parts/FieldHint.svelte": "component",
+			"source/parts/FieldError.svelte": "component",
+			"source/parts/FieldCount.svelte": "component",
+			"source/types.ts": "types"
+		},
+		"suggestedDirectory": "src/lib/components/form-field-01"
+	},
+	"compatibility": {
+		"runtime": "svelte",
+		"svelteMajor": 5,
+		"svelteKitMajor": null,
+		"tailwindMajor": 4,
+		"ssr": "supported",
+		"requiresClientJs": false
+	},
+	"integrationLevel": "local-interaction",
+	"dependencies": [],
+	"services": [],
+	"usage": {
+		"summary": "Pass the label, and hint and error when you have them, and render the control in the control snippet by spreading the attributes it receives: id, aria-describedby, aria-invalid, required and the field's control class. The field wires the ids and styles the control; it does not validate values, decide when to show an error, move focus, keep form state, trim text to the count's limit, or group radios and checkboxes (use a fieldset for those).",
+		"example": "<script lang=\"ts\">\n\timport FormField from '$lib/components/form-field-01/FormField.svelte';\n\n\tlet email = $state('');\n\tlet error = $state<string>();\n\n\tfunction submit(event: SubmitEvent) {\n\t\terror = email.includes('@')\n\t\t\t? undefined\n\t\t\t: 'Enter an email address in the correct format, like name@example.com';\n\t\tif (error) event.preventDefault();\n\t}\n</script>\n\n<form method=\"post\" novalidate onsubmit={submit} class=\"grid max-w-md gap-6\">\n\t<FormField label=\"Email address\" hint=\"We send your sign-in link here.\" {error} required>\n\t\t{#snippet control(attributes)}\n\t\t\t<input {...attributes} type=\"email\" name=\"email\" autocomplete=\"email\" bind:value={email} />\n\t\t{/snippet}\n\t</FormField>\n\t<button type=\"submit\">Send sign-in link</button>\n</form>",
+		"requiredProps": ["label", "control"],
+		"limitations": [
+			"The field shows the error you pass; it never validates. Set error after your own validation, usually on submit, and pair it with an error summary at the top of the form.",
+			"The control styling applies only when you spread attributes.class onto a native input, select or textarea. Leave it off, or merge your own classes with it, to style the control yourself.",
+			"The drawn chevron applies to single, unsized selects; multiple and sized selects keep the platform's appearance.",
+			"The count counts what you pass as count.value (rounded to a whole, non-negative number); it does not read the control. Characters beyond the limit are allowed and shown as too many, never trimmed.",
+			"The count's announcement needs the browser; without JavaScript the visible count and the limit still render.",
+			"The error rule hangs 12 px into the start gutter, so a container with overflow hidden needs at least that much padding.",
+			"Not for groups of radios or checkboxes; those need a fieldset and legend."
+		]
+	},
+	"props": [
+		{
+			"name": "label",
+			"type": "string",
+			"required": true,
+			"description": "Visible label text: the question or the name of the value. Always rendered as a <label for> the control."
+		},
+		{
+			"name": "control",
+			"type": "Snippet<[FormFieldControlAttributes]>",
+			"required": true,
+			"description": "Renders the control. Spread the attributes onto it: { id, 'aria-describedby', 'aria-invalid', required, class }."
+		},
+		{
+			"name": "hint",
+			"type": "string | Snippet",
+			"required": false,
+			"description": "Guidance under the label: a format or a constraint, not the label again. A snippet when it holds a link."
+		},
+		{
+			"name": "error",
+			"type": "string",
+			"required": false,
+			"description": "The current validation message. When set, it renders between the hint and the control, the control gets aria-invalid, and a rule hangs beside the field."
+		},
+		{
+			"name": "required",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Passes native required to the control and shows requiredLabel."
+		},
+		{
+			"name": "requiredLabel",
+			"type": "string",
+			"required": false,
+			"default": "'(required)'",
+			"description": "Marker after the label of a required field, inside the accessible name. Set '' when you mark optional fields instead."
+		},
+		{
+			"name": "optionalLabel",
+			"type": "string",
+			"required": false,
+			"description": "Marker after the label of a field that is not required, such as '(optional)'. Omitted, no marker renders."
+		},
+		{
+			"name": "id",
+			"type": "string",
+			"required": false,
+			"description": "The control's id. Generated per instance with $props.id() when omitted or empty; the part ids add -hint, -error and -limit to it, so keep it unique."
+		},
+		{
+			"name": "labelHidden",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Hides the label visually; it stays the control's accessible name. For a search field whose button explains it."
+		},
+		{
+			"name": "labelHeading",
+			"type": "1 | 2",
+			"required": false,
+			"description": "Wraps the label in an <h1> or <h2> at 24 px, for a page that asks one question."
+		},
+		{
+			"name": "size",
+			"type": "'default' | 'compact'",
+			"required": false,
+			"default": "'default'",
+			"description": "default: 40 px controls, 14 px labels, 13 px hints. compact: 36 px controls from sm up, 13 px labels, 12 px hints. Both use 16 px control text below sm (40 px tall there) and at least 44 px on coarse pointers."
+		},
+		{
+			"name": "errorPrefix",
+			"type": "string",
+			"required": false,
+			"default": "'Error:'",
+			"description": "Visually hidden text read before the error. Translate it with the page."
+		},
+		{
+			"name": "errorIcon",
+			"type": "boolean",
+			"required": false,
+			"default": "true",
+			"description": "Shows the warning mark beside the error, level with its first line."
+		},
+		{
+			"name": "count",
+			"type": "FormFieldCount",
+			"required": false,
+			"description": "{ value, max }: characters typed and the limit. Renders the count under the control and adds the limit to aria-describedby."
+		},
+		{
+			"name": "countThreshold",
+			"type": "number",
+			"required": false,
+			"description": "Show the count only once this many characters or fewer remain. Its line is reserved meanwhile, so nothing moves when it appears."
+		},
+		{
+			"name": "countMessages",
+			"type": "Partial<FormFieldCountMessages>",
+			"required": false,
+			"description": "The count's wording: limit(max), remaining(n) and over(n), each returning a sentence. Defaults to English."
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes for the field's root, such as a width or grid placement."
+		}
+	],
+	"customization": {
+		"summary": "Change the words through props and retone the field through eight --form-field-* CSS variables. Hover edges, the placeholder and the disabled fill are mixed from those, so they follow any retone.",
+		"guide": [
+			"Markers: GOV.UK recommends marking optional fields and leaving required ones unmarked. For that, set requiredLabel='' on every required field and optionalLabel='(optional)' on the optional ones. Keep markers in words; an asterisk alone is not read reliably.",
+			"Hints and errors: a hint gives the format or a constraint ('For example, 27 3 1985'), never the label again. An error says what to do ('Enter a date in the past'), not 'Invalid input'.",
+			"Width: the control fills the field. Set the width on the field with class, or on the control by merging classes: <input {...attributes} class=\"{attributes.class} max-w-40\" /> for a date or a postcode.",
+			"Ids: pass id when your own code needs the control's id. The hint, error and limit ids are that id plus -hint, -error and -limit, so keep every id you pass unique on the page. An empty id is treated as none.",
+			"Your own control: spread every attribute except class onto a custom component that forwards them to its input, and style it yourself.",
+			"Accent: --form-field-accent colours the two-pixel focus ring. Keep it 3:1 against the page.",
+			"Error: --form-field-error colours the message, the edge, the rule and a count over its limit. The default is red-700 (6.5:1 on white). On a dark fill use a lighter red such as #f87171.",
+			"Neutrals: --form-field-ink is the label and value, --form-field-muted the hint, marker and count, --form-field-border the control's edge (keep it 3:1), --form-field-hairline the disabled edge, --form-field-surface the control fill.",
+			"Worked retone for a #09090b band: --form-field-accent: #fafafa; --form-field-ink: #fafafa; --form-field-muted: #a1a1aa; --form-field-border: rgb(255 255 255 / 0.4); --form-field-hairline: rgb(255 255 255 / 0.1); --form-field-surface: #18181b; --form-field-error: #f87171; --form-field-color-scheme: dark.",
+			"Density: size='compact' for settings panels and tables; the default for sign-up, booking and checkout forms. Space fields 24 px apart (gap-6) so each hint groups with its own control."
+		],
+		"tokens": [
+			{
+				"key": "accent",
+				"publicVariable": "--form-field-accent",
+				"localVariable": "--_accent",
+				"targets": {
+					"light": ".form-field"
+				}
+			},
+			{
+				"key": "ink",
+				"publicVariable": "--form-field-ink",
+				"localVariable": "--_ink",
+				"targets": {
+					"light": ".form-field"
+				}
+			},
+			{
+				"key": "muted",
+				"publicVariable": "--form-field-muted",
+				"localVariable": "--_muted",
+				"targets": {
+					"light": ".form-field"
+				}
+			},
+			{
+				"key": "hairline",
+				"publicVariable": "--form-field-hairline",
+				"localVariable": "--_hairline",
+				"targets": {
+					"light": ".form-field"
+				}
+			},
+			{
+				"key": "border",
+				"publicVariable": "--form-field-border",
+				"localVariable": "--_border",
+				"targets": {
+					"light": ".form-field"
+				}
+			},
+			{
+				"key": "surface",
+				"publicVariable": "--form-field-surface",
+				"localVariable": "--_surface",
+				"targets": {
+					"light": ".form-field"
+				}
+			},
+			{
+				"key": "error",
+				"publicVariable": "--form-field-error",
+				"localVariable": "--_error",
+				"targets": {
+					"light": ".form-field"
+				}
+			},
+			{
+				"key": "colorScheme",
+				"publicVariable": "--form-field-color-scheme",
+				"localVariable": "--_color-scheme",
+				"targets": {
+					"light": ".form-field"
+				}
+			}
+		]
+	},
+	"styling": {
+		"modes": ["light"],
+		"defaultVariant": "neutral",
+		"variants": [
+			{
+				"id": "neutral",
+				"label": "Neutral",
+				"overrides": {
+					"light": {}
+				}
+			},
+			{
+				"id": "blue",
+				"label": "Blue accent",
+				"overrides": {
+					"light": {
+						"accent": "#1d4ed8"
+					}
+				}
+			}
+		]
+	},
+	"preview": {
+		"fixtures": "preview/fixtures.json",
+		"defaultFixture": "default",
+		"wrapper": "preview/Preview.svelte",
+		"container": "centered"
+	},
+	"accessibility": {
+		"notes": [
+			"The label is a native <label for> the control's id, so clicking it focuses the control and it is the control's accessible name, marker included. With labelHidden it is visually hidden, not removed.",
+			"aria-describedby lists the hint, then the error, then the count's limit sentence, and only those that render; with none, the attribute is absent.",
+			"aria-invalid='true' is set only while error is present; it is never set to 'false'.",
+			"The error is read with the control through aria-describedby and is not a live region, so it is not announced twice. Announce errors on submit with an error summary that links to each field, and move focus there yourself.",
+			"The error carries a visually hidden prefix ('Error:', translate it with errorPrefix), a warning mark, a two-pixel control edge and a rule beside the field, so it never depends on colour.",
+			"The limit sentence is read once with the control, the current count is ordinary text under it, and a polite status repeats the count one second after the value stops changing (cleared first, so the same sentence can be announced again). Nothing is announced on load.",
+			"Disabled and read-only are set on the control by you; the field styles them. Explain in the hint why a disabled value can't change.",
+			"Focus shows a two-pixel ring in the accent, two pixels outside the control's radius. Controls are at least 44 px tall on coarse pointers, and their text is 16 px below the sm breakpoint so iOS does not zoom. In forced-colours mode the edge becomes a real system-colour border."
+		],
+		"knownLimitations": []
+	},
+	"license": {
+		"source": "MIT",
+		"assets": []
+	},
+	"provenance": {
+		"origin": "original"
+	}
+}
