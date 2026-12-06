@@ -103,17 +103,17 @@ describe("Foundation's content", () => {
     expect(startersFor('foundation')[0]).toMatchObject({ id: 'business', kit: true, samples: true });
   });
 
-  it('keeps the sample pictures’ names and descriptions, under a licence that lets sites publish them', () => {
+  it('keeps the sample pictures’ names and descriptions, in the public domain', () => {
     expect(pack('foundation').media!.map((m) => [m.id, m.name, m.alt, m.license])).toEqual([
-      ['hero', 'Hero interior', 'A bright living room with oak furniture and linen curtains', 'LicenseRef-SiteOrigin'],
-      ['studio', 'Studio table', 'Material samples and drawings spread across a studio table', 'LicenseRef-SiteOrigin'],
-      ['kitchen', 'Kitchen', 'A calm kitchen with timber cabinets and a stone worktop', 'LicenseRef-SiteOrigin'],
-      ['bedroom', 'Bedroom', 'A quiet bedroom with soft morning light', 'LicenseRef-SiteOrigin'],
-      ['reading', 'Reading nook', 'A reading corner with an armchair and shelves of books', 'LicenseRef-SiteOrigin'],
-      ['dining', 'Dining room', 'A dining table set beside a tall window', 'LicenseRef-SiteOrigin'],
-      ['person-1', 'Portrait 1', 'Portrait of Hannah Wells', 'LicenseRef-SiteOrigin'],
-      ['person-2', 'Portrait 2', 'Portrait of Marcus Lee', 'LicenseRef-SiteOrigin'],
-      ['person-3', 'Portrait 3', 'Portrait of Sofia Alvarez', 'LicenseRef-SiteOrigin']
+      ['hero', 'Hero interior', 'A bright living room with oak furniture and linen curtains', 'CC0-1.0'],
+      ['studio', 'Studio table', 'Material samples and drawings spread across a studio table', 'CC0-1.0'],
+      ['kitchen', 'Kitchen', 'A calm kitchen with timber cabinets and a stone worktop', 'CC0-1.0'],
+      ['bedroom', 'Bedroom', 'A quiet bedroom with soft morning light', 'CC0-1.0'],
+      ['reading', 'Reading nook', 'A reading corner with an armchair and shelves of books', 'CC0-1.0'],
+      ['dining', 'Dining room', 'A dining table set beside a tall window', 'CC0-1.0'],
+      ['person-1', 'Portrait 1', 'Portrait of Hannah Wells', 'CC0-1.0'],
+      ['person-2', 'Portrait 2', 'Portrait of Marcus Lee', 'CC0-1.0'],
+      ['person-3', 'Portrait 3', 'Portrait of Sofia Alvarez', 'CC0-1.0']
     ]);
   });
 });
