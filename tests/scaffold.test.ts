@@ -180,7 +180,7 @@ describe('a new theme', () => {
     }
     // The defaults helper restates a list's own items from this theme's manifests, changed, with new IDs to come.
     const { defaultItems } = (await import(pathToFileURL(join(theme, 'defaults.ts')).href)) as { defaultItems: (c: string, p: string, f: (item: Record<string, unknown>, i: number) => Record<string, unknown>) => Array<Record<string, unknown>> };
-    const own = def('faq.list').properties.items.default as Array<{ question: string }>;
+    const own = def('faq.list').properties.items.default as unknown as Array<{ question: string }>;
     const restated = defaultItems('faq.list', 'items', (item, i) => ({ answer: `Answer ${i + 1} to ${item.question}` }));
     expect(restated.map((i) => i.question)).toEqual(own.map((i) => i.question));
     expect(restated.map((i) => i.answer)).toEqual(own.map((i, n) => `Answer ${n + 1} to ${i.question}`));
