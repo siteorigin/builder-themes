@@ -167,7 +167,7 @@
 		min-height: 40px;
 		border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 		border-radius: var(--so-radius-pill);
-		font-size: 1rem;
+		font-size: var(--so-text-body-size);
 		color: var(--so-color-brand);
 	}
 	:where(.steps--tone-inverse) .steps__marker {

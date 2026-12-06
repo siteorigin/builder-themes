@@ -633,7 +633,7 @@
 	}
 	/* While the keyboard is on the notice's link, the header scrolls with the page like the rest of it, so the browser
 	   can bring the link into view however long the notice is. */
-	.so-header:where(.so-header--sticky):has(.so-header__notice-action:focus-visible) {
+	.so-header:where(.so-header--sticky:has(.so-header__notice-action:focus-visible)) {
 		position: relative;
 		inset-block-start: 0;
 		/* At once: reduced motion gives every property a moment's transition, and the browser would scroll first. */
@@ -679,6 +679,7 @@
 	.so-header__notice-text {
 		margin-inline: auto;
 		overflow-wrap: anywhere;
+		/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
 		font-size: 0.9rem;
 		font-weight: 500;
 		line-height: 1.4;
@@ -772,6 +773,7 @@
 		overflow-wrap: anywhere;
 		color: inherit;
 		font-family: var(--so-font-display);
+		/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
 		font-size: 1.35rem;
 		font-weight: 520;
 		line-height: 1.2;
@@ -841,19 +843,22 @@
 		border-radius: var(--so-radius-sm);
 		color: color-mix(in srgb, currentColor 72%, transparent);
 	}
-	.so-header__search:where(:hover, [aria-current='page']) {
-		background: color-mix(in srgb, currentColor 6%, transparent);
-		color: inherit;
+	@media (hover: hover) {
+		.so-header__search:where(:hover) {
+			background: color-mix(in srgb, currentColor 6%, transparent);
+			color: inherit;
+		}
 	}
 	.so-header__search:where([aria-current='page']) {
 		background: color-mix(in srgb, currentColor 8%, transparent);
+		color: inherit;
 	}
 	.so-header__search-icon {
 		width: 22px;
 		height: 22px;
 	}
 	/* The colour scheme switch joins the row after it, and sits beside it rather than across the row's spare room. */
-	.so-header__search ~ :global(.so-theme-toggle) {
+	:where(.so-header__search) ~ :global(.so-theme-toggle) {
 		margin-inline-start: 0;
 	}
 
@@ -940,6 +945,7 @@
 		padding-inline: var(--so-header-link-x);
 		border-radius: var(--so-radius-sm);
 		color: color-mix(in srgb, currentColor 72%, transparent);
+		/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
 		font-size: 0.95rem;
 		font-weight: 500;
 		line-height: 1.35;
@@ -1051,10 +1057,13 @@
 	:where(.so-header--plain) .so-header__sub {
 		display: none;
 	}
+	/* design-lint-allow hover-guard selector-weight: without scripts, hover is how a finger opens a submenu too, and the
+	   group's class outweighs the submenu's own display at every size */
 	:where(.so-header--plain) .so-header__group:where(:hover, :focus-within) > .so-header__sub {
 		display: flex;
 	}
-	@media (min-width: 768px) {
+	/* Any pointer that can hover crosses the gap: a mouse on a touch-first tablet included. */
+	@media (min-width: 768px) and (any-hover: hover) {
 		:where(.so-header--plain:not(.so-header--compact)) .so-header__group:where(:hover)::before {
 			content: '';
 			position: absolute;
@@ -1208,6 +1217,7 @@
 			padding-block: var(--so-space-xs);
 			padding-inline: var(--so-space-sm);
 			color: inherit;
+			/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
 			font-size: 1.0625rem;
 		}
 		.so-header__group {
@@ -1250,7 +1260,7 @@
 			padding-inline: var(--so-space-sm);
 			border-radius: var(--so-radius-sm);
 			color: color-mix(in srgb, currentColor 72%, transparent);
-			font-size: 1rem;
+			font-size: var(--so-text-body-size);
 			font-weight: 400;
 		}
 		.so-header__cta {
@@ -1312,6 +1322,7 @@
 		padding-block: var(--so-space-xs);
 		padding-inline: var(--so-space-sm);
 		color: inherit;
+		/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
 		font-size: 1.0625rem;
 	}
 	:where(.so-header--compact) .so-header__group {
@@ -1354,7 +1365,7 @@
 		padding-inline: var(--so-space-sm);
 		border-radius: var(--so-radius-sm);
 		color: color-mix(in srgb, currentColor 72%, transparent);
-		font-size: 1rem;
+		font-size: var(--so-text-body-size);
 		font-weight: 400;
 	}
 	:where(.so-header--compact) .so-header__cta {

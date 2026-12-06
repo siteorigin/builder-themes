@@ -825,7 +825,8 @@
 		direction: ltr;
 	}
 	:where(.so-form__field:dir(rtl)) .so-form__control:where([type='email'], [type='tel'], [type='url']) {
-		text-align: right;
+		/* The control's own direction is left to right, so its end is the right, where the page's text starts. */
+		text-align: end;
 	}
 	/* A file chooser: the browser's button in the form's raised tone, then the name of the file chosen. */
 	.so-form__control:where([type='file']) {
@@ -903,7 +904,7 @@
 	}
 	/* Floated, the legend lays out as an ordinary first line rather than breaking into the group's edge. */
 	.so-form__label:where(legend) {
-		float: left;
+		float: inline-start;
 		width: 100%;
 		padding: 0;
 	}
@@ -1007,7 +1008,7 @@
 		box-shadow: inset 0 0 0 1px var(--so-form-error);
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.so-form__box:where(.so-form__option:active .so-form__toggle + *) {
+		.so-form__box:where(.so-form__option:active .so-form__toggle:not(:disabled) + *) {
 			scale: none;
 		}
 	}

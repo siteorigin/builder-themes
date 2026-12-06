@@ -230,7 +230,7 @@
 			position: relative;
 			isolation: isolate;
 		}
-		:where(.featured-post__card) :global(a.featured-post__title.so-stretched-link)::after {
+		:where(.featured-post__card) :global(a.featured-post__title:where(.so-stretched-link))::after {
 			content: '';
 			position: absolute;
 			inset: 0;

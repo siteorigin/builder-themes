@@ -94,7 +94,7 @@
 	/* The breadcrumb: small and quiet above the eyebrow, each step a link back up, wrapping between steps on a phone. */
 	.intro__breadcrumb {
 		margin-block-end: var(--so-space-sm);
-		font-size: 0.875rem;
+		font-size: var(--so-text-small-size);
 		line-height: 1.5;
 	}
 	.intro__crumbs {
@@ -119,16 +119,18 @@
 		text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
 		text-underline-offset: 0.2em;
 	}
-	.intro__crumb-link:hover {
-		color: inherit;
-		text-decoration-color: currentColor;
-	}
 	.intro__crumb-sep {
 		color: var(--so-color-muted);
 	}
 	:where(.intro--tone-inverse) .intro__crumb-link,
 	:where(.intro--tone-inverse) .intro__crumb-sep {
 		color: var(--so-color-on-inverse);
+	}
+	@media (hover: hover) {
+		.intro__crumb-link:where(:hover) {
+			color: inherit;
+			text-decoration-color: currentColor;
+		}
 	}
 
 	.intro__eyebrow {

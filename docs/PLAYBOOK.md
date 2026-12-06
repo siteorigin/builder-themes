@@ -186,24 +186,36 @@ fixes on its FAQ and pricing grid.
   dependency between components, a property default that another part of the theme reads.
 - `npm run build -- --only <theme>` draws the Insert thumbnails; look at every one.
 
-## Step 10: Capture, check, then review
+## Step 10: Lint, capture, check, then review
 
-1. `npm run capture -- --component <componentId> --theme <theme> --states` renders the defaults, every variant
-   option and every fixture through Builder's real generator, at 360,
+1. `npm run lint:design -- --component <componentId> --theme <theme>` runs DESIGN §7's checks
+   that can be read from the source: literal colours, type sizes and tracking, heavy selectors,
+   hover outside `@media (hover: hover)`, movement without a reduced-motion guard, physical
+   directions, and the counts (space values, weights, radii, and primaries written in the
+   source, which the review still checks state by state). Fix every error, or, where the
+   exception is deliberate, record it in the component's styles with its reason
+   (`/* design-lint-allow <rule>: <reason> */` before the declaration or rule it is for, or
+   `/* design-lint-allow-component <rule>: <reason> */` anywhere in the styles for a count that
+   belongs to no one declaration), so the review reads why rather than filing it again. Read
+   the warnings: they are the review's first questions, and each one fixed or explained saves
+   it a round. `npm test` holds every theme to no errors.
+2. `npm run capture -- --component <componentId> --theme <theme> --states` renders the
+   defaults, every variant option and every fixture through Builder's real generator, at 360,
    768 and 1280 px with hover and keyboard focus on the first visible link or button, into
    `.tmp/captures/<theme>/<componentId>/`. Read its `measurements.json` (horizontal overflow,
    touch targets under 44 px, page height) before claiming any of those from a screenshot.
    States it does not capture (pressed, every tab or step open, reduced motion) are checked in
    the built app.
-2. Run DESIGN §7's measurable checks by hand and fix what they find, or write down why it
-   stays.
-3. Then the design review against DESIGN §7, with §2 House taste as constraints, the captures
+3. Run the rest of DESIGN §7's measurable checks, the ones that need the captures (squint,
+   measure, edge lines, contrast, states, stability), and fix what they find, or write down why
+   it stays.
+4. Then the design review against DESIGN §7, with §2 House taste as constraints, the captures
    and, for a port, the PageSugar thumbnail as the bar to meet or beat. Re-score the final
    round's fixes before ending. `/recursive-design-improvement <theme> --component <componentId>`
    (`.claude/skills/recursive-design-improvement/`) runs this step: it captures the component on its own theme
    and on the other themes' sites (`npm run capture -- --site <theme>`), runs the measurable gates, has Codex
    score each round, and lands one commit.
-4. Pull request into `develop` with the strong move, the before and after captures at 360 and
+5. Pull request into `develop` with the strong move, the before and after captures at 360 and
    1280 px, the PageSugar sources it draws on, any contract change, and any gap filed.
 
 ## When the editor can't do something

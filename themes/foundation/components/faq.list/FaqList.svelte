@@ -161,7 +161,7 @@
 		line-height: var(--so-text-h3-line-height);
 	}
 	:where(.faq__mark) :global(.faq__icon) {
-		font-size: 1rem;
+		font-size: var(--so-text-body-size);
 		color: var(--so-color-muted);
 		transition: color 150ms cubic-bezier(0.2, 0, 0, 1), rotate 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
@@ -186,7 +186,7 @@
 	}
 	/* An open row pulls its answer up by closing the question's bottom padding by the same amount, and starts the
 	   answer below the focus ring (3px offset + 2px line), so the ring never crosses the answer's first line. */
-	.faq__item[open] > .faq__summary {
+	:where(.faq__item[open]) > .faq__summary {
 		padding-block-end: max(0px, calc(var(--so-space-lg) - var(--so-space-md) - 5px));
 	}
 	.faq__answer {
@@ -194,7 +194,7 @@
 		max-width: 30em;
 		color: var(--so-color-muted);
 	}
-	.faq__item[open] > .faq__answer {
+	:where(.faq__item[open]) > .faq__answer {
 		margin-block-start: 5px;
 	}
 	:where(.faq--tone-inverse) .faq__answer {

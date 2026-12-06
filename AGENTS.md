@@ -79,9 +79,10 @@ docs/
   Builder's generated `../runtime/*`, never from another theme.
 - `shared/` holds what the themes' build and this repository's tooling share: the theme contract
   (`core-contract.ts`) and its checks (`portability.ts`), what the Builder requires of a theme it ships
-  (`builder-requirements.ts`), the component folder loader (`components.ts`), fixture lookup (`fixtures.ts`), the
-  release build (`release.ts`, `build.ts`), the scaffolding (`scaffold.ts`) and the foundations sheet
-  (`foundations-sheet.ts`). Nothing in it reaches a release except through a theme's own definitions.
+  (`builder-requirements.ts`), the design lint (`design-lint.ts`), the component folder loader (`components.ts`),
+  fixture lookup (`fixtures.ts`), the release build (`release.ts`, `build.ts`), the scaffolding (`scaffold.ts`) and
+  the foundations sheet (`foundations-sheet.ts`). Nothing in it reaches a release except through a theme's own
+  definitions.
 - `scaffold/components/` holds one plain template for each of Foundation's component IDs (`scaffold/README.md`):
   Foundation's contract with neutral sample text and a rendering with no design, which `npm run new-theme` copies
   into a new theme to be redesigned. `tests/scaffold.test.ts` holds each to Foundation's contract, so a change to a
@@ -129,6 +130,7 @@ npx playwright install chromium        # once, for preview thumbnails
 npm run build                          # every theme, with thumbnails drawn by the Builder's real generator
 npm run build -- --only foundation     # one theme
 npm run build:fast                     # no thumbnails: format and validation only
+npm run lint:design -- --component hero.split --theme foundation   # DESIGN.md's mechanical checks (one, a theme, or all)
 npm run capture -- --component hero.split                     # review captures at 360/768/1280
 npm run capture -- --component hero.split --theme <theme>     # another theme's component
 npm run capture -- --component hero.split --theme <theme> --site foundation   # on another theme's site
