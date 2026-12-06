@@ -1,0 +1,418 @@
+{
+	"componentId": "blog.posts",
+	"contractVersion": 1,
+	"name": "Posts",
+	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, in the layout you choose: Standard, Image left, Image right, Alternating, Grid, Masonry, Featured first or Text only. Each entry shows its title (its link) and, as you choose, its featured image, categories, date, author, excerpt and a Read more cue. Choose a category or tag, and how many to show. Use for a “Latest articles” strip, a list of recent posts, a blog index or “Related posts”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"category": "content",
+	"tags": [
+		"blog",
+		"posts",
+		"articles",
+		"latest",
+		"recent",
+		"news",
+		"journal",
+		"feed",
+		"collection",
+		"entries",
+		"case studies",
+		"related posts",
+		"latest articles",
+		"latest posts",
+		"recent posts",
+		"post grid",
+		"post list",
+		"grid",
+		"cards",
+		"list",
+		"compact",
+		"headlines",
+		"archive",
+		"masonry",
+		"featured first",
+		"text only"
+	],
+	"icon": "layout-grid",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Latest articles"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"collection": {
+			"type": "string",
+			"label": "Collection",
+			"default": "",
+			"description": "The collection’s ID, such as \"posts\". Empty: the blog, or on an entry’s page, that entry’s collection.",
+			"group": "Entries shown"
+		},
+		"category": {
+			"type": "string",
+			"label": "Category",
+			"default": "",
+			"description": "Only entries in this category, by its name or ID. Empty: every category.",
+			"group": "Entries shown"
+		},
+		"tag": {
+			"type": "string",
+			"label": "Tag",
+			"default": "",
+			"description": "Only entries with this tag, by its name or ID. Empty: every tag.",
+			"group": "Entries shown"
+		},
+		"count": {
+			"type": "number",
+			"label": "Number of entries",
+			"default": 3,
+			"min": 1,
+			"max": 24,
+			"description": "The most entries shown, newest first.",
+			"group": "Entries shown"
+		},
+		"columns": {
+			"type": "enum",
+			"label": "Columns",
+			"default": "3",
+			"options": [
+				{
+					"value": "2",
+					"label": "Two"
+				},
+				{
+					"value": "3",
+					"label": "Three"
+				},
+				{
+					"value": "4",
+					"label": "Four"
+				}
+			],
+			"description": "How many columns on a wide screen, for Grid, Masonry and Featured first. Fewer where the section is narrow.",
+			"group": "Layout options"
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Layout default"
+				},
+				{
+					"value": "16/9",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "3/2",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "4/3",
+					"label": "Classic (4:3)"
+				},
+				{
+					"value": "1/1",
+					"label": "Square (1:1)"
+				},
+				{
+					"value": "3/4",
+					"label": "Portrait (3:4)"
+				}
+			],
+			"description": "The shape every featured image is cropped to. Layout default: wide for Standard, landscape for the others. Masonry keeps each picture's own shape, and Text only shows none.",
+			"group": "Layout options"
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"label": "Excerpt",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showDate": {
+			"type": "boolean",
+			"label": "Date",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showAuthor": {
+			"type": "boolean",
+			"label": "Author",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showCategories": {
+			"type": "boolean",
+			"label": "Categories",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showReadMore": {
+			"type": "boolean",
+			"label": "Read more",
+			"default": false,
+			"description": "A “Read more” link under each entry, to the same page as its title.",
+			"group": "Each entry shows"
+		},
+		"readMoreLabel": {
+			"type": "string",
+			"label": "Read more wording",
+			"default": "Read more",
+			"group": "Each entry shows"
+		},
+		"items": {
+			"type": "list",
+			"label": "Entries",
+			"itemLabel": "Entry",
+			"fields": {
+				"pageLink": {
+					"type": "link",
+					"label": "Entry",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": ""
+				},
+				"date": {
+					"type": "string",
+					"label": "Date",
+					"default": ""
+				},
+				"dateLabel": {
+					"type": "string",
+					"label": "Date as shown",
+					"default": ""
+				},
+				"byline": {
+					"type": "string",
+					"label": "Author",
+					"default": ""
+				},
+				"excerpt": {
+					"type": "string",
+					"label": "Excerpt",
+					"default": "",
+					"multiline": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Featured image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"category": {
+					"type": "string",
+					"label": "Category",
+					"default": ""
+				}
+			},
+			"default": [],
+			"max": 24,
+			"titleField": "title",
+			"min": 0,
+			"feed": "entries"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"readMoreLabel"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Entries",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"gap",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"cardImage": {
+			"nodeId": "cardImage",
+			"label": "Card image",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"cardCategory": {
+			"nodeId": "cardCategory",
+			"label": "Category",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardTitle": {
+			"nodeId": "cardTitle",
+			"label": "Card title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardMeta": {
+			"nodeId": "cardMeta",
+			"label": "Date and author",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Card excerpt",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardReadMore": {
+			"nodeId": "cardReadMore",
+			"label": "Read more",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "grid",
+			"options": {
+				"standard": {
+					"label": "Standard"
+				},
+				"image-left": {
+					"label": "Image left"
+				},
+				"image-right": {
+					"label": "Image right"
+				},
+				"alternating": {
+					"label": "Alternating"
+				},
+				"grid": {
+					"label": "Grid"
+				},
+				"masonry": {
+					"label": "Masonry"
+				},
+				"featured": {
+					"label": "Featured first"
+				},
+				"text": {
+					"label": "Text only"
+				}
+			}
+		}
+	}
+}

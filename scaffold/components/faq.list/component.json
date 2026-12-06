@@ -1,0 +1,255 @@
+{
+	"componentId": "faq.list",
+	"contractVersion": 1,
+	"name": "FAQ",
+	"description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications.",
+	"category": "conversion",
+	"tags": [
+		"faq",
+		"questions",
+		"answers",
+		"accordion",
+		"help",
+		"support",
+		"syllabus",
+		"curriculum",
+		"itinerary",
+		"specifications"
+	],
+	"icon": "circle-question-mark",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "A heading for this section",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A sentence or two that introduces this section and says who it is for.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Items",
+			"itemLabel": "Item",
+			"fields": {
+				"question": {
+					"type": "string",
+					"label": "Heading",
+					"default": "Question?",
+					"required": true,
+					"sampleDefault": true
+				},
+				"answer": {
+					"type": "richtext",
+					"label": "Content",
+					"default": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Answer."
+								}
+							]
+						}
+					],
+					"codeForm": "blocks",
+					"required": true,
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"question": "First question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the first question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Second question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the second question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Third question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the third question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Fourth question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the fourth question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Fifth question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the fifth question."
+								}
+							]
+						}
+					]
+				}
+			],
+			"max": 30,
+			"titleField": "question",
+			"sampleDefault": true
+		},
+		"structuredData": {
+			"type": "boolean",
+			"label": "Include in FAQ structured data",
+			"default": true,
+			"description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.question",
+		"items.answer"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Item",
+			"styleControls": [
+				"background",
+				"border",
+				"radius"
+			],
+			"list": "items"
+		},
+		"question": {
+			"nodeId": "question",
+			"label": "Item heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"answer": {
+			"nodeId": "answer",
+			"label": "Item content",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

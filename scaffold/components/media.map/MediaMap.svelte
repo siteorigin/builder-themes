@@ -1,0 +1,65 @@
+<script>
+	/**
+	 * Map, plain: an eyebrow, a heading and supporting copy, then one place on an OpenStreetMap or Google Maps map in the
+	 * site's runtime map frame, with its address and a link to directions. It keeps the contract and carries no design:
+	 * redesign it in the theme's own language.
+	 *
+	 * The frame shows a placeholder with a Show map button that names the place and the provider, and loads the
+	 * provider's map only when a visitor presses it; the directions link works without it. Settings that name no place
+	 * show no map.
+	 */
+	import { has } from '../runtime/util.js';
+	import MapFrame from '../runtime/MapFrame.svelte';
+
+	let {
+		eyebrow = '',
+		heading = 'Find us',
+		headingLevel = 'h2',
+		lead = '',
+		provider = 'openstreetmap',
+		address = '',
+		latitude = '',
+		longitude = '',
+		title = '',
+		variant_tone = 'default',
+		so_text,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+</script>
+
+<section
+	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="map-section__eyebrow">{eyebrow}</p>{/if}
+	{#if has(heading)}
+		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class="map-section__heading">{heading}</svelte:element>
+	{/if}
+	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="map-section__lead">{lead}</p>{/if}
+	<MapFrame {provider} {address} {latitude} {longitude} {title} class="map-section__map" />
+</section>
+
+<style>
+	/*
+	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
+	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
+	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
+	 * the theme's to design.
+	 */
+	:where(.map-section--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	:where(.map-section--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+	:where(.map-section--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+</style>

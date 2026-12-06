@@ -1,0 +1,298 @@
+{
+	"componentId": "shop.product-details",
+	"contractVersion": 1,
+	"name": "Product details",
+	"description": "One product’s own section: gallery, options, price, quantity, add to cart and description, which follow the options a visitor chooses. Use the built-in arrangement, or your own blocks in its two columns.",
+	"category": "commerce",
+	"tags": [
+		"shop",
+		"shopify",
+		"product",
+		"product page",
+		"variants",
+		"add to cart",
+		"ecommerce"
+	],
+	"icon": "package",
+	"properties": {
+		"product": {
+			"type": "shopify",
+			"label": "Product",
+			"bindingKind": "product",
+			"default": null,
+			"description": "Empty: the product the page’s address names."
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"optionStyle": {
+			"type": "enum",
+			"label": "Options as",
+			"default": "buttons",
+			"options": [
+				{
+					"value": "buttons",
+					"label": "Buttons"
+				},
+				{
+					"value": "dropdowns",
+					"label": "Dropdowns"
+				},
+				{
+					"value": "swatches",
+					"label": "Swatches"
+				}
+			],
+			"group": "Built-in arrangement"
+		},
+		"showVendor": {
+			"type": "boolean",
+			"label": "Show vendor",
+			"default": false
+		},
+		"showThumbnails": {
+			"type": "boolean",
+			"label": "Show thumbnails",
+			"default": true,
+			"group": "Built-in arrangement"
+		},
+		"showQuantity": {
+			"type": "boolean",
+			"label": "Show quantity",
+			"default": true,
+			"group": "Built-in arrangement"
+		},
+		"showDescription": {
+			"type": "boolean",
+			"label": "Show description",
+			"default": true
+		},
+		"buttonLabel": {
+			"type": "string",
+			"label": "Add to cart label",
+			"default": "",
+			"group": "Built-in arrangement",
+			"description": "Empty: the site’s own wording."
+		},
+		"emptyMessage": {
+			"type": "string",
+			"label": "Nothing found message",
+			"default": "",
+			"group": "Messages",
+			"description": "Empty: the site’s own wording."
+		},
+		"loadingMessage": {
+			"type": "string",
+			"label": "Loading message",
+			"default": "",
+			"group": "Messages",
+			"description": "Empty: the site’s own wording."
+		},
+		"errorMessage": {
+			"type": "string",
+			"label": "Could not load message",
+			"default": "",
+			"group": "Messages",
+			"description": "Empty: the site’s own wording."
+		},
+		"retryLabel": {
+			"type": "string",
+			"label": "Try again button",
+			"default": "",
+			"group": "Messages",
+			"description": "Empty: the site’s own wording."
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"gallery": {
+			"nodeId": "gallery",
+			"label": "Gallery",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Main image",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"background"
+			]
+		},
+		"thumbnail": {
+			"nodeId": "thumbnail",
+			"label": "Thumbnail",
+			"styleControls": [
+				"border",
+				"radius"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"vendor": {
+			"nodeId": "vendor",
+			"label": "Vendor",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"options": {
+			"nodeId": "options",
+			"label": "Options",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"option": {
+			"nodeId": "option",
+			"label": "Option value",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"purchase": {
+			"nodeId": "purchase",
+			"label": "Purchase area",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"button": {
+			"nodeId": "button",
+			"label": "Add to cart button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"slots": {
+		"gallery": {
+			"label": "Gallery column",
+			"description": "Shown with your own gallery or your own blocks."
+		},
+		"details": {
+			"label": "Details column",
+			"description": "Between the title and the description: after the built-in controls, or in place of them with your own blocks."
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"content": {
+			"label": "Arrangement",
+			"prop": "variant_content",
+			"default": "built-in",
+			"options": {
+				"built-in": {
+					"label": "Built in"
+				},
+				"own-gallery": {
+					"label": "Your own gallery"
+				},
+				"blocks": {
+					"label": "Your own blocks"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "split",
+			"options": {
+				"split": {
+					"label": "Side by side"
+				},
+				"stacked": {
+					"label": "Stacked"
+				}
+			}
+		}
+	}
+}

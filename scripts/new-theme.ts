@@ -1,7 +1,8 @@
 /**
  * Start a new theme: `themes/<id>/` from Foundation's tokens, base stylesheet, contrast pairs and fonts (so it meets
- * the theme contract from its first build), its own copies of Foundation's header and footer, and the content folders,
- * registered among the private themes in `themes/index.ts`.
+ * the theme contract from its first build), every one of Foundation's component IDs as a plain template to redesign
+ * (scaffold/README.md), its content, defaults and assistant examples wired into the pack, all empty, registered among
+ * the private themes in `themes/index.ts`.
  *
  *   npm run new-theme -- <id> "<Name>"                     a private theme
  *   npm run new-theme -- <id> "<Name>" --license MIT        another licence for its components (SPDX; one the
@@ -16,5 +17,7 @@ if (!id || !name) {
   console.error('Usage: npm run new-theme -- <id> "<Name>" [--license <SPDX>]');
   process.exit(1);
 }
-for (const file of newTheme(process.cwd(), id, name, { license })) console.log(`  ${file}`);
-console.log(`Created ${name}. Next: npm run new-component -- ${id} <componentId>, then npm run build:fast and npm test.`);
+const written = newTheme(process.cwd(), id, name, { license });
+for (const file of written) console.log(`  ${file}`);
+const components = written.filter((f) => f.endsWith('/') && f.includes('/components/')).length;
+console.log(`Created ${name} with ${components} plain components to redesign. Next: npm run build:fast, npm test, then npm run capture -- --component <componentId> --theme ${id}.`);

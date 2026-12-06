@@ -1,0 +1,290 @@
+{
+	"componentId": "tabs.showcase",
+	"contractVersion": 1,
+	"name": "Tabbed showcase",
+	"description": "Two to six tabs, each opening an image, a heading, rich text and an optional action.",
+	"category": "content",
+	"tags": [
+		"tabs",
+		"tabbed",
+		"showcase",
+		"services",
+		"features",
+		"process",
+		"steps",
+		"switcher",
+		"product tour"
+	],
+	"icon": "layout-panel-top",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "A heading for this section",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A sentence or two that introduces this section and says who it is for.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"tabIcons": {
+			"type": "boolean",
+			"label": "Show tab icons",
+			"default": true,
+			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given."
+		},
+		"tabs": {
+			"type": "list",
+			"label": "Tabs",
+			"itemLabel": "Tab",
+			"titleField": "label",
+			"description": "Two to six. The first tab is open when the page loads.",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Tab label",
+					"default": "Tab",
+					"sampleDefault": true
+				},
+				"icon": {
+					"type": "icon",
+					"label": "Tab icon",
+					"default": "sparkles",
+					"description": "Shown before the tab's label when Show tab icons is on."
+				},
+				"heading": {
+					"type": "string",
+					"label": "Heading",
+					"default": "What this tab covers",
+					"sampleDefault": true
+				},
+				"copy": {
+					"type": "richtext",
+					"label": "Text",
+					"default": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						}
+					],
+					"codeForm": "blocks",
+					"sampleDefault": true
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"image": {
+					"type": "image",
+					"label": "Image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "First tab",
+					"icon": "pen-tool",
+					"heading": "What the first tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the first tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Second tab",
+					"icon": "hammer",
+					"heading": "What the second tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the second tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Third tab",
+					"icon": "shield-check",
+					"heading": "What the third tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the third tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"min": 2,
+			"max": 6,
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"tabs.label",
+		"tabs.heading",
+		"tabs.copy",
+		"tabs.actionLabel",
+		"tabs.image"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Tab list",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"panels": {
+			"nodeId": "panels",
+			"label": "Panels",
+			"styleControls": [
+				"background",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"fullListingOnly": true
+}
