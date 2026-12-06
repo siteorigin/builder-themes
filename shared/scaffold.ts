@@ -2,7 +2,7 @@
  * Scaffolding for new themes and components (`npm run new-theme`, `npm run new-component`). Each writes a small,
  * working starting point that follows the theme contract and docs/SVELTE.md, ready to be restyled and filled in.
  */
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PACK_ID_RE } from '@catalogue/pack';
 
@@ -53,7 +53,8 @@ export function newTheme(root: string, id: string, name: string, opts: { license
   if (!PACK_ID_RE.test(id)) throw new Error(`"${id}" is not a theme ID: lowercase letters, digits and hyphens, starting with a letter.`);
   if (!name.trim()) throw new Error('Give the theme a name.');
   const dir = join(root, 'themes', id);
-  if (existsSync(dir)) throw new Error(`themes/${id} already exists.`);
+  // The `/new-theme` skill writes the theme's brief before it scaffolds: a folder holding only that is a theme to start.
+  if (existsSync(dir) && readdirSync(dir).some((f) => f !== 'BRIEF.md')) throw new Error(`themes/${id} already exists.`);
   // `./<id>` must reach the new folder, not a module of the same name beside it (themes/bundled.ts).
   if (existsSync(`${dir}.ts`)) throw new Error(`"${id}" would clash with themes/${id}.ts: choose another ID.`);
   const index = join(root, 'themes', 'index.ts');

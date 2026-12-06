@@ -83,6 +83,18 @@ describe('new-theme and new-component', () => {
     expect(THEMES.map((t) => t.id)).toEqual(['fonts', 'quiet']);
   });
 
+  it("starts a theme in a folder that holds only its brief, keeping the brief, and refuses one that holds more", () => {
+    const root = stage();
+    mkdirSync(join(root, 'themes', 'quiet'));
+    writeFileSync(join(root, 'themes', 'quiet', 'BRIEF.md'), '# Quiet\n');
+    expect(newTheme(root, 'quiet', 'Quiet')).toContain('themes/quiet/pack.ts');
+    expect(readFileSync(join(root, 'themes', 'quiet', 'BRIEF.md'), 'utf8')).toBe('# Quiet\n');
+    mkdirSync(join(root, 'themes', 'loud'));
+    writeFileSync(join(root, 'themes', 'loud', 'BRIEF.md'), '# Loud\n');
+    writeFileSync(join(root, 'themes', 'loud', 'tokens.ts'), '');
+    expect(() => newTheme(root, 'loud', 'Loud')).toThrow(/already exists/);
+  });
+
   it('refuses a taken theme ID, a bad ID, and a component that exists', () => {
     const root = stage();
     expect(() => newTheme(root, 'foundation', 'Again')).toThrow(/already exists/);
