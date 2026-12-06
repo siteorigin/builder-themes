@@ -156,6 +156,11 @@ landed as one commit{ and a pull request into develop | on {branch} (--no-pr)}, 
    is `RDI_BLOCKED` with `codex login` as the fix.
 8. **The standard**: `bash "${CLAUDE_SKILL_DIR}/scripts/design-standard.sh" .tmp/rdi/<slug>/standard.md`. Record the
    `design_md` blob sha.
+9. **Fixtures.** A component under review needs a filled-in case: its defaults leave pictures unset and actions empty,
+   so on their own they show the reviewer an Insert state and nothing else. When the component has no `fixtures.json`
+   (or none with its pictures set), write one before the baseline capture, in the shape its siblings use: one filled
+   case on the theme's own sample pictures (`@media:<id>`), then the stress cases (long copy, the most items, `rtl`,
+   `cjk`, another tone or layout). No invented proof in them. They are part of the subject's commit.
 
 Print:
 
@@ -230,8 +235,9 @@ A `stood in as no-ops` note means a runtime helper the pinned Builder does not g
 it would have drawn is missing from those captures. Record it in the ledger, and never score its absence as a design
 defect.
 
-Then build the round's sheets with `sheet.sh` from the same files round 1 used (`references/matrix.md`), and **read
-the images yourself** before the review: you are the one who implements.
+Then build the round's attachment set with the run's `attach.sh <N>` (`references/matrix.md`: the same files every
+round; `sheet.sh` tiles, `slice.mjs` cuts a long page into parts), and **read the images yourself** before the review:
+you are the one who implements.
 
 ### 4b — Gate (`gating`)
 

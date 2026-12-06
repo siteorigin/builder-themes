@@ -39,13 +39,18 @@ An outer pass is one diagnosis of the parent, then fixes at every level it names
    and a component never hard-codes a colour, face, size or tracking to dodge a token.
 
 3. **Fix the content.** Verified `content` findings next: a page's section order, a tone that repeats, copy that is
-   vague or invents proof. These are the kit's and the layouts' files, never a component's.
+   vague or invents proof. These are the kit's and the layouts' files, never a component's. A page layout can be
+   shared (`grep -n "layout: '" themes/<theme>/kits/*.ts`): a fix that is right for every kit using it goes in the
+   layout; one that is right only for this kit (copy that names its offer) goes in the kit, as that page's own
+   sections (`kitPage({...}, (b) => [...])` in place of `layout:`), so another kit's page is not rewritten in this
+   kit's voice. A component default that invents proof is fixed in the component's manifest, where every kit gets it.
 
 4. **Descend into the weakest child.** Take the component with the biggest deduction in the score tree (or, when a
    page's deduction belongs to no single component, the page's biggest component finding). Run a **component-scope
    loop** on it, exactly as `/recursive-design-improvement <theme> --component <id>` would, with its own hosts, rounds
-   and bar, its own round folders under the parent's run folder (`<run>/child-<id>/r01/`) and its own rows in the
-   ledger. It makes no commit of its own: its changes stay in the tree and land in the parent's one commit.
+   and bar, in its own run folder and ledger (`.tmp/rdi/<theme>-component-<id>/`, so it resumes like any component
+   run), with a line in the parent's ledger pointing to it. It makes no commit of its own: its changes stay in the
+   tree and land in the parent's one commit. Its fixtures come first (SKILL.md Step 0.9).
    Then the next weakest, up to **8 children** a pass.
 
 5. **Re-score the parent.** Recapture every page and run the page review again: the second round of the parent. Its

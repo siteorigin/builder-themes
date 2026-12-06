@@ -59,15 +59,19 @@ Spend in this order:
 For a **family**, each component gets its row of a sheet (default 1280, default 360, its strongest fixture, its host
 captures), 3 to 5 components a sheet, so a family of twelve is one call.
 
-For a **kit**, each page at 1280 as a single image (cut at 2400 px by `sheet.sh --max-height` when it is longer, with the
-rest in a second tile), each page at 360 tiled 3 to a sheet, and the variation's pages at 1280 tiled 3 to a sheet.
+For a **kit**, each page at 1280 cut by `slice.mjs` into parts of 1800 px (overlapping by 120, so a section on a cut
+is whole in one of them), each a single image the reviewer reads at full size; each page at 360 cut the same way and
+tiled 6 parts to a sheet; Home in the variation as parts; and every page in the variation tiled into one overview sheet.
+A five-page kit is about twenty images.
 
 For a **theme**, the showcase's Home and every other page at 1280 in sheets of 3, each kit's Home at 1280 and 360, the
 foreign captures' `default--1280` tiled 12 to a sheet, and the Insert thumbnails from
 `dist/packs/<theme>/previews/` (`npm run build -- --only <theme>`) tiled 12 to a sheet, worst first once known.
 
 Write the set into the ledger: each image's path, its label (the name the reviewer cites), and why it made the cut, and
-one line for what was left out.
+one line for what was left out. Then write the commands that build it into `<run>/attach.sh <round>`, printing the
+paths in attachment order, so every round rebuilds the same set from its own captures and the prompt's image list
+stays true.
 
 ## Labels
 
