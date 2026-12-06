@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { BUNDLED_PACK_IDS } from '@catalogue/pack';
 import { ADOPTED_COMPONENTS, BUNDLED_THEMES, FOUNDATION_ALT_PACK, FOUNDATION_PACK, PRIVATE_THEMES, THEMES } from '@themes/index';
 import { componentFolder } from '../shared/fixtures';
+import { readJson } from '../shared/components';
 import { loadedRelease } from './helpers/release';
 import { componentOf, contract } from './helpers/contract';
 
@@ -104,7 +105,7 @@ describe('themes', () => {
         const svelte = readdirSync(dir!).find((f) => f.endsWith('.svelte'))!;
         expect(readFileSync(join(dir!, svelte), 'utf8'), `${t.id}: ${c.componentId}`).toBe(c.source);
         if (!existsSync(join(dir!, 'fixtures.json'))) continue;
-        const fixtures = JSON.parse(readFileSync(join(dir!, 'fixtures.json'), 'utf8')) as Record<string, { variants?: Record<string, string> }>;
+        const fixtures = readJson(join(dir!, 'fixtures.json')) as Record<string, { variants?: Record<string, string> }>;
         for (const [name, f] of Object.entries(fixtures))
           for (const [axis, option] of Object.entries(f.variants ?? {})) expect(c.variantAxes?.[axis]?.options[option], `${t.id}: ${c.componentId} ${name} ${axis}=${option}`).toBeDefined();
         checked++;

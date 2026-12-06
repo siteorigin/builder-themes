@@ -27,7 +27,7 @@ export async function releaseOf(authored: AuthoredPack, root: string): Promise<{
  */
 export function releaseFailure(authored: AuthoredPack, error: unknown): string {
   const message = error instanceof Error ? error.message : String(error);
-  const named = message.replace(/\bcomponents\.(\d+)\b/g, (at, index: string) => {
+  const named = message.replace(/(?<=malformed at )components\.(\d+)\b/, (at, index: string) => {
     const componentId = authored.components[Number(index)]?.componentId;
     return componentId ? `${at} (${componentId})` : at;
   });
