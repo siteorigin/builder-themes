@@ -112,10 +112,10 @@ it leaves out keeps the theme's value. Every pair in the theme's `contrast.ts` m
 ## Sample pictures
 
 Pictures live in `media/` with an `index.ts` listing each one: `id`, `src` (the file's absolute path, from
-`import.meta.url`), `name`, `alt` and `license`, plus `attribution` where the licence asks for one. A licence must
-let sites publish the picture: an SPDX ID such as `CC0-1.0`, or `LicenseRef-SiteOrigin` for SiteOrigin's own
-(Foundation's are original and fictional; `media/NOTICE.md` is their grant). No picture of a real person or a real
-client's work presented as such. The build makes each one `media/<id>.webp`, at most 2400 pixels a side.
+`import.meta.url`), `name`, `alt` and `license`. Every bundled theme's pictures are original, fictional and
+AI-generated, and dedicated to the public domain: `license` is always `CC0-1.0`, and the Builder refuses a bundled
+theme's picture under any other licence, so the one notice it gives exported sites (Foundation's `media/NOTICE.md`)
+stays true for all of them. No picture of a real person or a real place, or of a real client's work presented as such. The build makes each one `media/<id>.webp`, at most 2400 pixels a side.
 
 Fixtures (`components/<id>/fixtures.json`) show the same pictures as `"@media:<id>"`.
 

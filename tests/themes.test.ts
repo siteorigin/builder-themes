@@ -38,6 +38,8 @@ describe('themes', () => {
     // The Builder ships exactly these, in this order (its first non-fixture is the default theme).
     expect(BUNDLED_THEMES.map((t) => t.id)).toEqual(BUNDLED_PACK_IDS);
     expect(BUNDLED_THEMES.filter((t) => !t.devOnly).every((t) => t.license === 'MIT-0')).toBe(true);
+    // The Builder refuses a bundled theme's sample picture under any other licence: one public-domain notice covers them all.
+    for (const t of BUNDLED_THEMES) for (const m of t.media ?? []) expect(m.license, `${t.id}: ${m.id}`).toBe('CC0-1.0');
     expect(PRIVATE_THEMES.some((t) => t.devOnly)).toBe(false);
   });
 

@@ -1,12 +1,12 @@
 /**
- * Foundation's sample pictures: original, fictional photographs made for SiteOrigin Builder (see NOTICE.md), shown by
+ * Foundation's sample pictures: original, fictional, AI-generated photographs in the public domain (see NOTICE.md), shown by
  * its site kits, layouts and patterns through `sampleImage('<id>')`. The build makes each into `media/<id>.webp`.
  */
 import { fileURLToPath } from 'node:url';
 import type { PackMediaSource } from '@catalogue/pack';
 
-/** Free to use, change and publish in websites made with SiteOrigin Builder (NOTICE.md). */
-const LICENSE = 'LicenseRef-SiteOrigin';
+/** Public domain (NOTICE.md): the only licence the Builder accepts for a bundled theme's sample picture. */
+const LICENSE = 'CC0-1.0';
 
 const photo = (id: string, file: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${file}`, import.meta.url)), name, alt, license: LICENSE });
 
