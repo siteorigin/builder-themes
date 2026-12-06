@@ -50,6 +50,9 @@ describe('reading a stylesheet', () => {
     expect(lintComponent(`<!-- <style>.ghost { color: #fff; }</style> -->\n${component('.demo { color: var(--so-color-text); }')}`)).toEqual([]);
     expect(rules('.demo::before { content: "</style>"; color: #fff; }')).toEqual(['literal-colour']);
     expect(rules('.demo:where(.tag\\() { color: currentColor; }\n.demo__x { font-size: 12px; }')).toEqual(['literal-font-size']);
+    // A comment beside the colon is neither property nor value; a comment in a string is text.
+    expect(rules('.demo { font-size/**/: 12px; }\n.demo__x { font-size /* a: b */ : 12px !important; }')).toEqual(['literal-font-size', 'literal-font-size']);
+    expect(rules('.demo::before { content: "/* design-lint-allow nothing */"; }')).toEqual([]);
   });
 
   it('reads a var() without its fallback', () => {
@@ -69,6 +72,9 @@ describe('reading a stylesheet', () => {
     expect(specificity('.a:where([data-note=")#face"])')).toEqual([0, 1]);
     expect(specificity('.a[data-note="].x"]')).toEqual([0, 2]);
     expect(specificity(':where([data-note="("]) .a.b')).toEqual([0, 2]);
+    expect(specificity('.a:has(.b, #c)')).toEqual([1, 1]);
+    expect(specificity(':nth-child(2 of .a, .b.c)')).toEqual([0, 3]);
+    expect(specificity(':nth-child(2n + 1)')).toEqual([0, 1]);
   });
 
   it('reports a finding’s line and column', () => {
@@ -87,6 +93,7 @@ describe('the rules', () => {
     expect(only('literal-colour', '.demo { background: linear-gradient(hsl(20 10% 90%), transparent); }')).toHaveLength(1);
     expect(only('literal-colour', '.demo { color: oklch(0.6 0.1 250); }')).toHaveLength(1);
     expect(only('literal-colour', '.demo { background-image: url(/sprite.svg#face); }')).toEqual([]);
+    expect(only('literal-colour', '.demo { background-image: url(/a.svg#one), url(/b.svg#two); }')).toEqual([]);
     expect(only('literal-colour', '.demo { color: color-mix(in oklch, var(--so-color-brand) 88%, black); border-color: var(--so-x, #fff); outline-color: CanvasText; background: rgb(var(--so-rgb)); }')).toEqual([]);
   });
 
@@ -96,6 +103,7 @@ describe('the rules', () => {
     expect(only('literal-font-size', '.demo { font-size: small; }')).toHaveLength(1);
     expect(only('literal-font-size', '.demo { font: 600 14px/1.4 sans-serif; }')).toHaveLength(1);
     expect(only('literal-font-size', '.demo { font-size: xxx-large; }')).toHaveLength(1);
+    expect(only('literal-font-size', '.demo { font-size: 4vw; }')).toHaveLength(1);
     expect(only('literal-font-size', '.demo { font: 1em/24px system-ui; }')).toEqual([]);
     expect(only('literal-font-size', '.demo { font-size: var(--so-text-h3-size); }\n.demo__a { font-size: calc(var(--so-text-body-size) * 0.95); }\n.demo__b { font-size: 1.25em; font: inherit; }')).toEqual([]);
   });
@@ -104,6 +112,7 @@ describe('the rules', () => {
     expect(only('literal-tracking', '.demo { letter-spacing: -0.02em; }')).toHaveLength(1);
     expect(only('literal-tracking', '.demo { letter-spacing: 1px; }')).toHaveLength(1);
     expect(only('literal-tracking', '.demo { letter-spacing: 5%; }')).toHaveLength(1);
+    expect(only('literal-tracking', '.demo { letter-spacing: 0em; }')).toEqual([]);
     expect(only('literal-tracking', '.demo { letter-spacing: var(--so-text-h2-tracking); }\n.demo__a { letter-spacing: inherit; }\n.demo__b { letter-spacing: 0; }\n.demo__c { letter-spacing: normal; }')).toEqual([]);
   });
 
@@ -113,6 +122,8 @@ describe('the rules', () => {
     expect(only('transition-all', '.demo { transition-property: color, all; }')).toHaveLength(1);
     expect(only('transition-all', '.demo { transition: ease 150ms; }')).toHaveLength(1);
     expect(only('transition-all', '.demo { transition: color 150ms, 150ms ease; }')).toHaveLength(1);
+    expect(only('transition-all', '.demo { transition: 150ms ALLOW-DISCRETE; }')).toHaveLength(1);
+    expect(only('transition-all', '.demo { transition: all 150ms var(--so-ease, ease); }')).toHaveLength(1);
     expect(only('transition-all', '.demo { transition: color 150ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms; }\n.demo__a { transition: none; }\n.demo__b { transition: 150ms color; }\n.demo__c { transition: var(--so-x) 150ms; }')).toEqual([]);
   });
 
@@ -121,6 +132,7 @@ describe('the rules', () => {
     expect(only('opacity-hover', '@media (hover: hover) { .demo:where(:hover) { opacity: 1; } }\n.demo__a { opacity: 0.6; }\n.demo__b:where(:not(:hover)) { opacity: 0.5; }')).toEqual([]);
     expect(only('opacity-hover', '@media (hover: hover) { .demo:where(:hover) { & .demo__x { opacity: 0.7; } } }')).toHaveLength(1);
     expect(only('opacity-hover', '.demo:where([data-note=":hover"]) { opacity: 0.8; }')).toEqual([]);
+    expect(only('opacity-hover', '@media (hover: hover) { .demo:where(:hover) { opacity: 0.95; } }')).toHaveLength(1);
   });
 
   it('hover-guard: a hover outside @media (hover: hover), however its context is written', () => {
@@ -135,6 +147,11 @@ describe('the rules', () => {
     expect(only('hover-guard', '@media (width > 1px) and (not (hover: hover)) { .demo:where(:hover) { color: var(--so-color-text); } }')).toHaveLength(1);
     expect(only('hover-guard', '@media ((hover: hover) and ((color) or (monochrome))) { .demo:where(:hover) { color: var(--so-color-text); } }')).toEqual([]);
     expect(only('hover-guard', '@media (any-hover: hover) { .demo:where(:hover) { color: var(--so-color-text); } }')).toEqual([]);
+    // An `or` in parentheses is still an alternative; a `not` of something else, or a type, takes nothing away.
+    expect(only('hover-guard', '@media ((hover: hover) or (min-width: 1px)) { .demo:where(:hover) { color: var(--so-color-text); } }')).toHaveLength(1);
+    expect(only('hover-guard', '@media not screen and (hover: hover) { .demo:where(:hover) { color: var(--so-color-text); } }')).toHaveLength(1);
+    const guarded = ['(hover: hover) and (not (width > 1000px))', 'only screen and (hover: hover)', '(hover)', '(HOVER: HOVER), print and (hover: hover)'];
+    for (const query of guarded) expect(only('hover-guard', `@MEDIA ${query} { .demo:where(:hover) { color: var(--so-color-text); } }`), query).toEqual([]);
   });
 
   it('physical-direction: an inline side by name, a value or a lopsided shorthand, never a mirrored pair or a logical one', () => {
@@ -142,7 +159,7 @@ describe('the rules', () => {
     expect(only('physical-direction', '.demo { text-align: right; }')).toHaveLength(1);
     expect(only('physical-direction', '.demo { float: left; }')).toHaveLength(1);
     expect(only('physical-direction', '.demo { padding: 0 var(--so-space-md) 0 0; }')).toHaveLength(1);
-    expect(only('physical-direction', '.demo { clear: left; }')).toHaveLength(1);
+    expect(only('physical-direction', '.demo { clear: left; }\n.demo__a { clear: right; }')).toHaveLength(2);
     expect(only('physical-direction', '.demo { left: 0; right: 0; }\n.demo__a { margin-inline-start: auto; text-align: end; float: inline-start; padding: 0 var(--so-space-md); top: 0; }')).toEqual([]);
   });
 
@@ -154,6 +171,8 @@ describe('the rules', () => {
     // A nested rule weighs its parent where its `&` stands, or before it.
     expect(only('selector-weight', '.demo { & .demo__x { color: var(--so-color-text); } }')).toHaveLength(1);
     expect(only('selector-weight', '.demo { & + & { color: var(--so-color-text); } }')).toHaveLength(1);
+    expect(only('selector-weight', '.demo { .demo__x { color: var(--so-color-text); } }')).toHaveLength(1);
+    expect(only('selector-weight', '.demo { :nth-child(2 of &) { color: var(--so-color-text); } }')).toHaveLength(1);
     expect(only('selector-weight', '.demo__x { :where(&) .demo__y { color: var(--so-color-text); } }')).toEqual([]);
   });
 
@@ -173,6 +192,31 @@ describe('the rules', () => {
     expect(only('motion-guard', '.demo { transition: transform 0s 150ms; }\n.demo__a { transition-property: transform; transition-duration: 0s; }')).toEqual([]);
     expect(only('motion-guard', '.demo { transition-property: transform; transition-duration: 150ms; }')).toHaveLength(1);
     expect(only('motion-guard', '.demo { animation-name: demo-in; animation-duration: 250ms; }')).toHaveLength(1);
+    // Each longhand name moves for the duration at its own place in the list.
+    expect(only('motion-guard', '.demo { transition-property: transform, color; transition-duration: 0s, 150ms; }')).toEqual([]);
+    expect(only('motion-guard', '.demo { animation-name: none, demo-in; animation-duration: 150ms, 0s; }')).toEqual([]);
+    // A duration a function hides may move.
+    expect(only('motion-guard', '.demo { --so-d: 1s; animation: drift var(--so-d) infinite; }')).toHaveLength(1);
+    expect(only('motion-guard', '.demo { transition-property: transform; transition-duration: var(--so-d); }')).toHaveLength(1);
+    expect(only('motion-guard', '.demo { animation: drift calc(1s + 1s); }')).toHaveLength(1);
+    // A keyword taken twice is the second time a name; a lone iteration count names nothing.
+    expect(only('motion-guard', '.demo { animation: 1s infinite infinite; }')).toHaveLength(1);
+    expect(only('motion-guard', '.demo { animation: 1s .5; }')).toEqual([]);
+    // Resets that cancel: a still duration (important or not) or none.
+    for (const reset of ['transition-duration: 0s !important', 'transition: none', 'transition-property: none', 'transition: transform 0.01ms'])
+      expect(only('motion-guard', `.demo { transition: transform 150ms; }\n@media (prefers-reduced-motion: reduce) { .demo { ${reset}; } }`), reset).toEqual([]);
+    expect(only('motion-guard', '.demo { animation: drift 1s; }\n@media (prefers-reduced-motion: reduce) { .demo { animation-duration: 0s; } }')).toEqual([]);
+    // Resets that do not: on a child, on another attribute value, under a negated query, before the movement, of unknown length.
+    const notReset = [
+      ['.demo { animation: drift 1s infinite; }', '@media (prefers-reduced-motion: reduce) { .demo:where(:focus) > :where(.child) { animation: none; } }'],
+      ['.demo[data-state="open"] { animation: drift 1s; }', '@media (prefers-reduced-motion: reduce) { .demo[data-state="idle"] { animation: none; } }'],
+      ['.demo { animation: drift 1s; }', '@media not (prefers-reduced-motion: reduce) { .demo { animation: none; } }'],
+      ['@media (prefers-reduced-motion: reduce) { .demo { animation: none; } }', '.demo { animation: drift 1s; }'],
+      ['.demo { transition: transform 150ms; }', '@media (prefers-reduced-motion: reduce) { .demo { transition: transform calc(1s + 1s); } }']
+    ];
+    for (const [a, b] of notReset) expect(only('motion-guard', `${a}\n${b}`).length, b).toBeGreaterThan(0);
+    // An `or` in parentheses does not guard.
+    expect(only('motion-guard', '@media ((prefers-reduced-motion: no-preference) or (min-width: 1px)) { .demo { animation: drift 1s infinite; } }')).toHaveLength(1);
   });
 
   it('literal-font-weight and weight-budget: a weight of the component’s own, four weights, or two less than 100 apart', () => {
@@ -187,7 +231,7 @@ describe('the rules', () => {
     // The literal the heavier of the pair, and two text styles close together (the theme's choice: Foundation's 550 button and 600 h3).
     expect(weights('.demo { font-weight: var(--so-text-h3-weight); }\n.demo__a { font-weight: 650; }')).toHaveLength(1);
     expect(weights('.demo { font-weight: var(--so-text-h3-weight); }\n.demo__a { font-weight: var(--so-text-button-weight); }')).toEqual([]);
-    expect(only('literal-font-weight', '.demo { font-weight: bold; }')).toHaveLength(1);
+    expect(only('literal-font-weight', '.demo { font-weight: bold; }\n.demo__a { font-weight: bolder; }\n.demo__b { font-weight: lighter; }')).toHaveLength(3);
   });
 
   it('spacing-budget and spacing-grid: six space values at one size, or a length off the grid', () => {
@@ -198,7 +242,7 @@ describe('the rules', () => {
     expect(only('spacing-budget', `${six}\n.demo { padding-block: var(--so-space-section); padding-inline: var(--so-container-gutter); }`)).toEqual([]);
     expect(only('spacing-grid', '.demo { margin-block-start: 5px; }')).toHaveLength(1);
     expect(only('spacing-grid', '.demo { margin-block-start: -1px; gap: 12px; }')).toEqual([]);
-    expect(only('spacing-grid', '.demo { margin-block-start: -5px; }')).toHaveLength(1);
+    expect(only('spacing-grid', '.demo { margin-block-start: -5px; }\n.demo__a { padding: 3px; }')).toHaveLength(2);
     expect(only('spacing-budget', '.demo__a { padding: 4px 8px; gap: 12px; }\n.demo__b { margin-block: 16px 20px; row-gap: 24px; }')).toHaveLength(1);
   });
 
@@ -209,18 +253,20 @@ describe('the rules', () => {
     const three = '.demo { border-radius: var(--so-radius-sm); }\n.demo__a { border-radius: var(--so-radius-md); }\n.demo__b { border-radius: var(--so-radius-lg); }';
     expect(only('radius-budget', three)).toEqual([]);
     expect(only('radius-budget', `${three}\n.demo__c { border-radius: var(--so-radius-pill); }`)).toHaveLength(1);
+    expect(only('radius-budget', `${three}\n.demo__c { border-start-start-radius: var(--so-radius-pill); }`)).toHaveLength(1);
   });
 
   it('shadow-elevation: one literal layer, or a layer lit from below, never a token, an inset or a ring', () => {
     expect(only('shadow-elevation', '.demo { box-shadow: 0 4px 12px color-mix(in srgb, var(--so-color-text) 10%, transparent); }')).toHaveLength(1);
     expect(only('shadow-elevation', '.demo { box-shadow: 0 1px 2px var(--so-x), 0 -4px 8px var(--so-x); }')).toHaveLength(1);
     expect(only('shadow-elevation', '.demo { box-shadow: 0 -4px 8px var(--so-x), 0 1px 2px var(--so-x); }')).toHaveLength(1);
+    expect(only('shadow-elevation', '.demo { box-shadow: 0 -1px 2px var(--so-x), 0 1px 2px var(--so-x); }')).toHaveLength(1);
     expect(only('shadow-elevation', '.demo { box-shadow: var(--so-shadow-md); }\n.demo__a { box-shadow: inset 0 0 0 1px var(--so-color-border); }\n.demo__b { box-shadow: 0 0 0 1px var(--so-x), inset 0 1px 0 var(--so-x); }\n.demo__c { box-shadow: 0 1px 2px var(--so-x), 0 4px 8px var(--so-x); }')).toEqual([]);
   });
 
   it('linear-motion: linear easing in a transition or animation', () => {
     expect(only('linear-motion', '@media (prefers-reduced-motion: no-preference) { .demo { animation: demo-drift 40s linear infinite; } }')).toHaveLength(1);
-    expect(only('linear-motion', '.demo { transition: color 150ms linear; }')).toHaveLength(1);
+    expect(only('linear-motion', '.demo { transition: color 150ms linear; }\n.demo__a { transition-timing-function: linear; }\n.demo__b { animation-timing-function: linear; }')).toHaveLength(3);
     expect(only('linear-motion', '.demo { transition: color 150ms cubic-bezier(0.2, 0, 0, 1); }')).toEqual([]);
   });
 
@@ -229,6 +275,7 @@ describe('the rules', () => {
     expect(only('primary-count', '', `<section class="demo">${link}${link}</section>`)).toHaveLength(1);
     expect(only('primary-count', '', `<section class="demo">${link}<SoLink link={b} appearance="secondary">B</SoLink></section>`)).toEqual([]);
     expect(only('primary-count', '', `<section class="demo"><SoLink link={a} appearance='primary'>A</SoLink><SoLink link={b} appearance={'primary'}>B</SoLink></section>`)).toHaveLength(1);
+    expect(only('primary-count', '', `<section class="demo">${link}<SoLink link={b} appearance={\`primary\`}>B</SoLink></section>`)).toHaveLength(1);
     expect(only('primary-count', '', `<section class="demo">${link}<!-- ${link} --></section>`)).toEqual([]);
   });
 
@@ -258,6 +305,7 @@ describe('allowances', () => {
     const counted = '.demo__a { padding: 4px 8px; gap: 12px; }\n.demo__b { margin-block: 16px 20px; row-gap: 24px; }';
     expect(rules(counted)).toEqual(['spacing-budget']);
     expect(rules(`/* design-lint-allow-component spacing-budget: a dense table */\n${counted}`)).toEqual([]);
+    expect(rules(`${counted}\n/* design-lint-allow-component spacing-budget: a dense table */`)).toEqual([]);
     // A plain allowance has no declaration to attach a count to.
     expect(rules(`/* design-lint-allow spacing-budget: a dense table */\n${counted}`)).toEqual(['bad-allowance', 'spacing-budget']);
   });
@@ -265,6 +313,7 @@ describe('allowances', () => {
   it('cover only the next node among their siblings: never from inside a value, nor past a statement', () => {
     expect(rules('.demo { color: /* design-lint-allow literal-font-size: misplaced */ currentColor; font-size: 12px; }')).toEqual(['bad-allowance', 'literal-font-size']);
     expect(rules('/* design-lint-allow literal-font-size: misplaced */\n@layer demo;\n.demo { font-size: 12px; }')).toEqual(['bad-allowance', 'literal-font-size']);
+    expect(rules('@media /* design-lint-allow hover-guard: misplaced */ print { .demo:where(:hover) { color: currentColor; } }')).toEqual(['bad-allowance', 'hover-guard']);
   });
 
   it('are errors themselves without a reason, naming no rule or an unknown one, or covering nothing', () => {
@@ -272,6 +321,7 @@ describe('allowances', () => {
     expect(rules('/* design-lint-allow: why */\n.demo { color: var(--so-color-text); }')).toEqual(['bad-allowance']);
     expect(rules('/* design-lint-allow literal-fontsize: typo */\n.demo { font-size: 16px; }')).toEqual(['bad-allowance', 'literal-font-size']);
     expect(rules('/* design-lint-allow LITERAL-FONT-SIZE: shouting */\n.demo { font-size: 16px; }')).toEqual(['bad-allowance', 'literal-font-size']);
+    expect(rules('/* DESIGN-LINT-ALLOW literal-font-size: a loud prefix is still one */\n.demo { font-size: 16px; }')).toEqual([]);
     expect(rules('.demo {\n\t/* design-lint-allow literal-font-size:   */\n\tfont-size: 16px;\n}')).toEqual(['bad-allowance']);
     // Each rule a directive names must cover something.
     expect(rules('/* design-lint-allow literal-font-size literal-tracking: one of two */\n.demo { font-size: 12px; }')).toEqual(['bad-allowance']);

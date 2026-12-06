@@ -42,13 +42,22 @@ if (!themes.length) fail(`no theme has the ID "${themeId}"`);
 
 /** Each component's source file, linted once: a theme that adopts another's components shares its files and findings. */
 const files = new Map<string, { label: string; findings: DesignFinding[] }>();
+const unparsed = new Map<string, string>();
 for (const theme of themes) {
   for (const component of theme.components) {
     if (componentId && component.componentId !== componentId) continue;
     const dir = componentFolder(root, theme.id, component.componentId, ADOPTED_COMPONENTS[theme.id]);
     const svelte = dir && readdirSync(dir).find((f) => f.endsWith('.svelte'));
     const path = svelte ? relative(root, join(dir, svelte)) : `${theme.id}/${component.componentId}`;
-    const findings = lintComponent(component.source ?? '', { tokens: theme.tokens });
+    let findings: DesignFinding[];
+    try {
+      findings = lintComponent(component.source ?? '', { tokens: theme.tokens });
+    } catch (error) {
+      // A source Svelte cannot parse is reported as such, and the rest of the selection is still linted.
+      const at = (error as { start?: { line?: number; column?: number } }).start;
+      unparsed.set(path, `${path}:${at?.line ?? 1}:${(at?.column ?? 0) + 1} error Svelte cannot parse it: ${(error as Error).message}`);
+      continue;
+    }
     const seen = files.get(path);
     if (!seen) files.set(path, { label: `${theme.id} ${component.componentId}`, findings });
     else {
@@ -59,10 +68,11 @@ for (const theme of themes) {
     }
   }
 }
-if (!files.size) fail(`no theme${themeId ? ` "${themeId}"` : ''} has a component "${componentId}"`);
+if (!files.size && !unparsed.size) fail(`no theme${themeId ? ` "${themeId}"` : ''} has a component "${componentId}"`);
 
-let errors = 0;
+let errors = unparsed.size;
 let warnings = 0;
+for (const line of unparsed.values()) console.log(line);
 for (const [path, { label, findings }] of files) {
   const shown = findings.filter((f) => !errorsOnly || f.severity === 'error');
   errors += findings.filter((f) => f.severity === 'error').length;
@@ -71,5 +81,5 @@ for (const [path, { label, findings }] of files) {
   console.log(`${label}`);
   for (const f of shown) console.log(`  ${formatFinding(path, f)}`);
 }
-console.log(`lint:design: ${errors} error${errors === 1 ? '' : 's'}, ${warnings} warning${warnings === 1 ? '' : 's'} in ${files.size} component source${files.size === 1 ? '' : 's'}`);
+console.log(`lint:design: ${errors} error${errors === 1 ? '' : 's'}, ${warnings} warning${warnings === 1 ? '' : 's'} in ${files.size + unparsed.size} component source${files.size + unparsed.size === 1 ? '' : 's'}`);
 process.exit(errors ? 1 : 0);

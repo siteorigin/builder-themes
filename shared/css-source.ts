@@ -23,7 +23,7 @@ export interface CssBlock {
 export interface CssDeclaration {
   /** Lower-cased, as written (`margin-inline-start`, `--so-form-edge`). */
   property: string;
-  /** With comments and the contents of quoted strings blanked, and whitespace runs collapsed to one space. */
+  /** With comments and the contents of quoted strings blanked, whitespace runs collapsed to one space, and no `!important`. */
   value: string;
   /** As written, whitespace collapsed: what a message quotes. */
   written: string;
@@ -81,11 +81,14 @@ export function readStylesheet(source: string): Stylesheet {
     const container = parents.at(-1);
     for (const node of children) {
       if (node.type === 'Declaration') {
+        // The first colon outside a comment ends the property, so a comment beside it is neither.
         const raw = source.slice(node.start, node.end);
-        const colon = raw.indexOf(':');
-        const property = raw.slice(0, colon).trim().toLowerCase();
+        const blanked = bare(raw);
+        const colon = blanked.indexOf(':');
+        const property = blanked.slice(0, colon).trim().toLowerCase();
         const after = raw.slice(colon + 1);
-        const declaration: CssDeclaration = { property, value: bare(after).replace(/\s+/g, ' ').trim(), written: after.replace(/\s+/g, ' ').trim(), offset: node.start, end: node.end, block: container! };
+        const value = bare(after).replace(/\s+/g, ' ').trim().replace(/\s*!\s*important$/i, '');
+        const declaration: CssDeclaration = { property, value, written: after.replace(/\s+/g, ' ').trim(), offset: node.start, end: node.end, block: container! };
         sheet.declarations.push(declaration);
         sheet.nodes.push({ start: node.start, end: node.end, container, declaration });
         continue;

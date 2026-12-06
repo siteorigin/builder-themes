@@ -173,18 +173,42 @@ function topLevel(text: string, separator: RegExp): string[] {
   return parts.map((p) => p.trim()).filter(Boolean);
 }
 
+/** Whether text is one parenthesised group, its closing parenthesis the last character. */
+function wrapped(text: string): boolean {
+  if (!text.startsWith('(')) return false;
+  let depth = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === '(') depth++;
+    else if (text[i] === ')' && --depth === 0) return i === text.length - 1;
+  }
+  return false;
+}
+
 /**
- * Whether an @media prelude needs a feature in every case it matches: each comma-separated query, and each top-level
- * `or` alternative, names it, and none negates anything (a `not` might negate the feature itself).
+ * Whether a media query matches only where a feature holds: the feature itself, a conjunction with it among its
+ * terms, or a disjunction whose every alternative needs it. A `not` needs nothing (it may negate the feature).
  */
+function needs(query: string, feature: RegExp): boolean {
+  const q = query.trim();
+  if (feature.test(q)) return true;
+  if (/^not\b/i.test(q)) return false;
+  const alternatives = topLevel(q, /^\s+or\s+/i);
+  if (alternatives.length > 1) return alternatives.every((a) => needs(a, feature));
+  const terms = topLevel(q, /^\s+and\s+/i);
+  if (terms.length > 1) return terms.some((t) => needs(t, feature));
+  return wrapped(q) && needs(q.slice(1, -1), feature);
+}
+
+/** Whether an @media prelude needs a feature in every query of its list. */
 function guaranteed(prelude: string, feature: RegExp): boolean {
   if (!/^@media\b/i.test(prelude)) return false;
-  const alternatives = topLevel(prelude.slice('@media'.length), /^,/).flatMap((q) => topLevel(q, /^\s+or\s+/i));
-  return alternatives.length > 0 && alternatives.every((q) => feature.test(q) && !/\bnot\b/i.test(q));
+  const queries = topLevel(prelude.slice('@media'.length), /^,/);
+  return queries.length > 0 && queries.every((q) => needs(q, feature));
 }
-const HOVER_FEATURE = /\(\s*(?:any-)?hover\s*:\s*hover\s*\)/i;
-const NO_PREFERENCE = /\(\s*prefers-reduced-motion\s*:\s*no-preference\s*\)/i;
-const REDUCE = /prefers-reduced-motion\s*:\s*reduce/i;
+/** Each feature exactly, a boolean `(hover)` included (it matches only `hover: hover`). */
+const HOVER_FEATURE = /^\(\s*(?:any-)?hover\s*(?::\s*hover\s*)?\)$/i;
+const NO_PREFERENCE = /^\(\s*prefers-reduced-motion\s*:\s*no-preference\s*\)$/i;
+const REDUCE = /^\(\s*prefers-reduced-motion\s*(?::\s*reduce\s*)?\)$/i;
 const guardedBy = (block: CssBlock, feature: RegExp) => mediaOf(block).some((p) => guaranteed(p, feature));
 
 /** Whether a selector (strings blanked) matches only while hovered: a `:hover` outside any `:not()`, a resting state. */
@@ -233,6 +257,11 @@ export function specificity(selector: string): [number, number] {
       }
       if (name === 'where') {
         // Nothing.
+      } else if (/^nth-(?:last-)?child$/.test(name) && argument && /\sof\s/i.test(argument)) {
+        // `:nth-child(An+B of S)` weighs one pseudo-class and its heaviest S.
+        const [i2, c2] = heaviest(argument.slice(argument.search(/\sof\s/i) + 4));
+        ids += i2;
+        classes += 1 + c2;
       } else if (['global', 'is', 'not', 'has', 'matches'].includes(name)) {
         const [i2, c2] = heaviest(argument ?? '');
         ids += i2;
@@ -321,25 +350,43 @@ const millis = (word: string) => {
 const STILL = 0.01;
 
 interface Layer {
-  /** The property it names (`all` when it names none), `none`, or undefined when a variable hides it. */
+  /** The property or animation it names (`all` or `none` when it names none), or undefined when a function hides it. */
   property?: string;
-  duration: number;
+  /** Undefined when a function (`var()`, `calc()`) hides it. */
+  duration?: number;
   delay: number;
   easing?: string;
 }
+
+const HIDDEN = /^(?:var|calc|min|max|clamp|env|attr)\(/i;
+/** The animation longhands whose keywords come before a name: each takes the first of its keywords. */
+const ANIMATION_KEYWORDS = [/^(?:infinite|\d*\.?\d+)$/i, /^(?:normal|reverse|alternate|alternate-reverse)$/i, /^(?:none|forwards|backwards|both)$/i, /^(?:running|paused)$/i];
 
 /** Each layer of a `transition` or `animation` shorthand: the first time is its duration, the second its delay. */
 function layersOf(value: string, kind: 'transition' | 'animation'): Layer[] {
   return splitValues(value).map((layer) => {
     const w = words(layer);
     const times = w.map(millis).filter((t): t is number => t !== undefined);
-    const easing = w.find((x) => EASING.test(x));
-    const rest = w.filter((x) => millis(x) === undefined && x !== easing);
-    const hidden = w.some((x) => x.startsWith('var('));
-    const property = kind === 'transition' ? (rest.find((x) => !/^(?:normal|allow-discrete)$/.test(x)) ?? (hidden ? undefined : 'all')) : rest.find((x) => !/^(?:infinite|\d+|normal|reverse|alternate|alternate-reverse|none|forwards|backwards|both|running|paused)$/.test(x)) ?? (rest.includes('none') ? 'none' : undefined);
-    return { property: hidden && property === 'all' ? undefined : property, duration: times[0] ?? 0, delay: times[1] ?? 0, easing };
+    const easing = w.find((x) => EASING.test(x.toLowerCase()));
+    const hidden = w.some((x) => x !== easing && HIDDEN.test(x));
+    const rest = w.filter((x) => millis(x) === undefined && x !== easing && !HIDDEN.test(x));
+    let property: string | undefined;
+    if (kind === 'transition') property = rest.map((x) => x.toLowerCase()).find((x) => !/^(?:normal|allow-discrete)$/.test(x)) ?? (hidden ? undefined : 'all');
+    else {
+      const taken = new Set<number>();
+      for (const x of rest) {
+        const k = ANIMATION_KEYWORDS.findIndex((c, i) => !taken.has(i) && c.test(x));
+        if (k === -1) property = x;
+        else taken.add(k);
+      }
+      property ??= hidden ? undefined : 'none';
+    }
+    return { property, duration: times[0] ?? (hidden ? undefined : 0), delay: times[1] ?? 0, easing };
   });
 }
+
+/** Whether a duration moves: longer than still, or hidden behind a function. */
+const moves = (duration: number | undefined) => duration === undefined || duration > STILL;
 
 type Emit = (rule: DesignRuleId, offset: number, message: string, target?: Target) => void;
 
@@ -397,40 +444,60 @@ function checkDeclaration(d: CssDeclaration, siblings: CssDeclaration[], all: Cs
   if (property === 'box-shadow' && value !== 'none') checkShadow(value, written, at);
 }
 
-/** A reset's selector covers the moving one's: the same selector, or it with only a `:where()` state added. */
-const sameElement = (reset: string, moving: string) => reset === moving || (reset.startsWith(moving) && /^(?::where\([^]*\))+$/.test(reset.slice(moving.length)));
+/** A reset's selector covers the moving one's: the same selector, or it with only `:where()` states added. */
+function sameElement(reset: string, moving: string): boolean {
+  if (reset === moving) return true;
+  if (!reset.startsWith(moving)) return false;
+  const rest = bare(reset.slice(moving.length));
+  for (let i = 0; i < rest.length; i++) {
+    if (!rest.startsWith(':where(', i)) return false;
+    let depth = 0;
+    let j = i + ':where'.length;
+    for (; j < rest.length; j++) {
+      if (rest[j] === '(') depth++;
+      else if (rest[j] === ')' && --depth === 0) break;
+    }
+    if (j >= rest.length) return false;
+    i = j;
+  }
+  return true;
+}
 
 function checkMotionGuard(d: CssDeclaration, value: string, siblings: CssDeclaration[], all: CssDeclaration[], at: (rule: DesignRuleId, message: string) => void) {
   const { property, block } = d;
   if (inKeyframes(block) || guardedBy(block, NO_PREFERENCE)) return;
   const kind = property.startsWith('animation') ? 'animation' : 'transition';
-  const longhandMillis = (name: string) => {
-    const set = siblings.filter((s) => s.property === name).at(-1);
-    return set ? splitValues(set.value).map((v) => millis(v) ?? 0) : undefined;
-  };
+  const animation = kind === 'animation';
 
-  // What moves, and for how long: a shorthand says both; a longhand list moves only for a duration its rule sets.
+  // What moves: a shorthand says what and for how long; a longhand list moves each name for the duration its rule
+  // sets at the same place in the list (none set: no movement).
   let moved: string[] = [];
   if (property === 'transition' || property === 'animation') {
     moved = layersOf(value, kind)
-      .filter((l) => l.duration > STILL && l.property !== undefined && l.property !== 'none' && (kind === 'animation' || MOVEMENT.test(l.property)))
-      .map((l) => (kind === 'animation' ? 'animation' : l.property!));
+      .filter((l) => moves(l.duration) && l.property !== undefined && l.property !== 'none' && (animation || MOVEMENT.test(l.property)))
+      .map((l) => (animation ? 'animation' : l.property!));
   } else if (property === 'transition-property' || property === 'animation-name') {
-    const durations = longhandMillis(`${kind}-duration`);
-    if (durations?.some((t) => t > STILL)) moved = splitValues(value).filter((p) => p !== 'none' && (kind === 'animation' || MOVEMENT.test(p))).map((p) => (kind === 'animation' ? 'animation' : p));
+    const set = siblings.filter((s) => s.property === `${kind}-duration`).at(-1);
+    const durations = set ? splitValues(set.value).map(millis) : [];
+    moved = durations.length
+      ? splitValues(value)
+          .filter((p, i) => moves(durations[i % durations.length]) && p !== 'none' && (animation || MOVEMENT.test(p)))
+          .map((p) => (animation ? 'animation' : p))
+      : [];
   }
   if (!moved.length) return;
 
-  // A reset under reduce on the same element cancels it as the guard would: the transition or animation itself
-  // (none, or a duration too short to see), or, for a transition, the property it moves set to none.
-  const resets = all.filter((r) => r !== d && mediaOf(r.block).some((p) => REDUCE.test(p)) && sameElement(bare(r.block.prelude), bare(block.prelude)));
+  // A later reset under reduce on the same element cancels it as the guard would: the transition or animation
+  // itself (none, or a duration too short to see), or, for a transition, the property it moves set to none.
+  const resets = all.filter((r) => r.offset > d.offset && mediaOf(r.block).some((p) => guaranteed(p, REDUCE)) && sameElement(r.block.prelude, block.prelude));
+  const still = (t: number | undefined) => t !== undefined && t <= STILL;
   const cancelsAll = resets.some(
     (r) =>
       ((r.property === kind || r.property === `${kind}-property` || r.property === `${kind}-name`) && r.value === 'none') ||
-      (r.property === `${kind}-duration` && splitValues(r.value).every((t) => (millis(t) ?? 1) <= STILL)) ||
-      (r.property === kind && layersOf(r.value, kind).every((l) => l.duration <= STILL))
+      (r.property === `${kind}-duration` && splitValues(r.value).every((t) => still(millis(t)))) ||
+      (r.property === kind && layersOf(r.value, kind).every((l) => still(l.duration)))
   );
-  const cancels = (name: string) => cancelsAll || (kind === 'transition' && name !== 'all' && resets.some((r) => r.property === name && r.value === 'none'));
+  const cancels = (name: string) => cancelsAll || (!animation && name !== 'all' && resets.some((r) => r.property === name && r.value === 'none'));
   if (moved.every(cancels)) return;
   at('motion-guard', `${property}: ${d.written} moves outside @media (prefers-reduced-motion: no-preference), with no reset under reduce; move it inside`);
 }
