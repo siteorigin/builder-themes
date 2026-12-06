@@ -20,7 +20,7 @@ import { installComponent, makeInstance } from '@engine/install';
 import { unlinkedButtons } from '@generator/checks';
 import { FOUNDATION_PACK, THEMES } from '@themes/index';
 import { loadedRelease } from './helpers/release';
-import { instances, kitProblems, layoutProblems, leftovers, pageAt, patternProblems, siteWithPages, variationProblems } from './helpers/theme-checks';
+import { instances, kitProblems, layoutProblems, leftovers, pageAt, patternProblems, siteWithPages, strandedIn, variationProblems } from './helpers/theme-checks';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
@@ -115,6 +115,15 @@ describe.each(FOUNDATIONS)("%s, on Foundation's content", (themeId) => {
     expect(leftovers(r.state)).toEqual([]);
   });
 
+  it('lists every page of each kit in the header’s menu, in order', () => {
+    for (const kit of pack(themeId).siteKits!) {
+      const s = createStarterState(kit.id, 'Harbor Studio', false, themeId);
+      const header = Object.values(s.site.shell.header!.nodes)[0] as InstanceNode;
+      const links = (header.props.links as Array<{ label: string; link: LinkValue }>).filter((l) => l.link.type === 'page');
+      expect(links.map((l) => l.link.target), kit.id).toEqual(s.site.pageOrder);
+    }
+  });
+
   it('sends the plans’ buttons to Contact, or shows none without it', () => {
     const plansOf = (st: ProjectState, pageId: string) => instances(st, pageId).find((n) => n.definitionId.endsWith('pricing.plans'))!.props.plans as Array<{ actionLabel: string; actionLink: LinkValue }>;
     const withContact = applyOperations(siteWithPages(themeId), [{ type: 'page.create', title: 'Prices', route: '/prices/', layoutId: 'pricing' }]);
@@ -126,20 +135,6 @@ describe.each(FOUNDATIONS)("%s, on Foundation's content", (themeId) => {
 });
 
 describe('component defaults', () => {
-  /** The label each link field pairs with: `actionLink` → `actionLabel`, `link` → `linkLabel`. */
-  const labelOf = (key: string) => (key === 'link' ? 'linkLabel' : key.endsWith('Link') ? `${key.slice(0, -4)}Label` : undefined);
-  const isNone = (v: unknown) => !!v && typeof v === 'object' && (v as { type?: unknown }).type === 'none';
-  /** Labels set beside a link to nowhere, in a value (a prop's default, a list's items, an object's fields). */
-  const strandedIn = (v: unknown, where: string): string[] => {
-    if (Array.isArray(v)) return v.flatMap((x, i) => strandedIn(x, `${where}[${i}]`));
-    if (!v || typeof v !== 'object') return [];
-    const o = v as Record<string, unknown>;
-    return Object.entries(o).flatMap(([k, x]) => {
-      const label = labelOf(k);
-      const own = label && isNone(x) && typeof o[label] === 'string' && (o[label] as string).trim() ? [`${where}.${label} "${o[label]}"`] : [];
-      return [...own, ...strandedIn(x, `${where}.${k}`)];
-    });
-  };
   /** The same in a manifest: each prop's default, the defaults a new list item or an object starts with, and theirs. */
   const strandedSchema = (props: Record<string, { default?: unknown; fields?: Record<string, never> }>, where: string): string[] => {
     const defaults = Object.fromEntries(Object.entries(props).filter(([, p]) => p.default !== undefined).map(([k, p]) => [k, p.default]));

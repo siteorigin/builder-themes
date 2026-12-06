@@ -18,14 +18,35 @@ import { formRefusesClashes, formRefusesUnchoosable, isFormContract, namesFormFi
 import { createStarterState } from '@catalogue/starters';
 import { applyOperations } from '@engine/apply';
 import { generateProject } from '@generator/index';
-import { missingSectionLinks, unlinkedButtons } from '@generator/checks';
+import { missingSectionLinks, unlinkedButtons, unlinkedMenuLinks } from '@generator/checks';
+import { sampleAssetId } from '@engine/theme-content';
 
 export const instances = (s: ProjectState, pageId: string) => Object.values(s.pages[pageId].nodes).filter((n): n is InstanceNode => n.kind === 'instance');
 export const pageAt = (s: ProjectState, route: string) => Object.values(s.pages).find((p) => p.route === route)!;
 
+/** The label each link field pairs with: `actionLink` → `actionLabel`, `link` → `linkLabel`. */
+const labelOf = (key: string) => (key === 'link' ? 'linkLabel' : key.endsWith('Link') ? `${key.slice(0, -4)}Label` : undefined);
+const isNone = (v: unknown) => !!v && typeof v === 'object' && (v as { type?: unknown }).type === 'none';
+
+/**
+ * Labels set beside a link to nowhere, in a value (a placement's props, a prop's default, a list's items, an object's
+ * fields), by the themes' naming of a button's two fields. The Builder's own check (unlinkedButtons) reads inside
+ * code components only for the sections it bundles, so this is what finds them in any other theme's.
+ */
+export const strandedIn = (v: unknown, where: string): string[] => {
+  if (Array.isArray(v)) return v.flatMap((x, i) => strandedIn(x, `${where}[${i}]`));
+  if (!v || typeof v !== 'object') return [];
+  const o = v as Record<string, unknown>;
+  return Object.entries(o).flatMap(([k, x]) => {
+    const label = labelOf(k);
+    const own = label && isNone(x) && typeof o[label] === 'string' && (o[label] as string).trim() ? [`${where}.${label} "${o[label]}"`] : [];
+    return [...own, ...strandedIn(x, `${where}.${k}`)];
+  });
+};
+
 /**
  * What content leaves behind when it was not placed properly: a placeholder still in the text, a link to nowhere, or
- * a button with a label and no destination (the site leaves it out; the editor flags it).
+ * a button or menu link with a label and no destination (the site leaves it out; the editor flags it).
  */
 export function leftovers(s: ProjectState): string[] {
   const out: string[] = [];
@@ -45,6 +66,8 @@ export function leftovers(s: ProjectState): string[] {
   for (const [where, tree] of trees) {
     if (!tree) continue;
     for (const b of unlinkedButtons(s, tree)) out.push(`${where}: ${(tree.nodes[b.nodeId] as InstanceNode).definitionId} "${b.label}" goes nowhere`);
+    for (const m of unlinkedMenuLinks(s, tree)) out.push(`${where}: the menu link "${m.label}" goes nowhere`);
+    for (const n of Object.values(tree.nodes)) if (n.kind === 'instance') for (const label of strandedIn(n.props, n.definitionId)) out.push(`${where}: ${label} has no link`);
   }
   for (const issue of missingSectionLinks(s)) out.push(`a link to a missing section: ${JSON.stringify(issue)}`);
   return out;
@@ -76,24 +99,32 @@ function publishes(s: ProjectState, ...routes: string[]): string[] {
   return routes.filter((route) => !files.has(`src/routes${route}+page.svelte`)).map((route) => `publishes no page at ${route}`);
 }
 
-/** Each of the theme's page layouts makes a page, on a site with the pages it links to, that leaves nothing behind. */
+/** Where a layout under test makes its page: a route no content links to, so it is never one of the pages made for it. */
+const UNDER_TEST = 'layout-under-test';
+/** The two sites content is placed on: one with every page it links to, made, and one without them, cleared. */
+const SITES = [
+  ['', (tree: unknown) => pageKeys(tree)],
+  [' on a site without its pages', () => []]
+] as const;
+
+/** Each of the theme's page layouts makes a page, with and without the pages it links to, that leaves nothing behind. */
 export function layoutProblems(themeId: string, layouts: readonly PageLayout[]): string[] {
   return layouts.flatMap((layout) =>
-    checked(themeId, `the ${layout.id} layout`, () => {
-      const r = applyOperations(siteWithPages(themeId, pageKeys(layout.tree)), [{ type: 'page.create', title: 'Our page', route: '/our-page/', layoutId: layout.id }]);
+    SITES.flatMap(([on, keys]) => checked(themeId, `the ${layout.id} layout${on}`, () => {
+      const r = applyOperations(siteWithPages(themeId, keys(layout.tree).filter((k) => k !== UNDER_TEST)), [{ type: 'page.create', title: 'Our page', route: `/${UNDER_TEST}/`, layoutId: layout.id }]);
       const page = r.state.pages[r.results[0]?.pageId as string];
       if (!page) return ['made no page'];
       const roots = page.rootIds.length === layout.tree.rootIds.length ? [] : [`made ${page.rootIds.length} sections of its ${layout.tree.rootIds.length}`];
       return [...roots, ...leftovers(r.state), ...publishes(r.state, page.route)];
-    })
+    }))
   );
 }
 
-/** Each of the theme's patterns inserts on a page as its own sections and leaves nothing behind. */
+/** Each of the theme's patterns inserts on a page as its own sections, with and without the pages it links to, and leaves nothing behind. */
 export function patternProblems(themeId: string, patterns: readonly Pattern[]): string[] {
   return patterns.flatMap((p) =>
-    checked(themeId, `the ${p.id} pattern`, () => {
-      const s = siteWithPages(themeId, pageKeys(p.tree));
+    SITES.flatMap(([on, keys]) => checked(themeId, `the ${p.id} pattern${on}`, () => {
+      const s = siteWithPages(themeId, keys(p.tree));
       const home = s.site.homePageId;
       const r = applyOperations(s, [{ type: 'pattern.insert', owner: { kind: 'page', id: home }, patternId: p.id }]);
       const ids = (r.results[0]?.nodeIds as string[] | undefined) ?? [];
@@ -101,7 +132,7 @@ export function patternProblems(themeId: string, patterns: readonly Pattern[]): 
       if (ids.length !== p.tree.rootIds.length) out.push(`inserted ${ids.length} sections of its ${p.tree.rootIds.length}`);
       if (!isDeepStrictEqual(r.state.pages[home].rootIds, ids)) out.push('is not what the page holds');
       return [...out, ...leftovers(r.state), ...publishes(r.state, '/')];
-    })
+    }))
   );
 }
 
@@ -158,9 +189,12 @@ export function kitProblems(themeId: string, kits: readonly SiteKit[]): string[]
         if (!isDeepStrictEqual(routes, kit.pages.map((p) => p.route))) out.push(`makes the pages ${routes.join(' ')}`);
         const titles = s.site.pageOrder.map((id) => s.pages[id].title);
         if (!isDeepStrictEqual(titles, kit.pages.map((p) => p.title))) out.push(`titles its pages ${titles.join(', ')}`);
-        if (s.manifest.starterKit?.theme !== themeId || s.manifest.starterKit?.kit !== kit.id) out.push(`records the starter kit as ${JSON.stringify(s.manifest.starterKit)}`);
+        if (!isDeepStrictEqual(s.manifest.starterKit, { theme: themeId, kit: kit.id })) out.push(`records the starter kit as ${JSON.stringify(s.manifest.starterKit)}`);
         out.push(...leftovers(s));
         if (!samples && Object.keys(s.assets.assets).length) out.push(`has pictures: ${Object.keys(s.assets.assets).join(', ')}`);
+        // With them, every sample picture it shows is in the site's library.
+        const pictures = new Set([...JSON.stringify(kit).matchAll(/"@media:([a-z0-9-]+)"/g)].map((m) => m[1]));
+        if (samples) for (const id of pictures) if (!s.assets.assets[sampleAssetId(themeId, id)]) out.push(`has no sample picture ${id}`);
         // A header menu the kit leaves to be filled lists its menu pages in order, as many as the menu takes.
         const own = Object.values(kit.header.nodes).some((n) => 'componentId' in n && Object.hasOwn(n.props ?? {}, 'links'));
         const inMenu = s.site.pageOrder.filter((_id, i) => kit.pages[i]?.inMenu !== false);
@@ -234,6 +268,8 @@ export function sampleDefaultProblems(theme: { id: string; components: readonly 
         if (rule) out.push(`${name}: ${rule}`);
         if ('sampleDefault' in prop && prop.sampleDefault === true && !nonEmptyValue(prop.type, (prop as { default?: unknown }).default)) out.push(`${name} marks an empty default`);
         if (prop.type === 'list' && !prop.feed && prop.default.length > 0 && !isFormFields(def.componentId, name) && prop.sampleDefault !== true) out.push(`${name} has seeded items and does not mark sampleDefault`);
+        // A form's fields are ready to publish: only what a new field starts with may be sample content.
+        if (isFormFields(def.componentId, name) && 'sampleDefault' in prop && prop.sampleDefault === true) out.push(`${name} marks a form's fields as sample content`);
         if ((prop.type === 'list' || prop.type === 'object') && prop.fields) {
           for (const [field, schema] of Object.entries(prop.fields)) {
             const fieldRule = sampleDefaultProblem(schema, true);

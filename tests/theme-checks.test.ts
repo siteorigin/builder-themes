@@ -23,12 +23,19 @@ vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
 
 const BROKEN = 'broken-fixture';
 
-/** A section with a button that has a label and nowhere to go: the site leaves it out, the editor flags it. */
-const nowhere = (b: ContentBuilder) => [b.el('nowhere', 'div', {}, [b.link('nowhere-button', { type: 'none', target: '' }, 'Go nowhere', 'primary')])];
+/**
+ * Buttons with a label and nowhere to go, which the site leaves out and the editor flags: one of the tree's own, and
+ * one of a component's (which the Builder's check reads only in its bundled sections, so the themes' naming finds it).
+ */
+const nowhere = (b: ContentBuilder) => [
+  b.el('nowhere', 'div', {}, [b.link('nowhere-button', { type: 'none', target: '' }, 'Go nowhere', 'primary')]),
+  b.place('hero.split', { primaryLabel: 'Start nowhere', primaryLink: { type: 'none', target: '' } })
+];
 
 /** Foundation's components with one fault each in two of them: a form without its contract, an empty sample default. */
 function broken(def: ComponentDefinition): ComponentDefinition {
-  if (def.componentId === 'contact.form') return { ...def, source: def.source!.replace(FIELD_NAME_SOURCE, FIELD_NAME_SOURCE.replace('function fieldName', 'function nameOf')) };
+  // The same code, spaced otherwise: it still works, but the editor no longer recognises how it names its fields.
+  if (def.componentId === 'contact.form') return { ...def, source: def.source!.replace(FIELD_NAME_SOURCE, FIELD_NAME_SOURCE.replace('function fieldName(', 'function fieldName (')) };
   if (def.componentId === 'content.steps') {
     const properties = structuredClone(def.properties);
     Object.assign(properties.actionLabel, { default: '', sampleDefault: true });
@@ -86,11 +93,11 @@ function expectFaults(problems: string[], ...faults: string[]): void {
 
 describe('a broken theme', () => {
   it('fails the layout check', () => {
-    expectFaults(layoutProblems(BROKEN, loaded.pageLayouts!), `${BROKEN}: the stranded layout: /our-page/: `, '"Go nowhere" goes nowhere');
+    expectFaults(layoutProblems(BROKEN, loaded.pageLayouts!), `${BROKEN}: the stranded layout: /layout-under-test/: `, `${BROKEN}: the stranded layout on a site without its pages: `, '"Go nowhere" goes nowhere', `${BROKEN}.hero.split.primaryLabel "Start nowhere" has no link`);
   });
 
   it('fails the pattern check', () => {
-    expectFaults(patternProblems(BROKEN, loaded.patterns!), `${BROKEN}: the stranded pattern: /: `, '"Go nowhere" goes nowhere');
+    expectFaults(patternProblems(BROKEN, loaded.patterns!), `${BROKEN}: the stranded pattern: /: `, '"Go nowhere" goes nowhere', 'primaryLabel "Start nowhere" has no link');
   });
 
   it('fails the variation check, alone and over another', () => {
@@ -105,11 +112,17 @@ describe('a broken theme', () => {
 
   it('fails the kit check, with and without sample pictures', () => {
     const problems = kitProblems(BROKEN, loaded.siteKits!);
-    expectFaults(problems, `${BROKEN}: the stranded kit with sample pictures: /: `, `${BROKEN}: the stranded kit without sample pictures: /: `, '"Go nowhere" goes nowhere');
+    for (const run of ['with', 'without'])
+      expectFaults(
+        problems.filter((p) => p.startsWith(`${BROKEN}: the stranded kit ${run} sample pictures: `)),
+        '"Go nowhere" goes nowhere',
+        'primaryLabel "Start nowhere" has no link'
+      );
   });
 
   it('fails the form check', () => {
     expectFaults(formProblems(theme), `${BROKEN}: contact.form: fails namesFormFields`);
+    expect(formProblems(theme).filter((p) => p.includes('compiles'))).toEqual([]);
     expect(formProblems(theme).some((p) => p.includes('block.signup'))).toBe(false);
   });
 

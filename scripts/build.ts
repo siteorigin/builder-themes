@@ -28,7 +28,7 @@ for (const authored of selected) {
   const { pack, files, bytes: media } = await releaseOf(authored, root);
   const { previews, bytes: thumbs, drawn } = noPreviews
     ? { previews: undefined, bytes: new Map<string, Buffer>(), drawn: 0 }
-    : await renderPreviews(pack, files, join(root, '.tmp', 'pack-previews'), { require: requirePreviews });
+    : await renderPreviews(pack, files, join(root, '.tmp', 'pack-previews'), { require: requirePreviews, media });
   const dir = join(root, 'dist', authored.devOnly ? 'packs-dev' : 'packs');
   // Named after the pack, as the loader requires, inside a folder the app skips.
   const stage = join(dir, '.staging', pack.id);
