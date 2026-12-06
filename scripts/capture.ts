@@ -129,8 +129,9 @@ try {
         await page.setViewportSize({ width: w, height: 900 });
         await page.goto(`${ORIGIN}/page.html`, { waitUntil: 'load' });
         await page.evaluate('document.fonts.ready.then(() => undefined)');
-        // A full-page photograph includes what is below the fold: lazy images there must load first.
-        await page.evaluate(`Promise.all([...document.images].map((img) => { img.loading = 'eager'; return img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; }); }))`);
+        // A full-page photograph includes what is below the fold: lazy images there must load, and be decoded (they are
+        // `decoding="async"`, so a loaded one can still paint as an empty frame), before the shot. A broken one is skipped.
+        await page.evaluate(`Promise.all([...document.images].map((img) => { img.loading = 'eager'; return img.decode().catch(() => null); }))`);
         await page.screenshot({ path: join(out, `${c.name}--${w}.png`), fullPage: true });
         measurements[`${c.name}--${w}`] = await page.evaluate(MEASURE);
         if (withStates) {
