@@ -127,6 +127,14 @@
 			"group": "Media"
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"primaryLabel",
+		"secondaryLabel",
+		"image"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

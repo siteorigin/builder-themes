@@ -208,6 +208,15 @@
 			"sampleDefault": true
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.image",
+		"items.title",
+		"items.description",
+		"items.linkLabel"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

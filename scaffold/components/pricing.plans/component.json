@@ -261,6 +261,19 @@
 			"sampleDefault": true
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"plans.name",
+		"plans.pricePrefix",
+		"plans.price",
+		"plans.period",
+		"plans.priceNote",
+		"plans.description",
+		"plans.features",
+		"plans.actionLabel"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

@@ -120,6 +120,13 @@
 			"maxLength": 60
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"artist",
+		"transcript"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

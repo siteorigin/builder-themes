@@ -71,6 +71,15 @@
 			"sampleDefault": true
 		}
 	},
+	"copyFields": [
+		"quote",
+		"name",
+		"role",
+		"initials",
+		"sourceLabel",
+		"disclosure",
+		"portrait"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

@@ -314,6 +314,11 @@
 			"group": "Messages"
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

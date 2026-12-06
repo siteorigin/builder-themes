@@ -133,6 +133,10 @@
 			"description": "Empty: the site’s own wording."
 		}
 	},
+	"copyFields": [
+		"heading",
+		"lead"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

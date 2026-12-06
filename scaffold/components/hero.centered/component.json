@@ -125,6 +125,14 @@
 			"sampleDefault": true
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"primaryLabel",
+		"secondaryLabel",
+		"note"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

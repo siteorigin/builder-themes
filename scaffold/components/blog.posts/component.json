@@ -263,6 +263,12 @@
 			"feed": "entries"
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"readMoreLabel"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

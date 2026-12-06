@@ -141,6 +141,14 @@
 			"group": "Action"
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"steps.title",
+		"steps.description",
+		"actionLabel"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

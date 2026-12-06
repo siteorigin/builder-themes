@@ -114,6 +114,10 @@
 			"group": "Messages"
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"lead"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

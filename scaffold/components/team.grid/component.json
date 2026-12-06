@@ -154,6 +154,15 @@
 			"sampleDefault": true
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"people.name",
+		"people.role",
+		"people.bio",
+		"people.portrait"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

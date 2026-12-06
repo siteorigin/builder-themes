@@ -72,6 +72,11 @@
 			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

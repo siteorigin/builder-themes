@@ -75,6 +75,10 @@
 			"maxLength": 60
 		}
 	},
+	"copyFields": [
+		"artist",
+		"transcript"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

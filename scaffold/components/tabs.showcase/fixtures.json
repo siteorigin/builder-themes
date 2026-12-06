@@ -279,6 +279,11 @@
 			]
 		}
 	},
+	"icons-off": {
+		"props": {
+			"tabIcons": false
+		}
+	},
 	"empty": {
 		"props": {
 			"lead": "",

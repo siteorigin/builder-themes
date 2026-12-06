@@ -159,6 +159,15 @@
 			"group": "Actions"
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"body",
+		"image",
+		"points.text",
+		"actionLabel",
+		"linkLabel"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

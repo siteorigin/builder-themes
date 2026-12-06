@@ -131,6 +131,11 @@
 			"description": "Visitors’ browsers load nothing from the content’s site until they press Show, so it learns nothing about visitors who don’t. Turn off to load it as the page opens."
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

@@ -19,6 +19,7 @@
 		heading = 'A heading for this section',
 		headingLevel = 'h2',
 		lead = 'A sentence or two that introduces this section and says who it is for.',
+		tabIcons = true,
 		tabs,
 		variant_tone = 'default',
 		so_text,
@@ -63,7 +64,7 @@
 				onclick={() => (chosen = tab.id)}
 				onkeydown={tabKey}
 			>
-				{#if has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}{label(tab, i)}
+				{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}{label(tab, i)}
 			</SoLink>
 		{/each}
 	</div>

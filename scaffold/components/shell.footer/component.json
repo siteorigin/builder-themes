@@ -213,11 +213,20 @@
 				}
 			},
 			"default": [],
-			"max": 6,
+			"max": 12,
 			"titleField": "label",
 			"description": "Your profiles, as one-colour marks under the tagline."
 		}
 	},
+	"copyFields": [
+		"siteName",
+		"tagline",
+		"copyright",
+		"contactHeading",
+		"links.label",
+		"contact.label",
+		"legal.label"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

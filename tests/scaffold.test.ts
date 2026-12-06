@@ -97,12 +97,6 @@ const FOUNDATION_COPY: string[] = (() => {
 })();
 const foundationCopyIn = (text: string) => FOUNDATION_COPY.filter((s) => text.includes(s) || text.includes(JSON.stringify(s).slice(1, -1)));
 
-/**
- * The pinned Builder's code checks predate two props its editor now passes (so_px, a part's parallax, and so_editing,
- * Edit or Preview); Foundation takes both, as docs/SVELTE.md describes.
- */
-const NEWER_EDITOR_PROPS = /The code takes (so_px|so_editing) from \$props\(\)/;
-
 describe('a new theme', () => {
   let root = '';
   let theme = '';
@@ -206,9 +200,7 @@ describe('a new theme', () => {
 
     it("shows every part and slot, and agrees with its manifest as the Builder checks the assistant's code", async () => {
       const c = def(componentId);
-      // One message per component: "Component <id>: line <n>: <problem> line <m>: <problem> part "<x>" declares ...".
-      const problems = (await packManifestProblems([c])).flatMap((p) => p.replace(/^Component [^:]+: /, '').split(/ (?=line \d+: |part ")/)).filter((p) => !NEWER_EDITOR_PROPS.test(p));
-      expect(problems).toEqual([]);
+      expect(await packManifestProblems([c])).toEqual([]);
       const names = (await codeContractNames(c.source!))!;
       expect(Object.keys(c.parts).filter((p) => !names.parts.includes(p)), 'parts with no element').toEqual([]);
       expect(names.shown.sort(), 'slots shown').toEqual(Object.keys(c.slots ?? {}).map((s) => `slot_${s}`).sort());

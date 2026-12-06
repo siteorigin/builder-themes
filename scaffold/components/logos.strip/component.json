@@ -120,6 +120,10 @@
 			]
 		}
 	},
+	"copyFields": [
+		"heading",
+		"logos.logo"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

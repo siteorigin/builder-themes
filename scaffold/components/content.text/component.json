@@ -85,6 +85,11 @@
 			"sampleDefault": true
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"body"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",
