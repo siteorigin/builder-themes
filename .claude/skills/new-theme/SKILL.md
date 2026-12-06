@@ -37,10 +37,18 @@ Read first, every run: `AGENTS.md`, `docs/DESIGN.md` (§2, §4, §5, §7 in full
 A1 and A2 together are the issue's "gate A": nothing is designed until the author has agreed what the theme is and
 what it is made of.
 
-**At a gate**, show the author what they are approving (the files' paths, the images read into the conversation, the
-open questions) and ask with `AskUserQuestion`: **Approve**, **Change** (their notes), or **Stop here**. Never approve
-on the author's behalf, and never pass a gate on silence. Changes go round the stage again and come back to the
-gate. An approval is recorded in the brief's Progress section with the date and the commit it approved.
+**At a gate**, commit first, then show the author what they are approving (the files' paths, the images read into the
+conversation, the open questions) and ask with `AskUserQuestion`: **Approve**, **Change** (their notes), or **Stop
+here**. Never approve on the author's behalf, and never pass a gate on silence. Changes go round the stage again and
+come back to the gate. An approval is recorded in the brief's Progress section with the date and the commit it
+approved.
+
+**An approval covers what it showed.** Later work that changes what a gate approved reopens it: the brief after A1
+(`themes/<id>/BRIEF.md`'s sections above Progress), the foundations after A2 (`tokens.ts`, `base.css.ts`,
+`fonts.ts`, `contrast.ts`, `pack.ts`, the motion default), the theme after B. Check with `git diff <approved
+commit>..HEAD -- <those files>` before each later gate: a changed brief or foundations go back in front of the author
+at the next gate (the new sheet beside the approved one), and any change after Gate B goes back to Gate B before the
+handover.
 
 **Between gates**, decide open questions yourself, record each decision and its price in the run ledger, and keep
 going. Ask only at a gate, or when the brief cannot settle something the author would mind (a font they named that
@@ -50,14 +58,19 @@ the Builder does not ship, a kit that needs a feature the Builder lacks).
 
 Two records, so a run survives a lost context, a restart or another machine:
 
-- **`themes/<id>/BRIEF.md`, committed:** the approved brief and its **Progress** section: each gate with its date and
-  commit, each family's status (`pending`, `designing`, `at bar <score>`, `under bar <score>: <reason>`, `sent back`),
-  content and review status. It is the source of truth: it travels with the branch.
+- **`themes/<id>/BRIEF.md`, committed:** the approved brief and its **Progress** section: the bar, each gate with its
+  date and commit, each family's status (`pending`, `designing`, `at bar <score>`, `under bar <score>: <reason>`,
+  `sent back`) with its send-backs and the commit its score was recorded against, the distinctness verdicts, content
+  and review status, and the theme review's score tree. It is the source of truth: it travels with the branch, so
+  everything a later gate or a resumed run needs is written here, not only in the ledger.
 - **`.tmp/new-theme/<id>/ledger.md`, not committed:** the working log: decisions taken with their price, Codex calls
   (their `.out` paths and verdicts), the `/recursive-design-improvement` ledgers each family used
   (`.tmp/rdi/<id>-<scope>/`), findings declined and why. `references/ledger.md` is its shape.
 
-**On every start**, before doing anything else:
+**`--status`** changes nothing: it reads the brief from the theme's branch without switching to it (`git show
+theme/<id>:themes/<id>/BRIEF.md`) and the ledger if there is one, and says where the theme is and what comes next.
+
+**On every other start**, before doing anything else:
 
 1. `git status`, the branch, and `git log --oneline develop..HEAD`. The theme lives on `theme/<id>`, branched from
    `develop`; create it if this is a new theme, switch to it if it exists. Uncommitted work in the theme's folder is
@@ -66,8 +79,9 @@ Two records, so a run survives a lost context, a restart or another machine:
    corrected.
 3. A family marked `designing` was interrupted. If its `/recursive-design-improvement` ledger exists, resume that run
    (it is resumable from its own ledger). If not, recapture the family and start its loop again from its current
-   source; never trust a score that was not recorded against the current commit.
-4. Report in two lines where the theme is and what this run will do, then do it. `--status` stops here.
+   source; never trust a score that was not recorded against the current commit. A send-back already counted in
+   Progress is not given again.
+4. Report in two lines where the theme is and what this run will do, then do it.
 
 `--stage <stage>` runs that stage only, then stops, even when it ends at no gate. A stage whose prerequisites are
 missing (an unapproved gate before it, a stage before it not done) says what is missing and stops.
@@ -151,14 +165,20 @@ For each family, `designing` in Progress before you start:
    `measurements.json` clear (no overflow at 360 px, no target under 44 px).
 4. **The design loop:** `/recursive-design-improvement <id> --family <prefix> --no-pr --bar <bar>`. It scores, fixes
    and commits the family on this branch.
-5. **Distinctness.** One Codex call per family (`references/codex.md`, "Distinctness"): each component's capture
-   beside the same component ID's capture in every other theme (`npm run capture -- --component <componentId> --theme
-   <other>`). A component judged a restyle (another theme's structure with different materials) is **sent back**:
-   redesign its structure from the brief's move (a new composition, not new values), then run
-   `/recursive-design-improvement <id> --component <componentId> --no-pr` and the distinctness call again. Once per
-   component: one still judged a restyle after that is recorded `under bar: restyle of <theme>'s <componentId>` and
-   goes to Gate B as an open question.
-6. **Record** the family's status and score in Progress, and commit.
+5. **Distinctness.** Recapture the family as the loop committed it, then one Codex call per family
+   (`references/codex.md`, "Distinctness"): each component's capture beside the same component ID's capture in every
+   other theme that has that ID (`npm run capture -- --component <componentId> --theme <other>`; never the
+   development fixture, `foundation-alt`). A component of the theme's own, which no other theme has, is compared with
+   the components the brief names as closest to it. A component judged a restyle (another theme's structure with
+   different materials) is **sent back**: redesign its composition from the brief's move (new structure, not new
+   values; familiar interaction stays, House taste still holds), count the send-back in Progress, then run
+   `/recursive-design-improvement <id> --component <componentId> --no-pr` and the distinctness call again.
+6. **Still a restyle after one send-back: ask now.** Do not carry it into the families and kits that build on it. Ask
+   the author with `AskUserQuestion`, showing both captures and the reviewer's evidence: **Redesign with my
+   direction** (their notes), **Keep it** (recorded as their decision), or **Decide at Gate B** (recorded
+   `under bar: restyle of <theme>'s <componentId>`, and the run moves on). A distinctness call that fails twice is
+   recorded as unjudged and shown at Gate B.
+7. **Record** the family's status, score, send-backs, verdicts and commit in Progress, and commit.
 
 `--family <prefix>` runs only that family. A family's loop that ends under the bar is recorded with the reason the
 loop gave, and the run moves on: the author sees every one at Gate B.
@@ -174,10 +194,10 @@ into `createPack` the way Foundation's is:
   **defaults** (`siteKit`, `entryLayout`, `motion`) and `switchFamily: '<id>'`; the AI examples.
 - **No sample pictures for now**: no `media/index.ts` entries, and every image field empty.
 - **No fabricated proof**: no invented testimonials, ratings, client logos, counts or scarcity.
-- `tests/content.test.ts` was written when only Foundation had content: some of its checks name Foundation's layouts and
-  expect only Foundation and its fixture to have kits. Keep Foundation's own assertions to that pair, and run the
-  general ones (every layout, pattern, variation and kit applied through the Builder's operations, no leftovers, no
-  link to a missing page) over every theme with content, the new one included.
+- `tests/content.test.ts` runs every theme with kits through its own layouts, patterns, variations and kits, with no
+  leftovers and no link to a missing page; the checks that name Foundation's own layouts and kits stay with
+  Foundation and its fixture. Add checks of the same kind for what the theme's content promises (a kit's pages, a
+  layout's links).
 - `npm run build:fast -- --only <id>`, `npx vitest run tests/content.test.ts tests/portability.test.ts`, and `npm run
   capture -- --starter <kit> --theme <id>` for every kit. Record and commit.
 
@@ -185,11 +205,12 @@ into `createPack` the way Foundation's is:
 
 1. `/recursive-design-improvement <id> --theme --no-pr --bar <bar>`: it diagnoses the whole theme, fixes theme-level
    faults first, descends into the weakest children and re-scores.
-2. `npm run showcase -- --theme <id>` (served at http://localhost:4173) and `npm run capture -- --starter <kit>
-   --theme <id>` for every kit. Kit captures show the pages only; look at the header, footer and collection entries in
-   the showcase.
-3. **Gate B.** Show the showcase address, the kit captures, the score tree from the theme run, and everything under the
-   bar or sent back, with reasons. Changes go to the stage they belong to (a token to foundations, a section to
+2. `npm run showcase -- --theme <id>` (served at http://localhost:4173: every component under the site header and
+   footer) and `npm run capture -- --starter <kit> --theme <id>` for every kit (its pages, without the header and
+   footer). Collection entries and archives are not captured by either yet: list the collection layouts as unseen.
+3. **Gate B.** Show the showcase address, the kit captures, the score tree from the theme run (written into
+   Progress), everything under the bar, sent back or unjudged, with reasons, and any change to the brief or the
+   foundations since their gates. Changes go to the stage they belong to (a token to foundations, a section to
    components, a page to content) and come back here.
 
 ## Stage 7: handover
@@ -212,8 +233,9 @@ into `createPack` the way Foundation's is:
 
 - **The contract holds throughout.** Every component relies only on the core tokens and classes
   (`shared/core-contract.ts`); `tests/portability.test.ts` must pass after every family.
-- **A bundled theme stays open**: no private theme's files, paid fonts or photos. A paid theme's captures never leave
-  this machine: no uploads, no screenshots in a pull request or issue. A free theme's may go in its pull request.
+- **A bundled theme stays open**: no private theme's files, paid fonts or photos. A paid theme's captures go to the
+  Codex reviews (the same reviewer `/recursive-design-improvement` uses) and nowhere else: no uploads, no screenshots
+  in a pull request, issue or comment. A free theme's may go in its pull request.
 - **One theme, one branch.** Never commit theme work to `develop` directly. Stage files by name; never `git add -A`.
   Captures and sheets stay in `.tmp/`.
 - **No fabricated proof** and **no AI attribution** anywhere (`AGENTS.md`).

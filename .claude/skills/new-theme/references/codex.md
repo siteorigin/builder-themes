@@ -20,7 +20,7 @@ bash .claude/skills/new-theme/scripts/codex.sh "$o" --schema .claude/skills/new-
 - **Verify before you act.** Check each finding against the files and the pixels. A finding that does not hold is
   declined, with the reason, in the ledger; it is never silently dropped. The author's words outrank Codex
   (DESIGN.md §2, House taste).
-- A paid theme's captures go to Codex and nowhere else.
+- A paid theme's captures go to these Codex calls and nowhere else: no uploads, no pull request, issue or comment.
 
 ## Overlap (stage 1)
 
@@ -59,9 +59,10 @@ Schema: `foundations.schema.json`. Images: this theme's `sheet--1280.png`, `shee
 ## Distinctness (stage 4)
 
 Schema: `distinct.schema.json`. Images, for each component in the family: this theme's `default--1280.png` and
-`default--360.png` from `.tmp/captures/<id>/<componentId>/`, then the same component ID's `default--1280.png` from
-every other theme (`npm run capture -- --component <componentId> --theme <other>`). Split a large family (`block`,
-`shop`) into calls of at most 30 images.
+`default--360.png` from `.tmp/captures/<id>/<componentId>/`, captured after the design loop's last commit, then the
+same component ID's `default--1280.png` from every other theme that has it (`npm run capture -- --component
+<componentId> --theme <other>`; not `foundation-alt`, the development fixture). For a component of the theme's own,
+the components its brief names as closest. Split a large family (`block`, `shop`) into calls of at most 30 images.
 
 > You are judging whether a new SiteOrigin Builder theme's components are its own designs or another theme's
 > components with different materials. You are in a read-only sandbox: read files, but do not write any. Read

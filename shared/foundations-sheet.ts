@@ -12,7 +12,8 @@
  */
 import type { TokenDef } from '@shared/types';
 import { evaluatePairs, formatRatio, type ContrastPair } from '@shared/contrast';
-import { CORE_TOKEN_IDS, tokenVar } from './core-contract';
+import { tokenVar } from '@shared/styles';
+import { CORE_TOKEN_IDS } from './core-contract';
 
 /** What the sheet needs from a theme: an authored pack has all of it. */
 export interface SheetTheme {
@@ -32,6 +33,7 @@ export const SHEET_GROUNDS = [
 ] as const;
 
 const esc = (s: unknown): string => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+/** A token's custom property as the generator names it: every run of other characters becomes `-`, so it is safe in CSS. */
 const v = (id: string) => `var(${tokenVar(id)})`;
 
 /** A token's value as the author wrote it: a reference to another token, a text style's parts, or the literal. */
@@ -65,8 +67,8 @@ const SPECIMEN: Record<string, string> = {
   'text.button': 'Button label'
 };
 
-function group(tokens: TokenDef[], name: string): TokenDef[] {
-  return tokens.filter((t) => t.group === name || t.id.startsWith(`${name}.`));
+function group(tokens: TokenDef[], name: TokenDef['group']): TokenDef[] {
+  return tokens.filter((t) => t.group === name);
 }
 
 function colourSection(tokens: TokenDef[]): string {
@@ -141,7 +143,6 @@ function groundBand(theme: SheetTheme, ground: (typeof SHEET_GROUNDS)[number]): 
 
 /** The sheet's own scaffolding, on the theme's tokens. */
 const SHEET_CSS = `
-body { margin: 0; background: ${v('color.background')}; color: ${v('color.text')}; font-family: ${v('font.body')}; }
 .fs-head, .fs-part { max-inline-size: ${v('container.content')}; margin-inline: auto; padding-inline: ${v('container.gutter')}; padding-block: ${v('space.2xl')} 0; }
 .fs-title { ${textStyle('text.h1')}; margin: 0 0 ${v('space.xs')}; }
 .fs-heading { ${textStyle('text.h2')}; margin: 0 0 ${v('space.lg')}; }
@@ -187,11 +188,11 @@ body { margin: 0; background: ${v('color.background')}; color: ${v('color.text')
 export function foundationsSheet(theme: SheetTheme): { css: string; body: string } {
   const missing = CORE_TOKEN_IDS.filter((id) => !theme.tokens.some((t) => t.id === id));
   const warning = missing.length ? `<p class="fs-note fs-fail">Missing core tokens (the theme contract): ${missing.map(esc).join(', ')}</p>` : '';
-  const body = `<header class="fs-head"><p class="fs-eyebrow">Foundations</p><h1 class="fs-title">${esc(theme.name)}</h1>${theme.description ? `<p class="fs-note">${esc(theme.description)}</p>` : ''}${warning}</header>
+  const body = `<main id="main"><header class="fs-head"><p class="fs-eyebrow">Foundations</p><h1 class="fs-title">${esc(theme.name)}</h1>${theme.description ? `<p class="fs-note">${esc(theme.description)}</p>` : ''}${warning}</header>
 ${colourSection(theme.tokens)}
 ${contrastSection(theme)}
 ${typeSection(theme.tokens)}
 ${scaleSection(theme.tokens)}
-<div class="fs-bands">${SHEET_GROUNDS.map((g) => groundBand(theme, g)).join('\n')}</div>`;
+<div class="fs-bands">${SHEET_GROUNDS.map((g) => groundBand(theme, g)).join('\n')}</div></main>`;
   return { css: SHEET_CSS, body };
 }

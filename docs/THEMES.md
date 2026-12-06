@@ -19,8 +19,8 @@ Bundled, MIT-0. The first theme; its tokens and classes are the theme contract (
 - **Audience:** service businesses, studios and personal sites; its kits are a small interior design studio
   (Business, Studio) and a blog-led Journal.
 - **Mood:** calm and restrained. Precision structure (hairlines, one featured elevation, 6 to 22 px radii) under
-  Editorial headings (a soft serif display, tight tracking, generous vertical space). Material only on the sticky
-  header.
+  Editorial headings (a soft serif display, tight tracking, generous vertical space). No translucent surfaces: even
+  the sticky header is opaque.
 - **Fonts:** Fraunces for display, headings and figures; Inter for body, labels and buttons.
 - **Colour:** warm paper (`#fbfaf7`) and near-black ink, a deep green brand, an amber accent used sparingly, a
   green-black dark ground.
@@ -40,9 +40,12 @@ Bundled, MIT-0. The first theme; its tokens and classes are the theme contract (
   - `pricing`: plans on shared rows (subgrid) with the recommended one lifted; a segmented billing switch; a menu with
     prices on one end edge.
   - `faq` and `data`: a heading in a start rail beside a dense hairline list; tables whose cells keep their headers.
-  - `cta`: a dark band with one action.
+  - `cta`: an inset panel on the brand colour (or soft, or dark), centred or start-aligned, with a primary action
+    and an optional second.
   - `contact`: a hairline list of methods; a one-column form with labels above.
   - `blog`, `media`: the newest entry shown large; galleries and carousels on one ratio; players in a widescreen frame.
+  - `site`: a search box whose results are links, each with a passage from its page.
+  - `layout`: plain sections and two-area splits in set proportions, optionally parted by a hairline.
   - `shell`: a quiet bar with one primary action and compact dropdowns; a footer whose columns hang from one strong
     rule over a small-print row.
   - `block`: compact cards and lists for columns and slots, on the same hairlines.

@@ -87,12 +87,22 @@ describe('new-theme and new-component', () => {
     const root = stage();
     mkdirSync(join(root, 'themes', 'quiet'));
     writeFileSync(join(root, 'themes', 'quiet', 'BRIEF.md'), '# Quiet\n');
+    writeFileSync(join(root, 'themes', 'quiet', '.DS_Store'), '');
     expect(newTheme(root, 'quiet', 'Quiet')).toContain('themes/quiet/pack.ts');
+    expect(existsSync(join(root, 'themes', 'quiet', 'pack.ts'))).toBe(true);
     expect(readFileSync(join(root, 'themes', 'quiet', 'BRIEF.md'), 'utf8')).toBe('# Quiet\n');
+    // Anything else there is a theme already, left as it was; so is a link to a folder elsewhere.
     mkdirSync(join(root, 'themes', 'loud'));
     writeFileSync(join(root, 'themes', 'loud', 'BRIEF.md'), '# Loud\n');
-    writeFileSync(join(root, 'themes', 'loud', 'tokens.ts'), '');
+    writeFileSync(join(root, 'themes', 'loud', 'tokens.ts'), '// mine\n');
     expect(() => newTheme(root, 'loud', 'Loud')).toThrow(/already exists/);
+    expect(readFileSync(join(root, 'themes', 'loud', 'tokens.ts'), 'utf8')).toBe('// mine\n');
+    expect(existsSync(join(root, 'themes', 'loud', 'pack.ts'))).toBe(false);
+    mkdirSync(join(root, 'elsewhere'));
+    writeFileSync(join(root, 'elsewhere', 'BRIEF.md'), '# Linked\n');
+    symlinkSync(join(root, 'elsewhere'), join(root, 'themes', 'linked'));
+    expect(() => newTheme(root, 'linked', 'Linked')).toThrow(/already exists/);
+    expect(existsSync(join(root, 'elsewhere', 'pack.ts'))).toBe(false);
   });
 
   it('refuses a taken theme ID, a bad ID, and a component that exists', () => {

@@ -66,6 +66,8 @@ overlap check's verdict (`references/codex.md`, "Overlap") and what was changed 
 
 ## Progress
 
+Bar: 8
+
 | Step | Status | Date | Commit |
 | --- | --- | --- | --- |
 | Gate A1: brief | pending | | |
@@ -75,12 +77,18 @@ overlap check's verdict (`references/codex.md`, "Overlap") and what was changed 
 | Gate B: showcase and kits | pending | | |
 | Handover | pending | | |
 
-| Family | Status | Score | Rounds | Notes |
-| --- | --- | --- | --- | --- |
-| shell | pending | | | |
-| … | | | | |
+| Family | Status | Score | Rounds | Send-backs | Distinctness | Commit | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| shell | pending | | | | | | |
+| … | | | | | | | |
+
+### Theme review
+
+The score tree from `/recursive-design-improvement <id> --theme`: the theme, each kit and page, each child it
+descended into, with scores and what is under the bar.
 ```
 
 Statuses: `pending`, `designing`, `at bar <score>`, `under bar <score>: <reason>`, `sent back` (with the theme and
-component it restyled), and for gates `approved`. Update the tables as the run goes and commit them with the work
-they describe.
+component it restyled), `kept by the author`, and for gates `approved` or `reopened` (what changed since). Distinctness
+is `distinct`, `restyle of <theme>` or `unjudged`. The commit is the one the score and verdict were recorded against.
+Update the tables as the run goes and commit them with the work they describe.

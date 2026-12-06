@@ -39,8 +39,11 @@ afterAll(() => {
 });
 
 const pack = (id: string) => packs.find((p) => p.id === id)!;
-/** The themes that carry content: Foundation, and its development fixture, which shares it. */
+/** The themes that carry content: Foundation, its development fixture, which shares it, and any theme with kits. */
 const WITH_CONTENT = THEMES.filter((t) => t.siteKits?.length).map((t) => t.id);
+/** Foundation and its fixture: the checks below that name Foundation's own layouts and kits are theirs alone. */
+const FOUNDATION_PAIR = ['foundation', 'foundation-alt'];
+const authored = (id: string) => THEMES.find((t) => t.id === id)!;
 const instances = (s: ProjectState, pageId: string) => Object.values(s.pages[pageId].nodes).filter((n): n is InstanceNode => n.kind === 'instance');
 const pageAt = (s: ProjectState, route: string) => Object.values(s.pages).find((p) => p.route === route)!;
 
@@ -97,8 +100,8 @@ describe("Foundation's content", () => {
   it('starts new projects from the Business kit, new blogs on the article layout and sections lifting in, and shares all of it with its fixture', () => {
     expect(FOUNDATION_PACK.defaults).toEqual({ siteKit: 'business', entryLayout: 'article', motion: { entrance: 'lift', speed: 'standard' } });
     expect(FOUNDATION_PACK.collectionLayouts!.find((l) => l.id === 'article')).toMatchObject({ target: 'entry', kind: 'editorial' });
-    expect(WITH_CONTENT).toEqual(['foundation', 'foundation-alt']);
-    for (const id of WITH_CONTENT) expect(pack(id).switchFamily).toBe('foundation');
+    expect(WITH_CONTENT).toEqual(expect.arrayContaining(FOUNDATION_PAIR));
+    for (const id of FOUNDATION_PAIR) expect(pack(id).switchFamily).toBe('foundation');
     for (const key of ['pageLayouts', 'patterns', 'siteKits', 'styleVariations', 'collectionLayouts', 'media', 'defaults'] as const) expect(pack('foundation-alt')[key], key).toEqual(pack('foundation')[key]);
     expect(startersFor('foundation')[0]).toMatchObject({ id: 'business', kit: true, samples: true });
   });
@@ -118,17 +121,25 @@ describe("Foundation's content", () => {
   });
 });
 
+// Every theme with content, through its own layouts, patterns, variations and kits.
 describe.each(WITH_CONTENT)('%s', (themeId) => {
-  it.each(FOUNDATION_PACK.pageLayouts!.map((l) => [l.id, l] as const))('makes a page from the %s layout', (_id, layout) => {
+  const theme = authored(themeId);
+  const foundations = FOUNDATION_PAIR.includes(themeId);
+  const layouts = theme.pageLayouts ?? [];
+  const patterns = theme.patterns ?? [];
+  const variations = theme.styleVariations ?? [];
+  const kits = theme.siteKits ?? [];
+
+  if (layouts.length) it.each(layouts.map((l) => [l.id, l] as const))('makes a page from the %s layout', (_id, layout) => {
     const r = applyOperations(siteWithPages(themeId), [{ type: 'page.create', title: 'Our page', route: '/our-page/', layoutId: layout.id }]);
     const page = r.state.pages[r.results[0].pageId as string];
     expect(page.rootIds).toHaveLength(layout.tree.rootIds.length);
     expect(leftovers(r.state)).toEqual([]);
-    if (layout.id === 'intro') expect(instances(r.state, page.id)[0].props.heading).toBe('Our page');
+    if (foundations && layout.id === 'intro') expect(instances(r.state, page.id)[0].props.heading).toBe('Our page');
     expect(generateProject(r.state).size).toBeGreaterThan(0);
   });
 
-  it('makes a layout’s links to pages the site does not have into no link, with no label', () => {
+  if (foundations) it('makes a layout’s links to pages the site does not have into no link, with no label', () => {
     const r = applyOperations(createStarterState('blank', 'Harbor Studio', false, themeId), [{ type: 'page.create', title: 'Home again', route: '/home-again/', layoutId: 'home-studio' }]);
     const hero = instances(r.state, r.results[0].pageId as string).find((n) => n.definitionId.endsWith('hero.split'))!;
     expect(hero.props.primaryLink).toMatchObject({ type: 'none' });
@@ -136,7 +147,7 @@ describe.each(WITH_CONTENT)('%s', (themeId) => {
     expect(leftovers(r.state)).toEqual([]);
   });
 
-  it('sends the plans’ buttons to Contact, or shows none without it', () => {
+  if (foundations) it('sends the plans’ buttons to Contact, or shows none without it', () => {
     const plansOf = (st: ProjectState, pageId: string) => instances(st, pageId).find((n) => n.definitionId.endsWith('pricing.plans'))!.props.plans as Array<{ actionLabel: string; actionLink: LinkValue }>;
     const withContact = applyOperations(siteWithPages(themeId), [{ type: 'page.create', title: 'Prices', route: '/prices/', layoutId: 'pricing' }]);
     const contact = pageAt(withContact.state, '/contact/');
@@ -145,7 +156,7 @@ describe.each(WITH_CONTENT)('%s', (themeId) => {
     expect(plansOf(without.state, without.results[0].pageId as string).map((p) => [p.actionLabel, p.actionLink.type])).toEqual([0, 1, 2].map(() => ['', 'none']));
   });
 
-  it.each(FOUNDATION_PACK.patterns!.map((p) => [p.id, p] as const))('inserts the %s pattern', (_id, p) => {
+  if (patterns.length) it.each(patterns.map((p) => [p.id, p] as const))('inserts the %s pattern', (_id, p) => {
     const s = siteWithPages(themeId);
     const home = s.site.homePageId;
     const r = applyOperations(s, [{ type: 'pattern.insert', owner: { kind: 'page', id: home }, patternId: p.id }]);
@@ -155,7 +166,7 @@ describe.each(WITH_CONTENT)('%s', (themeId) => {
     expect(generateProject(r.state).size).toBeGreaterThan(0);
   });
 
-  it.each(FOUNDATION_PACK.styleVariations!.map((v) => [v.id, v] as const))('applies the %s style variation, every contrast pair still reading', (_id, v) => {
+  if (variations.length) it.each(variations.map((v) => [v.id, v] as const))('applies the %s style variation, every contrast pair still reading', (_id, v) => {
     const r = applyOperations(createStarterState('blank', 'Harbor Studio', false, themeId), [{ type: 'theme.applyVariation', variationId: v.id }]);
     expect(r.state.tokens.overrides).toEqual(v.tokens);
     const p = pack(themeId);
@@ -167,8 +178,7 @@ describe.each(WITH_CONTENT)('%s', (themeId) => {
     for (const [id, value] of Object.entries(v.tokens)) if (id.startsWith('font.')) expect(p.fonts.map((f) => f.stack), id).toContain(value);
   });
 
-  it('applies any style variation over another and reads as the second alone', () => {
-    const variations = FOUNDATION_PACK.styleVariations!;
+  if (variations.length) it('applies any style variation over another and reads as the second alone', () => {
     const p = pack(themeId);
     for (const first of variations)
       for (const second of variations) {
@@ -180,7 +190,7 @@ describe.each(WITH_CONTENT)('%s', (themeId) => {
       }
   });
 
-  it.each(FOUNDATION_PACK.siteKits!.map((k) => [k.id, k] as const))('makes a whole site from the %s kit, with and without sample pictures', (_id, kit) => {
+  it.each(kits.map((k) => [k.id, k] as const))('makes a whole site from the %s kit, with and without sample pictures', (_id, kit) => {
     for (const samples of [true, false]) {
       const s = createStarterState(kit.id, 'Harbor Studio', samples, themeId);
       expect(s.site.pageOrder.map((id) => s.pages[id].route)).toEqual(kit.pages.map((p) => p.route));

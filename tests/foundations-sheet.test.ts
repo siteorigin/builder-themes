@@ -3,43 +3,55 @@
  * a generated site has, puts the core actions on every ground the way a section does, and says what fails.
  */
 import { describe, expect, it } from 'vitest';
+import { tokenVarNames } from '@shared/styles';
 import { THEMES } from '@themes/index';
 import { FOUNDATION_TOKENS } from '@themes/foundation/tokens';
 import { FOUNDATION_CONTRAST_PAIRS } from '@themes/foundation/contrast';
-import { CORE_TOKEN_VARS, TEXT_STYLE_FIELDS, tokenVar } from '../shared/core-contract';
-import { SHEET_GROUNDS, foundationsSheet } from '../shared/foundations-sheet';
+import { foundationsSheet } from '../shared/foundations-sheet';
 
 /** Every custom property the sheet reads. */
-const varsRead = (s: string) => new Set([...s.matchAll(/var\((--so-[a-z0-9-]+)\)/g)].map((m) => m[1]));
+const varsRead = (s: string) => [...s.matchAll(/var\((--so-[a-z0-9-]+)\)/g)].map((m) => m[1]);
+/** Each ground's band, by its tone, as the sheet writes it. */
+const bands = (body: string) => Object.fromEntries([...body.matchAll(/<section class="so-section fs-band fs-band--tone-([a-z]+)"[^>]*>([\s\S]*?)<\/section>/g)].map((m) => [m[1], m[2]]));
 
 describe('the foundations sheet', () => {
   it.each(THEMES.map((t) => [t.id, t] as const))('%s: shows every token and reads only properties its site defines', (_id, theme) => {
     const { css, body } = foundationsSheet(theme);
-    expect(theme.tokens.filter((t) => !body.includes(`>${t.id}<`)).map((t) => t.id)).toEqual([]);
-    const defined = new Set([...CORE_TOKEN_VARS, ...theme.tokens.flatMap((t) => (t.group === 'text' ? TEXT_STYLE_FIELDS.map((f) => `${tokenVar(t.id)}-${f}`) : [tokenVar(t.id)]))]);
-    const unknown = [...varsRead(css + body)].filter((name) => !defined.has(name));
-    expect(unknown).toEqual([]);
-    // Each text style is set through its own parts, so the specimen is the style itself.
-    expect(theme.tokens.filter((x) => x.group === 'text' && !body.includes(`font-size:var(${tokenVar(x.id)}-size)`)).map((t) => t.id)).toEqual([]);
+    expect(theme.tokens.filter((t) => !body.includes(`<code class="fs-code">${t.id}</code>`)).map((t) => t.id)).toEqual([]);
+    // tokens.css defines exactly these (the generator's own list): a misspelt reference reads nothing.
+    const defined = tokenVarNames(theme.tokens);
+    expect([...new Set(varsRead(css + body))].filter((name) => !defined.has(name))).toEqual([]);
+    // Each specimen is set in its own style, through every one of its parts.
+    for (const t of theme.tokens.filter((x) => x.group === 'text')) {
+      const name = `--so-${t.id.replace('.', '-')}`;
+      expect(body, t.id).toContain(`font-family:var(${name}-family);font-size:var(${name}-size);line-height:var(${name}-line-height);font-weight:var(${name}-weight);letter-spacing:var(${name}-tracking);text-transform:var(${name}-transform)`);
+    }
   });
 
-  it('puts the core actions on every ground, marked as a toned section is, with the light button on brand', () => {
-    const { body } = foundationsSheet(THEMES[0]);
-    for (const g of SHEET_GROUNDS) expect(body).toMatch(new RegExp(`class="so-section fs-band fs-band--tone-${g.tone}"`));
-    for (const c of ['so-btn so-btn--primary', 'so-btn so-btn--secondary', 'so-btn so-btn--text', 'so-link', 'so-rich so-rich--check', 'so-surface']) expect(body).toContain(`class="${c}`);
-    expect(body.match(/so-btn--light/g)).toHaveLength(1);
+  it('puts the core actions on every ground, marked as a toned section is, with the light button on brand alone', () => {
+    const grounds = bands(foundationsSheet(THEMES[0]).body);
+    expect(Object.keys(grounds)).toEqual(['default', 'muted', 'inverse', 'brand']);
+    for (const [tone, band] of Object.entries(grounds)) {
+      for (const c of ['so-btn so-btn--primary', 'so-btn so-btn--secondary', 'so-btn so-btn--text', 'so-link', 'so-rich so-rich--check', 'so-surface fs-card']) expect(band, `${tone}: ${c}`).toContain(`class="${c}`);
+      expect(band.includes('so-btn--light'), tone).toBe(tone === 'brand');
+    }
   });
 
-  it('measures the contrast pairs and names a failing one and a missing core token', () => {
+  it('measures the contrast pairs and names failing ones, missing core tokens, and escapes what the author wrote', () => {
     const passing = foundationsSheet({ id: 'f', name: 'F', tokens: FOUNDATION_TOKENS, contrastPairs: FOUNDATION_CONTRAST_PAIRS }).body;
     expect(passing).toContain(`${FOUNDATION_CONTRAST_PAIRS.length} pairs from contrast.ts, none failing`);
+    expect(passing).not.toContain('class="fs-fail"');
     expect(passing).not.toContain('Missing core tokens');
 
-    const pale = FOUNDATION_TOKENS.map((t) => (t.id === 'color.text' ? { ...t, value: '#eeeeee' } : t)).filter((t) => t.id !== 'shadow.lg');
-    const failing = foundationsSheet({ id: 'f', name: 'F <&>', tokens: pale, contrastPairs: FOUNDATION_CONTRAST_PAIRS }).body;
-    expect(failing).toMatch(/<strong>\d+ failing<\/strong>/);
-    expect(failing).toContain('<tr class="fs-fail"><td>Text on the page</td>');
-    expect(failing).toContain('Missing core tokens (the theme contract): shadow.lg');
-    expect(failing).toContain('F &lt;&amp;&gt;');
+    // Pale text fails against the page, the cards and the soft sections (1.1:1), and nothing else.
+    const pale = FOUNDATION_TOKENS.map((t) => (t.id === 'color.text' ? { ...t, value: '#eeeeee' } : t)).filter((t) => t.id !== 'shadow.lg' && t.id !== 'radius.sm');
+    const failing = foundationsSheet({ id: 'f', name: 'F <&>', description: '"quoted"', tokens: pale, contrastPairs: FOUNDATION_CONTRAST_PAIRS }).body;
+    const failedUses = [...failing.matchAll(/<tr class="fs-fail"><td>([^<]+)<\/td>.*?<td>Fails<\/td><\/tr>/g)].map((m) => m[1]);
+    expect(failedUses).toEqual(expect.arrayContaining(['Text on the page', 'Text on cards and panels', 'Text on alternate sections']));
+    expect(failing).toContain(`<strong>${failedUses.length} failing</strong>`);
+    expect(failing).toContain('Missing core tokens (the theme contract): radius.sm, shadow.lg');
+    expect(failing).toContain('<h1 class="fs-title">F &lt;&amp;&gt;</h1>');
+    expect(failing).toContain('<p class="fs-note">&quot;quoted&quot;</p>');
+    expect(failing).toContain('<h2 class="fs-band__title">F &lt;&amp;&gt; on the page</h2>');
   });
 });

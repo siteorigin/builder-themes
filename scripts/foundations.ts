@@ -8,7 +8,7 @@
  *   npm run foundations -- --theme <id>              at 360 and 1280 px
  *   npm run foundations -- --theme <id> --widths 360,768,1280
  */
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
@@ -27,6 +27,8 @@ if (!themeId) throw new Error('Usage: npm run foundations -- --theme <id> [--wid
 const theme = THEMES.find((t) => t.id === themeId);
 if (!theme) throw new Error(`No theme has the ID "${themeId}".`);
 const widths = (opt('widths') ?? '360,1280').split(',').map(Number);
+if (!widths.length || widths.some((w) => !Number.isInteger(w) || w < 240 || w > 3840)) throw new Error(`--widths takes whole pixel widths from 240 to 3840, such as 360,1280: not "${opt('widths')}".`);
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 const { pack, files } = packOf(theme, root);
 registerPacks(THEMES.map((t) => (t.id === pack.id ? pack : packOf(t, root).pack)));
@@ -34,9 +36,11 @@ registerPacks(THEMES.map((t) => (t.id === pack.id ? pack : packOf(t, root).pack)
 const generated = generateProject(createStarterState('blank', theme.name, false, theme.id));
 const siteCss = ['tokens.css', 'theme.css', 'site.css'].map((f) => generated.get(`${STYLES_DIR}/${f}`) ?? '').join('\n');
 const sheet = foundationsSheet(theme);
-const html = `<!doctype html><html lang="en" class="so-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${theme.name}: foundations</title><style>${siteCss}\n${sheet.css}</style></head><body>${sheet.body}</body></html>`;
+const html = `<!doctype html><html lang="en" class="so-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(theme.name)}: foundations</title><style>${siteCss}\n${sheet.css}</style></head><body>${sheet.body}</body></html>`;
 
-const out = join(root, '.tmp', 'foundations', theme.id);
+// Drawn into a folder of its own, which replaces the last sheet only once every file is written.
+const final = join(root, '.tmp', 'foundations', theme.id);
+const out = `${final}.new`;
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'sheet.html'), html);
@@ -70,6 +74,8 @@ try {
     await band.locator('.fs-actions .so-btn--primary').focus();
     await band.screenshot({ path: join(out, `focus--${tone}.png`) });
   }
+  rmSync(final, { recursive: true, force: true });
+  renameSync(out, final);
   const failing = contrast.filter((c) => c.status === 'fail');
   console.log(`Foundations sheet for ${theme.name} in .tmp/foundations/${theme.id}/ (${widths.map((w) => `sheet--${w}.png`).join(', ')}).`);
   if (failing.length) console.log(`Failing contrast pairs: ${failing.map((c) => c.id).join(', ')}.`);
