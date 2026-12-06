@@ -65,7 +65,7 @@ themes/
   foundation-alt/       the development fixture: Foundation's components with other tokens
 shared/                 build-time helpers shared between themes (never Svelte components)
 catalogue/port-plan.json  every PageSugar component and what becomes of it here
-scripts/                build, capture, showcase, new-theme, new-component
+scripts/                build, capture, showcase, foundations, new-theme, new-component
 tests/
 docs/
 ```
@@ -75,14 +75,15 @@ docs/
   Builder's generated `../runtime/*`, never from another theme.
 - `shared/` holds what the themes' build and this repository's tooling share: the theme contract
   (`core-contract.ts`) and its checks (`portability.ts`), the component folder loader (`components.ts`), fixture
-  lookup (`fixtures.ts`) and the scaffolding (`scaffold.ts`). Nothing in it reaches a release except through a theme's
+  lookup (`fixtures.ts`), the scaffolding (`scaffold.ts`) and the foundations sheet (`foundations-sheet.ts`). Nothing in it reaches a release except through a theme's
   own definitions.
 - The content folders (`layouts/` … `media/`) hold the theme's content in the Builder's pack format, gathered in
   the theme's `content.ts`. `docs/CONTENT.md`: **how content is written** (placing components, placeholders, kits,
   variations, sample pictures).
 - `docs/SVELTE.md`: **how a component is written**: the manifest, the props the editor passes, class names, styles
   and specificity, tokens, the theme contract, runtime helpers. `docs/DESIGN.md`: the design language and review
-  rubric. `docs/PLAYBOOK.md`: how to port or refine one component. `docs/builder-gaps.md`: what the Builder still
+  rubric. `docs/THEMES.md`: every theme side by side (audience, mood, faces, surfaces, the move in each family), which
+  a new theme is checked against. `docs/PLAYBOOK.md`: how to port or refine one component. `docs/builder-gaps.md`: what the Builder still
   needs.
 
 ## The theme contract
@@ -118,6 +119,7 @@ npm run capture -- --component hero.split                     # review captures 
 npm run capture -- --component hero.split --theme <theme>     # another theme's component
 npm run capture -- --starter business                         # every page of a site kit (or blank, showcase)
 npm run showcase                       # a whole site from a theme (Foundation by default), served at http://localhost:4173
+npm run foundations -- --theme <id>    # a theme's foundations sheet: tokens, contrast, type, core actions on each ground
 npm run new-theme -- <id> "<Name>"     # a new private theme, registered in themes/index.ts
 npm run new-component -- <theme> <componentId>   # a component stub in a theme
 npm run typecheck
@@ -130,11 +132,16 @@ records that commit in its `resources/packs.lock.json`.
 
 ## Making a theme
 
+`/new-theme <id> "<Name>"` (`.claude/skills/new-theme/`) runs the whole sequence below from a brief, with the author
+approving the brief, the foundations sheet and the finished showcase and kits; it can be resumed, or run one stage at a
+time. By hand:
+
 1. `npm run new-theme -- <id> "<Name>"` creates `themes/<id>/` from Foundation's tokens, base stylesheet, contrast
    pairs and fonts (so it meets the contract from its first build), its own copies of Foundation's header and footer
    (a site cannot be made without them), and the content folders, and adds it to `PRIVATE_THEMES`. A theme is private until it is moved into `BUNDLED_THEMES`, which also
    needs the Builder to list its ID among the bundled packs.
-2. Restyle `tokens.ts` and `base.css.ts` within the contract, set its fonts and AI guidance in `pack.ts`.
+2. Restyle `tokens.ts` and `base.css.ts` within the contract, set its fonts and AI guidance in `pack.ts`, and look
+   at the result with `npm run foundations -- --theme <id>`.
 3. Add components with `npm run new-component -- <id> <componentId>`, or copy one from another theme into its own
    folder and make it the theme's own. Component IDs name the job (`hero.split`), so two themes may each have a
    `hero.split` of their own design.

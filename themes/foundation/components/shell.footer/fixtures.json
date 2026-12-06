@@ -2199,5 +2199,224 @@
     "variants": {
       "layout": "minimal"
     }
+  },
+  "many-social": {
+    "props": {
+      "siteName": "Studio",
+      "tagline": "Calm, considered interiors for homes and small workplaces.",
+      "links": [
+        {
+          "id": "i1",
+          "label": "Services",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Projects",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/projects"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "About",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/about"
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Journal",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/journal"
+          }
+        },
+        {
+          "id": "i5",
+          "label": "Contact",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/contact"
+          }
+        }
+      ],
+      "contact": [
+        {
+          "id": "i1",
+          "label": "hello@example.com",
+          "link": {
+            "type": "email",
+            "target": "hello@example.com"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "+1 555 0134",
+          "link": {
+            "type": "tel",
+            "target": "+15550134"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "12 Harbor Lane, Millbrook",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Monday to Friday, 9am – 5pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ],
+      "copyright": "© {year} Studio. All rights reserved.",
+      "legal": [
+        {
+          "id": "i1",
+          "label": "Privacy",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/privacy"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Terms",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/terms"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "Accessibility",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/accessibility"
+          }
+        }
+      ],
+      "social": [
+        {
+          "id": "s1",
+          "icon": "instagram",
+          "label": "Studio on Instagram",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/instagram"
+          }
+        },
+        {
+          "id": "s2",
+          "icon": "facebook",
+          "label": "Studio on Facebook",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/facebook"
+          }
+        },
+        {
+          "id": "s3",
+          "icon": "youtube",
+          "label": "Studio on YouTube",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/youtube"
+          }
+        },
+        {
+          "id": "s4",
+          "icon": "tiktok",
+          "label": "Studio on TikTok",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/tiktok"
+          }
+        },
+        {
+          "id": "s5",
+          "icon": "bluesky",
+          "label": "Studio on Bluesky",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/bluesky"
+          }
+        },
+        {
+          "id": "s6",
+          "icon": "threads",
+          "label": "Studio on Threads",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/threads"
+          }
+        },
+        {
+          "id": "s7",
+          "icon": "mastodon",
+          "label": "Studio on Mastodon",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/mastodon"
+          }
+        },
+        {
+          "id": "s8",
+          "icon": "discord",
+          "label": "Studio on Discord",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/discord"
+          }
+        },
+        {
+          "id": "s9",
+          "icon": "whatsapp",
+          "label": "Studio on WhatsApp",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/whatsapp"
+          }
+        },
+        {
+          "id": "s10",
+          "icon": "pinterest",
+          "label": "Studio on Pinterest",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/pinterest"
+          }
+        },
+        {
+          "id": "s11",
+          "icon": "spotify",
+          "label": "Studio on Spotify",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/spotify"
+          }
+        },
+        {
+          "id": "s12",
+          "icon": "rss",
+          "label": "Studio on RSS",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/rss"
+          }
+        }
+      ]
+    }
   }
 }

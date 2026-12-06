@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["score", "restyleOf", "findings", "summary"],
+  "properties": {
+    "score": { "type": "number", "minimum": 0, "maximum": 10, "description": "How well the foundations carry the brief's materials, against DESIGN.md §3, using §7's score bands." },
+    "restyleOf": { "type": ["string", "null"], "description": "The theme ID these foundations read as a recolouring of, or null." },
+    "summary": { "type": "string" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "file", "issue", "evidence", "fix"],
+        "properties": {
+          "severity": { "type": "string", "enum": ["gate", "high", "medium", "low"], "description": "gate: a contrast, contract or legibility failure that must be fixed" },
+          "file": { "type": "string", "enum": ["tokens.ts", "base.css.ts", "fonts.ts", "contrast.ts", "pack.ts", "content.ts"] },
+          "issue": { "type": "string" },
+          "evidence": { "type": "string", "description": "The image and what in it shows the issue." },
+          "fix": { "type": "string", "description": "The change, with token IDs and values." }
+        }
+      }
+    }
+  }
+}
