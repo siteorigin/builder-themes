@@ -1,14 +1,17 @@
 /**
- * Every theme builds into a release that SiteOrigin Builder's own loader accepts, the Builder's list of bundled themes
- * is the free ones, and the development fixture implements Foundation's component contracts exactly, both ways, so
- * theme switching stays exercised. Other themes own their components, and their contracts, outright.
+ * Every theme builds into a release that SiteOrigin Builder's own loader accepts, the bundled themes keep in step with
+ * the Builder's list and import only what it can import with them, and the development fixture implements Foundation's
+ * component contracts exactly, both ways, so theme switching stays exercised. Other themes own their components, and
+ * their contracts, outright.
  */
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { BUNDLED_PACK_IDS } from '@catalogue/pack';
+import { LOCKED_RELEASES } from '@builder-scripts/packs/locked-releases';
 import { ADOPTED_COMPONENTS, BUNDLED_THEMES, FOUNDATION_ALT_PACK, FOUNDATION_PACK, PRIVATE_THEMES, THEMES } from '@themes/index';
+import { bundledImportProblems, bundledListProblems, tsconfigAliases } from '../shared/builder-requirements';
 import { componentFolder } from '../shared/fixtures';
 import { readJson } from '../shared/components';
 import { loadedRelease } from './helpers/release';
@@ -34,14 +37,22 @@ describe('themes', () => {
     expect(new Set(THEMES.map((t) => t.id)).size).toBe(THEMES.length);
   });
 
-  it('lists every theme once: the bundled ones first, Foundation and its fixture among them, then the private ones', () => {
+  it('lists every theme once: the bundled ones first, then the private ones', () => {
     expect(THEMES).toEqual([...BUNDLED_THEMES, ...PRIVATE_THEMES]);
-    // The Builder ships exactly these, in this order (its first non-fixture is the default theme).
-    expect(BUNDLED_THEMES.map((t) => t.id)).toEqual(BUNDLED_PACK_IDS);
-    expect(BUNDLED_THEMES.filter((t) => !t.devOnly).every((t) => t.license === 'MIT-0')).toBe(true);
     // The Builder refuses a bundled theme's sample picture under any other licence: one public-domain notice covers them all.
     for (const t of BUNDLED_THEMES) for (const m of t.media ?? []) expect(m.license, `${t.id}: ${m.id}`).toBe('CC0-1.0');
-    expect(PRIVATE_THEMES.some((t) => t.devOnly)).toBe(false);
+  });
+
+  it('bundles every theme the pinned Builder ships, as it ships them, and may bundle a free theme before it does', () => {
+    // A theme is bundled here, in a pushed commit, before the Builder's build:packs can build it and list it (AGENTS.md).
+    expect(BUNDLED_PACK_IDS).toContain('foundation');
+    expect(bundledListProblems(BUNDLED_THEMES, PRIVATE_THEMES, { ids: BUNDLED_PACK_IDS, locked: LOCKED_RELEASES })).toEqual([]);
+  });
+
+  it('keeps everything a bundled theme imports to what the Builder can import with it: no private theme, no alias of ours', () => {
+    const localAliases = tsconfigAliases('tsconfig.json').filter((a) => !tsconfigAliases(join('builder', 'tsconfig.base.json')).includes(a));
+    expect(localAliases).toEqual(expect.arrayContaining(['@themes/', '@builder/']));
+    expect(bundledImportProblems(process.cwd(), BUNDLED_THEMES.map((t) => t.id), localAliases)).toEqual([]);
   });
 
   it('keeps the development fixture to every contract of Foundation, both ways', () => {

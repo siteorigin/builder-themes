@@ -1,0 +1,281 @@
+/**
+ * Every theme ready to ship (every bundled theme, and the private ones marked ready in themes/index.ts) meets what
+ * SiteOrigin Builder requires of it (shared/builder-requirements.ts) here, before it reaches the Builder: the release
+ * checks the Builder's `npm run build:packs` runs, and the components and page layouts the Builder asks a site's theme
+ * for by name, which its own engine then uses to make a new site, add pages and link them from the menus. The checks
+ * themselves are held to naming what a theme lacks.
+ */
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import type { AuthoredPack, ThemePack } from '@catalogue/pack';
+import type { ComponentDefinition, InstanceNode, ProjectState } from '@shared/types';
+import { listThemes, registerPacks } from '@catalogue/index';
+import { createStarterState } from '@catalogue/starters';
+import { applyOperations } from '@engine/apply';
+import { titleOnlyPage } from '@builder/renderer/src/lib/page-start';
+import { FOUNDATION_PACK, PRIVATE_THEMES, READY_PRIVATE_THEME_IDS, READY_THEMES, readyThemes } from '@themes/index';
+import { BUILDER_COMPONENTS, BUILDER_PAGE_LAYOUTS, bundledImportProblems, bundledListProblems, releaseProblems, siteThemeProblems } from '../shared/builder-requirements';
+import { loadedRelease } from './helpers/release';
+
+// Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
+vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
+
+const dirs: string[] = [];
+const temp = (prefix: string) => {
+  const d = mkdtempSync(join(tmpdir(), prefix));
+  dirs.push(d);
+  return d;
+};
+afterAll(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
+
+const ready = READY_THEMES.map((t) => [t.id, t] as const);
+
+describe('a theme ready to ship', () => {
+  it('is every bundled theme, then each private theme marked ready, in the order they are listed', () => {
+    const a = { id: 'a' }, b = { id: 'b' }, c = { id: 'c' }, d = { id: 'd' };
+    expect(readyThemes([a], [b, c, d], ['d', 'b'])).toEqual([a, b, d]);
+    expect(readyThemes([a], [b, c], [])).toEqual([a]);
+    // A mark names a private theme, once: a theme moved into BUNDLED_THEMES is ready without one.
+    const privateIds = PRIVATE_THEMES.map((t) => t.id);
+    expect(READY_PRIVATE_THEME_IDS.filter((id) => !privateIds.includes(id))).toEqual([]);
+    expect(new Set(READY_PRIVATE_THEME_IDS).size).toBe(READY_PRIVATE_THEME_IDS.length);
+  });
+
+  it.each(ready)("%s passes the release checks of the Builder's npm run build:packs", async (_id, theme) => {
+    expect(await releaseProblems(theme, process.cwd())).toEqual([]);
+  });
+
+  it.each(ready)("%s has every component and page layout the Builder asks a site's theme for", async (_id, theme) => {
+    expect(await siteThemeProblems(theme)).toEqual([]);
+  });
+});
+
+describe("a ready theme through the Builder's engine", () => {
+  const previous = listThemes();
+  beforeAll(async () => {
+    const root = temp('so-ready-');
+    const packs: ThemePack[] = [];
+    for (const t of READY_THEMES) packs.push(await loadedRelease(t, root));
+    registerPacks(packs);
+  });
+  afterAll(() => registerPacks(previous));
+
+  const instances = (s: ProjectState, pageId: string) => s.pages[pageId].rootIds.map((id) => s.pages[pageId].nodes[id] as InstanceNode);
+  const componentOf = (s: ProjectState, n: InstanceNode) => s.components[n.definitionId]?.componentId;
+  const menu = (s: ProjectState, part: 'header' | 'footer') => {
+    const tree = s.site.shell[part];
+    expect(tree, part).toBeDefined();
+    const root = tree!.nodes[tree!.rootIds[0]] as InstanceNode;
+    expect(componentOf(s, root), part).toBe(`shell.${part}`);
+    return (root.props.links as { label: string; link: unknown }[]).map((l) => [l.label, l.link]);
+  };
+
+  it.each(ready)('%s makes a new site with its header and footer, a page from each of those layouts, and a menu link to one', (id, theme) => {
+    let s = createStarterState('blank', 'Harbor Studio', false, id);
+    expect(s.site.themeId).toBe(id);
+    const home = s.site.homePageId;
+    for (const part of ['header', 'footer'] as const) expect(menu(s, part), part).toEqual([['Home', { type: 'page', target: home }]]);
+    for (const layoutId of BUILDER_PAGE_LAYOUTS) {
+      // A page's title as long as the Builder allows, where a WordPress import writes it into the introduction.
+      const title = layoutId === 'intro' ? 'An introduction to the studio, its people and the way it works with every one client' : `Our ${layoutId}`;
+      const r = applyOperations(s, [{ type: 'page.create', title, route: `/${layoutId}/`, layoutId, addToNavigation: layoutId === 'services' }]);
+      s = r.state;
+      const pageId = r.results[0].pageId as string;
+      expect(s.pages[pageId].title, layoutId).toBe(title);
+      const layout = theme.pageLayouts!.find((l) => l.id === layoutId)!;
+      const placed = instances(s, pageId).map((n) => (n.kind === 'instance' ? componentOf(s, n) : n.kind));
+      expect(placed, layoutId).toEqual(layout.tree.rootIds.map((n) => { const node = layout.tree.nodes[n]; return node.kind === 'instance' ? node.componentId : node.kind; }));
+      if (layoutId === 'intro') {
+        expect(instances(s, pageId)[0].props.heading).toBe(title);
+        expect(titleOnlyPage(s, s.pages[pageId])).toBe(true);
+      }
+      if (layoutId === 'services')
+        for (const part of ['header', 'footer'] as const) expect(menu(s, part).at(-1), part).toEqual([expect.any(String), { type: 'page', target: pageId }]);
+    }
+    for (const part of ['header', 'footer'] as const) expect(menu(s, part), part).toHaveLength(2);
+  });
+});
+
+/** Foundation with one of its components changed (or taken out, when `change` gives null). */
+const withComponent = (id: string, change: (c: ComponentDefinition) => ComponentDefinition | null): AuthoredPack => ({
+  ...FOUNDATION_PACK,
+  components: FOUNDATION_PACK.components.flatMap((c) => (c.componentId === id ? (change(structuredClone(c)) ?? []) : [c]))
+});
+const withProp = (id: string, prop: string, change: (p: Record<string, unknown> | undefined) => Record<string, unknown> | undefined) =>
+  withComponent(id, (c) => {
+    const next = change(c.properties[prop] as unknown as Record<string, unknown> | undefined);
+    const properties = Object.fromEntries(Object.entries(c.properties).filter(([k]) => k !== prop));
+    return { ...c, properties: (next ? { ...properties, [prop]: next } : properties) as ComponentDefinition['properties'] };
+  });
+
+describe('the check of what the Builder asks a site theme for', () => {
+  const only = async (theme: AuthoredPack, start: string) => {
+    const problems = await siteThemeProblems(theme);
+    expect(problems).toHaveLength(1);
+    expect(problems[0].startsWith(start), problems[0]).toBe(true);
+  };
+
+  it('asks for the components and page layouts the Builder names', () => {
+    expect(Object.keys(BUILDER_COMPONENTS)).toEqual(['layout.section', 'shell.header', 'shell.footer', 'content.text', 'intro.page', 'media.gallery']);
+    expect(BUILDER_PAGE_LAYOUTS).toEqual(['intro', 'services', 'about', 'contact', 'pricing', 'faq']);
+  });
+
+  it('names each of them when it is missing, and each property the Builder writes', async () => {
+    for (const id of Object.keys(BUILDER_COMPONENTS)) await only(withComponent(id, () => null), `${id} is missing.`);
+    for (const id of BUILDER_PAGE_LAYOUTS) await only({ ...FOUNDATION_PACK, pageLayouts: FOUNDATION_PACK.pageLayouts!.filter((l) => l.id !== id) }, `The ${id} page layout is missing.`);
+    for (const [id, want] of Object.entries(BUILDER_COMPONENTS))
+      for (const prop of Object.keys(want.props ?? {})) await only(withProp(id, prop, () => undefined), `${id}: its ${prop} property is missing.`);
+  });
+
+  it("names a section that can't hold what Insert places at the top of a page", async () => {
+    await only(withComponent('layout.section', (c) => ({ ...c, slots: {} })), 'layout.section: its content slot is missing.');
+    await only(withComponent('layout.section', (c) => ({ ...c, slots: { content: { ...c.slots!.content, categories: ['content'] } } })), 'layout.section: its content slot takes only some components.');
+    await only(withComponent('layout.section', (c) => ({ ...c, slots: { content: { ...c.slots!.content, max: 3 } } })), 'layout.section: its content slot takes at most 3.');
+    await only(withComponent('layout.section', (c) => ({ ...c, source: c.source!.replace('{@render slot_content?.()}', '') })), 'layout.section: its content slot is never shown: the code does not render slot_content.');
+    await only(withComponent('layout.section', (c) => ({ ...c, source: '<section {' })), 'layout.section: its content slot cannot be read');
+  });
+
+  it("names a managed section whose content slot its design doesn't reach", async () => {
+    const managed = (attached: boolean) =>
+      withComponent('layout.section', (c) => ({
+        ...c,
+        kind: 'managed',
+        source: undefined,
+        tree: { rootIds: ['root'], nodes: { root: { id: 'root', kind: 'element', tag: 'section', children: attached ? ['out'] : [] }, out: { id: 'out', kind: 'slot', slot: 'content' } } } as never
+      }));
+    expect(await siteThemeProblems(managed(true))).toEqual([]);
+    await only(managed(false), 'layout.section: its content slot is never shown.');
+  });
+
+  it('names a misfiled component, and a property that is not what the Builder writes into it', async () => {
+    await only(withComponent('shell.header', (c) => ({ ...c, category: 'content' })), 'shell.header is filed under "content", not "shell".');
+    await only(withProp('shell.footer', 'copyright', (p) => ({ ...p, type: 'richtext' })), 'shell.footer: its copyright property is a richtext, not a string.');
+    await only(withProp('shell.header', 'links', () => ({ type: 'string', label: 'Links', default: '' })), 'shell.header: its links property is a string, not a list.');
+    await only(withProp('shell.header', 'links', (p) => ({ ...p, fields: Object.fromEntries(Object.entries(p!.fields as object).filter(([k]) => k !== 'label')) })), 'shell.header: its links property is a list whose items have no label field.');
+    await only(withProp('media.gallery', 'images', (p) => ({ ...p, fields: { ...(p!.fields as object), image: { type: 'string', label: 'Picture', default: '' } } })), 'media.gallery: its images property is a list whose items have a string image field, not an image.');
+    await only(withProp('media.gallery', 'images', (p) => ({ ...p, feed: { collection: 'posts' } })), 'media.gallery: its images property fills itself');
+    await only(withProp('media.gallery', 'images', (p) => ({ ...p, max: 0 })), 'media.gallery: its images property takes no pictures.');
+    await only(withProp('intro.page', 'heading', (p) => ({ ...p, maxLength: 20 })), "intro.page: its heading property takes at most 20 characters, and a page's title up to 80.");
+  });
+
+  it('lets a component leave out what the Builder fills only when it is there, but not make it something else or require it', async () => {
+    expect(await siteThemeProblems(withProp('shell.footer', 'contact', () => undefined))).toEqual([]);
+    expect(await siteThemeProblems(withProp('content.text', 'heading', () => undefined))).toEqual([]);
+    await only(withProp('shell.footer', 'contact', () => ({ type: 'string', label: 'Contact', default: '' })), 'shell.footer: its contact property is a string, not a list.');
+    await only(withProp('shell.footer', 'tagline', (p) => ({ ...p, required: true })), 'shell.footer: its tagline property is required, and the Builder may leave it empty.');
+    await only(withProp('shell.footer', 'contact', (p) => ({ ...p, min: 1 })), 'shell.footer: its contact property needs at least 1 items, and the Builder may leave it empty.');
+    await only(withProp('media.gallery', 'heading', (p) => ({ ...p, required: true })), 'media.gallery: its heading property is required');
+    await only(withProp('media.gallery', 'images', (p) => ({ ...p, fields: { ...(p!.fields as object), caption: { type: 'richtext', label: 'Caption', default: '' } } })), 'media.gallery: its images property is a list whose items have a richtext caption field, not a string.');
+  });
+
+  it('names an intro layout that is not the page title alone', async () => {
+    const services = FOUNDATION_PACK.pageLayouts!.find((l) => l.id === 'services')!;
+    const single = { rootIds: [services.tree.rootIds[1]], nodes: services.tree.nodes };
+    for (const tree of [services.tree, single])
+      await only({ ...FOUNDATION_PACK, pageLayouts: FOUNDATION_PACK.pageLayouts!.map((l) => (l.id === 'intro' ? { ...l, tree } : l)) }, 'The intro page layout is not an intro.page alone');
+  });
+});
+
+describe("the Builder's release checks", () => {
+  it('name a component that reads a --so-* variable its theme does not define, even with a fallback', async () => {
+    const theme = withComponent('content.text', (c) => ({ ...c, source: c.source!.replace('<style>', '<style>\n\t.so-made-up-probe { color: var(--so-made-up, red); }') }));
+    const problems = await releaseProblems(theme, process.cwd());
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toMatch(/^Text section .* --so-made-up/);
+  });
+
+  it('name a component whose code reads a property its manifest does not declare', async () => {
+    const problems = await releaseProblems(withProp('content.text', 'eyebrow', () => undefined), process.cwd());
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toMatch(/^Component content\.text: .*eyebrow/);
+  });
+});
+
+describe('the bundled themes and the pinned Builder', () => {
+  const theme = (id: string, more: Partial<Pick<AuthoredPack, 'license' | 'devOnly'>> = {}) => ({ id, license: 'MIT-0', ...more });
+  const foundation = [theme('foundation'), theme('foundation-alt', { devOnly: true })];
+  const builder = { ids: ['foundation', 'foundation-alt'], locked: [{ id: 'foundation', devOnly: false }, { id: 'foundation-alt', devOnly: true }] };
+
+  it('lets a free theme, or a fixture, be bundled before the Builder lists it, anywhere after its default', () => {
+    expect(bundledListProblems([...foundation, theme('harbor')], [theme('studio', { license: 'Proprietary' })], builder)).toEqual([]);
+    expect(bundledListProblems([theme('foundation'), theme('harbor'), theme('fixture-two', { devOnly: true }), foundation[1]], [], builder)).toEqual([]);
+  });
+
+  it('refuses a bundled theme that is not MIT-0, a duplicate ID and a private fixture', () => {
+    expect(bundledListProblems([...foundation, theme('harbor', { license: 'Proprietary' })], [], builder)).toEqual(['harbor is bundled under the licence "Proprietary": a bundled theme is MIT-0.']);
+    expect(bundledListProblems(foundation, [theme('foundation')], builder)).toEqual(['More than one theme has the ID "foundation".']);
+    expect(bundledListProblems(foundation, [theme('studio', { devOnly: true })], builder)).toEqual(['studio is a development fixture, so it is bundled, not private.']);
+  });
+
+  it('refuses to drop a theme the Builder ships, change its standing, or start new sites with another', () => {
+    expect(bundledListProblems([theme('foundation')], [], builder)).toEqual(['The pinned Builder ships foundation-alt, which is not in BUNDLED_THEMES.']);
+    expect(bundledListProblems([theme('foundation'), theme('foundation-alt')], [], builder)).toEqual(['foundation-alt is not a development fixture here, and the pinned Builder locks it as one.']);
+    expect(bundledListProblems([theme('foundation', { devOnly: true }), foundation[1]], [], builder)).toEqual(['foundation is a development fixture here, and the pinned Builder locks it as a shipped theme.']);
+    expect(bundledListProblems([theme('harbor'), ...foundation], [], builder)).toEqual([
+      'The pinned Builder starts new sites with foundation, so it must be the first bundled theme that is not a development fixture (it is harbor).'
+    ]);
+    // The Builder's default is the first it lists that is not a fixture.
+    const fixtureFirst = { ids: ['foundation-alt', 'foundation'], locked: builder.locked };
+    expect(bundledListProblems([foundation[1], theme('foundation')], [], fixtureFirst)).toEqual([]);
+    expect(bundledListProblems([theme('harbor'), ...foundation], [], fixtureFirst)).toHaveLength(1);
+  });
+
+  it("refuses a Builder whose bundled list and locked releases don't agree", () => {
+    expect(bundledListProblems([...foundation, theme('harbor')], [], { ids: [...builder.ids, 'harbor'], locked: builder.locked })).toEqual([
+      'The pinned Builder lists harbor among its bundled packs (src/catalogue/pack.ts) but locks no release of it (scripts/packs/locked-releases.ts).'
+    ]);
+    expect(bundledListProblems([...foundation, theme('harbor')], [], { ids: builder.ids, locked: [...builder.locked, { id: 'harbor', devOnly: false }] })).toEqual([
+      'The pinned Builder locks a release of harbor (scripts/packs/locked-releases.ts) but does not list it among its bundled packs (src/catalogue/pack.ts).'
+    ]);
+  });
+});
+
+describe('the check of what a bundled theme imports', () => {
+  /** A repository of these files; a value `{ link }` is a link to that path, relative to the root. */
+  const tree = (files: Record<string, string | { link: string }>) => {
+    const root = temp('so-imports-');
+    for (const [path, value] of Object.entries(files)) {
+      mkdirSync(dirname(join(root, path)), { recursive: true });
+      if (typeof value === 'string') writeFileSync(join(root, path), value);
+      else symlinkSync(join(root, value.link), join(root, path));
+    }
+    return root;
+  };
+  const base = {
+    'themes/bundled.ts': "import { HARBOR } from './harbor';\nexport const BUNDLED_THEMES = [HARBOR];\n",
+    'themes/harbor/index.ts': "import type { AuthoredPack } from '@catalogue/pack';\nimport { join } from 'node:path';\nimport { label } from '../../shared/label.js';\nexport const HARBOR = { id: 'harbor', label, join } as unknown as AuthoredPack;\n",
+    'themes/harbor/components/hero.split/HeroSplit.svelte': '<section></section>\n',
+    'shared/label.ts': "export const label = 'Harbor';\n",
+    'catalogue/notes.ts': "export const notes = 'Not a theme';\n",
+    'themes/index.ts': "export * from './bundled';\nexport * from './studio';\n",
+    'themes/studio/index.ts': "export const STUDIO = { id: 'studio' };\n",
+    'themes/studio/components/hero.split/HeroSplit.svelte': '<section class="studio"></section>\n'
+  };
+  const problems = (files: Record<string, string | { link: string }>) => bundledImportProblems(tree({ ...base, ...files }), ['harbor'], ['@themes/', '@builder/']);
+
+  it('accepts imports inside the bundled themes and shared/, written with .js or not, and the Builder’s own aliases', () => {
+    expect(problems({})).toEqual([]);
+  });
+
+  it('names a private theme reached by any import, the list of private themes, a file outside the themes, an alias of ours and a missing file', () => {
+    const studio = 'themes/studio/index.ts, in studio, which is not a bundled theme';
+    expect(problems({ 'shared/label.ts': "export { STUDIO as label } from '../themes/studio';\n" })).toEqual([`shared/label.ts imports ../themes/studio: ${studio}.`]);
+    expect(problems({ 'shared/label.ts': "export * as label from '../themes/studio/index.js';\n" })).toEqual([`shared/label.ts imports ../themes/studio/index.js: ${studio}.`]);
+    expect(problems({ 'shared/label.ts': "export type Label = import('../themes/studio').Studio;\nexport const label = 'Harbor';\n" })).toEqual([`shared/label.ts imports ../themes/studio: ${studio}.`]);
+    expect(problems({ 'themes/bundled.ts': "import { THEMES } from './index';\nexport const BUNDLED_THEMES = THEMES;\n" })).toEqual(['themes/bundled.ts imports ./index: themes/index.ts, which lists the private themes.']);
+    expect(problems({ 'shared/label.ts': "export { notes as label } from '../catalogue/notes';\n" })).toEqual(['shared/label.ts imports ../catalogue/notes: catalogue/notes.ts, outside the bundled themes and shared/.']);
+    expect(problems({ 'shared/label.ts': "import { STUDIO } from '@themes/studio';\nexport const label = STUDIO.id;\n" })).toEqual(['shared/label.ts imports @themes/studio through @themes/*, an alias the Builder does not have.']);
+    expect(problems({ 'shared/label.ts': "export const label = await import('./gone');\n" })).toEqual(['shared/label.ts imports ./gone, which is not there.']);
+  });
+
+  it('names an import whose path is worked out as it runs, and a link to a private theme’s file', () => {
+    expect(problems({ 'shared/label.ts': "const which = 'studio';\nexport const label = await import(`../themes/${which}`);\n" })).toEqual([
+      'shared/label.ts imports a module whose path is worked out as it runs, which this check cannot follow.'
+    ]);
+    expect(problems({ 'themes/harbor/components/hero.split/HeroSplit.svelte': { link: 'themes/studio/components/hero.split/HeroSplit.svelte' } })).toEqual([
+      'themes/harbor/components/hero.split/HeroSplit.svelte is a link to themes/studio/components/hero.split/HeroSplit.svelte, in studio, which is not a bundled theme.'
+    ]);
+  });
+});

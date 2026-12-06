@@ -226,16 +226,18 @@ into `createPack` the way Foundation's is:
 
 1. Update the theme's entry in `docs/THEMES.md` to what shipped (no longer `Planned`): its moves as built, not as
    briefed.
-2. `npm run typecheck`, `npm test` and `npm run build -- --only <id>`, all green. Fix what fails; never weaken a test.
-3. Commit, and end with the summary:
+2. Add the theme's ID to `READY_PRIVATE_THEME_IDS` (`themes/index.ts`), so `npm test` holds it to everything the
+   Builder requires of a theme it ships (`AGENTS.md`, "Bringing a theme into the Builder").
+3. `npm run typecheck`, `npm test` and `npm run build -- --only <id>`, all green. Fix what fails; never weaken a test.
+4. Commit, and end with the summary:
    - the branch and its commits since `develop`;
    - a table of every family: score, rounds, status;
    - **what is under the bar and why**, and what was sent back;
    - the gates with their dates;
    - how to try it: the showcase, the release in `dist/packs/<id>/`. The app loads the bundled themes' releases,
      which its `npm run build:packs` builds from a pushed commit here, so a free theme reaches the app once it is in
-     `BUNDLED_THEMES` and the Builder lists it among the bundled packs; a paid theme waits for the separate signed
-     build (`AGENTS.md`, Themes);
+     `BUNDLED_THEMES` and the Builder lists it among the bundled packs (`AGENTS.md`, "Bringing a theme into the
+     Builder"); a paid theme waits for the separate signed build (`AGENTS.md`, Themes);
    - the pull request is the author's to open, into `develop`. Offer to open it.
 
 ## Rules

@@ -17,5 +17,21 @@ export const PRIVATE_THEMES: AuthoredPack[] = [
 /** Themes whose components are another theme's, adopted unchanged: their sources and fixtures are that theme's. */
 export const ADOPTED_COMPONENTS: Record<string, string> = { 'foundation-alt': 'foundation' };
 
+/**
+ * The private themes finished and ready to ship, by ID. `npm test` holds a ready theme, as it holds every bundled one, to
+ * everything SiteOrigin Builder requires of a theme it ships (shared/builder-requirements.ts): the Builder's own release
+ * checks, and the components and page layouts it asks a site's theme for by name. Mark a theme ready here once it has
+ * them all; one in progress needn't.
+ */
+export const READY_PRIVATE_THEME_IDS: string[] = [];
+
 /** Every theme: bundled, then private. */
 export const THEMES: AuthoredPack[] = [...BUNDLED_THEMES, ...PRIVATE_THEMES];
+
+/** The themes ready to ship: every bundled theme, then the private ones marked ready, in the order they are listed. */
+export function readyThemes<T extends { id: string }>(bundled: readonly T[], privateThemes: readonly T[], readyIds: readonly string[]): T[] {
+  return [...bundled, ...privateThemes.filter((t) => readyIds.includes(t.id))];
+}
+
+/** The themes held to everything the Builder requires. */
+export const READY_THEMES: AuthoredPack[] = readyThemes(BUNDLED_THEMES, PRIVATE_THEMES, READY_PRIVATE_THEME_IDS);
