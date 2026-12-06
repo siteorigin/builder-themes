@@ -171,6 +171,9 @@
 			"label": "Link"
 		}
 	},
+	"clippedPictures": [
+		"image"
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
