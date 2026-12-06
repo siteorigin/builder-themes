@@ -33,7 +33,7 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
   { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.08rem, 1rem + 0.35vw, 1.25rem)', lineHeight: '1.6', weight: 400, tracking: '-0.005em' } },
   { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1rem', lineHeight: '1.625', weight: 400, tracking: '-0.011em' } },
   { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '0.875rem', lineHeight: '1.5', weight: 400, tracking: '0em' } },
-  { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: body, size: '0.75rem', lineHeight: '1.35', weight: 560, tracking: '0.08em', transform: 'uppercase' } },
+  { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: body, size: '0.75rem', lineHeight: '1.35', weight: 550, tracking: '0.08em', transform: 'uppercase' } },
   { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2.4rem, 1.8rem + 2vw, 3.4rem)', lineHeight: '1', weight: 460, tracking: '-0.03em' } },
   {
     id: 'text.button',

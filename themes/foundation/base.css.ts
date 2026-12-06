@@ -314,9 +314,10 @@ html:has(.so-viewer[open]) { overflow: hidden; }
     radial-gradient(120% 80% at 20% 10%, color-mix(in srgb, var(--so-color-brand) 18%, transparent), transparent 60%),
     radial-gradient(90% 70% at 90% 100%, color-mix(in srgb, var(--so-color-accent) 22%, transparent), transparent 60%),
     var(--so-color-surface-alt);
-  color: color-mix(in srgb, var(--so-color-text) 40%, transparent);
+  /* The unset picture's mark reads at 3:1 or better on every tone: the ink of a dark or brand ground, else the text's. */
+  color: color-mix(in srgb, var(--so-surface-ink, var(--so-color-text)) 60%, transparent);
 }
-.so-img--placeholder svg { width: 36px; height: 36px; opacity: 0.55; }
+.so-img--placeholder svg { width: 36px; height: 36px; }
 
 .so-icon { width: 1.25em; height: 1.25em; flex: none; }
 .so-divider { border: 0; border-top: 1px solid var(--so-color-border); margin: 0; width: 100%; }

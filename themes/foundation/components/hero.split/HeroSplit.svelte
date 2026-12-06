@@ -31,6 +31,9 @@
 	} = $props();
 
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	// The only action on the hero is its primary one, whichever field the owner filled: a primary with no destination
+	// yet is left out of the published site, so it does not count.
+	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
 </script>
 
@@ -39,35 +42,33 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__inner', so_o?.container]}>
-		<div class="hero__grid">
-			{#if hasContent}
-				<div class="hero__content">
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element
-							data-so-text={so_text?.('heading')}
-							this={headingLevel}
-							class={['hero__heading', so_o?.heading]}
-							data-appear={headingEntrance === 'words' ? 'words' : undefined}
-						>{heading}</svelte:element>
-					{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-					{#if hasActions}
-						<div class={['hero__actions', so_o?.actions]}>
-							{#if has(primaryLabel)}
-								<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
-							{/if}
-							{#if has(secondaryLabel)}
-								<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-							{/if}
-						</div>
-					{/if}
-				</div>
-			{/if}
-			<figure class="hero__figure">
-				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 59vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
-			</figure>
-		</div>
+		{#if hasContent}
+			<div class="hero__content">
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element
+						data-so-text={so_text?.('heading')}
+						this={headingLevel}
+						class={['hero__heading', so_o?.heading]}
+						data-appear={headingEntrance === 'words' ? 'words' : undefined}
+					>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if hasActions}
+					<div class={['hero__actions', so_o?.actions]}>
+						{#if has(primaryLabel)}
+							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
+						{/if}
+						{#if has(secondaryLabel)}
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+						{/if}
+					</div>
+				{/if}
+			</div>
+		{/if}
+		<figure class="hero__figure">
+			<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 54vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+		</figure>
 	</div>
 </section>
 
@@ -86,20 +87,15 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The Container part: the copy and the picture, a grid of one column until desktop. */
 	.hero__inner {
-		display: flex;
-		flex-direction: column;
-		gap: var(--so-space-2xl);
-		width: 100%;
-		max-width: var(--so-container-content);
-		margin-inline: auto;
-	}
-
-	.hero__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: center;
 		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
 
 	.hero__content {
@@ -183,14 +179,20 @@
 		}
 	}
 
-	/* From desktop the copy takes five columns of twelve, the picture seven. */
+	/* From desktop the copy takes six parts of thirteen, the picture seven: room for a long headline in four lines. */
 	@media (min-width: 1024px) {
-		.hero__grid {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		.hero__inner {
+			grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
 			gap: var(--so-space-3xl);
 		}
-		:where(.hero--layout-media-start) .hero__grid {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		:where(.hero--layout-media-start) .hero__inner {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+		}
+		/* With no copy, the picture alone spans the frame at a reading width rather than leaving a column empty. */
+		.hero__figure:only-child {
+			grid-column: 1 / -1;
+			justify-self: center;
+			width: min(100%, var(--so-container-reading));
 		}
 		:where(.hero--layout-media-start) .hero__figure {
 			order: -1;
@@ -205,7 +207,7 @@
 	   sheet with the header moved whole to the next one and left the site name alone on the first (#1432). A column
 	   breaks between the copy and the picture. The side-by-side layout stays a grid. */
 	@media print and (not (min-width: 1024px)) {
-		.hero__grid {
+		.hero__inner {
 			display: flex;
 			flex-direction: column;
 			align-items: stretch;
