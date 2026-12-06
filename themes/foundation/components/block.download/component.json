@@ -136,6 +136,13 @@
 			"sampleDefault": true
 		}
 	},
+	"copyFields": [
+		"heading",
+		"files.title",
+		"files.format",
+		"files.size",
+		"files.description"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

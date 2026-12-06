@@ -290,6 +290,15 @@
 			"sampleDefault": true
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"plans.name",
+		"plans.description",
+		"plans.features",
+		"plans.actionLabel"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

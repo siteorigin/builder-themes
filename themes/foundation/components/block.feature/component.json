@@ -95,6 +95,13 @@
 			}
 		}
 	},
+	"copyFields": [
+		"title",
+		"badge",
+		"description",
+		"image",
+		"linkLabel"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

@@ -181,6 +181,13 @@
 			"description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications."
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.question",
+		"items.answer"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

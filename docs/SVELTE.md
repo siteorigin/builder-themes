@@ -37,6 +37,13 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
   (`actionLink` → `actionLabel`, `link` → `linkLabel`, in props, list items, new items and objects alike), so the
   button stays hidden until the author gives it both. Only the site knows where "Book a consultation" goes; layouts
   and kits give the label and the page together (`docs/CONTENT.md`). `tests/content.test.ts` holds every theme to it.
+- `copyFields`: the copy a client in a live session may reword as the site's Copy Editor
+  (`builder/docs/themes.md`, "Copy a live session's Copy Editor may change"): top-level text, rich text (blocks) and
+  image properties, and `"list.field"` for a field of a stored list's items, that the markup shows only as words, a
+  `SoImage` picture or `SoRichText` text, and otherwise only tests with `has()`. Never a heading level, a link, a
+  setting, an attribute, a list's rows, or words that name something else (an element with an ID, a button that
+  acts). The Builder's `tests/unit/shipped-copy.test.ts` reads every bundled release's source and fails on a field the
+  markup uses another way, and on copy the list leaves out, so declare all of it.
 - `parts`: the elements a site owner can style one by one, each with a label and the style controls it allows. Every
   part's `nodeId` is its own ID. `root` is the component's outer element.
 - `slots`: where other components or elements can be placed, and what they accept.

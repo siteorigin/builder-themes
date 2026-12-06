@@ -134,6 +134,16 @@
 			"sampleDefault": true
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"note",
+		"items.value",
+		"items.unit",
+		"items.label",
+		"items.context"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

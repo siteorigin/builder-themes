@@ -431,6 +431,12 @@
 			"sampleDefault": true
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"note"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

@@ -100,6 +100,10 @@
 			"titleField": "caption"
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"lead"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",
