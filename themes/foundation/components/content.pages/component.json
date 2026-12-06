@@ -122,6 +122,97 @@
 		"heading",
 		"lead"
 	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "grid",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-item",
+									"tag": "li",
+									"when": {
+										"$item": "pageLink"
+									},
+									"children": [
+										{
+											"kind": "element",
+											"id": "card",
+											"tag": "div",
+											"when": {
+												"$item": "title"
+											},
+											"children": [
+												{
+													"kind": "link",
+													"id": "cardTitle",
+													"link": {
+														"$item": "pageLink"
+													},
+													"label": {
+														"$item": "title"
+													},
+													"appearance": "plain"
+												},
+												{
+													"kind": "text",
+													"id": "cardText",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",

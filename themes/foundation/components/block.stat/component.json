@@ -48,6 +48,68 @@
 		"label",
 		"footnote"
 	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "div",
+			"children": [
+				{
+					"kind": "element",
+					"id": "md-figure",
+					"tag": "dl",
+					"children": [
+						{
+							"kind": "element",
+							"id": "label",
+							"tag": "dt",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-label",
+									"tag": "span",
+									"text": {
+										"$prop": "label"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-value-row",
+							"tag": "dd",
+							"children": [
+								{
+									"kind": "text",
+									"id": "value",
+									"tag": "span",
+									"text": {
+										"$prop": "value"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "unit",
+									"tag": "span",
+									"text": {
+										"$prop": "unit"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "footnote",
+					"tag": "p",
+					"text": {
+						"$prop": "footnote"
+					}
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",

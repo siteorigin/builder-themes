@@ -437,6 +437,99 @@
 		"lead",
 		"note"
 	],
+	"outline": {
+		"buttonsOnly": true,
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "md-actions",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "md-planOne",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "md-planOne-action",
+									"link": {
+										"$prop": "planOne",
+										"field": "actionLink"
+									},
+									"label": {
+										"$prop": "planOne",
+										"field": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "planOne",
+										"field": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-planTwo",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "md-planTwo-action",
+									"link": {
+										"$prop": "planTwo",
+										"field": "actionLink"
+									},
+									"label": {
+										"$prop": "planTwo",
+										"field": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "planTwo",
+										"field": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-planThree",
+							"tag": "div",
+							"when": {
+								"$prop": "planThree",
+								"field": "name"
+							},
+							"children": [
+								{
+									"kind": "link",
+									"id": "md-planThree-action",
+									"link": {
+										"$prop": "planThree",
+										"field": "actionLink"
+									},
+									"label": {
+										"$prop": "planThree",
+										"field": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "planThree",
+										"field": "actionLabel"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
