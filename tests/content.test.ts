@@ -198,10 +198,14 @@ describe.each(WITH_CONTENT)('%s', (themeId) => {
       expect(s.manifest.starterKit).toEqual({ theme: themeId, kit: kit.id });
       expect(leftovers(s)).toEqual([]);
       if (!samples) expect(Object.keys(s.assets.assets)).toEqual([]);
-      // Every page the kit keeps in its menus is in the header's menu, in order.
+      // Unless the kit gives its header links of its own, every page it keeps in its menus is in the header's menu, in
+      // order, as many as the menu takes.
       const header = Object.values(s.site.shell.header!.nodes)[0] as InstanceNode;
+      const ownLinks = Object.values(kit.header.nodes).some((n) => 'componentId' in n && Object.hasOwn(n.props ?? {}, 'links'));
+      const schema = s.components[header.definitionId].properties.links as { max?: number; maxTopLevel?: number };
+      const most = Math.min(schema.max ?? Infinity, schema.maxTopLevel ?? Infinity);
       const links = (header.props.links as Array<{ label: string; link: LinkValue }>).filter((l) => l.link.type === 'page');
-      expect(links.map((l) => l.link.target)).toEqual(s.site.pageOrder.filter((_, i) => kit.pages[i].inMenu !== false));
+      if (!ownLinks) expect(links.map((l) => l.link.target)).toEqual(s.site.pageOrder.filter((_, i) => kit.pages[i].inMenu !== false).slice(0, most));
       expect(generateProject(s).size).toBeGreaterThan(0);
     }
   });

@@ -74,7 +74,9 @@ theme/<id>:themes/<id>/BRIEF.md`) and the ledger if there is one, and says where
 
 1. `git status`, the branch, and `git log --oneline develop..HEAD`. The theme lives on `theme/<id>`, branched from
    `develop`; create it if this is a new theme, switch to it if it exists. Uncommitted work in the theme's folder is
-   this run's own: keep it, and say so.
+   this run's own: keep it, and say so. When `develop` has moved since the branch last took it in, merge it
+   (`git merge develop`), so the repository's own fixes (a Builder submodule moved forward, a test corrected) reach
+   the theme before its checks run.
 2. Read the brief's Progress and the ledger. Where they disagree, the committed Progress wins, and the ledger is
    corrected.
 3. A family marked `designing` was interrupted. If its `/recursive-design-improvement` ledger exists, resume that run

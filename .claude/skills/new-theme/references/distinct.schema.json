@@ -11,7 +11,7 @@
         "required": ["componentId", "verdict", "closestTheme", "evidence", "move"],
         "properties": {
           "componentId": { "type": "string" },
-          "verdict": { "type": "string", "enum": ["distinct", "restyle"], "description": "restyle: the same hierarchy, grouping, proportions and phone reflow as another theme's component of this ID, with different materials" },
+          "verdict": { "type": "string", "enum": ["distinct", "restyle"], "description": "restyle: the same hierarchy, grouping, proportions and phone reflow as the component it is compared with (the same ID in another theme, or the analogue the brief names), with different materials" },
           "closestTheme": { "type": "string", "description": "The other theme whose component it is closest to." },
           "evidence": { "type": "string", "description": "The images compared and the structural features they share or do not." },
           "move": { "type": "string", "description": "For a restyle: a structural change, from the brief's move for this family, that would make it the theme's own. Otherwise empty." }

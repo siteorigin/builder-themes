@@ -41,6 +41,9 @@ const html = `<!doctype html><html lang="en" class="so-js"><head><meta charset="
 // Drawn into a folder of its own, which replaces the last sheet only once every file is written.
 const final = join(root, '.tmp', 'foundations', theme.id);
 const out = `${final}.new`;
+const old = `${final}.old`;
+// A run stopped between the two renames below left the last sheet aside: put it back before anything else.
+if (!existsSync(final) && existsSync(old)) renameSync(old, final);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'sheet.html'), html);
@@ -75,7 +78,6 @@ try {
     await band.screenshot({ path: join(out, `focus--${tone}.png`) });
   }
   // The last sheet steps aside before the new one takes its name, and is removed only once it has.
-  const old = `${final}.old`;
   rmSync(old, { recursive: true, force: true });
   if (existsSync(final)) renameSync(final, old);
   renameSync(out, final);
