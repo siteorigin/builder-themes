@@ -23,6 +23,7 @@ shift 2
 
 root=$(git rev-parse --show-toplevel)
 cd "$root"
+rootp=$(pwd -P)
 ns="refs/rdi/$slug"
 
 need_label() {
@@ -82,7 +83,10 @@ case $cmd in
     restored=0 removed=0
     snapshot
     list=$(mktemp "${TMPDIR:-/tmp}/rdi-restore.XXXXXX")
-    git diff -z --name-only --no-renames "$ref" "$snap" -- "$@" >"$list" || { rm -f "$list"; echo "CHECKPOINT_ERROR diff failed" >&2; exit 1; }
+    # Paths the caller names are literal paths, never patterns (`step[1].svelte` names only itself).
+    specs=()
+    for p in "$@"; do specs+=(":(literal)$p"); done
+    git diff -z --name-only --no-renames "$ref" "$snap" -- ${specs[@]+"${specs[@]}"} >"$list" || { rm -f "$list"; echo "CHECKPOINT_ERROR diff failed" >&2; exit 1; }
     # NUL-separated, so a name with a tab or a newline is read whole.
     while IFS= read -r -d '' f; do
       [[ -n $f ]] || continue
@@ -90,7 +94,14 @@ case $cmd in
         git restore --source="$ref" --worktree -- ":(literal)$f"
         restored=$((restored + 1))
       elif [[ -e $f || -L $f ]]; then
-        # Absent from the checkpoint and present now: the run created it after the checkpoint.
+        # Absent from the checkpoint and present now: the run created it after the checkpoint. Removed only when its
+        # folder is still the real folder inside the checkout: a link restored above it would point the removal elsewhere.
+        parent=$(dirname "$f")
+        [[ $parent == . ]] && want=$rootp || want=$rootp/$parent
+        if [[ $(cd "$parent" 2>/dev/null && pwd -P) != "$want" ]]; then
+          echo "CHECKPOINT_SKIPPED $f (its folder is now a link; remove it by hand if it should go)" >&2
+          continue
+        fi
         rm -f -- "$f"
         removed=$((removed + 1))
       fi

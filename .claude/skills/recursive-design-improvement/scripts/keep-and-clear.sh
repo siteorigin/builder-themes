@@ -16,7 +16,10 @@ refuse() { echo "KEEP_ERROR $*" >&2; exit 2; }
 # The run folder must be a real directory directly under <repo>/.tmp/rdi/, reached through no link: neither .tmp, nor
 # rdi, nor the run folder may be a symbolic link, and the path may not climb with `..`.
 case "/$1/" in */../*) refuse "a run folder path may not contain '..': $1" ;; esac
-[[ -n $1 && -d $1 && ! -L ${1%/} ]] || refuse "not a real directory: $1"
+# The folder itself, by its real parent and its own name, so `alias/.` or `alias//` cannot hide a link.
+name=$(basename "$1")
+parent=$(cd "$(dirname "$1")" 2>/dev/null && pwd -P) || refuse "no such folder: $1"
+[[ -n $1 && $name != . && $name != .. && -d $parent/$name && ! -L $parent/$name ]] || refuse "not a real directory: $1"
 repo=$(cd "$(git -C "$here" rev-parse --show-toplevel)" && pwd -P)
 [[ ! -L $repo/.tmp && ! -L $repo/.tmp/rdi && -d $repo/.tmp/rdi ]] || refuse "$repo/.tmp/rdi is missing or a link"
 run=$(cd "$1" && pwd -P)

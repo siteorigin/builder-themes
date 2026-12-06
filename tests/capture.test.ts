@@ -131,6 +131,8 @@ describe('where photographs go', () => {
     expect(() => explicitOut(scratch, 'link')).toThrow(/symbolic link/);
     // A new folder inside a linked one would be written wherever the link points.
     expect(() => explicitOut(scratch, 'link/inner')).toThrow(/symbolic link/);
+    expect(() => explicitOut(scratch, join(scratch, 'link', 'inner'))).toThrow(/symbolic link/);
+    expect(() => explicitOut(scratch, join(tmpdir(), 'elsewhere'))).toThrow(/outside the checkout/);
   });
 
   it('never clears a default folder reached through a link', () => {
@@ -139,6 +141,11 @@ describe('where photographs go', () => {
     mkdirSync(join(scratch, 'elsewhere'));
     symlinkSync(join(scratch, 'elsewhere'), join(site, '.tmp', 'captures', 'foundation'));
     expect(() => defaultOut(site, { source: 'foundation', subject: 'hero.split' })).toThrow(/symbolic link/);
+    // A link higher up, at `.tmp/captures` itself.
+    const other = join(scratch, 'checkout-2');
+    mkdirSync(join(other, '.tmp'), { recursive: true });
+    symlinkSync(join(scratch, 'elsewhere'), join(other, '.tmp', 'captures'));
+    expect(() => defaultOut(other, { source: 'foundation-alt', subject: 'hero.split' })).toThrow(/symbolic link/);
     expect(defaultOut(site, { source: 'foundation-alt', subject: 'hero.split' })).toBe(join(site, '.tmp', 'captures', 'foundation-alt', 'hero.split'));
   });
 

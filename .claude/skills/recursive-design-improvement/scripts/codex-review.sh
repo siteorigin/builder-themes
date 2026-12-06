@@ -13,6 +13,7 @@
 #            REVIEW_DONE exit=<n> ...                          (exit <n>: the call failed or its answer is invalid)
 #            REVIEW_PENDING <elapsed>s                         (exit 0: still running; run wait again)
 #            REVIEW_DEAD                                       (exit 5: no status and its process is gone; run it again)
+#            REVIEW_MISSING                                    (exit 6: no status and no process record: never started)
 #        codex-review.sh probe <image.png> <prompt.md> <out.txt>
 #          The vision probe: the image alone in an empty folder (so a blind model has no source to read instead),
 #          at low effort, in the foreground. Grade the answer yourself.
@@ -53,10 +54,11 @@ case $cmd in
     [[ $# -ge 3 ]] || usage
     out=$1 effort=$2 prompt=$3
     shift 3
-    # From here on every exit leaves a status beside the answer, so `wait` never waits on a call that already ended.
+    # From here on every exit leaves a status beside the answer, so `wait` never waits on a call that already ended. The
+    # status is written whole (to a temporary file, then moved) before the process record goes.
+    trap 'code=$?; echo "$code" >"$out.exit.tmp" && mv -f "$out.exit.tmp" "$out.exit"; rm -f "$out.pid"' EXIT
     rm -f "$out.exit" "$out.pid"
     mkdir -p "$(dirname "$out")"
-    trap 'code=$?; rm -f "$out.pid"; echo "$code" >"$out.exit"' EXIT
     echo $$ >"$out.pid"
     [[ $effort =~ ^(low|medium|high|xhigh|max)$ ]] || { echo "REVIEW_ERROR effort must be low|medium|high|xhigh|max" >&2; exit 2; }
     [[ -f $prompt ]] || { echo "REVIEW_ERROR missing prompt: $prompt" >&2; exit 2; }
@@ -90,6 +92,9 @@ case $cmd in
     elif [[ -f $out.pid ]] && ! kill -0 "$(cat "$out.pid")" 2>/dev/null; then
       echo "REVIEW_DEAD (no status and process $(cat "$out.pid") is gone; run it again)"
       exit 5
+    elif [[ ! -f $out.pid ]]; then
+      echo "REVIEW_MISSING (no status and no process record for $out: it never started; read its launch output)"
+      exit 6
     else
       echo "REVIEW_PENDING $((SECONDS - start))s"
     fi

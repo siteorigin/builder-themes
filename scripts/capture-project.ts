@@ -142,6 +142,7 @@ export function caseNames(pages: Array<{ pageId: string; route: string }>): Case
  */
 export function explicitOut(cwd: string, dir: string): string {
   const out = resolvePath(cwd, dir);
+  if (out !== cwd && !out.startsWith(cwd + sep)) throw new Error(`--out ${dir}: outside the checkout. Name a folder inside it, such as .tmp/rdi/<run>/r1/native.`);
   noLinkedFolders(cwd, out);
   if (!existsSync(out)) return out;
   const stat = lstatSync(out);

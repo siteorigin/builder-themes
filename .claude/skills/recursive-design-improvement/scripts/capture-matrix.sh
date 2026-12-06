@@ -40,6 +40,7 @@ check() {
   [[ $# -ge 1 ]] || usage
   node - "$allow" "$@" <<'JS'
 const fs = require('fs');
+const path = require('path');
 const [allow, ...files] = process.argv.slice(2);
 const allowed = allow ? new RegExp(allow) : null;
 const failures = [];
@@ -50,7 +51,13 @@ for (const file of files) {
   const label = raw.siteTheme && raw.siteTheme !== raw.sourceTheme ? `${raw.sourceTheme} on ${raw.siteTheme}` : file.split('/').slice(-2, -1)[0];
   const all = raw.cases && typeof raw.cases === 'object' ? raw.cases : {};
   if (!Object.keys(all).length) failures.push(`${label}: no measured cases in ${file}`);
-  if (!(raw.widths || []).some((w) => w < 600)) notes.push(`${label}: no phone width captured, so touch targets went unchecked`);
+  // Every case at every width the capture says it took, each with its photograph.
+  const widths = Array.isArray(raw.widths) ? raw.widths : [];
+  if (!widths.length) failures.push(`${label}: no widths recorded in ${file}`);
+  const names = new Set(Object.keys(all).map((k) => k.replace(/--\d+$/, '')));
+  for (const n of names) for (const w of widths) if (!Object.hasOwn(all, `${n}--${w}`)) failures.push(`${label} ${n}: no measures at ${w}px`);
+  for (const k of Object.keys(all)) if (!fs.existsSync(path.join(path.dirname(file), `${k}.png`))) failures.push(`${label} ${k}: no photograph`);
+  if (!widths.some((w) => w < 600)) notes.push(`${label}: no phone width captured, so touch targets went unchecked`);
   for (const path of raw.notServed || []) if (!allowed || !allowed.test(`not served: ${path}`)) failures.push(`${label}: not served ${path}`);
   for (const [name, m] of Object.entries(all)) {
     cases++;
@@ -76,9 +83,9 @@ JS
 capture() {
   local out=$1
   shift
-  [[ ! -e $out ]] || { echo "MATRIX_ERROR $out already exists: each round captures into a new folder" >&2; exit 2; }
-  mkdir -p "$(dirname "$out")"
   local log="$out.log"
+  [[ ! -e $out && ! -L $out && ! -e $log && ! -L $log ]] || { echo "MATRIX_ERROR $out (or its log) already exists: each round captures into a new folder" >&2; exit 2; }
+  mkdir -p "$(dirname "$out")"
   if ! (cd "$repo" && npm run --silent capture -- "$@" --out "$out") >"$log" 2>&1; then
     echo "MATRIX_ERROR capture failed: npm run capture -- $* (see $log)" >&2
     tail -5 "$log" >&2

@@ -49,7 +49,7 @@ const opt = (name: string) => {
   const i = args.indexOf(`--${name}`);
   if (i < 0) return undefined;
   const value = args[i + 1];
-  if (value === undefined || value.startsWith('--')) throw new Error(`--${name} needs a value.`);
+  if (value === undefined || value === '' || value.startsWith('--')) throw new Error(`--${name} needs a value.`);
   return value;
 };
 const componentId = opt('component');
@@ -112,7 +112,8 @@ try {
     const look = variation === null ? null : (variation ?? pack.siteKits?.find((k) => k.id === starter)?.variation ?? null);
     const rendered = await renderCases(project, { shell });
     try {
-      if (!outArg) rmSync(out, { recursive: true, force: true });
+      // Checked again just before clearing: a folder on the way may have been swapped for a link while the pages bundled.
+      if (!outArg) rmSync(defaultOut(root, { source: theme.id, site, subject }), { recursive: true, force: true });
       mkdirSync(out, { recursive: true });
       // The site's fonts; the source theme's sample pictures, whose records name the release's WebP copies and whose
       // source photos stand in for them.
@@ -123,7 +124,11 @@ try {
       const missing = new Set<string>();
       const serve = (page: Page) => page.route('**/*', async (route) => {
         const url = new URL(route.request().url());
-        if (url.origin !== ORIGIN) return route.abort();
+        // Anything from elsewhere is not part of the capture: refused, and recorded so the gate says what went missing.
+      if (url.origin !== ORIGIN) {
+        missing.add(url.href);
+        return route.abort();
+      }
         if (url.pathname === '/page.html') return route.fulfill({ contentType: 'text/html; charset=utf-8', body: current });
         const font = url.pathname.startsWith('/fonts/') ? fonts.get(url.pathname.slice('/fonts/'.length)) : undefined;
         if (font) return route.fulfill({ contentType: 'font/woff2', body: font });
