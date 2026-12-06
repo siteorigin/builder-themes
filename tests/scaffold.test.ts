@@ -90,6 +90,16 @@ function startsApart(mine: Record<string, unknown>, foundation: Record<string, u
   return out;
 }
 
+/** The ground (background, then text colour token) a plain template paints for each tone option (scaffold/README.md). */
+const GROUNDS: Record<string, [string, string]> = {
+  default: ['background', 'text'],
+  card: ['surface', 'text'],
+  light: ['surface-alt', 'text'],
+  muted: ['surface-alt', 'text'],
+  inverse: ['inverse', 'on-inverse'],
+  brand: ['brand', 'on-brand']
+};
+
 /** The component placements anywhere in a fixture's slots. */
 const placements = (v: unknown): Array<{ component: string; props?: Record<string, unknown> }> =>
   Array.isArray(v) ? v.flatMap(placements) : v && typeof v === 'object' ? [...(typeof (v as { component?: unknown }).component === 'string' ? [v as { component: string }] : []), ...Object.values(v).flatMap(placements)] : [];
@@ -227,14 +237,14 @@ describe('a new theme', () => {
     it("renders plainly, with none of Foundation's layout or copy, and compiles cleanly", () => {
       const c = def(componentId);
       const source = c.source!;
-      // Its only styles are the grounds its tone options paint (a toned section's links and buttons take that ground's
+      // Its only styles are the grounds its tone options paint (every tone class takes its ground's link and button
       // colours from the base stylesheet), one rule each, from the core tokens, at no specificity.
       const css = [...source.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1].replace(/\/\*[\s\S]*?\*\//g, '')).join('');
-      const rules = css.match(/[^{}]+\{[^{}]*\}/g) ?? [];
-      expect(css.replace(/[^{}]+\{[^{}]*\}/g, '').trim(), 'nothing but rules').toBe('');
-      const tones = Object.keys(c.variantAxes?.tone?.options ?? {}).filter((o) => ['muted', 'inverse', 'brand'].includes(o));
-      expect(rules.map((r) => /^\s*:where\(\.[a-z-]+--tone-([a-z]+)\)\s*\{/.exec(r)?.[1] ?? r.trim()), 'a ground for each dark or muted tone, and nothing else').toEqual(tones);
-      for (const r of rules) expect(r.replace(/^[^{]*\{|\}\s*$/g, '').split(';').map((d) => d.trim()).filter(Boolean).every((d) => /^(background-color|color): var\(--so-color-[a-z-]+\)$/.test(d)), r).toBe(true);
+      expect(css.replace(/[^{}]+\{[^{}]*\}/g, '').trim(), 'nothing but rules').toEqual('');
+      const rules = (css.match(/[^{}]+\{[^{}]*\}/g) ?? []).map((r) => r.replace(/\s+/g, ' ').trim());
+      const block = /`([a-z-]+)--tone-\$\{variant_tone\}`/.exec(source)?.[1];
+      const ground = (o: string) => `:where(.${block}--tone-${o}) { background-color: var(--so-color-${GROUNDS[o][0]}); color: var(--so-color-${GROUNDS[o][1]}); }`;
+      expect(rules, 'a ground for each tone option, and nothing else').toEqual(Object.keys(c.variantAxes?.tone?.options ?? {}).map(ground));
       expect(foundationCopyIn(source)).toEqual([]);
       expect(foundationCopyIn(JSON.stringify(manifest(componentId)))).toEqual([]);
       expect(componentPortabilityProblems(c, classesIn(pack.baseCss))).toEqual([]);

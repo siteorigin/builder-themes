@@ -22,31 +22,40 @@
 	} = $props();
 </script>
 
-{#snippet reading()}
-	<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
-	{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
-{/snippet}
-
 <div class={['stat', `stat--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<!-- A figure with a label is a term and its description; without one, the figure stands alone. -->
+	<!-- A figure with a label is a term and its description; without one, the figure stands alone. The value and unit
+	     are written out in each (not a snippet), so the assistant finds their text from a selected part. -->
 	{#if has(label)}
 		<dl class="stat__figure">
 			<dt data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</dt>
-			<dd class="stat__reading">{@render reading()}</dd>
+			<dd class="stat__reading">
+				<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
+				{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
+			</dd>
 		</dl>
 	{:else}
-		<p class="stat__figure stat__reading">{@render reading()}</p>
+		<p class="stat__figure stat__reading">
+			<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
+			{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
+		</p>
 	{/if}
 	{#if has(footnote)}<p data-so-text={so_text?.('footnote')} class={['stat__footnote', so_o?.footnote]}>{footnote}</p>{/if}
 </div>
 
 <style>
 	/*
-	 * The grounds the tone options paint, from the core tokens and at no specificity, so the theme's links and buttons
-	 * read on them. The only styles a plain template has: everything else is the theme's to design.
+	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
+	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
+	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
+	 * the theme's to design.
 	 */
+	:where(.stat--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
 	:where(.stat--tone-muted) {
 		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	:where(.stat--tone-inverse) {
 		background-color: var(--so-color-inverse);

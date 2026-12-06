@@ -79,11 +79,18 @@
 
 <style>
 	/*
-	 * The grounds the tone options paint, from the core tokens and at no specificity, so the theme's links and buttons
-	 * read on them. The only styles a plain template has: everything else is the theme's to design.
+	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
+	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
+	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
+	 * the theme's to design.
 	 */
+	:where(.product-details--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
 	:where(.product-details--tone-muted) {
 		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	:where(.product-details--tone-inverse) {
 		background-color: var(--so-color-inverse);

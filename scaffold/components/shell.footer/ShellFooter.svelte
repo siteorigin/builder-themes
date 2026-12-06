@@ -107,3 +107,20 @@
 		</ul>
 	{/if}
 </footer>
+
+<style>
+	/*
+	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
+	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
+	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
+	 * the theme's to design.
+	 */
+	:where(.footer--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	:where(.footer--tone-light) {
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+</style>

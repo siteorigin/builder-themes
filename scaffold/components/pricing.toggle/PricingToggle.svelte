@@ -34,11 +34,6 @@
 
 	/** The billing period whose prices show: 'monthly' or 'annual'. */
 	let billing = $state('monthly');
-	// The switch waits for the page's script: until it runs (or where it never does) both periods' prices show.
-	let live = $state(false);
-	$effect(() => {
-		live = true;
-	});
 
 	/** Each plan's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
@@ -67,7 +62,7 @@
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['billing__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="billing__lead">{lead}</p>{/if}
-	<div class={['billing__switch', 'so-choice-group', so_o?.switch]} hidden={!live || !has(plans)} role="group" aria-label={has(switchLabel) ? switchLabel : 'Billing period'}>
+	<div class={['billing__switch', 'so-choice-group', so_o?.switch]} hidden={!has(plans)} role="group" aria-label={has(switchLabel) ? switchLabel : 'Billing period'}>
 		<SoLink
 			data-so-text={so_text?.('monthlyLabel')}
 			link={null}
@@ -109,11 +104,18 @@
 
 <style>
 	/*
-	 * The grounds the tone options paint, from the core tokens and at no specificity, so the theme's links and buttons
-	 * read on them. The only styles a plain template has: everything else is the theme's to design.
+	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
+	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
+	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
+	 * the theme's to design.
 	 */
+	:where(.billing--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
 	:where(.billing--tone-muted) {
 		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	:where(.billing--tone-inverse) {
 		background-color: var(--so-color-inverse);

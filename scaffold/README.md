@@ -42,10 +42,12 @@ keeping the contract or changing it deliberately, and writes its own defaults, f
   their own props (`SoTable`'s `tableClass`, the shop pieces' `imageClass`).
 - **Text.** Each text property carries `data-so-text={so_text?.('<prop>')}`, a list item's field
   `so_text?.('<list>.<field>', item.id)`. Empty values render nothing (`has()`), never an empty wrapper.
-- **Tone grounds.** The base stylesheet gives a `--tone-muted`, `--tone-inverse` or `--tone-brand` root the link and
-  button colours of that ground, so a template paints the ground itself, and nothing more: one rule a tone,
-  `:where(.<block>--tone-<option>)` with `background-color` (and `color`) from the core tokens. A plain card paints no
-  surface of its own, so it takes no `so-surface` either; a redesign that paints one adds it.
+- **Tone grounds.** The base stylesheet gives every `--tone-*` root the link and button colours of its own ground (the
+  light ground's unless it is inverse or brand), even inside a darker section, so a template paints each tone's ground
+  itself, and nothing more: one rule a tone option, `:where(.<block>--tone-<option>)` with `background-color` and
+  `color` from the core tokens: default on `color.background`, card on `color.surface`, muted and light on
+  `color.surface-alt` (all with `color.text`), inverse and brand on their own colours. A plain card paints no surface
+  of its own, so it takes no `so-surface` either; a redesign that paints one adds it.
 - **Runtime only.** Links and buttons through `SoLink`, pictures `SoImage`, rich text `SoRichText`, tables `SoTable`,
   icons `SoIcon`; the forms, search and store through the runtime as Foundation's do. Nothing from another theme.
 - **No copy, no proof.** Neutral sample text that says what goes there, clearly illustrative and marked

@@ -185,14 +185,12 @@
 		{/if}
 	{/if}
 	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="site-search__lead">{lead}</p>{/if}
-	<!-- Shown where the page's scripts never run, and gone once they start, so it never prints from a working page; the
-	     form, which cannot search without them, is hidden until they start. -->
+	<!-- Shown where the page's scripts never run, and gone once they start, so it never prints from a working page. -->
 	{#if !live}
 		<p class={['site-search__unavailable', 'so-state-off']} data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
 	{/if}
 	<form
 		class="site-search__form"
-		hidden={!live}
 		role="search"
 		aria-labelledby={has(heading) ? uid + '-heading' : undefined}
 		aria-label={has(heading) ? undefined : text().searchLandmark}
@@ -243,11 +241,18 @@
 
 <style>
 	/*
-	 * The grounds the tone options paint, from the core tokens and at no specificity, so the theme's links and buttons
-	 * read on them. The only styles a plain template has: everything else is the theme's to design.
+	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
+	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
+	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
+	 * the theme's to design.
 	 */
+	:where(.site-search--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
 	:where(.site-search--tone-muted) {
 		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	:where(.site-search--tone-inverse) {
 		background-color: var(--so-color-inverse);
