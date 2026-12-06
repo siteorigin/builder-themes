@@ -16,7 +16,7 @@ import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
 import { applyOperations } from '@engine/apply';
 import { titleOnlyPage } from '@builder/renderer/src/lib/page-start';
-import { FOUNDATION_PACK, PRIVATE_THEMES, READY_PRIVATE_THEME_IDS, READY_THEMES, readyThemes } from '@themes/index';
+import { BUNDLED_THEMES, FOUNDATION_PACK, PRIVATE_THEMES, READY_PRIVATE_THEME_IDS, READY_THEMES, readyThemes } from '@themes/index';
 import { BUILDER_COMPONENTS, BUILDER_PAGE_LAYOUTS, bundledImportProblems, bundledListProblems, releaseProblems, siteThemeProblems } from '../shared/builder-requirements';
 import { loadedRelease } from './helpers/release';
 
@@ -32,6 +32,8 @@ const temp = (prefix: string) => {
 afterAll(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
 
 const ready = READY_THEMES.map((t) => [t.id, t] as const);
+/** The bundled themes the Builder ships as more than a fixture, which its own tests make the showcase from. */
+const shipped = BUNDLED_THEMES.filter((t) => !t.devOnly).map((t) => [t.id, t] as const);
 
 describe('a theme ready to ship', () => {
   it('is every bundled theme, then each private theme marked ready, in the order they are listed', () => {
@@ -99,10 +101,15 @@ describe("a ready theme through the Builder's engine", () => {
     for (const part of ['header', 'footer'] as const) expect(menu(s, part), part).toHaveLength(2);
   });
 
-  it.each(ready)('%s makes the showcase, its menus holding a link to every page', (id) => {
+  // The Builder's tests make the showcase from every theme it ships (tests/unit/showcase-starter.test.ts), which fails
+  // when its menus can't hold a link to each page. A private theme is never offered it: the packaged app refuses it.
+  it.each(shipped)('%s makes the showcase, its menus holding a link to every page', (id) => {
     const s = createStarterState('showcase', 'Harbor Studio', false, id);
     expect(s.site.themeId).toBe(id);
-    for (const part of ['header', 'footer'] as const) expect(menu(s, part), part).toHaveLength(s.site.pageOrder.length);
+    for (const part of ['header', 'footer'] as const) {
+      const targets = menu(s, part).map(([, link]) => (link as { target: string }).target);
+      expect([...targets].sort(), part).toEqual([...s.site.pageOrder].sort());
+    }
   });
 });
 
@@ -128,6 +135,14 @@ describe('the check of what the Builder asks a site theme for', () => {
   it('asks for the components and page layouts the Builder names', () => {
     expect(Object.keys(BUILDER_COMPONENTS)).toEqual(['layout.section', 'shell.header', 'shell.footer', 'content.text', 'intro.page', 'media.gallery']);
     expect(BUILDER_PAGE_LAYOUTS).toEqual(['intro', 'services', 'about', 'contact', 'pricing', 'faq']);
+    expect(Object.fromEntries(Object.entries(BUILDER_COMPONENTS).map(([id, w]) => [id, w.cleared ?? []]))).toEqual({
+      'layout.section': [],
+      'shell.header': [],
+      'shell.footer': ['copyright'],
+      'content.text': ['eyebrow', 'heading'],
+      'intro.page': ['eyebrow', 'lead'],
+      'media.gallery': ['eyebrow', 'heading', 'lead']
+    });
   });
 
   it('names each of them when it is missing, and each property the Builder writes', async () => {
@@ -146,10 +161,24 @@ describe('the check of what the Builder asks a site theme for', () => {
     await only(withComponent('layout.section', (c) => ({ ...c, source: '<section {' })), 'layout.section: its content slot cannot be read');
   });
 
-  it("names a managed section whose content slot its design doesn't always show", async () => {
-    const managed = (nodes: Record<string, unknown>) =>
-      withComponent('layout.section', (c) => ({ ...c, kind: 'managed', source: undefined, tree: { rootIds: ['root'], nodes: { out: { id: 'out', kind: 'slot', slot: 'content' }, ...nodes } } as never }));
+  it("names a managed section whose content slot its design doesn't show when it is placed", async () => {
+    const open = (on: boolean) => ({ open: { type: 'boolean', label: 'Open', default: on } });
+    const managed = (nodes: Record<string, unknown>, properties = {}) =>
+      withComponent('layout.section', (c) => ({
+        ...c,
+        kind: 'managed',
+        source: undefined,
+        properties: { ...c.properties, ...properties },
+        tree: { rootIds: ['root'], nodes: { out: { id: 'out', kind: 'slot', slot: 'content' }, ...nodes } } as never
+      }));
     const section = (children: string[], more = {}) => ({ root: { id: 'root', kind: 'element', tag: 'section', children, ...more } });
+    const box = (id: string, children: string[], more = {}) => ({ [id]: { id, kind: 'element', tag: 'div', children, ...more } });
+    // Two outlets, one for each value of a property: one of them always shows what is placed.
+    const either = { ...section(['a', 'b']), ...box('a', ['out'], { when: { $prop: 'open' } }), ...box('b', ['out2'], { unless: { $prop: 'open' } }), out2: { id: 'out2', kind: 'slot', slot: 'content' } };
+    for (const on of [true, false]) expect(await siteThemeProblems(managed(either, open(on))), String(on)).toEqual([]);
+    expect(await siteThemeProblems(managed({ ...section(['a']), ...box('a', ['out'], { when: { ref: { $prop: 'open' }, eq: true } }) }, open(true)))).toEqual([]);
+    await only(managed({ ...section(['a']), ...box('a', ['out'], { when: { $prop: 'open' } }) }, open(false)), 'layout.section: its content slot is never shown.');
+    await only(managed({ ...section(['a']), ...box('a', ['out'], { unless: { $prop: 'open' } }) }, open(true)), 'layout.section: its content slot is never shown.');
     expect(await siteThemeProblems(managed(section(['out'])))).toEqual([]);
     expect(await siteThemeProblems(managed({ ...section(['frame']), frame: { id: 'frame', kind: 'instance', definitionId: 'frame', props: {}, slots: { body: ['out'] } } }))).toEqual([]);
     await only(managed(section([])), 'layout.section: its content slot is never shown.');
@@ -165,6 +194,10 @@ describe('the check of what the Builder asks a site theme for', () => {
     await only(withProp('media.gallery', 'images', (p) => ({ ...p, fields: { ...(p!.fields as object), image: { type: 'string', label: 'Picture', default: '' } } })), 'media.gallery: its images property is a list whose items have a string image field, not an image.');
     await only(withProp('media.gallery', 'images', (p) => ({ ...p, feed: { collection: 'posts' } })), 'media.gallery: its images property fills itself');
     await only(withProp('media.gallery', 'images', (p) => ({ ...p, max: 0 })), 'media.gallery: its images property takes no pictures.');
+    const field = (id: string, more: object) => ({ [id]: { type: 'string', label: id, required: true, ...more } });
+    await only(withProp('media.gallery', 'images', (p) => ({ ...p, fields: { ...(p!.fields as object), ...field('caption', { default: '' }) } })), 'media.gallery: its images property is a list whose items have a required caption field that starts empty, which the Builder does not fill.');
+    expect(await siteThemeProblems(withProp('media.gallery', 'images', (p) => ({ ...p, fields: { ...(p!.fields as object), ...field('caption', { default: 'A picture' }) } })))).toEqual([]);
+    await only(withProp('shell.footer', 'contact', (p) => ({ ...p, fields: { ...(p!.fields as object), ...field('note', { default: '' }) } })), 'shell.footer: its contact property is a list whose items have a required note field that starts empty, which the Builder does not fill.');
     await only(withProp('intro.page', 'heading', (p) => ({ ...p, maxLength: 79 })), "intro.page: its heading property takes at most 79 characters, and a page's title up to 80.");
     expect(await siteThemeProblems(withProp('intro.page', 'heading', (p) => ({ ...p, maxLength: 80 })))).toEqual([]);
   });
@@ -277,13 +310,26 @@ describe('the check of what a bundled theme imports', () => {
     'themes/studio/index.ts': "export const STUDIO = { id: 'studio' };\n",
     'themes/studio/components/hero.split/HeroSplit.svelte': '<section class="studio"></section>\n'
   };
-  const problems = (files: Record<string, string | { link: string }>, media: string[] = ['themes/harbor/media/hero.jpg']) => {
-    const root = tree({ ...base, ...files });
-    return bundledImportProblems(root, [{ id: 'harbor', media: media.map((src, i) => ({ id: `photo-${i + 1}`, src: join(root, src) })) }], ['@themes/', '@builder/']);
+  const font = { name: 'Harbor Sans', family: 'Harbor Sans', css: '@harbor/sans/index.css', noticeFile: '@harbor/sans/OFL.txt' };
+  const fontFiles = (url: string) => ({
+    'node_modules/@harbor/sans/index.css': `@font-face { font-family: 'Harbor Sans'; font-style: normal; font-weight: 400; src: url(${url}) format('woff2'); }\n`,
+    'node_modules/@harbor/sans/OFL.txt': 'Open Font License',
+    'node_modules/@harbor/sans/files/harbor-sans.woff2': 'woff2',
+    'themes/studio/fonts/studio-sans.woff2': 'woff2',
+    'themes/studio/fonts/OFL.txt': 'Studio licence'
+  });
+  const problems = (files: Record<string, string | { link: string }>, media: string[] = ['themes/harbor/media/hero.jpg'], fonts: object[] = []) => {
+    const root = tree({ ...base, ...fontFiles('./files/harbor-sans.woff2'), ...files });
+    const pictures = media.map((src, i) => ({ id: `photo-${i + 1}`, src: join(root, src) }));
+    return bundledImportProblems(root, [{ id: 'harbor', media: pictures, fonts: fonts as never }], ['@themes/', '@builder/']);
   };
 
   it('accepts imports and links inside the bundled themes and shared/, written with .js or not or naming a folder, and the Builder’s own aliases', () => {
     expect(problems({})).toEqual([]);
+    expect(problems({}, undefined, [font])).toEqual([]);
+    // What no bundled theme reads: a link in shared/ (imports and sources are followed to where they lead), and links
+    // among installed packages and hidden files.
+    expect(problems({ 'shared/media': { link: 'themes/studio/media' }, 'themes/harbor/node_modules': { link: 'themes/studio' }, 'themes/harbor/.cache': { link: 'themes/studio' } })).toEqual([]);
   });
 
   it('names a private theme reached by any import, the list of private themes, a file outside the themes, an alias of ours and a missing file', () => {
@@ -296,17 +342,30 @@ describe('the check of what a bundled theme imports', () => {
     expect(problems({ 'shared/label.ts': "import { STUDIO } from '@themes/studio';\nexport const label = STUDIO.id;\n" })).toEqual(['shared/label.ts imports @themes/studio through @themes/*, an alias the Builder does not have.']);
     expect(problems({ 'shared/label.ts': "export const label = await import('./gone');\n" })).toEqual(['shared/label.ts imports ./gone, which is not there.']);
     expect(problems({ 'shared/label.ts': "import studio = require('../themes/studio');\nexport const label = studio;\n" })).toEqual([`shared/label.ts imports ../themes/studio: ${studio}.`]);
+    expect(problems({ 'shared/label.ts': "export const label = require('../themes/studio');\n" })).toEqual([`shared/label.ts imports ../themes/studio: ${studio}.`]);
   });
 
   it('names an import whose path is worked out as it runs, a link to a private theme’s file, and a private sample picture', () => {
-    expect(problems({ 'shared/label.ts': "const which = 'studio';\nexport const label = await import(`../themes/${which}`);\n" })).toEqual([
-      'shared/label.ts imports a module whose path is worked out as it runs, which this check cannot follow.'
-    ]);
+    const computed = 'shared/label.ts imports a module whose path is worked out as it runs, which this check cannot follow.';
+    expect(problems({ 'shared/label.ts': "const which = 'studio';\nexport const label = await import(`../themes/${which}`);\n" })).toEqual([computed]);
+    expect(problems({ 'shared/label.ts': "const which = '../themes/studio';\nexport const label = require(which);\n" })).toEqual([computed]);
+    expect(problems({ 'shared/label.ts': "import { createRequire } from 'node:module';\nconst require = createRequire(import.meta.url);\nconst which = '../themes/studio';\nexport const label = require(which);\n" })).toEqual([computed]);
     expect(problems({ 'themes/harbor/components/hero.split/HeroSplit.svelte': { link: 'themes/studio/components/hero.split/HeroSplit.svelte' } })).toEqual([
       'themes/harbor/components/hero.split/HeroSplit.svelte is a link to themes/studio/components/hero.split/HeroSplit.svelte, in studio, which is not a bundled theme.'
     ]);
-    expect(problems({ 'shared/media': { link: 'themes/studio/media' } })).toEqual(['shared/media is a link to themes/studio/media, in studio, which is not a bundled theme.']);
-    expect(problems({}, ['themes/studio/media/hero.jpg'])).toEqual(["harbor's sample picture photo-1 is themes/studio/media/hero.jpg, in studio, which is not a bundled theme."]);
+    expect(problems({ 'shared/media': { link: 'themes/studio/media' } }, ['themes/harbor/media/hero.jpg', 'shared/media/hero.jpg'])).toEqual([
+      "harbor's sample picture photo-2 is themes/studio/media/hero.jpg, in studio, which is not a bundled theme."
+    ]);
     expect(problems({}, ['themes/harbor/media/gone.jpg'])[0]).toMatch(/^harbor's sample picture photo-1 is .*gone\.jpg, which is not there\.$/);
+  });
+
+  it('names a font whose files are a private theme’s', () => {
+    expect(problems(fontFiles('../../../themes/studio/fonts/studio-sans.woff2'), undefined, [font])).toEqual([
+      "harbor's font Harbor Sans reads themes/studio/fonts/studio-sans.woff2, in studio, which is not a bundled theme."
+    ]);
+    expect(problems({}, undefined, [{ ...font, noticeFile: '../themes/studio/fonts/OFL.txt' }])).toEqual([
+      "harbor's font Harbor Sans reads themes/studio/fonts/OFL.txt, in studio, which is not a bundled theme."
+    ]);
+    expect(problems({}, undefined, [{ ...font, css: '@harbor/serif/index.css' }])[0]).toMatch(/^harbor's font Harbor Sans cannot be read: @harbor\/serif\/index\.css is not installed/);
   });
 });

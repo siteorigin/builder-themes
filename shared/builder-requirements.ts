@@ -15,16 +15,18 @@ import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { builtinModules } from 'node:module';
 import { dirname, join, relative, sep } from 'node:path';
 import ts from 'typescript';
-import type { AuthoredPack } from '@catalogue/pack';
-import type { ComponentCategory, ComponentDefinition, NodeTree, PropSchema } from '@shared/types';
+import type { AuthoredPack, PackFontSource } from '@catalogue/pack';
+import type { ComponentCategory, ComponentDefinition, Condition, NodeTree, PropSchema } from '@shared/types';
+import { conditionHolds, conditionRef } from '@shared/types';
+import { isEmptyPropValue } from '@shared/required';
 import { TEXT_LIMITS } from '@shared/text-limits';
 import { restrictsKinds } from '@engine/slots';
 import { slotIdent } from '@generator/index';
 import { codeContractNames, packManifestProblems } from '@builder/main/codecheck';
-import { buildPack, packTokenProblems } from '@builder/main/packs/build';
+import { buildFont, buildPack, packTokenProblems } from '@builder/main/packs/build';
 
 type Kind = PropSchema['type'];
-/** A list the Builder writes items into, with the fields each item has. */
+/** A list the Builder writes items into, with the fields it writes in each item (any other starts as its default). */
 interface ListShape {
   list: Record<string, Kind>;
 }
@@ -40,7 +42,7 @@ export interface ComponentRequirement {
   props?: Record<string, Shape>;
   /** The properties the Builder writes only when the component has them, and empty: when there, of this kind, and not required. */
   optional?: Record<string, Shape>;
-  /** The text the Builder empties when the component has it as a string (sample copy it clears): such a property is not required. */
+  /** The text the Builder empties when the component has it as a string (sample copy it clears, a line it rewrites): such a property is not required. */
   cleared?: string[];
   /** The slots the Builder fills: each takes any component, as many as it is given, and shows them. */
   slots?: string[];
@@ -62,10 +64,11 @@ export const BUILDER_COMPONENTS: Record<string, ComponentRequirement> = {
     props: { siteName: 'string', links: MENU }
   },
   'shell.footer': {
-    use: "A new blank or showcase site gets its footer from it, with the site's name, a menu and a copyright line, its tagline and contact links empty (src/catalogue/starters.ts, src/agent/brand.ts).",
+    use: "A new blank or showcase site gets its footer from it, with the site's name, a menu and a copyright line, its tagline and contact links empty, and a new name and copyright line empty the line before writing it (src/catalogue/starters.ts, src/agent/brand.ts).",
     category: 'shell',
     props: { siteName: 'string', links: MENU, copyright: 'string' },
-    optional: { tagline: ['string', 'richtext'], contact: MENU }
+    optional: { tagline: ['string', 'richtext'], contact: MENU },
+    cleared: ['copyright']
   },
   'content.text': {
     use: "A WordPress import puts each page's text in it, clearing its sample eyebrow and heading, and skips pages when there is none (src/main/posts-import/plan.ts).",
@@ -124,21 +127,49 @@ function shapeProblem(schema: PropSchema | undefined, shape: Shape, empty: boole
     if (!field) return [`no ${id} field`];
     return field.type === kind ? [] : [`${article(field.type)} ${id} field, not ${article(kind)}`];
   });
+  // A field the Builder doesn't write starts as its default, which a required field can't leave empty.
+  for (const [id, field] of Object.entries(schema.fields))
+    if (!Object.hasOwn(shape.list, id) && field.required && isEmptyPropValue(field, (field as { default?: unknown }).default)) fields.push(`a required ${id} field that starts empty, which the Builder does not fill`);
   return fields.length ? `is a list whose items have ${fields.join(' and ')}` : null;
 }
 
+/** Whether a value is there, as the generated site's `has` judges it (src/generator/runtime-files.ts). */
+function has(value: unknown): boolean {
+  if (typeof value === 'string') return value.trim().length > 0;
+  if (Array.isArray(value)) return value.length > 0;
+  if (value && typeof value === 'object') {
+    if ('href' in value) return !!value.href;
+    if ('src' in value) return !!value.src;
+    return true;
+  }
+  return !!value;
+}
+
 /**
- * The nodes of a tree its roots always show, through children and slots: not those under a repeat (which may show
- * nothing) or a condition.
+ * Whether a condition holds for a new placement of a component, which has its defaults: judged on the property it reads.
+ * undefined for one that reads anything else (an item, a state), which a new placement can't be said to meet.
  */
-function reached(tree: NodeTree): Set<string> {
+function holdsByDefault(def: ComponentDefinition, c: Condition): boolean | undefined {
+  const ref = conditionRef(c) as unknown as { $prop?: string; field?: string } | undefined;
+  if (typeof ref?.$prop !== 'string') return undefined;
+  const value = Object.hasOwn(def.properties, ref.$prop) ? (def.properties[ref.$prop] as { default?: unknown }).default : undefined;
+  return conditionHolds(c, ref.field !== undefined && value && typeof value === 'object' ? (value as Record<string, unknown>)[ref.field] : value, has);
+}
+
+/**
+ * The nodes of a managed component's design that a new placement shows, through children and slots, from its roots: not
+ * those under a repeat (which may show nothing), nor those a condition hides while the component has its defaults.
+ */
+function reached(def: ComponentDefinition, tree: NodeTree): Set<string> {
   const seen = new Set<string>();
   const stack = [...tree.rootIds];
   while (stack.length) {
     const id = stack.pop()!;
     if (seen.has(id) || !Object.hasOwn(tree.nodes, id)) continue;
-    const n = tree.nodes[id] as { kind: string; when?: unknown; children?: string[]; slots?: Record<string, string[]> };
-    if (n.kind === 'repeat' || n.when !== undefined) continue;
+    const n = tree.nodes[id] as unknown as { kind: string; when?: Condition; unless?: Condition; children?: string[]; slots?: Record<string, string[]> };
+    if (n.kind === 'repeat') continue;
+    if (n.when !== undefined && holdsByDefault(def, n.when) !== true) continue;
+    if (n.unless !== undefined && holdsByDefault(def, n.unless) !== false) continue;
     seen.add(id);
     stack.push(...(n.children ?? []), ...Object.values(n.slots ?? {}).flat());
   }
@@ -153,7 +184,7 @@ async function slotProblem(def: ComponentDefinition, slot: string): Promise<stri
   if (decl.max !== undefined) return `takes at most ${decl.max}`;
   if (def.kind === 'managed') {
     const tree = def.tree;
-    return tree && [...reached(tree)].some((id) => { const n = tree.nodes[id]; return n.kind === 'slot' && n.slot === slot; }) ? null : 'is never shown';
+    return tree && [...reached(def, tree)].some((id) => { const n = tree.nodes[id]; return n.kind === 'slot' && n.slot === slot; }) ? null : 'is never shown';
   }
   const names = typeof def.source === 'string' ? await codeContractNames(def.source) : null;
   if (!names) return 'cannot be read: the code does not parse';
@@ -250,12 +281,34 @@ export function tsconfigAliases(file: string): string[] {
 }
 
 /**
+ * Whether a source file declares a `require` of its own that loads no module: a function, a parameter or a variable,
+ * other than one made by `createRequire`.
+ */
+function ownRequire(source: ts.SourceFile): boolean {
+  let own = false;
+  const named = (n: { name?: ts.Node }) => !!n.name && ts.isIdentifier(n.name) && n.name.text === 'require';
+  const visit = (n: ts.Node): void => {
+    if ((ts.isFunctionDeclaration(n) || ts.isParameter(n)) && named(n)) own = true;
+    if (ts.isVariableDeclaration(n) && named(n)) {
+      const init = n.initializer;
+      const callee = init && ts.isCallExpression(init) ? init.expression : undefined;
+      const name = callee && (ts.isIdentifier(callee) ? callee.text : ts.isPropertyAccessExpression(callee) ? callee.name.text : undefined);
+      if (name !== 'createRequire') own = true;
+    }
+    if (!own) ts.forEachChild(n, visit);
+  };
+  visit(source);
+  return own;
+}
+
+/**
  * Every module a source file names: its imports and re-exports (type-only ones too), `import x = require(…)`, `import(…)`
- * types, `import(…)` calls, and `require(…)` calls with a written path. null for an `import(…)` whose path is worked out
- * as it runs. (A `require` with a computed path is left alone: these are ES modules, so it is a function of the file's.)
+ * types, and `import(…)` and `require(…)` calls. null for a call whose path is worked out as it runs (but for a file's
+ * own `require` function, which loads nothing).
  */
 function moduleSpecifiers(file: string): (string | null)[] {
   const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, false, /x$/.test(file) ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+  const own = ownRequire(source);
   const out: (string | null)[] = [];
   const literal = (n: ts.Node | undefined) => (n && ts.isStringLiteralLike(n) ? n.text : null);
   const visit = (n: ts.Node): void => {
@@ -263,7 +316,7 @@ function moduleSpecifiers(file: string): (string | null)[] {
     else if (ts.isImportEqualsDeclaration(n) && ts.isExternalModuleReference(n.moduleReference)) out.push(literal(n.moduleReference.expression));
     else if (ts.isImportTypeNode(n) && ts.isLiteralTypeNode(n.argument)) out.push(literal(n.argument.literal));
     else if (ts.isCallExpression(n) && n.expression.kind === ts.SyntaxKind.ImportKeyword) out.push(literal(n.arguments[0]));
-    else if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'require' && literal(n.arguments[0]) !== null) out.push(literal(n.arguments[0]));
+    else if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'require' && (!own || literal(n.arguments[0]) !== null)) out.push(literal(n.arguments[0]));
     ts.forEachChild(n, visit);
   };
   visit(source);
@@ -278,25 +331,39 @@ function resolveRelative(from: string, specifier: string): string | undefined {
   return found && realpathSync(found);
 }
 
-/** Every link under a folder, without following links or going into node_modules or hidden folders. */
+/** Every link under a folder, without following links, and leaving out node_modules and hidden entries. */
 function linksUnder(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    if (e.name === 'node_modules' || e.name.startsWith('.')) return [];
     const path = join(dir, e.name);
     if (e.isSymbolicLink()) return [path];
-    return e.isDirectory() && e.name !== 'node_modules' && !e.name.startsWith('.') ? linksUnder(path) : [];
+    return e.isDirectory() ? linksUnder(path) : [];
   });
 }
 
 /**
- * What a bundled theme reaches that the Builder's `npm run build:packs` cannot, or must not, take with it, through an
- * import from any file reachable from `themes/bundled.ts`, a link among the bundled themes' files or shared/ (which a
- * theme reads, as its components are), or a sample picture's source: a private theme, or themes/index.ts which lists
- * them, or anything else outside the bundled themes' folders and shared/; a module through an alias only this
- * repository has (`localAliases`, such as `@themes/`); a module whose path is worked out as it runs, which this check
- * cannot follow; or a file that is not there. Each message names the file, what it imports or links to, and what that
- * reaches.
+ * The files the Builder reads for a font, as its build finds them (src/main/packs/build.ts, `buildFont`): its
+ * stylesheets and licence, under node_modules by module path, and the font files they name.
  */
-export function bundledImportProblems(root: string, bundled: readonly { id: string; media?: readonly { id: string; src: string }[] }[], localAliases: readonly string[]): string[] {
+function fontFiles(font: PackFontSource, root: string): string[] {
+  const module = (spec: string) => join(root, 'node_modules', ...spec.split('/'));
+  return [module(font.css), ...(font.italicCss ? [module(font.italicCss)] : []), module(font.noticeFile), ...buildFont(font, root).files.values()];
+}
+
+/**
+ * What a bundled theme reaches that the Builder's `npm run build:packs` cannot, or must not, take with it, through an
+ * import from any file reachable from `themes/bundled.ts`, a link among a bundled theme's files (which it reads, as its
+ * components are), a sample picture's source, or a font's files: a private theme, or themes/index.ts which lists them,
+ * or anything else outside the bundled themes' folders and shared/ (and, for a font, the installed packages); a module
+ * through an alias only this repository has (`localAliases`, such as `@themes/`); a module whose path is worked out as
+ * it runs, which this check cannot follow; or a file that is not there. Each message names the file, what it imports,
+ * links to or reads, and what that reaches.
+ */
+export function bundledImportProblems(
+  root: string,
+  bundled: readonly { id: string; media?: readonly { id: string; src: string }[]; fonts?: readonly PackFontSource[] }[],
+  localAliases: readonly string[]
+): string[] {
   const top = realpathSync(root);
   const rel = (f: string) => relative(top, f).split(sep).join('/');
   const bundledIds = bundled.map((t) => t.id);
@@ -338,14 +405,30 @@ export function bundledImportProblems(root: string, bundled: readonly { id: stri
       if (alias) out.push(`${rel(file)} imports ${specifier} through ${alias}*, an alias the Builder does not have.`);
     }
   }
-  // A bundled theme reads its own files as well as importing them (its components' sources, its sample pictures).
-  for (const t of bundled)
+  // A bundled theme reads files as well as importing them: its components' sources, its sample pictures, its fonts.
+  for (const t of bundled) {
     for (const m of t.media ?? []) {
       const target = existsSync(m.src) ? realpathSync(m.src) : undefined;
       if (!target) out.push(`${t.id}'s sample picture ${m.id} is ${m.src}, which is not there.`);
       else if (!allowed(target)) out.push(`${t.id}'s sample picture ${m.id} is ${where(target)}.`);
     }
-  for (const dir of [...bundledIds.map((id) => join(top, 'themes', id)), join(top, 'shared')]) {
+    for (const font of t.fonts ?? []) {
+      let files: string[];
+      try {
+        files = fontFiles(font, top);
+      } catch (e) {
+        out.push(`${t.id}'s font ${font.name} cannot be read: ${(e as Error).message}`);
+        continue;
+      }
+      for (const file of files) {
+        if (within(rel(file), 'node_modules')) continue;
+        const target = existsSync(file) ? realpathSync(file) : undefined;
+        if (!target) out.push(`${t.id}'s font ${font.name} reads ${rel(file)}, which is not there.`);
+        else if (!allowed(target)) out.push(`${t.id}'s font ${font.name} reads ${where(target)}.`);
+      }
+    }
+  }
+  for (const dir of bundledIds.map((id) => join(top, 'themes', id))) {
     if (!existsSync(dir)) continue;
     for (const link of linksUnder(dir)) {
       const target = existsSync(link) ? realpathSync(link) : undefined;
