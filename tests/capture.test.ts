@@ -1,0 +1,132 @@
+/**
+ * The review captures' projects and markup (scripts/capture-project.ts), checked without a browser: one theme's
+ * component on another theme's site, a site kit's pages inside the site's layout and in a style variation, the
+ * photographs' file names, and the folders a capture refuses to write into.
+ */
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import type { ThemePack } from '@catalogue/pack';
+import { listThemes, registerPacks } from '@catalogue/index';
+import { createStarterState } from '@catalogue/starters';
+import { sampleAssetId } from '@engine/theme-content';
+import { STYLES_DIR, generateProject } from '@generator/index';
+import { THEMES } from '@themes/index';
+import { packOf } from '../shared/release';
+import { caseNames, componentProject, defaultOut, explicitOut, renderCases, starterProject } from '../scripts/capture-project';
+
+const root = process.cwd();
+const previous = listThemes();
+const packs = new Map<string, ThemePack>();
+const scratch = mkdtempSync(join(tmpdir(), 'so-capture-test-'));
+beforeAll(() => {
+  for (const t of THEMES) packs.set(t.id, packOf(t, root).pack);
+  registerPacks([...packs.values()]);
+});
+afterAll(() => {
+  registerPacks(previous);
+  rmSync(scratch, { recursive: true, force: true });
+});
+const tokensCss = (state: ReturnType<typeof createStarterState>) => generateProject(state).get(`${STYLES_DIR}/tokens.css`);
+
+describe('a component on another theme’s site', () => {
+  it('places the source theme’s component, fixtures and pictures on the site theme’s tokens', () => {
+    const source = packs.get('foundation-alt')!;
+    const { state, cases } = componentProject(root, source, 'foundation', 'hero.split');
+    expect(state.site.themeId).toBe('foundation');
+    const defs = Object.values(state.components).filter((d) => d.componentId === 'hero.split');
+    expect(defs.map((d) => d.id)).toEqual([source.components.find((c) => c.componentId === 'hero.split')!.id]);
+    // The pictures fixtures name are the source theme's.
+    const assets = Object.keys(state.assets.assets);
+    expect(assets.length).toBeGreaterThan(0);
+    expect(assets.every((id) => (source.media ?? []).some((m) => sampleAssetId(source.id, m.id) === id))).toBe(true);
+    // The site draws with Foundation's tokens, not the fixture theme's.
+    expect(tokensCss(state)).toBe(tokensCss(createStarterState('blank', 'Studio', false, 'foundation')));
+    expect(tokensCss(state)).not.toBe(tokensCss(createStarterState('blank', 'Studio', false, 'foundation-alt')));
+    expect(cases.map((c) => c.name)).toContain('default');
+  });
+
+  it('captures a theme’s own component as before when no other site is named', () => {
+    const source = packs.get('foundation')!;
+    const { state, cases } = componentProject(root, source, 'foundation', 'faq.list');
+    const def = Object.values(state.components).find((d) => d.componentId === 'faq.list')!;
+    const options = Object.values(def.variantAxes ?? {}).reduce((n, a) => n + Object.keys(a.options).length - 1, 0);
+    expect(cases[0].name).toBe('default');
+    expect(cases.length).toBeGreaterThan(1 + options);
+    expect(new Set(cases.map((c) => c.name)).size).toBe(cases.length);
+  });
+});
+
+describe('a site kit with its shell', () => {
+  it('renders each page inside the site’s layout, with the header the page chose and its own menu item current', async () => {
+    const project = starterProject('foundation', 'studio');
+    const work = project.cases.find((c) => c.route === '/work/')!;
+    const about = project.cases.find((c) => c.route === '/about/')!;
+    project.state.pages[about.pageId].showHeader = false;
+    const rendered = await renderCases(project, { shell: true });
+    try {
+      const workHtml = rendered.html(project.cases.indexOf(work));
+      const aboutHtml = rendered.html(project.cases.indexOf(about));
+      expect(workHtml.match(/<main id="main"/g)).toHaveLength(1);
+      expect(workHtml).toMatch(/<header[^>]*class="[^"]*so-header/);
+      expect(workHtml).toMatch(/<footer/);
+      expect(workHtml).toMatch(/aria-current="page"[^>]*>\s*(<[^>]+>\s*)*Work/);
+      expect(aboutHtml).not.toMatch(/<header[^>]*class="[^"]*so-header/);
+      expect(aboutHtml).toMatch(/<footer/);
+    } finally {
+      rendered.dispose();
+    }
+  });
+
+  it('renders the sections alone, as before, without the shell', async () => {
+    const project = starterProject('foundation', 'studio');
+    const rendered = await renderCases(project);
+    try {
+      const html = rendered.html(0);
+      expect(html).toContain('<main id="main">');
+      expect(html).not.toMatch(/<header[^>]*class="[^"]*so-header/);
+    } finally {
+      rendered.dispose();
+    }
+  });
+
+  it('applies the style variation asked for', () => {
+    const harbour = packs.get('foundation')!.styleVariations!.find((v) => v.id === 'harbour')!;
+    const css = tokensCss(starterProject('foundation', 'studio', 'harbour').state)!;
+    const brand = harbour.tokens['color.brand'];
+    expect(brand).toBeTruthy();
+    expect(css.toLowerCase()).toContain(String(brand).toLowerCase());
+    expect(tokensCss(starterProject('foundation', 'studio').state)!.toLowerCase()).not.toContain(String(brand).toLowerCase());
+  });
+});
+
+describe('where photographs go', () => {
+  it('names each page by its address, flattening nested ones and never reusing a name', () => {
+    const names = caseNames([
+      { pageId: 'a', route: '/' },
+      { pageId: 'b', route: '/work/kitchens/' },
+      { pageId: 'c', route: '/home/' },
+      { pageId: 'd', route: '/about/' }
+    ]).map((c) => c.name);
+    expect(names).toEqual(['home', 'work-kitchens', 'home-2', 'about']);
+  });
+
+  it('keeps the default folders, naming the site theme when it differs', () => {
+    expect(defaultOut(root, { source: 'foundation', subject: 'hero.split' })).toBe(join(root, '.tmp', 'captures', 'foundation', 'hero.split'));
+    expect(defaultOut(root, { source: 'foundation', site: 'foundation', subject: 'hero.split' })).toBe(join(root, '.tmp', 'captures', 'foundation', 'hero.split'));
+    expect(defaultOut(root, { source: 'foundation-alt', site: 'foundation', subject: 'hero.split' })).toBe(join(root, '.tmp', 'captures', 'foundation-alt', 'on-foundation', 'hero.split'));
+  });
+
+  it('writes only into a new or empty folder the caller names', () => {
+    expect(explicitOut(scratch, 'new')).toBe(join(scratch, 'new'));
+    mkdirSync(join(scratch, 'empty'));
+    expect(explicitOut(scratch, 'empty')).toBe(join(scratch, 'empty'));
+    mkdirSync(join(scratch, 'full'));
+    writeFileSync(join(scratch, 'full', 'keep.txt'), 'x');
+    expect(() => explicitOut(scratch, 'full')).toThrow(/not empty/);
+    expect(() => explicitOut(scratch, '.')).toThrow(/not empty/);
+    symlinkSync(join(scratch, 'empty'), join(scratch, 'link'));
+    expect(() => explicitOut(scratch, 'link')).toThrow(/not a directory/);
+  });
+});
