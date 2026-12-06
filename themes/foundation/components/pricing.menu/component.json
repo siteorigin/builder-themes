@@ -171,6 +171,15 @@
 			"description": "A short line under the items, such as what the badges mean or how to ask about allergies."
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"note",
+		"items.name",
+		"items.price",
+		"items.description"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

@@ -132,6 +132,14 @@
 			"sampleDefault": true
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"steps.title",
+		"steps.description",
+		"steps.image"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

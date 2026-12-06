@@ -103,6 +103,13 @@
 			"group": "Actions"
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"primaryLabel",
+		"secondaryLabel"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

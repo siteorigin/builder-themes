@@ -229,6 +229,16 @@
 			"sampleDefault": true
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"tabs.label",
+		"tabs.heading",
+		"tabs.copy",
+		"tabs.actionLabel",
+		"tabs.image"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

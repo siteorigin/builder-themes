@@ -86,6 +86,12 @@
 			}
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"text",
+		"actionLabel"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

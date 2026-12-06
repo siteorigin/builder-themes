@@ -90,6 +90,9 @@
 			"maxLength": 300
 		}
 	},
+	"copyFields": [
+		"caption"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

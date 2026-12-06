@@ -42,6 +42,12 @@
 			"sampleDefault": true
 		}
 	},
+	"copyFields": [
+		"value",
+		"unit",
+		"label",
+		"footnote"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

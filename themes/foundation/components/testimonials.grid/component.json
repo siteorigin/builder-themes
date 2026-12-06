@@ -176,6 +176,16 @@
 			"sampleDefault": true
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.quote",
+		"items.name",
+		"items.role",
+		"items.source",
+		"items.portrait"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

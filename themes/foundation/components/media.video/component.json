@@ -113,6 +113,11 @@
 			"description": "How a video file plays. With controls, visitors start it and use the browser’s own controls. A muted loop plays silently on repeat by itself, for a short product or interface clip, with a button to pause it; it waits to be played for visitors who ask their device for reduced motion. A YouTube or Vimeo video always plays in its host’s player."
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",

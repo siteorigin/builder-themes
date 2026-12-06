@@ -129,6 +129,11 @@
 			"sampleDefault": true
 		}
 	},
+	"copyFields": [
+		"heading",
+		"items.label",
+		"items.value"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",
