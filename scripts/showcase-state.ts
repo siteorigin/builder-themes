@@ -59,11 +59,12 @@ export function mixedPlacements(site: string, chosen: readonly string[]): Placem
   const mix = [...new Set(chosen)];
   if (mix.length < 2) throw new Error('The Mixed page needs two or more different themes.');
   for (const id of [site, ...mix]) if (!findTheme(id)) throw new Error(`No theme has the ID "${id}".`);
-  // A page's sections, less the shell and blocks; heroes are known by their category (`intro.page` is one too).
+  // A page's sections, less the shell and blocks. A hero is one by its category (`intro.page` is one too) or its ID.
   const sections = (pack: string) => catalogueEntries(pack).filter((e) => !e.block && !e.componentId.startsWith('shell.'));
-  const isEnd = (e: { componentId: string; category: string }) => e.category === 'hero' || e.componentId.startsWith('cta.');
+  const isHero = (e: { componentId: string; category: string }) => e.category === 'hero' || e.componentId.startsWith('hero.');
+  const isEnd = (e: { componentId: string; category: string }) => isHero(e) || e.componentId.startsWith('cta.');
   const siteSections = sections(site);
-  const hero = siteSections.find((e) => e.componentId === 'hero.split') ?? siteSections.find((e) => e.category === 'hero');
+  const hero = siteSections.find((e) => e.componentId === 'hero.split') ?? siteSections.find(isHero);
   const cta = siteSections.find((e) => e.componentId === 'cta.banner') ?? siteSections.find((e) => e.componentId.startsWith('cta.'));
   if (!hero || !cta) throw new Error(`The Mixed page needs a hero and a call to action from the site theme "${site}".`);
   const own = new Map(mix.map((pack) => [pack, sections(pack).filter((e) => !isEnd(e)).map((e) => e.componentId)]));

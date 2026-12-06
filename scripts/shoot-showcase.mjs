@@ -28,12 +28,17 @@ const exited = new Promise((resolve) => server.once('close', resolve));
 const failed = [];
 let browser;
 try {
-  await new Promise((resolve, reject) => {
+  // The address Vite says it serves on, used as is: `localhost` could reach another server on the other loopback address.
+  const base = await new Promise((resolve, reject) => {
     let said = '';
     const timer = setTimeout(() => reject(new Error(`The preview server did not start on port ${port}.`)), 30_000);
-    const done = (err) => { clearTimeout(timer); err ? reject(err) : resolve(); };
-    // Vite prints its address in colour; the codes are dropped before looking for the port.
-    const listen = (chunk) => { said += String(chunk).replace(/\x1b\[[0-9;]*m/g, ''); if (said.includes(`:${port}/`)) done(); };
+    const done = (err, url) => { clearTimeout(timer); err ? reject(err) : resolve(url); };
+    // Vite prints its address in colour; the codes are dropped before reading it.
+    const listen = (chunk) => {
+      said += String(chunk);
+      const url = said.replace(/\x1b\[[0-9;]*m/g, '').match(/Local:\s+(http:\/\/\S+?)\/?\s/)?.[1];
+      if (url) done(undefined, url);
+    };
     server.stdout.on('data', listen);
     server.stderr.on('data', (chunk) => { said += chunk; });
     server.once('error', done);
@@ -46,7 +51,7 @@ try {
   for (const w of [360, 1280]) {
     const page = await browser.newPage({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' });
     for (const [i, { route }] of pages.entries()) {
-      const res = await page.goto(`http://localhost:${port}${route}`, { waitUntil: 'networkidle' });
+      const res = await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
       if (!res?.ok()) {
         failed.push(`${route} ${w} ${res?.status()}`);
         continue;

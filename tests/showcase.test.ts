@@ -134,6 +134,18 @@ describe('the showcase', () => {
     });
   });
 
+  it('opens with the site theme’s hero.* section even when its category is not hero', () => {
+    // A scaffolded theme's `hero.cover` (here Foundation's features grid renamed) keeps the default content category.
+    const cover = variantPack('cover', (c) => ['features.grid', 'cta.banner', 'team.grid'].includes(c), (c) => (c === 'features.grid' ? 'hero.cover' : c));
+    withPacks([cover], () => {
+      expect(cover.components.find((c) => c.componentId === 'hero.cover')!.category).not.toBe('hero');
+      const placed = mixedPlacements('cover', ['cover', 'foundation']);
+      expect(placed[0]).toEqual({ pack: 'cover', componentId: 'hero.cover' });
+      // As a guest it shows its team grid, never its hero, among the sections.
+      expect(placed.slice(1, -1).filter((p) => p.pack === 'cover')).toEqual([{ pack: 'cover', componentId: 'team.grid' }]);
+    });
+  });
+
   it('passes a turn on when a theme lacks the section, with the site theme left out of the mix', () => {
     // `few` has only Home's features grid and stats row; `foundation-alt` is named twice and counts once.
     const few = variantPack('few', (c) => c === 'features.grid' || c === 'stats.row');
