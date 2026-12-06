@@ -25,6 +25,7 @@ export interface CssDeclaration {
   property: string;
   /** With comments and the contents of quoted strings blanked, whitespace runs collapsed to one space, and no `!important`. */
   value: string;
+  important: boolean;
   /** As written, whitespace collapsed: what a message quotes. */
   written: string;
   /** Where it starts and ends in the source. */
@@ -67,6 +68,9 @@ export function bare(text: string): string {
   return text.replace(/\\[\s\S]/g, '__').replace(STRING_OR_COMMENT, (m, quote: string | undefined) => (quote ? quote + spaces(m.slice(1, -1)) + quote : spaces(m)));
 }
 
+/** Text with each run of whitespace outside its quoted strings collapsed to one space, and trimmed. */
+const collapse = (text: string) => text.replace(/(["'])(?:\\[\s\S]|(?!\1)[^\\\n])*\1|\s+/g, (m) => (/^\s/.test(m) ? ' ' : m)).trim();
+
 /** The blocks, declarations, comments and nodes of a component's `<style>`. */
 export function readStylesheet(source: string): Stylesheet {
   const sheet: Stylesheet = { blocks: [], declarations: [], comments: [], nodes: [] };
@@ -87,8 +91,9 @@ export function readStylesheet(source: string): Stylesheet {
         const colon = blanked.indexOf(':');
         const property = blanked.slice(0, colon).trim().toLowerCase();
         const after = raw.slice(colon + 1);
-        const value = bare(after).replace(/\s+/g, ' ').trim().replace(/\s*!\s*important$/i, '');
-        const declaration: CssDeclaration = { property, value, written: after.replace(/\s+/g, ' ').trim(), offset: node.start, end: node.end, block: container! };
+        const full = bare(after).replace(/\s+/g, ' ').trim();
+        const value = full.replace(/\s*!\s*important$/i, '');
+        const declaration: CssDeclaration = { property, value, important: value !== full, written: after.replace(/\s+/g, ' ').trim(), offset: node.start, end: node.end, block: container! };
         sheet.declarations.push(declaration);
         sheet.nodes.push({ start: node.start, end: node.end, container, declaration });
         continue;
@@ -100,7 +105,7 @@ export function readStylesheet(source: string): Stylesheet {
         prelude = source.slice(list.start, list.end);
       } else if (node.type === 'Atrule') prelude = `@${node.name as string} ${node.prelude as string}`.trim();
       else continue;
-      const block: CssBlock = { prelude: prelude.replace(/\s+/g, ' ').trim(), offset: node.start, parents, open: inner?.start ?? node.end, close: inner ? inner.end - 1 : node.end };
+      const block: CssBlock = { prelude: collapse(prelude), offset: node.start, parents, open: inner?.start ?? node.end, close: inner ? inner.end - 1 : node.end };
       sheet.blocks.push(block);
       sheet.nodes.push({ start: node.start, end: node.end, container, block });
       if (inner) visit(inner.children, [...parents, block]);

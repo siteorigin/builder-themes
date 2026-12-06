@@ -151,6 +151,7 @@ describe('the rules', () => {
     expect(only('hover-guard', '@media ((hover: hover) or (min-width: 1px)) { .demo:where(:hover) { color: var(--so-color-text); } }')).toHaveLength(1);
     expect(only('hover-guard', '@media not screen and (hover: hover) { .demo:where(:hover) { color: var(--so-color-text); } }')).toHaveLength(1);
     const guarded = ['(hover: hover) and (not (width > 1000px))', 'only screen and (hover: hover)', '(hover)', '(HOVER: HOVER), print and (hover: hover)'];
+    guarded.push('(hover:hover)and (color)', '(hover:hover)or (any-hover:hover)', '(hover: hover)\nand\n(color)');
     for (const query of guarded) expect(only('hover-guard', `@MEDIA ${query} { .demo:where(:hover) { color: var(--so-color-text); } }`), query).toEqual([]);
   });
 
@@ -160,6 +161,9 @@ describe('the rules', () => {
     expect(only('physical-direction', '.demo { float: left; }')).toHaveLength(1);
     expect(only('physical-direction', '.demo { padding: 0 var(--so-space-md) 0 0; }')).toHaveLength(1);
     expect(only('physical-direction', '.demo { clear: left; }\n.demo__a { clear: right; }')).toHaveLength(2);
+    // A pair mirrors only at the same importance.
+    expect(only('physical-direction', '.demo { margin-left: 8px !important; margin-right: 8px; }')).toHaveLength(2);
+    expect(only('physical-direction', '.demo { margin-left: 8px; margin-right: 8px; }')).toEqual([]);
     expect(only('physical-direction', '.demo { left: 0; right: 0; }\n.demo__a { margin-inline-start: auto; text-align: end; float: inline-start; padding: 0 var(--so-space-md); top: 0; }')).toEqual([]);
   });
 
@@ -207,14 +211,39 @@ describe('the rules', () => {
       expect(only('motion-guard', `.demo { transition: transform 150ms; }\n@media (prefers-reduced-motion: reduce) { .demo { ${reset}; } }`), reset).toEqual([]);
     expect(only('motion-guard', '.demo { animation: drift 1s; }\n@media (prefers-reduced-motion: reduce) { .demo { animation-duration: 0s; } }')).toEqual([]);
     // Resets that do not: on a child, on another attribute value, under a negated query, before the movement, of unknown length.
+    // Resets that do not, each leaving the movement's own finding: on a child, on another attribute value, on one
+    // state of the element or one selector of its list, under a negated or narrower query, before the movement or
+    // weaker than it, under another parent; and a reset that itself moves, found as well.
     const notReset = [
       ['.demo { animation: drift 1s infinite; }', '@media (prefers-reduced-motion: reduce) { .demo:where(:focus) > :where(.child) { animation: none; } }'],
       ['.demo[data-state="open"] { animation: drift 1s; }', '@media (prefers-reduced-motion: reduce) { .demo[data-state="idle"] { animation: none; } }'],
+      ['.demo { animation: drift 1s; }', '@media (prefers-reduced-motion: reduce) { .demo:where(:focus) { animation: none; } }'],
+      ['.demo, .demo__x { animation: drift 1s; }', '@media (prefers-reduced-motion: reduce) { .demo, .demo__x:where(:focus) { animation: none; } }'],
       ['.demo { animation: drift 1s; }', '@media not (prefers-reduced-motion: reduce) { .demo { animation: none; } }'],
+      ['.demo { animation: drift 1s; }', '@media print and (prefers-reduced-motion: reduce) { .demo { animation: none; } }'],
       ['@media (prefers-reduced-motion: reduce) { .demo { animation: none; } }', '.demo { animation: drift 1s; }'],
-      ['.demo { transition: transform 150ms; }', '@media (prefers-reduced-motion: reduce) { .demo { transition: transform calc(1s + 1s); } }']
+      ['.demo { animation: drift 1s !important; }', '@media (prefers-reduced-motion: reduce) { .demo { animation: none; } }'],
+      ['.a { & .demo { animation: drift 1s; } }', '@media (prefers-reduced-motion: reduce) { .b { & .demo { animation: none; } } }']
     ];
-    for (const [a, b] of notReset) expect(only('motion-guard', `${a}\n${b}`).length, b).toBeGreaterThan(0);
+    for (const [a, b] of notReset) expect(only('motion-guard', `${a}\n${b}`), b).toHaveLength(1);
+    expect(only('motion-guard', '.demo { transition: transform 150ms; }\n@media (prefers-reduced-motion: reduce) { .demo { transition: transform calc(1s + 1s); } }')).toHaveLength(2);
+    // Resets that do: an earlier important one, a list in another order, a reset of the element less its state.
+    expect(only('motion-guard', '@media (prefers-reduced-motion: reduce) { .demo { animation: none !important; } }\n.demo { animation: drift 1s; }')).toEqual([]);
+    expect(only('motion-guard', '.a, .b { animation: drift 1s; }\n@media (prefers-reduced-motion: reduce) { .b, .a { animation: none; } }')).toEqual([]);
+    expect(only('motion-guard', '.demo { scale: 0.5; transition: scale 150ms; }\n.demo:where(.is-on) { scale: 1; }\n@media (prefers-reduced-motion: reduce) { .demo { scale: none; } }')).toEqual([]);
+    expect(only('motion-guard', '.demo { scale: 0.5; transition: scale 150ms; }\n.demo:where(.is-on) { scale: 1; }\n@media (prefers-reduced-motion: reduce) { .demo:where(.is-on) { scale: none; } }')).toHaveLength(1);
+    // A rule's movement is read from its shorthand and longhands together, with the browser's defaults.
+    expect(only('motion-guard', '.demo { animation: drift; animation-duration: 1s; }')).toHaveLength(1);
+    expect(only('motion-guard', '.demo { transition-duration: 1s; }')).toHaveLength(1);
+    expect(only('motion-guard', '.demo { transition: width 1s; }')).toHaveLength(1);
+    expect(only('motion-guard', '.demo { transition-property: color, opacity, transform; transition-duration: 1s, 0s; }')).toHaveLength(1);
+    expect(only('motion-guard', '.demo { transition-property: transform; transition-duration: +0s; }')).toEqual([]);
+    // A state that only retimes its element's own transition is that rule's movement.
+    expect(only('motion-guard', '.demo { transition: color 150ms; }\n.demo:where(:active) { transition-duration: 80ms; }')).toEqual([]);
+    // A literal delay beside a hidden duration, or a duration in calc() with no property, still moves.
+    expect(only('motion-guard', '.demo { --so-d: 1s; transition: transform var(--so-d) 0s cubic-bezier(0.2, 0, 0, 1); }')).toHaveLength(1);
+    expect(only('motion-guard', '.demo { transition: calc(1s + 1s) steps(4, end); }')).toHaveLength(1);
+    expect(only('transition-all', '.demo { transition: calc(1s + 1s) steps(4, end); }')).toHaveLength(1);
     // An `or` in parentheses does not guard.
     expect(only('motion-guard', '@media ((prefers-reduced-motion: no-preference) or (min-width: 1px)) { .demo { animation: drift 1s infinite; } }')).toHaveLength(1);
   });

@@ -1008,7 +1008,7 @@
 		box-shadow: inset 0 0 0 1px var(--so-form-error);
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.so-form__box:where(.so-form__option:active .so-form__toggle + *) {
+		.so-form__box:where(.so-form__option:active .so-form__toggle:not(:disabled) + *) {
 			scale: none;
 		}
 	}
