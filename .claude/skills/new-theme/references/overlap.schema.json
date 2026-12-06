@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verdict", "overlaps", "summary"],
+  "properties": {
+    "verdict": { "type": "string", "enum": ["distinct", "revise"], "description": "revise when any overlap is high" },
+    "summary": { "type": "string", "description": "Two or three sentences: how the brief stands apart, or where it does not." },
+    "overlaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["theme", "area", "severity", "evidence", "change"],
+        "properties": {
+          "theme": { "type": "string", "description": "The existing theme's ID." },
+          "area": { "type": "string", "description": "audience, mood, fonts, colour, surface model, motion, kits, or a family prefix such as hero" },
+          "severity": { "type": "string", "enum": ["high", "medium", "low"], "description": "high: a person seeing both side by side would take them for one theme here" },
+          "evidence": { "type": "string", "description": "The brief's words and the ledger's words that coincide." },
+          "change": { "type": "string", "description": "A concrete change to the brief that removes the overlap while keeping the brief's audience and mood." }
+        }
+      }
+    }
+  }
+}
