@@ -186,6 +186,170 @@
 		"items.source",
 		"items.portrait"
 	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "grid",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "featuredCard",
+									"tag": "li",
+									"when": {
+										"$item": "featured"
+									},
+									"children": [
+										{
+											"kind": "element",
+											"id": "featuredCard-quote",
+											"tag": "blockquote",
+											"children": [
+												{
+													"kind": "text",
+													"id": "featuredQuote",
+													"tag": "p",
+													"text": {
+														"$item": "quote"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "featuredCard-person",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "featuredCard-name",
+													"tag": "cite",
+													"text": {
+														"$item": "name"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "featuredCard-role",
+													"tag": "span",
+													"text": {
+														"$item": "role"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "featuredCard-source",
+													"tag": "span",
+													"text": {
+														"$item": "source"
+													}
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "card",
+									"tag": "li",
+									"unless": {
+										"$item": "featured"
+									},
+									"children": [
+										{
+											"kind": "element",
+											"id": "card-quote",
+											"tag": "blockquote",
+											"children": [
+												{
+													"kind": "text",
+													"id": "quote",
+													"tag": "p",
+													"text": {
+														"$item": "quote"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "card-person",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "card-name",
+													"tag": "cite",
+													"text": {
+														"$item": "name"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "card-role",
+													"tag": "span",
+													"text": {
+														"$item": "role"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "card-source",
+													"tag": "span",
+													"text": {
+														"$item": "source"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",

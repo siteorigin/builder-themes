@@ -252,6 +252,139 @@
 		"items.image",
 		"items.linkLabel"
 	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "grid",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "element",
+							"id": "featured",
+							"tag": "li",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-featured-title",
+									"tag": "h3",
+									"text": {
+										"$prop": "featured",
+										"field": "title"
+									},
+									"itemHeading": true
+								},
+								{
+									"kind": "text",
+									"id": "md-featured-description",
+									"tag": "p",
+									"text": {
+										"$prop": "featured",
+										"field": "description"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "md-featured-link",
+									"link": {
+										"$prop": "featured",
+										"field": "link"
+									},
+									"label": {
+										"$prop": "featured",
+										"field": "linkLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "featured",
+										"field": "linkLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "card",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "cardTitle",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "md-description",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "md-link",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",

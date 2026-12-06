@@ -26,8 +26,8 @@ keeping the contract or changing it deliberately, and writes its own defaults, f
 ## Writing a template
 
 - **The contract is Foundation's.** A template's manifest matches Foundation's in everything but default copy, help
-  text, examples and description; `tests/scaffold.test.ts` holds every template to it, so a change to a Foundation
-  contract changes its template in the same pull request.
+  text, examples, description and its outline's nodes; `tests/scaffold.test.ts` holds every template to it, so a
+  change to a Foundation contract changes its template in the same pull request.
 - **Props.** Every property is taken from `$props()` with its manifest default (an empty list as `[]`, links as
   `null`, images as `{ src: null, alt: '' }`; a list whose manifest default has items takes none, as the Builder's code
   check asks for the manifest's own default or none), then each axis's `variant_<axis>` prop, then the editor's props
@@ -40,6 +40,9 @@ keeping the contract or changing it deliberately, and writes its own defaults, f
 - **Parts.** `so_o?.<part>` on the element each part names; a part repeated per item also takes
   `so_oi?.[item.id]?.<part>`, inside `{#each <list> as item (item.id)}`. Runtime helpers take a part's class through
   their own props (`SoTable`'s `tableClass`, the shop pieces' `imageClass`).
+- **Outline.** Where Foundation's component declares an `outline` (docs/SVELTE.md), the template declares one for its
+  own markup: Foundation's, wherever the template shows the same words in the same order inside the same parts, and
+  its own where it doesn't (the download row, the stat without a label, the billing toggle's prices).
 - **Text.** Each text property carries `data-so-text={so_text?.('<prop>')}`, a list item's field
   `so_text?.('<list>.<field>', item.id)`. Empty values render nothing (`has()`), never an empty wrapper.
 - **Tone grounds.** The base stylesheet gives every `--tone-*` root the link and button colours of its own ground (the

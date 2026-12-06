@@ -110,6 +110,79 @@
 		"primaryLabel",
 		"secondaryLabel"
 	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "panel",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "primaryLink"
+							},
+							"label": {
+								"$prop": "primaryLabel"
+							},
+							"appearance": "light",
+							"when": {
+								"$prop": "primaryLabel"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "link",
+							"link": {
+								"$prop": "secondaryLink"
+							},
+							"label": {
+								"$prop": "secondaryLabel"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "secondaryLabel"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",

@@ -64,11 +64,12 @@ function schemaShape(schema: Record<string, unknown>): Record<string, unknown> {
 /**
  * What a placement and the Builder's features rely on: the manifest without its catalogue description (which may
  * describe a design), its examples, and each property's default copy and help. Properties, parts, slots, variant axes,
- * insertion, form and shop bindings are all kept.
+ * insertion, form and shop bindings are all kept. Of its outline (docs/SVELTE.md), which follows its own markup, only
+ * whether it declares one, and for its buttons alone or the whole section.
  */
 function contractShape(m: Manifest) {
-  const { description: _description, examples: _examples, properties, ...rest } = m;
-  return { ...rest, properties: Object.fromEntries(Object.entries(properties).map(([k, p]) => [k, schemaShape(p)])) };
+  const { description: _description, examples: _examples, properties, outline, ...rest } = m as Manifest & { outline?: { buttonsOnly?: boolean } };
+  return { ...rest, outline: outline ? (outline.buttonsOnly ? 'buttons' : 'section') : 'none', properties: Object.fromEntries(Object.entries(properties).map(([k, p]) => [k, schemaShape(p)])) };
 }
 
 /** The settings: a template starts each where Foundation does. The rest (text, pictures, icons, links) is sample content. */
