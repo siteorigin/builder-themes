@@ -24,8 +24,11 @@ import { sampleAssetId } from '@engine/theme-content';
 export const instances = (s: ProjectState, pageId: string) => Object.values(s.pages[pageId].nodes).filter((n): n is InstanceNode => n.kind === 'instance');
 export const pageAt = (s: ProjectState, route: string) => Object.values(s.pages).find((p) => p.route === route)!;
 
-/** The label each link field pairs with: `actionLink` → `actionLabel`, `link` → `linkLabel`. */
-const labelOf = (key: string) => (key === 'link' ? 'linkLabel' : key.endsWith('Link') ? `${key.slice(0, -4)}Label` : undefined);
+/**
+ * The label a link field pairs with as a button: `actionLink` → `actionLabel`, `link` → `linkLabel`. A row's plain
+ * `label` beside its `link` is not one: it shows as text when the row links nowhere (a contact detail, a fact).
+ */
+const labelsOf = (key: string): string[] => (key === 'link' ? ['linkLabel'] : key.endsWith('Link') ? [`${key.slice(0, -4)}Label`] : []);
 const isNone = (v: unknown) => !!v && typeof v === 'object' && (v as { type?: unknown }).type === 'none';
 
 /**
@@ -38,8 +41,7 @@ export const strandedIn = (v: unknown, where: string): string[] => {
   if (!v || typeof v !== 'object') return [];
   const o = v as Record<string, unknown>;
   return Object.entries(o).flatMap(([k, x]) => {
-    const label = labelOf(k);
-    const own = label && isNone(x) && typeof o[label] === 'string' && (o[label] as string).trim() ? [`${where}.${label} "${o[label]}"`] : [];
+    const own = isNone(x) ? labelsOf(k).filter((label) => typeof o[label] === 'string' && (o[label] as string).trim()).map((label) => `${where}.${label} "${o[label]}"`) : [];
     return [...own, ...strandedIn(x, `${where}.${k}`)];
   });
 };
@@ -176,9 +178,9 @@ export function variationProblems(pack: ThemePack, variations: readonly StyleVar
 
 /**
  * Each of the theme's site kits makes a whole site, with and without sample pictures: its pages in order, nothing
- * left behind, no pictures without samples, every menu page in the header's menu, and a site that generates.
+ * left behind, no pictures without samples and with them every one it or the layouts it names (`layouts`) shows, every menu page in the header's menu, and a site that generates.
  */
-export function kitProblems(themeId: string, kits: readonly SiteKit[]): string[] {
+export function kitProblems(themeId: string, kits: readonly SiteKit[], layouts: readonly PageLayout[] = []): string[] {
   return kits.flatMap((kit) =>
     [true, false].flatMap((samples) =>
       checked(themeId, `the ${kit.id} kit ${samples ? 'with' : 'without'} sample pictures`, () => {
@@ -193,7 +195,8 @@ export function kitProblems(themeId: string, kits: readonly SiteKit[]): string[]
         out.push(...leftovers(s));
         if (!samples && Object.keys(s.assets.assets).length) out.push(`has pictures: ${Object.keys(s.assets.assets).join(', ')}`);
         // With them, every sample picture it shows is in the site's library.
-        const pictures = new Set([...JSON.stringify(kit).matchAll(/"@media:([a-z0-9-]+)"/g)].map((m) => m[1]));
+        const named = layouts.filter((l) => kit.pages.some((p) => p.layout === l.id));
+        const pictures = new Set([...JSON.stringify([kit, named]).matchAll(/"@media:([a-z0-9-]+)"/g)].map((m) => m[1]));
         if (samples) for (const id of pictures) if (!s.assets.assets[sampleAssetId(themeId, id)]) out.push(`has no sample picture ${id}`);
         // A header menu the kit leaves to be filled lists its menu pages in order, as many as the menu takes.
         const own = Object.values(kit.header.nodes).some((n) => 'componentId' in n && Object.hasOwn(n.props ?? {}, 'links'));
@@ -216,7 +219,7 @@ export function contentProblems(pack: ThemePack): string[] {
     ...layoutProblems(pack.id, pack.pageLayouts ?? []),
     ...patternProblems(pack.id, pack.patterns ?? []),
     ...variationProblems(pack, pack.styleVariations ?? []),
-    ...kitProblems(pack.id, pack.siteKits ?? [])
+    ...kitProblems(pack.id, pack.siteKits ?? [], pack.pageLayouts ?? [])
   ];
 }
 

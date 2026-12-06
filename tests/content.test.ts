@@ -63,6 +63,7 @@ describe("Foundation's content", () => {
     expect(FOUNDATION_PACK.defaults).toEqual({ siteKit: 'business', entryLayout: 'article', motion: { entrance: 'lift', speed: 'standard' } });
     expect(FOUNDATION_PACK.collectionLayouts!.find((l) => l.id === 'article')).toMatchObject({ target: 'entry', kind: 'editorial' });
     expect(FOUNDATIONS).toEqual(['foundation', 'foundation-alt']);
+    for (const id of FOUNDATIONS) expect(pack(id).switchFamily, id).toBe('foundation');
     for (const key of ['pageLayouts', 'patterns', 'siteKits', 'styleVariations', 'collectionLayouts', 'media', 'defaults'] as const) expect(pack('foundation-alt')[key], key).toEqual(pack('foundation')[key]);
     expect(startersFor('foundation')[0]).toMatchObject({ id: 'business', kit: true, samples: true });
   });
@@ -82,22 +83,23 @@ describe("Foundation's content", () => {
   });
 });
 
-// Every theme is held to its own content, whatever it has: a theme with none yet has nothing to fail.
-describe.each(THEMES.map((t) => t.id))('%s content', (themeId) => {
+// Every theme is held to its own content, whatever it has: a theme with none yet has nothing to fail. The content is
+// the theme's as authored, used through its loaded release, so an item the release lost fails rather than goes unchecked.
+describe.each(THEMES.map((t) => [t.id, t] as const))('%s content', (themeId, theme) => {
   it('makes a page from each of its layouts', () => {
-    expect(layoutProblems(themeId, pack(themeId).pageLayouts ?? [])).toEqual([]);
+    expect(layoutProblems(themeId, theme.pageLayouts ?? [])).toEqual([]);
   });
 
   it('inserts each of its patterns', () => {
-    expect(patternProblems(themeId, pack(themeId).patterns ?? [])).toEqual([]);
+    expect(patternProblems(themeId, theme.patterns ?? [])).toEqual([]);
   });
 
   it('applies each of its style variations, alone and over another, every contrast pair still reading', () => {
-    expect(variationProblems(pack(themeId), pack(themeId).styleVariations ?? [])).toEqual([]);
+    expect(variationProblems(pack(themeId), theme.styleVariations ?? [])).toEqual([]);
   });
 
   it('makes a whole site from each of its kits, with and without sample pictures', () => {
-    expect(kitProblems(themeId, pack(themeId).siteKits ?? [])).toEqual([]);
+    expect(kitProblems(themeId, theme.siteKits ?? [], theme.pageLayouts ?? [])).toEqual([]);
   });
 });
 
