@@ -190,7 +190,7 @@ fixes on its FAQ and pricing grid.
 
 1. `npm run capture -- --component <componentId> --theme <theme> --states` renders the defaults, every variant
    option and every fixture through Builder's real generator, at 360,
-   768 and 1280 px with hover and focus of the first link, into
+   768 and 1280 px with hover and keyboard focus on the first visible link or button, into
    `.tmp/captures/<theme>/<componentId>/`. Read its `measurements.json` (horizontal overflow,
    touch targets under 44 px, page height) before claiming any of those from a screenshot.
    States it does not capture (pressed, every tab or step open, reduced motion) are checked in

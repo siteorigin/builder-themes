@@ -1,12 +1,12 @@
 {
   "notes": [
-    "History. This is the plan Foundation's first ports were made from: one entry per PageSugar component (reference/pagesugar/catalogue/components/<category>/<slug>) and what became of it in Foundation. It is kept as a record, not a contract: docs/PLAYBOOK.md and docs/DESIGN.md say how components are made now, and reference/pagesugar/README.md says what the PageSugar files are.",
+    "History. This is the plan Foundation's first ports were made from: one entry per PageSugar component (reference/pagesugar/catalogue/components/<category>/<slug>) and its planned disposition in Foundation. It is kept as a record, not a contract: docs/PLAYBOOK.md and docs/DESIGN.md say how components are made now, and reference/pagesugar/README.md says what the PageSugar files are.",
     "The model has moved on since it was written. Each theme owns its Svelte components and their contracts (properties, parts, slots, variant options); a component from any installed theme renders on any theme's site through the theme contract (shared/core-contract.ts); only themes in one switchFamily keep the same contracts, so a project can switch between them in place. Where an entry below says a theme restyles Foundation's code, or that a contract change lands in every shipped theme, read it as Foundation's plan at the time.",
     "decision, as planned: upgrade = refine an existing Foundation component (target is its componentId); new = a new Foundation section (target is the proposed componentId); block = a new compact insertAs: \"element\" block; skip = does not belong in a brochure-site builder, or Builder already does it.",
     "Two targets are not components: theme.tokens means the theme's text, space and radius tokens (themes/<id>/tokens.ts), and theme.base means the theme's baseCss primitives (.so-btn, .so-link, .so-rich, focus).",
-    "Several PageSugar components land on one target (see sharedTargets). They were ported together as one issue per target, read as one brief, so the target got one coherent design rather than five patches. That still holds for any port.",
+    "Several PageSugar components land on one target (see sharedTargets). The plan grouped them into one issue per target, read as one brief, so the target would get one coherent design rather than five patches. That still holds for any port.",
     "priority: 1 = port first (tokens, base primitives and the sections nearly every site places), 2 = next, 3 = when there is time. Skips carry priority 3 and need no work.",
-    "Gaps found while planning (marquee, edge masks, entry motion for revealed content, pressed-state movement) went to docs/builder-gaps.md; the logo strip ported its static layout only."
+    "Gaps found while planning (marquee, edge masks, entry motion for revealed content, pressed-state movement) went to docs/builder-gaps.md, and the plan ported the logo strip's static layout only (Foundation later added a Ticker layout). docs/builder-gaps.md lists what is still open."
   ],
   "summary": {
     "total": 111,

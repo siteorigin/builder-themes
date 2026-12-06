@@ -27,8 +27,9 @@ slots, variant axes, UI state). Two themes may each have a component for the sam
 under the same ID, and their contracts may differ. Only themes in one switch family (a theme's
 `switchFamily`, `docs/CONTENT.md`) keep the same contracts, so a project can switch between them
 in place; `foundation-alt`, the development fixture, is Foundation's. What every component
-shares is the theme contract (`AGENTS.md`): it reads only core tokens and core classes, so a
-site can place it whatever theme the site is on. So every rule below is one of two kinds, and
+shares is the theme contract (`AGENTS.md`): it relies only on core tokens and core classes (any
+other `--so-*` property it reads with a fallback or sets itself), so a site can place it
+whatever theme the site is on. So every rule below is one of two kinds, and
 is marked:
 
 - **[Theme]** rules are kept by a theme's `tokens.ts`, `contrast.ts`, `fonts.ts` and its
@@ -75,7 +76,8 @@ with every colour, surface and piece of copy replaceable. The test is the one th
 at a glance: "that looks nice, and I can make it mine."
 
 The bar, in one sentence: **a senior product designer at a company known for craft would look
-at the section, in its theme and on another theme's site, and not find a change worth making.** That is a 10 in
+at the section, in its theme and the rest of its switch family, and not find a change worth
+making.** That is a 10 in
 §7. Merely correct is a 6.
 
 ### What "placeholder" means here
@@ -102,8 +104,8 @@ let a review end while it is merely fine.
 
 Where a theme sits on the axis from restrained to expressive, and on the axis from flat to
 layered, is the theme's choice (see Moods below). Foundation's position, and the default for a
-theme that has not chosen another, is centre-left on the first and mid-way on the second. The
-foundations are quiet: one neutral family, hairline boundaries, a
+theme that has not chosen another, is centre-left on the first and mid-way on the second. In
+that position the foundations are quiet: one neutral family, hairline boundaries, a
 disciplined type scale, generous space. On top of that, each component makes **one strong,
 structural move**: an oversized numeral, an editorial split, an asymmetric grid, a dark band, a
 framed picture, a dense hairline list. Personality comes from layout, typography and rhythm,
@@ -162,8 +164,8 @@ Each one was learned by shipping the opposite and having it rejected.
   asks for a more distinctive _structure_ (a full-width sheet instead of a dropdown, an
   unusual grid), decline and improve type, spacing, states and copy instead. The full-width
   header sheet that scored higher was "ugly … I'm not using that".
-  This is about novelty for its own sake: a theme's main sections still need a structure of
-  their own rather than another theme's (§4, "Made for this theme").
+  This is about novelty for its own sake: an independent theme's main sections still need a
+  composition of their own within those familiar patterns (§4, "Made for this theme").
 - **Keep presence.** Removing an element to raise a score reads as losing personality. Fix what
   is wrong with the eyebrow, badge or mark; do not delete it.
 - **Open with air.** Do not tighten vertical space because a reviewer priced it. Heroes and
@@ -484,11 +486,13 @@ bento grid, a gradient, a marquee and a badge has made four and reads as noise.
 ### Made for this theme
 
 A theme's main sections (heroes, features, showcases, calls to action, the sections that carry
-its character) are composed for that theme [Component]. A section that keeps another theme's
-structure (its layout, hierarchy and rhythm) and only swaps the materials (faces, colours,
-radii, pictures) is a composition finding, however well it is made: a site owner comparing two
-themes should not find the same page in a new coat. Copying a component from another theme is
-allowed (AGENTS.md); shipping it unchanged in structure is not.
+its character) are composed for that theme [Component]. A section that keeps another independent
+theme's composition (its layout, hierarchy and rhythm) and only swaps the materials (faces,
+colours, radii, pictures) is a composition finding, however well it is made: a site owner
+comparing two themes should not find the same page in a new coat. Copying a component from
+another theme is allowed (AGENTS.md); shipping it unchanged in composition is not. Themes in one
+switch family are the exception: `foundation-alt` adopts Foundation's components as they are,
+because switching between them in place is the point.
 
 Conventional primitives are the exception. A contact form, a footer, a FAQ list, a search field
 and small blocks (a button group, a badge, a quote) may stay conventional and close to another
@@ -637,7 +641,7 @@ between independent themes are not a finding: each theme owns its own.
 | 1–3   | Broken: hierarchy absent, contrast failing, spacing random, overflow at 360 px.                                                                 |
 | 4–5   | Placeholder: works, but carries the §6 tells. Unopinionated. Could be any page builder's section.                                              |
 | 6–7   | Competent: tokens respected, contrast fine, reflows cleanly, no technical flaw. No compositional idea, no typographic refinement, no optical adjustment. |
-| 8–9   | Crafted: a clear strong move, refined type and rhythm, dialled-in details, reads well at every width and in every theme. One or two nits remain. |
+| 8–9   | Crafted: a clear strong move, refined type and rhythm, dialled-in details, reads well at every width and in every theme it is scored in. One or two nits remain. |
 | 10    | A senior designer at Linear, Stripe or Apple could not name a change worth making. Every value chosen, zero visual noise.                       |
 
 ### Calibration rules
@@ -649,8 +653,9 @@ The reviewer applies these before writing the number.
 2. **Conventional is not generic.** A familiar structure is the brief (§1), and fitting an
    unrelated business without friction is a strength. What caps at 6 is an _unrefined_
    default. Never recommend a less conventional structure to lift a score; recommend the
-   craft that is missing (§2 House taste). The one exception is a main section that copies
-   another theme's structure with new materials (§4, "Made for this theme").
+   craft that is missing (§2 House taste). When a main section repeats an independent theme's
+   composition with new materials (§4, "Made for this theme"), recommend a change to its
+   layout, hierarchy or rhythm within the same familiar pattern.
 3. **Copy vacuum caps at 5.** Placeholder headlines, meaningless metrics or lorem ipsum in the
    defaults or examples cap the score at 5, regardless of the layout.
 4. **Scaled, not reflowed, caps at 6.**

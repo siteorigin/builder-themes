@@ -13,6 +13,10 @@ npm run build
 npm test
 ```
 
+`builder/` is the only submodule. A clone made while PageSugar was one (at `reference/pagesugar/`, now plain files) and
+that initialised it runs `git submodule deinit -f -- reference/pagesugar` before pulling, after saving any work in it, or
+the pull stops on the files that replace it.
+
 Built releases land in `dist/packs/<id>/` (`dist/packs-dev/foundation-alt/` for the development fixture). The bundled,
 free themes (`themes/bundled.ts`) reach the Builder through its own `npm run build:packs`, which builds them from a
 checkout of this repository; the private themes (`themes/index.ts`) stay here.

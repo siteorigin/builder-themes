@@ -15,13 +15,13 @@ paths in PageSugar's own layout (and link to its website's pages), so the table 
 | `catalogue/*.json`, `catalogue/schemas/` | the same | The taxonomy, the coverage plan and the schemas the manifests and fixtures follow |
 | `thumbnails/<slug>.webp` | `src/lib/assets/thumbnails/` | Each component's reviewed thumbnail, at 1100 px; `manifest.json` is PageSugar's index of them |
 | `preview-media/<slug>/` | `static/preview-media/` | The sample pictures the previews show |
-| `docs/` | `content/docs/` | The manifest's fields (`component-contract.md`), Tailwind prerequisites, customisation, dependencies and accessibility |
+| `docs/` | `content/docs/` | The manifest's fields (`component-contract.md`), Tailwind prerequisites, customisation, dependencies, accessibility and the licence status (`license.md`) |
 | `prompts/` | `content/prompts/` | The adversarial design review and the accessibility, breakpoint and token passes |
 
 Left behind: PageSugar's website, its deployment and service tooling, its tests, and its capture harness
 (`scripts/design-capture/`), which needs PageSugar's own app to run. Once a port exists, this repository's
-`npm run capture -- --component <componentId> --theme <theme> --states` captures it at 360, 768 and 1280 px with the
-first link's hover and focus; the other interactive states are checked in the Builder.
+`npm run capture -- --component <componentId> --theme <theme> --states` captures it at 360, 768 and 1280 px, with hover and
+keyboard focus on the first visible link or button; the other interactive states are checked in the Builder.
 
 ## Rules
 
@@ -30,4 +30,7 @@ first link's hover and focus; the other interactive states are checked in the Bu
 - **Read it, don't copy it.** A port carries over the decisions (structure, states, fixtures, polish) and rewrites the
   code to this repository's conventions (`docs/SVELTE.md`: scoped CSS on theme tokens, no Tailwind). `docs/PLAYBOOK.md`
   step 1 says how to read a component.
+- **Nothing here goes into a theme as it is.** At this commit the manifests' MIT declarations were a proposed default
+  awaiting approval, and the thumbnails and preview screenshots had no published terms (`docs/license.md`). No source
+  file, thumbnail or preview picture is copied into a theme, least of all a bundled (MIT-0) one.
 - **Leave it as it is.** It is a record of PageSugar at one commit; fixes go into the themes, not here.
