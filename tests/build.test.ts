@@ -28,7 +28,8 @@ describe('building themes', () => {
     const { index, pack } = broken('logos.strip');
     out = mkdtempSync(join(tmpdir(), 'themes-build-'));
     const lines: string[] = [];
-    const failures = await buildThemes([pack, FOUNDATION_ALT_PACK], { root: process.cwd(), out, log: (l) => lines.push(l) });
+    const errors: string[] = [];
+    const failures = await buildThemes([pack, FOUNDATION_ALT_PACK], { root: process.cwd(), out, log: (l) => lines.push(l), error: (l) => errors.push(l) });
     expect(failures).toHaveLength(1);
     expect(failures[0].theme).toBe('foundation');
     expect(failures[0].failure).toMatch(new RegExp(`^foundation: the release does not load: pack\\.json is malformed at components\\.${index} \\(logos\\.strip\\)\\.properties: `));
@@ -36,6 +37,7 @@ describe('building themes', () => {
     expect(existsSync(join(out, 'packs', 'foundation'))).toBe(false);
     expect(existsSync(join(out, 'packs-dev', 'foundation-alt', 'pack.json'))).toBe(true);
     expect(lines).toEqual([expect.stringMatching(/^foundation-alt /)]);
+    expect(errors).toEqual([`✗ ${failures[0].failure}`]);
   });
 
   it('names the theme alone when no component is at fault, and maps only the refused path', () => {

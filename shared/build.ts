@@ -19,6 +19,7 @@ export interface BuildOptions {
   /** Draw thumbnails (into `<root>/.tmp/pack-previews`); `require` fails rather than build without them. */
   previews?: { require: boolean };
   log?: (line: string) => void;
+  error?: (line: string) => void;
 }
 
 /** A theme that did not build, and why, in one line that names it (and the component at fault). */
@@ -35,7 +36,10 @@ export async function buildThemes(themes: AuthoredPack[], options: BuildOptions)
     try {
       log(await buildTheme(authored, options));
     } catch (e) {
-      failures.push({ theme: authored.id, failure: releaseFailure(authored, e) });
+      const failure = { theme: authored.id, failure: releaseFailure(authored, e) };
+      failures.push(failure);
+      // Reported as it happens, so a later theme that hangs cannot hide it.
+      (options.error ?? console.error)(`✗ ${failure.failure}`);
     }
   }
   return failures;
