@@ -11,6 +11,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import type { AuthoredPack, ThemePack } from '@catalogue/pack';
 import type { ComponentDefinition, InstanceNode, ProjectState } from '@shared/types';
+import { TEXT_LIMITS } from '@shared/text-limits';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
 import { applyOperations } from '@engine/apply';
@@ -79,11 +80,12 @@ describe("a ready theme through the Builder's engine", () => {
     for (const part of ['header', 'footer'] as const) expect(menu(s, part), part).toEqual([['Home', { type: 'page', target: home }]]);
     for (const layoutId of BUILDER_PAGE_LAYOUTS) {
       // A page's title as long as the Builder allows, where a WordPress import writes it into the introduction.
-      const title = layoutId === 'intro' ? 'An introduction to the studio, its people and the way it works with every one client' : `Our ${layoutId}`;
+      const title = layoutId === 'intro' ? 'An introduction to the studio, its people, and how they work with every client'.padEnd(TEXT_LIMITS.pageTitle, '.') : `Our ${layoutId}`;
       const r = applyOperations(s, [{ type: 'page.create', title, route: `/${layoutId}/`, layoutId, addToNavigation: layoutId === 'services' }]);
       s = r.state;
       const pageId = r.results[0].pageId as string;
       expect(s.pages[pageId].title, layoutId).toBe(title);
+      if (layoutId === 'intro') expect(title).toHaveLength(TEXT_LIMITS.pageTitle);
       const layout = theme.pageLayouts!.find((l) => l.id === layoutId)!;
       const placed = instances(s, pageId).map((n) => (n.kind === 'instance' ? componentOf(s, n) : n.kind));
       expect(placed, layoutId).toEqual(layout.tree.rootIds.map((n) => { const node = layout.tree.nodes[n]; return node.kind === 'instance' ? node.componentId : node.kind; }));
