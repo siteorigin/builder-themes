@@ -22,18 +22,18 @@
   },
   "photo-media-start": {
     "props": {
-      "eyebrow": "Bakery and café",
-      "heading": "Bread from the oven at seven, every morning",
-      "lead": "Sourdough, pastries and good coffee on the corner of Mill Lane. Order a loaf the night before and it will be waiting.",
-      "primaryLabel": "Order for tomorrow",
+      "eyebrow": "Cookery school",
+      "heading": "Learn to cook in a real home kitchen",
+      "lead": "Evening classes on Mill Lane: one dish a night, cooked from scratch with a teacher beside you, then eaten together at the table.",
+      "primaryLabel": "Book a class",
       "primaryLink": {
         "type": "url",
-        "target": "https://example.com/order"
+        "target": "https://example.com/classes"
       },
-      "secondaryLabel": "Opening hours",
+      "secondaryLabel": "See this month’s dishes",
       "secondaryLink": {
         "type": "url",
-        "target": "https://example.com/hours"
+        "target": "https://example.com/menu"
       },
       "image": {
         "assetId": "@media:kitchen",
@@ -47,8 +47,8 @@
   "long-copy": {
     "props": {
       "eyebrow": "Secondhand bookshop and reading room, open late on Thursdays",
-      "heading": "Thirty thousand secondhand books, a quiet reading room and coffee that's better than it needs to be",
-      "lead": "Browse three floors of fiction, history and poetry, settle into an armchair for as long as you like, or ask us to find the out-of-print title you've been looking for. We buy collections too, and we'll come to you.",
+      "heading": "Secondhand books on every wall, a quiet reading room and coffee that's better than it needs to be",
+      "lead": "Browse the shelves of fiction, history and poetry, settle into an armchair for as long as you like, or ask us to find the out-of-print title you've been looking for. We buy collections too, and we'll come to you.",
       "primaryLabel": "Search the catalogue online",
       "primaryLink": {
         "type": "url",
@@ -77,8 +77,8 @@
       },
       "secondaryLabel": "",
       "image": {
-        "assetId": "@media:studio",
-        "alt": "Material samples and drawings spread across a studio table"
+        "assetId": "@media:person-1",
+        "alt": "A smiling woman in a linen shirt, with shelves and plants behind her"
       }
     }
   },

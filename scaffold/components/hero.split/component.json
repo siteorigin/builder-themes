@@ -262,10 +262,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Image last"
+					"label": "Image last on wide screens"
 				},
 				"media-start": {
-					"label": "Image first"
+					"label": "Image first on wide screens"
 				}
 			}
 		}
