@@ -284,6 +284,137 @@
 			}
 		}
 	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"cta",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"cta__inner"
+				],
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"cta__panel"
+						],
+						"part": "panel",
+						"rules": {
+							"base": {
+								"background": {
+									"token": "color.brand"
+								},
+								"color": {
+									"token": "color.on-brand"
+								}
+							},
+							"tone-muted": {
+								"background": {
+									"token": "color.surface-alt"
+								},
+								"color": {
+									"token": "color.text"
+								}
+							},
+							"tone-inverse": {
+								"background": {
+									"token": "color.inverse"
+								},
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"cta__copy"
+								],
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"cta__eyebrow"
+										],
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow"
+											},
+											"tone-muted": {
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h2",
+										"classes": [
+											"cta__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h1"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"cta__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead"
+											},
+											"tone-muted": {
+												"color": {
+													"token": "color.muted"
+												}
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
 	"examples": [
 		{
 			"description": "Closing band for a bakery taking cake orders",

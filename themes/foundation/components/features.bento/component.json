@@ -480,6 +480,10 @@
 			"list": "items"
 		}
 	},
+	"clippedPictures": [
+		"featuredImage",
+		"cardImage"
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
