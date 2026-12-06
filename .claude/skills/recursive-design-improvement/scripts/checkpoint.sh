@@ -34,24 +34,31 @@ resolve() {
 }
 
 # Tree of the working tree as it stands, built in a throwaway index so the real one is untouched.
+# Every step is checked by hand: inside `$(...)` bash 3.2 does not stop on an error, so a failed `git add` would
+# otherwise yield HEAD's tree as the snapshot.
 snapshot_tree() {
-  local tmp
-  tmp=$(mktemp -d "${TMPDIR:-/tmp}/rdi-index.XXXXXX")
+  local tmp tree
+  tmp=$(mktemp -d "${TMPDIR:-/tmp}/rdi-index.XXXXXX") || return 1
   if git rev-parse --verify --quiet HEAD >/dev/null; then
-    GIT_INDEX_FILE="$tmp/index" git read-tree HEAD
+    GIT_INDEX_FILE="$tmp/index" git read-tree HEAD || { rm -rf "$tmp"; return 1; }
   else
-    GIT_INDEX_FILE="$tmp/index" git read-tree --empty
+    GIT_INDEX_FILE="$tmp/index" git read-tree --empty || { rm -rf "$tmp"; return 1; }
   fi
-  GIT_INDEX_FILE="$tmp/index" git add -A
-  GIT_INDEX_FILE="$tmp/index" git write-tree
+  GIT_INDEX_FILE="$tmp/index" git add -A || { rm -rf "$tmp"; return 1; }
+  tree=$(GIT_INDEX_FILE="$tmp/index" git write-tree) || { rm -rf "$tmp"; return 1; }
   rm -rf "$tmp"
+  echo "$tree"
+}
+snapshot() {
+  snap=$(snapshot_tree) && [[ -n $snap ]] || { echo "CHECKPOINT_ERROR could not snapshot the working tree" >&2; exit 1; }
 }
 
 case $cmd in
   save)
     need_label "$@"
     label=$1
-    tree=$(snapshot_tree)
+    snapshot
+    tree=$snap
     if head=$(git rev-parse --verify --quiet HEAD); then
       sha=$(git commit-tree "$tree" -p "$head" -m "rdi checkpoint $label")
     else
@@ -64,7 +71,8 @@ case $cmd in
     need_label "$@"
     ref=$(resolve "$1")
     shift
-    git diff "$ref" "$(snapshot_tree)" "$@"
+    snapshot
+    git diff "$ref" "$snap" "$@"
     ;;
   restore)
     need_label "$@"
@@ -72,17 +80,22 @@ case $cmd in
     ref=$(resolve "$label")
     shift
     restored=0 removed=0
-    while IFS= read -r f; do
+    snapshot
+    list=$(mktemp "${TMPDIR:-/tmp}/rdi-restore.XXXXXX")
+    git diff -z --name-only --no-renames "$ref" "$snap" -- "$@" >"$list" || { rm -f "$list"; echo "CHECKPOINT_ERROR diff failed" >&2; exit 1; }
+    # NUL-separated, so a name with a tab or a newline is read whole.
+    while IFS= read -r -d '' f; do
       [[ -n $f ]] || continue
       if git cat-file -e "$ref:$f" 2>/dev/null; then
-        git restore --source="$ref" --worktree -- "$f"
+        git restore --source="$ref" --worktree -- ":(literal)$f"
         restored=$((restored + 1))
       elif [[ -e $f || -L $f ]]; then
         # Absent from the checkpoint and present now: the run created it after the checkpoint.
         rm -f -- "$f"
         removed=$((removed + 1))
       fi
-    done < <(git diff --name-only --no-renames "$ref" "$(snapshot_tree)" -- "$@")
+    done <"$list"
+    rm -f "$list"
     echo "RESTORED from=$label restored=$restored removed=$removed"
     ;;
   list)

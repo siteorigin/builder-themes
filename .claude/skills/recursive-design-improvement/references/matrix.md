@@ -12,7 +12,7 @@ rule 6), and a theme is only as good as the foreign components it hosts.
 | | the component on Foundation's site, when the theme is not Foundation | `--hosts foundation` |
 | | the component on every other shipped theme's site (`THEMES` without `devOnly`) | `--hosts a,b,…` |
 | | while Foundation is the only shipped theme and the subject is Foundation's: on `foundation-alt`, the development fixture, so the matrix still has a second host | `--hosts foundation-alt` |
-| kit | every page with the header and footer, in the theme's own look and in one style variation (the one furthest from the default: a dark one, or the one with another display face) | `capture-matrix.sh kit <theme> <kit> <round> --variations <v>` |
+| kit | every page with the header and footer, in the look the kit ships in and in one other: a style variation (the one furthest from the default: a dark one, or the one with another display face), or `none`, the theme's own look, when the kit ships in a variation. `measurements.json` records each folder's look as `variation` | `capture-matrix.sh kit <theme> <kit> <round> --variations <v>` |
 | theme | the showcase (every component of the theme, with the shell) | `capture-matrix.sh showcase <theme> <round>` |
 | | each kit, as above | |
 | | Foundation's components on the theme's site (`foreign`), which proves its tokens and base CSS host what is not its own; skipped when the theme is Foundation | `capture-matrix.sh foreign <theme> <round>` |
@@ -53,7 +53,9 @@ Spend in this order:
    at 1280 into one or two sheets; the stress fixtures (long copy, RTL, CJK, one item, the maximum) at 360 into one sheet.
 2. **Every foreign host**: `default` at 1280 and 360 per host, as single images or one sheet per host when there are
    several.
-3. **States** (`--states`): hover and focus of `default` at 1280 tiled into one sheet.
+3. **States** (`--states`): hover and focus at 1280 of the first case that has a link, a button or a `summary` in it
+   (often a filled fixture, since a component's defaults leave its actions empty), tiled into one sheet. A subject with
+   no such target has no state shots: record `states: none to show` rather than asking for files that do not exist.
 4. **References** for distinctness (above).
 
 For a **family**, each component gets its row of a sheet (default 1280, default 360, its strongest fixture, its host
@@ -61,12 +63,13 @@ captures), 3 to 5 components a sheet, so a family of twelve is one call.
 
 For a **kit**, each page at 1280 cut by `slice.mjs` into parts of 1800 px (overlapping by 120, so a section on a cut
 is whole in one of them), each a single image the reviewer reads at full size; each page at 360 cut the same way and
-tiled 6 parts to a sheet; Home in the variation as parts; and every page in the variation tiled into one overview sheet.
+tiled 6 parts to a sheet at their own width (`sheet.mjs --width 360 --max-height 1800`, so no part is scaled up or
+cut); Home in the variation as parts; and every page in the variation tiled into one overview sheet.
 A five-page kit is about twenty images.
 
 For a **theme**, the showcase's Home and every other page at 1280 in sheets of 3, each kit's Home at 1280 and 360, the
 foreign captures' `default--1280` tiled 12 to a sheet, and the Insert thumbnails from
-`dist/packs/<theme>/previews/` (`npm run build -- --only <theme>`) tiled 12 to a sheet, worst first once known.
+`dist/packs/<theme>/previews/` (`dist/packs-dev/` for a development theme; `npm run build -- --only <theme>`) tiled 12 to a sheet, worst first once known.
 
 Write the set into the ledger: each image's path, its label (the name the reviewer cites), and why it made the cut, and
 one line for what was left out. Then write the commands that build it into `<run>/attach.sh <round>`, printing the

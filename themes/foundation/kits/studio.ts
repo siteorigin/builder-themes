@@ -3,7 +3,8 @@
  * About and Contact, with the shared header and footer listing them.
  */
 import type { SiteKit } from '@catalogue/content';
-import { kitPage, pageLink, siteKit } from '@catalogue/content-dsl';
+import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
+import { teamWithPortraits } from '../defaults';
 
 export const STUDIO_KIT: SiteKit = siteKit(
   {
@@ -16,7 +17,20 @@ export const STUDIO_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', layout: 'home-studio' }),
       kitPage({ key: 'work', title: 'Work', route: '/work/', layout: 'portfolio', description: 'Selected projects by {siteName}.' }),
       kitPage({ key: 'process', title: 'Process', route: '/process/', layout: 'process', description: 'How {siteName} takes a project from the first conversation to handover.' }),
-      kitPage({ key: 'about', title: 'About', route: '/about/', layout: 'about', description: 'The people behind {siteName}.' }),
+      // The About layout, telling the studio's own story: who does what on a project.
+      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The people behind {siteName}.' }, (b) => [
+        b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '' }),
+        b.place('content.media', {
+          eyebrow: 'Our story',
+          heading: 'Who takes your project from sketch to site',
+          body: ['One designer leads each project from the first visit to the last delivery. A project manager runs the build, and an interior designer chooses and orders every material and piece of furniture.'],
+          points: [{ text: 'The same designer from first visit to handover' }, { text: 'A short update every Friday while the work is on' }, { text: 'Every supplier and price agreed in writing' }],
+          image: sampleImage('studio'),
+          actionLabel: '',
+          linkLabel: ''
+        }, { variant: { layout: 'media-end' } }),
+        b.place('team.grid', { lead: 'Three people, each looking after one part of your project.', people: teamWithPortraits() }, { variant: { tone: 'muted' } })
+      ]),
       // The Contact layout, opening on the visit every other page's button offers.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Start a project with {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '' }),

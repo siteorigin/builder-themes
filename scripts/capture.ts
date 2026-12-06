@@ -10,7 +10,7 @@
  *   npm run capture -- --starter business --theme foundation      every page of a site kit (or blank, showcase)
  *   npm run capture -- --starter studio --shell --variation harbour   with the shared header and footer, in a variation
  *   npm run capture -- ... --widths 360,1280                      other widths
- *   npm run capture -- ... --states                               also hover and focus of the first link or button
+ *   npm run capture -- ... --states                               also hover and focus of the first link, button or summary
  *   npm run capture -- ... --out .tmp/rdi/run/r1/native            into a new or empty folder (one theme only)
  *
  * `--theme` names whose component, fixtures and sample pictures are captured (every non-development theme when left
@@ -18,8 +18,10 @@
  * installed theme's component; it is the same theme unless given, and goes with `--component` only. `--shell` renders a
  * starter's pages inside the site's layout, with its header and footer; `--variation <id>` applies one of the theme's
  * style variations to a site kit, and `--no-variation` the theme's own look where the kit chose a variation.
- * A capture with `--site`, `--shell`, a variation or `--out` writes measurements.json as `{ sourceTheme, siteTheme,
- * subject, shell, variation, cases }`, `cases` holding what an ordinary capture writes as the whole file.
+ * measurements.json is `{ sourceTheme, siteTheme, subject, shell, variation, widths, notServed, cases }`: `variation`
+ * is the look the pages were drawn in (the kit's own choice included), `notServed` the files the pages asked for that
+ * the capture could not serve, and `cases` one entry per `<case>--<width>`, with any picture that failed to load in
+ * `brokenImages`. Widths under 600 px are photographed with touch emulated (a coarse pointer, no hover), as a phone is.
  *
  * Fixtures can show the theme's sample pictures as `@media:<id>` (`@media:hero`, `@media:studio`, ...: the theme's
  * media/index.ts). Fixtures for a component live beside it, in
@@ -30,6 +32,7 @@
  * fixtures; the development fixture, which adopts Foundation's components, is captured with Foundation's.
  */
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import type { Page } from 'playwright';
 import { join, posix } from 'node:path';
 import { registerPacks } from '@catalogue/index';
 import type { StarterId } from '@catalogue/starters';
@@ -41,10 +44,20 @@ import { componentProject, defaultOut, explicitOut, renderCases, starterProject 
 const ORIGIN = 'http://capture.local';
 const root = process.cwd();
 const args = process.argv.slice(2);
-const opt = (name: string) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : undefined);
+// A flag's value: the next argument, which must be there and must not be another flag.
+const opt = (name: string) => {
+  const i = args.indexOf(`--${name}`);
+  if (i < 0) return undefined;
+  const value = args[i + 1];
+  if (value === undefined || value.startsWith('--')) throw new Error(`--${name} needs a value.`);
+  return value;
+};
 const componentId = opt('component');
 const starter = opt('starter') as StarterId | undefined;
 const widths = (opt('widths') ?? '360,768,1280').split(',').map(Number);
+if (!widths.length || widths.some((w) => !Number.isInteger(w) || w < 200 || w > 3840)) throw new Error(`--widths takes pixel widths between 200 and 3840, such as 360,768,1280.`);
+// Phone widths are photographed with touch emulated, so `(pointer: coarse)` and `(hover: none)` rules apply as on a phone.
+const TOUCH_UNDER = 600;
 const withStates = args.includes('--states');
 const siteId = opt('site');
 const shell = args.includes('--shell');
@@ -59,7 +72,6 @@ const themes = THEMES.filter((t) => (opt('theme') ? t.id === opt('theme') : !t.d
 if (!themes.length) throw new Error(`No theme has the ID "${opt('theme')}".`);
 if (siteId && !THEMES.some((t) => t.id === siteId)) throw new Error(`No theme has the ID "${siteId}" (--site).`);
 if (outArg && themes.length !== 1) throw new Error('--out takes one theme\'s capture: name it with --theme.');
-const described = Boolean(siteId || shell || variation !== undefined || outArg);
 
 const MEASURE = `(() => {
   const vw = document.documentElement.clientWidth;
@@ -75,7 +87,8 @@ const MEASURE = `(() => {
       // A link in running text, which DESIGN.md §3.8 exempts from the 44 px target.
       ...(el.tagName === 'A' && getComputedStyle(el).display === 'inline' && el.closest('p, .so-rich') ? { prose: true } : {})
     }));
-  return { overflow, offenders, small, height: document.documentElement.scrollHeight };
+  const brokenImages = [...document.images].filter((img) => img.currentSrc && img.complete && !img.naturalWidth).map((img) => img.currentSrc.replace(location.origin, '')).slice(0, 10);
+  return { overflow, offenders, small, height: document.documentElement.scrollHeight, ...(brokenImages.length ? { brokenImages } : {}) };
 })()`;
 
 // Every theme's release, built once: a component of one theme may be captured on another's site.
@@ -90,73 +103,89 @@ try {
     const site = siteId ?? theme.id;
     if (variation && !(pack.styleVariations ?? []).some((v) => v.id === variation))
       throw new Error(`${theme.name} has no style variation "${variation}" (it has ${(pack.styleVariations ?? []).map((v) => v.id).join(', ') || 'none'}).`);
+    const subject = componentId ?? [`starter-${starter}`, ...(shell ? ['shell'] : []), ...(variation ? [variation] : variation === null ? ['unvaried'] : [])].join('+');
+    // The folder is settled, and refused, before anything is rendered.
+    const out = outArg ? explicitOut(root, outArg) : defaultOut(root, { source: theme.id, site, subject });
     const project = componentId ? componentProject(root, pack, site, componentId) : starterProject(theme.id, starter!, variation);
     const { state, cases } = project;
+    // The look the pages are drawn in: the one asked for, or the kit's own choice.
+    const look = variation === null ? null : (variation ?? pack.siteKits?.find((k) => k.id === starter)?.variation ?? null);
     const rendered = await renderCases(project, { shell });
-    // The site's fonts; the source theme's sample pictures, whose records name the release's WebP copies and whose
-    // source photos stand in for them.
-    const fonts = new Map([...packs.get(site)!.files].filter(([rel]) => rel.startsWith('fonts/')).map(([rel, abs]) => [rel.slice('fonts/'.length), readFileSync(abs)]));
-    const images = sampleFiles(pack.id, theme.media);
-    const subject = componentId ?? [`starter-${starter}`, ...(shell ? ['shell'] : []), ...(variation ? [variation] : variation === null ? ['unvaried'] : [])].join('+');
-    let out: string;
-    if (outArg) {
-      out = explicitOut(root, outArg);
-    } else {
-      out = defaultOut(root, { source: theme.id, site, subject });
-      rmSync(out, { recursive: true, force: true });
-    }
-    mkdirSync(out, { recursive: true });
-    const measurements: Record<string, unknown> = {};
-    const page = await browser.newPage({ deviceScaleFactor: 1, locale: 'en-US', colorScheme: 'light', reducedMotion: 'reduce' });
-    let current = '';
-    const missing = new Set<string>();
-    await page.route('**/*', async (route) => {
-      const url = new URL(route.request().url());
-      if (url.origin !== ORIGIN) return route.abort();
-      if (url.pathname === '/page.html') return route.fulfill({ contentType: 'text/html; charset=utf-8', body: current });
-      const font = url.pathname.startsWith('/fonts/') ? fonts.get(url.pathname.slice('/fonts/'.length)) : undefined;
-      if (font) return route.fulfill({ contentType: 'font/woff2', body: font });
-      // Sample pictures: served by file name, whatever folder the generated site puts them in.
-      const image = images.get(posix.basename(url.pathname));
-      if (image) return route.fulfill({ path: image });
-      // The layout's site icons and manifest are not part of what is reviewed.
-      if (!/^\/(favicon|apple-touch-icon|manifest)/.test(url.pathname)) missing.add(url.pathname);
-      return route.abort();
-    });
-    for (const [i, c] of cases.entries()) {
-      current = rendered.html(i);
-      for (const w of widths) {
-        await page.setViewportSize({ width: w, height: 900 });
-        await page.goto(`${ORIGIN}/page.html`, { waitUntil: 'load' });
-        await page.evaluate('document.fonts.ready.then(() => undefined)');
-        // A full-page photograph includes what is below the fold: lazy images there must load, and be decoded (they are
-        // `decoding="async"`, so a loaded one can still paint as an empty frame), before the shot. A broken one is skipped.
-        await page.evaluate(`Promise.all([...document.images].map((img) => { img.loading = 'eager'; return img.decode().catch(() => null); }))`);
-        await page.screenshot({ path: join(out, `${c.name}--${w}.png`), fullPage: true });
-        measurements[`${c.name}--${w}`] = await page.evaluate(MEASURE);
-        if (withStates) {
-          const target = page.locator('#main a[href]:visible, #main button:visible').first();
-          if (await target.count()) {
-            await target.hover();
-            await page.screenshot({ path: join(out, `${c.name}--${w}--hover.png`), fullPage: true });
-            await page.mouse.move(0, 0);
-            await target.focus();
-            await page.keyboard.press('Shift+Tab');
-            await page.keyboard.press('Tab');
-            await page.screenshot({ path: join(out, `${c.name}--${w}--focus.png`), fullPage: true });
+    try {
+      if (!outArg) rmSync(out, { recursive: true, force: true });
+      mkdirSync(out, { recursive: true });
+      // The site's fonts; the source theme's sample pictures, whose records name the release's WebP copies and whose
+      // source photos stand in for them.
+      const fonts = new Map([...packs.get(site)!.files].filter(([rel]) => rel.startsWith('fonts/')).map(([rel, abs]) => [rel.slice('fonts/'.length), readFileSync(abs)]));
+      const images = sampleFiles(pack.id, theme.media);
+      const measurements: Record<string, Record<string, unknown>> = {};
+      let current = '';
+      const missing = new Set<string>();
+      const serve = (page: Page) => page.route('**/*', async (route) => {
+        const url = new URL(route.request().url());
+        if (url.origin !== ORIGIN) return route.abort();
+        if (url.pathname === '/page.html') return route.fulfill({ contentType: 'text/html; charset=utf-8', body: current });
+        const font = url.pathname.startsWith('/fonts/') ? fonts.get(url.pathname.slice('/fonts/'.length)) : undefined;
+        if (font) return route.fulfill({ contentType: 'font/woff2', body: font });
+        // Sample pictures: served by file name, whatever folder the generated site puts them in.
+        const image = images.get(posix.basename(url.pathname));
+        if (image) return route.fulfill({ path: image });
+        // The layout's site icons and manifest are not part of what is reviewed.
+        if (!/^\/(favicon|apple-touch-icon|manifest)/.test(url.pathname)) missing.add(url.pathname);
+        return route.abort();
+      });
+      const options = { deviceScaleFactor: 1, locale: 'en-US', colorScheme: 'light', reducedMotion: 'reduce' } as const;
+      const mouse = await browser.newPage(options);
+      const touch = await browser.newPage({ ...options, hasTouch: true });
+      await serve(mouse);
+      await serve(touch);
+      for (const [i, c] of cases.entries()) {
+        current = rendered.html(i);
+        for (const w of widths) {
+          const page = w < TOUCH_UNDER ? touch : mouse;
+          await page.setViewportSize({ width: w, height: 900 });
+          await page.goto(`${ORIGIN}/page.html`, { waitUntil: 'load' });
+          await page.evaluate('document.fonts.ready.then(() => undefined)');
+          // A full-page photograph includes what is below the fold: lazy images there must load, and be decoded (they are
+          // `decoding="async"`, so a loaded one can still paint as an empty frame), before the shot. A broken one is skipped.
+          await page.evaluate(`Promise.all([...document.images].map((img) => { img.loading = 'eager'; return img.decode().catch(() => null); }))`);
+          await page.screenshot({ path: join(out, `${c.name}--${w}.png`), fullPage: true });
+          measurements[`${c.name}--${w}`] = await page.evaluate(MEASURE);
+          if (withStates) {
+            const target = page.locator('#main a[href]:visible, #main button:visible, #main summary:visible').first();
+            if (await target.count()) {
+              await target.hover();
+              await page.screenshot({ path: join(out, `${c.name}--${w}--hover.png`), fullPage: true });
+              await page.mouse.move(0, 0);
+              await target.focus();
+              await page.keyboard.press('Shift+Tab');
+              await page.keyboard.press('Tab');
+              await page.screenshot({ path: join(out, `${c.name}--${w}--focus.png`), fullPage: true });
+            }
           }
         }
       }
+      await mouse.close();
+      await touch.close();
+      const file = {
+        sourceTheme: theme.id,
+        siteTheme: site,
+        subject: componentId ? { component: componentId } : { starter, routes: Object.fromEntries(cases.map((c) => [c.name, state.pages[c.pageId].route])) },
+        shell,
+        variation: look,
+        widths,
+        notServed: [...missing],
+        cases: measurements
+      };
+      writeFileSync(join(out, 'measurements.json'), JSON.stringify(file, null, 2) + '\n');
+      const problems = Object.entries(measurements as Record<string, { overflow: number; small: Array<{ prose?: boolean }>; brokenImages?: string[] }>).filter(
+        ([k, m]) => m.overflow > 0 || m.brokenImages?.length || (Number(k.split('--').pop()) < TOUCH_UNDER && m.small.some((s) => !s.prose))
+      );
+      const label = site === theme.id ? theme.id : `${theme.id} on ${site}`;
+      console.log(`${label}: ${cases.length} case${cases.length === 1 ? '' : 's'} × ${widths.length} widths → ${out}${problems.length ? ` (${problems.length} with overflow, small targets or broken pictures; see measurements.json)` : ''}${missing.size ? ` · not served: ${[...missing].slice(0, 5).join(', ')}` : ''}`);
+    } finally {
+      rendered.dispose();
     }
-    await page.close();
-    rendered.dispose();
-    const file = described
-      ? { sourceTheme: theme.id, siteTheme: site, subject: componentId ? { component: componentId } : { starter, routes: Object.fromEntries(cases.map((c) => [c.name, state.pages[c.pageId].route])) }, shell, variation: variation ?? null, cases: measurements }
-      : measurements;
-    writeFileSync(join(out, 'measurements.json'), JSON.stringify(file, null, 2) + '\n');
-    const problems = Object.entries(measurements as Record<string, { overflow: number; small: Array<{ prose?: boolean }> }>).filter(([k, m]) => m.overflow > 0 || (k.endsWith('--360') && m.small.some((s) => !s.prose)));
-    const label = site === theme.id ? theme.id : `${theme.id} on ${site}`;
-    console.log(`${label}: ${cases.length} case${cases.length === 1 ? '' : 's'} × ${widths.length} widths → ${out}${problems.length ? ` (${problems.length} with overflow or small targets; see measurements.json)` : ''}${missing.size ? ` · not served: ${[...missing].slice(0, 5).join(', ')}` : ''}`);
   }
 } finally {
   await browser.close();

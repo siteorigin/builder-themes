@@ -272,7 +272,7 @@
 		object-fit: cover;
 	}
 	/* A faint tint until the screenshot loads; an unset one keeps the theme's own ground and ink. */
-	:where(.hero__frame) :global(.hero__media:not(.so-img--placeholder)) {
+	:where(.hero__frame) :global(.hero__media:where(:not(.so-img--placeholder))) {
 		background: color-mix(in srgb, currentColor 4%, transparent);
 	}
 

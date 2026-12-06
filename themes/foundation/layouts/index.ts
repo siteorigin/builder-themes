@@ -8,12 +8,19 @@
 import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { defaultItems } from '../defaults';
+import { defaultItems, teamWithPortraits } from '../defaults';
 
 /** A page's own title over its introduction, with nothing else said yet. */
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
 
 const muted = { variant: { tone: 'muted' } };
+
+/** The Process page's step pictures, in the order of the steps' defaults: the brief, the build, the handover. */
+const STEP_PICTURES: Array<[string, string]> = [
+  ['studio', 'Drawings and material samples spread across a studio table'],
+  ['kitchen', 'A kitchen with timber cabinets and a stone worktop'],
+  ['dining', 'A finished dining room beside a tall window']
+];
 const dark = { variant: { tone: 'inverse' } };
 
 /**
@@ -37,17 +44,10 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
   ]),
   pageLayout({ id: 'about', name: 'About', description: 'An introduction, the story beside a picture, and the team.', category: 'about', tags: ['about', 'story', 'team', 'who we are'] }, (b) => [
     intro(b),
-    // Its own story, not Home's: who does what. Its button and link would have nowhere to go from the About page itself.
-    b.place('content.media', {
-      eyebrow: 'Our story',
-      heading: 'Who takes your project from sketch to site',
-      body: ['One designer leads each project from the first visit to the last delivery. A project manager runs the build, and an interior designer chooses and orders every material and piece of furniture.'],
-      points: [{ text: 'The same designer from first visit to handover' }, { text: 'A short update every Friday while the work is on' }, { text: 'Every supplier and price agreed in writing' }],
-      image: sampleImage('studio'),
-      actionLabel: '',
-      linkLabel: ''
-    }, { variant: { layout: 'media-end' } }),
-    b.place('team.grid', { lead: 'Three people, each looking after one part of your project.', people: defaultItems('team.grid', 'people', (_person, i) => ({ portrait: sampleImage(`person-${i + 1}`, ['Portrait of Hannah Wells', 'Portrait of Marcus Lee', 'Portrait of Sofia Alvarez'][i]) })) }, muted)
+    // Its button and link would have nowhere to go from the About page itself. A kit with its own story says it in its
+    // own About page (the Studio kit does).
+    b.place('content.media', { eyebrow: 'Our story', image: sampleImage('studio'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
+    b.place('team.grid', { people: teamWithPortraits() }, muted)
   ]),
   pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, the ways to get in touch, and a contact form.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry'] }, (b) => [
     intro(b),
@@ -113,7 +113,8 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
       eyebrow: 'Along the way',
       heading: 'What you will review at each stage',
       lead: 'Three stages, each ending with something on paper or in the room for you to check.',
-      steps: defaultItems('content.steps-media', 'steps', (_step, i) => ({ image: sampleImage(['studio', 'kitchen', 'dining'][i], ['Drawings and material samples spread across a studio table', 'A kitchen with timber cabinets and a stone worktop', 'A finished dining room beside a tall window'][i]) }))
+      // A picture for each of the three default steps; a step added later starts without one.
+      steps: defaultItems('content.steps-media', 'steps', (_step, i) => (i < STEP_PICTURES.length ? { image: sampleImage(...STEP_PICTURES[i]) } : {}))
     }, muted),
     b.place('faq.list'),
     b.place('cta.banner', ctaLinks, dark)

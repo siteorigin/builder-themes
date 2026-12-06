@@ -97,7 +97,8 @@ docs/
 - **The design step** is the `/recursive-design-improvement` skill (`.claude/skills/recursive-design-improvement/`):
   Codex scores captures of a component, a family, a site kit or a whole theme against `docs/DESIGN.md` §7, on every
   theme it can be placed on, and Claude Code fixes what holds up, round after round, landing one commit per subject.
-  It needs only Node, Playwright's Chromium and a signed-in Codex CLI.
+  It needs only Node, Playwright's Chromium and a signed-in Codex CLI (and `gh` for its pull request, unless
+  `--no-pr`).
 
 ## The theme contract
 

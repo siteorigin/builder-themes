@@ -165,7 +165,7 @@
 		border-radius: var(--so-radius-lg);
 		box-shadow: var(--so-shadow-md);
 	}
-	:where(.hero__figure) :global(.hero__media:not(.so-img--placeholder)) {
+	:where(.hero__figure) :global(.hero__media:where(:not(.so-img--placeholder))) {
 		background: color-mix(in srgb, currentColor 4%, transparent);
 	}
 
@@ -191,7 +191,7 @@
 			grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
 		}
 		/* With no copy, the picture alone spans the frame at a reading width rather than leaving a column empty. */
-		.hero__figure:only-child {
+		.hero__figure:where(:only-child) {
 			grid-column: 1 / -1;
 			justify-self: center;
 			width: min(100%, var(--so-container-reading));

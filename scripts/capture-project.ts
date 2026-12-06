@@ -7,7 +7,9 @@
  * the **site** (host), whose tokens, base styles and fonts the page draws with, as when a site places another
  * installed theme's component. They are the same theme unless the caller names another site.
  *
- * The page bundling mirrors `bundlePages` in the Builder's scripts/packs/previews.ts, which is not exported.
+ * The page bundling follows `bundlePages` in the Builder's scripts/packs/previews.ts (its module resolution and module
+ * types), and adds what a capture needs beyond a thumbnail: SvelteKit's `$app/*` modules, the site's layout around a page,
+ * and stand-ins for runtime helpers the pinned Builder does not generate.
  */
 import { existsSync, lstatSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -101,6 +103,7 @@ export function componentProject(root: string, source: ThemePack, siteId: string
     state.site.pageOrder.push(pageId);
     cases.push({ name, pageId, lang: f.lang });
   }
+  checkCaseNames(cases, id);
   return { state, cases };
 }
 
@@ -139,6 +142,7 @@ export function caseNames(pages: Array<{ pageId: string; route: string }>): Case
  */
 export function explicitOut(cwd: string, dir: string): string {
   const out = resolvePath(cwd, dir);
+  noLinkedFolders(cwd, out);
   if (!existsSync(out)) return out;
   const stat = lstatSync(out);
   if (stat.isSymbolicLink() || !stat.isDirectory()) throw new Error(`--out ${dir}: not a directory (a link or a file is there).`);
@@ -151,7 +155,39 @@ export function defaultOut(root: string, o: { source: string; site?: string; sub
   const subject = o.subject.replace(/[^a-z0-9.+-]/gi, '-');
   const dir = o.site && o.site !== o.source ? join(root, '.tmp', 'captures', o.source, `on-${o.site}`, subject) : join(root, '.tmp', 'captures', o.source, subject);
   if (!dir.startsWith(join(root, '.tmp', 'captures') + sep)) throw new Error(`The capture folder ${dir} is outside .tmp/captures.`);
+  // The capture clears this folder: no folder on the way to it may be a link that would point the clearing elsewhere.
+  noLinkedFolders(root, dir);
   return dir;
+}
+
+/** Refuses a path inside `root` that passes through a symbolic link on its way down from `root` (the path itself included). */
+function noLinkedFolders(root: string, path: string): void {
+  if (!path.startsWith(root + sep)) return;
+  let at = root;
+  for (const part of path.slice(root.length + 1).split(sep)) {
+    at = join(at, part);
+    const stat = lstatSafe(at);
+    if (!stat) return;
+    if (stat.isSymbolicLink()) throw new Error(`${at} is a symbolic link: a capture never writes or clears through one.`);
+  }
+}
+const lstatSafe = (p: string) => {
+  try {
+    return lstatSync(p);
+  } catch {
+    return undefined;
+  }
+};
+
+/** A case's name becomes its files' names: a plain name, unique without regard to case (macOS folders ignore it). */
+export function checkCaseNames(cases: Case[], component: string): void {
+  const seen = new Map<string, string>();
+  for (const { name } of cases) {
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name)) throw new Error(`${component}: the case name "${name}" is not a plain file name (letters, digits, . _ -).`);
+    const key = name.toLowerCase();
+    if (seen.has(key)) throw new Error(`${component}: the case "${name}" has the same file name as "${seen.get(key)}" (a variant option or another fixture).`);
+    seen.set(key, name);
+  }
 }
 
 export interface Rendered {
@@ -216,13 +252,15 @@ export async function renderCases(project: CaptureProject, opts: { shell?: boole
             const path = posix.join(posix.dirname(importer.slice(GEN.length)), id);
             // The site's stylesheets are inlined into each page whole (renderCases), so an import of one adds nothing.
             if (path.endsWith('.css')) return NO_STYLES;
-            if (files.has(path)) return GEN + path;
+            // A module of the site's own may leave its extension out, as the Shopify library's do (as in bundlePages).
+            const found = [path, `${path}.ts`, `${path}/index.ts`, `${path}.js`, `${path}/index.js`].find((f) => files.has(f));
+            if (found) return GEN + found;
             // A runtime helper a theme's component imports that the pinned Builder does not generate (the themes run
             // ahead of the submodule): each name it imports stands in as a no-op, a component renders nothing, and the
             // capture says so.
             if (path.startsWith(SITE_LIB)) {
               const names = (stubbed.get(path) ?? new Set<string>()).add('default');
-              const from = new RegExp(`import\\s*\\{([^}]*)\\}\\s*from\\s*['"]${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}['"]`, 'g');
+              const from = new RegExp(`import\\s*(?:[\\w$]+\\s*,\\s*)?\\{([^}]*)\\}\\s*from\\s*['"]${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}['"]`, 'g');
               for (const m of (files.get(importer.slice(GEN.length)) ?? '').matchAll(from))
                 for (const part of m[1].split(',')) if (part.trim()) names.add(part.trim().split(/\s+as\s+/)[0]);
               stubbed.set(path, names);
@@ -240,6 +278,7 @@ export async function renderCases(project: CaptureProject, opts: { shell?: boole
           const path = id.slice(GEN.length);
           const source = files.get(path)!;
           // Components, and modules that use runes (`.svelte.js`), are compiled for the server as SvelteKit would.
+          if (path.endsWith('.ts') && !/\.svelte\.ts$/.test(path)) return { code: source, moduleType: 'ts' };
           const code = path.endsWith('.svelte')
             ? compile(source, { filename: path, generate: 'server', runes: true, css: 'injected' }).js.code
             : /\.svelte\.(js|ts)$/.test(path)
@@ -255,11 +294,14 @@ export async function renderCases(project: CaptureProject, opts: { shell?: boole
   if (!chunk || chunk.type !== 'chunk') throw new Error('The capture pages did not bundle.');
   if (stubbed.size) console.warn(`Not generated by the pinned Builder, so stood in as no-ops: ${[...stubbed.keys()].map((p) => p.slice(SITE_LIB.length)).join(', ')}.`);
   const dir = mkdtempSync(join(tmpdir(), 'so-capture-'));
-  writeFileSync(join(dir, 'pages.mjs'), chunk.code);
-  const module = (await import(pathToFileURL(join(dir, 'pages.mjs')).href)) as {
-    render: (component: unknown, options: { props: Record<string, unknown> }) => { body: string; head: string };
-    pages: unknown[];
-  };
+  let module: { render: (component: unknown, options: { props: Record<string, unknown> }) => { body: string; head: string }; pages: unknown[] };
+  try {
+    writeFileSync(join(dir, 'pages.mjs'), chunk.code);
+    module = await import(pathToFileURL(join(dir, 'pages.mjs')).href);
+  } catch (error) {
+    rmSync(dir, { recursive: true, force: true });
+    throw error;
+  }
   const g = globalThis as { __soCapturePage?: { route: string; url: string } };
   return {
     stubbed: [...stubbed.keys()],

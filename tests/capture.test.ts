@@ -14,7 +14,7 @@ import { sampleAssetId } from '@engine/theme-content';
 import { STYLES_DIR, generateProject } from '@generator/index';
 import { THEMES } from '@themes/index';
 import { packOf } from '../shared/release';
-import { caseNames, componentProject, defaultOut, explicitOut, renderCases, starterProject } from '../scripts/capture-project';
+import { caseNames, checkCaseNames, componentProject, defaultOut, explicitOut, renderCases, starterProject } from '../scripts/capture-project';
 
 const root = process.cwd();
 const previous = listThemes();
@@ -126,7 +126,27 @@ describe('where photographs go', () => {
     writeFileSync(join(scratch, 'full', 'keep.txt'), 'x');
     expect(() => explicitOut(scratch, 'full')).toThrow(/not empty/);
     expect(() => explicitOut(scratch, '.')).toThrow(/not empty/);
+    expect(() => explicitOut(scratch, 'full/keep.txt')).toThrow(/not a directory/);
     symlinkSync(join(scratch, 'empty'), join(scratch, 'link'));
-    expect(() => explicitOut(scratch, 'link')).toThrow(/not a directory/);
+    expect(() => explicitOut(scratch, 'link')).toThrow(/symbolic link/);
+    // A new folder inside a linked one would be written wherever the link points.
+    expect(() => explicitOut(scratch, 'link/inner')).toThrow(/symbolic link/);
+  });
+
+  it('never clears a default folder reached through a link', () => {
+    const site = join(scratch, 'checkout');
+    mkdirSync(join(site, '.tmp', 'captures'), { recursive: true });
+    mkdirSync(join(scratch, 'elsewhere'));
+    symlinkSync(join(scratch, 'elsewhere'), join(site, '.tmp', 'captures', 'foundation'));
+    expect(() => defaultOut(site, { source: 'foundation', subject: 'hero.split' })).toThrow(/symbolic link/);
+    expect(defaultOut(site, { source: 'foundation-alt', subject: 'hero.split' })).toBe(join(site, '.tmp', 'captures', 'foundation-alt', 'hero.split'));
+  });
+
+  it('refuses case names that are not plain file names or that collide', () => {
+    const cases = (...names: string[]) => names.map((name, i) => ({ name, pageId: `p${i}` }));
+    expect(() => checkCaseNames(cases('default', 'tone-inverse', 'photo'), 'x')).not.toThrow();
+    expect(() => checkCaseNames(cases('default', 'Default'), 'x')).toThrow(/same file name/);
+    expect(() => checkCaseNames(cases('default', '../escape'), 'x')).toThrow(/plain file name/);
+    expect(() => checkCaseNames(cases('default', '.hidden'), 'x')).toThrow(/plain file name/);
   });
 });

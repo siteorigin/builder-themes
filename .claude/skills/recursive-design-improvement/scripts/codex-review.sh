@@ -4,11 +4,15 @@
 #
 # Usage: codex-review.sh run   <out.json> <effort> <prompt.md> [image.png ...]
 #          The call itself. Launch it in the background (Claude Code: run_in_background) and wait with `wait`.
-#          Writes <out.json> (the answer), <out>.log (Codex's transcript) and <out>.exit (its status, written last).
+#          Writes <out.json> (the answer), <out>.log (Codex's transcript), <out>.pid while it runs, and <out>.exit
+#          (its status) on every exit once <out.json> is named, the last thing it writes.
 #          Exit 3 when Codex succeeded but its answer isn't the schema's JSON, 4 when it wrote no answer.
 #        codex-review.sh wait  <out.json> [seconds]
-#          Sleeps until <out>.exit exists or the seconds (default 300, at most 540) pass, then prints
-#          REVIEW_DONE exit=<n> score=<x> findings=<n> | REVIEW_PENDING <elapsed>s. Run it again while pending.
+#          Sleeps until <out>.exit exists or the seconds (default 300, at most 540) pass, then prints one of
+#            REVIEW_DONE exit=0 score=<x> findings=<n> ...   (exit 0: a valid answer)
+#            REVIEW_DONE exit=<n> ...                          (exit <n>: the call failed or its answer is invalid)
+#            REVIEW_PENDING <elapsed>s                         (exit 0: still running; run wait again)
+#            REVIEW_DEAD                                       (exit 5: no status and its process is gone; run it again)
 #        codex-review.sh probe <image.png> <prompt.md> <out.txt>
 #          The vision probe: the image alone in an empty folder (so a blind model has no source to read instead),
 #          at low effort, in the foreground. Grade the answer yourself.
@@ -49,6 +53,11 @@ case $cmd in
     [[ $# -ge 3 ]] || usage
     out=$1 effort=$2 prompt=$3
     shift 3
+    # From here on every exit leaves a status beside the answer, so `wait` never waits on a call that already ended.
+    rm -f "$out.exit" "$out.pid"
+    mkdir -p "$(dirname "$out")"
+    trap 'code=$?; rm -f "$out.pid"; echo "$code" >"$out.exit"' EXIT
+    echo $$ >"$out.pid"
     [[ $effort =~ ^(low|medium|high|xhigh|max)$ ]] || { echo "REVIEW_ERROR effort must be low|medium|high|xhigh|max" >&2; exit 2; }
     [[ -f $prompt ]] || { echo "REVIEW_ERROR missing prompt: $prompt" >&2; exit 2; }
     [[ $# -le 30 ]] || { echo "REVIEW_ERROR $# images: at most 30 a call; tile them with sheet.sh" >&2; exit 2; }
@@ -57,8 +66,6 @@ case $cmd in
       [[ -f $f ]] || { echo "REVIEW_ERROR missing image: $f" >&2; exit 2; }
       images+=("--image=$(cd "$(dirname "$f")" && pwd)/$(basename "$f")")
     done
-    rm -f "$out.exit"
-    mkdir -p "$(dirname "$out")"
     status=0
     rm -f "$out"
     # The final message alone goes to <out.json> (-o); stdout and the transcript go to the log.
@@ -66,7 +73,6 @@ case $cmd in
       --output-schema "$schema" -o "$out" ${images[@]+"${images[@]}"} - <"$prompt" >"${out%.json}.log" 2>&1 || status=$?
     [[ $status -ne 0 || -s $out ]] || status=4
     if [[ $status -eq 0 ]] && ! summary "$out" >/dev/null; then status=3; fi
-    echo "$status" >"$out.exit"
     exit "$status"
     ;;
   wait)
@@ -77,7 +83,13 @@ case $cmd in
     until [[ -f $out.exit ]] || ((SECONDS - start >= limit)); do sleep 15; done
     if [[ -f $out.exit ]]; then
       code=$(cat "$out.exit")
-      if [[ $code == 0 ]]; then echo "REVIEW_DONE exit=0 $(summary "$out")"; else echo "REVIEW_DONE exit=$code $(summary "$out" 2>/dev/null || true) (read ${out%.json}.log)"; fi
+      if [[ $code == 0 ]] && line=$(summary "$out"); then echo "REVIEW_DONE exit=0 $line"; exit 0; fi
+      [[ $code == 0 ]] && code=3
+      echo "REVIEW_DONE exit=$code $(summary "$out" 2>/dev/null || true) (read ${out%.json}.log)"
+      exit "$code"
+    elif [[ -f $out.pid ]] && ! kill -0 "$(cat "$out.pid")" 2>/dev/null; then
+      echo "REVIEW_DEAD (no status and process $(cat "$out.pid") is gone; run it again)"
+      exit 5
     else
       echo "REVIEW_PENDING $((SECONDS - start))s"
     fi
@@ -87,11 +99,11 @@ case $cmd in
     image=$1 prompt=$2 out=$3
     [[ -f $image && -f $prompt ]] || { echo "REVIEW_ERROR missing image or prompt" >&2; exit 2; }
     alone=$(mktemp -d "${TMPDIR:-/tmp}/rdi-probe.XXXXXX")
+    trap 'rm -rf "$alone"' EXIT
     cp "$image" "$alone/capture.png"
     mkdir -p "$(dirname "$out")"
     codex exec -m "$model" -c model_reasoning_effort="low" -s read-only -C "$alone" --skip-git-repo-check --ephemeral \
       "--image=$alone/capture.png" - <"$prompt" >"$out" 2>"$out.log"
-    rm -rf "$alone"
     echo "PROBE $out"
     ;;
   *)

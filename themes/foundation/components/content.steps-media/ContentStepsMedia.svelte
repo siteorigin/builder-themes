@@ -47,6 +47,12 @@
 		if (after < before && after < offset) trigger.scrollIntoView({ block: 'start', behavior: 'instant' });
 	}
 
+	/**
+	 * Whether a part's classes include an owner's styles. In the editor every part also carries a class that only marks it
+	 * for picking (`so-part--step`), which is not a style.
+	 */
+	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
+
 	const detailsId = (step) => `${uid}-details-${itemKey(step.id)}`;
 	const pictureId = (step) => `${uid}-picture-${itemKey(step.id)}`;
 	const SIZES = '(min-width: 1024px) 600px, (min-width: 768px) 50vw, 100vw';
@@ -75,15 +81,16 @@
 			<ol class="tour__steps">
 				{#each steps as step, i (step.id)}
 					<!-- The open step is the raised card (and any step the owner styled is a card); the others sit on the section's ground. -->
-					<li class={['tour__step', open === step.id && 'tour__step--open', (open === step.id || so_o?.step || so_oi?.[step.id]?.step) && ['tour__step--card', 'so-surface'], so_o?.step, so_oi?.[step.id]?.step]}>
+					<li class={['tour__step', open === step.id && 'tour__step--open', (open === step.id || styled(so_o?.step) || styled(so_oi?.[step.id]?.step)) && ['tour__step--card', 'so-surface'], so_o?.step, so_oi?.[step.id]?.step]}>
 						<SoLink
 							appearance="plain"
 							so_control
 							class={['tour__trigger', so_o?.stepTitle]}
 							onclick={(event) => choose(step.id, event.currentTarget)}
 							aria-expanded={open === step.id}
+							aria-disabled={open === step.id ? 'true' : undefined}
 							aria-controls={`${detailsId(step)} ${pictureId(step)}`}
-							><span data-so-text={so_text?.('steps.title', step.id)} class="tour__label">{has(step.title) ? step.title : `Step ${i + 1}`}</span><span
+							><span data-so-text={so_text?.('steps.title', step.id)} class="tour__label">{#if has(step.title)}{step.title}{:else}Step {i + 1}{/if}</span><span
 								class="tour__mark"
 								aria-hidden="true"><SoIcon name="chevron-down" class="tour__chevron" /></span
 							></SoLink
@@ -238,12 +245,12 @@
 	}
 	/* A closed title underlines on hover; the open one, which changes nothing when chosen, does not. */
 	@media (hover: hover) {
-		:where(.tour__step:not(.tour__step--open)) :global(.tour__trigger:hover) {
+		:where(.tour__step:not(.tour__step--open)) :global(.tour__trigger:where(:hover)) {
 			text-decoration: underline;
 			text-decoration-thickness: 1px;
 			text-underline-offset: 4px;
 		}
-		:where(.tour__step--open) :global(.tour__trigger:hover) {
+		:where(.tour__step--open) :global(.tour__trigger:where(:hover)) {
 			text-decoration: none;
 		}
 	}

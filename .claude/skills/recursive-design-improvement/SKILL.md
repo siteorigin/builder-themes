@@ -20,8 +20,8 @@ hooks:
             You decide whether Claude may stop. Answer with JSON only: {"ok": true} to allow the stop, or {"ok": false, "reason": "..."} to keep Claude working, where the reason names what is missing and the next step.
 
             This hook belongs to the /recursive-design-improvement skill. A run takes one theme subject (a component, a family, a site kit or a whole theme) through scored Codex design-review rounds, and Claude states its goal near the start in a line beginning "Goal:". The goal is met when all of these are in the conversation:
-            1. The scored rounds ran: Codex review results in tool output (REVIEW_DONE lines with scores), at least two scored rounds for a component or family unless the first already met the bar, and a final re-score after the last fixes.
-            2. One commit for the subject made by this run: its sha in tool output from git commit.
+            1. The scored rounds ran: Codex review results in tool output (REVIEW_DONE lines with scores), at least two scored rounds for a component or family unless the first already met the bar, and a final re-score after the last fixes (a regression fix after the final re-score gets its own re-score).
+            2. One commit for the subject made by this run: its sha in tool output from git commit. Or, when the run changed nothing (the subject already met the bar at round 1 and needed no fixtures), Claude says so and checkpoint.sh diff against baseline shows no change: no commit is due.
             3. Unless the run was given --no-pr: a pull request created or updated by this run (its URL in tool output) and its CI watched to a verdict, or "no CI" when the repository runs none.
             4. Claude's last message is the Final summary ending with RDI_COMPLETE and containing the round-by-round score table: a markdown table whose header row begins "| Round | Score |", one row per round. At kit or theme scope it also contains the score tree.
 
@@ -130,7 +130,8 @@ landed as one commit{ and a pull request into develop | on {branch} (--no-pr)}, 
 
 1. **Read the subject.** The theme must be in `themes/index.ts` (`THEMES`). Resolve the subject to component IDs:
    `--component` one; `--family <prefix>` every ID in `themes/<theme>/components/order.json` starting with
-   `<prefix>.`; `--kit` one kit in `themes/<theme>/kits/`; `--theme` the theme. A subject that does not exist is
+   `<prefix>.` (a theme that adopts another's components, like `foundation-alt`, has none of its own: its components and
+   fixtures are the adopted theme's, `ADOPTED_COMPONENTS` in `themes/index.ts`); `--kit` one kit in `themes/<theme>/kits/`; `--theme` the theme. A subject that does not exist is
    `RDI_BLOCKED`.
 2. **The ledger.** `<slug>` is `<theme>-<scope>[-<id>]`. If `.tmp/rdi/<slug>/ledger.md` exists with an unfinished run,
    **resume it** (`references/ledger.md`, Resume) instead of starting over. Otherwise create the folder, print its
@@ -143,8 +144,10 @@ landed as one commit{ and a pull request into develop | on {branch} (--no-pr)}, 
 
    A mid-merge, mid-rebase or detached HEAD is `RDI_BLOCKED`. Load average above 8 makes captures flaky: note it.
    Uncommitted edits to the subject's own files are **carried edits**: keep them and record them. Anything else
-   uncommitted is set aside with `git stash push -u -m "rdi-<slug>-<timestamp>"` (never a bare `git stash`), and the tag
-   recorded.
+   uncommitted is set aside **by path**, so the carried edits stay in place:
+   `git stash push -u -m "rdi-<slug>-<timestamp>" -- <each unrelated path>` (never a bare `git stash`, never without the
+   paths). Record the tag and the stash's sha (`git stash list --format='%H %gs'`) in the ledger; at Final, and on any
+   stop, put it back with `git stash apply <sha>` and drop that entry (found again by its tag), and say so.
 4. **The branch.** With `--no-pr` (or `--dry-run`), stay on the current branch. Standalone: the base is `develop`;
    reuse the current branch if it is this subject's (its name carries the subject, or its open PR is this work),
    otherwise `git fetch origin && git checkout -b design/<theme>-<id-or-scope> origin/develop`.
@@ -160,7 +163,8 @@ landed as one commit{ and a pull request into develop | on {branch} (--no-pr)}, 
    so on their own they show the reviewer an Insert state and nothing else. When the component has no `fixtures.json`
    (or none with its pictures set), write one before the baseline capture, in the shape its siblings use: one filled
    case on the theme's own sample pictures (`@media:<id>`), then the stress cases (long copy, the most items, `rtl`,
-   `cjk`, another tone or layout). No invented proof in them. They are part of the subject's commit.
+   `cjk`, another tone or layout). No invented proof in them. They are part of the subject's commit. With `--dry-run`,
+   write none: round 1 reviews the defaults, and the plan says which fixtures a full run would add.
 
 Print:
 
@@ -252,7 +256,8 @@ npm run --if-present lint:design > .tmp/rdi/<slug>/r<N>/lint.log 2>&1; echo "lin
 `lint: none`. A failing gate is fixed **before** the review: it is the round's first work, and the round recaptures
 after it. A failure outside the subject that the run can't fix (another theme's component, a base-level failure on the
 base branch) may be accepted with `capture-matrix.sh check --allow '<regex>' …`, only with its reason written in the
-ledger's Decisions and in the brief's "What is already checked".
+ledger's Decisions and in the brief's "What is already checked". With `--dry-run` a failing gate is reported, not
+fixed: round 1 is reviewed with it named in the brief.
 
 ### 4c — Review (`reviewing`)
 
@@ -271,7 +276,8 @@ anything that does not depend on its answer. Then wait in the foreground, again 
 bash "${CLAUDE_SKILL_DIR}/scripts/codex-review.sh" wait .tmp/rdi/<slug>/r<N>/review.json
 ```
 
-`REVIEW_DONE exit=0 score=…` is an answer checked against `references/review.schema.json`. Any other exit: read the
+`REVIEW_DONE exit=0 score=…` is an answer checked against `references/review.schema.json`; `REVIEW_PENDING` means wait
+again; `REVIEW_DEAD` means the call ended without a status (launch it again). Any other exit: read the
 log, launch once more with the same files (as `review-2.json`); a second failure on a quota, auth or CLI error is
 `RDI_BLOCKED`, any other gap is recorded and the run carries on with the captures and your own reading.
 
@@ -324,13 +330,16 @@ re-score.
 After the last round's fixes, capture once more (`r<N+1>`, same attachment set), run the gates, and send the final
 re-score (`references/brief-template.md`) at `high`. Its score is the run's final score; the fixes it was asked about
 are verified in the pixels, and any regression it names is fixed (or restored) and recorded. Do not start another
-round from it: a regression gets one fix and one more capture, nothing else.
+round from it: a regression gets one fix, one more capture and one more re-score on that capture (at `high`), whose
+score is then the final score, so the score always describes the tree that lands. Nothing more after that.
 
 ## Step 5 — Land
 
 One commit per subject (a family, a kit or a theme is one subject; its descents land in it).
 
-1. `checkpoint.sh diff <slug> baseline --stat` names every path the run changed; read the whole diff once.
+1. `checkpoint.sh diff <slug> baseline --stat` names every path the run changed; read the whole diff once. An empty diff
+   (the subject met the bar at round 1 and needed no fixtures) lands nothing: record "no change", drop the checkpoints
+   and go to Final with no commit and no pull request.
 2. **Stage by name**: those paths and the carried edits, never `git add -A`, `git add .` or `git commit -a`. Then
    `git status --porcelain=v1 -uall`: nothing staged that the list did not name, and no capture, sheet or ledger
    anywhere in the tree.

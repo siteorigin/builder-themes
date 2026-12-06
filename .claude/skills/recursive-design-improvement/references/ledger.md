@@ -64,8 +64,9 @@ bash "${CLAUDE_SKILL_DIR}/scripts/checkpoint.sh" list <slug>
 - `capturing`: the round folder may be partial. Captures are cheap: move it aside as `r<N>-partial` and capture again
   (capture-matrix refuses a folder that exists).
 - `gating`: run the gates again.
-- `reviewing`: the call's `.json` path is in the round row. If `<out>.exit` exists the answer is there
-  (`codex-review.sh wait <out> 1`); with no exit file the call died with the session: launch it again on the same
+- `reviewing`: the call's `.json` path is in the round row. Ask `codex-review.sh wait <out> 1`: `REVIEW_DONE` means
+  the answer is there; `REVIEW_PENDING` means the call is still running (its `<out>.pid` is alive), so wait on it
+  rather than start a second writer; `REVIEW_DEAD` means it died with the session: launch it again on the same
   captures and prompt.
 - `verifying` or `implementing`: `checkpoint.sh diff <slug> round-<N> --stat` shows how far the fixes got. Finish the
   findings not yet marked in the Findings table.
