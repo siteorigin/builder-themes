@@ -1,0 +1,48 @@
+name: CI
+
+# Every push to a pull request: the type check, the tests and a release build without thumbnails, as one check,
+# `Check`. It needs only the public `builder` submodule: PageSugar (`reference/pagesugar`, private) is never fetched,
+# and nothing here uses a secret or a signing key.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels the run on its previous head.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          submodules: false
+      # The Builder at its pinned commit, and nothing else: the theme's types, pack format, build and loader.
+      - name: Check out the builder submodule
+        run: |
+          git submodule update --init --depth 1 --checkout -- builder
+          test "$(git -C builder rev-parse HEAD)" = "$(git rev-parse HEAD:builder)"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - id: install
+        run: npm ci
+      # Each check runs even when an earlier one fails, so one red run lists everything that is wrong. A failing test
+      # is named by its theme and component, and so is a theme whose release does not build.
+      - name: Type check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run typecheck
+      - name: Tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm test
+      - name: Release build without thumbnails
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run build:fast

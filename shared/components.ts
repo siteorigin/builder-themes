@@ -6,7 +6,7 @@
  * offered in. The build turns each into the code definition SiteOrigin Builder loads; nothing here is generated.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import type { ComponentDefinition } from '@shared/types';
 import { SCHEMA_VERSION } from '@shared/types';
 import type { PackAuthor } from '@catalogue/dsl';
@@ -24,7 +24,7 @@ export interface ComponentLoader {
 /** The loader for one theme's `components/` folder, its definitions owned by `pack`. */
 export function componentLoader(pack: PackAuthor, componentsDir: string): ComponentLoader {
   function loadComponent(componentId: string, dir = join(componentsDir, componentId)): ComponentDefinition {
-    const manifest = JSON.parse(readFileSync(join(dir, 'component.json'), 'utf8')) as Manifest;
+    const manifest = readJson(join(dir, 'component.json')) as Manifest;
     if (manifest.componentId !== componentId) throw new Error(`${dir}/component.json names "${manifest.componentId}", not "${componentId}".`);
     const svelte = readdirSync(dir).filter((f) => f.endsWith('.svelte'));
     if (svelte.length !== 1) throw new Error(`${dir} must hold exactly one .svelte file (it holds ${svelte.length}).`);
@@ -40,7 +40,7 @@ export function componentLoader(pack: PackAuthor, componentsDir: string): Compon
     };
   }
   function loadComponents(): ComponentDefinition[] {
-    const order = JSON.parse(readFileSync(join(componentsDir, 'order.json'), 'utf8')) as string[];
+    const order = readJson(join(componentsDir, 'order.json')) as string[];
     const folders = readdirSync(componentsDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
     const missing = folders.filter((f) => !order.includes(f));
     if (missing.length) throw new Error(`${componentsDir}/order.json does not list ${missing.join(', ')}.`);
@@ -49,4 +49,13 @@ export function componentLoader(pack: PackAuthor, componentsDir: string): Compon
     return order.map((id) => loadComponent(id));
   }
   return { loadComponent, loadComponents };
+}
+
+/** A JSON file, its path in the error when it does not parse, so a broken manifest names its theme and component. */
+export function readJson(file: string): unknown {
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'));
+  } catch (e) {
+    throw new Error(`${relative(process.cwd(), file)} is not valid JSON: ${(e as Error).message}`);
+  }
 }

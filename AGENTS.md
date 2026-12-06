@@ -135,6 +135,11 @@ npm test
 `dist/`: its `npm run build:packs` builds `BUNDLED_THEMES` from a committed, pushed commit of this repository and
 records that commit in its `resources/packs.lock.json`.
 
+CI (`.github/workflows/ci.yml`) runs `npm run typecheck`, `npm test` and `npm run build:fast` on every push to a pull
+request, as one check, `Check`, on Linux and Node 24. It fetches only the `builder` submodule and uses no secrets. A red
+run names the theme, and the component when one is at fault: tests carry them in their names, and the build reports
+each failing theme and keeps building the rest.
+
 ## Making a theme
 
 `/new-theme <id> "<Name>"` (`.claude/skills/new-theme/`) runs the whole sequence below from a brief, with the author
