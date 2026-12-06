@@ -105,7 +105,7 @@ round to copy.
 
 - Pick a structure a visitor already understands (DESIGN §4 family notes).
 - Make it the theme's own. A main section (a hero, features, a showcase) that keeps another
-  theme's layout and only swaps its faces, colours and pictures is a review finding (DESIGN §4,
+  independent theme's layout and only swaps its faces, colours and pictures is a review finding (DESIGN §4,
   "Made for this theme"). Forms, footers, FAQ lists and small blocks may stay conventional.
 - Name, in one sentence, the refinement that lifts it above a page builder's version: the price
   set large on a shared baseline, the questions as one hairline list beside a heading rail, the
