@@ -78,7 +78,7 @@ docs/
   Builder's generated `../runtime/*`, never from another theme.
 - `shared/` holds what the themes' build and this repository's tooling share: the theme contract
   (`core-contract.ts`) and its checks (`portability.ts`), the component folder loader (`components.ts`), fixture
-  lookup (`fixtures.ts`), the scaffolding (`scaffold.ts`) and the foundations sheet (`foundations-sheet.ts`). Nothing in it reaches a release except through a theme's
+  lookup (`fixtures.ts`), the release build (`release.ts`, `build.ts`), the scaffolding (`scaffold.ts`) and the foundations sheet (`foundations-sheet.ts`). Nothing in it reaches a release except through a theme's
   own definitions.
 - The content folders (`layouts/` … `media/`) hold the theme's content in the Builder's pack format, gathered in
   the theme's `content.ts`. `docs/CONTENT.md`: **how content is written** (placing components, placeholders, kits,
