@@ -1,8 +1,9 @@
 /**
- * Foundation's content (page layouts, patterns, site kits, style variations and the article layout) runs through the
- * Builder's own engine as the app runs it: each theme is made into a release, loaded by the pack loader, registered,
- * and every layout, pattern, variation and kit is then used through the same operations the editor sends. Nothing it
- * makes may keep a placeholder, link to a page that is not there, or fail to generate.
+ * Every theme's content (page layouts, patterns, site kits and style variations) runs through the Builder's own engine
+ * as the app runs it: each theme is made into a release, loaded by the pack loader, registered, and every layout,
+ * pattern, variation and kit of its own is then used through the same operations the editor sends (the checks in
+ * helpers/theme-checks.ts). Nothing it makes may keep a placeholder, link to a page that is not there, or fail to
+ * generate. Foundation's own expectations (its layouts by name, its kits' words and pictures) follow.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -16,11 +17,10 @@ import { createStarterState, startersFor } from '@catalogue/starters';
 import { applyOperations } from '@engine/apply';
 import { sampleAssetId } from '@engine/theme-content';
 import { installComponent, makeInstance } from '@engine/install';
-import { evaluatePairs, isFailing } from '@shared/contrast';
-import { generateProject } from '@generator/index';
-import { missingSectionLinks, unlinkedButtons } from '@generator/checks';
+import { unlinkedButtons } from '@generator/checks';
 import { FOUNDATION_PACK, THEMES } from '@themes/index';
 import { loadedRelease } from './helpers/release';
+import { instances, kitProblems, layoutProblems, leftovers, pageAt, patternProblems, siteWithPages, strandedIn, variationProblems } from './helpers/theme-checks';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
@@ -39,46 +39,8 @@ afterAll(() => {
 });
 
 const pack = (id: string) => packs.find((p) => p.id === id)!;
-/** The themes that carry content: Foundation, its development fixture, which shares it, and any theme with kits. */
-const WITH_CONTENT = THEMES.filter((t) => t.siteKits?.length).map((t) => t.id);
-/** Foundation and its fixture: the checks below that name Foundation's own layouts and kits are theirs alone. */
-const FOUNDATION_PAIR = ['foundation', 'foundation-alt'];
-const authored = (id: string) => THEMES.find((t) => t.id === id)!;
-const instances = (s: ProjectState, pageId: string) => Object.values(s.pages[pageId].nodes).filter((n): n is InstanceNode => n.kind === 'instance');
-const pageAt = (s: ProjectState, route: string) => Object.values(s.pages).find((p) => p.route === route)!;
-
-/**
- * What content leaves behind when it was not placed properly: a placeholder still in the text, a link to nowhere, or
- * a button with a label and no destination (the site leaves it out; the editor flags it).
- */
-function leftovers(s: ProjectState): string[] {
-  const out: string[] = [];
-  const json = JSON.stringify({ pages: s.pages, shell: s.site.shell, collections: s.collections, site: s.site.description });
-  for (const m of json.matchAll(/@(page|media|collection):[a-z0-9-]+|\{(siteName|pageTitle)\}/g)) out.push(m[0]);
-  const walk = (v: unknown): void => {
-    if (Array.isArray(v)) return v.forEach(walk);
-    if (!v || typeof v !== 'object') return;
-    const o = v as Record<string, unknown>;
-    if (o.type === 'page' && typeof o.target === 'string' && !s.pages[o.target]) out.push(`a link to the missing page ${o.target}`);
-    if (o.type === 'collection' && typeof o.target === 'string' && !s.collections?.[o.target]) out.push(`a link to the missing collection ${o.target}`);
-    if (typeof o.assetId === 'string' && !s.assets.assets[o.assetId]) out.push(`the missing picture ${o.assetId}`);
-    Object.values(o).forEach(walk);
-  };
-  walk([s.pages, s.site.shell, s.collections]);
-  const trees = [...Object.values(s.pages).map((p) => [p.route, p] as const), ['header', s.site.shell.header] as const, ['footer', s.site.shell.footer] as const];
-  for (const [where, tree] of trees) {
-    if (!tree) continue;
-    for (const b of unlinkedButtons(s, tree)) out.push(`${where}: ${(tree.nodes[b.nodeId] as InstanceNode).definitionId} "${b.label}" goes nowhere`);
-  }
-  for (const issue of missingSectionLinks(s)) out.push(`a link to a missing section: ${JSON.stringify(issue)}`);
-  return out;
-}
-
-/** A blank site with the pages the content links to, so its links are made rather than cleared. */
-function siteWithPages(themeId: string): ProjectState {
-  const s = createStarterState('blank', 'Harbor Studio', false, themeId);
-  return applyOperations(s, ['about', 'contact', 'pricing'].map((key) => ({ type: 'page.create', title: key[0].toUpperCase() + key.slice(1), route: `/${key}/` }))).state;
-}
+/** The themes whose content is Foundation's: Foundation, and its development fixture, which shares it. */
+const FOUNDATIONS = THEMES.filter((t) => t.switchFamily === 'foundation').map((t) => t.id);
 
 describe("Foundation's content", () => {
   it('has the page layouts the Builder asks for by name, and more of every kind', () => {
@@ -100,8 +62,8 @@ describe("Foundation's content", () => {
   it('starts new projects from the Business kit, new blogs on the article layout and sections lifting in, and shares all of it with its fixture', () => {
     expect(FOUNDATION_PACK.defaults).toEqual({ siteKit: 'business', entryLayout: 'article', motion: { entrance: 'lift', speed: 'standard' } });
     expect(FOUNDATION_PACK.collectionLayouts!.find((l) => l.id === 'article')).toMatchObject({ target: 'entry', kind: 'editorial' });
-    expect(WITH_CONTENT).toEqual(expect.arrayContaining(FOUNDATION_PAIR));
-    for (const id of FOUNDATION_PAIR) expect(pack(id).switchFamily).toBe('foundation');
+    expect(FOUNDATIONS).toEqual(['foundation', 'foundation-alt']);
+    for (const id of FOUNDATIONS) expect(pack(id).switchFamily, id).toBe('foundation');
     for (const key of ['pageLayouts', 'patterns', 'siteKits', 'styleVariations', 'collectionLayouts', 'media', 'defaults'] as const) expect(pack('foundation-alt')[key], key).toEqual(pack('foundation')[key]);
     expect(startersFor('foundation')[0]).toMatchObject({ id: 'business', kit: true, samples: true });
   });
@@ -121,25 +83,33 @@ describe("Foundation's content", () => {
   });
 });
 
-// Every theme with content, through its own layouts, patterns, variations and kits.
-describe.each(WITH_CONTENT)('%s', (themeId) => {
-  const theme = authored(themeId);
-  const foundations = FOUNDATION_PAIR.includes(themeId);
-  const layouts = theme.pageLayouts ?? [];
-  const patterns = theme.patterns ?? [];
-  const variations = theme.styleVariations ?? [];
-  const kits = theme.siteKits ?? [];
-
-  if (layouts.length) it.each(layouts.map((l) => [l.id, l] as const))('makes a page from the %s layout', (_id, layout) => {
-    const r = applyOperations(siteWithPages(themeId), [{ type: 'page.create', title: 'Our page', route: '/our-page/', layoutId: layout.id }]);
-    const page = r.state.pages[r.results[0].pageId as string];
-    expect(page.rootIds).toHaveLength(layout.tree.rootIds.length);
-    expect(leftovers(r.state)).toEqual([]);
-    if (foundations && layout.id === 'intro') expect(instances(r.state, page.id)[0].props.heading).toBe('Our page');
-    expect(generateProject(r.state).size).toBeGreaterThan(0);
+// Every theme is held to its own content, whatever it has: a theme with none yet has nothing to fail. The content is
+// the theme's as authored, used through its loaded release, so an item the release lost fails rather than goes unchecked.
+describe.each(THEMES.map((t) => [t.id, t] as const))('%s content', (themeId, theme) => {
+  it('makes a page from each of its layouts', () => {
+    expect(layoutProblems(themeId, theme.pageLayouts ?? [])).toEqual([]);
   });
 
-  if (foundations) it('makes a layout’s links to pages the site does not have into no link, with no label', () => {
+  it('inserts each of its patterns', () => {
+    expect(patternProblems(themeId, theme.patterns ?? [])).toEqual([]);
+  });
+
+  it('applies each of its style variations, alone and over another, every contrast pair still reading', () => {
+    expect(variationProblems(pack(themeId), theme.styleVariations ?? [])).toEqual([]);
+  });
+
+  it('makes a whole site from each of its kits, with and without sample pictures', () => {
+    expect(kitProblems(themeId, theme.siteKits ?? [], theme.pageLayouts ?? [])).toEqual([]);
+  });
+});
+
+describe.each(FOUNDATIONS)("%s, on Foundation's content", (themeId) => {
+  it('makes the intro layout’s heading the page’s title', () => {
+    const r = applyOperations(siteWithPages(themeId), [{ type: 'page.create', title: 'Our page', route: '/our-page/', layoutId: 'intro' }]);
+    expect(instances(r.state, r.results[0].pageId as string)[0].props.heading).toBe('Our page');
+  });
+
+  it('makes a layout’s links to pages the site does not have into no link, with no label', () => {
     const r = applyOperations(createStarterState('blank', 'Harbor Studio', false, themeId), [{ type: 'page.create', title: 'Home again', route: '/home-again/', layoutId: 'home-studio' }]);
     const hero = instances(r.state, r.results[0].pageId as string).find((n) => n.definitionId.endsWith('hero.split'))!;
     expect(hero.props.primaryLink).toMatchObject({ type: 'none' });
@@ -147,7 +117,16 @@ describe.each(WITH_CONTENT)('%s', (themeId) => {
     expect(leftovers(r.state)).toEqual([]);
   });
 
-  if (foundations) it('sends the plans’ buttons to Contact, or shows none without it', () => {
+  it('lists every page of each kit in the header’s menu, in order', () => {
+    for (const kit of pack(themeId).siteKits!) {
+      const s = createStarterState(kit.id, 'Harbor Studio', false, themeId);
+      const header = Object.values(s.site.shell.header!.nodes)[0] as InstanceNode;
+      const links = (header.props.links as Array<{ label: string; link: LinkValue }>).filter((l) => l.link.type === 'page');
+      expect(links.map((l) => l.link.target), kit.id).toEqual(s.site.pageOrder);
+    }
+  });
+
+  it('sends the plans’ buttons to Contact, or shows none without it', () => {
     const plansOf = (st: ProjectState, pageId: string) => instances(st, pageId).find((n) => n.definitionId.endsWith('pricing.plans'))!.props.plans as Array<{ actionLabel: string; actionLink: LinkValue }>;
     const withContact = applyOperations(siteWithPages(themeId), [{ type: 'page.create', title: 'Prices', route: '/prices/', layoutId: 'pricing' }]);
     const contact = pageAt(withContact.state, '/contact/');
@@ -155,77 +134,9 @@ describe.each(WITH_CONTENT)('%s', (themeId) => {
     const without = applyOperations(createStarterState('blank', 'Harbor Studio', false, themeId), [{ type: 'page.create', title: 'Prices', route: '/prices/', layoutId: 'pricing' }]);
     expect(plansOf(without.state, without.results[0].pageId as string).map((p) => [p.actionLabel, p.actionLink.type])).toEqual([0, 1, 2].map(() => ['', 'none']));
   });
-
-  if (patterns.length) it.each(patterns.map((p) => [p.id, p] as const))('inserts the %s pattern', (_id, p) => {
-    const s = siteWithPages(themeId);
-    const home = s.site.homePageId;
-    const r = applyOperations(s, [{ type: 'pattern.insert', owner: { kind: 'page', id: home }, patternId: p.id }]);
-    expect(r.results[0].nodeIds).toHaveLength(p.tree.rootIds.length);
-    expect(r.state.pages[home].rootIds).toEqual(r.results[0].nodeIds);
-    expect(leftovers(r.state)).toEqual([]);
-    expect(generateProject(r.state).size).toBeGreaterThan(0);
-  });
-
-  if (variations.length) it.each(variations.map((v) => [v.id, v] as const))('applies the %s style variation, every contrast pair still reading', (_id, v) => {
-    const r = applyOperations(createStarterState('blank', 'Harbor Studio', false, themeId), [{ type: 'theme.applyVariation', variationId: v.id }]);
-    expect(r.state.tokens.overrides).toEqual(v.tokens);
-    const p = pack(themeId);
-    const results = evaluatePairs(p.tokens, p.contrastPairs ?? [], undefined, v.tokens as Record<string, string>);
-    expect(results.length).toBeGreaterThan(0);
-    expect(results.filter(isFailing).map((f) => `${f.pair.use} (${f.fg} on ${f.bg}): ${f.ratio.toFixed(2)}, needs ${f.min}`)).toEqual([]);
-    expect(results.filter((x) => x.status === 'unknown').map((x) => x.pair.id)).toEqual([]);
-    // A font it sets is one the theme ships, so the published site has its files.
-    for (const [id, value] of Object.entries(v.tokens)) if (id.startsWith('font.')) expect(p.fonts.map((f) => f.stack), id).toContain(value);
-  });
-
-  if (variations.length) it('applies any style variation over another and reads as the second alone', () => {
-    const p = pack(themeId);
-    for (const first of variations)
-      for (const second of variations) {
-        const blank = createStarterState('blank', 'Harbor Studio', false, themeId);
-        const r = applyOperations(blank, [first, second].map((v) => ({ type: 'theme.applyVariation', variationId: v.id })));
-        expect(r.state.tokens.overrides, `${first.id} then ${second.id}`).toEqual(second.tokens);
-        const failing = evaluatePairs(p.tokens, p.contrastPairs ?? [], undefined, r.state.tokens.overrides as Record<string, string>).filter(isFailing);
-        expect(failing.map((f) => `${first.id} then ${second.id}: ${f.pair.use}`)).toEqual([]);
-      }
-  });
-
-  it.each(kits.map((k) => [k.id, k] as const))('makes a whole site from the %s kit, with and without sample pictures', (_id, kit) => {
-    for (const samples of [true, false]) {
-      const s = createStarterState(kit.id, 'Harbor Studio', samples, themeId);
-      expect(s.site.pageOrder.map((id) => s.pages[id].route)).toEqual(kit.pages.map((p) => p.route));
-      expect(s.site.pageOrder.map((id) => s.pages[id].title)).toEqual(kit.pages.map((p) => p.title));
-      expect(s.manifest.starterKit).toEqual({ theme: themeId, kit: kit.id });
-      expect(leftovers(s)).toEqual([]);
-      if (!samples) expect(Object.keys(s.assets.assets)).toEqual([]);
-      // Unless the kit gives its header links of its own, every page it keeps in its menus is in the header's menu, in
-      // order, as many as the menu takes.
-      const header = Object.values(s.site.shell.header!.nodes)[0] as InstanceNode;
-      const ownLinks = Object.values(kit.header.nodes).some((n) => 'componentId' in n && Object.hasOwn(n.props ?? {}, 'links'));
-      const schema = s.components[header.definitionId].properties.links as { max?: number; maxTopLevel?: number };
-      const most = Math.min(schema.max ?? Infinity, schema.maxTopLevel ?? Infinity);
-      const links = (header.props.links as Array<{ label: string; link: LinkValue }>).filter((l) => l.link.type === 'page');
-      if (!ownLinks) expect(links.map((l) => l.link.target)).toEqual(s.site.pageOrder.filter((_, i) => kit.pages[i].inMenu !== false).slice(0, most));
-      expect(generateProject(s).size).toBeGreaterThan(0);
-    }
-  });
 });
 
 describe('component defaults', () => {
-  /** The label each link field pairs with: `actionLink` → `actionLabel`, `link` → `linkLabel`. */
-  const labelOf = (key: string) => (key === 'link' ? 'linkLabel' : key.endsWith('Link') ? `${key.slice(0, -4)}Label` : undefined);
-  const isNone = (v: unknown) => !!v && typeof v === 'object' && (v as { type?: unknown }).type === 'none';
-  /** Labels set beside a link to nowhere, in a value (a prop's default, a list's items, an object's fields). */
-  const strandedIn = (v: unknown, where: string): string[] => {
-    if (Array.isArray(v)) return v.flatMap((x, i) => strandedIn(x, `${where}[${i}]`));
-    if (!v || typeof v !== 'object') return [];
-    const o = v as Record<string, unknown>;
-    return Object.entries(o).flatMap(([k, x]) => {
-      const label = labelOf(k);
-      const own = label && isNone(x) && typeof o[label] === 'string' && (o[label] as string).trim() ? [`${where}.${label} "${o[label]}"`] : [];
-      return [...own, ...strandedIn(x, `${where}.${k}`)];
-    });
-  };
   /** The same in a manifest: each prop's default, the defaults a new list item or an object starts with, and theirs. */
   const strandedSchema = (props: Record<string, { default?: unknown; fields?: Record<string, never> }>, where: string): string[] => {
     const defaults = Object.fromEntries(Object.entries(props).filter(([, p]) => p.default !== undefined).map(([k, p]) => [k, p.default]));

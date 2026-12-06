@@ -1,6 +1,7 @@
 /**
  * `npm run new-theme` and `npm run new-component`: a scaffolded theme registers itself, meets the theme contract,
- * builds into a release the Builder loads, and takes a scaffolded component that compiles and keeps to the contract.
+ * builds into a release the Builder loads, passes the checks every theme's content and components are held to, and
+ * takes a scaffolded component that compiles and keeps to the contract.
  */
 import { afterAll, describe, expect, it } from 'vitest';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
@@ -12,6 +13,8 @@ import { buildPack, writeRelease } from '@builder/main/packs/build';
 import { loadPackDir } from '@builder/main/packs/loader';
 import { CONTENT_FOLDERS, newComponent, newTheme, pascalCase } from '../shared/scaffold';
 import { classesIn, componentPortabilityProblems, themeContractProblems } from '../shared/portability';
+import { listThemes, registerPacks } from '@catalogue/index';
+import { componentProblems, contentProblems } from './helpers/theme-checks';
 
 const repo = process.cwd();
 const dirs: string[] = [];
@@ -70,6 +73,16 @@ describe('new-theme and new-component', () => {
     // Loaded as a bundled pack: the Builder's loader refuses code components in a pack a person installs.
     const loaded = await loadPackDir(join(out, built.id), { dir: out, source: 'bundled' });
     expect(loaded.pack.components.map((c) => c.componentId)).toEqual(['shell.header', 'shell.footer', 'hero.quiet-split']);
+
+    // With no content yet it passes every check a theme's content and components are held to, with nothing to fail.
+    const previous = listThemes();
+    registerPacks([loaded.pack]);
+    try {
+      expect(contentProblems(loaded.pack)).toEqual([]);
+      expect(componentProblems(pack)).toEqual([]);
+    } finally {
+      registerPacks(previous);
+    }
   });
 
   it('adds each theme on its own line, whatever comments the list holds, and names its constants apart from its files', async () => {

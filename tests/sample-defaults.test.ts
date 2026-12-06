@@ -1,5 +1,5 @@
 /**
- * Sample-default annotations across Foundation's manifests: every mark obeys the Builder's schema rules, survives a
+ * Sample-default annotations across every theme's manifests: every mark obeys the Builder's schema rules, survives a
  * pack build and load on every theme, leaves existing placements compatible across theme updates, and distinguishes
  * illustrative studio copy and item stubs from ready-to-publish UI labels.
  */
@@ -7,24 +7,20 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { ComponentDefinition, ListProp, ObjectProp, PropSchema } from '@shared/types';
-import { toRichText } from '@shared/richtext';
-import { sampleDefaultProblem } from '@shared/sample-defaults';
+import type { ComponentDefinition, ListProp, ObjectProp } from '@shared/types';
 import { createStarterState } from '@catalogue/starters';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { contractConflicts, themeUpdates } from '@engine/theme-updates';
 import { FOUNDATION_PACK, THEMES } from '@themes/index';
 import { loadedRelease } from './helpers/release';
 import { componentOf } from './helpers/contract';
+import { sampleDefaultProblems } from './helpers/theme-checks';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
 
 const dirs: string[] = [];
 afterAll(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
-
-/** Lists whose seeded default rows are real, ready-to-publish form fields rather than illustrative studio content. */
-const REUSABLE_SEEDED_LISTS = new Set(['contact.form:fields', 'block.signup:fields']);
 
 function stripSampleMarks(def: ComponentDefinition): ComponentDefinition {
   const copy = structuredClone(def);
@@ -37,53 +33,9 @@ function stripSampleMarks(def: ComponentDefinition): ComponentDefinition {
   return copy;
 }
 
-function nonEmptyValue(type: string, value: unknown): boolean {
-  if (type === 'string') return typeof value === 'string' && value.trim().length > 0;
-  if (type === 'richtext') return Array.isArray(value) && toRichText(value).length > 0;
-  if (type === 'list') return Array.isArray(value) && value.length > 0;
-  if (type === 'table') {
-    const t = value as { rows?: unknown[]; columns?: unknown[] } | undefined;
-    return !!t && ((Array.isArray(t.rows) && t.rows.length > 0) || (Array.isArray(t.columns) && t.columns.length > 0));
-  }
-  return false;
-}
-
 describe('sample-default annotations', () => {
-  it('passes sampleDefaultProblem on every property and nested field across all themes', () => {
-    for (const theme of THEMES) {
-      for (const def of theme.components) {
-        for (const [name, prop] of Object.entries(def.properties)) {
-          expect(sampleDefaultProblem(prop), `${theme.id}:${def.componentId}.${name}`).toBeNull();
-          if ((prop.type === 'list' || prop.type === 'object') && prop.fields) {
-            for (const [field, schema] of Object.entries(prop.fields)) {
-              expect(sampleDefaultProblem(schema, true), `${theme.id}:${def.componentId}.${name}.${field}`).toBeNull();
-            }
-          }
-        }
-      }
-    }
-  });
-
-  it('never marks an empty default, and marks every seeded non-form list', () => {
-    for (const def of FOUNDATION_PACK.components) {
-      for (const [name, prop] of Object.entries(def.properties)) {
-        const marked = 'sampleDefault' in prop && prop.sampleDefault === true;
-        if (marked) expect(nonEmptyValue(prop.type, (prop as { default?: unknown }).default), `${def.componentId}.${name} has an empty default`).toBe(true);
-        if (prop.type === 'list' && !prop.feed && prop.default.length > 0 && !REUSABLE_SEEDED_LISTS.has(`${def.componentId}:${name}`)) {
-          expect(prop.sampleDefault, `${def.componentId}.${name} has seeded items and should mark sampleDefault`).toBe(true);
-        }
-        if ((prop.type === 'list' || prop.type === 'object') && prop.fields) {
-          for (const [field, schema] of Object.entries(prop.fields)) {
-            if ('sampleDefault' in schema && schema.sampleDefault === true) {
-              expect(nonEmptyValue(schema.type, schema.default), `${def.componentId}.${name}.${field} has an empty field default`).toBe(true);
-              if (prop.type === 'object') {
-                expect(nonEmptyValue(schema.type, prop.default[field]), `${def.componentId}.${name}.default.${field} has an empty object default`).toBe(true);
-              }
-            }
-          }
-        }
-      }
-    }
+  it.each(THEMES.map((t) => [t.id, t] as const))('%s marks sample defaults where they may stand, never on an empty default, and on every seeded non-form list', (_id, theme) => {
+    expect(sampleDefaultProblems(theme)).toEqual([]);
   });
 
   it('distinguishes illustrative defaults and item stubs from ready-to-publish UI labels', () => {

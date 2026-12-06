@@ -33,3 +33,7 @@ and add it here.
   component weighs exactly one class (`docs/SVELTE.md`, "Styles").
 - The theme hides content a component's state switches off (`so-state-off`) while scripts run. The generator used to
   emit that rule only for managed components, so it now lives in the theme's stylesheet.
+- The Builder finds a button with a label and nowhere to go (`unlinkedButtons`, which the editor flags and
+  `tests/helpers/theme-checks.ts` holds every theme's content to) inside a code component only for the definitions it
+  bundles, which it reads through outlines of Foundation's sections. In another theme's code component it finds none,
+  so that theme's layouts, patterns and kits must give each button's label and link together without the check's help.
