@@ -34,30 +34,30 @@
 				},
 				{
 					"id": "item-5",
-					"value": "1",
+					"value": "5",
 					"unit": "",
-					"label": "First figure",
+					"label": "Fifth figure",
 					"context": "When or how it was measured"
 				},
 				{
 					"id": "item-6",
-					"value": "2",
+					"value": "6",
 					"unit": "",
-					"label": "Second figure",
+					"label": "Sixth figure",
 					"context": "When or how it was measured"
 				},
 				{
 					"id": "item-7",
-					"value": "3",
+					"value": "7",
 					"unit": "",
-					"label": "Third figure",
+					"label": "Seventh figure",
 					"context": "When or how it was measured"
 				},
 				{
 					"id": "item-8",
-					"value": "4",
+					"value": "8",
 					"unit": "",
-					"label": "Fourth figure",
+					"label": "Eighth figure",
 					"context": "When or how it was measured"
 				}
 			]
@@ -74,6 +74,37 @@
 					"context": "When or how it was measured"
 				}
 			]
+		}
+	},
+	"units-and-context": {
+		"props": {
+			"lead": "A sentence that introduces the figures and says what they describe.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1,250",
+					"unit": "units",
+					"label": "A figure with a unit after it",
+					"context": "A line on when or how it was measured"
+				},
+				{
+					"id": "item-2",
+					"value": "48",
+					"unit": "hours",
+					"label": "A figure in hours",
+					"context": "A line on when or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "4.5",
+					"unit": "%",
+					"label": "A figure in per cent",
+					"context": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "split"
 		}
 	},
 	"empty": {

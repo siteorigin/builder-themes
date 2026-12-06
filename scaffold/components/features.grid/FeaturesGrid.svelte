@@ -15,7 +15,7 @@
 		heading = 'A heading for this section',
 		headingLevel = 'h2',
 		lead = 'A sentence or two that introduces this section and says who it is for.',
-		items = [],
+		items,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,

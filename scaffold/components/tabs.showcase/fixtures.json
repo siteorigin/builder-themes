@@ -27,7 +27,7 @@
 							]
 						},
 						{
-							"type": "bullet",
+							"type": "ul",
 							"items": [
 								[
 									{
@@ -116,15 +116,15 @@
 				},
 				{
 					"id": "item-4",
-					"label": "First tab",
+					"label": "Fourth tab",
 					"icon": "pen-tool",
-					"heading": "Fourth tab",
+					"heading": "What the fourth tab covers",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the first tab."
+									"text": "A sentence or two about the fourth tab."
 								}
 							]
 						}
@@ -141,15 +141,15 @@
 				},
 				{
 					"id": "item-5",
-					"label": "Second tab",
+					"label": "Fifth tab",
 					"icon": "hammer",
-					"heading": "Fifth tab",
+					"heading": "What the fifth tab covers",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the second tab."
+									"text": "A sentence or two about the fifth tab."
 								}
 							]
 						}
@@ -166,15 +166,15 @@
 				},
 				{
 					"id": "item-6",
-					"label": "Third tab",
+					"label": "Sixth tab",
 					"icon": "shield-check",
-					"heading": "Sixth tab",
+					"heading": "What the sixth tab covers",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the third tab."
+									"text": "A sentence or two about the sixth tab."
 								}
 							]
 						}
@@ -214,6 +214,62 @@
 					"actionLink": {
 						"type": "none",
 						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"no-icons": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "First tab",
+					"icon": "",
+					"heading": "What the first tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the first tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Second tab",
+					"icon": "",
+					"heading": "What the second tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the second tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "An action",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
 					},
 					"image": {
 						"assetId": null,

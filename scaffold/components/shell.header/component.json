@@ -122,7 +122,7 @@
 			"type": "boolean",
 			"label": "Show search",
 			"default": false,
-			"description": "A search icon in the header that leads to the site's search page, also opened with Cmd+K or Ctrl+K. It shows once a page of the site has a Site search section."
+			"description": "A link in the header to the site's search page, also opened with Cmd+K or Ctrl+K. It shows once a page of the site has a Site search section."
 		},
 		"notice": {
 			"type": "string",

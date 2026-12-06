@@ -34,7 +34,7 @@
 				{
 					"id": "item-4",
 					"title": "Fourth step",
-					"description": "A sentence or two about the first step.",
+					"description": "A sentence or two about the fourth step.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -43,7 +43,7 @@
 				{
 					"id": "item-5",
 					"title": "Fifth step",
-					"description": "A sentence or two about the second step.",
+					"description": "A sentence or two about the fifth step.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -52,7 +52,7 @@
 				{
 					"id": "item-6",
 					"title": "Sixth step",
-					"description": "A sentence or two about the third step.",
+					"description": "A sentence or two about the sixth step.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -61,7 +61,7 @@
 				{
 					"id": "item-7",
 					"title": "Seventh step",
-					"description": "A sentence or two about the first step.",
+					"description": "A sentence or two about the seventh step.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -70,7 +70,7 @@
 				{
 					"id": "item-8",
 					"title": "Eighth step",
-					"description": "A sentence or two about the second step.",
+					"description": "A sentence or two about the eighth step.",
 					"image": {
 						"assetId": null,
 						"alt": ""

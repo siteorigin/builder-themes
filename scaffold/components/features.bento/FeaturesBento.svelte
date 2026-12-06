@@ -1,2 +1,73 @@
-<!-- TODO: plain template -->
-<div></div>
+<script>
+	/**
+	 * Feature grid, plain: an eyebrow, a heading and supporting copy, then a list of cards led by a featured one with a
+	 * large picture; each card has a title, a description, an optional link and, for the others, an optional picture.
+	 * Its layout (the featured card first or on the end side) is a modifier class for the theme to design; the featured
+	 * card leads the list either way. It keeps the contract and carries no design: redesign it in the theme's own
+	 * language.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		eyebrow = '',
+		heading = 'A heading for this section',
+		headingLevel = 'h2',
+		lead = 'A sentence or two that introduces this section and says who it is for.',
+		featured = {
+			title: 'The featured item',
+			description: 'A few sentences about the item that leads the grid.',
+			image: { src: null, alt: '' },
+			linkLabel: '',
+			link: null
+		},
+		items,
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		so_eager = false,
+		class: className = ''
+	} = $props();
+
+	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+</script>
+
+<section
+	class={['bento', 'so-section', `bento--tone-${variant_tone}`, `bento--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="bento__eyebrow">{eyebrow}</p>{/if}
+	{#if has(heading)}
+		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['bento__heading', so_o?.heading]}>{heading}</svelte:element>
+	{/if}
+	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="bento__lead">{lead}</p>{/if}
+	<ul class={['bento__grid', so_o?.grid]}>
+		<li class={['bento__featured', so_o?.featured]}>
+			{#if has(featured?.title)}<svelte:element this={itemHeading} class="bento__title">{featured.title}</svelte:element>{/if}
+			{#if has(featured?.description)}<p class="bento__text">{featured.description}</p>{/if}
+			{#if has(featured?.linkLabel)}
+				<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
+			{/if}
+			<SoImage image={featured?.image} eager={so_eager} sizes="100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+		</li>
+		{#each items as item (item.id)}
+			<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
+				<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+				{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{item.description}</p>{/if}
+				{#if has(item.linkLabel)}
+					<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
+				{/if}
+				{#if has(item.image)}
+					<SoImage image={item.image} sizes="auto, 100vw" class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+				{/if}
+			</li>
+		{/each}
+	</ul>
+</section>

@@ -1,3 +1,12 @@
 {
-	"default": {}
+	"sort-only": {
+		"props": {
+			"showFilters": false
+		}
+	},
+	"filters-only": {
+		"props": {
+			"showSort": false
+		}
+	}
 }

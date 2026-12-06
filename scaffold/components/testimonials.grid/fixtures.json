@@ -67,19 +67,19 @@
 				{
 					"id": "item-6",
 					"quote": "A short quote from a client, in their own words.",
-					"name": "Sixth testimonial",
+					"name": "Sixth client",
 					"role": "Their role, organisation",
 					"source": "",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": true
+					"featured": false
 				},
 				{
 					"id": "item-7",
 					"quote": "A short quote from a client, in their own words.",
-					"name": "Seventh testimonial",
+					"name": "Seventh client",
 					"role": "Their role, organisation",
 					"source": "",
 					"portrait": {
@@ -91,7 +91,7 @@
 				{
 					"id": "item-8",
 					"quote": "A short quote from a client, in their own words.",
-					"name": "Eighth testimonial",
+					"name": "Eighth client",
 					"role": "Their role, organisation",
 					"source": "",
 					"portrait": {
@@ -117,6 +117,48 @@
 						"alt": ""
 					},
 					"featured": true
+				}
+			]
+		}
+	},
+	"none-featured": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "First client",
+					"role": "Their role, organisation",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Second client",
+					"role": "",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Third client",
+					"role": "Their role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
 				}
 			]
 		}

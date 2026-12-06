@@ -1,2 +1,78 @@
-<!-- TODO: plain template -->
-<div></div>
+<script>
+	/**
+	 * Product details, plain: one product (the one chosen, else the one the page's address names) and the variant a
+	 * visitor's options make, shared with every block inside it. Its gallery, then its vendor, title, price, options,
+	 * Add to cart, the Details slot and its description. The Arrangement decides what is built in: Built in draws the
+	 * gallery and the controls; Your own gallery shows the Gallery slot in place of the gallery; Your own blocks shows
+	 * the Gallery slot and leaves the price, options and Add to cart to the blocks in the Details slot. While the store
+	 * is read, or when it has no such product or cannot be reached, it says so, with a button to try again. Its options
+	 * (tone, arrangement, and side by side or stacked) are modifier classes for the theme to design. It keeps the
+	 * contract and carries no design: redesign it in the theme's own language.
+	 */
+	import { has } from '../runtime/util.js';
+	import ShopDescription from '../runtime/ShopDescription.svelte';
+	import ShopGallery from '../runtime/ShopGallery.svelte';
+	import ShopNote from '../runtime/ShopNote.svelte';
+	import ShopOptions from '../runtime/ShopOptions.svelte';
+	import ShopPrice from '../runtime/ShopPrice.svelte';
+	import ShopPurchase from '../runtime/ShopPurchase.svelte';
+	import { productDetails } from '../runtime/shop.svelte.js';
+
+	let {
+		product = null,
+		headingLevel = 'h1',
+		optionStyle = 'buttons',
+		showVendor = false,
+		showThumbnails = true,
+		showQuantity = true,
+		showDescription = true,
+		buttonLabel = '',
+		emptyMessage = '',
+		loadingMessage = '',
+		errorMessage = '',
+		retryLabel = '',
+		variant_tone = 'default',
+		variant_content = 'built-in',
+		variant_layout = 'split',
+		slot_gallery = undefined,
+		slot_details = undefined,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const shop = productDetails(() => ({ product }));
+</script>
+
+<section
+	class={[
+		'product-details',
+		'so-section',
+		`product-details--tone-${variant_tone}`,
+		`product-details--content-${variant_content}`,
+		`product-details--layout-${variant_layout}`,
+		so_o?.root,
+		className
+	]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+	{#if shop.product}
+		{#if variant_content === 'built-in'}
+			<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />
+		{:else}
+			{@render slot_gallery?.()}
+		{/if}
+		{#if showVendor && has(shop.product.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
+		<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{shop.product.title}</svelte:element>
+		{#if variant_content !== 'blocks'}
+			<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={so_o?.price} />
+			<ShopOptions presentation={optionStyle} rootClass={so_o?.options} optionClass={so_o?.option} />
+			<ShopPurchase {showQuantity} {buttonLabel} rootClass={so_o?.purchase} buttonClass={so_o?.button} />
+		{/if}
+		{@render slot_details?.()}
+		{#if showDescription}<ShopDescription class={so_o?.description} />{/if}
+	{/if}
+</section>

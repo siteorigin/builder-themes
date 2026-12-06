@@ -87,7 +87,7 @@
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"description": "In a narrow box the button shows an arrow, and this stays its name for screen readers. Empty: the search button of the site’s visitor text, in the page’s language.",
+			"description": "The words on the button that sends the search. Empty: the search button of the site’s visitor text, in the page’s language.",
 			"group": "Search box"
 		},
 		"clearLabel": {

@@ -66,6 +66,7 @@ themes/
     defaults.ts         a component's own list items, restated with other links for content
   foundation-alt/       the development fixture: Foundation's components with other tokens
 shared/                 build-time helpers shared between themes (never Svelte components)
+scaffold/components/    the plain templates a new theme starts from: Foundation's contracts, rendered plainly
 catalogue/port-plan.json  history: how PageSugar's components were first mapped onto Foundation
 reference/pagesugar/     PageSugar's catalogue, thumbnails and design docs: reading material, never built
 scripts/                build, capture, showcase, foundations, new-theme, new-component
@@ -81,6 +82,10 @@ docs/
   (`builder-requirements.ts`), the component folder loader (`components.ts`), fixture lookup (`fixtures.ts`), the
   release build (`release.ts`, `build.ts`), the scaffolding (`scaffold.ts`) and the foundations sheet
   (`foundations-sheet.ts`). Nothing in it reaches a release except through a theme's own definitions.
+- `scaffold/components/` holds one plain template for each of Foundation's component IDs (`scaffold/README.md`):
+  Foundation's contract with neutral sample text and a rendering with no design, which `npm run new-theme` copies
+  into a new theme to be redesigned. `tests/scaffold.test.ts` holds each to Foundation's contract, so a change to a
+  Foundation contract (or a new Foundation component) changes its template in the same pull request.
 - The content folders (`layouts/` … `media/`) hold the theme's content in the Builder's pack format, gathered in
   the theme's `content.ts`. `docs/CONTENT.md`: **how content is written** (placing components, placeholders, kits,
   variations, sample pictures).
@@ -148,14 +153,16 @@ approving the brief, the foundations sheet and the finished showcase and kits; i
 time. By hand:
 
 1. `npm run new-theme -- <id> "<Name>"` creates `themes/<id>/` from Foundation's tokens, base stylesheet, contrast
-   pairs and fonts (so it meets the contract from its first build), its own copies of Foundation's header and footer
-   (a site cannot be made without them), and the content folders, and adds it to `PRIVATE_THEMES`. A theme is
+   pairs and fonts (so it meets the contract from its first build), every one of Foundation's component IDs from its
+   plain template in `scaffold/components/` (so the Builder's features that look components up by ID work on it), and
+   its content, defaults and assistant examples wired into the pack, all empty, and adds it to `PRIVATE_THEMES`
+   (MIT-0 unless `--license` says otherwise). It builds, captures and passes `npm test` as it stands. A theme is
    private until it is moved into `BUNDLED_THEMES` (below).
 2. Restyle `tokens.ts` and `base.css.ts` within the contract, set its fonts and AI guidance in `pack.ts`, and look
    at the result with `npm run foundations -- --theme <id>`.
-3. Add components with `npm run new-component -- <id> <componentId>`, or copy one from another theme into its own
-   folder and make it the theme's own. Component IDs name the job (`hero.split`), so two themes may each have a
-   `hero.split` of their own design.
+3. Redesign each plain component in the theme's own language, from its contract and fixtures rather than another
+   theme's markup, and add components of its own with `npm run new-component -- <id> <componentId>`. Component IDs
+   name the job (`hero.split`), so two themes each have a `hero.split` of their own design.
 4. `npm run build:fast`, `npm test`, then `npm run capture` and `npm run showcase -- --theme <id>` to look at it.
 5. When it is finished, add its ID to `READY_PRIVATE_THEME_IDS` (`themes/index.ts`): `npm test` then holds it to
    everything the Builder requires of a theme it ships (below), as it holds every bundled theme.

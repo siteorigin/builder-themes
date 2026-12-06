@@ -25,7 +25,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "A heading for this section",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",

@@ -112,7 +112,7 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is lifted and gets the filled button: give it to one plan."
+					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
 				},
 				"monthlyPrice": {
 					"type": "string",
@@ -176,7 +176,7 @@
 					"monthlyPrice": "$10",
 					"monthlyNote": "per month",
 					"annualPrice": "$100",
-					"annualNote": "per year, billed once",
+					"annualNote": "per year",
 					"features": [
 						{
 							"type": "check",
@@ -213,7 +213,7 @@
 					"monthlyPrice": "$20",
 					"monthlyNote": "per month",
 					"annualPrice": "$200",
-					"annualNote": "per year, billed once",
+					"annualNote": "per year",
 					"features": [
 						{
 							"type": "check",
@@ -255,7 +255,7 @@
 					"monthlyPrice": "$40",
 					"monthlyNote": "per month",
 					"annualPrice": "$400",
-					"annualNote": "per year, billed once",
+					"annualNote": "per year",
 					"features": [
 						{
 							"type": "check",

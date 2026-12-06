@@ -200,7 +200,7 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Instagram",
-					"description": "What screen readers say for the mark, such as “Studio on Instagram”.",
+					"description": "What screen readers say for the mark, such as “Site name on Instagram”.",
 					"required": true
 				},
 				"link": {

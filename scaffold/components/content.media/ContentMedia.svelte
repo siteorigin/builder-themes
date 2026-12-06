@@ -1,2 +1,70 @@
-<!-- TODO: plain template -->
-<div></div>
+<script>
+	/**
+	 * Content with image, plain: a large picture, then an eyebrow, a heading, rich text, a list of check-marked points
+	 * and up to two actions (the picture after them with Image last). It keeps the contract and carries no design:
+	 * redesign it in the theme's own language.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
+	import SoRichText from '../runtime/RichText.svelte';
+
+	let {
+		eyebrow = '',
+		heading = 'A heading for this section',
+		headingLevel = 'h2',
+		body = [],
+		points,
+		image = { src: null, alt: '' },
+		actionLabel = '',
+		actionLink = null,
+		linkLabel = '',
+		link = null,
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		so_eager = false,
+		class: className = ''
+	} = $props();
+</script>
+
+{#snippet picture()}
+	<figure class={['media__frame', so_o?.frame]}>
+		<SoImage {image} eager={so_eager} sizes="100vw" class={['media__image', so_o?.media]} />
+	</figure>
+{/snippet}
+
+<section
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	{#if variant_layout !== 'media-end'}{@render picture()}{/if}
+	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+	{#if has(heading)}
+		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
+	{/if}
+	{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+	{#if has(points)}
+		<ul class={['media__points', so_o?.points]}>
+			{#each points as point (point.id)}
+				<li class="media__point">
+					<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
+					<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+				</li>
+			{/each}
+		</ul>
+	{/if}
+	{#if has(actionLabel)}
+		<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+	{/if}
+	{#if has(linkLabel)}
+		<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+	{/if}
+	{#if variant_layout === 'media-end'}{@render picture()}{/if}
+</section>

@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "What each plan includes",
+			"default": "A heading for this section",
 			"group": "Text",
 			"sampleDefault": true
 		},

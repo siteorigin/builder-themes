@@ -54,7 +54,7 @@
 					},
 					"name": "Fourth person",
 					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
+					"bio": "A sentence or two about the fourth person.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -68,7 +68,7 @@
 					},
 					"name": "Fifth person",
 					"role": "Their role",
-					"bio": "A sentence or two about the second person.",
+					"bio": "A sentence or two about the fifth person.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -82,7 +82,7 @@
 					},
 					"name": "Sixth person",
 					"role": "Their role",
-					"bio": "A sentence or two about the third person.",
+					"bio": "A sentence or two about the sixth person.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -96,7 +96,7 @@
 					},
 					"name": "Seventh person",
 					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
+					"bio": "A sentence or two about the seventh person.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -110,7 +110,7 @@
 					},
 					"name": "Eighth person",
 					"role": "Their role",
-					"bio": "A sentence or two about the second person.",
+					"bio": "A sentence or two about the eighth person.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -131,6 +131,54 @@
 					"name": "First person",
 					"role": "Their role",
 					"bio": "A sentence or two about the first person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"profile-links": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "First person",
+					"role": "Their role",
+					"bio": "A sentence or two about the first person.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/first-person"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Second person",
+					"role": "",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/second-person"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Third person",
+					"role": "Their role",
+					"bio": "A sentence or two about the third person.",
 					"link": {
 						"type": "none",
 						"target": ""

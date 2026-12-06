@@ -1,7 +1,31 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"address": "1 Example Street, A Much Longer Town Name, Example County, AB1 2CD",
+			"latitude": "0",
+			"longitude": "0",
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+		}
+	},
+	"google-maps": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"provider": "google",
+			"address": "1 Example Street, Example Town",
+			"title": "A title for the map"
+		}
+	},
+	"no-place": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"address": "",
+			"latitude": "",
+			"longitude": ""
 		}
 	}
 }

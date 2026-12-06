@@ -109,7 +109,7 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is lifted and gets the filled button: give it to one plan."
+					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
 				},
 				"features": {
 					"type": "richtext",

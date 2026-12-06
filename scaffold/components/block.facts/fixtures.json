@@ -5,8 +5,8 @@
 			"items": [
 				{
 					"id": "item-1",
-					"label": "First fact",
-					"value": "First value",
+					"label": "A longer label that runs onto a second line",
+					"value": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -14,62 +14,17 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Second fact",
-					"value": "Second value",
+					"label": "Linked fact",
+					"value": "A value that links somewhere",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/fact"
 					}
 				},
 				{
 					"id": "item-3",
-					"label": "Third fact",
-					"value": "A longer value, a sentence that runs over a line",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"label": "Fourth fact",
-					"value": "Fourth value",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"label": "First fact",
-					"value": "First value",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-6",
-					"label": "Second fact",
-					"value": "Second value",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-7",
-					"label": "Third fact",
-					"value": "A longer value, a sentence that runs over a line",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-8",
-					"label": "Fourth fact",
-					"value": "Fourth value",
+					"label": "Empty fact",
+					"value": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -83,8 +38,8 @@
 			"items": [
 				{
 					"id": "item-1",
-					"label": "First fact",
-					"value": "First value",
+					"label": "Only fact",
+					"value": "Only value",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -95,7 +50,7 @@
 	},
 	"empty": {
 		"props": {
-			"items": []
+			"heading": ""
 		}
 	}
 }

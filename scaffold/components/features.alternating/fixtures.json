@@ -56,7 +56,7 @@
 					"id": "item-4",
 					"eyebrow": "Short label",
 					"title": "Fourth row",
-					"text": "A sentence or two about the first row.",
+					"text": "A sentence or two about the fourth row.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -72,7 +72,7 @@
 					"id": "item-5",
 					"eyebrow": "Short label",
 					"title": "Fifth row",
-					"text": "A sentence or two about the second row.",
+					"text": "A sentence or two about the fifth row.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -88,7 +88,7 @@
 					"id": "item-6",
 					"eyebrow": "Short label",
 					"title": "Sixth row",
-					"text": "A sentence or two about the third row.",
+					"text": "A sentence or two about the sixth row.",
 					"image": {
 						"assetId": null,
 						"alt": ""

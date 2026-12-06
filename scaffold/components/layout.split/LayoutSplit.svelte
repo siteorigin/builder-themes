@@ -1,2 +1,44 @@
-<!-- TODO: plain template -->
-<div></div>
+<script>
+	/**
+	 * Split layout, plain: two content areas, Primary then Secondary, for an author's own headings, text, pictures and
+	 * components. Its options (the proportions, tone, a divider between them and a Secondary that stays in view) are
+	 * modifier classes on the section for the theme to design. It keeps the contract and carries no design: redesign it
+	 * in the theme's own language.
+	 */
+	let {
+		variant_ratio = 'equal',
+		variant_tone = 'default',
+		variant_divider = 'none',
+		variant_sticky = 'flow',
+		slot_primary = undefined,
+		slot_secondary = undefined,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+</script>
+
+<section
+	class={[
+		'split',
+		'so-section',
+		`split--ratio-${variant_ratio}`,
+		`split--tone-${variant_tone}`,
+		`split--divider-${variant_divider}`,
+		`split--sticky-${variant_sticky}`,
+		so_o?.root,
+		className
+	]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['split__container', so_o?.container]}>
+		<div class={['split__primary', so_o?.primary]}>
+			{@render slot_primary?.()}
+		</div>
+		<div class={['split__secondary', so_o?.secondary]}>
+			{@render slot_secondary?.()}
+		</div>
+	</div>
+</section>

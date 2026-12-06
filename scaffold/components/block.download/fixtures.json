@@ -10,8 +10,8 @@
 					"size": "180 KB",
 					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 					"file": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/first-file.pdf"
 					}
 				},
 				{
@@ -28,64 +28,9 @@
 				{
 					"id": "item-3",
 					"title": "Third file",
-					"format": "PDF",
+					"format": "ZIP",
 					"size": "2.4 MB",
 					"description": "",
-					"file": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"title": "Fourth file",
-					"format": "PDF",
-					"size": "180 KB",
-					"description": "A sentence or two about the first file.",
-					"file": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"title": "Fifth file",
-					"format": "DOCX",
-					"size": "64 KB",
-					"description": "A sentence or two about the second file.",
-					"file": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-6",
-					"title": "Sixth file",
-					"format": "PDF",
-					"size": "2.4 MB",
-					"description": "",
-					"file": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-7",
-					"title": "Seventh file",
-					"format": "PDF",
-					"size": "180 KB",
-					"description": "A sentence or two about the first file.",
-					"file": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-8",
-					"title": "Eighth file",
-					"format": "DOCX",
-					"size": "64 KB",
-					"description": "A sentence or two about the second file.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -94,15 +39,15 @@
 			]
 		}
 	},
-	"one-item": {
+	"one-file": {
 		"props": {
 			"files": [
 				{
 					"id": "item-1",
-					"title": "First file",
-					"format": "PDF",
-					"size": "180 KB",
-					"description": "A sentence or two about the first file.",
+					"title": "The only file",
+					"format": "",
+					"size": "",
+					"description": "",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -113,6 +58,7 @@
 	},
 	"empty": {
 		"props": {
+			"heading": "",
 			"files": []
 		}
 	}

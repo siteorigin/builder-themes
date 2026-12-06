@@ -63,7 +63,7 @@
 				"title": {
 					"type": "string",
 					"label": "Name",
-					"default": "Price list",
+					"default": "File name",
 					"required": true,
 					"sampleDefault": true
 				},

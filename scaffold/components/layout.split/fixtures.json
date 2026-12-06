@@ -1,3 +1,112 @@
 {
-	"default": {}
+	"text-and-callout": {
+		"variants": {
+			"ratio": "wide-left"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A heading for the wider column"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A second paragraph, to show how the column holds more than one."
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.callout"
+				}
+			]
+		}
+	},
+	"pinned-divider": {
+		"variants": {
+			"ratio": "wider-left",
+			"divider": "line",
+			"sticky": "pin-secondary"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.facts"
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A heading for the second column"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				}
+			]
+		}
+	},
+	"one-side": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Only the first column has content"
+				}
+			],
+			"secondary": []
+		}
+	}
 }

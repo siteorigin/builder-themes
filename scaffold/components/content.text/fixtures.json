@@ -1,6 +1,7 @@
 {
 	"long-copy": {
 		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"body": [
 				{
 					"type": "p",
@@ -19,7 +20,7 @@
 					]
 				},
 				{
-					"type": "bullet",
+					"type": "ul",
 					"items": [
 						[
 							{
@@ -50,7 +51,8 @@
 	},
 	"empty": {
 		"props": {
-			"eyebrow": ""
+			"eyebrow": "",
+			"heading": ""
 		}
 	}
 }

@@ -32,7 +32,7 @@
 			"label": "Title",
 			"default": "",
 			"maxLength": 200,
-			"description": "What the recording is, such as “Episode 12: Building with light”. Screen readers name the player with it."
+			"description": "What the recording is, such as an episode’s number and name. Screen readers name the player with it."
 		},
 		"artist": {
 			"type": "string",

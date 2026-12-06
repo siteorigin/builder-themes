@@ -37,13 +37,13 @@
 					"id": "item-5",
 					"icon": "circle-check",
 					"title": "Fifth step",
-					"description": "A sentence or two about the first step."
+					"description": "A sentence or two about the fifth step."
 				},
 				{
 					"id": "item-6",
 					"icon": "circle-check",
 					"title": "Sixth step",
-					"description": "A sentence or two about the second step."
+					"description": "A sentence or two about the sixth step."
 				}
 			]
 		}

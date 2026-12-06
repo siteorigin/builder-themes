@@ -1,8 +1,11 @@
 {
 	"long-copy": {
 		"props": {
+			"eyebrow": "Short label",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"monthlyLabel": "Pay every month",
+			"annualLabel": "Pay once a year",
 			"plans": [
 				{
 					"id": "item-1",
@@ -12,7 +15,7 @@
 					"monthlyPrice": "$10",
 					"monthlyNote": "per month",
 					"annualPrice": "$100",
-					"annualNote": "per year, billed once",
+					"annualNote": "per year, paid in one payment at the start of the year",
 					"features": [
 						{
 							"type": "p",
@@ -31,7 +34,7 @@
 							]
 						},
 						{
-							"type": "bullet",
+							"type": "ul",
 							"items": [
 								[
 									{
@@ -72,7 +75,7 @@
 					"monthlyPrice": "$20",
 					"monthlyNote": "per month",
 					"annualPrice": "$200",
-					"annualNote": "per year, billed once",
+					"annualNote": "per year",
 					"features": [
 						{
 							"type": "check",
@@ -91,11 +94,6 @@
 									{
 										"text": "Third feature"
 									}
-								],
-								[
-									{
-										"text": "Fourth feature"
-									}
 								]
 							]
 						}
@@ -111,10 +109,10 @@
 					"name": "Third plan",
 					"description": "A sentence or two about the third plan.",
 					"badge": "",
-					"monthlyPrice": "$40",
-					"monthlyNote": "per month",
-					"annualPrice": "$400",
-					"annualNote": "per year, billed once",
+					"monthlyPrice": "By quote",
+					"monthlyNote": "",
+					"annualPrice": "By quote",
+					"annualNote": "",
 					"features": [
 						{
 							"type": "check",
@@ -146,12 +144,12 @@
 				{
 					"id": "item-4",
 					"name": "Fourth plan",
-					"description": "A sentence or two about the first plan.",
+					"description": "A sentence or two about the fourth plan.",
 					"badge": "",
-					"monthlyPrice": "$10",
+					"monthlyPrice": "$40",
 					"monthlyNote": "per month",
-					"annualPrice": "$100",
-					"annualNote": "per year, billed once",
+					"annualPrice": "$400",
+					"annualNote": "per year",
 					"features": [
 						{
 							"type": "check",
@@ -183,12 +181,12 @@
 				{
 					"id": "item-5",
 					"name": "Fifth plan",
-					"description": "A sentence or two about the second plan.",
-					"badge": "Recommended",
-					"monthlyPrice": "$20",
+					"description": "A sentence or two about the fifth plan.",
+					"badge": "",
+					"monthlyPrice": "$50",
 					"monthlyNote": "per month",
-					"annualPrice": "$200",
-					"annualNote": "per year, billed once",
+					"annualPrice": "$500",
+					"annualNote": "per year",
 					"features": [
 						{
 							"type": "check",
@@ -207,11 +205,6 @@
 									{
 										"text": "Third feature"
 									}
-								],
-								[
-									{
-										"text": "Fourth feature"
-									}
 								]
 							]
 						}
@@ -225,12 +218,12 @@
 				{
 					"id": "item-6",
 					"name": "Sixth plan",
-					"description": "A sentence or two about the third plan.",
+					"description": "A sentence or two about the sixth plan.",
 					"badge": "",
-					"monthlyPrice": "$40",
+					"monthlyPrice": "$60",
 					"monthlyNote": "per month",
-					"annualPrice": "$400",
-					"annualNote": "per year, billed once",
+					"annualPrice": "$600",
+					"annualNote": "per year",
 					"features": [
 						{
 							"type": "check",
@@ -273,7 +266,7 @@
 					"monthlyPrice": "$10",
 					"monthlyNote": "per month",
 					"annualPrice": "$100",
-					"annualNote": "per year, billed once",
+					"annualNote": "per year",
 					"features": [
 						{
 							"type": "check",
@@ -307,6 +300,7 @@
 	},
 	"empty": {
 		"props": {
+			"eyebrow": "",
 			"lead": "",
 			"plans": []
 		}

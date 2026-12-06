@@ -20,7 +20,7 @@
 					]
 				},
 				{
-					"type": "bullet",
+					"type": "ul",
 					"items": [
 						[
 							{
@@ -72,15 +72,15 @@
 				},
 				{
 					"id": "item-4",
-					"text": "First point worth checking off"
+					"text": "Fourth point worth checking off"
 				},
 				{
 					"id": "item-5",
-					"text": "Second point worth checking off"
+					"text": "Fifth point worth checking off"
 				},
 				{
 					"id": "item-6",
-					"text": "Third point worth checking off"
+					"text": "Sixth point worth checking off"
 				}
 			]
 		}

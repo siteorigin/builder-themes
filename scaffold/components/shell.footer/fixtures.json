@@ -1,94 +1,110 @@
 {
-	"long-copy": {
+	"full": {
 		"props": {
-			"siteName": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"tagline": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"linksHeading": "Pages",
+			"links2Heading": "More pages",
+			"links3Heading": "Help",
+			"links4Heading": "Policies",
+			"links": [
+				{ "id": "l1", "label": "About", "link": { "type": "url", "target": "https://example.com/about" }, "column": "1" },
+				{ "id": "l2", "label": "Services", "link": { "type": "url", "target": "https://example.com/services" }, "column": "1" },
+				{ "id": "l3", "label": "Work", "link": { "type": "url", "target": "https://example.com/work" }, "column": "1" },
+				{ "id": "l4", "label": "News", "link": { "type": "url", "target": "https://example.com/news" }, "column": "2" },
+				{ "id": "l5", "label": "Events", "link": { "type": "url", "target": "https://example.com/events" }, "column": "2" },
+				{ "id": "l6", "label": "Questions", "link": { "type": "url", "target": "https://example.com/questions" }, "column": "3" },
+				{ "id": "l7", "label": "Contact", "link": { "type": "url", "target": "https://example.com/contact" }, "column": "3" },
+				{ "id": "l8", "label": "Accessibility", "link": { "type": "url", "target": "https://example.com/accessibility" }, "column": "4" }
+			],
 			"contact": [
-				{
-					"id": "item-1",
-					"label": "hello@example.com",
-					"link": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-2",
-					"label": "+1 555 0134",
-					"link": {
-						"type": "tel",
-						"target": "+15550134"
-					}
-				},
-				{
-					"id": "item-3",
-					"label": "Street address, Town",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"label": "hello@example.com",
-					"link": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-5",
-					"label": "+1 555 0134",
-					"link": {
-						"type": "tel",
-						"target": "+15550134"
-					}
-				},
-				{
-					"id": "item-6",
-					"label": "Street address, Town",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-7",
-					"label": "hello@example.com",
-					"link": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-8",
-					"label": "+1 555 0134",
-					"link": {
-						"type": "tel",
-						"target": "+15550134"
-					}
-				}
+				{ "id": "c1", "label": "hello@example.com", "link": { "type": "email", "target": "hello@example.com" } },
+				{ "id": "c2", "label": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+				{ "id": "c3", "label": "Street address, Town", "link": { "type": "none", "target": "" } }
+			],
+			"legal": [
+				{ "id": "p1", "label": "Privacy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+				{ "id": "p2", "label": "Terms", "link": { "type": "url", "target": "https://example.com/terms" } },
+				{ "id": "p3", "label": "Cookies", "link": { "type": "url", "target": "https://example.com/cookies" } }
+			],
+			"social": [
+				{ "id": "s1", "icon": "instagram", "label": "Site name on Instagram", "link": { "type": "url", "target": "https://www.instagram.com/" } },
+				{ "id": "s2", "icon": "facebook", "label": "Site name on Facebook", "link": { "type": "url", "target": "https://www.facebook.com/" } },
+				{ "id": "s3", "icon": "linkedin", "label": "Site name on LinkedIn", "link": { "type": "url", "target": "https://www.linkedin.com/" } }
 			]
 		}
 	},
-	"one-item": {
+	"light": {
+		"variants": { "tone": "light" },
 		"props": {
-			"contact": [
-				{
-					"id": "item-1",
-					"label": "hello@example.com",
-					"link": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				}
+			"links": [
+				{ "id": "l1", "label": "About", "link": { "type": "url", "target": "https://example.com/about" } },
+				{ "id": "l2", "label": "Services", "link": { "type": "url", "target": "https://example.com/services" } },
+				{ "id": "l3", "label": "Contact", "link": { "type": "url", "target": "https://example.com/contact" } }
+			],
+			"legal": [{ "id": "p1", "label": "Privacy", "link": { "type": "url", "target": "https://example.com/privacy" } }]
+		}
+	},
+	"one-row": {
+		"variants": { "layout": "minimal" },
+		"props": {
+			"linksHeading": "Pages",
+			"links2Heading": "More pages",
+			"links": [
+				{ "id": "l1", "label": "About", "link": { "type": "url", "target": "https://example.com/about" }, "column": "1" },
+				{ "id": "l2", "label": "Services", "link": { "type": "url", "target": "https://example.com/services" }, "column": "2" },
+				{ "id": "l3", "label": "Work", "link": { "type": "url", "target": "https://example.com/work" }, "column": "1" },
+				{ "id": "l4", "label": "Contact", "link": { "type": "url", "target": "https://example.com/contact" }, "column": "2" }
+			],
+			"legal": [
+				{ "id": "p1", "label": "Privacy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+				{ "id": "p2", "label": "Terms", "link": { "type": "url", "target": "https://example.com/terms" } }
 			]
+		}
+	},
+	"current-page": {
+		"props": {
+			"links": [
+				{ "id": "l1", "label": "This page", "link": { "type": "page", "target": "pg_capture1" } },
+				{ "id": "l2", "label": "Another page", "link": { "type": "url", "target": "https://example.com/another" } }
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"siteName": "A much longer site name that runs over two lines on a phone",
+			"tagline": "A longer passage that runs to three or four sentences, to show how the footer holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"linksHeading": "A longer column heading that wraps",
+			"contactHeading": "A longer heading for the contact details",
+			"links": [
+				{ "id": "l1", "label": "A longer link label that runs past the width of a narrow column", "link": { "type": "url", "target": "https://example.com/one" } },
+				{ "id": "l2", "label": "Another long link label, to show how two of them stack", "link": { "type": "url", "target": "https://example.com/two" } }
+			],
+			"contact": [
+				{ "id": "c1", "label": "a-much-longer-address@an-example-domain.example.com", "link": { "type": "email", "target": "a-much-longer-address@an-example-domain.example.com" } },
+				{ "id": "c2", "label": "Building name, a longer street address, District, Town, Postcode", "link": { "type": "none", "target": "" } }
+			],
+			"copyright": "© {year} A much longer site name that runs over two lines on a phone. All rights reserved.",
+			"legal": [
+				{ "id": "p1", "label": "A longer policy link label", "link": { "type": "url", "target": "https://example.com/policy" } }
+			]
+		}
+	},
+	"one-of-each": {
+		"props": {
+			"links": [{ "id": "l1", "label": "About", "link": { "type": "url", "target": "https://example.com/about" } }],
+			"contact": [{ "id": "c1", "label": "hello@example.com", "link": { "type": "email", "target": "hello@example.com" } }],
+			"legal": [{ "id": "p1", "label": "Privacy", "link": { "type": "url", "target": "https://example.com/privacy" } }],
+			"social": [{ "id": "s1", "icon": "instagram", "label": "Site name on Instagram", "link": { "type": "url", "target": "https://www.instagram.com/" } }]
 		}
 	},
 	"empty": {
 		"props": {
 			"tagline": "",
-			"contact": []
+			"linksHeading": "",
+			"contactHeading": "",
+			"links": [],
+			"contact": [],
+			"legal": [],
+			"social": []
 		}
 	}
 }

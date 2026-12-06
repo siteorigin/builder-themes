@@ -126,7 +126,7 @@
 					"label": "Settle in"
 				}
 			],
-			"description": "How the images come in the first time they scroll into view. Settle in fades each one in while it eases to its size inside its frame, one after another when several come into view together. Images already on screen when the page opens simply show."
+			"description": "How the images come in the first time they scroll into view. Settle in brings each one in, one after another when several come into view together. Images already on screen when the page opens simply show."
 		}
 	},
 	"parts": {

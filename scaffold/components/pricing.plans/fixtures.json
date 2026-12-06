@@ -1,14 +1,17 @@
 {
 	"long-copy": {
 		"props": {
+			"eyebrow": "Short label",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"plans": [
 				{
 					"id": "item-1",
 					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"pricePrefix": "From",
 					"price": "$20",
 					"period": "per month",
+					"priceNote": "plus tax",
 					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 					"badge": "",
 					"features": [
@@ -29,7 +32,7 @@
 							]
 						},
 						{
-							"type": "bullet",
+							"type": "ul",
 							"items": [
 								[
 									{
@@ -65,8 +68,10 @@
 				{
 					"id": "item-2",
 					"name": "Second plan",
+					"pricePrefix": "",
 					"price": "$40",
 					"period": "per month",
+					"priceNote": "",
 					"description": "A sentence or two about the second plan.",
 					"badge": "Recommended",
 					"features": [
@@ -87,11 +92,6 @@
 									{
 										"text": "Third feature"
 									}
-								],
-								[
-									{
-										"text": "Fourth feature"
-									}
 								]
 							]
 						}
@@ -105,8 +105,10 @@
 				{
 					"id": "item-3",
 					"name": "Third plan",
+					"pricePrefix": "",
 					"price": "By quote",
 					"period": "",
+					"priceNote": "",
 					"description": "A sentence or two about the third plan.",
 					"badge": "",
 					"features": [
@@ -140,9 +142,11 @@
 				{
 					"id": "item-4",
 					"name": "Fourth plan",
-					"price": "$20",
+					"pricePrefix": "",
+					"price": "$80",
 					"period": "per month",
-					"description": "A sentence or two about the first plan.",
+					"priceNote": "",
+					"description": "A sentence or two about the fourth plan.",
 					"badge": "",
 					"features": [
 						{
@@ -175,10 +179,12 @@
 				{
 					"id": "item-5",
 					"name": "Fifth plan",
-					"price": "$40",
+					"pricePrefix": "",
+					"price": "$100",
 					"period": "per month",
-					"description": "A sentence or two about the second plan.",
-					"badge": "Recommended",
+					"priceNote": "",
+					"description": "A sentence or two about the fifth plan.",
+					"badge": "",
 					"features": [
 						{
 							"type": "check",
@@ -197,11 +203,6 @@
 									{
 										"text": "Third feature"
 									}
-								],
-								[
-									{
-										"text": "Fourth feature"
-									}
 								]
 							]
 						}
@@ -215,9 +216,11 @@
 				{
 					"id": "item-6",
 					"name": "Sixth plan",
-					"price": "By quote",
-					"period": "",
-					"description": "A sentence or two about the third plan.",
+					"pricePrefix": "",
+					"price": "$120",
+					"period": "per month",
+					"priceNote": "",
+					"description": "A sentence or two about the sixth plan.",
 					"badge": "",
 					"features": [
 						{
@@ -256,8 +259,10 @@
 				{
 					"id": "item-1",
 					"name": "First plan",
+					"pricePrefix": "",
 					"price": "$20",
 					"period": "per month",
+					"priceNote": "",
 					"description": "A sentence or two about the first plan.",
 					"badge": "",
 					"features": [
@@ -293,6 +298,7 @@
 	},
 	"empty": {
 		"props": {
+			"eyebrow": "",
 			"lead": "",
 			"plans": []
 		}

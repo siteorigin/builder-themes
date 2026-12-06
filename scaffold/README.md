@@ -13,7 +13,8 @@ Each template is Foundation's component **contract** with a **plain rendering**:
 - `<Name>.svelte`: the contract rendered plainly. Semantic markup in document order, every property shown, every part
   on its element, every option a modifier class on the root, the behaviour the contract needs (tabs, a disclosure, the
   forms' services, the store, search, the header's menu) and nothing else: no `<style>` block, no wrappers for a
-  layout, no picture-frame or motion of its own. The theme's base stylesheet still draws the core classes (buttons,
+  layout, no picture-frame or motion of its own (what must stay out of sight, such as the forms' trap field, uses the
+  core `so-visually-hidden`). The theme's base stylesheet still draws the core classes (buttons,
   links, rich text, images, forms, the header's hooks), so the page reads, but it carries none of Foundation's design.
 - `fixtures.json`: review cases with neutral sample text (long copy, one item, a full list, empty values), so
   `npm run capture` has something to show from the start. No sample pictures: a new theme has none.
@@ -26,8 +27,10 @@ keeping the contract or changing it deliberately, and writes its own defaults, f
 - **The contract is Foundation's.** A template's manifest matches Foundation's in everything but default copy, help
   text, examples and description; `tests/scaffold.test.ts` holds every template to it, so a change to a Foundation
   contract changes its template in the same pull request.
-- **Props.** Every property is taken from `$props()` with its manifest default (lists as `[]`, links as `null`, images
-  as `{ src: null, alt: '' }`), then each axis's `variant_<axis>` prop, then the editor's props the component uses:
+- **Props.** Every property is taken from `$props()` with its manifest default (an empty list as `[]`, links as
+  `null`, images as `{ src: null, alt: '' }`; a list whose manifest default has items takes none, as the Builder's code
+  check asks for the manifest's own default or none), then each axis's `variant_<axis>` prop, then the editor's props
+  the component uses:
   `so_text`, `so_o`, `so_oi` (a part repeated per item), `so_px` (a part with parallax), `so_id`, `so_appear` and
   `so_stagger` (a section), `so_eager` (an opening picture), and `class`.
 - **Root.** A section is a `<section>` with its block name, `so-section`, `<block>--<axis>-<option>` for every axis,

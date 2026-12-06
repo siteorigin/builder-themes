@@ -77,7 +77,7 @@
 				{
 					"id": "item-6",
 					"title": "Sixth card",
-					"description": "A sentence or two about the first card.",
+					"description": "A sentence or two about the sixth card.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -91,7 +91,7 @@
 				{
 					"id": "item-7",
 					"title": "Seventh card",
-					"description": "A sentence or two about the second card.",
+					"description": "A sentence or two about the seventh card.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -105,7 +105,7 @@
 				{
 					"id": "item-8",
 					"title": "Eighth card",
-					"description": "A sentence or two about the third card.",
+					"description": "A sentence or two about the eighth card.",
 					"image": {
 						"assetId": null,
 						"alt": ""
