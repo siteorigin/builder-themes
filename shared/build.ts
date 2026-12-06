@@ -1,0 +1,77 @@
+/**
+ * Building themes into the release folders SiteOrigin Builder loads (scripts/build.ts is the command). Each theme is
+ * built on its own: one that fails is reported by its ID (and the component at fault, when there is one) and the
+ * rest still build, so one run lists every broken theme.
+ */
+import { renameSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import type { AuthoredPack } from '@catalogue/pack';
+import { writeRelease } from '@builder/main/packs/build';
+import { loadPackDir } from '@builder/main/packs/loader';
+import { releaseFailure, releaseOf } from './release';
+import { releasePreviews } from './previews';
+
+export interface BuildOptions {
+  /** Where the themes' sources (fonts, sample pictures) are read from: the repository. */
+  root: string;
+  /** Where `packs/` and `packs-dev/` are written. */
+  out: string;
+  /** Draw thumbnails (into `<root>/.tmp/pack-previews`); `require` fails rather than build without them. */
+  previews?: { require: boolean };
+  log?: (line: string) => void;
+  error?: (line: string) => void;
+}
+
+/** A theme that did not build, and why, in one line that names it (and the component at fault). */
+export interface BuildFailure {
+  theme: string;
+  failure: string;
+}
+
+/** Every theme built, each failure caught and returned. */
+export async function buildThemes(themes: AuthoredPack[], options: BuildOptions): Promise<BuildFailure[]> {
+  const log = options.log ?? console.log;
+  const failures: BuildFailure[] = [];
+  for (const authored of themes) {
+    try {
+      log(await buildTheme(authored, options));
+    } catch (e) {
+      const failure = { theme: authored.id, failure: releaseFailure(authored, e) };
+      failures.push(failure);
+      // Reported as it happens, so a later theme that hangs cannot hide it.
+      (options.error ?? console.error)(`✗ ${failure.failure}`);
+    }
+  }
+  return failures;
+}
+
+/** A failure as a GitHub Actions error annotation, so a red check names the theme on the pull request itself. */
+export function annotation({ theme, failure }: BuildFailure): string {
+  const escape = (s: string, extra = false) => {
+    const out = s.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+    return extra ? out.replace(/:/g, '%3A').replace(/,/g, '%2C') : out;
+  };
+  return `::error title=${escape(`${theme} release`, true)}::${escape(failure)}`;
+}
+
+async function buildTheme(authored: AuthoredPack, { root, out, previews: drawing }: BuildOptions): Promise<string> {
+  const release = await releaseOf(authored, root);
+  const { pack, files, bytes: media } = release;
+  const { previews, bytes: thumbs, drawn } = drawing
+    ? await releasePreviews(release, join(root, '.tmp', 'pack-previews'), drawing)
+    : { previews: undefined, bytes: new Map<string, Buffer>(), drawn: 0 };
+  const dir = join(out, authored.devOnly ? 'packs-dev' : 'packs');
+  // Named after the pack, as the loader requires, inside a folder the app skips.
+  const stage = join(dir, '.staging', pack.id);
+  const bytes = new Map([...media, ...thumbs]);
+  const digest = writeRelease(stage, { ...pack, ...(previews ? { previews } : {}) }, files, bytes);
+  // The release must load exactly as the app will load it, or it is not put in place.
+  await loadPackDir(stage, { dir, source: 'bundled' }).catch((e: Error) => {
+    rmSync(stage, { recursive: true, force: true });
+    throw new Error(`the release does not load: ${e.message}`);
+  });
+  rmSync(join(dir, pack.id), { recursive: true, force: true });
+  renameSync(stage, join(dir, pack.id));
+  rmSync(join(dir, '.staging'), { recursive: true, force: true });
+  return `${pack.id} ${pack.version}: ${files.size} font files, ${media.size} sample pictures, ${thumbs.size} previews (${drawn} drawn), digest ${digest.slice(0, 12)}`;
+}

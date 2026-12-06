@@ -78,7 +78,7 @@ docs/
   Builder's generated `../runtime/*`, never from another theme.
 - `shared/` holds what the themes' build and this repository's tooling share: the theme contract
   (`core-contract.ts`) and its checks (`portability.ts`), the component folder loader (`components.ts`), fixture
-  lookup (`fixtures.ts`), the scaffolding (`scaffold.ts`) and the foundations sheet (`foundations-sheet.ts`). Nothing in it reaches a release except through a theme's
+  lookup (`fixtures.ts`), the release build (`release.ts`, `build.ts`), the scaffolding (`scaffold.ts`) and the foundations sheet (`foundations-sheet.ts`). Nothing in it reaches a release except through a theme's
   own definitions.
 - The content folders (`layouts/` … `media/`) hold the theme's content in the Builder's pack format, gathered in
   the theme's `content.ts`. `docs/CONTENT.md`: **how content is written** (placing components, placeholders, kits,
@@ -134,6 +134,11 @@ npm test
 `npm run build` writes `dist/packs/<id>/` (`dist/packs-dev/<id>/` for the fixture). The Builder does not read
 `dist/`: its `npm run build:packs` builds `BUNDLED_THEMES` from a committed, pushed commit of this repository and
 records that commit in its `resources/packs.lock.json`.
+
+CI (`.github/workflows/ci.yml`) runs `npm run typecheck`, `npm test` and `npm run build:fast` on every push to a pull
+request, as one check, `Check`, on Linux and Node 24. It fetches only the `builder` submodule and uses no secrets. A red
+run names the theme, and the component when one is at fault: tests carry them in their names, and the build reports
+each failing theme and keeps building the rest.
 
 ## Making a theme
 

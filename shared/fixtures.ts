@@ -3,8 +3,9 @@
  * `themes/<theme>/components/<componentId>/fixtures.json` (`{ "<name>": { "props": {...}, "variants": {...} } }`;
  * scripts/capture.ts documents every field). Each theme owns its components' fixtures.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { readJson } from './components';
 
 /**
  * The folder a theme's component is authored in: the theme's own, or, for a theme that adopts another's components
@@ -22,5 +23,5 @@ export function componentFolder(root: string, themeId: string, componentId: stri
 export function loadFixtures<T = Record<string, unknown>>(root: string, themeId: string, componentId: string, adoptsFrom?: string): Record<string, T> {
   const dir = componentFolder(root, themeId, componentId, adoptsFrom);
   const file = dir && join(dir, 'fixtures.json');
-  return file && existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Record<string, T>) : {};
+  return file && existsSync(file) ? (readJson(file) as Record<string, T>) : {};
 }

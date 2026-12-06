@@ -19,3 +19,17 @@ export async function releaseOf(authored: AuthoredPack, root: string): Promise<{
   const { media, bytes } = await buildPackMedia(authored);
   return { pack: { ...pack, ...(media.length ? { media } : {}) }, files, bytes };
 }
+
+/**
+ * A release failure as one line that names the theme and, when the fault is in one component, that component: the
+ * loader reports a malformed component by its place in the list (`components.12.properties…`), which is turned into
+ * its ID, so a red build says where to look.
+ */
+export function releaseFailure(authored: AuthoredPack, error: unknown): string {
+  const message = error instanceof Error ? error.message : String(error);
+  const named = message.replace(/(?<=malformed at )components\.(\d+)\b/, (at, index: string) => {
+    const componentId = authored.components[Number(index)]?.componentId;
+    return componentId ? `${at} (${componentId})` : at;
+  });
+  return `${authored.id}: ${named}`;
+}
