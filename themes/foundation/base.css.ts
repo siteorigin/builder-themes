@@ -128,7 +128,7 @@ p { text-wrap: pretty; }
 :root:is(:lang(zh), :lang(ja), :lang(ko)) { --so-text-body-line-height: 1.75; --so-text-lead-line-height: 1.75; }
 :is(:lang(zh), :lang(ja), :lang(ko)) p { line-break: strict; }
 /* Japanese headings break between phrases where the browser can find them, so a particle never starts a line. */
-:lang(ja) :is(h1, h2, h3, h4, h5, h6) { word-break: auto-phrase; }
+:lang(ja) :is(h1, h2, h3, h4, h5, h6, p) { word-break: auto-phrase; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -310,12 +310,11 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-img { width: 100%; height: auto; object-fit: cover; }
 .so-img--placeholder {
   display: grid; place-items: center; width: 100%; min-height: 160px; aspect-ratio: 4 / 3;
-  background:
-    radial-gradient(120% 80% at 20% 10%, color-mix(in srgb, var(--so-color-brand) 18%, transparent), transparent 60%),
-    radial-gradient(90% 70% at 90% 100%, color-mix(in srgb, var(--so-color-accent) 22%, transparent), transparent 60%),
-    var(--so-color-surface-alt);
-  /* The unset picture's mark reads at 3:1 or better on every tone: the ink of a dark or brand ground, else the text's. */
-  color: color-mix(in srgb, var(--so-surface-ink, var(--so-color-text)) 60%, transparent);
+  /* A quiet frame with its own ground and ink: muted on the soft ground (a checked pair), or on a dark or brand section
+     that section's ink on its own ground, lightly tinted, so it neither vanishes nor outshines the section. */
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  background: color-mix(in srgb, var(--so-surface-ink, var(--so-color-surface-alt)) 8%, var(--so-surface-ink-text, var(--so-color-surface-alt)));
+  color: var(--so-surface-ink, var(--so-color-muted));
 }
 .so-img--placeholder svg { width: 36px; height: 36px; }
 

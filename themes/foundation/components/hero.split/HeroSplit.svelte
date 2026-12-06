@@ -157,14 +157,16 @@
 		width: 100%;
 	}
 
-	/* The picture sits in a soft frame, a faint tint showing until it loads. */
+	/* The picture sits in a soft frame, a faint tint showing until it loads. An unset one keeps its own ground and ink. */
 	:where(.hero__figure) :global(.hero__media) {
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
 		border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
 		border-radius: var(--so-radius-lg);
-		background: color-mix(in srgb, currentColor 4%, transparent);
 		box-shadow: var(--so-shadow-md);
+	}
+	:where(.hero__figure) :global(.hero__media:not(.so-img--placeholder)) {
+		background: color-mix(in srgb, currentColor 4%, transparent);
 	}
 
 	@media (min-width: 768px) {

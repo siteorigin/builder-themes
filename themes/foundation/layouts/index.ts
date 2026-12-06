@@ -37,9 +37,17 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
   ]),
   pageLayout({ id: 'about', name: 'About', description: 'An introduction, the story beside a picture, and the team.', category: 'about', tags: ['about', 'story', 'team', 'who we are'] }, (b) => [
     intro(b),
-    // Its button and link would have nowhere to go from the About page itself.
-    b.place('content.media', { eyebrow: 'Our story', actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
-    b.place('team.grid', {}, muted)
+    // Its own story, not Home's: who does what. Its button and link would have nowhere to go from the About page itself.
+    b.place('content.media', {
+      eyebrow: 'Our story',
+      heading: 'Who takes your project from sketch to site',
+      body: ['One designer leads each project from the first visit to the last delivery. A project manager runs the build, and an interior designer chooses and orders every material and piece of furniture.'],
+      points: [{ text: 'The same designer from first visit to handover' }, { text: 'A short update every Friday while the work is on' }, { text: 'Every supplier and price agreed in writing' }],
+      image: sampleImage('studio'),
+      actionLabel: '',
+      linkLabel: ''
+    }, { variant: { layout: 'media-end' } }),
+    b.place('team.grid', { lead: 'Three people, each looking after one part of your project.', people: defaultItems('team.grid', 'people', (_person, i) => ({ portrait: sampleImage(`person-${i + 1}`, ['Portrait of Hannah Wells', 'Portrait of Marcus Lee', 'Portrait of Sofia Alvarez'][i]) })) }, muted)
   ]),
   pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, the ways to get in touch, and a contact form.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry'] }, (b) => [
     intro(b),
@@ -55,11 +63,20 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
 
   // Home pages.
-  pageLayout({ id: 'home-studio', name: 'Home: studio', description: 'A split hero with a picture, services, the story beside a picture, what clients say and a call to action.', category: 'home', tags: ['home', 'studio', 'agency', 'business'] }, (b) => [
+  pageLayout({ id: 'home-studio', name: 'Home: studio', description: 'A split hero with a picture, services on a soft band, the approach beside a picture, what a client takes away and a call to action.', category: 'home', tags: ['home', 'studio', 'agency', 'business'] }, (b) => [
     b.place('hero.split', { ...heroLinks, image: sampleImage('hero') }),
-    b.place('features.grid'),
+    b.place('features.grid', {}, muted),
     b.place('content.media', { image: sampleImage('studio'), ...mediaLinks }, { variant: { layout: 'media-end' } }),
-    b.place('testimonials.grid'),
+    // What the client is left holding, said plainly: a new site has no clients' words to quote yet.
+    b.place('content.text', {
+      eyebrow: 'What you get',
+      heading: 'What you will have in hand',
+      body: [
+        '**A written brief.** After the first visit: the rooms, what to keep, what to change and an honest budget range.',
+        '**Drawings a builder can price.** Plans, elevations and a schedule of finishes, yours to keep whoever builds it.',
+        '**A note every Friday.** While the work is on: what was done, what comes next and anything that needs your say.'
+      ]
+    }, muted),
     b.place('cta.banner', ctaLinks)
   ]),
   pageLayout({ id: 'home-centered', name: 'Home: centred', description: 'A centred hero on the brand colour, the names you work with, highlights in a bento grid, the numbers, questions and a call to action.', category: 'home', tags: ['home', 'landing', 'centred', 'bold'] }, (b) => [
@@ -91,7 +108,13 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'process', name: 'How we work', description: 'An introduction, the steps of the work with a picture for each, the questions people ask and a call to action.', category: 'services', tags: ['process', 'how it works', 'method', 'steps'] }, (b) => [
     intro(b),
     b.place('content.steps', { actionLabel: 'Book a home visit', actionLink: pageLink('contact') }),
-    b.place('content.steps-media', {}, muted),
+    // What the client sees at each stage, each with its picture, so it says something the four steps above do not.
+    b.place('content.steps-media', {
+      eyebrow: 'Along the way',
+      heading: 'What you will review at each stage',
+      lead: 'Three stages, each ending with something on paper or in the room for you to check.',
+      steps: defaultItems('content.steps-media', 'steps', (_step, i) => ({ image: sampleImage(['studio', 'kitchen', 'dining'][i], ['Drawings and material samples spread across a studio table', 'A kitchen with timber cabinets and a stone worktop', 'A finished dining room beside a tall window'][i]) }))
+    }, muted),
     b.place('faq.list'),
     b.place('cta.banner', ctaLinks, dark)
   ]),
@@ -111,7 +134,13 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
         { image: sampleImage('dining'), caption: 'Dining room', action: 'image' }
       ]
     }),
-    b.place('features.alternating', { items: defaultItems('features.alternating', 'items', (_item, i) => (i === 0 ? { linkLabel: 'What the visit covers', link: pageLink('services') } : {})) }, muted),
+    // Two of the stages, each beside a picture the gallery above does not already show.
+    b.place('features.alternating', {
+      items: defaultItems('features.alternating', 'items', (_item, i) => ({
+        image: sampleImage(['hero', 'studio'][i] ?? 'hero', ['A bright living room with oak furniture and linen curtains', 'Drawings and material samples spread across a studio table'][i] ?? ''),
+        ...(i === 0 ? { linkLabel: 'What the visit covers', link: pageLink('services') } : {})
+      })).slice(0, 2)
+    }, muted),
     b.place('cta.banner', ctaLinks)
   ]),
   pageLayout({ id: 'legal', name: 'Policy', description: 'A plain page for a privacy policy, terms or another policy: the title and the text in one reading column.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal', 'cookies'] }, (b) => [

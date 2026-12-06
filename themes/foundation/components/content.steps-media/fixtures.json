@@ -1,0 +1,206 @@
+{
+  "photos": {
+    "props": {
+      "eyebrow": "Along the way",
+      "heading": "What you will review at each stage",
+      "lead": "Three stages, each ending with something on paper or in the room for you to check.",
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": {
+            "assetId": "@media:studio",
+            "alt": "Drawings and material samples spread across a studio table"
+          }
+        },
+        {
+          "title": "Design the details",
+          "description": "Layouts, materials and finishes take shape through a few focused reviews, so nothing surprises you later.",
+          "image": {
+            "assetId": "@media:kitchen",
+            "alt": "A kitchen with timber cabinets and a stone worktop"
+          }
+        },
+        {
+          "title": "Build and hand over",
+          "description": "The trades build it while we keep you informed, then we walk you through every finished detail.",
+          "image": {
+            "assetId": "@media:dining",
+            "alt": "A finished dining room beside a tall window"
+          }
+        }
+      ]
+    }
+  },
+  "two-steps-media-first-inverse": {
+    "props": {
+      "eyebrow": "Along the way",
+      "heading": "What you will review at each stage",
+      "lead": "",
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": {
+            "assetId": "@media:studio",
+            "alt": "Drawings and material samples spread across a studio table"
+          }
+        },
+        {
+          "title": "Design the details",
+          "description": "Layouts, materials and finishes take shape through a few focused reviews, so nothing surprises you later.",
+          "image": {
+            "assetId": "@media:kitchen",
+            "alt": "A kitchen with timber cabinets and a stone worktop"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "media-first",
+      "tone": "inverse"
+    }
+  },
+  "five-steps": {
+    "props": {
+      "eyebrow": "A whole house",
+      "heading": "One room at a time, in this order",
+      "lead": "So the house stays livable while the work moves through it.",
+      "steps": [
+        {
+          "title": "The kitchen first",
+          "description": "The room with the most trades in it, done while the weather is dry.",
+          "image": {
+            "assetId": "@media:kitchen",
+            "alt": "A kitchen with timber cabinets and a stone worktop"
+          }
+        },
+        {
+          "title": "Then the dining room",
+          "description": "Next door, so the kitchen can spill into it while it settles.",
+          "image": {
+            "assetId": "@media:dining",
+            "alt": "A dining table set beside a tall window"
+          }
+        },
+        {
+          "title": "The living room",
+          "description": "New flooring and lighting, the furniture moved in last.",
+          "image": {
+            "assetId": "@media:hero",
+            "alt": "A bright living room with oak furniture and linen curtains"
+          }
+        },
+        {
+          "title": "The bedroom",
+          "description": "Quiet work: paint, curtains and a built-in wardrobe.",
+          "image": {
+            "assetId": "@media:bedroom",
+            "alt": "A quiet bedroom with soft morning light"
+          }
+        },
+        {
+          "title": "A reading corner to finish",
+          "description": "Shelves and a chair in the space left over on the landing.",
+          "image": {
+            "assetId": "@media:reading",
+            "alt": "A reading corner with an armchair and shelves of books"
+          }
+        }
+      ]
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Commissioning a piece of furniture from the workshop",
+      "heading": "How a made-to-measure dining table goes from a conversation in the showroom to your kitchen",
+      "lead": "Every table is made to order in our own workshop, so the process takes a few weeks and you can change your mind about the timber, the finish and the size until the wood is cut.",
+      "steps": [
+        {
+          "title": "Choose the timber, the size and the shape of the legs with a maker in the showroom",
+          "description": "Bring the measurements of the room and a photograph if you can. We draw the table to scale while you are there and agree a price before you leave, with nothing to pay until you approve the drawing.",
+          "image": {
+            "assetId": "@media:studio",
+            "alt": "Drawings and material samples spread across a studio table"
+          }
+        },
+        {
+          "title": "Approve the drawing",
+          "description": "A finished drawing by email within the week, with the timber and finish named.",
+          "image": {
+            "assetId": "@media:dining",
+            "alt": "A dining table set beside a tall window"
+          }
+        }
+      ]
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "على طول الطريق",
+      "heading": "ما الذي تراجعه في كل مرحلة",
+      "lead": "ثلاث مراحل، تنتهي كل منها بشيء على الورق أو في الغرفة لتتحقق منه.",
+      "steps": [
+        {
+          "title": "نخطط معًا",
+          "description": "نتجول في الغرف معك، ونتفق على الأولويات والميزانية، ونضع جدولًا زمنيًا يفهمه الجميع.",
+          "image": {
+            "assetId": "@media:studio",
+            "alt": "رسومات وعينات مواد على طاولة الاستوديو"
+          }
+        },
+        {
+          "title": "نصمم التفاصيل",
+          "description": "تتشكل المخططات والمواد والتشطيبات عبر مراجعات قليلة مركزة.",
+          "image": {
+            "assetId": "@media:kitchen",
+            "alt": "مطبخ بخزائن خشبية وسطح حجري"
+          }
+        },
+        {
+          "title": "نبني ونسلّم",
+          "description": "يبني الحرفيون بينما نبقيك على اطلاع، ثم نطلعك على كل تفصيل مكتمل.",
+          "image": {
+            "assetId": "@media:dining",
+            "alt": "غرفة طعام مكتملة بجانب نافذة طويلة"
+          }
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "進め方",
+      "heading": "各段階でご確認いただくもの",
+      "lead": "三つの段階のそれぞれで、図面や実物を見てご確認いただけます。",
+      "steps": [
+        {
+          "title": "一緒に計画する",
+          "description": "お部屋を一緒に見て回り、優先順位とご予算を決め、誰にでもわかる工程表をつくります。",
+          "image": {
+            "assetId": "@media:studio",
+            "alt": "スタジオの机に広げた図面と素材サンプル"
+          }
+        },
+        {
+          "title": "細部を設計する",
+          "description": "間取り、素材、仕上げを、数回の打ち合わせで形にしていきます。",
+          "image": {
+            "assetId": "@media:kitchen",
+            "alt": "木の収納と石の天板のキッチン"
+          }
+        },
+        {
+          "title": "施工と引き渡し",
+          "description": "職人が施工する間も進み具合をお知らせし、完成したら細部まで一緒に確認します。",
+          "image": {
+            "assetId": "@media:dining",
+            "alt": "背の高い窓のそばのダイニング"
+          }
+        }
+      ]
+    }
+  }
+}

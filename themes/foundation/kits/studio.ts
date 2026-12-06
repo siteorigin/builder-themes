@@ -17,11 +17,21 @@ export const STUDIO_KIT: SiteKit = siteKit(
       kitPage({ key: 'work', title: 'Work', route: '/work/', layout: 'portfolio', description: 'Selected projects by {siteName}.' }),
       kitPage({ key: 'process', title: 'Process', route: '/process/', layout: 'process', description: 'How {siteName} takes a project from the first conversation to handover.' }),
       kitPage({ key: 'about', title: 'About', route: '/about/', layout: 'about', description: 'The people behind {siteName}.' }),
-      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', layout: 'contact', description: 'Start a project with {siteName}.' })
+      // The Contact layout, opening on the visit every other page's button offers.
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Start a project with {siteName}.' }, (b) => [
+        b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '' }),
+        b.place('contact.details', {
+          eyebrow: '',
+          heading: 'Arrange a consultation',
+          lead: 'Tell us which rooms you are planning and roughly when. The first visit is two hours in your home for a fixed $350, and we reply within two working days to find a date.',
+          actionLabel: 'Email about a visit'
+        }),
+        b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, { variant: { tone: 'muted' } })
+      ])
     ]
   },
   {
     header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Start a project', ctaLink: pageLink('contact') })],
-    footer: (b) => [b.place('shell.footer', { siteName: '{siteName}', tagline: '{siteName} is a design studio.', copyright: '© {year} {siteName}.' })]
+    footer: (b) => [b.place('shell.footer', { siteName: '{siteName}', tagline: 'Interior design, space planning and furnishing for homes and small workplaces.', copyright: '© {year} {siteName}.' })]
   }
 );
