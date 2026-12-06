@@ -14,6 +14,7 @@
 		heading = 'From first sketch to finished room',
 		headingLevel = 'h2',
 		lead = 'Every project moves through the same three stages. Choose one to see what it involves.',
+		tabIcons = true,
 		tabs = [],
 		variant_tone = 'default',
 		so_text,
@@ -66,7 +67,7 @@
 							onclick={() => (chosen = tab.id)}
 							onkeydown={tabKey}
 						>
-							{#if has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}{label(tab, i)}
+							{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}{label(tab, i)}
 						</SoLink>
 					{/each}
 				</div>

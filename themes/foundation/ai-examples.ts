@@ -159,7 +159,7 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     id: 'tabs-showcase-services',
     componentId: 'tabs.showcase',
     keywords: ['tabs', 'tabbed', 'showcase', 'services', 'process', 'stages', 'steps', 'compare', 'options', 'features', 'tour'],
-    description: 'Two to six tabs that each open an image beside a heading, text and an optional action. Each tab: label, icon ("" for none), heading, copy, actionLabel, actionLink, image',
+    description: 'Two to six tabs that each open an image beside a heading, text and an optional action. Each tab: label, icon, heading, copy, actionLabel, actionLink, image',
     props: {
       eyebrow: 'What we offer',
       heading: 'One studio, three ways to work with us',

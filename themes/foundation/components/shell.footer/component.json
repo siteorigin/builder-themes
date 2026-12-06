@@ -213,7 +213,7 @@
 				}
 			},
 			"default": [],
-			"max": 6,
+			"max": 12,
 			"titleField": "label",
 			"description": "Your profiles, as one-colour marks under the tagline."
 		}
