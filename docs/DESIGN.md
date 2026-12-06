@@ -674,10 +674,13 @@ The reviewer applies these before writing the number.
 ### Measurable checks
 
 Each of these can be done to a capture or the component's source, so a claim can be checked
-rather than believed. There is no mechanical lint in this repository yet; until there is, the
-builder runs these by hand before the review and the reviewer does not spend a round
-rediscovering them. `npm run capture` writes `measurements.json` beside the captures: read it
-before claiming overflow, small targets or a height change from a screenshot.
+rather than believed. The builder runs them before the review, so the reviewer does not spend a
+round rediscovering them. `npm run lint:design` reads the ones a component's source can answer
+(the primary count, spacing entropy, weight count, the literal scan, the shadow audit, and the
+hover and motion rules of §3.6 and §3.10), and records each deliberate exception in the
+component's styles with its reason; the rest are read from the captures. `npm run capture`
+writes `measurements.json` beside the captures: read it before claiming overflow, small targets
+or a height change from a screenshot.
 
 - **Squint test.** Blur the 1280 px default capture by 8 px. One element must remain dominant.
 - **Primary count.** Count `SoLink`s with `appearance="primary"` per state. The answer is one.
