@@ -494,6 +494,7 @@
 							href={href(noticeLink)}
 							target={noticeLink.newTab ? '_blank' : undefined}
 							rel={relOf(noticeLink)}
+							data-siteorigin-event={noticeLink.event}
 							onclick={chose}
 							><span class="so-header__notice-link"
 								><span class="so-header__notice-words">{noticeLinkText}</span>&#8288;<svg class="so-header__notice-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
@@ -584,6 +585,7 @@
 					download={download(ctaLink)}
 					target={ctaLink.newTab ? '_blank' : undefined}
 					rel={relOf(ctaLink)}
+					data-siteorigin-event={ctaLink.event}
 					onclick={chose}>{ctaLabel}</a
 				>
 			{/if}
@@ -601,6 +603,7 @@
 		download={download(item.link)}
 		target={item.link?.newTab ? '_blank' : undefined}
 		rel={relOf(item.link)}
+		data-siteorigin-event={item.link?.event}
 		aria-current={isCurrent(item.link) ? 'page' : undefined}
 		onclick={href(item.link) ? chose : undefined}><span class="so-header__label" data-label={item.label}><span class="so-header__label-text">{item.label}</span></span></a
 	>
