@@ -181,7 +181,7 @@
 				}
 			},
 			"default": [],
-			"max": 6,
+			"max": 12,
 			"titleField": "label",
 			"description": "Privacy, terms, cookies and the like, in the small print beside the copyright."
 		},

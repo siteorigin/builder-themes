@@ -85,95 +85,10 @@
 					"sampleDefault": true
 				},
 				"icon": {
-					"type": "enum",
+					"type": "icon",
 					"label": "Tab icon",
 					"default": "",
-					"options": [
-						{
-							"value": "",
-							"label": "None"
-						},
-						{
-							"value": "sparkles",
-							"label": "Sparkles"
-						},
-						{
-							"value": "compass",
-							"label": "Compass"
-						},
-						{
-							"value": "pen-tool",
-							"label": "Pen"
-						},
-						{
-							"value": "ruler",
-							"label": "Ruler"
-						},
-						{
-							"value": "hammer",
-							"label": "Hammer"
-						},
-						{
-							"value": "paintbrush",
-							"label": "Paintbrush"
-						},
-						{
-							"value": "leaf",
-							"label": "Leaf"
-						},
-						{
-							"value": "house",
-							"label": "House"
-						},
-						{
-							"value": "layers",
-							"label": "Layers"
-						},
-						{
-							"value": "lightbulb",
-							"label": "Light bulb"
-						},
-						{
-							"value": "rocket",
-							"label": "Rocket"
-						},
-						{
-							"value": "target",
-							"label": "Target"
-						},
-						{
-							"value": "chart-line",
-							"label": "Chart"
-						},
-						{
-							"value": "shield-check",
-							"label": "Shield"
-						},
-						{
-							"value": "users",
-							"label": "People"
-						},
-						{
-							"value": "calendar",
-							"label": "Calendar"
-						},
-						{
-							"value": "clock",
-							"label": "Clock"
-						},
-						{
-							"value": "camera",
-							"label": "Camera"
-						},
-						{
-							"value": "heart",
-							"label": "Heart"
-						},
-						{
-							"value": "star",
-							"label": "Star"
-						}
-					]
+					"description": "Shown before the tab's label. Leave empty for none."
 				},
 				"heading": {
 					"type": "string",
