@@ -40,3 +40,17 @@
 	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="video__lead">{lead}</p>{/if}
 	<VideoPlayer {url} {title} {poster} {playback} class="video__player" />
 </section>
+
+<style>
+	/*
+	 * The grounds the tone options paint, from the core tokens and at no specificity, so the theme's links and buttons
+	 * read on them. The only styles a plain template has: everything else is the theme's to design.
+	 */
+	:where(.video--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	:where(.video--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+</style>

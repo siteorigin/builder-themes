@@ -49,10 +49,24 @@
 				{@const image = picture(item.image, '(min-width: 1024px) 33vw, 50vw')}
 				<li class={['collection-grid__card', so_o?.card]}>
 					<!-- The title names the link, so the picture beside it is decorative. -->
-					{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{/if}
+					{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{:else}<div class={['collection-grid__image', so_o?.cardImage]}></div>{/if}
 					<a class={['collection-grid__title', so_o?.cardTitle]} href={collectionHref(item.handle)}>{item.title}</a>
 				</li>
 			{/each}
 		</ul>
 	{/if}
 </section>
+
+<style>
+	/*
+	 * The grounds the tone options paint, from the core tokens and at no specificity, so the theme's links and buttons
+	 * read on them. The only styles a plain template has: everything else is the theme's to design.
+	 */
+	:where(.collection-grid--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	:where(.collection-grid--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+</style>

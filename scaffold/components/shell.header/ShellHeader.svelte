@@ -6,13 +6,15 @@
 	 * action. It keeps the contract and carries no design: redesign it in the theme's own language.
 	 *
 	 * It keeps the behaviour the Builder and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
-	 * whose open attribute is its only state: the theme's styles fold the navigation into it on a narrow screen, and
-	 * choosing a link, Escape, or a press or focus outside the header closes it. Each submenu opens from the button
-	 * beside its link, as the disclosure navigation pattern does, and lies open until the script starts. The current
-	 * page's link is marked, Cmd+K or Ctrl+K follows the search link, and a header that stays at the top publishes how
-	 * far down it reaches (--so-header-offset), so links to a section land below it. The so-header classes are hooks:
-	 * the Builder's header script, the Light/Dark switch and Cart button it puts before the menu button in
-	 * .so-header__inner, and the theme's print and scroll rules read them.
+	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
+	 * it. With no styles of its own the header shows its navigation at every width, so the disclosure is hidden: a theme
+	 * that folds the navigation into it on a narrow screen shows it there and hides the navigation while it is closed.
+	 * Each submenu opens from the button beside its link, as the disclosure navigation pattern does, and lies open (its
+	 * button hidden) until the script starts. The current page's link is marked, Cmd+K or Ctrl+K follows the search
+	 * link, and a header that stays at the top publishes how far down it reaches (--so-header-offset), so links to a
+	 * section land below it; Stick to top is the so-header--sticky class, which the theme positions. The so-header
+	 * classes are hooks: the Builder's header script, the Light/Dark switch and Cart button it puts before the menu
+	 * button in .so-header__inner, and the theme's print and scroll rules read them.
 	 */
 	import { onMount, tick } from 'svelte';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
@@ -370,7 +372,7 @@
 		{/if}
 		{#if hasMenu}
 			<!-- The browser says whether the menu is expanded, so the button's name stays the same either way. -->
-			<details class="so-header__menu" bind:this={menu} ontoggle={onMenuToggle}>
+			<details class="so-header__menu" hidden bind:this={menu} ontoggle={onMenuToggle}>
 				<summary class="so-header__toggle" aria-controls="so-site-nav" bind:this={toggle}><span lang={textLang('menu')}>{text().menu}</span></summary>
 			</details>
 			<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
@@ -389,6 +391,7 @@
 									<button
 										type="button"
 										class="so-header__sub-toggle"
+										hidden={!live}
 										aria-expanded={live ? openSub === item.id : undefined}
 										aria-controls={subId(item.id)}
 										onclick={() => (openSub = openSub === item.id ? null : item.id)}

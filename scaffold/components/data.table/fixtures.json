@@ -565,12 +565,34 @@
 			}
 		}
 	},
-	"empty": {
+	"table-only": {
 		"props": {
 			"eyebrow": "",
 			"heading": "",
 			"lead": "",
 			"caption": ""
+		}
+	},
+	"no-rows": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Item"
+					},
+					{
+						"id": "col_when",
+						"label": "When"
+					},
+					{
+						"id": "col_price",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": []
+			}
 		}
 	}
 }

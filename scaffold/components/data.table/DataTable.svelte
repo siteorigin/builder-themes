@@ -39,3 +39,17 @@
 	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="data-table__lead">{lead}</p>{/if}
 	<SoTable {table} {caption} label={has(heading) ? heading.trim() : ''} {rowHeaders} />
 </section>
+
+<style>
+	/*
+	 * The grounds the tone options paint, from the core tokens and at no specificity, so the theme's links and buttons
+	 * read on them. The only styles a plain template has: everything else is the theme's to design.
+	 */
+	:where(.data-table--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	:where(.data-table--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+</style>

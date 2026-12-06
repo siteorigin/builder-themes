@@ -10,6 +10,7 @@
 	 * which the theme hides while scripts run, and the buttons wait for the page's script.
 	 */
 	import { filterCategories, filterKey, has } from '../runtime/util.js';
+	import { rememberSearch } from '../runtime/search-history.js';
 	import { fill, visitorText } from '../runtime/visitor-text.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -40,11 +41,25 @@
 	const filtering = $derived(categories.length > 1);
 	const active = $derived(filtering && categories.some((c) => c.key === chosen) ? chosen : null);
 	const shown = $derived(active === null ? cards.length : cards.filter((item) => filterKey(item.group) === active).length);
+	// Back and Forward bring the category back as the visitor left it in that history entry; a fresh visit begins at All.
+	function remember(bar) {
+		return rememberSearch(bar, {
+			capture: () => ({ category: chosen }),
+			restore: (saved) => {
+				chosen = typeof saved.category === 'string' ? saved.category : null;
+			}
+		});
+	}
 	let ready = $state(false);
 	$effect(() => {
 		ready = true;
 	});
+	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
+	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 </script>
+
+{#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
 	class={['page-list', 'so-section', `page-list--tone-${variant_tone}`, `page-list--layout-${variant_layout}`, so_o?.root, className]}
@@ -56,7 +71,7 @@
 	{/if}
 	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="page-list__lead">{lead}</p>{/if}
 	{#if filtering}
-		<div class="page-list__filter so-filter" role="group" aria-label={text().filterLabel}>
+		<div class="page-list__filter so-filter" role="group" aria-label={text().filterLabel} {@attach remember}>
 			<button type="button" class="so-filter__pill" aria-pressed={active === null} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
 			{#each categories as category (category.key)}
 				<button type="button" class="so-filter__pill" aria-pressed={active === category.key} disabled={!ready} onclick={() => (chosen = category.key)}>{category.label}</button>
@@ -73,10 +88,24 @@
 							<SoImage image={item.image} sizes="auto, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 						{/if}
 						<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle]}>{item.title}</SoLink>
-						{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{item.description}</p>{/if}
+						{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{@render prose(item.description)}</p>{/if}
 					</li>
 				{/if}
 			{/each}
 		</ul>
 	{/if}
 </section>
+
+<style>
+	/*
+	 * The grounds the tone options paint, from the core tokens and at no specificity, so the theme's links and buttons
+	 * read on them. The only styles a plain template has: everything else is the theme's to design.
+	 */
+	:where(.page-list--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	:where(.page-list--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+</style>

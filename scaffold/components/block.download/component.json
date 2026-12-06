@@ -20,8 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Downloads",
-			"sampleDefault": true
+			"default": "Downloads"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -71,7 +70,7 @@
 					"type": "string",
 					"label": "Format",
 					"default": "PDF",
-					"description": "Shown in the file’s tile, such as PDF, DOCX or ZIP. Four letters fit."
+					"description": "The file’s format, such as PDF, DOCX or ZIP."
 				},
 				"size": {
 					"type": "string",

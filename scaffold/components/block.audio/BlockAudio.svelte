@@ -57,3 +57,14 @@
 		<SoLink data-so-text={so_text?.('downloadLabel')} link={download} class="audio-block__download">{has(downloadLabel) ? downloadLabel : 'Download'}</SoLink>
 	{/if}
 </figure>
+
+<style>
+	/*
+	 * The grounds the tone options paint, from the core tokens and at no specificity, so the theme's links and buttons
+	 * read on them. The only styles a plain template has: everything else is the theme's to design.
+	 */
+	:where(.audio-block--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+</style>

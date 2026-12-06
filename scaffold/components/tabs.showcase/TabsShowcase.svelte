@@ -50,42 +50,59 @@
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['tabs__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="tabs__lead">{lead}</p>{/if}
-	<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-label={has(heading) ? heading : 'Tabs'}>
-		{#each tabs as tab, i (tab.id)}
-			<SoLink
-				appearance="plain"
-				so_control
-				class="tabs__tab"
-				role="tab"
-				id={tabId(tab)}
-				aria-selected={open === tab.id}
-				aria-controls={panelId(tab)}
-				tabindex={open === tab.id ? 0 : -1}
-				onclick={() => (chosen = tab.id)}
-				onkeydown={tabKey}
-			>
-				{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}{label(tab, i)}
-			</SoLink>
-		{/each}
-	</div>
-	<div class={['tabs__panels', so_o?.panels]}>
-		{#each tabs as tab, i (tab.id)}
-			<!-- data-tab-label names the panel where every panel shows at once (in print). -->
-			<div
-				class={['tabs__panel', open !== tab.id && 'so-state-off']}
-				id={panelId(tab)}
-				role="tabpanel"
-				aria-labelledby={tabId(tab)}
-				tabindex="0"
-				data-tab-label={label(tab, i)}
-			>
-				{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
-				{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
-				{#if has(tab.actionLabel)}
-					<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
-				{/if}
-				{#if has(tab.image)}<SoImage image={tab.image} eager={so_eager} sizes="100vw" class="tabs__image" />{/if}
-			</div>
-		{/each}
-	</div>
+	<!-- With no tabs there is no tab list to name, only the section's own words. -->
+	{#if has(tabs)}
+		<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-label={has(heading) ? heading : 'Tabs'}>
+			{#each tabs as tab, i (tab.id)}
+				<SoLink
+					appearance="plain"
+					so_control
+					class="tabs__tab"
+					role="tab"
+					id={tabId(tab)}
+					aria-selected={open === tab.id}
+					aria-controls={panelId(tab)}
+					tabindex={open === tab.id ? 0 : -1}
+					onclick={() => (chosen = tab.id)}
+					onkeydown={tabKey}
+				>
+					{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}{label(tab, i)}
+				</SoLink>
+			{/each}
+		</div>
+		<div class={['tabs__panels', so_o?.panels]}>
+			{#each tabs as tab, i (tab.id)}
+				<!-- data-tab-label names the panel where every panel shows at once (in print). -->
+				<div
+					class={['tabs__panel', open !== tab.id && 'so-state-off']}
+					id={panelId(tab)}
+					role="tabpanel"
+					aria-labelledby={tabId(tab)}
+					tabindex="0"
+					data-tab-label={label(tab, i)}
+				>
+					{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
+					{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
+					{#if has(tab.actionLabel)}
+						<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
+					{/if}
+					{#if has(tab.image)}<SoImage image={tab.image} eager={so_eager} sizes="100vw" class="tabs__image" />{/if}
+				</div>
+			{/each}
+		</div>
+	{/if}
 </section>
+
+<style>
+	/*
+	 * The grounds the tone options paint, from the core tokens and at no specificity, so the theme's links and buttons
+	 * read on them. The only styles a plain template has: everything else is the theme's to design.
+	 */
+	:where(.tabs--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	:where(.tabs--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+</style>

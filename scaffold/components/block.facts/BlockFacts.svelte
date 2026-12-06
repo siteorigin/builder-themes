@@ -33,13 +33,15 @@
 			{#each items as item (item.id)}
 				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
 					<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+					<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
+					     reads as written, while an Arabic date still reads right to left. -->
 					<dd class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
 						{#if !has(item.value)}
 							—
 						{:else if has(item.link)}
-							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link">{item.value}</SoLink>
+							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto">{item.value}</SoLink>
 						{:else}
-							<span data-so-text={so_text?.('items.value', item.id)}>{item.value}</span>
+							<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{item.value}</span>
 						{/if}
 					</dd>
 				</div>
@@ -47,3 +49,17 @@
 		</dl>
 	{/if}
 </div>
+
+<style>
+	/*
+	 * The grounds the tone options paint, from the core tokens and at no specificity, so the theme's links and buttons
+	 * read on them. The only styles a plain template has: everything else is the theme's to design.
+	 */
+	:where(.facts--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	:where(.facts--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+</style>

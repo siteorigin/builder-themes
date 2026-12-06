@@ -71,8 +71,10 @@ export function newTheme(root: string, id: string, name: string, opts: { license
   const foundation = join(root, 'themes', 'foundation');
   const order = JSON.parse(readFileSync(join(foundation, 'components', 'order.json'), 'utf8')) as string[];
   const templates = join(root, TEMPLATES_DIR);
-  const untemplated = order.filter((componentId) => !existsSync(join(templates, componentId, 'component.json')));
-  if (untemplated.length) throw new Error(`${TEMPLATES_DIR} has no plain template for ${untemplated.join(', ')}, which Foundation has: add one (scaffold/README.md) before scaffolding a theme.`);
+  // A template is its three files, all there: a folder missing one would scaffold a theme that cannot load.
+  const complete = (componentId: string) => [`${pascalCase(componentId)}.svelte`, 'component.json', 'fixtures.json'].every((f) => existsSync(join(templates, componentId, f)));
+  const untemplated = order.filter((componentId) => !complete(componentId));
+  if (untemplated.length) throw new Error(`${TEMPLATES_DIR} has no complete plain template (its Svelte file, component.json and fixtures.json) for ${untemplated.join(', ')}, which Foundation has: add one (scaffold/README.md) before scaffolding a theme.`);
   const C = constantCase(id);
   const written: string[] = [];
   const write = (rel: string, content: string) => {

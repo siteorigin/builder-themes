@@ -5,7 +5,8 @@
 	 * design. It keeps the contract and carries no design: redesign it in the theme's own language.
 	 *
 	 * The site's runtime Carousel draws the list that scrolls sideways, its Previous and Next buttons, the count of the
-	 * slides showing and the keyboard; the list is named by the heading.
+	 * slides showing and the keyboard; the list is named by the heading. Each slide's width (and so how many show at
+	 * once) is the theme's to set: until it does, a slide is as wide as its picture.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoCarousel from '../runtime/Carousel.svelte';
@@ -54,3 +55,17 @@
 		</SoCarousel>
 	{/if}
 </section>
+
+<style>
+	/*
+	 * The grounds the tone options paint, from the core tokens and at no specificity, so the theme's links and buttons
+	 * read on them. The only styles a plain template has: everything else is the theme's to design.
+	 */
+	:where(.carousel--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	:where(.carousel--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+</style>

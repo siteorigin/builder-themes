@@ -27,11 +27,13 @@ describe('themes', () => {
   it.each(THEMES.map((t) => [t.id, t] as const))('%s builds into a release the Builder loads', async (_id, authored) => {
     const root = mkdtempSync(join(tmpdir(), 'so-theme-'));
     dirs.push(root);
+    // Read before the build, so a build that lost a picture could not hide it by changing what it was given.
+    const media = (authored.media ?? []).map((m) => m.id);
     const loaded = await loadedRelease(authored, root);
     expect(loaded.id).toBe(authored.id);
     expect(loaded.components.map((c) => c.componentId)).toEqual(authored.components.map((c) => c.componentId));
     // A release lists no sample pictures when the theme has none (a new theme's `media: []`).
-    expect((loaded.media ?? []).map((m) => m.id)).toEqual((authored.media ?? []).map((m) => m.id));
+    expect((loaded.media ?? []).map((m) => m.id)).toEqual(media);
   });
 
   it('gives every theme a unique ID', () => {

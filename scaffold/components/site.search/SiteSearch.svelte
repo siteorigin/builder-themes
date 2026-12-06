@@ -174,16 +174,25 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="site-search__eyebrow">{eyebrow}</p>{/if}
+	<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</svelte:element>
+		{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</h1>
+		{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</h3>
+		{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</h4>
+		{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</h5>
+		{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</h6>
+		{:else}<h2 data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</h2>
+		{/if}
 	{/if}
 	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="site-search__lead">{lead}</p>{/if}
-	<!-- Shown where the page's scripts never run, and gone once they start, so it never prints from a working page. -->
+	<!-- Shown where the page's scripts never run, and gone once they start, so it never prints from a working page; the
+	     form, which cannot search without them, is hidden until they start. -->
 	{#if !live}
 		<p class={['site-search__unavailable', 'so-state-off']} data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
 	{/if}
 	<form
 		class="site-search__form"
+		hidden={!live}
 		role="search"
 		aria-labelledby={has(heading) ? uid + '-heading' : undefined}
 		aria-label={has(heading) ? undefined : text().searchLandmark}
@@ -231,3 +240,17 @@
 		</ol>
 	{/if}
 </section>
+
+<style>
+	/*
+	 * The grounds the tone options paint, from the core tokens and at no specificity, so the theme's links and buttons
+	 * read on them. The only styles a plain template has: everything else is the theme's to design.
+	 */
+	:where(.site-search--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	:where(.site-search--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+</style>

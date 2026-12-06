@@ -46,7 +46,7 @@
 			"type": "string",
 			"label": "Initials",
 			"default": "CN",
-			"description": "Shown in a disc in place of the portrait when there is none.",
+			"description": "Shown in place of the portrait when there is none.",
 			"sampleDefault": true
 		},
 		"sourceLabel": {

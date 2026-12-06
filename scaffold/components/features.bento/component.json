@@ -123,7 +123,7 @@
 					"target": ""
 				}
 			},
-			"description": "Two columns wide and two rows tall, with its picture filling the foot of the card."
+			"description": "The card the section leads with, before the others, with its picture."
 		},
 		"items": {
 			"type": "list",

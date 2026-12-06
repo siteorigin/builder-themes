@@ -42,3 +42,17 @@
 		</div>
 	</div>
 </section>
+
+<style>
+	/*
+	 * The grounds the tone options paint, from the core tokens and at no specificity, so the theme's links and buttons
+	 * read on them. The only styles a plain template has: everything else is the theme's to design.
+	 */
+	:where(.split--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	:where(.split--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+</style>

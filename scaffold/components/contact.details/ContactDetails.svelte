@@ -42,7 +42,7 @@
 	{#if has(items)}
 		<ul class={['contact__list', so_o?.list]}>
 			{#each items as item (item.id)}
-				<li class={['contact__method', 'so-surface', so_o?.method, so_oi?.[item.id]?.method]}>
+				<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
 					<SoIcon name={item.icon} class="contact__icon" />
 					<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
 					<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
@@ -51,3 +51,17 @@
 		</ul>
 	{/if}
 </section>
+
+<style>
+	/*
+	 * The grounds the tone options paint, from the core tokens and at no specificity, so the theme's links and buttons
+	 * read on them. The only styles a plain template has: everything else is the theme's to design.
+	 */
+	:where(.contact--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	:where(.contact--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+</style>

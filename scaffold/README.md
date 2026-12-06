@@ -12,10 +12,11 @@ Each template is Foundation's component **contract** with a **plain rendering**:
   component's job rather than of Foundation's design.
 - `<Name>.svelte`: the contract rendered plainly. Semantic markup in document order, every property shown, every part
   on its element, every option a modifier class on the root, the behaviour the contract needs (tabs, a disclosure, the
-  forms' services, the store, search, the header's menu) and nothing else: no `<style>` block, no wrappers for a
-  layout, no picture-frame or motion of its own (what must stay out of sight, such as the forms' trap field, uses the
-  core `so-visually-hidden`). The theme's base stylesheet still draws the core classes (buttons,
-  links, rich text, images, forms, the header's hooks), so the page reads, but it carries none of Foundation's design.
+  forms' services, the store, search, the header's menu) and nothing else: no wrappers for a layout, no picture-frame
+  or motion of its own, and no styles but the grounds its tone options paint (below). What must stay out of sight,
+  such as the forms' trap field, uses the core `so-visually-hidden`. The theme's base stylesheet still draws the core
+  classes (buttons, links, rich text, images, forms, the header's hooks), so the page reads, but it carries none of
+  Foundation's design.
 - `fixtures.json`: review cases with neutral sample text (long copy, one item, a full list, empty values), so
   `npm run capture` has something to show from the start. No sample pictures: a new theme has none.
 
@@ -41,6 +42,10 @@ keeping the contract or changing it deliberately, and writes its own defaults, f
   their own props (`SoTable`'s `tableClass`, the shop pieces' `imageClass`).
 - **Text.** Each text property carries `data-so-text={so_text?.('<prop>')}`, a list item's field
   `so_text?.('<list>.<field>', item.id)`. Empty values render nothing (`has()`), never an empty wrapper.
+- **Tone grounds.** The base stylesheet gives a `--tone-muted`, `--tone-inverse` or `--tone-brand` root the link and
+  button colours of that ground, so a template paints the ground itself, and nothing more: one rule a tone,
+  `:where(.<block>--tone-<option>)` with `background-color` (and `color`) from the core tokens. A plain card paints no
+  surface of its own, so it takes no `so-surface` either; a redesign that paints one adds it.
 - **Runtime only.** Links and buttons through `SoLink`, pictures `SoImage`, rich text `SoRichText`, tables `SoTable`,
   icons `SoIcon`; the forms, search and store through the runtime as Foundation's do. Nothing from another theme.
 - **No copy, no proof.** Neutral sample text that says what goes there, clearly illustrative and marked

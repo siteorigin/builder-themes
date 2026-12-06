@@ -194,7 +194,7 @@
 			"type": "boolean",
 			"label": "Read more",
 			"default": false,
-			"description": "A “Read more” cue under each entry. The whole card follows its title’s link.",
+			"description": "A “Read more” link under each entry, to the same page as its title.",
 			"group": "Each entry shows"
 		},
 		"readMoreLabel": {

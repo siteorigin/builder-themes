@@ -49,6 +49,7 @@
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class="audio__heading">{heading}</svelte:element>
 	{/if}
 	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="audio__lead">{lead}</p>{/if}
+	{#if has(title) || has(artist) || src}
 	<figure class="audio__recording">
 		{#if has(title) || has(artist)}
 			<figcaption class="audio__caption">
@@ -60,6 +61,7 @@
 			<audio class="audio__player" controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
 		{/if}
 	</figure>
+	{/if}
 	{#if has(transcript)}
 		<details class="audio__transcript">
 			<summary data-so-text={so_text?.('transcriptLabel')} class="audio__summary">{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
@@ -70,3 +72,17 @@
 		<SoLink link={download} class="audio__download"><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
 	{/if}
 </section>
+
+<style>
+	/*
+	 * The grounds the tone options paint, from the core tokens and at no specificity, so the theme's links and buttons
+	 * read on them. The only styles a plain template has: everything else is the theme's to design.
+	 */
+	:where(.audio--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	:where(.audio--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+</style>

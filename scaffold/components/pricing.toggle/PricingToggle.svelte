@@ -34,10 +34,20 @@
 
 	/** The billing period whose prices show: 'monthly' or 'annual'. */
 	let billing = $state('monthly');
+	// The switch waits for the page's script: until it runs (or where it never does) both periods' prices show.
+	let live = $state(false);
+	$effect(() => {
+		live = true;
+	});
 
 	/** Each plan's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
+	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 </script>
+
+{#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 {#snippet price(period, amount, note)}
 	{#if has(amount) || has(note)}
@@ -57,7 +67,7 @@
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['billing__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="billing__lead">{lead}</p>{/if}
-	<div class={['billing__switch', 'so-choice-group', so_o?.switch]} role="group" aria-label={has(switchLabel) ? switchLabel : 'Billing period'}>
+	<div class={['billing__switch', 'so-choice-group', so_o?.switch]} hidden={!live || !has(plans)} role="group" aria-label={has(switchLabel) ? switchLabel : 'Billing period'}>
 		<SoLink
 			data-so-text={so_text?.('monthlyLabel')}
 			link={null}
@@ -81,10 +91,10 @@
 		<ul class={['billing__plans', so_o?.grid]}>
 			{#each plans as plan (plan.id)}
 				{@const featured = has(plan.badge)}
-				<li class={['billing__plan', 'so-surface', featured && 'billing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+				<li class={['billing__plan', featured && 'billing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
 					<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</svelte:element>
 					{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="billing__badge">{plan.badge}</p>{/if}
-					{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="billing__description">{plan.description}</p>{/if}
+					{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="billing__description">{@render prose(plan.description)}</p>{/if}
 					{@render price('monthly', plan.monthlyPrice, plan.monthlyNote)}
 					{@render price('annual', plan.annualPrice, plan.annualNote)}
 					{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="billing__features" />{/if}
@@ -96,3 +106,17 @@
 		</ul>
 	{/if}
 </section>
+
+<style>
+	/*
+	 * The grounds the tone options paint, from the core tokens and at no specificity, so the theme's links and buttons
+	 * read on them. The only styles a plain template has: everything else is the theme's to design.
+	 */
+	:where(.billing--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	:where(.billing--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+</style>

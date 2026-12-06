@@ -71,6 +71,29 @@ function contractShape(m: Manifest) {
   return { ...rest, properties: Object.fromEntries(Object.entries(properties).map(([k, p]) => [k, schemaShape(p)])) };
 }
 
+/** The settings: a template starts each where Foundation does. The rest (text, pictures, icons, links) is sample content. */
+const SETTING_TYPES = ['enum', 'boolean', 'number', 'shopify'];
+const words = (v: unknown) => (typeof v === 'string' ? v.trim().split(/\s+/).filter(Boolean).length : 0);
+
+/**
+ * Where a template's property (or a list's or object's field, at any depth) parts from Foundation's in what it starts
+ * with: a setting's default, or a sentence of sample copy (four words or more, or rich text) left unmarked where
+ * Foundation marks its own. A short label a site can publish ("Downloads", "Send message") needs no mark.
+ */
+function startsApart(mine: Record<string, unknown>, foundation: Record<string, unknown>, at: string): string[] {
+  const out: string[] = [];
+  if (SETTING_TYPES.includes(foundation.type as string) && JSON.stringify(mine.default) !== JSON.stringify(foundation.default)) out.push(`${at}: starts at ${JSON.stringify(mine.default)}, not ${JSON.stringify(foundation.default)}`);
+  const sentence = (mine.type === 'string' && words(mine.default) >= 4) || (mine.type === 'richtext' && Array.isArray(mine.default) && mine.default.length > 0);
+  if (foundation.sampleDefault === true && sentence && mine.sampleDefault !== true) out.push(`${at}: sample copy not marked sampleDefault`);
+  const fields = foundation.fields as Record<string, Record<string, unknown>> | undefined;
+  if (fields) for (const [k, f] of Object.entries(fields)) out.push(...startsApart((mine.fields as Record<string, Record<string, unknown>>)[k] ?? {}, f, `${at}.${k}`));
+  return out;
+}
+
+/** The component placements anywhere in a fixture's slots. */
+const placements = (v: unknown): Array<{ component: string; props?: Record<string, unknown> }> =>
+  Array.isArray(v) ? v.flatMap(placements) : v && typeof v === 'object' ? [...(typeof (v as { component?: unknown }).component === 'string' ? [v as { component: string }] : []), ...Object.values(v).flatMap(placements)] : [];
+
 /** Every string in a value. */
 const strings = (v: unknown): string[] => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
 
@@ -137,9 +160,21 @@ describe('a new theme', () => {
     expect(pack).toMatchObject({ pageLayouts: [], patterns: [], siteKits: [], styleVariations: [], collectionLayouts: [], media: [], defaults: {} });
     expect(pack.switchFamily).toBeUndefined();
     expect(pack.aiProfile).toEqual({ examples: [], guidance: [] });
-    // The defaults helper restates a list's own items from this theme's manifests.
-    const { defaultItems } = (await import(pathToFileURL(join(theme, 'defaults.ts')).href)) as { defaultItems: (c: string, p: string, f: () => Record<string, unknown>) => Array<Record<string, unknown>> };
-    expect(defaultItems('faq.list', 'items', () => ({})).map((i) => i.question)).toEqual((def('faq.list').properties.items.default as Array<{ question: string }>).map((i) => i.question));
+    // Each list is the one its folder exports, so content added there reaches the pack.
+    const { STUDIO_NORTH_CONTENT: content } = (await import(pathToFileURL(join(theme, 'content.ts')).href)) as { STUDIO_NORTH_CONTENT: Record<string, unknown> };
+    const KEYS: Record<string, string> = { layouts: 'pageLayouts', patterns: 'patterns', kits: 'siteKits', variations: 'styleVariations', collections: 'collectionLayouts', media: 'media' };
+    expect(Object.keys(KEYS).sort()).toEqual(Object.keys(CONTENT_FOLDERS).sort());
+    for (const [folder, { list }] of Object.entries(CONTENT_FOLDERS)) {
+      const mod = (await import(pathToFileURL(join(theme, folder, 'index.ts')).href)) as Record<string, unknown>;
+      expect(content[KEYS[folder]], folder).toBe(mod[`STUDIO_NORTH_${list}`]);
+    }
+    // The defaults helper restates a list's own items from this theme's manifests, changed, with new IDs to come.
+    const { defaultItems } = (await import(pathToFileURL(join(theme, 'defaults.ts')).href)) as { defaultItems: (c: string, p: string, f: (item: Record<string, unknown>, i: number) => Record<string, unknown>) => Array<Record<string, unknown>> };
+    const own = def('faq.list').properties.items.default as Array<{ question: string }>;
+    const restated = defaultItems('faq.list', 'items', (item, i) => ({ answer: `Answer ${i + 1} to ${item.question}` }));
+    expect(restated.map((i) => i.question)).toEqual(own.map((i) => i.question));
+    expect(restated.map((i) => i.answer)).toEqual(own.map((i, n) => `Answer ${n + 1} to ${i.question}`));
+    expect(restated.some((i) => 'id' in i)).toBe(false);
   });
 
   it('meets the theme contract, starts no button that goes nowhere, and passes the checks every theme’s components are held to', () => {
@@ -171,7 +206,11 @@ describe('a new theme', () => {
       Object.assign(page, tree);
       expect(placed.map((n: InstanceNode) => n.definitionId)).toEqual(ORDER.map((id) => `studio-north.${id}`));
       expect(unlinkedButtons(s, tree).map((b) => b.label)).toEqual([]);
-      expect(generateProject(s).size).toBeGreaterThan(0);
+      // Every runtime file a template imports is one the Builder writes into the site.
+      const generated = [...generateProject(s).keys()];
+      const runtime = generated.find((f) => f.endsWith('/runtime/util.js'))!.replace(/util\.js$/, '');
+      const imported = [...new Set(pack.components.flatMap((c) => [...c.source!.matchAll(/from '\.\.\/runtime\/([^']+)'/g)].map((m) => m[1])))];
+      expect(imported.filter((f) => !generated.includes(runtime + f))).toEqual([]);
     } finally {
       registerPacks(previous);
     }
@@ -182,14 +221,20 @@ describe('a new theme', () => {
       const mine = manifest(componentId);
       const foundation = foundationManifest(componentId);
       expect(contractShape(mine)).toEqual(contractShape(foundation));
-      for (const [k, p] of Object.entries(foundation.properties))
-        if (['enum', 'boolean', 'number', 'shopify'].includes(p.type)) expect(mine.properties[k].default, k).toEqual(p.default);
+      expect(Object.entries(foundation.properties).flatMap(([k, p]) => startsApart(mine.properties[k] as Record<string, unknown>, p as Record<string, unknown>, k))).toEqual([]);
     });
 
     it("renders plainly, with none of Foundation's layout or copy, and compiles cleanly", () => {
       const c = def(componentId);
       const source = c.source!;
-      expect(source, 'a plain rendering has no styles of its own').not.toMatch(/<style\b/);
+      // Its only styles are the grounds its tone options paint (a toned section's links and buttons take that ground's
+      // colours from the base stylesheet), one rule each, from the core tokens, at no specificity.
+      const css = [...source.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1].replace(/\/\*[\s\S]*?\*\//g, '')).join('');
+      const rules = css.match(/[^{}]+\{[^{}]*\}/g) ?? [];
+      expect(css.replace(/[^{}]+\{[^{}]*\}/g, '').trim(), 'nothing but rules').toBe('');
+      const tones = Object.keys(c.variantAxes?.tone?.options ?? {}).filter((o) => ['muted', 'inverse', 'brand'].includes(o));
+      expect(rules.map((r) => /^\s*:where\(\.[a-z-]+--tone-([a-z]+)\)\s*\{/.exec(r)?.[1] ?? r.trim()), 'a ground for each dark or muted tone, and nothing else').toEqual(tones);
+      for (const r of rules) expect(r.replace(/^[^{]*\{|\}\s*$/g, '').split(';').map((d) => d.trim()).filter(Boolean).every((d) => /^(background-color|color): var\(--so-color-[a-z-]+\)$/.test(d)), r).toBe(true);
       expect(foundationCopyIn(source)).toEqual([]);
       expect(foundationCopyIn(JSON.stringify(manifest(componentId)))).toEqual([]);
       expect(componentPortabilityProblems(c, classesIn(pack.baseCss))).toEqual([]);
@@ -218,6 +263,11 @@ describe('a new theme', () => {
         for (const prop of Object.keys(f.props ?? {})) expect(c.properties, `${name}: ${prop}`).toHaveProperty([prop]);
         for (const [axis, option] of Object.entries(f.variants ?? {})) expect(c.variantAxes?.[axis]?.options[option], `${name}: ${axis}=${option}`).toBeDefined();
         for (const slot of Object.keys(f.slots ?? {})) expect(c.slots, `${name}: slot ${slot}`).toHaveProperty([slot]);
+        // What a slot holds: another of the theme's components, with properties it declares.
+        for (const placed of placements(f.slots)) {
+          expect(ORDER, `${name}: places ${placed.component}`).toContain(placed.component);
+          for (const prop of Object.keys(placed.props ?? {})) expect(def(placed.component).properties, `${name}: ${placed.component}.${prop}`).toHaveProperty([prop]);
+        }
         expect(strandedIn(f.props ?? {}, name)).toEqual([]);
       }
     });
@@ -282,11 +332,18 @@ describe('new-theme and new-component', () => {
     expect(() => newComponent(root, 'quiet', 'faq.grid')).toThrow(/already exists/);
     expect(() => newComponent(root, 'quiet', 'FAQ')).toThrow(/not a component ID/);
     expect(() => newComponent(root, 'nowhere', 'faq.list')).toThrow(/no components\/order.json/);
-    // Foundation gains a component the scaffold has no template for: nothing is written.
+    // Foundation gains a component the scaffold has no template for, or a template lacks a file: nothing is written.
+    const registry = readFileSync(join(root, 'themes', 'index.ts'), 'utf8');
     const order = join(root, 'themes', 'foundation', 'components', 'order.json');
     writeFileSync(order, JSON.stringify([...ORDER, 'hero.brand-new']));
-    expect(() => newTheme(root, 'later', 'Later')).toThrow(new RegExp(`${TEMPLATES_DIR.replace('/', '\\/')} has no plain template for hero.brand-new`));
+    expect(() => newTheme(root, 'later', 'Later')).toThrow(new RegExp(`${TEMPLATES_DIR.replace('/', '\\/')} has no complete plain template .* for hero.brand-new,`));
+    writeFileSync(order, JSON.stringify(ORDER));
+    rmSync(join(root, 'scaffold'));
+    cpSync(join(repo, 'scaffold'), join(root, 'scaffold'), { recursive: true });
+    rmSync(join(root, TEMPLATES_DIR, 'hero.split', 'HeroSplit.svelte'));
+    expect(() => newTheme(root, 'later', 'Later')).toThrow(/no complete plain template .* for hero\.split,/);
     expect(existsSync(join(root, 'themes', 'later'))).toBe(false);
+    expect(readFileSync(join(root, 'themes', 'index.ts'), 'utf8')).toBe(registry);
   });
 
   it('names a component file in PascalCase', () => {
