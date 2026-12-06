@@ -12,9 +12,9 @@ import { renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { writeRelease } from '@builder/main/packs/build';
 import { loadPackDir } from '@builder/main/packs/loader';
-import { renderPreviews } from '@builder-scripts/packs/previews';
 import { THEMES } from '../themes/index';
 import { releaseOf } from '../shared/release';
+import { releasePreviews } from '../shared/previews';
 
 const root = process.cwd();
 const args = process.argv.slice(2);
@@ -25,10 +25,11 @@ const started = Date.now();
 const selected = THEMES.filter((t) => !only || t.id === only);
 if (!selected.length) throw new Error(`No theme has the ID "${only}".`);
 for (const authored of selected) {
-  const { pack, files, bytes: media } = await releaseOf(authored, root);
+  const release = await releaseOf(authored, root);
+  const { pack, files, bytes: media } = release;
   const { previews, bytes: thumbs, drawn } = noPreviews
     ? { previews: undefined, bytes: new Map<string, Buffer>(), drawn: 0 }
-    : await renderPreviews(pack, files, join(root, '.tmp', 'pack-previews'), { require: requirePreviews });
+    : await releasePreviews(release, join(root, '.tmp', 'pack-previews'), { require: requirePreviews });
   const dir = join(root, 'dist', authored.devOnly ? 'packs-dev' : 'packs');
   // Named after the pack, as the loader requires, inside a folder the app skips.
   const stage = join(dir, '.staging', pack.id);
