@@ -1,28 +1,21 @@
 /**
- * The theme's forms are code the Builder's editor reads: it finds their service settings, field names and checks by
- * the snippets their source carries. A restyle of the forms must keep every one of them, and compile cleanly.
+ * A theme's forms are code the Builder's editor reads: it finds their service settings, field names and checks by the
+ * snippets their source carries. Every theme's forms (its components implementing a form contract) must keep every
+ * one of them, and compile cleanly (helpers/theme-checks.ts).
  */
 import { describe, expect, it } from 'vitest';
-import { compile } from 'svelte/compiler';
-import { formRefusesClashes, formRefusesUnchoosable, namesFormFields, offersFormChoices, readsFormServices } from '@shared/form-contract';
-import { loadComponent } from '@themes/foundation/components';
+import { FORM_CONTRACTS } from '@shared/form-contract';
+import { FOUNDATION_PACK, THEMES } from '@themes/index';
+import { formProblems } from './helpers/theme-checks';
 
-const contactForm = loadComponent('contact.form');
-const signupForm = loadComponent('block.signup');
-
-describe.each([contactForm, signupForm].map((d) => [d.componentId, d] as const))('%s', (_id, def) => {
-  it('keeps the source the editor recognises', () => {
-    expect(readsFormServices(def)).toBe(true);
-    expect(namesFormFields(def)).toBe(true);
-    expect(formRefusesClashes(def)).toBe(true);
-    expect(offersFormChoices(def)).toBe(true);
-    expect(formRefusesUnchoosable(def)).toBe(true);
+describe.each(THEMES.map((t) => [t.id, t] as const))('%s forms', (_id, theme) => {
+  it('keep the source the editor recognises, and compile for the server and the browser without warnings', () => {
+    expect(formProblems(theme)).toEqual([]);
   });
+});
 
-  it('compiles for the server and the browser without warnings', () => {
-    for (const generate of ['server', 'client'] as const) {
-      const { warnings } = compile(def.source!, { filename: 'Form.svelte', generate, runes: true });
-      expect(warnings.map((w) => w.code)).toEqual([]);
-    }
+describe("Foundation's forms", () => {
+  it('implement every form contract', () => {
+    expect(FOUNDATION_PACK.components.map((c) => c.componentId).filter((id) => FORM_CONTRACTS.includes(id))).toEqual([...FORM_CONTRACTS]);
   });
 });
