@@ -69,7 +69,7 @@ describe('the showcase', () => {
       'Pricing /pricing/', 'Contact /contact/', 'Blog /blog/', 'Shop /shop/', 'Blocks /blocks/'
     ]);
     expect(sections(state, '/')).toEqual(HOME.map((id) => `foundation/${id}`));
-    expect(new Set(sections(state, '/heroes/'))).toEqual(new Set(['hero.split', 'hero.centered', 'hero.screenshot', 'intro.page'].map((id) => `foundation/${id}`)));
+    expect(sections(state, '/heroes/')).toEqual(['hero.centered', 'hero.split', 'hero.screenshot', 'intro.page'].map((id) => `foundation/${id}`));
     // Every section the theme ships is on one of its pages.
     const placed = new Set(state.site.pageOrder.slice(1).flatMap((id) => sections(state, state.pages[id].route)));
     for (const c of packs.find((p) => p.id === 'foundation')!.components) if (c.category !== 'shell') expect(placed).toContain(`foundation/${c.componentId}`);
@@ -97,7 +97,7 @@ describe('the showcase', () => {
     for (const id of state.site.pageOrder.slice(0, -1)) expect(sections(state, state.pages[id].route).every((s) => s.startsWith('foundation/'))).toBe(true);
     const mixedId = state.site.pageOrder.at(-1)!;
     expect(state.pages[mixedId].route).toBe(MIXED_PAGE.route);
-    for (const shell of [state.site.shell.header!, state.site.shell.footer!]) expect(menuTargets(shell).at(-1)).toBe(mixedId);
+    for (const shell of [state.site.shell.header!, state.site.shell.footer!]) expect(menuTargets(shell)).toEqual(state.site.pageOrder);
     // Each theme's sample pictures are recorded for its own sections.
     const media = (id: string) => packs.find((p) => p.id === id)!.media ?? [];
     for (const id of ['foundation', 'foundation-alt']) for (const m of media(id)) expect(state.assets.assets[sampleAssetId(id, m.id)]).toBeTruthy();
@@ -134,17 +134,14 @@ describe('the showcase', () => {
     });
   });
 
-  it('takes turns among three themes, passing a turn on when a theme lacks the section, with the site theme left out of the mix', () => {
-    // `few` has only Home's features grid and stats row, so every turn that falls to it passes on.
+  it('passes a turn on when a theme lacks the section, with the site theme left out of the mix', () => {
+    // `few` has only Home's features grid and stats row; `foundation-alt` is named twice and counts once.
     const few = variantPack('few', (c) => c === 'features.grid' || c === 'stats.row');
     withPacks([few], () => {
-      const placed = mixedPlacements('foundation', ['few', 'foundation-alt', 'foundation-alt', 'foundation']).map((p) => `${p.pack}/${p.componentId}`);
-      expect(placed).toEqual([
+      expect(mixedPlacements('foundation', ['few', 'foundation-alt', 'foundation-alt']).map((p) => `${p.pack}/${p.componentId}`)).toEqual([
         'foundation/hero.split',
-        'foundation-alt/logos.strip', 'foundation/features.grid', 'foundation-alt/content.media', 'foundation/stats.row',
-        'foundation-alt/testimonials.grid', 'foundation/pricing.plans', 'foundation-alt/faq.list',
-        // No turn landed on a section `few` has, so it shows its first one.
-        `few/${few.components.find((c) => c.category !== 'shell')!.componentId}`,
+        'foundation-alt/logos.strip', 'few/features.grid', 'foundation-alt/content.media', 'few/stats.row',
+        'foundation-alt/testimonials.grid', 'foundation-alt/pricing.plans', 'foundation-alt/faq.list',
         'foundation/cta.banner'
       ]);
     });
@@ -156,6 +153,7 @@ describe('the showcase', () => {
       expect(() => mixedPlacements('foundation', ['foundation', 'bare'])).toThrow(/no section/);
     });
     expect(() => showcaseState({ site: 'foundation', packs, fixture, mix: ['foundation', 'foundation'] })).toThrow(/two or more/);
+    expect(() => mixedPlacements('foundation', ['foundation', 'nowhere'])).toThrow(/No theme has the ID "nowhere"/);
     // `foundation-hero.split` and `foundation.hero.split` would both be written as foundation-hero-split.svelte.
     const clash = variantPack('foundation-hero', (c) => c === 'features.grid', () => 'split');
     withPacks([clash], () => {

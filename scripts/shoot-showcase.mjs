@@ -21,18 +21,26 @@ const names = pages.map((p) => nameOf(p.route));
 if (new Set(names).size !== names.length) throw new Error(`Two pages in ${list} would be shot to one file.`);
 mkdirSync(out, { recursive: true });
 
-// The site's own preview server: if it cannot start (the port is taken), nothing else is photographed in its place.
-const server = spawn(join('node_modules', '.bin', 'vite'), ['preview', '--port', port, '--strictPort'], { cwd: site, stdio: 'ignore' });
-const exited = new Promise((resolve) => server.once('exit', resolve));
+// The site's own preview server, ready when it says so: if it cannot start (the port is taken), nothing else is
+// photographed in its place.
+const server = spawn(join('node_modules', '.bin', 'vite'), ['preview', '--port', port, '--strictPort'], { cwd: site, stdio: ['ignore', 'pipe', 'pipe'] });
+const exited = new Promise((resolve) => server.once('close', resolve));
 const failed = [];
 let browser;
 try {
-  let up = false;
-  for (let i = 0; i < 60 && !up; i++) {
-    if (server.exitCode !== null || server.signalCode !== null) throw new Error(`The preview server stopped before serving (is port ${port} taken?).`);
-    try { up = (await fetch(`http://localhost:${port}/`)).ok; } catch { await new Promise((r) => setTimeout(r, 500)); }
-  }
-  if (!up) throw new Error(`The preview server did not answer on port ${port}.`);
+  await new Promise((resolve, reject) => {
+    let said = '';
+    const timer = setTimeout(() => reject(new Error(`The preview server did not start on port ${port}.`)), 30_000);
+    const done = (err) => { clearTimeout(timer); err ? reject(err) : resolve(); };
+    // Vite prints its address in colour; the codes are dropped before looking for the port.
+    const listen = (chunk) => { said += String(chunk).replace(/\x1b\[[0-9;]*m/g, ''); if (said.includes(`:${port}/`)) done(); };
+    server.stdout.on('data', listen);
+    server.stderr.on('data', (chunk) => { said += chunk; });
+    server.once('error', done);
+    server.once('exit', () => done(new Error(`The preview server stopped before serving (is port ${port} taken?):\n${said.trim()}`)));
+  });
+  server.stdout.resume();
+  server.stderr.resume();
   browser = await chromium.launch();
   // The widths DESIGN.md reviews at: a small phone and a desktop.
   for (const w of [360, 1280]) {
@@ -53,8 +61,10 @@ try {
   }
 } finally {
   await browser?.close().catch(() => {});
-  if (server.exitCode === null && server.signalCode === null) server.kill();
-  await exited;
+  if (server.pid && server.exitCode === null && server.signalCode === null) {
+    server.kill();
+    await exited;
+  }
 }
 if (failed.length) {
   console.error(`Pages that did not load: ${failed.join(', ')}`);
