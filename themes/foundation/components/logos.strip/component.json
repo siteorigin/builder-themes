@@ -124,6 +124,55 @@
 		"heading",
 		"logos.logo"
 	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": "p",
+					"text": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "row",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-logos",
+							"list": "logos",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-logo",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "wordmark",
+											"tag": "span",
+											"text": {
+												"$item": "name"
+											},
+											"unless": {
+												"$item": "logo"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",

@@ -134,6 +134,115 @@
 		"items.label",
 		"items.value"
 	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "div",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "md-facts",
+					"tag": "dl",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "row",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "label",
+											"tag": "dt",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-label",
+													"tag": "span",
+													"text": {
+														"$item": "label"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "md-value",
+											"tag": "dd",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-none",
+													"tag": "span",
+													"text": "—",
+													"unless": {
+														"$item": "value"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-shown",
+													"tag": "span",
+													"when": {
+														"$item": "value"
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "value"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "value",
+															"tag": "span",
+															"text": {
+																"$item": "value"
+															},
+															"unless": {
+																"$item": "link"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",

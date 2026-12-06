@@ -44,6 +44,13 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
   setting, an attribute, a list's rows, or words that name something else (an element with an ID, a button that
   acts). The Builder's `tests/unit/shipped-copy.test.ts` reads every bundled release's source and fails on a field the
   markup uses another way, and on copy the list leaves out, so declare all of it.
+- `outline`: what the section shows, as the site's Markdown copies read it (`builder/docs/themes.md`, "What a
+  section's Markdown copy reads"): a tree of `element`, `text`, `rich`, `link` and `repeat` nodes holding the words
+  the markup shows, in its order, inside the elements that make them headings, lists, quotes and links, each with the
+  `when`/`unless` that decides whether it shows. Give an element the ID of the part the markup styles on it. Leave out
+  styles, pictures, icons, controls and decoration. The Builder's `tests/unit/shipped-outlines.test.ts` holds every
+  bundled release's outlines to its markup (every `data-so-text` in order, inside the same parts), so a section with
+  words and no outline needs a reason listed there.
 - `parts`: the elements a site owner can style one by one, each with a label and the style controls it allows. Every
   part's `nodeId` is its own ID. `root` is the component's outer element.
 - `slots`: where other components or elements can be placed, and what they accept.
