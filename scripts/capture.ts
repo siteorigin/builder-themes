@@ -18,7 +18,7 @@
  * installed theme's component; it is the same theme unless given, and goes with `--component` only. `--shell` renders a
  * starter's pages inside the site's layout, with its header and footer; `--variation <id>` applies one of the theme's
  * style variations to a site kit, and `--no-variation` the theme's own look where the kit chose a variation.
- * measurements.json is `{ sourceTheme, siteTheme, subject, shell, variation, widths, notServed, cases }`: `variation`
+ * measurements.json is `{ sourceTheme, siteTheme, subject, shell, variation, widths, caseNames, notServed, cases }`: `variation`
  * is the look the pages were drawn in (the kit's own choice included), `notServed` the files the pages asked for that
  * the capture could not serve, and `cases` one entry per `<case>--<width>`, with any picture that failed to load in
  * `brokenImages`. Widths under 600 px are photographed with touch emulated (a coarse pointer, no hover), as a phone is.
@@ -113,7 +113,9 @@ try {
     const rendered = await renderCases(project, { shell });
     try {
       // Checked again just before clearing: a folder on the way may have been swapped for a link while the pages bundled.
-      if (!outArg) rmSync(defaultOut(root, { source: theme.id, site, subject }), { recursive: true, force: true });
+      // A named folder is checked again too, for the same reason.
+      if (outArg) explicitOut(root, outArg);
+      else rmSync(defaultOut(root, { source: theme.id, site, subject }), { recursive: true, force: true });
       mkdirSync(out, { recursive: true });
       // The site's fonts; the source theme's sample pictures, whose records name the release's WebP copies and whose
       // source photos stand in for them.
@@ -179,6 +181,7 @@ try {
         shell,
         variation: look,
         widths,
+        caseNames: cases.map((c) => c.name),
         notServed: [...missing],
         cases: measurements
       };

@@ -25,7 +25,7 @@
 set -euo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-repo=$(git -C "$here" rev-parse --show-toplevel)
+repo=$(cd "$(git -C "$here" rev-parse --show-toplevel)" && pwd -P)
 usage() {
   sed -n '5,23p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
   exit 2
@@ -54,9 +54,15 @@ for (const file of files) {
   // Every case at every width the capture says it took, each with its photograph.
   const widths = Array.isArray(raw.widths) ? raw.widths : [];
   if (!widths.length) failures.push(`${label}: no widths recorded in ${file}`);
-  const names = new Set(Object.keys(all).map((k) => k.replace(/--\d+$/, '')));
+  // The cases the capture set out to take, so one missing at every width is missed too.
+  const names = new Set(Array.isArray(raw.caseNames) ? raw.caseNames : []);
+  if (!names.size) failures.push(`${label}: no case names recorded in ${file}`);
+  for (const k of Object.keys(all)) names.add(k.replace(/--\d+$/, ''));
   for (const n of names) for (const w of widths) if (!Object.hasOwn(all, `${n}--${w}`)) failures.push(`${label} ${n}: no measures at ${w}px`);
-  for (const k of Object.keys(all)) if (!fs.existsSync(path.join(path.dirname(file), `${k}.png`))) failures.push(`${label} ${k}: no photograph`);
+  for (const k of Object.keys(all)) {
+    const png = path.join(path.dirname(file), `${k}.png`);
+    if (!fs.existsSync(png) || !fs.statSync(png).isFile()) failures.push(`${label} ${k}: no photograph`);
+  }
   if (!widths.some((w) => w < 600)) notes.push(`${label}: no phone width captured, so touch targets went unchecked`);
   for (const path of raw.notServed || []) if (!allowed || !allowed.test(`not served: ${path}`)) failures.push(`${label}: not served ${path}`);
   for (const [name, m] of Object.entries(all)) {
@@ -84,6 +90,7 @@ capture() {
   local out=$1
   shift
   local log="$out.log"
+  [[ $out == "$repo"/* ]] || { echo "MATRIX_ERROR $out is outside the checkout ($repo): capture writes only inside it" >&2; exit 2; }
   [[ ! -e $out && ! -L $out && ! -e $log && ! -L $log ]] || { echo "MATRIX_ERROR $out (or its log) already exists: each round captures into a new folder" >&2; exit 2; }
   mkdir -p "$(dirname "$out")"
   if ! (cd "$repo" && npm run --silent capture -- "$@" --out "$out") >"$log" 2>&1; then
@@ -122,7 +129,8 @@ opt() { # opt <name> <default> "$@": the value after --<name>
   echo "$fallback"
 }
 has() { local name=$1; shift; for a in "$@"; do [[ $a == "--$name" ]] && return 0; done; return 1; }
-abs() { mkdir -p "$1" && (cd "$1" && pwd); }
+# Physical paths, as Node sees them (on macOS /var is /private/var).
+abs() { mkdir -p "$1" && (cd "$1" && pwd -P); }
 written=()
 
 case $mode in

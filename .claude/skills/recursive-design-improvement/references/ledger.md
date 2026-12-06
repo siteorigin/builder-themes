@@ -66,8 +66,8 @@ bash "${CLAUDE_SKILL_DIR}/scripts/checkpoint.sh" list <slug>
 - `gating`: run the gates again.
 - `reviewing`: the call's `.json` path is in the round row. Ask `codex-review.sh wait <out> 1`: `REVIEW_DONE` means
   the answer is there; `REVIEW_PENDING` means the call is still running (its `<out>.pid` is alive), so wait on it
-  rather than start a second writer; `REVIEW_DEAD` means it died with the session: launch it again on the same
-  captures and prompt.
+  rather than start a second writer; `REVIEW_DEAD` (it died with the session) or `REVIEW_MISSING` (it never started):
+  launch it again on the same captures and prompt.
 - `verifying` or `implementing`: `checkpoint.sh diff <slug> round-<N> --stat` shows how far the fixes got. Finish the
   findings not yet marked in the Findings table.
 - `scored`: start the next round, or the final re-score, or land.

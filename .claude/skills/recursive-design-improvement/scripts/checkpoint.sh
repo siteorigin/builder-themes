@@ -90,6 +90,11 @@ case $cmd in
     # NUL-separated, so a name with a tab or a newline is read whole.
     while IFS= read -r -d '' f; do
       [[ -n $f ]] || continue
+      # A name with a line break would be cut short by the folder checks below: left for a person.
+      if [[ $f == *$'\n'* ]]; then echo "CHECKPOINT_SKIPPED a path with a line break in its name" >&2; continue; fi
+      # A folder now stands where the checkpoint had a file: restoring would delete the folder and everything in it,
+      # ignored files included, which no checkpoint saved.
+      if [[ -d $f && ! -L $f ]]; then echo "CHECKPOINT_SKIPPED $f (a folder now; move it aside by hand to restore the file)" >&2; continue; fi
       if git cat-file -e "$ref:$f" 2>/dev/null; then
         git restore --source="$ref" --worktree -- ":(literal)$f"
         restored=$((restored + 1))

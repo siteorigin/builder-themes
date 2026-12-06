@@ -21,7 +21,7 @@ hooks:
 
             This hook belongs to the /recursive-design-improvement skill. A run takes one theme subject (a component, a family, a site kit or a whole theme) through scored Codex design-review rounds, and Claude states its goal near the start in a line beginning "Goal:". The goal is met when all of these are in the conversation:
             1. The scored rounds ran: Codex review results in tool output (REVIEW_DONE lines with scores), at least two scored rounds for a component or family unless the first already met the bar, and a final re-score after the last fixes (a regression fix after the final re-score gets its own re-score).
-            2. One commit for the subject made by this run: its sha in tool output from git commit. Or, when the run changed nothing (the subject already met the bar at round 1 and needed no fixtures), Claude says so and checkpoint.sh diff against baseline shows no change: no commit is due.
+            2. One commit for the subject made by this run: its sha in tool output from git commit. Or, when the run changed nothing (no fix held, or the subject already met the bar, and it needed no fixtures and carried no edits), Claude says so and checkpoint.sh diff against baseline shows no change: no commit is due, and the Final says whether the bar was met.
             3. Unless the run was given --no-pr or changed nothing (2): a pull request created or updated by this run (its URL in tool output) and its CI watched to a verdict, or "no CI" when the repository runs none.
             4. Claude's last message is the Final summary ending with RDI_COMPLETE and containing the round-by-round score table: a markdown table whose header row begins "| Round | Score |", one row per round. At kit or theme scope it also contains the score tree.
 
@@ -147,8 +147,11 @@ landed as one commit{ and a pull request into develop | on {branch} (--no-pr)}, 
    uncommitted is set aside **by path**, so the carried edits stay in place:
    `git stash push -u -m "rdi-<slug>-<timestamp>" -- <each unrelated path>` (never a bare `git stash`, never without the
    paths). Record the tag and the stash's sha (`git stash list --format='%H %gs'`) in the ledger. Put it back only when
-   the run ends (Final, after the commit; `RDI_PLANNED`; `RDI_BLOCKED`), never at an `--approve` pause the run resumes
-   from: `git stash apply --index <sha>` (so what was staged stays staged), then drop that entry, found again by its tag.
+   the run is over (Final, after the commit; `RDI_PLANNED`), never at an `--approve` pause or on `RDI_BLOCKED`, both of
+   which a later session resumes from the ledger (`RDI_BLOCKED` names the stash and how to put it back by hand):
+   `git stash apply --index <sha>` (so what was staged stays staged; if that fails because a carried edit is now
+   committed, `git stash apply <sha>` and name the paths that had been staged), then drop that entry, found again by its
+   tag.
 4. **The branch.** With `--no-pr` (or `--dry-run`), stay on the current branch. Standalone: the base is `develop`;
    reuse the current branch if it is this subject's (its name carries the subject, or its open PR is this work),
    otherwise `git fetch origin && git checkout -b design/<theme>-<id-or-scope> origin/develop`.
@@ -339,7 +342,7 @@ score is then the final score, so the score always describes the tree that lands
 One commit per subject (a family, a kit or a theme is one subject; its descents land in it).
 
 1. `checkpoint.sh diff <slug> baseline --stat` names every path the run changed; read the whole diff once. An empty diff
-   (the subject met the bar at round 1 and needed no fixtures) lands nothing but the carried edits: with none, record
+   (no fix held, or the subject met the bar as it was, and it needed no fixtures) lands nothing but the carried edits: with none, record
    "no change", drop the checkpoints and go to Final with no commit and no pull request; with some, they are the
    subject's commit.
 2. **Stage by name**: those paths and the carried edits, never `git add -A`, `git add .` or `git commit -a`. Then
@@ -367,8 +370,8 @@ Skipped with `--no-pr`: the commit stays on the current branch for whoever drive
    `gh pr checks <n> --watch --fail-fast` in the foreground (with a timeout under ten minutes, repeated), and fix what
    the change broke: a test that pinned the old markup or contract, a type error in a changed file. Rerun only those
    tests, by path; three fix attempts, then name what is still red. A rebase or CI fix that changes what the review
-   scored (a component's markup or styles, a kit's content) is recaptured and gated, and named in the PR as changed
-   after the final score.
+   scored (a component's markup or styles, a kit's content) is recaptured, gated and re-scored at `high`; that score
+   replaces the final score in the PR.
 
 ## Step 7 — Before and after, then clear
 

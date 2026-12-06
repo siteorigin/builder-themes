@@ -56,7 +56,7 @@ case $cmd in
     shift 3
     # From here on every exit leaves a status beside the answer, so `wait` never waits on a call that already ended. The
     # status is written whole (to a temporary file, then moved) before the process record goes.
-    trap 'code=$?; echo "$code" >"$out.exit.tmp" && mv -f "$out.exit.tmp" "$out.exit"; rm -f "$out.pid"' EXIT
+    trap 'code=$?; t=$(mktemp "$out.exit.XXXXXX") && echo "$code" >"$t" && mv -f "$t" "$out.exit"; rm -f "$out.pid"' EXIT
     rm -f "$out.exit" "$out.pid"
     mkdir -p "$(dirname "$out")"
     echo $$ >"$out.pid"
@@ -69,7 +69,8 @@ case $cmd in
       images+=("--image=$(cd "$(dirname "$f")" && pwd)/$(basename "$f")")
     done
     status=0
-    rm -f "$out"
+    # Removed, not written through: an old answer or log here may be a link.
+    rm -f "$out" "${out%.json}.log"
     # The final message alone goes to <out.json> (-o); stdout and the transcript go to the log.
     codex exec -m "$model" -c model_reasoning_effort="$effort" -s read-only -C "$repo" --ephemeral \
       --output-schema "$schema" -o "$out" ${images[@]+"${images[@]}"} - <"$prompt" >"${out%.json}.log" 2>&1 || status=$?
@@ -82,7 +83,10 @@ case $cmd in
     [[ $limit =~ ^[0-9]+$ ]] || usage
     ((limit > 540)) && limit=540
     start=$SECONDS
-    until [[ -f $out.exit ]] || ((SECONDS - start >= limit)); do sleep 15; done
+    until [[ -f $out.exit ]] || ((SECONDS - start >= limit)); do sleep $((limit < 15 ? limit : 15)); done
+    # Read the process record first: a call that ends between the two reads then shows its status, not "missing".
+    had_pid=0
+    [[ -f $out.pid ]] && had_pid=1
     if [[ -f $out.exit ]]; then
       code=$(cat "$out.exit")
       if [[ $code == 0 ]] && line=$(summary "$out"); then echo "REVIEW_DONE exit=0 $line"; exit 0; fi
@@ -92,7 +96,7 @@ case $cmd in
     elif [[ -f $out.pid ]] && ! kill -0 "$(cat "$out.pid")" 2>/dev/null; then
       echo "REVIEW_DEAD (no status and process $(cat "$out.pid") is gone; run it again)"
       exit 5
-    elif [[ ! -f $out.pid ]]; then
+    elif [[ ! -f $out.pid && $had_pid == 0 && ! -f $out.exit ]]; then
       echo "REVIEW_MISSING (no status and no process record for $out: it never started; read its launch output)"
       exit 6
     else
