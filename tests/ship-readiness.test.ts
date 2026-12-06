@@ -179,6 +179,9 @@ describe('the check of what the Builder asks a site theme for', () => {
     expect(await siteThemeProblems(managed({ ...section(['a']), ...box('a', ['out'], { when: { ref: { $prop: 'open' }, eq: true } }) }, open(true)))).toEqual([]);
     await only(managed({ ...section(['a']), ...box('a', ['out'], { when: { $prop: 'open' } }) }, open(false)), 'layout.section: its content slot is never shown.');
     await only(managed({ ...section(['a']), ...box('a', ['out'], { unless: { $prop: 'open' } }) }, open(true)), 'layout.section: its content slot is never shown.');
+    // A condition on a value the Builder works out before testing it (a link, a picture) is not judged on its default.
+    const more = { more: { type: 'link', label: 'More', default: { type: 'none' } } };
+    await only(managed({ ...section(['a']), ...box('a', ['out'], { unless: { $prop: 'more' } }) }, more), 'layout.section: its content slot is never shown.');
     expect(await siteThemeProblems(managed(section(['out'])))).toEqual([]);
     expect(await siteThemeProblems(managed({ ...section(['frame']), frame: { id: 'frame', kind: 'instance', definitionId: 'frame', props: {}, slots: { body: ['out'] } } }))).toEqual([]);
     await only(managed(section([])), 'layout.section: its content slot is never shown.');
@@ -327,9 +330,9 @@ describe('the check of what a bundled theme imports', () => {
   it('accepts imports and links inside the bundled themes and shared/, written with .js or not or naming a folder, and the Builder’s own aliases', () => {
     expect(problems({})).toEqual([]);
     expect(problems({}, undefined, [font])).toEqual([]);
-    // What no bundled theme reads: a link in shared/ (imports and sources are followed to where they lead), and links
-    // among installed packages and hidden files.
-    expect(problems({ 'shared/media': { link: 'themes/studio/media' }, 'themes/harbor/node_modules': { link: 'themes/studio' }, 'themes/harbor/.cache': { link: 'themes/studio' } })).toEqual([]);
+    // Installed packages are not the theme's own files; a require of a file's own, in an ES module, loads nothing.
+    expect(problems({ 'themes/harbor/node_modules': { link: 'themes/studio' } })).toEqual([]);
+    expect(problems({ 'shared/label.ts': "const { require } = { require: (n: string) => n };\nconst which = '../themes/studio';\nexport const label = require(which);\n" })).toEqual([]);
   });
 
   it('names a private theme reached by any import, the list of private themes, a file outside the themes, an alias of ours and a missing file', () => {
@@ -348,19 +351,26 @@ describe('the check of what a bundled theme imports', () => {
   it('names an import whose path is worked out as it runs, a link to a private theme’s file, and a private sample picture', () => {
     const computed = 'shared/label.ts imports a module whose path is worked out as it runs, which this check cannot follow.';
     expect(problems({ 'shared/label.ts': "const which = 'studio';\nexport const label = await import(`../themes/${which}`);\n" })).toEqual([computed]);
-    expect(problems({ 'shared/label.ts': "const which = '../themes/studio';\nexport const label = require(which);\n" })).toEqual([computed]);
+    expect(problems({ 'shared/label.ts': "export { label } from './loader.cjs';\n", 'shared/loader.cjs': "const which = '../themes/studio';\nmodule.exports = require(which);\n" })).toEqual([
+      'shared/loader.cjs imports a module whose path is worked out as it runs, which this check cannot follow.'
+    ]);
     expect(problems({ 'shared/label.ts': "import { createRequire } from 'node:module';\nconst require = createRequire(import.meta.url);\nconst which = '../themes/studio';\nexport const label = require(which);\n" })).toEqual([computed]);
     expect(problems({ 'themes/harbor/components/hero.split/HeroSplit.svelte': { link: 'themes/studio/components/hero.split/HeroSplit.svelte' } })).toEqual([
       'themes/harbor/components/hero.split/HeroSplit.svelte is a link to themes/studio/components/hero.split/HeroSplit.svelte, in studio, which is not a bundled theme.'
     ]);
+    expect(problems({ 'themes/harbor/.cache': { link: 'themes/studio' } })).toEqual(['themes/harbor/.cache is a link to themes/studio, outside the bundled themes and shared/.']);
     expect(problems({ 'shared/media': { link: 'themes/studio/media' } }, ['themes/harbor/media/hero.jpg', 'shared/media/hero.jpg'])).toEqual([
-      "harbor's sample picture photo-2 is themes/studio/media/hero.jpg, in studio, which is not a bundled theme."
+      "harbor's sample picture photo-2 is themes/studio/media/hero.jpg, in studio, which is not a bundled theme.",
+      'shared/media is a link to themes/studio/media, in studio, which is not a bundled theme.'
     ]);
     expect(problems({}, ['themes/harbor/media/gone.jpg'])[0]).toMatch(/^harbor's sample picture photo-1 is .*gone\.jpg, which is not there\.$/);
   });
 
   it('names a font whose files are a private theme’s', () => {
     expect(problems(fontFiles('../../../themes/studio/fonts/studio-sans.woff2'), undefined, [font])).toEqual([
+      "harbor's font Harbor Sans reads themes/studio/fonts/studio-sans.woff2, in studio, which is not a bundled theme."
+    ]);
+    expect(problems({ 'node_modules/@harbor/sans/files/harbor-sans.woff2': { link: 'themes/studio/fonts/studio-sans.woff2' } }, undefined, [font])).toEqual([
       "harbor's font Harbor Sans reads themes/studio/fonts/studio-sans.woff2, in studio, which is not a bundled theme."
     ]);
     expect(problems({}, undefined, [{ ...font, noticeFile: '../themes/studio/fonts/OFL.txt' }])).toEqual([

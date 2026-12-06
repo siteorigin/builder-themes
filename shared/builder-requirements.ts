@@ -146,14 +146,15 @@ function has(value: unknown): boolean {
 }
 
 /**
- * Whether a condition holds for a new placement of a component, which has its defaults: judged on the property it reads.
- * undefined for one that reads anything else (an item, a state), which a new placement can't be said to meet.
+ * Whether a condition holds for a new placement of a component, which has its defaults: judged on the plain value (text,
+ * number, yes/no, choice) it reads. undefined for anything else, which the Builder resolves before testing it.
  */
 function holdsByDefault(def: ComponentDefinition, c: Condition): boolean | undefined {
   const ref = conditionRef(c) as unknown as { $prop?: string; field?: string } | undefined;
-  if (typeof ref?.$prop !== 'string') return undefined;
-  const value = Object.hasOwn(def.properties, ref.$prop) ? (def.properties[ref.$prop] as { default?: unknown }).default : undefined;
-  return conditionHolds(c, ref.field !== undefined && value && typeof value === 'object' ? (value as Record<string, unknown>)[ref.field] : value, has);
+  const prop = typeof ref?.$prop === 'string' && Object.hasOwn(def.properties, ref.$prop) ? def.properties[ref.$prop] : undefined;
+  if (!prop || !['boolean', 'string', 'number', 'enum'].includes(prop.type)) return undefined;
+  const value = (prop as { default?: unknown }).default;
+  return conditionHolds(c, value, has);
 }
 
 /**
@@ -281,34 +282,14 @@ export function tsconfigAliases(file: string): string[] {
 }
 
 /**
- * Whether a source file declares a `require` of its own that loads no module: a function, a parameter or a variable,
- * other than one made by `createRequire`.
- */
-function ownRequire(source: ts.SourceFile): boolean {
-  let own = false;
-  const named = (n: { name?: ts.Node }) => !!n.name && ts.isIdentifier(n.name) && n.name.text === 'require';
-  const visit = (n: ts.Node): void => {
-    if ((ts.isFunctionDeclaration(n) || ts.isParameter(n)) && named(n)) own = true;
-    if (ts.isVariableDeclaration(n) && named(n)) {
-      const init = n.initializer;
-      const callee = init && ts.isCallExpression(init) ? init.expression : undefined;
-      const name = callee && (ts.isIdentifier(callee) ? callee.text : ts.isPropertyAccessExpression(callee) ? callee.name.text : undefined);
-      if (name !== 'createRequire') own = true;
-    }
-    if (!own) ts.forEachChild(n, visit);
-  };
-  visit(source);
-  return own;
-}
-
-/**
  * Every module a source file names: its imports and re-exports (type-only ones too), `import x = require(…)`, `import(…)`
- * types, and `import(…)` and `require(…)` calls. null for a call whose path is worked out as it runs (but for a file's
- * own `require` function, which loads nothing).
+ * types, and `import(…)` and `require(…)` calls. null for a call whose path is worked out as it runs, and for a
+ * `createRequire`. In an ES module (every file here but a .cjs or .cts), a `require` it calls with a computed path is
+ * a function of the file's own: only `createRequire` makes one that loads modules.
  */
 function moduleSpecifiers(file: string): (string | null)[] {
   const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, false, /x$/.test(file) ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
-  const own = ownRequire(source);
+  const commonJs = /\.c[jt]s$/.test(file);
   const out: (string | null)[] = [];
   const literal = (n: ts.Node | undefined) => (n && ts.isStringLiteralLike(n) ? n.text : null);
   const visit = (n: ts.Node): void => {
@@ -316,7 +297,8 @@ function moduleSpecifiers(file: string): (string | null)[] {
     else if (ts.isImportEqualsDeclaration(n) && ts.isExternalModuleReference(n.moduleReference)) out.push(literal(n.moduleReference.expression));
     else if (ts.isImportTypeNode(n) && ts.isLiteralTypeNode(n.argument)) out.push(literal(n.argument.literal));
     else if (ts.isCallExpression(n) && n.expression.kind === ts.SyntaxKind.ImportKeyword) out.push(literal(n.arguments[0]));
-    else if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'require' && (!own || literal(n.arguments[0]) !== null)) out.push(literal(n.arguments[0]));
+    else if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'require' && (commonJs || literal(n.arguments[0]) !== null)) out.push(literal(n.arguments[0]));
+    else if ((ts.isImportSpecifier(n) || ts.isPropertyAccessExpression(n)) && (ts.isImportSpecifier(n) ? (n.propertyName ?? n.name) : n.name).text === 'createRequire') out.push(null);
     ts.forEachChild(n, visit);
   };
   visit(source);
@@ -331,13 +313,13 @@ function resolveRelative(from: string, specifier: string): string | undefined {
   return found && realpathSync(found);
 }
 
-/** Every link under a folder, without following links, and leaving out node_modules and hidden entries. */
+/** Every link under a folder, without following links, and leaving out node_modules and what hidden folders hold. */
 function linksUnder(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-    if (e.name === 'node_modules' || e.name.startsWith('.')) return [];
+    if (e.name === 'node_modules') return [];
     const path = join(dir, e.name);
     if (e.isSymbolicLink()) return [path];
-    return e.isDirectory() ? linksUnder(path) : [];
+    return e.isDirectory() && !e.name.startsWith('.') ? linksUnder(path) : [];
   });
 }
 
@@ -352,8 +334,8 @@ function fontFiles(font: PackFontSource, root: string): string[] {
 
 /**
  * What a bundled theme reaches that the Builder's `npm run build:packs` cannot, or must not, take with it, through an
- * import from any file reachable from `themes/bundled.ts`, a link among a bundled theme's files (which it reads, as its
- * components are), a sample picture's source, or a font's files: a private theme, or themes/index.ts which lists them,
+ * import from any file reachable from `themes/bundled.ts`, a link among a bundled theme's files or shared/ (which it
+ * reads, as its components are), a sample picture's source, or a font's files: a private theme, or themes/index.ts which lists them,
  * or anything else outside the bundled themes' folders and shared/ (and, for a font, the installed packages); a module
  * through an alias only this repository has (`localAliases`, such as `@themes/`); a module whose path is worked out as
  * it runs, which this check cannot follow; or a file that is not there. Each message names the file, what it imports,
@@ -406,6 +388,7 @@ export function bundledImportProblems(
     }
   }
   // A bundled theme reads files as well as importing them: its components' sources, its sample pictures, its fonts.
+  const modules = existsSync(join(top, 'node_modules')) ? realpathSync(join(top, 'node_modules')) : undefined;
   for (const t of bundled) {
     for (const m of t.media ?? []) {
       const target = existsSync(m.src) ? realpathSync(m.src) : undefined;
@@ -421,14 +404,13 @@ export function bundledImportProblems(
         continue;
       }
       for (const file of files) {
-        if (within(rel(file), 'node_modules')) continue;
         const target = existsSync(file) ? realpathSync(file) : undefined;
         if (!target) out.push(`${t.id}'s font ${font.name} reads ${rel(file)}, which is not there.`);
-        else if (!allowed(target)) out.push(`${t.id}'s font ${font.name} reads ${where(target)}.`);
+        else if (!allowed(target) && !(modules && within(target, modules))) out.push(`${t.id}'s font ${font.name} reads ${where(target)}.`);
       }
     }
   }
-  for (const dir of bundledIds.map((id) => join(top, 'themes', id))) {
+  for (const dir of [...bundledIds.map((id) => join(top, 'themes', id)), join(top, 'shared')]) {
     if (!existsSync(dir)) continue;
     for (const link of linksUnder(dir)) {
       const target = existsSync(link) ? realpathSync(link) : undefined;
