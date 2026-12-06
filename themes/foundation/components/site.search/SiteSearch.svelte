@@ -268,14 +268,17 @@
 	/* Searching needs the page's scripts: where none run (<html> never takes so-js), a form that finds nothing is left
 	   out, and the section says that search needs them instead. The weight of an id no element has outweighs a
 	   placement's own (important) styles. */
+	/* design-lint-allow selector-weight: the id's weight, as the comment above says */
 	.so-search__unavailable:not(#so-no-js) {
 		display: none;
 	}
+	/* design-lint-allow selector-weight: the id's weight, as the comment above says */
 	@media not print {
 		:where(:global(:root:not(.so-js))) .so-search__unavailable:not(#so-no-js) {
 			display: block;
 		}
 	}
+	/* design-lint-allow selector-weight: the id's weight, as the comment above says */
 	:where(:global(:root:not(.so-js))) .so-search__body:not(#so-no-js) {
 		display: none !important;
 	}
@@ -398,8 +401,8 @@
 		border: 0;
 		background: transparent;
 		color: var(--so-search-ink);
-		/* At least 16px, so phones do not zoom in when the box is tapped. */
 		font: inherit;
+		/* design-lint-allow literal-font-size: at least 16px, so phones do not zoom in when the box is tapped */
 		font-size: max(var(--so-text-body-size), 16px);
 	}
 	.so-search__input:where(:focus-visible) {

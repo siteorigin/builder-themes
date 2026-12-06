@@ -238,7 +238,7 @@
 			position: relative;
 			isolation: isolate;
 		}
-		:where(.page-list__card) :global(a.page-list__title.so-stretched-link)::after {
+		:where(.page-list__card) :global(a.page-list__title:where(.so-stretched-link))::after {
 			content: '';
 			position: absolute;
 			inset: 0;

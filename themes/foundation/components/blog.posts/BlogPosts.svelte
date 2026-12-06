@@ -416,7 +416,7 @@
 	.posts__card--more {
 		isolation: isolate;
 	}
-	:where(.posts__card--more) :global(a.posts__title.so-stretched-link)::after {
+	:where(.posts__card--more) :global(a.posts__title:where(.so-stretched-link))::after {
 		content: '';
 		position: absolute;
 		inset: 0;
@@ -426,7 +426,7 @@
 		.posts__card {
 			isolation: isolate;
 		}
-		:where(.posts__card) :global(a.posts__title.so-stretched-link)::after {
+		:where(.posts__card) :global(a.posts__title:where(.so-stretched-link))::after {
 			content: '';
 			position: absolute;
 			inset: 0;

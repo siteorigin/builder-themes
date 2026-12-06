@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "capture": "tsx --tsconfig tsconfig.json scripts/capture.ts",
+    "lint:design": "tsx --tsconfig tsconfig.json scripts/design-lint.ts",
     "showcase": "tsx --tsconfig tsconfig.json scripts/showcase.ts",
     "foundations": "tsx --tsconfig tsconfig.json scripts/foundations.ts",
     "new-theme": "tsx --tsconfig tsconfig.json scripts/new-theme.ts",

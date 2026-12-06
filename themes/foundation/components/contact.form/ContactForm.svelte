@@ -820,7 +820,8 @@
 		direction: ltr;
 	}
 	:where(.so-form__field:dir(rtl)) .so-form__control:where([type='email'], [type='tel'], [type='url']) {
-		text-align: right;
+		/* The control's own direction is left to right, so its end is the right, where the page's text starts. */
+		text-align: end;
 	}
 	/* A file chooser: the browser's button in the form's raised tone, then the name of the file chosen. */
 	.so-form__control:where([type='file']) {
@@ -900,7 +901,7 @@
 	}
 	/* Floated, the legend lays out as an ordinary first line rather than breaking into the group's edge. */
 	:where(.so-form__choices) > .so-form__label {
-		float: left;
+		float: inline-start;
 		width: 100%;
 		padding: 0;
 	}
@@ -1082,6 +1083,7 @@
 	/* Not connected yet: a quiet neutral button rather than a faded brand one, so it never competes with the heading,
 	   and it neither moves nor changes under the pointer. These two states keep their weight (outside :where()) to
 	   outweigh the theme's own hover and press of a button (an element and a class). */
+	/* design-lint-allow selector-weight: outweighs the theme's hover and press of a button, as the comment above says */
 	.so-form__send:disabled {
 		--so-btn-bg: color-mix(in srgb, var(--so-form-ink) 7%, transparent);
 		--so-btn-fg: var(--so-form-muted);
@@ -1094,6 +1096,7 @@
 		translate: none;
 	}
 	/* Sending: the button keeps its colours and its focus, and does not answer the pointer. */
+	/* design-lint-allow selector-weight: outweighs the theme's hover and press of a button while sending */
 	.so-form__send[aria-disabled='true'] {
 		cursor: progress;
 		background: var(--so-btn-bg);

@@ -164,9 +164,12 @@
 		letter-spacing: inherit;
 		text-decoration: none;
 	}
-	:where(.team__name) :global(.team__link:hover) {
-		text-decoration: underline;
-		text-underline-offset: 0.15em;
+	@media (hover: hover) {
+		/* design-lint-allow selector-weight: a class and :hover, to outweigh the theme's own hover of a plain link (.so-plain-link:hover) and keep the name's closer underline */
+		:where(.team__name) :global(.team__link:hover) {
+			text-decoration: underline;
+			text-underline-offset: 0.15em;
+		}
 	}
 	.team__role {
 		font-size: calc(var(--so-text-body-size) * 0.95);

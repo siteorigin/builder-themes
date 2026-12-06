@@ -178,7 +178,7 @@
 		display: flex;
 		align-items: center;
 		margin-block-end: var(--so-space-md);
-		font-size: 1.2rem;
+		font-size: var(--so-text-h3-size);
 		color: var(--so-color-brand);
 	}
 	/* A card's own picture keeps its colours, untouched by the icon's tint, and never stretches: a mark stands 3rem tall
