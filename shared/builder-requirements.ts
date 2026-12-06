@@ -151,9 +151,13 @@ function has(value: unknown): boolean {
  */
 function holdsByDefault(def: ComponentDefinition, c: Condition): boolean | undefined {
   const ref = conditionRef(c) as unknown as { $prop?: string; field?: string } | undefined;
-  const prop = typeof ref?.$prop === 'string' && Object.hasOwn(def.properties, ref.$prop) ? def.properties[ref.$prop] : undefined;
+  const own = typeof ref?.$prop === 'string' && Object.hasOwn(def.properties, ref.$prop) ? def.properties[ref.$prop] : undefined;
+  // A field of an object property is judged as the field, with the object's default for it or its own (src/engine/values.ts).
+  const object = own?.type === 'object' && ref?.field !== undefined ? own : undefined;
+  const prop = object ? object.fields[ref!.field!] : ref?.field === undefined ? own : undefined;
   if (!prop || !['boolean', 'string', 'number', 'enum'].includes(prop.type)) return undefined;
-  const value = (prop as { default?: unknown }).default;
+  const defaults = (object?.default ?? {}) as Record<string, unknown>;
+  const value = object && Object.hasOwn(defaults, ref!.field!) ? defaults[ref!.field!] : (prop as { default?: unknown }).default;
   return conditionHolds(c, value, has);
 }
 
@@ -283,13 +287,11 @@ export function tsconfigAliases(file: string): string[] {
 
 /**
  * Every module a source file names: its imports and re-exports (type-only ones too), `import x = require(…)`, `import(…)`
- * types, and `import(…)` and `require(…)` calls. null for a call whose path is worked out as it runs, and for a
- * `createRequire`. In an ES module (every file here but a .cjs or .cts), a `require` it calls with a computed path is
- * a function of the file's own: only `createRequire` makes one that loads modules.
+ * types, and `import(…)` and `require(…)` calls. null for a call whose path is worked out as it runs (a function of the
+ * file's own named require included), and for any mention of `createRequire`, which makes a loader this can't follow.
  */
 function moduleSpecifiers(file: string): (string | null)[] {
   const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, false, /x$/.test(file) ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
-  const commonJs = /\.c[jt]s$/.test(file);
   const out: (string | null)[] = [];
   const literal = (n: ts.Node | undefined) => (n && ts.isStringLiteralLike(n) ? n.text : null);
   const visit = (n: ts.Node): void => {
@@ -297,8 +299,8 @@ function moduleSpecifiers(file: string): (string | null)[] {
     else if (ts.isImportEqualsDeclaration(n) && ts.isExternalModuleReference(n.moduleReference)) out.push(literal(n.moduleReference.expression));
     else if (ts.isImportTypeNode(n) && ts.isLiteralTypeNode(n.argument)) out.push(literal(n.argument.literal));
     else if (ts.isCallExpression(n) && n.expression.kind === ts.SyntaxKind.ImportKeyword) out.push(literal(n.arguments[0]));
-    else if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'require' && (commonJs || literal(n.arguments[0]) !== null)) out.push(literal(n.arguments[0]));
-    else if ((ts.isImportSpecifier(n) || ts.isPropertyAccessExpression(n)) && (ts.isImportSpecifier(n) ? (n.propertyName ?? n.name) : n.name).text === 'createRequire') out.push(null);
+    else if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'require') out.push(literal(n.arguments[0]));
+    else if ((ts.isIdentifier(n) || ts.isStringLiteralLike(n)) && n.text === 'createRequire') out.push(null);
     ts.forEachChild(n, visit);
   };
   visit(source);
@@ -372,7 +374,8 @@ export function bundledImportProblems(
     if (!/\.[cm]?[jt]sx?$/.test(file)) continue;
     for (const specifier of moduleSpecifiers(file)) {
       if (specifier === null) {
-        out.push(`${rel(file)} imports a module whose path is worked out as it runs, which this check cannot follow.`);
+        if (!out.includes(`${rel(file)} imports a module whose path is worked out as it runs, which this check cannot follow.`))
+          out.push(`${rel(file)} imports a module whose path is worked out as it runs, which this check cannot follow.`);
         continue;
       }
       if (specifier.startsWith('.')) {
@@ -406,7 +409,7 @@ export function bundledImportProblems(
       for (const file of files) {
         const target = existsSync(file) ? realpathSync(file) : undefined;
         if (!target) out.push(`${t.id}'s font ${font.name} reads ${rel(file)}, which is not there.`);
-        else if (!allowed(target) && !(modules && within(target, modules))) out.push(`${t.id}'s font ${font.name} reads ${where(target)}.`);
+        else if (!allowed(target) && !(modules && target.startsWith(modules + sep))) out.push(`${t.id}'s font ${font.name} reads ${where(target)}.`);
       }
     }
   }

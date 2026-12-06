@@ -177,6 +177,12 @@ describe('the check of what the Builder asks a site theme for', () => {
     const either = { ...section(['a', 'b']), ...box('a', ['out'], { when: { $prop: 'open' } }), ...box('b', ['out2'], { unless: { $prop: 'open' } }), out2: { id: 'out2', kind: 'slot', slot: 'content' } };
     for (const on of [true, false]) expect(await siteThemeProblems(managed(either, open(on))), String(on)).toEqual([]);
     expect(await siteThemeProblems(managed({ ...section(['a']), ...box('a', ['out'], { when: { ref: { $prop: 'open' }, eq: true } }) }, open(true)))).toEqual([]);
+    // A field of an object property, with the object's default for it or the field's own.
+    const options = (own: boolean, object?: boolean) => ({ options: { type: 'object', label: 'Options', fields: { show: { type: 'boolean', label: 'Show', default: own } }, default: object === undefined ? {} : { show: object } } });
+    const byField = { ...section(['a']), ...box('a', ['out'], { when: { $prop: 'options', field: 'show' } }) };
+    expect(await siteThemeProblems(managed(byField, options(true)))).toEqual([]);
+    expect(await siteThemeProblems(managed(byField, options(false, true)))).toEqual([]);
+    await only(managed(byField, options(true, false)), 'layout.section: its content slot is never shown.');
     await only(managed({ ...section(['a']), ...box('a', ['out'], { when: { $prop: 'open' } }) }, open(false)), 'layout.section: its content slot is never shown.');
     await only(managed({ ...section(['a']), ...box('a', ['out'], { unless: { $prop: 'open' } }) }, open(true)), 'layout.section: its content slot is never shown.');
     // A condition on a value the Builder works out before testing it (a link, a picture) is not judged on its default.
@@ -301,7 +307,7 @@ describe('the check of what a bundled theme imports', () => {
   const base = {
     'themes/bundled.ts': "import { HARBOR } from './harbor';\nexport const BUNDLED_THEMES = [HARBOR];\n",
     'themes/harbor/index.ts':
-      "import type { AuthoredPack } from '@catalogue/pack';\nimport { join } from 'node:path';\nimport { label } from '../../shared/label.js';\nimport { parts } from './parts';\nconst require = (name: string) => name;\nconst which = 'x';\nrequire(which);\nexport const HARBOR = { id: 'harbor', label, parts, join } as unknown as AuthoredPack;\n",
+      "import type { AuthoredPack } from '@catalogue/pack';\nimport { join } from 'node:path';\nimport { label } from '../../shared/label.js';\nimport { parts } from './parts';\nexport const HARBOR = { id: 'harbor', label, parts, join } as unknown as AuthoredPack;\n",
     'themes/harbor/components/hero.split/HeroSplit.svelte': '<section></section>\n',
     'themes/harbor/media/hero.jpg': 'jpeg',
     'themes/harbor/parts/index.tsx': "export const parts = [];\n",
@@ -330,9 +336,8 @@ describe('the check of what a bundled theme imports', () => {
   it('accepts imports and links inside the bundled themes and shared/, written with .js or not or naming a folder, and the Builder’s own aliases', () => {
     expect(problems({})).toEqual([]);
     expect(problems({}, undefined, [font])).toEqual([]);
-    // Installed packages are not the theme's own files; a require of a file's own, in an ES module, loads nothing.
+    // Installed packages are not the theme's own files.
     expect(problems({ 'themes/harbor/node_modules': { link: 'themes/studio' } })).toEqual([]);
-    expect(problems({ 'shared/label.ts': "const { require } = { require: (n: string) => n };\nconst which = '../themes/studio';\nexport const label = require(which);\n" })).toEqual([]);
   });
 
   it('names a private theme reached by any import, the list of private themes, a file outside the themes, an alias of ours and a missing file', () => {
@@ -355,6 +360,9 @@ describe('the check of what a bundled theme imports', () => {
       'shared/loader.cjs imports a module whose path is worked out as it runs, which this check cannot follow.'
     ]);
     expect(problems({ 'shared/label.ts': "import { createRequire } from 'node:module';\nconst require = createRequire(import.meta.url);\nconst which = '../themes/studio';\nexport const label = require(which);\n" })).toEqual([computed]);
+    expect(problems({ 'shared/label.ts': "import * as mod from 'node:module';\nconst { ['createRequire']: make } = mod;\nexport const label = make(import.meta.url)('../themes/studio');\n" })).toEqual([computed]);
+    // A function of a file's own named require is strictly a computed load too: the check can't tell it from Node's.
+    expect(problems({ 'shared/label.ts': "const { require } = { require: (n: string) => n };\nconst which = 'x';\nexport const label = require(which);\n" })).toEqual([computed]);
     expect(problems({ 'themes/harbor/components/hero.split/HeroSplit.svelte': { link: 'themes/studio/components/hero.split/HeroSplit.svelte' } })).toEqual([
       'themes/harbor/components/hero.split/HeroSplit.svelte is a link to themes/studio/components/hero.split/HeroSplit.svelte, in studio, which is not a bundled theme.'
     ]);
