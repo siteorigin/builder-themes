@@ -1,20 +1,20 @@
 /**
  * A component's scoped stylesheet read as blocks and declarations, each with its place in the component's source, for
- * the design lint (design-lint.ts). It reads what a Svelte `<style>` block holds: rules, at-rules nested to any depth
- * and nested rules, with comments and the contents of quoted strings blanked (a `#1432` in a comment or a
- * `content: "…"` is neither a colour nor a selector). It is not a validating parser: the Svelte compiler has already
- * accepted the source.
+ * the design lint (design-lint.ts). The Svelte compiler parses it, so it reads what Svelte reads (the one `<style>`,
+ * nested rules and at-rules, escapes and strings); its CSS comments, which Svelte's tree leaves out, are found
+ * around the nodes it gives.
  */
+import { parse } from 'svelte/compiler';
 
-/** A `{ … }` block: a rule (`.faq__item { … }`) or an at-rule (`@media (hover: hover) { … }`). */
+/** A rule (`.faq__item { … }`) or an at-rule (`@media (hover: hover) { … }`, or a statement such as `@layer x;`). */
 export interface CssBlock {
-  /** The text before its `{`, trimmed: a selector list or an at-rule's prelude. */
+  /** A rule's selector list as written, or an at-rule's `@name prelude`. */
   prelude: string;
-  /** Where the prelude starts in the component's source. */
+  /** Where it starts in the component's source. */
   offset: number;
-  /** The blocks around it, outermost first. */
+  /** The rules and at-rules around it, outermost first. */
   parents: CssBlock[];
-  /** Where its `{` and `}` sit in the component's source, so a comment can be placed inside or before it. */
+  /** Where its `{` and `}` sit in the source, or both its end for a statement at-rule. */
   open: number;
   close: number;
 }
@@ -23,10 +23,13 @@ export interface CssBlock {
 export interface CssDeclaration {
   /** Lower-cased, as written (`margin-inline-start`, `--so-form-edge`). */
   property: string;
-  /** Trimmed, with comments and strings blanked and whitespace runs collapsed to one space. */
+  /** With comments and the contents of quoted strings blanked, and whitespace runs collapsed to one space. */
   value: string;
-  /** Where the property starts in the component's source. */
+  /** As written, whitespace collapsed: what a message quotes. */
+  written: string;
+  /** Where it starts and ends in the source. */
   offset: number;
+  end: number;
   block: CssBlock;
 }
 
@@ -34,85 +37,77 @@ export interface CssDeclaration {
 export interface CssComment {
   text: string;
   offset: number;
+  end: number;
+}
+
+/** A declaration or block, in order among its siblings: what a comment before it can be attached to. */
+export interface CssNode {
+  start: number;
+  end: number;
+  /** The block it sits in, or none at the top of the stylesheet. */
+  container?: CssBlock;
+  declaration?: CssDeclaration;
+  block?: CssBlock;
 }
 
 export interface Stylesheet {
   blocks: CssBlock[];
   declarations: CssDeclaration[];
   comments: CssComment[];
+  nodes: CssNode[];
 }
 
-/** Each `<style>` block's contents and where they start in the source. */
-export function styleBlocks(source: string): Array<{ css: string; offset: number }> {
-  return [...source.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => ({ css: m[1], offset: (m.index ?? 0) + m[0].indexOf('>') + 1 }));
+type AstNode = { type: string; start: number; end: number; [key: string]: unknown };
+
+const spaces = (s: string) => s.replace(/[^\n]/g, ' ');
+const STRING_OR_COMMENT = /\/\*[\s\S]*?\*\/|(["'])(?:\\[\s\S]|(?!\1)[^\\\n])*\1/g;
+
+/** Text with its comments, the contents of its quoted strings and its escapes blanked (lengths kept). */
+export function bare(text: string): string {
+  return text.replace(/\\[\s\S]/g, '__').replace(STRING_OR_COMMENT, (m, quote: string | undefined) => (quote ? quote + spaces(m.slice(1, -1)) + quote : spaces(m)));
 }
 
-/**
- * The same text twice, with every comment replaced by spaces (newlines kept): once with quoted strings kept, for
- * selectors (`[aria-current='page']`), and once with their contents blanked too, for finding the braces and semicolons
- * and reading values. And the comments.
- */
-function blank(css: string): { text: string; selectors: string; comments: Array<{ text: string; at: number }> } {
-  const comments: Array<{ text: string; at: number }> = [];
-  const spaces = (s: string) => s.replace(/[^\n]/g, ' ');
-  let selectors = '';
-  let last = 0;
-  const text = css.replace(/\/\*[\s\S]*?\*\/|(["'])(?:\\[\s\S]|(?!\1)[^\\\n])*\1/g, (m, quote: string | undefined, at: number) => {
-    selectors += css.slice(last, at) + (quote ? m : spaces(m));
-    last = at + m.length;
-    if (quote) return quote + spaces(m.slice(1, -1)) + quote;
-    comments.push({ text: m.slice(2, -2).trim(), at });
-    return spaces(m);
-  });
-  return { text, selectors: selectors + css.slice(last), comments };
-}
-
-/** The blocks, declarations and comments of every `<style>` block in a component's source. */
+/** The blocks, declarations, comments and nodes of a component's `<style>`. */
 export function readStylesheet(source: string): Stylesheet {
-  const sheet: Stylesheet = { blocks: [], declarations: [], comments: [] };
-  for (const { css, offset } of styleBlocks(source)) {
-    const { text, selectors, comments } = blank(css);
-    sheet.comments.push(...comments.map((c) => ({ text: c.text, offset: offset + c.at })));
-    const stack: CssBlock[] = [];
-    let start = 0;
-    let depth = 0;
-    const declaration = (end: number) => {
-      const raw = text.slice(start, end);
-      const colon = raw.indexOf(':');
-      const block = stack.at(-1);
-      if (!block || colon === -1) return;
-      const property = raw.slice(0, colon).trim().toLowerCase();
-      if (!/^-?-?[a-z][a-z0-9-]*$/.test(property)) return;
-      const lead = raw.length - raw.trimStart().length;
-      sheet.declarations.push({ property, value: raw.slice(colon + 1).replace(/\s+/g, ' ').trim(), offset: offset + start + lead, block });
-    };
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i];
-      if (ch === '(') depth++;
-      else if (ch === ')') depth = Math.max(0, depth - 1);
-      else if (depth) continue;
-      else if (ch === ';') {
-        declaration(i);
-        start = i + 1;
-      } else if (ch === '{') {
-        const raw = selectors.slice(start, i);
-        const lead = raw.length - raw.trimStart().length;
-        const block: CssBlock = { prelude: raw.replace(/\s+/g, ' ').trim(), offset: offset + start + lead, parents: [...stack], open: offset + i, close: offset + text.length };
-        sheet.blocks.push(block);
-        stack.push(block);
-        start = i + 1;
-      } else if (ch === '}') {
-        declaration(i);
-        const block = stack.pop();
-        if (block) block.close = offset + i;
-        start = i + 1;
+  const sheet: Stylesheet = { blocks: [], declarations: [], comments: [], nodes: [] };
+  const css = parse(source, { modern: true }).css as unknown as (AstNode & { children: AstNode[]; content: { start: number; end: number } }) | null;
+  if (!css) return sheet;
+
+  const content = source.slice(css.content.start, css.content.end);
+  for (const m of content.matchAll(STRING_OR_COMMENT))
+    if (!m[1]) sheet.comments.push({ text: m[0].slice(2, -2).trim(), offset: css.content.start + m.index!, end: css.content.start + m.index! + m[0].length });
+
+  const visit = (children: AstNode[], parents: CssBlock[]) => {
+    const container = parents.at(-1);
+    for (const node of children) {
+      if (node.type === 'Declaration') {
+        const raw = source.slice(node.start, node.end);
+        const colon = raw.indexOf(':');
+        const property = raw.slice(0, colon).trim().toLowerCase();
+        const after = raw.slice(colon + 1);
+        const declaration: CssDeclaration = { property, value: bare(after).replace(/\s+/g, ' ').trim(), written: after.replace(/\s+/g, ' ').trim(), offset: node.start, end: node.end, block: container! };
+        sheet.declarations.push(declaration);
+        sheet.nodes.push({ start: node.start, end: node.end, container, declaration });
+        continue;
       }
+      const inner = node.block as (AstNode & { children: AstNode[] }) | null;
+      let prelude: string;
+      if (node.type === 'Rule') {
+        const list = node.prelude as AstNode;
+        prelude = source.slice(list.start, list.end);
+      } else if (node.type === 'Atrule') prelude = `@${node.name as string} ${node.prelude as string}`.trim();
+      else continue;
+      const block: CssBlock = { prelude: prelude.replace(/\s+/g, ' ').trim(), offset: node.start, parents, open: inner?.start ?? node.end, close: inner ? inner.end - 1 : node.end };
+      sheet.blocks.push(block);
+      sheet.nodes.push({ start: node.start, end: node.end, container, block });
+      if (inner) visit(inner.children, [...parents, block]);
     }
-  }
+  };
+  visit(css.children, []);
   return sheet;
 }
 
-/** Split a selector list on its top-level commas. */
+/** Split text on its commas outside parentheses and brackets (a selector list, a value's layers). */
 export function splitSelectors(list: string): string[] {
   const parts: string[] = [];
   let depth = 0;

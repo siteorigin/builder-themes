@@ -676,9 +676,10 @@ The reviewer applies these before writing the number.
 Each of these can be done to a capture or the component's source, so a claim can be checked
 rather than believed. The builder runs them before the review, so the reviewer does not spend a
 round rediscovering them. `npm run lint:design` reads the ones a component's source can answer
-(the primary count, spacing entropy, weight count, the literal scan, the shadow audit, and the
-hover and motion rules of §3.6 and §3.10), and records each deliberate exception in the
-component's styles with its reason; the rest are read from the captures. `npm run capture`
+(spacing entropy, weight count, the literal scan, the shadow audit, the primaries written in the
+source, and the hover and motion rules of §3.6 and §3.10). The author records each deliberate
+exception in the component's styles with its reason, where the lint and the next review read it.
+The rest, the primary count per state included, are read from the captures. `npm run capture`
 writes `measurements.json` beside the captures: read it before claiming overflow, small targets
 or a height change from a screenshot.
 

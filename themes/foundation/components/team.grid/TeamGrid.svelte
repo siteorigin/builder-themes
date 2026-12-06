@@ -165,7 +165,7 @@
 		text-decoration: none;
 	}
 	@media (hover: hover) {
-		/* design-lint-allow selector-weight: a class and :hover, to outweigh the theme's own hover of a plain link (.so-plain-link:hover) and keep the name's closer underline */
+		/* design-lint-allow selector-weight: a class and :hover, as heavy as the theme's own hover of a plain link (.so-plain-link:hover), which it follows, so the name keeps its closer underline */
 		:where(.team__name) :global(.team__link:hover) {
 			text-decoration: underline;
 			text-underline-offset: 0.15em;

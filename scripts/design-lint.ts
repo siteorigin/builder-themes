@@ -18,20 +18,24 @@ import { type DesignFinding, formatFinding, lintComponent } from '../shared/desi
 import { componentFolder } from '../shared/fixtures';
 
 const root = process.cwd();
-const args = process.argv.slice(2);
-const known = new Set(['--theme', '--component', '--errors']);
-const unknown = args.filter((a, i) => a.startsWith('--') && !known.has(a) && !(i > 0 && ['--theme', '--component'].includes(args[i - 1])));
-const opt = (name: string) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : undefined);
-const fail = (message: string) => {
+const fail = (message: string): never => {
   console.error(`lint:design: ${message}`);
   process.exit(2);
 };
-if (unknown.length) fail(`unknown option ${unknown[0]}`);
-const themeId = opt('theme');
-const componentId = opt('component');
-if (args.includes('--theme') && !themeId) fail('--theme needs a theme ID');
-if (args.includes('--component') && !componentId) fail('--component needs a component ID');
-const errorsOnly = args.includes('--errors');
+const options: { theme?: string; component?: string } = {};
+let errorsOnly = false;
+for (const args = process.argv.slice(2); args.length; ) {
+  const arg = args.shift()!;
+  if (arg === '--errors') errorsOnly = true;
+  else if (arg === '--theme' || arg === '--component') {
+    const name = arg.slice(2) as 'theme' | 'component';
+    const value = args.shift();
+    if (!value || value.startsWith('--')) fail(`${arg} needs an ID`);
+    if (options[name]) fail(`${arg} is given twice`);
+    options[name] = value;
+  } else fail(`unknown argument ${arg}`);
+}
+const { theme: themeId, component: componentId } = options;
 
 const themes = THEMES.filter((t) => !themeId || t.id === themeId);
 if (!themes.length) fail(`no theme has the ID "${themeId}"`);

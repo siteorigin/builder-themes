@@ -20,10 +20,10 @@
  * It covers the declaration or rule that follows it (a rule with everything nested in it); several directives in a
  * row cover the same one. `design-lint-allow-component <rule>: <reason>`, anywhere in the styles, covers the whole
  * component, for the counts that belong to no one declaration. A directive without a reason, naming no rule, or
- * covering nothing, is itself an error.
+ * covering nothing (for any rule it names), is itself an error.
  */
 import type { TokenDef } from '@shared/types';
-import { type CssBlock, type CssDeclaration, lineAt, readStylesheet, splitSelectors, splitValues, styleBlocks, withoutArguments } from './css-source';
+import { bare, type CssBlock, type CssDeclaration, type CssNode, lineAt, readStylesheet, type Stylesheet, splitSelectors, splitValues, withoutArguments } from './css-source';
 
 export type Severity = 'error' | 'warning';
 
@@ -50,6 +50,7 @@ export const DESIGN_LINT_RULES = {
   'bad-allowance': { severity: 'error', section: '§2 House taste', rationale: 'A deliberate exception names a rule, says why, and covers something; a stale or unexplained one is noise the next review trips over.' }
 } as const satisfies Record<string, { severity: Severity; section: string; rationale: string }>;
 
+
 export type DesignRuleId = keyof typeof DESIGN_LINT_RULES;
 
 export interface DesignFinding {
@@ -71,30 +72,35 @@ interface Allowance {
   reason: string;
   offset: number;
   component: boolean;
-  /** What it covers: a declaration, or a block and everything nested in it. */
+  /** What it covers: a declaration, or a block and everything nested in it; neither when it sits where nothing follows. */
   declaration?: CssDeclaration;
   block?: CssBlock;
-  used: boolean;
+  /** The rules it named that something it covers found. */
+  used: Set<string>;
 }
 
 type Target = { declaration: CssDeclaration } | { block: CssBlock } | undefined;
 
-const ALLOW = /^design-lint-allow(-component)?\b\s*([a-z0-9,\s-]*?)\s*(?::\s*([\s\S]*))?$/;
+const ALLOW = /^design-lint-allow(-component)?(?![\w-])\s*([^:]*?)\s*(?::([\s\S]*))?$/i;
 
-/** The allowances a stylesheet's comments record, each attached to what it covers. */
-function allowancesOf(sheet: ReturnType<typeof readStylesheet>): Allowance[] {
+/**
+ * The allowances a stylesheet's comments record. Each covers the next declaration, rule or at-rule among the comment's
+ * own siblings; a comment inside a declaration or a selector covers nothing.
+ */
+function allowancesOf(sheet: Stylesheet): Allowance[] {
   const out: Allowance[] = [];
   for (const comment of sheet.comments) {
     const m = ALLOW.exec(comment.text);
     if (!m) continue;
-    const allowance: Allowance = { rules: m[2].split(/[\s,]+/).filter(Boolean), reason: (m[3] ?? '').trim(), offset: comment.offset, component: !!m[1], used: false };
+    const allowance: Allowance = { rules: m[2].split(/[\s,]+/).filter(Boolean), reason: (m[3] ?? '').trim(), offset: comment.offset, component: !!m[1], used: new Set() };
     if (!allowance.component) {
-      // The next declaration or block that starts after the comment, inside the same block as the comment.
-      const around = sheet.blocks.filter((b) => b.open < comment.offset && comment.offset < b.close).at(-1);
-      const declaration = sheet.declarations.find((d) => d.offset > comment.offset && d.block === around);
-      const block = sheet.blocks.find((b) => b.offset > comment.offset && b.parents.at(-1) === around);
-      if (declaration && (!block || declaration.offset < block.offset)) allowance.declaration = declaration;
-      else allowance.block = block;
+      const inside = (n: CssNode) => n.start < comment.offset && comment.end <= n.end;
+      // The innermost block whose braces hold the comment, unless the comment sits inside a node's own text.
+      const container = sheet.blocks.filter((b) => b.open < comment.offset && comment.end <= b.close).at(-1);
+      const within = sheet.nodes.some((n) => inside(n) && (n.declaration || (n.block && !(n.block.open < comment.offset && comment.end <= n.block.close))));
+      const next = within ? undefined : sheet.nodes.find((n) => n.container === container && n.start >= comment.end);
+      allowance.declaration = next?.declaration;
+      allowance.block = next?.block;
     }
     out.push(allowance);
   }
@@ -105,8 +111,8 @@ function covers(a: Allowance, rule: DesignRuleId, target: Target): boolean {
   if (!a.rules.includes(rule)) return false;
   if (a.component) return true;
   if (!target) return false;
-  const block = 'declaration' in target ? target.declaration.block : target.block;
   if ('declaration' in target && a.declaration === target.declaration) return true;
+  const block = 'declaration' in target ? target.declaration.block : target.block;
   return !!a.block && (block === a.block || block.parents.includes(a.block));
 }
 
@@ -135,77 +141,116 @@ export function withoutFallbacks(value: string): string {
   return out;
 }
 
-/** The value with each `var(…)` blanked, so only what the component wrote itself is left. */
-const literalPart = (value: string) => withoutFallbacks(value).replace(/var\(\s*--[\w-]+\s*\)/g, 'var()');
+/** The value with each `var(…)` and `url(…)` blanked, so only what the component wrote itself is left. */
+const literalPart = (value: string) =>
+  withoutFallbacks(value)
+    .replace(/var\(\s*--[\w-]+\s*\)/g, 'var()')
+    .replace(/url\([^)]*\)/gi, 'url()');
 
 const chain = (block: CssBlock) => [...block.parents, block];
 const mediaOf = (block: CssBlock) => chain(block).filter((b) => b.prelude.startsWith('@')).map((b) => b.prelude);
-const rulesOf = (block: CssBlock) => chain(block).filter((b) => !b.prelude.startsWith('@')).map((b) => b.prelude);
-const inKeyframes = (block: CssBlock) => mediaOf(block).some((p) => /^@(?:-webkit-)?keyframes\b/.test(p));
+const rulesOf = (block: CssBlock) => chain(block).filter((b) => !b.prelude.startsWith('@')).map((b) => bare(b.prelude));
+const inKeyframes = (block: CssBlock) => mediaOf(block).some((p) => /^@(?:-webkit-)?keyframes\b/i.test(p));
 
-/** Whether every query of an at-rule's prelude needs the feature (a comma or `or` alternative without it lets it slip). */
-function guaranteed(prelude: string, feature: RegExp): boolean {
-  if (!prelude.startsWith('@media')) return false;
-  const queries = splitSelectors(prelude.slice('@media'.length)).flatMap((q) => q.split(/\)\s+or\s+\(/));
-  return queries.every((q) => feature.test(q) && !/^\s*not\b/.test(q));
+/** Split text on a separator at the top level of its parentheses. */
+function topLevel(text: string, separator: RegExp): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === '(') depth++;
+    else if (text[i] === ')') depth--;
+    else if (depth === 0) {
+      const m = separator.exec(text.slice(i));
+      if (m && m.index === 0) {
+        parts.push(text.slice(start, i));
+        start = i + m[0].length;
+        i = start - 1;
+      }
+    }
+  }
+  parts.push(text.slice(start));
+  return parts.map((p) => p.trim()).filter(Boolean);
 }
-const HOVER_FEATURE = /\(\s*(?:any-)?hover\s*:\s*hover\s*\)/;
-const NO_PREFERENCE = /\(\s*prefers-reduced-motion\s*:\s*no-preference\s*\)/;
+
+/**
+ * Whether an @media prelude needs a feature in every case it matches: each comma-separated query, and each top-level
+ * `or` alternative, names it, and none negates anything (a `not` might negate the feature itself).
+ */
+function guaranteed(prelude: string, feature: RegExp): boolean {
+  if (!/^@media\b/i.test(prelude)) return false;
+  const alternatives = topLevel(prelude.slice('@media'.length), /^,/).flatMap((q) => topLevel(q, /^\s+or\s+/i));
+  return alternatives.length > 0 && alternatives.every((q) => feature.test(q) && !/\bnot\b/i.test(q));
+}
+const HOVER_FEATURE = /\(\s*(?:any-)?hover\s*:\s*hover\s*\)/i;
+const NO_PREFERENCE = /\(\s*prefers-reduced-motion\s*:\s*no-preference\s*\)/i;
+const REDUCE = /prefers-reduced-motion\s*:\s*reduce/i;
 const guardedBy = (block: CssBlock, feature: RegExp) => mediaOf(block).some((p) => guaranteed(p, feature));
 
-/** Whether a selector matches only while hovered: a `:hover` outside any `:not()`, which is a resting state. */
+/** Whether a selector (strings blanked) matches only while hovered: a `:hover` outside any `:not()`, a resting state. */
 const hovers = (selector: string) => /:hover\b/.test(withoutArguments(selector, ['not']));
 
 /** Whether any rule around a block, or the block itself, matches only while hovered. */
 const hoverRule = (block: CssBlock) => rulesOf(block).some((prelude) => splitSelectors(prelude).every(hovers));
 
 const PSEUDO_ELEMENTS = /^(?:before|after|first-line|first-letter)$/;
+const heaviest = (list: string): [number, number] => splitSelectors(list).map(specificity).sort((a, b) => b[0] - a[0] || b[1] - a[1])[0] ?? [0, 0];
 
 /** A selector's specificity as [ids, classes]: classes, attributes and pseudo-classes, with `:where()` weighing nothing. */
 export function specificity(selector: string): [number, number] {
+  const s = bare(selector);
   let ids = 0;
   let classes = 0;
-  for (let i = 0; i < selector.length; i++) {
-    const ch = selector[i];
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
     if (ch === '#') {
       ids++;
-      i += /^#[\w-]*/.exec(selector.slice(i))![0].length - 1;
+      i += /^#[\w-]*/.exec(s.slice(i))![0].length - 1;
     } else if (ch === '.') {
       classes++;
-      i += /^\.[\w-]*/.exec(selector.slice(i))![0].length - 1;
+      i += /^\.[\w-]*/.exec(s.slice(i))![0].length - 1;
     } else if (ch === '[') {
       classes++;
-      i = selector.indexOf(']', i);
+      i = s.indexOf(']', i);
       if (i === -1) break;
     } else if (ch === ':') {
-      if (selector[i + 1] === ':') {
-        i += /^::[\w-]*/.exec(selector.slice(i))![0].length - 1;
+      if (s[i + 1] === ':') {
+        i += /^::[\w-]*/.exec(s.slice(i))![0].length - 1;
         continue;
       }
-      const name = /^:([\w-]*)/.exec(selector.slice(i))![1];
+      const name = /^:([\w-]*)/.exec(s.slice(i))![1].toLowerCase();
       let end = i + name.length;
       let argument: string | undefined;
-      if (selector[end + 1] === '(') {
+      if (s[end + 1] === '(') {
         let depth = 0;
         let j = end + 1;
-        for (; j < selector.length; j++) {
-          if (selector[j] === '(') depth++;
-          else if (selector[j] === ')' && --depth === 0) break;
+        for (; j < s.length; j++) {
+          if (s[j] === '(') depth++;
+          else if (s[j] === ')' && --depth === 0) break;
         }
-        argument = selector.slice(end + 2, j);
+        argument = s.slice(end + 2, j);
         end = j;
       }
       if (name === 'where') {
         // Nothing.
-      } else if (name === 'global' || name === 'is' || name === 'not' || name === 'has' || name === 'matches') {
-        const heaviest = splitSelectors(argument ?? '').map(specificity).sort((a, b) => b[0] - a[0] || b[1] - a[1])[0] ?? [0, 0];
-        ids += heaviest[0];
-        classes += heaviest[1];
+      } else if (['global', 'is', 'not', 'has', 'matches'].includes(name)) {
+        const [i2, c2] = heaviest(argument ?? '');
+        ids += i2;
+        classes += c2;
       } else if (!PSEUDO_ELEMENTS.test(name)) classes++;
       i = end;
     }
   }
   return [ids, classes];
+}
+
+/** A nested rule's selectors with their parents in place: each `&` (or, without one, the start) becomes `:is(parent)`. */
+function resolvedSelectors(block: CssBlock): string[] {
+  const parent = block.parents.filter((p) => !p.prelude.startsWith('@')).at(-1);
+  const own = splitSelectors(bare(block.prelude));
+  if (!parent) return own;
+  const outer = `:is(${resolvedSelectors(parent).join(', ')})`;
+  return own.map((s) => (s.includes('&') ? s.replace(/&/g, outer) : `${outer} ${s}`));
 }
 
 // ---------------------------------------------------------------------------
@@ -214,10 +259,10 @@ export function specificity(selector: string): [number, number] {
 const HEX = /#[0-9a-f]{3,8}\b/i;
 const COLOUR_FUNCTION = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(\s*-?[\d.]/i;
 const LENGTH = /(?<![\w.#-])-?\d*\.?\d+(?:px|rem|pt|pc|cm|mm|in|q|vw|vh|vi|vb|vmin|vmax|svh|lvh|dvh|ch|ex|cap|ic|lh|rlh)\b/i;
-const EM_LENGTH = /(?<![\w.#-])-?\d*\.?\d+(?:em|%)(?![\w-])/i;
+const RELATIVE_LENGTH = /(?<![\w.#-])-?\d*\.?\d+(?:em|%)(?![\w-])/i;
 const SIZE_KEYWORD = /^(?:xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large)$/;
 const MOVEMENT = /^(?:all|transform|translate|rotate|scale|inset|inset-[\w-]+|top|right|bottom|left|offset[\w-]*)$/;
-
+const EASING = /^(?:ease|ease-in|ease-out|ease-in-out|linear|step-start|step-end)$|^(?:cubic-bezier|steps|linear)\(/;
 const PHYSICAL_PROPERTY: Record<string, string> = {
   'margin-left': 'margin-inline-start',
   'margin-right': 'margin-inline-end',
@@ -249,6 +294,7 @@ const MIRROR: Record<string, string> = Object.fromEntries(
 /** Shorthands whose fourth value is the left side and second the right. */
 const FOUR_SIDES = new Set(['margin', 'padding', 'inset', 'scroll-margin', 'scroll-padding', 'border-width', 'border-color', 'border-style']);
 
+
 /** Split a value on its top-level whitespace. */
 function words(value: string): string[] {
   const out: string[] = [];
@@ -268,39 +314,62 @@ function words(value: string): string[] {
 
 /** Milliseconds of a time (`150ms`, `.2s`), or undefined. */
 const millis = (word: string) => {
-  const m = /^(-?\d*\.?\d+)(ms|s)$/.exec(word);
-  return m ? Number(m[1]) * (m[2] === 's' ? 1000 : 1) : undefined;
+  const m = /^(-?\d*\.?\d+)(ms|s)$/i.exec(word);
+  return m ? Number(m[1]) * (m[2].toLowerCase() === 's' ? 1000 : 1) : undefined;
 };
+/** A duration short enough to be no movement: the theme's own reduced-motion reset uses 0.01ms. */
+const STILL = 0.01;
+
+interface Layer {
+  /** The property it names (`all` when it names none), `none`, or undefined when a variable hides it. */
+  property?: string;
+  duration: number;
+  delay: number;
+  easing?: string;
+}
+
+/** Each layer of a `transition` or `animation` shorthand: the first time is its duration, the second its delay. */
+function layersOf(value: string, kind: 'transition' | 'animation'): Layer[] {
+  return splitValues(value).map((layer) => {
+    const w = words(layer);
+    const times = w.map(millis).filter((t): t is number => t !== undefined);
+    const easing = w.find((x) => EASING.test(x));
+    const rest = w.filter((x) => millis(x) === undefined && x !== easing);
+    const hidden = w.some((x) => x.startsWith('var('));
+    const property = kind === 'transition' ? (rest.find((x) => !/^(?:normal|allow-discrete)$/.test(x)) ?? (hidden ? undefined : 'all')) : rest.find((x) => !/^(?:infinite|\d+|normal|reverse|alternate|alternate-reverse|none|forwards|backwards|both|running|paused)$/.test(x)) ?? (rest.includes('none') ? 'none' : undefined);
+    return { property: hidden && property === 'all' ? undefined : property, duration: times[0] ?? 0, delay: times[1] ?? 0, easing };
+  });
+}
 
 type Emit = (rule: DesignRuleId, offset: number, message: string, target?: Target) => void;
 
 function checkDeclaration(d: CssDeclaration, siblings: CssDeclaration[], all: CssDeclaration[], emit: Emit) {
-  const { property, block } = d;
+  const { property, block, written } = d;
   const value = withoutFallbacks(d.value);
   const literal = literalPart(d.value);
   const at = (rule: DesignRuleId, message: string) => emit(rule, d.offset, message, { declaration: d });
-  if (HEX.test(literal)) at('literal-colour', `${property}: ${d.value} writes a hex colour; read a colour token, or color-mix() one`);
-  else if (COLOUR_FUNCTION.test(literal)) at('literal-colour', `${property}: ${d.value} writes a literal colour; read a colour token, or color-mix() one`);
+
+  if (HEX.test(literal)) at('literal-colour', `${property}: ${written} writes a hex colour; read a colour token, or color-mix() one`);
+  else if (COLOUR_FUNCTION.test(literal)) at('literal-colour', `${property}: ${written} writes a literal colour; read a colour token, or color-mix() one`);
   if (property.startsWith('--')) return;
 
   if (property === 'font-size' && (LENGTH.test(literal) || SIZE_KEYWORD.test(literal)))
-    at('literal-font-size', `font-size: ${d.value} is a literal type size; read a text style token (--so-text-<style>-size), or size relative to one in em`);
-  if (property === 'font' && LENGTH.test(literal)) at('literal-font-size', `font: ${d.value} sets a literal type size; read the text style tokens`);
-  if (property === 'letter-spacing' && (LENGTH.test(literal) || EM_LENGTH.test(literal)) && !/^-?0+(?:\.0+)?[a-z%]*$/.test(literal))
-    at('literal-tracking', `letter-spacing: ${d.value} is literal tracking; read a text style token (--so-text-<style>-tracking)`);
+    at('literal-font-size', `font-size: ${written} is a literal type size; read a text style token (--so-text-<style>-size), or size relative to one in em`);
+  // The shorthand's size is the length before its `/line-height`, or its last length.
+  if (property === 'font' && LENGTH.test(literal.replace(/\/\s*[^\s,]+/g, ' ')))
+    at('literal-font-size', `font: ${written} sets a literal type size; read the text style tokens`);
+  if (property === 'letter-spacing' && (LENGTH.test(literal) || RELATIVE_LENGTH.test(literal)) && !/^-?0+(?:\.0+)?[a-z%]*$/.test(literal))
+    at('literal-tracking', `letter-spacing: ${written} is literal tracking; read a text style token (--so-text-<style>-tracking)`);
   if (property === 'font-weight' && /^(?:\d+|bold|bolder|lighter)$/.test(literal))
-    at('literal-font-weight', `font-weight: ${d.value} adds a weight of the component's own; read a text style's weight, or say why`);
+    at('literal-font-weight', `font-weight: ${written} adds a weight of the component's own; read a text style's weight, or say why`);
 
-  if (property === 'transition' || property === 'transition-property') {
-    for (const layer of splitValues(value)) {
-      const first = words(layer)[0] ?? '';
-      const all = first === 'all' || (property === 'transition' && first !== 'none' && !first.startsWith('var(') && millis(first) !== undefined);
-      if (all) at('transition-all', `${property}: ${d.value} transitions every property; name the ones that change`);
-    }
-  }
+  if (property === 'transition' && value !== 'none' && layersOf(value, 'transition').some((l) => l.property === 'all'))
+    at('transition-all', `transition: ${written} transitions every property; name the ones that change`);
+  if (property === 'transition-property' && splitValues(value).includes('all'))
+    at('transition-all', `transition-property: ${written} transitions every property; name the ones that change`);
   if (/^(?:transition|animation)(?:-timing-function)?$/.test(property) && /(?<![\w-])linear\b/.test(value))
-    at('linear-motion', `${property}: ${d.value} eases linearly; use cubic-bezier(0.2, 0, 0, 1) for a change of state`);
-  checkMotionGuard(d, value, all, at);
+    at('linear-motion', `${property}: ${written} eases linearly; use cubic-bezier(0.2, 0, 0, 1) for a change of state`);
+  checkMotionGuard(d, value, siblings, all, at);
 
   const physical = PHYSICAL_PROPERTY[property];
   if (physical) {
@@ -309,7 +378,7 @@ function checkDeclaration(d: CssDeclaration, siblings: CssDeclaration[], all: Cs
   }
   if (FOUR_SIDES.has(property)) {
     const sides = words(value);
-    if (sides.length === 4 && sides[1] !== sides[3]) at('physical-direction', `${property}: ${d.value} sets the left and right sides apart, which does not mirror on right-to-left pages; write the -inline-start and -inline-end properties`);
+    if (sides.length === 4 && sides[1] !== sides[3]) at('physical-direction', `${property}: ${written} sets the left and right sides apart, which does not mirror on right-to-left pages; write the -inline-start and -inline-end properties`);
   }
   if ((property === 'text-align' || property === 'float' || property === 'clear') && /^(?:left|right)$/.test(value)) {
     const logical = property === 'text-align' ? (value === 'left' ? 'start' : 'end') : value === 'left' ? 'inline-start' : 'inline-end';
@@ -322,74 +391,76 @@ function checkDeclaration(d: CssDeclaration, siblings: CssDeclaration[], all: Cs
   if (/^border(?:-[a-z]+)*-radius$/.test(property) && !rulesOf(block).some((r) => /:focus(?:-visible)?\b/.test(r))) {
     const outside = literal.replace(/\b(?:calc|min|max|clamp)\([^()]*(?:\([^()]*\)[^()]*)*\)/g, ' ');
     const found = outside.split(/[\s/]+/).find((w) => (LENGTH.test(w) || /^\d*\.?\d+%$/.test(w)) && !/^0+(?:\.0+)?[a-z%]*$/.test(w));
-    if (found) at('literal-radius', `${property}: ${d.value} writes a literal radius (${found}); read a radius token, or calc() a nested one from it`);
+    if (found) at('literal-radius', `${property}: ${written} writes a literal radius (${found}); read a radius token, or calc() a nested one from it`);
   }
 
-  if (property === 'box-shadow' && value !== 'none') checkShadow(value, d.value, at);
+  if (property === 'box-shadow' && value !== 'none') checkShadow(value, written, at);
 }
 
-const REDUCE = /prefers-reduced-motion\s*:\s*reduce/;
+/** A reset's selector covers the moving one's: the same selector, or it with only a `:where()` state added. */
+const sameElement = (reset: string, moving: string) => reset === moving || (reset.startsWith(moving) && /^(?::where\([^]*\))+$/.test(reset.slice(moving.length)));
 
-function checkMotionGuard(d: CssDeclaration, value: string, all: CssDeclaration[], at: (rule: DesignRuleId, message: string) => void) {
+function checkMotionGuard(d: CssDeclaration, value: string, siblings: CssDeclaration[], all: CssDeclaration[], at: (rule: DesignRuleId, message: string) => void) {
   const { property, block } = d;
   if (inKeyframes(block) || guardedBy(block, NO_PREFERENCE)) return;
-  if (mediaOf(block).some((p) => REDUCE.test(p))) return;
-  const kind = property.split('-')[0];
+  const kind = property.startsWith('animation') ? 'animation' : 'transition';
+  const longhandMillis = (name: string) => {
+    const set = siblings.filter((s) => s.property === name).at(-1);
+    return set ? splitValues(set.value).map((v) => millis(v) ?? 0) : undefined;
+  };
+
+  // What moves, and for how long: a shorthand says both; a longhand list moves only for a duration its rule sets.
   let moved: string[] = [];
-  if (property === 'animation' || property === 'animation-name') moved = /^(?:none|initial|unset|inherit)$/.test(value) ? [] : ['animation'];
-  if (property === 'transition') {
-    for (const layer of splitValues(value)) {
-      const w = words(layer);
-      const named = w.find((x) => millis(x) === undefined && !/^(?:ease|ease-in|ease-out|ease-in-out|linear|step-start|step-end)$/.test(x) && !/^(?:cubic-bezier|steps|linear)\(/.test(x));
-      const duration = w.map(millis).find((x) => x !== undefined);
-      if (duration && duration > 0 && (named === undefined || MOVEMENT.test(named))) moved.push(named ?? 'all');
-    }
+  if (property === 'transition' || property === 'animation') {
+    moved = layersOf(value, kind)
+      .filter((l) => l.duration > STILL && l.property !== undefined && l.property !== 'none' && (kind === 'animation' || MOVEMENT.test(l.property)))
+      .map((l) => (kind === 'animation' ? 'animation' : l.property!));
+  } else if (property === 'transition-property' || property === 'animation-name') {
+    const durations = longhandMillis(`${kind}-duration`);
+    if (durations?.some((t) => t > STILL)) moved = splitValues(value).filter((p) => p !== 'none' && (kind === 'animation' || MOVEMENT.test(p))).map((p) => (kind === 'animation' ? 'animation' : p));
   }
-  if (property === 'transition-property') moved = splitValues(value).filter((p) => MOVEMENT.test(p));
   if (!moved.length) return;
-  // A reset under reduce on a rule for the same element (its selector with the :where() context left out) cancels it as
-  // well as the guard would: the transition or animation itself, or each property it moves.
-  const element = (prelude: string) => withoutArguments(prelude, ['where']).replace(/:where\(\)/g, '');
-  const reset = (name: string) =>
-    all.some((r) => element(r.block.prelude) === element(block.prelude) && mediaOf(r.block).some((p) => REDUCE.test(p)) && (r.property.split('-')[0] === kind || r.property === name));
-  if (moved.every((name) => name !== 'all' && name !== 'animation' ? reset(name) : reset(kind))) return;
-  at('motion-guard', `${property}: ${d.value} moves outside @media (prefers-reduced-motion: no-preference), with no reset under reduce; move it inside`);
+
+  // A reset under reduce on the same element cancels it as the guard would: the transition or animation itself
+  // (none, or a duration too short to see), or, for a transition, the property it moves set to none.
+  const resets = all.filter((r) => r !== d && mediaOf(r.block).some((p) => REDUCE.test(p)) && sameElement(bare(r.block.prelude), bare(block.prelude)));
+  const cancelsAll = resets.some(
+    (r) =>
+      ((r.property === kind || r.property === `${kind}-property` || r.property === `${kind}-name`) && r.value === 'none') ||
+      (r.property === `${kind}-duration` && splitValues(r.value).every((t) => (millis(t) ?? 1) <= STILL)) ||
+      (r.property === kind && layersOf(r.value, kind).every((l) => l.duration <= STILL))
+  );
+  const cancels = (name: string) => cancelsAll || (kind === 'transition' && name !== 'all' && resets.some((r) => r.property === name && r.value === 'none'));
+  if (moved.every(cancels)) return;
+  at('motion-guard', `${property}: ${d.written} moves outside @media (prefers-reduced-motion: no-preference), with no reset under reduce; move it inside`);
 }
 
 function checkShadow(value: string, written: string, at: (rule: DesignRuleId, message: string) => void) {
   const layers = splitValues(value).map(words);
   if (layers.every((l) => l.length === 1 && l[0].startsWith('var('))) return;
+  const numbers = (l: string[]) => l.filter((w) => /^-?\d*\.?\d+[a-z]*$/.test(w));
   const elevation = layers.filter((l) => {
     if (l.includes('inset') || l.some((w) => w.startsWith('var(--so-shadow'))) return false;
-    const [, y = '0', blur = '0'] = l.filter((w) => /^-?\d*\.?\d+[a-z]*$/.test(w));
+    const [, y = '0', blur = '0'] = numbers(l);
     return !(parseFloat(y) === 0 && parseFloat(blur) === 0);
   });
-  const upward = elevation.find((l) => parseFloat(l.filter((w) => /^-?\d*\.?\d+[a-z]*$/.test(w))[1] ?? '0') < 0);
-  if (upward) at('shadow-elevation', `box-shadow: ${written} casts a layer upwards; shadows are lit from above, their offsets pointing down`);
+  if (elevation.some((l) => parseFloat(numbers(l)[1] ?? '0') < 0)) at('shadow-elevation', `box-shadow: ${written} casts a layer upwards; shadows are lit from above, their offsets pointing down`);
   else if (elevation.length === 1) at('shadow-elevation', `box-shadow: ${written} is a single literal layer; read a shadow token, or layer two with their offsets pointing down`);
 }
 
 function checkRule(block: CssBlock, emit: Emit) {
   if (block.prelude.startsWith('@') || inKeyframes(block)) return;
-  const selectors = splitSelectors(block.prelude);
+  const selectors = splitSelectors(bare(block.prelude));
 
-  if (selectors.some(hovers) && !guardedBy(block, HOVER_FEATURE) && !block.parents.some((p) => !p.prelude.startsWith('@') && splitSelectors(p.prelude).every(hovers)))
+  if (selectors.some(hovers) && !guardedBy(block, HOVER_FEATURE) && !block.parents.some((p) => !p.prelude.startsWith('@') && splitSelectors(bare(p.prelude)).every(hovers)))
     emit('hover-guard', block.offset, `"${block.prelude}" hovers outside @media (hover: hover); put it inside, so a tap never leaves it stuck`, { block });
 
-  // A nested rule adds the heaviest of the rule it sits in.
-  const parent = block.parents.filter((p) => !p.prelude.startsWith('@')).reduce(
-    (sum, p) => {
-      const heaviest = splitSelectors(p.prelude).map(specificity).sort((a, b) => b[0] - a[0] || b[1] - a[1])[0] ?? [0, 0];
-      return [sum[0] + heaviest[0], sum[1] + heaviest[1]];
-    },
-    [0, 0]
-  );
-  for (const selector of selectors) {
+  const written = splitSelectors(block.prelude);
+  resolvedSelectors(block).forEach((selector, i) => {
     const [ids, classes] = specificity(selector);
-    const total: [number, number] = [ids + parent[0], classes + parent[1]];
-    if (total[0] > 0 || total[1] > 1)
-      emit('selector-weight', block.offset, `"${selector}" weighs ${total[0] ? `${total[0]} ID and ` : ''}${total[1]} classes; keep one class and put the rest of its context in :where()`, { block });
-  }
+    if (ids > 0 || classes > 1)
+      emit('selector-weight', block.offset, `"${written[i] ?? selector}" weighs ${ids ? `${ids} ID and ` : ''}${classes} classes; keep one class and put the rest of its context in :where()`, { block });
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -415,7 +486,7 @@ function checkSpacing(declarations: CssDeclaration[], emit: Emit) {
     for (const word of words(value)) {
       const px = /^(-?\d*\.?\d+)px$/.exec(word);
       if (px && Math.abs(Number(px[1])) > 2 && Number(px[1]) % 4 !== 0)
-        emit('spacing-grid', d.offset, `${d.property}: ${d.value} is ${px[1]}px, off the 4px grid (only 1 and 2px nudges fall between); read a space token`, { declaration: d });
+        emit('spacing-grid', d.offset, `${d.property}: ${d.written} is ${px[1]}px, off the 4px grid (only 1 and 2px nudges fall between); read a space token`, { declaration: d });
     }
     // Arithmetic and layout-dependent lengths are the review's to read.
     if (/\b(?:calc|min|max|clamp)\(/.test(value)) continue;
@@ -473,9 +544,11 @@ function checkRadii(declarations: CssDeclaration[], emit: Emit) {
   if (tokens.size > 3) emit('radius-budget', [...tokens.values()][3], `${tokens.size} radius tokens (${[...tokens.keys()].join(', ')}); one scale a component, three at most`);
 }
 
+
 function checkPrimaries(source: string, emit: Emit) {
-  const markup = source.replace(/<style\b[\s\S]*?<\/style>/g, (s) => s.replace(/[^\n]/g, ' ')).replace(/<!--[\s\S]*?-->/g, (s) => s.replace(/[^\n]/g, ' '));
-  const primaries = [...markup.matchAll(/\bappearance\s*=\s*(?:"primary"|'primary'|\{\s*['"]primary['"]\s*\})/g)];
+  const blank = (s: string) => s.replace(/[^\n]/g, ' ');
+  const markup = source.replace(/<!--[\s\S]*?-->/g, blank).replace(/<style\b[\s\S]*?<\/style>/g, blank);
+  const primaries = [...markup.matchAll(/\bappearance\s*=\s*(?:"primary"|'primary'|\{\s*['"`]primary['"`]\s*\})/g)];
   if (primaries.length > 1) emit('primary-count', primaries[1].index ?? 0, `${primaries.length} links are drawn as the primary action; one per state (several in branches that never show together are fine: allow it, saying so)`);
 }
 
@@ -487,15 +560,12 @@ export function lintComponent(source: string, options: LintOptions = {}): Design
   const sheet = readStylesheet(source);
   const allowances = allowancesOf(sheet);
   const found: Array<DesignFinding & { offset: number }> = [];
-  const place = (offset: number) => {
-    const line = lineAt(source, offset);
-    return { line, column: offset - source.lastIndexOf('\n', offset - 1) };
-  };
-  const push = (rule: DesignRuleId, offset: number, message: string) => found.push({ rule, severity: DESIGN_LINT_RULES[rule].severity, ...place(offset), message, offset });
+  const push = (rule: DesignRuleId, offset: number, message: string) =>
+    found.push({ rule, severity: DESIGN_LINT_RULES[rule].severity, line: lineAt(source, offset), column: offset - source.lastIndexOf('\n', offset - 1), message, offset });
   const emit: Emit = (rule, offset, message, target) => {
-    const allowance = allowances.find((a) => covers(a, rule, target));
-    if (allowance) allowance.used = true;
-    else push(rule, offset, message);
+    const covering = allowances.filter((a) => covers(a, rule, target));
+    for (const a of covering) a.used.add(rule);
+    if (!covering.length) push(rule, offset, message);
   };
 
   const byBlock = new Map<CssBlock, CssDeclaration[]>();
@@ -505,13 +575,14 @@ export function lintComponent(source: string, options: LintOptions = {}): Design
   checkSpacing(sheet.declarations, emit);
   checkWeights(sheet.declarations, options.tokens, emit);
   checkRadii(sheet.declarations, emit);
-  if (styleBlocks(source).length || /appearance/.test(source)) checkPrimaries(source, emit);
+  checkPrimaries(source, emit);
 
   for (const a of allowances) {
     const unknown = a.rules.filter((r) => !(r in DESIGN_LINT_RULES) || r === 'bad-allowance');
+    const unused = a.rules.filter((r) => !unknown.includes(r) && !a.used.has(r));
     if (!a.rules.length) push('bad-allowance', a.offset, 'the allowance names no rule; write design-lint-allow <rule>: <reason>');
-    else if (unknown.length) push('bad-allowance', a.offset, `the allowance names ${unknown.join(', ')}, which is not a design lint rule`);
-    else if (!a.used) push('bad-allowance', a.offset, `the allowance for ${a.rules.join(', ')} covers nothing; remove it`);
+    if (unknown.length) push('bad-allowance', a.offset, `the allowance names ${unknown.join(', ')}, which is not a design lint rule`);
+    if (unused.length) push('bad-allowance', a.offset, `the allowance for ${unused.join(', ')} covers nothing that rule finds; remove it, or move it before what it is for`);
     if (a.rules.length && !a.reason) push('bad-allowance', a.offset, `the allowance for ${a.rules.join(', ')} gives no reason; write it after a colon`);
   }
   return found.sort((a, b) => a.offset - b.offset).map(({ offset: _offset, ...f }) => f);

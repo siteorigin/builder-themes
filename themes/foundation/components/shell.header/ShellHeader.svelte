@@ -1062,7 +1062,8 @@
 	:where(.so-header--plain) .so-header__group:where(:hover, :focus-within) > .so-header__sub {
 		display: flex;
 	}
-	@media (min-width: 768px) and (hover: hover) {
+	/* Any pointer that can hover crosses the gap: a mouse on a touch-first tablet included. */
+	@media (min-width: 768px) and (any-hover: hover) {
 		:where(.so-header--plain:not(.so-header--compact)) .so-header__group:where(:hover)::before {
 			content: '';
 			position: absolute;
