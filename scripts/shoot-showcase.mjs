@@ -14,11 +14,13 @@ mkdirSync(out, { recursive: true });
 const server = spawn('npx', ['vite', 'preview', '--port', port, '--strictPort'], { cwd: '.tmp/showcase', stdio: 'ignore' });
 for (let i = 0; i < 60; i++) { try { await fetch(`http://localhost:${port}/`); break; } catch { await new Promise((r) => setTimeout(r, 500)); } }
 const browser = await chromium.launch();
+const failed = [];
 // The widths DESIGN.md reviews at: a small phone and a desktop.
 for (const w of [360, 1280]) {
   const page = await browser.newPage({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' });
   for (const { route } of pages) {
     const res = await page.goto(`http://localhost:${port}${route}`, { waitUntil: 'networkidle' });
+    if (!res?.ok()) failed.push(`${route} ${w} ${res?.status()}`);
     await page.evaluate(() => Promise.all([...document.images].map((i) => { i.loading = 'eager'; return i.complete ? 0 : new Promise((ok) => (i.onload = i.onerror = ok)); })));
     await page.evaluate('document.fonts.ready.then(() => undefined)');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -30,3 +32,7 @@ for (const w of [360, 1280]) {
 }
 await browser.close();
 server.kill();
+if (failed.length) {
+  console.error(`Pages that did not load: ${failed.join(', ')}`);
+  process.exitCode = 1;
+}

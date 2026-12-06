@@ -119,6 +119,8 @@ npm run capture -- --component hero.split                     # review captures 
 npm run capture -- --component hero.split --theme <theme>     # another theme's component
 npm run capture -- --starter business                         # every page of a site kit (or blank, showcase)
 npm run showcase                       # a whole site from a theme (Foundation by default), served at http://localhost:4173
+npm run showcase -- --mix foundation,<theme>   # plus a Mixed page: those themes' sections between the site theme's own
+node scripts/shoot-showcase.mjs <dir>  # every page of the built showcase at 360 and 1280 px
 npm run foundations -- --theme <id>    # a theme's foundations sheet: tokens, contrast, type, core actions on each ground
 npm run new-theme -- <id> "<Name>"     # a new private theme, registered in themes/index.ts
 npm run new-component -- <theme> <componentId>   # a component stub in a theme
