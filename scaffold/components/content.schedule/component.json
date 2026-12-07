@@ -13,7 +13,6 @@
 		"program",
 		"running order",
 		"order of the day",
-		"timetable",
 		"event",
 		"conference",
 		"wedding",
@@ -187,6 +186,30 @@
 		"items.place",
 		"actionLabel"
 	],
+	"outline": {
+		"buttonsOnly": true,
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "primary",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",

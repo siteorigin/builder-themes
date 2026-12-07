@@ -86,10 +86,9 @@
 						</ol>
 					</div>
 				{/each}
+				<!-- The button alone, with nothing around it: one with nowhere to go renders nothing and leaves no gap. -->
 				{#if has(actionLabel)}
-					<div class="schedule__actions">
-						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['schedule__action', so_o?.action]}>{actionLabel}</SoLink>
-					</div>
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['schedule__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
 			</div>
 		{/if}
@@ -212,6 +211,8 @@
 		flex-direction: column;
 		gap: var(--so-space-2xs);
 		min-width: 0;
+		/* Always beside the rail, so an item with no time, or with its time hidden, keeps its place on the line. */
+		grid-column: 2;
 		padding-block: var(--so-space-md);
 		padding-inline-start: var(--so-space-lg);
 		border-inline-start: 1px solid var(--so-color-border);
@@ -219,10 +220,7 @@
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 	}
-	/* An item without a time keeps its place on the line. */
-	.schedule__text:where(:first-child) {
-		grid-column: 2;
-	}
+
 	:where(.schedule--tone-inverse) .schedule__text {
 		border-inline-start-color: color-mix(in srgb, currentColor 30%, transparent);
 	}
@@ -277,10 +275,8 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	.schedule__actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--so-space-sm);
+	:where(.schedule__body) :global(.schedule__action) {
+		align-self: flex-start;
 	}
 
 	@media screen and (min-width: 768px) {

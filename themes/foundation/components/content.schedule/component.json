@@ -13,7 +13,6 @@
 		"program",
 		"running order",
 		"order of the day",
-		"timetable",
 		"event",
 		"conference",
 		"wedding",
@@ -179,7 +178,7 @@
 					"day": "Sunday 15 June",
 					"time": "14:00–15:00",
 					"title": "Walk-through of a finished home",
-					"details": "A guided visit to a nearby project, with the owners' permission. Ten places; sign up at the door.",
+					"details": "A guided visit to a finished home nearby, with the owners' permission. Sign up at the front desk on the day.",
 					"place": "Meet at the front room"
 				}
 			],
@@ -213,6 +212,30 @@
 		"items.place",
 		"actionLabel"
 	],
+	"outline": {
+		"buttonsOnly": true,
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "primary",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",

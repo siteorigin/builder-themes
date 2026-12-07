@@ -169,7 +169,7 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
         { day: 'Friday', time: '9:30–10:15', title: 'What a small museum learned from its visitors' },
         { day: 'Friday', time: '10:30–12:00', title: 'Workshops', details: 'Choose one when you register.', place: 'Rooms 1 to 3' },
         { day: 'Friday', time: '12:00–13:00', title: 'Lunch', place: 'Courtyard café' },
-        { day: 'Saturday', time: '10:00–11:00', title: 'Behind the scenes in the stores', details: 'Twenty places, booked at registration.', place: 'Meet at the main entrance' },
+        { day: 'Saturday', time: '10:00–11:00', title: 'Behind the scenes in the stores', details: 'Book a place when you register.', place: 'Meet at the main entrance' },
         { day: 'Saturday', time: '11:30–12:30', title: 'Panel: running events on a small budget' },
         { day: 'Saturday', time: '13:00', title: 'Close' }
       ],
