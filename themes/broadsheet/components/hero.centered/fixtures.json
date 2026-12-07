@@ -3,13 +3,13 @@
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"primaryLabel": "An action",
+			"note": "Subscriptions start at $48 a year, in print and online. Every subscriber can read all fourteen issues in the archive and write to the letters page.",
+			"primaryLabel": "Book a repair slot",
 			"primaryLink": {
 				"type": "url",
 				"target": "https://example.com/primary"
 			},
-			"secondaryLabel": "A secondary action",
+			"secondaryLabel": "Read what we fixed last Saturday at the community workshop",
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/secondary"

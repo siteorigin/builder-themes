@@ -18,14 +18,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Essay",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what you offer",
+			"default": "What the river keeps: a year on the lower Wye with the people who mend its banks",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -82,7 +82,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what happens next.",
+			"default": "Ruth Ainsley spent four seasons with the volunteers who rebuild the banks by hand, and found a town rebuilding itself.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -122,7 +122,7 @@
 			"label": "Image",
 			"default": {
 				"assetId": null,
-				"alt": ""
+				"alt": "Volunteers laying willow along a riverbank at low water"
 			},
 			"group": "Media"
 		}

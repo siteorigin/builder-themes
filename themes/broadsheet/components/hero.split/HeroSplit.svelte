@@ -1,23 +1,26 @@
 <script>
 	/**
-	 * Split hero, plain: an eyebrow, a heading, supporting copy and up to two actions, then a large image (before them
-	 * with Image first). It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Broadsheet's split front page: the kicker and headline span the full measure first, so the headline leads with or
+	 * without a picture; under it, on a 2:1 grid from desktop, the italic standfirst and the actions take the wide
+	 * column and the picture, square-cornered at 4:5, the narrow one. "Image first" puts the picture in the opening
+	 * column instead, by grid placement, so the picture always follows the copy in reading order. A published hero with
+	 * no picture closes to one column of copy; the editor keeps the empty slot so a picture can be added.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A headline that says what you offer',
+		eyebrow = 'Essay',
+		heading = 'What the river keeps: a year on the lower Wye with the people who mend its banks',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A sentence or two on who it is for and what happens next.',
+		lead = 'Ruth Ainsley spent four seasons with the volunteers who rebuild the banks by hand, and found a town rebuilding itself.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		image = { src: null, alt: '' },
+		image = { src: null, alt: 'Volunteers laying willow along a riverbank at low water' },
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -40,7 +43,6 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__container', so_o?.container]}>
-		{#if variant_layout === 'media-start'}{@render picture()}{/if}
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 		{#if has(heading)}
 			<svelte:element
@@ -61,27 +63,169 @@
 				{/if}
 			</div>
 		{/if}
-		{#if variant_layout !== 'media-start'}{@render picture()}{/if}
+		{@render picture()}
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.hero--tone-default) {
+	.hero {
+		padding-block: calc(var(--so-space-section) * 1.25) var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.hero--tone-muted) {
+	.hero:where(.hero--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.hero--tone-inverse) {
+	.hero:where(.hero--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* One column on a phone and tablet, in source order: kicker, headline, standfirst, actions, picture. */
+	.hero__container {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: 'eyebrow' 'heading' 'lead' 'actions' 'media';
+		align-content: start;
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.hero__eyebrow {
+		grid-area: eyebrow;
+		margin-block-end: var(--so-space-md);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.hero--tone-inverse) .hero__eyebrow {
+		color: var(--so-color-accent);
+	}
+
+	.hero__heading {
+		grid-area: heading;
+		max-width: 20em;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
+		text-wrap: balance;
+	}
+
+	.hero__lead {
+		grid-area: lead;
+		max-width: min(var(--so-container-reading), 54ch);
+		margin-block-start: var(--so-space-lg);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		font-style: italic;
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	:where(.hero--tone-inverse) .hero__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	.hero__actions {
+		grid-area: actions;
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		align-self: start;
+		gap: var(--so-space-sm);
+		margin-block-start: var(--so-space-xl);
+	}
+	:where(.hero__actions) :global(.hero__action) {
+		width: 100%;
+	}
+
+	/* The picture: square-cornered at 4:5, a faint paper tint showing until it loads. */
+	:where(.hero__container) :global(.hero__media) {
+		grid-area: media;
+		width: 100%;
+		margin-block-start: var(--so-space-2xl);
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		border-radius: var(--so-radius-md);
+	}
+	:where(.hero__container) :global(.hero__media:where(:not(.so-img--placeholder))) {
+		background: color-mix(in srgb, currentColor 6%, transparent);
+	}
+
+	/* On a phone the headline takes the h1 style, so a long one doesn't run to six lines. */
+	@media (max-width: 599.98px) {
+		.hero__heading {
+			font-family: var(--so-text-h1-family);
+			font-size: var(--so-text-h1-size);
+			line-height: var(--so-text-h1-line-height);
+			font-weight: var(--so-text-h1-weight);
+			letter-spacing: var(--so-text-h1-tracking);
+			text-transform: var(--so-text-h1-transform, none);
+		}
+	}
+
+	@media (min-width: 600px) {
+		.hero__actions {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+		}
+		:where(.hero__actions) :global(.hero__action) {
+			width: auto;
+		}
+		/* On a tablet the picture turns landscape, 3:2, under the copy. */
+		:where(.hero__container) :global(.hero__media) {
+			aspect-ratio: 3 / 2;
+		}
+	}
+
+	/* From desktop: the headline spans, then two parts of copy to one of picture, the picture's top level with the
+	 * standfirst's. */
+	@media (min-width: 1024px) {
+		.hero__container {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+			grid-template-rows: auto auto auto 1fr;
+			grid-template-areas:
+				'eyebrow eyebrow'
+				'heading heading'
+				'lead media'
+				'actions media';
+			column-gap: var(--so-space-3xl);
+		}
+		:where(.hero--layout-media-start) .hero__container {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-areas:
+				'eyebrow eyebrow'
+				'heading heading'
+				'media lead'
+				'media actions';
+		}
+		:where(.hero__container) :global(.hero__media) {
+			margin-block-start: var(--so-space-lg);
+			aspect-ratio: 4 / 5;
+		}
+	}
+
+	/* Published with no picture: the empty slot goes and the copy keeps one column. */
+	:where(:global(html:not([data-so-editing])) .hero__container) :global(.so-img--placeholder) {
+		display: none;
+	}
+	@media (min-width: 1024px) {
+		:where(:global(html:not([data-so-editing]))) .hero__container:where(:has(> :global(.so-img--placeholder))) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas: 'eyebrow' 'heading' 'lead' 'actions';
+		}
 	}
 </style>

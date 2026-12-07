@@ -299,6 +299,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-btn--secondary { border-color: color-mix(in srgb, currentColor 64%, transparent); }
 /* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. */
 :is(a, button).so-btn--secondary:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); }
+/* Pressed, the secondary button deepens its tint and keeps the solid edge. */
+:is(a, button).so-btn--secondary:active { border-color: currentColor; background: color-mix(in srgb, currentColor 12%, var(--so-btn-bg, transparent)); }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */

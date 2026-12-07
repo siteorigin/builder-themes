@@ -22,14 +22,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "The archive",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what the product does",
+			"default": "Fourteen issues, one archive",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -86,7 +86,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what they can do with it.",
+			"default": "Subscribers can read all fourteen issues online, follow a writer from piece to piece and save essays to read later.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -126,7 +126,7 @@
 			"label": "Picture",
 			"default": {
 				"assetId": null,
-				"alt": ""
+				"alt": "The archive page listing essays from the winter issue by department"
 			},
 			"description": "A wide picture, about 16:10: a screenshot of the product, a sample page, or a photograph of the work. On a phone a taller part of it shows, around its Image focus.",
 			"group": "Picture"
@@ -134,7 +134,7 @@
 		"frameTitle": {
 			"type": "string",
 			"label": "Window title",
-			"default": "Window title",
+			"default": "The Lantern Review archive",
 			"description": "Shown with the picture when the frame is a window, such as the page or project name. Leave it empty for none.",
 			"group": "Picture",
 			"sampleDefault": true
@@ -142,7 +142,7 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "A caption that says what the picture shows.",
+			"default": "Fig. 1. The archive, open at the winter issue (sample page).",
 			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
 			"group": "Picture",
 			"sampleDefault": true
@@ -363,6 +363,9 @@
 			]
 		}
 	},
+	"clippedPictures": [
+		"media"
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

@@ -1,23 +1,24 @@
 <script>
 	/**
-	 * Centered hero, plain: an eyebrow, a heading, supporting copy, up to two actions and a short note under them, with
-	 * no picture. Its layout (centred or start-aligned) is a modifier class for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * Broadsheet's lead story: a red kicker, the headline at the largest display size, an italic standfirst one step
+	 * below it, the actions, and the note set as a byline in the label face. Centred, it is a front page's lead under
+	 * the masthead; start-aligned, the headline spans the full measure from the page's start edge and the standfirst
+	 * and byline keep to a reading measure under it. No picture and no rules: space does the work.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A headline that says what you offer',
+		eyebrow = 'The winter issue',
+		heading = 'Long reads, short weeks',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A sentence or two on who it is for and what happens next.',
+		lead = 'Twelve essays on the work of repair: on mending boats, bridges, friendships and the public library down the road.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		note = 'A short note under the buttons, such as when you open or what the first step costs.',
+		note = 'Issue 14, published 4 December',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -61,26 +62,160 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.hero--tone-default) {
+	/* A front page opens with more air than a section: a section's room and half again above, a section's below. */
+	.hero {
+		padding-block: calc(var(--so-space-section) * 1.25) var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.hero--tone-muted) {
+	.hero:where(.hero--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.hero--tone-inverse) {
+	.hero:where(.hero--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	:where(.hero--tone-brand) {
+	.hero:where(.hero--tone-brand) {
 		background-color: var(--so-color-brand);
 		color: var(--so-color-on-brand);
+	}
+
+	.hero__container {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+		text-align: center;
+	}
+	:where(.hero--layout-start) .hero__container {
+		align-items: start;
+		text-align: start;
+	}
+
+	.hero__eyebrow {
+		margin-block-end: var(--so-space-md);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.hero--tone-inverse) .hero__eyebrow {
+		color: var(--so-color-accent);
+	}
+	:where(.hero--tone-brand) .hero__eyebrow {
+		color: var(--so-color-on-brand);
+	}
+
+	/* The lead headline: centred it keeps to a balanced block; start-aligned it runs the full measure. */
+	.hero__heading {
+		max-width: 22em;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
+		text-wrap: balance;
+	}
+	:where(.hero--layout-start) .hero__heading {
+		max-width: 20em;
+		text-wrap: pretty;
+	}
+
+	/* The standfirst: the reading face in italic, one step below the headline, on a reading measure. */
+	.hero__lead {
+		max-width: min(var(--so-container-reading), 54ch);
+		margin-block-start: var(--so-space-lg);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		font-style: italic;
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+
+	/* Stacked full width on a phone; a row from tablet up. */
+	.hero__actions {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--so-space-sm);
+		width: 100%;
+		margin-block-start: var(--so-space-xl);
+	}
+	:where(.hero__actions) :global(.hero__action) {
+		width: 100%;
+	}
+
+	/* The note is the dateline: the tracked label face with even figures, quiet, close under the standfirst when no
+	 * actions come between. */
+	.hero__note {
+		max-width: 40em;
+		margin-block-start: var(--so-space-lg);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		font-variant-numeric: tabular-nums;
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	.hero__note:where(.hero__lead + *) {
+		margin-block-start: var(--so-space-sm);
+	}
+	/* After the actions the note is practical small print, not a dateline: sentence case on a short measure. */
+	.hero__note:where(.hero__actions + *) {
+		max-width: min(var(--so-container-reading), 44ch);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+	}
+
+	/* On the dark and brand grounds the quiet text is the ground's own text colour, softened by mixing, not opacity. */
+	:where(.hero--tone-inverse) .hero__lead,
+	:where(.hero--tone-inverse) .hero__note {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	:where(.hero--tone-brand) .hero__lead,
+	:where(.hero--tone-brand) .hero__note {
+		color: var(--so-color-on-brand);
+	}
+
+	@media (min-width: 600px) {
+		.hero__actions {
+			flex-direction: row;
+			flex-wrap: wrap;
+			justify-content: center;
+			width: auto;
+		}
+		:where(.hero__actions) :global(.hero__action) {
+			width: auto;
+		}
+		:where(.hero--layout-start) .hero__actions {
+			justify-content: start;
+		}
+	}
+
+	/* Centred, the kicker and headline stand on the axis; the standfirst and the note read from one start edge in a
+	 * centred reading column under them. */
+	.hero__lead:where(.hero--layout-default *),
+	.hero__note:where(.hero--layout-default *) {
+		width: min(100%, var(--so-container-reading));
+		max-width: none;
+		text-align: start;
 	}
 </style>

@@ -1,27 +1,28 @@
 <script>
 	/**
-	 * Screenshot hero, plain: an eyebrow, a heading, supporting copy and up to two actions, then a large picture in a
-	 * frame with a caption under it. The window frame shows the frame's title above the picture; the plain frame leaves
-	 * it out. Its layout and frame options are modifier classes for the theme to design. It keeps the contract and
-	 * carries no design: redesign it in the theme's own language.
+	 * Broadsheet's screenshot hero, a spread: from desktop the kicker, headline, italic standfirst and actions take a wide
+	 * opening column and the product shot sits as a plate in the narrower end column, its top level with the headline,
+	 * with its caption under it in the label face. The window frame is a hairline plate with its title in a strip above
+	 * the picture; the plain frame is the picture alone. Centred, the introduction stands over the plate at full width. Published with no picture, the plate and its caption
+	 * go and the copy keeps one column; the editor keeps the empty plate so a picture can be added.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A headline that says what the product does',
+		eyebrow = 'The archive',
+		heading = 'Fourteen issues, one archive',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A sentence or two on who it is for and what they can do with it.',
+		lead = 'Subscribers can read all fourteen issues online, follow a writer from piece to piece and save essays to read later.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		image = { src: null, alt: '' },
-		frameTitle = 'Window title',
-		caption = 'A caption that says what the picture shows.',
+		image = { src: null, alt: 'The archive page listing essays from the winter issue by department' },
+		frameTitle = 'The Lantern Review archive',
+		caption = 'Fig. 1. The archive, open at the winter issue (sample page).',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
@@ -81,22 +82,225 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.hero--tone-default) {
+	.hero {
+		padding-block: calc(var(--so-space-section) * 1.25) var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.hero--tone-muted) {
+	.hero:where(.hero--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.hero--tone-inverse) {
+	.hero:where(.hero--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* One column on a phone and tablet, in source order. */
+	.hero__container {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: 'eyebrow' 'heading' 'lead' 'actions' 'figure';
+		align-content: start;
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	:where(.hero--layout-centered) .hero__container {
+		justify-items: center;
+		text-align: center;
+	}
+
+	.hero__eyebrow {
+		grid-area: eyebrow;
+		margin-block-end: var(--so-space-md);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.hero--tone-inverse) .hero__eyebrow {
+		color: var(--so-color-accent);
+	}
+
+	.hero__heading {
+		grid-area: heading;
+		max-width: 16em;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
+		text-wrap: pretty;
+	}
+	/* Beside the plate (and above it on a phone) the headline takes the h1 style, so a long one fits its column; the
+	 * centred introduction keeps the display size. */
+	.hero__heading:where(:not(.hero--layout-centered *)) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+		text-wrap: balance;
+	}
+	:where(.hero--layout-centered) .hero__heading {
+		text-wrap: balance;
+	}
+
+	.hero__lead {
+		grid-area: lead;
+		max-width: min(var(--so-container-reading), 54ch);
+		margin-block-start: var(--so-space-lg);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		font-style: italic;
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	:where(.hero--tone-inverse) .hero__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	.hero__actions {
+		grid-area: actions;
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		align-self: start;
+		gap: var(--so-space-sm);
+		width: 100%;
+		margin-block-start: var(--so-space-xl);
+	}
+	:where(.hero__actions) :global(.hero__action) {
+		width: 100%;
+	}
+
+	/* The plate and its caption. */
+	.hero__figure {
+		grid-area: figure;
+		width: 100%;
+		min-width: 0;
+		margin: var(--so-space-2xl) 0 0;
+		text-align: start;
+	}
+	.hero__frame {
+		overflow: hidden;
+		border-radius: var(--so-radius-md);
+		background: color-mix(in srgb, currentColor 5%, transparent);
+	}
+	/* The window: a hairline plate with its title in a strip of the alternate paper above the picture. */
+	.hero__frame:where(.hero--frame-window *) {
+		border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+	}
+	.hero__frame-title {
+		margin: 0;
+		padding: var(--so-space-xs) var(--so-space-md);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-muted);
+		overflow-wrap: anywhere;
+	}
+	:where(.hero--tone-inverse) .hero__frame-title {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	/* A taller crop on a phone, around the picture's Image focus; 3:2 from 600 px. */
+	:where(.hero__frame) :global(.hero__media) {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+	:where(.hero__frame) :global(.hero__media:where(:not(.so-img--placeholder))) {
+		display: block;
+	}
+	/* The window draws the plate's edge, so the empty picture inside it drops its own; the plain frame keeps it. */
+	:where(.hero--frame-window .hero__frame) :global(.so-img--placeholder) {
+		border: 0;
+	}
+	.hero__caption {
+		max-width: 40em;
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	:where(.hero--tone-inverse) .hero__caption {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	@media (min-width: 600px) {
+		.hero__actions {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+			width: auto;
+		}
+		:where(.hero--layout-centered) .hero__actions {
+			justify-content: center;
+		}
+		:where(.hero__actions) :global(.hero__action) {
+			width: auto;
+		}
+		:where(.hero__frame) :global(.hero__media) {
+			aspect-ratio: 3 / 2;
+		}
+	}
+
+	/* From desktop, the spread: seven parts of copy to five of plate, the plate's top level with the headline's. */
+	@media (min-width: 1024px) {
+		.hero__container:where(:not(.hero--layout-centered *)) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-rows: auto auto auto auto 1fr;
+			grid-template-areas:
+				'eyebrow .'
+				'heading figure'
+				'lead figure'
+				'actions figure'
+				'. figure';
+			column-gap: var(--so-space-3xl);
+		}
+		.hero__figure:where(:not(.hero--layout-centered *)) {
+			margin-block-start: var(--so-space-xs);
+		}
+
+		.hero__figure:where(.hero--layout-centered *) {
+			margin-block-start: var(--so-space-3xl);
+		}
+	}
+
+	/* Published with no picture: the plate and its caption go, and the copy keeps one column. */
+	.hero__figure:where(:global(html:not([data-so-editing])) *):where(:has(:global(.so-img--placeholder))) {
+		display: none;
+	}
+	@media (min-width: 1024px) {
+		.hero__container:where(:global(html:not([data-so-editing])) *):where(:has(:global(.so-img--placeholder))) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas: 'eyebrow' 'heading' 'lead' 'actions';
+		}
+	}
+	/* The window shows the whole page, letterboxed on the plate's tint; the plain frame keeps its focal crop. */
+	:where(.hero--frame-window .hero__frame) :global(.hero__media:where(:not(.so-img--placeholder))) {
+		object-fit: contain;
+	}
+	@media (max-width: 599.98px) {
+		.hero__lead {
+			text-wrap: balance;
+		}
 	}
 </style>
