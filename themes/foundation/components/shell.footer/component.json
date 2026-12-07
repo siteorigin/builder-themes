@@ -191,7 +191,7 @@
 			"fields": {
 				"icon": {
 					"type": "icon",
-					"label": "Mark",
+					"label": "Platform",
 					"default": "instagram",
 					"required": true
 				},
@@ -199,7 +199,7 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Instagram",
-					"description": "What screen readers say for the mark, such as “Studio on Instagram”.",
+					"description": "What screen readers say for the icon, such as “Studio on Instagram”.",
 					"required": true
 				},
 				"link": {
@@ -214,7 +214,7 @@
 			"default": [],
 			"max": 12,
 			"titleField": "label",
-			"description": "Your profiles, as one-colour marks under the tagline."
+			"description": "Your profiles, as one-colour icons under the tagline."
 		}
 	},
 	"copyFields": [
