@@ -223,7 +223,7 @@ Bar: 8
 | data | done | 8.2 | 4 with batch 3 (7.5, 7.9, 8.0, 8.2) | 0 | distinct (table) | 7f768e5 | Row groups have no programmatic association: SoTable has no row-group hooks (Builder runtime gap, Foundation shares it) |
 | faq | done | 8.2 | 4 with batch 3 (7.5, 7.9, 8.0, 8.2) | 0 | distinct (list) | 7f768e5 | Interview column with hanging Q markers |
 | blog | pending | | | | | | |
-| media | pending | | | | | | |
+| media | done | 8.2 | 6 (6.9, 7.5, 7.8, 8.0, 8.1, 8.2) | 1 (media.gallery: restyle to a picture-essay opener, then distinct) | distinct (gallery, carousel, map, embed, video, audio) | 23cdb60, a32c83d, b762b7a | Video and audio fixtures point at example.com media the capture host does not serve (accepted allowance); the library Download link and the player error state are checked in source |
 | cta | done | 8.0 | 3 with batch 2 | 1 (cta.banner: restyle, default moved to the start-aligned notice, then distinct) | distinct (banner) | ab1620d, ee79c83 | Default action links to an email address so it renders without a site page |
 | contact | pending | | | | | | |
 | site | pending | | | | | | |
