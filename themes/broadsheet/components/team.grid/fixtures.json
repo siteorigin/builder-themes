@@ -1,8 +1,8 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"heading": "The editors, researchers, designers and one very patient publisher who between them make four issues of the Review a year",
+			"lead": "Most of us came from newspapers that no longer exist, or exist only as a website with a famous name. We kept the habits worth keeping: an editor for every piece, a second reader for every fact, and a deadline that means it. Everyone here also writes, though rarely for us.",
 			"people": [
 				{
 					"id": "item-1",
@@ -10,9 +10,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"role": "Their role",
-					"bio": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"name": "Dr. Marguerite Okonkwo-Vandenberghe",
+					"role": "Contributing editor, cities and public services",
+					"bio": "Spent eleven years reporting on transit authorities across three continents before joining the Review, and still keeps a timetable from every city she has lived in. Her essay on night buses, which rode the last routes of four cities in one winter, ran in Issue 9.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -24,9 +24,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Second person",
-					"role": "Their role",
-					"bio": "A sentence or two about the second person.",
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the Review after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -38,9 +38,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Third person",
-					"role": "Their role",
-					"bio": "A sentence or two about the third person.",
+					"name": "Samuel Petrakis",
+					"role": "Deputy editor",
+					"bio": "Edits the lead essay in each issue and answers most of the letters, at length when one is owed.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -52,9 +52,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Fourth person",
-					"role": "Their role",
-					"bio": "A sentence or two about the fourth person.",
+					"name": "Ines Calder",
+					"role": "Managing editor",
+					"bio": "Keeps the schedule, the fees and the printer’s deadlines, and looks after the subscriptions inbox.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -66,9 +66,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Fifth person",
-					"role": "Their role",
-					"bio": "A sentence or two about the fifth person.",
+					"name": "Owen Brandt",
+					"role": "Art director",
+					"bio": "Designs every issue and commissions its maps, plates and the occasional drawing.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -80,9 +80,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Sixth person",
-					"role": "Their role",
-					"bio": "A sentence or two about the sixth person.",
+					"name": "Priya Natarajan",
+					"role": "Research editor",
+					"bio": "Checks each essay against the record before it goes to print, one footnote at a time.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -94,9 +94,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Seventh person",
-					"role": "Their role",
-					"bio": "A sentence or two about the seventh person.",
+					"name": "Leo Hartmann",
+					"role": "Publisher",
+					"bio": "Looks after the money, the bookshop orders and the family press upstate that prints us.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -108,9 +108,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Eighth person",
-					"role": "Their role",
-					"bio": "A sentence or two about the eighth person.",
+					"name": "Aurelio Fontanesi-Brooks",
+					"role": "Copy editor and proofreader",
+					"bio": "Reads every issue twice in proof, once forwards and once backwards.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -128,15 +128,16 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "First person",
-					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the Review after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
 					"link": {
 						"type": "none",
 						"target": ""
 					}
 				}
-			]
+			],
+			"heading": "From the editor"
 		}
 	},
 	"profile-links": {
@@ -148,12 +149,12 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "First person",
-					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the Review after twenty years on a city paper’s weekend pages.",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/first-person"
+						"target": "https://example.com/joan-halloran"
 					}
 				},
 				{
@@ -162,12 +163,12 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Second person",
+					"name": "Samuel Petrakis",
 					"role": "",
 					"bio": "",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/second-person"
+						"target": "https://example.com/samuel-petrakis"
 					}
 				},
 				{
@@ -176,9 +177,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Third person",
-					"role": "Their role",
-					"bio": "A sentence or two about the third person.",
+					"name": "Ines Calder",
+					"role": "Managing editor",
+					"bio": "Keeps the schedule, the fees and the printer’s deadlines.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -191,6 +192,151 @@
 		"props": {
 			"lead": "",
 			"people": []
+		}
+	},
+	"other-business": {
+		"props": {
+			"eyebrow": "Our team",
+			"heading": "Who you will meet at the Fernhill practice",
+			"headingLevel": "h2",
+			"lead": "Two vets, two nurses and the person who answers the phone, all of whom have pets of their own.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Dr. Hannah Ostrowski",
+					"role": "Senior vet",
+					"bio": "Twenty years in small-animal practice. Sees most of our older cats and every rabbit.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Dr. Marcus Lee",
+					"role": "Vet",
+					"bio": "Handles surgery on Tuesdays and Thursdays, and house calls for nervous dogs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Bea Tanaka",
+					"role": "Head nurse",
+					"bio": "Runs the weight clinics and the puppy evenings.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Callum Reid",
+					"role": "Nurse",
+					"bio": "On the late shift three nights a week.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Rosa Delgado",
+					"role": "Front desk",
+					"bio": "Books appointments and remembers every patient’s name.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"inverse-four": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the Review after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Samuel Petrakis",
+					"role": "Deputy editor",
+					"bio": "Edits the lead essay in each issue and answers most of the letters, at length when one is owed.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ines Calder",
+					"role": "Managing editor",
+					"bio": "Keeps the schedule, the fees and the printer’s deadlines, and looks after the subscriptions inbox.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Owen Brandt",
+					"role": "Art director",
+					"bio": "Designs every issue and commissions its maps, plates and the occasional drawing.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

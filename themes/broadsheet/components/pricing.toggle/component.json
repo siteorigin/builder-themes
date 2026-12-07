@@ -21,13 +21,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Subscribe",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Pay by the month, or by the year and save two months",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Every rate includes all fourteen issues online. Prices are in US dollars, with postage in the US included.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -170,36 +171,36 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"description": "A sentence or two about the first plan.",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
 					"badge": "",
-					"monthlyPrice": "$10",
-					"monthlyNote": "per month",
-					"annualPrice": "$100",
-					"annualNote": "per year",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "The new issue online on publication day"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "All fourteen issues in the archive"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Save essays to read later"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Subscribe online",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -207,41 +208,36 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"description": "A sentence or two about the second plan.",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
 					"badge": "Recommended",
-					"monthlyPrice": "$20",
-					"monthlyNote": "per month",
-					"annualPrice": "$200",
-					"annualNote": "per year",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Four printed issues a year"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Everything in Online"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
-									}
-								],
-								[
-									{
-										"text": "Fourth feature"
+										"text": "Four evenings with the writers"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Subscribe in print",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -249,36 +245,36 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Third plan",
-					"description": "A sentence or two about the third plan.",
+					"name": "Supporter",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
 					"badge": "",
-					"monthlyPrice": "$40",
-					"monthlyNote": "per month",
-					"annualPrice": "$400",
-					"annualNote": "per year",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Everything in Print and online"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "A library copy of each issue"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Your name in the spring issue, if you wish"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Become a supporter",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"

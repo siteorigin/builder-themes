@@ -17,12 +17,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Masthead",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "The people who make the Review",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "We work from two rooms above a hardware store, and from wherever our writers happen to be that season.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -112,9 +113,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "First person",
-					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the Review after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -126,9 +127,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Second person",
-					"role": "Their role",
-					"bio": "A sentence or two about the second person.",
+					"name": "Samuel Petrakis",
+					"role": "Deputy editor",
+					"bio": "Edits the lead essay in each issue and answers most of the letters, at length when one is owed.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -140,9 +141,51 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Third person",
-					"role": "Their role",
-					"bio": "A sentence or two about the third person.",
+					"name": "Ines Calder",
+					"role": "Managing editor",
+					"bio": "Keeps the schedule, the fees and the printer’s deadlines, and looks after the subscriptions inbox.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Owen Brandt",
+					"role": "Art director",
+					"bio": "Designs every issue and commissions its maps, plates and the occasional drawing.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Priya Natarajan",
+					"role": "Research editor",
+					"bio": "Checks each essay against the record before it goes to print, one footnote at a time.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Leo Hartmann",
+					"role": "Publisher",
+					"bio": "Looks after the money, the bookshop orders and the family press upstate that prints us.",
 					"link": {
 						"type": "none",
 						"target": ""

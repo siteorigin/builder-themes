@@ -23,12 +23,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "By department",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A table with named columns",
+			"default": "What goes into an issue",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -66,13 +67,14 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
-			"multiline": true
+			"default": "Source: the contents pages of issues 12 to 14. A piece that runs in two parts is counted once.",
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "What the table lists",
+			"default": "Pieces in each issue, by department",
 			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
 			"sampleDefault": true
 		},
@@ -83,16 +85,22 @@
 			"default": {
 				"columns": [
 					{
-						"id": "col_item",
-						"label": "Item"
+						"id": "col_department",
+						"label": "Department"
 					},
 					{
-						"id": "col_when",
-						"label": "When"
+						"id": "col_issue_12",
+						"label": "Issue 12",
+						"align": "end"
 					},
 					{
-						"id": "col_price",
-						"label": "Price",
+						"id": "col_issue_13",
+						"label": "Issue 13",
+						"align": "end"
+					},
+					{
+						"id": "col_issue_14",
+						"label": "Issue 14",
 						"align": "end"
 					}
 				],
@@ -100,19 +108,9 @@
 					{
 						"id": "row_1",
 						"cells": {
-							"col_item": [
+							"col_department": [
 								{
-									"text": "First item"
-								}
-							],
-							"col_when": [
-								{
-									"text": "Mondays"
-								}
-							],
-							"col_price": [
-								{
-									"text": "$10"
+									"text": "Long form"
 								}
 							]
 						}
@@ -120,19 +118,24 @@
 					{
 						"id": "row_2",
 						"cells": {
-							"col_item": [
+							"col_department": [
 								{
-									"text": "Second item"
+									"text": "Essays"
 								}
 							],
-							"col_when": [
+							"col_issue_12": [
 								{
-									"text": "Wednesdays"
+									"text": "6"
 								}
 							],
-							"col_price": [
+							"col_issue_13": [
 								{
-									"text": "$20"
+									"text": "5"
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "6"
 								}
 							]
 						}
@@ -140,19 +143,138 @@
 					{
 						"id": "row_3",
 						"cells": {
-							"col_item": [
+							"col_department": [
 								{
-									"text": "Third item"
+									"text": "Reports"
 								}
 							],
-							"col_when": [
+							"col_issue_12": [
 								{
-									"text": "Saturdays"
+									"text": "2"
 								}
 							],
-							"col_price": [
+							"col_issue_13": [
 								{
-									"text": "$40"
+									"text": "3"
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "2"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Portfolios"
+								}
+							],
+							"col_issue_12": [
+								{
+									"text": "1"
+								}
+							],
+							"col_issue_13": [
+								{
+									"text": "1"
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "1"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Short form"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_6",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Letters"
+								}
+							],
+							"col_issue_12": [
+								{
+									"text": "11"
+								}
+							],
+							"col_issue_13": [
+								{
+									"text": "13"
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "16"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_7",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Notes from the cities"
+								}
+							],
+							"col_issue_12": [
+								{
+									"text": "4"
+								}
+							],
+							"col_issue_13": [
+								{
+									"text": "4"
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "5"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_8",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Every department",
+									"strong": true
+								}
+							],
+							"col_issue_12": [
+								{
+									"text": "24",
+									"strong": true
+								}
+							],
+							"col_issue_13": [
+								{
+									"text": "26",
+									"strong": true
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "30",
+									"strong": true
 								}
 							]
 						}
@@ -164,7 +286,7 @@
 		"rowHeaders": {
 			"type": "boolean",
 			"label": "Use the first column as row headings",
-			"default": false
+			"default": true
 		}
 	},
 	"parts": {

@@ -17,12 +17,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Subscribe",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Four issues a year, and the whole archive while you wait",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Every subscription includes all fourteen issues online. Prices are in US dollars, with postage in the US included.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -147,10 +148,12 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"price": "$20",
-					"period": "per month",
-					"description": "A sentence or two about the first plan.",
+					"name": "Online",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, and every essay before it.",
 					"badge": "",
 					"features": [
 						{
@@ -158,23 +161,23 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "The new issue online on publication day"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "All fourteen issues in the archive"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Cancel any month"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Subscribe for $6 a month",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -182,10 +185,12 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"price": "$40",
-					"period": "per month",
-					"description": "A sentence or two about the second plan.",
+					"name": "Print and online",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
 					"badge": "Recommended",
 					"features": [
 						{
@@ -193,28 +198,23 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Four printed issues a year"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Everything in Online"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
-									}
-								],
-								[
-									{
-										"text": "Fourth feature"
+										"text": "Four evenings with the writers"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Subscribe for $80 a year",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -222,10 +222,12 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Third plan",
-					"price": "By quote",
-					"period": "",
-					"description": "A sentence or two about the third plan.",
+					"name": "Gift",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "for one year",
+					"priceNote": "",
+					"description": "A year of the Review for someone else, starting with the issue you choose.",
 					"badge": "",
 					"features": [
 						{
@@ -233,23 +235,23 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Four printed issues and the archive"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "A card with your note in the first parcel"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Ends after a year, with no renewal"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Give a year",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"

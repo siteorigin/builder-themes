@@ -1,9 +1,10 @@
 <script>
 	/**
-	 * Menu / price list, plain: an eyebrow, a heading and supporting copy, then the items grouped under their course or
-	 * category, each with its name, its price, a short description and badges, and a note after them. Its options (tone,
-	 * and the categories beside their items or in columns) are modifier classes for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * Broadsheet's list of rates: the items grouped by kind, each a start-aligned line with its name in the headline
+	 * face and its price beside it in the reading face, then its terms beneath in the label face and its badges in small
+	 * capitals. No dot leaders and no prices pushed to an end edge: the name and price are read together, like a
+	 * newspaper's rates box. In the default layout each kind's name holds a start rail beside its items from tablet; in
+	 * Two columns the kinds sit side by side in two columns of type parted by a column rule, each named above its items.
 	 *
 	 * Items that name the same category are listed together under it, in the order each is first named; items that name
 	 * none come first, under the section's own heading. An item's badges are the words between the commas of its
@@ -12,12 +13,12 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		eyebrow = '',
-		heading = 'Prices',
+		eyebrow = 'Rates',
+		heading = 'What the Review costs, and what comes with it',
 		headingLevel = 'h2',
-		lead = 'A sentence on how prices are set and what they include.',
+		lead = 'Prices are in US dollars. Postage inside the US is included; abroad it is $24 a year, or $6 an issue.',
 		items,
-		note = '',
+		note = 'Libraries and schools can be invoiced. Every essay from an issue that is out of print is in the archive.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -28,6 +29,7 @@
 		class: className = ''
 	} = $props();
 
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Each category's heading sits one level below the section's (Heading 6 at most), so the outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	/** A value's words, a number a collection's field gives among them. */
@@ -54,56 +56,270 @@
 </script>
 
 <section
-	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, so_o?.root, className]}
+	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, has(groups) && has(note) && groups.every((group) => !has(group.label)) && 'menu--terms-rail', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="menu__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['menu__heading', so_o?.heading]}>{heading}</svelte:element>
-	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="menu__lead">{lead}</p>{/if}
-	{#each groups as group (group.key)}
-		<div class="menu__group">
-			{#if has(group.label)}
-				<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
-			{/if}
-			<ul class="menu__items">
-				{#each group.items as item (item.id)}
-					<li class={['menu__item', so_o?.item]}>
-						{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
-						<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
-						{#if has(item.price)}<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>{/if}
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="menu__description">{item.description}</p>{/if}
-						{#if has(badges(item.tags))}
-							<ul class="menu__badges">
-								{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
-							</ul>
+	<div class="menu__inner">
+		{#if hasIntro}
+			<div class="menu__intro">
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="menu__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['menu__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="menu__lead">{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if has(groups)}
+			<div class={['menu__groups', groups.length === 1 && 'menu__groups--single', groups.some((group) => has(group.label)) && 'menu__groups--named']}>
+				{#each groups as group (group.key)}
+					<div class={['menu__group', !has(group.label) && 'menu__group--plain']}>
+						{#if has(group.label)}
+							<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
 						{/if}
-					</li>
+						<ul class="menu__items">
+							{#each group.items as item (item.id)}
+								<li class={['menu__item', so_o?.item]}>
+									<div class="menu__line">
+										{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
+										<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
+										{#if has(item.price)}<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>{/if}
+									</div>
+									{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="menu__description">{item.description}</p>{/if}
+									{#if has(badges(item.tags))}
+										<ul class="menu__badges">
+											{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
+										</ul>
+									{/if}
+								</li>
+							{/each}
+						</ul>
+					</div>
 				{/each}
-			</ul>
-		</div>
-	{/each}
-	{#if has(note)}<p data-so-text={so_text?.('note')} class="menu__note">{note}</p>{/if}
+			</div>
+		{/if}
+		{#if has(note)}<p data-so-text={so_text?.('note')} class="menu__note">{note}</p>{/if}
+	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.menu--tone-default) {
+	.menu {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.menu--tone-muted) {
+	.menu:where(.menu--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.menu--tone-inverse) {
+	.menu:where(.menu--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.menu__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.menu__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.menu--tone-inverse) .menu__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.menu__heading {
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		text-wrap: balance;
+	}
+	.menu__lead {
+		max-width: min(var(--so-container-reading), 34em);
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		font-style: italic;
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+
+	/* The kinds, parted by space. */
+	.menu__groups {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-2xl);
+	}
+	.menu__group {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		min-width: 0;
+	}
+	/* A kind's name in small capitals, in the ink: the red is kept for the section's kicker. */
+	.menu__category {
+		margin-block-end: var(--so-space-lg);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		text-wrap: balance;
+	}
+	.menu__items {
+		display: grid;
+		row-gap: var(--so-space-lg);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.menu__item {
+		min-width: 0;
+		max-width: 36em;
+	}
+	/* The name and its price on one start-aligned line, sharing a baseline; a long name wraps and the price follows it. */
+	.menu__line {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--so-space-sm);
+	}
+	.menu__name {
+		min-width: 0;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.menu__price {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		min-width: 0;
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	.menu__description,
+	.menu__note {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	.menu__description {
+		margin-block-start: var(--so-space-xs);
+	}
+	/* Badges are small capitals under the terms: words, not pills. */
+	.menu__badges {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: var(--so-space-sm);
+		margin: var(--so-space-xs) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.menu__badge {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-muted);
+	}
+	.menu__note {
+		max-width: 40em;
+		font-style: italic;
+	}
+	:where(.menu--tone-inverse) .menu__lead,
+	:where(.menu--tone-inverse) .menu__description,
+	:where(.menu--tone-inverse) .menu__badge,
+	:where(.menu--tone-inverse) .menu__note {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	/* Categories beside: from tablet each kind's name holds a start rail level with its first item, the items in the
+	 * wide column; the note takes the wide column's edge when a kind is named (with none, there is no rail to clear). */
+	@media (min-width: 768px) {
+		.menu__group:where(.menu--layout-default *) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+			column-gap: var(--so-space-lg);
+		}
+		.menu__category:where(.menu--layout-default *) {
+			margin-block-end: 0;
+			padding-block-start: var(--so-space-xs);
+		}
+		.menu__items:where(.menu--layout-default *) {
+			grid-column: 2;
+		}
+		.menu__items:where(.menu--layout-default .menu__groups--single .menu__group--plain *) {
+			grid-column: 1 / -1;
+		}
+		.menu__note:where(.menu--layout-default .menu__groups--named + *) {
+			margin-inline-start: calc((100% - var(--so-space-lg)) / 4 + var(--so-space-lg));
+		}
+
+		/* Two columns: the kinds side by side in two columns of type, each named above its items, the second parted from
+		 * the first by a column rule. */
+		.menu__groups:where(.menu--layout-columns *) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.menu__groups:where(.menu--layout-columns *):where(.menu__groups--single) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.menu__group:where(.menu--layout-columns *:nth-child(2n)) {
+			padding-inline-start: var(--so-space-xl);
+			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		}
+		.menu__group:where(.menu--layout-columns *:nth-child(2n + 1)) {
+			padding-inline-end: var(--so-space-xl);
+		}
+	}
+	/* Printed, a rate stays whole with its terms. */
+	@media print {
+		.menu__item {
+			break-inside: avoid;
+		}
+	}
+	/* From desktop, a menu without categories sets its closing note in a narrow terms rail beside the rates. */
+	@media (min-width: 1024px) {
+		.menu__inner:where(.menu--terms-rail *) {
+			grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+			column-gap: var(--so-space-xl);
+		}
+		.menu__intro:where(.menu--terms-rail *) {
+			grid-column: 1 / -1;
+		}
+		.menu__note:where(.menu--terms-rail *) {
+			grid-column: 2;
+			align-self: start;
+		}
 	}
 </style>

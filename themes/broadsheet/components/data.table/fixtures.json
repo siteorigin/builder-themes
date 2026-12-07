@@ -1,81 +1,44 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"caption": "A caption that runs a little longer than most, to show how it wraps above the table",
+			"eyebrow": "Pieces by department across the last three issues",
+			"heading": "What goes into an issue of the Review, department by department, from the long essays to the readers’ notes",
+			"lead": "Source: the contents pages of issues 12 to 14, counted on 1 December 2026. A piece that runs in two parts is counted once; a letter answered by its writer’s subject is counted as two letters; a portfolio is counted as one piece however many photographs it holds. Notes from the cities are the short dispatches readers send from the season’s city.",
+			"caption": "Pieces in each of the last three issues, by department, with the total for all three",
 			"table": {
 				"columns": [
 					{
-						"id": "col_item",
-						"label": "Item"
+						"id": "col_department",
+						"label": "Department"
 					},
 					{
-						"id": "col_1",
-						"label": "Second column",
+						"id": "col_issue_12",
+						"label": "Issue 12",
 						"align": "end"
 					},
 					{
-						"id": "col_2",
-						"label": "Third column"
-					},
-					{
-						"id": "col_3",
-						"label": "Fourth column",
+						"id": "col_issue_13",
+						"label": "Issue 13",
 						"align": "end"
 					},
 					{
-						"id": "col_4",
-						"label": "Fifth column"
-					},
-					{
-						"id": "col_5",
-						"label": "Sixth column",
+						"id": "col_issue_14",
+						"label": "Issue 14, the winter issue",
 						"align": "end"
 					},
 					{
-						"id": "col_6",
-						"label": "Seventh column"
+						"id": "col_total",
+						"label": "All three issues",
+						"align": "end"
 					}
 				],
 				"rows": [
 					{
 						"id": "row_1",
 						"cells": {
-							"col_item": [
+							"col_department": [
 								{
-									"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
-								}
-							],
-							"col_1": [
-								{
-									"text": "$125"
-								}
-							],
-							"col_2": [
-								{
-									"text": "A short entry"
-								}
-							],
-							"col_3": [
-								{
-									"text": "$375"
-								}
-							],
-							"col_4": [
-								{
-									"text": "A short entry"
-								}
-							],
-							"col_5": [
-								{
-									"text": "$625"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
+									"text": "Long form"
 								}
 							]
 						}
@@ -83,57 +46,29 @@
 					{
 						"id": "row_2",
 						"cells": {
-							"col_item": [
+							"col_department": [
 								{
-									"text": "Second row"
+									"text": "Essays"
 								}
 							],
-							"col_1": [
+							"col_issue_12": [
 								{
-									"text": "$250"
+									"text": "6"
 								}
 							],
-							"col_2": [
+							"col_issue_13": [
 								{
-									"text": "Bold",
-									"strong": true
-								},
-								{
-									"text": ", "
-								},
-								{
-									"text": "italic",
-									"em": true
-								},
-								{
-									"text": " and "
-								},
-								{
-									"text": "a link",
-									"link": {
-										"type": "url",
-										"target": "https://example.com/"
-									}
+									"text": "5"
 								}
 							],
-							"col_3": [
+							"col_issue_14": [
 								{
-									"text": "$750"
+									"text": "6"
 								}
 							],
-							"col_4": [
+							"col_total": [
 								{
-									"text": "A short entry"
-								}
-							],
-							"col_5": [
-								{
-									"text": "$1,250"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
+									"text": "17"
 								}
 							]
 						}
@@ -141,39 +76,29 @@
 					{
 						"id": "row_3",
 						"cells": {
-							"col_item": [
+							"col_department": [
 								{
-									"text": "Third row"
+									"text": "Reports"
 								}
 							],
-							"col_1": [
+							"col_issue_12": [
 								{
-									"text": "$375"
+									"text": "2"
 								}
 							],
-							"col_2": [
+							"col_issue_13": [
 								{
-									"text": "A short entry"
+									"text": "3"
 								}
 							],
-							"col_3": [
+							"col_issue_14": [
 								{
-									"text": "$1,125"
+									"text": "2"
 								}
 							],
-							"col_4": [
+							"col_total": [
 								{
-									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-								}
-							],
-							"col_5": [
-								{
-									"text": "$1,875"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
+									"text": "7"
 								}
 							]
 						}
@@ -181,39 +106,29 @@
 					{
 						"id": "row_4",
 						"cells": {
-							"col_item": [
+							"col_department": [
 								{
-									"text": "Fourth row"
+									"text": "Portfolios"
 								}
 							],
-							"col_1": [
+							"col_issue_12": [
 								{
-									"text": "$500"
+									"text": "1"
 								}
 							],
-							"col_2": [
+							"col_issue_13": [
 								{
-									"text": "A short entry"
+									"text": "1"
 								}
 							],
-							"col_3": [
+							"col_issue_14": [
 								{
-									"text": "$1,500"
+									"text": "1"
 								}
 							],
-							"col_4": [
+							"col_total": [
 								{
-									"text": "A short entry"
-								}
-							],
-							"col_5": [
-								{
-									"text": "$2,500"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
+									"text": "3"
 								}
 							]
 						}
@@ -221,45 +136,111 @@
 					{
 						"id": "row_5",
 						"cells": {
-							"col_item": [
+							"col_department": [
 								{
-									"text": "Fifth row"
+									"text": "Short form"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_6",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Letters"
 								}
 							],
-							"col_1": [
+							"col_issue_12": [
 								{
-									"text": "$625"
+									"text": "11"
 								}
 							],
-							"col_2": [
+							"col_issue_13": [
 								{
-									"text": "A short entry"
+									"text": "13"
 								}
 							],
-							"col_3": [
+							"col_issue_14": [
 								{
-									"text": "$1,875"
+									"text": "16"
 								}
 							],
-							"col_4": [
+							"col_total": [
 								{
-									"text": "A short entry"
+									"text": "40"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_7",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Notes from the cities, written by readers in the city we covered that season"
 								}
 							],
-							"col_5": [
+							"col_issue_12": [
 								{
-									"text": "$3,125"
+									"text": "4"
 								}
 							],
-							"col_6": [
+							"col_issue_13": [
 								{
-									"text": "A short entry"
+									"text": "4"
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "5"
+								}
+							],
+							"col_total": [
+								{
+									"text": "13"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_8",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Every department",
+									"strong": true
+								}
+							],
+							"col_issue_12": [
+								{
+									"text": "24",
+									"strong": true
+								}
+							],
+							"col_issue_13": [
+								{
+									"text": "26",
+									"strong": true
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "30",
+									"strong": true
+								}
+							],
+							"col_total": [
+								{
+									"text": "80",
+									"strong": true
 								}
 							]
 						}
 					}
 				]
-			}
+			},
+			"rowHeaders": true
 		}
 	},
 	"row-headings": {
@@ -268,74 +249,77 @@
 			"table": {
 				"columns": [
 					{
-						"id": "col_item",
-						"label": "Item"
+						"id": "col_department",
+						"label": "Department"
 					},
 					{
-						"id": "col_1",
-						"label": "Second column",
+						"id": "col_issue_9",
+						"label": "Issue 9",
 						"align": "end"
 					},
 					{
-						"id": "col_2",
-						"label": "Third column"
-					},
-					{
-						"id": "col_3",
-						"label": "Fourth column",
+						"id": "col_issue_10",
+						"label": "Issue 10",
 						"align": "end"
 					},
 					{
-						"id": "col_4",
-						"label": "Fifth column"
-					},
-					{
-						"id": "col_5",
-						"label": "Sixth column",
+						"id": "col_issue_11",
+						"label": "Issue 11",
 						"align": "end"
 					},
 					{
-						"id": "col_6",
-						"label": "Seventh column"
+						"id": "col_issue_12",
+						"label": "Issue 12",
+						"align": "end"
+					},
+					{
+						"id": "col_issue_13",
+						"label": "Issue 13",
+						"align": "end"
+					},
+					{
+						"id": "col_issue_14",
+						"label": "Issue 14",
+						"align": "end"
 					}
 				],
 				"rows": [
 					{
 						"id": "row_1",
 						"cells": {
-							"col_item": [
+							"col_department": [
 								{
-									"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+									"text": "Essays"
 								}
 							],
-							"col_1": [
+							"col_issue_9": [
 								{
-									"text": "$125"
+									"text": "118"
 								}
 							],
-							"col_2": [
+							"col_issue_10": [
 								{
-									"text": "A short entry"
+									"text": "124"
 								}
 							],
-							"col_3": [
+							"col_issue_11": [
 								{
-									"text": "$375"
+									"text": "120"
 								}
 							],
-							"col_4": [
+							"col_issue_12": [
 								{
-									"text": "A short entry"
+									"text": "130"
 								}
 							],
-							"col_5": [
+							"col_issue_13": [
 								{
-									"text": "$625"
+									"text": "126"
 								}
 							],
-							"col_6": [
+							"col_issue_14": [
 								{
-									"text": "A short entry"
+									"text": "136"
 								}
 							]
 						}
@@ -343,57 +327,39 @@
 					{
 						"id": "row_2",
 						"cells": {
-							"col_item": [
+							"col_department": [
 								{
-									"text": "Second row"
+									"text": "Reports"
 								}
 							],
-							"col_1": [
+							"col_issue_9": [
 								{
-									"text": "$250"
+									"text": "34"
 								}
 							],
-							"col_2": [
+							"col_issue_10": [
 								{
-									"text": "Bold",
-									"strong": true
-								},
-								{
-									"text": ", "
-								},
-								{
-									"text": "italic",
-									"em": true
-								},
-								{
-									"text": " and "
-								},
-								{
-									"text": "a link",
-									"link": {
-										"type": "url",
-										"target": "https://example.com/"
-									}
+									"text": "32"
 								}
 							],
-							"col_3": [
+							"col_issue_11": [
 								{
-									"text": "$750"
+									"text": "40"
 								}
 							],
-							"col_4": [
+							"col_issue_12": [
 								{
-									"text": "A short entry"
+									"text": "30"
 								}
 							],
-							"col_5": [
+							"col_issue_13": [
 								{
-									"text": "$1,250"
+									"text": "38"
 								}
 							],
-							"col_6": [
+							"col_issue_14": [
 								{
-									"text": "A short entry"
+									"text": "32"
 								}
 							]
 						}
@@ -401,39 +367,39 @@
 					{
 						"id": "row_3",
 						"cells": {
-							"col_item": [
+							"col_department": [
 								{
-									"text": "Third row"
+									"text": "Portfolios"
 								}
 							],
-							"col_1": [
+							"col_issue_9": [
 								{
-									"text": "$375"
+									"text": "16"
 								}
 							],
-							"col_2": [
+							"col_issue_10": [
 								{
-									"text": "A short entry"
+									"text": "16"
 								}
 							],
-							"col_3": [
+							"col_issue_11": [
 								{
-									"text": "$1,125"
+									"text": "16"
 								}
 							],
-							"col_4": [
+							"col_issue_12": [
 								{
-									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+									"text": "24"
 								}
 							],
-							"col_5": [
+							"col_issue_13": [
 								{
-									"text": "$1,875"
+									"text": "16"
 								}
 							],
-							"col_6": [
+							"col_issue_14": [
 								{
-									"text": "A short entry"
+									"text": "24"
 								}
 							]
 						}
@@ -441,39 +407,39 @@
 					{
 						"id": "row_4",
 						"cells": {
-							"col_item": [
+							"col_department": [
 								{
-									"text": "Fourth row"
+									"text": "Letters"
 								}
 							],
-							"col_1": [
+							"col_issue_9": [
 								{
-									"text": "$500"
+									"text": "12"
 								}
 							],
-							"col_2": [
+							"col_issue_10": [
 								{
-									"text": "A short entry"
+									"text": "14"
 								}
 							],
-							"col_3": [
+							"col_issue_11": [
 								{
-									"text": "$1,500"
+									"text": "12"
 								}
 							],
-							"col_4": [
+							"col_issue_12": [
 								{
-									"text": "A short entry"
+									"text": "20"
 								}
 							],
-							"col_5": [
+							"col_issue_13": [
 								{
-									"text": "$2,500"
+									"text": "16"
 								}
 							],
-							"col_6": [
+							"col_issue_14": [
 								{
-									"text": "A short entry"
+									"text": "20"
 								}
 							]
 						}
@@ -481,45 +447,56 @@
 					{
 						"id": "row_5",
 						"cells": {
-							"col_item": [
+							"col_department": [
 								{
-									"text": "Fifth row"
+									"text": "Every department",
+									"strong": true
 								}
 							],
-							"col_1": [
+							"col_issue_9": [
 								{
-									"text": "$625"
+									"text": "180",
+									"strong": true
 								}
 							],
-							"col_2": [
+							"col_issue_10": [
 								{
-									"text": "A short entry"
+									"text": "186",
+									"strong": true
 								}
 							],
-							"col_3": [
+							"col_issue_11": [
 								{
-									"text": "$1,875"
+									"text": "188",
+									"strong": true
 								}
 							],
-							"col_4": [
+							"col_issue_12": [
 								{
-									"text": "A short entry"
+									"text": "204",
+									"strong": true
 								}
 							],
-							"col_5": [
+							"col_issue_13": [
 								{
-									"text": "$3,125"
+									"text": "196",
+									"strong": true
 								}
 							],
-							"col_6": [
+							"col_issue_14": [
 								{
-									"text": "A short entry"
+									"text": "212",
+									"strong": true
 								}
 							]
 						}
 					}
 				]
-			}
+			},
+			"caption": "Pages by department and issue",
+			"eyebrow": "Pages by department",
+			"heading": "How many pages each department filled",
+			"lead": "Source: the contents pages of issues 9 to 14. A page shared by two departments is counted for the one that starts on it."
 		}
 	},
 	"one-row": {
@@ -527,16 +504,22 @@
 			"table": {
 				"columns": [
 					{
-						"id": "col_item",
-						"label": "Item"
+						"id": "col_department",
+						"label": "Department"
 					},
 					{
-						"id": "col_when",
-						"label": "When"
+						"id": "col_issue_12",
+						"label": "Issue 12",
+						"align": "end"
 					},
 					{
-						"id": "col_price",
-						"label": "Price",
+						"id": "col_issue_13",
+						"label": "Issue 13",
+						"align": "end"
+					},
+					{
+						"id": "col_issue_14",
+						"label": "Issue 14",
 						"align": "end"
 					}
 				],
@@ -544,19 +527,28 @@
 					{
 						"id": "row_1",
 						"cells": {
-							"col_item": [
+							"col_department": [
 								{
-									"text": "First item"
+									"text": "Every department",
+									"strong": true
 								}
 							],
-							"col_when": [
+							"col_issue_12": [
 								{
-									"text": "Mondays"
+									"text": "24",
+									"strong": true
 								}
 							],
-							"col_price": [
+							"col_issue_13": [
 								{
-									"text": "$10"
+									"text": "26",
+									"strong": true
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "30",
+									"strong": true
 								}
 							]
 						}
@@ -578,12 +570,46 @@
 			"table": {
 				"columns": [
 					{
-						"id": "col_item",
-						"label": "Item"
+						"id": "col_department",
+						"label": "Department"
 					},
 					{
-						"id": "col_when",
-						"label": "When"
+						"id": "col_issue_12",
+						"label": "Issue 12",
+						"align": "end"
+					},
+					{
+						"id": "col_issue_13",
+						"label": "Issue 13",
+						"align": "end"
+					},
+					{
+						"id": "col_issue_14",
+						"label": "Issue 14",
+						"align": "end"
+					}
+				],
+				"rows": []
+			}
+		}
+	},
+	"ungrouped": {
+		"props": {
+			"caption": "Issues in print",
+			"table": {
+				"columns": [
+					{
+						"id": "col_issue",
+						"label": "Issue"
+					},
+					{
+						"id": "col_season",
+						"label": "Season"
+					},
+					{
+						"id": "col_pages",
+						"label": "Pages",
+						"align": "end"
 					},
 					{
 						"id": "col_price",
@@ -591,8 +617,274 @@
 						"align": "end"
 					}
 				],
-				"rows": []
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_issue": [
+								{
+									"text": "Issue 14"
+								}
+							],
+							"col_season": [
+								{
+									"text": "Winter 2026"
+								}
+							],
+							"col_pages": [
+								{
+									"text": "212"
+								}
+							],
+							"col_price": [
+								{
+									"text": "$22"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_issue": [
+								{
+									"text": "Issue 13"
+								}
+							],
+							"col_season": [
+								{
+									"text": "Autumn 2026"
+								}
+							],
+							"col_pages": [
+								{
+									"text": "196"
+								}
+							],
+							"col_price": [
+								{
+									"text": "$18"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_issue": [
+								{
+									"text": "Issue 12"
+								}
+							],
+							"col_season": [
+								{
+									"text": "Summer 2026"
+								}
+							],
+							"col_pages": [
+								{
+									"text": "204"
+								}
+							],
+							"col_price": [
+								{
+									"text": "$18"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_issue": [
+								{
+									"text": "Issue 11"
+								}
+							],
+							"col_season": [
+								{
+									"text": "Spring 2026"
+								}
+							],
+							"col_pages": [
+								{
+									"text": "188"
+								}
+							],
+							"col_price": [
+								{
+									"text": "$18"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": false,
+			"eyebrow": "Back issues",
+			"heading": "The Review in print",
+			"lead": "Source: the issue listings on our back issues page, as of 1 December 2026. Issues 2 and 5 are out of print."
+		}
+	},
+	"other-business": {
+		"props": {
+			"eyebrow": "Timetable",
+			"heading": "Weekly classes at the Fernhill pool",
+			"lead": "Times may change in school holidays. Check the noticeboard by the front desk.",
+			"caption": "Classes, autumn term",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_class",
+						"label": "Class"
+					},
+					{
+						"id": "col_day",
+						"label": "Day"
+					},
+					{
+						"id": "col_time",
+						"label": "Time"
+					},
+					{
+						"id": "col_price",
+						"label": "Per class",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_class": [
+								{
+									"text": "Adults"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_class": [
+								{
+									"text": "Lane swimming"
+								}
+							],
+							"col_day": [
+								{
+									"text": "Every day"
+								}
+							],
+							"col_time": [
+								{
+									"text": "6 to 9 a.m."
+								}
+							],
+							"col_price": [
+								{
+									"text": "$6"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_class": [
+								{
+									"text": "Aqua fit"
+								}
+							],
+							"col_day": [
+								{
+									"text": "Tuesday"
+								}
+							],
+							"col_time": [
+								{
+									"text": "6:30 p.m."
+								}
+							],
+							"col_price": [
+								{
+									"text": "$9"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_class": [
+								{
+									"text": "Children"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_class": [
+								{
+									"text": "Beginners"
+								}
+							],
+							"col_day": [
+								{
+									"text": "Saturday"
+								}
+							],
+							"col_time": [
+								{
+									"text": "9 a.m."
+								}
+							],
+							"col_price": [
+								{
+									"text": "$8"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_6",
+						"cells": {
+							"col_class": [
+								{
+									"text": "Improvers"
+								}
+							],
+							"col_day": [
+								{
+									"text": "Saturday"
+								}
+							],
+							"col_time": [
+								{
+									"text": "10 a.m."
+								}
+							],
+							"col_price": [
+								{
+									"text": "$8"
+								}
+							]
+						}
+					}
+				]
 			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

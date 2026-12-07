@@ -1,21 +1,25 @@
 <script>
 	/**
-	 * FAQ, plain: an eyebrow, a heading and supporting copy, then rows that each open to their formatted text (questions
-	 * and answers, a syllabus, an itinerary). It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Broadsheet's FAQ is set as an interview: after the kicker, heading and italic standfirst on one start edge, each
+	 * question stands in the headline face's semibold, opening with a bold capital "Q" in the label face and the brand's red that hangs in
+	 * the start margin, so the questions' words keep the intro's edge on a desktop. The answer opens beneath in text
+	 * size, on the question's edge and at a reading measure. The pairs are parted by space alone, never a rule or a box.
 	 *
 	 * Each row is a native disclosure (`details` and `summary`), so it opens with the keyboard and reads correctly
-	 * without any script. Whether the rows are offered to search engines as questions and answers (`structuredData`) is
-	 * the placement's choice, which the Builder reads from it: the markup is the same either way.
+	 * without any script; the "Q" (a row number when the rows are not offered as questions) is drawn with an empty alternative, so a screen reader hears only the question. A small
+	 * plus at the question's end turns to a cross while it is open. Printed, every answer is on the sheet. Whether the
+	 * rows are offered to search engines as questions and answers (`structuredData`) is the placement's choice, which
+	 * the Builder reads from it: the markup is the same either way.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Subscriptions',
+		heading = 'Questions readers ask before subscribing',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'If yours is not here, write to the managing editor. We answer within two working days.',
 		items,
 		structuredData = true,
 		variant_tone = 'default',
@@ -27,44 +31,209 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section
-	class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="faq__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
-	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="faq__lead">{lead}</p>{/if}
-	{#each items as item (item.id)}
-		<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-			<summary data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</summary>
-			<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
-				<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+<section class={['faq', 'so-section', `faq--tone-${variant_tone}`, structuredData !== false && 'faq--questions', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class="faq__inner">
+		{#if hasIntro}
+			<div class="faq__intro">
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="faq__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="faq__lead">{lead}</p>{/if}
 			</div>
-		</details>
-	{/each}
+		{/if}
+		{#if has(items)}
+			<div class="faq__list">
+				{#each items.filter((item) => has(item.question)) as item (item.id)}
+					<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+						<summary class="faq__summary">
+							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
+							<span class="faq__mark" aria-hidden="true"><SoIcon name="plus" class="faq__toggle-icon" /></span>
+						</summary>
+						<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+							<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+						</div>
+					</details>
+				{/each}
+			</div>
+		{/if}
+	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.faq--tone-default) {
+	.faq {
+		/* The room the hanging "Q" takes at the start of each question and answer. */
+		--faq-hang: 1.75rem;
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.faq--tone-muted) {
+	.faq:where(.faq--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.faq--tone-inverse) {
+	.faq:where(.faq--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.faq__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.faq__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.faq--tone-inverse) .faq__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.faq__heading {
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		text-wrap: balance;
+	}
+	.faq__lead {
+		max-width: min(var(--so-container-reading), 34em);
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		font-style: italic;
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+
+	/* The interview: one column at a reading measure, each pair a unit parted from the next by space. */
+	.faq__list {
+		counter-reset: faq-row;
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--so-space-xs);
+		/* The plus stands in one end column close to the questions, at the end of a row that is clickable across. */
+		max-width: calc(min(var(--so-container-reading, 40rem), 32rem) + var(--faq-hang));
+	}
+
+	/* The question: the "Q" in its own start column, the words, then the plus, level with the first line. */
+	.faq__summary {
+		counter-increment: faq-row;
+		display: grid;
+		grid-template-columns: var(--faq-hang) minmax(0, 1fr) auto;
+		align-items: baseline;
+		align-content: center;
+		column-gap: 0;
+		/* A question on one line is still a full touch target. */
+		min-block-size: 44px;
+		padding-block: var(--so-space-xs);
+		cursor: pointer;
+		list-style: none;
+	}
+	.faq__summary::-webkit-details-marker {
+		display: none;
+	}
+	/* Questions open with the "Q"; rows that hold something else (a syllabus, an itinerary) are numbered instead. */
+	.faq__summary::before {
+		content: counter(faq-row) / '';
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		font-variant-numeric: lining-nums;
+		color: var(--so-color-brand);
+	}
+	.faq__summary:where(.faq--questions *)::before {
+		content: 'Q' / '';
+	}
+	:where(.faq--tone-inverse) .faq__summary::before {
+		color: var(--so-color-accent);
+	}
+	.faq__question {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		text-wrap: pretty;
+		max-width: 24em;
+	}
+	/* One line of the question tall, so the plus sits level with its first line however the question wraps. */
+	.faq__mark {
+		display: flex;
+		align-items: center;
+		align-self: start;
+		height: 1lh;
+		padding-inline-start: var(--so-space-md);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.faq--tone-inverse) .faq__lead,
+	:where(.faq--tone-inverse) .faq__mark {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	:where(.faq__mark) :global(.faq__toggle-icon) {
+		font-size: var(--so-text-small-size);
+	}
+	/* Under the pointer the question turns the brand's red, as a plain link does. */
+	@media (hover: hover) {
+		.faq__question:where(.faq__summary:hover *) {
+			color: var(--so-color-brand);
+		}
+		.faq__question:where(.faq--tone-inverse .faq__summary:hover *) {
+			color: var(--so-color-accent);
+		}
+	}
+
+	/* The answer in text size on the question's edge, below the focus ring's reach. */
+	.faq__answer {
+		max-width: calc(min(var(--so-container-reading, 40rem), 34em) + var(--faq-hang));
+		padding-block: var(--so-space-xs) var(--so-space-lg);
+		padding-inline-start: var(--faq-hang);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+		text-wrap: pretty;
+	}
+
+	/* On a desktop the "Q" hangs in the margin, so the questions and answers keep the intro's edge. */
+	/* On a desktop the rows take the reading width, with room for the hanging marker before it and a space.xl gutter
+	 * before the plus's end column; the question and the answer each keep their own measure inside it. */
+	@media (min-width: 1024px) {
+		.faq__list {
+			max-width: calc(var(--so-container-reading, 40rem) + var(--faq-hang) + var(--so-space-xl));
+			margin-inline-start: calc(var(--faq-hang) * -1);
+		}
+		.faq__mark {
+			padding-inline-start: var(--so-space-xl);
+		}
 	}
 </style>

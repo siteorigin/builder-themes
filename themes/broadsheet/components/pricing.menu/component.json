@@ -25,12 +25,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Rates",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Prices"
+			"default": "What the Review costs, and what comes with it",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,7 +69,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on how prices are set and what they include.",
+			"default": "Prices are in US dollars. Postage inside the US is included; abroad it is $24 a year, or $6 an issue.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -111,50 +113,58 @@
 			"default": [
 				{
 					"id": "item-1",
-					"category": "First group",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
-					"tags": "45 min"
+					"category": "Subscriptions",
+					"name": "Online",
+					"price": "$6 a month",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": ""
 				},
 				{
 					"id": "item-2",
-					"category": "First group",
-					"name": "Second item",
-					"price": "$20",
-					"description": "A sentence or two about the second item.",
-					"tags": "Online"
+					"category": "Subscriptions",
+					"name": "Print and online",
+					"price": "$80 a year",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US"
 				},
 				{
 					"id": "item-3",
-					"category": "First group",
-					"name": "Third item",
-					"price": "$30",
-					"description": "A sentence or two about the third item.",
+					"category": "Subscriptions",
+					"name": "Student",
+					"price": "$30 a year",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
 					"tags": ""
 				},
 				{
 					"id": "item-4",
-					"category": "Second group",
-					"name": "Fourth item",
-					"price": "$40",
-					"description": "A sentence or two about the fourth item.",
-					"tags": ""
+					"category": "Single issues",
+					"name": "The winter issue",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now"
 				},
 				{
 					"id": "item-5",
-					"category": "Second group",
-					"name": "Fifth item",
-					"price": "$50",
-					"description": "A sentence or two about the fifth item.",
+					"category": "Single issues",
+					"name": "Back issues",
+					"price": "$18 each",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
 					"tags": ""
 				},
 				{
 					"id": "item-6",
-					"category": "Second group",
-					"name": "Sixth item",
+					"category": "Libraries and schools",
+					"name": "Institutional subscription",
+					"price": "$300 a year",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced"
+				},
+				{
+					"id": "item-7",
+					"category": "Libraries and schools",
+					"name": "Classroom sets",
 					"price": "By quote",
-					"description": "A sentence or two about the sixth item.",
+					"description": "Thirty copies of any issue, with a reading guide for teachers.",
 					"tags": ""
 				}
 			],
@@ -165,9 +175,10 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the list",
-			"default": "",
+			"default": "Libraries and schools can be invoiced. Every essay from an issue that is out of print is in the archive.",
 			"multiline": true,
-			"description": "A short line under the items, such as what the badges mean or how to ask about allergies."
+			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
+			"sampleDefault": true
 		}
 	},
 	"copyFields": [

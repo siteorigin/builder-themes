@@ -1,19 +1,19 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"eyebrow": "Subscriptions, gifts, libraries and writing for the Review",
+			"heading": "Everything readers have asked us before subscribing, giving a year as a gift or pitching their first essay",
+			"lead": "If yours is not here, write to the managing editor at the address on the masthead page. We answer within two working days, and the questions that come up more than twice end up on this page, which we revise before each issue goes to the printer.",
 			"items": [
 				{
 					"id": "item-1",
-					"question": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"question": "If I subscribe now, partway through a season, when does my first printed issue arrive at an address outside the US, and can I read the current issue online while I wait?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+									"text": "Issues are posted in the first week of March, June, September and December, and travel by air to the 31 countries we post to. Subscribe before the twentieth of the month before, and the next one is yours; after that, your first is the one that follows. The current issue opens online the day you join, along with the whole archive."
 								}
 							]
 						},
@@ -21,7 +21,7 @@
 							"type": "h3",
 							"spans": [
 								{
-									"text": "A subheading inside the text"
+									"text": "What arrives with the first issue"
 								}
 							]
 						},
@@ -30,20 +30,20 @@
 							"items": [
 								[
 									{
-										"text": "A first point in a list"
+										"text": "A letter from the editor about the year ahead"
 									}
 								],
 								[
 									{
-										"text": "A second point, a little longer than the first"
+										"text": "The index of the last four issues, printed as a folded sheet"
 									}
 								],
 								[
 									{
-										"text": "A third point with "
+										"text": "A card with the "
 									},
 									{
-										"text": "a link",
+										"text": "address for letters",
 										"link": {
 											"type": "url",
 											"target": "https://example.com/"
@@ -56,13 +56,13 @@
 				},
 				{
 					"id": "item-2",
-					"question": "Second question?",
+					"question": "Can I read the archive without the print edition?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the second question."
+									"text": "Yes. Every subscription opens the whole archive, every essay since the first issue."
 								}
 							]
 						}
@@ -70,13 +70,13 @@
 				},
 				{
 					"id": "item-3",
-					"question": "Third question?",
+					"question": "Do you post abroad?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the third question."
+									"text": "To 31 countries, for $24 a year more."
 								}
 							]
 						}
@@ -84,13 +84,13 @@
 				},
 				{
 					"id": "item-4",
-					"question": "Fourth question?",
+					"question": "How do I cancel?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the fourth question."
+									"text": "Write to the managing editor from the address you subscribed with."
 								}
 							]
 						}
@@ -98,13 +98,13 @@
 				},
 				{
 					"id": "item-5",
-					"question": "Fifth question?",
+					"question": "Can I give a year as a gift?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the fifth question."
+									"text": "Yes. Choose the gift subscription and we post a card to the reader with their first issue."
 								}
 							]
 						}
@@ -112,13 +112,13 @@
 				},
 				{
 					"id": "item-6",
-					"question": "Sixth question?",
+					"question": "Do libraries pay a different rate?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the sixth question."
+									"text": "Yes. An institutional subscription is $300 a year and covers every reader on the library’s network."
 								}
 							]
 						}
@@ -126,13 +126,13 @@
 				},
 				{
 					"id": "item-7",
-					"question": "Seventh question?",
+					"question": "Do you take pitches from new writers?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the seventh question."
+									"text": "We do. Send a page about the city and the argument, and we reply within six weeks."
 								}
 							]
 						}
@@ -140,13 +140,13 @@
 				},
 				{
 					"id": "item-8",
-					"question": "Eighth question?",
+					"question": "Do you pay writers and photographers?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the eighth question."
+									"text": "Yes, on publication: $1 a word for essays and $250 for each photograph we print."
 								}
 							]
 						}
@@ -161,13 +161,13 @@
 			"items": [
 				{
 					"id": "item-1",
-					"question": "First part",
+					"question": "Week one: the street",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two on what the first part covers."
+									"text": "How a street is drawn, paved and named, and who decides."
 								}
 							]
 						},
@@ -176,12 +176,12 @@
 							"items": [
 								[
 									{
-										"text": "A first point"
+										"text": "Reading: the opening essay of issue 12"
 									}
 								],
 								[
 									{
-										"text": "A second point"
+										"text": "A walk of two miles, with notes"
 									}
 								]
 							]
@@ -190,13 +190,13 @@
 				},
 				{
 					"id": "item-2",
-					"question": "Second part",
+					"question": "Week two: the block",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two on what the second part covers."
+									"text": "Lots, setbacks and the rules that set a block’s shape."
 								}
 							]
 						},
@@ -205,12 +205,12 @@
 							"items": [
 								[
 									{
-										"text": "A first point"
+										"text": "Reading: three short reports from issue 9"
 									}
 								],
 								[
 									{
-										"text": "A second point"
+										"text": "A drawing of one block you know"
 									}
 								]
 							]
@@ -219,13 +219,13 @@
 				},
 				{
 					"id": "item-3",
-					"question": "Third part",
+					"question": "Week three: the market",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two on what the third part covers."
+									"text": "Where a city buys its food, and what moving a market does to a neighborhood."
 								}
 							]
 						},
@@ -234,12 +234,12 @@
 							"items": [
 								[
 									{
-										"text": "A first point"
+										"text": "Reading: the market essay from issue 13"
 									}
 								],
 								[
 									{
-										"text": "A second point"
+										"text": "An interview with one stallholder"
 									}
 								]
 							]
@@ -248,13 +248,13 @@
 				},
 				{
 					"id": "item-4",
-					"question": "Fourth part",
+					"question": "Week four: the river",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two on what the fourth part covers."
+									"text": "Flood walls, ferries and the waterfront’s second life."
 								}
 							]
 						},
@@ -263,19 +263,22 @@
 							"items": [
 								[
 									{
-										"text": "A first point"
+										"text": "Reading: the portfolio from issue 11"
 									}
 								],
 								[
 									{
-										"text": "A second point"
+										"text": "A final essay of 1,500 words"
 									}
 								]
 							]
 						}
 					]
 				}
-			]
+			],
+			"eyebrow": "Reading course",
+			"heading": "Four weeks on how a city is made",
+			"lead": "Read each week’s pieces before the Thursday meeting. Every issue named here is in the library’s reading room."
 		}
 	},
 	"one-item": {
@@ -283,13 +286,13 @@
 			"items": [
 				{
 					"id": "item-1",
-					"question": "First question?",
+					"question": "When will my first issue arrive?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the first question."
+									"text": "Issues are posted in the first week of March, June, September and December."
 								}
 							]
 						}
@@ -303,6 +306,66 @@
 			"eyebrow": "",
 			"lead": "",
 			"items": []
+		}
+	},
+	"other-business": {
+		"props": {
+			"eyebrow": "Before your visit",
+			"heading": "What new patients ask the clinic",
+			"lead": "Call the front desk if your question is not here. We pick up from 8 a.m. on weekdays.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Do I need a referral?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. You can book directly, and we write to your doctor after the first appointment if you would like us to."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "How long is a first appointment?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An hour. Arrive ten minutes early to fill in a short form about your history."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Is there parking?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, behind the building, with two spaces kept for blue badge holders."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

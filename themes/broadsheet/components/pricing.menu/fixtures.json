@@ -1,74 +1,74 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"eyebrow": "Subscriptions, single issues and institutional rates",
+			"heading": "Every rate we charge, from a month online to a classroom set of the winter issue, with the terms that come with each",
+			"lead": "Prices are in US dollars and include postage inside the United States. Abroad we post at cost, currently $24 a year for a subscription or $6 for a single issue. Libraries, schools and bookshops can be invoiced, and a print subscription can be paused for up to two issues.",
+			"note": "Every essay from an out-of-print issue is in the archive for every subscriber. Bookshops wanting to stock the Review should write to the publisher for trade terms, which are the usual ones.",
 			"items": [
 				{
 					"id": "item-1",
-					"category": "",
-					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"price": "$1,250",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-					"tags": "First badge, Second badge, A longer third badge, 45 min"
+					"category": "Subscriptions",
+					"name": "Online",
+					"price": "$6 a month",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": ""
 				},
 				{
 					"id": "item-2",
-					"category": "First group",
-					"name": "Second item",
-					"price": "From $85",
-					"description": "A sentence or two about the second item.",
-					"tags": "Online"
+					"category": "Subscriptions",
+					"name": "Print and online",
+					"price": "$80 a year",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US"
 				},
 				{
 					"id": "item-3",
-					"category": "First group",
-					"name": "Third item",
-					"price": "$12–$15",
-					"description": "A sentence or two about the third item.",
+					"category": "Subscriptions",
+					"name": "Student",
+					"price": "$30 a year",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
 					"tags": ""
 				},
 				{
 					"id": "item-4",
-					"category": "A category with a much longer name than the others",
-					"name": "Fourth item",
-					"price": "By quote",
-					"description": "A sentence or two about the fourth item.",
-					"tags": "45 min"
+					"category": "Single issues",
+					"name": "The winter issue",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now"
 				},
 				{
 					"id": "item-5",
-					"category": "A category with a much longer name than the others",
-					"name": "Fifth item",
-					"price": "",
-					"description": "A sentence or two about the fifth item.",
+					"category": "Single issues",
+					"name": "Back issues",
+					"price": "$18 each",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
 					"tags": ""
 				},
 				{
 					"id": "item-6",
-					"category": "first group ",
-					"name": "Sixth item",
-					"price": "$60",
-					"description": "",
-					"tags": ""
+					"category": "Libraries and schools",
+					"name": "Institutional subscription",
+					"price": "$300 a year",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced"
 				},
 				{
 					"id": "item-7",
-					"category": "Third group",
-					"name": "Seventh item",
-					"price": "$70",
-					"description": "A sentence or two about the seventh item.",
+					"category": "Libraries and schools",
+					"name": "Classroom sets",
+					"price": "By quote",
+					"description": "Thirty copies of any issue, with a reading guide for teachers.",
 					"tags": ""
 				},
 				{
 					"id": "item-8",
-					"category": "Third group",
-					"name": "Eighth item",
-					"price": "$80",
-					"description": "A sentence or two about the eighth item.",
-					"tags": "Online, 45 min"
+					"category": "Libraries, schools and other institutions that want the Review for their readers",
+					"name": "An institutional subscription for a university library with several campuses and a reading room open to the public",
+					"price": "From $300 a year, by quote above five sites",
+					"description": "Two printed copies of each issue for each site, online access for everyone on your network and through your proxy, and the full index as a spreadsheet each season.",
+					"tags": "Invoiced, Network access, Index included"
 				}
 			]
 		}
@@ -79,26 +79,34 @@
 				{
 					"id": "item-1",
 					"category": "",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
-					"tags": "45 min"
+					"name": "Online",
+					"price": "$6 a month",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": ""
 				},
 				{
 					"id": "item-2",
 					"category": "",
-					"name": "Second item",
-					"price": "$20",
-					"description": "A sentence or two about the second item.",
-					"tags": ""
+					"name": "Print and online",
+					"price": "$80 a year",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US"
 				},
 				{
 					"id": "item-3",
 					"category": "",
-					"name": "Third item",
-					"price": "By quote",
-					"description": "A sentence or two about the third item.",
+					"name": "Student",
+					"price": "$30 a year",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
 					"tags": ""
+				},
+				{
+					"id": "item-4",
+					"category": "",
+					"name": "The winter issue",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now"
 				}
 			]
 		}
@@ -108,11 +116,11 @@
 			"items": [
 				{
 					"id": "item-1",
-					"category": "First group",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
-					"tags": ""
+					"category": "Subscriptions",
+					"name": "Print and online",
+					"price": "$80 a year",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US"
 				}
 			]
 		}
@@ -123,6 +131,64 @@
 			"lead": "",
 			"items": [],
 			"note": ""
+		}
+	},
+	"two-columns": {
+		"props": {},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"other-business": {
+		"props": {
+			"eyebrow": "Price list",
+			"heading": "Haircuts and colour",
+			"lead": "Prices are for a first visit. Ask about a patch test before any colour.",
+			"note": "Children under twelve are half price on weekdays.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Cuts",
+					"name": "Cut and finish",
+					"price": "$48",
+					"description": "Wash, cut and a blow-dry.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-2",
+					"category": "Cuts",
+					"name": "Clipper cut",
+					"price": "$28",
+					"description": "One grade all over, or a fade.",
+					"tags": "20 min"
+				},
+				{
+					"id": "item-3",
+					"category": "Colour",
+					"name": "Full colour",
+					"price": "From $95",
+					"description": "Root to tip, one shade.",
+					"tags": "2 hours, Patch test"
+				},
+				{
+					"id": "item-4",
+					"category": "Colour",
+					"name": "Highlights",
+					"price": "From $120",
+					"description": "Half or full head.",
+					"tags": "2 hours"
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "muted"
+		}
+	},
+	"inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

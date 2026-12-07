@@ -21,12 +21,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Subscriptions",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Questions readers ask before subscribing",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -64,7 +65,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "If yours is not here, write to the managing editor. We answer within two working days.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -101,13 +102,13 @@
 			"default": [
 				{
 					"id": "item-1",
-					"question": "First question?",
+					"question": "When will my first issue arrive?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the first question."
+									"text": "Issues are posted in the first week of March, June, September and December. Subscribe before the twentieth of the month before, and the next one is yours; after that, your first is the one that follows, and you can read the current issue online the day you join."
 								}
 							]
 						}
@@ -115,13 +116,13 @@
 				},
 				{
 					"id": "item-2",
-					"question": "Second question?",
+					"question": "Can I read the archive without the print edition?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the second question."
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
 								}
 							]
 						}
@@ -129,13 +130,13 @@
 				},
 				{
 					"id": "item-3",
-					"question": "Third question?",
+					"question": "Do you post abroad?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the third question."
+									"text": "We post to 31 countries, for $24 a year more than a subscription in the US. Issues travel by air and usually arrive within two weeks of their US date."
 								}
 							]
 						}
@@ -143,13 +144,13 @@
 				},
 				{
 					"id": "item-4",
-					"question": "Fourth question?",
+					"question": "How do I cancel?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the fourth question."
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
 								}
 							]
 						}
@@ -157,13 +158,13 @@
 				},
 				{
 					"id": "item-5",
-					"question": "Fifth question?",
+					"question": "Do you take pitches from new writers?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the fifth question."
+									"text": "We do. Send a page about the city and the argument, and say why you are the person to make it. We read everything and reply to everyone within six weeks."
 								}
 							]
 						}
