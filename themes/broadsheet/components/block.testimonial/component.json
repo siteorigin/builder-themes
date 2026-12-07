@@ -18,20 +18,20 @@
 		"quote": {
 			"type": "string",
 			"label": "Quote",
-			"default": "A short quote from a client, in their own words.",
+			"default": "Your essay on the Market Street stalls got the early mornings exactly right. My father sold apples there for forty years, and he would have read it twice and argued with the second half.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"name": {
 			"type": "string",
 			"label": "Name",
-			"default": "Client name",
+			"default": "Nora Whitcombe",
 			"sampleDefault": true
 		},
 		"role": {
 			"type": "string",
 			"label": "Role or project",
-			"default": "What they had done",
+			"default": "Harbor City",
 			"sampleDefault": true
 		},
 		"portrait": {
@@ -45,9 +45,8 @@
 		"initials": {
 			"type": "string",
 			"label": "Initials",
-			"default": "CN",
-			"description": "Shown in place of the portrait when there is none.",
-			"sampleDefault": true
+			"default": "",
+			"description": "Shown in place of the portrait when there is none."
 		},
 		"sourceLabel": {
 			"type": "string",
@@ -66,7 +65,7 @@
 		"disclosure": {
 			"type": "string",
 			"label": "Disclosure",
-			"default": "A sample quote: replace it with a client’s own words, used with their permission.",
+			"default": "A sample letter: replace it with a reader’s own words, printed with their permission.",
 			"multiline": true,
 			"sampleDefault": true
 		}

@@ -1,22 +1,32 @@
 {
 	"long-copy": {
 		"props": {
-			"value": "1,250",
-			"unit": "units",
-			"label": "A longer label for what this figure measures, running onto a second line",
-			"footnote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"value": "9,400",
+			"unit": "words",
+			"label": "The longest essay we have printed, on the harbor’s last boatyard and the three families who kept it open through the winter of 1987",
+			"footnote": "From the winter issue, Issue 14. Word counts are of the essay as printed, without its notes, and the online edition runs the same text with its photographs."
 		}
 	},
 	"range": {
 		"props": {
-			"value": "10–20",
-			"unit": "units"
+			"value": "4,000–9,000",
+			"unit": "words",
+			"label": "Length of an essay we print, and we answer every pitch within six weeks",
+			"footnote": "From our notes for contributors."
 		}
 	},
 	"empty": {
 		"props": {
 			"label": "",
 			"footnote": ""
+		}
+	},
+	"other-business": {
+		"props": {
+			"value": "48",
+			"unit": "hours",
+			"label": "Notice to move a weekday booking at no charge",
+			"footnote": "Applies to visits booked Monday to Friday. Weekend and emergency visits can be moved until noon the day before."
 		}
 	}
 }

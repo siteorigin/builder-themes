@@ -1,12 +1,12 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"heading": "What to know before you send us an essay, and what happens after you do",
 			"items": [
 				{
 					"id": "item-1",
-					"label": "A longer label that runs onto a second line",
-					"value": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"label": "What we look for in a first draft",
+					"value": "An essay about one city, one street or one building, between 4,000 and 9,000 words, written for a reader who has never been there. We read every draft that comes in, and most of the essays we have printed came to us unasked. We pay on acceptance, not on publication.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -14,16 +14,16 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Linked fact",
-					"value": "A value that links somewhere",
+					"label": "Guidelines",
+					"value": "Notes for contributors, with our style sheet",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/fact"
+						"target": "https://example.com/contributors"
 					}
 				},
 				{
 					"id": "item-3",
-					"label": "Empty fact",
+					"label": "Reply",
 					"value": "",
 					"link": {
 						"type": "none",
@@ -38,8 +38,8 @@
 			"items": [
 				{
 					"id": "item-1",
-					"label": "Only fact",
-					"value": "Only value",
+					"label": "Published",
+					"value": "Four times a year",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -52,6 +52,17 @@
 		"props": {
 			"heading": "",
 			"items": []
+		}
+	},
+	"other-business": {
+		"props": {
+			"heading": "Opening hours",
+			"items": [
+				{ "id": "item-1", "label": "Weekdays", "value": "08:00–18:00", "link": { "type": "none", "target": "" } },
+				{ "id": "item-2", "label": "Saturday", "value": "09:00–13:00", "link": { "type": "none", "target": "" } },
+				{ "id": "item-3", "label": "Sunday", "value": "Closed", "link": { "type": "none", "target": "" } },
+				{ "id": "item-4", "label": "Phone", "value": "555 0142", "link": { "type": "tel", "target": "5550142" } }
+			]
 		}
 	}
 }

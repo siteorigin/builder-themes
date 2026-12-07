@@ -1,15 +1,16 @@
 <script>
 	/**
-	 * Key facts, plain: a heading, then a description list of labels and their values, a value linking somewhere when it
-	 * has a link and showing a dash when it is empty. Its tone and layout (labels beside, above or in a grid) are
-	 * modifier classes for the theme to design, and it has nothing around it for the column, slot or design it is placed
-	 * in. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Broadsheet's key facts are a sidebar's fact list, not a box: the heading as a red small-caps kicker, then each
+	 * label in quiet small capitals with its value in the reading face, grouped by space alone. Labels beside values is
+	 * a two-column list, the labels' column as wide as the longest needs (up to sixteen characters) and each label on its value's
+	 * first baseline; labels above values stacks each pair; the grid sets the pairs in columns. A value links somewhere
+	 * when it has a link and shows a dash when it is empty. In a narrow column the two-column list stacks its pairs.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		heading = 'Key facts',
+		heading = 'The Review at a glance',
 		headingLevel = 'h3',
 		items,
 		variant_tone = 'default',
@@ -35,13 +36,13 @@
 					<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
 					<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
 					     reads as written, while an Arabic date still reads right to left. -->
-					<dd class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
+					<dd class="facts__value">
 						{#if !has(item.value)}
 							—
 						{:else if has(item.link)}
-							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto">{item.value}</SoLink>
+							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" class={[so_o?.value, so_oi?.[item.id]?.value]} dir="auto">{item.value}</SoLink>
 						{:else}
-							<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{item.value}</span>
+							<span data-so-text={so_text?.('items.value', item.id)} class={[so_o?.value, so_oi?.[item.id]?.value]} dir="auto">{item.value}</span>
 						{/if}
 					</dd>
 				</div>
@@ -52,21 +53,125 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * On the page's own ground the list has no edge or padding, so it shares the column's start edge; the soft and dark
+	 * tones paint a ground and hold the list inside it. The root measures its own width, so the list folds in a narrow
+	 * column whatever the screen.
 	 */
-	:where(.facts--tone-default) {
+	.facts {
+		container-type: inline-size;
+		width: 100%;
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.facts--tone-muted) {
+	.facts:where(.facts--tone-muted) {
+		padding: var(--so-space-lg);
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.facts--tone-inverse) {
+	.facts:where(.facts--tone-inverse) {
+		padding: var(--so-space-lg);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* The heading is the sidebar's kicker. */
+	.facts__heading {
+		max-width: 40em;
+		margin-block-end: var(--so-space-md);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+		text-wrap: balance;
+	}
+	:where(.facts--tone-inverse) .facts__heading {
+		color: var(--so-color-accent);
+	}
+
+	/* Every layout starts as pairs stacked down the column, each label over its value. */
+	.facts__list {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-md);
+		margin: 0;
+	}
+	.facts__row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		row-gap: var(--so-space-2xs);
+		min-width: 0;
+	}
+	.facts__label {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.facts--tone-inverse) .facts__label {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	.facts__value {
+		max-width: min(var(--so-container-reading), 34em);
+		margin: 0;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+		white-space: pre-line;
+		text-wrap: pretty;
+	}
+	/* A linked value stands alone: at least 24px tall, and 44px on a touch screen. Its words sit at the top of that
+	   target, so its first line keeps the same distance from the label as a plain value's. */
+	:where(.facts__value) :global(.so-link) {
+		display: inline-flex;
+		align-items: flex-start;
+		min-block-size: 24px;
+	}
+	@media (any-pointer: coarse) {
+		:where(.facts__value) :global(.so-link) {
+			min-block-size: 44px;
+		}
+	}
+
+	/* Stacked on a touch screen, a linked value's 44px target already holds the space under it: the next pair follows
+	   a small step after it rather than the list's usual one. */
+	@media (any-pointer: coarse) {
+		.facts__row:where(.facts--layout-stacked .facts__row:has(:global(.so-link)) + *) {
+			margin-block-start: calc(var(--so-space-xs) - var(--so-space-md));
+		}
+		@container (width < 24rem) {
+			.facts__row:where(.facts--layout-default .facts__row:has(:global(.so-link)) + *) {
+				margin-block-start: calc(var(--so-space-xs) - var(--so-space-md));
+			}
+		}
+	}
+
+	/* The grid: the pairs in as many columns as fit, each at least eleven rems wide. */
+	.facts__list:where(.facts--layout-grid *) {
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+		gap: var(--so-space-lg);
+	}
+
+	/* Labels beside values, with room for both: two columns, the labels' as wide as the longest needs up to sixteen
+	   characters (or a little over a third of the list); a longer label wraps. */
+	@container (width >= 24rem) {
+		.facts__list:where(.facts--layout-default *) {
+			grid-template-columns: fit-content(min(36%, 16ch)) minmax(0, 1fr);
+			column-gap: var(--so-space-lg);
+			row-gap: var(--so-space-sm);
+		}
+		.facts__row:where(.facts--layout-default *) {
+			grid-template-columns: subgrid;
+			grid-column: 1 / -1;
+			align-items: baseline;
+		}
 	}
 </style>

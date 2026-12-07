@@ -1,20 +1,20 @@
 <script>
 	/**
-	 * Callout box, plain: an icon, an optional eyebrow, a heading, a sentence or two and an optional button, set apart
-	 * as one note. Its tone is a modifier class for the theme to design, and it has nothing around it for the column,
-	 * slot or design it is placed in. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Broadsheet's callout is an editor's note, not a box: a small mark and a red small-caps kicker on one line, the
+	 * heading under it, then the note itself in the reading face's italic, grouped by space alone. On the page's own
+	 * ground it has no edge or padding, so it shares the column's start edge; the soft and dark tones paint a ground and
+	 * hold the note inside it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		icon = 'info',
-		eyebrow = '',
-		heading = 'A short heading',
+		icon = 'pencil',
+		eyebrow = 'Editor’s note',
+		heading = 'This essay was corrected on 9 December',
 		headingLevel = 'h3',
-		text = 'A sentence or two about the note, offer or next step.',
+		text = 'An earlier version gave the year the Wren Street library opened as 1913. It opened in 1911, as a reader whose grandmother was its first borrower wrote to tell us.',
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
@@ -46,21 +46,109 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * The note on the page's ground: no edge, no padding, the column's start edge. The mark and the kicker share the
+	 * first line; everything else spans it. Each tone paints its own ground, and the soft and dark ones hold the note a
+	 * step inside it.
 	 */
-	:where(.callout--tone-default) {
+	.callout {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		column-gap: var(--so-space-xs);
+		container-type: inline-size;
+		width: 100%;
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.callout--tone-muted) {
+	.callout:where(.callout--tone-muted) {
+		padding: var(--so-space-lg);
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.callout--tone-inverse) {
+	.callout:where(.callout--tone-inverse) {
+		padding: var(--so-space-lg);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/* The mark: the kicker's colour, one line of the kicker tall. */
+	:where(.callout) > :global(.callout__icon) {
+		grid-column: 1;
+		inline-size: 1rem;
+		block-size: 1rem;
+		color: var(--so-color-brand);
+	}
+	:where(.callout--tone-inverse) > :global(.callout__icon) {
+		color: var(--so-color-accent);
+	}
+	.callout__eyebrow {
+		grid-column: 1 / -1;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	/* Beside the mark, the kicker takes the second column; alone, the whole line. */
+	.callout__eyebrow:where(:global(.callout__icon + *)) {
+		grid-column: 2;
+	}
+	:where(.callout--tone-inverse) .callout__eyebrow {
+		color: var(--so-color-accent);
+	}
+
+	.callout__heading {
+		grid-column: 1 / -1;
+		max-width: 22em;
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		text-wrap: balance;
+	}
+	.callout__heading:where(:first-child) {
+		margin-block-start: 0;
+	}
+
+	/* The note itself: the reading face in italic, on a short measure. */
+	.callout__text {
+		grid-column: 1 / -1;
+		max-width: min(var(--so-container-reading), 26em);
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+		font-style: italic;
+		white-space: pre-line;
+		text-wrap: pretty;
+	}
+	.callout__text:where(:first-child) {
+		margin-block-start: 0;
+	}
+	.callout__text:where(.callout__eyebrow + *) {
+		margin-block-start: var(--so-space-xs);
+	}
+
+	:where(.callout) > :global(.callout__action) {
+		grid-column: 1 / -1;
+		justify-self: start;
+		margin-block-start: var(--so-space-lg);
+	}
+	:where(.callout) > :global(.callout__action:where(:first-child)) {
+		margin-block-start: 0;
+	}
+	/* In a narrow column the button takes the whole line, and a long label wraps inside it. */
+	@container (width < 22rem) {
+		:where(.callout) > :global(.callout__action) {
+			justify-self: stretch;
+			inline-size: 100%;
+			min-inline-size: 0;
+		}
 	}
 </style>

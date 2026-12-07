@@ -20,17 +20,17 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "info"
+			"default": "pencil"
 		},
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Editor’s note"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A short heading",
+			"default": "This essay was corrected on 9 December",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -68,7 +68,7 @@
 		"text": {
 			"type": "string",
 			"label": "Text",
-			"default": "A sentence or two about the note, offer or next step.",
+			"default": "An earlier version gave the year the Wren Street library opened as 1913. It opened in 1911, as a reader whose grandmother was its first borrower wrote to tell us.",
 			"multiline": true,
 			"sampleDefault": true
 		},

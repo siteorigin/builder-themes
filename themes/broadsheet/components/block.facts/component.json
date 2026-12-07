@@ -21,7 +21,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Key facts"
+			"default": "The Review at a glance",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -87,8 +88,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "First fact",
-					"value": "First value",
+					"label": "Published",
+					"value": "Four times a year, in March, June, September and December",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -96,8 +97,8 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Second fact",
-					"value": "Second value",
+					"label": "Each issue",
+					"value": "Six essays and eight to ten shorter dispatches",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -105,8 +106,8 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Third fact",
-					"value": "A longer value, a sentence that runs over a line",
+					"label": "Since",
+					"value": "Autumn 2023, fourteen issues so far",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -114,11 +115,20 @@
 				},
 				{
 					"id": "item-4",
-					"label": "Fourth fact",
-					"value": "Fourth value",
+					"label": "Editor",
+					"value": "Joan Halloran",
 					"link": {
 						"type": "none",
 						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Letters",
+					"value": "letters@example.com",
+					"link": {
+						"type": "email",
+						"target": "letters@example.com"
 					}
 				}
 			],

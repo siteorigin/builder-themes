@@ -97,10 +97,10 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First file",
+					"title": "Issue 14, the winter issue",
 					"format": "PDF",
-					"size": "180 KB",
-					"description": "A sentence or two about the first file.",
+					"size": "4.2 MB",
+					"description": "Every essay and dispatch, set as it is in print, for subscribers who read on paper-sized screens.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -108,10 +108,10 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second file",
-					"format": "DOCX",
-					"size": "64 KB",
-					"description": "A sentence or two about the second file.",
+					"title": "Notes for contributors",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "How we spell, cite and punctuate, and what to send with a first draft.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -119,9 +119,9 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third file",
-					"format": "PDF",
-					"size": "2.4 MB",
+					"title": "Index of issues 1 to 14",
+					"format": "CSV",
+					"size": "64 KB",
 					"description": "",
 					"file": {
 						"type": "none",

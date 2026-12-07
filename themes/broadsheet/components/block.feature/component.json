@@ -20,7 +20,7 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "sparkles"
+			"default": "book-open"
 		},
 		"image": {
 			"type": "image",
@@ -33,7 +33,7 @@
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "A short title",
+			"default": "Sewn, so it lies open flat",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -71,13 +71,13 @@
 		"badge": {
 			"type": "string",
 			"label": "Badge",
-			"default": "Badge",
+			"default": "Print edition",
 			"sampleDefault": true
 		},
 		"description": {
 			"type": "string",
 			"label": "Description",
-			"default": "A sentence or two about this feature: what it is and who it is for.",
+			"default": "Each issue is sewn rather than glued, so it stays open on a desk or a train seat and keeps its spine on the shelf.",
 			"multiline": true,
 			"sampleDefault": true
 		},

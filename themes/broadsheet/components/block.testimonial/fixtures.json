@@ -1,15 +1,15 @@
 {
 	"long-copy": {
 		"props": {
-			"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"name": "A longer name for the person quoted",
-			"role": "A longer line on what they had done, running onto a second line on a phone",
-			"sourceLabel": "Where the quote first appeared",
+			"quote": "I have taken the Review since its first issue and never once written in, but Samuel Petrakis's essay on the Eastside ferry made me. For thirty years the night crossings carried nurses, bakers and anyone who had missed the last bus, and I was one of the nurses. Nobody on the council ever rode one after dark, and the essay is the first thing I have read that knows it.",
+			"name": "Margaret Oyelaran-Whitfield",
+			"role": "Retired night sister at Harbor City General, writing from the east side of the river",
+			"sourceLabel": "Printed in the letters pages of Issue 14",
 			"sourceLink": {
 				"type": "url",
-				"target": "https://example.com/source"
+				"target": "https://example.com/issues/14/letters"
 			},
-			"disclosure": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"disclosure": "A sample letter: replace it with a reader’s own words, printed with their permission. Letters may be shortened, and we never print one without asking its writer first."
 		}
 	},
 	"no-initials": {
@@ -21,6 +21,32 @@
 		"props": {
 			"role": "",
 			"disclosure": ""
+		}
+	},
+	"initials": {
+		"props": {
+			"initials": "NW"
+		}
+	},
+	"featured": {
+		"props": {
+			"sourceLabel": "From the letters pages, Issue 14",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/issues/14/letters"
+			}
+		},
+		"variants": {
+			"size": "featured"
+		}
+	},
+	"other-business": {
+		"props": {
+			"quote": "They replaced the boiler in a day and left the cellar cleaner than they found it. The quote was the bill, to the dollar.",
+			"name": "Tom Akerlund",
+			"role": "Homeowner, Wren Street",
+			"initials": "TA",
+			"disclosure": "A sample review: replace it with a customer’s own words, used with their permission."
 		}
 	}
 }

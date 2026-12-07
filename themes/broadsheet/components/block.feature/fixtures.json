@@ -1,23 +1,23 @@
 {
 	"long-copy": {
 		"props": {
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"badge": "A longer badge",
-			"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"linkLabel": "A text link",
+			"title": "Every essay in the archive, with the notes and corrections we have added since it was first printed",
+			"badge": "For subscribers",
+			"description": "The archive holds all fourteen issues as they were printed and as they stand now. Where a reader has written in with a correction, the essay carries it in a note at the foot, dated, so you can see what changed and why. Searching it finds a street name, a person or a year across 84 essays.",
+			"linkLabel": "Search the archive",
 			"link": {
 				"type": "url",
-				"target": "https://example.com/link"
+				"target": "https://example.com/archive"
 			}
 		}
 	},
 	"no-badge": {
 		"props": {
 			"badge": "",
-			"linkLabel": "A text link",
+			"linkLabel": "See the print edition",
 			"link": {
 				"type": "url",
-				"target": "https://example.com/link"
+				"target": "https://example.com/print"
 			}
 		}
 	},
@@ -25,6 +25,19 @@
 		"props": {
 			"badge": "",
 			"description": ""
+		}
+	},
+	"other-business": {
+		"props": {
+			"icon": "wrench",
+			"badge": "Same week",
+			"title": "Boiler repairs across Harbor City",
+			"description": "When you book, send us your boiler’s make and model, so we can check we have the part before we visit.",
+			"linkLabel": "Book a visit",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
 		}
 	}
 }

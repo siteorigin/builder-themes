@@ -1,17 +1,17 @@
 <script>
 	/**
-	 * Stat, plain: a description list whose term says what is counted and whose description is the figure with its
-	 * unit, then a footnote on where the figure comes from. Its tone is a modifier class for the theme to design, and it
-	 * has nothing around it for the column, slot or design it is placed in. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Broadsheet's stat is one line of a ledger: the figure in the headline face with its unit in small capitals after
+	 * it, and beside it, on the figure's baseline, the sentence that says what it counts; the footnote on its source sits
+	 * under them in small print. In a narrow column the sentence drops under the figure. The label comes first in the
+	 * source, so a screen reader hears what is counted before the number; the figure is moved to the start on screen.
 	 */
 	import { has } from '../runtime/util.js';
 
 	let {
-		value = '0',
-		unit = '',
-		label = 'What this figure measures',
-		footnote = 'Where the figure comes from, or when it was measured.',
+		value = '6',
+		unit = 'essays',
+		label = 'Per issue, 4,000–9,000 words each',
+		footnote = 'Counted from the fourteen issues in the archive, with eight to ten shorter dispatches besides.',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -20,6 +20,10 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	// A figure that is only a range of numbers ("4,000–9,000") reads left to right on any page, so a right-to-left page
+	// never shows its end first.
+	const RANGE = /^[\p{Nd}.,\s\u00a0\u202f]+[–—-][\p{Nd}.,\s\u00a0\u202f]+$/u;
+	const range = $derived(typeof value === 'string' && RANGE.test(value.trim()));
 </script>
 
 <div class={['stat', `stat--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
@@ -29,13 +33,13 @@
 		<dl class="stat__figure">
 			<dt data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</dt>
 			<dd class="stat__reading">
-				<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
+				<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{#if range}<bdi dir="ltr">{value}</bdi>{:else}{value}{/if}</span>
 				{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
 			</dd>
 		</dl>
 	{:else}
 		<p class="stat__figure stat__reading">
-			<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
+			<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{#if range}<bdi dir="ltr">{value}</bdi>{:else}{value}{/if}</span>
 			{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
 		</p>
 	{/if}
@@ -44,21 +48,96 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * On the page's own ground the stat has no edge or padding, so it shares the column's start edge; the soft and dark
+	 * tones paint a ground and hold the line inside it. The root measures its own width, so the line folds in a narrow
+	 * column whatever the screen.
 	 */
-	:where(.stat--tone-default) {
+	.stat {
+		container-type: inline-size;
+		width: 100%;
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.stat--tone-muted) {
+	.stat:where(.stat--tone-muted) {
+		padding: var(--so-space-lg);
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.stat--tone-inverse) {
+	.stat:where(.stat--tone-inverse) {
+		padding: var(--so-space-lg);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* The figure and its unit, then the sentence on their baseline when it keeps about eighteen characters' room beside
+	   them; when the figure takes that room, the sentence drops under it. */
+	.stat__figure {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var(--so-space-xs) var(--so-space-lg);
+		margin: 0;
+	}
+	.stat__reading {
+		display: flex;
+		flex: 0 1 auto;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--so-space-xs);
+		min-width: 0;
+		order: -1;
+		margin: 0;
+	}
+	.stat__value {
+		font-family: var(--so-text-stat-family);
+		font-size: var(--so-text-stat-size);
+		line-height: var(--so-text-stat-line-height);
+		font-weight: var(--so-text-stat-weight);
+		letter-spacing: var(--so-text-stat-tracking);
+		text-transform: var(--so-text-stat-transform, none);
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	/* The unit in small capitals after the figure, as the ledger sets it. */
+	.stat__unit {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-muted);
+	}
+	.stat__label {
+		flex: 1 1 18ch;
+		min-width: 0;
+		max-width: min(var(--so-container-reading), 30em);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+		text-wrap: pretty;
+	}
+	.stat__footnote {
+		max-width: 50ch;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	/* In a narrow block the sentence takes a line of its own under the figure, whatever its length. */
+	@container (width < 24rem) {
+		.stat__label {
+			flex-basis: 100%;
+		}
+	}
+	:where(.stat--tone-inverse) .stat__unit,
+	:where(.stat--tone-inverse) .stat__footnote {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 </style>

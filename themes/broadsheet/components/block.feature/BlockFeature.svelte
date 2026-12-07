@@ -1,9 +1,10 @@
 <script>
 	/**
-	 * Feature card, plain: a picture, or an icon when there is none, then a title with an optional badge, a short
-	 * description and an optional link. Its tone is a modifier class for the theme to design, and it has nothing around
-	 * it for the column, slot or design it is placed in. It keeps the contract and carries no design: redesign it in the
-	 * theme's own language.
+	 * Broadsheet's feature is a brief, not a card: a picture at 3:2 (or, with none, a small mark in the kicker's red),
+	 * the badge as a red small-caps kicker standing over the title, the title in the headline face and a sentence or two
+	 * on a short measure, grouped by space alone. The badge follows the title in the source, so the title is read first;
+	 * on screen it stands over it as a kicker does. On the page's own ground there is no edge or padding; the soft and
+	 * dark tones paint a ground and hold the brief inside it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -11,12 +12,12 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		icon = 'sparkles',
+		icon = 'book-open',
 		image = { src: null, alt: '' },
-		title = 'A short title',
+		title = 'Sewn, so it lies open flat',
 		headingLevel = 'h3',
-		badge = 'Badge',
-		description = 'A sentence or two about this feature: what it is and who it is for.',
+		badge = 'Print edition',
+		description = 'Each issue is sewn rather than glued, so it stays open on a desk or a train seat and keeps its spine on the shelf.',
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',
@@ -52,22 +53,115 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.feature--tone-default) {
+	/* Each part takes a line of its own; a mark and the kicker it labels share one. */
+	.feature {
+		display: flex;
+		flex-flow: row wrap;
+		align-items: center;
+		align-content: start;
+		width: 100%;
+		min-width: 0;
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.feature--tone-muted) {
+	.feature:where(.feature--tone-muted) {
+		padding: var(--so-space-lg);
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.feature--tone-inverse) {
+	.feature:where(.feature--tone-inverse) {
+		padding: var(--so-space-lg);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* The picture leads at 3:2, square-cornered; the mark in its place is small and red, labelling the brief. */
+	:where(.feature) > :global(.feature__image) {
+		flex: 0 0 100%;
+		display: block;
+		order: -2;
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		margin-block-end: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+	}
+	:where(.feature) > :global(.feature__icon) {
+		flex: none;
+		order: -2;
+		inline-size: 1.5rem;
+		block-size: 1.5rem;
+		margin-block-end: var(--so-space-xs);
+		color: var(--so-color-brand);
+	}
+	/* With a kicker, the mark stands beside it at one kicker line's height, so mark and kicker read as one label. */
+	:where(.feature:has(> .feature__badge)) > :global(.feature__icon) {
+		flex: none;
+		inline-size: calc(var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height));
+		block-size: calc(var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height));
+		margin-block-end: var(--so-space-xs);
+		margin-inline-end: var(--so-space-xs);
+	}
+	:where(.feature--tone-inverse) > :global(.feature__icon) {
+		color: var(--so-color-accent);
+	}
+
+	/* The badge as the kicker over the title. */
+	.feature__badge {
+		flex: 0 0 100%;
+		order: -1;
+		margin-block-end: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.feature--tone-inverse) .feature__badge {
+		color: var(--so-color-accent);
+	}
+	.feature__title {
+		flex: 0 0 100%;
+		max-width: min(var(--so-container-reading), 24em);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		text-wrap: balance;
+	}
+	.feature__description {
+		flex: 0 0 100%;
+		max-width: min(var(--so-container-reading), 48ch);
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	:where(.feature--tone-inverse) .feature__description {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	/* The link stands alone: at least 24px tall, and 44px on a touch screen. */
+	:where(.feature) > :global(.feature__link) {
+		min-block-size: 24px;
+		margin-block-start: var(--so-space-md);
+	}
+	@media (any-pointer: coarse) {
+		:where(.feature) > :global(.feature__link) {
+			min-block-size: 44px;
+		}
+	}
+	/* The kicker fills the rest of the mark's line, so the title still starts a line of its own. */
+	.feature__badge:where(:global(.feature__icon) ~ *) {
+		flex: 0 0 calc(100% - var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height) - var(--so-space-xs));
+		min-width: 0;
 	}
 </style>
