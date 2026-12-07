@@ -1,0 +1,236 @@
+# Broadsheet
+
+A theme for sites whose product is writing: small publications, newsletters, essayists and research groups. It sets a
+page the way a good newspaper sets a broadsheet: a confident serif headline, a standfirst under it, small-caps
+bylines and datelines, columns of type parted by thin vertical rules, and no boxes. A visitor leaves feeling they read
+something edited, not scrolled past a feed.
+
+Free (bundled, MIT-0). Licence: MIT-0.
+
+## Audience
+
+- The sites: an independent quarterly of long essays, a weekly email newsletter by one writer, a small policy or
+  research group publishing reports, a local news collective, a literary magazine's web edition.
+- Their visitors come to read: an essay or a report start to finish, the latest issue, the archive. Then to subscribe,
+  pledge, or write a letter. The default workflow the theme is built around is publishing numbered issues of long
+  pieces and turning readers into subscribers.
+- What the owner types in: long headlines and longer standfirsts, author names and dates, issue numbers, section
+  names (Essays, Reports, Letters), a subscription with two or three rates, and few pictures, most of them optional
+  (a cover, a portrait, a chart). Many sites will run for months with no pictures at all.
+
+## Mood
+
+Edited, upright, plain-spoken, ink on paper.
+
+Editorial in DESIGN.md §2's terms, pushed further than Foundation: large display type, asymmetric introductions,
+almost no containers. Restrained on the first axis (colour is ink and paper, with one red), and flat on the second:
+one faint shadow on the desktop dropdown, the only surface that floats, and none anywhere else. Structure comes from
+type scale, vertical column rules and the grid. Where Foundation is a calm studio, Broadsheet is a front page: a large
+headline with its byline and dateline held close under it, then generous space before the next story or section.
+
+Admired: the Financial Times weekend edition's essay pages, the Guardian's 2005 Berliner redesign, Monocle's print
+columns, Edward Tufte's books (marginal notes, plain tables), the London Review of Books contents page.
+Avoided: a retro "olde newspaper" pastiche (blackletter, aged-paper texture, fake halftones); a Medium-style single
+grey column with nothing to look at; a news portal's clutter of boxes, tickers and badges; rules on everything.
+
+## Materials
+
+- **Faces:** Newsreader (Fontsource, OFL, variable with an optical-size axis) for display, headings, body text and
+  figures: the display optical size at large sizes gives the high stroke contrast of a headline face, the text size
+  reads well at length. Libre Franklin (Fontsource, OFL, variable) for everything that labels: kickers, bylines,
+  datelines, navigation, buttons, form labels, table heads, captions. Kickers and datelines are Libre Franklin
+  semibold in small caps (`font-variant-caps: all-small-caps`) with +0.06em tracking. Headlines Newsreader 600 at
+  display size with -0.015em tracking; standfirsts Newsreader 400 italic one step below the heading. Body 18 px at
+  desktop on a 1.6 line height, a 64-character measure. Both are new to the Builder: they go into `fonts.ts` as pack
+  font sources with their packages in `package.json`.
+- **Colour:** a cool off-white paper ground (`#f4f4f1`, never pure white, and cooler than Foundation's warm paper), ink
+  text (`#17181a`, slightly cool), one brand red (`#b4231a`, a masthead red) for kickers, the active section, links
+  in prose and the primary button's pressed and focus states, nothing else. No accent hue: the accent token is a
+  darker ink. The soft tone is a neutral grey paper (`#e8e8e4`); the dark ground is ink (`#141518`) with paper text,
+  used for the footer and one band per page at most. A page is at least 95 per cent ink and paper.
+- **Surfaces:** space first, then vertical rules. A vertical column rule (one pixel, ink at 20 per cent) parts two
+  columns of running text; that is the theme's signature boundary, and it appears only where text sits beside text.
+  Horizontal rules are rare and always hairlines: one under the masthead's navigation, one under a table's head, one
+  between rows of a compact index that has no standfirsts. Space separates everything else. No heavy rules, no
+  cards, no tinted boxes. The desktop dropdown is the one floating surface and carries the one faint layered shadow;
+  the phone menu is opaque and in flow.
+- **Shape:** square. Radii are 0 for buttons, fields, pictures and panels; `radius.pill` stays a true pill so other
+  themes' components still draw. Buttons are rectangles: primary is solid ink with a paper label in Libre Franklin
+  small caps; secondary is an ink outline; a text link button is the label with an arrow. Pictures are cropped
+  square-cornered at 3:2 or 4:5 and always carry a caption line under them in Libre Franklin.
+- **Motion:** almost none. Sections appear without a lift (`defaults.motion` off); hover turns a link to the brand
+  red; press moves nothing.
+- **Imagery:** covers, author portraits, charts and the odd photograph, at 3:2 for landscape and 4:5 for portraits and
+  covers, never full-bleed behind text. No sample pictures ship for now: every component reads complete with its
+  picture empty. On the published site an optional picture left empty closes and its headline and standfirst reflow;
+  in the editor it shows as a quiet grey-paper frame with a caption-style label, so the author has something to fill.
+- **Voice:** like a good editor: plain, specific, a little dry. Headline: "Long reads, short weeks". Button:
+  "Subscribe for $6 a month" (the price in the label when there is one).
+
+## Moves by family
+
+- `shell`: a masthead. The header sets the site's name large in Newsreader on its own line, with the date or issue
+  line and the primary action at its ends, and the section navigation in small caps on a row beneath, closed by one
+  hairline; on scroll it collapses to one quiet bar. The footer is a colophon on the dark ground: columns parted by
+  column rules, the publication's address and ISSN-style small print in the last row. Foundation's header is one
+  quiet row and its footer hangs columns from a strong rule; Broadsheet's header is two-tier with a nameplate, and its
+  footer's columns are divided vertically, with no top rule.
+- `hero`: the front page. `hero.centered` is a start-aligned lead headline at the largest display size spanning the
+  full measure, a kicker above, an italic standfirst and a small-caps byline and dateline close below, no picture.
+  `hero.split` spans the headline across the full width first, then puts the standfirst and byline in the wide column
+  and the captioned picture in the narrow one on a 2:1 grid, so the headline leads whether or not there is a picture.
+  `hero.screenshot` is a spread: the title and standfirst in a wide opening column, the product shot as a plate in a
+  narrow end column, its top level with the headline, "Fig. 1" and the caption under it. Foundation's heroes put a soft serif beside a large picture, or
+  a framed shot under the copy, with no caption, byline or rail.
+- `intro`: a section front: the kicker (section name), the page title, an italic standfirst and the dateline, all on
+  one start edge, closed by generous space, no rule. Foundation's is a compact title with a breadcrumb.
+- `logos`: a "Read by" line: a small-caps label at the start, then the marks at one optical size in one row that
+  wraps. Foundation's marks float free with no label.
+- `features`: columns of type. `features.grid` is three or four text columns parted by column rules, each a numbered
+  run-in head (bold first words, then the paragraph), no icons in boxes. `features.bento` is a front page: the lead
+  item's headline and standfirst take a full-width opening row at display size, then the other items follow as briefs
+  in two equal columns parted by a column rule; an optional captioned picture sits inside one brief, never in a large
+  cell. `features.alternating` is a series of dispatches: each row has a start rail holding its section number and
+  title, and the copy with its optional figure in the wide column, the same side every row. Foundation's are an
+  asymmetric bento with a picture in the large cell, cards with pinned links, and rows alternating picture sides.
+- `content`: the article. `content.text` is a long-form column at a 64-character measure with a drop cap on the first
+  paragraph and an optional margin note. `content.steps` and `content.steps-media` hang large numerals in a start
+  margin beside each step's paragraph, like numbered notes. `content.media` gives the figure a wide row with its
+  caption and source in a narrow rail beside it, then the copy on the reading measure below. `content.pages` is a
+  contents list: entry titles in rows with the section name in small caps at the start. Foundation's steps are joined
+  by one hairline; its media is a framed picture beside copy.
+- `tabs`: section tabs: the labels are small-caps section names on one row; the selected one is in full ink weight on
+  a shallow grey-paper fill, the others muted, with a separate focus ring. The panel is a captioned figure beside text.
+  Foundation frames a picture in the panel.
+- `stats`: "By the numbers": a ledger of rows, each a figure in Newsreader at heading size in a start column and the
+  sentence that explains it in the wide column. Foundation sets oversized numerals with labels below them.
+- `testimonials`: letters. Each quote is set as a letter to the editor: the text in serif, the sign-off (name, town)
+  in small caps below, letters in columns parted by column rules. Foundation sets quotes large with one spanning two
+  columns.
+- `team`: the staff box: roles in small caps, names in serif, grouped in columns like a masthead's staff list,
+  portraits optional and small at 4:5. Foundation's is a portrait grid with names below.
+- `pricing`: the rates box. `pricing.plans` sets plans as columns parted by column rules, each price in Newsreader at
+  heading size; the recommended plan is named by a red small-caps kicker above it, never lifted and never ruled.
+  `pricing.toggle`'s switch is one compact segmented control in small caps with a quiet selected fill.
+  `pricing.compare` is a plain table: a hairline under the plan names, groups marked by extra space and a small-caps
+  group label, space at the end. `pricing.menu` is a list of rates grouped by kind, each a start-aligned line with the name and the price
+  together, the billing period and terms beneath. Foundation lifts the recommended plan and keeps prices on an end
+  edge.
+- `data`: `data.table` is a plain newspaper table: a hairline under the head, groups marked by extra space and a label,
+  figures in tabular Libre Franklin, the source line under it after a space. Foundation's table uses cell hairlines.
+- `faq`: an interview: questions in Newsreader semibold, each opening with a small-caps "Q" hanging in the start
+  margin, the answer in text size beneath, each pair spaced as a unit. Foundation puts the heading in a rail beside a
+  dense hairline list.
+- `blog`: the issue and the index. `blog.featured` opens with the issue number and date in small caps, then the
+  editor's lead (large headline, standfirst, byline) with two or three more pieces from the issue in the columns
+  beside it, parted by column rules. `blog.posts` is an index: a dateline column, then headline, standfirst and byline,
+  rows separated by space (hairlines only in its compact layout without standfirsts). Foundation shows the newest
+  entry large over cards.
+- `media`: plates. `media.gallery` numbers each picture ("Plate 3") with its caption under it on one ratio;
+  `media.carousel` shows one spread at a time with a caption row and a "3 of 8" counter; `media.video` and
+  `media.audio` set the player as a figure with a title, running time and caption; `media.map` and `media.embed` are
+  captioned figures. Foundation's galleries and players are frames without captions.
+- `cta`: the notice. No panel and no rules: a large start-aligned headline in the wide column and the action with its
+  one-line microcopy in the narrow one, parted by a generous gutter, generous space above and below. Foundation's is an
+  inset panel on the brand colour.
+- `contact`: letters to the editor. `contact.details` is a short colophon-style list (Letters, Tips, Advertising) with
+  the method in small caps at the start; `contact.form` stays a conventional one-column form with labels above,
+  square fields and the theme's button.
+- `site`: `site.search` is the field and button as one object; results are an index: section in small caps, headline,
+  the matching passage in italics.
+- `shop`: the bookshop. Product cards are covers at 4:5 with the title in serif and the price in small caps beneath;
+  `shop.product-details` opens with the title, author and publication facts (format, pages, published) across the
+  full measure, then the captioned cover spread, then a compact order row (format, price, purchase). Foundation's shop
+  is a picture-ratio card and a gallery-beside-options split.
+- `layout`: `layout.section` takes an optional kicker. `layout.split` gives its narrow start column a defined role, the
+  section's title or metadata rail, and sets the wide column on the article measure; a column rule parts them only
+  when both hold running text. Foundation's splits are set proportions with an optional hairline.
+- `block`: sidebars without boxes: a small-caps kicker grouped with its content by space, no rule. `block.callout` is
+  an editor's note in italic; `block.signup` is the field and button as one object under a kicker; `block.facts` is a
+  two-column fact list; `block.stat` is the figure and its sentence on one line.
+
+## Its own components
+
+- `content.pullquote`: a pull quote lifted from the piece. It projects from the article measure into the start margin
+  at display size, with a hanging quotation mark and the source in small caps on the article's start edge; at narrow
+  widths it comes back into the reading column and keeps the hanging mark. No existing ID does this job:
+  testimonials are a customer's words with provenance, and `block.testimonial` sits in a column. Closest:
+  Foundation's `testimonials.grid` featured quote and `block.testimonial`.
+- `blog.issues`: a newsletter or journal's issue archive: each issue's number and date in a start column, its title,
+  and its contents as a short list of the pieces inside. `blog.posts` lists single entries and cannot group them by
+  issue. Closest: Foundation's `blog.posts` and `content.pages`.
+
+## Kits
+
+- `review`: The Lantern Review, a fictional quarterly of long essays about cities. Pages: home (the current issue's
+  number, date and contents grouped by department, the lead essay at the head of its department, then a subscription
+  notice), Essays (a collection, with an entry page using a
+  drop cap, margin notes and a pull quote), Issues, About (the staff box), Subscribe (rates box and FAQ), Letters
+  (contact). Collection: essays.
+- `newsletter`: Fieldnotes, a fictional weekly email newsletter by one writer on gardening and weather. Pages: home (a
+  signup, then one complete latest issue), Archive (numbered issues, a collection), About, Sponsor (rates and the
+  audience in numbers), FAQ. Collection: issues.
+- `institute`: Harbour Policy Lab, a fictional five-person research group. Pages: home (a front page of recent
+  reports), Reports (collection, an entry with tables and figures), People (staff box), Data (tables with sources),
+  Contact. Collection: reports.
+
+## How it differs
+
+**Foundation.** Seen side by side, Foundation is a calm service-business site: a soft serif beside large pictures, pill
+buttons, white cards on warm paper, one soft shadow on its featured surface, sections that lift in, pictures leading
+its heroes and features. Broadsheet is a publication: a nameplate masthead, square buttons, headlines that lead every
+section with pictures optional and captioned, columns of type parted by vertical rules, bylines and datelines, no
+cards and no motion. Its paper is a cool off-white against Foundation's warm one, and its serif is a high-contrast
+headline face with a sans for every label.
+
+Overlap check (2026-12-07, second pass): `distinct`. Taken from it: the screenshot hero became a spread with the plate
+in an end column, product details open with the book's facts instead of a gallery split, the call to action lost its
+column rule, tables mark groups with space and a label, and Lantern's home groups the issue by department. Declined:
+moving the footer onto the page's paper, because DESIGN.md §4 names the footer as a place for the dark band.
+
+First pass: `revise`, with three high overlaps. Changed because of it: the bento now opens
+with a full-width lead row over two columns of briefs, and the alternating features became a start rail of numbered
+dispatches (both had kept Foundation's composition); the call to action lost its two heavy rules. Also taken: the
+split and screenshot heroes, `content.media`, the pull quote, `pricing.menu`, `blog.featured` and `layout.split`
+moves; the cooler paper; and every heavy rule in the brief replaced by space or a hairline (house taste).
+
+## Progress
+
+Bar: 8
+
+| Step | Status | Date | Commit |
+| --- | --- | --- | --- |
+| Gate A1: brief | pending | | |
+| Scaffold | pending | | |
+| Gate A2: foundations | pending | | |
+| Content | pending | | |
+| Gate B: showcase and kits | pending | | |
+| Handover | pending | | |
+
+| Family | Status | Score | Rounds | Send-backs | Distinctness | Commit | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| shell | pending | | | | | | |
+| hero | pending | | | | | | |
+| intro | pending | | | | | | |
+| logos | pending | | | | | | |
+| features | pending | | | | | | |
+| content | pending | | | | | | |
+| tabs | pending | | | | | | |
+| stats | pending | | | | | | |
+| testimonials | pending | | | | | | |
+| team | pending | | | | | | |
+| pricing | pending | | | | | | |
+| data | pending | | | | | | |
+| faq | pending | | | | | | |
+| blog | pending | | | | | | |
+| media | pending | | | | | | |
+| cta | pending | | | | | | |
+| contact | pending | | | | | | |
+| site | pending | | | | | | |
+| shop | pending | | | | | | |
+| layout | pending | | | | | | |
+| block | pending | | | | | | |
+
+### Theme review
+
+Not run yet.

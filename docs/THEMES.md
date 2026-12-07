@@ -50,3 +50,36 @@ Bundled, MIT-0. The first theme; its tokens and classes are the theme contract (
     rule over a small-print row.
   - `block`: compact cards and lists for columns and slots, on the same hairlines.
   - `shop`: product cards on one picture ratio, details in a gallery-beside-options split.
+
+## Broadsheet (`broadsheet`)
+
+Planned. Bundled, MIT-0. Brief: `themes/broadsheet/BRIEF.md`.
+
+- **Audience:** sites whose product is writing: an essay quarterly, a one-writer weekly newsletter, a small research
+  group; its kits are The Lantern Review, Fieldnotes and Harbour Policy Lab.
+- **Mood:** edited and upright, ink on paper. Editorial pushed further than Foundation: headlines lead every section,
+  bylines and datelines held close under them, almost no containers, flat (one faint shadow, on the desktop dropdown).
+- **Fonts:** Newsreader (optical sizes) for headlines and text; Libre Franklin in small caps for every label.
+- **Colour:** cool off-white paper, cool ink, one masthead red for kickers and the active section, an ink dark ground
+  for the footer.
+- **Surface model:** space first, then vertical column rules between columns of running text; horizontal hairlines
+  only under the masthead navigation and a table head; no cards, no heavy rules; square buttons and pictures with a
+  caption line; no motion.
+- **Moves by family:**
+  - `shell`: a two-tier masthead with the nameplate on its own line; a dark colophon footer with vertically divided
+    columns.
+  - `hero`: a full-measure lead headline with standfirst and byline; a headline spanning a 2:1 split; a spread with the
+    shot as a captioned plate in an end column.
+  - `intro`: a section front: kicker, title, italic standfirst, dateline.
+  - `features` and `content`: text columns with numbered run-in heads; a full-width lead row over two columns of
+    briefs; numbered dispatches in a start rail; an article measure with drop cap and margin notes; hanging numerals.
+  - `tabs`, `stats`, `testimonials`, `team`: small-caps section tabs; a figures ledger of rows; letters to the editor;
+    a staff box.
+  - `pricing`, `data`, `faq`: a rates box in ruled columns with a red kicker on the recommended plan; plain tables with
+    one head hairline; an interview with a hanging "Q".
+  - `blog`, `media`: an issue opened by its number and the editor's lead; an index of rows with a dateline column;
+    numbered, captioned plates.
+  - `cta`, `contact`, `site`, `layout`, `block`: a ruleless notice split headline-and-action; a colophon list of
+    contacts; search results as an index; splits with a title rail; sidebars without boxes.
+  - `shop`: a bookshop: covers at 4:5, product details opening with the book's facts.
+  - Its own: `content.pullquote` (a quote projecting into the margin), `blog.issues` (an archive grouped by issue).
