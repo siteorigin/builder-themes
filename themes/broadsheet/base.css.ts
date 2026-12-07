@@ -243,8 +243,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* A carousel's count of the slides showing, and its Previous and Next buttons, in the colours of the ground they sit on. */
 .so-carousel__status { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 .so-carousel__step {
-  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: 50%;
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: none; color: var(--so-surface-ink, currentColor);
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: var(--so-radius-sm);
+  border: 1px solid color-mix(in srgb, currentColor 64%, transparent); background: none; color: var(--so-surface-ink, currentColor);
   transition: border-color 160ms ease, background-color 160ms ease;
 }
 .so-carousel__step:not([aria-disabled='true']):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); }
@@ -253,8 +253,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
    runs, they look the same, so nothing moves when they start working. */
 .so-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: var(--so-space-lg); }
 .so-filter__pill {
-  display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.35em 1.1em; border-radius: var(--so-radius-pill);
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: none; color: inherit; font: inherit;
+  display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.35em 1.1em; border-radius: var(--so-radius-sm);
+  border: 1px solid color-mix(in srgb, currentColor 64%, transparent); background: none; color: inherit; font: inherit;
   font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
@@ -304,10 +304,11 @@ html:has(.so-viewer[open]) { overflow: hidden; }
    leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */
 .so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; }
 .so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
-/* Still on hover: the label's colour answers the pointer, the arrow stays put. */
-:is(a, button).so-btn--text:hover { color: var(--so-surface-ink, var(--so-color-brand-strong)); }
-/* On a touch screen a text button standing alone still offers a 44 px target. */
-@media (pointer: coarse) { .so-btn--text { padding-block: max(0.2em, calc((44px - 1.2em) / 2)); } }
+/* Still on hover: the label darkens on light grounds and takes an underline everywhere; the arrow stays put. */
+:is(a, button).so-btn--text:hover { color: var(--so-surface-ink, var(--so-color-brand-strong)); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+/* A text button standing alone is at least 24 px tall, and 44 px on a touch screen. */
+.so-btn--text { min-block-size: 24px; }
+@media (pointer: coarse) { .so-btn--text { min-block-size: 44px; padding-block: max(0.2em, calc((44px - 1.2em) / 2)); } }
 /* Right to left, the arrow points the way the text runs and moves that way. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
 .so-btn--light { --so-btn-bg: var(--so-color-on-brand); --so-btn-fg: var(--so-color-brand-strong); --so-btn-bg-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand)); }
@@ -338,12 +339,12 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-rich--check li { position: relative; padding-inline-start: 1.75em; }
 .so-rich--check li::before {
   content: ''; position: absolute; inset-inline-start: 0; top: 0.32em; width: 1.05em; height: 1.05em; border-radius: 50%;
-  background: color-mix(in srgb, var(--so-surface-ink, var(--so-color-brand)) 14%, transparent);
+  background: none;
   -webkit-mask: none;
 }
 .so-rich--check li::after {
   content: ''; position: absolute; inset-inline-start: 0.33em; top: 0.52em; width: 0.38em; height: 0.6em;
-  border: solid var(--so-surface-ink, var(--so-color-brand)); border-width: 0 2px 2px 0; transform: rotate(45deg);
+  border: solid var(--so-surface-ink, var(--so-color-text)); border-width: 0 2px 2px 0; transform: rotate(45deg);
 }
 .so-rich--bullet li { position: relative; padding-inline-start: 1.25em; }
 .so-rich--bullet li::before { content: ''; position: absolute; inset-inline-start: 0.2em; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.6; }
