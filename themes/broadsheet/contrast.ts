@@ -1,9 +1,8 @@
-/* Started from Foundation's contrast.ts: restyle it freely, within the theme contract (shared/core-contract.ts). */
 import type { ContrastPair } from '@shared/contrast';
 
 /**
- * The colours Foundation's stylesheet and components set against each other, checked against base.css.ts:
- * a primary button is Text on brand on Brand (Brand (strong) on hover); a light button, used on brand
+ * The colours Broadsheet's stylesheet and components set against each other, checked against base.css.ts:
+ * a primary button is the page's Background on Primary text (a mix of the two on hover, darker while pressed); a light button, used on brand
  * panels, reverses them and hovers to a mix of the two; brand-coloured links and text buttons sit straight
  * on the page, cards and alternate sections; text sits on the same three; dark sections set Text on dark
  * sections and the accent on Dark sections. The keyboard focus outline is drawn in the focus colour on the three
@@ -23,8 +22,14 @@ const grounds: Array<[token: string, label: string]> = [
 ];
 
 export const BROADSHEET_CONTRAST_PAIRS: ContrastPair[] = [
-  { id: 'button', use: 'Button text', fg: 'color.on-brand', bg: 'color.brand', state: 'rest', group: 'button' },
-  { id: 'button-hover', use: 'Button text on hover', fg: 'color.on-brand', bg: 'color.brand-strong', state: 'hover', group: 'button' },
+  { id: 'button', use: 'Button text', fg: 'color.background', bg: 'color.text', state: 'rest', group: 'button' },
+  { id: 'button-hover', use: 'Button text on hover', fg: 'color.background', bg: { mix: ['color.text', 82, 'color.background'] }, state: 'hover', group: 'button' },
+  { id: 'brand-band', use: 'Text in brand sections', fg: 'color.on-brand', bg: 'color.brand', state: 'rest', group: 'brand-band' },
+  { id: 'brand-secondary-edge', use: 'Secondary button edges in brand sections', fg: 'color.on-brand', bg: 'color.brand', opacity: 0.64, state: 'rest', group: 'brand-edge', fixable: false, min: 3 },
+  { id: 'brand-link-underline', use: 'Link underlines in brand sections', fg: 'color.on-brand', bg: 'color.brand', opacity: 0.72, state: 'rest', group: 'brand-edge', fixable: false, min: 3 },
+  { id: 'brand-focus', use: 'Keyboard focus outline in brand sections', fg: 'color.on-brand', bg: 'color.brand', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  { id: 'dark-focus', use: 'Keyboard focus outline in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  { id: 'secondary-edge', use: 'Secondary button edges on the page', fg: 'color.text', bg: 'color.background', opacity: 0.64, state: 'rest', group: 'edge', fixable: false, min: 3 },
   { id: 'light-button', use: 'Light button text', fg: 'color.brand-strong', bg: 'color.on-brand', state: 'rest', group: 'light-button', fixable: false, varyingGround: true },
   { id: 'light-button-hover', use: 'Light button text on hover', fg: 'color.brand-strong', bg: { mix: ['color.on-brand', 88, 'color.brand'] }, state: 'hover', group: 'light-button', fixable: false, varyingGround: true },
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `brand-text-${bg.slice(6)}`, use: `Brand-colored links on ${label}`, fg: 'color.brand', bg, state: 'rest', group: 'brand-text', fixable: false })),

@@ -1,4 +1,8 @@
-/* Started from Foundation's base.css.ts: restyle it freely, within the theme contract (shared/core-contract.ts). */
+/*
+ * Broadsheet's base stylesheet: square ink buttons with Libre Franklin labels, links in prose in the masthead red,
+ * a square focus ring, italic standfirsts, and nothing that moves when pressed. Its shared rules (surfaces, tables,
+ * right-to-left text, reduced motion, print) are kept from Foundation's.
+ */
 /** Every text style the themes define, whose metrics the base stylesheet adjusts for other scripts. */
 const TEXT_STYLES = ['display', 'h1', 'h2', 'h3', 'lead', 'body', 'small', 'eyebrow', 'stat'];
 /** A class ending in `suffix` anywhere in an element's class list (a component's scoped class may follow it). */
@@ -146,7 +150,7 @@ address, cite { font-style: normal; }
 :where(:focus:not(.so-header *, dialog *)) { scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 1rem); }
 /* Dark and brand sections set the colours drawn on them (--so-surface-ink and its pair); elsewhere the theme's own apply. */
 ${SURFACES}
-:focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; border-radius: 0; }
 ::selection { background: color-mix(in srgb, var(--so-color-brand) 22%, transparent); }
 
 /* Moved up by its own height, so it stays out of sight at any text size until it is focused. */
@@ -154,21 +158,23 @@ ${SURFACES}
 .so-skip-link:focus { transform: none; }
 
 .so-rich > * + * { margin-top: 1em; }
-/* Inline links take the surrounding text colour, so they stay readable on every section tone. */
-.so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
+/* Inline links are the masthead red on light grounds and the ground's ink on dark and brand ones. */
+.so-rich a { color: var(--so-surface-ink, var(--so-color-brand)); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 72%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 .so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
 .so-rich h4 { font-size: 1.05em; font-weight: 600; }
-.so-rich blockquote { padding-inline-start: 1em; border-inline-start: 3px solid color-mix(in srgb, currentColor 28%, transparent); }
+.so-rich blockquote { padding-inline-start: 1em; border-inline-start: 1px solid color-mix(in srgb, currentColor 28%, transparent); font-style: italic; }
 .so-rich--number { padding-inline-start: 1.5em; list-style: decimal; display: grid; gap: 0.65em; }
 .so-rich--number > * + * { margin-top: 0; }
 
-.so-link { color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-btn-bg, none); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
+.so-link { color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-btn-bg, none); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 72%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 /* A text link answers the pointer with a fuller, thicker underline, scaled with the text it sits in. */
 :is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 
 .so-plain-link { background: var(--so-btn-bg, none); text-decoration: none; }
 .so-plain-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Under a pointer, a link set in the ink turns the masthead red (the ground's ink on dark and brand sections). */
+@media (hover: hover) { a.so-plain-link:hover { color: var(--so-surface-ink, var(--so-color-brand)); } }
 /* A button that changes what a component shows (a tab, a disclosure) while looking like a link. */
 :where(button:is(.so-link, .so-plain-link)) { padding: 0; border: 0; font: inherit; text-align: inherit; cursor: pointer; }
 :where(button.so-plain-link) { color: inherit; }
@@ -279,16 +285,18 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 :where(.so-btn:not(.so-header__cta)) { width: fit-content; }
 /* Colours come from --so-btn-bg / --so-btn-fg, which the generator sets wherever a button's colours are styled
    (resetting --so-btn-bg-hover), so the hover state follows the colour actually shown. */
-:is(a, button).so-btn:active { transform: scale(0.98); transition-duration: 80ms; }
-/* Pressing still answers with its colour, without the movement. */
-@media (prefers-reduced-motion: reduce) { :is(a, button).so-btn:active { transform: none; } }
+/* A printed page does not move: pressing answers with colour only. */
+:is(a, button).so-btn:active { transform: none; }
 .so-btn--primary {
-  --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
-  --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong)); box-shadow: var(--so-shadow-sm);
+  --so-btn-bg: var(--so-surface-ink, var(--so-color-text)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-background));
+  --so-btn-bg-hover: var(--so-surface-ink-hover, color-mix(in srgb, var(--so-color-text) 82%, var(--so-color-background)));
 }
 :is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
+/* Pressed, the button keeps its colours, whatever they were set to, and takes an inner stroke in its label's colour:
+   feedback without movement or a contrast drop. */
+:is(a, button).so-btn--primary:active { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--so-btn-fg, currentColor) 70%, transparent); }
 /* Strong enough to read as the button's edge (about 3:1 against the page), quieter than the label. */
-.so-btn--secondary { border-color: color-mix(in srgb, currentColor 52%, transparent); }
+.so-btn--secondary { border-color: color-mix(in srgb, currentColor 64%, transparent); }
 /* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. */
 :is(a, button).so-btn--secondary:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
@@ -296,7 +304,10 @@ html:has(.so-viewer[open]) { overflow: hidden; }
    leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */
 .so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; }
 .so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
-:is(a, button).so-btn--text:hover::after { inset-inline-start: 3px; }
+/* Still on hover: the label's colour answers the pointer, the arrow stays put. */
+:is(a, button).so-btn--text:hover { color: var(--so-surface-ink, var(--so-color-brand-strong)); }
+/* On a touch screen a text button standing alone still offers a 44 px target. */
+@media (pointer: coarse) { .so-btn--text { padding-block: max(0.2em, calc((44px - 1.2em) / 2)); } }
 /* Right to left, the arrow points the way the text runs and moves that way. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
 .so-btn--light { --so-btn-bg: var(--so-color-on-brand); --so-btn-fg: var(--so-color-brand-strong); --so-btn-bg-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand)); }
@@ -390,7 +401,7 @@ ${ALL_PANELS()}
    arrives under the pointer on the others. */
 .so-choice-group > .so-btn--secondary { border-color: transparent; }
 .so-choice-group > .so-btn--secondary[aria-pressed='true'] {
-  --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
+  --so-btn-bg: var(--so-surface-ink, var(--so-color-text)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-background));
   border-color: transparent; background: var(--so-btn-bg); color: var(--so-btn-fg);
 }
 

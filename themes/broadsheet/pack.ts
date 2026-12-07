@@ -12,7 +12,7 @@ export const BROADSHEET = createPack({
   name: "Broadsheet",
   version: '0.1.0',
   license: "MIT-0",
-  description: "Broadsheet, a theme for SiteOrigin Builder.",
+  description: "A theme for publications, newsletters and essayists: confident serif headlines, small-caps bylines, columns of type parted by thin rules, ink on paper with one red.",
   tokens: BROADSHEET_TOKENS,
   contrastPairs: BROADSHEET_CONTRAST_PAIRS,
   baseCss: BROADSHEET_BASE_CSS,
@@ -21,6 +21,13 @@ export const BROADSHEET = createPack({
   aiProfile: {
     examples: BROADSHEET_EXAMPLES,
     // How the site assistant should use the theme: its rhythm of tones, how pages begin and end, how long copy runs.
-    guidance: []
+    guidance: [
+      'Broadsheet sets a page like a newspaper: a headline leads every section, with its standfirst, byline and dateline close under it, then generous space before the next.',
+      'Pages are ink on paper: keep most sections on the default tone, use the soft tone for a quiet change of subject, and give a page at most one Dark section besides the footer. Use the brand tone rarely.',
+      'Begin the home page with the lead story or the current issue, inner pages with a Page introduction, and end with a subscription or signup notice where the site has one.',
+      'Write like an editor: plain, specific, a little dry. Headlines can run longer than on a business site; standfirsts are one or two full sentences. Name real sections (Essays, Reports, Letters), issue numbers and dates.',
+      'Pictures are optional and always captioned: never invent photographs, quotes or reader counts to fill a section.',
+      'Prefer site tokens (color.*, space.*, text.*) over literal values so that brand changes stay consistent.'
+    ]
   }
 });
