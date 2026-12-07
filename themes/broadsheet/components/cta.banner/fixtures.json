@@ -52,7 +52,8 @@
 			}
 		},
 		"variants": {
-			"tone": "inverse"
+			"tone": "inverse",
+			"layout": "default"
 		}
 	},
 	"other-business": {
@@ -69,6 +70,12 @@
 		"variants": {
 			"layout": "start",
 			"tone": "muted"
+		}
+	},
+	"centered": {
+		"props": {},
+		"variants": {
+			"layout": "default"
 		}
 	}
 }

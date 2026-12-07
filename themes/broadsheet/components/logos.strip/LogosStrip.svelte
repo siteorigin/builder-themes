@@ -265,7 +265,8 @@
 	}
 
 	/* A name without a logo is set as a mark: the headline face's italic at the body size, in the ground's ink, so a
-	 * row of shop names reads as a line of type rather than a row of headings. */
+	 * row of shop names reads as a line of type rather than a row of headings. A face with no italic stays upright
+	 * rather than slanted by the browser. */
 	.logos__wordmark {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-body-size);
@@ -274,6 +275,7 @@
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 		font-style: italic;
+		font-synthesis-style: none;
 		color: var(--so-color-text);
 		text-wrap: balance;
 	}

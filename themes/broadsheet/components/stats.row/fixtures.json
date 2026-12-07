@@ -109,7 +109,8 @@
 					"context": "Figures for 2026"
 				}
 			],
-			"note": "Shares of the 2026 budget, as published in the winter issue."
+			"note": "Shares of the 2026 budget, as published in the winter issue.",
+			"heading": "Where the subscription budget goes"
 		},
 		"variants": {
 			"layout": "split"

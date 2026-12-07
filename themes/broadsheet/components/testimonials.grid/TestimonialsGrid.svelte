@@ -161,7 +161,7 @@
 	}
 	/* The letter in the reading face, on the reading measure. */
 	.testimonials__quote {
-		max-width: var(--so-container-reading);
+		max-width: min(var(--so-container-reading), 50ch);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -233,8 +233,10 @@
 
 	/* From tablet, two columns of letters, the second carrying the column rule at its start. */
 	@media (min-width: 768px) {
+		/* Each letter keeps its own height, so a column rule ends at its own letter's sign-off. */
 		.testimonials__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: start;
 		}
 		.testimonials__card {
 			gap: var(--so-space-lg);

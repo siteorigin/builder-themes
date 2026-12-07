@@ -166,7 +166,7 @@
 		text-wrap: balance;
 	}
 	.tabs__lead {
-		max-width: var(--so-container-reading);
+		max-width: min(var(--so-container-reading), 48ch);
 		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -193,13 +193,22 @@
 		align-items: stretch;
 		gap: var(--so-space-2xs);
 	}
+	/* On a phone, four tabs or more sit in two equal columns, so none is left alone on a row. */
+	@media (max-width: 599.98px) {
+		.tabs__list:where(:has(> :global(:nth-child(4)))) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
 
 	:where(.tabs__list) :global(.tabs__tab) {
 		--so-btn-fg: var(--so-color-muted);
 		display: inline-flex;
 		align-items: center;
+		justify-content: flex-start;
 		flex-shrink: 0;
 		min-height: 44px;
+		padding-block: var(--so-space-xs);
 		padding-inline: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -213,6 +222,7 @@
 	/* A label of any length wraps inside its own tab at every width rather than running out of it. */
 	.tabs__label {
 		min-inline-size: 0;
+		text-align: start;
 		overflow-wrap: anywhere;
 	}
 	/* The chosen section: full ink on a shallow fill of the ground's own ink, so it reads on paper, grey paper and ink. */

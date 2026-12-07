@@ -178,7 +178,7 @@
 	}
 	.stats__label {
 		grid-row: 2;
-		max-width: min(var(--so-container-reading), 62ch);
+		max-width: min(var(--so-container-reading), 50ch);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -189,7 +189,7 @@
 	}
 	.stats__context {
 		grid-row: 3;
-		max-width: min(var(--so-container-reading), 62ch);
+		max-width: min(var(--so-container-reading), 50ch);
 		margin: 0;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -202,7 +202,7 @@
 	}
 	/* The note closes the ledger as small print, on the sentence column's start edge. */
 	.stats__note {
-		max-width: var(--so-container-reading);
+		max-width: min(var(--so-container-reading), 50ch);
 		margin-block-start: var(--so-space-2xl);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -262,9 +262,9 @@
 	}
 
 	@media (min-width: 1024px) {
-		/* Three across: the figure, the sentence, then its context in a third column at the row's end. */
+		/* Three across: the figure, the sentence on a capped measure, then its context in a third column just after it. */
 		.stats__body:where(.stats--layout-three-columns *) {
-			grid-template-columns: fit-content(25%) minmax(0, 1.4fr) minmax(0, 1fr);
+			grid-template-columns: fit-content(25%) minmax(0, min(var(--so-container-reading), 45ch)) minmax(0, 1fr);
 		}
 		.stats__context:where(.stats--layout-three-columns *) {
 			grid-column: 3;

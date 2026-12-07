@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Broadsheet's notice: no panel and no rules, only type and space. Start-aligned, the kicker and a large headline
+	 * Broadsheet's notice: no panel and no rules, only type and space. Start-aligned (the default), the kicker and a large headline
 	 * take the wide column, and the one-line microcopy (the supporting text) with the action and its text link take the
 	 * narrow one, parted by a generous gutter, the narrow column's last line level with the headline's. Centred, the same
 	 * notice stands in one column in the middle of the page, like a house notice between two stories. Generous space
@@ -16,13 +16,13 @@
 		eyebrow = 'Subscriptions',
 		heading = 'Four issues a year, and the whole archive while you wait',
 		headingLevel = 'h2',
-		lead = 'Posted in March, June, September and December. Cancel from your account at any time.',
-		primaryLabel = '',
-		primaryLink = null,
+		lead = 'Posted to your door each quarter. Cancel any time.',
+		primaryLabel = 'Subscribe for $48 a year',
+		primaryLink = { type: 'email', target: 'hello@example.com' },
 		secondaryLabel = '',
 		secondaryLink = null,
 		variant_tone = 'default',
-		variant_layout = 'default',
+		variant_layout = 'start',
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -145,15 +145,11 @@
 		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
-	/* Centred on a phone, the lead keeps a start edge inside the centred block, so a long one never reads as centred
-	 * prose; from tablet the centred lead takes a wider measure, balanced, so a long one stays a few even lines under
-	 * the broad headline. */
-	@media (max-width: 599.98px) {
-		.cta__lead:where(.cta--layout-default *) {
-			align-self: stretch;
-			max-width: none;
-			text-align: start;
-		}
+	/* In the centred notice the lead is centred as a block but its prose keeps a start edge, so it never reads as
+	 * centred prose: a short measure on a phone, a wider balanced one from tablet. */
+	.cta__lead:where(.cta--layout-default *) {
+		max-width: min(100%, var(--so-container-reading), 30ch);
+		text-align: start;
 	}
 	@media (min-width: 600px) {
 		.cta__lead:where(.cta--layout-default *) {
