@@ -22,7 +22,7 @@
 	} = $props();
 	// A figure that is only a range of numbers ("4,000–9,000") reads left to right on any page, so a right-to-left page
 	// never shows its end first.
-	const RANGE = /^[\p{Nd}.,\s\u00a0\u202f]+[–—-][\p{Nd}.,\s\u00a0\u202f]+$/u;
+	const RANGE = /^[\p{Nd}.,\u066b\u066c\s\u00a0\u202f]+[–—-][\p{Nd}.,\u066b\u066c\s\u00a0\u202f]+$/u;
 	const range = $derived(typeof value === 'string' && RANGE.test(value.trim()));
 </script>
 
@@ -33,13 +33,13 @@
 		<dl class="stat__figure">
 			<dt data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</dt>
 			<dd class="stat__reading">
-				<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{#if range}<bdi dir="ltr">{value}</bdi>{:else}{value}{/if}</span>
+				<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{#if range}<bdo dir="ltr">{value}</bdo>{:else}{value}{/if}</span>
 				{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
 			</dd>
 		</dl>
 	{:else}
 		<p class="stat__figure stat__reading">
-			<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{#if range}<bdi dir="ltr">{value}</bdi>{:else}{value}{/if}</span>
+			<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{#if range}<bdo dir="ltr">{value}</bdo>{:else}{value}{/if}</span>
 			{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
 		</p>
 	{/if}

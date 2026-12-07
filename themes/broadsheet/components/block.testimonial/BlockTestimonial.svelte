@@ -90,6 +90,7 @@
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: var(--so-text-body-transform, none);
+		white-space: pre-line;
 		text-wrap: pretty;
 	}
 	.testimonial__quote:where(.testimonial--size-featured *) {

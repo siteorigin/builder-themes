@@ -59,6 +59,8 @@
 		width: 100%;
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		/* The note's one measure, about 26 words of body text wide, for its prose and its button alike. */
+		--callout-measure: min(var(--so-container-reading), calc(26 * var(--so-text-body-size)));
 	}
 	.callout:where(.callout--tone-muted) {
 		padding: var(--so-space-lg);
@@ -116,7 +118,7 @@
 	/* The note itself: the reading face in italic, on a short measure. */
 	.callout__text {
 		grid-column: 1 / -1;
-		max-width: min(var(--so-container-reading), 26em);
+		max-width: var(--callout-measure);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -135,9 +137,11 @@
 		margin-block-start: var(--so-space-xs);
 	}
 
+	/* The button keeps its label's width up to the note's measure; a longer label wraps inside it. */
 	:where(.callout) > :global(.callout__action) {
 		grid-column: 1 / -1;
 		justify-self: start;
+		max-inline-size: var(--callout-measure);
 		margin-block-start: var(--so-space-lg);
 	}
 	:where(.callout) > :global(.callout__action:where(:first-child)) {
@@ -149,6 +153,7 @@
 			justify-self: stretch;
 			inline-size: 100%;
 			min-inline-size: 0;
+			max-inline-size: none;
 		}
 	}
 </style>

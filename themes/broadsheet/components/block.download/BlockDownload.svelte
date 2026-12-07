@@ -114,15 +114,22 @@
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 3px;
 	}
-	/* A file that can be fetched says so beside its name: a small arrow down, in the brand ink, read by no screen
-	   reader (the link's own words name it). A file with nothing to fetch has none. */
+	/* A linked file says so beside its name with a small arrow in the link ink, read by no screen reader (the link's own
+	   words name it). A file with no link has none. */
 	.download__title:where(:global(a) > *)::after {
-		content: '↓' / '';
+		content: '→' / '';
 		display: inline-block;
 		margin-inline-start: var(--so-space-xs);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: 1;
+	}
+	/* A link that saves the file says so with an arrow down; one that opens a page, with an arrow the way the text runs. */
+	.download__title:where(:global(a[download]) > *)::after {
+		content: '↓' / '';
+	}
+	.download__title:where(:global(a:not([download]):dir(rtl)) > *)::after {
+		content: '←' / '';
 	}
 	/* A file that links is set in the link ink, and its name takes an underline under the pointer, in focus and pressed. */
 	.download__title:where(:global(a) > *) {

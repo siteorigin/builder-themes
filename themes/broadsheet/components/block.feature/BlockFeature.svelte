@@ -53,11 +53,12 @@
 </div>
 
 <style>
-	/* Each part takes a line of its own; a mark and the kicker it labels share one. */
+	/* Each part on a row of its own at the column's start, in reading order: the picture or mark, the kicker, the
+	   title, the description and the link. A mark and the kicker it labels share their row. */
 	.feature {
-		display: flex;
-		flex-flow: row wrap;
-		align-items: center;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		justify-items: start;
 		align-content: start;
 		width: 100%;
 		min-width: 0;
@@ -76,9 +77,9 @@
 
 	/* The picture leads at 3:2, square-cornered; the mark in its place is small and red, labelling the brief. */
 	:where(.feature) > :global(.feature__image) {
-		flex: 0 0 100%;
+		grid-row: 1;
+		grid-column: 1 / -1;
 		display: block;
-		order: -2;
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
@@ -86,8 +87,8 @@
 		border-radius: var(--so-radius-md);
 	}
 	:where(.feature) > :global(.feature__icon) {
-		flex: none;
-		order: -2;
+		grid-row: 1;
+		grid-column: 1 / -1;
 		inline-size: 1.5rem;
 		block-size: 1.5rem;
 		margin-block-end: var(--so-space-xs);
@@ -95,7 +96,9 @@
 	}
 	/* With a kicker, the mark stands beside it at one kicker line's height, so mark and kicker read as one label. */
 	:where(.feature:has(> .feature__badge)) > :global(.feature__icon) {
-		flex: none;
+		grid-row: 2;
+		grid-column: 1;
+		align-self: center;
 		inline-size: calc(var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height));
 		block-size: calc(var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height));
 		margin-block-end: var(--so-space-xs);
@@ -107,8 +110,8 @@
 
 	/* The badge as the kicker over the title. */
 	.feature__badge {
-		flex: 0 0 100%;
-		order: -1;
+		grid-row: 2;
+		grid-column: 1 / -1;
 		margin-block-end: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -122,7 +125,8 @@
 		color: var(--so-color-accent);
 	}
 	.feature__title {
-		flex: 0 0 100%;
+		grid-row: 3;
+		grid-column: 1 / -1;
 		max-width: min(var(--so-container-reading), 24em);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -133,7 +137,8 @@
 		text-wrap: balance;
 	}
 	.feature__description {
-		flex: 0 0 100%;
+		grid-row: 4;
+		grid-column: 1 / -1;
 		max-width: min(var(--so-container-reading), 48ch);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-body-family);
@@ -151,6 +156,8 @@
 
 	/* The link stands alone: at least 24px tall, and 44px on a touch screen. */
 	:where(.feature) > :global(.feature__link) {
+		grid-row: 5;
+		grid-column: 1 / -1;
 		min-block-size: 24px;
 		margin-block-start: var(--so-space-md);
 	}
@@ -159,9 +166,9 @@
 			min-block-size: 44px;
 		}
 	}
-	/* The kicker fills the rest of the mark's line, so the title still starts a line of its own. */
+	/* Beside a mark, the kicker takes the rest of their row. */
 	.feature__badge:where(:global(.feature__icon) ~ *) {
-		flex: 0 0 calc(100% - var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height) - var(--so-space-xs));
+		grid-column: 2;
 		min-width: 0;
 	}
 </style>

@@ -23,7 +23,12 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	// A clock range in a value ("09:00–17:00", in any digits, Arabic-Indic too) reads from its start time whichever way
+	// the page runs; the words around it keep running their own way (dir="auto").
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 </script>
+
+{#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <div class={['facts', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(heading)}
@@ -40,9 +45,9 @@
 						{#if !has(item.value)}
 							—
 						{:else if has(item.link)}
-							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" class={[so_o?.value, so_oi?.[item.id]?.value]} dir="auto">{item.value}</SoLink>
+							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class={[so_o?.value, so_oi?.[item.id]?.value]} dir="auto">{@render prose(item.value)}</SoLink>
 						{:else}
-							<span data-so-text={so_text?.('items.value', item.id)} class={[so_o?.value, so_oi?.[item.id]?.value]} dir="auto">{item.value}</span>
+							<span data-so-text={so_text?.('items.value', item.id)} class={[so_o?.value, so_oi?.[item.id]?.value]} dir="auto">{@render prose(item.value)}</span>
 						{/if}
 					</dd>
 				</div>
@@ -130,13 +135,28 @@
 	}
 	/* A linked value stands alone: at least 24px tall, and 44px on a touch screen. Its words sit at the top of that
 	   target, so its first line keeps the same distance from the label as a plain value's. */
-	:where(.facts__value) :global(.so-link) {
+	:where(.facts__value) :global(.so-plain-link) {
 		display: inline-flex;
 		align-items: flex-start;
+		color: var(--so-surface-ink, var(--so-color-brand));
 		min-block-size: 24px;
 	}
+	/* Underlined under the pointer (the theme's own) and in focus; a small arrow after it says it goes somewhere. */
+	:where(.facts__value) :global(.so-plain-link:where(:focus-visible)) {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	:where(.facts__value) :global(.so-plain-link)::after {
+		content: '→' / '';
+		margin-inline-start: 0.3em;
+		font-size: var(--so-text-small-size);
+		line-height: inherit;
+	}
+	:where(.facts__value) :global(.so-plain-link:where(:dir(rtl)))::after {
+		content: '←' / '';
+	}
 	@media (any-pointer: coarse) {
-		:where(.facts__value) :global(.so-link) {
+		:where(.facts__value) :global(.so-plain-link) {
 			min-block-size: 44px;
 		}
 	}
@@ -144,11 +164,11 @@
 	/* Stacked on a touch screen, a linked value's 44px target already holds the space under it: the next pair follows
 	   a small step after it rather than the list's usual one. */
 	@media (any-pointer: coarse) {
-		.facts__row:where(.facts--layout-stacked .facts__row:has(:global(.so-link)) + *) {
+		.facts__row:where(.facts--layout-stacked .facts__row:has(:global(.so-plain-link)) + *) {
 			margin-block-start: calc(var(--so-space-xs) - var(--so-space-md));
 		}
 		@container (width < 24rem) {
-			.facts__row:where(.facts--layout-default .facts__row:has(:global(.so-link)) + *) {
+			.facts__row:where(.facts--layout-default .facts__row:has(:global(.so-plain-link)) + *) {
 				margin-block-start: calc(var(--so-space-xs) - var(--so-space-md));
 			}
 		}
