@@ -60,6 +60,10 @@ describe('sample-default annotations', () => {
     expect((compare.planTwo as ObjectProp).fields.period.sampleDefault).toBeUndefined();
     expect((compare.planThree as ObjectProp).fields.price.sampleDefault).toBeUndefined();
     expect((compare.planThree as ObjectProp).fields.period).toMatchObject({ sampleDefault: true });
+    // The fourth plan starts empty, hidden until it is named, so none of its words are sample text.
+    expect((compare.planFour as ObjectProp & { default: { name: string } }).default.name).toBe('');
+    expect((compare.planFour as ObjectProp).fields.name.default).toBe('');
+    expect(Object.values((compare.planFour as ObjectProp).fields).filter((f) => (f as { sampleDefault?: true }).sampleDefault)).toEqual([]);
     expect((compare.planOne as ObjectProp).fields.actionLabel.sampleDefault).toBeUndefined();
     expect((compare.highlightLabel as { sampleDefault?: true }).sampleDefault).toBeUndefined();
     expect((compare.includedLabel as { sampleDefault?: true }).sampleDefault).toBeUndefined();

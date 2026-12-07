@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Pricing comparison: two or three plans compared feature by feature, as a table. From tablet up the plans are
+	 * Pricing comparison: two to four plans compared feature by feature, as a table. From tablet up the plans are
 	 * columns beside the features, the recommended one shaded from its name down to its button; on a phone each feature
 	 * stacks its plans' values under it, each labelled with its plan, and only the recommended plan keeps its flag.
 	 */
@@ -16,6 +16,7 @@
 		planOne = { name: 'Consultation', price: '$350', period: 'One session', actionLabel: '', actionLink: null },
 		planTwo = { name: 'Design', price: '$4,800', period: 'From, per project', actionLabel: '', actionLink: null },
 		planThree = { name: 'Full service', price: 'Custom', period: 'Quoted after the visit', actionLabel: '', actionLink: null },
+		planFour = { name: '', price: '', period: '', actionLabel: '', actionLink: null },
 		highlightLabel = 'Recommended',
 		features,
 		includedLabel = 'Included',
@@ -35,19 +36,20 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/**
 	 * The plans compared, each with the key its features' values go by (`one`, and `oneNote` for its note). The third
-	 * shows only while it has a name.
+	 * and fourth each show only while they have a name.
 	 */
 	const plans = $derived(
 		[
 			{ ...planOne, key: 'one' },
 			{ ...planTwo, key: 'two' },
-			has(planThree?.name) && { ...planThree, key: 'three' }
+			has(planThree?.name) && { ...planThree, key: 'three' },
+			has(planFour?.name) && { ...planFour, key: 'four' }
 		].filter(Boolean)
 	);
 </script>
 
 <section
-	class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--highlight-${variant_highlight}`, so_o?.root, className]}
+	class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--highlight-${variant_highlight}`, plans.length > 3 && 'compare--four-plans', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class="compare__inner">
@@ -496,9 +498,43 @@
 		}
 	}
 
-	/* On a tablet's narrower columns, the prices step down to the third heading's size, in the heading face. */
+	/* Four plans give the features a quarter of the width, so each plan keeps room for its price. */
+	@media (min-width: 768px) {
+		:where(.compare--four-plans) .compare__plans,
+		:where(.compare--four-plans) .compare__row,
+		:where(.compare--four-plans) .compare__actions {
+			grid-template-columns: 25%;
+		}
+	}
+
+	/* On a tablet's narrower columns, the prices step down to the third heading's size, in the heading face, and four
+	   plans keep to tighter insets. */
 	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.compare--four-plans) .compare__plan,
+		:where(.compare--four-plans) .compare__cell,
+		:where(.compare--four-plans) .compare__action-cell {
+			padding-inline: var(--so-space-sm);
+		}
+		:where(.compare--four-plans) .compare__feature {
+			padding-inline-end: var(--so-space-md);
+		}
+		/* The cell's class outweighs the base stylesheet's button padding, whichever loads first. */
+		:where(.compare--four-plans) .compare__action-cell :global(:where(.compare__action)) {
+			padding-inline: 0.75em;
+		}
 		.compare__price {
+			font-family: var(--so-font-display);
+			font-size: var(--so-text-h3-size);
+			line-height: var(--so-text-h3-line-height);
+			font-weight: var(--so-text-h2-weight);
+			letter-spacing: var(--so-text-h3-tracking);
+			text-transform: var(--so-text-h3-transform, none);
+		}
+	}
+
+	/* Four plans keep the third heading's size for their prices until the columns are wide enough for the second's. */
+	@media (min-width: 1024px) and (max-width: 1279.98px) {
+		:where(.compare--four-plans) .compare__price {
 			font-family: var(--so-font-display);
 			font-size: var(--so-text-h3-size);
 			line-height: var(--so-text-h3-line-height);

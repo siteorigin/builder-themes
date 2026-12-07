@@ -6,7 +6,7 @@
 	 * which plan is recommended) are modifier classes for the theme to design. It keeps the contract and carries no
 	 * design: redesign it in the theme's own language.
 	 *
-	 * The third plan shows only while it has a name. A check or a dash is an icon named for screen readers with the
+	 * The third and fourth plans each show only while they have a name. A check or a dash is an icon named for screen readers with the
 	 * Included and Not included labels.
 	 */
 	import { has } from '../runtime/util.js';
@@ -21,6 +21,7 @@
 		planOne = { name: 'Plan one', price: '$20', period: 'per month', actionLabel: '', actionLink: null },
 		planTwo = { name: 'Plan two', price: '$40', period: 'per month', actionLabel: '', actionLink: null },
 		planThree = { name: 'Plan three', price: 'Custom', period: 'per month', actionLabel: '', actionLink: null },
+		planFour = { name: '', price: '', period: '', actionLabel: '', actionLink: null },
 		highlightLabel = 'Recommended',
 		features,
 		includedLabel = 'Included',
@@ -42,7 +43,8 @@
 		[
 			{ ...planOne, key: 'one' },
 			{ ...planTwo, key: 'two' },
-			has(planThree?.name) && { ...planThree, key: 'three' }
+			has(planThree?.name) && { ...planThree, key: 'three' },
+			has(planFour?.name) && { ...planFour, key: 'four' }
 		].filter(Boolean)
 	);
 	const actions = $derived(plans.some((plan) => has(plan.actionLabel)));

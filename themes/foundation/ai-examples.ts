@@ -271,6 +271,29 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     }
   },
   {
+    id: 'pricing-compare-coworking',
+    componentId: 'pricing.compare',
+    keywords: ['compare', 'comparison', 'pricing', 'plans', 'packages', 'features', 'included', 'table', 'matrix', 'tiers', 'four', '4'],
+    description: 'Four coworking memberships compared feature by feature, the fourth recommended: a fourth plan shows once planFour has a name',
+    variants: { highlight: 'four' },
+    props: {
+      eyebrow: 'Memberships',
+      heading: 'Find the desk that fits how you work',
+      lead: 'Every membership includes Wi-Fi, coffee and the kitchen.',
+      planOne: { name: 'Day pass', price: '$25', period: 'Per day', actionLabel: 'Buy a day pass', actionLink: '/contact/' },
+      planTwo: { name: 'Hot desk', price: '$190', period: 'Per month', actionLabel: 'Join as a hot desk', actionLink: '/contact/' },
+      planThree: { name: 'Dedicated desk', price: '$320', period: 'Per month', actionLabel: 'Reserve a desk', actionLink: '/contact/' },
+      planFour: { name: 'Private office', price: '$1,150', period: 'Per month, two people', actionLabel: 'Book a tour', actionLink: '/contact/' },
+      highlightLabel: 'Room for a team',
+      features: [
+        { feature: 'Opening hours', one: 'text', oneNote: '8am to 6pm', two: 'text', twoNote: '8am to 8pm', three: 'text', threeNote: 'Any time', four: 'text', fourNote: 'Any time' },
+        { feature: 'Your own desk', one: 'excluded', two: 'excluded', three: 'included', four: 'included' },
+        { feature: 'Meeting room hours', one: 'excluded', two: 'text', twoNote: '2 a month', three: 'text', threeNote: '6 a month', four: 'text', fourNote: '12 a month' },
+        { feature: 'Mail and packages', one: 'excluded', two: 'excluded', three: 'included', four: 'included' }
+      ]
+    }
+  },
+  {
     id: 'price-list-salon',
     componentId: 'pricing.menu',
     keywords: ['menu', 'price', 'prices', 'list', 'dishes', 'food', 'drinks', 'services', 'treatments', 'restaurant', 'cafe', 'bakery', 'salon', 'spa', 'clinic'],
