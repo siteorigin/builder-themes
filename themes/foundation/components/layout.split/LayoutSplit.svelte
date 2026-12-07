@@ -1,13 +1,15 @@
 <script>
 	/**
-	 * Split layout: two areas side by side from tablet up, Primary then Secondary, in the chosen proportions. A hairline
-	 * can part them, and Secondary can stay in view while a longer Primary scrolls. Phones stack them, Primary first.
+	 * Split layout: two areas side by side from tablet up, in the chosen proportions, Primary first or, with the end
+	 * side, last. A hairline can part them, and Secondary can stay in view while a longer Primary scrolls. Phones stack
+	 * them, Primary first whichever side it takes on wider screens.
 	 */
 	let {
 		variant_ratio = 'equal',
 		variant_tone = 'default',
 		variant_divider = 'none',
 		variant_sticky = 'flow',
+		variant_side = 'start',
 		slot_primary = undefined,
 		slot_secondary = undefined,
 		so_o = undefined,
@@ -26,6 +28,7 @@
 		`split--tone-${variant_tone}`,
 		`split--divider-${variant_divider}`,
 		`split--sticky-${variant_sticky}`,
+		`split--side-${variant_side}`,
 		so_o?.root,
 		className
 	]}
@@ -112,9 +115,20 @@
 			align-items: stretch;
 			column-gap: var(--so-space-xl);
 		}
-		:where(.split--divider-line > .split__inner) > .split__primary {
+		:where(.split--divider-line:not(.split--side-end) > .split__inner) > .split__primary {
 			padding-inline-end: var(--so-space-xl);
 			border-inline-end: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+		}
+
+		/* Primary on the end side: Secondary takes the first column, so whichever column the proportions widen keeps its
+		   side, and the hairline moves to Primary's other edge, still between the two. The markup keeps Primary first, so
+		   phones still stack it on top. */
+		:where(.split--side-end > .split__inner) > .split__primary {
+			order: 1;
+		}
+		:where(.split--divider-line.split--side-end > .split__inner) > .split__primary {
+			padding-inline-start: var(--so-space-xl);
+			border-inline-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		}
 
 		:where(.split--sticky-pin-secondary > .split__inner) > .split__secondary {

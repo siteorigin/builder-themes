@@ -1,15 +1,16 @@
 <script>
 	/**
 	 * Split layout, plain: two content areas, Primary then Secondary, for an author's own headings, text, pictures and
-	 * components. Its options (the proportions, tone, a divider between them and a Secondary that stays in view) are
-	 * modifier classes on the section for the theme to design. It keeps the contract and carries no design: redesign it
-	 * in the theme's own language.
+	 * components. Its options (the proportions, tone, a divider between them, a Secondary that stays in view, and which
+	 * side Primary takes on wider screens while phones keep it on top) are modifier classes on the section for the theme
+	 * to design. It keeps the contract and carries no design: redesign it in the theme's own language.
 	 */
 	let {
 		variant_ratio = 'equal',
 		variant_tone = 'default',
 		variant_divider = 'none',
 		variant_sticky = 'flow',
+		variant_side = 'start',
 		slot_primary = undefined,
 		slot_secondary = undefined,
 		so_o = undefined,
@@ -28,6 +29,7 @@
 		`split--tone-${variant_tone}`,
 		`split--divider-${variant_divider}`,
 		`split--sticky-${variant_sticky}`,
+		`split--side-${variant_side}`,
 		so_o?.root,
 		className
 	]}

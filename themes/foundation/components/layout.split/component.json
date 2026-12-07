@@ -2,7 +2,7 @@
 	"componentId": "layout.split",
 	"contractVersion": 1,
 	"name": "Split layout",
-	"description": "A section with two side-by-side areas, Primary and Secondary, in a choice of proportions (1:1, 2:1, 1:2, 3:2 or 2:3), optionally parted by a hairline. Add headings, text, images, buttons and components to each, such as an article beside a newsletter sign-up or callout. Secondary can stay in view while a longer Primary scrolls. Phones show Primary above Secondary.",
+	"description": "A section with two side-by-side areas, Primary and Secondary, in a choice of proportions (1:1, 2:1, 1:2, 3:2 or 2:3), optionally parted by a hairline. Add headings, text, images, buttons and components to each, such as an article beside a newsletter sign-up or callout. Primary can sit first or last on wider screens, and the proportions keep the wide column on the side they name. Secondary can stay in view while a longer Primary scrolls. Phones always show Primary above Secondary, so alternating rows of picture and text read the same way on a phone.",
 	"category": "layout",
 	"tags": [
 		"split",
@@ -67,11 +67,11 @@
 	"slots": {
 		"primary": {
 			"label": "Primary",
-			"description": "The first column: on the left, and on top on phones."
+			"description": "The first column, or the last when Primary column is set to last, and on top on phones."
 		},
 		"secondary": {
 			"label": "Secondary",
-			"description": "The second column: on the right, and underneath on phones."
+			"description": "The other column, and underneath on phones."
 		}
 	},
 	"variantAxes": {
@@ -136,6 +136,19 @@
 				},
 				"pin-secondary": {
 					"label": "Stays in view (sticky)"
+				}
+			}
+		},
+		"side": {
+			"label": "Primary column",
+			"prop": "variant_side",
+			"default": "start",
+			"options": {
+				"start": {
+					"label": "First on wide screens"
+				},
+				"end": {
+					"label": "Last on wide screens"
 				}
 			}
 		}
