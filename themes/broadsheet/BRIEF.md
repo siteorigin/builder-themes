@@ -200,7 +200,7 @@ Bar: 8
 
 | Step | Status | Date | Commit |
 | --- | --- | --- | --- |
-| Gate A1: brief | pending | | |
+| Gate A1: brief | approved | 2026-12-07 | fe263cd |
 | Scaffold | pending | | |
 | Gate A2: foundations | pending | | |
 | Content | pending | | |
