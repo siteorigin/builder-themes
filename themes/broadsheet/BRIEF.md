@@ -214,7 +214,7 @@ Bar: 8
 | intro | done | 8.0 | 3, with hero | 0 | distinct | 1f0de50 | Section front with a start rail |
 | logos | done | 8.0 | 3 with batch 2 (5.0, 7.6, 8.0) | 0 | distinct (strip) | ab1620d, ee79c83 | Stockist rail; reviewer asked to frame stockists as fictional: refused (house decision) |
 | features | done | 8.3 | 3 (6.9, 7.8, 8.3) | 0 | distinct (grid, bento, alternating) | dc23ae7 | |
-| content | pending | | | | | | |
+| content | done | 8.6 | 6 (7.1, 7.8, 8.0, 8.3, 8.5, 8.6) | 1 (content.pages: restyle, default moved to a contents list, then distinct) | distinct (text, pullquote, steps, steps-media, media, pages) | e2e938c, 4e62879 | content.pullquote is new; content.pages keeps the fixed "Three columns" label for its contents-list default; script-driven states checked in Chromium |
 | tabs | done | 8.0 | 3 with batch 2 | 0 | distinct (showcase) | ab1620d, ee79c83 | Two-column phone tabs from four tabs |
 | stats | done | 8.0 | 3 with batch 2 | 0 | distinct (row) | ab1620d, ee79c83 | Ledger |
 | testimonials | done | 8.0 | 3 with batch 2 | 0 | distinct (grid) | ab1620d, ee79c83 | Letters; fictional framing refused (house decision) |
