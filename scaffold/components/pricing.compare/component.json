@@ -2,7 +2,7 @@
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
 	"name": "Pricing comparison",
-	"description": "Two or three plans compared feature by feature: each row a check, a dash or a short note per plan, with the recommended plan highlighted. There is no checkout.",
+	"description": "Two to four plans compared feature by feature: each row a check, a dash or a short note per plan, with the recommended plan highlighted. There is no checkout.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -214,7 +214,53 @@
 					"target": ""
 				}
 			},
-			"description": "Shown while it has a name; clear the name for two plans.",
+			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"group": "Plans"
+		},
+		"planFour": {
+			"type": "object",
+			"label": "Fourth plan",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": ""
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": ""
+				},
+				"period": {
+					"type": "string",
+					"label": "Period",
+					"default": ""
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
 			"group": "Plans"
 		},
 		"highlightLabel": {
@@ -312,6 +358,30 @@
 					"type": "string",
 					"label": "Third plan note",
 					"default": ""
+				},
+				"four": {
+					"type": "enum",
+					"label": "Fourth plan",
+					"default": "text",
+					"options": [
+						{
+							"value": "included",
+							"label": "Included"
+						},
+						{
+							"value": "excluded",
+							"label": "Not included"
+						},
+						{
+							"value": "text",
+							"label": "Note only"
+						}
+					]
+				},
+				"fourNote": {
+					"type": "string",
+					"label": "Fourth plan note",
+					"default": ""
 				}
 			},
 			"default": [
@@ -324,7 +394,9 @@
 					"two": "included",
 					"twoNote": "",
 					"three": "included",
-					"threeNote": ""
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
 				},
 				{
 					"id": "item-2",
@@ -335,7 +407,9 @@
 					"two": "included",
 					"twoNote": "",
 					"three": "included",
-					"threeNote": ""
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
 				},
 				{
 					"id": "item-3",
@@ -346,7 +420,9 @@
 					"two": "included",
 					"twoNote": "",
 					"three": "included",
-					"threeNote": ""
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
 				},
 				{
 					"id": "item-4",
@@ -357,7 +433,9 @@
 					"two": "included",
 					"twoNote": "",
 					"three": "included",
-					"threeNote": ""
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
 				},
 				{
 					"id": "item-5",
@@ -368,7 +446,9 @@
 					"two": "text",
 					"twoNote": "A note",
 					"three": "text",
-					"threeNote": "A note"
+					"threeNote": "A note",
+					"four": "text",
+					"fourNote": ""
 				},
 				{
 					"id": "item-6",
@@ -379,7 +459,9 @@
 					"two": "included",
 					"twoNote": "",
 					"three": "included",
-					"threeNote": ""
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
 				},
 				{
 					"id": "item-7",
@@ -390,7 +472,9 @@
 					"two": "excluded",
 					"twoNote": "A note",
 					"three": "included",
-					"threeNote": ""
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
 				},
 				{
 					"id": "item-8",
@@ -401,7 +485,9 @@
 					"two": "excluded",
 					"twoNote": "",
 					"three": "included",
-					"threeNote": ""
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
 				}
 			],
 			"max": 30,
@@ -525,6 +611,34 @@
 									}
 								}
 							]
+						},
+						{
+							"kind": "element",
+							"id": "md-planFour",
+							"tag": "div",
+							"when": {
+								"$prop": "planFour",
+								"field": "name"
+							},
+							"children": [
+								{
+									"kind": "link",
+									"id": "md-planFour-action",
+									"link": {
+										"$prop": "planFour",
+										"field": "actionLink"
+									},
+									"label": {
+										"$prop": "planFour",
+										"field": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "planFour",
+										"field": "actionLabel"
+									}
+								}
+							]
 						}
 					]
 				}
@@ -606,6 +720,9 @@
 				},
 				"three": {
 					"label": "Third plan"
+				},
+				"four": {
+					"label": "Fourth plan"
 				}
 			}
 		}
