@@ -201,7 +201,7 @@ Bar: 8
 | Step | Status | Date | Commit |
 | --- | --- | --- | --- |
 | Gate A1: brief | approved | 2026-12-07 | fe263cd |
-| Scaffold | pending | | |
+| Scaffold | done: 61 IDs, build and portability green; 9 contracts drift from Foundation on develop (see ledger) | 2026-12-07 | 4c68c76 |
 | Gate A2: foundations | pending | | |
 | Content | pending | | |
 | Gate B: showcase and kits | pending | | |
