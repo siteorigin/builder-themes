@@ -36,7 +36,7 @@ const plans = (componentId: 'pricing.plans' | 'pricing.toggle') => ({ plans: def
 
 export const FOUNDATION_LAYOUTS: PageLayout[] = [
   // The page starters every theme offered before layouts: the same sections, in the same order.
-  pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title over a short introduction, ready for its first section.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
+  pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title on its own, ready for the sections you add.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
   pageLayout({ id: 'services', name: 'Services', description: 'An introduction, a grid of services and a passage of text on a soft background.', category: 'services', tags: ['services', 'what we do', 'offer'] }, (b) => [
     intro(b),
     b.place('features.grid'),
