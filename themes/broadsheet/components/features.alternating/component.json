@@ -2,7 +2,7 @@
 	"componentId": "features.alternating",
 	"contractVersion": 1,
 	"name": "Alternating features",
-	"description": "A tour of features or services under one heading: each row a short title and text with a large picture, each row saying which side its picture takes.",
+	"description": "A series of dispatches under one heading: each row a numbered title in a start rail, then its label, text, link and an optional picture in the wide column, the picture after the text in every row.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Three dispatches from the winter issue",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Shorter pieces from the field, each written where it happened.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -137,9 +137,9 @@
 			"default": [
 				{
 					"id": "item-1",
-					"eyebrow": "Short label",
-					"title": "First row",
-					"text": "A sentence or two about the first row.",
+					"eyebrow": "Work",
+					"title": "From the harbour wall",
+					"text": "Eli Marsh spends a week with the crew that resets the harbour’s granite blocks after each winter storm, by crane, by hand and by eye.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -153,9 +153,9 @@
 				},
 				{
 					"id": "item-2",
-					"eyebrow": "Short label",
-					"title": "Second row",
-					"text": "A sentence or two about the second row.",
+					"eyebrow": "City",
+					"title": "The night bus diaries",
+					"text": "A year of notes from the last bus out of the city: shift workers, students, one choir and a driver who knows everyone’s stop.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -169,9 +169,9 @@
 				},
 				{
 					"id": "item-3",
-					"eyebrow": "Short label",
-					"title": "Third row",
-					"text": "A sentence or two about the third row.",
+					"eyebrow": "Place",
+					"title": "Where the orchard was",
+					"text": "A street of new houses keeps the names of the apple varieties that grew there. A neighbour sets out to plant them back.",
 					"image": {
 						"assetId": null,
 						"alt": ""

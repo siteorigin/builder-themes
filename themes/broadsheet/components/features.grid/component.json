@@ -23,7 +23,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "What a year of the Review brings",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -61,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "One subscription covers all of it, in print and online.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -114,13 +114,13 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "sparkles",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "Four issues a year",
+					"description": "Each issue runs to twelve essays, posted as a sewn paperback and published online the same week.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -129,13 +129,13 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "sparkles",
+					"icon": "library",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "The whole archive",
+					"description": "Every essay since the first issue in 2019, searchable by writer, theme and season.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -144,13 +144,13 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "sparkles",
+					"icon": "mail",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
+					"title": "The letters page",
+					"description": "Write back to any essay. We print the best replies, and the writers answer them.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -159,13 +159,13 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "sparkles",
+					"icon": "mic",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
+					"title": "Readings and talks",
+					"description": "Four evenings a year with the issue’s writers, in person and streamed for subscribers.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -174,13 +174,13 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "sparkles",
+					"icon": "headphones",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
+					"title": "Audio editions",
+					"description": "The longest essays read aloud by their writers, in your podcast app.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -189,13 +189,13 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "sparkles",
+					"icon": "gift",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Sixth card",
-					"description": "A sentence or two about the sixth card.",
+					"title": "Gift subscriptions",
+					"description": "Send a year to someone else, starting with the issue of your choosing.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",

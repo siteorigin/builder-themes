@@ -308,6 +308,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
 /* Still on hover: the label darkens on light grounds and takes an underline everywhere; the arrow stays put. */
 :is(a, button).so-btn--text:hover { color: var(--so-surface-ink, var(--so-color-brand-strong)); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+/* Pressed, the underline thickens. */
+:is(a, button).so-btn--text:active { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
 /* A text button standing alone is at least 24 px tall, and 44 px on a touch screen. */
 .so-btn--text { min-block-size: 24px; }
 @media (pointer: coarse) { .so-btn--text { min-block-size: 44px; padding-block: max(0.2em, calc((44px - 1.2em) / 2)); } }

@@ -1,10 +1,9 @@
 <script>
 	/**
-	 * Feature grid, plain: an eyebrow, a heading and supporting copy, then a list of cards led by a featured one with a
-	 * large picture; each card has a title, a description, an optional link and, for the others, an optional picture.
-	 * Its layout (the featured card first or on the end side) is a modifier class for the theme to design; the featured
-	 * card leads the list either way. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Broadsheet's front page: the lead story's headline and italic standfirst take a full-width opening row, its
+	 * picture in the narrow end third from desktop; then the other items follow as briefs in two equal columns parted by
+	 * a column rule, each with an optional small picture at its head. "Featured card on the end side" puts the lead's
+	 * picture at the start of its row and the story at the end.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -12,12 +11,12 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'From the winter issue',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'A selection from the winter issue, led by its opening essay.',
 		featured = {
-			title: 'The featured item',
-			description: 'A few sentences about the item that leads the grid.',
+			title: 'The long way back to the library',
+			description: 'Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.',
 			image: { src: null, alt: '' },
 			linkLabel: '',
 			link: null
@@ -27,6 +26,7 @@
 		variant_layout = 'default',
 		so_text,
 		so_oi,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -45,7 +45,7 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['bento', 'so-section', `bento--tone-${variant_tone}`, `bento--layout-${variant_layout}`, so_o?.root, className]}
+	class={['bento', 'so-section', `bento--tone-${variant_tone}`, `bento--layout-${variant_layout}`, so_editing && 'bento--editing', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="bento__eyebrow">{eyebrow}</p>{/if}
@@ -54,6 +54,7 @@
 	{/if}
 	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="bento__lead">{lead}</p>{/if}
 	<ul class={['bento__grid', so_o?.grid]}>
+		{#if so_editing || has(featured?.title) || has(featured?.description) || has(featured?.linkLabel) || has(featured?.image)}
 		<li class={['bento__featured', so_o?.featured]}>
 			{#if has(featured?.title)}<svelte:element this={itemHeading} class="bento__title">{featured.title}</svelte:element>{/if}
 			{#if has(featured?.description)}<p class="bento__text">{@render prose(featured.description)}</p>{/if}
@@ -62,6 +63,7 @@
 			{/if}
 			<SoImage image={featured?.image} eager={so_eager} sizes="100vw" class={['bento__featured-image', so_o?.featuredImage]} />
 		</li>
+		{/if}
 		{#each items as item (item.id)}
 			<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
 				<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
@@ -78,22 +80,200 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.bento--tone-default) {
+	.bento {
+		padding-block: var(--so-space-section);
+		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.bento--tone-muted) {
+	.bento:where(.bento--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.bento--tone-inverse) {
+	.bento:where(.bento--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.bento__eyebrow {
+		margin-block-end: var(--so-space-md);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.bento--tone-inverse) .bento__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.bento__heading {
+		max-width: 20em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: pretty;
+	}
+	.bento__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-style: italic;
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+
+	/* A front page: the lead story across the top, then the briefs in two columns parted by a rule. */
+	.bento__grid {
+		--bento-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-2xl);
+		margin: var(--so-space-2xl) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.bento__featured {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		min-width: 0;
+	}
+	.bento__card {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		min-width: 0;
+	}
+	.bento__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: pretty;
+	}
+	.bento__text {
+		max-width: min(var(--so-container-reading), 48ch);
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	/* The lead's headline at a page title's size, its standfirst in italic under it. */
+	.bento__title:where(.bento__featured > *) {
+		max-width: 18em;
+		text-wrap: balance;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	.bento__text:where(.bento__featured > *) {
+		max-width: 46ch;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-style: italic;
+	}
+	:where(.bento--tone-inverse) .bento__text,
+	:where(.bento--tone-inverse) .bento__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	:where(.bento__grid) :global(.bento__link) {
+		margin-block-start: var(--so-space-sm);
+	}
+	/* The lead's picture: square-cornered at 3:2, under its standfirst on a phone. */
+	:where(.bento__featured) :global(.bento__featured-image) {
+		width: 100%;
+		margin-block-start: var(--so-space-lg);
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-radius: var(--so-radius-md);
+	}
+	/* A brief's picture sits at its head, small. */
+	:where(.bento__card) :global(.bento__card-image) {
+		order: -1;
+		width: 100%;
+		max-width: 20rem;
+		margin-block-end: var(--so-space-md);
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-radius: var(--so-radius-md);
+	}
+
+	@media (min-width: 768px) {
+		.bento__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.bento__featured {
+			grid-column: 1 / -1;
+		}
+		.bento__card:where(:nth-child(odd)) {
+			padding-inline-start: var(--so-space-lg);
+			border-inline-start: var(--bento-rule);
+		}
+		.bento__card:where(:nth-child(even)) {
+			padding-inline-end: var(--so-space-lg);
+		}
+		/* A last brief with no partner takes the whole row, on the shared start edge. */
+		.bento__card:where(:nth-child(even):last-child) {
+			grid-column: 1 / -1;
+			padding-inline-end: 0;
+		}
+	}
+
+	/* From desktop the lead's headline and standfirst keep the row; its picture is an inset at the end, a brief's width
+	 * at most, level with the headline. "Featured card on the end side" puts the inset at the start. Published with no
+	 * picture the inset goes and the story takes the row. */
+	@media (min-width: 1024px) {
+		.bento__featured {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+			grid-template-rows: auto auto auto 1fr;
+			column-gap: var(--so-space-3xl);
+		}
+		.bento__featured > :where(:not(:global(.bento__featured-image))) {
+			grid-column: 1;
+		}
+		:where(.bento__featured) :global(.bento__featured-image) {
+			grid-column: 2;
+			grid-row: 1 / -1;
+			margin-block-start: var(--so-space-xs);
+		}
+		.bento__featured:where(.bento--layout-featured-end *) {
+			grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+		}
+		.bento__featured:where(.bento--layout-featured-end *) > :where(:not(:global(.bento__featured-image))) {
+			grid-column: 2;
+		}
+		:where(.bento--layout-featured-end .bento__featured) :global(.bento__featured-image) {
+			grid-column: 1;
+		}
+		.bento__featured:where(:not(.bento--editing, .bento--editing *)):where(:has(> :global(.so-img--placeholder))) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.bento__featured:where(:not(.bento--editing, .bento--editing *)):where(:has(> :global(.so-img--placeholder))) > :where(*) {
+			grid-column: 1;
+		}
+	}
+	:where(.bento:not(.bento--editing) .bento__featured) :global(.so-img--placeholder) {
+		display: none;
+	}
+	/* A text link stands alone here: at least 24 px tall, and 44 px on a touch screen, on any host. */
+	:where(.bento__grid) :global(.bento__link) {
+		min-block-size: 24px;
+	}
+	@media (pointer: coarse) {
+		:where(.bento__grid) :global(.bento__link) {
+			min-block-size: 44px;
+		}
 	}
 </style>

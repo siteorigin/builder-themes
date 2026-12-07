@@ -2,7 +2,7 @@
 	"componentId": "features.bento",
 	"contractVersion": 1,
 	"name": "Feature bento",
-	"description": "A featured card with a large picture and smaller cards around it, each with a title, a description and an optional picture and link.",
+	"description": "A lead story above two columns of briefs, with optional pictures and links.",
 	"category": "content",
 	"tags": [
 		"bento",
@@ -26,7 +26,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "From the winter issue",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "A selection from the winter issue, led by its opening essay.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -111,11 +111,11 @@
 				}
 			},
 			"default": {
-				"title": "The featured item",
-				"description": "A few sentences about the item that leads the grid.",
+				"title": "The long way back to the library",
+				"description": "Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.",
 				"image": {
 					"assetId": null,
-					"alt": ""
+					"alt": "Shelves of a small branch library, half restocked"
 				},
 				"linkLabel": "",
 				"link": {
@@ -168,8 +168,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "Notes on a borrowed boat",
+					"description": "Anna Rook learns to sail on a dinghy that belonged to three owners before her, and keeps their repairs.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -182,8 +182,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "Interview: the bridge inspector",
+					"description": "Forty years of walking under the county’s bridges, and what the iron says before it fails.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -196,8 +196,8 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
+					"title": "The mending table",
+					"description": "A Saturday at a repair café, where a toaster, a coat and a friendship all come back working.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -210,8 +210,8 @@
 				},
 				{
 					"id": "item-4",
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
+					"title": "Reviews",
+					"description": "Three new books on cities, care and the work nobody counts.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -224,8 +224,8 @@
 				},
 				{
 					"id": "item-5",
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
+					"title": "Letters",
+					"description": "Readers answer the autumn issue, and one disagrees at length.",
 					"image": {
 						"assetId": null,
 						"alt": ""
