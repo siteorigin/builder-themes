@@ -1,8 +1,11 @@
 <script>
 	/**
-	 * Broadsheet's gallery, a set of plates: every picture cropped square-cornered at 3:2, numbered in small caps under it
-	 * ("Plate 3") with its caption in the label face beneath the number, in one column on a phone, two on a tablet and
-	 * three from desktop. The kicker, headline and italic standfirst stand over the plates on their start edge. The
+	 * Broadsheet's gallery, a picture essay in plates: every picture cropped square-cornered at 3:2, numbered in small caps
+	 * ("Plate 3") with its caption in the label face beneath the number. Plate 1 opens the essay on its own row, across
+	 * the measure on a phone and tablet and across two parts of three from desktop, its number and caption in a start rail
+	 * beside it; the plates that follow it make a numbered grid under it, two across on a tablet and three from desktop,
+	 * set in from the start on a phone. The kicker, headline and italic standfirst stand over the plates on their start
+	 * edge. A grid whose columns the author set keeps every plate to one cell of it. The
 	 * number is the plate's place in the gallery, drawn by the stylesheet, so it never reaches the image viewer's caption
 	 * or a screen reader's reading of it. A picture that opens or links turns its number and caption to the red on hover.
 	 *
@@ -42,18 +45,24 @@
 
 	const uid = $props.id();
 	const settle = $derived(imageEntrance === 'settle');
-	// How wide each plate is drawn, by how many there are and where it falls: one alone takes two of the three columns
-	// from desktop, two and four share the width as pairs, any other number makes rows of three; a last plate left alone
-	// on its row takes the whole row on a tablet and two of the three columns from desktop.
+	// How wide each plate is drawn. Plate 1 leads: the measure below desktop, two parts of three from it. The plates
+	// after it, counted from plate 2, make rows of three from desktop; four of them make two pairs, two left on the last
+	// row share it as a pair, and one left alone there takes the row with its picture two-thirds wide. On a tablet a last
+	// one left alone on its row takes the row.
 	const count = $derived(Array.isArray(images) ? images.length : 0);
 	function sizesFor(index) {
 		// A grid whose columns the author set: its plates' widths are the author's, so the browser is told the most.
 		if (so_o?.grid) return '100vw';
-		if (count === 1) return '(min-width: 1280px) 800px, (min-width: 1024px) 64vw, 100vw';
-		if (count === 2 || count === 4) return '(min-width: 1280px) 600px, (min-width: 600px) 47vw, 100vw';
+		if (index === 0) return '(min-width: 1280px) 800px, (min-width: 1024px) 64vw, 100vw';
+		const rest = count - 1;
 		const last = index === count - 1;
-		const desktop = last && count % 3 === 1 ? '(min-width: 1280px) 800px, (min-width: 1024px) 64vw' : '(min-width: 1280px) 400px, (min-width: 1024px) 31vw';
-		return `${desktop}, ${last && count % 2 === 1 ? '100vw' : '(min-width: 600px) 47vw, 100vw'}`;
+		const pair = rest === 4 || (rest % 3 === 2 && index >= count - 2);
+		const desktop = pair
+			? '(min-width: 1280px) 600px, (min-width: 1024px) 47vw'
+			: last && rest % 3 === 1
+				? '(min-width: 1280px) 800px, (min-width: 1024px) 64vw'
+				: '(min-width: 1280px) 400px, (min-width: 1024px) 31vw';
+		return `${desktop}, ${last && rest % 2 === 1 ? '(min-width: 600px) 100vw' : '(min-width: 600px) 47vw'}, 90vw`;
 	}
 	/**
 	 * Where a plate that follows its link goes, in words, shown where the caption would be on a plate that has none, so
@@ -265,13 +274,24 @@
 		}
 	}
 
+	/* In Broadsheet's own columns, Plate 1 takes its own row; on a phone the plates after it are set in from the start,
+	   so the opener reads first. */
+	.gallery__item:where(.gallery__grid--auto > :first-child) {
+		grid-column: 1 / -1;
+	}
+	.gallery__item:where(.gallery__grid--auto > :not(:first-child)) {
+		margin-inline-start: var(--so-space-xl);
+	}
+
 	@media (min-width: 600px) {
 		.gallery__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		/* A last plate alone on its row, the only one or the last of an odd number, takes the row (in Broadsheet's own
-		   columns: a grid whose columns the author set keeps every plate to one). */
-		.gallery__item:where(.gallery__grid--auto > :last-child:nth-child(odd)) {
+		.gallery__item:where(.gallery__grid--auto > :not(:first-child)) {
+			margin-inline-start: 0;
+		}
+		/* The last of the plates after the opener, left alone on its row (an odd number of them), takes the row. */
+		.gallery__item:where(.gallery__grid--auto > :last-child:nth-child(even)) {
 			grid-column: 1 / -1;
 		}
 	}
@@ -281,22 +301,47 @@
 			row-gap: var(--so-space-2xl);
 			column-gap: var(--so-space-xl);
 		}
-		/* Two plates, or four, share the width in pairs, so no plate is left alone on a row; a plate left alone on the last
-		   row of three (one in all, or seven, ten) takes two of the three columns, so it never stands as a narrow column
-		   at the start of an empty row. */
-		.gallery__grid:where(.gallery__grid--auto):where(:has(> :nth-child(2):last-child), :has(> :nth-child(4):last-child)) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+		/*
+		 * Counted from plate 2, on six tracks so every row fills: the plates after the opener go three to a row, two
+		 * tracks each. Four of them make two pairs; two left on the last row share it, three tracks each; one left alone
+		 * there takes the row with its picture across two-thirds of it, so no plate stands beside an empty slot.
+		 */
+		.gallery__grid:where(.gallery__grid--auto) {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
 		}
-		.gallery__item:where(.gallery__grid--auto > :last-child:nth-child(odd)) {
-			grid-column: auto;
+		.gallery__item:where(.gallery__grid--auto > :not(:first-child)) {
+			grid-column: span 2;
 		}
-		/* The closing plate takes the row whatever columns the author set, and in Broadsheet's own three columns its
-		   picture keeps to two of them. */
-		.gallery__item:where(.gallery__grid--auto > :last-child:nth-child(3n + 1):not(:nth-child(4))) {
+		.gallery__item:where(.gallery__grid--auto:has(> :nth-child(5):last-child) > :not(:first-child)),
+		.gallery__item:where(.gallery__grid--auto > :last-child:nth-child(3n)),
+		.gallery__item:where(.gallery__grid--auto > :nth-last-child(2):nth-child(3n + 2)) {
+			grid-column: span 3;
+		}
+		.gallery__item:where(.gallery__grid--auto > :last-child:nth-child(3n + 2):not(:nth-child(5))) {
 			grid-column: 1 / -1;
 		}
-		.gallery__figure:where(.gallery__grid--auto > :last-child:nth-child(3n + 1):not(:nth-child(4)) *) {
+		.gallery__figure:where(.gallery__grid--auto > :last-child:nth-child(3n + 2):not(:nth-child(5)) *) {
 			max-inline-size: calc((200% - var(--so-space-xl)) / 3);
+		}
+		/* The opener: the picture across two parts of three at the end, its number and caption in a start rail of one
+		   part beside it, tops level. */
+		.gallery__figure:where(.gallery__grid--auto > :first-child *) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-rows: auto auto 1fr;
+			column-gap: var(--so-space-xl);
+		}
+		:where(.gallery__grid--auto > :first-child .gallery__figure) :global(.gallery__image) {
+			grid-column: 2;
+			grid-row: 1 / -1;
+		}
+		.gallery__figure:where(.gallery__grid--auto > :first-child *)::after {
+			grid-column: 1;
+			grid-row: 1;
+			margin-block-start: 0;
+		}
+		.gallery__caption:where(.gallery__grid--auto > :first-child *) {
+			grid-column: 1;
+			grid-row: 2;
 		}
 	}
 </style>
