@@ -2,20 +2,22 @@
 	/**
 	 * Broadsheet's contents list: a kicker, heading and italic standfirst on one start edge, then an entry for each page
 	 * the author chose, in their order: the section it belongs to (its category) in small capitals, its title in the
-	 * headline face as the link, with a small arrow after it, and its description as an italic standfirst. On a phone the entries run one under
-	 * another; from tablet they run in two columns, and from desktop in three (or two), each parted from the one before it
-	 * by a column rule. A picture, when an entry has one, heads it at 3:2. The Builder fills each entry from its page
-	 * unless the entry has its own.
+	 * headline face as the link, with a small arrow after it, and its description as an italic standfirst. The Builder
+	 * fills each entry from its page unless the entry has its own.
+	 *
+	 * By default (Three columns) it is a contents page: each entry is one row of the list on three shared columns from
+	 * 600 px, its section at the start, its title and standfirst on the reading measure beside it, and its picture, if it
+	 * has one, small at the row's end; space parts the rows. From desktop the columns are the article's (Text section's
+	 * start rail, reading measure and end margin), the section names set against their titles. On a phone the section stands over its title. With Two
+	 * columns the entries run in two columns from tablet, each parted from the one before it by a column rule in the
+	 * gutter, as tall as its own words, unless it opens a row among the entries shown (read from the list as laid out
+	 * once the page's script runs, so the rules stay right whatever a filter hides or the author's columns, flow or
+	 * gap); a picture heads an entry at 3:2, and in an entry roomy enough its section takes a short start rail.
 	 *
 	 * An entry shows once it links somewhere and has a title. Once the entries name two sections or more, a row of filter
 	 * buttons above them shows one section at a time: the entries of the others stay in the page with `so-state-off`,
-	 * which the theme hides while scripts run, and the buttons wait for the page's script. An entry draws its column rule
-	 * in the gutter before it, as tall as its own words, unless it opens a row among the entries shown. Once the page's
-	 * script runs, which entries open a row and where the gutter's middle lies are read from the list as laid out, so
-	 * the rules stay right whatever a filter hides or the author's columns, flow or gap; before that, they follow the
-	 * section's own two or three columns. In an entry roomy enough, when the entries name sections, its section takes a
-	 * short start rail beside the title, so the titles of a row read across on one line. The resting filter buttons take an edge strong enough to
-	 * read on any ground.
+	 * which the theme hides while scripts run, and the buttons wait for the page's script, quiet labels until then. The
+	 * resting filter buttons take an edge strong enough to read on any ground.
 	 */
 	import { filterCategories, filterKey, has } from '../runtime/util.js';
 	import { rememberSearch } from '../runtime/search-history.js';
@@ -42,6 +44,8 @@
 	} = $props();
 
 	const text = visitorText();
+	/** The contents list, the default: one row per entry, its picture small at the row's end and read after its words. */
+	const contents = $derived(variant_layout !== 'two-columns');
 	const cards = $derived(items.filter((item) => has(item.pageLink) && has(item.title)));
 
 	// The category filter, shown once the cards name two categories or more.
@@ -119,9 +123,9 @@
 	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="page-list__lead">{lead}</p>{/if}
 	{#if filtering}
 		<div class="page-list__filter so-filter" role="group" aria-label={text().filterLabel} {@attach remember}>
-			<button type="button" class="so-filter__pill page-list__pill" aria-pressed={active === null} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
+			<button type="button" class="so-filter__pill page-list__pill" aria-pressed={ready ? active === null : undefined} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
 			{#each categories as category (category.key)}
-				<button type="button" class="so-filter__pill page-list__pill" aria-pressed={active === category.key} disabled={!ready} onclick={() => (chosen = category.key)}>{category.label}</button>
+				<button type="button" class="so-filter__pill page-list__pill" aria-pressed={ready ? active === category.key : undefined} disabled={!ready} onclick={() => (chosen = category.key)}>{category.label}</button>
 			{/each}
 			<p class="so-visually-hidden" role="status">{fill(shown === 1 ? text().filterOne : text().filterMany, { count: shown })}</p>
 		</div>
@@ -136,19 +140,21 @@
 						class={[
 							'page-list__card',
 							at % 2 === 0 && 'page-list__card--opens-two',
-							at % 3 === 0 && 'page-list__card--opens-three',
 							openers?.has(item.id) && 'page-list__card--opens',
 							active !== null && filterKey(item.group) !== active && 'so-state-off'
 						]}
 					><div class={['page-list__entry', so_o?.card]}>
-						{#if has(item.image)}
-							<SoImage image={item.image} sizes="auto, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+						{#if has(item.image) && !contents}
+							<SoImage image={item.image} sizes="auto, (min-width: 768px) 50vw, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 						{/if}
 						{#if has(item.group)}<p class="page-list__section">{item.group}</p>{/if}
 						<div class="page-list__copy">
 							<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle]}>{item.title}<SoIcon name="arrow-right" class="page-list__arrow" /></SoLink>
 							{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{@render prose(item.description)}</p>{/if}
 						</div>
+						{#if has(item.image) && contents}
+							<SoImage image={item.image} sizes="auto, (min-width: 600px) 8rem, 5rem" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+						{/if}
 					</div></li>
 				{/if}
 			{/each}
@@ -341,77 +347,161 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
+	/*
+	 * The contents list (Three columns, the default): every entry is one row of the list, on three shared columns from
+	 * 600 px: its section in small capitals at the start, its linked title and standfirst on the reading measure beside
+	 * it, and its picture, if it has one, small at the row's end. Space parts the rows. On a phone the section stands
+	 * directly over its title and the picture stays small at the end.
+	 */
+	.page-list__cards:where(.page-list--layout-default *) {
+		--page-list-thumb: 5rem;
+		row-gap: var(--so-space-xl);
+	}
+	.page-list__entry:where(.page-list--layout-default *) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) var(--page-list-thumb);
+		column-gap: var(--so-space-lg);
+		align-items: start;
+	}
+	.page-list__section:where(.page-list--layout-default *) {
+		grid-row: 1;
+		grid-column: 1;
+	}
+	.page-list__copy:where(.page-list--layout-default *) {
+		grid-column: 1;
+	}
+	:where(.page-list--layout-default .page-list__entry) :global(.page-list__image) {
+		grid-row: 1;
+		grid-column: 2;
+		margin: 0;
+	}
+	:where(.page-list--layout-default .page-list__entry:has(> .page-list__section)) :global(.page-list__image) {
+		grid-row: 1 / span 2;
+	}
+	@media (min-width: 600px) {
+		.page-list__cards:where(.page-list--layout-default *) {
+			--page-list-thumb: 8rem;
+		}
+		.page-list__entry:where(.page-list--layout-default *) {
+			grid-template-columns: minmax(0, var(--so-container-reading)) var(--page-list-thumb);
+			column-gap: var(--so-space-xl);
+		}
+		.page-list__entry:where(.page-list--layout-default .page-list__cards--sectioned *) {
+			grid-template-columns: min(10rem, 22%) minmax(0, var(--so-container-reading)) var(--page-list-thumb);
+		}
+		.page-list__section:where(.page-list--layout-default *) {
+			align-self: first baseline;
+			overflow-wrap: break-word;
+			hyphens: auto;
+		}
+		.page-list__copy:where(.page-list--layout-default *) {
+			grid-row: 1;
+			align-self: first baseline;
+		}
+		.page-list__copy:where(.page-list--layout-default .page-list__cards--sectioned *) {
+			grid-column: 2;
+		}
+		:where(.page-list--layout-default .page-list__entry) :global(.page-list__image) {
+			grid-row: 1;
+			grid-column: -2;
+		}
+		:where(.page-list--layout-default .page-list__entry:has(> .page-list__section)) :global(.page-list__image) {
+			grid-row: 1;
+		}
+	}
+
+	/*
+	 * From desktop the list sits on the article's three columns (as Text section sets them): the section names set to
+	 * the start rail's end edge, beside their titles; the titles and standfirsts on the reading measure; the pictures in
+	 * the end margin.
+	 */
+	@media (min-width: 1024px) {
+		.page-list__entry:where(.page-list--layout-default *),
+		.page-list__entry:where(.page-list--layout-default .page-list__cards--sectioned *) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, min(var(--so-container-reading), 32rem)) minmax(0, 0.8fr);
+			column-gap: var(--so-space-2xl);
+		}
+		.page-list__section:where(.page-list--layout-default *) {
+			text-align: end;
+		}
+		.page-list__copy:where(.page-list--layout-default *) {
+			grid-column: 2;
+		}
+		:where(.page-list--layout-default .page-list__entry) :global(.page-list__image) {
+			grid-column: 3;
+			justify-self: start;
+			inline-size: var(--page-list-thumb);
+		}
+	}
+
+	/*
+	 * Two columns: from tablet the entries run in two columns, each parted from the one before it by a column rule in
+	 * the middle of the gutter, unless it opens a row among the entries shown.
+	 */
 	@media (min-width: 768px) {
-		.page-list__cards {
+		.page-list__cards:where(.page-list--layout-two-columns *) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			align-items: start;
 			column-gap: var(--page-list-gap);
 			row-gap: var(--so-space-2xl);
 		}
-		.page-list__card {
+		.page-list__card:where(.page-list--layout-two-columns *) {
 			position: relative;
 		}
-		.page-list__card::before {
+		.page-list__card:where(.page-list--layout-two-columns *)::before {
 			content: '';
 			position: absolute;
 			inset-block: 0;
 			inset-inline-start: calc(var(--page-list-gutter, var(--page-list-gap)) / -2);
 			border-inline-start: var(--page-list-rule);
 		}
-		/* Two columns: an entry that opens its row draws none. */
-		.page-list__card:where(.page-list__card--opens-two)::before {
+		.page-list__card:where(.page-list--layout-two-columns .page-list__card--opens-two)::before {
 			content: none;
 		}
-	}
-	@media (min-width: 1024px) {
-		.page-list__cards:where(.page-list--layout-default *) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-		/* Three columns: the entries that open a row of three draw none, and the rest do. */
-		.page-list__card:where(.page-list--layout-default *)::before {
+		/* Measured: the entries that open a row as laid out draw none, and every other entry does. */
+		.page-list__card:where(.page-list--layout-two-columns .page-list__cards--measured *)::before {
 			content: '';
 		}
-		.page-list__card:where(.page-list--layout-default .page-list__card--opens-three)::before {
-			content: none;
-		}
-	}
-	/* Measured: the entries that open a row as laid out draw none, and every other entry does. */
-	@media (min-width: 768px) {
-		.page-list__card:where(.page-list__cards--measured *)::before {
-			content: '';
-		}
-		.page-list__card:where(.page-list__cards--measured .page-list__card--opens)::before {
+		.page-list__card:where(.page-list--layout-two-columns .page-list__cards--measured .page-list__card--opens)::before {
 			content: none;
 		}
 	}
 
 	/*
-	 * A roomy entry: its section takes a short start rail, level with the title's first line, and the title and its
-	 * standfirst share the column beside it, so a row's titles read across on one line. A picture still heads it.
+	 * Two columns, a roomy entry: its section takes a short start rail, level with the title's first line, and the title
+	 * and its standfirst share the column beside it, so a row's titles read across on one line. A picture heads it.
 	 */
 	@container page-entry (min-width: 22rem) {
-		.page-list__entry:where(.page-list__cards--sectioned *) {
+		.page-list__entry:where(.page-list--layout-two-columns .page-list__cards--sectioned *) {
 			display: grid;
 			grid-template-columns: min(7rem, 25%) minmax(0, 1fr);
 			column-gap: var(--so-space-sm);
 			align-items: first baseline;
 		}
-		:where(.page-list__entry) :global(.page-list__image) {
+		:where(.page-list--layout-two-columns .page-list__entry) :global(.page-list__image) {
 			grid-column: 1 / -1;
 		}
-		.page-list__section {
+		.page-list__section:where(.page-list--layout-two-columns *) {
 			grid-column: 1;
 			overflow-wrap: break-word;
 			hyphens: auto;
 		}
-		.page-list__copy {
+		.page-list__copy:where(.page-list--layout-two-columns *) {
 			grid-column: 2;
 		}
 	}
 
 	/* The resting filter buttons: an edge of the ground's own ink, strong enough to read as a control on any ground. */
-	.page-list__pill:where(:not([aria-pressed='true'])) {
+	.page-list__pill:where(:enabled:not([aria-pressed='true'])) {
 		border-color: color-mix(in srgb, currentColor 64%, transparent);
+	}
+	/* Until the page's script enables them, the buttons are quiet labels of the same size: no edge, no chosen one. */
+	.page-list__pill:where(:disabled) {
+		border-color: transparent;
+		color: var(--so-color-muted);
+	}
+	:where(.page-list--tone-inverse) .page-list__pill:where(:disabled) {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 	/* On a touch screen, and below desktop whatever the pointer, every filter button is a fingertip square at least; on a
 	 * phone their sides draw in so short section names share a row, and a long one still wraps. */

@@ -19,6 +19,7 @@
 	 * picture the columns stay put whichever step is open, the plate column simply empty for a step without one. The
 	 * editor keeps the empty plates so pictures can be added.
 	 */
+	import { tick } from 'svelte';
 	import { activeItem, has, itemKey } from '../runtime/util.js';
 	import { fill, visitorText } from '../runtime/visitor-text.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -49,14 +50,29 @@
 	let chosen = $state(null);
 	/** Whether the visitor closed the open step with its own button, leaving every step closed. */
 	let closed = $state(false);
-	const open = $derived(closed ? null : activeItem(steps, chosen, 0));
-	/** A step's button opens it, or closes it when it is the open one. */
-	function toggle(step) {
+	/** A step opens when there is something to show: its paragraph or its picture (or an empty plate, in the editor). */
+	const opens = (step) => has(step.description) || has(step.image) || !!so_editing;
+	/** Only a step with something to open can be the open one; the first of those until the visitor chooses. */
+	const openable = $derived((steps ?? []).filter(opens));
+	const open = $derived(closed ? null : activeItem(openable, chosen, 0));
+	/**
+	 * A step's button opens it, or closes it when it is the open one. A plate or paragraph closing above it would move
+	 * the button, so the page scrolls by as much to keep it where the visitor pressed it, with focus still on it.
+	 */
+	async function toggle(step, event) {
+		const button = event?.currentTarget;
+		const before = button?.getBoundingClientRect().top;
+		const focused = !!button && document.activeElement === button;
 		if (open === step.id) closed = true;
 		else {
 			chosen = step.id;
 			closed = false;
 		}
+		if (!button || before === undefined) return;
+		await tick();
+		const shift = button.getBoundingClientRect().top - before;
+		if (Math.abs(shift) >= 1) window.scrollBy({ top: shift, behavior: 'instant' });
+		if (focused && document.activeElement !== button) button.focus({ preventScroll: true });
 	}
 	const text = visitorText();
 
@@ -70,9 +86,6 @@
 	const bare = $derived(!so_editing && !(steps ?? []).some((step) => has(step.image)));
 	/** Once the script runs, published or in Preview: the open step has no picture, so on a stacked screen no plate row. */
 	const plain = $derived(ready && !so_editing && !bare && !has(steps?.find((step) => step.id === open)?.image));
-	/** A step opens when there is something to show: its paragraph or its picture (or an empty plate, in the editor). */
-	const opens = (step) => has(step.description) || has(step.image) || !!so_editing;
-
 	const detailsId = (step) => `${uid}-details-${itemKey(step.id)}`;
 	const pictureId = (step) => `${uid}-picture-${itemKey(step.id)}`;
 	/** What a step's button opens: its description, when it has one, and its picture. */
@@ -119,7 +132,7 @@
 								appearance="plain"
 								so_control
 								class={['tour__title', 'tour__trigger', so_o?.stepTitle]}
-								onclick={() => toggle(step)}
+								onclick={(event) => toggle(step, event)}
 								aria-expanded={open === step.id}
 								aria-controls={controls(step)}
 							><span data-so-text={so_text?.('steps.title', step.id)} class="tour__label">{has(step.title) ? step.title : fill(text().imageCount, { index: index + 1, count: steps.length })}</span><SoIcon name="chevron-down" class="tour__chevron" /></SoLink>

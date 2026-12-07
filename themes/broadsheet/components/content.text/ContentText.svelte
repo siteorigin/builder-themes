@@ -34,9 +34,9 @@
 	/*
 	 * Once placed, a margin note takes no height, so a long one could run into the next note or out of the section. In
 	 * the same pass that places the notes, each one in the margin that would reach the next margin note's top, or the
-	 * end of the text, is marked to stay in line. Placed again when the text's own box changes width (the window, or the
-	 * Text part's Max width), when the fonts arrive and when the text changes; until the first pass, the notes size
-	 * their own rows.
+	 * end of the text, is marked to stay in line. Placed again when the text's own box changes size (the window, the Text
+	 * part's Max width, or type that moves the paragraphs), when the fonts arrive and when the text changes; until the
+	 * first pass, the notes size their own rows.
 	 */
 	$effect(() => {
 		void body;
@@ -45,7 +45,12 @@
 		if (!text || typeof ResizeObserver !== 'function') return;
 		const MARK = 'data-text-note';
 		const PLACED = 'data-text-placed';
-		let width = -1;
+		/** The text's box as the last pass left it, so the pass's own changes do not start another. */
+		let settled = '';
+		const size = () => {
+			const box = text.getBoundingClientRect();
+			return `${Math.round(box.width)}x${Math.round(box.height)}`;
+		};
 		const place = () => {
 			const notes = [...text.querySelectorAll(':scope > blockquote')];
 			for (const note of notes) note.removeAttribute(MARK);
@@ -58,12 +63,12 @@
 				const room = parseFloat(getComputedStyle(note).fontSize) || 0;
 				if (top + note.scrollHeight + room > limit) note.setAttribute(MARK, 'in-line');
 			}
+			settled = size();
 		};
-		const observer = new ResizeObserver(([entry]) => {
-			const now = Math.round(entry.contentRect.width);
-			if (now === width) return;
-			width = now;
-			place();
+		// Any change to the text's box, its width or its height (a type override moves the paragraphs at the same
+		// width), places the notes again; the box the last pass left is skipped.
+		const observer = new ResizeObserver(() => {
+			if (size() !== settled) place();
 		});
 		observer.observe(text);
 		let live = true;
@@ -170,6 +175,7 @@
 		:where(.text--opening) :global(.text__body > p:where(:first-child)::first-letter) {
 			float: none;
 			margin-block-start: 0;
+			margin-inline-end: var(--so-space-2xs);
 			font-size: inherit;
 			line-height: inherit;
 			initial-letter: 3;

@@ -145,7 +145,7 @@
 	.steps__list:where(.steps__intro + *) {
 		margin-block-start: var(--so-space-2xl);
 	}
-	/* Each note: the numeral hangs in its own start column, its top level with the title's capitals. */
+	/* Each note: the numeral hangs in its own start column, on the first line of its copy. */
 	.steps__step {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
@@ -156,14 +156,13 @@
 	}
 	.steps__marker {
 		font-family: var(--so-text-stat-family);
-		font-size: min(var(--so-text-stat-size), calc(2 * var(--so-text-h3-size)));
-		line-height: 0.8;
+		font-size: min(var(--so-text-stat-size), calc(1.75 * var(--so-text-h3-size)));
+		line-height: 1;
 		font-weight: var(--so-text-stat-weight);
 		letter-spacing: var(--so-text-stat-tracking);
 		text-transform: var(--so-text-stat-transform, none);
 		font-variant-numeric: lining-nums tabular-nums;
-		position: relative;
-		inset-block-start: 0.1em;
+		align-self: first baseline;
 		min-inline-size: 1ch;
 		text-align: end;
 		color: var(--so-color-muted);
@@ -181,9 +180,11 @@
 	:where(.steps--tone-inverse .steps__step) :global(.steps__icon) {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
+	/* The copy shares its first baseline with the numeral, whatever the host's sizes. */
 	.steps__copy {
 		grid-column: 2;
 		grid-row: 1 / span 2;
+		align-self: first baseline;
 		min-width: 0;
 	}
 	.steps__title {

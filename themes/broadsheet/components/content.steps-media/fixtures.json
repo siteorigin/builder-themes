@@ -135,5 +135,39 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"title-first": {
+		"props": {
+			"heading": "How a letter reaches print",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Write to us",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "We read every one",
+					"description": "An editor reads each letter within the week and picks a dozen for the issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "We check with you",
+					"description": "Before anything runs we send you the edited version and ask you to approve it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
 	}
 }

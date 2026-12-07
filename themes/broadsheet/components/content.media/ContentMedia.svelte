@@ -42,8 +42,8 @@
 	/** Published, or in Preview, with no picture: the plate goes and the section reads as text. */
 	const plain = $derived(!so_editing && !has(image));
 	/**
-	 * Image last: the plate and its caption lines follow the story and its actions in reading order, not only on screen.
-	 * With no picture the lines keep their place after the copy, before the actions, as the section shows them.
+	 * The caption lines follow the plate in reading order, as they do on screen: first thing with Image first, after the
+	 * story and its actions with Image last. With no picture they come after the copy, before the actions.
 	 */
 	const last = $derived(variant_layout === 'media-end');
 </script>
@@ -71,7 +71,7 @@
 	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, so_editing && 'media--editing', plain && 'media--plain', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if !last}{@render plate()}{/if}
+	{#if !last}{@render plate()}{#if !plain}{@render lines()}{/if}{/if}
 	{#if has(eyebrow) || has(heading)}
 		<div class="media__head">
 			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
@@ -81,7 +81,7 @@
 		</div>
 	{/if}
 	{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
-	{#if !last || plain}{@render lines()}{/if}
+	{#if plain}{@render lines()}{/if}
 	{#if has(actionLabel) || has(linkLabel)}
 		<div class="media__actions">
 			{#if has(actionLabel)}
@@ -92,8 +92,7 @@
 			{/if}
 		</div>
 	{/if}
-	{#if last}{@render plate()}{/if}
-	{#if last && !plain}{@render lines()}{/if}
+	{#if last}{@render plate()}{#if !plain}{@render lines()}{/if}{/if}
 </section>
 
 <style>
