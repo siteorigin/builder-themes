@@ -253,4 +253,16 @@ describe('the Journal kit', () => {
     const header = Object.values(s.site.shell.header!.nodes)[0] as InstanceNode;
     expect((header.props.links as Array<{ label: string }>).map((l) => l.label)).toEqual(['Home', 'About', 'Contact', 'Journal']);
   });
+
+  it('starts with Categories and Tags, and files every sample post under a category and tags that exist', () => {
+    const journal = createStarterState('journal', 'Harbor Studio', true, 'foundation').collections.journal;
+    const groupings = journal.settings.taxonomies ?? {};
+    expect(Object.keys(groupings).sort()).toEqual(['categories', 'tags']);
+    for (const entry of Object.values(journal.entries)) {
+      expect(entry.terms?.categories?.length).toBe(1);
+      expect(entry.terms?.tags?.length).toBeGreaterThan(0);
+      for (const grouping of ['categories', 'tags'])
+        for (const id of entry.terms?.[grouping] ?? []) expect(Object.keys(groupings[grouping].terms)).toContain(id);
+    }
+  });
 });

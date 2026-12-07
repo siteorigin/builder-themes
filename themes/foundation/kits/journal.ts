@@ -35,12 +35,29 @@ export const JOURNAL_KIT: SiteKit = siteKit(
     collections: [
       {
         key: 'journal',
-        settings: { name: 'Journal', singularName: 'Post', route: '/journal/', kind: 'editorial' },
+        settings: {
+          name: 'Journal',
+          singularName: 'Post',
+          route: '/journal/',
+          kind: 'editorial',
+          // The groupings the ready-made Posts blog starts with, with the terms the sample posts are filed under.
+          taxonomies: {
+            categories: {
+              label: 'Categories',
+              terms: { planning: { label: 'Planning' }, colour: { label: 'Colour' }, 'small-spaces': { label: 'Small spaces' } }
+            },
+            tags: {
+              label: 'Tags',
+              terms: { kitchens: { label: 'Kitchens' }, lighting: { label: 'Lighting' }, paint: { label: 'Paint' }, reading: { label: 'Reading' } }
+            }
+          }
+        },
         entryLayout: 'article',
         inMenu: true,
         entries: [
           {
             title: 'Three questions to ask before you plan a kitchen',
+            terms: { categories: ['planning'], tags: ['kitchens', 'lighting'] },
             publishedAt: '2026-10-14',
             draft: false,
             author: 'Hannah Wells',
@@ -58,6 +75,7 @@ export const JOURNAL_KIT: SiteKit = siteKit(
           },
           {
             title: 'Choosing a white that stays white',
+            terms: { categories: ['colour'], tags: ['paint', 'lighting'] },
             publishedAt: '2026-09-02',
             draft: false,
             author: 'Sofia Alvarez',
@@ -70,6 +88,7 @@ export const JOURNAL_KIT: SiteKit = siteKit(
           },
           {
             title: 'A reading corner in a square metre',
+            terms: { categories: ['small-spaces'], tags: ['reading', 'lighting'] },
             publishedAt: '2026-07-21',
             draft: false,
             author: 'Hannah Wells',
