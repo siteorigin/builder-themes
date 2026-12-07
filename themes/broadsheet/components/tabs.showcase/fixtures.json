@@ -1,20 +1,20 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"heading": "Four departments in the same order every quarter, from the long essays at the front to the letters at the back",
+			"lead": "Every issue is built the same way, so a reader can find their place in it. The essays come first, then the dispatches, then twelve pages of pictures, and the letters close it. Choose a department to see what it holds and how long its pieces run.",
 			"tabs": [
 				{
 					"id": "item-1",
-					"label": "First tab",
+					"label": "Essays",
 					"icon": "pen-tool",
-					"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"heading": "Long pieces on how a city works, from the sewers under it to the council that argues over them",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+									"text": "Four to six essays an issue, each between 4,000 and 9,000 words, on a street, a building, a public service or a habit of the place. Every one is edited twice and checked against the record, and every figure in it has a source we can show you."
 								}
 							]
 						},
@@ -22,7 +22,7 @@
 							"type": "h3",
 							"spans": [
 								{
-									"text": "A subheading inside the text"
+									"text": "What an essay needs"
 								}
 							]
 						},
@@ -31,30 +31,30 @@
 							"items": [
 								[
 									{
-										"text": "A first point in a list"
+										"text": "A city you know from the inside"
 									}
 								],
 								[
 									{
-										"text": "A second point, a little longer than the first"
+										"text": "A question the city has not answered for itself"
 									}
 								],
 								[
 									{
-										"text": "A third point with "
+										"text": "Six weeks, and "
 									},
 									{
-										"text": "a link",
+										"text": "our pitching guide",
 										"link": {
 											"type": "url",
-											"target": "https://example.com/"
+											"target": "https://example.com/pitch"
 										}
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "An action",
+					"actionLabel": "Read an essay from the archive",
 					"actionLink": {
 						"type": "url",
 						"target": "https://example.com/action"
@@ -66,20 +66,20 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Second tab",
-					"icon": "hammer",
-					"heading": "What the second tab covers",
+					"label": "Dispatches",
+					"icon": "newspaper",
+					"heading": "Short reports, written where they happened",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the second tab."
+									"text": "Eight to ten pieces of under 1,500 words from a council meeting, a night shift or a market at five in the morning, by writers who were there."
 								}
 							]
 						}
 					],
-					"actionLabel": "An action",
+					"actionLabel": "See the archive",
 					"actionLink": {
 						"type": "url",
 						"target": "https://example.com/action"
@@ -91,20 +91,20 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Third tab",
-					"icon": "shield-check",
-					"heading": "What the third tab covers",
+					"label": "Portfolio",
+					"icon": "image",
+					"heading": "One city, drawn or photographed",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the third tab."
+									"text": "Twelve pages of pictures by one artist, each with a caption, printed on heavier paper in the middle of the issue."
 								}
 							]
 						}
 					],
-					"actionLabel": "An action",
+					"actionLabel": "See the archive",
 					"actionLink": {
 						"type": "url",
 						"target": "https://example.com/action"
@@ -116,20 +116,20 @@
 				},
 				{
 					"id": "item-4",
-					"label": "Fourth tab",
-					"icon": "pen-tool",
-					"heading": "What the fourth tab covers",
+					"label": "Letters",
+					"icon": "mail",
+					"heading": "Readers answer back",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the fourth tab."
+									"text": "The best of the post: corrections, disagreements and the occasional hand-drawn map, with a reply from the editor where one is owed."
 								}
 							]
 						}
 					],
-					"actionLabel": "An action",
+					"actionLabel": "See the archive",
 					"actionLink": {
 						"type": "url",
 						"target": "https://example.com/action"
@@ -141,20 +141,20 @@
 				},
 				{
 					"id": "item-5",
-					"label": "Fifth tab",
-					"icon": "hammer",
-					"heading": "What the fifth tab covers",
+					"label": "Reviews",
+					"icon": "book-open",
+					"heading": "Books about cities, reviewed at length",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the fifth tab."
+									"text": "Two or three new books an issue, reviewed by people who live in the cities they describe."
 								}
 							]
 						}
 					],
-					"actionLabel": "An action",
+					"actionLabel": "See the archive",
 					"actionLink": {
 						"type": "url",
 						"target": "https://example.com/action"
@@ -166,20 +166,20 @@
 				},
 				{
 					"id": "item-6",
-					"label": "Sixth tab",
-					"icon": "shield-check",
-					"heading": "What the sixth tab covers",
+					"label": "Corrections and clarifications",
+					"icon": "file-text",
+					"heading": "What we got wrong, and when",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the sixth tab."
+									"text": "Every correction we print, with the issue and page it belongs to."
 								}
 							]
 						}
 					],
-					"actionLabel": "An action",
+					"actionLabel": "See the archive",
 					"actionLink": {
 						"type": "url",
 						"target": "https://example.com/action"
@@ -197,15 +197,15 @@
 			"tabs": [
 				{
 					"id": "item-1",
-					"label": "First tab",
+					"label": "Essays",
 					"icon": "pen-tool",
-					"heading": "What the first tab covers",
+					"heading": "Long pieces on how a city works",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the first tab."
+									"text": "Four to six essays an issue, each between 4,000 and 9,000 words, on a street, a building, a public service or a habit of the place. Every one is edited twice and checked against the record."
 								}
 							]
 						}
@@ -228,15 +228,15 @@
 			"tabs": [
 				{
 					"id": "item-1",
-					"label": "First tab",
+					"label": "Essays",
 					"icon": "",
-					"heading": "What the first tab covers",
+					"heading": "Long pieces on how a city works",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the first tab."
+									"text": "Four to six essays an issue, each between 4,000 and 9,000 words, on a street, a building, a public service or a habit of the place. Every one is edited twice and checked against the record."
 								}
 							]
 						}
@@ -253,23 +253,48 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Second tab",
+					"label": "Dispatches",
 					"icon": "",
-					"heading": "What the second tab covers",
+					"heading": "Short reports, written where they happened",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the second tab."
+									"text": "Eight to ten pieces of under 1,500 words from a council meeting, a night shift or a market at five in the morning, by writers who were there."
 								}
 							]
 						}
 					],
-					"actionLabel": "An action",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/action"
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Portfolio",
+					"icon": "",
+					"heading": "One city, drawn or photographed",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Twelve pages of pictures by one artist, each with a caption, printed on heavier paper in the middle of the issue."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
 					},
 					"image": {
 						"assetId": null,
@@ -288,6 +313,23 @@
 		"props": {
 			"lead": "",
 			"tabs": []
+		}
+	},
+	"icons-on": {
+		"props": {
+			"tabIcons": true
+		}
+	},
+	"inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"muted": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
 		}
 	}
 }

@@ -1,24 +1,32 @@
 <script>
 	/**
-	 * Logo strip, plain: a short label over a list of names or logos; a logo without an image shows its name as a
-	 * wordmark. Its layout (a wrapping row or a ticker) is a modifier class, and with Ticker so are its speed and
-	 * direction. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Broadsheet's "Stocked at" line: the label in small capitals at the start, then the stockists' marks at
+	 * one optical size in one row that wraps, set like a line of type rather than a wall of logos. A mark without an
+	 * image is the name in the headline face's italic; a logo keeps its proportions at one height, in the ground's ink.
+	 * On a phone the label stands over the marks; from tablet it holds the start of the line and the marks run beside
+	 * it. No rules and no boxes: space parts the marks.
 	 *
-	 * The plain list holds still. A redesign that moves the ticker adds the motion only once scripts run and the visitor
-	 * has not asked for less of it, keeps it still in the editor's Edit mode (so_editing), gives it a button that pauses
-	 * and plays it (WCAG 2.2.2), and hides any copy of the row that closes the loop from assistive technology (inert).
+	 * The Ticker layout is the one movement the theme allows, and only because the author chose it: the row moves past
+	 * slowly, looping without a seam, once the page's scripts run and the marks are wider than the line; until then, for
+	 * a visitor who asks for reduced motion, in print and in the editor's Edit mode (so_editing) it is the wrapping row.
+	 * While it moves, a button after it pauses and plays it (WCAG 2.2.2), and pointing at it or moving focus into the
+	 * section holds it still. The second copy of the row that closes the loop is hidden from assistive technology, out
+	 * of the tab order and without the editor's text markers.
 	 */
+	import { onMount } from 'svelte';
 	import { has } from '../runtime/util.js';
+	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
-		heading = 'Names we work with',
+		heading = 'Stocked at',
 		logos,
 		speed = 'standard',
 		direction = 'start',
 		variant_tone = 'default',
 		variant_layout = 'wrap',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -27,7 +35,75 @@
 		class: className = ''
 	} = $props();
 
+	const words = visitorText();
+	const textLang = visitorTextLang();
+
+	/** How far the row travels each second, by Ticker speed: slow enough to read every name as it passes. */
+	const PACE = { slow: 24, standard: 40 };
+	/** The motion the ticker may make: on a screen, for a visitor who has not asked for reduced motion. */
+	const MOTION = 'screen and (prefers-reduced-motion: no-preference)';
+
 	const ticker = $derived(variant_layout === 'ticker');
+	/** The page runs, the browser can measure the row, and the visitor's screen and settings allow the ticker to move. */
+	let motion = $state(false);
+	/** Not in the editor's Edit mode, where the row holds still to be selected and typed into. */
+	const live = $derived(motion && !so_editing);
+	/** The line the marks run in, and the one row of marks laid out at its own width while the ticker is live. */
+	let viewport = $state();
+	let row = $state();
+	/** The row's width with no seam after it, in pixels, while it is wider than the line; 0 while it fits. */
+	let span = $state(0);
+	/** The space between the row and its copy: the same gap the row leaves between its marks, so the join never shows. */
+	let seam = $state(0);
+	/**
+	 * The visitor's own choice with the button: 'pause', which holds until they play it again; 'play', moving even while
+	 * focus stays in the section, until focus leaves it; or none.
+	 */
+	let choice = $state('');
+
+	const moving = $derived(ticker && live && span > 0);
+	/** One row and its seam, the distance the track travels before it starts again, at the chosen pace. */
+	const duration = $derived(`${((span + seam) / (PACE[speed] ?? PACE.standard)).toFixed(2)}s`);
+
+	onMount(() => {
+		const media = window.matchMedia?.(MOTION);
+		// Without a way to measure the row, the ticker never takes the line from its wrapping row.
+		if (!media || typeof ResizeObserver !== 'function') return;
+		motion = media.matches;
+		const change = (e) => (motion = e.matches);
+		media.addEventListener('change', change);
+		return () => media.removeEventListener('change', change);
+	});
+
+	// While the ticker is live, the row is one line as wide as its marks: it moves only while that is wider than the
+	// line it runs in. Both are watched, so a resized window, a logo that loads late, a font that arrives or an edited
+	// list each decide again.
+	$effect(() => {
+		const strip = viewport;
+		const line = row;
+		if (!ticker || !live || !strip || !line) {
+			span = 0;
+			return;
+		}
+		const measure = () => {
+			const style = getComputedStyle(line);
+			const scale = strip.offsetWidth ? strip.getBoundingClientRect().width / strip.offsetWidth : 1;
+			const width = line.getBoundingClientRect().width / (scale || 1) - (parseFloat(style.paddingInlineEnd) || 0);
+			const [a, b] = [...line.children].map((item) => item.getBoundingClientRect());
+			seam = a && b ? Math.max(b.left - a.right, a.left - b.right, 0) / (scale || 1) : parseFloat(style.columnGap) || 0;
+			span = width > strip.clientWidth + 0.5 ? width : 0;
+		};
+		const observer = new ResizeObserver(measure);
+		observer.observe(strip);
+		observer.observe(line);
+		measure();
+		return () => observer.disconnect();
+	});
+
+	/** A Play lets the line move while focus stays on the button; focus that leaves it, or arrives later, ends that. */
+	function settle() {
+		if (choice === 'play') choice = '';
+	}
 </script>
 
 <section
@@ -38,44 +114,292 @@
 		`logos--layout-${variant_layout}`,
 		ticker && `logos--speed-${speed}`,
 		ticker && `logos--direction-${direction}`,
+		ticker && live && 'logos--live',
+		moving && 'logos--moving',
+		moving && direction === 'end' && 'logos--toward-end',
+		moving && choice === 'pause' && 'logos--paused',
+		moving && choice === 'play' && 'logos--playing',
 		so_o?.root,
 		className
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	style:--logos-duration={moving ? duration : undefined}
+	style:--logos-seam={moving ? `${seam}px` : undefined}
 >
-	{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
-	{#if has(logos)}
-		<ul class={['logos__row', so_o?.row]}>
-			{#each logos as logo (logo.id)}
-				<li class="logos__item">
-					{#if has(logo.logo)}
-						<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 100vw" class="logos__image" />
-					{:else}
-						<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-					{/if}
-				</li>
-			{/each}
-		</ul>
-	{/if}
+	<div class="logos__inner">
+		{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
+		{#if has(logos)}
+			<div class="logos__line">
+				<div class="logos__viewport" bind:this={viewport}>
+					<div class="logos__track">
+						<ul class={['logos__row', so_o?.row]} bind:this={row}>
+							{#each logos as logo (logo.id)}
+								<li class="logos__item">
+									{#if has(logo.logo)}
+										<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 144px" class="logos__image" />
+									{:else}
+										<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+									{/if}
+								</li>
+							{/each}
+						</ul>
+						{#if moving}
+							<ul class={['logos__row', 'logos__copy', so_o?.row]} aria-hidden="true" inert>
+								{#each logos as logo (logo.id)}
+									<li class="logos__item">
+										{#if has(logo.logo)}
+											<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 144px" class="logos__image" />
+										{:else}
+											<span class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+										{/if}
+									</li>
+								{/each}
+							</ul>
+						{/if}
+					</div>
+				</div>
+				{#if moving}
+					<button type="button" class="logos__toggle" onclick={() => (choice = choice === 'pause' ? 'play' : 'pause')} onfocusin={settle} onfocusout={settle}>
+						{#if choice === 'pause'}
+							<svg class="logos__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+							<span lang={textLang('tickerPlay')}>{words().tickerPlay}</span>
+						{:else}
+							<svg class="logos__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg>
+							<span lang={textLang('tickerPause')}>{words().tickerPause}</span>
+						{/if}
+					</button>
+				{/if}
+			</div>
+		{/if}
+	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.logos--tone-default) {
+	/* A line between stories, not a section of its own: less room above and below than a section takes. */
+	.logos {
+		padding-block: var(--so-space-2xl);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.logos--tone-muted) {
+	.logos:where(.logos--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.logos--tone-inverse) {
+	.logos:where(.logos--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* On a phone the label stands over the marks; from tablet it holds the start of the line. */
+	.logos__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-md);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	/* The label: small capitals in the label face, the ground's muted ink. Over the marks on a phone it takes the full
+	 * width; beside them it keeps to a short rail. */
+	.logos__heading {
+		flex: none;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-muted);
+		text-wrap: balance;
+	}
+	:where(.logos--tone-inverse) .logos__heading {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	.logos__line {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-md);
+		width: 100%;
+		min-width: 0;
+	}
+	.logos__viewport {
+		width: 100%;
+		min-width: 0;
+	}
+
+	/* One row that wraps, every mark on the same middle line, parted by space alone. */
+	.logos__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-xs) var(--so-space-xl);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.logos__item {
+		display: flex;
+		align-items: center;
+		min-width: 0;
+	}
+
+	/* A logo keeps its proportions at one height, drawn in the ground's grey so no one brand shouts. */
+	:where(.logos__item) :global(.logos__image) {
+		width: auto;
+		height: 1.75rem;
+		min-height: 0;
+		max-width: 9rem;
+		object-fit: contain;
+		filter: grayscale(1) contrast(1.1);
+		mix-blend-mode: multiply;
+	}
+	/* On the dark ground a logo keeps its own range of tones, in grey, with its darkest tones lifted toward the middle so
+	 * a black mark on a transparent ground still shows on the ink; its alpha and detail survive, with no flat tint. */
+	:where(.logos--tone-inverse .logos__item) :global(.logos__image) {
+		filter: grayscale(1) contrast(0.35) brightness(1.48);
+		mix-blend-mode: normal;
+	}
+
+	/* A name without a logo is set as a mark: the headline face's italic at the body size, in the ground's ink, so a
+	 * row of shop names reads as a line of type rather than a row of headings. */
+	.logos__wordmark {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-style: italic;
+		color: var(--so-color-text);
+		text-wrap: balance;
+	}
+	/* Japanese and Chinese have no italic: their names stand upright. */
+	.logos__wordmark:where(:lang(ja), :lang(zh), :lang(ko)) {
+		font-style: normal;
+	}
+	:where(.logos--tone-inverse) .logos__wordmark {
+		color: var(--so-color-on-inverse);
+	}
+
+	/* The ticker's copy and its button exist only while it moves, and never on paper or for reduced motion. */
+	.logos__copy,
+	.logos__toggle {
+		display: none;
+	}
+
+	/* From tablet the label holds the start of the line and the marks run beside it, the label's first line on the
+	 * middle of the first row of marks, however many rows they wrap to. */
+	@media (min-width: 768px) {
+		.logos__inner {
+			flex-direction: row;
+			align-items: start;
+			gap: var(--so-space-xl);
+		}
+		.logos__heading {
+			max-width: min(24em, 25%);
+			margin-block-start: calc((var(--so-text-body-size) * var(--so-text-body-line-height) - var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height)) / 2);
+		}
+		.logos__line {
+			flex: 1 1 0;
+		}
+		.logos__row {
+			column-gap: var(--so-space-md);
+		}
+	}
+
+	/*
+	 * The ticker, once the page runs (logos--live) on a screen for a visitor who has not asked for reduced motion, and
+	 * never in the editor's Edit mode. The row is one line as wide as its marks. Wider than the line (logos--moving), it
+	 * and its copy, each with the same seam after it, travel one row's width and start again where they began.
+	 */
+	@media screen and (prefers-reduced-motion: no-preference) {
+		:where(.logos--live) .logos__viewport {
+			display: flex;
+			overflow: hidden;
+		}
+		:where(.logos--live) .logos__track {
+			display: flex;
+			flex: none;
+		}
+		:where(.logos--live) .logos__row {
+			flex: none;
+			flex-wrap: nowrap;
+			width: max-content;
+		}
+		:where(.logos--live) .logos__wordmark {
+			white-space: nowrap;
+		}
+		:where(.logos--moving) .logos__viewport {
+			mask-image: linear-gradient(to right, transparent, black var(--so-space-xl), black calc(100% - var(--so-space-xl)), transparent);
+		}
+		:where(.logos--moving) .logos__row {
+			padding-inline-end: var(--logos-seam, var(--so-space-xl));
+		}
+		:where(.logos--moving) .logos__copy {
+			display: flex;
+		}
+		:where(.logos--moving) .logos__track {
+			/* design-lint-allow linear-motion: a ticker keeps an even pace, or the names would speed up and slow down as they pass */
+			animation: logos-ticker var(--logos-duration, 40s) linear infinite;
+		}
+		:where(.logos--moving.logos--toward-end) .logos__track {
+			animation-direction: reverse;
+		}
+		/* Held still while the visitor paused it, points at it, or has moved focus into the section without playing it. */
+		:where(.logos--paused, .logos--moving:focus-within:not(.logos--playing)) .logos__track {
+			animation-play-state: paused;
+		}
+		/* The pause button: a label in small capitals with its glyph, square and quiet, a full touch target. */
+		:where(.logos--moving) .logos__toggle {
+			display: inline-flex;
+			align-items: center;
+			gap: var(--so-space-xs);
+			min-height: 44px;
+			padding: 0;
+			border: 0;
+			background: transparent;
+			font-family: var(--so-text-eyebrow-family);
+			font-size: var(--so-text-eyebrow-size);
+			line-height: var(--so-text-eyebrow-line-height);
+			font-weight: var(--so-text-eyebrow-weight);
+			letter-spacing: var(--so-text-eyebrow-tracking);
+			text-transform: var(--so-text-eyebrow-transform, none);
+			color: var(--so-color-muted);
+			cursor: pointer;
+		}
+		:where(.logos--tone-inverse) .logos__toggle {
+			color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		}
+		.logos__glyph {
+			flex: none;
+			width: 1rem;
+			height: 1rem;
+		}
+	}
+
+	@media screen and (prefers-reduced-motion: no-preference) and (hover: hover) {
+		:where(.logos--moving .logos__viewport:hover) .logos__track {
+			animation-play-state: paused;
+		}
+		.logos__toggle:where(:hover) {
+			color: var(--so-color-brand);
+		}
+		:where(.logos--tone-inverse) .logos__toggle:where(:hover) {
+			color: var(--so-color-accent);
+		}
+	}
+
+	/* One row's width, which is half the track: toward the start is leftward, or rightward on a right-to-left page. */
+	@keyframes logos-ticker {
+		to {
+			transform: translateX(var(--logos-shift, -50%));
+		}
+	}
+	.logos__track:where(:dir(rtl)) {
+		--logos-shift: 50%;
 	}
 </style>

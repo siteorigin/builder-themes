@@ -17,13 +17,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "By the numbers",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A few figures worth knowing",
+			"default": "What fourteen issues add up to",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -72,7 +72,7 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "100",
+					"default": "12",
 					"sampleDefault": true
 				},
 				"unit": {
@@ -83,7 +83,7 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "What this figure counts",
+					"default": "Cities the Review has written about this year",
 					"sampleDefault": true
 				},
 				"context": {
@@ -95,31 +95,31 @@
 			"default": [
 				{
 					"id": "item-1",
-					"value": "1",
-					"unit": "",
-					"label": "First figure",
-					"context": "When or how it was measured"
+					"value": "14",
+					"unit": "issues",
+					"label": "Four a year since the autumn of 2023, in March, June, September and December",
+					"context": "Issue 15 goes to press in February"
 				},
 				{
 					"id": "item-2",
-					"value": "2",
-					"unit": "",
-					"label": "Second figure",
-					"context": "When or how it was measured"
+					"value": "6",
+					"unit": "essays",
+					"label": "In every issue, each between 4,000 and 9,000 words",
+					"context": "Plus eight to ten shorter dispatches"
 				},
 				{
 					"id": "item-3",
-					"value": "3",
-					"unit": "",
-					"label": "Third figure",
-					"context": "When or how it was measured"
+					"value": "84",
+					"unit": "essays",
+					"label": "In the archive, every one of them free to read for subscribers",
+					"context": "Six an issue, fourteen issues"
 				},
 				{
 					"id": "item-4",
-					"value": "4",
-					"unit": "",
-					"label": "Fourth figure",
-					"context": "When or how it was measured"
+					"value": "12",
+					"unit": "pages",
+					"label": "Of drawings or photographs in the portfolio at the middle of every issue",
+					"context": "By one artist an issue"
 				}
 			],
 			"max": 8,
@@ -129,7 +129,7 @@
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "A short note, such as where these figures come from or what they leave out.",
+			"default": "Counted from the archive, winter issue.",
 			"multiline": true,
 			"sampleDefault": true
 		}

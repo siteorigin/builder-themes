@@ -1,17 +1,17 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"primaryLabel": "An action",
+			"heading": "Subscribe before the first of the month and your first issue is the spring one, with the long essay on the river wards and the letters it started",
+			"lead": "Four issues a year in print and online, posted in March, June, September and December, with all fourteen issues of the archive from the first day. Gift subscriptions start whenever you like, and a card goes with the first issue. Cancel from your account at any time.",
+			"primaryLabel": "Subscribe for $48 a year",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/primary"
+				"target": "https://example.com/subscribe"
 			},
-			"secondaryLabel": "A secondary action",
+			"secondaryLabel": "Give a subscription as a gift",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/secondary"
+				"target": "https://example.com/gift"
 			}
 		}
 	},
@@ -19,6 +19,56 @@
 		"props": {
 			"eyebrow": "",
 			"lead": ""
+		}
+	},
+	"actions-start": {
+		"props": {
+			"primaryLabel": "Subscribe for $48 a year",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"secondaryLabel": "Read a free essay first",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/free"
+			}
+		},
+		"variants": {
+			"layout": "start"
+		}
+	},
+	"actions-centred-inverse": {
+		"props": {
+			"primaryLabel": "Subscribe for $48 a year",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"secondaryLabel": "Read a free essay first",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/free"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"other-business": {
+		"props": {
+			"eyebrow": "Evening classes",
+			"heading": "Join the spring term of life drawing",
+			"lead": "Tuesdays from 7 to 9 in the old print works. Easels and paper are provided.",
+			"primaryLabel": "Book a place for $180",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		},
+		"variants": {
+			"layout": "start",
+			"tone": "muted"
 		}
 	}
 }

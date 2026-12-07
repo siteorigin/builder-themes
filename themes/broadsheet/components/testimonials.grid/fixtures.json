@@ -1,15 +1,15 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"heading": "Readers write back, sometimes at length, and nearly always about the bridges",
+			"lead": "From the letters pages of the winter issue, answering pieces in the autumn one. Letters may be shortened; we print the writer’s name and town, and the essay each one answers. Letters that reach us by the first of the month are considered for the next issue.",
 			"items": [
 				{
 					"id": "item-1",
-					"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"role": "Their role, organisation",
-					"source": "",
+					"quote": "Your essay on the closing of the Eastside ferry left out the night crossings. For thirty years they carried nurses, bakers, cleaners from the hospital laundry and anyone who had missed the last bus, at a fare that never rose above a dollar. Nobody on the council ever rode one after dark, which may explain the vote. I rode the last one, on a Tuesday in March, and the deckhand gave every passenger a paper cup of tea from his own flask.",
+					"name": "Ruth Okafor-Lindqvist, retired night sister at St Brendan’s Hospital",
+					"role": "Harbor City, Eastside ward",
+					"source": "On “The Last Ferry,” Issue 13",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -18,10 +18,10 @@
 				},
 				{
 					"id": "item-2",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Second client",
-					"role": "Their role, organisation",
-					"source": "",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 13",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -30,10 +30,10 @@
 				},
 				{
 					"id": "item-3",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Third client",
-					"role": "Their role, organisation",
-					"source": "",
+					"quote": "Please print more maps. I read the bridges essay twice with a road atlas open beside it, and my wife now refuses to drive over any of them with me.",
+					"name": "David Achterberg",
+					"role": "Lowther",
+					"source": "On “Nine Bridges,” Issue 13",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -42,10 +42,10 @@
 				},
 				{
 					"id": "item-4",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Fourth client",
-					"role": "Their role, organisation",
-					"source": "",
+					"quote": "I have lived on Calder Street for forty years and did not know it was named for a tannery. I am not sure I wanted to know, but thank you.",
+					"name": "Tomasz Wilk",
+					"role": "Northfield",
+					"source": "On “Streets Named for Trades,” Issue 13",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -54,10 +54,10 @@
 				},
 				{
 					"id": "item-5",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Fifth client",
-					"role": "Their role, organisation",
-					"source": "",
+					"quote": "The photograph of the market hall in the autumn issue is printed the wrong way round. The clock tower is on the east side, as anyone who has waited under it in the rain will tell you.",
+					"name": "Margaret Oyelaran-Whitcombe",
+					"role": "Harbor City",
+					"source": "On “Under One Roof,” Issue 13",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -66,34 +66,10 @@
 				},
 				{
 					"id": "item-6",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Sixth client",
-					"role": "Their role, organisation",
-					"source": "",
-					"portrait": {
-						"assetId": null,
-						"alt": ""
-					},
-					"featured": false
-				},
-				{
-					"id": "item-7",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Seventh client",
-					"role": "Their role, organisation",
-					"source": "",
-					"portrait": {
-						"assetId": null,
-						"alt": ""
-					},
-					"featured": false
-				},
-				{
-					"id": "item-8",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Eighth client",
-					"role": "Their role, organisation",
-					"source": "",
+					"quote": "More, please, on the bus depots.",
+					"name": "Sam Petrie",
+					"role": "Calder Vale",
+					"source": "On “Night Routes,” Issue 13",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -108,15 +84,15 @@
 			"items": [
 				{
 					"id": "item-1",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "First client",
-					"role": "Their role, organisation",
-					"source": "",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 13",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": true
+					"featured": false
 				}
 			]
 		}
@@ -126,10 +102,10 @@
 			"items": [
 				{
 					"id": "item-1",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "First client",
-					"role": "Their role, organisation",
-					"source": "Where and when it was given",
+					"quote": "Your essay on the closing of the Eastside ferry left out the night crossings. For thirty years they carried nurses, bakers and anyone who had missed the last bus, and nobody on the council ever rode one after dark.",
+					"name": "Ruth Okafor",
+					"role": "Harbor City",
+					"source": "On “The Last Ferry,” Issue 13",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -138,10 +114,10 @@
 				},
 				{
 					"id": "item-2",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Second client",
-					"role": "",
-					"source": "Where and when it was given",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 13",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -150,10 +126,22 @@
 				},
 				{
 					"id": "item-3",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Third client",
-					"role": "Their role, organisation",
-					"source": "",
+					"quote": "Please print more maps. I read the bridges essay twice with a road atlas open beside it, and my wife now refuses to drive over any of them with me.",
+					"name": "David Achterberg",
+					"role": "Lowther",
+					"source": "On “Nine Bridges,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-4",
+					"quote": "I have lived on Calder Street for forty years and did not know it was named for a tannery. I am not sure I wanted to know, but thank you.",
+					"name": "Tomasz Wilk",
+					"role": "Northfield",
+					"source": "On “Streets Named for Trades,” Issue 13",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -167,6 +155,42 @@
 		"props": {
 			"lead": "",
 			"items": []
+		}
+	},
+	"two-items": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Your essay on the closing of the Eastside ferry left out the night crossings. For thirty years they carried nurses, bakers and anyone who had missed the last bus, and nobody on the council ever rode one after dark.",
+					"name": "Ruth Okafor",
+					"role": "Harbor City",
+					"source": "On “The Last Ferry,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

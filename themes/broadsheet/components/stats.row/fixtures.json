@@ -1,64 +1,64 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"heading": "What fourteen issues, eighty-four essays and twelve pages of pictures an issue add up to, counted from our own archive",
+			"note": "Counted from the archive, winter issue. Issues are counted from the first, in the autumn of 2023; essays are counted once however many parts they ran in, and dispatches are not counted as essays. The spring issue’s figures follow in March.",
 			"items": [
 				{
 					"id": "item-1",
-					"value": "1",
-					"unit": "",
-					"label": "First figure",
-					"context": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+					"value": "14",
+					"unit": "issues",
+					"label": "Four a year since the autumn of 2023, each one set, proofed and posted from the same two rooms above the hardware store on Calder Street, without a missed date",
+					"context": "Issue 15 goes to press in February, with the long essay on the river wards and a portfolio of drawings of the old ferry terminal"
 				},
 				{
 					"id": "item-2",
-					"value": "2",
-					"unit": "",
-					"label": "Second figure",
-					"context": "When or how it was measured"
+					"value": "6",
+					"unit": "essays",
+					"label": "In every issue",
+					"context": "4,000 to 9,000 words each"
 				},
 				{
 					"id": "item-3",
-					"value": "3",
-					"unit": "",
-					"label": "Third figure",
-					"context": "When or how it was measured"
+					"value": "84",
+					"unit": "essays",
+					"label": "In the archive",
+					"context": "Six an issue"
 				},
 				{
 					"id": "item-4",
-					"value": "4",
-					"unit": "",
-					"label": "Fourth figure",
-					"context": "When or how it was measured"
+					"value": "9",
+					"unit": "dispatches",
+					"label": "In a typical issue",
+					"context": "Under 1,500 words each"
 				},
 				{
 					"id": "item-5",
-					"value": "5",
-					"unit": "",
-					"label": "Fifth figure",
-					"context": "When or how it was measured"
+					"value": "$48",
+					"unit": "a year",
+					"label": "The price of a subscription, unchanged since the first issue",
+					"context": ""
 				},
 				{
 					"id": "item-6",
-					"value": "6",
-					"unit": "",
-					"label": "Sixth figure",
-					"context": "When or how it was measured"
+					"value": "12",
+					"unit": "pages",
+					"label": "Of pictures in the portfolio",
+					"context": ""
 				},
 				{
 					"id": "item-7",
-					"value": "7",
-					"unit": "",
-					"label": "Seventh figure",
-					"context": "When or how it was measured"
+					"value": "4",
+					"unit": "departments",
+					"label": "Essays, dispatches, the portfolio and letters, in that order",
+					"context": ""
 				},
 				{
 					"id": "item-8",
-					"value": "8",
-					"unit": "",
-					"label": "Eighth figure",
-					"context": "When or how it was measured"
+					"value": "756,000",
+					"unit": "words",
+					"label": "The most the essays in fourteen issues can run to, at 9,000 words each",
+					"context": "84 essays at 9,000 words, the longest length"
 				}
 			]
 		}
@@ -68,40 +68,48 @@
 			"items": [
 				{
 					"id": "item-1",
-					"value": "1",
-					"unit": "",
-					"label": "First figure",
-					"context": "When or how it was measured"
+					"value": "14",
+					"unit": "issues",
+					"label": "Four a year since the autumn of 2023, in March, June, September and December",
+					"context": "Issue 15 goes to press in February"
 				}
 			]
 		}
 	},
 	"units-and-context": {
 		"props": {
-			"lead": "A sentence that introduces the figures and says what they describe.",
+			"lead": "The Review is paid for by its subscribers. This is how the 2026 budget was divided, as we published it in the winter issue.",
 			"items": [
 				{
 					"id": "item-1",
-					"value": "1,250",
-					"unit": "units",
-					"label": "A figure with a unit after it",
-					"context": "A line on when or how it was measured"
+					"value": "41",
+					"unit": "%",
+					"label": "Paid to writers, illustrators and photographers",
+					"context": "At $0.40 a word for essays"
 				},
 				{
 					"id": "item-2",
-					"value": "48",
-					"unit": "hours",
-					"label": "A figure in hours",
-					"context": "A line on when or how it was measured"
+					"value": "27",
+					"unit": "%",
+					"label": "Printing and paper, from a press in the same county",
+					"context": "Recycled stock, 90 gsm"
 				},
 				{
 					"id": "item-3",
-					"value": "4.5",
+					"value": "19",
 					"unit": "%",
-					"label": "A figure in per cent",
-					"context": ""
+					"label": "Postage to 31 countries",
+					"context": "Sent second class, except in December"
+				},
+				{
+					"id": "item-4",
+					"value": "13",
+					"unit": "%",
+					"label": "Rent, the website and three part-time editors",
+					"context": "Figures for 2026"
 				}
-			]
+			],
+			"note": "Shares of the 2026 budget, as published in the winter issue."
 		},
 		"variants": {
 			"layout": "split"
@@ -112,6 +120,18 @@
 			"eyebrow": "",
 			"items": [],
 			"note": ""
+		}
+	},
+	"three-columns": {
+		"props": {},
+		"variants": {
+			"layout": "three-columns"
+		}
+	},
+	"inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

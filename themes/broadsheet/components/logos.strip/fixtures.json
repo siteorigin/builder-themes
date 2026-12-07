@@ -1,11 +1,11 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"heading": "Stocked at independent bookshops and reading rooms in the harbor towns, and posted to subscribers everywhere else",
 			"logos": [
 				{
 					"id": "item-1",
-					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"name": "The Lamplight Reading Room and Lending Library at the Top of Halfpenny Lane",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -13,7 +13,7 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Second logo",
+					"name": "Marginalia Books",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -21,7 +21,7 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Third logo",
+					"name": "Halfpenny Lane Bookshop",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -29,7 +29,7 @@
 				},
 				{
 					"id": "item-4",
-					"name": "Fourth logo",
+					"name": "Ferryman & Daughters Books",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -37,7 +37,7 @@
 				},
 				{
 					"id": "item-5",
-					"name": "Fifth logo",
+					"name": "The Long Table Reading Room",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -45,7 +45,7 @@
 				},
 				{
 					"id": "item-6",
-					"name": "Sixth logo",
+					"name": "Gull & Gable Books",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -53,7 +53,7 @@
 				},
 				{
 					"id": "item-7",
-					"name": "Seventh logo",
+					"name": "Paper Lantern Booksellers",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -61,7 +61,7 @@
 				},
 				{
 					"id": "item-8",
-					"name": "Eighth logo",
+					"name": "The Quiet Carriage Bookshop",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -75,7 +75,7 @@
 			"logos": [
 				{
 					"id": "item-1",
-					"name": "First logo",
+					"name": "Marginalia Books",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -87,6 +87,116 @@
 	"empty": {
 		"props": {
 			"logos": []
+		}
+	},
+	"ticker": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Marginalia Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Halfpenny Lane Bookshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Ferryman & Daughters Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "The Long Table Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Gull & Gable Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Paper Lantern Booksellers",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "The Quiet Carriage Bookshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ticker"
+		}
+	},
+	"inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"japanese": {
+		"props": {
+			"heading": "取り扱い書店",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "灯り書房",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "余白堂書店",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "長机読書室",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "渡し舟書店",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
 		}
 	}
 }

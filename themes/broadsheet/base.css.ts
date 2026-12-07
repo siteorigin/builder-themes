@@ -437,7 +437,7 @@ ${ALL_PANELS()}
 .so-tablist > .so-plain-link[role='tab'][aria-selected='true'] { color: inherit; text-decoration: none; }
 .so-tablist > .so-plain-link[role='tab'][aria-selected='true']::after { border-color: var(--so-surface-ink, var(--so-color-brand)); }
 .so-tablist > .so-plain-link[role='tab'][aria-selected='true']:active::after { border-color: var(--so-surface-ink-hover, var(--so-color-brand-strong)); }
-.so-tablist > .so-plain-link[role='tab']:focus-visible { outline-offset: -4px; }
+.so-tablist > .so-plain-link[role='tab']:focus-visible { outline-offset: -6px; }
 /* With forced colours every bar and fill takes the same system colour, so the chosen tab and the choice that is on
    are marked by shape instead (#1911): only the chosen tab keeps its bar, and the choice that is on gains one inside
    its foot, clear of the focus ring outside it. */

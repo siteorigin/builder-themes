@@ -20,13 +20,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
+			"default": "Inside an issue",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Four departments, in the same order every quarter",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Every issue is built the same way. Choose a department to see what it holds.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -74,7 +74,7 @@
 		"tabIcons": {
 			"type": "boolean",
 			"label": "Show tab icons",
-			"default": true,
+			"default": false,
 			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given."
 		},
 		"tabs": {
@@ -87,19 +87,19 @@
 				"label": {
 					"type": "string",
 					"label": "Tab label",
-					"default": "Tab",
+					"default": "Reviews",
 					"sampleDefault": true
 				},
 				"icon": {
 					"type": "icon",
 					"label": "Tab icon",
-					"default": "sparkles",
+					"default": "book-open",
 					"description": "Shown before the tab's label when Show tab icons is on."
 				},
 				"heading": {
 					"type": "string",
 					"label": "Heading",
-					"default": "What this tab covers",
+					"default": "Books about cities, reviewed at length",
 					"sampleDefault": true
 				},
 				"copy": {
@@ -110,7 +110,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Say what this involves and who it is for, in a sentence or two."
+									"text": "Two or three new books an issue, reviewed by people who live in the cities they describe."
 								}
 							]
 						}
@@ -143,15 +143,15 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "First tab",
+					"label": "Essays",
 					"icon": "pen-tool",
-					"heading": "What the first tab covers",
+					"heading": "Long pieces on how a city works",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the first tab."
+									"text": "Four to six essays an issue, each between 4,000 and 9,000 words, on a street, a building, a public service or a habit of the place. Every one is edited twice and checked against the record."
 								}
 							]
 						}
@@ -168,15 +168,15 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Second tab",
-					"icon": "hammer",
-					"heading": "What the second tab covers",
+					"label": "Dispatches",
+					"icon": "newspaper",
+					"heading": "Short reports, written where they happened",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the second tab."
+									"text": "Eight to ten pieces of under 1,500 words from a council meeting, a night shift or a market at five in the morning, by writers who were there."
 								}
 							]
 						}
@@ -193,15 +193,40 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Third tab",
-					"icon": "shield-check",
-					"heading": "What the third tab covers",
+					"label": "Portfolio",
+					"icon": "image",
+					"heading": "One city, drawn or photographed",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the third tab."
+									"text": "Twelve pages of pictures by one artist, each with a caption, printed on heavier paper in the middle of the issue."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Letters",
+					"icon": "mail",
+					"heading": "Readers answer back",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The best of the post: corrections, disagreements and the occasional hand-drawn map, with a reply from the editor where one is owed."
 								}
 							]
 						}
