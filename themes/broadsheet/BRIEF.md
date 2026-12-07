@@ -210,10 +210,10 @@ Bar: 8
 | Family | Status | Score | Rounds | Send-backs | Distinctness | Commit | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | shell | done | 8.5 | 3 (5.0, 8.0, 8.5) | 0 | distinct (header, footer) | 66ee234 | Foundation the weakest host; nameplate focus ring in captures is a harness artifact |
-| hero | pending | | | | | | |
-| intro | pending | | | | | | |
+| hero | done | 8.0 | 3 (7.2, 7.7, 8.0) | 1 (hero.centered: restyle, then distinct) | distinct (centered, split, screenshot) | 1f0de50, ec0c77e, 8676f73 | Captures show the no-picture layouts; hero.screenshot outline is the shared contract |
+| intro | done | 8.0 | 3, with hero | 0 | distinct | 1f0de50 | Section front with a start rail |
 | logos | pending | | | | | | |
-| features | pending | | | | | | |
+| features | done | 8.3 | 3 (6.9, 7.8, 8.3) | 0 | distinct (grid, bento, alternating) | dc23ae7 | |
 | content | pending | | | | | | |
 | tabs | pending | | | | | | |
 | stats | pending | | | | | | |
