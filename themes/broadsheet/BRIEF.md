@@ -218,10 +218,10 @@ Bar: 8
 | tabs | done | 8.0 | 3 with batch 2 | 0 | distinct (showcase) | ab1620d, ee79c83 | Two-column phone tabs from four tabs |
 | stats | done | 8.0 | 3 with batch 2 | 0 | distinct (row) | ab1620d, ee79c83 | Ledger |
 | testimonials | done | 8.0 | 3 with batch 2 | 0 | distinct (grid) | ab1620d, ee79c83 | Letters; fictional framing refused (house decision) |
-| team | pending | | | | | | |
-| pricing | pending | | | | | | |
-| data | pending | | | | | | |
-| faq | pending | | | | | | |
+| team | done | 8.2 | 4 with batch 3 (7.5, 7.9, 8.0, 8.2) | 0 | distinct (grid) | 7f768e5 | Role-first staff masthead with optional 4:5 portraits |
+| pricing | done | 8.2 | 4 with batch 3 (7.5, 7.9, 8.0, 8.2) | 1 (pricing.plans: restyle to rate-first with a wide recommended plan, then distinct) | distinct (plans, toggle, compare, menu) | 7f768e5 | Long annual toggle label wraps to three lines (tracked capitals in a 44 px segment) |
+| data | done | 8.2 | 4 with batch 3 (7.5, 7.9, 8.0, 8.2) | 0 | distinct (table) | 7f768e5 | Row groups have no programmatic association: SoTable has no row-group hooks (Builder runtime gap, Foundation shares it) |
+| faq | done | 8.2 | 4 with batch 3 (7.5, 7.9, 8.0, 8.2) | 0 | distinct (list) | 7f768e5 | Interview column with hanging Q markers |
 | blog | pending | | | | | | |
 | media | pending | | | | | | |
 | cta | done | 8.0 | 3 with batch 2 | 1 (cta.banner: restyle, default moved to the start-aligned notice, then distinct) | distinct (banner) | ab1620d, ee79c83 | Default action links to an email address so it renders without a site page |
