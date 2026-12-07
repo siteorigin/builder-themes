@@ -167,6 +167,31 @@
 					"label": "Placeholder",
 					"default": ""
 				},
+				"minDate": {
+					"type": "string",
+					"label": "Earliest date",
+					"default": "",
+					"description": "The first date a visitor can choose, written like 2026-03-14, or today for the day they fill in the form. Today needs JavaScript in the visitor’s browser. Empty: no earliest date."
+				},
+				"maxDate": {
+					"type": "string",
+					"label": "Latest date",
+					"default": "",
+					"format": "date",
+					"description": "The last date a visitor can choose. Empty: no latest date."
+				},
+				"minNumber": {
+					"type": "string",
+					"label": "Minimum",
+					"default": "",
+					"description": "The smallest number a visitor can enter, such as 1 or 0.5. Empty: no minimum."
+				},
+				"maxNumber": {
+					"type": "string",
+					"label": "Maximum",
+					"default": "",
+					"description": "The largest number a visitor can enter, such as 12. Empty: no maximum."
+				},
 				"accept": {
 					"type": "string",
 					"label": "Accepted files",
@@ -177,7 +202,7 @@
 					"type": "string",
 					"label": "Hint",
 					"default": "",
-					"description": "Shown under the file chooser, such as “PDF or Word, up to 5 MB”. The form service sets the real limit."
+					"description": "Shown under the field and read with it, such as “Weekdays only” or “We’ll text to confirm”. For a file, what it takes, such as “PDF or Word, up to 5 MB”: the form service sets the real limit."
 				},
 				"value": {
 					"type": "string",

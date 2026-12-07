@@ -60,6 +60,35 @@
     },
     "variants": { "tone": "inverse" }
   },
+  "booking-limits": {
+    "props": {
+      "eyebrow": "Hillside Dog Walking",
+      "heading": "Book a walk",
+      "lead": "Pick a day and tell us how many dogs are coming. We confirm every booking by text.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        { "label": "Name", "name": "name", "type": "text", "required": true, "placeholder": "" },
+        { "label": "Phone", "name": "phone", "type": "tel", "required": true, "placeholder": "", "hint": "We will text to confirm the time." },
+        { "label": "Preferred date", "name": "date", "type": "date", "required": true, "placeholder": "", "minDate": "today", "maxDate": "2027-12-31", "hint": "Weekdays only." },
+        { "label": "Number of dogs", "name": "dogs", "type": "number", "required": true, "placeholder": "", "minNumber": "1", "maxNumber": "4", "hint": "Up to four dogs on one walk." },
+        {
+          "label": "Walk length",
+          "name": "length",
+          "type": "choice",
+          "required": true,
+          "placeholder": "",
+          "hint": "Longer walks go to the hills.",
+          "options": [
+            { "id": "w1", "label": "Thirty minutes", "value": "30" },
+            { "id": "w2", "label": "One hour", "value": "60" }
+          ]
+        },
+        { "label": "Anything we should know", "name": "message", "type": "textarea", "required": false, "placeholder": "", "hint": "Allergies, leads, the gate code." },
+        { "label": "My dogs are used to walking with others", "name": "social", "type": "checkbox", "required": false, "placeholder": "", "hint": "If not, we walk them on their own." }
+      ],
+      "submitLabel": "Book the walk"
+    }
+  },
   "long-copy": {
     "props": {
       "eyebrow": "Residential and small commercial projects across the county",
