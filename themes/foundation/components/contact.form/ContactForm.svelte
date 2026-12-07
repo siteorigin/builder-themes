@@ -87,7 +87,8 @@
 	// The browser checks the fields until the page is live; from then on the form does, so it can say what is wrong.
 	let live = $state(false);
 	// The visitor's own date, once the page is live: a date field whose earliest date is "today" takes the day it is
-	// filled in, never the day the site was built, so without JavaScript it has no earliest date.
+	// filled in, never the day the site was built, so without JavaScript it has no earliest date. A form left open past
+	// midnight moves it on when a date field is focused, so its picker offers the right days, and again when it is sent.
 	let today = $state();
 	$effect(() => {
 		live = true;
@@ -480,6 +481,7 @@
 			step={field.type === 'number' ? 'any' : undefined}
 			min={limits[i]?.min}
 			max={limits[i]?.max}
+			onfocus={field.type === 'date' ? () => (today = localDay()) : undefined}
 			spellcheck={VERBATIM.includes(field.type) ? 'false' : undefined}
 			autocapitalize={VERBATIM.includes(field.type) ? 'none' : undefined}
 			placeholder={field.placeholder || undefined}
@@ -833,7 +835,7 @@
 	}
 	/* Hover only where typing is possible: the edge one step darker. */
 	@media (hover: hover) {
-		:where(.so-form__field, .so-form__upload) > .so-form__control:where(:hover:not([readonly], :disabled, [aria-invalid='true'])) {
+		:where(.so-form__field, .so-form__upload, .so-form__hinted) > .so-form__control:where(:hover:not([readonly], :disabled, [aria-invalid='true'])) {
 			border-color: var(--so-form-edge-hover);
 		}
 	}
@@ -843,7 +845,7 @@
 		outline-offset: 2px;
 	}
 	/* Read-only (a dropdown disabled) while its message sends: a raised fill, the words still at full strength. */
-	:where(.so-form__field, .so-form__upload) > .so-form__control:where([readonly], :disabled) {
+	:where(.so-form__field, .so-form__upload, .so-form__hinted) > .so-form__control:where([readonly], :disabled) {
 		background-color: var(--so-form-raised);
 		opacity: 1;
 	}
