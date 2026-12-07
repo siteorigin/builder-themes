@@ -209,7 +209,7 @@ Bar: 8
 
 | Family | Status | Score | Rounds | Send-backs | Distinctness | Commit | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| shell | pending | | | | | | |
+| shell | done | 8.5 | 3 (5.0, 8.0, 8.5) | 0 | distinct (header, footer) | 66ee234 | Foundation the weakest host; nameplate focus ring in captures is a harness artifact |
 | hero | pending | | | | | | |
 | intro | pending | | | | | | |
 | logos | pending | | | | | | |
