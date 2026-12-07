@@ -212,19 +212,19 @@ Bar: 8
 | shell | done | 8.5 | 3 (5.0, 8.0, 8.5) | 0 | distinct (header, footer) | 66ee234 | Foundation the weakest host; nameplate focus ring in captures is a harness artifact |
 | hero | done | 8.0 | 3 (7.2, 7.7, 8.0) | 1 (hero.centered: restyle, then distinct) | distinct (centered, split, screenshot) | 1f0de50, ec0c77e, 8676f73 | Captures show the no-picture layouts; hero.screenshot outline is the shared contract |
 | intro | done | 8.0 | 3, with hero | 0 | distinct | 1f0de50 | Section front with a start rail |
-| logos | pending | | | | | | |
+| logos | done | 8.0 | 3 with batch 2 (5.0, 7.6, 8.0) | 0 | distinct (strip) | ab1620d, ee79c83 | Stockist rail; reviewer asked to frame stockists as fictional: refused (house decision) |
 | features | done | 8.3 | 3 (6.9, 7.8, 8.3) | 0 | distinct (grid, bento, alternating) | dc23ae7 | |
 | content | pending | | | | | | |
-| tabs | pending | | | | | | |
-| stats | pending | | | | | | |
-| testimonials | pending | | | | | | |
+| tabs | done | 8.0 | 3 with batch 2 | 0 | distinct (showcase) | ab1620d, ee79c83 | Two-column phone tabs from four tabs |
+| stats | done | 8.0 | 3 with batch 2 | 0 | distinct (row) | ab1620d, ee79c83 | Ledger |
+| testimonials | done | 8.0 | 3 with batch 2 | 0 | distinct (grid) | ab1620d, ee79c83 | Letters; fictional framing refused (house decision) |
 | team | pending | | | | | | |
 | pricing | pending | | | | | | |
 | data | pending | | | | | | |
 | faq | pending | | | | | | |
 | blog | pending | | | | | | |
 | media | pending | | | | | | |
-| cta | pending | | | | | | |
+| cta | done | 8.0 | 3 with batch 2 | 1 (cta.banner: restyle, default moved to the start-aligned notice, then distinct) | distinct (banner) | ab1620d, ee79c83 | Default action links to an email address so it renders without a site page |
 | contact | pending | | | | | | |
 | site | pending | | | | | | |
 | shop | pending | | | | | | |
