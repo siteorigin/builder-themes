@@ -19,7 +19,7 @@
 		"siteName": {
 			"type": "string",
 			"label": "Site name",
-			"default": "Site name",
+			"default": "The Lantern Review",
 			"sampleDefault": true
 		},
 		"logo": {

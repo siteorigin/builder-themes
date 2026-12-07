@@ -26,7 +26,7 @@
 	import { fillParts, visitorHome, visitorSearch, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
-		siteName = 'Site name',
+		siteName = 'The Lantern Review',
 		logo = { src: null, alt: '' },
 		showSiteName = true,
 		logoSize = 'medium',
@@ -70,11 +70,21 @@
 
 	// A link marked to show under the link above joins the submenu of the nearest top-level link before it; one with
 	// none before it stays at the top level.
+	// A link has to have words to be named, so one whose label is blank is left out; links under it move up a level.
 	const groups = $derived.by(() => {
 		const out = [];
+		let parentShown = false;
 		for (const item of Array.isArray(links) ? links : []) {
-			if (item?.sub === true && out.length) out[out.length - 1].children.push(item);
-			else out.push({ item, children: [] });
+			const sub = item?.sub === true;
+			if (!has(item?.label)) {
+				if (!sub) parentShown = false;
+				continue;
+			}
+			if (sub && parentShown && out.length) out[out.length - 1].children.push(item);
+			else {
+				out.push({ item, children: [] });
+				if (!sub) parentShown = true;
+			}
 		}
 		return out;
 	});
@@ -215,7 +225,7 @@
 	function publishOffset(el) {
 		const edge = el.getBoundingClientRect().top;
 		const notice = el.querySelector('.so-header__notice');
-		const navRow = el.querySelector('.so-header__nav');
+		const navRow = el.querySelector('.so-header__list');
 		const menuShown = menu ? getComputedStyle(menu).display !== 'none' : true;
 		const lifted = navRow && !menuShown ? navRow.getBoundingClientRect().top - edge : notice ? notice.getBoundingClientRect().bottom - edge : 0;
 		const lift = lifted > 0 ? lifted + 'px' : '';
@@ -384,6 +394,16 @@
 			<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
 			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
 				<span id={navNameId} hidden lang={textLang('mainNav')}>{text().mainNav}</span>
+				{#if ctaShown}
+					<SoLink
+						data-so-text={so_text?.('ctaLabel')}
+						link={ctaLink}
+						appearance={ctaStyle === 'secondary' ? 'secondary' : 'primary'}
+						data-siteorigin-event={ctaLink.event}
+						onclick={chose}
+						class={['so-header__cta', so_o?.action]}>{ctaLabel}</SoLink
+					>
+				{/if}
 				{#if groups.length}
 					<ul class="so-header__list">
 						{#each groups as { item, children } (item.id)}
@@ -419,16 +439,6 @@
 							{/if}
 						{/each}
 					</ul>
-				{/if}
-				{#if ctaShown}
-					<SoLink
-						data-so-text={so_text?.('ctaLabel')}
-						link={ctaLink}
-						appearance={ctaStyle === 'secondary' ? 'secondary' : 'primary'}
-						data-siteorigin-event={ctaLink.event}
-						onclick={chose}
-						class={['so-header__cta', so_o?.action]}>{ctaLabel}</SoLink
-					>
 				{/if}
 			</nav>
 		{/if}
@@ -489,6 +499,11 @@
 		line-height: var(--so-text-small-line-height);
 		text-align: center;
 		text-wrap: balance;
+		/* A light strip even under a dark header: its links and focus ring take the light ground's colours. */
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		padding-inline: max(var(--so-container-gutter), calc((100% - 64ch) / 2));
 	}
 	:where(.so-header__notice) :global(.so-header__notice-link) {
 		margin-inline-start: 0.5em;
@@ -529,13 +544,25 @@
 		color: inherit;
 		text-decoration: none;
 	}
+	/* Its focus ring sits just inside the link, clear of the page's top edge and the hairline. */
+	.so-header__brand:where(:focus-visible) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: calc(-1 * var(--so-space-2xs));
+	}
 	.so-header__name {
-		font-family: var(--so-font-display);
+		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
-		font-weight: 700;
-		line-height: 1.05;
-		letter-spacing: var(--so-text-h1-tracking);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
 		overflow-wrap: anywhere;
+		text-decoration-thickness: 0.05em;
+		text-underline-offset: 0.12em;
+	}
+	@media (hover: hover) {
+		.so-header__name:where(.so-header__brand:hover > *) {
+			text-decoration-line: underline;
+		}
 	}
 	:where(.so-header__brand--small) :global(.so-header__logo) {
 		height: 28px;
@@ -559,7 +586,7 @@
 		min-height: 44px;
 		color: inherit;
 		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-button-size);
+		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
@@ -617,12 +644,13 @@
 		flex-wrap: wrap;
 		align-items: center;
 	}
-	.so-header__sub-toggle {
+	.so-header__sub-toggle:where(:not([hidden])) {
 		display: inline-grid;
+	}
+	.so-header__sub-toggle {
 		place-items: center;
 		min-width: 44px;
 		min-height: 44px;
-		margin-inline: calc(-1 * var(--so-space-xs)) calc(-1 * var(--so-space-md));
 		padding: 0;
 		border: 0;
 		background: none;
@@ -645,10 +673,7 @@
 		list-style: none;
 	}
 
-	/* The action: the masthead's one button, at the end of the navigation row. */
-	:where(.so-header__nav) :global(.so-header__cta) {
-		white-space: nowrap;
-	}
+	/* The action: the masthead's one button, at the end of the nameplate's row on a wide screen. */
 
 	/* Below desktop width: the nameplate beside the Menu button; the navigation opens under them as a list of rows. */
 	@media (max-width: 1023.98px) {
@@ -677,39 +702,72 @@
 		.so-header__sub-toggle {
 			min-width: 44px;
 		}
+		/* In the open menu the action leads, full width, its label free to wrap. */
 		:where(.so-header__nav) :global(.so-header__cta) {
 			width: 100%;
-			margin-block-start: var(--so-space-md);
+			max-width: 100%;
+			margin-block: var(--so-space-sm) var(--so-space-md);
+			white-space: normal;
 		}
 	}
 
 	@media (min-width: 768px) {
 		.so-header__name {
+			font-family: var(--so-text-h2-family);
 			font-size: var(--so-text-h2-size);
+			font-weight: var(--so-text-h2-weight);
+			line-height: var(--so-text-h2-line-height);
+			letter-spacing: var(--so-text-h2-tracking);
 		}
 	}
 
-	/* Desktop: the nameplate on its own row, the navigation and the action on the row beneath. */
+	/* Desktop: the nameplate with search and the action at its end, the section navigation on the row beneath. The
+	 * navigation shares the masthead's grid, so its action can sit on the nameplate's row while its links fill the
+	 * second; its own box lets clicks through to the nameplate it overlaps. */
 	@media (min-width: 1024px) {
 		.so-header__brand {
 			padding-block: var(--so-space-xl) var(--so-space-sm);
 		}
 		.so-header__name {
+			font-family: var(--so-text-h1-family);
 			font-size: var(--so-text-h1-size);
+			font-weight: var(--so-text-h1-weight);
+			line-height: var(--so-text-h1-line-height);
+			letter-spacing: var(--so-text-h1-tracking);
 		}
 		.so-header__nav {
-			display: flex;
-			align-items: center;
-			gap: var(--so-space-lg);
-			padding-block: var(--so-space-2xs);
+			grid-column: 1 / -1;
+			grid-row: 1 / span 2;
+			display: grid;
+			grid-template-columns: subgrid;
+			grid-template-rows: subgrid;
+			pointer-events: none;
 		}
 		.so-header__list {
+			grid-column: 1 / -1;
+			grid-row: 2;
 			display: flex;
 			flex-wrap: wrap;
 			column-gap: var(--so-space-lg);
+			padding-block: var(--so-space-2xs);
+			pointer-events: auto;
+		}
+		/* Search and the action centre on the nameplate's words, not on its padded box. */
+		.so-header__search {
+			margin-block-start: calc(var(--so-space-xl) - var(--so-space-sm));
 		}
 		:where(.so-header__nav) :global(.so-header__cta) {
-			margin-inline-start: auto;
+			grid-column: -2;
+			grid-row: 1;
+			justify-self: end;
+			align-self: center;
+			margin-block-start: calc(var(--so-space-xl) - var(--so-space-sm));
+			white-space: nowrap;
+			pointer-events: auto;
+		}
+		/* With a submenu, the chevron button narrows on a fine pointer; a coarse one keeps 44 px. */
+		.so-header__sub-toggle {
+			min-width: 28px;
 		}
 		/* A submenu drops below its link as the one floating surface: opaque paper, a hairline and the faint shadow. */
 		.so-header__sub {
@@ -731,16 +789,43 @@
 			display: flex;
 			padding-inline: var(--so-space-md);
 		}
-		/* Until the script starts, a submenu opens under the pointer or the keyboard instead of lying open. */
+		:where(.so-header__group:not(:has(> a)) > .so-header__sub-toggle[hidden] ~ .so-header__sub) :global(.so-header__link) {
+			padding-inline: 0;
+		}
+		/* Until the script starts, a submenu opens under the keyboard or the pointer instead of lying open; once it
+		 * runs, the button alone opens it, so what shows is always what works. */
 		.so-header__sub:where(.so-header__sub-toggle[hidden] ~ *) {
 			display: none;
 		}
-	}
-	@media (min-width: 1024px) and (hover: hover) {
-		.so-header__sub:where(.so-header__group:hover > *) {
+		.so-header__sub:where(.so-header__group:has(> a):focus-within > .so-header__sub-toggle[hidden] ~ *) {
 			display: block;
 		}
-		.so-header__sub:where(.so-header__group:focus-within > *) {
+		/* A link with nowhere to go has no way in from the keyboard until the script starts, so until then the links
+		 * under it sit in the row after it. */
+		.so-header__sub:where(.so-header__group:not(:has(> a)) > .so-header__sub-toggle[hidden] ~ *) {
+			position: static;
+			display: flex;
+			flex-wrap: wrap;
+			column-gap: var(--so-space-lg);
+			min-width: 0;
+			margin-inline-start: var(--so-space-lg);
+			padding: 0;
+			border: 0;
+			background: none;
+			box-shadow: none;
+			color: inherit;
+			--so-surface-ink: inherit;
+			--so-surface-ink-text: inherit;
+			--so-surface-ink-hover: inherit;
+		}
+	}
+	@media (min-width: 1024px) and (pointer: coarse) {
+		.so-header__sub-toggle {
+			min-width: 44px;
+		}
+	}
+	@media (min-width: 1024px) and (hover: hover) {
+		.so-header__sub:where(.so-header__group:has(> a):hover > .so-header__sub-toggle[hidden] ~ *) {
 			display: block;
 		}
 	}

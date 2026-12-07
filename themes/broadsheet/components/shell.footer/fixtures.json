@@ -17,7 +17,7 @@
 				},
 				{
 					"id": "l2",
-					"label": "Services",
+					"label": "Essays",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/services"
@@ -26,7 +26,7 @@
 				},
 				{
 					"id": "l3",
-					"label": "Work",
+					"label": "Archive",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/work"
@@ -135,7 +135,7 @@
 				{
 					"id": "s1",
 					"icon": "instagram",
-					"label": "Site name on Instagram",
+					"label": "The Lantern Review on Instagram",
 					"link": {
 						"type": "url",
 						"target": "https://www.instagram.com/"
@@ -144,7 +144,7 @@
 				{
 					"id": "s2",
 					"icon": "facebook",
-					"label": "Site name on Facebook",
+					"label": "The Lantern Review on Facebook",
 					"link": {
 						"type": "url",
 						"target": "https://www.facebook.com/"
@@ -153,7 +153,7 @@
 				{
 					"id": "s3",
 					"icon": "linkedin",
-					"label": "Site name on LinkedIn",
+					"label": "The Lantern Review on LinkedIn",
 					"link": {
 						"type": "url",
 						"target": "https://www.linkedin.com/"
@@ -178,7 +178,7 @@
 				},
 				{
 					"id": "l2",
-					"label": "Services",
+					"label": "Essays",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/services"
@@ -224,7 +224,7 @@
 				},
 				{
 					"id": "l2",
-					"label": "Services",
+					"label": "Essays",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/services"
@@ -233,7 +233,7 @@
 				},
 				{
 					"id": "l3",
-					"label": "Work",
+					"label": "Archive",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/work"
@@ -383,7 +383,7 @@
 				{
 					"id": "s1",
 					"icon": "instagram",
-					"label": "Site name on Instagram",
+					"label": "The Lantern Review on Instagram",
 					"link": {
 						"type": "url",
 						"target": "https://www.instagram.com/"

@@ -17,8 +17,8 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		siteName = 'Site name',
-		tagline = 'A line about what this site is for.',
+		siteName = 'The Lantern Review',
+		tagline = 'A quarterly of essays on work, place and public life.',
 		linksHeading = 'Explore',
 		links2Heading = '',
 		links3Heading = '',
@@ -26,7 +26,7 @@
 		links = [],
 		contactHeading = 'Contact',
 		contact,
-		copyright = `© ${new Date().getFullYear()} Site name. All rights reserved.`,
+		copyright = `© ${new Date().getFullYear()} The Lantern Review. All rights reserved.`,
 		legal = [],
 		social = [],
 		variant_tone = 'default',
@@ -43,6 +43,9 @@
 	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && (link.href.length > 1 && link.href.endsWith('/') ? link.href.slice(0, -1) : link.href) === current;
 
 	const oneRow = $derived(variant_layout === 'minimal');
+	// A link has to have words to be named, so one whose label is blank is left out, and a group left empty goes too.
+	const contactShown = $derived((Array.isArray(contact) ? contact : []).filter((item) => has(item?.label)));
+	const legalShown = $derived((Array.isArray(legal) ? legal : []).filter((item) => has(item?.label)));
 	/**
 	 * The columns of page links: each one that has links, in order, under its heading and named by it for screen
 	 * readers (by its number while it has none). A link with no column of its own is in the first. One row is a single
@@ -55,7 +58,8 @@
 			{ key: '3', heading: links3Heading, name: 'Links, column 3' },
 			{ key: '4', heading: links4Heading, name: 'Links, column 4' }
 		];
-		const items = Array.isArray(links) ? links : [];
+		// A link has to have words to be named, so one whose label is blank is left out.
+		const items = (Array.isArray(links) ? links : []).filter((item) => has(item?.label));
 		if (oneRow) return items.length ? [{ ...all[0], items }] : [];
 		const columnOf = (item) => (all.some((c) => c.key === item.column) ? item.column : '1');
 		return all.map((c) => ({ ...c, items: items.filter((item) => columnOf(item) === c.key) })).filter((c) => c.items.length);
@@ -96,11 +100,11 @@
 				</ul>
 			</nav>
 		{/each}
-		{#if has(contact) && !oneRow}
-			<div class="footer__column">
+		{#if contactShown.length && !oneRow}
+			<div class="footer__column footer__column--contact">
 				{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
 				<ul class="footer__list">
-					{#each contact as item (item.id)}
+					{#each contactShown as item (item.id)}
 						<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 					{/each}
 				</ul>
@@ -109,9 +113,9 @@
 	</div>
 	<div class="footer__imprint">
 			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
-			{#if has(legal)}
+			{#if legalShown.length}
 				<ul class="footer__legal">
-					{#each legal as item (item.id)}
+					{#each legalShown as item (item.id)}
 						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 					{/each}
 				</ul>
@@ -164,7 +168,7 @@
 		margin: 0;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h3-size);
-		font-weight: 700;
+		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
 		overflow-wrap: anywhere;
@@ -225,7 +229,7 @@
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-small-line-height);
 		text-decoration: none;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	:where(.footer__inner) :global(.footer__link:where([aria-current='page'])) {
 		text-decoration: underline;
@@ -268,17 +272,52 @@
 		text-decoration: none;
 	}
 
-	/* Tablet: the name across the top, the columns side by side under it, parted by rules. */
-	@media (min-width: 768px) {
+	/* Phone: link columns pair up under the name; the contact details take a whole row, and so does a link column left
+	 * alone in its row, at the end or before the contact details. */
+	@media (max-width: 767.98px) {
+		.footer__column:where(:nth-child(even):last-child, :nth-child(even):has(+ .footer__column--contact), .footer__column--contact) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	/* Tablet: up to two groups sit in one row beside the name; three or more go under it, three to a row. A rule
+	 * parts a column from the one before it in its row, never from nothing. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
 		.footer__inner {
-			grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 		.footer__column {
 			padding-inline-start: var(--so-space-lg);
 			border-inline-start: var(--footer-rule);
 		}
+		.footer__column:where(:nth-child(3n + 2)) {
+			padding-inline-start: 0;
+			border-inline-start: 0;
+		}
+		.footer__inner:where(:not(:has(> :nth-child(4)))) {
+			grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+		}
+		.footer__inner:where(:not(:has(> :nth-child(3)))) {
+			grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+		}
+		.footer__inner:where(:not(:has(> :nth-child(2)))) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.footer__masthead:where(.footer__inner:not(:has(> :nth-child(4))) > *) {
+			grid-column: auto;
+		}
+		.footer__column:where(.footer__inner:not(:has(> :nth-child(4))) > *) {
+			padding-inline-start: var(--so-space-lg);
+			border-inline-start: var(--footer-rule);
+		}
+	}
+	@media (min-width: 768px) {
 		.footer__name {
+			font-family: var(--so-text-h2-family);
 			font-size: var(--so-text-h2-size);
+			font-weight: var(--so-text-h2-weight);
+			line-height: var(--so-text-h2-line-height);
+			letter-spacing: var(--so-text-h2-tracking);
 		}
 	}
 
@@ -294,6 +333,17 @@
 		.footer__column {
 			grid-row: 1;
 			grid-column: auto;
+		}
+		.footer__column {
+			padding-inline-start: var(--so-space-lg);
+			border-inline-start: var(--footer-rule);
+		}
+		:where(.footer__list) :global(.footer__link) {
+			overflow-wrap: break-word;
+		}
+		/* With four groups or more the name's column is narrow, so the name balances its lines. */
+		.footer__name:where(.footer__inner:has(> :nth-child(5)) *) {
+			text-wrap: balance;
 		}
 	}
 

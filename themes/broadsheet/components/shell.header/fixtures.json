@@ -12,7 +12,7 @@
 				},
 				{
 					"id": "n2",
-					"label": "Services",
+					"label": "Essays",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/services"
@@ -20,7 +20,7 @@
 				},
 				{
 					"id": "n3",
-					"label": "First service",
+					"label": "Long reads",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/services/first"
@@ -29,7 +29,7 @@
 				},
 				{
 					"id": "n4",
-					"label": "Second service",
+					"label": "Reviews",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/services/second"
@@ -38,7 +38,7 @@
 				},
 				{
 					"id": "n5",
-					"label": "Third service",
+					"label": "Letters",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/services/third"
@@ -47,7 +47,7 @@
 				},
 				{
 					"id": "n6",
-					"label": "Work",
+					"label": "Archive",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/work"
@@ -62,7 +62,7 @@
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Subscribe",
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/action"
@@ -122,7 +122,7 @@
 				},
 				{
 					"id": "n2",
-					"label": "Services",
+					"label": "Essays",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/services"
@@ -139,7 +139,7 @@
 				},
 				{
 					"id": "n4",
-					"label": "Another service",
+					"label": "Interviews",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/services/another"
@@ -159,8 +159,8 @@
 	},
 	"notice": {
 		"props": {
-			"notice": "A short notice shown on every page, such as a closure or new opening hours.",
-			"noticeLabel": "More details",
+			"notice": "The winter issue is out: twelve essays on the work of repair.",
+			"noticeLabel": "Read the issue",
 			"noticeLink": {
 				"type": "url",
 				"target": "https://example.com/notice"
@@ -183,7 +183,7 @@
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Subscribe",
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/action"
@@ -268,7 +268,7 @@
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Subscribe",
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/action"
@@ -278,7 +278,7 @@
 	},
 	"action-only": {
 		"props": {
-			"ctaLabel": "Main action",
+			"ctaLabel": "Subscribe",
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/action"
@@ -421,7 +421,7 @@
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Subscribe",
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/action"
@@ -443,7 +443,7 @@
 				},
 				{
 					"id": "n2",
-					"label": "Services",
+					"label": "Essays",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/services"
@@ -451,7 +451,7 @@
 				},
 				{
 					"id": "n3",
-					"label": "First service",
+					"label": "Long reads",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/services/first"
@@ -467,7 +467,7 @@
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Subscribe",
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/action"
