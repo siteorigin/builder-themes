@@ -14,8 +14,9 @@ import { componentOf } from './helpers/contract';
 const themeClasses = new Set(THEMES.flatMap((t) => [...classesIn(t.baseCss)]));
 
 describe('the theme contract', () => {
-  it('is taken from Foundation: its tokens are the core tokens, and its stylesheet styles every core class', () => {
-    expect(FOUNDATION_TOKENS.map((t) => t.id).sort()).toEqual([...CORE_TOKEN_IDS].sort());
+  it('is taken from Foundation: its tokens are the core tokens and its own Heading 4, and its stylesheet styles every core class', () => {
+    // Heading 4 styles subheadings inside Foundation's own rich text, which no component reads: a theme need not define it.
+    expect(FOUNDATION_TOKENS.map((t) => t.id).sort()).toEqual([...CORE_TOKEN_IDS, 'text.h4'].sort());
     const styled = classesIn(FOUNDATION_BASE_CSS);
     expect(CORE_CLASSES.filter((c) => !styled.has(c))).toEqual([]);
     expect(new Set(CORE_CLASSES).size).toBe(CORE_CLASSES.length);

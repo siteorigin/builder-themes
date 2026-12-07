@@ -212,6 +212,7 @@ its type from the text style tokens (`--so-text-h2-family`, `-size`, `-line-heig
 | Page title       | `text.h1`      | 40 to 60 px | 1.08 – 1.12 | −0.02 em   |
 | Section title    | `text.h2`      | 30 to 44 px | 1.12 – 1.20 | −0.02 em   |
 | Card / row title | `text.h3`      | 18 to 20 px | 1.3         | −0.015 em  |
+| Subheading in text | `text.h4` | 1.05 em of its text, in its text's font and case | its text's | its text's |
 | Lead             | `text.lead`    | 18 to 20 px | 1.5 – 1.6   | −0.01 em   |
 | Body             | `text.body`    | 16 px       | 1.5 – 1.65  | 0          |
 | Caption / meta   | `text.small`   | 13 to 14 px | 1.4 – 1.5   | 0          |
@@ -220,6 +221,8 @@ its type from the text style tokens (`--so-text-h2-family`, `-size`, `-line-heig
 
 Sizes above `text.body` are fluid (`clamp()`), stepping down so a 360 px phone keeps the
 hierarchy without a display line of one word.
+`text.h4` is Foundation's own, not a core token: the Heading 4 an author writes inside rich
+text, sized in em so it stays a step above whatever text it sits in.
 
 - **Weights [Theme, Component].** Skip adjacent weights. Body 400, interactive labels 500,
   titles 600; a variable display face may sit between (Foundation's 480). Never more than three

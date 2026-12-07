@@ -30,6 +30,14 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
   { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.5rem + 2.8vw, 3.6rem)', lineHeight: '1.08', weight: 480, tracking: '-0.02em' } },
   { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.85rem, 1.35rem + 1.7vw, 2.7rem)', lineHeight: '1.12', weight: 480, tracking: '-0.015em' } },
   { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: body, size: '1.2rem', lineHeight: '1.35', weight: 600, tracking: '-0.01em' } },
+  // A subheading inside text (posts, text blocks): a step above the text around it, so its size is in em, and its
+  // font, leading, spacing and case are the surrounding text's until a site sets its own.
+  {
+    id: 'text.h4',
+    label: 'Heading 4',
+    group: 'text',
+    value: { family: 'inherit', size: '1.05em', lineHeight: 'inherit', weight: 600, tracking: 'inherit', transform: 'inherit' }
+  },
   { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.08rem, 1rem + 0.35vw, 1.25rem)', lineHeight: '1.6', weight: 400, tracking: '-0.005em' } },
   { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1rem', lineHeight: '1.625', weight: 400, tracking: '-0.011em' } },
   { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '0.875rem', lineHeight: '1.5', weight: 400, tracking: '0em' } },
