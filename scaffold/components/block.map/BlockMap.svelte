@@ -10,6 +10,7 @@
 	 */
 	import { has } from '../runtime/util.js';
 	import MapFrame from '../runtime/MapFrame.svelte';
+	import { readMap } from '../runtime/map.js';
 
 	let {
 		provider = 'openstreetmap',
@@ -26,9 +27,12 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	// Settings with nothing to load show nothing to visitors, caption and tone's box included; Edit keeps the box and its note.
+	const empty = $derived(!readMap({ provider, address, latitude, longitude }));
 </script>
 
-<figure class={['map-block', `map-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<figure class={['map-block', `map-block--tone-${variant_tone}`, empty && `map-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<MapFrame {provider} {address} {latitude} {longitude} {title} />
 	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class="map-block__caption">{caption}</figcaption>{/if}
 </figure>
@@ -51,5 +55,10 @@
 	:where(.map-block--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
+	   placement's own layout would otherwise bring the box back. */
+	:global(html:not([data-so-editing])) .map-block--empty {
+		display: none !important;
 	}
 </style>
