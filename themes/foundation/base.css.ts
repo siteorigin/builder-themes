@@ -18,19 +18,26 @@ const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '
 const SURFACES = `:where(
   [class*='--tone-'], .so-surface,
   .so-form, .so-overlay
-) { --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; --so-table-pin-fill: initial; }
+) {
+  --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; --so-table-pin-fill: initial;
+  --so-surface-ink-secondary: initial; --so-surface-ink-secondary-edge: initial;
+}
 :where(${ends('--tone-muted')}) { --so-table-pin-fill: var(--so-color-surface-alt); }
 :where(${ends('--tone-inverse')}) {
   --so-surface-ink: var(--so-color-on-inverse);
   --so-surface-ink-text: var(--so-color-inverse);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
   --so-table-pin-fill: var(--so-color-inverse);
+  --so-surface-ink-secondary: currentColor;
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 }
 :where(${ends('--tone-brand')}) {
   --so-surface-ink: var(--so-color-on-brand);
   --so-surface-ink-text: var(--so-color-brand-strong);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
   --so-table-pin-fill: var(--so-color-brand);
+  --so-surface-ink-secondary: currentColor;
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 }`;
 
 
@@ -286,8 +293,17 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong)); box-shadow: var(--so-shadow-sm);
 }
 :is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
-/* Strong enough to read as the button's edge (about 3:1 against the page), quieter than the label. */
-.so-btn--secondary { border-color: color-mix(in srgb, currentColor 52%, transparent); }
+/* Site styles > Buttons: the secondary button's text, edge and edge width. Untouched, its text is the text around it and
+   its edge a softer shade of that (about 3:1 against the page), quieter than the label. On a dark or brand ground the
+   colours drawn on it (--so-surface-ink-secondary and its edge) follow the text there instead, so a colour chosen for
+   the light page never goes unread. Inspector colours (--so-btn-fg) win over both. A heavier edge takes its extra width
+   out of the padding, so the button stays the size of a primary one beside it. */
+.so-btn--secondary {
+  color: var(--so-btn-fg, var(--so-surface-ink-secondary, var(--so-color-button-secondary)));
+  border-width: var(--so-space-button-secondary-edge);
+  border-color: var(--so-surface-ink-secondary-edge, var(--so-color-button-secondary-edge));
+  padding: max(0px, calc(0.7em + 1px - var(--so-space-button-secondary-edge))) max(0px, calc(1.35em + 1px - var(--so-space-button-secondary-edge)));
+}
 /* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. */
 :is(a, button).so-btn--secondary:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }

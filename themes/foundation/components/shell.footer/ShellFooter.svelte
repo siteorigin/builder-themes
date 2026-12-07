@@ -121,6 +121,8 @@
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		padding-block: var(--so-space-section) var(--so-space-xl);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-inverse);
@@ -130,6 +132,8 @@
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
 		background: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}

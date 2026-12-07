@@ -682,6 +682,8 @@
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
 		position: relative;
 		z-index: 50;
 		border-block-end: 1px solid color-mix(in srgb, var(--so-color-border) 70%, transparent);
@@ -716,6 +718,8 @@
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		border-color: transparent;
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);

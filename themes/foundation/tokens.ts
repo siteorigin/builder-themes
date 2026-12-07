@@ -20,6 +20,22 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
   { id: 'color.focus', label: 'Keyboard focus outline', group: 'color', value: '#2f6fed' },
   { id: 'color.error', label: 'Errors', group: 'color', value: '#b3261e' },
   { id: 'color.error-on-inverse', label: 'Errors on dark sections', group: 'color', value: '#ff8a80' },
+  // The secondary (outlined) button: its text follows the text around it, and its edge is a softer shade of that text,
+  // until a site gives them colours of their own. On dark and brand grounds it always follows the text there.
+  {
+    id: 'color.button-secondary',
+    label: 'Secondary button',
+    group: 'color',
+    value: 'currentColor',
+    description: 'The text of every secondary (outlined) button. Follows the text around it until it is given a color.'
+  },
+  {
+    id: 'color.button-secondary-edge',
+    label: 'Secondary button edge',
+    group: 'color',
+    value: 'color-mix(in srgb, currentColor 52%, transparent)',
+    description: "The edge of every secondary button. A softer shade of the button's text until it is given a color."
+  },
 
   // Font families
   { id: 'font.body', label: 'Body font', group: 'font', value: "'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif" },
@@ -78,6 +94,13 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
     group: 'radius',
     value: { token: 'radius.pill' },
     description: 'The corners of every button the theme draws. Follows Pill until it is given a value of its own.'
+  },
+  {
+    id: 'space.button-secondary-edge',
+    label: 'Secondary button edge width',
+    group: 'space',
+    value: '1px',
+    description: 'How thick the edge of every secondary button is. The button keeps its size: its padding gives way.'
   },
 
   // Borders and shadows

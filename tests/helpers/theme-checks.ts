@@ -14,6 +14,7 @@ import type { ThemePack } from '@catalogue/pack';
 import { toRichText } from '@shared/richtext';
 import { sampleDefaultProblem } from '@shared/sample-defaults';
 import { evaluatePairs, isFailing } from '@shared/contrast';
+import { followedText } from '@shared/styles';
 import { formRefusesClashes, formRefusesUnchoosable, isFormContract, namesFormFields, offersFormChoices, readsFormServices } from '@shared/form-contract';
 import { createStarterState } from '@catalogue/starters';
 import { applyOperations } from '@engine/apply';
@@ -138,13 +139,19 @@ export function patternProblems(themeId: string, patterns: readonly Pattern[]): 
   );
 }
 
-/** Contrast pairs that fail, or cannot be read, with these overrides over the theme's tokens. */
+/**
+ * Contrast pairs that fail, or cannot be read, with these overrides over the theme's tokens. A colour that follows the
+ * text around it (currentColor, as Foundation's secondary button has until a site colours it) has nothing of its own to
+ * measure: the text pairs check that text.
+ */
 function unreadable(pack: ThemePack, overrides: Record<string, string>): string[] {
   const results = evaluatePairs(pack.tokens, pack.contrastPairs ?? [], undefined, overrides);
+  const tokens = pack.tokens.map((t) => (Object.hasOwn(overrides, t.id) ? { ...t, value: overrides[t.id] } : t));
+  const followsText = (id: string) => /currentcolor/i.test(followedText(tokens, id));
   return [
     ...(results.length ? [] : ['has no contrast pairs to read']),
     ...results.filter(isFailing).map((f) => `${f.pair.use} (${f.fg} on ${f.bg}) reads ${f.ratio.toFixed(2)}, needs ${f.min}`),
-    ...results.filter((x) => x.status === 'unknown').map((x) => `the ${x.pair.id} pair cannot be read`)
+    ...results.filter((x) => x.status === 'unknown' && !followsText(x.pair.fg)).map((x) => `the ${x.pair.id} pair cannot be read`)
   ];
 }
 

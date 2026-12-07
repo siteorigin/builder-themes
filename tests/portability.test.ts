@@ -14,9 +14,10 @@ import { componentOf } from './helpers/contract';
 const themeClasses = new Set(THEMES.flatMap((t) => [...classesIn(t.baseCss)]));
 
 describe('the theme contract', () => {
-  it('is taken from Foundation: its tokens are the core tokens and its own Heading 4, and its stylesheet styles every core class', () => {
-    // Heading 4 styles subheadings inside Foundation's own rich text, which no component reads: a theme need not define it.
-    expect(FOUNDATION_TOKENS.map((t) => t.id).sort()).toEqual([...CORE_TOKEN_IDS, 'text.h4'].sort());
+  it('is taken from Foundation: its tokens are the core tokens, its own Heading 4 and its secondary button, and its stylesheet styles every core class', () => {
+    // Heading 4 styles subheadings inside Foundation's own rich text, and the secondary button's colours and edge style
+    // its own .so-btn--secondary, which no component reads: a theme need not define them.
+    expect(FOUNDATION_TOKENS.map((t) => t.id).sort()).toEqual([...CORE_TOKEN_IDS, 'text.h4', 'color.button-secondary', 'color.button-secondary-edge', 'space.button-secondary-edge'].sort());
     const styled = classesIn(FOUNDATION_BASE_CSS);
     expect(CORE_CLASSES.filter((c) => !styled.has(c))).toEqual([]);
     expect(new Set(CORE_CLASSES).size).toBe(CORE_CLASSES.length);
@@ -28,6 +29,31 @@ describe('the theme contract', () => {
 
   it.each(THEMES.map((t) => [t.id, t] as const))("%s's components rely only on the core tokens and classes", (_id, theme) => {
     const problems = theme.components.flatMap((c) => componentPortabilityProblems(c, themeClasses).map((p) => `${c.componentId}: ${p}`));
+    expect(problems).toEqual([]);
+  });
+});
+
+describe('a secondary button, on any ground', () => {
+  it("takes Foundation's site-wide colours and edge, and the text around it on dark and brand grounds", () => {
+    const rule = /\.so-btn--secondary \{[^}]*\}/.exec(FOUNDATION_BASE_CSS)?.[0] ?? '';
+    expect(rule).toContain('color: var(--so-btn-fg, var(--so-surface-ink-secondary, var(--so-color-button-secondary)));');
+    expect(rule).toContain('border-color: var(--so-surface-ink-secondary-edge, var(--so-color-button-secondary-edge));');
+    expect(rule).toContain('border-width: var(--so-space-button-secondary-edge);');
+    for (const tone of ['inverse', 'brand'])
+      expect(FOUNDATION_BASE_CSS, tone).toMatch(new RegExp(`--tone-${tone} '\\]\\)\\) \\{[^}]*--so-surface-ink-secondary: currentColor;[^}]*--so-surface-ink-secondary-edge: color-mix\\(in srgb, currentColor 52%, transparent\\);`));
+    // Any other section or light card starts afresh, with the site's colours.
+    expect(FOUNDATION_BASE_CSS).toMatch(/\.so-surface,[^{]*\{[^}]*--so-surface-ink-secondary: initial; --so-surface-ink-secondary-edge: initial;/);
+  });
+
+  it.each(THEMES.map((t) => [t.id, t] as const))('%s: every ground that sets its own ink sets the secondary button’s too', (_id, theme) => {
+    // A dark header, footer or panel that sets --so-surface-ink without the secondary button's pair would draw a
+    // secondary button in the light page's colours on it.
+    const problems = theme.components.flatMap((c) =>
+      [...(c.source ?? '').matchAll(/\{[^{}]*\}/g)]
+        .map((m) => m[0])
+        .filter((block) => /--so-surface-ink:/.test(block) !== /--so-surface-ink-secondary:/.test(block) || /--so-surface-ink:/.test(block) !== /--so-surface-ink-secondary-edge:/.test(block))
+        .map((block) => `${c.componentId}: ${block.replace(/\s+/g, ' ').slice(0, 80)}`)
+    );
     expect(problems).toEqual([]);
   });
 });
