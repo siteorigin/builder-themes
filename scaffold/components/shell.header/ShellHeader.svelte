@@ -434,6 +434,9 @@
 		link={item.link}
 		appearance="plain"
 		aria-current={isCurrent(item.link) ? 'page' : undefined}
+		lang={item.lang}
+		hreflang={item.lang}
+		dir={item.dir}
 		data-siteorigin-event={item.link?.event}
 		onclick={item.link?.href ? chose : undefined}
 		class={['so-header__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink

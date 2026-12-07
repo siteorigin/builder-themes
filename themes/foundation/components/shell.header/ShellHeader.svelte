@@ -665,6 +665,9 @@
 		rel={relOf(item.link)}
 		data-siteorigin-event={item.link?.event}
 		aria-current={isCurrent(item.link) ? 'page' : undefined}
+		lang={item.lang}
+		hreflang={item.lang}
+		dir={item.dir}
 		onclick={href(item.link) ? chose : undefined}><span class="so-header__label" data-label={item.label}><span class="so-header__label-text">{item.label}</span></span></a
 	>
 {/snippet}
