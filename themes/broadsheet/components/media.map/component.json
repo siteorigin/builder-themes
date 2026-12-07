@@ -24,12 +24,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Visit",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Find us"
+			"default": "Two rooms above a hardware store",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,7 +68,8 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
+			"default": "Readers are welcome on Thursday afternoons from two until six. Ring the bell marked Review and come up the back stairs.",
+			"sampleDefault": true,
 			"multiline": true
 		},
 		"provider": {

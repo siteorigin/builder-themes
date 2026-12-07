@@ -1,17 +1,17 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"artist": "A longer line about the recording, such as the name of the series it belongs to",
+			"eyebrow": "Read aloud, from the winter issue’s lead essay",
+			"heading": "Read the opening of the lead essay of the winter issue, by the writer who spent a year on the river",
+			"lead": "Every essay in the winter issue is read aloud by the person who wrote it. Ruth Ainsley recorded hers at the kitchen table in Brockweir, with the window open. Open the transcript below for the first minutes of her reading, from the footbridge to the first willow.",
+			"title": "What the river keeps: four seasons on the lower Wye with the volunteers who rebuild its banks by hand",
+			"artist": "Ruth Ainsley, opening transcript, recorded at Brockweir in November",
 			"transcript": [
 				{
 					"type": "p",
 					"spans": [
 						{
-							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+							"text": "The river at Brockweir is lowest in October, and that is when the bank party goes down to it. There are eleven of them this year, and a dog, and between them they have spent something over two hundred winters on this stretch of water."
 						}
 					]
 				},
@@ -19,35 +19,26 @@
 					"type": "h3",
 					"spans": [
 						{
-							"text": "A subheading inside the text"
+							"text": "The footbridge"
 						}
 					]
 				},
 				{
-					"type": "ul",
-					"items": [
-						[
-							{
-								"text": "A first point in a list"
+					"type": "p",
+					"spans": [
+						{
+							"text": "They work from the footbridge downstream, a few yards a morning, laying willow along the bank where the spring floods took the soil away. "
+						},
+						{
+							"text": "Read the essay",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/essays/what-the-river-keeps"
 							}
-						],
-						[
-							{
-								"text": "A second point, a little longer than the first"
-							}
-						],
-						[
-							{
-								"text": "A third point with "
-							},
-							{
-								"text": "a link",
-								"link": {
-									"type": "url",
-									"target": "https://example.com/"
-								}
-							}
-						]
+						},
+						{
+							"text": " in the winter issue."
+						}
 					]
 				}
 			]
@@ -55,36 +46,88 @@
 	},
 	"recording": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"title": "A title for the recording",
-			"artist": "Who made it",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://example.com/what-the-river-keeps.mp3"
 			},
 			"transcript": [
 				{
 					"type": "p",
 					"spans": [
 						{
-							"text": "A sentence or two of what is said in the recording."
+							"text": "The river at Brockweir is lowest in October, and that is when the bank party goes down to it. There are eleven of them this year, and a dog."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "They work from the footbridge downstream, a few yards a morning, laying willow along the bank where the spring floods took the soil away."
 						}
 					]
 				}
 			],
-			"showDownload": true
+			"showDownload": true,
+			"heading": "Hear the lead essay, read by its writer",
+			"lead": "Every essay in the winter issue comes with a recording by the person who wrote it, for the walk to work or the washing-up.",
+			"artist": "Read by Ruth Ainsley, 41 minutes"
 		}
 	},
 	"no-recording": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
 			"title": "",
 			"artist": "",
 			"audio": {
 				"url": ""
 			},
-			"transcript": []
+			"transcript": [],
+			"lead": "Every essay in the winter issue is read aloud by the person who wrote it. The recordings go up here the week each essay is published."
+		}
+	},
+	"title-only": {
+		"props": {
+			"transcript": [],
+			"lead": "Ruth Ainsley has recorded the lead essay of the winter issue. Her reading goes up here the week the issue is published.",
+			"artist": "Ruth Ainsley"
+		}
+	},
+	"dark": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"soft": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"sermon": {
+		"props": {
+			"eyebrow": "Sunday sermons",
+			"heading": "Last Sunday at St Anne’s",
+			"lead": "Each week’s sermon, recorded in the church, for anyone who could not be there.",
+			"title": "On keeping the door open",
+			"artist": "The Revd Clare Morton, 18 minutes",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "There is a door at the back of this church that has not been locked in daylight for ninety years."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "Read the sermon"
 		}
 	}
 }

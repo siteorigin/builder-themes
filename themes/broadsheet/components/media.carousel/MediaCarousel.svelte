@@ -1,12 +1,16 @@
 <script>
 	/**
-	 * Carousel, plain: an eyebrow, a heading and supporting copy, then a row of slides, each a picture with an optional
-	 * caption and link. Its options (tone, and three, two or one slides at a time) are modifier classes for the theme to
-	 * design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Broadsheet's carousel, plates in a row: each slide a picture cropped square-cornered at 3:2 with its caption under it
+	 * in the label face, one at a time by default (or two or three at a time from tablet), and under the row a caption
+	 * row of its own: the count of the slides showing ("Slide 1 of 6") in small caps at the start and Previous and Next
+	 * at the end. One at a time, each slide is a spread from desktop: the picture across two parts and its caption in a
+	 * narrow rail beside it.
+	 * The kicker, headline and italic standfirst stand over the row on its start edge.
 	 *
-	 * The site's runtime Carousel draws the list that scrolls sideways, its Previous and Next buttons, the count of the
-	 * slides showing and the keyboard; the list is named by the heading. Each slide's width (and so how many show at
-	 * once) is the theme's to set: until it does, a slide is as wide as its picture.
+	 * Nothing moves until the reader asks: the site's runtime Carousel draws the list that scrolls sideways, its Previous
+	 * and Next buttons, the count and the keyboard (the arrow keys, Home and End on the list), and steps at once for a
+	 * visitor who asks for reduced motion; the list is named by the heading. Without scripts the slides wrap into rows,
+	 * and printed they stack. A slide with no picture keeps its frame: the picture is the slide, not an extra.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoCarousel from '../runtime/Carousel.svelte';
@@ -14,13 +18,20 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = '',
+		eyebrow = 'Where it was written',
+		heading = 'Six rooms behind the winter issue',
 		headingLevel = 'h2',
-		lead = '',
-		slides = [],
+		lead = 'We asked each writer for a picture of the place where their essay was finished. Most of them were not desks.',
+		slides = [
+			{ id: 'slide-1', image: { assetId: null, alt: '' }, caption: 'The boatyard office at Hale’s Wharf, where Ruth Ainsley finished “What the river keeps”.', link: { type: 'none', target: '' } },
+			{ id: 'slide-2', image: { assetId: null, alt: '' }, caption: 'The night bus depot canteen on Orchard Street, Daniel Reyes’s table by the urn.', link: { type: 'none', target: '' } },
+			{ id: 'slide-3', image: { assetId: null, alt: '' }, caption: 'The reading room at Eastgate Library, open until ten on Thursdays.', link: { type: 'none', target: '' } },
+			{ id: 'slide-4', image: { assetId: null, alt: '' }, caption: 'A kitchen table in Brockweir, with the river through the window.', link: { type: 'none', target: '' } },
+			{ id: 'slide-5', image: { assetId: null, alt: '' }, caption: 'The ferry waiting room at Eastside pier, the week before it closed.', link: { type: 'none', target: '' } },
+			{ id: 'slide-6', image: { assetId: null, alt: '' }, caption: 'Our own back room on Mercer Street, the night the issue went to press.', link: { type: 'none', target: '' } }
+		],
 		variant_tone = 'default',
-		variant_layout = 'default',
+		variant_layout = 'one-column',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -29,50 +40,315 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const hasHead = $derived(has(eyebrow) || has(heading) || has(lead));
+	// A slide whose link resolves carries a mark by its caption, or in its place: across for a page of this site, up and
+	// out for an address elsewhere.
+	function linkMark(item) {
+		if (!has(item.link)) return '';
+		return /^\/(?!\/)/.test(String(item.link.href).trim()) ? 'carousel__figure--link' : 'carousel__figure--outbound';
+	}
+	/**
+	 * Where a slide that links goes, in words, shown where the caption would be on a slide that has none, so the link
+	 * says where it leads: the address without its scheme, or the page's path on this site.
+	 */
+	function destination(item) {
+		if (has(item.caption)) return '';
+		const href = typeof item.link?.href === 'string' ? item.link.href.trim() : '';
+		if (!/^(https?:|mailto:|tel:|\/)/i.test(href)) return '';
+		return href.replace(/^(https?:\/\/(www\.)?|mailto:|tel:)/i, '').replace(/\/$/, '') || href;
+	}
+	// What each picture is drawn at: the slide's width in the layout, within the content's width.
+	// One at a time, a slide with a caption is a spread (the picture across two parts of three from desktop); one
+	// without takes the whole track.
+	const single = $derived(variant_layout === 'one-column' || slides?.length === 1);
+	const sizesFor = (item) =>
+		single
+			? has(item.caption)
+				? '(min-width: 1280px) 800px, (min-width: 1024px) 64vw, 100vw'
+				: '(min-width: 1280px) 1200px, 100vw'
+			: sizes;
+	const sizes = $derived(
+		variant_layout === 'two-columns'
+			? '(min-width: 1280px) 600px, (min-width: 768px) 46vw, 100vw'
+			: '(min-width: 1280px) 390px, (min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw'
+	);
 </script>
 
 <section
 	class={['carousel', 'so-section', `carousel--tone-${variant_tone}`, `carousel--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="carousel__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['carousel__heading', so_o?.heading]}>{heading}</svelte:element>
-	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="carousel__lead">{lead}</p>{/if}
-	{#if has(slides)}
-		<SoCarousel class="carousel__track" aria-label={has(heading) ? heading : undefined}>
-			{#each slides as item (item.id)}
-				<li class="carousel__slide">
-					<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
-						<figure class="carousel__figure">
-							<SoImage image={item.image} fallbackAlt="Slide" sizes="auto, 100vw" class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
-							{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
-						</figure>
-					</SoLink>
-				</li>
-			{/each}
-		</SoCarousel>
-	{/if}
+	<div class="carousel__inner">
+		{#if hasHead}
+			<div class="carousel__head">
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="carousel__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['carousel__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="carousel__lead">{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if has(slides)}
+			<SoCarousel class="carousel__track" aria-label={has(heading) ? heading : undefined}>
+				{#each slides as item (item.id)}
+					<li class="carousel__slide">
+						<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
+							<figure class={['carousel__figure', has(item.caption) && 'carousel__figure--captioned', linkMark(item)]}>
+								<SoImage image={item.image} fallbackAlt="Slide" sizes={sizesFor(item)} class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
+								{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{:else if destination(item)}<span class={['carousel__caption', so_o?.caption]}>{destination(item)}</span>{:else if linkMark(item)}<span class="carousel__mark" aria-hidden="true"></span>{/if}
+							</figure>
+						</SoLink>
+					</li>
+				{/each}
+			</SoCarousel>
+		{/if}
+	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.carousel--tone-default) {
+	.carousel {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.carousel--tone-muted) {
+	.carousel:where(.carousel--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.carousel--tone-inverse) {
+	.carousel:where(.carousel--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.carousel__inner {
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	/* The heading group, on the start edge, held apart from the row by the widest space in the section. */
+	.carousel__head {
+		margin-block-end: var(--so-space-2xl);
+	}
+	.carousel__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.carousel--tone-inverse) .carousel__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.carousel__heading {
+		max-width: 20em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		text-wrap: balance;
+	}
+	/* The standfirst: italic, one step below the headline, on the reading measure. */
+	.carousel__lead {
+		max-width: min(var(--so-container-reading), 52ch);
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		font-style: italic;
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	:where(.carousel--tone-inverse) .carousel__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	/* The row: one slide at a time on a phone, whatever the layout, so no sliver of the next one's caption shows; two
+	   on a tablet, the layout's three, two or one from desktop. */
+	:where(.carousel__inner) :global(.carousel__track) {
+		gap: var(--so-space-lg);
+	}
+	.carousel__slide {
+		width: 100%;
+	}
+	/* The card is the box its focus ring is drawn in. */
+	:where(.carousel__slide) :global(.carousel__card) {
+		position: relative;
+		display: block;
+		height: 100%;
+		color: inherit;
+	}
+	/*
+	 * A slide that links draws its focus ring inside its own edge, where the scrolling row shows all of it, in the focus
+	 * colour (the section's paper colour on the dark ground), the moment it takes focus: Broadsheet has no motion. The
+	 * runtime brings a slide that takes focus fully into view.
+	 */
+	:where(.carousel__slide) :global(.carousel__card) {
+		transition-property: none;
+	}
+	/* The ring is two strokes side by side, the focus colour outside and the band's paper inside, drawn over the picture
+	   so one of them always stands clear of what is under it. */
+	:where(.carousel__slide) :global(.carousel__card:where(:focus-visible)) {
+		outline: none;
+	}
+	:where(.carousel__slide) :global(.carousel__card:where(:focus-visible)::after) {
+		content: '';
+		position: absolute;
+		inset: 3px;
+		border: 2px solid var(--so-color-background);
+		outline: 2px solid var(--so-color-focus);
+		pointer-events: none;
+	}
+	:where(.carousel--tone-muted .carousel__slide) :global(.carousel__card:where(:focus-visible)::after) {
+		border-color: var(--so-color-surface-alt);
+	}
+	:where(.carousel--tone-inverse .carousel__slide) :global(.carousel__card:where(:focus-visible)::after) {
+		border-color: var(--so-color-inverse);
+		outline-color: var(--so-color-on-inverse);
+	}
+	@media (forced-colors: active) {
+		:where(.carousel__slide) :global(.carousel__card:where(:focus-visible)::after) {
+			border-color: Canvas;
+			outline-color: Highlight;
+		}
+	}
+	.carousel__figure {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+		min-width: 0;
+		margin: 0;
+	}
+	:where(.carousel__figure) :global(.carousel__image) {
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		min-height: 0;
+		object-fit: cover;
+		border-radius: var(--so-radius-md);
+	}
+	:where(.carousel__figure) :global(.carousel__image:where(:not(.so-img--placeholder))) {
+		display: block;
+	}
+	.carousel__caption {
+		max-width: min(var(--so-container-reading), 52ch);
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	:where(.carousel--tone-inverse) .carousel__caption {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	/* A slide that links says so: a mark after its caption (or after where it leads, on a slide with no caption), at the
+	   size of the small caps and out of the link's name; with neither, the mark stands alone in the caption's place. */
+	.carousel__caption:where(.carousel__figure--link *)::after {
+		content: '\00a0\2192' / '';
+		font-size: var(--so-text-eyebrow-size);
+	}
+	.carousel__caption:where(.carousel__figure--outbound *)::after {
+		content: '\00a0\2197' / '';
+		font-size: var(--so-text-eyebrow-size);
+	}
+	.carousel__caption:where(.carousel__figure--link:dir(rtl) *)::after {
+		content: '\00a0\2190' / '';
+	}
+	.carousel__caption:where(.carousel__figure--outbound:dir(rtl) *)::after {
+		content: '\00a0\2196' / '';
+	}
+	.carousel__mark:where(.carousel__figure--link *)::before {
+		content: '\2192' / '';
+	}
+	.carousel__mark:where(.carousel__figure--outbound *)::before {
+		content: '\2197' / '';
+	}
+	.carousel__mark:where(.carousel__figure--link:dir(rtl) *)::before {
+		content: '\2190' / '';
+	}
+	.carousel__mark:where(.carousel__figure--outbound:dir(rtl) *)::before {
+		content: '\2196' / '';
+	}
+	.carousel__mark {
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.carousel--tone-inverse) .carousel__mark {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	/* A slide that links: its caption turns to the red while the pointer is on it. */
+	@media (hover: hover) {
+		.carousel__caption:where(:global(a:hover) *) {
+			color: var(--so-color-brand);
+		}
+		.carousel__caption:where(:global(.carousel--tone-inverse a:hover) *) {
+			color: var(--so-color-accent);
+		}
+	}
+
+	/* The caption row under the slides: the count in small caps at the start, Previous and Next at the end, set off
+	   from the row by space. */
+	:where(.carousel__inner) :global(.so-carousel__controls) {
+		margin-block-start: var(--so-space-sm);
+	}
+	:where(.carousel__inner) :global(.so-carousel__status) {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.carousel--tone-inverse .carousel__inner) :global(.so-carousel__status) {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	@media (min-width: 768px) {
+		.carousel__slide {
+			width: calc((100% - var(--so-space-lg)) / 2);
+		}
+		.carousel__slide:where(.carousel--layout-one-column *, :only-child) {
+			width: 100%;
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.carousel__inner) :global(.carousel__track) {
+			gap: var(--so-space-xl);
+		}
+		.carousel__slide {
+			width: calc((100% - 2 * var(--so-space-xl)) / 3);
+		}
+		.carousel__slide:where(.carousel--layout-two-columns *) {
+			width: calc((100% - var(--so-space-xl)) / 2);
+		}
+		.carousel__slide:where(.carousel--layout-one-column *, :only-child) {
+			width: 100%;
+		}
+		/* One at a time, or a single slide, with the author's caption, a spread: the picture across two parts and the
+		   caption in a narrow rail beside it, tops level. Without one, the picture takes the track, and where it leads
+		   (or the link's mark) sits under it. */
+		.carousel__figure:where(.carousel__figure--captioned):where(.carousel--layout-one-column *, .carousel__slide:only-child *) {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+			column-gap: var(--so-space-xl);
+		}
+		.carousel__caption:where(.carousel__figure--captioned *):where(.carousel--layout-one-column *, .carousel__slide:only-child *) {
+			margin-block-start: 0;
+		}
 	}
 </style>

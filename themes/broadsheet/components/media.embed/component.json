@@ -32,12 +32,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Readings",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "The winter reading at Mercer Street Books",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -74,7 +76,8 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
+			"default": "Ruth Ainsley, Daniel Reyes and Tomas Lindqvist read from their winter-issue essays in the back room of Mercer Street Books on 18 December at seven, with questions afterwards. Admission is free.",
+			"sampleDefault": true,
 			"multiline": true
 		},
 		"url": {
@@ -87,14 +90,15 @@
 		"title": {
 			"type": "string",
 			"label": "Embed title",
-			"default": "",
+			"default": "Booking for the winter reading at Mercer Street Books",
+			"sampleDefault": true,
 			"maxLength": 200,
 			"description": "What the content is, such as “Book a consultation”. Screen readers announce it, and the Show button shows it."
 		},
 		"size": {
 			"type": "enum",
 			"label": "Shape",
-			"default": "16:9",
+			"default": "fixed",
 			"options": [
 				{
 					"value": "16:9",
@@ -118,7 +122,7 @@
 		"height": {
 			"type": "number",
 			"label": "Height (px)",
-			"default": 480,
+			"default": 640,
 			"min": 100,
 			"max": 1600,
 			"step": 10,

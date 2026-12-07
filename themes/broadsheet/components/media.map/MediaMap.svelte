@@ -1,21 +1,23 @@
 <script>
 	/**
-	 * Map, plain: an eyebrow, a heading and supporting copy, then one place on an OpenStreetMap or Google Maps map in the
-	 * site's runtime map frame, with its address and a link to directions. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Broadsheet's map, a captioned figure: the kicker, headline and italic standfirst take a narrow start rail, and the
+	 * map sits as a plate in the wide column beside it, its top level with the kicker, with the place's address and the
+	 * directions link under it as its caption, in the label face. Below desktop the heading group stands over the figure;
+	 * with no heading group the figure takes the whole width.
 	 *
-	 * The frame shows a placeholder with a Show map button that names the place and the provider, and loads the
-	 * provider's map only when a visitor presses it; the directions link works without it. Settings that name no place
-	 * show no map.
+	 * The site's runtime map frame shows a drawn placeholder with a Show map button that names the place and the provider,
+	 * and loads the provider's map only when a visitor presses it; the address and directions link show either way.
+	 * Settings that name no place show no map: published, or in Preview, the figure then goes and the heading group keeps
+	 * one column; Edit keeps the frame's note to the author.
 	 */
 	import { has } from '../runtime/util.js';
 	import MapFrame from '../runtime/MapFrame.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'Find us',
+		eyebrow = 'Visit',
+		heading = 'Two rooms above a hardware store',
 		headingLevel = 'h2',
-		lead = '',
+		lead = 'Readers are welcome on Thursday afternoons from two until six. Ring the bell marked Review and come up the back stairs.',
 		provider = 'openstreetmap',
 		address = '',
 		latitude = '',
@@ -23,43 +25,220 @@
 		title = '',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const hasHead = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
 <section
-	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_o?.root, className]}
+	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_editing && 'map-section--editing', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="map-section__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class="map-section__heading">{heading}</svelte:element>
-	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="map-section__lead">{lead}</p>{/if}
-	<MapFrame {provider} {address} {latitude} {longitude} {title} class="map-section__map" />
+	<div class="map-section__inner">
+		{#if hasHead}
+			<div class="map-section__head">
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="map-section__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class="map-section__heading">{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="map-section__lead">{lead}</p>{/if}
+			</div>
+		{/if}
+		<figure class="map-section__figure">
+			<MapFrame {provider} {address} {latitude} {longitude} {title} class="map-section__map" />
+		</figure>
+	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.map-section--tone-default) {
+	.map-section {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.map-section--tone-muted) {
+	.map-section:where(.map-section--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.map-section--tone-inverse) {
+	.map-section:where(.map-section--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* One column on a phone and tablet: the heading group, then the figure. */
+	.map-section__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+		row-gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.map-section__head {
+		min-width: 0;
+	}
+	.map-section__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.map-section--tone-inverse) .map-section__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.map-section__heading {
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		text-wrap: balance;
+	}
+	/* The standfirst: italic, one step below the headline, on the reading measure. */
+	.map-section__lead {
+		max-width: min(var(--so-container-reading), 52ch);
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		font-style: italic;
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	:where(.map-section--tone-inverse) .map-section__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	/*
+	 * The figure: the map as a plate, and everything the frame says (the button, the address, the directions link) in the
+	 * label face at caption size, so the line under the plate reads as its caption.
+	 */
+	.map-section__figure {
+		min-width: 0;
+		margin: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+
+	/*
+	 * The runtime frame's own rules weigh two classes and more, so the few places Broadsheet restyles it hold with
+	 * !important, each named here. The drawn street plan keeps its grid and its diagonal road: the grid in 1px lines at a
+	 * 6% ink mix and the road at 4%, faint enough that the button's words read first (on screen: printed, the runtime
+	 * drops the plan).
+	 */
+	@media screen {
+		:where(.map-section__figure) :global(.so-map__frame) {
+			background-image:
+				linear-gradient(90deg, color-mix(in srgb, currentColor 6%, transparent) 1px, transparent 1px),
+				linear-gradient(color-mix(in srgb, currentColor 6%, transparent) 1px, transparent 1px),
+				linear-gradient(32deg, transparent 47%, color-mix(in srgb, currentColor 4%, transparent) 47%, color-mix(in srgb, currentColor 4%, transparent) 53%, transparent 53%) !important;
+		}
+	}
+	/* Show map fills the frame, which clips: its ring is drawn inside the frame's edge, 2px in the focus colour (the
+	   section's ink on the dark ground), clear of the plan behind it. */
+	/*
+	 * Show map fills the frame, so the frame's edge is the control's edge: one hairline of the ink mixed into the band,
+	 * past 3:1 against the band and against the frame's own faint fill, on paper and on the soft ground alike.
+	 */
+	:where(.map-section__figure) :global(.so-map__frame) {
+		border: 1px solid color-mix(in srgb, var(--so-color-text) 56%, var(--so-color-background)) !important;
+	}
+	:where(.map-section--tone-muted .map-section__figure) :global(.so-map__frame) {
+		border-color: color-mix(in srgb, var(--so-color-text) 56%, var(--so-color-surface-alt)) !important;
+	}
+	/* The address under the plate keeps to a line a reader can take in, from the frame's start; Get directions follows it
+	   a clear space on, or wraps under it when there is no room, with a mark that points the way. */
+	:where(.map-section__figure) :global(.so-map__links) {
+		justify-content: flex-start !important;
+		column-gap: var(--so-space-lg) !important;
+	}
+	@media screen {
+		:where(.map-section__figure) :global(.so-map__directions::after) {
+			content: '\00a0\2192' / '';
+		}
+		:where(.map-section__figure) :global(.so-map__directions:where(:dir(rtl))::after) {
+			content: '\00a0\2190' / '';
+		}
+	}
+	:where(.map-section__figure) :global(.so-map__address) {
+		max-inline-size: 52ch;
+		text-wrap: pretty;
+		text-align: start;
+	}
+	/*
+	 * On the ink ground the plate keeps an edge a reader can see: one hairline of the paper colour mixed into the ink,
+	 * past 3:1 against the band, and the pin's disc turns to the paper colour with the pin in ink. The focus ring, in
+	 * the full paper colour and set inside the edge, stays apart from it.
+	 */
+	:where(.map-section--tone-inverse .map-section__figure) :global(.so-map__frame) {
+		border-color: color-mix(in srgb, var(--so-color-on-inverse) 44%, var(--so-color-inverse)) !important;
+	}
+	:where(.map-section--tone-inverse .map-section__figure) :global(.so-map__icon) {
+		background-color: var(--so-color-on-inverse) !important;
+		color: var(--so-color-inverse) !important;
+	}
+	/* Broadsheet has no motion: each ring is there the moment its control takes focus. */
+	:where(.map-section__figure) :global(.so-map__show),
+	:where(.map-section__figure) :global(.so-map__directions) {
+		transition-property: none;
+	}
+	:where(.map-section__figure) :global(.so-map__show:where(:focus-visible)) {
+		outline: 2px solid var(--so-color-focus) !important;
+		outline-offset: -4px !important;
+	}
+	:where(.map-section--tone-inverse .map-section__figure) :global(.so-map__show:where(:focus-visible)) {
+		outline-color: var(--so-color-on-inverse) !important;
+	}
+	/* Get directions stands alone under the plate: the theme's ring, drawn just outside its words. */
+	:where(.map-section__figure) :global(.so-map__directions:where(:focus-visible)) {
+		outline: 2px solid var(--so-color-focus);
+		outline-offset: 2px;
+	}
+	:where(.map-section--tone-inverse .map-section__figure) :global(.so-map__directions:where(:focus-visible)) {
+		outline-color: var(--so-color-on-inverse);
+	}
+	@media (forced-colors: active) {
+		:where(.map-section__figure) :global(.so-map__show:where(:focus-visible)),
+		:where(.map-section__figure) :global(.so-map__directions:where(:focus-visible)) {
+			outline-color: Highlight !important;
+		}
+	}
+
+	/* From desktop, the spread: the heading group in a start rail of one part, the figure across two, tops level. */
+	@media (min-width: 1024px) {
+		.map-section__inner:where(:has(> .map-section__head)) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			column-gap: var(--so-space-2xl);
+		}
+	}
+
+	/* Published, or in Preview, with no place to show: the figure goes and the heading group keeps one column. */
+	.map-section__figure:where(:not(.map-section--editing *)):where(:not(:has(:global(.so-map:not([data-so-editor-only]))))) {
+		display: none;
+	}
+	@media (min-width: 1024px) {
+		.map-section__inner:where(:not(.map-section--editing *)):where(:not(:has(:global(.so-map:not([data-so-editor-only]))))) {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 </style>

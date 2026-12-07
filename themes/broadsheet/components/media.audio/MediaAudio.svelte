@@ -1,27 +1,34 @@
 <script>
 	/**
-	 * Audio player, plain: an eyebrow, a heading and supporting copy, then one recording in the browser's own player,
-	 * with its title, an artist or subtitle, a transcript to open and a download link. It keeps the contract and carries
-	 * no design: redesign it in the theme's own language.
+	 * Broadsheet's audio player, a captioned figure: the kicker, headline and italic standfirst take a narrow start rail,
+	 * and the recording sits in the wide column beside it, its top level with the kicker: the recording's title in the
+	 * serif, the byline (who reads it, and its running time, when the author gives them) in small caps under it, then the
+	 * browser's own player across the column, and under that the transcript to open and the download link, in the label
+	 * face. Below desktop the heading group stands over the recording; with only one of them, it takes the whole width.
 	 *
-	 * The player loads only the recording's length until a visitor presses Play (preload="metadata"). A library
-	 * recording is a file of the site, under its base path; an https:// address plays from where it is; with nothing to
-	 * play, no player shows. The transcript is a native disclosure, and only a library recording can be downloaded.
+	 * The player loads only the recording's length until a visitor presses Play (preload="metadata"), and its keyboard
+	 * controls are the browser's own. A library recording is a file of the site, under its base path; an https://
+	 * address plays from where it is; with nothing to play, no player shows. The transcript is a native disclosure, and
+	 * only a library recording can be downloaded.
 	 */
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'Listen',
+		eyebrow = 'Read aloud',
+		heading = 'The opening of the lead essay, in its writer’s voice',
 		headingLevel = 'h2',
-		lead = '',
-		title = '',
-		artist = '',
+		lead = 'Every essay in the winter issue is read aloud by the person who wrote it. Open the transcript below for the first minutes of Ruth Ainsley reading the lead essay.',
+		title = 'What the river keeps',
+		artist = 'Ruth Ainsley, opening transcript',
 		audio = null,
-		transcript = [],
+		transcript = [
+			{ type: 'p', spans: [{ text: 'The river at Brockweir is lowest in October, and that is when the bank party goes down to it. There are eleven of them this year, and a dog.' }] },
+			{ type: 'p', spans: [{ text: 'They work from the footbridge downstream, a few yards a morning, laying willow along the bank where the spring floods took the soil away.' }] }
+		],
 		transcriptLabel = 'Transcript',
 		showDownload = false,
 		downloadLabel = 'Download',
@@ -34,62 +41,258 @@
 		class: className = ''
 	} = $props();
 
+	const hasHead = $derived(has(eyebrow) || has(heading) || has(lead));
 	const raw = $derived(typeof audio?.src === 'string' ? audio.src : '');
 	const src = $derived(/^\/(?!\/)/.test(raw) ? resolve(raw) : /^https:\/\//i.test(raw) ? raw : '');
 	// Only a library recording has a file name to save it under; the link downloads it rather than opening it.
 	const download = $derived(showDownload && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
+	const hasRecording = $derived(has(title) || has(artist) || !!src);
+	const hasBody = $derived(hasRecording || has(transcript) || !!download);
+	// The player is named by the recording's title, else the section's headline; the site's visitor text has no string
+	// for a recording, so with neither the name is plain English.
+	const playerName = $derived(has(title) ? title : has(heading) ? heading : 'Audio recording');
 </script>
 
 <section
-	class={['audio', 'so-section', `audio--tone-${variant_tone}`, so_o?.root, className]}
+	class={['audio', 'so-section', `audio--tone-${variant_tone}`, src && 'audio--player', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="audio__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class="audio__heading">{heading}</svelte:element>
-	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="audio__lead">{lead}</p>{/if}
-	{#if has(title) || has(artist) || src}
-	<figure class="audio__recording">
-		{#if has(title) || has(artist)}
-			<figcaption class="audio__caption">
-				{#if has(title)}<p data-so-text={so_text?.('title')} class="audio__title">{title}</p>{/if}
-				{#if has(artist)}<p data-so-text={so_text?.('artist')} class="audio__artist">{artist}</p>{/if}
-			</figcaption>
+	<div class="audio__inner">
+		{#if hasHead}
+			<div class="audio__head">
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="audio__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class="audio__heading">{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="audio__lead">{lead}</p>{/if}
+			</div>
 		{/if}
-		{#if src}
-			<audio class="audio__player" controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
+		{#if hasBody}
+			<div class="audio__body">
+				{#if hasRecording}
+					<figure class="audio__recording">
+						{#if has(title) || has(artist)}
+							<figcaption class="audio__caption">
+								{#if has(title)}<p data-so-text={so_text?.('title')} class="audio__title">{title}</p>{/if}
+								{#if has(artist)}<p data-so-text={so_text?.('artist')} class="audio__artist">{artist}</p>{/if}
+							</figcaption>
+						{/if}
+						{#if src}
+							<audio class="audio__player" controls preload="metadata" {src} aria-label={playerName}></audio>
+						{/if}
+					</figure>
+				{/if}
+				{#if has(transcript) || download}
+					<div class="audio__extras">
+						{#if has(transcript)}
+							<details class="audio__transcript">
+								<summary class="audio__summary"><SoIcon name="plus" class="audio__toggle-icon" /><span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span></summary>
+								<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class="audio__transcript-text" />
+							</details>
+						{/if}
+						{#if download}
+							<SoLink link={download} class="audio__download"><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
+						{/if}
+					</div>
+				{/if}
+			</div>
 		{/if}
-	</figure>
-	{/if}
-	{#if has(transcript)}
-		<details class="audio__transcript">
-			<summary data-so-text={so_text?.('transcriptLabel')} class="audio__summary">{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
-			<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class="audio__transcript-text" />
-		</details>
-	{/if}
-	{#if download}
-		<SoLink link={download} class="audio__download"><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
-	{/if}
+	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.audio--tone-default) {
+	.audio {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.audio--tone-muted) {
+	.audio:where(.audio--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.audio--tone-inverse) {
+	.audio:where(.audio--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* One column on a phone and tablet: the heading group, then the recording. */
+	.audio__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+		row-gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.audio__head,
+	.audio__body {
+		min-width: 0;
+	}
+	.audio__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.audio--tone-inverse) .audio__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.audio__heading {
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		text-wrap: balance;
+	}
+	/* The standfirst: italic, one step below the headline, on the reading measure. */
+	.audio__lead {
+		max-width: min(var(--so-container-reading), 52ch);
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		font-style: italic;
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	:where(.audio--tone-inverse) .audio__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	/* The recording: its title in the serif and its byline in small caps, then the player across the column. */
+	.audio__recording {
+		min-width: 0;
+		margin: 0;
+	}
+	.audio__title {
+		max-width: 24em;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		text-wrap: balance;
+	}
+	.audio__artist {
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.audio--tone-inverse) .audio__artist {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	/* The browser's own player, as wide as the column: its controls fit a phone's width. */
+	.audio__player {
+		display: block;
+		width: 100%;
+		min-width: 0;
+		margin-block-start: var(--so-space-md);
+	}
+	.audio__player:where(:first-child) {
+		margin-block-start: 0;
+	}
+	/* On the ink ground the browser draws its own controls dark, so they sit in the section rather than on a pale bar. */
+	:where(.audio--tone-inverse) .audio__player {
+		color-scheme: dark;
+	}
+
+	/* Under the player, in the label face: the transcript to open, and the download link at the row's end. */
+	.audio__extras {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: start;
+		column-gap: var(--so-space-xl);
+		margin-block-start: var(--so-space-sm);
+	}
+	.audio__extras:where(:first-child) {
+		margin-block-start: 0;
+	}
+	.audio__transcript {
+		flex: 1 1 18rem;
+		min-width: 0;
+	}
+	.audio__summary {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		min-block-size: 44px;
+		min-inline-size: 44px;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+	:where(.audio__summary) :global(.audio__toggle-icon) {
+		flex: none;
+		width: 1.25em;
+		height: 1.25em;
+	}
+	@media (hover: hover) {
+		.audio__summary:where(:hover) {
+			color: var(--so-color-brand);
+		}
+		:where(.audio--tone-inverse) .audio__summary:where(:hover) {
+			color: var(--so-color-accent);
+		}
+	}
+	/* The transcript reads as running text, on the reading measure. */
+	:where(.audio__transcript) :global(.audio__transcript-text) {
+		max-width: min(var(--so-container-reading), 60ch);
+		padding-block: var(--so-space-xs) var(--so-space-md);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	:where(.audio__extras) :global(.audio__download) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+		min-inline-size: 44px;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+
+	/*
+	 * From desktop, the spread: the heading group in a start rail of two parts, the player across three, tops level. With no
+	 * recording to play, the column holds only words (the title, byline and transcript), so the two take equal tracks and
+	 * the words keep to the reading measure.
+	 */
+	@media (min-width: 1024px) {
+		.audio__inner:where(:has(> .audio__head):has(> .audio__body)) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			column-gap: var(--so-space-2xl);
+		}
+		.audio__inner:where(.audio--player *):where(:has(> .audio__head):has(> .audio__body)) {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		}
+		.audio__body:where(:not(.audio--player *)) {
+			max-width: min(var(--so-container-reading), 52ch);
+		}
 	}
 </style>

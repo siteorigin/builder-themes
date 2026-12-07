@@ -26,12 +26,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Film",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "A year on the lower Wye",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -68,13 +70,15 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
+			"default": "Ruth Ainsley filmed the volunteers who rebuild the riverbanks by hand while she wrote the lead essay of the winter issue. They tell it in their own words.",
+			"sampleDefault": true,
 			"multiline": true
 		},
 		"title": {
 			"type": "string",
 			"label": "Video title",
-			"default": "",
+			"default": "Laying willow at Brockweir, a six-minute film by Ruth Ainsley",
+			"sampleDefault": true,
 			"maxLength": 200,
 			"description": "What the video is, in a few words. Screen readers announce it, and the Play button shows it."
 		},

@@ -1,37 +1,78 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"url": "https://example.com/embed",
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+			"eyebrow": "Readings, launches and the occasional argument in the back room",
+			"heading": "The winter reading at Mercer Street Books, with three writers from the issue and a short discussion afterwards",
+			"lead": "Ruth Ainsley, Daniel Reyes and Tomas Lindqvist read from their essays in the back room of Mercer Street Books on 18 December at seven, then take questions from the floor for half an hour. Admission is free. Book a seat through the calendar, and if you cannot come after all, cancel from the confirmation email.",
+			"url": "https://cal.com/lantern-review/winter-reading",
+			"title": "Booking for the winter reading with Ruth Ainsley, Daniel Reyes and Tomas Lindqvist at Mercer Street Books on 18 December"
 		}
 	},
 	"fixed-height": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"url": "https://example.com/embed",
-			"title": "A title for the content",
+			"url": "https://cal.com/lantern-review/winter-reading",
 			"size": "fixed",
-			"height": 640
+			"height": 640,
+			"lead": "Ruth Ainsley, Daniel Reyes and Tomas Lindqvist read from their winter-issue essays in the back room of Mercer Street Books on 18 December at seven, with questions afterwards. Admission is free. Book a seat through the calendar, and the confirmation comes by email."
 		}
 	},
 	"square": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"url": "https://example.com/embed",
-			"title": "A title for the content",
+			"eyebrow": "Listen",
+			"heading": "The Review, read aloud",
+			"lead": "Every essay in the winter issue, read by the person who wrote it.",
+			"url": "https://open.spotify.com/show/lantern-review",
+			"title": "The Lantern Review read aloud, on Spotify",
 			"size": "1:1"
 		}
 	},
 	"no-address": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
 			"url": ""
+		}
+	},
+	"widescreen": {
+		"props": {
+			"url": "https://cal.com/lantern-review/winter-reading",
+			"size": "16:9",
+			"lead": "Ruth Ainsley, Daniel Reyes and Tomas Lindqvist read from their winter-issue essays in the back room of Mercer Street Books on 18 December at seven, with questions afterwards. Admission is free. Book a seat through the calendar, and the confirmation comes by email."
+		}
+	},
+	"calendar-dark": {
+		"props": {
+			"url": "https://cal.com/lantern-review/winter-reading",
+			"lead": "Ruth Ainsley, Daniel Reyes and Tomas Lindqvist read from their winter-issue essays in the back room of Mercer Street Books on 18 December at seven, with questions afterwards. Admission is free. Book a seat through the calendar, and the confirmation comes by email."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"calendar-soft": {
+		"props": {
+			"url": "https://cal.com/lantern-review/winter-reading",
+			"lead": "Ruth Ainsley, Daniel Reyes and Tomas Lindqvist read from their winter-issue essays in the back room of Mercer Street Books on 18 December at seven, with questions afterwards. Admission is free. Book a seat through the calendar, and the confirmation comes by email."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"url": "https://cal.com/lantern-review/winter-reading"
+		}
+	},
+	"clinic": {
+		"props": {
+			"eyebrow": "Appointments",
+			"heading": "Book a first assessment",
+			"lead": "Forty-five minutes with one of our physiotherapists. Choose a time that suits you; we will confirm by email the same day.",
+			"url": "https://calendly.com/fernside-physio/first-assessment",
+			"title": "Book a first assessment at Fernside Physiotherapy",
+			"size": "fixed",
+			"height": 700
 		}
 	}
 }

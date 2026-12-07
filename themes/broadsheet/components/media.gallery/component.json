@@ -17,12 +17,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Photo essay",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "Eleven nights on the Orchard Street bridge",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -59,7 +61,8 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
+			"default": "Daniel Reyes photographed the crew who rebuilt the bridge’s east span between midnight and six, while the city slept and the buses waited at the barrier.",
+			"sampleDefault": true,
 			"multiline": true
 		},
 		"images": {
@@ -108,7 +111,87 @@
 					}
 				}
 			},
-			"default": [],
+			"default": [
+				{
+					"id": "plate-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The east span at one in the morning, its deck boards lifted for the first time since 1987.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plate-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Welders from the city’s bridge crew take their break on the footway.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plate-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The last night bus, held at the barrier while the crew clears a lane.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plate-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Replacement rivets, counted out by hand before each shift.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plate-5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The tide turning under the west pier at four.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plate-6",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "First light on the eleventh night, and the first crossing on the new deck.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"sampleDefault": true,
 			"max": 24,
 			"titleField": "caption"
 		},

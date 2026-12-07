@@ -1,31 +1,78 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"address": "1 Example Street, A Much Longer Town Name, Example County, AB1 2CD",
-			"latitude": "0",
-			"longitude": "0",
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+			"eyebrow": "Visit the office, the reading room and the back-issue shelves",
+			"heading": "Two rooms above a hardware store, at the quiet end of Mercer Street, past the bakery and the bus depot",
+			"lead": "Readers are welcome on Thursday afternoons from two until six, and for the launch of each new issue. Ring the bell marked Review and come up the back stairs; the front door belongs to the hardware store, which closes at five. There is no lift, so write to us first if the stairs are a problem and we will meet you downstairs.",
+			"address": "41 Mercer Street, second floor, above Hollis Hardware and Sons, the Old Market Quarter, Bristol BS2 0EZ, United Kingdom",
+			"latitude": "51.4545",
+			"longitude": "-2.5879",
+			"title": "The Lantern Review office and reading room on the second floor of 41 Mercer Street, above Hollis Hardware"
 		}
 	},
 	"google-maps": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
 			"provider": "google",
-			"address": "1 Example Street, Example Town",
-			"title": "A title for the map"
+			"address": "41 Mercer Street, Bristol BS2 0EZ",
+			"title": "The Lantern Review office on Mercer Street"
 		}
 	},
 	"no-place": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
 			"address": "",
 			"latitude": "",
 			"longitude": ""
+		}
+	},
+	"openstreetmap": {
+		"props": {
+			"address": "41 Mercer Street, second floor, above Hollis Hardware",
+			"latitude": "51.4545",
+			"longitude": "-2.5879",
+			"title": "The Lantern Review office on Mercer Street"
+		}
+	},
+	"openstreetmap-dark": {
+		"props": {
+			"address": "41 Mercer Street, second floor, above Hollis Hardware",
+			"latitude": "51.4545",
+			"longitude": "-2.5879",
+			"title": "The Lantern Review office on Mercer Street"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"openstreetmap-soft": {
+		"props": {
+			"address": "41 Mercer Street, second floor, above Hollis Hardware",
+			"latitude": "51.4545",
+			"longitude": "-2.5879",
+			"title": "The Lantern Review office on Mercer Street"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"address": "41 Mercer Street, second floor, above Hollis Hardware",
+			"latitude": "51.4545",
+			"longitude": "-2.5879",
+			"title": "The Lantern Review office on Mercer Street",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"bakery": {
+		"props": {
+			"eyebrow": "Find us",
+			"heading": "Opposite the station, under the green awning",
+			"lead": "We bake from four and open at seven, every day but Monday. To collect an order, use the side door on Mill Lane and ring the bell.",
+			"provider": "google",
+			"address": "3 Station Road, Frome BA11 1AA",
+			"title": "Hart’s Bakery on Station Road"
 		}
 	}
 }

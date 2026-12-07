@@ -23,12 +23,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Where it was written",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "Six rooms behind the winter issue",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -65,7 +67,8 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
+			"default": "We asked each writer for a picture of the place where their essay was finished. Most of them were not desks.",
+			"sampleDefault": true,
 			"multiline": true
 		},
 		"slides": {
@@ -95,7 +98,81 @@
 					}
 				}
 			},
-			"default": [],
+			"default": [
+				{
+					"id": "slide-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The boatyard office at Hale’s Wharf, where Ruth Ainsley finished “What the river keeps”.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The night bus depot canteen on Orchard Street, Daniel Reyes’s table by the urn.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The reading room at Eastgate Library, open until ten on Thursdays.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A kitchen table in Brockweir, with the river through the window.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide-5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The ferry waiting room at Eastside pier, the week before it closed.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide-6",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Our own back room on Mercer Street, the night the issue went to press.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"sampleDefault": true,
 			"max": 24,
 			"titleField": "caption"
 		}
@@ -258,7 +335,7 @@
 		"layout": {
 			"label": "Layout",
 			"prop": "variant_layout",
-			"default": "default",
+			"default": "one-column",
 			"options": {
 				"default": {
 					"label": "Three at a time"

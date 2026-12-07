@@ -1,9 +1,9 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"eyebrow": "Where it was written, from the boatyard to the bus depot",
+			"heading": "Eight rooms behind the winter issue, and the people who let our writers work in them",
+			"lead": "We asked each writer for a picture of the place where their essay was finished. Most of them were not desks: a boatyard office, a canteen, a ferry waiting room in its last week. We are grateful to everyone who lent us a table, and to the foreman at Hale’s Wharf for the coffee.",
 			"slides": [
 				{
 					"id": "item-1",
@@ -11,7 +11,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"caption": "The boatyard office at Hale’s Wharf, where Ruth Ainsley finished “What the river keeps” over three weeks in October, writing in the mornings before the yard opened and reading each day’s pages aloud to the foreman at lunch.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -23,10 +23,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the second slide",
+					"caption": "The night bus depot canteen on Orchard Street.",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/second"
+						"target": "https://example.com/essays/eleven-nights"
 					}
 				},
 				{
@@ -47,7 +47,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the fourth slide",
+					"caption": "A kitchen table in Brockweir.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -59,7 +59,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the fifth slide",
+					"caption": "The ferry waiting room at Eastside pier.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -71,7 +71,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the sixth slide",
+					"caption": "Our own back room on Mercer Street.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -83,7 +83,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the seventh slide",
+					"caption": "The bindery on Cable Lane, where every copy is sewn.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -95,7 +95,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the eighth slide",
+					"caption": "The post office queue on publication day.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -106,8 +106,6 @@
 	},
 	"one-item": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
 			"slides": [
 				{
 					"id": "item-1",
@@ -115,7 +113,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the first slide",
+					"caption": "The boatyard office at Hale’s Wharf, where Ruth Ainsley finished “What the river keeps”.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -126,9 +124,291 @@
 	},
 	"empty": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
 			"slides": []
+		}
+	},
+	"two-at-a-time": {
+		"props": {},
+		"variants": {
+			"layout": "two-columns"
+		}
+	},
+	"one-at-a-time-dark": {
+		"props": {},
+		"variants": {
+			"layout": "one-column",
+			"tone": "inverse"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"linked": {
+		"props": {
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The boatyard office at Hale’s Wharf, where Ruth Ainsley finished “What the river keeps”.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The night bus depot canteen on Orchard Street, Daniel Reyes’s table by the urn.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The reading room at Eastgate Library, open until ten on Thursdays.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A kitchen table in Brockweir, with the river through the window.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/4"
+					}
+				}
+			]
+		}
+	},
+	"joinery": {
+		"props": {
+			"eyebrow": "Recent work",
+			"heading": "A staircase in oak, from drawing to fitting",
+			"lead": "Twelve weeks in the workshop and four days on site.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The first full-size drawing, on the workshop floor.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Strings cut and dry-fitted.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Treads oiled before fitting.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Fitted, with the client’s dog inspecting.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns"
+		}
+	},
+	"three-at-a-time": {
+		"variants": {
+			"layout": "default"
+		},
+		"props": {
+			"eyebrow": "Where it was written, from the boatyard to the bus depot",
+			"heading": "Eight rooms behind the winter issue, and the people who let our writers work in them",
+			"lead": "We asked each writer for a picture of the place where their essay was finished. Most of them were not desks: a boatyard office, a canteen, a ferry waiting room in its last week. We are grateful to everyone who lent us a table, and to the foreman at Hale’s Wharf for the coffee.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The boatyard office at Hale’s Wharf, where Ruth Ainsley finished “What the river keeps” over three weeks in October, writing in the mornings before the yard opened and reading each day’s pages aloud to the foreman at lunch.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The night bus depot canteen on Orchard Street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essays/eleven-nights"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A kitchen table in Brockweir.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The ferry waiting room at Eastside pier.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Our own back room on Mercer Street.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The bindery on Cable Lane, where every copy is sewn.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The post office queue on publication day.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"linked-no-captions": {
+		"props": {
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/3"
+					}
+				}
+			]
 		}
 	}
 }

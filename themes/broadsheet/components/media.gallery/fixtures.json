@@ -1,9 +1,9 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"eyebrow": "Photo essay, from the winter issue",
+			"heading": "Eleven nights on the Orchard Street bridge, with the crew who rebuilt its east span while the city slept",
+			"lead": "Daniel Reyes spent eleven nights on the bridge in November, from the moment the barriers went up at midnight until the first bus crossed at six. These are eight of the four hundred photographs he took, with the names of the people in them where they wanted to be named.",
 			"images": [
 				{
 					"id": "item-1",
@@ -11,7 +11,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"caption": "The east span at one in the morning, its deck boards lifted for the first time since 1987, with the welders’ lamps strung along the handrail and the river running fast and black below the open joists.",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -24,28 +24,15 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the second picture",
+					"caption": "Welders from the city’s bridge crew take their break on the footway.",
 					"action": "link",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/second"
+						"target": "https://example.com/essays/eleven-nights"
 					}
 				},
 				{
 					"id": "item-3",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "A caption for the third picture",
-					"action": "none",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -58,12 +45,25 @@
 					}
 				},
 				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Replacement rivets, counted out by hand before each shift.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
 					"id": "item-5",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the fifth picture",
+					"caption": "The tide turning under the west pier at four.",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -76,7 +76,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the sixth picture",
+					"caption": "First light on the eleventh night.",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -89,7 +89,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "",
+					"caption": "Hendrik Vos, the crew’s foreman, who has worked on the bridge since 1994.",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -102,7 +102,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the eighth picture",
+					"caption": "The deck reopened to buses at six on the twelfth morning.",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -114,8 +114,14 @@
 	},
 	"settle-in": {
 		"props": {
-			"heading": "A heading for this section",
-			"imageEntrance": "settle",
+			"imageEntrance": "settle"
+		}
+	},
+	"one-item": {
+		"props": {
+			"eyebrow": "Cover",
+			"heading": "The winter issue’s cover",
+			"lead": "Owen Brandt drew the Orchard Street bridge from the west pier, at low tide.",
 			"images": [
 				{
 					"id": "item-1",
@@ -123,7 +129,50 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the first picture",
+					"caption": "Orchard Street at low tide, ink on paper, by Owen Brandt.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"images": []
+		}
+	},
+	"dark": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"soft": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"no-captions": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -136,7 +185,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the second picture",
+					"caption": "",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -149,7 +198,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the third picture",
+					"caption": "",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -162,7 +211,229 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the fourth picture",
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"garden-design": {
+		"props": {
+			"eyebrow": "Recent work",
+			"heading": "A walled garden in Frome, two years on",
+			"lead": "We replanted the beds in 2024 and went back this summer to see how they had settled.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The long border in June, from the kitchen door.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Box hedging, cut back hard the first winter.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The old greenhouse, reglazed.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Late roses on the south wall.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"linked-no-captions": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essays/eleven-nights/plate-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essays/eleven-nights/plate-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essays/eleven-nights/plate-3"
+					}
+				}
+			]
+		}
+	},
+	"four-plates": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The east span at one in the morning.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Welders on their break.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The last night bus at the barrier.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Rivets counted out by hand.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"seven-plates": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The east span at one in the morning.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Welders on their break.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The last night bus at the barrier.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Rivets counted out by hand.",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -175,7 +446,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the fifth picture",
+					"caption": "The site office kettle.",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -188,7 +459,20 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the sixth picture",
+					"caption": "Lamps along the closed carriageway.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The first car across, at six.",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -198,10 +482,8 @@
 			]
 		}
 	},
-	"one-item": {
+	"seven-plates-one-column": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
 			"images": [
 				{
 					"id": "item-1",
@@ -209,7 +491,85 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the first picture",
+					"caption": "The east span at one in the morning.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Welders on their break.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The last night bus at the barrier.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Rivets counted out by hand.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The site office kettle.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Lamps along the closed carriageway.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The first car across, at six.",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -217,13 +577,13 @@
 					}
 				}
 			]
-		}
-	},
-	"empty": {
-		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"images": []
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"columns": 1
+				}
+			}
 		}
 	}
 }
