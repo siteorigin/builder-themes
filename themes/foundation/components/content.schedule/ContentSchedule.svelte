@@ -15,7 +15,7 @@
 		lead = 'Two days of short talks, sample browsing and free fifteen-minute sessions with a designer. Come for an hour or stay all day.',
 		items,
 		actionLabel = '',
-		actionLink = { type: 'none', target: '' },
+		actionLink = null,
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -63,7 +63,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="schedule__lead">{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(days) || (has(actionLabel) && has(actionLink))}
+		{#if has(days) || has(actionLabel)}
 			<div class="schedule__body">
 				{#each days as day (day.id)}
 					<div class="schedule__day">
@@ -86,9 +86,9 @@
 						</ol>
 					</div>
 				{/each}
-				{#if has(actionLabel) && has(actionLink)}
+				{#if has(actionLabel)}
 					<div class="schedule__actions">
-						<SoLink link={actionLink} appearance="primary" class={so_o?.action} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
+						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['schedule__action', so_o?.action]}>{actionLabel}</SoLink>
 					</div>
 				{/if}
 			</div>

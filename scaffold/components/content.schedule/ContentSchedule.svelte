@@ -78,8 +78,8 @@
 			</ol>
 		</div>
 	{/each}
-	{#if has(actionLabel) && has(actionLink)}
-		<SoLink link={actionLink} appearance="primary" class={so_o?.action} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
+	{#if has(actionLabel)}
+		<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['schedule__action', so_o?.action]}>{actionLabel}</SoLink>
 	{/if}
 </section>
 
