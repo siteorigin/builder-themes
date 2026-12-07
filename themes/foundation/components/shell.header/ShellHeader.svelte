@@ -258,9 +258,10 @@
 		if (wasCompact) el.classList.add('so-header--compact');
 		const next = needed <= available - 1;
 		// A change that would hide the control with focus waits, and so does one that would fold away the open menu:
-		// checked again once the menu closes or focus moves on.
+		// checked again once the menu closes or focus moves on. Folding into an open menu (a phone's, as the page widens)
+		// keeps a link with focus on screen in it.
 		const active = el.ownerDocument.activeElement;
-		if (next !== !compact && (compact ? menu?.open || active === toggle : !!active && !!nav?.contains(active))) return;
+		if (next !== !compact && (compact ? menu?.open || active === toggle : !menu?.open && !!active && !!nav?.contains(active))) return;
 		if (fits !== next) fits = next;
 	}
 
@@ -323,9 +324,9 @@
 		};
 	});
 
-	// A control in the header that focus fell from to nowhere as it stopped showing, until focus lands anywhere: the
-	// browser takes focus off a control the layout hides, possibly before the header hears that the page has widened,
-	// and closeForRow hands focus on from it.
+	// A control in the header that focus fell from to nowhere as it stopped showing, until focus lands anywhere or the
+	// menu opens afresh: the browser takes focus off a control the layout hides, possibly before the header hears that
+	// the page has widened, and closeForRow hands focus on from it.
 	let dropped = null;
 
 	/**
@@ -513,6 +514,13 @@
 
 	// Focus that leaves the header (Tab past the last link, Shift+Tab past the brand) folds the menu away and stays
 	// on the control it reached. Moving between the button and the links keeps it open.
+	// Opening or closing the menu folds any open submenu away, unless focus is in the open menu; a menu opened afresh
+	// has no focus to hand on (see dropped).
+	function onMenuToggle() {
+		if (menu?.open) dropped = null;
+		if (!menu?.open || !nav?.contains(nav.ownerDocument.activeElement)) openSub = null;
+	}
+
 	function onFocusin(event) {
 		dropped = null;
 		if (menu?.open && header && !header.contains(event.target)) closeMenu();
@@ -586,7 +594,7 @@
 		     The browser announces whether the menu is expanded, so the button's name stays the same either way. Opening
 		     or closing it folds any open submenu away. -->
 		{#if hasMenu}
-		<details class="so-header__menu" bind:this={menu} ontoggle={() => (!menu?.open || !nav?.contains(nav.ownerDocument.activeElement)) && (openSub = null)}>
+		<details class="so-header__menu" bind:this={menu} ontoggle={onMenuToggle}>
 			<summary bind:this={toggle} class="so-header__toggle" aria-controls="so-site-nav">
 				<svg class="so-header__toggle-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
 					<path class="so-header__icon-open" d="M4 7h16M4 12h16M4 17h16" />
