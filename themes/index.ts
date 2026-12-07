@@ -5,6 +5,7 @@
  */
 import type { AuthoredPack } from '@catalogue/pack';
 import { BUNDLED_THEMES } from './bundled';
+import { BROADSHEET_PACK } from './broadsheet';
 
 export { BUNDLED_THEMES };
 export { FOUNDATION_PACK } from './foundation';
@@ -12,6 +13,7 @@ export { FOUNDATION_ALT_PACK } from './foundation-alt';
 
 /** The private themes, sold rather than bundled. `npm run new-theme` adds each new one on a line of its own. */
 export const PRIVATE_THEMES: AuthoredPack[] = [
+  BROADSHEET_PACK,
 ];
 
 /** Themes whose components are another theme's, adopted unchanged: their sources and fixtures are that theme's. */

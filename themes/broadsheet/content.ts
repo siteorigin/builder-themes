@@ -1,0 +1,25 @@
+/**
+ * Broadsheet's content beside its components (the Builder's catalogue/content.ts): page layouts, patterns, site kits,
+ * style variations, collection layouts and the sample pictures they show, each kind in its own folder. All empty to
+ * start with; docs/CONTENT.md says how each is written.
+ */
+import type { PackMediaSource } from '@catalogue/pack';
+import type { ThemeContent } from '@catalogue/content';
+import { BROADSHEET_LAYOUTS } from './layouts';
+import { BROADSHEET_PATTERNS } from './patterns';
+import { BROADSHEET_KITS } from './kits';
+import { BROADSHEET_VARIATIONS } from './variations';
+import { BROADSHEET_COLLECTION_LAYOUTS } from './collections';
+import { BROADSHEET_MEDIA } from './media';
+
+export const BROADSHEET_CONTENT: Omit<ThemeContent, 'media'> & { media: PackMediaSource[] } = {
+  pageLayouts: BROADSHEET_LAYOUTS,
+  patterns: BROADSHEET_PATTERNS,
+  siteKits: BROADSHEET_KITS,
+  styleVariations: BROADSHEET_VARIATIONS,
+  collectionLayouts: BROADSHEET_COLLECTION_LAYOUTS,
+  media: BROADSHEET_MEDIA,
+  // What a new project or collection starts with when nobody chooses: the site kit New project selects first and the
+  // entry layout a new blog starts with, once the theme has them.
+  defaults: {}
+};
