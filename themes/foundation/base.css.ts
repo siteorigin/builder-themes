@@ -297,12 +297,14 @@ html:has(.so-viewer[open]) { overflow: hidden; }
    its edge a softer shade of that (about 3:1 against the page), quieter than the label. On a dark or brand ground the
    colours drawn on it (--so-surface-ink-secondary and its edge) follow the text there instead, so a colour chosen for
    the light page never goes unread. Inspector colours (--so-btn-fg) win over both. A heavier edge takes its extra width
-   out of the padding, so the button stays the size of a primary one beside it. */
+   out of the padding (--so-btn-edge-give, which a component with padding of its own subtracts too, and a secondary
+   button drawn filled sets to 0px), so the button stays the size of a primary one beside it. */
 .so-btn--secondary {
+  --so-btn-edge-give: calc(var(--so-space-button-secondary-edge) - 1px);
   color: var(--so-btn-fg, var(--so-surface-ink-secondary, var(--so-color-button-secondary)));
   border-width: var(--so-space-button-secondary-edge);
   border-color: var(--so-surface-ink-secondary-edge, var(--so-color-button-secondary-edge));
-  padding: max(0px, calc(0.7em + 1px - var(--so-space-button-secondary-edge))) max(0px, calc(1.35em + 1px - var(--so-space-button-secondary-edge)));
+  padding: max(0px, calc(0.7em - var(--so-btn-edge-give))) max(0px, calc(1.35em - var(--so-btn-edge-give)));
 }
 /* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. */
 :is(a, button).so-btn--secondary:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); }

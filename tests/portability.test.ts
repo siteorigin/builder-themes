@@ -39,13 +39,17 @@ describe('a secondary button, on any ground', () => {
     expect(rule).toContain('color: var(--so-btn-fg, var(--so-surface-ink-secondary, var(--so-color-button-secondary)));');
     expect(rule).toContain('border-color: var(--so-surface-ink-secondary-edge, var(--so-color-button-secondary-edge));');
     expect(rule).toContain('border-width: var(--so-space-button-secondary-edge);');
+    // A heavier edge comes out of the padding, on both axes.
+    expect(rule).toContain('--so-btn-edge-give: calc(var(--so-space-button-secondary-edge) - 1px);');
+    expect(rule).toContain('padding: max(0px, calc(0.7em - var(--so-btn-edge-give))) max(0px, calc(1.35em - var(--so-btn-edge-give)));');
     for (const tone of ['inverse', 'brand'])
       expect(FOUNDATION_BASE_CSS, tone).toMatch(new RegExp(`--tone-${tone} '\\]\\)\\) \\{[^}]*--so-surface-ink-secondary: currentColor;[^}]*--so-surface-ink-secondary-edge: color-mix\\(in srgb, currentColor 52%, transparent\\);`));
     // Any other section or light card starts afresh, with the site's colours.
     expect(FOUNDATION_BASE_CSS).toMatch(/\.so-surface,[^{]*\{[^}]*--so-surface-ink-secondary: initial; --so-surface-ink-secondary-edge: initial;/);
   });
 
-  it.each(THEMES.map((t) => [t.id, t] as const))('%s: every ground that sets its own ink sets the secondary button’s too', (_id, theme) => {
+  // Only a theme whose stylesheet draws its secondary button from the pair: another may set --so-surface-ink and draw it otherwise.
+  it.each(THEMES.filter((t) => t.baseCss.includes('--so-surface-ink-secondary')).map((t) => [t.id, t] as const))('%s: every ground that sets its own ink sets the secondary button’s too', (_id, theme) => {
     // A dark header, footer or panel that sets --so-surface-ink without the secondary button's pair would draw a
     // secondary button in the light page's colours on it.
     const problems = theme.components.flatMap((c) =>

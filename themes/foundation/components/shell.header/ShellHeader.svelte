@@ -1173,8 +1173,9 @@
 	.so-header__cta {
 		align-self: center;
 		min-height: 40px;
-		padding-block: 0.55em;
-		padding-inline: 1.15em;
+		/* A secondary button's heavier edge comes out of the padding (--so-btn-edge-give, base stylesheet). */
+		padding-block: max(0px, calc(0.55em - var(--so-btn-edge-give, 0px)));
+		padding-inline: max(0px, calc(1.15em - var(--so-btn-edge-give, 0px)));
 		font-size: var(--so-text-button-size);
 	}
 	/* Under a finger (a tablet, a touch laptop) every control in the bar clears 44 px. */
