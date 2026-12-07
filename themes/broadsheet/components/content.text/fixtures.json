@@ -54,5 +54,114 @@
 			"eyebrow": "",
 			"heading": ""
 		}
+	},
+	"long-notes": {
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bridge closes to traffic at midnight, and the crew arrives ten minutes later."
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "The Orchard Street bridge opened in 1934. It was meant to carry horse carts and the odd delivery truck, and it now takes forty thousand vehicles a day, most of them heavier than anything its engineers imagined. The city has voted three times to replace it and three times found the money for something else."
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Tomas Ferreira has been foreman since 2004."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Four welders, a painter, two engineers and a foreman who has worked on it for twenty-two years. They have until five in the morning, when the first buses come over from the east side."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Our photographer spent eleven nights with them over the winter."
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "The photographs run on pages 42 to 57."
+						}
+					]
+				}
+			]
+		}
+	},
+	"crowded-notes": {
+		"props": {
+			"heading": "Eleven nights on the Orchard Street bridge",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The crew starts on the east span, where the salt does the most damage."
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Road salt reaches the steel through cracks in the deck. Each winter the city spreads about four thousand tons on the bridge and its approaches, and every spring the crew finds new rust along the same seams, a little deeper than the year before."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Then they move west."
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "The west span was rebuilt in 1971 after a barge struck one of its piers. Its steel is newer but thinner, and the welders say it moves more under the buses than the old span does, which is why they check its joints twice a night."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "By four the painters are out on the rail, and by five the lanes are open again. Nobody driving over in the morning sees what changed overnight, which is how the crew likes it."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Our photographer spent eleven nights with them over the winter."
+						}
+					]
+				}
+			]
+		}
 	}
 }

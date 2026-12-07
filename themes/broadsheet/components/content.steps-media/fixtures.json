@@ -99,5 +99,41 @@
 			"lead": "",
 			"steps": []
 		}
+	},
+	"untitled-step": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Commission",
+					"description": "In late summer the editors settle on a theme and ask twelve writers for the pieces only they could write.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "",
+					"description": "Each essay goes through two rounds of edits, then a fact check.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Print and mail",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

@@ -1,4 +1,94 @@
 {
+	"winter-issue": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/what-the-river-keeps"
+					},
+					"title": "What the river keeps",
+					"description": "Ruth Ainsley spent four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/eleven-nights"
+					},
+					"title": "Eleven nights on the Orchard Street bridge",
+					"description": "Daniel Reyes on the crew that keeps a ninety-year-old crossing open, one night at a time.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Essays"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/late-reading-room"
+					},
+					"title": "The late reading room",
+					"description": "Priya Natarajan on the librarians who keep a city branch open until midnight.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Essays"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/signal-box"
+					},
+					"title": "A signal box at the end of the line",
+					"description": "One electrician, forty years of wiring and the timetable that depends on both.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Dispatches"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/paving"
+					},
+					"title": "Spring on Market Street",
+					"description": "The mason who resets the paving each April, and what the winter takes out of it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Dispatches"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/letters"
+					},
+					"title": "Letters",
+					"description": "Readers on the autumn issue, the price of print and a bicycle repair shop in Duluth.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Letters"
+				}
+			]
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -208,6 +298,156 @@
 		"props": {
 			"heading": "A heading for this section",
 			"items": []
+		}
+	},
+	"winter-issue-dark-two": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/what-the-river-keeps"
+					},
+					"title": "What the river keeps",
+					"description": "Ruth Ainsley spent four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/eleven-nights"
+					},
+					"title": "Eleven nights on the Orchard Street bridge",
+					"description": "Daniel Reyes on the crew that keeps a ninety-year-old crossing open, one night at a time.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Essays"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/late-reading-room"
+					},
+					"title": "The late reading room",
+					"description": "Priya Natarajan on the librarians who keep a city branch open until midnight.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Essays"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/signal-box"
+					},
+					"title": "A signal box at the end of the line",
+					"description": "One electrician, forty years of wiring and the timetable that depends on both.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Dispatches"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/paving"
+					},
+					"title": "Spring on Market Street",
+					"description": "The mason who resets the paving each April, and what the winter takes out of it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Dispatches"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/letters"
+					},
+					"title": "Letters",
+					"description": "Readers on the autumn issue, the price of print and a bicycle repair shop in Duluth.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Letters"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "two-columns"
+		}
+	},
+	"card-gap": {
+		"props": {
+			"heading": "Also in this issue",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/what-the-river-keeps"
+					},
+					"title": "What the river keeps",
+					"description": "Ruth Ainsley spent four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/eleven-nights"
+					},
+					"title": "Eleven nights on the Orchard Street bridge",
+					"description": "Daniel Reyes on the crew that keeps a ninety-year-old crossing open, one night at a time.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/late-reading-room"
+					},
+					"title": "The late reading room",
+					"description": "Priya Natarajan on the librarians who keep a city branch open until midnight.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"gap": "40px"
+				}
+			}
 		}
 	}
 }

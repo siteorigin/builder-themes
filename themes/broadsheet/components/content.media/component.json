@@ -20,13 +20,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Photo essay",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Eleven nights on the Orchard Street bridge",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -71,7 +72,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+							"text": "The bridge closes to traffic at midnight, and the crew arrives ten minutes later: four welders, a painter, two engineers and a foreman who has worked on it for twenty-two years."
 						}
 					]
 				},
@@ -79,7 +80,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "Mara Lindqvist spent eleven nights with them last winter. Her pictures run in the issue beside Daniel Reyes’s essay on what it takes to keep a ninety-year-old crossing open."
 						}
 					]
 				}
@@ -96,22 +97,22 @@
 				"text": {
 					"type": "string",
 					"label": "Point",
-					"default": "A short detail worth checking off",
+					"default": "Another caption line, such as where or when it was taken",
 					"sampleDefault": true
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"text": "First point worth checking off"
+					"text": "Photographs by Mara Lindqvist"
 				},
 				{
 					"id": "item-2",
-					"text": "Second point worth checking off"
+					"text": "Orchard Street bridge, January and February"
 				},
 				{
 					"id": "item-3",
-					"text": "Third point worth checking off"
+					"text": "From the winter issue, pages 42 to 57"
 				}
 			],
 			"max": 6,
@@ -124,7 +125,7 @@
 			"label": "Image",
 			"default": {
 				"assetId": null,
-				"alt": ""
+				"alt": "Welders at work under floodlights on the deck of the Orchard Street bridge"
 			},
 			"group": "Media"
 		},

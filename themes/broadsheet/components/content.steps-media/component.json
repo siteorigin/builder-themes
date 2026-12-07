@@ -20,13 +20,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Behind the issue",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "How an issue is made",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Four months from the first commission to the copy in your mailbox.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -79,13 +80,13 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step",
+					"default": "Next step",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Describe what happens at this step and what the client gets from it.",
+					"default": "Say what happens at this step, who does it and how long it takes.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -101,29 +102,38 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First step",
-					"description": "A sentence or two about the first step.",
+					"title": "Commission",
+					"description": "In late summer the editors settle on a theme and ask twelve writers for the pieces only they could write.",
 					"image": {
 						"assetId": null,
-						"alt": ""
+						"alt": "Index cards with essay ideas pinned to a corkboard in the editors’ office"
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Second step",
-					"description": "A sentence or two about the second step.",
+					"title": "Edit and check",
+					"description": "Each essay goes through two rounds of edits, then a fact-checker reads it line by line against the writer’s notes and recordings.",
 					"image": {
 						"assetId": null,
-						"alt": ""
+						"alt": "A page proof marked up in red pencil"
 					}
 				},
 				{
 					"id": "item-3",
-					"title": "Third step",
-					"description": "A sentence or two about the third step.",
+					"title": "Set and proof",
+					"description": "The pages are set, then proofed twice on paper by readers who have not seen the essays before.",
 					"image": {
 						"assetId": null,
-						"alt": ""
+						"alt": "Proof pages of the winter issue laid out along a table"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Print and mail",
+					"description": "A family press upstate prints the issue on uncoated paper, and it reaches subscribers in the first week of the season.",
+					"image": {
+						"assetId": null,
+						"alt": "Bundles of the printed winter issue stacked beside the press"
 					}
 				}
 			],

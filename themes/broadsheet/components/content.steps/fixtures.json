@@ -65,5 +65,62 @@
 			"lead": "",
 			"steps": []
 		}
+	},
+	"with-icons": {
+		"props": {
+			"eyebrow": "For patients",
+			"heading": "Before your appointment",
+			"lead": "Three things to do in the week before you see us.",
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "calendar",
+					"title": "Confirm the time",
+					"description": "Reply to the reminder we send five days ahead, or call the front desk."
+				},
+				{
+					"id": "item-2",
+					"icon": "file-text",
+					"title": "Fill in the form",
+					"description": "The health history takes about ten minutes and saves the same time on the day."
+				},
+				{
+					"id": "item-3",
+					"icon": "pill",
+					"title": "List your medicines",
+					"description": "Bring the names and doses of everything you take, including vitamins."
+				}
+			]
+		}
+	},
+	"untitled-step": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "Send a pitch",
+					"description": "Three hundred words on the piece and why you are the one to write it. We answer within three weeks, yes or no."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "  ",
+					"description": "An editor calls to settle the length, the deadline and the fee before you write a word."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Write and revise",
+					"description": "Two rounds of edits, then a fact-checker reads the final draft line by line against your notes."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"title": "Go to print",
+					"description": "The essay runs in the next issue. You are paid on publication and sent ten copies."
+				}
+			]
+		}
 	}
 }

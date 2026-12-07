@@ -1,19 +1,20 @@
 <script>
 	/**
-	 * Process steps, plain: an eyebrow, a heading and supporting copy, then a numbered list of steps, each a marker with
-	 * its icon, a title and a description, and an optional button after them. Its layout (the steps in a row, or the
-	 * heading beside them) is a modifier class for the theme to design. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Broadsheet's numbered notes: after the kicker, headline and italic standfirst, each step hangs its numeral, large
+	 * in the headline face, in a start margin beside its title and paragraph. In a row, the steps run as columns of type
+	 * parted by column rules (two from tablet, up to four from desktop); beside the heading, the introduction holds a
+	 * start rail from desktop and the notes run down the wide column. The numeral is the step's marker; an icon the
+	 * author chooses for a step sits small and quiet under it, and a step with none shows the numeral alone.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'For writers',
+		heading = 'From pitch to print',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'We read every pitch we are sent. This is what happens after you send yours.',
 		steps,
 		actionLabel = '',
 		actionLink = null,
@@ -32,7 +33,7 @@
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
-	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -41,46 +42,256 @@
 	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
+	{#if has(eyebrow) || has(heading) || has(lead)}
+		<div class="steps__intro">
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class="steps__lead">{lead}</p>{/if}
+		</div>
 	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="steps__lead">{lead}</p>{/if}
 	{#if has(steps)}
 		<ol class="steps__list">
-			{#each steps as step (step.id)}
+			{#each steps as step, index (step.id)}
 				<li class="steps__step">
-					<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} /></span>
-					<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
-					{#if has(step.description)}
-						<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
-					{/if}
+					<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">{index + 1}</span>
+					{#if has(step.icon)}<SoIcon name={step.icon} class="steps__icon" />{/if}
+					<div class="steps__copy">
+						{#if has(step.title)}
+							<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
+						{/if}
+						{#if has(step.description)}
+							<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+						{/if}
+					</div>
 				</li>
 			{/each}
 		</ol>
 	{/if}
 	{#if has(actionLabel)}
-		<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+		<div class="steps__actions">
+			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+		</div>
 	{/if}
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.steps--tone-default) {
+	.steps {
+		padding-block: var(--so-space-section);
+		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.steps--tone-muted) {
+	.steps:where(.steps--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.steps--tone-inverse) {
+	.steps:where(.steps--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.steps__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.steps--tone-inverse) .steps__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.steps__heading {
+		max-width: 20em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		text-wrap: balance;
+	}
+	.steps__lead {
+		max-inline-size: min(var(--so-container-reading), 32rem);
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		font-style: italic;
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	:where(.steps--tone-inverse) .steps__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	/* The notes, one under another on a phone, parted by space. */
+	.steps__list {
+		--steps-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+		row-gap: var(--so-space-xl);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.steps__list:where(.steps__intro + *) {
+		margin-block-start: var(--so-space-2xl);
+	}
+	/* Each note: the numeral hangs in its own start column, its top level with the title's capitals. */
+	.steps__step {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
+		column-gap: var(--so-space-sm);
+		align-items: start;
+		min-width: 0;
+	}
+	.steps__marker {
+		font-family: var(--so-text-stat-family);
+		font-size: min(var(--so-text-stat-size), calc(2 * var(--so-text-h3-size)));
+		line-height: 0.8;
+		font-weight: var(--so-text-stat-weight);
+		letter-spacing: var(--so-text-stat-tracking);
+		text-transform: var(--so-text-stat-transform, none);
+		font-variant-numeric: lining-nums tabular-nums;
+		position: relative;
+		inset-block-start: 0.1em;
+		min-inline-size: 1ch;
+		text-align: end;
+		color: var(--so-color-muted);
+	}
+	:where(.steps--tone-inverse) .steps__marker {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	/* A chosen icon: a small plain mark under the numeral, never in a box. */
+	:where(.steps__step) :global(.steps__icon) {
+		grid-column: 1;
+		justify-self: end;
+		margin-block-start: var(--so-space-sm);
+		color: var(--so-color-muted);
+	}
+	:where(.steps--tone-inverse .steps__step) :global(.steps__icon) {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	.steps__copy {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		min-width: 0;
+	}
+	.steps__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		text-wrap: pretty;
+	}
+	.steps__text {
+		max-width: 32em;
+		margin-block-start: 0;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+		text-wrap: pretty;
+	}
+	/* The description sits a little under its title; a step with no title starts with it. */
+	.steps__text:where(.steps__title + *) {
+		margin-block-start: var(--so-space-xs);
+	}
+
+	.steps__actions {
+		display: flex;
+		margin-block-start: var(--so-space-2xl);
+	}
+	:where(.steps__actions) :global(.steps__action) {
+		width: 100%;
+	}
+
+	@media (min-width: 600px) {
+		:where(.steps__actions) :global(.steps__action) {
+			width: auto;
+		}
+	}
+
+	/* In a row: two columns from tablet, the second parted from the first by a column rule. */
+	@media (min-width: 768px) {
+		.steps__list:where(.steps--layout-default *) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-xl);
+			row-gap: var(--so-space-2xl);
+		}
+		/* Each rule stands in the middle of the gutter before its step, so every step keeps the same width. */
+		.steps__step:where(.steps--layout-default *) {
+			position: relative;
+		}
+		.steps__step:where(.steps--layout-default *)::after {
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc(var(--so-space-xl) / -2);
+			border-inline-start: var(--steps-rule);
+		}
+		.steps__step:where(.steps--layout-default *:nth-child(2n))::after {
+			content: '';
+		}
+	}
+
+	/*
+	 * From desktop, in a row: three columns, or four when there are exactly four steps, each parted from the one before
+	 * it in its row by a column rule. Beside the heading: the introduction takes a start rail and the notes run down the
+	 * wide column, the action under them.
+	 */
+	@media (min-width: 1024px) {
+		.steps__list:where(.steps--layout-default *) {
+			grid-template-columns: repeat(var(--steps-columns, 3), minmax(0, 1fr));
+		}
+		.steps__list:where(.steps--layout-default *):where(:has(> :nth-child(4):last-child)) {
+			--steps-columns: 4;
+		}
+		.steps__list:where(.steps--layout-default *):where(:has(> :nth-child(2):last-child)) {
+			--steps-columns: 2;
+		}
+		.steps__step:where(.steps--layout-default *:nth-child(n))::after {
+			content: '';
+		}
+		.steps__step:where(.steps--layout-default .steps__list:not(:has(> :nth-child(4):last-child), :has(> :nth-child(2):last-child)) > :nth-child(3n + 1))::after,
+		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(4):last-child) > :nth-child(4n + 1))::after,
+		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(2):last-child) > :nth-child(2n + 1))::after {
+			content: none;
+		}
+
+		.steps:where(.steps--layout-split) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-space-2xl);
+			align-items: start;
+		}
+		.steps__intro:where(.steps--layout-split *) {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+		}
+		.steps__list:where(.steps--layout-split *) {
+			grid-column: 2;
+			row-gap: var(--so-space-2xl);
+			margin-block-start: 0;
+		}
+		.steps__actions:where(.steps--layout-split *) {
+			grid-column: 2;
+		}
+		.steps__heading:where(.steps--layout-split *) {
+			max-width: 12em;
+		}
 	}
 </style>

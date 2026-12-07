@@ -19,13 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "For writers",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "From pitch to print",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -65,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "We read every pitch we are sent. This is what happens after you send yours.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -78,18 +79,18 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "circle-check"
+					"default": ""
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step",
+					"default": "Next step",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what happens at this step and what the client gets from it.",
+					"default": "Say what happens at this step, who does it and how long it takes.",
 					"multiline": true,
 					"sampleDefault": true
 				}
@@ -97,27 +98,27 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
-					"title": "First step",
-					"description": "A sentence or two about the first step."
+					"icon": "",
+					"title": "Send a pitch",
+					"description": "Three hundred words on the piece and why you are the one to write it. We answer within three weeks, yes or no."
 				},
 				{
 					"id": "item-2",
-					"icon": "circle-check",
-					"title": "Second step",
-					"description": "A sentence or two about the second step."
+					"icon": "",
+					"title": "Agree the shape",
+					"description": "An editor calls to settle the length, the deadline and the fee before you write a word."
 				},
 				{
 					"id": "item-3",
-					"icon": "circle-check",
-					"title": "Third step",
-					"description": "A sentence or two about the third step."
+					"icon": "",
+					"title": "Write and revise",
+					"description": "Two rounds of edits, then a fact-checker reads the final draft line by line against your notes."
 				},
 				{
 					"id": "item-4",
-					"icon": "circle-check",
-					"title": "Fourth step",
-					"description": "A sentence or two about the fourth step."
+					"icon": "",
+					"title": "Go to print",
+					"description": "The essay runs in the next issue. You are paid on publication and sent ten copies."
 				}
 			],
 			"max": 6,

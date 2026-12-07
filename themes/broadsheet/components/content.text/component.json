@@ -19,13 +19,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Editor’s letter",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "On the work of repair",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -68,7 +68,15 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+							"text": "Every city is held together by people most of us never see: the electrician who rewires the signal box at the end of the line, the mason who resets the paving on Market Street each spring, the librarian who keeps the late reading room open on a budget that shrinks every year."
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Ruth Ainsley’s lead essay began as a short note in our autumn issue. It grew to nine thousand words."
 						}
 					]
 				},
@@ -76,7 +84,15 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "This issue is about them. We sent twelve writers to spend a season beside someone whose work is mending, and asked them to come back with the details: the tools, the hours, the arguments about money and the small repairs nobody writes down."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "What they found was less a story of decline than one of stubbornness. Things break, people fix them, and then they come back in the spring and fix them again."
 						}
 					]
 				}

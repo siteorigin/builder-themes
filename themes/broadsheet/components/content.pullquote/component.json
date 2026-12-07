@@ -1,0 +1,140 @@
+{
+	"componentId": "content.pullquote",
+	"contractVersion": 1,
+	"name": "Pull quote",
+	"description": "A line lifted from the article and set large between its paragraphs, with a hanging quotation mark and its source in small capitals. From desktop it projects from the reading column into the margin before it.",
+	"category": "content",
+	"tags": [
+		"quote",
+		"pull quote",
+		"article",
+		"essay",
+		"excerpt",
+		"emphasis"
+	],
+	"icon": "quote",
+	"properties": {
+		"quote": {
+			"type": "string",
+			"label": "Quote",
+			"default": "The bank does not care who paid for it. It only knows whether somebody came back after the last flood.",
+			"multiline": true,
+			"description": "A sentence or two from the article itself, word for word. The quotation marks are added for you.",
+			"sampleDefault": true
+		},
+		"source": {
+			"type": "string",
+			"label": "Source",
+			"default": "Ruth Ainsley, What the river keeps",
+			"description": "Who said or wrote it, and where. Leave it empty when the quote is the article's own.",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"quote",
+		"source"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "md-figure",
+					"tag": "figure",
+					"when": {
+						"$prop": "quote"
+					},
+					"children": [
+						{
+							"kind": "element",
+							"id": "md-quote",
+							"tag": "blockquote",
+							"children": [
+								{
+									"kind": "text",
+									"id": "quote",
+									"tag": "p",
+									"text": {
+										"$prop": "quote"
+									}
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "source",
+							"tag": "figcaption",
+							"when": {
+								"$prop": "source"
+							},
+							"text": {
+								"$prop": "source"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"quote": {
+			"nodeId": "quote",
+			"label": "Quote",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"source": {
+			"nodeId": "source",
+			"label": "Source",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Into the margin"
+				},
+				"column": {
+					"label": "In the column"
+				}
+			}
+		}
+	},
+	"examples": []
+}
