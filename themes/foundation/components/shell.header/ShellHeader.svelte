@@ -258,9 +258,10 @@
 		if (wasCompact) el.classList.add('so-header--compact');
 		const next = needed <= available - 1;
 		// A change that would hide the control with focus waits, and so does one that would fold away the open menu:
-		// checked again once the menu closes or focus moves on.
+		// checked again once the menu closes or focus moves on. Folding into an open menu (a phone's, as the page widens)
+		// keeps a link with focus on screen in it.
 		const active = el.ownerDocument.activeElement;
-		if (next !== !compact && (compact ? menu?.open || active === toggle : !!active && !!nav?.contains(active))) return;
+		if (next !== !compact && (compact ? menu?.open || active === toggle : !menu?.open && !!active && !!nav?.contains(active))) return;
 		if (fits !== next) fits = next;
 	}
 
@@ -299,11 +300,20 @@
 		el.addEventListener('focusout', later);
 		const widths = ['(max-width: 767.98px)', '(max-width: 1023.98px)'].map((query) => win.matchMedia(query));
 		for (const query of widths) query.addEventListener('change', later);
+		// Leaving a phone's width with the menu open, the row is measured at once: the menu closes only where the row
+		// shows, never where the compact header takes over from the phone's (closeForRow).
+		const leftPhone = () => {
+			if (widths[0].matches || !menu?.open) return;
+			measureFit(el);
+			closeForRow();
+		};
+		widths[0].addEventListener('change', leftPhone);
 		win.addEventListener('resize', later);
 		return () => {
 			menu?.removeEventListener('toggle', later);
 			el.removeEventListener('focusout', later);
 			for (const query of widths) query.removeEventListener('change', later);
+			widths[0].removeEventListener('change', leftPhone);
 			win.removeEventListener('resize', later);
 			resized.disconnect();
 			changed.disconnect();
@@ -312,6 +322,42 @@
 			doc.fonts?.removeEventListener?.('loadingdone', later);
 			win.cancelAnimationFrame(frame);
 		};
+	});
+
+	// A control in the header that focus fell from to nowhere as it stopped showing, until focus lands anywhere or the
+	// menu opens afresh: the browser takes focus off a control the layout hides, possibly before the header hears that
+	// the page has widened, and closeForRow hands focus on from it.
+	let dropped = null;
+
+	/**
+	 * Wider than a phone, where the row shows the links rather than the compact header, the menu and its button are
+	 * hidden, and a menu left open would show again, open over the page, as soon as the page narrows: a phone turned
+	 * to landscape and back, or the editor's preview going from Phone to Tablet and back (#4137). So the row taking
+	 * over closes it. A menu that stays one (the page resized but still a phone's width, or the compact header, which
+	 * holds an open menu) stays open. Focus on a control the row hides moves to the nearest one it shows: from a link in
+	 * a submenu, which closes with the menu, to the submenu's button; from the menu's button to the brand. Not while
+	 * the page has no focus (the editor's toolbar resizing its preview), where that would take focus from the editor.
+	 */
+	function closeForRow() {
+		const doc = header?.ownerDocument;
+		const win = doc?.defaultView;
+		if (!menu?.open || compact || !win || win.matchMedia('(max-width: 767.98px)').matches || !nav || !shown(nav)) return;
+		const active = doc.activeElement;
+		const held = active && active !== doc.body ? active : dropped;
+		dropped = null;
+		if (held?.isConnected && doc.hasFocus()) {
+			const sub = nav.contains(held) ? held.closest('.so-header__sub') : null;
+			const to = sub ? sub.parentElement?.querySelector(':scope > .so-header__sub-toggle') : menu.contains(held) ? header.querySelector('.so-header__brand') : null;
+			to?.focus({ preventScroll: true });
+		}
+		closeMenu();
+		openSub = null;
+	}
+
+	// The row taking over at a width already wider than a phone closes the menu too: as the script starts on a page
+	// whose menu was left open where the row shows, or once an edit lets the row fit.
+	$effect(() => {
+		if (!compact) untrack(closeForRow);
 	});
 
 	/**
@@ -468,8 +514,22 @@
 
 	// Focus that leaves the header (Tab past the last link, Shift+Tab past the brand) folds the menu away and stays
 	// on the control it reached. Moving between the button and the links keeps it open.
+	// Opening or closing the menu folds any open submenu away, unless focus is in the open menu; a menu opened afresh
+	// has no focus to hand on (see dropped).
+	function onMenuToggle() {
+		if (menu?.open) dropped = null;
+		if (!menu?.open || !nav?.contains(nav.ownerDocument.activeElement)) openSub = null;
+	}
+
 	function onFocusin(event) {
+		dropped = null;
 		if (menu?.open && header && !header.contains(event.target)) closeMenu();
+	}
+
+	// Focus falling to nowhere from a control in the header that no longer shows (see dropped).
+	function onFocusout(event) {
+		const el = event.target;
+		dropped = !event.relatedTarget && el instanceof Element && !!header?.contains(el) && !shown(el) ? el : null;
 	}
 
 	// Focus moving to something outside a submenu's link and list closes it. Focus going nowhere (a press on the
@@ -479,7 +539,7 @@
 	}
 </script>
 
-<svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
+<svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} onfocusout={onFocusout} />
 
 <header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', !live && 'so-header--plain', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
@@ -534,7 +594,7 @@
 		     The browser announces whether the menu is expanded, so the button's name stays the same either way. Opening
 		     or closing it folds any open submenu away. -->
 		{#if hasMenu}
-		<details class="so-header__menu" bind:this={menu} ontoggle={() => (!menu?.open || !nav?.contains(nav.ownerDocument.activeElement)) && (openSub = null)}>
+		<details class="so-header__menu" bind:this={menu} ontoggle={onMenuToggle}>
 			<summary bind:this={toggle} class="so-header__toggle" aria-controls="so-site-nav">
 				<svg class="so-header__toggle-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
 					<path class="so-header__icon-open" d="M4 7h16M4 12h16M4 17h16" />
