@@ -156,6 +156,28 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     }
   },
   {
+    id: 'content-schedule-conference',
+    componentId: 'content.schedule',
+    keywords: ['schedule', 'agenda', 'itinerary', 'programme', 'program', 'timetable', 'running', 'order', 'event', 'conference', 'wedding', 'times', 'day'],
+    description: 'An event schedule: each item a time or time range with a title, optional details and place; give items a day to list them under day headings',
+    props: {
+      eyebrow: 'Programme',
+      heading: 'Two days at the museum',
+      lead: 'All talks are in the lecture theatre unless a room is named.',
+      items: [
+        { day: 'Friday', time: '9:00', title: 'Registration and coffee', place: 'Main entrance' },
+        { day: 'Friday', time: '9:30–10:15', title: 'What a small museum learned from its visitors' },
+        { day: 'Friday', time: '10:30–12:00', title: 'Workshops', details: 'Choose one when you register.', place: 'Rooms 1 to 3' },
+        { day: 'Friday', time: '12:00–13:00', title: 'Lunch', place: 'Courtyard café' },
+        { day: 'Saturday', time: '10:00–11:00', title: 'Behind the scenes in the stores', details: 'Twenty places, booked at registration.', place: 'Meet at the main entrance' },
+        { day: 'Saturday', time: '11:30–12:30', title: 'Panel: running events on a small budget' },
+        { day: 'Saturday', time: '13:00', title: 'Close' }
+      ],
+      actionLabel: 'Register',
+      actionLink: '/contact/'
+    }
+  },
+  {
     id: 'tabs-showcase-services',
     componentId: 'tabs.showcase',
     keywords: ['tabs', 'tabbed', 'showcase', 'services', 'process', 'stages', 'steps', 'compare', 'options', 'features', 'tour'],

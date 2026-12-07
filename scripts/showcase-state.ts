@@ -33,7 +33,7 @@ export const PAGES: Array<{ title: string; route: string; match: (id: string) =>
   { title: 'Home', route: '/', match: (id) => HOME.includes(id) },
   { title: 'Heroes', route: '/heroes/', match: (id) => id.startsWith('hero.') || id === 'intro.page' },
   { title: 'Features', route: '/features/', match: (id) => id.startsWith('features.') || id.startsWith('tabs.') || id.startsWith('content.steps') },
-  { title: 'Content', route: '/content/', match: (id) => ['content.media', 'content.text', 'data.table'].includes(id) || id.startsWith('layout.') },
+  { title: 'Content', route: '/content/', match: (id) => ['content.media', 'content.text', 'content.schedule', 'data.table'].includes(id) || id.startsWith('layout.') },
   { title: 'Media', route: '/media/', match: (id) => id.startsWith('media.') },
   { title: 'Proof', route: '/proof/', match: (id) => ['logos.strip', 'stats.row', 'testimonials.grid', 'team.grid'].includes(id) },
   { title: 'Pricing', route: '/pricing/', match: (id) => id.startsWith('pricing.') || id === 'faq.list' },
