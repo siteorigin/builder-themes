@@ -825,7 +825,8 @@
   "photo-band": {
     "variants": {
       "tone": "inverse",
-      "height": "tall"
+      "height": "tall",
+      "position": "end"
     },
     "overrides": {
       "root": {
@@ -1043,7 +1044,8 @@
   "light-wash-medium": {
     "variants": {
       "tone": "muted",
-      "height": "medium"
+      "height": "medium",
+      "position": "end"
     },
     "overrides": {
       "root": {
@@ -1272,7 +1274,8 @@
     "lang": "ar",
     "variants": {
       "tone": "inverse",
-      "height": "tall"
+      "height": "tall",
+      "position": "end"
     },
     "overrides": {
       "root": {

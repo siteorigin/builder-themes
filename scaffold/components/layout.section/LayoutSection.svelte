@@ -9,7 +9,7 @@
 		variant_spacing = 'default',
 		variant_width = 'default',
 		variant_height = 'default',
-		variant_position = 'end',
+		variant_position = 'start',
 		slot_content = undefined,
 		so_o = undefined,
 		so_px = undefined,
