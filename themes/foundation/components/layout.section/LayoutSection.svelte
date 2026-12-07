@@ -1,15 +1,16 @@
 <script>
 	/**
 	 * Section: an empty band with one content area, for an author's own headings, text, pictures and components. Its
-	 * options choose the ground, the room above and below, how wide the content runs, and how tall the band stands
-	 * (with the content at its foot or in its middle).
+	 * options choose the ground, the room above and below, how wide the content runs, how tall the band stands, and
+	 * where the content sits in a band taller than it (at its top, in its middle or at its foot), whether a named
+	 * height or a Min height in its styles makes the room.
 	 */
 	let {
 		variant_tone = 'default',
 		variant_spacing = 'default',
 		variant_width = 'default',
 		variant_height = 'default',
-		variant_position = 'end',
+		variant_position = 'start',
 		slot_content = undefined,
 		so_o = undefined,
 		so_px = undefined,
@@ -75,8 +76,18 @@
 		padding-inline: 0;
 	}
 
-	/* A band taller than its content stands as a column, its content at the foot or in the middle. */
-	.section:where(.section--height-medium, .section--height-tall, .section--height-screen) {
+	/*
+	 * A band that may stand taller than its content is a column, so its content can sit at the foot or in the middle:
+	 * a named height, or a content position chosen for the room a Min height in its styles makes. A band with neither,
+	 * its content at the top, stays a plain block.
+	 */
+	.section:where(
+			.section--height-medium,
+			.section--height-tall,
+			.section--height-screen,
+			.section--position-center,
+			.section--position-end
+		) {
 		display: flex;
 		flex-direction: column;
 	}
