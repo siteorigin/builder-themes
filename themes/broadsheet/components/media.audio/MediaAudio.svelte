@@ -235,12 +235,13 @@
 		gap: var(--so-space-xs);
 		min-block-size: 44px;
 		min-inline-size: 44px;
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
+		/* An action, not a byline: the caption face in sentence case, at the button's weight. */
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: none;
 	}
 	:where(.audio__summary) :global(.audio__toggle-icon) {
 		flex: none;

@@ -3,8 +3,8 @@
 	 * Broadsheet's carousel, plates in a row: each slide a picture cropped square-cornered at 3:2 with its caption under it
 	 * in the label face, one at a time by default (or two or three at a time from tablet), and under the row a caption
 	 * row of its own: the count of the slides showing ("Slide 1 of 6") in small caps at the start and Previous and Next
-	 * at the end. One at a time, each slide is a spread from desktop: the picture across two parts and its caption in a
-	 * narrow rail beside it.
+	 * at the end. One at a time with a caption on every slide, each slide is a spread from desktop: the picture across
+	 * two parts and its caption in a narrow rail beside it; otherwise the picture takes the track, its words under it.
 	 * The kicker, headline and italic standfirst stand over the row on its start edge.
 	 *
 	 * Nothing moves until the reader asks: the site's runtime Carousel draws the list that scrolls sideways, its Previous
@@ -59,24 +59,24 @@
 		return href.replace(/^(https?:\/\/(www\.)?|mailto:|tel:)/i, '').replace(/\/$/, '') || href;
 	}
 	// What each picture is drawn at: the slide's width in the layout, within the content's width.
-	// One at a time, a slide with a caption is a spread (the picture across two parts of three from desktop); one
-	// without takes the whole track.
+	// One at a time, the track is a row of spreads (the picture across two parts of three from desktop, its caption
+	// beside it) only when every slide has the author's caption; otherwise every picture takes the whole track, so the
+	// slides keep one shape from one to the next.
 	const single = $derived(variant_layout === 'one-column' || slides?.length === 1);
-	const sizesFor = (item) =>
-		single
-			? has(item.caption)
-				? '(min-width: 1280px) 800px, (min-width: 1024px) 64vw, 100vw'
-				: '(min-width: 1280px) 1200px, 100vw'
-			: sizes;
+	const spread = $derived(single && Array.isArray(slides) && slides.every((item) => has(item.caption)));
 	const sizes = $derived(
-		variant_layout === 'two-columns'
-			? '(min-width: 1280px) 600px, (min-width: 768px) 46vw, 100vw'
-			: '(min-width: 1280px) 390px, (min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw'
+		spread
+			? '(min-width: 1280px) 800px, (min-width: 1024px) 64vw, 100vw'
+			: single
+				? '(min-width: 1280px) 1200px, 100vw'
+				: variant_layout === 'two-columns'
+					? '(min-width: 1280px) 600px, (min-width: 768px) 46vw, 100vw'
+					: '(min-width: 1280px) 390px, (min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw'
 	);
 </script>
 
 <section
-	class={['carousel', 'so-section', `carousel--tone-${variant_tone}`, `carousel--layout-${variant_layout}`, so_o?.root, className]}
+	class={['carousel', 'so-section', `carousel--tone-${variant_tone}`, `carousel--layout-${variant_layout}`, spread && 'carousel--spread', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class="carousel__inner">
@@ -94,8 +94,8 @@
 				{#each slides as item (item.id)}
 					<li class="carousel__slide">
 						<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
-							<figure class={['carousel__figure', has(item.caption) && 'carousel__figure--captioned', linkMark(item)]}>
-								<SoImage image={item.image} fallbackAlt="Slide" sizes={sizesFor(item)} class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
+							<figure class={['carousel__figure', linkMark(item)]}>
+								<SoImage image={item.image} fallbackAlt="Slide" {sizes} class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
 								{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{:else if destination(item)}<span class={['carousel__caption', so_o?.caption]}>{destination(item)}</span>{:else if linkMark(item)}<span class="carousel__mark" aria-hidden="true"></span>{/if}
 							</figure>
 						</SoLink>
@@ -180,11 +180,11 @@
 	.carousel__slide {
 		width: 100%;
 	}
-	/* The card is the box its focus ring is drawn in. */
+	/* The card is the box its focus ring is drawn in, as tall as what it shows, so the ring follows the picture and its
+	   words. */
 	:where(.carousel__slide) :global(.carousel__card) {
 		position: relative;
 		display: block;
-		height: 100%;
 		color: inherit;
 	}
 	/*
@@ -340,14 +340,14 @@
 		.carousel__slide:where(.carousel--layout-one-column *, :only-child) {
 			width: 100%;
 		}
-		/* One at a time, or a single slide, with the author's caption, a spread: the picture across two parts and the
-		   caption in a narrow rail beside it, tops level. Without one, the picture takes the track, and where it leads
-		   (or the link's mark) sits under it. */
-		.carousel__figure:where(.carousel__figure--captioned):where(.carousel--layout-one-column *, .carousel__slide:only-child *) {
+		/* One at a time, or a single slide, with the author's caption on every slide, a spread: the picture across two
+		   parts and the caption in a narrow rail beside it, tops level. Otherwise the picture takes the track, with its
+		   caption, or where it leads, under it. */
+		.carousel__figure:where(.carousel--spread *) {
 			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 		}
-		.carousel__caption:where(.carousel__figure--captioned *):where(.carousel--layout-one-column *, .carousel__slide:only-child *) {
+		.carousel__caption:where(.carousel--spread *) {
 			margin-block-start: 0;
 		}
 	}

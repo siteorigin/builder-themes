@@ -160,6 +160,15 @@
 		padding: var(--so-space-lg) !important;
 		text-align: start !important;
 	}
+	/* With no heading group beside it, the unloaded panel keeps to its words, up to the reading measure, rather than
+	   stretching across the page, and its words start a small space in, level with the link under it. */
+	:where(.embed-section__inner:not(:has(> .embed-section__head)) .embed-section__figure) :global(.so-embed__frame:where(:has(> .so-embed__show))) {
+		inline-size: fit-content !important;
+		max-inline-size: min(100%, var(--so-container-reading));
+	}
+	:where(.embed-section__inner:not(:has(> .embed-section__head)) .embed-section__figure) :global(.so-embed__show) {
+		padding-inline: var(--so-space-sm) !important;
+	}
 	:where(.embed-section__figure) :global(.so-embed__icon) {
 		display: none;
 	}

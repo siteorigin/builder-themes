@@ -209,6 +209,15 @@
 	:where(.map-section--tone-inverse .map-section__figure) :global(.so-map__show:where(:focus-visible)) {
 		outline-color: var(--so-color-on-inverse) !important;
 	}
+	/* Get directions reads by its weight and its arrow at rest, and takes its underline only under the pointer. */
+	:where(.map-section__figure) :global(.so-map__directions) {
+		text-decoration: none !important;
+	}
+	@media (hover: hover) {
+		:where(.map-section__figure) :global(.so-map__directions:where(:hover)) {
+			text-decoration: underline !important;
+		}
+	}
 	/* Get directions stands alone under the plate: the theme's ring, drawn just outside its words. */
 	:where(.map-section__figure) :global(.so-map__directions:where(:focus-visible)) {
 		outline: 2px solid var(--so-color-focus);
