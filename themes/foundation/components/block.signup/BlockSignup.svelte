@@ -377,7 +377,7 @@
 {#snippet control(field, i)}
 	{#if field.type === 'textarea'}
 		<textarea
-			class="so-form__control"
+			class={['so-form__control', so_o?.field]}
 			id={uid + '-' + i}
 			name={names[i]}
 			data-field={i}
@@ -392,30 +392,32 @@
 		></textarea>
 	{:else if field.type === 'select'}
 		<!-- A dropdown cannot be read-only, so it is disabled while a message sends: its answer was already taken. -->
-		<select
-			class="so-form__control"
-			id={uid + '-' + i}
-			name={names[i]}
-			data-field={i}
-			data-draft-field={field.id ?? i}
-			required={field.required}
-			disabled={status === 'sending'}
-			aria-invalid={problems[i] ? 'true' : undefined}
-			aria-describedby={problems[i] ? uid + '-' + i + '-error' : undefined}
-			oninput={(event) => edited(i, event)}
-		>
-			<!-- Empty, so a required question is not answered until a choice is picked; picked again, an optional one is cleared. -->
-			<option value="">{field.placeholder || text().formChoose}</option>
-			{#each choicesOf(field) as choice (choice.key)}
-				<option value={choice.value} data-draft-choice={choice.id || undefined}>{choice.label}</option>
-			{/each}
-		</select>
+		<span class="so-form__select">
+			<select
+				class={['so-form__control', so_o?.field]}
+				id={uid + '-' + i}
+				name={names[i]}
+				data-field={i}
+				data-draft-field={field.id ?? i}
+				required={field.required}
+				disabled={status === 'sending'}
+				aria-invalid={problems[i] ? 'true' : undefined}
+				aria-describedby={problems[i] ? uid + '-' + i + '-error' : undefined}
+				oninput={(event) => edited(i, event)}
+			>
+				<!-- Empty, so a required question is not answered until a choice is picked; picked again, an optional one is cleared. -->
+				<option value="">{field.placeholder || text().formChoose}</option>
+				{#each choicesOf(field) as choice (choice.key)}
+					<option value={choice.value} data-draft-choice={choice.id || undefined}>{choice.label}</option>
+				{/each}
+			</select>
+		</span>
 	{:else if field.type === 'file'}
 		<!-- A file chooser cannot be read-only, so it is disabled while a message sends: its file was already taken. A
 		     chosen file cannot be given back to a page, so it is no part of a kept draft. -->
 		<div class="so-form__upload">
 			<input
-				class="so-form__control"
+				class={['so-form__control', so_o?.field]}
 				id={uid + '-' + i}
 				type="file"
 				name={names[i]}
@@ -431,7 +433,7 @@
 		</div>
 	{:else}
 		<input
-			class="so-form__control"
+			class={['so-form__control', so_o?.field]}
 			id={uid + '-' + i}
 			type={INPUT_TYPES.includes(field.type) ? field.type : 'text'}
 			name={names[i]}
@@ -455,28 +457,28 @@
 
 <!-- While a message sends the button keeps its place and its focus; both labels share one cell, so it keeps its width. -->
 {#snippet send()}
-	<button class="so-btn so-btn--primary so-form__send" type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
+	<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
 		<span class={['so-form__send-label', status === 'sending' && 'so-form__send-label--off']} aria-hidden={status === 'sending' ? 'true' : undefined}>{submitLabel || text().formSubmit}</span>
 		<span class={['so-form__send-label', status !== 'sending' && 'so-form__send-label--off']} aria-hidden={status !== 'sending' ? 'true' : undefined}>{text().formSending}</span>
 	</button>
 {/snippet}
 
 <div class={['so-form', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['so-form__inner', intro && 'so-form__inner--split']}>
+	<div class={['so-form__inner', intro && 'so-form__inner--split', so_o?.inner]}>
 		{#if intro}
 			<div class="so-form__intro">
-				{#if eyebrow}<p data-so-text={so_text?.('eyebrow')} class="so-form__eyebrow">{eyebrow}</p>{/if}
+				{#if eyebrow}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if heading}
-					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h1>
-					{:else if headingLevel === 'h2'}<h2 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h2>
-					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h4>
-					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h5>
-					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h6>
-					{:else}<h3 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h3>
+					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
+					{:else if headingLevel === 'h2'}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
+					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
+					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
+					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
+					{:else}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
 					{/if}
 				{/if}
-				{#if lead}<p data-so-text={so_text?.('lead')} class="so-form__lead">{lead}</p>{/if}
+				{#if lead}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		<div class="so-form__body">
@@ -505,7 +507,7 @@
 						<!-- Radio buttons are a radio group, so it can say its answer is missing; each button is read with the group's
 						     problem. A group of checkboxes is a group by its legend. -->
 						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
-							<legend class="so-form__label">{field.label}{@render required(field)}</legend>
+							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
 							<div class="so-form__options">
 								{#each choicesOf(field) as choice, j (choice.key)}
 									<!-- The radio button covers its whole row, so the row is the target; the circle is drawn beside the words. -->
@@ -530,7 +532,7 @@
 												><svg class="so-form__tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 8.25 6.75 11.25 12.25 5" /></svg></span
 											>
 										{/if}
-										<span class="so-form__option-text">{choice.label}</span>
+										<span class={['so-form__option-text', so_o?.label]}>{choice.label}</span>
 									</label>
 								{/each}
 							</div>
@@ -559,13 +561,13 @@
 								<span class="so-form__box" aria-hidden="true"
 									><svg class="so-form__tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 8.25 6.75 11.25 12.25 5" /></svg></span
 								>
-								<span class="so-form__option-text">{field.label}{@render required(field)}</span>
+								<span class={['so-form__option-text', so_o?.label]}>{field.label}{@render required(field)}</span>
 							</label>
 							{@render fieldError(i)}
 						</div>
 					{:else}
 						<div class={['so-form__field', paired[i] && 'so-form__field--paired']}>
-							<label class="so-form__label" for={uid + '-' + i}>{field.label}{@render required(field)}</label>
+							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
 							{#if oneRow}
 								<div class="so-form__row">
 									{@render control(field, i)}
@@ -766,34 +768,45 @@
 		resize: vertical;
 		scrollbar-color: color-mix(in srgb, var(--so-form-muted) 70%, transparent) transparent;
 	}
-	/* A dropdown draws its own chevron in the muted ink, at the end the page's text runs to, with room kept for it. */
+	/* A dropdown keeps room at its end for the chevron its wrapper draws, so a fill set on the field never covers it. */
 	.so-form__control:where(select) {
 		appearance: none;
 		padding-inline-end: calc(var(--so-space-md) + 18px);
-		background-image: linear-gradient(45deg, transparent 50%, var(--so-form-muted) 50%), linear-gradient(135deg, var(--so-form-muted) 50%, transparent 50%);
-		background-position:
-			right calc(var(--so-space-md) + 5px) center,
-			right var(--so-space-md) center;
-		background-size: 5px 5px;
-		background-repeat: no-repeat;
 		/* Disabled while its message sends, it keeps its words at full strength, as a read-only field does. */
 		opacity: 1;
 	}
-	.so-form__control:where(select:dir(rtl)) {
+	/* The chevron in the muted ink, at the end the page's text runs to. */
+	.so-form__select {
+		position: relative;
+		display: block;
+		min-width: 0;
+	}
+	.so-form__select::after {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+		inset-inline-end: var(--so-space-md);
+		width: 10px;
+		background-image: linear-gradient(45deg, transparent 50%, var(--so-form-muted) 50%), linear-gradient(135deg, var(--so-form-muted) 50%, transparent 50%);
 		background-position:
-			left var(--so-space-md) center,
-			left calc(var(--so-space-md) + 5px) center;
+			left center,
+			right center;
+		background-size: 5px 5px;
+		background-repeat: no-repeat;
+		pointer-events: none;
 	}
 	/* Forced colours drop the drawn chevron, so the browser draws its own arrow. */
 	@media (forced-colors: active) {
 		.so-form__control:where(select) {
 			appearance: auto;
-			background-image: none;
+		}
+		.so-form__select::after {
+			display: none;
 		}
 	}
 	/* Hover only where typing is possible: the edge one step darker. */
 	@media (hover: hover) {
-		.so-form__control:where(:is(.so-form__field, .so-form__upload) > :hover:not([readonly], :disabled, [aria-invalid='true'])) {
+		.so-form__control:where(:is(.so-form__field, .so-form__upload, .so-form__field > .so-form__select) > :hover:not([readonly], :disabled, [aria-invalid='true'])) {
 			border-color: var(--so-form-edge-hover);
 		}
 	}
@@ -804,7 +817,7 @@
 	}
 	/* Read-only (a dropdown disabled) while its message sends: a raised fill, the words still at full strength. (The
 	   one-row field is clear inside its row, which takes these states itself.) */
-	.so-form__control:where(:is(.so-form__field, .so-form__upload) > :is([readonly], :disabled)) {
+	.so-form__control:where(:is(.so-form__field, .so-form__upload, .so-form__field > .so-form__select) > :is([readonly], :disabled)) {
 		background-color: var(--so-form-raised);
 		opacity: 1;
 	}
@@ -1213,6 +1226,10 @@
 			border-color: transparent;
 			background-color: transparent;
 			opacity: 1;
+		}
+		:where(.so-form__row) .so-form__select {
+			flex: 1 1 9rem;
+			min-width: 9rem;
 		}
 		:where(.so-form__row) .so-form__control:where(select) {
 			padding-inline-end: calc(var(--so-space-md) + 18px);

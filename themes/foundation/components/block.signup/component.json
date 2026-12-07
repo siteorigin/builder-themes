@@ -293,7 +293,81 @@
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Form card"
+			"label": "Form card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow"
+			]
+		},
+		"inner": {
+			"nodeId": "inner",
+			"label": "Card padding",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Field labels",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"field": {
+			"nodeId": "field",
+			"label": "Fields",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"submit": {
+			"nodeId": "submit",
+			"label": "Send button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline"
+			]
 		}
 	},
 	"variantAxes": {

@@ -332,7 +332,7 @@
 {#snippet control(field, i)}
 	{#if field.type === 'textarea'}
 		<textarea
-			class="so-form__control"
+			class={['so-form__control', so_o?.field]}
 			id={uid + '-' + i}
 			name={names[i]}
 			data-field={i}
@@ -347,7 +347,7 @@
 		></textarea>
 	{:else if field.type === 'select'}
 		<select
-			class="so-form__control"
+			class={['so-form__control', so_o?.field]}
 			id={uid + '-' + i}
 			name={names[i]}
 			data-field={i}
@@ -366,7 +366,7 @@
 		</select>
 	{:else if field.type === 'file'}
 		<input
-			class="so-form__control"
+			class={['so-form__control', so_o?.field]}
 			id={uid + '-' + i}
 			type="file"
 			name={names[i]}
@@ -381,7 +381,7 @@
 		{#if String(field.hint ?? '').trim()}<p class="so-form__hint" id={uid + '-' + i + '-hint'}>{field.hint}</p>{/if}
 	{:else}
 		<input
-			class="so-form__control"
+			class={['so-form__control', so_o?.field]}
 			id={uid + '-' + i}
 			type={INPUT_TYPES.includes(field.type) ? field.type : 'text'}
 			name={names[i]}
@@ -404,19 +404,19 @@
 {/snippet}
 
 <div class={['so-form', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="so-form__inner">
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="so-form__eyebrow">{eyebrow}</p>{/if}
+	<div class={['so-form__inner', so_o?.inner]}>
+		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 		<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
 		{#if has(heading)}
-			{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h1>
-			{:else if headingLevel === 'h2'}<h2 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h2>
-			{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h4>
-			{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h5>
-			{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h6>
-			{:else}<h3 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h3>
+			{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
+			{:else if headingLevel === 'h2'}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
+			{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
+			{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
+			{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
+			{:else}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
 			{/if}
 		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class="so-form__lead">{lead}</p>{/if}
+		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 		<form
 			class="so-form__form"
 			method="POST"
@@ -442,9 +442,9 @@
 					     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
 					     group is required: a required checkbox would have to be ticked itself. -->
 					<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
-						<legend class="so-form__label">{field.label}{@render required(field)}</legend>
+						<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
 						{#each choicesOf(field) as choice, j (choice.key)}
-							<label class="so-form__option">
+							<label class={['so-form__option', so_o?.label]}>
 								<input
 									class="so-form__toggle"
 									type={field.type === 'choice' ? 'radio' : 'checkbox'}
@@ -467,7 +467,7 @@
 					<input type="hidden" name={names[i]} value={String(field.value ?? '').trim() || page.url.pathname} />
 				{:else if field.type === 'checkbox'}
 					<div class="so-form__field">
-						<label class="so-form__option">
+						<label class={['so-form__option', so_o?.label]}>
 							<input
 								class="so-form__toggle"
 								id={uid + '-' + i}
@@ -488,7 +488,7 @@
 					</div>
 				{:else}
 					<div class="so-form__field">
-						<label class="so-form__label" for={uid + '-' + i}>{field.label}{@render required(field)}</label>
+						<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
 						{@render control(field, i)}
 						{@render fieldError(i)}
 					</div>
@@ -507,7 +507,7 @@
 			{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
 			<!-- While a message sends the button keeps its focus and says so; it cannot send again until the reply. -->
 			<div class="so-form__actions">
-				<button class="so-btn so-btn--primary so-form__send" type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
+				<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
 					{status === 'sending' ? text().formSending : submitLabel || text().formSubmit}
 				</button>
 			</div>
