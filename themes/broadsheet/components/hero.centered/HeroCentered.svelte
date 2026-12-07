@@ -218,4 +218,49 @@
 		max-width: none;
 		text-align: start;
 	}
+
+	/* From desktop, Centred is a front-page deck: the kicker and headline stand on the axis across the measure, and the
+	 * deck under them splits either side of it, the standfirst ending at the axis and the actions and dateline starting
+	 * from it. A standfirst alone returns to the axis. */
+	@media (min-width: 1024px) {
+		.hero__container:where(.hero--layout-default *) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			column-gap: var(--so-space-3xl);
+			align-items: start;
+		}
+		.hero__eyebrow:where(.hero--layout-default *),
+		.hero__heading:where(.hero--layout-default *) {
+			grid-column: 1 / -1;
+			justify-self: center;
+		}
+		.hero__lead:where(.hero--layout-default *) {
+			grid-column: 1;
+			grid-row: 3 / span 2;
+			justify-self: end;
+			margin-block-start: var(--so-space-xl);
+		}
+		.hero__lead:where(.hero--layout-default *):where(:last-child) {
+			grid-column: 1 / -1;
+			justify-self: center;
+		}
+		.hero__actions:where(.hero--layout-default *) {
+			grid-column: 2;
+			grid-row: 3;
+			justify-self: start;
+			justify-content: start;
+			margin-block-start: var(--so-space-xl);
+		}
+		.hero__note:where(.hero--layout-default *) {
+			grid-column: 2;
+			justify-self: start;
+		}
+		.hero__note:where(.hero--layout-default .hero__lead + *) {
+			grid-row: 3;
+			margin-block-start: calc(var(--so-space-xl) + var(--so-space-2xs));
+		}
+		.hero__note:where(.hero--layout-default .hero__actions + *) {
+			grid-row: 4;
+		}
+	}
 </style>
