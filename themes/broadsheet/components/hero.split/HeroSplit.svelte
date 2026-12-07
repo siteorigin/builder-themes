@@ -24,6 +24,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -39,7 +40,7 @@
 {/snippet}
 
 <section
-	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_o?.root, className]}
+	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_editing && 'hero--editing', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__container', so_o?.container]}>
@@ -218,12 +219,12 @@
 		}
 	}
 
-	/* Published with no picture: the empty slot goes and the copy keeps one column. */
-	:where(:global(html:not([data-so-editing])) .hero__container) :global(.so-img--placeholder) {
+	/* Published, or in Preview, with no picture: the empty slot goes and the copy keeps one column. */
+	:where(.hero:not(.hero--editing) .hero__container) :global(.so-img--placeholder) {
 		display: none;
 	}
 	@media (min-width: 1024px) {
-		:where(:global(html:not([data-so-editing]))) .hero__container:where(:has(> :global(.so-img--placeholder))) {
+		:where(.hero:not(.hero--editing)) .hero__container:where(:has(> :global(.so-img--placeholder))) {
 			grid-template-columns: minmax(0, 1fr);
 			grid-template-areas: 'eyebrow' 'heading' 'lead' 'actions';
 		}

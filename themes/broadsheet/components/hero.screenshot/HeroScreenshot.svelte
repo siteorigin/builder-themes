@@ -27,6 +27,7 @@
 		variant_layout = 'default',
 		variant_frame = 'window',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -43,6 +44,7 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
+		so_editing && 'hero--editing',
 		so_o?.root,
 		className
 	]}
@@ -285,11 +287,11 @@
 	}
 
 	/* Published with no picture: the plate and its caption go, and the copy keeps one column. */
-	.hero__figure:where(:global(html:not([data-so-editing])) *):where(:has(:global(.so-img--placeholder))) {
+	.hero__figure:where(:not(.hero--editing, .hero--editing *)):where(:has(:global(.so-img--placeholder))) {
 		display: none;
 	}
 	@media (min-width: 1024px) {
-		.hero__container:where(:global(html:not([data-so-editing])) *):where(:has(:global(.so-img--placeholder))) {
+		.hero__container:where(:not(.hero--editing, .hero--editing *)):where(:has(:global(.so-img--placeholder))) {
 			grid-template-columns: minmax(0, 1fr);
 			grid-template-areas: 'eyebrow' 'heading' 'lead' 'actions';
 		}
