@@ -202,7 +202,7 @@ Bar: 8
 | --- | --- | --- | --- |
 | Gate A1: brief | approved | 2026-12-07 | fe263cd |
 | Scaffold | done: 61 IDs, build and portability green; 9 contracts drift from Foundation on develop (see ledger) | 2026-12-07 | 4c68c76 |
-| Gate A2: foundations | pending | | |
+| Gate A2: foundations | approved (Codex 8; small caps as tracked capitals, light red accent, red focus) | 2026-12-07 | 5a3cbb5 |
 | Content | pending | | |
 | Gate B: showcase and kits | pending | | |
 | Handover | pending | | |
