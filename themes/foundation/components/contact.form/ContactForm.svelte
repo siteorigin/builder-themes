@@ -823,6 +823,11 @@
 		display: block;
 		min-width: 0;
 	}
+	/* At the top of a field's control row, however tall a hint beside it makes that row, so the chevron stays centred on
+	   the dropdown, and an empty wrapper (its dropdown hidden) takes no height to draw one in. */
+	:where(.so-form__field) > .so-form__select {
+		align-self: start;
+	}
 	.so-form__select::after {
 		content: '';
 		position: absolute;

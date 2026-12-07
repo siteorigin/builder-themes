@@ -485,7 +485,7 @@
 					<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
 						<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
 						{#each choicesOf(field) as choice, j (choice.key)}
-							<label class={['so-form__option', so_o?.label]}>
+							<label class="so-form__option">
 								<input
 									class="so-form__toggle"
 									type={field.type === 'choice' ? 'radio' : 'checkbox'}
@@ -498,7 +498,7 @@
 									aria-describedby={describedBy(field, i)}
 									oninput={(event) => edited(i, event)}
 								/>
-								{choice.label}
+								<span class={['so-form__option-text', so_o?.label]}>{choice.label}</span>
 							</label>
 						{/each}
 						{@render hint(field, i)}
@@ -509,7 +509,7 @@
 					<input type="hidden" name={names[i]} value={String(field.value ?? '').trim() || page.url.pathname} />
 				{:else if field.type === 'checkbox'}
 					<div class="so-form__field">
-						<label class={['so-form__option', so_o?.label]}>
+						<label class="so-form__option">
 							<input
 								class="so-form__toggle"
 								id={uid + '-' + i}
@@ -524,7 +524,7 @@
 								aria-describedby={describedBy(field, i)}
 								oninput={(event) => edited(i, event)}
 							/>
-							{field.label}{@render required(field)}
+							<span class={['so-form__option-text', so_o?.label]}>{field.label}{@render required(field)}</span>
 						</label>
 						{@render hint(field, i)}
 						{@render fieldError(i)}
