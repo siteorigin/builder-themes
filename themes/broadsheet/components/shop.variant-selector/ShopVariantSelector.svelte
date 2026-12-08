@@ -9,8 +9,9 @@
 	 *
 	 * The runtime draws the controls and its own rules weigh more than a block's, so these styles add only what it leaves
 	 * to the theme: the name is lifted into its column, and the values make room for it. The runtime's borders on the
-	 * values are too faint and out of a block's reach, so while the placement leaves the Option value unstyled its
-	 * resting edge is an outline at 3:1 over them; an Option value with its own Border (or none) keeps that instead.
+	 * values are too faint, so their colour is set at 3:1 one element heavier than the runtime and a class lighter than a
+	 * placement's own Option value style: only a Border it sets (or none) replaces the edge; its corners, padding or a
+	 * background keep it.
 	 */
 	import { tick } from 'svelte';
 	import ShopHint from '../runtime/ShopHint.svelte';
@@ -32,7 +33,7 @@
 	 * The index's rail holds three lines of a name. One placement holds for the whole selector: if any option's name,
 	 * with any of its values under it, would run longer, every name sits above its values instead. It is weighed against
 	 * every value, not the one chosen, so choosing never moves the names; it is measured again only when the product,
-	 * the selector's width or the fonts change. Each part is marked itself: Chromium can leave a part inside the size
+	 * the presentation, the Option or Option name styles, the selector's width or the fonts change. Each part is marked itself: Chromium can leave a part inside the size
 	 * container styled as before when only an ancestor's attribute changes.
 	 */
 	let root = $state();
@@ -73,13 +74,17 @@
 		document.fonts?.ready.then(fit);
 		return () => watch.disconnect();
 	});
+	// Again when the product, the presentation or the placement's Option and Option name styles change.
 	$effect(() => {
 		void shop?.product;
+		void variant_presentation;
+		void so_o?.option;
+		void so_o?.legend;
 		tick().then(fit);
 	});
 </script>
 
-<div bind:this={root} class={['variant-selector', `variant-selector--presentation-${variant_presentation}`, !own('option') && 'variant-selector--edged', !own('legend') && 'variant-selector--index', so_o?.root, className]} id={so_id}>
+<div bind:this={root} class={['variant-selector', `variant-selector--presentation-${variant_presentation}`, !own('legend') && 'variant-selector--index', so_o?.root, className]} id={so_id}>
 	{#if shop}
 		<ShopOptions presentation={variant_presentation} groupClass={so_o?.group} legendClass={so_o?.legend} optionClass={so_o?.option} swatchClass={so_o?.swatch} />
 	{:else}
@@ -199,16 +204,20 @@
 	:where(.variant-selector) :global(.shop-options__note) {
 		color: color-mix(in srgb, currentColor 80%, transparent);
 	}
-	/* Unstyled values: a resting edge at 3:1 on any ground, full ink when chosen. */
-	:where(.variant-selector--edged) :global(.shop-options__value),
-	:where(.variant-selector--edged) :global(.shop-options__select) {
-		outline: 1px solid color-mix(in srgb, currentColor 64%, transparent);
-		outline-offset: -1px;
+	/* The values' resting edge at 3:1 on any ground, full ink when chosen. */
+	/* design-lint-allow selector-weight: the runtime's faint edge is two classes; a tag and two classes outweighs it by one element and still loses to the placement's own three-class Border */
+	:where(.variant-selector) :global(label.shop-options__value.shop-options__value) {
+		border-color: color-mix(in srgb, currentColor 64%, transparent);
 	}
-	:where(.variant-selector--edged) :global(.shop-options__value:where(:has(input:checked))) {
-		outline-color: currentColor;
+	/* design-lint-allow selector-weight: as above, for the runtime's two-class dropdown */
+	:where(.variant-selector) :global(select.shop-options__select.shop-options__select) {
+		border-color: color-mix(in srgb, currentColor 64%, transparent);
 	}
-	/* The dropdown's keyboard focus, which the resting edge would otherwise hide. */
+	/* design-lint-allow selector-weight: the chosen value's full-ink edge at the same weight as the resting one, after it */
+	:where(.variant-selector) :global(label.shop-options__value.shop-options__value:where(:has(input:checked))) {
+		border-color: currentColor;
+	}
+	/* The dropdown's keyboard focus in the surface's ink, clear of its edge. */
 	:where(.variant-selector) :global(.shop-options__select:where(:focus-visible)) {
 		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;

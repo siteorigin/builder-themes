@@ -144,5 +144,28 @@
 				}
 			]
 		}
+	},
+	"own-value-padding": {
+		"overrides": {
+			"option": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.sm"
+					},
+					"paddingInline": {
+						"token": "space.lg"
+					}
+				}
+			}
+		}
+	},
+	"own-thumbnail-corners": {
+		"overrides": {
+			"thumbnail": {
+				"base": {
+					"radius": "6px"
+				}
+			}
+		}
 	}
 }

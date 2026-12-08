@@ -8,10 +8,10 @@
 	 * thumbnails a single strip in it under the caption, against the plate. In a narrow column the caption sits right
 	 * under the plate and the thumbnails below it. Outside that section it tells the editor where it belongs and shows visitors nothing.
 	 *
-	 * The runtime draws the gallery square and its own rules weigh more than a block's, so the plate's 4:5 comes from a
-	 * minimum height measured on the frame's own width, which the runtime leaves free. That is only a default: once the
-	 * placement styles the Main image (its Aspect ratio, say), the minimum steps aside and the placement's own shape
-	 * holds. The thumbnails' resting edge is drawn at 3:1 the same way, until the placement styles the Thumbnail.
+	 * The runtime draws the gallery square and the thumbnails' edge faint, and its own rules weigh more than a block's,
+	 * so the plate's 4:5 and the thumbnails' resting edge at 3:1 are set one element heavier than the runtime and one
+	 * class lighter than a placement's own style for the part. Only the property a placement sets wins: an Aspect ratio
+	 * on the Main image, a Border on the Thumbnail. Its corners, padding or background leave both defaults in place.
 	 *
 	 * The caption follows the picture shown: it reads the same list the runtime's gallery builds, and the thumbnail
 	 * pressed. It restates the picture's own description and number, which the picture and its thumbnail already give a
@@ -30,8 +30,6 @@
 	} = $props();
 
 	const shop = productAround();
-	/** Whether the placement styles a part itself; the editor's own part markers do not count. */
-	const own = (part) => /(^|\s)so-o-/.test(so_o?.[part] ?? '');
 
 	// The same pictures, in the same order, as the runtime's gallery shows.
 	const product = $derived(shop?.product);
@@ -50,11 +48,19 @@
 	});
 	const shown = $derived(images.find((i) => i.url === picked) ?? images.find((i) => i.url === variantImage) ?? images[0]);
 	const number = $derived(String(images.indexOf(shown) + 1).padStart(2, '0'));
+	/** The thumbnails show, so the caption numbers the picture and stands level with them. */
+	const indexed = $derived(showThumbnails && images.length > 1);
 
-	/** A thumbnail pressed, by pointer or key, shows its picture: the caption follows it. */
+	/** Beside moves the plate only when there is a strip of thumbnails to stand at its start. */
+	const strip = $derived(variant_thumbnails === 'beside' && indexed);
+
+	/**
+	 * A thumbnail pressed, by pointer or key, shows its picture: the caption follows it. Only a press on the thumbnail
+	 * itself counts; the clearance round it in the tray chooses nothing, as it does for the runtime.
+	 */
 	let layout = $state();
 	function follow(event) {
-		const item = event.target.closest?.('.shop-gallery__thumbnails > li');
+		const item = event.target.closest?.('.shop-gallery__thumbnail')?.closest('.shop-gallery__thumbnails > li');
 		if (!item) return;
 		const image = images[[...item.parentElement.children].indexOf(item)];
 		if (image) picked = image.url;
@@ -66,13 +72,13 @@
 	});
 </script>
 
-<div class={['product-gallery', `product-gallery--thumbnails-${variant_thumbnails}`, !own('image') && 'product-gallery--plate', !own('thumbnail') && 'product-gallery--edged', so_o?.root, className]} id={so_id}>
+<div class={['product-gallery', `product-gallery--thumbnails-${variant_thumbnails}`, indexed && 'product-gallery--indexed', strip && 'product-gallery--strip-beside', so_o?.root, className]} id={so_id}>
 	{#if shop}
 		<div class="product-gallery__layout" bind:this={layout}>
 			<ShopGallery {showThumbnails} beside={variant_thumbnails === 'beside'} imageClass={so_o?.image} thumbnailsClass={so_o?.thumbnails} thumbnailClass={so_o?.thumbnail} />
 			{#if shown}
 				<p class="product-gallery__caption" aria-hidden="true">
-					{#if showThumbnails && images.length > 1}<span class="product-gallery__number">{number}</span>{/if}
+					{#if indexed}<span class="product-gallery__number">{number}</span>{/if}
 					<span class="product-gallery__words">{shown.altText || product.title}</span>
 				</p>
 			{/if}
@@ -146,27 +152,18 @@
 	}
 
 	/*
-	 * Once the 32rem plate, a rail and the gap between fit, the plate takes its 32rem track and the caption the rest
-	 * beside it. Below, that rail is at the plate's end, the caption set down to the plate's foot so its number reads
-	 * with the thumbnails in a row under the plate; Beside, it is at the plate's start and the thumbnails follow the
-	 * caption in it.
+	 * Below, once the 32rem plate, a rail and the gap between fit, the plate takes its 32rem track and the caption the rest
+	 * beside it. With thumbnails to show, the caption stands level with them, its hairline at the thumbnails' top edge, so
+	 * the folio reads with the one chosen; without any, it is set down to the plate's foot.
 	 */
 	@container product-gallery (min-width: 41rem) {
 		.product-gallery__layout {
 			grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
 			align-items: start;
 		}
-		.product-gallery__layout:where(.product-gallery--thumbnails-beside *) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
-			grid-template-rows: auto minmax(0, 1fr);
-		}
 		:where(.product-gallery__layout) :global(.shop-gallery__frame) {
 			grid-column: 1;
 			grid-row: 1;
-		}
-		:where(.product-gallery--thumbnails-beside) :global(.shop-gallery__frame) {
-			grid-column: 2;
-			grid-row: 1 / span 2;
 		}
 		.product-gallery__caption {
 			grid-column: 2;
@@ -174,41 +171,72 @@
 			justify-self: stretch;
 			align-self: end;
 		}
-		.product-gallery__caption:where(.product-gallery--thumbnails-beside *) {
-			grid-column: 1;
+		.product-gallery__caption:where(.product-gallery--indexed *) {
+			grid-row: 2;
 			align-self: start;
+			margin-block-start: var(--so-space-2xs);
 		}
 		:where(.product-gallery__layout) :global(.shop-gallery__thumbnails) {
 			grid-column: 1;
 			grid-row: 2;
 		}
-		/* Beside, the thumbnails are a single strip against the plate. */
+	}
+	/*
+	 * Beside, with a strip of thumbnails to show, the plate moves to the end and the rail at its start carries the caption
+	 * and then the thumbnails in a single strip against it. It needs only the strip, the gap and a plate of 16rem, so it
+	 * holds in a narrow slot too, the Product details' cover column among them. Without a strip, the plate keeps the
+	 * start as Below's does.
+	 */
+	@container product-gallery (min-width: 22.5rem) {
+		.product-gallery__layout:where(.product-gallery--strip-beside *) {
+			grid-template-columns: minmax(5rem, 1fr) minmax(0, 32rem);
+			grid-template-rows: auto minmax(0, 1fr);
+			align-items: start;
+		}
+		:where(.product-gallery--strip-beside) :global(.shop-gallery__frame) {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+		}
+		.product-gallery__caption:where(.product-gallery--strip-beside *) {
+			grid-column: 1;
+			grid-row: 1;
+			justify-self: stretch;
+			align-self: start;
+			margin-block-start: 0;
+		}
+		:where(.product-gallery--strip-beside) :global(.shop-gallery__thumbnails) {
+			grid-column: 1;
+			grid-row: 2;
+		}
 		/* design-lint-allow selector-weight: as above, a tag and two classes outweighs the runtime's two-class row */
-		:where(.product-gallery--thumbnails-beside .product-gallery__layout) :global(ul.shop-gallery__thumbnails.shop-gallery__thumbnails) {
+		:where(.product-gallery--strip-beside .product-gallery__layout) :global(ul.shop-gallery__thumbnails.shop-gallery__thumbnails) {
 			flex-direction: column;
 		}
 	}
 
 	/*
-	 * The plate at 4:5 by default: the frame measures its own width, and the picture is at least five quarters of it
-	 * tall. A placement that styles the Main image keeps its own ratio, square or wide.
+	 * The plate at 4:5 by default, one element heavier than the runtime's square and a class lighter than a placement's
+	 * own Main image style, so only an Aspect ratio the placement sets changes its shape.
 	 */
-	:where(.product-gallery--plate) :global(.shop-gallery__frame) {
-		container-type: inline-size;
-	}
-	:where(.product-gallery--plate) :global(.shop-gallery__image) {
-		min-block-size: 125cqi;
+	/* design-lint-allow selector-weight: the runtime draws the picture square at two classes; a tag and two classes outweighs it by one element and still loses to the placement's own three-class Aspect ratio */
+	:where(.product-gallery) :global(:is(img, div).shop-gallery__image.shop-gallery__image) {
+		aspect-ratio: 4 / 5;
 	}
 	/* The tray leaves room round each thumbnail, so the chosen and focus rings drawn outside it never touch the next. */
 	:where(.product-gallery) :global(.shop-gallery__thumbnails > li) {
 		padding: var(--so-space-2xs);
 	}
-	/* The thumbnails at the cover's shape; unstyled, a resting edge at 3:1 on paper and on ink, over the runtime's faint one. */
+	/* The thumbnails at the cover's shape. */
 	:where(.product-gallery) :global(.shop-gallery__thumbnail) {
 		min-block-size: 90px;
 	}
-	:where(.product-gallery--edged) :global(.shop-gallery__thumbnail) {
-		outline: 1px solid color-mix(in srgb, currentColor 64%, transparent);
-		outline-offset: -1px;
+	/*
+	 * The thumbnails' resting edge at 3:1 on paper and on ink, over the runtime's faint one: its colour only, one element
+	 * heavier than the runtime and a class lighter than a placement's own Border, so corners, padding or a background
+	 * leave it in place.
+	 */
+	/* design-lint-allow selector-weight: the runtime's faint edge is two classes; a tag and two classes outweighs it by one element and still loses to the placement's own three-class Border */
+	:where(.product-gallery) :global(button.shop-gallery__thumbnail.shop-gallery__thumbnail) {
+		border-color: color-mix(in srgb, currentColor 64%, transparent);
 	}
 </style>

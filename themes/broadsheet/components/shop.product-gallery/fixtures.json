@@ -34,5 +34,14 @@
 				}
 			}
 		}
+	},
+	"own-thumbnail-corners": {
+		"overrides": {
+			"thumbnail": {
+				"base": {
+					"radius": "6px"
+				}
+			}
+		}
 	}
 }

@@ -24,5 +24,19 @@
 				}
 			}
 		}
+	},
+	"own-value-padding": {
+		"overrides": {
+			"option": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.sm"
+					},
+					"paddingInline": {
+						"token": "space.lg"
+					}
+				}
+			}
+		}
 	}
 }

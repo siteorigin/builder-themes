@@ -18,5 +18,14 @@
 				}
 			}
 		}
+	},
+	"own-quantity-corners": {
+		"overrides": {
+			"quantity": {
+				"base": {
+					"radius": "6px"
+				}
+			}
+		}
 	}
 }

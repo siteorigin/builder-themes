@@ -14,9 +14,10 @@
 	 * no such product or cannot be reached, it says so, with a button to try again.
 	 *
 	 * The runtime draws the gallery and the controls, and its own rules weigh more than a section's, so these styles add
-	 * only what it leaves to the theme and steer the tokens it reads. The plate's 4:5 is a minimum height on the frame's
-	 * own width, and the resting edges of the thumbnails and option values are outlines at 3:1 over the runtime's fainter
-	 * borders: each only while the placement leaves that part unstyled, so a part's own Aspect ratio or Border holds.
+	 * only what it leaves to the theme and steer the tokens it reads. The plate's 4:5, and the resting edges of the
+	 * thumbnails and option values at 3:1 over the runtime's fainter borders, are set one element heavier than the
+	 * runtime and a class lighter than a placement's own style for the part, so only the property it sets wins: an Aspect
+	 * ratio on the Main image, a Border on the Thumbnail or Option value. Corners, padding or a background keep them.
 	 * The product's type is shown as the kicker only when the store gives one.
 	 */
 	import { has } from '../runtime/util.js';
@@ -26,7 +27,7 @@
 	import ShopOptions from '../runtime/ShopOptions.svelte';
 	import ShopPrice from '../runtime/ShopPrice.svelte';
 	import ShopPurchase from '../runtime/ShopPurchase.svelte';
-	import { productDetails } from '../runtime/shop.svelte.js';
+	import { picture, productDetails } from '../runtime/shop.svelte.js';
 
 	let {
 		product = null,
@@ -54,8 +55,40 @@
 	} = $props();
 
 	const shop = productDetails(() => ({ product }));
-	/** Whether the placement styles a part itself; the editor's own part markers do not count. */
-	const own = (part) => /(^|\s)so-o-/.test(so_o?.[part] ?? '');
+
+	/**
+	 * The built-in gallery's caption: the description of the picture it shows. It reads the same list the runtime's
+	 * gallery builds and the thumbnail pressed, so it follows the picture shown, and the variant chosen.
+	 */
+	const images = $derived.by(() => {
+		const item = shop.product;
+		if (!item) return [];
+		const all = [shop.variant?.image, ...item.images.nodes, item.featuredImage].filter((i) => i && picture(i));
+		const mine = item.images.nodes.filter((i) => picture(i));
+		const extra = all.filter((i) => !mine.some((o) => o.url === i.url));
+		return [...extra.filter((i, n) => extra.findIndex((x) => x.url === i.url) === n), ...mine];
+	});
+	let picked = $state.raw('');
+	$effect(() => {
+		void shop.variant?.id;
+		picked = '';
+	});
+	const shown = $derived(images.find((i) => i.url === picked) ?? images.find((i) => i.url === (shop.variant?.image?.url ?? '')) ?? images[0]);
+	let gallery = $state();
+	/** Only a press on a thumbnail itself shows its picture, by pointer or key; the clearance round it chooses nothing. */
+	function follow(event) {
+		const item = event.target.closest?.('.shop-gallery__thumbnail')?.closest('.shop-gallery__thumbnails > li');
+		if (!item) return;
+		const image = images[[...item.parentElement.children].indexOf(item)];
+		if (image) picked = image.url;
+	}
+	/* A gallery built in afresh (the Arrangement set back to Built in) opens on its first picture, and so does the caption. */
+	$effect(() => {
+		if (!gallery) return;
+		picked = '';
+		gallery.addEventListener('click', follow);
+		return () => gallery.removeEventListener('click', follow);
+	});
 </script>
 
 <section
@@ -65,9 +98,6 @@
 		`product-details--tone-${variant_tone}`,
 		`product-details--content-${variant_content}`,
 		`product-details--layout-${variant_layout}`,
-		!own('image') && 'product-details--plate',
-		!own('thumbnail') && 'product-details--edged-thumbnails',
-		!own('option') && 'product-details--edged-options',
 		so_o?.root,
 		className
 	]}
@@ -83,15 +113,17 @@
 		<div class="product-details__spread">
 			<div class="product-details__cover">
 				{#if variant_content === 'built-in'}
-					<div class="product-details__gallery">
+					<div class="product-details__gallery" bind:this={gallery}>
 						<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />
+						<!-- The picture's description, which the picture already gives a screen reader. -->
+						{#if shown}<p class="product-details__caption" aria-hidden="true">{shown.altText || shop.product.title}</p>{/if}
 					</div>
 				{:else}
 					{@render slot_gallery?.()}
 				{/if}
 			</div>
 			<div class="product-details__text">
-				<div class={['product-details__order', variant_content !== 'blocks' && 'product-details__order--built']}>
+				<div class={['product-details__order', variant_content !== 'blocks' && 'product-details__order--built', `product-details__order--${optionStyle}`]}>
 					{#if variant_content !== 'blocks'}
 						<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={['product-details__price', so_o?.price]} />
 						<div class="product-details__options">
@@ -257,6 +289,10 @@
 			grid-template-columns: minmax(0, 1fr) 24rem;
 			max-inline-size: 43rem;
 		}
+		/* Buttons and swatches keep a track only as wide as their values, up to 17.5rem, so Add to cart stands close. */
+		.product-details__order:where(.product-details__order--built:not(.product-details__order--dropdowns)) {
+			grid-template-columns: fit-content(17.5rem) 24rem;
+		}
 		:where(.product-details__order) > :global(.product-details__price) {
 			grid-column: 1 / -1;
 		}
@@ -356,16 +392,21 @@
 		background-color: color-mix(in srgb, currentColor 8%, transparent);
 	}
 	/*
-	 * Unstyled values: a resting edge at 3:1 over the runtime's fainter border, which its two-class rule keeps out of a
-	 * section's reach. A placement that styles the Option value draws its own (or none), and this steps aside.
+	 * The values' resting edge at 3:1 over the runtime's fainter border, the chosen one's in the full ink: the colour
+	 * only, one element heavier than the runtime's two classes and a class lighter than a placement's own Border, so its
+	 * corners, padding or a background leave the edge in place.
 	 */
-	:where(.product-details--edged-options .product-details__options) :global(.shop-options__value),
-	:where(.product-details--edged-options .product-details__options) :global(.shop-options__select) {
-		outline: 1px solid color-mix(in srgb, currentColor 64%, transparent);
-		outline-offset: -1px;
+	/* design-lint-allow selector-weight: the runtime's faint edge is two classes; a tag and two classes outweighs it by one element and still loses to the placement's own three-class Border */
+	:where(.product-details__options) :global(label.shop-options__value.shop-options__value) {
+		border-color: color-mix(in srgb, currentColor 64%, transparent);
 	}
-	:where(.product-details--edged-options .product-details__options) :global(.shop-options__value:where(:has(input:checked))) {
-		outline-color: currentColor;
+	/* design-lint-allow selector-weight: as above, for the runtime's two-class dropdown */
+	:where(.product-details__options) :global(select.shop-options__select.shop-options__select) {
+		border-color: color-mix(in srgb, currentColor 64%, transparent);
+	}
+	/* design-lint-allow selector-weight: the chosen value's full-ink edge at the same weight as the resting one, after it */
+	:where(.product-details__options) :global(label.shop-options__value.shop-options__value:where(:has(input:checked))) {
+		border-color: currentColor;
 	}
 	:where(.product-details__options) :global(.shop-options__select:where(:focus-visible)) {
 		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
@@ -403,26 +444,41 @@
 	}
 
 	/*
-	 * The cover: a plate at 4:5 by default (the runtime draws it square; its frame measures its own width). A placement
-	 * that styles the Main image keeps its own ratio, square or wide.
+	 * The cover: a plate at 4:5 by default, one element heavier than the runtime's square and a class lighter than a
+	 * placement's own Main image style, so only an Aspect ratio the placement sets changes its shape.
 	 */
-	:where(.product-details--plate .product-details__gallery) :global(.shop-gallery__frame) {
-		container-type: inline-size;
+	/* design-lint-allow selector-weight: the runtime draws the picture square at two classes; a tag and two classes outweighs it by one element and still loses to the placement's own three-class Aspect ratio */
+	:where(.product-details__gallery) :global(:is(img, div).shop-gallery__image.shop-gallery__image) {
+		aspect-ratio: 4 / 5;
 	}
-	:where(.product-details--plate .product-details__gallery) :global(.shop-gallery__image) {
-		min-block-size: 125cqi;
+	/* The caption under the gallery, small in the italic serif, in the quieter ink. */
+	.product-details__caption {
+		margin-block: var(--so-space-sm) 0;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-style: italic;
+		color: var(--so-color-muted);
+		overflow-wrap: anywhere;
+	}
+	:where(.product-details--tone-inverse) .product-details__caption {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 	/* The tray leaves room round each thumbnail, so the chosen and focus rings drawn outside it never touch the next. */
 	:where(.product-details__gallery) :global(.shop-gallery__thumbnails > li) {
 		padding: var(--so-space-2xs);
 	}
-	/* The thumbnails at the cover's shape; unstyled, a resting edge at 3:1 over the runtime's faint one. */
+	/* The thumbnails at the cover's shape. */
 	:where(.product-details__gallery) :global(.shop-gallery__thumbnail) {
 		min-block-size: 90px;
 	}
-	:where(.product-details--edged-thumbnails .product-details__gallery) :global(.shop-gallery__thumbnail) {
-		outline: 1px solid color-mix(in srgb, currentColor 64%, transparent);
-		outline-offset: -1px;
+	/*
+	 * Their resting edge at 3:1 over the runtime's faint one: the colour only, one element heavier than the runtime and a
+	 * class lighter than a placement's own Border, so corners, padding or a background leave it in place.
+	 */
+	/* design-lint-allow selector-weight: the runtime's faint edge is two classes; a tag and two classes outweighs it by one element and still loses to the placement's own three-class Border */
+	:where(.product-details__gallery) :global(button.shop-gallery__thumbnail.shop-gallery__thumbnail) {
+		border-color: color-mix(in srgb, currentColor 64%, transparent);
 	}
 
 	/* The description, the merchant's own words, on a short reading measure. */

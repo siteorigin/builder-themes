@@ -7,10 +7,11 @@
 	 * it belongs and shows visitors nothing.
 	 *
 	 * The runtime draws the controls and its own rules weigh more than a block's, so these styles add only what it leaves
-	 * to the theme. Its border on the quantity is too faint and weighs more than a block's rules, so while the placement
-	 * leaves the Quantity unstyled its resting edge is an outline at 3:1 over it; a Quantity with its own Border (or none)
-	 * keeps that, and this steps aside.
+	 * to the theme. Its border on the quantity is too faint, so its colour is set at 3:1 one element heavier than the
+	 * runtime and a class lighter than a placement's own Quantity style: only a Border it sets (or none) replaces the
+	 * edge; its corners, padding or a background keep it.
 	 */
+	import { tick } from 'svelte';
 	import { has } from '../runtime/util.js';
 	import ShopHint from '../runtime/ShopHint.svelte';
 	import ShopPurchase from '../runtime/ShopPurchase.svelte';
@@ -26,11 +27,60 @@
 	} = $props();
 
 	const shop = productAround();
-	/** Whether the placement styles a part itself; the editor's own part markers do not count. */
-	const own = (part) => /(^|\s)so-o-/.test(so_o?.[part] ?? '');
+
+	/**
+	 * The order row keeps the button beside the quantity and the stock only while its label, padded, fits on one line
+	 * in its track; when it would wrap, the button takes a full row of its own under them. Measured on the order row
+	 * itself (Chromium can leave a part inside the size container styled as before when only an ancestor changes)
+	 * whenever the area, the quantity, the stock or the button changes size: a new width, the fonts arriving, another
+	 * label or stock, or a style set on any of them (a Border on the Quantity, the Purchase area's padding). Measured in
+	 * the frame after, so a row that stacks or unstacks is never measured while it moves.
+	 */
+	let root = $state();
+	function fitRow() {
+		const buy = root?.querySelector('.shop-buy');
+		const button = buy?.querySelector('.shop-buy__button');
+		if (!buy || !button) return;
+		buy.removeAttribute('data-stacked');
+		const wrap = button.style.whiteSpace;
+		button.style.whiteSpace = 'nowrap';
+		const over = button.scrollWidth > button.clientWidth + 0.5;
+		button.style.whiteSpace = wrap;
+		if (over) buy.setAttribute('data-stacked', '');
+	}
+	$effect(() => {
+		void buttonLabel;
+		void showQuantity;
+		void shop?.state;
+		void shop?.variant;
+		void so_o?.root;
+		void so_o?.quantity;
+		void so_o?.stock;
+		void so_o?.button;
+		void className;
+		if (!root || typeof ResizeObserver === 'undefined') return;
+		let frame = 0;
+		let live = true;
+		const soon = () => {
+			cancelAnimationFrame(frame);
+			frame = requestAnimationFrame(fitRow);
+		};
+		const watch = new ResizeObserver(soon);
+		tick().then(() => {
+			if (!live) return;
+			for (const part of [root, ...root.querySelectorAll('.shop-buy__quantity, .shop-buy__stock, .shop-buy__button')]) watch.observe(part);
+			fitRow();
+		});
+		document.fonts?.ready.then(() => live && soon());
+		return () => {
+			live = false;
+			cancelAnimationFrame(frame);
+			watch.disconnect();
+		};
+	});
 </script>
 
-<div class={['product-purchase', !showQuantity && 'product-purchase--no-quantity', !own('quantity') && 'product-purchase--edged', so_o?.root, className]} id={so_id}>
+<div bind:this={root} class={['product-purchase', !showQuantity && 'product-purchase--no-quantity', so_o?.root, className]} id={so_id}>
 	{#if shop}
 		<ShopPurchase {showQuantity} quantityLabel={has(quantityLabel) ? quantityLabel : ''} buttonLabel={has(buttonLabel) ? buttonLabel : ''} quantityClass={so_o?.quantity} buttonClass={so_o?.button} stockClass={so_o?.stock} />
 	{:else}
@@ -102,6 +152,17 @@
 			grid-template-areas: 'stock button';
 		}
 	}
+	/* A label that would wrap beside the others sends the button to a full row of its own. */
+	/* design-lint-allow selector-weight: as above, the runtime's two-class column is outweighed by one element */
+	:where(.product-purchase) :global(div.shop-buy.shop-buy:where([data-stacked])) {
+		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-areas: 'quantity stock' 'button button';
+	}
+	/* design-lint-allow selector-weight: as above, the runtime's two-class column is outweighed by one element */
+	:where(.product-purchase--no-quantity) :global(div.shop-buy.shop-buy:where([data-stacked])) {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: 'stock' 'button';
+	}
 	/* The stock, a small-caps word in a quieter tone of the ground's ink. */
 	:where(.product-purchase) :global(.shop-buy__stock) {
 		font-family: var(--so-text-eyebrow-family);
@@ -112,10 +173,13 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: color-mix(in srgb, currentColor 80%, transparent);
 	}
-	/* The quantity: square, its figures in the label face, and unstyled, its edge at 3:1. */
-	:where(.product-purchase--edged) :global(.shop-buy__quantity) {
-		outline: 1px solid color-mix(in srgb, currentColor 64%, transparent);
-		outline-offset: -1px;
+	/*
+	 * The quantity: square, its figures in the label face, its edge at 3:1 over the runtime's faint one. The colour only,
+	 * one element heavier than the runtime and a class lighter than a placement's own Border.
+	 */
+	/* design-lint-allow selector-weight: the runtime's faint edge is two classes; a tag and two classes outweighs it by one element and still loses to the placement's own three-class Border */
+	:where(.product-purchase) :global(div.shop-buy__quantity.shop-buy__quantity) {
+		border-color: color-mix(in srgb, currentColor 64%, transparent);
 	}
 	:where(.product-purchase) :global(div.shop-buy__quantity input),
 	:where(.product-purchase) :global(div.shop-buy__quantity button) {
