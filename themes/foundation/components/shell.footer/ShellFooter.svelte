@@ -60,7 +60,7 @@
 	// The logo, when it is shown and has a picture. Beside a name it is decorative: the name stays in the footer, visible
 	// or else read by screen readers alone, so the brand is announced once. With no name it says what its own text says.
 	const logoShown = $derived(!!showLogo && !!logo?.src);
-	const named = $derived(typeof siteName === 'string' && !!siteName.trim());
+	const named = $derived(has(siteName));
 	const nameHidden = $derived(logoShown && named && !showSiteName);
 	/** How many groups of links stand beside the brand: the columns, and the contact details. */
 	const groups = $derived(columns.length + (has(contact) ? 1 : 0));

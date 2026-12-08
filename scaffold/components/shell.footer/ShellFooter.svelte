@@ -69,7 +69,7 @@
 		return all.map((c) => ({ ...c, items: items.filter((item) => columnOf(item) === c.key) })).filter((c) => c.items.length);
 	});
 	const logoShown = $derived(!!showLogo && !!logo?.src);
-	const named = $derived(typeof siteName === 'string' && !!siteName.trim());
+	const named = $derived(has(siteName));
 </script>
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
