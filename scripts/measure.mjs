@@ -98,6 +98,9 @@ const result = await page.evaluate(() => {
     const cs = getComputedStyle(el); const S = side === 'end' ? 'Bottom' : 'Top';
     return { margin: px(cs[`margin${S}`]), border: px(cs[`border${S}Width`]) * (cs[`border${S}Style`] === 'none' ? 0 : 1), padding: px(cs[`padding${S}`]) };
   };
+  // The ground an element sits on: the nearest ancestor that paints a background. A gap that crosses from one ground
+  // to another is two bands' own room, not one gap, and is reported as such.
+  const ground = (el) => { for (let e = el; e; e = e.parentElement) { const bg = getComputedStyle(e).backgroundColor; if (bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)) return e; } return document.documentElement; };
   const gaps = [];
   for (let i = 1; i < bands.length; i++) {
     const a = bands[i - 1].lastEl, b = bands[i].firstEl;
@@ -127,7 +130,8 @@ const result = await page.evaluate(() => {
     const named = spaced.length && Math.abs(sum - gap) <= 1.5 && spaced.every((m) => m.token && !m.token.includes('|') && m.token !== 'off-token' && !m.token.includes(' '))
       ? spaced.map((m) => m.token).join(' + ') + (made.length > spaced.length ? ' + border' : '')
       : `${nameSpace(gap)} (by value${made.length ? `; parts sum ${Math.round(sum * 10) / 10}` : ''})`;
-    gaps.push({ y: Math.round(bands[i - 1].bottom + scrollY), gap, from: label(a), to: label(b), token: named, parts });
+    const crossing = ground(a) !== ground(b) && getComputedStyle(ground(a)).backgroundColor !== getComputedStyle(ground(b)).backgroundColor;
+    gaps.push({ y: Math.round(bands[i - 1].bottom + scrollY), gap, from: label(a), to: label(b), token: crossing ? `${named}, across a ground change` : named, parts });
   }
 
   // Type: every font size shown, by the elements that show it.
