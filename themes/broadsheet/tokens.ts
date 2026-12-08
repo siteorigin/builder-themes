@@ -72,7 +72,8 @@ export const BROADSHEET_TOKENS: TokenDef[] = [
   { id: 'container.content', label: 'Content width', group: 'container', value: '1240px' },
   { id: 'container.gutter', label: 'Page gutter', group: 'container', value: 'clamp(1.25rem, 0.8rem + 2.4vw, 2.75rem)' },
 
-  // The site grid sections lay out on: twelve columns at desktop width, with a gutter that follows Large spacing.
+  // The site grid sections lay out on (REVIEW.md D18): twelve columns, which every Broadsheet grid divides, and a gutter
+  // at the item tier, so entries sit as far apart side by side as one above another.
   {
     id: 'grid.columns',
     label: 'Grid columns',
@@ -84,8 +85,8 @@ export const BROADSHEET_TOKENS: TokenDef[] = [
     id: 'grid.gutter',
     label: 'Grid gutter',
     group: 'space',
-    value: { token: 'space.lg' },
-    description: 'The space between grid columns. Follows Large spacing until it is given a value of its own.'
+    value: { token: 'space.2xl' },
+    description: 'The space between grid columns. Follows 2XL spacing, the gap between items, until it is given a value of its own.'
   },
 
   // Radii: square. Pill stays a true pill so other themes' components still draw.
