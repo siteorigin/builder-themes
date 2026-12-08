@@ -592,6 +592,10 @@
 		text-transform: var(--so-text-eyebrow-transform);
 		text-decoration: none;
 	}
+	/* A short page name ("Data") is still a fingertip wide. */
+	:where(.so-header__nav) :global(.so-header__link) {
+		min-inline-size: 44px;
+	}
 	.so-header__search {
 		grid-area: search;
 	}

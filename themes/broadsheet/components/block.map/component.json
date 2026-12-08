@@ -62,7 +62,7 @@
 		"title": {
 			"type": "string",
 			"label": "Map title",
-			"default": "The Review’s office on Wren Street",
+			"default": "Our office on Wren Street",
 			"maxLength": 200,
 			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in.",
 			"sampleDefault": true

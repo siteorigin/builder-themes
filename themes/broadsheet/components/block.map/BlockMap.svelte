@@ -17,7 +17,7 @@
 		address = '',
 		latitude = '',
 		longitude = '',
-		title = 'The Review’s office on Wren Street',
+		title = 'Our office on Wren Street',
 		caption = 'Two rooms above a hardware store. Letters and visitors are welcome on Thursday afternoons.',
 		variant_tone = 'default',
 		so_text,

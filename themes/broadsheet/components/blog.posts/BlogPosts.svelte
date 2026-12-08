@@ -17,7 +17,7 @@
 
 	let {
 		eyebrow = 'Essays',
-		heading = 'Recently in the Review',
+		heading = 'Recently in the magazine',
 		headingLevel = 'h2',
 		lead = 'Long reads about the people who keep a city running, four issues a year, every one of them kept in the archive.',
 		collection = '',
@@ -276,6 +276,17 @@
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
 		overflow-wrap: break-word;
+	}
+	/* The lead entry's headline is a step up from the rest at every width: a section title on a phone or in a narrow
+	   slot, a page title from 900px. */
+	:where(.posts__card--lead) :global(.posts__title) {
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
 	}
 	.posts__text {
 		order: 2;

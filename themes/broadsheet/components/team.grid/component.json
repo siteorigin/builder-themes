@@ -23,7 +23,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "The people who make the Review",
+			"default": "The people who make the magazine",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -115,7 +115,7 @@
 					},
 					"name": "Joan Halloran",
 					"role": "Editor",
-					"bio": "Founded the Review after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
+					"bio": "Founded the magazine after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
 					"link": {
 						"type": "none",
 						"target": ""

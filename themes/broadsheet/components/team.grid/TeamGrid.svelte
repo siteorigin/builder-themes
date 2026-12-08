@@ -16,7 +16,7 @@
 
 	let {
 		eyebrow = 'Masthead',
-		heading = 'The people who make the Review',
+		heading = 'The people who make the magazine',
 		headingLevel = 'h2',
 		lead = 'We work from two rooms above a hardware store, and from wherever our writers happen to be that season.',
 		people,

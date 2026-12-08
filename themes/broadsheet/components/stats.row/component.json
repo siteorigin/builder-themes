@@ -83,7 +83,7 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Cities the Review has written about this year",
+					"default": "Cities we have written about this year",
 					"sampleDefault": true
 				},
 				"context": {

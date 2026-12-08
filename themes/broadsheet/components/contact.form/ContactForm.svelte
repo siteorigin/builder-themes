@@ -564,8 +564,8 @@
 			<!-- Why it cannot send yet, before the first field, so it is read before anything is typed: the form is described by
 			     it, and its button stays disabled. Without scripts, a form that must check its answers first says so here too, in
 			     the visitor's language; it goes once the page's script runs. -->
-			{#if setup}<p class="so-form__setup" id={uid + '-setup'} lang={setupLang}>{setup}</p>
-			{:else if ready && waiting}<p class={['so-form__setup', 'so-state-off']} id={uid + '-script'} lang={scriptLang}>{NEEDS_SCRIPT[tableLanguage(NEEDS_SCRIPT)]}</p>{/if}
+			{#if setup}<p class="so-form__setup" id={uid + '-setup'} lang={setupLang}><svg class="so-form__mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" /><path d="M8 7.5v3.75" /><circle cx="8" cy="4.9" r="0.9" fill="currentColor" stroke="none" /></svg><span>{setup}</span></p>
+			{:else if ready && waiting}<p class={['so-form__setup', 'so-state-off']} id={uid + '-script'} lang={scriptLang}><svg class="so-form__mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" /><path d="M8 7.5v3.75" /><circle cx="8" cy="4.9" r="0.9" fill="currentColor" stroke="none" /></svg><span>{NEEDS_SCRIPT[tableLanguage(NEEDS_SCRIPT)]}</span></p>{/if}
 			{#each fields as field, i (field.id)}
 				{#if field.type === 'choice' || field.type === 'checkboxes'}
 					<!-- Radio buttons are a radio group, so it can say its answer is missing; a group of checkboxes is a group by
@@ -869,20 +869,30 @@
 		cursor: default;
 	}
 
-	/* Why the form cannot send yet, the only word on its disabled button: in the reading face and the form's own ink over
-	   the first field, so it reads as a statement about the form rather than a field's help, a little closer to the
-	   first field than the fields are to one another. */
+	/* Why the form cannot send yet, the only word on its disabled button: the forms' shared notice, small and quiet
+	   with its information mark, so it reads as a statement about the form rather than a field's help, a little closer
+	   to the first field than the fields are to one another. */
 	.so-form__setup {
-		max-width: min(var(--so-container-reading), 49ch);
+		display: flex;
+		align-items: flex-start;
+		gap: var(--so-space-xs);
+		max-width: 38em;
 		margin: 0;
 		margin-block-end: calc(var(--so-space-sm) - var(--so-space-lg));
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
-		font-weight: var(--so-text-body-weight);
-		letter-spacing: var(--so-text-body-tracking);
-		text-transform: var(--so-text-body-transform, none);
-		color: var(--so-form-ink);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		color: var(--so-form-quiet);
+	}
+	/* A mark one line tall, level with the first line of a notice that wraps. */
+	.so-form__mark {
+		flex: none;
+		width: 1.05em;
+		height: 1.05em;
+		margin-block-start: calc((1lh - 1.05em) / 2);
 	}
 	/* In Edit, a question or consent box with no words of its own says so, small and in the error colour. */
 	.so-form__flag {

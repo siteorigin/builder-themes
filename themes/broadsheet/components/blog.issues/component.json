@@ -69,7 +69,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Four issues a year since the spring of 2023, each one built around a single subject. Subscribers read every back issue in full.",
+			"default": "Four issues a year since the autumn of 2023, each one built around a single subject. Subscribers read every back issue in full.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true

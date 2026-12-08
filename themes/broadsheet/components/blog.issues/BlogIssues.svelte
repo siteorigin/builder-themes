@@ -14,7 +14,7 @@
 		eyebrow = 'Back issues',
 		heading = 'Every issue, back to the first',
 		headingLevel = 'h2',
-		lead = 'Four issues a year since the spring of 2023, each one built around a single subject. Subscribers read every back issue in full.',
+		lead = 'Four issues a year since the autumn of 2023, each one built around a single subject. Subscribers read every back issue in full.',
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'rows',

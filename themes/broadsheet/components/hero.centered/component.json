@@ -81,7 +81,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Twelve essays on the work of repair: on mending boats, bridges, friendships and the public library down the road.",
+			"default": "Six essays on the crossings that hold a city together: its bridges, its river at night and the reading rooms that stay open late.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true

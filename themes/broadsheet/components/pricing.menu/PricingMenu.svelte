@@ -14,7 +14,7 @@
 
 	let {
 		eyebrow = 'Rates',
-		heading = 'What the Review costs, and what comes with it',
+		heading = 'What a subscription costs, and what comes with it',
 		headingLevel = 'h2',
 		lead = 'Prices are in US dollars. Postage inside the US is included; abroad it is $24 a year, or $6 an issue.',
 		items,

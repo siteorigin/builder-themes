@@ -23,7 +23,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "What a year of the Review brings",
+			"default": "What a year of the magazine brings",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -120,7 +120,7 @@
 						"alt": ""
 					},
 					"title": "Four issues a year",
-					"description": "Each issue runs to twelve essays, posted as a sewn paperback and published online the same week.",
+					"description": "Each issue runs to six essays, posted as a sewn paperback and published online the same week.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -135,7 +135,7 @@
 						"alt": ""
 					},
 					"title": "The whole archive",
-					"description": "Every essay since the first issue in 2019, searchable by writer, theme and season.",
+					"description": "Every essay since the first issue in the autumn of 2023, searchable by writer, theme and season.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",

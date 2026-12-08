@@ -74,7 +74,7 @@
 		"primaryLabel": {
 			"type": "string",
 			"label": "Button label",
-			"default": "Subscribe for $48 a year",
+			"default": "Subscribe for $80 a year",
 			"group": "Actions",
 			"sampleDefault": true
 		},

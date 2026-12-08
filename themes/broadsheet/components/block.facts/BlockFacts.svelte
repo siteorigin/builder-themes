@@ -11,7 +11,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		heading = 'The Review at a glance',
+		heading = 'The magazine at a glance',
 		headingLevel = 'h3',
 		items,
 		variant_tone = 'default',

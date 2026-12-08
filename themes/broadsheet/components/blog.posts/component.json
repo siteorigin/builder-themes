@@ -43,7 +43,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Recently in the Review",
+			"default": "Recently in the magazine",
 			"sampleDefault": true
 		},
 		"headingLevel": {

@@ -24,7 +24,7 @@
 		eyebrow = 'The archive',
 		heading = 'Search every issue',
 		headingLevel = 'h2',
-		lead = 'Every essay, dispatch and letter since the first issue in the spring of 2023. Search by title, by a writer or by a line you remember.',
+		lead = 'Every essay, dispatch and letter since the first issue in the autumn of 2023. Search by title, by a writer or by a line you remember.',
 		label = '',
 		placeholder = 'A title or a writer',
 		buttonLabel = '',

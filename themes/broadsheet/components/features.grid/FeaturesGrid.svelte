@@ -13,7 +13,7 @@
 
 	let {
 		eyebrow = '',
-		heading = 'What a year of the Review brings',
+		heading = 'What a year of the magazine brings',
 		headingLevel = 'h2',
 		lead = 'One subscription covers all of it, in print and online.',
 		items,
@@ -287,7 +287,7 @@
 	:where(.features__card) :global(.features__link) {
 		min-block-size: 24px;
 	}
-	@media (pointer: coarse) {
+	@media (any-pointer: coarse) {
 		:where(.features__card) :global(.features__link) {
 			min-block-size: 44px;
 		}

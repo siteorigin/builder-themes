@@ -71,7 +71,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Seven essays on the crossings that hold a city together: its bridges, its last ferries and the reading rooms that stay open late. The editor’s pick leads; “Nine Bridges” and “Reading Rooms” follow inside.",
+			"default": "Six essays on the crossings that hold a city together: its bridges, its river at night and the reading rooms that stay open late. The editor’s pick leads; “Nine Bridges” and “Reading Rooms” follow inside.",
 			"multiline": true,
 			"sampleDefault": true
 		},

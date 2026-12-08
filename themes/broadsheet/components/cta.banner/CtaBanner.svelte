@@ -17,7 +17,7 @@
 		heading = 'Four issues a year, and the whole archive while you wait',
 		headingLevel = 'h2',
 		lead = 'Posted to your door each quarter. Cancel any time.',
-		primaryLabel = 'Subscribe for $48 a year',
+		primaryLabel = 'Subscribe for $80 a year',
 		primaryLink = { type: 'email', target: 'hello@example.com' },
 		secondaryLabel = '',
 		secondaryLink = null,

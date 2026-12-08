@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Every essay, dispatch and letter since the first issue in the spring of 2023. Search by title, by a writer or by a line you remember.",
+			"default": "Every essay, dispatch and letter since the first issue in the autumn of 2023. Search by title, by a writer or by a line you remember.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true

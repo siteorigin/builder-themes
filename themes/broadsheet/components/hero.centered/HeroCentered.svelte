@@ -13,7 +13,7 @@
 		heading = 'Long reads, short weeks',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'Twelve essays on the work of repair: on mending boats, bridges, friendships and the public library down the road.',
+		lead = 'Six essays on the crossings that hold a city together: its bridges, its river at night and the reading rooms that stay open late.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',

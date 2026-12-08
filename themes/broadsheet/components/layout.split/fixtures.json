@@ -127,7 +127,7 @@
 							{
 								"id": "item-5",
 								"label": "Inside",
-								"value": "Seven essays, four dispatches and eleven letters",
+								"value": "Six essays, four dispatches and eleven letters",
 								"link": {
 									"type": "none",
 									"target": ""
@@ -533,7 +533,7 @@
 							{
 								"id": "item-5",
 								"label": "Inside",
-								"value": "Seven essays, four dispatches and eleven letters",
+								"value": "Six essays, four dispatches and eleven letters",
 								"link": {
 									"type": "none",
 									"target": ""
@@ -766,7 +766,7 @@
 							{
 								"id": "item-5",
 								"label": "Inside",
-								"value": "Seven essays, four dispatches and eleven letters",
+								"value": "Six essays, four dispatches and eleven letters",
 								"link": {
 									"type": "none",
 									"target": ""
@@ -891,7 +891,7 @@
 							{
 								"kind": "text",
 								"tag": "p",
-								"text": "Seven essays, four dispatches and eleven letters from readers."
+								"text": "Six essays, four dispatches and eleven letters from readers."
 							}
 						],
 						"secondary": [

@@ -19,7 +19,7 @@
 		eyebrow = 'Issue 14, published 4 December',
 		heading = 'In this issue',
 		headingLevel = 'h2',
-		lead = 'Seven essays on the crossings that hold a city together: its bridges, its last ferries and the reading rooms that stay open late. The editor’s pick leads; “Nine Bridges” and “Reading Rooms” follow inside.',
+		lead = 'Six essays on the crossings that hold a city together: its bridges, its river at night and the reading rooms that stay open late. The editor’s pick leads; “Nine Bridges” and “Reading Rooms” follow inside.',
 		collection = '',
 		category = '',
 		tag = '',

@@ -21,7 +21,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "The Review at a glance",
+			"default": "The magazine at a glance",
 			"sampleDefault": true
 		},
 		"headingLevel": {
