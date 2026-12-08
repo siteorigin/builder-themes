@@ -10,7 +10,7 @@ The scaffold copied Foundation's files as a start. Replace their values from the
 
 | File | Decides | Keep |
 | --- | --- | --- |
-| `tokens.ts` | colours, the two faces, the ten text styles, the space scale, containers, radii, borders, shadows | every core token (`CORE_TOKEN_IDS`, 49 of them), with the same IDs, groups and meaning; a theme may add tokens, and a component reads an added one only with a fallback |
+| `tokens.ts` | colours, the two faces, the ten text styles, the space scale, containers, radii, borders, shadows | every core token (`CORE_TOKEN_IDS`: the Builder's 49 and the site grid's two), with the same IDs, groups and meaning; a theme may add tokens, and a component reads an added one only with a fallback |
 | `fonts.ts` | the faces the theme ships and offers in Site styles | fonts the Builder ships (`builtinFont`); a font token's stack written exactly as that font's `stack` |
 | `base.css.ts` | buttons, links, rich text, focus, section hooks, form and header hooks, the runtime's dialogs and viewer, print | every core class styled (`CORE_CLASSES`); the tone rules (`--tone-inverse`, `--tone-brand` set `--so-surface-ink` and its pair); no rule reaching into one component's classes |
 | `contrast.ts` | every colour pair the stylesheet and components set against each other | a pair for each: text and muted text on each ground, links, every button state, focus on each ground, errors; DESIGN.md §3.2 minimums |

@@ -85,8 +85,8 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
 
   // The site grid: the columns and the space between them that sections lay out on and the Builder's column grid
   // shows. The Builder has no group of its own for them yet, so the count sits with the page widths and the gutter
-  // with the spacing sizes. The count is the desktop one: a section narrows it on tablet and phone (to at most 8 and
-  // 4 columns) itself, so a site's own count always reaches every width.
+  // with the spacing sizes (docs/builder-gaps.md). The count is the desktop one: a section that lays out on it narrows
+  // it on tablet and phone itself, so no breakpoint rule ever overrides a site's own count.
   {
     id: 'grid.columns',
     label: 'Grid columns',
