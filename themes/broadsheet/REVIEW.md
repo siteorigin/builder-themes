@@ -10,8 +10,8 @@ An index: each decision lives in the code it governs (a token, a comment beside 
 its check. The first come from the usage map at Gate A2, later ones from the author's notes. Each keeps its ID for
 good; a changed decision is edited in place with the round that changed it.
 
-All of these are **proposed** at Gates A1 and A2 (reopened 2026-12-08 by rounds 1 to 4) and applied to nothing yet:
-"Where it lives" is where each will go once the author approves it. D1 to D10, D17 and D18 are the usage map (A2; D18 added in step 6, 2026-12-08, for the site grid); D11 is
+All of these were approved at Gates A1 and A2 (reopened 2026-12-08 by rounds 1 to 4, approved again the same day) and
+applied to the whole theme in step 6 (below); round 5 reopens some of them, named in its findings. D1 to D10, D17 and D18 are the usage map (A2; D18 added in step 6, 2026-12-08, for the site grid); D11 is
 the map's Composition line and changes the brief (A1 and A2); D12 to D16 change the brief (A1), with their values in
 the map. Ranges come from reference synthesis (`owner-review.md`, step 4) on a **pool of 33 sites chosen for their fit
 to this brief** (the product is writing; type-led; serif text; a publication's shell; paper surfaces; one colour),
@@ -165,6 +165,89 @@ edge.
 | 4.1 | Two openings stacked under the hero, no ground change; start edge questioned | at `04a6fb3`: as 3.2. The patch moved them to the start edge and kept both | as 3.2; aligning was the wrong fix: the stack of openings is the cause | Structure | A1, A2 | D11 | as 3.2; openings centred on the masthead's axis, one line each (the pool: centred is ordinary under a centred nameplate) | (applied in step 6, measured below) |
 | 4.2 | A number and an icon on every item | `.features__mark`: the number in red labels and a 1.125rem icon on one line (institute home, showcase) | `FeaturesGrid.svelte` draws `item.icon` beside the number; the institute kit fills the icons | Purpose | A1 | D16 | the number alone | number and icon → number (applied in step 6, measured below) |
 | 4.3 | Hard field edge meets a faint button edge | field edge `color.text` at 64%; the not-connected button fill `color.text` at 7%, edge at 14%; the two flush in one row (institute home; every kit's sign-up, none connected) | `BlockSignup.svelte` `.so-form__control` and `.so-form__send:where(:disabled)` | Lines and edges | A2, then B | D10 | one edge; the button keeps its fill when not connected, and the notice says why | 64% edge beside a 14% edge → one edge (applied in step 6, measured below) |
+
+## Round 5: Gate B, 2026-12-08, `a5ba5b8` (step 6 applied)
+
+Seen on the review kit, live, at desktop width: the home page, Issues and Letters.
+
+### Notes
+
+- **5.1** "Search this site" is set as a text link. Why would search be a text link? (every page, masthead)
+- **5.2** The masthead's quiet links ("Search this site", "Issue 14", "Write a letter") have the same weight and style
+  as the section links in the menu row; they need to differ. (every page, masthead)
+- **5.3** The full-weight Subscribe button is too heavy for the masthead; it should be an outlined button or another
+  style from the theme's kit. (every page, masthead)
+- **5.4** The masthead's hairline sits right on top of the menu links. (every page, masthead)
+- **5.5** The footer is clumsy and not elegant. The nameplate is large, perhaps the masthead's size; the copyright
+  sits hard against the hairline above it; the text is large throughout. Its internal rhythm may be part of it. The
+  author is not sure how to fix it, only that something is wrong. (every page, footer)
+- **5.6** In "Every essay online, and the paperbacks if you want them", why is the text under the heading ("Online
+  from $6 a month…") associated with the button? There is a gap under the heading, then the text, then the button
+  close under it. The three should be evenly spaced, or the button set a little further from the text. (review home,
+  the subscription band)
+- **5.7** Under Essays, the author's name is the same colour as the heading. (review home, Essays)
+- **5.8** The rhythm between sections is inconsistent: the space under a section heading, the space between "What the
+  river keeps" and Essays, and the space before Dispatches and Reviews all differ. (review home)
+- **5.9** On the Issues page, why the "Archive" label? It sits hard on the heading under it. Labels in general sit
+  tight on the heading below them, and the heading on the text below it. Look at all of them. (Issues; every opening)
+- **5.10** The line under the Issues heading ("Four issues a year since autumn…"): is its colour right on that ground?
+  More broadly, is body text dark enough on the light toned grounds? (Issues; every toned band)
+- **5.11** The "Send a letter" form's labels look like 14 px, too small: what is the next size up in the tokens? The
+  disabled send button is probably fine. (Letters)
+- **5.12** "Write a letter" in the masthead goes to the same page as "Letters" in the menu; the two links should
+  differ. (every page, masthead)
+
+### Findings
+
+Traced on the review kit at `a5ba5b8`, 1280 unless named; the masthead's glyph gaps from step 6's capture inspection, box gaps from
+`measure.mjs`. Reach beyond the review kit is inferred from the shared components and the kits' sources. The questions,
+in order, are below the table.
+
+| # | Observation | Measured (page, width) | Source | Question | Gate |
+|---|---|---|---|---|---|
+| 5.1 | Search as a text link | "Search this site": 14 px, 650, tracked capitals, `color.text`, the same as the quiet link beside it (every kit) | `ShellHeader.svelte` `.so-header__search`; D13 start side "search and one quiet text link" | Purpose, Structure | A1 (D13) |
+| 5.2 | Quiet links styled as the section links | `.so-header__search`, the start and end quiet links and `.so-header__link`: all 14 px, 650, uppercase, 0.09em, `color.text` (every kit) | `ShellHeader.svelte:729`: one label style for both rows (`text.small` size; `text.eyebrow` family, weight, tracking, capitals) | Type, Structure | A2 (D13 styling) |
+| 5.3 | A filled button too heavy in the masthead | `.so-header__cta` `so-btn--primary`, `color.text` fill, 46 px high (every kit) | D13 "the primary action as a filled button"; `ShellHeader.svelte` `ctaStyle` default `primary` (no kit sets it); fill and height `base.css.ts:287`. Another existing button style does not reopen D17 | Structure | A1, A2 (D13) |
+| 5.4 | Hairline on top of the menu links | the rule is under the row (`.so-header__inner::after`); section-row glyphs to the rule 12 px (`space.sm`), nameplate to the row 35, from step 6's inspection of isolated captures (`codex-11`; the saved profiles are contaminated) | D2 "space.sm from the row's glyphs to the hairline"; `ShellHeader.svelte:650`, 955 to 984. Moving the rule would change D9 | Rhythm | A2 (D2) |
+| 5.5 | The footer clumsy | nameplate 41.6 px (`text.h2`), the masthead's at 1280 (32.8 against 20 px at 360); links 20 px `text.body`; tagline `text.h3` size at body weight (23.2 px; 20 at 360); the hairline to the copyright's glyphs 23 (`.footer__imprint` padding 7 px plus the copyright row's own padded, trimmed box); columns to hairline 55 | `ShellFooter.svelte` 185, 196, 233, 255, 316, 366; D3 footer values; no decision for the footer's type hierarchy | Type, Rhythm | A2 (D3; a missing footer hierarchy), B |
+| 5.6 | Heading, lead and button unevenly spaced | heading to lead 36 (`space.xl`), lead to button 24 (`space.lg`); the markup groups lead and button in `.cta__aside` | `CtaBanner.svelte:56`, 90, 185 | Rhythm | A2 (no decision for an opening's parts), B |
+| 5.7 | Byline in the heading's colour | `.posts__credit` `color.text` 650, beside the date in `color.muted`; entry heading `color.text` | `BlogPosts.svelte:150`, 297, 311: the credit inherits ink from `.posts` and 650 from `.posts__meta`; D7 sets the type of a byline, no colour | Type | A2 (D7) |
+| 5.8 | Vertical rhythm between sections uneven | section heading to its first entry 56 (`space.2xl`; 56 at 360); entries 56 apart; lead to Essays 147 (D1 major break; 132 at 360); Essays to Dispatches and Dispatches to Reviews 98 (`space.section`; 88 at 360); across a ground change 196.5 (176 at 360): Reviews to the band, the band to the footer. Box gaps | D1 three tiers; `BlogFeatured.svelte:122`; `BlogPosts.svelte` padding and the same-tone join, `base.css.ts:478`; D3's closed bands | Rhythm | A2 (D1 with D3) |
+| 5.R1 | (reviewer, not the author's) The width jumps between sections | Essays a grid across the container (1193); Dispatches and Reviews a list of 176 + 24 + 640 = 840 px with a date rail | `BlogPosts.svelte:458` | Lines and edges | B; A2 if the list's measure (D4) changes |
+| 5.9 | Labels tight on their headings | `.intro__eyebrow` to `.intro__heading` 8 px (`space.xs`); heading to lead 24 (`space.lg`); the lead story's issue line to its kicker 24, kicker to title 8 | `IntroPage.svelte:141`, 169; `BlogFeatured.svelte:136`, 225; no decision for the parts of an opening | Rhythm | A2 |
+| 5.10 | Text colour on the toned ground | `.intro__lead`, `.cta__lead`, the form's lead in `color.muted` #54575b on `color.surface-alt` #e8e8e4: 5.9:1, passes, but the author's question is how dark it reads | the components paint the ground and set the ink: `IntroPage.svelte` 77, 178; `CtaBanner.svelte` 81, 159; `ContactForm.svelte` 685, 730. D8 names `color.muted` for small print; standfirsts use it with no decision | Type (colour) | A2 (D8) |
+| 5.11 | Form labels 14 px | Letters places `contact.form`: labels 14 px (`text.small` size and family) at 600; the note under the form 14 px `color.muted`. `block.signup`'s labels are 14 px at 400. Next text size up: `text.body`, 20 (18 on a phone); none between | `kits/review.ts:171`; `ContactForm.svelte:763`; `BlockSignup.svelte:856`; no decision for a form label | Type | A2 (a missing form-label role) |
+| 5.12 | Two links to Letters | end quiet link "Write a letter" `/letters/` and the menu's "Letters" `/letters/`. The other kits do the same: Newsletter "Past letters" and Archive, "Sponsor a letter" and Sponsor; Institute "Data and sources" and Data, "Write to us" and Contact, "Read the reports" and Reports | `kits/review.ts:306`, 317; `kits/newsletter.ts:228`; `kits/institute.ts:259` | Purpose (content) | B (A1 if D13's side roles change) |
+
+### Questions, in order
+
+Ordered by what the author sees on every page, then by what breaks an approved decision. Each is settled by reference
+synthesis on the pool (at least five comparable pages, 1280 and 390, relationships within each page) before anything
+changes, and applied wherever it reaches: every kit, the layouts, the patterns and the showcase.
+
+1. **The masthead's hierarchy** (5.1, 5.2, 5.3): one type style serves the utility links and the section links, and a
+   filled button outweighs both. Changes D13's representation and styling (A1, A2). Measure: search affordances,
+   utility against menu type, the action's fill, edge and size.
+2. **The section row and its rule** (5.4): D2 sets the row close above the rule on purpose. Changes D2 (A2). Measure:
+   nameplate to row to rule, by glyphs, and their ratio.
+3. **The footer's scale and rhythm** (5.5): a masthead-size name, large supporting text, spacing chosen part by part.
+   Changes D3 and adds a footer type hierarchy (A2, B). Measure: the footer name against the masthead's, each text
+   role's size, the internal gaps and D3's three distances.
+4. **What each masthead link is for** (5.12): every kit's masthead repeats a menu destination under another label.
+   Which distinct reader task each utility link serves, inside D13 (B; A1 if the side roles change). Measure: a destination and task
+   matrix per kit, and how mastheads part utility links from navigation.
+5. **The page's rhythm tiers** (5.8): D1's three distances read as uneven. Reassess D1 with D3 and D11 (A2).
+   Measure: opening to entry, entry to entry, section to section and lead to next section, by glyphs, across grounds.
+   5.R1 (the width jump) is held apart as the reviewer's finding.
+6. **The parts of an opening** (5.6, 5.9): label, heading, standfirst and action spaced by each component alone. A new
+   decision beside D1 and D5 (A2, B), keeping which parts exist (D11, D12); dropping the "Archive" label would reopen A1
+   separately. Measure: label to heading to lead to action, and what groups visually.
+7. **Muted ink on toned grounds** (5.10): standfirsts use `color.muted` with no decision for them. Clarifies D8 (A2).
+   Measure: each role's ink and ground, by eye and hierarchy, not by contrast alone.
+8. **A form label's size** (5.11): labels borrow small print. A new form-label role (A2). Measure: label against input
+   text, hints and errors, on phones too.
+9. **A byline's emphasis** (5.7): the byline inherits the headline's ink. Extends D7 (A2). Measure: byline, headline,
+   date and category on one entry, on each ground.
 
 ## Step 6: the map applied, 2026-12-08
 
