@@ -92,7 +92,7 @@
 		background-image:
 			linear-gradient(90deg, var(--map-block-line) 1px, transparent 1px),
 			linear-gradient(var(--map-block-line) 1px, transparent 1px),
-			linear-gradient(32deg, transparent 48%, var(--map-block-line) 48%, var(--map-block-line) 52%, transparent 52%);
+			linear-gradient(32deg, transparent 49%, var(--map-block-line) 49%, var(--map-block-line) 51%, transparent 51%);
 		color: var(--so-color-text);
 	}
 	/* While the whole frame is the Show map button, its edge is drawn firmly enough to find (3:1 or more against the
@@ -143,6 +143,27 @@
 		}
 		:where(.map-block) :global(:where(.so-map__show) > :not(svg)) {
 			grid-column: 2;
+		}
+		/* The words in the theme's own type: Show map as a button's label, the place's name as a subheading. */
+		/* design-lint-allow selector-weight: the runtime MapFrame sets its label's weight at its own class and scope (two classes, and it loads after the block's styles); Map's one part is its root, so nothing a placement styles is outweighed */
+		:where(.map-block) :global(.so-map__label.so-map__label.so-map__label) {
+			font-family: var(--so-text-button-family);
+			font-size: var(--so-text-button-size);
+			line-height: var(--so-text-button-line-height);
+			font-weight: var(--so-text-button-weight);
+			letter-spacing: var(--so-text-button-tracking);
+			text-transform: var(--so-text-button-transform, none);
+		}
+		/* design-lint-allow selector-weight: the runtime MapFrame sets its title's measure at its own class and scope (two classes, and it loads after the block's styles); Map's one part is its root, so nothing a placement styles is outweighed */
+		:where(.map-block) :global(.so-map__title.so-map__title.so-map__title) {
+			max-inline-size: 24em;
+			font-family: var(--so-text-h3-family);
+			font-size: var(--so-text-h3-size);
+			line-height: var(--so-text-h3-line-height);
+			font-weight: var(--so-text-h3-weight);
+			letter-spacing: var(--so-text-h3-tracking);
+			text-transform: var(--so-text-h3-transform, none);
+			text-wrap: balance;
 		}
 	}
 	/* The host's notice in small print, in the quiet ink. */

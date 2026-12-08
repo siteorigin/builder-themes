@@ -57,17 +57,28 @@
 
 	// Whether the table runs past the region, so the line describes the region only while there is more to scroll to.
 	let scrolls = $state(false);
+	// Whether it is scrolled to its last column, within 2px, for a browser whose stylesheet can't follow the scroll. The
+	// distance left is the same reading either way: a right-to-left region counts its scroll down from 0.
+	let atEnd = $state(false);
 	function watchScroll(region) {
-		const check = () => (scrolls = region.scrollWidth > region.clientWidth + 1);
+		const check = () => {
+			const left = region.scrollWidth - region.clientWidth;
+			scrolls = left > 1;
+			atEnd = left - Math.abs(region.scrollLeft) <= 2;
+		};
 		const observer = new ResizeObserver(check);
 		observer.observe(region);
 		if (region.firstElementChild) observer.observe(region.firstElementChild);
+		region.addEventListener('scroll', check, { passive: true });
 		check();
-		return () => observer.disconnect();
+		return () => {
+			observer.disconnect();
+			region.removeEventListener('scroll', check);
+		};
 	}
 </script>
 
-<div class={['table-block', `table-block--density-${variant_density}`, scrolls && 'table-block--scrolls', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['table-block', `table-block--density-${variant_density}`, scrolls && 'table-block--scrolls', scrolls && atEnd && 'table-block--at-end', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<p class="table-block__more" id={moreId}>{more}<SoIcon name="arrow-right" class="table-block__more-icon" /></p>
 	<div class="table-block__frame">
 		<SoTable {table} {caption} {rowHeaders} class="table-block__region" tableClass={so_o?.table} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} aria-describedby={scrolls ? moreId : undefined} {@attach watchScroll} />
@@ -216,6 +227,11 @@
 		.table-block__more:where(.table-block--scrolls > *) {
 			block-size: auto;
 			visibility: visible;
+		}
+		/* Scrolled to its end, the line goes in one step, as it does where the stylesheet follows the scroll, and keeps
+		   its row. */
+		.table-block__more:where(.table-block--at-end > *) {
+			visibility: hidden;
 		}
 		:where(.table-block) :global(.table-block__region) {
 			background:

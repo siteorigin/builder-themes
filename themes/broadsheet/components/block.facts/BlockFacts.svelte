@@ -1,7 +1,8 @@
 <script>
 	/**
-	 * Broadsheet's key facts are a sidebar's fact list, not a box: the heading as a red small-caps kicker, then each
-	 * label in quiet small capitals with its value in the reading face, grouped by space alone. Labels beside values is
+	 * Broadsheet's key facts are a sidebar's fact list, not a box: the heading as a red small-caps kicker, in a narrow
+	 * rail at the start of a wide block with a column rule between it and the list (above the list in a narrow one),
+	 * then each label in quiet small capitals with its value in the reading face, grouped by space alone. Labels beside values is
 	 * a two-column list, the labels' column as wide as the longest needs (up to sixteen characters) and each label on its value's
 	 * first baseline; labels above values stacks each pair; the grid sets the pairs in columns. A value links somewhere
 	 * when it has a link and shows a dash when it is empty. In a narrow column the two-column list stacks its pairs.
@@ -63,10 +64,15 @@
 	 * column whatever the screen.
 	 */
 	.facts {
+		/* The rail and the list: the rail stays empty, and so takes no width, until a wide block moves the kicker in. */
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: start;
 		container-type: inline-size;
 		width: 100%;
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--facts-rule: var(--so-color-border);
 	}
 	.facts:where(.facts--tone-muted) {
 		padding: var(--so-space-lg);
@@ -76,10 +82,12 @@
 		padding: var(--so-space-lg);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--facts-rule: color-mix(in srgb, var(--so-color-on-inverse) 28%, var(--so-color-inverse));
 	}
 
 	/* The heading is the sidebar's kicker. */
 	.facts__heading {
+		grid-column: 1 / -1;
 		max-width: 40em;
 		margin-block-end: var(--so-space-md);
 		font-family: var(--so-text-eyebrow-family);
@@ -97,6 +105,7 @@
 
 	/* Every layout starts as pairs stacked down the column, each label over its value. */
 	.facts__list {
+		grid-column: 1 / -1;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-md);
@@ -192,6 +201,23 @@
 			grid-template-columns: subgrid;
 			grid-column: 1 / -1;
 			align-items: baseline;
+		}
+	}
+
+	/* A wide block sets the kicker in a narrow rail at the start, ruled off from the list by a hairline as tall as the
+	   list, a gutter either side, the way a paper's sidebar labels its column. */
+	@container (width >= 40rem) {
+		.facts__heading {
+			grid-column: 1;
+			align-self: stretch;
+			inline-size: min(11rem, 26cqi);
+			margin-block-end: 0;
+			margin-inline-end: var(--so-space-lg);
+			padding-inline-end: var(--so-space-lg);
+			border-inline-end: 1px solid var(--facts-rule);
+		}
+		.facts__list:where(.facts__heading + *) {
+			grid-column: 2;
 		}
 	}
 </style>

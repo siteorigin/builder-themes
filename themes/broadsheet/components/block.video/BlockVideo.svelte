@@ -173,8 +173,9 @@
 		/* A wide cover sets the video's name at a section title's size. */
 		/* design-lint-allow selector-weight: the runtime VideoPlayer sets its title's measure at its own class and scope (two classes); Video's one part is its root */
 		:where(.video-block) :global(.so-video__title.so-video__title.so-video__title) {
-			inline-size: fit-content;
-			max-inline-size: min(100%, 20em);
+			/* A definite measure, so it also caps what the title asks of the grid's column: a long title wraps inside it
+			   rather than widening the group. */
+			max-inline-size: 20em;
 			font-family: var(--so-text-h2-family);
 			font-size: var(--so-text-h2-size);
 			line-height: var(--so-text-h2-line-height);

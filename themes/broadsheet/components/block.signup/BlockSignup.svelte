@@ -1,10 +1,11 @@
 <script>
 	/**
-	 * Broadsheet's signup is the field and its button as one object under a kicker: a red small-caps kicker, a heading
-	 * in the headline face and an italic standfirst, then, with one short field, the field and the button joined in one
-	 * square-cornered row edged in the ink; with more fields, labels above square fields and the button under them. No
-	 * box on the page's own ground (it shares the column's start edge); the soft and dark tones paint a ground and hold
-	 * the form inside it. Wide, as across a page, the kicker, heading and standfirst take the start and the form the end.
+	 * Broadsheet's signup is one column at a reading measure, the field and its button as one object under a kicker: a
+	 * red small-caps kicker, a heading in the headline face and an italic standfirst, then, with one short field, the
+	 * field and the button joined in one square-cornered row edged in the ink (on a phone the button directly under the
+	 * field); with more fields, labels above square fields and the button under them. All of it keeps one start edge,
+	 * however wide the block. No box on the page's own ground (it shares the column's start edge); the soft and dark
+	 * tones paint a ground and hold the form inside it.
 	 *
 	 * It sends messages to an external form service: an HTTPS form endpoint (Formspree, Basin, Getform and similar),
 	 * Web3Forms or Netlify Forms.
@@ -509,7 +510,7 @@
 {/snippet}
 
 <div class={['so-form', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['so-form__inner', intro && 'so-form__inner--split']}>
+	<div class="so-form__inner">
 		{#if intro}
 			<div class="so-form__intro">
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="so-form__eyebrow">{eyebrow}</p>{/if}
@@ -718,11 +719,14 @@
 		color-scheme: dark;
 	}
 
-	/* One column; wide, as in a full-width row of a page, the offer at the start and the form beside it. */
+	/* One column at a reading measure, whatever the block's width: the kicker, the offer and the form on one start
+	   edge, the form a step under the offer. */
 	.so-form__inner {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
+		max-inline-size: var(--so-container-reading);
+		box-sizing: content-box;
 	}
 	/* On the page's own ground the form has no edge or padding and shares the column's start edge; a painted ground
 	   holds it a step inside. */
@@ -771,11 +775,8 @@
 		text-wrap: pretty;
 	}
 	.so-form__body {
-		/* An email field needs no more than a reading measure, however wide the block: past it the form keeps to the start
-		   edge, near the standfirst beside it. */
-		max-width: var(--so-container-reading);
 		min-width: 0;
-		/* Measured on its own, since beside an offer it is narrower than the block. */
+		/* Measured on its own, so two short fields pair by the column's width, not the block's. */
 		container: signup-body / inline-size;
 	}
 	/* A form of one short field, beside an offer or alone, with a notice under it or not, keeps to a short measure at
@@ -1352,7 +1353,7 @@
 		grid-area: send;
 		width: auto;
 		min-width: 0;
-		margin-block-start: var(--signup-send-gap, var(--so-space-sm));
+		margin-block-start: var(--signup-send-gap, var(--so-space-xs));
 		border-radius: var(--signup-send-start, var(--so-radius-button)) var(--signup-send-end, var(--so-radius-button)) var(--signup-send-end, var(--so-radius-button)) var(--signup-send-start, var(--so-radius-button));
 		translate: none;
 		box-shadow: none;
@@ -1469,32 +1470,6 @@
 	@container so-form (min-width: 56rem) {
 		.so-form__inner:where(.so-form--tone-muted *, .so-form--tone-inverse *) {
 			padding: var(--so-space-2xl);
-		}
-		.so-form__inner:where(.so-form__inner--split) {
-			grid-template-columns: fit-content(min(50ch, var(--so-container-reading))) minmax(0, 1fr);
-			align-items: start;
-			column-gap: var(--so-space-xl);
-		}
-		/* A block this wide is a band across the page, so its heading takes a section title's size. */
-		.so-form__heading {
-			font-family: var(--so-text-h2-family);
-			font-size: var(--so-text-h2-size);
-			font-weight: var(--so-text-h2-weight);
-			letter-spacing: var(--so-text-h2-tracking);
-			line-height: var(--so-text-h2-line-height);
-			text-transform: var(--so-text-h2-transform, none);
-		}
-		.so-form__lead {
-			margin-block-start: var(--so-space-xs);
-		}
-		/*
-		 * The one-row form stands beside the offer, so the space under the row keeps two lines' room, and the row's
-		 * own problem and the form's messages both appear in it: neither moves the row the visitor is typing in. (A
-		 * problem and a message never show together: checking the fields clears the last attempt's message.)
-		 */
-		:where(.so-form__inner--split .so-form__body:has(.so-form__row)) .so-form__messages {
-			display: flow-root;
-			min-height: calc(var(--so-space-xs) + 2lh);
 		}
 	}
 </style>

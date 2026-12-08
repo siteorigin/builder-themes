@@ -1,9 +1,10 @@
 <script>
 	/**
-	 * Broadsheet's audio is a recording set as a figure: its title in the headline face and the line under it (who reads
-	 * it, its running time) in small print, the browser's own player across the column, then the transcript behind a
-	 * small-caps disclosure and an optional download link. On the page's own ground there is no edge or padding; the card
-	 * and dark tones paint a ground and hold the figure inside it.
+	 * Broadsheet's audio is a listening sidebar, not a box: a small-caps kicker (Listen, in the page's language) over the
+	 * browser's own player across the column, then the recording's title in the headline face with the line under it
+	 * (who reads it, its running time) set together as its caption, then the transcript behind a small-caps disclosure
+	 * and an optional download link. On the page's own ground there is no edge or padding; the card and dark tones paint
+	 * a ground and hold it inside.
 	 *
 	 * The player fetches only the recording's length until a visitor presses Play (preload="metadata"). A recording from
 	 * the library is a file of the site, found under its base path, and only it can be downloaded under its own file
@@ -65,7 +66,9 @@
 		// A new source gets a new try, and the line no longer speaks of the last one.
 		if (src && failed && failed !== src) announced = '';
 	});
-	// With nothing to play, a line under the title says so in the page's language, and points to the transcript when
+	// The kicker over the player, in the page's language.
+	const LISTEN = { en: 'Listen', es: 'Escuchar', fr: 'Écouter', de: 'Anhören', pt: 'Ouvir', it: 'Ascolta', nl: 'Luisteren', ja: '聴く', zh: '收听', 'zh-hant': '收聽', ko: '듣기' };
+	// With nothing to play, a line in the player's place says so in the page's language, and points to the transcript when
 	// there is one.
 	const language = visitorLanguage();
 	const PENDING = {
@@ -88,6 +91,14 @@
 		const base = code.split('-')[0];
 		return Object.hasOwn(PENDING, base) ? PENDING[base] : PENDING.en;
 	}
+	function listenText(code) {
+		code = String(code ?? 'en').toLowerCase();
+		if (Object.hasOwn(LISTEN, code)) return LISTEN[code];
+		if (/^zh-(hant|tw|hk|mo)/.test(code)) return LISTEN['zh-hant'];
+		const base = code.split('-')[0];
+		return Object.hasOwn(LISTEN, base) ? LISTEN[base] : LISTEN.en;
+	}
+	const listen = $derived(listenText(language?.()));
 	const pending = $derived.by(() => {
 		if (playable) return '';
 		const [none, read] = pendingText(language?.());
@@ -96,16 +107,20 @@
 	const download = $derived(showDownload && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
 </script>
 
-<figure class={['audio-block', `audio-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	{#if has(title) || has(artist) || pending}
-		<figcaption class="audio-block__caption">
+<div class={['audio-block', `audio-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class="audio-block__listen">
+		<p class="audio-block__kicker">{listen}</p>
+		{#if playable}
+			<audio class="audio-block__player" controls preload="metadata" {src} aria-label={name} onerror={(event) => fail(event.currentTarget)} {@attach checkPlayer}></audio>
+		{:else if pending}
+			<p class="audio-block__pending" tabindex="-1" bind:this={pendingLine}>{pending}</p>
+		{/if}
+	</div>
+	{#if has(title) || has(artist)}
+		<div class="audio-block__caption">
 			{#if has(title)}<p data-so-text={so_text?.('title')} class="audio-block__title">{title}</p>{/if}
 			{#if has(artist)}<p data-so-text={so_text?.('artist')} class="audio-block__artist">{artist}</p>{/if}
-			{#if pending}<p class="audio-block__pending" tabindex="-1" bind:this={pendingLine}>{pending}</p>{/if}
-		</figcaption>
-	{/if}
-	{#if playable}
-		<audio class="audio-block__player" controls preload="metadata" {src} aria-label={name} onerror={(event) => fail(event.currentTarget)} {@attach checkPlayer}></audio>
+		</div>
 	{/if}
 	{#if has(transcript)}
 		<details class="audio-block__transcript">
@@ -117,7 +132,7 @@
 	{#if download}
 		<SoLink data-so-text={so_text?.('downloadLabel')} link={download} class="audio-block__download">{has(downloadLabel) ? downloadLabel : 'Download'}</SoLink>
 	{/if}
-</figure>
+</div>
 
 <style>
 	.audio-block {
@@ -126,7 +141,7 @@
 		justify-items: start;
 		width: 100%;
 		margin: 0;
-		/* Plain paints nothing: the figure takes the column's own ground and ink, and its byline a quieter share of
+		/* Plain paints nothing: the sidebar takes the column's own ground and ink, and its byline a quieter share of
 		   that ink (about 7:1 on the page’s paper and on a soft ground); on a dark or brand section, its ink at full strength. */
 		--audio-quiet: var(--so-surface-ink, color-mix(in srgb, currentColor 76%, transparent));
 	}
@@ -148,9 +163,30 @@
 		--audio-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
+	/* At the top, under a rule in the ink as a paper's sidebar opens: the kicker and the player (or, with nothing to
+	   play, the line that says so) as one group. */
+	.audio-block__listen {
+		display: grid;
+		row-gap: var(--so-space-xs);
+		justify-items: start;
+		width: 100%;
+		padding-block-start: var(--so-space-xs);
+		border-block-start: 2px solid currentColor;
+	}
+	.audio-block__kicker {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	/* Under the player, the recording's title and its credit and running time, set together as its caption. */
 	.audio-block__caption {
 		display: grid;
 		row-gap: var(--so-space-2xs);
+		margin-block-start: var(--so-space-sm);
 	}
 	.audio-block__title {
 		max-width: 30em;
@@ -173,10 +209,8 @@
 		color: var(--audio-quiet);
 		text-wrap: pretty;
 	}
-	.audio-block__pending:where(:not(:first-child)) {
-		margin-block-start: calc(var(--so-space-sm) - var(--so-space-2xs));
-	}
-	/* No recording yet: a plain line in small print, at full ink so it reads as news rather than a credit. */
+	/* No recording: a plain line in small print in the player's place, at full ink so it reads as news rather than a
+	   credit. */
 	.audio-block__pending {
 		max-inline-size: min(50ch, var(--so-container-reading));
 		font-family: var(--so-text-small-family);
@@ -196,9 +230,6 @@
 		min-height: 44px;
 		border-radius: 0;
 	}
-	.audio-block__player:where(:not(:first-child)) {
-		margin-block-start: var(--so-space-md);
-	}
 
 	/* The transcript: a small-caps line that opens it, with a plus that turns to a minus. */
 	.audio-block__transcript {
@@ -206,10 +237,6 @@
 	}
 	.audio-block__transcript:where(:not(:first-child)) {
 		margin-block-start: var(--so-space-sm);
-	}
-	/* Under the line that says the recording isn't there yet, the transcript it points to follows closely. */
-	.audio-block__transcript:where(.audio-block__caption:has(.audio-block__pending) + *) {
-		margin-block-start: var(--so-space-2xs);
 	}
 	/* As wide as its words, so the target and its focus ring end where the label does; the ring sits inside the line's
 	   44px, clear of the column edge. */

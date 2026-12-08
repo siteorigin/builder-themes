@@ -1,10 +1,11 @@
 <script>
 	/**
 	 * Broadsheet's testimonial is a letter to the editor: the words in the reading face with no quotation marks or box,
-	 * then the sign-off under them, the name in small capitals and the town (the role field) beneath it, with a small 4:5
-	 * portrait at its start when there is one, or the initials on a square of grey paper when an author gives them. The
-	 * link to where the letter first ran and the disclosure close it in small print. The featured size sets the letter at
-	 * the standfirst's size.
+	 * and its signature (the name in small capitals, the town from the role field, and a small 4:5 portrait or the
+	 * initials on a square of grey paper when there are any) set in a narrow rail at the letter's end, level with its
+	 * closing lines, as a paper signs a letter off. Where it first ran and the disclosure follow under the letter in
+	 * small print. In a narrow column the signature comes under the letter, on the end of its measure. The featured
+	 * size sets the letter at the standfirst's size.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -60,11 +61,22 @@
 <style>
 	/*
 	 * On the page's own ground the letter has no edge or padding, so it shares the column's start edge; the soft and dark
-	 * tones paint a ground and hold the letter inside it.
+	 * tones paint a ground and hold the letter inside it. The figure measures its own width, so the signature moves
+	 * into its rail only where there is room for one beside the letter.
+	 *
+	 * The figure is a grid of the letter's measure and the rail (empty, so no width, until the signature moves in), over
+	 * six rows: a flexible one, then one each for the portrait, the name and the town, which together run level with the
+	 * letter, then the source and the disclosure under it. The flexible row takes whatever height the letter has beyond
+	 * the signature's, so the signature sits against the letter's closing lines.
 	 */
 	.testimonial {
+		display: grid;
+		grid-template-columns: minmax(0, max-content) auto;
+		grid-template-rows: 1fr repeat(5, auto);
+		justify-content: start;
 		width: 100%;
 		margin: 0;
+		container-type: inline-size;
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -79,6 +91,7 @@
 	}
 
 	.testimonial__body {
+		grid-column: 1 / -1;
 		margin: 0;
 	}
 	/* The letter in the reading face, roman, on a short measure; featured, at the standfirst's size. */
@@ -102,37 +115,33 @@
 		text-transform: var(--so-text-lead-transform, none);
 	}
 
-	/* The sign-off: the name and town, with the portrait or initials beside them when there are any; then, a step
-	   below and back on the letter's own edge, where it first ran and the note on what it is. */
+	/* Narrow, the caption runs under the letter and as wide as its measure: the signature on the measure's end edge,
+	   then where it ran and the note on what it is, back on the letter's own edge. */
 	.testimonial__attribution {
 		display: grid;
+		grid-column: 1 / -1;
 		grid-template-columns: minmax(0, 1fr);
-		justify-items: start;
+		justify-items: end;
 		align-content: start;
+		text-align: end;
 	}
 	.testimonial__attribution:where(:not(:first-child)) {
 		margin-block-start: var(--so-space-md);
 	}
-	.testimonial__attribution:where(:has(> .testimonial__initials, > :global(.testimonial__portrait))) {
-		grid-template-columns: auto minmax(0, 1fr);
-		column-gap: var(--so-space-sm);
-	}
 	:where(.testimonial__attribution) > :global(.testimonial__portrait) {
 		display: block;
-		grid-row: 1 / span 2;
-		align-self: start;
 		inline-size: 3rem;
 		aspect-ratio: 4 / 5;
+		margin-block-end: var(--so-space-xs);
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
 	}
 	.testimonial__initials {
 		display: grid;
-		grid-row: 1 / span 2;
-		align-self: start;
 		place-items: center;
 		inline-size: 2.75rem;
 		block-size: 2.75rem;
+		margin-block-end: var(--so-space-xs);
 		background-color: color-mix(in srgb, currentColor 8%, transparent);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -141,25 +150,22 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
-	.testimonial__name,
+	/* The signature: the name in the reading face's small capitals, as a paper sets it, and the town under it. */
+	.testimonial__name {
+		max-width: 34em;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-variant-caps: all-small-caps;
+		text-wrap: balance;
+	}
 	.testimonial__role {
-		grid-column: -2 / -1;
 		max-width: 34em;
 	}
 	.testimonial__role:where(.testimonial__name + *) {
 		margin-block-start: var(--so-space-2xs);
-	}
-	.testimonial__disclosure {
-		grid-column: 1 / -1;
-		max-width: 48ch;
-	}
-	.testimonial__name {
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
 	}
 	.testimonial__role,
 	.testimonial__disclosure {
@@ -173,8 +179,11 @@
 		text-wrap: pretty;
 	}
 	.testimonial__disclosure {
-		margin-block-start: var(--so-space-sm);
+		justify-self: start;
+		max-width: 48ch;
+		margin-block-start: var(--so-space-md);
 		font-style: italic;
+		text-align: start;
 	}
 	.testimonial__disclosure:where(:global(.testimonial__source) + *) {
 		margin-block-start: var(--so-space-2xs);
@@ -189,9 +198,10 @@
 
 	/* Where the letter first ran: a text link standing alone, at least 24px tall, and 44px on a touch screen. */
 	:where(.testimonial__attribution) > :global(.testimonial__source) {
-		grid-column: 1 / -1;
+		justify-self: start;
 		min-block-size: 24px;
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
+		text-align: start;
 	}
 	:where(.testimonial__attribution) > :global(.testimonial__source:where(:first-child)) {
 		margin-block-start: 0;
@@ -199,6 +209,60 @@
 	@media (any-pointer: coarse) {
 		:where(.testimonial__attribution) > :global(.testimonial__source) {
 			min-block-size: 44px;
+		}
+	}
+
+	/* With room for a rail beside the letter, the signature moves into it, start-aligned a gutter past the letter's
+	   measure and level with its closing lines; where it ran and the note stay under the letter. The caption takes the
+	   figure's own columns and rows, so its parts can sit beside the letter; it passes the pointer through to the
+	   letter where it has no part of its own. */
+	@container (width >= 44rem) {
+		.testimonial__body {
+			grid-column: 1;
+			grid-row: 1 / 5;
+		}
+		.testimonial__attribution {
+			grid-column: 1 / -1;
+			grid-row: 1 / -1;
+			grid-template-columns: subgrid;
+			grid-template-rows: subgrid;
+			justify-items: start;
+			margin-block-start: 0;
+			text-align: start;
+			pointer-events: none;
+		}
+		.testimonial__attribution > :global(*) {
+			pointer-events: auto;
+		}
+		:where(.testimonial__attribution) > :global(:is(.testimonial__portrait, .testimonial__initials, .testimonial__name, .testimonial__role)) {
+			grid-column: 2;
+			max-inline-size: 12rem;
+			margin-inline-start: var(--so-space-xl);
+		}
+		:where(.testimonial__attribution) > :global(.testimonial__portrait),
+		.testimonial__initials {
+			grid-row: 2;
+		}
+		.testimonial__name {
+			grid-row: 3;
+			max-inline-size: 12rem;
+		}
+		.testimonial__role {
+			grid-row: 4;
+			max-inline-size: 12rem;
+		}
+		:where(.testimonial__attribution) > :global(.testimonial__source) {
+			grid-column: 1;
+			grid-row: 5;
+		}
+		.testimonial__disclosure {
+			grid-column: 1;
+			grid-row: 6;
+		}
+		/* The caption no longer starts under the letter, so its first line keeps the letter's step itself. */
+		.testimonial__disclosure:where(.testimonial__body + * > :first-child),
+		:where(.testimonial__body + .testimonial__attribution) > :global(.testimonial__source:where(:first-child)) {
+			margin-block-start: var(--so-space-md);
 		}
 	}
 </style>
