@@ -1,7 +1,6 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Visit the office, the reading room and the back-issue shelves",
 			"heading": "Two rooms above a hardware store, at the quiet end of Mercer Street, past the bakery and the bus depot",
 			"lead": "Readers are welcome on Thursday afternoons from two until six, and for the launch of each new issue. Ring the bell marked Review and come up the back stairs; the front door belongs to the hardware store, which closes at five. There is no lift, so write to us first if the stairs are a problem and we will meet you downstairs.",
 			"address": "41 Mercer Street, second floor, above Hollis Hardware and Sons, the Old Market Quarter, Bristol BS2 0EZ, United Kingdom",
@@ -67,12 +66,17 @@
 	},
 	"bakery": {
 		"props": {
-			"eyebrow": "Find us",
 			"heading": "Opposite the station, under the green awning",
 			"lead": "We bake from four and open at seven, every day but Monday. To collect an order, use the side door on Mill Lane and ring the bell.",
 			"provider": "google",
 			"address": "3 Station Road, Frome BA11 1AA",
 			"title": "Hart’s Bakery on Station Road"
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Visit",
+			"heading": ""
 		}
 	}
 }

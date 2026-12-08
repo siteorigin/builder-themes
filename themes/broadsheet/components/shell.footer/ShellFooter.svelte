@@ -9,7 +9,8 @@
 	 * The footer is on every page, so search services that index the site leave it out (data-search-ignore).
 	 *
 	 * Its Dark tone (the default) is the page's one ink band: the base stylesheet gives the default tone the light
-	 * ground's link and button colours, so the footer sets the dark ground's itself (the --so-surface-ink properties).
+	 * ground's link and button colours, so the footer sets the dark ground's itself (the --so-surface-ink properties, and
+	 * --so-surface-link-hover, the accent red its links turn under the pointer, as on a dark section).
 	 */
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
@@ -151,6 +152,8 @@
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		/* Its links answer the pointer in the accent red, never an underline, as on a dark section (REVIEW.md D9). */
+		--so-surface-link-hover: var(--so-color-accent);
 		/* A section's room above the footer's lead; space.2xl under the small print's words, so the page ends on air
 		 * (REVIEW.md D3). */
 		padding-block: var(--so-space-section) var(--so-space-2xl);
@@ -162,6 +165,7 @@
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;
+		--so-surface-link-hover: initial;
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
@@ -191,7 +195,6 @@
 	}
 	.footer__tagline {
 		margin: 0;
-		max-width: 34ch;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		font-style: italic;
@@ -281,8 +284,8 @@
 		line-height: var(--so-text-small-line-height);
 		overflow-wrap: anywhere;
 	}
-	/* One underline for every state of a footer link: the current page, under the pointer and pressed show the same
-	 * rule at the same depth. The base stylesheet's hover and pressed underline on plain links reads these two. */
+	/* The current page's link is underlined, at this weight and depth; under the pointer and pressed a link turns red
+	 * alone (the base stylesheet's plain-link rules, with --so-surface-link-hover above). */
 	.footer__inner {
 		--so-plain-link-rule: 1px;
 		--so-plain-link-offset: 0.3em;

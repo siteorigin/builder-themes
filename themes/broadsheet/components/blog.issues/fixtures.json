@@ -1,7 +1,6 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "The complete archive of the Review, from the first issue on",
 			"heading": "Every issue we have published since the autumn of 2023, with every essay, dispatch and letter inside it",
 			"lead": "Fourteen issues so far, each built around one subject and each between six and nine essays long. The newest is first. Subscribers can read every back issue in full; everyone else can read the first essay of each one, and the letters, for free.",
 			"items": [
@@ -128,7 +127,6 @@
 	},
 	"one-issue": {
 		"props": {
-			"eyebrow": "Current issue",
 			"heading": "Issue 14 is out now",
 			"lead": "",
 			"items": [
@@ -210,7 +208,6 @@
 	},
 	"newsletter": {
 		"props": {
-			"eyebrow": "Fieldnotes",
 			"heading": "Past letters",
 			"lead": "A letter every Sunday on gardening and the weather. The newest are first.",
 			"items": [
@@ -374,7 +371,6 @@
 	},
 	"newsletter-columns": {
 		"props": {
-			"eyebrow": "Fieldnotes",
 			"heading": "This month’s letters",
 			"lead": "",
 			"items": [
@@ -595,7 +591,6 @@
 	},
 	"columns-tight-gap": {
 		"props": {
-			"eyebrow": "Fieldnotes",
 			"heading": "This month’s letters",
 			"lead": "",
 			"items": [
@@ -896,6 +891,12 @@
 					]
 				}
 			]
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Back issues",
+			"heading": ""
 		}
 	}
 }

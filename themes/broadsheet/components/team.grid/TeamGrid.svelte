@@ -15,7 +15,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Masthead',
+		eyebrow = '',
 		heading = 'The people who make the magazine',
 		headingLevel = 'h2',
 		lead = 'We work from two rooms above a hardware store, and from wherever our writers happen to be that season.',
@@ -139,7 +139,7 @@
 		--team-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		row-gap: var(--so-space-xl);
+		row-gap: var(--so-space-2xl);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -275,11 +275,11 @@
 			margin-block-start: var(--so-space-2xl);
 		}
 		.team__member:where(:nth-child(2n)) {
-			padding-inline-start: var(--so-space-lg);
+			padding-inline-start: calc(var(--so-grid-gutter) / 2);
 			border-inline-start: var(--team-rule);
 		}
 		.team__member:where(:nth-child(2n + 1)) {
-			padding-inline-end: var(--so-space-lg);
+			padding-inline-end: calc(var(--so-grid-gutter) / 2);
 		}
 	}
 
@@ -293,7 +293,7 @@
 		/* Every entry carries the rule and room either side; the first in each row of three drops them at its start,
 		 * and the last at its end. */
 		.team__member:where(:nth-child(n)) {
-			padding-inline: var(--so-space-xl);
+			padding-inline: calc(var(--so-grid-gutter) / 2);
 			border-inline-start: var(--team-rule);
 		}
 		.team__member:where(:nth-child(3n + 1)) {

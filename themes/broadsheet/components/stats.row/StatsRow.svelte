@@ -17,7 +17,7 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		eyebrow = 'By the numbers',
+		eyebrow = '',
 		heading = 'What fourteen issues add up to',
 		headingLevel = 'h2',
 		lead = '',
@@ -138,7 +138,7 @@
 	.stats__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		row-gap: var(--so-space-xl);
+		row-gap: var(--so-space-2xl);
 		margin: 0;
 	}
 	/* On a phone each entry is one full-width track: the figure and unit, then the sentence, then its context. */

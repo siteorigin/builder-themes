@@ -169,5 +169,11 @@
 				}
 			]
 		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Behind the issue",
+			"heading": ""
+		}
 	}
 }

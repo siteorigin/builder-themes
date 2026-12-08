@@ -18,7 +18,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Where it was written',
+		eyebrow = '',
 		heading = 'Six rooms behind the winter issue',
 		headingLevel = 'h2',
 		lead = 'We asked each writer for a picture of the place where their essay was finished. Most of them were not desks.',
@@ -145,7 +145,7 @@
 		color: var(--so-color-accent);
 	}
 	.carousel__heading {
-		max-width: 20em;
+		max-width: calc(var(--so-container-reading) * 1.2);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);

@@ -1,7 +1,6 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Subscriptions, single issues and institutional rates",
 			"heading": "Every rate we charge, from a month online to a classroom set of the winter issue, with the terms that come with each",
 			"lead": "Prices are in US dollars and include postage inside the United States. Abroad we post at cost, currently $24 a year for a subscription or $6 for a single issue. Libraries, schools and bookshops can be invoiced, and a print subscription can be paused for up to two issues.",
 			"note": "Every essay from an out-of-print issue is in the archive for every subscriber. Bookshops wanting to stock the Review should write to the publisher for trade terms, which are the usual ones.",
@@ -141,7 +140,6 @@
 	},
 	"other-business": {
 		"props": {
-			"eyebrow": "Price list",
 			"heading": "Haircuts and colour",
 			"lead": "Prices are for a first visit. Ask about a patch test before any colour.",
 			"note": "Children under twelve are half price on weekdays.",
@@ -189,6 +187,12 @@
 		"props": {},
 		"variants": {
 			"tone": "inverse"
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Rates",
+			"heading": ""
 		}
 	}
 }

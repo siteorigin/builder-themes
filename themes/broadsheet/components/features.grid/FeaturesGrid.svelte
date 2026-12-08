@@ -227,11 +227,11 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.features__card:where(:nth-child(2n)) {
-			padding-inline-start: var(--so-space-lg);
+			padding-inline-start: calc(var(--so-grid-gutter) / 2);
 			border-inline-start: var(--features-rule);
 		}
 		.features__card:where(:nth-child(2n + 1)) {
-			padding-inline-end: var(--so-space-lg);
+			padding-inline-end: calc(var(--so-grid-gutter) / 2);
 		}
 	}
 
@@ -242,10 +242,11 @@
 		.features__grid:where(.features--layout-four-columns *) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
-		/* Every column carries the rule and room either side, then the first in each row of the layout's count drops
-		 * them at its start, and the last at its end. */
+		/* Every column carries the rule and half the site grid's gutter either side, so the rule sits in the gutter's
+		 * middle (REVIEW.md D18); then the first in each row of the layout's count drops them at its start, and the last
+		 * at its end. */
 		.features__card:where(:nth-child(n)) {
-			padding-inline: var(--so-space-lg);
+			padding-inline: calc(var(--so-grid-gutter) / 2);
 			border-inline-start: var(--features-rule);
 		}
 		.features__card:where(.features--layout-default *:nth-child(3n + 1)),
@@ -315,11 +316,6 @@
 		}
 		.features__card:where(.features--layout-four-columns *:nth-child(4n + 2):last-child) {
 			padding-inline-end: 0;
-		}
-	}
-	@media (max-width: 767.98px) {
-		.features__grid {
-			row-gap: var(--so-space-xl);
 		}
 	}
 </style>

@@ -17,7 +17,7 @@
 	import SoTable from '../runtime/Table.svelte';
 
 	let {
-		eyebrow = 'By department',
+		eyebrow = '',
 		heading = 'What goes into an issue',
 		headingLevel = 'h2',
 		lead = 'Source: the contents pages of issues 12 to 14. A piece that runs in two parts is counted once.',
@@ -125,7 +125,7 @@
 	.data-table__inner {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		row-gap: var(--so-space-xl);
+		row-gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		min-width: 0;

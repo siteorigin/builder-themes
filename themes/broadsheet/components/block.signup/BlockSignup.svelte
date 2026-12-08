@@ -2,10 +2,13 @@
 	/**
 	 * Broadsheet's signup is one column at a reading measure, the field and its button as one object under a kicker: a
 	 * red small-caps kicker, a heading in the headline face and an italic standfirst, then, with one short field, the
-	 * field and the button joined in one square-cornered row edged in the ink (on a phone the button directly under the
-	 * field); with more fields, labels above square fields and the button under them. All of it keeps one start edge,
-	 * however wide the block. No box on the page's own ground (it shares the column's start edge); the soft and dark
-	 * tones paint a ground and hold the form inside it.
+	 * field and the button joined in one square-cornered row edged in the ink, on a phone too (only a column narrower
+	 * than 18rem puts the button under the field); with more fields, labels above square fields and the button under
+	 * them. On its start edge (the default, as in a column beside other content) all of it keeps one start edge, however
+	 * wide the block. Centred, it is a section's opening (a newsletter's lead, a closing sign-up on the reading measure):
+	 * from tablet width the column stands on the page's axis, the kicker, heading and standfirst centred over the form,
+	 * whose own lines keep their start edge; on a phone it keeps one start edge. No box on the page's own ground (it
+	 * shares the column's start edge); the soft and dark tones paint a ground and hold the form inside it.
 	 *
 	 * It sends messages to an external form service: an HTTPS form endpoint (Formspree, Basin, Getform and similar),
 	 * Web3Forms or Netlify Forms.
@@ -72,6 +75,7 @@
 		errorMessage = '',
 		privacyNotice = [],
 		redirect = null,
+		align = 'start',
 		variant_tone = 'default',
 		so_text,
 		so_editing,
@@ -509,7 +513,7 @@
 	</button>
 {/snippet}
 
-<div class={['so-form', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['so-form', `so-form--tone-${variant_tone}`, align === 'center' && 'so-form--align-center', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="so-form__inner">
 		{#if intro}
 			<div class="so-form__intro">
@@ -792,6 +796,21 @@
 		font-style: italic;
 		color: var(--so-form-muted);
 		text-wrap: pretty;
+	}
+	/* Centred, from tablet width: a section's opening on the page's axis (REVIEW.md D11). The reading column stands in
+	   the middle of the block, the kicker, heading and standfirst centred in it, the standfirst balanced, and the form
+	   under them across the same column, its own lines on its start edge. On a phone, one start edge. */
+	@media (min-width: 768px) {
+		.so-form__inner:where(.so-form--align-center *) {
+			margin-inline: auto;
+		}
+		.so-form__intro:where(.so-form--align-center *) {
+			align-items: center;
+			text-align: center;
+		}
+		.so-form__lead:where(.so-form--align-center *) {
+			text-wrap: balance;
+		}
 	}
 	.so-form__body {
 		min-width: 0;
@@ -1315,11 +1334,12 @@
 	}
 
 	/*
-	 * The one-field row. Stacked (on a phone, and wherever the two can't share a line), the field, its problem right
-	 * under it, and the button full width a small step below. Wide enough, the field and the button join in one row:
-	 * the field keeps its least width to type in (16rem, or room for a 34-character email example and its insets), the
-	 * button its label's width, which the row's class gives by the label's length; a label past 32 characters never
-	 * joins. The row's field measures it, so the row changes with its own width, not the screen's.
+	 * The one-field row. The field and the button join in one row, one edge and one height, wherever the row is 18rem
+	 * or wider (a phone's column at 360 px is about 20rem) with a short or middling label (up to 14 characters), the
+	 * field taking what the button's label leaves; a longer label joins once the field keeps 16rem to type in (or room
+	 * for a 34-character email example and its insets), and a label past 32 characters never joins. Narrower (a column
+	 * under 18rem), the field, its problem right under it, and the button full width a small step below. The row's
+	 * field measures it, so the row changes with its own width, not the screen's.
 	 */
 	.so-form__field:where(:has(> .so-form__row)) {
 		container: signup-row / inline-size;
@@ -1377,44 +1397,8 @@
 			width: fit-content;
 		}
 	}
-	@container signup-row (min-width: 24.6rem) {
-		.so-form__row:where(.so-form__row--send-s:not(.so-form__row--example)) {
-			--signup-columns: minmax(0, 1fr) auto;
-			--signup-areas: 'hint hint' 'field send' 'error error';
-			--signup-field-end: 0px;
-			--signup-send-start: 0px;
-			--signup-send-end: var(--so-radius-sm);
-			--signup-send-gap: 0px;
-			--signup-error-gap: var(--so-space-xs);
-			--signup-ring: -4px;
-		}
-	}
-	@container signup-row (min-width: 31.6rem) {
-		.so-form__row:where(.so-form__row--send-s.so-form__row--example) {
-			--signup-columns: minmax(0, 1fr) auto;
-			--signup-areas: 'hint hint' 'field send' 'error error';
-			--signup-field-end: 0px;
-			--signup-send-start: 0px;
-			--signup-send-end: var(--so-radius-sm);
-			--signup-send-gap: 0px;
-			--signup-error-gap: var(--so-space-xs);
-			--signup-ring: -4px;
-		}
-	}
-	@container signup-row (min-width: 28.8rem) {
-		.so-form__row:where(.so-form__row--send-m:not(.so-form__row--example)) {
-			--signup-columns: minmax(0, 1fr) auto;
-			--signup-areas: 'hint hint' 'field send' 'error error';
-			--signup-field-end: 0px;
-			--signup-send-start: 0px;
-			--signup-send-end: var(--so-radius-sm);
-			--signup-send-gap: 0px;
-			--signup-error-gap: var(--so-space-xs);
-			--signup-ring: -4px;
-		}
-	}
-	@container signup-row (min-width: 35.8rem) {
-		.so-form__row:where(.so-form__row--send-m.so-form__row--example) {
+	@container signup-row (min-width: 18rem) {
+		.so-form__row:where(.so-form__row--send-s, .so-form__row--send-m) {
 			--signup-columns: minmax(0, 1fr) auto;
 			--signup-areas: 'hint hint' 'field send' 'error error';
 			--signup-field-end: 0px;

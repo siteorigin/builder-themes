@@ -25,7 +25,7 @@
 	import SoTurnstile from '../runtime/Turnstile.svelte';
 
 	let {
-		eyebrow = 'Letters',
+		eyebrow = '',
 		heading = 'Send a letter to the editors',
 		headingLevel = 'h2',
 		lead = 'We print a few letters in every issue, edited for length, with the writer’s name and town. Tips and corrections get a reply within a week.',

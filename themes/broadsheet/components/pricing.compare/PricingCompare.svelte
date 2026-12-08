@@ -18,7 +18,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Compare subscriptions',
+		eyebrow = '',
 		heading = 'What each subscription brings',
 		headingLevel = 'h2',
 		lead = 'Every subscription includes the online archive.',

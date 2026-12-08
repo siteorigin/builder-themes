@@ -134,5 +134,11 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "By the numbers",
+			"heading": ""
+		}
 	}
 }

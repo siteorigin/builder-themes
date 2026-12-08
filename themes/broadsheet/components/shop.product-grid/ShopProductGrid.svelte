@@ -268,7 +268,7 @@
 		}
 	}
 	.product-grid__heading {
-		max-width: 20em;
+		max-width: calc(var(--so-container-reading) * 1.2);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);

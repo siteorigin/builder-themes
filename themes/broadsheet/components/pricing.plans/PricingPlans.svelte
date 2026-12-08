@@ -16,7 +16,7 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'Subscribe',
+		eyebrow = '',
 		heading = 'Four issues a year, and the whole archive while you wait',
 		headingLevel = 'h2',
 		lead = 'Every subscription includes all fourteen issues online. Prices are in US dollars, with postage in the US included.',
@@ -300,7 +300,7 @@
 			grid-row: span 4;
 			grid-template-rows: subgrid;
 			row-gap: 0;
-			padding-inline: var(--so-space-lg);
+			padding-inline: calc(var(--so-grid-gutter) / 2);
 			border-inline-start: var(--pricing-rule);
 		}
 		.pricing__plan:where(.pricing__plans--1 > *),
@@ -332,7 +332,7 @@
 		}
 		.pricing__plan:where(.pricing__plan) {
 			margin-block-start: 0;
-			padding-inline: var(--so-space-xl);
+			padding-inline: calc(var(--so-grid-gutter) / 2);
 			border-inline-start: var(--pricing-rule);
 		}
 		:where(.pricing__actions) :global(.pricing__action) {

@@ -10,7 +10,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Letters',
+		eyebrow = '',
 		heading = 'Write to the editors',
 		headingLevel = 'h2',
 		lead = 'We read every letter and print a few in each issue, edited for length. Tips get a reply within a week.',

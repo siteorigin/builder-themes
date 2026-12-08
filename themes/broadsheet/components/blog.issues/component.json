@@ -23,7 +23,7 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Back issues",
+			"default": "",
 			"group": "Text"
 		},
 		"heading": {

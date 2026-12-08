@@ -192,5 +192,11 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Letters",
+			"heading": ""
+		}
 	}
 }

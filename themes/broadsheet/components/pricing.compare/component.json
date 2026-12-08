@@ -21,9 +21,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Compare subscriptions",
-			"group": "Text",
-			"sampleDefault": true
+			"default": "",
+			"group": "Text"
 		},
 		"heading": {
 			"type": "string",

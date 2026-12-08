@@ -13,7 +13,7 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		eyebrow = 'Rates',
+		eyebrow = '',
 		heading = 'What a subscription costs, and what comes with it',
 		headingLevel = 'h2',
 		lead = 'Prices are in US dollars. Postage inside the US is included; abroad it is $24 a year, or $6 an issue.',
@@ -306,11 +306,11 @@
 			grid-template-columns: minmax(0, 1fr);
 		}
 		.menu__group:where(.menu--layout-columns *:nth-child(2n)) {
-			padding-inline-start: var(--so-space-xl);
+			padding-inline-start: calc(var(--so-grid-gutter) / 2);
 			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 		}
 		.menu__group:where(.menu--layout-columns *:nth-child(2n + 1)) {
-			padding-inline-end: var(--so-space-xl);
+			padding-inline-end: calc(var(--so-grid-gutter) / 2);
 		}
 	}
 	/* Printed, a rate stays whole with its terms. */

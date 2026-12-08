@@ -74,7 +74,7 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
   // The sign-up is the lead (its title, standfirst and field one opening), then the issues as a dated index, which the
   // collection keeps current.
   pageLayout({ id: 'home-newsletter', name: 'Home: newsletter', description: 'The sign-up as the page’s lead, then the issues as a dated index.', category: 'home', tags: ['home', 'newsletter', 'email', 'weekly', 'letter'] }, (b) => [
-    signupSection(b, { headingLevel: 'h1' }, { anchor: 'signup' }),
+    signupSection(b, { headingLevel: 'h1', align: 'center' }, { anchor: 'signup' }),
     b.place('blog.posts', { heading: 'Recent issues', lead: '', count: 6 }, { variant: { layout: 'text' } })
   ]),
   // The lead story is the first section and carries its section label; more stories follow on the same ground.

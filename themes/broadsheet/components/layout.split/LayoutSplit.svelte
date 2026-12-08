@@ -60,7 +60,8 @@
 		/* The article measure: the page's reading measure whole, and prose in a column takes its column, no narrower
 		   cap of its own (REVIEW.md D4). */
 		--split-measure: var(--so-container-reading);
-		--split-gap: var(--so-space-2xl);
+		/* The site grid's gutter (REVIEW.md D18). */
+		--split-gap: var(--so-grid-gutter);
 		/* The columns answer to the room the band gives them, not to the window: a split placed in a narrow slot of a
 		   wide page stacks as it would on a phone. */
 		container: split / inline-size;
@@ -248,9 +249,10 @@
 		}
 	}
 
-	/* From 56rem of room (a desktop page), the gutter opens to the widest space. */
+	/* From 56rem of room (a desktop page), the gutter opens to the widest space, unless a column rule parts the columns:
+	 * then they keep the site grid's gutter with the rule in its middle (REVIEW.md D18). */
 	@container split (min-width: 56rem) {
-		.split__container {
+		.split__container:where(:not(.split--divider-line > *)) {
 			--split-gap: var(--so-space-3xl);
 		}
 	}

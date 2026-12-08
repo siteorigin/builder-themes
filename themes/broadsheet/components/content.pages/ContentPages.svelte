@@ -27,7 +27,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Contents',
+		eyebrow = '',
 		heading = 'In this issue',
 		headingLevel = 'h2',
 		lead = '',
@@ -226,11 +226,11 @@
 	 * the gutter before it; the first column's falls outside the list, which clips it (leaving room for a focus ring).
 	 */
 	.page-list__cards {
-		--page-list-gap: var(--so-space-2xl);
+		--page-list-gap: var(--so-grid-gutter);
 		--page-list-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		row-gap: var(--so-space-xl);
+		row-gap: var(--so-space-2xl);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -352,7 +352,7 @@
 	 */
 	.page-list__cards:where(.page-list--layout-default *) {
 		--page-list-thumb: 5rem;
-		row-gap: var(--so-space-xl);
+		row-gap: var(--so-space-2xl);
 	}
 	.page-list__entry:where(.page-list--layout-default *) {
 		display: grid;

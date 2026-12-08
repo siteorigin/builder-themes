@@ -93,6 +93,11 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	/* The page's first section is its lead story: a section's room above, a section's and half again below, the front
+	   page's one major break before what follows (REVIEW.md D1, D11). */
+	.bento:where(:global(main) > :first-child) {
+		padding-block-end: calc(var(--so-space-section) * 1.5);
+	}
 
 	.bento__eyebrow {
 		margin-block-end: var(--so-space-md);
@@ -145,6 +150,7 @@
 		min-width: 0;
 	}
 	.bento__card {
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
@@ -212,24 +218,26 @@
 		border-radius: var(--so-radius-md);
 	}
 
+	/* The briefs' two columns sit the site grid's gutter apart, the column rule in the gutter's middle (REVIEW.md D18). */
 	@media (min-width: 768px) {
 		.bento__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
 		}
 		.bento__featured {
 			grid-column: 1 / -1;
 		}
-		.bento__card:where(:nth-child(odd)) {
-			padding-inline-start: var(--so-space-lg);
+		/* The second column's briefs: after the lead, the odd children; with no lead, the even ones. */
+		.bento__card:where(.bento__featured ~ :nth-child(odd), :nth-child(even):not(.bento__featured ~ *))::before {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc(var(--so-grid-gutter) / -2);
 			border-inline-start: var(--bento-rule);
 		}
-		.bento__card:where(:nth-child(even)) {
-			padding-inline-end: var(--so-space-lg);
-		}
 		/* A last brief with no partner takes the whole row, on the shared start edge. */
-		.bento__card:where(:nth-child(even):last-child) {
+		.bento__card:where(.bento__featured ~ :nth-child(even):last-child, :nth-child(odd):last-child:not(.bento__featured ~ *)) {
 			grid-column: 1 / -1;
-			padding-inline-end: 0;
 		}
 	}
 

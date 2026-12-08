@@ -19,7 +19,7 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'Inside an issue',
+		eyebrow = '',
 		heading = 'Four departments, in the same order every quarter',
 		headingLevel = 'h2',
 		lead = 'Every issue is built the same way. Choose a department to see what it holds.',
@@ -367,18 +367,18 @@
 			grid-column: 1;
 			grid-row: 1 / -1;
 			margin-block-end: 0;
-			padding-inline-end: var(--so-space-xl);
+			padding-inline-end: calc(var(--so-grid-gutter) / 2);
 		}
 		/* Each placed on its own row beside the rail, so the column rule's box does not push them below it. */
 		:where(.tabs__panel--rail:not(.tabs--editing *):has(.tabs__figure :global(.so-img--placeholder)) .tabs__content) :global(.tabs__copy) {
 			grid-column: 2;
 			grid-row: 1;
-			margin-inline-start: var(--so-space-xl);
+			margin-inline-start: calc(var(--so-grid-gutter) / 2);
 		}
 		:where(.tabs__panel--rail:not(.tabs--editing *):has(.tabs__figure :global(.so-img--placeholder)) .tabs__content) :global(.tabs__action) {
 			grid-column: 2;
 			grid-row: 2;
-			margin-inline-start: var(--so-space-xl);
+			margin-inline-start: calc(var(--so-grid-gutter) / 2);
 		}
 	}
 </style>

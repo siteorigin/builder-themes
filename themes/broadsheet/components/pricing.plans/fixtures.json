@@ -1,7 +1,6 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Subscriptions, gifts and institutional rates",
 			"heading": "Every way to read the Review, from a month online to a year of printed issues sent to someone you have never met",
 			"lead": "Every subscription includes the archive online, from the first issue to the one in the post. Prices are in US dollars and include postage inside the United States; we post abroad to thirty countries at cost. A print subscription can be paused for up to two issues if you are travelling, and refunded for any issue not yet posted.",
 			"plans": [
@@ -241,7 +240,6 @@
 	},
 	"other-business": {
 		"props": {
-			"eyebrow": "Memberships",
 			"heading": "Swim when it suits you",
 			"lead": "Every membership includes the outdoor pool from May to September.",
 			"plans": [
@@ -462,6 +460,12 @@
 		},
 		"variants": {
 			"tone": "inverse"
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Subscribe",
+			"heading": ""
 		}
 	}
 }

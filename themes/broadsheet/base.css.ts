@@ -23,13 +23,13 @@ const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '
 const SURFACES = `:where(
   [class*='--tone-'], .so-surface,
   .so-form, .so-overlay
-) { --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; --so-surface-link-line: initial; --so-table-pin-fill: initial; }
+) { --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; --so-surface-link-hover: initial; --so-surface-link-line: initial; --so-table-pin-fill: initial; }
 :where(${ends('--tone-muted')}) { --so-table-pin-fill: var(--so-color-surface-alt); }
 :where(${ends('--tone-inverse')}) {
   --so-surface-ink: var(--so-color-on-inverse);
   --so-surface-ink-text: var(--so-color-inverse);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
-  --so-surface-link-line: underline;
+  --so-surface-link-hover: var(--so-color-accent);
   --so-table-pin-fill: var(--so-color-inverse);
 }
 :where(${ends('--tone-brand')}) {
@@ -182,14 +182,17 @@ ${SURFACES}
 
 .so-plain-link { background: var(--so-btn-bg, none); text-decoration: none; }
 /* A plain link (a headline, an entry's title, a footer link) answers the pointer in the masthead red alone, never an
-   underline, so a headline stays a headline (REVIEW.md D9). On a dark or brand ground, where the ink cannot turn red, it
-   takes the underline instead. A component that wants the underline (the section row's links) sets
+   underline, so a headline stays a headline (REVIEW.md D9). On a dark ground it turns the accent red, the red of the
+   kickers there (--so-surface-link-hover); on the brand ground, where no red can show, it takes the underline instead
+   (--so-surface-link-line). A component that wants the underline (the section row's links) sets
    --so-plain-link-line, and --so-plain-link-rule and --so-plain-link-offset to match its own current-page mark. */
 .so-plain-link:hover { text-decoration-line: var(--so-plain-link-line, var(--so-surface-link-line, none)); text-decoration-thickness: var(--so-plain-link-rule, auto); text-underline-offset: var(--so-plain-link-offset, 3px); }
-/* Under a pointer, a link set in the ink turns the masthead red (the ground's ink on dark and brand sections). */
-@media (hover: hover) { a.so-plain-link:hover { color: var(--so-surface-ink, var(--so-color-brand)); } }
-/* Pressed: the deeper red (or, on a dark or brand ground, the underline and its own ink); the box does not move. */
-a.so-plain-link:active { text-decoration-line: var(--so-plain-link-line, var(--so-surface-link-line, none)); text-decoration-thickness: var(--so-plain-link-rule, auto); text-underline-offset: var(--so-plain-link-offset, 3px); color: var(--so-surface-ink-hover, var(--so-color-brand-strong)); }
+/* Under a pointer, a link set in the ink turns the masthead red (the accent red on a dark ground, the ground's ink on
+   the brand ground). */
+@media (hover: hover) { a.so-plain-link:hover { color: var(--so-surface-link-hover, var(--so-surface-ink, var(--so-color-brand))); } }
+/* Pressed: the deeper red (the accent red on a dark ground; on the brand ground, the underline and its own ink); the
+   box does not move. */
+a.so-plain-link:active { text-decoration-line: var(--so-plain-link-line, var(--so-surface-link-line, none)); text-decoration-thickness: var(--so-plain-link-rule, auto); text-underline-offset: var(--so-plain-link-offset, 3px); color: var(--so-surface-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
 /* A button that changes what a component shows (a tab, a disclosure) while looking like a link. */
 :where(button:is(.so-link, .so-plain-link)) { padding: 0; border: 0; font: inherit; text-align: inherit; cursor: pointer; }
 :where(button.so-plain-link) { color: inherit; }

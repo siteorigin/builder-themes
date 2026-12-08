@@ -1,7 +1,6 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Where it was written, from the boatyard to the bus depot",
 			"heading": "Eight rooms behind the winter issue, and the people who let our writers work in them",
 			"lead": "We asked each writer for a picture of the place where their essay was finished. Most of them were not desks: a boatyard office, a canteen, a ferry waiting room in its last week. We are grateful to everyone who lent us a table, and to the foreman at Hale’s Wharf for the coffee.",
 			"slides": [
@@ -203,7 +202,6 @@
 	},
 	"joinery": {
 		"props": {
-			"eyebrow": "Recent work",
 			"heading": "A staircase in oak, from drawing to fitting",
 			"lead": "Twelve weeks in the workshop and four days on site.",
 			"slides": [
@@ -266,7 +264,6 @@
 			"layout": "default"
 		},
 		"props": {
-			"eyebrow": "Where it was written, from the boatyard to the bus depot",
 			"heading": "Eight rooms behind the winter issue, and the people who let our writers work in them",
 			"lead": "We asked each writer for a picture of the place where their essay was finished. Most of them were not desks: a boatyard office, a canteen, a ferry waiting room in its last week. We are grateful to everyone who lent us a table, and to the foreman at Hale’s Wharf for the coffee.",
 			"slides": [
@@ -409,6 +406,12 @@
 					}
 				}
 			]
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Where it was written",
+			"heading": ""
 		}
 	}
 }

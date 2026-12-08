@@ -182,5 +182,14 @@
 		"variants": {
 			"tone": "muted"
 		}
+	},
+	"opening": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Weather, soil, and one job worth doing before Monday",
+			"headingLevel": "h1",
+			"lead": "Every Friday morning, a letter from a small garden on a windy hill: what the week’s weather did, what I planted and what I lost, and what to do this weekend.",
+			"align": "center"
+		}
 	}
 }

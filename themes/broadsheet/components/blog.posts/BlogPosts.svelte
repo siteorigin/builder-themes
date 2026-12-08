@@ -164,7 +164,8 @@
 	/* Measured by its own width, so a narrow column of a page lays the entries out as a phone does. */
 	.posts__inner {
 		--posts-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
-		--posts-gutter: calc(var(--so-space-lg) * 2);
+		/* The site grid's gutter: a column rule sits in its middle (REVIEW.md D18). */
+		--posts-gutter: var(--so-grid-gutter);
 		container: posts / inline-size;
 	}
 

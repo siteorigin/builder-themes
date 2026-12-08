@@ -17,7 +17,7 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'Subscribe',
+		eyebrow = '',
 		heading = 'Pay by the month, or by the year and save two months',
 		headingLevel = 'h2',
 		lead = 'Every rate includes all fourteen issues online. Prices are in US dollars, with postage in the US included.',
@@ -420,7 +420,7 @@
 			grid-row: span 4;
 			grid-template-rows: subgrid;
 			row-gap: 0;
-			padding-inline: var(--so-space-lg);
+			padding-inline: calc(var(--so-grid-gutter) / 2);
 			border-inline-start: var(--billing-rule);
 		}
 		.billing__plan:where(.billing__plans--1 > *),
@@ -452,7 +452,7 @@
 		}
 		.billing__plan:where(.billing__plan) {
 			margin-block-start: 0;
-			padding-inline: var(--so-space-xl);
+			padding-inline: calc(var(--so-grid-gutter) / 2);
 			border-inline-start: var(--billing-rule);
 		}
 		:where(.billing__actions) :global(.billing__action) {

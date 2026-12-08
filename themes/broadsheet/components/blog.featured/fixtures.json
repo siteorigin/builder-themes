@@ -33,5 +33,14 @@
 			"layout": "standard",
 			"tone": "muted"
 		}
+	},
+	"page-lead": {
+		"props": {
+			"eyebrow": "Issue 14, Winter 2026",
+			"heading": "Crossings",
+			"headingLevel": "h2",
+			"titleLevel": "h1",
+			"lead": "A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten."
+		}
 	}
 }

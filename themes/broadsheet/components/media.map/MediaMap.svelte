@@ -14,7 +14,7 @@
 	import MapFrame from '../runtime/MapFrame.svelte';
 
 	let {
-		eyebrow = 'Visit',
+		eyebrow = '',
 		heading = 'Two rooms above a hardware store',
 		headingLevel = 'h2',
 		lead = 'Readers are welcome on Thursday afternoons from two until six. Ring the bell marked Review and come up the back stairs.',
@@ -76,7 +76,7 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
-		row-gap: var(--so-space-xl);
+		row-gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;

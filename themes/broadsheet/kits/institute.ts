@@ -69,10 +69,14 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             { title: 'Funded in the open', description: 'We take no money from the industries we study. Ask who paid for any report and we will tell you.', linkLabel: 'Ask us', link: pageLink('contact') }
           ]
         }, { variant: { tone: 'muted' } }),
+        // A section of its own: it opens with one line, its heading at the level of the page's other sections, centred
+        // on the page's axis (REVIEW.md D11).
         signupSection(b, {
           heading: 'One email when a report is published',
+          headingLevel: 'h2',
           lead: 'About six a year, each with the summary and a link to the data. Nothing else.',
-          submitLabel: 'Sign up'
+          submitLabel: 'Sign up',
+          align: 'center'
         })
       ]),
       kitPage({ key: 'people', title: 'People', route: '/people/', description: 'The people who research and write for {siteName}.' }, (b) => [

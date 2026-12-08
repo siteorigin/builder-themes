@@ -331,5 +331,11 @@
 		"variants": {
 			"tone": "muted"
 		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Inside an issue",
+			"heading": ""
+		}
 	}
 }

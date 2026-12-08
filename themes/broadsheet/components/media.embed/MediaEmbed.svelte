@@ -14,7 +14,7 @@
 	import EmbedFrame from '../runtime/EmbedFrame.svelte';
 
 	let {
-		eyebrow = 'Readings',
+		eyebrow = '',
 		heading = 'The winter reading at Mercer Street Books',
 		headingLevel = 'h2',
 		lead = 'Ruth Ainsley, Daniel Reyes and Tomas Lindqvist read from their winter-issue essays in the back room of Mercer Street Books on 18 December at seven, with questions afterwards. Admission is free.',
@@ -76,7 +76,7 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
-		row-gap: var(--so-space-xl);
+		row-gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;

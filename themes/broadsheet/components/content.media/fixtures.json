@@ -99,5 +99,11 @@
 		"props": {
 			"points": []
 		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Photo essay",
+			"heading": ""
+		}
 	}
 }

@@ -1,7 +1,6 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Read aloud, from the winter issue’s lead essay",
 			"heading": "Read the opening of the lead essay of the winter issue, by the writer who spent a year on the river",
 			"lead": "Every essay in the winter issue is read aloud by the person who wrote it. Ruth Ainsley recorded hers at the kitchen table in Brockweir, with the window open. Open the transcript below for the first minutes of her reading, from the footbridge to the first willow.",
 			"title": "What the river keeps: four seasons on the lower Wye with the volunteers who rebuild its banks by hand",
@@ -112,7 +111,6 @@
 	},
 	"sermon": {
 		"props": {
-			"eyebrow": "Sunday sermons",
 			"heading": "Last Sunday at St Anne’s",
 			"lead": "Each week’s sermon, recorded in the church, for anyone who could not be there.",
 			"title": "On keeping the door open",
@@ -128,6 +126,12 @@
 				}
 			],
 			"transcriptLabel": "Read the sermon"
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Read aloud",
+			"heading": ""
 		}
 	}
 }

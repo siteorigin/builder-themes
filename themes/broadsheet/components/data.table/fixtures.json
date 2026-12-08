@@ -1,7 +1,6 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Pieces by department across the last three issues",
 			"heading": "What goes into an issue of the Review, department by department, from the long essays to the readers’ notes",
 			"lead": "Source: the contents pages of issues 12 to 14, counted on 1 December 2026. A piece that runs in two parts is counted once; a letter answered by its writer’s subject is counted as two letters; a portfolio is counted as one piece however many photographs it holds. Notes from the cities are the short dispatches readers send from the season’s city.",
 			"caption": "Pieces in each of the last three issues, by department, with the total for all three",
@@ -494,7 +493,6 @@
 				]
 			},
 			"caption": "Pages by department and issue",
-			"eyebrow": "Pages by department",
 			"heading": "How many pages each department filled",
 			"lead": "Source: the contents pages of issues 9 to 14. A page shared by two departments is counted for the one that starts on it."
 		}
@@ -721,14 +719,12 @@
 				]
 			},
 			"rowHeaders": false,
-			"eyebrow": "Back issues",
 			"heading": "The Review in print",
 			"lead": "Source: the issue listings on our back issues page, as of 1 December 2026. Issues 2 and 5 are out of print."
 		}
 	},
 	"other-business": {
 		"props": {
-			"eyebrow": "Timetable",
 			"heading": "Weekly classes at the Fernhill pool",
 			"lead": "Times may change in school holidays. Check the noticeboard by the front desk.",
 			"caption": "Classes, autumn term",
@@ -885,6 +881,12 @@
 		"props": {},
 		"variants": {
 			"tone": "inverse"
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "By department",
+			"heading": ""
 		}
 	}
 }

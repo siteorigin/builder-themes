@@ -61,7 +61,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Where this heading sits in the page outline that screen readers navigate, and its size: Heading 1 is set as a page title (a sign-up that leads its page), Heading 2 as a section’s heading (a sign-up that opens a section of its own), and any other level at the size of a heading within a section. Use Heading 1 for the page title only.",
 			"group": "Text"
 		},
 		"lead": {
@@ -71,6 +71,23 @@
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
+		},
+		"align": {
+			"type": "enum",
+			"label": "Alignment",
+			"default": "start",
+			"options": [
+				{
+					"value": "start",
+					"label": "Start edge"
+				},
+				{
+					"value": "center",
+					"label": "Centred"
+				}
+			],
+			"description": "Centred when the sign-up opens a section of its own (a newsletter’s lead, a closing sign-up): from tablet width its heading and standfirst are centred on the page’s axis, the form under them. Start edge beside other content, as in a column. On a phone it keeps the start edge either way.",
+			"group": "Text"
 		},
 		"fields": {
 			"type": "list",

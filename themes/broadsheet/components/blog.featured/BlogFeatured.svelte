@@ -8,8 +8,10 @@
 	 * note does.
 	 *
 	 * The Builder fills `items` with one entry, the newest of the collection, category and tag chosen or the one `entry`
-	 * pins; the component only draws it. Its one link is the headline, which stretches over the story wherever a finger
-	 * can tap.
+	 * pins; the component only draws it. Its one link is the headline, a heading at the level the author gives it (a
+	 * front page's lead is its h1, the note a level below), which stretches over the story wherever a finger can tap.
+	 * The story comes before the note in the page's order, as it does on the page. Placed as the page's first section it
+	 * is the page's lead, and ends with the front page's major break.
 	 */
 	import { has, isDate } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -19,6 +21,7 @@
 		eyebrow = 'Featured reading',
 		heading = 'Editor’s note',
 		headingLevel = 'h2',
+		titleLevel = 'h2',
 		lead = 'One piece we chose for new readers, to give a fair sense of what we publish and a good place to start.',
 		collection = '',
 		category = '',
@@ -58,14 +61,6 @@
 >
 	<div class="featured__inner">
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured__issue">{eyebrow}</p>{/if}
-		{#if hasNote}
-			<div class="featured__note">
-				{#if has(heading)}
-					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['featured__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="featured__lead">{lead}</p>{/if}
-			</div>
-		{/if}
 		{#each entries as item (item.id)}
 			<article class={['featured__card', has(item.image) && 'featured__card--pictured', so_o?.card]}>
 				{#if has(item.image)}
@@ -80,7 +75,9 @@
 				<div class="featured__body">
 					{#if has(item.category)}<p class={['featured__category', so_o?.cardCategory]}>{item.category}</p>{/if}
 					<!-- An entry with no title has no headline link: a link with no words would name nothing. -->
-					{#if has(item.title)}<SoLink link={item.pageLink} appearance="plain" class={['featured__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>{/if}
+					{#if has(item.title)}
+						<svelte:element this={titleLevel} class={['featured__title', so_o?.cardTitle]}><SoLink link={item.pageLink} appearance="plain" class="featured__title-link so-stretched-link">{item.title}</SoLink></svelte:element>
+					{/if}
 					{#if has(item.dateLabel) || has(item.byline)}
 						<p class={['featured__meta', so_o?.cardMeta]}>
 							{#if has(item.dateLabel)}
@@ -93,6 +90,14 @@
 				</div>
 			</article>
 		{/each}
+		{#if hasNote}
+			<div class="featured__note">
+				{#if has(heading)}
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['featured__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="featured__lead">{lead}</p>{/if}
+			</div>
+		{/if}
 	</div>
 </section>
 
@@ -111,6 +116,11 @@
 	.featured:where(.featured--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/* The page's first section is its lead story: a section's room above, a section's and half again below, the front
+	   page's one major break before what follows (REVIEW.md D1, D11). */
+	.featured:where(:global(main) > :first-child) {
+		padding-block-end: calc(var(--so-space-section) * 1.5);
 	}
 
 	/* Phone first: the issue line, the story, then the editor's note under it. */
@@ -142,6 +152,7 @@
 	/* The editor's note: a short heading in the headline face and its sentences in the reading face, in full ink
 	   (REVIEW.md D8), taking its column, or the reading measure when it stands alone (D4). */
 	.featured__note {
+		position: relative;
 		grid-area: note;
 		max-width: var(--so-container-reading);
 	}
@@ -222,7 +233,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	:where(.featured__body) :global(.featured__title) {
+	.featured__title {
 		order: 1;
 		max-width: 16em;
 		font-family: var(--so-text-h1-family);
@@ -299,36 +310,48 @@
 		.featured__inner:where(.featured--type *) {
 			grid-template-columns: minmax(0, 1fr) minmax(14rem, 32%);
 			grid-template-areas: 'issue issue' 'story note';
-			column-gap: var(--so-space-lg);
+			column-gap: var(--so-grid-gutter);
 		}
 		.featured__note:where(.featured--type *) {
 			margin-block-start: 0;
-			padding-inline-start: var(--so-space-sm);
+		}
+		.featured__note:where(.featured--type *)::before {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc(var(--so-grid-gutter) / -2);
 			border-inline-start: var(--featured-rule);
 		}
 	}
 
 	/* From desktop the note takes the end third beside the story, never narrower than a short paragraph's measure, parted
-	   from it by a column rule in the gutter, so the note reads as the story's companion rather than a strip at the edge. */
+	   from it by a column rule in the gutter's middle, the two columns the site grid's gutter apart (REVIEW.md D18), so
+	   the note reads as the story's companion rather than a strip at the edge. */
 	@container featured (min-width: 900px) {
 		.featured__inner:where(.featured--noted *) {
 			grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
 			grid-template-areas: 'issue issue' 'story note';
-			column-gap: var(--so-space-xl);
+			column-gap: var(--so-grid-gutter);
 		}
 		.featured__note:where(.featured--noted *) {
 			margin-block-start: 0;
-			padding-inline-start: var(--so-space-lg);
+		}
+		.featured__note:where(.featured--noted *)::before {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc(var(--so-grid-gutter) / -2);
 			border-inline-start: var(--featured-rule);
 		}
 	}
 
 	/* The headline is a fingertip tall however short it is, and the whole story follows it, where a finger is likely. */
-	:where(.featured__body) :global(a.featured__title) {
+	:where(.featured__title) :global(.featured__title-link) {
+		display: inline-block;
 		min-block-size: 24px;
 	}
 	@media (any-pointer: coarse) {
-		:where(.featured__body) :global(a.featured__title) {
+		:where(.featured__title) :global(.featured__title-link) {
 			display: block;
 			min-block-size: 44px;
 			align-content: center;
@@ -338,7 +361,7 @@
 		.featured__card:where(*) {
 			isolation: isolate;
 		}
-		:where(.featured__card) :global(a.featured__title:where(.so-stretched-link))::after {
+		:where(.featured__card) :global(.featured__title-link:where(.so-stretched-link))::after {
 			content: '';
 			position: absolute;
 			inset: 0;

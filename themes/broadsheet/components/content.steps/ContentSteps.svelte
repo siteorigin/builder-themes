@@ -11,7 +11,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'For writers',
+		eyebrow = '',
 		heading = 'From pitch to print',
 		headingLevel = 'h2',
 		lead = 'We read every pitch we are sent. This is what happens after you send yours.',
@@ -105,7 +105,7 @@
 		color: var(--so-color-accent);
 	}
 	.steps__heading {
-		max-width: 20em;
+		max-width: calc(var(--so-container-reading) * 1.2);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -137,7 +137,7 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
-		row-gap: var(--so-space-xl);
+		row-gap: var(--so-space-2xl);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -231,7 +231,7 @@
 	@media (min-width: 768px) {
 		.steps__list:where(.steps--layout-default *) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			column-gap: var(--so-space-xl);
+			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-2xl);
 		}
 		/* Each rule stands in the middle of the gutter before its step, so every step keeps the same width. */
@@ -241,7 +241,7 @@
 		.steps__step:where(.steps--layout-default *)::after {
 			position: absolute;
 			inset-block: 0;
-			inset-inline-start: calc(var(--so-space-xl) / -2);
+			inset-inline-start: calc(var(--so-grid-gutter) / -2);
 			border-inline-start: var(--steps-rule);
 		}
 		.steps__step:where(.steps--layout-default *:nth-child(2n))::after {

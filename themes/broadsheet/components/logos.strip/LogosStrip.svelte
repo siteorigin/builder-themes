@@ -8,6 +8,8 @@
 	 * stands over the marks; from tablet it holds the start of the line and the marks run beside it. No rules and no
 	 * boxes: space parts the marks.
 	 *
+	 * Names alone stay a list under every layout: the Ticker never takes them from their columns into a running line.
+	 *
 	 * The Ticker layout is the one movement the theme allows, and only because the author chose it: the row moves past
 	 * slowly, looping without a seam, once the page's scripts run and the marks are wider than the line; until then, for
 	 * a visitor who asks for reduced motion, in print and in the editor's Edit mode (so_editing) it is the wrapping row.
@@ -45,9 +47,10 @@
 	/** The motion the ticker may make: on a screen, for a visitor who has not asked for reduced motion. */
 	const MOTION = 'screen and (prefers-reduced-motion: no-preference)';
 
-	const ticker = $derived(variant_layout === 'ticker');
-	/** Every entry a name without a logo: a list of names in columns, unless the ticker is moving them past. */
+	/** Every entry a name without a logo: a list of names in columns, whatever the layout (REVIEW.md D14). */
 	const named = $derived(has(logos) && logos.every((logo) => !has(logo.logo)));
+	/** The Ticker, for a row with a logo in it: a list of names never runs past as a line. */
+	const ticker = $derived(variant_layout === 'ticker' && !named);
 	/** The page runs, the browser can measure the row, and the visitor's screen and settings allow the ticker to move. */
 	let motion = $state(false);
 	/** Not in the editor's Edit mode, where the row holds still to be selected and typed into. */
@@ -119,7 +122,7 @@
 		ticker && `logos--speed-${speed}`,
 		ticker && `logos--direction-${direction}`,
 		ticker && live && 'logos--live',
-		named && !(ticker && live) && 'logos--names',
+		named && 'logos--names',
 		moving && 'logos--moving',
 		moving && direction === 'end' && 'logos--toward-end',
 		moving && choice === 'pause' && 'logos--paused',

@@ -218,7 +218,7 @@
 			display: grid;
 			grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
 			grid-template-rows: auto auto auto auto 1fr;
-			column-gap: var(--so-space-xl);
+			column-gap: calc(var(--so-grid-gutter) / 2);
 			align-items: start;
 		}
 		/* The column rule runs the full height of the row, whatever the row holds. */
@@ -232,7 +232,7 @@
 		}
 		.alternating__row > :where(*) {
 			grid-column: 2;
-			margin-inline-start: var(--so-space-xl);
+			margin-inline-start: calc(var(--so-grid-gutter) / 2);
 		}
 		.alternating__row-eyebrow {
 			grid-row: 1;
@@ -271,7 +271,7 @@
 	}
 	@media (max-width: 1023.98px) {
 		.alternating__rows {
-			row-gap: var(--so-space-xl);
+			row-gap: var(--so-space-2xl);
 		}
 	}
 </style>

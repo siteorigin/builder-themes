@@ -15,7 +15,7 @@
 	import VideoPlayer from '../runtime/VideoPlayer.svelte';
 
 	let {
-		eyebrow = 'Film',
+		eyebrow = '',
 		heading = 'A year on the lower Wye',
 		headingLevel = 'h2',
 		lead = 'Ruth Ainsley filmed the volunteers who rebuild the riverbanks by hand while she wrote the lead essay of the winter issue. They tell it in their own words.',
@@ -77,7 +77,7 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
-		row-gap: var(--so-space-xl);
+		row-gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;

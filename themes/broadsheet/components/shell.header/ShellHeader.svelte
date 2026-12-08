@@ -228,11 +228,12 @@
 
 	/**
 	 * Cmd+K or Ctrl+K takes the visitor to search from anywhere on the page but a field or an open dialog: to the search
-	 * page, or on that page to its search box. A key the page has already used, or one held down, is left alone. Says
-	 * whether it took the key.
+	 * page, or on that page to its search box. It works whenever the header links to search, whether or not a search link
+	 * is in view (below desktop width both copies are folded away until the menu opens). A key the page has already
+	 * used, or one held down, is left alone. Says whether it took the key.
 	 */
 	function searchKey(event) {
-		const link = [searchLink, searchMenuLink].find((el) => el?.isConnected && shown(el));
+		const link = searchRoute ? [searchLink, searchMenuLink].find((el) => el?.isConnected) : null;
 		if (!link || event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.shiftKey) return false;
 		if (!(event.key === 'k' || event.key === 'K') || event.ctrlKey === event.metaKey) return false;
 		const typing = event.composedPath().some((el) => el instanceof Element && el.matches('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="combobox"], [role="searchbox"]'));
@@ -591,6 +592,8 @@
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		/* As on a dark section: a plain link answers the pointer in the accent red the theme sets on dark (REVIEW.md D9). */
+		--so-surface-link-hover: var(--so-color-accent);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -610,6 +613,7 @@
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;
+		--so-surface-link-hover: initial;
 		padding-inline: max(var(--so-container-gutter), calc((100% - 64ch) / 2));
 	}
 	/* From tablet width the notice centres on the masthead's axis; on a phone it shares the nameplate's start edge. */
@@ -628,9 +632,13 @@
 		text-underline-offset: 0.2em;
 	}
 
+	/* On a phone the nameplate's row holds the name, the action and the Menu button (REVIEW.md D13). The Menu button
+	 * keeps its label on one line; then the name comes first: its column grows to the whole name before the action's
+	 * grows past its longest word, so the action's label wraps before the name does, and neither column is ever
+	 * narrower than its longest word. */
 	.so-header__inner {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, max-content) auto;
+		grid-template-columns: minmax(min-content, max-content) minmax(min-content, 1fr) max-content;
 		grid-template-areas: 'brand end menu' 'nav nav nav';
 		align-items: center;
 		column-gap: var(--so-space-md);
@@ -678,7 +686,8 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
-		overflow-wrap: anywhere;
+		/* The name breaks between its words; inside one only where a column is narrower than the word (never on a phone). */
+		overflow-wrap: break-word;
 	}
 	:where(.so-header__brand--small) :global(.so-header__logo) {
 		height: 28px;
@@ -839,12 +848,13 @@
 	}
 
 	/* The action: the masthead's one button, at the end of the nameplate's row at every width; a long label wraps
-	 * rather than squeezing the nameplate. */
+	 * between its words rather than squeezing the nameplate. */
 	:where(.so-header__end) :global(.so-header__cta) {
 		min-inline-size: 0;
 		max-inline-size: 100%;
 		white-space: normal;
 		text-wrap: balance;
+		overflow-wrap: break-word;
 	}
 
 	/* Below desktop width: the nameplate, the action and the Menu button; the sections, then search and the quiet
@@ -889,6 +899,14 @@
 		}
 		.so-header__sub-toggle {
 			min-width: 44px;
+		}
+	}
+
+	/* On a phone the action gives up room before the nameplate does: its sides tighten to the button's own block
+	 * padding. */
+	@media (max-width: 767.98px) {
+		:where(.so-header__end) :global(.so-header__cta) {
+			padding-inline: 0.7em;
 		}
 	}
 
@@ -977,6 +995,7 @@
 			--so-surface-ink: initial;
 			--so-surface-ink-text: initial;
 			--so-surface-ink-hover: initial;
+			--so-surface-link-hover: initial;
 			position: absolute;
 			inset-block-start: 100%;
 			inset-inline-start: calc(-1 * var(--so-space-md));
@@ -1020,6 +1039,7 @@
 			--so-surface-ink: inherit;
 			--so-surface-ink-text: inherit;
 			--so-surface-ink-hover: inherit;
+			--so-surface-link-hover: inherit;
 		}
 	}
 	@media (min-width: 1024px) and (pointer: coarse) {

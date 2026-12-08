@@ -13,7 +13,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'The archive',
+		eyebrow = '',
 		heading = 'Fourteen issues, one archive',
 		headingLevel = 'h1',
 		headingEntrance = 'none',

@@ -1,7 +1,6 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Compare every way to subscribe, give or support the Review",
 			"heading": "Everything each subscription includes, from the first issue in the archive to the last evening with the writers",
 			"lead": "Every rate includes the whole archive online, searchable by writer, theme and season. Print adds four sewn paperbacks a year, posted in the first week of each season; a gift sends them to someone else for a year, with a card carrying your note in the first parcel.",
 			"note": "Prices are in US dollars and include postage inside the United States. Postage abroad is charged at cost, currently $24 a year. An online subscription can be cancelled any month; print subscriptions are refunded for any issue not yet posted, and can be paused for up to two issues while you travel.",
@@ -410,7 +409,6 @@
 	},
 	"other-business": {
 		"props": {
-			"eyebrow": "Compare memberships",
 			"heading": "What each membership includes",
 			"lead": "Every membership includes the outdoor pool from May to September.",
 			"planOne": {
@@ -533,6 +531,12 @@
 					"target": "hello@example.com"
 				}
 			}
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Compare subscriptions",
+			"heading": ""
 		}
 	}
 }

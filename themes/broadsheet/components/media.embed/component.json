@@ -32,8 +32,7 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Readings",
-			"sampleDefault": true
+			"default": ""
 		},
 		"heading": {
 			"type": "string",

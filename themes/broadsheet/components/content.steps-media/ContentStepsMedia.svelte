@@ -27,7 +27,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Behind the issue',
+		eyebrow = '',
 		heading = 'How an issue is made',
 		headingLevel = 'h2',
 		lead = 'Four months from the first commission to the copy in your mailbox.',
@@ -183,7 +183,7 @@
 		color: var(--so-color-accent);
 	}
 	.tour__heading {
-		max-width: 20em;
+		max-width: calc(var(--so-container-reading) * 1.2);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);

@@ -1,7 +1,6 @@
 {
 	"long-values": {
 		"props": {
-			"eyebrow": "Letters, tips, corrections and everything else",
 			"heading": "Write to the editors about anything you read in the Review, or anything you think we should",
 			"lead": "We read every letter and print a few in each issue, edited for length and clarity. Tips get a reply within a week. If you have found a mistake, tell us which issue and page, and we will print the correction in the next issue with your name, unless you would rather we did not.",
 			"actionLabel": "Send a letter through our form",
@@ -164,7 +163,6 @@
 	},
 	"no-methods": {
 		"props": {
-			"eyebrow": "Pitches",
 			"heading": "Writing for the Review",
 			"lead": "We commission most essays from pitches. Read the guidelines first, then send us three paragraphs and two links to work you have published.",
 			"actionLabel": "Read the guidelines",
@@ -177,7 +175,6 @@
 	},
 	"clinic": {
 		"props": {
-			"eyebrow": "Contact",
 			"heading": "Book a first appointment",
 			"lead": "Call or email the front desk. We answer the same working day.",
 			"actionLabel": "Book online",
@@ -512,6 +509,12 @@
 					}
 				}
 			]
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Letters",
+			"heading": ""
 		}
 	}
 }

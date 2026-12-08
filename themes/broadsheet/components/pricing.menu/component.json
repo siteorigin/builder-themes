@@ -25,8 +25,7 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Rates",
-			"sampleDefault": true
+			"default": ""
 		},
 		"heading": {
 			"type": "string",

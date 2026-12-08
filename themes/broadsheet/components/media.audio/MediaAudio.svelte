@@ -18,7 +18,7 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'Read aloud',
+		eyebrow = '',
 		heading = 'The opening of the lead essay, in its writer’s voice',
 		headingLevel = 'h2',
 		lead = 'Every essay in the winter issue is read aloud by the person who wrote it. Open the transcript below for the first minutes of Ruth Ainsley reading the lead essay.',
@@ -120,7 +120,7 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
-		row-gap: var(--so-space-xl);
+		row-gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;

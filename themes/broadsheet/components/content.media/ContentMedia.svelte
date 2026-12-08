@@ -15,7 +15,7 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'Photo essay',
+		eyebrow = '',
 		heading = 'Eleven nights on the Orchard Street bridge',
 		headingLevel = 'h2',
 		body = [],
@@ -161,7 +161,7 @@
 		color: var(--so-color-accent);
 	}
 	.media__heading {
-		max-width: 20em;
+		max-width: calc(var(--so-container-reading) * 1.2);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);

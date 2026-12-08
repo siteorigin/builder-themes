@@ -13,10 +13,8 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     id: 'hero-centered-architect',
     componentId: 'hero.centered',
     keywords: ['home', 'homepage', 'hero', 'landing', 'banner', 'headline', 'site', 'website', 'practice', 'firm'],
-    description: 'Home page opening for a small architecture practice, set as a headline with a short standfirst',
-    variants: { layout: 'start' },
+    description: 'Home page opening for a small architecture practice: the headline centred over a short standfirst, with no kicker over it, since the masthead already names the practice',
     props: {
-      eyebrow: 'Architects for old buildings',
       heading: 'We repair the buildings a town would miss',
       lead: 'Surveys, repairs and careful additions to chapels, mills and terraced houses, drawn by the people who will see them built.',
       primaryLabel: 'See the projects',
@@ -49,7 +47,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     description: 'Opening section with a framed screenshot of an online service under the headline, for a public library’s catalog',
     variants: { layout: 'centered' },
     props: {
-      eyebrow: 'The library catalog',
       heading: 'Reserve a book from home and collect it on your way past',
       lead: 'Search every branch, place a hold and choose where to pick it up. We send an email when it is on the shelf.',
       primaryLabel: 'Search the catalog',
@@ -76,7 +73,7 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     id: 'content-text-charity',
     componentId: 'content.text',
     keywords: ['text', 'article', 'story', 'about', 'history', 'mission', 'paragraphs', 'essay', 'letter', 'policy'],
-    description: 'A heading in the margin beside readable paragraphs, opening with a drop cap; a quoted line becomes a margin note',
+    description: 'An article head (a kicker and a heading) over readable paragraphs, opening with a drop cap; a quoted line stays in the column as an extract, stepped in from the start edge',
     props: {
       eyebrow: 'Our history',
       heading: 'How the food bank started',
@@ -100,7 +97,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     description: 'A short account beside a picture, with check-marked points and up to two actions (a button and a text link)',
     variants: { layout: 'media-end' },
     props: {
-      eyebrow: 'How we work',
       heading: 'One crew for each garden, all year',
       body: 'The same two gardeners come to your garden on every visit, so they learn where the frost settles and which beds stay wet.',
       points: [{ text: 'Visits every two weeks from March to October' }, { text: 'Green waste taken away and composted' }],
@@ -115,15 +111,14 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     id: 'features-grid-library',
     componentId: 'features.grid',
     keywords: ['services', 'features', 'benefits', 'offer', 'what', 'grid', 'cards', 'site', 'website', 'library', 'facilities'],
-    description: 'Three services, each with an icon, a title and a sentence or two',
+    description: 'Three services in columns, each with its number, a title and a sentence or two; the number is its one mark, with no icon beside it',
     props: {
-      eyebrow: 'At the library',
       heading: 'More than the books on the shelves',
       lead: 'Every branch, every day it is open, with a library card or without one.',
       items: [
-        { icon: 'file-text', title: 'Printing and scanning', description: 'Ten pages a day free, then ten cents a page. Staff can help with forms.' },
-        { icon: 'users', title: 'Rooms to book', description: 'Two meeting rooms for up to twelve people, free for community groups.' },
-        { icon: 'calendar', title: 'Story time', description: 'Tuesday and Thursday mornings for children under five and whoever brings them.' }
+        { title: 'Printing and scanning', description: 'Ten pages a day free, then ten cents a page. Staff can help with forms.' },
+        { title: 'Rooms to book', description: 'Two meeting rooms for up to twelve people, free for community groups.' },
+        { title: 'Story time', description: 'Tuesday and Thursday mornings for children under five and whoever brings them.' }
       ]
     }
   },
@@ -133,7 +128,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['bento', 'features', 'highlights', 'services', 'facilities', 'visit', 'museum', 'mosaic', 'picture', 'photo'],
     description: 'One offer leading with a large picture, the rest in smaller cards around it',
     props: {
-      eyebrow: 'Plan a visit',
       heading: 'A morning at the river museum',
       lead: 'Free entry, with the boat sheds open every day but Monday.',
       featured: { title: 'The boat sheds', description: 'Six working boats under one roof, with the tools that built them laid out on the benches.', image: NO_IMAGE, linkLabel: 'What is in the sheds', link: '/collection/' },
@@ -151,7 +145,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['features', 'services', 'tour', 'alternating', 'zigzag', 'rows', 'image', 'photo', 'what', 'offer', 'how', 'school', 'course'],
     description: 'A tour of two to six parts of an offer, each a title and text beside a large picture; each row says which side its picture takes ("end" or "start")',
     props: {
-      eyebrow: 'The music school',
       heading: 'Three ways to learn an instrument here',
       lead: 'Lessons for children and adults, in the evenings and on Saturdays.',
       items: [
@@ -167,7 +160,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['process', 'steps', 'how', 'works', 'first', 'visit', 'next', 'booking', 'stages', 'timeline', 'sequence', 'repair'],
     description: 'Numbered steps a visitor takes in at a glance, with no pictures',
     props: {
-      eyebrow: 'Repairs',
       heading: 'Bringing in a bicycle for repair',
       lead: 'Most repairs are done within three working days.',
       steps: [
@@ -185,7 +177,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['process', 'steps', 'how', 'works', 'stages', 'tour', 'journey', 'approach', 'made', 'making'],
     description: 'How something is made: steps whose buttons each show their own picture',
     props: {
-      eyebrow: 'In the workshop',
       heading: 'How a bowl is made',
       lead: 'Choose a step to see it at the bench.',
       steps: [
@@ -201,7 +192,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['tabs', 'tabbed', 'showcase', 'services', 'process', 'stages', 'steps', 'compare', 'options', 'features', 'tour'],
     description: 'Two to six tabs that each open a picture beside a heading, text and an optional action. Each tab: label, icon, heading, copy, actionLabel, actionLink, image',
     props: {
-      eyebrow: 'Recycling',
       heading: 'What goes in which bin',
       tabs: [
         { label: 'Blue bin', icon: 'file-text', heading: 'Paper, card and cans', copy: 'Flattened boxes, newspapers and rinsed tins.\n\nNo greasy pizza boxes: those go in the **green bin**.', actionLabel: '', actionLink: '', image: NO_IMAGE },
@@ -217,7 +207,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     description: 'Figures that state the terms of an offer, each with its unit and what it means. Use the author’s own facts; never invent counts, ratings or results',
     variants: { layout: 'split' },
     props: {
-      eyebrow: 'Appointments',
       heading: 'What to expect when you book',
       lead: '',
       items: [
@@ -234,7 +223,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['testimonials', 'reviews', 'quotes', 'feedback', 'letters', 'members', 'said'],
     description: 'Quotes with who said them and where they were first written. Only quotes the author gives you, with their real names and sources; never make them up',
     props: {
-      eyebrow: 'From members',
       heading: 'Why people join',
       lead: 'From the notes members wrote when the choir turned ten.',
       items: [
@@ -249,7 +237,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['team', 'people', 'staff', 'about', 'founders', 'who', 'masthead', 'partners'],
     description: 'The people who do the work, each with a role and a line about what they do',
     props: {
-      eyebrow: 'The practice',
       heading: 'Who will look after your case',
       lead: 'A small firm, so the lawyer you meet is the one who does the work.',
       people: [
@@ -263,7 +250,7 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     id: 'logos-funders',
     componentId: 'logos.strip',
     keywords: ['logos', 'partners', 'funders', 'supporters', 'sponsors', 'stockists', 'members'],
-    description: 'A row of names or logos, such as funders or stockists. Only names the author gives you; never invent clients',
+    description: 'Names or logos, such as funders or stockists. Names without logos are a list in columns, one name a line. Only names the author gives you; never invent clients',
     props: {
       heading: 'Funded by',
       logos: [
@@ -279,7 +266,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['pricing', 'prices', 'plans', 'packages', 'cost', 'rates', 'fees', 'tiers', 'membership'],
     description: 'Two to four priced options side by side, one marked with a badge',
     props: {
-      eyebrow: 'Memberships',
       heading: 'Join for a month or a year',
       lead: 'Every membership includes the pool and the classes timetable.',
       plans: [
@@ -295,7 +281,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['monthly', 'annual', 'yearly', 'subscription', 'subscriptions', 'membership', 'memberships', 'billing', 'saas', 'toggle'],
     description: 'Plans whose prices change with a Monthly or Annual switch. Each plan has monthlyPrice and monthlyNote, shown at first, and annualPrice and annualNote, shown when a visitor picks Annual',
     props: {
-      eyebrow: 'Pricing',
       heading: 'Bookkeeping for a small business',
       lead: 'Pay by the month, or for the year and save two months.',
       monthlyLabel: 'Monthly',
@@ -313,7 +298,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     description: 'Three packages compared feature by feature, the middle one marked',
     variants: { highlight: 'two' },
     props: {
-      eyebrow: 'Tutoring',
       heading: 'What each package includes',
       lead: 'Lessons are online or at our center, with the same tutor each week.',
       planOne: { name: 'Single lesson', price: '$40', period: 'An hour', actionLabel: 'Book a lesson', actionLink: '/book/' },
@@ -332,7 +316,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['menu', 'price', 'prices', 'list', 'services', 'alterations', 'restaurant', 'cafe', 'salon', 'repairs', 'rates'],
     description: 'A list of services and prices grouped by category; a restaurant’s menu works the same way, with each dish under its course',
     props: {
-      eyebrow: 'Alterations',
       heading: 'Prices for common jobs',
       lead: 'Most alterations are ready in a week.',
       items: [
@@ -350,7 +333,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['faq', 'faqs', 'questions', 'answers', 'help', 'accordion'],
     description: 'Questions and answers that open one at a time',
     props: {
-      eyebrow: 'Questions',
       heading: 'Before your pet’s first visit',
       lead: 'Anything else, call the front desk.',
       items: [
@@ -365,7 +347,7 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     componentId: 'content.pages',
     keywords: ['pages', 'index', 'directory', 'programs', 'projects', 'work', 'list', 'sections', 'contents'],
     description: "An index of the site's own pages: leave a card's title, description and image empty to show the page's own; type them only to override",
-    props: { eyebrow: 'Our work', heading: 'Where the money goes', lead: '', items: [{ pageLink: '/about/' }, { pageLink: '/contact/', description: 'Volunteer, give or ask for help.' }] }
+    props: { heading: 'Where the money goes', lead: '', items: [{ pageLink: '/about/' }, { pageLink: '/contact/', description: 'Volunteer, give or ask for help.' }] }
   },
   {
     id: 'blog-featured-news',
@@ -380,15 +362,15 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['blog', 'posts', 'recent', 'headlines', 'news', 'archive', 'list', 'text', 'announcements', 'notices'],
     description: "A list of recent posts without pictures (layout text): headline, date and excerpt. It fills itself from a collection's published entries: never send items. Choose which with collection, category, tag and count",
     variants: { layout: 'text' },
-    props: { eyebrow: 'Notices', heading: 'From the parish office', count: 5, showAuthor: false, showCategories: false }
+    props: { heading: 'From the parish office', count: 5, showAuthor: false, showCategories: false }
   },
   {
     id: 'blog-posts-front',
     componentId: 'blog.posts',
     keywords: ['blog', 'posts', 'latest', 'articles', 'journal', 'stories', 'front', 'lead', 'featured', 'grid'],
-    description: "The newest post set large with the next ones beside it, like a front page (layout featured). It fills itself from a collection's published entries: never send items",
+    description: "The newest post across the row and the next ones in ruled columns under it, every entry at one size under the section's heading, its category in its meta line (layout featured). It fills itself from a collection's published entries: never send items",
     variants: { layout: 'featured' },
-    props: { eyebrow: 'Journal', heading: 'From the workshop', count: 4, showCategories: false }
+    props: { heading: 'From the workshop', count: 4, showCategories: true }
   },
   {
     id: 'blog-issues-society',
@@ -396,7 +378,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['issues', 'back', 'editions', 'journal', 'newsletter', 'magazine', 'bulletin', 'volumes', 'contents', 'archive'],
     description: 'Numbered issues of a journal or newsletter, each with its date, title, a link and its contents as a short list. Use the author’s own issues',
     props: {
-      eyebrow: 'The society journal',
       heading: 'Recent issues',
       lead: 'Twice a year, sent to members and kept in the town library.',
       items: [
@@ -411,7 +392,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['gallery', 'portfolio', 'work', 'photos', 'images', 'projects', 'pictures'],
     description: 'A set of pictures with captions; a picture can open full size (action "image") or lead to its page (action "link")',
     props: {
-      eyebrow: 'Recent work',
       heading: 'Two buildings, before and after',
       lead: 'Each picture opens full size.',
       images: [
@@ -427,7 +407,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     description: 'Pictures that scroll sideways with Previous and Next buttons, a caption each; layout one-column, two-columns or default (three) sets how many show at once',
     variants: { layout: 'two-columns' },
     props: {
-      eyebrow: 'Through the year',
       heading: 'One garden, four seasons',
       lead: '',
       slides: [
@@ -442,28 +421,28 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     componentId: 'media.video',
     keywords: ['video', 'youtube', 'vimeo', 'embed', 'film', 'tour', 'watch', 'clip', 'mp4'],
     description: "One video under a heading. The url is the author's own video: leave it empty and ask them for a video from Assets or the address of a single YouTube or Vimeo video or MP4 or WebM file. Never make one up",
-    props: { eyebrow: 'Film', heading: 'A day in the boatyard', lead: 'Four minutes, from the first shift to the tide coming in.', title: 'A day in the boatyard', url: { url: '' } }
+    props: { heading: 'A day in the boatyard', lead: 'Four minutes, from the first shift to the tide coming in.', title: 'A day in the boatyard', url: { url: '' } }
   },
   {
     id: 'audio-talk',
     componentId: 'media.audio',
     keywords: ['audio', 'podcast', 'episode', 'talk', 'lecture', 'sermon', 'interview', 'recording', 'listen'],
     description: "One recording under a heading, with its title and who made it. The recording is the author's own: choose one from Assets or leave it empty and ask for one. Add a transcript only from words the author gives you",
-    props: { eyebrow: 'Talks', heading: 'Listen to the October talk', lead: 'Recorded in the library hall, with questions from the floor.', title: 'The river trade before the railway', artist: 'Local history society' }
+    props: { heading: 'Listen to the October talk', lead: 'Recorded in the library hall, with questions from the floor.', title: 'The river trade before the railway', artist: 'Local history society' }
   },
   {
     id: 'map-visit',
     componentId: 'media.map',
     keywords: ['map', 'location', 'directions', 'find us', 'address', 'visit', 'where'],
     description: 'Where a place is, on a map with its address and a link for directions. The address and coordinates are the author’s own: leave them empty and ask, never make them up',
-    props: { eyebrow: 'Visit', heading: 'Finding the clinic', lead: 'Ground floor, with step-free access from the parking lot.', provider: 'google', address: '', title: '' }
+    props: { heading: 'Finding the clinic', lead: 'Ground floor, with step-free access from the parking lot.', provider: 'google', address: '', title: '' }
   },
   {
     id: 'embed-booking',
     componentId: 'media.embed',
     keywords: ['booking', 'book', 'appointment', 'calendar', 'scheduler', 'embed', 'reservation', 'form'],
     description: 'A booking calendar, player or form from another service in a sandboxed frame. The url is the author’s own: leave it empty and ask for it. Booking calendars need size fixed with a height around 650',
-    props: { eyebrow: 'Appointments', heading: 'Book a time to talk', lead: 'Thirty minutes by phone, with no charge for the first call.', title: 'Book a call', url: '', size: 'fixed', height: 650 }
+    props: { heading: 'Book a time to talk', lead: 'Thirty minutes by phone, with no charge for the first call.', title: 'Book a call', url: '', size: 'fixed', height: 650 }
   },
   {
     id: 'cta-volunteer',
@@ -471,7 +450,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['cta', 'action', 'call', 'banner', 'closing', 'join', 'volunteer', 'donate', 'subscribe', 'sign'],
     description: 'A closing call to action with one or two buttons',
     props: {
-      eyebrow: 'Volunteer',
       heading: 'Two hours a week keeps the Tuesday evening open',
       lead: 'No experience needed. Come to a Tuesday, meet the team and decide afterward.',
       primaryLabel: 'Sign up to volunteer',
@@ -486,7 +464,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['contact', 'phone', 'email', 'address', 'hours', 'location', 'reach'],
     description: 'Ways to get in touch, each with a label and a link',
     props: {
-      eyebrow: 'Contact',
       heading: 'Who to call',
       lead: 'The office is staffed from nine to five on weekdays.',
       items: [
@@ -502,7 +479,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['form', 'enquiry', 'inquiry', 'message', 'contact', 'quote', 'request', 'write'],
     description: 'A form for a request, with the fields the business needs',
     props: {
-      eyebrow: 'Quotes',
       heading: 'Ask for a quote',
       lead: 'Tell us what needs doing and roughly where. We reply within two working days.',
       fields: [
@@ -520,7 +496,6 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['table', 'timetable', 'schedule', 'figures', 'data', 'hours', 'rows', 'columns', 'results'],
     description: 'A table with a caption, the first column naming each row, and a lead that says where the figures came from',
     props: {
-      eyebrow: 'Timetable',
       heading: 'Ferry times, winter',
       lead: 'From November to March. Extra crossings run on market days.',
       caption: 'Departures from the town quay',
@@ -540,7 +515,7 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     componentId: 'site.search',
     keywords: ['search', 'find', 'look up', 'lookup', 'archive', 'directory', 'pages'],
     description: 'A search box visitors use to find a page by its name or the words on it',
-    props: { eyebrow: 'Collection', heading: 'Search the collection', lead: 'Every object page, by name, place or maker.', label: 'Search the collection', placeholder: 'For example: tide clock' }
+    props: { heading: 'Search the collection', lead: 'Every object page, by name, place or maker.', label: 'Search the collection', placeholder: 'For example: tide clock' }
   },
   {
     id: 'shop-product-grid-new',

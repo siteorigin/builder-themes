@@ -21,7 +21,7 @@
 	import { fill, fillParts, visitorLanguage, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
-		eyebrow = 'The archive',
+		eyebrow = '',
 		heading = 'Search every issue',
 		headingLevel = 'h2',
 		lead = 'Every essay, dispatch and letter since the first issue in the autumn of 2023. Search by title, by a writer or by a line you remember.',
@@ -529,7 +529,7 @@
 	/* The results: an index, one page an entry, entries parted by space. */
 	.site-search__results {
 		display: grid;
-		row-gap: var(--so-space-xl);
+		row-gap: var(--so-space-2xl);
 		margin: 0;
 		margin-block-start: var(--so-space-xl);
 		padding: 0;

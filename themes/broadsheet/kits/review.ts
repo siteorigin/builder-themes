@@ -2,7 +2,9 @@
  * The Review kit: a quarterly of long essays about cities (The Lantern Review in the theme's brief). Home is the
  * current issue: its lead essay as the page's lead, under the issue line and beside the editor's note, then the issue's
  * contents by department on the same ground, then a subscription notice on the soft ground (REVIEW.md D11). The essays
- * are a collection on the Essay layout (a drop cap and a pull quote), filed by department and by issue; Issues lists
+ * are a collection on the Essay layout (a drop cap and a pull quote), filed by department and by issue; each issue's
+ * lead essay is filed under a department of its own, so it leads Home once and the Essays below it are the others,
+ * with no filter to change when the next issue comes out (the lead is the newest of its department); Issues lists
  * every issue with its contents; About is the masthead; Subscribe has the rates and the questions; Letters is how to
  * write in.
  */
@@ -31,19 +33,20 @@ export const REVIEW_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} is a quarterly of long essays about cities: the people who run them, mend them and keep them open late.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        // The lead story: the issue line, the newest essay of the issue set large under its department, and the issue's
-        // title and cover line as the editor's note beside it.
+        // The lead story: the issue line, the newest lead essay set large under its department, its headline the page's
+        // h1, and the issue's title and cover line as the editor's note beside it, a level below.
         b.place('blog.featured', {
           eyebrow: 'Issue 14, Winter 2026',
           heading: 'Crossings',
+          headingLevel: 'h2',
+          titleLevel: 'h1',
           lead: 'A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten: essays on the places where a city meets itself.',
           collection: ESSAYS,
-          category: 'essays',
-          tag: CURRENT_ISSUE
+          category: 'lead'
         }),
         // The issue's contents by department, newest first, on the same ground. Each section opens with one line, the
         // department's name, so its entries do not repeat it.
-        b.place('blog.posts', { collection: ESSAYS, category: 'essays', tag: CURRENT_ISSUE, showCategories: false, heading: 'Essays', lead: '', count: 3, columns: '3' }, { variant: { layout: 'grid' } }),
+        b.place('blog.posts', { collection: ESSAYS, category: 'essays', tag: CURRENT_ISSUE, showCategories: false, heading: 'Essays', lead: '', count: 2, columns: '2' }, { variant: { layout: 'grid' } }),
         b.place('blog.posts', { collection: ESSAYS, category: 'dispatches', tag: CURRENT_ISSUE, showCategories: false, heading: 'Dispatches', lead: '', count: 2 }, { variant: { layout: 'standard' } }),
         b.place('blog.posts', { collection: ESSAYS, category: 'reviews', tag: CURRENT_ISSUE, showCategories: false, heading: 'Reviews', lead: '', count: 2 }, { variant: { layout: 'standard' } }),
         b.place('cta.banner', {
@@ -59,14 +62,15 @@ export const REVIEW_KIT: SiteKit = siteKit(
           heading: 'The issues, and what is in them',
           lead: 'Four issues a year since the autumn of 2023, each built around one subject. The latest are below; subscribers read every back issue in full online.'
         }),
-        // The current issue's front: its lead essay set large, with the editor's note on what else is inside.
+        // The current issue's front: its lead essay set large, with the editor's note on what else is inside a level below
+        // its headline (the section front above is the page's h1).
         b.place('blog.featured', {
           eyebrow: 'Issue 14, Winter 2026',
           heading: 'In this issue',
+          headingLevel: 'h3',
           lead: 'Crossings is about the places where a city meets itself, and the people who keep them working. Start with the lead, a year spent mending a riverbank; the dispatches follow the night crew on the Orchard Street bridge and the keeper who opens the Mill Cut swing bridge.',
           collection: ESSAYS,
-          category: 'essays',
-          tag: CURRENT_ISSUE
+          category: 'lead'
         }),
         b.place('blog.issues', {
           eyebrow: '',
@@ -187,7 +191,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
           kind: 'editorial',
           // Each piece is filed under its department and its issue; the issue's tag archive is its contents.
           taxonomies: {
-            categories: { label: 'Departments', terms: { essays: { label: 'Essays' }, dispatches: { label: 'Dispatches' }, reviews: { label: 'Reviews' } } },
+            categories: { label: 'Departments', terms: { lead: { label: 'Lead essay' }, essays: { label: 'Essays' }, dispatches: { label: 'Dispatches' }, reviews: { label: 'Reviews' } } },
             tags: {
               label: 'Tags',
               terms: { 'issue-14': { label: 'Issue 14' }, bridges: { label: 'Bridges' }, rivers: { label: 'Rivers' }, libraries: { label: 'Libraries' }, 'night-work': { label: 'Night work' }, books: { label: 'Books' } }
@@ -202,7 +206,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
         entries: [
           {
             title: 'What the river keeps',
-            terms: { categories: ['essays'], tags: ['issue-14', 'rivers'] },
+            terms: { categories: ['lead'], tags: ['issue-14', 'rivers'] },
             publishedAt: '2026-12-06',
             draft: false,
             author: 'Ruth Ainsley',

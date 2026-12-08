@@ -73,7 +73,6 @@
 					"placeholder": "What you would like to ask the editors"
 				}
 			],
-			"eyebrow": "Readings",
 			"heading": "Book copies for a reading",
 			"lead": "Tell us how many copies of the issue you need and when the reading is. We reply within two working days."
 		}
@@ -181,7 +180,6 @@
 					"value": ""
 				}
 			],
-			"eyebrow": "Pitches",
 			"heading": "Pitch an essay",
 			"lead": "Tell us the story in a paragraph and why now. We read every pitch and answer within three weeks.",
 			"submitLabel": "Send pitch"
@@ -217,7 +215,6 @@
 	},
 	"long-labels": {
 		"props": {
-			"eyebrow": "Letters, corrections and tips for the editors",
 			"heading": "Write to the editors of The Lantern Review about anything you read in this issue",
 			"lead": "We print a few letters in every issue, edited for length, with the writer’s name and town. Corrections run in the next issue and online the same week. Tips about a city’s ferries, bridges or reading rooms get a reply from the section editor within seven days, and we never print an email address.",
 			"endpoint": "https://forms.example.com/f/sample",
@@ -394,7 +391,6 @@
 	},
 	"clinic": {
 		"props": {
-			"eyebrow": "Appointments",
 			"heading": "Ask for an appointment",
 			"lead": "Tell us what brings you in and when suits you. The front desk replies the same working day.",
 			"endpoint": "https://forms.example.com/f/sample",
@@ -440,7 +436,6 @@
 	},
 	"subscribers": {
 		"props": {
-			"eyebrow": "Subscriptions",
 			"heading": "A question about your subscription",
 			"lead": "Missed an issue, moved house or want to give a year as a gift? Write here and the subscriptions desk will answer within two days.",
 			"endpoint": "https://forms.example.com/f/sample",
@@ -452,7 +447,6 @@
 	},
 	"unnamed-fields": {
 		"props": {
-			"eyebrow": "Letters",
 			"heading": "Send a letter",
 			"lead": "",
 			"endpoint": "https://forms.example.com/f/sample",
@@ -513,7 +507,6 @@
 	},
 	"unlabelled-consent": {
 		"props": {
-			"eyebrow": "Letters",
 			"heading": "Send a letter",
 			"lead": "",
 			"endpoint": "https://forms.example.com/f/sample",
@@ -542,6 +535,12 @@
 					"required": true
 				}
 			]
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Letters",
+			"heading": ""
 		}
 	}
 }

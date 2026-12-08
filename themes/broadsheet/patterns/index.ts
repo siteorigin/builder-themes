@@ -81,7 +81,7 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
     b.place('pricing.plans', { eyebrow: '' }),
     b.place('faq.list', {}, muted)
   ]),
-  pattern({ id: 'signup', name: 'Newsletter sign-up', description: 'The email sign-up on the reading measure, in a section of its own.', category: 'conversion', tags: ['newsletter', 'signup', 'email', 'subscribe'] }, (b) => [signupSection(b)]),
+  pattern({ id: 'signup', name: 'Newsletter sign-up', description: 'The email sign-up on the reading measure, in a section of its own.', category: 'conversion', tags: ['newsletter', 'signup', 'email', 'subscribe'] }, (b) => [signupSection(b, { headingLevel: 'h2', align: 'center' })]),
   // The soft ground marks a closing notice; the dark ground is the footer's.
   pattern({ id: 'closing-notice', name: 'Closing notice', description: 'A subscription notice on the soft ground, to end a page.', category: 'conversion', tags: ['cta', 'subscribe', 'notice', 'closing'] }, (b) => [b.place('cta.banner', subscribe, muted)]),
 

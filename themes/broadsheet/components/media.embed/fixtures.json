@@ -1,7 +1,6 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Readings, launches and the occasional argument in the back room",
 			"heading": "The winter reading at Mercer Street Books, with three writers from the issue and a short discussion afterwards",
 			"lead": "Ruth Ainsley, Daniel Reyes and Tomas Lindqvist read from their essays in the back room of Mercer Street Books on 18 December at seven, then take questions from the floor for half an hour. Admission is free. Book a seat through the calendar, and if you cannot come after all, cancel from the confirmation email.",
 			"url": "https://cal.com/lantern-review/winter-reading",
@@ -18,7 +17,6 @@
 	},
 	"square": {
 		"props": {
-			"eyebrow": "Listen",
 			"heading": "The Review, read aloud",
 			"lead": "Every essay in the winter issue, read by the person who wrote it.",
 			"url": "https://open.spotify.com/show/lantern-review",
@@ -66,13 +64,18 @@
 	},
 	"clinic": {
 		"props": {
-			"eyebrow": "Appointments",
 			"heading": "Book a first assessment",
 			"lead": "Forty-five minutes with one of our physiotherapists. Choose a time that suits you; we will confirm by email the same day.",
 			"url": "https://calendly.com/fernside-physio/first-assessment",
 			"title": "Book a first assessment at Fernside Physiotherapy",
 			"size": "fixed",
 			"height": 700
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Readings",
+			"heading": ""
 		}
 	}
 }

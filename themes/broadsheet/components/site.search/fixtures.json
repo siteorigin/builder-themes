@@ -1,7 +1,6 @@
 {
 	"own-words": {
 		"props": {
-			"eyebrow": "Letters",
 			"heading": "Find a letter",
 			"lead": "Every letter we have printed, with the writer’s town and the issue it ran in.",
 			"label": "Words from the letter",
@@ -14,7 +13,6 @@
 	},
 	"long-copy": {
 		"props": {
-			"eyebrow": "The archive of The Lantern Review, back to the first issue",
 			"heading": "Search every essay, dispatch and letter the Review has published since the autumn of 2023",
 			"lead": "The archive keeps every long essay on the city’s bridges and last ferries, every dispatch from its reading rooms, and the letters readers sent back about them. Search by a title, by a writer’s name, or by a line you remember from a piece. Subscribers can read every result in full; everyone else can read a few pieces each month.",
 			"label": "A title, a writer’s name or a line you remember from a piece in any issue",
@@ -48,10 +46,15 @@
 	},
 	"clinic": {
 		"props": {
-			"eyebrow": "Help",
 			"heading": "Search our patient guides",
 			"lead": "Find what to bring to an appointment, how to prepare for a scan, and when the clinic is open on holidays.",
 			"placeholder": "Parking or fasting"
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "The archive",
+			"heading": ""
 		}
 	}
 }

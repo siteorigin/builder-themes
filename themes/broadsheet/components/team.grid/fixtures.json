@@ -196,7 +196,6 @@
 	},
 	"other-business": {
 		"props": {
-			"eyebrow": "Our team",
 			"heading": "Who you will meet at the Fernhill practice",
 			"headingLevel": "h2",
 			"lead": "Two vets, two nurses and the person who answers the phone, all of whom have pets of their own.",
@@ -337,6 +336,12 @@
 		},
 		"variants": {
 			"tone": "inverse"
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Masthead",
+			"heading": ""
 		}
 	}
 }

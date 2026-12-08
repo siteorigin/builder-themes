@@ -11,7 +11,7 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'Back issues',
+		eyebrow = '',
 		heading = 'Every issue, back to the first',
 		headingLevel = 'h2',
 		lead = 'Four issues a year since the autumn of 2023, each one built around a single subject. Subscribers read every back issue in full.',
@@ -308,14 +308,15 @@
 		}
 
 		/* Columns: the issues side by side. Each after the first in its row starts with a column rule at its own start
-		 * edge and a line's worth of space inside it; the list's gap, the author's if they set one, is the space before
-		 * the rule, so the rule always stands between two issues. */
+		 * edge and half the site grid's gutter inside it; the list's gap, half the gutter unless the author sets one, is
+		 * the space before the rule, so the rule always stands between two issues, by default in the gutter's middle
+		 * (REVIEW.md D18). */
 		.issues__list:where(.issues--layout-columns *) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			column-gap: var(--so-space-lg);
+			column-gap: calc(var(--so-grid-gutter) / 2);
 		}
 		.issues__issue:where(.issues--layout-columns *):where(:nth-child(even)) {
-			padding-inline-start: var(--so-space-lg);
+			padding-inline-start: calc(var(--so-grid-gutter) / 2);
 			border-inline-start: var(--issues-rule);
 		}
 		/* An issue left alone at the start of the last row takes the whole row, its contents still on their measure. */
@@ -333,7 +334,7 @@
 			border-inline-start: 0;
 		}
 		.issues__issue:where(.issues--layout-columns *):where(:not(:nth-child(3n + 1))) {
-			padding-inline-start: var(--so-space-lg);
+			padding-inline-start: calc(var(--so-grid-gutter) / 2);
 			border-inline-start: var(--issues-rule);
 		}
 		.issues__issue:where(.issues--layout-columns *):where(:nth-child(odd):last-child) {
@@ -353,7 +354,7 @@
 			border-inline-start: 0;
 		}
 		.issues__issue:where(.issues--layout-columns .issues__list:has(> .issues__issue:is(:nth-child(2), :nth-child(4)):last-child) > :nth-child(even)) {
-			padding-inline-start: var(--so-space-lg);
+			padding-inline-start: calc(var(--so-grid-gutter) / 2);
 			border-inline-start: var(--issues-rule);
 		}
 		/* Rows on a wide page read as a contents page: one title column for every issue, as wide as the longest title up

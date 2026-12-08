@@ -13,8 +13,11 @@ const ISSUES = '@collection:issues';
 /** The sign-up form at the top of Home, which the header's button and other pages' notices go to. */
 const SIGNUP: LinkValue = { ...pageLink('home'), anchor: 'signup' };
 const WRITER = 'Ada Whitlock';
-/** The sign-up on the other pages: it opens with one line, its heading. */
-const SIGNUP_COPY = { heading: 'Get the letter on Friday', lead: 'One email a week and nothing else. Every letter ends with a link to stop them, and it works the first time.', submitLabel: 'Sign up' };
+/**
+ * The sign-up on the other pages: a section of its own that opens with one line, its heading at the level of the
+ * page's other sections, centred on the page's axis (REVIEW.md D11).
+ */
+const SIGNUP_COPY = { heading: 'Get the letter on Friday', headingLevel: 'h2', lead: 'One email a week and nothing else. Every letter ends with a link to stop them, and it works the first time.', submitLabel: 'Sign up', align: 'center' };
 
 export const NEWSLETTER_KIT: SiteKit = siteKit(
   {
@@ -25,15 +28,16 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} is a weekly letter about gardening and the weather, written from one small garden and sent every Friday morning.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        // The sign-up is the page's lead: the title, the standfirst and the field, one opening. The header's button
-        // comes here.
+        // The sign-up is the page's lead: the title, the standfirst and the field, one opening centred on the page's axis,
+        // with the front page's major break after it. The header's button comes here.
         signupSection(
           b,
           {
             heading: 'Weather, soil, and one job worth doing before Monday',
             headingLevel: 'h1',
             lead: `Every Friday morning, a letter from a small garden on a windy hill: what the week’s weather did, what I planted and what I lost, and what to do this weekend. Free, about five minutes long, and written by ${WRITER}.`,
-            submitLabel: 'Sign up'
+            submitLabel: 'Sign up',
+            align: 'center'
           },
           { anchor: 'signup' }
         ),

@@ -228,8 +228,8 @@
 			max-inline-size: min(17rem, 30cqi);
 			padding-block-start: var(--so-space-2xs);
 			margin-block-end: 0;
-			margin-inline-end: var(--so-space-lg);
-			padding-inline-end: var(--so-space-lg);
+			margin-inline-end: calc(var(--so-grid-gutter) / 2);
+			padding-inline-end: calc(var(--so-grid-gutter) / 2);
 			border-inline-end: 1px solid var(--facts-rule);
 		}
 		.facts__list:where(.facts__heading + *) {

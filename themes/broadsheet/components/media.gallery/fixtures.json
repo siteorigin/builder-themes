@@ -1,7 +1,6 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Photo essay, from the winter issue",
 			"heading": "Eleven nights on the Orchard Street bridge, with the crew who rebuilt its east span while the city slept",
 			"lead": "Daniel Reyes spent eleven nights on the bridge in November, from the moment the barriers went up at midnight until the first bus crossed at six. These are eight of the four hundred photographs he took, with the names of the people in them where they wanted to be named.",
 			"images": [
@@ -119,7 +118,6 @@
 	},
 	"one-item": {
 		"props": {
-			"eyebrow": "Cover",
 			"heading": "The winter issue’s cover",
 			"lead": "Owen Brandt drew the Orchard Street bridge from the west pier, at low tide.",
 			"images": [
@@ -223,7 +221,6 @@
 	},
 	"garden-design": {
 		"props": {
-			"eyebrow": "Recent work",
 			"heading": "A walled garden in Frome, two years on",
 			"lead": "We replanted the beds in 2024 and went back this summer to see how they had settled.",
 			"images": [
@@ -584,6 +581,12 @@
 					"columns": 1
 				}
 			}
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Photo essay",
+			"heading": ""
 		}
 	}
 }

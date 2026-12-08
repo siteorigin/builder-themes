@@ -1,7 +1,6 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Film, from the winter issue’s lead essay",
 			"heading": "What the river keeps: four seasons on the lower Wye with the volunteers who rebuild its banks by hand",
 			"lead": "Ruth Ainsley spent a year with the Brockweir bank party, a dozen volunteers who lay willow and stone along two miles of the lower Wye each winter. She filmed them between the spring floods and the first frost, and they tell the work in their own words: who taught them, what the river takes back each year and why they keep returning to it.",
 			"title": "Laying willow and setting stone at Brockweir between the spring floods and the first frost, a film of six minutes by Ruth Ainsley with the Brockweir bank party",
@@ -12,7 +11,6 @@
 	},
 	"video-file": {
 		"props": {
-			"eyebrow": "Film",
 			"heading": "How the winter issue was printed",
 			"lead": "Twelve hours at the press in two minutes, from the first plate to the last sewn copy.",
 			"title": "The winter issue on press, two minutes",
@@ -23,7 +21,6 @@
 	},
 	"muted-loop": {
 		"props": {
-			"eyebrow": "On press",
 			"heading": "Sewing the winter issue",
 			"lead": "Each copy is sewn by hand at a bindery two streets from the office.",
 			"title": "A copy of the winter issue being sewn, a short loop without sound",
@@ -35,7 +32,6 @@
 	},
 	"no-video": {
 		"props": {
-			"eyebrow": "Film",
 			"heading": "A year on the lower Wye",
 			"lead": "The film comes out with the spring issue. Until then, read the essay it grew from.",
 			"url": {
@@ -82,13 +78,18 @@
 	},
 	"clinic": {
 		"props": {
-			"eyebrow": "Before your first visit",
 			"heading": "A walk through the clinic",
 			"lead": "Where to park, which door to use and what happens in the first appointment, shown by our reception team.",
 			"title": "A tour of Fernside Physiotherapy, three minutes",
 			"url": {
 				"url": "https://vimeo.com/76979871"
 			}
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Film",
+			"heading": ""
 		}
 	}
 }

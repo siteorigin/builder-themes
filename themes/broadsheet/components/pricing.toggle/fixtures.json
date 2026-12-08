@@ -1,7 +1,6 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Subscriptions for readers, supporters and libraries",
 			"heading": "Read the Review by the month while you decide, or take a whole year of printed issues and save the price of two",
 			"lead": "Every rate includes the archive online, from the first issue to the one in the post. Prices are in US dollars and include postage inside the United States; we post abroad at cost. A print subscription can be paused for up to two issues, and is refunded for any issue not yet posted.",
 			"monthlyLabel": "Pay monthly",
@@ -210,7 +209,6 @@
 	},
 	"other-business": {
 		"props": {
-			"eyebrow": "Memberships",
 			"heading": "Swim when it suits you",
 			"lead": "Pay month to month, or for the year and get two months free.",
 			"plans": [
@@ -285,6 +283,12 @@
 		"props": {},
 		"variants": {
 			"tone": "inverse"
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Subscribe",
+			"heading": ""
 		}
 	}
 }

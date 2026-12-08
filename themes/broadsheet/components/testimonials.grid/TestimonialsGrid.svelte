@@ -12,7 +12,7 @@
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
-		eyebrow = 'Letters',
+		eyebrow = '',
 		heading = 'Readers write back',
 		headingLevel = 'h2',
 		lead = 'From the letters pages of the winter issue, answering pieces in the autumn one. Letters may be shortened.',
@@ -242,11 +242,11 @@
 			gap: var(--so-space-lg);
 		}
 		.testimonials__card:where(:nth-child(2n)) {
-			padding-inline-start: var(--so-space-xl);
+			padding-inline-start: calc(var(--so-grid-gutter) / 2);
 			border-inline-start: var(--testimonials-rule);
 		}
 		.testimonials__card:where(:nth-child(2n + 1)) {
-			padding-inline-end: var(--so-space-xl);
+			padding-inline-end: calc(var(--so-grid-gutter) / 2);
 		}
 		/* A letter alone in the last row takes the whole row, with nothing beside it to rule off. */
 		.testimonials__card:where(:nth-child(2n + 1):last-child) {
@@ -270,7 +270,7 @@
 			grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
 		}
 		.testimonials__card:where(:nth-child(n)) {
-			padding-inline: var(--so-space-xl);
+			padding-inline: calc(var(--so-grid-gutter) / 2);
 			border-inline-start: var(--testimonials-rule);
 		}
 		.testimonials__card:where(:nth-child(3n + 1)),
@@ -291,7 +291,7 @@
 		}
 		/* Two letters: the second takes its rule back, whatever its place in a row of three would be. */
 		.testimonials__card:where(.testimonials__grid:has(> :nth-child(2):last-child) > :last-child) {
-			padding-inline-start: var(--so-space-xl);
+			padding-inline-start: calc(var(--so-grid-gutter) / 2);
 			border-inline-start: var(--testimonials-rule);
 		}
 	}

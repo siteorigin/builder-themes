@@ -68,7 +68,6 @@
 	},
 	"with-icons": {
 		"props": {
-			"eyebrow": "For patients",
 			"heading": "Before your appointment",
 			"lead": "Three things to do in the week before you see us.",
 			"steps": [
@@ -121,6 +120,12 @@
 					"description": "The essay runs in the next issue. You are paid on publication and sent ten copies."
 				}
 			]
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "For writers",
+			"heading": ""
 		}
 	}
 }
