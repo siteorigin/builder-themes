@@ -241,8 +241,10 @@
 			"label": "Product grid",
 			"styleControls": [
 				"columns",
+				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
+				"gridAutoColumns",
 				"gap"
 			]
 		},
