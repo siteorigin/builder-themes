@@ -1,8 +1,9 @@
 <script>
 	/**
 	 * Broadsheet's product card, the bookshop's: one product (the one chosen, else the one the page's address names) as
-	 * a cover at 4:5, its title in the serif under it and its price in small caps beneath, with its vendor as a quiet
-	 * byline and an optional Quick add. As a card it stands alone on the page like a book set face out; Featured, large,
+	 * a cover at 4:5 over a two-track caption under a hairline: its title in the serif, with its vendor as a quiet byline
+	 * over it, in the wide start track, and its price in small caps in the narrow end track, with an optional Quick add
+	 * under the price. As a card it stands alone on the page like a book set face out; Featured, large,
 	 * it becomes a listing: the cover in a narrow start column and the title at heading size in the wide one, both from
 	 * the same top line. While the store is read, or when it has no such product or cannot be reached, it says so, with
 	 * a button to try again.
@@ -89,6 +90,7 @@
 	 * column never hangs off the start edge of a wide band. Featured, the listing takes the whole measure.
 	 */
 	.product-feature__card {
+		container: product-card / inline-size;
 		inline-size: 100%;
 		max-inline-size: 18rem;
 		margin-inline: auto;
@@ -119,7 +121,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
 
-	/* The vendor, a byline in the label face; the title in the serif; the price in small caps beneath it. */
+	/* The vendor, a byline in the label face; the title in the serif; the price in small caps. */
 	:where(.product-feature) :global(.shop-card__vendor) {
 		font-family: var(--so-text-small-family);
 		line-height: var(--so-text-small-line-height);
@@ -139,9 +141,54 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		font-variant-numeric: lining-nums tabular-nums;
 	}
-	/* As a card, the words stand a medium step in from the cover's edges, on one start edge, close together. */
-	:where(.product-feature--layout-card) :global(.shop-card__body) {
-		padding-inline: var(--so-space-md);
+	/*
+	 * As a card, a bookshop caption under a hairline: the title, and the byline over it, in a wide start track flush with
+	 * the cover's start edge, and the price in a narrow end track flush with its end edge, on the caption's first line.
+	 * Quick add hangs under the price in the same end track. Only when the caption has too little room for two tracks
+	 * does the price drop below the title.
+	 */
+	/* design-lint-allow selector-weight: the runtime ShopCard lays its body out as a column at two classes; a tag and two classes outweighs it by one element, and a placement's part style (three classes) still wins */
+	:where(.product-feature--layout-card) :global(div.shop-card__body.shop-card__body) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: baseline;
+		gap: var(--so-space-2xs) var(--so-space-md);
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	}
+	:where(.product-feature--layout-card) :global(.shop-card__vendor) {
+		grid-column: 1;
+	}
+	:where(.product-feature--layout-card) :global(.shop-card__title) {
+		grid-column: 1;
+	}
+	:where(.product-feature--layout-card) :global(.shop-price) {
+		grid-column: 2;
+		grid-row: 1;
+		justify-content: end;
+		white-space: nowrap;
+	}
+	:where(.product-feature--layout-card) :global(.shop-card__add) {
+		grid-column: 1 / -1;
+		justify-self: end;
+	}
+	:where(.product-feature--layout-card) :global(.shop-card__status) {
+		grid-column: 1 / -1;
+	}
+	@container product-card (max-width: 13.98rem) {
+		/* design-lint-allow selector-weight: as above, the runtime's two-class column is outweighed by one element */
+		:where(.product-feature--layout-card) :global(div.shop-card__body.shop-card__body) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.product-feature--layout-card) :global(.shop-price) {
+			grid-column: 1;
+			grid-row: auto;
+			justify-content: start;
+			white-space: normal;
+		}
+		:where(.product-feature--layout-card) :global(.shop-card__add) {
+			justify-self: start;
+		}
 	}
 	/* Hover turns the title to the masthead red, where the click lands: on the title's link. */
 	@media (hover: hover) {

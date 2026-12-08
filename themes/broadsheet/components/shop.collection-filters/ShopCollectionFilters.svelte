@@ -71,8 +71,9 @@
 	/** What was typed, in Western digits with a point before the cents (so 12,50 and ١٢٫٥٠ read as 12.50). */
 	const plain = (s) => s.trim().replace(/\p{Nd}/gu, digit).replace(/^(\d+)[,\u066B](\d{1,2})$/, '$1.$2');
 	/** A price range from what was typed, as Shopify takes it, or null when it is not one. */
+	/** One end of the range: a number, undefined when left empty, or NaN when it is not a price. */
+	const read = (s) => (/^\d{1,9}(?:\.\d{1,2})?$/.test(plain(s)) ? Number(plain(s)) : plain(s) === '' ? undefined : NaN);
 	function priceFilter(min, max) {
-		const read = (s) => (/^\d{1,9}(?:\.\d{1,2})?$/.test(plain(s)) ? Number(plain(s)) : plain(s) === '' ? undefined : NaN);
 		const [a, b] = [read(min), read(max)];
 		if (Number.isNaN(a) || Number.isNaN(b) || (a === undefined && b === undefined) || (a !== undefined && b !== undefined && a > b)) return null;
 		return JSON.stringify({ price: { ...(a === undefined ? {} : { min: a }), ...(b === undefined ? {} : { max: b }) } });
@@ -164,15 +165,45 @@
 		hold(event);
 		low = '';
 		high = '';
-		wrong = false;
+		lowWrong = highWrong = inverted = false;
 		grid.clear();
 	}
-	let wrong = $state(false);
+	/**
+	 * What Apply found wrong: each field that is not a price on its own, and a minimum above the maximum, which marks
+	 * both. Each clears as soon as the edit puts it right; Apply then sends focus to the first field still wrong.
+	 */
+	let lowWrong = $state(false);
+	let highWrong = $state(false);
+	let inverted = $state(false);
+	let lowField = $state();
+	let highField = $state();
+	$effect(() => {
+		if (!Number.isNaN(read(low))) lowWrong = false;
+	});
+	$effect(() => {
+		if (!Number.isNaN(read(high))) highWrong = false;
+	});
+	$effect(() => {
+		const [a, b] = [read(low), read(high)];
+		if (!(a > b)) inverted = false;
+	});
+	/** A field's text that is not a number, said in the browser's own words for a value of the wrong form. */
+	let malformed = $state('');
 	function setPrice(event) {
 		event.preventDefault();
-		const input = priceFilter(low, high);
-		wrong = !input && !!(low.trim() || high.trim());
-		if (!wrong) grid.price(input);
+		const [a, b] = [read(low), read(high)];
+		lowWrong = Number.isNaN(a);
+		highWrong = Number.isNaN(b);
+		inverted = a > b;
+		if (lowWrong || highWrong) {
+			const probe = document.createElement('input');
+			probe.pattern = '\\d';
+			probe.value = '-';
+			malformed = probe.validationMessage;
+		}
+		const first = lowWrong || inverted ? lowField : highWrong ? highField : null;
+		if (first) return first.focus();
+		grid.price(priceFilter(low, high));
 	}
 </script>
 
@@ -214,10 +245,13 @@
 					<legend class={['collection-filters__kicker', so_o?.legend]}>{group.label}</legend>
 					{#if group.type === 'PRICE_RANGE'}
 						<form class={['collection-filters__price', so_o?.group]} onsubmit={setPrice}>
-							<label class="collection-filters__bound">{text().browseMin}<input name="min" inputmode="decimal" autocomplete="off" bind:value={low} aria-invalid={wrong || undefined} aria-describedby={wrong ? `${id}-wrong` : undefined} /></label>
-							<label class="collection-filters__bound">{text().browseMax}<input name="max" inputmode="decimal" autocomplete="off" bind:value={high} aria-invalid={wrong || undefined} aria-describedby={wrong ? `${id}-wrong` : undefined} /></label>
+							<label class="collection-filters__bound">{text().browseMin}<input name="min" inputmode="decimal" autocomplete="off" bind:this={lowField} bind:value={low} aria-invalid={lowWrong || inverted || undefined} aria-describedby={[lowWrong && `${id}-low`, inverted && `${id}-wrong`].filter(Boolean).join(' ') || undefined} /></label>
+							<label class="collection-filters__bound">{text().browseMax}<input name="max" inputmode="decimal" autocomplete="off" bind:this={highField} bind:value={high} aria-invalid={highWrong || inverted || undefined} aria-describedby={[highWrong && `${id}-high`, inverted && `${id}-wrong`].filter(Boolean).join(' ') || undefined} /></label>
 							<button type="submit" class="so-btn so-btn--secondary collection-filters__apply">{text().shopApply}</button>
-							{#if wrong}<p class="collection-filters__wrong" id="{id}-wrong" role="alert">{text().browseRange}</p>{/if}
+							<!-- Each error names its field in small caps for the eye; the field it describes already gives its name. -->
+							{#if lowWrong}<p class="collection-filters__wrong" id="{id}-low" role="alert"><span class="collection-filters__which" aria-hidden="true">{text().browseMin}</span> {malformed || text().browseRange}</p>{/if}
+							{#if highWrong}<p class="collection-filters__wrong" id="{id}-high" role="alert"><span class="collection-filters__which" aria-hidden="true">{text().browseMax}</span> {malformed || text().browseRange}</p>{/if}
+							{#if inverted}<p class="collection-filters__wrong" id="{id}-wrong" role="alert">{text().browseRange}</p>{/if}
 						</form>
 					{:else}
 						<div class={['collection-filters__toggles', so_o?.group]}>
@@ -522,6 +556,21 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	/* The field an error belongs to, a small-caps word before it. */
+	.collection-filters__which {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+	/* A field that Apply found wrong keeps a full-ink edge, twice as heavy, until the edit puts it right. */
+	:where(.collection-filters__bound) > input:where([aria-invalid='true']) {
+		border-color: currentColor;
+		box-shadow: inset 0 0 0 1px currentColor;
 	}
 
 	@media (any-pointer: coarse) {

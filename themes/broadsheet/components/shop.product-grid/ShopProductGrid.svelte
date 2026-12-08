@@ -191,7 +191,7 @@
 		}
 		/*
 		 * Three and four columns need the room: the rail stands beside the shelf only once the measure also fits its covers
-		 * at their least (three of 12rem beside an 18rem rail, four of 10rem beside a 20rem one) and their gaps; until then
+		 * at their least (three of 12rem beside a 20rem rail, four of 10rem beside another) and their gaps; until then
 		 * it stays above it, as on smaller screens, and the shelf takes the measure.
 		 */
 		.product-grid__body:where(.product-grid--layout-default .product-grid__body--railed),
@@ -201,7 +201,7 @@
 			align-items: start;
 		}
 		.product-grid__rail:where(.product-grid--layout-default *) {
-			flex: 1 1 18rem;
+			flex: 1 1 20rem;
 		}
 		.product-grid__main:where(.product-grid--layout-default *) {
 			flex: 999 1 calc(3 * 12rem + 2 * var(--so-space-xl));

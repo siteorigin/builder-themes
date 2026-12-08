@@ -3,7 +3,8 @@
 	 * Broadsheet's collection grid, the shop's departments: the heading and an italic standfirst on the start edge, then
 	 * the collections chosen (else the store's own list, up to the number set), each a numbered entry: its picture as a
 	 * square-cornered plate at 3:2, its number in small caps in the masthead red, and its title in the serif, the whole
-	 * entry one link to its page, named by its title. On a phone the entries read as a contents list, the plate small at
+	 * entry one link to its page, named by its title. When none of them has a picture, each initial stands in a small
+	 * square beside its number and title instead of an empty plate. On a phone the entries read as a contents list, the plate small at
 	 * the start of each row; from tablet they stand as plates in columns, parted by space. On a desktop the heading and
 	 * standfirst keep to a narrow rail at the start, as a section's front page does, and the plates fill the wide track
 	 * beside it (four columns keep the head above, for room); with no heading or standfirst the plates take the measure. While the store is read, or when nothing is found or it cannot be
@@ -36,10 +37,13 @@
 	const uid = $props.id();
 	const list = collectionList(() => ({ collections, count }));
 	const found = $derived(list.value ?? []);
+	const SIZES = '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 40vw';
+	/** No entry has a picture: the plates give way to a small square for each initial. */
+	const bare = $derived(found.length > 0 && found.every((item) => !picture(item.image, SIZES)));
 </script>
 
 <section
-	class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, (has(heading) || has(lead)) && variant_layout !== 'four-columns' && 'collection-grid--railed', so_o?.root, className]}
+	class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, bare && 'collection-grid--bare', (has(heading) || has(lead)) && variant_layout !== 'four-columns' && 'collection-grid--railed', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if has(heading) || has(lead)}
@@ -55,7 +59,7 @@
 		{#if found.length}
 			<ul class={['collection-grid__grid', so_o?.grid]}>
 				{#each found as item (item.id)}
-					{@const image = picture(item.image, '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 40vw')}
+					{@const image = picture(item.image, SIZES)}
 					<li class="collection-grid__card">
 						<!-- One link for the whole row, named by its title alone; the picture is decorative. -->
 						<a class={['so-card-link', 'collection-grid__link', so_o?.card]} href={collectionHref(item.handle)} aria-labelledby="{uid}-{item.id}">
@@ -181,6 +185,16 @@
 	}
 
 	/*
+	 * When no entry has a picture, no row keeps an empty plate: each initial stands in a small square beside its number
+	 * and title, at every width and in every column, the row still one link at least 44px tall.
+	 */
+	.collection-grid__link:where(.collection-grid--bare *) {
+		grid-template-columns: var(--so-space-2xl) minmax(0, 1fr);
+		align-items: center;
+		min-block-size: 44px;
+	}
+
+	/*
 	 * The plate: square-cornered at 3:2. Without a picture it stays a quiet frame, so the rows keep their line, with the
 	 * title's initial set in it in the serif, in the quieter ink, as a mark (hidden from the link's name, which is the
 	 * title alone).
@@ -197,6 +211,10 @@
 	.collection-grid__image:where(span) {
 		display: grid;
 		place-items: center;
+	}
+	.collection-grid__image:where(.collection-grid--bare *) {
+		inline-size: var(--so-space-2xl);
+		aspect-ratio: 1;
 	}
 	.collection-grid__initial {
 		font-family: var(--so-text-h3-family);

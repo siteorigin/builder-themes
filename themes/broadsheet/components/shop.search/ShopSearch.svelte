@@ -6,7 +6,7 @@
 	 * to its end (Enter does the same). On smaller screens, and with no heading or standfirst, the box sits under them on
 	 * the start edge. Searching starts at two characters; with one typed, or a shorter search sent, a small line under the box
 	 * asks for a word, and a sent one keeps the focus in the box and is announced. It
-	 * searches the store as a visitor types; what it says (reading, nothing found, how many) stays close under the box,
+	 * searches the store as a visitor types; what it says (reading, nothing found, how many, in a small quiet line) stays close under the box,
 	 * and what it finds follows across the whole measure: products as covers at 4:5, the title
 	 * in the serif and the price in small caps beneath, or with Suggestions as you type, a compact index of plain links
 	 * to products and collections after the box, one hairline between rows, so Tab reaches them. Escape, in the box or
@@ -70,6 +70,8 @@
 		asked = false;
 	});
 	const hinted = $derived(short || asked);
+	/** How many were found, in the site's words, once a search's results are ready. */
+	const counted = $derived(search.query.length >= 2 && found.status === 'ready' && total ? fill(total === 1 ? text().browseOne : text().browseMany, { count: total }) : '');
 
 	onMount(() => rememberSearch(input, search.history));
 
@@ -190,7 +192,8 @@
 				{#if search.query.length >= 2}
 					<ShopNote status={found.status} empty={!total} sampled={found.unreached} retry={found.retry} {loadingMessage} {emptyMessage} {errorMessage} retryLabel={has(retryLabel) ? retryLabel : ''} />
 				{/if}
-				<p class="so-visually-hidden" role="status">{search.query.length >= 2 && found.status === 'ready' && total ? fill(total === 1 ? text().browseOne : text().browseMany, { count: total }) : ''}</p>
+				<!-- How many were found, shown and announced once the results are ready; idle, it takes no room. -->
+				<p class={['shop-search__count', !counted && 'so-visually-hidden']} role="status">{counted}</p>
 			</div>
 			<!-- Suggestions belong to the box: they follow it in its own column. -->
 			{#if suggest}{@render results()}{/if}
@@ -338,6 +341,19 @@
 		flex-direction: column;
 		align-items: start;
 		gap: var(--so-space-xs);
+	}
+	/* How many were found: a small line in the quieter ink, a small step under the box. */
+	.shop-search__count {
+		margin-block: var(--so-space-xs) 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.shop-search--tone-inverse) .shop-search__count {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 	:where(.shop-search__said) :global(.shop-note:where(:not(.shop-note--silent))) {
 		margin-block-start: var(--so-space-sm);
