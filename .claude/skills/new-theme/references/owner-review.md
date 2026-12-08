@@ -18,8 +18,11 @@ or component is at fault, and they never sort their own notes.
   map, `foundations.md`); every round of notes can add or change them. The design loop pastes this section into every
   reviewer brief.
 - **Rounds**: one section per round of notes, dated, naming the gate and the commit the author looked at, with the
-  notes pasted **verbatim** first. The author may give them in the conversation or as a comment on the theme's pull
-  request: copy them in verbatim either way. The findings below the notes are the run's reading of them.
+  notes first and the findings below them as the run's reading. REVIEW.md is committed and public, so the notes are
+  written up, not pasted: each observation the author made, in their terms and with their examples, in plain,
+  neutral sentences. No profanity, no asides about people or tools, nothing private, and nothing added, softened or
+  dropped. A note the run disagrees with is still recorded. The author's own words, as given in the conversation or
+  on the pull request, go to `.tmp/new-theme/<id>/notes-<round>.md` and are never committed.
 
 ## Which gate takes which note
 

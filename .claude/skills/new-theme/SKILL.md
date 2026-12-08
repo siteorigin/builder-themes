@@ -40,7 +40,7 @@ what it is made of.
 **At a gate**, commit first, then show the author what they are approving (the files' paths, the images read into the
 conversation, the open questions) and ask with `AskUserQuestion`: **Approve**, **Change** (their notes), or **Stop
 here**. Never approve on the author's behalf, and never pass a gate on silence. **Change** notes, at any gate, go
-through [references/owner-review.md](references/owner-review.md): pasted verbatim into `themes/<id>/REVIEW.md`, split
+through [references/owner-review.md](references/owner-review.md): written up into `themes/<id>/REVIEW.md` (their meaning kept, their wording cleaned), split
 into observations, traced to their source, grouped by cause, routed to the gate whose decision they change, settled
 by reference synthesis where no rule exists, and written as rules the system enforces. The work goes round the stage
 it belongs to and comes back to the gate with the round's findings table. An approval is recorded in the brief's Progress section with the date and the commit it

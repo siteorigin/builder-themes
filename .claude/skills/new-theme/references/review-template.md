@@ -17,7 +17,7 @@ author's notes. Each keeps its ID for good; a changed rule is edited in place wi
 
 ### Notes
 
-{The author's words, verbatim.}
+{Each observation the author made, in their terms, written up in plain, neutral sentences.}
 
 ### Findings
 
