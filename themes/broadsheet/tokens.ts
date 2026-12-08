@@ -72,6 +72,22 @@ export const BROADSHEET_TOKENS: TokenDef[] = [
   { id: 'container.content', label: 'Content width', group: 'container', value: '1240px' },
   { id: 'container.gutter', label: 'Page gutter', group: 'container', value: 'clamp(1.25rem, 0.8rem + 2.4vw, 2.75rem)' },
 
+  // The site grid sections lay out on: twelve columns at desktop width, with a gutter that follows Large spacing.
+  {
+    id: 'grid.columns',
+    label: 'Grid columns',
+    group: 'container',
+    value: '12',
+    description: 'How many columns sections lay out on at desktop width. Sections use fewer on tablets and phones.'
+  },
+  {
+    id: 'grid.gutter',
+    label: 'Grid gutter',
+    group: 'space',
+    value: { token: 'space.lg' },
+    description: 'The space between grid columns. Follows Large spacing until it is given a value of its own.'
+  },
+
   // Radii: square. Pill stays a true pill so other themes' components still draw.
   { id: 'radius.sm', label: 'Small', group: 'radius', value: '0px' },
   { id: 'radius.md', label: 'Medium', group: 'radius', value: '0px' },
