@@ -107,7 +107,8 @@ jobs:
           path: .tmp/sopack/
           include-hidden-files: true
           if-no-files-found: error
-          retention-days: 1
+          # As long as the signing job may wait for its reviewer.
+          retention-days: 30
 
   # The signing job: a fresh checkout of the same commit and a fresh install, no browser, and the release key only in
   # its signing step. It signs nothing that differs from what was built, nor a build of another commit.

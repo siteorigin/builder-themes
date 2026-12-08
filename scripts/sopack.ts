@@ -30,7 +30,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { PACK_MANIFEST, type AuthoredPack } from '@catalogue/pack';
 import { FOUNDATION_PACK, PUBLISHED_THEMES } from '../themes/index';
@@ -47,6 +47,13 @@ delete process.env.SOPACK_RELEASE_KEY;
 process.env.TZ = 'UTC';
 
 const root = process.cwd();
+const git = (...a: string[]) => {
+  try {
+    return execFileSync('git', a, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    return null;
+  }
+};
 const args = process.argv.slice(2);
 const opt = (name: string) => {
   const i = args.indexOf(`--${name}`);
@@ -79,6 +86,14 @@ const within = (dir: string, path: string) => {
 const builtOutput = within(join(root, 'dist'), out) || within(join(root, '.tmp'), out);
 if ((within(root, out) && !builtOutput) || within(work, out) || within(out, work))
   throw new Error(`--out ${out} would overwrite this repository's own files or the build's working folder: name a folder under dist/ or .tmp/ (not .tmp itself), or outside the repository.`);
+/** Whether `path` (as it really is) is in this checkout and git tracks anything in it; when git cannot say, it is. */
+const holdsTracked = (path: string) => {
+  const inside = relative(real(root), real(path));
+  if (inside === '..' || inside.startsWith(`..${sep}`) || isAbsolute(inside)) return false;
+  return git('ls-files', '--', inside || '.') !== '';
+};
+// The working folder is cleared before each build, so it must really be a folder of .tmp/ and hold nothing tracked.
+if (!within(join(root, '.tmp'), work) || holdsTracked(work)) throw new Error(`${work} is not a folder of this repository's .tmp/, so it is not cleared.`);
 const github = !!process.env.GITHUB_ACTIONS;
 const requireProduction = flag('require-production');
 
@@ -120,13 +135,6 @@ interface Source {
   builder: string | null;
 }
 
-const git = (...a: string[]) => {
-  try {
-    return execFileSync('git', a, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-  } catch {
-    return null;
-  }
-};
 const source = (): Source => ({ commit: git('rev-parse', 'HEAD'), dirty: git('status', '--porcelain') !== '', builder: git('-C', 'builder', 'rev-parse', 'HEAD') });
 const passDir = (dir: string, n: number, id: string) => join(dir, `pass-${n}`, id);
 
@@ -246,12 +254,8 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
   writeFileSync(join(stage, 'release.json'), JSON.stringify(record, null, 2) + '\n');
   // The previous output is set aside, not removed, until the new one is in place.
   const dest = join(out, built.id);
-  // Never a folder holding the repository's own files, however `out` reached it.
-  if (existsSync(dest)) {
-    const inside = relative(real(root), real(dest));
-    const tracked = inside && !inside.startsWith(`..${sep}`) && inside !== '..' && !isAbsolute(inside) ? git('ls-files', '--', inside) : '';
-    if (tracked !== '') throw new Error(`${dest} holds files this repository tracks, so it is not replaced.`);
-  }
+  // Never a link, nor a folder holding the repository's own files, however `out` reached it.
+  if (existsSync(dest) && (lstatSync(dest).isSymbolicLink() || holdsTracked(dest))) throw new Error(`${dest} is a link or holds files this repository tracks, so it is not replaced.`);
   const aside = join(out, `.staging-${process.pid}`, `${built.id}.previous`);
   const had = existsSync(dest);
   if (had) renameSync(dest, aside);
