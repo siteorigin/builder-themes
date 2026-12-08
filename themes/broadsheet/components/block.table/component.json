@@ -32,11 +32,11 @@
 				"columns": [
 					{
 						"id": "col_item",
-						"label": "Item"
+						"label": "Back issue"
 					},
 					{
 						"id": "col_when",
-						"label": "When"
+						"label": "Published"
 					},
 					{
 						"id": "col_price",
@@ -50,17 +50,17 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "First item"
+									"text": "Issue 12"
 								}
 							],
 							"col_when": [
 								{
-									"text": "Mondays"
+									"text": "June 2026"
 								}
 							],
 							"col_price": [
 								{
-									"text": "$10"
+									"text": "$18"
 								}
 							]
 						}
@@ -70,17 +70,17 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "Second item"
+									"text": "Issue 13"
 								}
 							],
 							"col_when": [
 								{
-									"text": "Wednesdays"
+									"text": "September 2026"
 								}
 							],
 							"col_price": [
 								{
-									"text": "$20"
+									"text": "$18"
 								}
 							]
 						}
@@ -90,17 +90,17 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "Third item"
+									"text": "Issue 14"
 								}
 							],
 							"col_when": [
 								{
-									"text": "Saturdays"
+									"text": "December 2026"
 								}
 							],
 							"col_price": [
 								{
-									"text": "$40"
+									"text": "$22"
 								}
 							]
 						}

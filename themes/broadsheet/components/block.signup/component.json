@@ -21,14 +21,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
+			"default": "By email",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Get our newsletter",
-			"group": "Text"
+			"default": "Four emails a year, and no others",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what people receive when they sign up, and how often.",
+			"default": "One on the day each issue is published, with the lead essay in full and the contents of the rest.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true

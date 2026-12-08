@@ -62,15 +62,17 @@
 		"title": {
 			"type": "string",
 			"label": "Map title",
-			"default": "",
+			"default": "The Review’s office on Wren Street",
 			"maxLength": 200,
-			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in."
+			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in.",
+			"sampleDefault": true
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "",
-			"maxLength": 300
+			"default": "Two rooms above a hardware store. Letters and visitors are welcome on Thursday afternoons.",
+			"maxLength": 300,
+			"sampleDefault": true
 		}
 	},
 	"copyFields": [

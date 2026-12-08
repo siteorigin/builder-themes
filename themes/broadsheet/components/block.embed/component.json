@@ -40,9 +40,10 @@
 		"title": {
 			"type": "string",
 			"label": "Embed title",
-			"default": "",
+			"default": "Reading list for Issue 14",
 			"maxLength": 200,
-			"description": "What the content is, such as “Book a consultation”. Screen readers announce it, and the Show button shows it."
+			"description": "What the content is, such as “Book a consultation”. Screen readers announce it, and the Show button shows it.",
+			"sampleDefault": true
 		},
 		"size": {
 			"type": "enum",
@@ -86,8 +87,9 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "",
-			"maxLength": 300
+			"default": "The books and reports behind this issue’s essays, kept in a shared document and added to as readers write in.",
+			"maxLength": 300,
+			"sampleDefault": true
 		}
 	},
 	"copyFields": [

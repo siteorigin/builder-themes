@@ -23,9 +23,10 @@
 		"title": {
 			"type": "string",
 			"label": "Video title",
-			"default": "",
+			"default": "Night crossing on the Eastside ferry",
 			"maxLength": 200,
-			"description": "What the video is, in a few words. Screen readers announce it, and the Play button shows it."
+			"description": "What the video is, in a few words. Screen readers announce it, and the Play button shows it.",
+			"sampleDefault": true
 		},
 		"url": {
 			"type": "video",
@@ -64,8 +65,9 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "",
-			"maxLength": 300
+			"default": "Filmed on the last night crossing of the Eastside ferry, for the lead essay of Issue 13.",
+			"maxLength": 300,
+			"sampleDefault": true
 		}
 	},
 	"copyFields": [

@@ -1,22 +1,24 @@
 <script>
 	/**
-	 * Audio, plain: a figure with the recording's title and artist as its caption, the browser's own audio player, then
-	 * an optional transcript in a disclosure and an optional download link, with nothing around it for the column, slot
-	 * or design it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract and carries
-	 * no design: redesign it in the theme's own language.
+	 * Broadsheet's audio is a recording set as a figure: its title in the headline face and the line under it (who reads
+	 * it, its running time) in small print, the browser's own player across the column, then the transcript behind a
+	 * small-caps disclosure and an optional download link. On the page's own ground there is no edge or padding; the card
+	 * and dark tones paint a ground and hold the figure inside it.
 	 *
 	 * The player fetches only the recording's length until a visitor presses Play (preload="metadata"). A recording from
 	 * the library is a file of the site, found under its base path, and only it can be downloaded under its own file
 	 * name; an https:// address plays from where it is. With nothing to play, no player shows.
 	 */
+	import { tick } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
+	import { visitorLanguage } from '../runtime/visitor-text.js';
 
 	let {
-		title = '',
-		artist = '',
+		title = 'The Last Ferry, read aloud',
+		artist = 'The lead essay of Issue 13, read by its author. 41 minutes.',
 		audio = null,
 		transcript = [],
 		transcriptLabel = 'Transcript',
@@ -34,47 +36,249 @@
 	const raw = $derived(typeof audio?.src === 'string' ? audio.src : '');
 	const src = $derived(/^\/(?!\/)/.test(raw) ? resolve(raw) : /^https:\/\//i.test(raw) ? raw : '');
 	/** A link that saves a library recording under its own file name, when the placement offers one. */
+	/** The player's name for screen readers: the title, else the line under it, else a plain description. */
+	const name = $derived(
+		(typeof title === 'string' ? title.trim() : '') || (typeof artist === 'string' ? artist.trim() : '') || 'Audio recording'
+	);
+	// A recording that fails to load is left out the same way, for that source alone: a new source gets a new try.
+	let failed = $state('');
+	const playable = $derived(Boolean(src) && failed !== src);
+	// What the status line says: empty until a recording fails while the page is open, then why it is gone.
+	let announced = $state('');
+	let summary = $state();
+	let pendingLine = $state();
+	async function fail(player) {
+		const held = player.contains(document.activeElement);
+		failed = src;
+		announced = pending;
+		// The player goes with its focus, so focus moves on to the transcript, or else to the line that says why.
+		if (held) {
+			await tick();
+			(summary ?? pendingLine)?.focus();
+		}
+	}
+	function checkPlayer(player) {
+		// An error that came before the page's script started is on the element already: handled the same way.
+		if (player.error) fail(player);
+	}
+	$effect.pre(() => {
+		// A new source gets a new try, and the line no longer speaks of the last one.
+		if (src && failed && failed !== src) announced = '';
+	});
+	// With nothing to play, a line under the title says so in the page's language, and points to the transcript when
+	// there is one.
+	const language = visitorLanguage();
+	const PENDING = {
+		en: ['The recording isn’t available yet.', 'Read the transcript below.'],
+		es: ['La grabación aún no está disponible.', 'Lee la transcripción a continuación.'],
+		fr: ['L’enregistrement n’est pas encore disponible.', 'Lisez la transcription ci-dessous.'],
+		de: ['Die Aufnahme ist noch nicht verfügbar.', 'Lesen Sie das Transkript unten.'],
+		pt: ['A gravação ainda não está disponível.', 'Leia a transcrição abaixo.'],
+		it: ['La registrazione non è ancora disponibile.', 'Leggi la trascrizione qui sotto.'],
+		nl: ['De opname is nog niet beschikbaar.', 'Lees de transcriptie hieronder.'],
+		ja: ['録音はまだ公開されていません。', '下の書き起こしをお読みください。'],
+		zh: ['录音尚未提供。', '请阅读下方的文字稿。'],
+		'zh-hant': ['錄音尚未提供。', '請閱讀下方的逐字稿。'],
+		ko: ['녹음은 아직 제공되지 않습니다.', '아래 녹취록을 읽어 주세요.']
+	};
+	function pendingText(code) {
+		code = String(code ?? 'en').toLowerCase();
+		if (Object.hasOwn(PENDING, code)) return PENDING[code];
+		if (/^zh-(hant|tw|hk|mo)/.test(code)) return PENDING['zh-hant'];
+		const base = code.split('-')[0];
+		return Object.hasOwn(PENDING, base) ? PENDING[base] : PENDING.en;
+	}
+	const pending = $derived.by(() => {
+		if (playable) return '';
+		const [none, read] = pendingText(language?.());
+		return has(transcript) ? none + ' ' + read : none;
+	});
 	const download = $derived(showDownload && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
 </script>
 
 <figure class={['audio-block', `audio-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	{#if has(title) || has(artist)}
+	{#if has(title) || has(artist) || pending}
 		<figcaption class="audio-block__caption">
 			{#if has(title)}<p data-so-text={so_text?.('title')} class="audio-block__title">{title}</p>{/if}
 			{#if has(artist)}<p data-so-text={so_text?.('artist')} class="audio-block__artist">{artist}</p>{/if}
+			{#if pending}<p class="audio-block__pending" tabindex="-1" bind:this={pendingLine}>{pending}</p>{/if}
 		</figcaption>
 	{/if}
-	{#if src}
-		<audio class="audio-block__player" controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
+	{#if playable}
+		<audio class="audio-block__player" controls preload="metadata" {src} aria-label={name} onerror={(event) => fail(event.currentTarget)} {@attach checkPlayer}></audio>
 	{/if}
 	{#if has(transcript)}
 		<details class="audio-block__transcript">
-			<summary data-so-text={so_text?.('transcriptLabel')} class="audio-block__summary">{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
+			<summary data-so-text={so_text?.('transcriptLabel')} class="audio-block__summary" bind:this={summary}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
 			<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class="audio-block__transcript-text" />
 		</details>
 	{/if}
+	<p class="so-visually-hidden" role="status">{announced}</p>
 	{#if download}
 		<SoLink data-so-text={so_text?.('downloadLabel')} link={download} class="audio-block__download">{has(downloadLabel) ? downloadLabel : 'Download'}</SoLink>
 	{/if}
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.audio-block--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	.audio-block {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: start;
+		width: 100%;
+		margin: 0;
+		/* Plain paints nothing: the figure takes the column's own ground and ink, and its byline a quieter share of
+		   that ink (about 7:1 on the page’s paper and on a soft ground); on a dark or brand section, its ink at full strength. */
+		--audio-quiet: var(--so-surface-ink, color-mix(in srgb, currentColor 76%, transparent));
 	}
-	:where(.audio-block--tone-card) {
+	.audio-block:where(.audio-block--tone-default) {
+		--so-surface-ink: inherit;
+	}
+	.audio-block:where(.audio-block--tone-card) {
+		padding: var(--so-space-lg);
 		background-color: var(--so-color-surface);
 		color: var(--so-color-text);
+		--audio-quiet: var(--so-color-muted);
 	}
-	:where(.audio-block--tone-inverse) {
+	/* The browser draws its own player and disclosure parts for a dark page. */
+	.audio-block:where(.audio-block--tone-inverse) {
+		padding: var(--so-space-lg);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		color-scheme: dark;
+		--audio-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	.audio-block__caption {
+		display: grid;
+		row-gap: var(--so-space-2xs);
+	}
+	.audio-block__title {
+		max-width: 30em;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		text-wrap: balance;
+	}
+	.audio-block__artist {
+		max-inline-size: min(50ch, var(--so-container-reading));
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		color: var(--audio-quiet);
+		text-wrap: pretty;
+	}
+	.audio-block__pending:where(:not(:first-child)) {
+		margin-block-start: calc(var(--so-space-sm) - var(--so-space-2xs));
+	}
+	/* No recording yet: a plain line in small print, at full ink so it reads as news rather than a credit. */
+	.audio-block__pending {
+		max-inline-size: min(50ch, var(--so-container-reading));
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		font-style: italic;
+		text-wrap: pretty;
+	}
+
+	/* The player across the column, square to match the page. */
+	.audio-block__player {
+		display: block;
+		width: 100%;
+		min-height: 44px;
+		border-radius: 0;
+	}
+	.audio-block__player:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-md);
+	}
+
+	/* The transcript: a small-caps line that opens it, with a plus that turns to a minus. */
+	.audio-block__transcript {
+		width: 100%;
+	}
+	.audio-block__transcript:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-sm);
+	}
+	/* Under the line that says the recording isn't there yet, the transcript it points to follows closely. */
+	.audio-block__transcript:where(.audio-block__caption:has(.audio-block__pending) + *) {
+		margin-block-start: var(--so-space-2xs);
+	}
+	/* As wide as its words, so the target and its focus ring end where the label does; the ring sits inside the line's
+	   44px, clear of the column edge. */
+	.audio-block__summary {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		width: fit-content;
+		max-inline-size: 100%;
+		min-block-size: 44px;
+		padding-inline-end: var(--so-space-2xs);
+		list-style: none;
+		cursor: pointer;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+	.audio-block__summary:where(:focus-visible) {
+		outline-offset: -2px;
+	}
+	.audio-block__summary::-webkit-details-marker {
+		display: none;
+	}
+	.audio-block__summary::before {
+		content: '+';
+		inline-size: 1ch;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: 1;
+		font-weight: var(--so-text-body-weight);
+	}
+	.audio-block__summary:where(details[open] > *)::before {
+		content: '\2212';
+	}
+	@media (hover: hover) {
+		.audio-block__summary:where(:hover) {
+			color: var(--so-surface-ink, var(--so-color-brand));
+		}
+	}
+	:where(.audio-block__transcript) :global(.audio-block__transcript-text) {
+		max-width: min(var(--so-container-reading), 34em);
+		padding-block: var(--so-space-xs) var(--so-space-md);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+	}
+
+	/* The download link stands alone: at least 24px tall, and 44px on a touch screen. */
+	:where(.audio-block) > :global(.audio-block__download) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 24px;
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+	}
+	@media (any-pointer: coarse) {
+		:where(.audio-block) > :global(.audio-block__download) {
+			min-block-size: 44px;
+		}
 	}
 </style>

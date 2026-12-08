@@ -1,14 +1,14 @@
 {
 	"titled-empty": {
 		"props": {
-			"title": "A short title for the recording",
-			"artist": "Who made it, or a subtitle",
+			"title": "Letters, read aloud",
+			"artist": "Samuel Petrakis reads this issue's letters. 12 minutes.",
 			"transcript": [
 				{
 					"type": "p",
 					"spans": [
 						{
-							"text": "A first paragraph of the transcript."
+							"text": "This is the letters page of Issue 14, read by its deputy editor. The first letter is from Harbor City, on the Market Street stalls."
 						}
 					]
 				},
@@ -16,7 +16,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph of the transcript."
+							"text": "Your essay on the Market Street stalls got the early mornings exactly right."
 						}
 					]
 				}
@@ -26,14 +26,14 @@
 	},
 	"long-copy": {
 		"props": {
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"artist": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"title": "The harbor's last boatyard, and the three families who kept it open through the winter of 1987, read aloud",
+			"artist": "Read by its author, Ines Calder, with the recordings she made in the boatyard that winter. The full essay as printed in Issue 14, unabridged. 1 hour and 12 minutes.",
 			"transcript": [
 				{
 					"type": "p",
 					"spans": [
 						{
-							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+							"text": "The boatyard at the end of Wren Street has had a crane since 1931 and a roof since 1954, and for most of the winter of 1987 it had neither. What it had was three families, a borrowed generator and a contract for two ferries that nobody else in the city would take on."
 						}
 					]
 				},
@@ -41,12 +41,19 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+							"text": "I went there first in 2019, to write about the crane. I kept going back because of the families, who are still there, and who still argue about who held the yard together that winter."
 						}
 					]
 				}
 			],
 			"transcriptLabel": "Read the transcript"
+		}
+	},
+	"other-business": {
+		"props": {
+			"title": "Ten minutes of guided breathing",
+			"artist": "Recorded by the practice's physiotherapist for patients after surgery.",
+			"transcriptLabel": "Transcript"
 		}
 	}
 }

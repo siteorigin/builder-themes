@@ -1,12 +1,12 @@
 <script>
 	/**
-	 * Embed, plain: content from another site and an optional caption, in a figure with nothing around it for the
-	 * column, slot or design it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract
-	 * and carries no design: redesign it in the theme's own language.
+	 * Broadsheet's embed is a captioned figure: the embedded content across the column, square-cornered, and under it the
+	 * caption line in the label face, small and quiet, as every picture in the theme has. On the page's own ground there
+	 * is no edge or padding; the card and dark tones paint a ground and hold the figure inside it.
 	 *
 	 * The site's runtime EmbedFrame does the framing: it accepts only an HTTPS address, sandboxes the content at the
 	 * chosen size and, unless the placement turns click-to-load off, loads it only once a visitor presses Show. With no
-	 * address it can use, nothing shows.
+	 * address it can use, nothing shows to visitors; the editor keeps the empty frame and its note so one can be added.
 	 */
 	import { has } from '../runtime/util.js';
 	import EmbedFrame from '../runtime/EmbedFrame.svelte';
@@ -14,13 +14,14 @@
 
 	let {
 		url = '',
-		title = '',
+		title = 'Reading list for Issue 14',
 		size = '16:9',
 		height = 480,
 		clickToLoad = true,
-		caption = '',
+		caption = 'The books and reports behind this issue’s essays, kept in a shared document and added to as readers write in.',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -28,37 +29,165 @@
 		class: className = ''
 	} = $props();
 
-	// Settings with nothing to load show nothing to visitors, caption and tone's box included; Edit keeps the box and its note.
+	// Settings with nothing to load show nothing to visitors, caption and tone's ground included; Edit keeps the frame and its
+	// note, so the author has something to fill.
 	const empty = $derived(!parseEmbedUrl(url));
 </script>
 
-<figure class={['embed-block', `embed-block--tone-${variant_tone}`, empty && `embed-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<figure class={['embed-block', `embed-block--tone-${variant_tone}`, empty && `embed-block--empty`, so_editing && 'embed-block--editing', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<EmbedFrame {url} {title} {size} {height} {clickToLoad} />
 	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class="embed-block__caption">{caption}</figcaption>{/if}
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.embed-block--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	.embed-block {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		width: 100%;
+		min-width: 0;
+		margin: 0;
+		/* Plain paints nothing: the figure takes the column's own ground and ink, and its notes a quieter share of that
+		   ink (about 7:1 on the page’s paper and on a soft ground); on a dark or brand section, its ink at full strength. */
+		--embed-note: var(--so-surface-ink, color-mix(in srgb, currentColor 76%, transparent));
 	}
-	:where(.embed-block--tone-card) {
+	/* Plain carries the ink of the section around it, so its link and focus ring are the section's own. */
+	.embed-block:where(.embed-block--tone-default) {
+		--so-surface-ink: inherit;
+	}
+	.embed-block:where(.embed-block--tone-card) {
+		padding: var(--so-space-lg);
 		background-color: var(--so-color-surface);
 		color: var(--so-color-text);
+		--embed-note: var(--so-color-muted);
 	}
-	:where(.embed-block--tone-inverse) {
+	.embed-block:where(.embed-block--tone-inverse) {
+		padding: var(--so-space-lg);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		color-scheme: dark;
+		--embed-note: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
-	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
-	   placement's own layout would otherwise bring the box back. */
-	:global(html:not([data-so-editing])) .embed-block--empty {
+
+	/* The caption line under the frame: the label face, small and quiet, on a measure of its own. */
+	.embed-block__caption {
+		max-inline-size: min(50ch, var(--so-container-reading));
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		color: var(--embed-note);
+		text-wrap: pretty;
+	}
+
+	/* Until the visitor loads the content (before the page's script runs, and while Show waits to be pressed), the frame
+	   is only as tall as its words: Show and the content's name as a subheading, then the link to it, a small step
+	   apart, on the column's edge on the page's own ground (a painted tone holds them a step inside its ground). The
+	   shape the placement chose applies once the content loads. */
+	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+	:where(.embed-block) :global(.so-embed.so-embed.so-embed) {
+		gap: var(--so-space-xs);
+	}
+	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed; important, since the placement's shape is the frame's inline style */
+	:where(.embed-block) :global(.so-embed__frame.so-embed__frame.so-embed__frame:has(> .so-embed__show)) {
+		aspect-ratio: auto !important;
+		height: auto !important;
+		min-height: 0;
+		border: 0;
+		background: none;
+	}
+	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+	:where(.embed-block) :global(.so-embed__show.so-embed__show.so-embed__show) {
+		position: static;
+		height: auto;
+		overflow: visible;
+		align-items: flex-start;
+		gap: var(--so-space-xs);
+		padding: 0;
+		text-align: start;
+	}
+	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+	:where(.embed-block) :global(.so-embed__icon.so-embed__icon.so-embed__icon) {
+		margin-block-end: var(--so-space-2xs);
+	}
+	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+	:where(.embed-block) :global(.so-embed__label.so-embed__label.so-embed__label) {
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		line-height: var(--so-text-button-line-height);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: var(--so-text-button-tracking);
+		text-transform: var(--so-text-button-transform, none);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+	:where(.embed-block) :global(.so-embed__title.so-embed__title.so-embed__title) {
+		max-width: 24em;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		text-wrap: balance;
+	}
+	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+	:where(.embed-block) :global(.so-embed__note.so-embed__note.so-embed__note) {
+		max-width: 40em;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		opacity: 1;
+		color: var(--embed-note);
+	}
+	/* The link to the content as the theme's text action, with a mark that it leaves the site. */
+	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+	:where(.embed-block) :global(.so-embed__links.so-embed__links.so-embed__links) {
+		font-size: inherit;
+	}
+	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+	:where(.embed-block) :global(.so-embed__open.so-embed__open.so-embed__open) {
+		min-height: 24px;
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		line-height: var(--so-text-button-line-height);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: var(--so-text-button-tracking);
+		text-transform: var(--so-text-button-transform, none);
+		color: var(--so-surface-ink, var(--so-color-brand));
+		text-decoration: none;
+	}
+	/* Until the content loads, the caption follows the link's target a short step after it. */
+	.embed-block__caption:where(.embed-block:has(:global(.so-embed__show)) > *) {
+		margin-block-start: var(--so-space-2xs);
+	}
+	:where(.embed-block) :global(.so-embed__open)::after {
+		content: '↗' / '';
+		margin-inline-start: var(--so-space-2xs);
+	}
+	@media (hover: hover) {
+		/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+		:where(.embed-block) :global(.so-embed__open.so-embed__open.so-embed__open:hover) {
+			text-decoration: underline;
+			text-decoration-thickness: 2px;
+			text-underline-offset: 0.2em;
+		}
+	}
+	@media (any-pointer: coarse) {
+		/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+		:where(.embed-block) :global(.so-embed__open.so-embed__open.so-embed__open) {
+			min-height: 44px;
+		}
+	}
+
+	/* Nothing to show: nothing at all to visitors, where the editor keeps the frame and its note for the author.
+	   Important, since a placement's own layout would otherwise bring the frame back. */
+	.embed-block:where(.embed-block--empty:not(.embed-block--editing)) {
 		display: none !important;
 	}
 </style>

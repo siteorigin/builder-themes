@@ -30,16 +30,18 @@
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "",
+			"default": "The Last Ferry, read aloud",
 			"maxLength": 200,
-			"description": "What the recording is, such as an episode’s number and name. Screen readers name the player with it."
+			"description": "What the recording is, such as an episode’s number and name. Screen readers name the player with it.",
+			"sampleDefault": true
 		},
 		"artist": {
 			"type": "string",
 			"label": "Artist or subtitle",
-			"default": "",
+			"default": "The lead essay of Issue 13, read by its author. 41 minutes.",
 			"maxLength": 200,
-			"description": "Who made it, or a line about it, such as the show’s or the album’s name."
+			"description": "Who made it, or a line about it, such as the show’s or the album’s name.",
+			"sampleDefault": true
 		},
 		"audio": {
 			"type": "audio",
