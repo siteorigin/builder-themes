@@ -1,7 +1,8 @@
 <script>
 	/**
-	 * Split hero: the heading, copy and buttons beside a large framed picture from desktop up, the picture taking the
-	 * wider column; stacked on smaller screens with the picture last. The media-start layout puts the picture first.
+	 * Split hero: the heading, copy and buttons beside a large framed picture from desktop up, each spanning whole
+	 * columns of the site's grid (five and seven by default, or the proportions chosen), so its edges meet the sections
+	 * around it; stacked on smaller screens with the picture last. The media-start layout puts the picture first.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -20,6 +21,7 @@
 		image = { src: null, alt: 'A calm, light-filled studio workspace' },
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_proportions = '5-7',
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -35,15 +37,27 @@
 	// yet is left out of the published site, so it does not count.
 	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
+	// The picture's share of the page from desktop up, for the browser to pick its size: its columns of twelve, or
+	// with no copy beside it, the reading width it is capped at.
+	const mediaColumns = $derived({ '6-6': 6, '7-5': 5, '4-8': 8 }[variant_proportions] ?? 7);
+	const sizes = $derived(hasContent ? `(min-width: 1024px) ${Math.round((mediaColumns / 12) * 100)}vw, 100vw` : '(min-width: 1024px) 720px, 100vw');
 </script>
 
 <section
-	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_o?.root, className]}
+	class={[
+		'hero',
+		'so-section',
+		`hero--tone-${variant_tone}`,
+		`hero--layout-${variant_layout}`,
+		`hero--proportions-${variant_proportions}`,
+		so_o?.root,
+		className
+	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__inner', so_o?.container]}>
 		{#if hasContent}
-			<div class="hero__content">
+			<div class={['hero__content', so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element
@@ -66,14 +80,17 @@
 				{/if}
 			</div>
 		{/if}
-		<figure class="hero__figure">
-			<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 54vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+		<figure class={['hero__figure', so_o?.figure]}>
+			<SoImage {image} eager={so_eager} {sizes} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 		</figure>
 	</div>
 </section>
 
 <style>
+	/* The copy's and the picture's columns of the site's grid from desktop up, by the proportions chosen. */
 	.hero {
+		--hero-copy-span: 5;
+		--hero-media-span: 7;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
@@ -86,23 +103,36 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	.hero:where(.hero--proportions-6-6) {
+		--hero-copy-span: 6;
+		--hero-media-span: 6;
+	}
+	.hero:where(.hero--proportions-7-5) {
+		--hero-copy-span: 7;
+		--hero-media-span: 5;
+	}
+	.hero:where(.hero--proportions-4-8) {
+		--hero-copy-span: 4;
+		--hero-media-span: 8;
+	}
 
-	/* The Container part: the copy and the picture, a grid of one column until desktop. */
+	/* The Container part: the copy and the picture, a column on a phone, where a column span means nothing. */
 	.hero__inner {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		align-items: center;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
 
+	/* The Copy part: as wide as its place, whatever the container aligns, until a maximum width narrows it. */
 	.hero__content {
 		display: flex;
 		flex-direction: column;
 		align-items: start;
 		gap: var(--so-space-xs);
+		width: 100%;
 	}
 
 	.hero__eyebrow {
@@ -157,10 +187,24 @@
 		width: 100%;
 	}
 
-	/* The picture sits in a soft frame, a faint tint showing until it loads. An unset one keeps its own ground and ink. */
-	:where(.hero__figure) :global(.hero__media) {
+	/* The Image container part: its width, height and aspect ratio are the picture's, which fills it. */
+	.hero__figure {
+		width: 100%;
+		max-width: 100%;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
+	}
+
+	/* The picture sits in a soft frame, a faint tint showing until it loads. An unset one keeps its own ground and ink.
+	   It takes its container's ratio, fit and focus, so a container sized by height or ratio is filled, and one left
+	   at its picture's own ratio shows the picture whole. */
+	:where(.hero__figure) :global(.hero__media) {
+		width: 100%;
+		height: 100%;
+		min-height: 0;
+		aspect-ratio: inherit;
+		object-fit: inherit;
+		object-position: inherit;
 		border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
 		border-radius: var(--so-radius-lg);
 		box-shadow: var(--so-shadow-md);
@@ -169,7 +213,27 @@
 		background: color-mix(in srgb, currentColor 4%, transparent);
 	}
 
+	/* From tablet up the copy and the picture sit on the site's grid, each across all of it and on a row of its own
+	   until desktop, so a span chosen for either lands on the same columns as the sections around it and they still
+	   stack. */
 	@media (min-width: 768px) {
+		.hero__inner {
+			display: grid;
+			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			align-items: center;
+			column-gap: var(--so-grid-gutter);
+		}
+		.hero__content {
+			grid-row: 1;
+			grid-column: 1 / -1;
+		}
+		.hero__figure {
+			grid-row: 2;
+			grid-column: 1 / -1;
+		}
+		.hero__figure:where(:only-child) {
+			grid-row: 1;
+		}
 		.hero__actions {
 			flex-direction: row;
 			flex-wrap: wrap;
@@ -181,14 +245,16 @@
 		}
 	}
 
-	/* From desktop the copy takes six parts of thirteen, the picture seven: room for a long headline in four lines. */
+	/* From desktop the copy and the picture sit side by side, each across whole columns: five and seven by default, so
+	   their outer and inner edges meet the grid's lines. */
 	@media (min-width: 1024px) {
-		.hero__inner {
-			grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
-			gap: var(--so-space-3xl);
+		.hero__content {
+			grid-row: auto;
+			grid-column: auto / span var(--hero-copy-span);
 		}
-		:where(.hero--layout-media-start) .hero__inner {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+		.hero__figure {
+			grid-row: auto;
+			grid-column: auto / span var(--hero-media-span);
 		}
 		/* With no copy, the picture alone spans the frame at a reading width rather than leaving a column empty. */
 		.hero__figure:where(:only-child) {
