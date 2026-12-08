@@ -14,7 +14,7 @@ import type { ComponentDefinition, InstanceNode, ProjectState } from '@shared/ty
 import { TEXT_LIMITS } from '@shared/text-limits';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
-import { applyOperations } from '@engine/apply';
+import { applyOperations } from '@pipeline/apply';
 import { titleOnlyPage } from '@builder/renderer/src/lib/page-start';
 import { BUNDLED_THEMES, FOUNDATION_PACK, IN_PROGRESS_THEMES, PUBLISHED_THEMES, READY_THEMES } from '@themes/index';
 import { BUILDER_COMPONENTS, BUILDER_PAGE_LAYOUTS, bundledImportProblems, bundledListProblems, releaseProblems, siteThemeProblems } from '../shared/builder-requirements';
@@ -234,11 +234,18 @@ describe('the check of what the Builder asks a site theme for', () => {
 });
 
 describe("the Builder's release checks", () => {
-  it('name a component that reads a --so-* variable its theme does not define, even with a fallback', async () => {
-    const theme = withComponent('content.text', (c) => ({ ...c, source: c.source!.replace('<style>', '<style>\n\t.so-made-up-probe { color: var(--so-made-up, red); }') }));
-    const problems = await releaseProblems(theme, process.cwd());
+  it('name a component that reads a --so-* variable its theme does not define without a fallback, and accept one with', async () => {
+    const reading = (css: string) => withComponent('content.text', (c) => ({ ...c, source: c.source!.replace('<style>', `<style>\n\t.so-made-up-probe { color: ${css}; }`) }));
+    const problems = await releaseProblems(reading('var(--so-made-up)'), process.cwd());
     expect(problems).toHaveLength(1);
     expect(problems[0]).toMatch(/^Text section .* --so-made-up/);
+    expect(await releaseProblems(reading('var(--so-made-up, red)'), process.cwd())).toEqual([]);
+  });
+
+  it('name a site kit that names no site type', async () => {
+    const theme = { ...FOUNDATION_PACK, siteKits: FOUNDATION_PACK.siteKits!.map((k) => (k.id === 'studio' ? { ...k, siteTypes: undefined } : k)) };
+    expect(await releaseProblems(theme, process.cwd())).toEqual(['The Studio site kit (studio) names no site type: give it one or more of SITE_TYPES.']);
+    expect(FOUNDATION_PACK.siteKits!.map((k) => [k.id, k.siteTypes])).toEqual([['business', ['business']], ['studio', ['portfolio']], ['journal', ['publication']]]);
   });
 
   it('name a component whose code reads a property its manifest does not declare', async () => {

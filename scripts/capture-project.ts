@@ -20,7 +20,7 @@ import { build, type Rolldown } from 'vite';
 import type { GraphNode, ProjectState, ResponsiveStyles } from '@shared/types';
 import { createStarterState, type StarterId } from '@catalogue/starters';
 import { resolveRefs } from '@engine/theme-content';
-import { provisionalSamples } from '@engine/site-kits';
+import { provisionalSamples } from '@pipeline/site-kits';
 import { installComponent, makeInstance } from '@engine/install';
 import { STYLES_DIR, generateProject, pageFile, routeId } from '@generator/index';
 import type { ThemePack } from '@catalogue/pack';

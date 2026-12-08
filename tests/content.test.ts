@@ -14,7 +14,7 @@ import type { ThemePack } from '@catalogue/pack';
 import { PAGE_LAYOUT_CATEGORIES } from '@catalogue/content';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState, startersFor } from '@catalogue/starters';
-import { applyOperations } from '@engine/apply';
+import { applyOperations } from '@pipeline/apply';
 import { sampleAssetId } from '@engine/theme-content';
 import { installComponent, makeInstance } from '@engine/install';
 import { unlinkedButtons } from '@generator/checks';
@@ -247,6 +247,12 @@ describe('the Journal kit', () => {
     const entries = Object.values(journal.entries);
     expect(entries.map((e) => e.title).sort()).toEqual(['A reading corner in a square metre', 'Choosing a white that stays white', 'Three questions to ask before you plan a kitchen']);
     expect(entries.every((e) => !e.draft)).toBe(true);
+    // Each post keeps the credit its kit gives it.
+    expect(Object.fromEntries(entries.map((e) => [e.title, e.authors]))).toEqual({
+      'A reading corner in a square metre': [{ credit: 'Hannah Wells' }],
+      'Choosing a white that stays white': [{ credit: 'Sofia Alvarez' }],
+      'Three questions to ask before you plan a kitchen': [{ credit: 'Hannah Wells' }]
+    });
     const home = pageAt(s, '/');
     const hero = instances(s, home.id).find((n) => n.definitionId.endsWith('hero.centered'))!;
     expect(hero.props.primaryLink).toEqual({ type: 'collection', target: 'journal' });

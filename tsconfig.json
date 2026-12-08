@@ -15,6 +15,7 @@
     "paths": {
       "@shared/*": ["./builder/src/shared/*"],
       "@engine/*": ["./builder/src/engine/*"],
+      "@pipeline/*": ["./builder/src/pipeline/*"],
       "@generator/*": ["./builder/src/generator/*"],
       "@catalogue/*": ["./builder/src/catalogue/*"],
       "@agent/*": ["./builder/src/agent/*"],

@@ -8,9 +8,9 @@ import type { ThemePack } from '@catalogue/pack';
 import { catalogueEntries, findTheme } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
 import { resolveRefs } from '@engine/theme-content';
-import { provisionalSamples } from '@engine/site-kits';
+import { provisionalSamples } from '@pipeline/site-kits';
 import { installComponent, makeInstance } from '@engine/install';
-import { defFile } from '@generator/index';
+import { defFile } from '@shared/component-paths';
 import { ADOPTED_COMPONENTS } from '../themes/index';
 import { loadFixtures } from '../shared/fixtures';
 

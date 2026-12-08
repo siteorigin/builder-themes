@@ -14,6 +14,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
     id: 'business',
     name: 'Business',
     description: 'Home, About and Contact pages with shared navigation, ready to make your own.',
+    siteTypes: ['business'],
     tags: ['business', 'studio', 'services', 'small business'],
     siteDescription: DESCRIPTION,
     pages: [

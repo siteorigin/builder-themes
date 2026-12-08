@@ -3,6 +3,7 @@
  * a generated site has, puts the core actions on every ground the way a section does, and says what fails.
  */
 import { describe, expect, it } from 'vitest';
+import { evaluatePairs } from '@shared/contrast';
 import { tokenVar, tokenVarNames } from '@shared/styles';
 import { THEMES } from '@themes/index';
 import { FOUNDATION_TOKENS } from '@themes/foundation/tokens';
@@ -39,7 +40,12 @@ describe('the foundations sheet', () => {
 
   it('measures the contrast pairs and names failing ones, missing core tokens, and escapes what the author wrote', () => {
     const passing = foundationsSheet({ id: 'f', name: 'F', tokens: FOUNDATION_TOKENS, contrastPairs: FOUNDATION_CONTRAST_PAIRS }).body;
-    expect(passing).toContain(`${FOUNDATION_CONTRAST_PAIRS.length} pairs from contrast.ts, none failing`);
+    // The Builder measures every pair but those that only repeat Primary text's (a `currentColor` ink at rest on a plain
+    // ground), so the sheet counts the pairs it measured.
+    const measured = evaluatePairs(FOUNDATION_TOKENS, FOUNDATION_CONTRAST_PAIRS).length;
+    expect(measured).toBeGreaterThan(0);
+    expect(measured).toBeLessThanOrEqual(FOUNDATION_CONTRAST_PAIRS.length);
+    expect(passing).toContain(`${measured} pairs from contrast.ts, none failing`);
     expect(passing).not.toContain('class="fs-fail"');
     expect(passing).not.toContain('Missing core tokens');
 
