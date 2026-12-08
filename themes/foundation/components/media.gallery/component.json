@@ -228,8 +228,10 @@
 			"label": "Grid",
 			"styleControls": [
 				"columns",
+				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
+				"gridAutoColumns",
 				"gap"
 			]
 		},

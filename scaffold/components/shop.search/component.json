@@ -223,8 +223,10 @@
 			"label": "Results grid",
 			"styleControls": [
 				"columns",
+				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
+				"gridAutoColumns",
 				"gap"
 			]
 		},
