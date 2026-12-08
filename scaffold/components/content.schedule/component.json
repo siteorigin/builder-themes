@@ -1,0 +1,284 @@
+{
+	"componentId": "content.schedule",
+	"contractVersion": 1,
+	"name": "Schedule",
+	"description": "An event's running order: each item with its time, a title, optional details and place, grouped under day headings, in the order the author sets.",
+	"category": "content",
+	"tags": [
+		"schedule",
+		"agenda",
+		"itinerary",
+		"timeline",
+		"programme",
+		"program",
+		"running order",
+		"order of the day",
+		"event",
+		"conference",
+		"wedding",
+		"festival",
+		"workshop",
+		"times"
+	],
+	"icon": "calendar-clock",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Schedule",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A sentence on what the schedule covers and where it happens.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Items",
+			"itemLabel": "Item",
+			"fields": {
+				"day": {
+					"type": "string",
+					"label": "Day",
+					"default": "",
+					"description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading."
+				},
+				"time": {
+					"type": "string",
+					"label": "Time or time range",
+					"default": "09:00",
+					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening.",
+					"sampleDefault": true,
+					"required": true
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Item title",
+					"required": true,
+					"sampleDefault": true
+				},
+				"details": {
+					"type": "string",
+					"label": "Details",
+					"default": "",
+					"multiline": true
+				},
+				"place": {
+					"type": "string",
+					"label": "Place",
+					"default": "",
+					"description": "Where it happens, such as a room or a stage. Leave it empty to show none."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"day": "First day",
+					"time": "9:00",
+					"title": "First item",
+					"details": "A sentence or two about the first item.",
+					"place": "First place"
+				},
+				{
+					"id": "item-2",
+					"day": "First day",
+					"time": "10:00–11:00",
+					"title": "Second item",
+					"details": "A sentence or two about the second item.",
+					"place": ""
+				},
+				{
+					"id": "item-3",
+					"day": "First day",
+					"time": "11:30",
+					"title": "Third item",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-4",
+					"day": "Second day",
+					"time": "9:00",
+					"title": "Fourth item",
+					"details": "A sentence or two about the fourth item.",
+					"place": "Second place"
+				},
+				{
+					"id": "item-5",
+					"day": "Second day",
+					"time": "10:00–11:00",
+					"title": "Fifth item",
+					"details": "",
+					"place": ""
+				}
+			],
+			"max": 80,
+			"titleField": "title",
+			"sampleDefault": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.time",
+		"items.title",
+		"items.details",
+		"items.place",
+		"actionLabel"
+	],
+	"outline": {
+		"buttonsOnly": true,
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "primary",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"day": {
+			"nodeId": "day",
+			"label": "Day headings",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Items",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"time": {
+			"nodeId": "time",
+			"label": "Times",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Item titles",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

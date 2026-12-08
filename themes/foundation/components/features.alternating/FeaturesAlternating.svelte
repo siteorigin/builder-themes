@@ -57,7 +57,7 @@
 		{/if}
 		<ul class={['alternating__rows', so_o?.rows]}>
 			{#each items as item (item.id)}
-				<li class="alternating__row">
+				<li class={['alternating__row', item.side === 'start' && 'alternating__row--frame-start']}>
 					<div class="alternating__copy">
 						{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
@@ -66,7 +66,7 @@
 							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
 						{/if}
 					</div>
-					<figure class={['alternating__frame', item.side === 'start' && 'alternating__frame--start']}>
+					<figure class="alternating__frame">
 						<SoImage
 							image={item.image}
 							sizes="(min-width: 1024px) 700px, (min-width: 768px) 100vw, 100vw"
@@ -232,23 +232,36 @@
 		}
 	}
 
-	/* From desktop the copy takes five of twelve columns and the picture seven, on the side the row chose. */
+	/* From desktop the row lies on the site's grid: the copy takes five twelfths of its columns and the picture seven,
+	   on the side the row chose, a grid gutter apart, so both edges fall on the page's grid lines. The first column's
+	   share is rounded to whole columns, never all of them, and the second starts on the line after it, so on any column
+	   count the two fill one row (a one-column site splits in halves). */
 	@media (min-width: 1024px) {
 		.alternating__lead {
 			margin-block-start: var(--so-space-md);
 		}
 		.alternating__row {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-			column-gap: var(--so-space-3xl);
+			--alternating-share: 5;
+			--alternating-columns: max(2, var(--so-grid-columns));
+			--alternating-line: calc(max(1, min(var(--alternating-columns) - 1, var(--alternating-columns) * var(--alternating-share) / 12)) + 1);
+			grid-template-columns: repeat(var(--alternating-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		.alternating__row:where(.alternating__row--frame-start) {
+			--alternating-share: 7;
 		}
 		.alternating__copy {
-			grid-column: span 5 / span 5;
+			grid-column: 1 / var(--alternating-line);
 		}
 		.alternating__frame {
-			grid-column: span 7 / span 7;
+			grid-column: var(--alternating-line) / -1;
 		}
-		.alternating__frame:where(.alternating__frame--start) {
+		:where(.alternating__row--frame-start) > .alternating__frame {
 			order: -1;
+			grid-column: 1 / var(--alternating-line);
+		}
+		:where(.alternating__row--frame-start) > .alternating__copy {
+			grid-column: var(--alternating-line) / -1;
 		}
 	}
 </style>

@@ -287,6 +287,48 @@
       "layout": "sticky-split"
     }
   },
+  "sticky-split-no-intro": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "items": [
+        {
+          "icon": "calendar",
+          "title": "Six-week beginners",
+          "description": "Two hours every Tuesday evening. Centre, throw and trim a set of bowls.",
+          "linkLabel": "Beginners' dates",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/beginners"
+          }
+        },
+        {
+          "icon": "palette",
+          "title": "Glazing day",
+          "description": "One Saturday on colour and finish, for anyone who has thrown before.",
+          "linkLabel": "Glazing day dates",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/glazing"
+          }
+        },
+        {
+          "icon": "users",
+          "title": "Private sessions",
+          "description": "Up to four people, at a time that suits you.",
+          "linkLabel": "Ask about a session",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/private"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "sticky-split"
+    }
+  },
   "rtl": {
     "lang": "ar",
     "props": {

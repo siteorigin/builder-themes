@@ -174,18 +174,18 @@
 	<div class="so-search__inner">
 		{#if hasIntro}
 			<div class="so-search__intro">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="so-search__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-search__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if has(heading)}
-					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class="so-search__heading" id={uid + '-heading'}>{heading}</h1>
-					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class="so-search__heading" id={uid + '-heading'}>{heading}</h3>
-					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class="so-search__heading" id={uid + '-heading'}>{heading}</h4>
-					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class="so-search__heading" id={uid + '-heading'}>{heading}</h5>
-					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class="so-search__heading" id={uid + '-heading'}>{heading}</h6>
-					{:else}<h2 data-so-text={so_text?.('heading')} class="so-search__heading" id={uid + '-heading'}>{heading}</h2>
+					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-search__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
+					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-search__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
+					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-search__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
+					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-search__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
+					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-search__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
+					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-search__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
 					{/if}
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="so-search__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-search__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		<!-- Where the page's scripts never run, the search cannot either: this says so in place of a form that finds
@@ -193,15 +193,15 @@
 		<p class="so-search__unavailable" data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
 		<div class="so-search__body" data-search-ignore>
 			<form class="so-search__form" role="search" aria-labelledby={has(heading) ? uid + '-heading' : undefined} aria-label={has(heading) ? undefined : text().searchLandmark} onsubmit={submit}>
-				<label class="so-search__label" for={uid + '-q'}>{label || text().searchLabel}</label>
+				<label class={['so-search__label', so_o?.label]} for={uid + '-q'}>{label || text().searchLabel}</label>
 				<!-- The magnifier, the query, the clear button and the submit are one shape, as PageSugar's search-query-field. -->
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
-				<div class="so-search__row" onpointerdown={focusQuery}>
+				<div class={['so-search__row', so_o?.field]} onpointerdown={focusQuery}>
 					<svg class="so-search__glass" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.75" /><path d="m10.5 10.5 3 3" /></svg>
 					<input
 						bind:this={input}
 						id={uid + '-q'}
-						class="so-search__input"
+						class={['so-search__input', so_o?.query]}
 						type="search"
 						name="q"
 						autocomplete="off"
@@ -219,7 +219,7 @@
 						></button
 					>{/if}
 					<!-- In a narrow box the label gives way to an arrow, and stays the button's name. -->
-					<button class="so-btn so-btn--primary so-search__button" type="submit"
+					<button class={['so-btn', 'so-btn--primary', 'so-search__button', so_o?.submit]} type="submit"
 						><svg class="so-search__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" /></svg
 						><span class="so-search__button-label">{buttonLabel || text().searchButton}</span></button
 					>

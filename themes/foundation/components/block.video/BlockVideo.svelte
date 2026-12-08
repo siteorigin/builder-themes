@@ -68,7 +68,7 @@
 	}
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
 	   placement's own layout would otherwise bring the box back. */
-	:global(html:not([data-so-editing])) .so-video-block--empty {
+	:global(:where(html:not([data-so-editing]))) .so-video-block--empty {
 		display: none !important;
 	}
 </style>

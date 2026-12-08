@@ -47,7 +47,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"maxWidth"
 			]
 		},
 		"secondary": {
@@ -60,18 +61,19 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"maxWidth"
 			]
 		}
 	},
 	"slots": {
 		"primary": {
 			"label": "Primary",
-			"description": "The first column: on the left, and on top on phones."
+			"description": "The first column, or the second when Primary column says so, and on top on phones."
 		},
 		"secondary": {
 			"label": "Secondary",
-			"description": "The second column: on the right, and underneath on phones."
+			"description": "The other column, and underneath on phones."
 		}
 	},
 	"variantAxes": {
@@ -84,16 +86,16 @@
 					"label": "Equal (1:1)"
 				},
 				"wide-left": {
-					"label": "Wide left (2:1)"
+					"label": "First column wider (2:1)"
 				},
 				"wide-right": {
-					"label": "Wide right (1:2)"
+					"label": "Second column wider (1:2)"
 				},
 				"wider-left": {
-					"label": "Wider left (3:2)"
+					"label": "First column a little wider (3:2)"
 				},
 				"wider-right": {
-					"label": "Wider right (2:3)"
+					"label": "Second column a little wider (2:3)"
 				}
 			}
 		},
@@ -136,6 +138,19 @@
 				},
 				"pin-secondary": {
 					"label": "Stays in view (sticky)"
+				}
+			}
+		},
+		"side": {
+			"label": "Primary column",
+			"prop": "variant_side",
+			"default": "start",
+			"options": {
+				"start": {
+					"label": "First on wide screens"
+				},
+				"end": {
+					"label": "Second on wide screens"
 				}
 			}
 		}

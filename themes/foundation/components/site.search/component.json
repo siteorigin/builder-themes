@@ -159,7 +159,74 @@
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Search section"
+			"label": "Search section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Search box label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"field": {
+			"nodeId": "field",
+			"label": "Search box",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"query": {
+			"nodeId": "query",
+			"label": "Search text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"submit": {
+			"nodeId": "submit",
+			"label": "Search button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius"
+			]
 		}
 	},
 	"variantAxes": {

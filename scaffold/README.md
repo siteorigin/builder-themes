@@ -26,7 +26,8 @@ keeping the contract or changing it deliberately, and writes its own defaults, f
 ## Writing a template
 
 - **The contract is Foundation's.** A template's manifest matches Foundation's in everything but default copy, help
-  text, examples, description and its outline's nodes; `tests/scaffold.test.ts` holds every template to it, so a
+  text, examples, description, its outline's nodes, and its paint model and clipped pictures (which describe Foundation's
+  own markup and stylesheet); `tests/scaffold.test.ts` holds every template to it, so a
   change to a Foundation contract changes its template in the same pull request.
 - **Props.** Every property is taken from `$props()` with its manifest default (an empty list as `[]`, links as
   `null`, images as `{ src: null, alt: '' }`; a list whose manifest default has items takes none, as the Builder's code
@@ -49,7 +50,10 @@ keeping the contract or changing it deliberately, and writes its own defaults, f
   light ground's unless it is inverse or brand), even inside a darker section, so a template paints each tone's ground
   itself, and nothing more: one rule a tone option, `:where(.<block>--tone-<option>)` with `background-color` and
   `color` from the core tokens: default on `color.background`, card on `color.surface`, muted and light on
-  `color.surface-alt` (all with `color.text`), inverse and brand on their own colours. A plain card paints no surface
+  `color.surface-alt` (all with `color.text`), inverse and brand on their own colours. The one other rule a template
+  may have is the contract's: a block with nothing to load (Compact map, video, embed) marks its root
+  `<block>--empty` and hides it outside Edit, `:global(:where(html:not([data-so-editing]))) .<block>--empty` with
+  `display: none !important`. A plain card paints no surface
   of its own, so it takes no `so-surface` either; a redesign that paints one adds it.
 - **Runtime only.** Links and buttons through `SoLink`, pictures `SoImage`, rich text `SoRichText`, tables `SoTable`,
   icons `SoIcon`; the forms, search and store through the runtime as Foundation's do. Nothing from another theme.

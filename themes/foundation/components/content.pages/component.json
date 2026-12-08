@@ -235,8 +235,10 @@
 			"label": "Card grid",
 			"styleControls": [
 				"columns",
+				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
+				"gridAutoColumns",
 				"gap"
 			]
 		},

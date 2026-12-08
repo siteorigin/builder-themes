@@ -1,8 +1,9 @@
 <script>
 	/**
 	 * Screenshot hero: the heading beside its copy and buttons from desktop up, over a wide picture of the product in a
-	 * window frame (a bar of three dots and a title), with a caption beneath. The centred layout stacks the introduction
-	 * in the middle; the plain frame leaves out the window's bar.
+	 * window frame (a bar of three dots and a title), with a caption beneath. The heading and the copy each span whole
+	 * columns of the site's grid (seven and five by default, or the proportions chosen), so their edges meet the sections
+	 * around it. The centred layout stacks the introduction in the middle; the plain frame leaves out the window's bar.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -24,6 +25,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
+		variant_proportions = '7-5',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -45,6 +47,7 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
+		`hero--proportions-${variant_proportions}`,
 		so_o?.root,
 		className
 	]}
@@ -52,7 +55,7 @@
 >
 	<div class={['hero__inner', so_o?.container]}>
 		{#if hasTitle || hasCopy}
-			<div class="hero__intro">
+			<div class={['hero__intro', so_o?.content]}>
 				{#if hasTitle}
 					<div class="hero__title">
 						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -83,7 +86,7 @@
 				{/if}
 			</div>
 		{/if}
-		<figure class="hero__figure">
+		<figure class={['hero__figure', so_o?.figure]}>
 			<div class={['hero__frame', so_o?.frame]}>
 				{#if variant_frame === 'window'}
 					<div class="hero__chrome">
@@ -103,7 +106,10 @@
 </section>
 
 <style>
+	/* The heading's and the copy's columns of the site's grid from desktop up, by the proportions chosen. */
 	.hero {
+		--hero-title-span: 7;
+		--hero-copy-span: 5;
 		padding-block: clamp(4.5rem, 3rem + 5vw, 8rem);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
@@ -116,7 +122,21 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	.hero:where(.hero--proportions-6-6) {
+		--hero-title-span: 6;
+		--hero-copy-span: 6;
+	}
+	.hero:where(.hero--proportions-5-7) {
+		--hero-title-span: 5;
+		--hero-copy-span: 7;
+	}
+	.hero:where(.hero--proportions-4-8) {
+		--hero-title-span: 4;
+		--hero-copy-span: 8;
+	}
 
+	/* The Container part: the introduction over the screenshot, a column on a phone, where a column span means
+	   nothing. */
 	.hero__inner {
 		display: flex;
 		flex-direction: column;
@@ -126,11 +146,13 @@
 		margin-inline: auto;
 	}
 
-	/* The introduction: the title over the copy on a phone, side by side from desktop up. */
+	/* The Introduction part: the title over the copy on a phone, side by side from desktop up; as wide as its place,
+	   whatever the container aligns, until a maximum width narrows it. */
 	.hero__intro {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
+		width: 100%;
 	}
 
 	.hero__title {
@@ -212,16 +234,26 @@
 		width: 100%;
 	}
 
+	/* The Screenshot part: the window and its caption. Given a height or an aspect ratio, the window's bar and the
+	   caption keep theirs and the picture fills the rest, at the fit and focus chosen here. */
 	.hero__figure {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
+		width: 100%;
+		max-width: 100%;
+		min-height: 0;
+		object-fit: cover;
 	}
 
 	/* A light window, whatever the section's tone: the picture of the product sits on the page it would sit on. */
 	.hero__frame {
 		display: flex;
+		flex: 1 1 auto;
 		flex-direction: column;
+		min-height: 0;
+		object-fit: inherit;
+		object-position: inherit;
 		overflow: clip;
 		border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
 		border-radius: var(--so-radius-lg);
@@ -233,6 +265,7 @@
 	/* The window's bar: the dots at the start, the title centred, an empty column of the dots' width at the end. */
 	.hero__chrome {
 		display: grid;
+		flex: none;
 		grid-template-columns: 2.25rem minmax(0, 1fr) 2.25rem;
 		align-items: center;
 		gap: var(--so-space-xs);
@@ -267,9 +300,12 @@
 	}
 
 	:where(.hero__frame) :global(.hero__media) {
+		flex: 1 1 auto;
 		width: 100%;
+		min-height: 0;
 		aspect-ratio: 4 / 3;
-		object-fit: cover;
+		object-fit: inherit;
+		object-position: inherit;
 	}
 	/* A faint tint until the screenshot loads; an unset one keeps the theme's own ground and ink. */
 	:where(.hero__frame) :global(.hero__media:where(:not(.so-img--placeholder))) {
@@ -277,6 +313,7 @@
 	}
 
 	.hero__caption {
+		flex: none;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -290,7 +327,26 @@
 		opacity: 0.78;
 	}
 
+	/* From tablet up the introduction and the screenshot sit on the site's grid, each across all of it and on a row of
+	   its own until desktop, so a span chosen for either lands on the same columns as the sections around it and they
+	   still stack. */
 	@media (min-width: 768px) {
+		.hero__inner {
+			display: grid;
+			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		.hero__intro {
+			grid-row: 1;
+			grid-column: 1 / -1;
+		}
+		.hero__figure {
+			grid-row: 2;
+			grid-column: 1 / -1;
+		}
+		.hero__figure:where(:only-child) {
+			grid-row: 1;
+		}
 		.hero__actions {
 			flex-direction: row;
 			flex-wrap: wrap;
@@ -320,18 +376,32 @@
 		}
 	}
 
-	/* From desktop the title takes seven columns of twelve and the copy five, both resting on the same line. */
+	/* From desktop the introduction lays out on the site's columns too: the title across seven and the copy across five
+	   by default, both resting on the same line. Centred, or with only one of them, it takes the whole width. */
 	@media (min-width: 1024px) {
 		.hero__inner {
-			gap: var(--so-space-3xl);
+			row-gap: var(--so-space-3xl);
+		}
+		.hero__intro,
+		.hero__figure {
+			grid-row: auto;
 		}
 		.hero__intro {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
 			align-items: end;
-			column-gap: var(--so-space-3xl);
+			column-gap: var(--so-grid-gutter);
 		}
-		:where(.hero--layout-centered) .hero__intro {
-			grid-template-columns: minmax(0, 1fr);
+		.hero__title {
+			grid-column: auto / span var(--hero-title-span);
+		}
+		.hero__copy {
+			grid-column: auto / span var(--hero-copy-span);
+		}
+		:where(.hero--layout-centered) .hero__title,
+		:where(.hero--layout-centered) .hero__copy,
+		.hero__title:where(:only-child),
+		.hero__copy:where(:only-child) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

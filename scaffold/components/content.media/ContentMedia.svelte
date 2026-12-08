@@ -45,27 +45,29 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if variant_layout !== 'media-end'}{@render picture()}{/if}
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
-	{/if}
-	{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
-	{#if has(points)}
-		<ul class={['media__points', so_o?.points]}>
-			{#each points as point (point.id)}
-				<li class="media__point">
-					<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
-					<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
-				</li>
-			{/each}
-		</ul>
-	{/if}
-	{#if has(actionLabel)}
-		<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
-	{/if}
-	{#if has(linkLabel)}
-		<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
-	{/if}
+	<div class={['media__content', so_o?.content]}>
+		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+		{#if has(heading)}
+			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
+		{/if}
+		{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+		{#if has(points)}
+			<ul class={['media__points', so_o?.points]}>
+				{#each points as point (point.id)}
+					<li class="media__point">
+						<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
+						<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+		{#if has(actionLabel)}
+			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+		{/if}
+		{#if has(linkLabel)}
+			<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+		{/if}
+	</div>
 	{#if variant_layout === 'media-end'}{@render picture()}{/if}
 </section>
 

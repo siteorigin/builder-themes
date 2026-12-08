@@ -1,5 +1,5 @@
 /** Every text style the themes define, whose metrics the base stylesheet adjusts for other scripts. */
-const TEXT_STYLES = ['display', 'h1', 'h2', 'h3', 'lead', 'body', 'small', 'eyebrow', 'stat'];
+const TEXT_STYLES = ['display', 'h1', 'h2', 'h3', 'h4', 'lead', 'body', 'small', 'eyebrow', 'stat'];
 /** A class ending in `suffix` anywhere in an element's class list (a component's scoped class may follow it). */
 const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '])`;
 
@@ -18,19 +18,26 @@ const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '
 const SURFACES = `:where(
   [class*='--tone-'], .so-surface,
   .so-form, .so-overlay
-) { --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; --so-table-pin-fill: initial; }
+) {
+  --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; --so-table-pin-fill: initial;
+  --so-surface-ink-secondary: initial; --so-surface-ink-secondary-edge: initial;
+}
 :where(${ends('--tone-muted')}) { --so-table-pin-fill: var(--so-color-surface-alt); }
 :where(${ends('--tone-inverse')}) {
   --so-surface-ink: var(--so-color-on-inverse);
   --so-surface-ink-text: var(--so-color-inverse);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
   --so-table-pin-fill: var(--so-color-inverse);
+  --so-surface-ink-secondary: currentColor;
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 }
 :where(${ends('--tone-brand')}) {
   --so-surface-ink: var(--so-color-on-brand);
   --so-surface-ink-text: var(--so-color-brand-strong);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
   --so-table-pin-fill: var(--so-color-brand);
+  --so-surface-ink-secondary: currentColor;
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 }`;
 
 
@@ -157,7 +164,7 @@ ${SURFACES}
 .so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 .so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
-.so-rich h4 { font-size: 1.05em; font-weight: 600; }
+.so-rich h4 { font-family: var(--so-text-h4-family); font-size: var(--so-text-h4-size); line-height: var(--so-text-h4-line-height); font-weight: var(--so-text-h4-weight); letter-spacing: var(--so-text-h4-tracking); text-transform: var(--so-text-h4-transform); }
 .so-rich blockquote { padding-inline-start: 1em; border-inline-start: 3px solid color-mix(in srgb, currentColor 28%, transparent); }
 .so-rich--number { padding-inline-start: 1.5em; list-style: decimal; display: grid; gap: 0.65em; }
 .so-rich--number > * + * { margin-top: 0; }
@@ -260,6 +267,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 }
 
 .so-btn {
+  /* None of a secondary button's heavier edge to give, unless it is one: never inherited from a button around it. */
+  --so-btn-edge-give: 0px;
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
   min-height: 46px; padding: 0.7em 1.35em;
   border: 1px solid transparent; border-radius: var(--so-radius-button);
@@ -286,8 +295,20 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong)); box-shadow: var(--so-shadow-sm);
 }
 :is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
-/* Strong enough to read as the button's edge (about 3:1 against the page), quieter than the label. */
-.so-btn--secondary { border-color: color-mix(in srgb, currentColor 52%, transparent); }
+/* Site styles > Buttons: the secondary button's text, edge and edge width. Untouched, its text is the text around it and
+   its edge a softer shade of that (about 3:1 against the page), quieter than the label. On a dark or brand ground the
+   colours drawn on it (--so-surface-ink-secondary and its edge) follow the text there instead, so a colour chosen for
+   the light page never goes unread. Inspector colours (--so-btn-fg) win over both. A heavier edge takes its extra width
+   out of the padding (--so-btn-edge-give, which a component with padding of its own subtracts too, and a secondary
+   button drawn filled sets to 0px), so the button stays the size of a primary one beside it. Without the site's
+   stylesheet of styles, it is drawn as these styles' defaults draw it. */
+.so-btn--secondary {
+  --so-btn-edge-give: calc(var(--so-space-button-secondary-edge, 1px) - 1px);
+  color: var(--so-btn-fg, var(--so-surface-ink-secondary, var(--so-color-button-secondary, currentColor)));
+  border-width: var(--so-space-button-secondary-edge, 1px);
+  border-color: var(--so-surface-ink-secondary-edge, var(--so-color-button-secondary-edge, color-mix(in srgb, currentColor 52%, transparent)));
+  padding: max(0px, calc(0.7em - var(--so-btn-edge-give))) max(0px, calc(1.35em - var(--so-btn-edge-give)));
+}
 /* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. */
 :is(a, button).so-btn--secondary:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }

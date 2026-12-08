@@ -3,8 +3,12 @@
 	 * Footer, plain: the site's name, its tagline and social links, then up to four columns of page links, each under
 	 * its heading (a link shows in the column its Column names), and the contact details under theirs, then the
 	 * copyright and the policy links. With One row, every page link is in one list, in list order, with no column
-	 * headings or contact details. A link to the page being shown is marked as the current page. It keeps the contract
+	 * headings or contact details. A Signup form in the Newsletter sign-up slot comes before the small print. A link to
+	 * the page being shown is marked as the current page. It keeps the contract
 	 * and carries no design: redesign it in the theme's own language.
+	 *
+	 * With Show logo, the logo (the footer's own, or else the shared header's, which the editor hands it) stands before
+	 * the name, decorative beside it; with Show site name off the name is still there for screen readers.
 	 *
 	 * The footer is on every page, so search services that index the site leave it out (data-search-ignore).
 	 *
@@ -15,10 +19,14 @@
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		siteName = 'Site name',
+		showLogo = false,
+		logo = null,
+		showSiteName = true,
 		tagline = 'A line about what this site is for.',
 		linksHeading = 'Explore',
 		links2Heading = '',
@@ -30,6 +38,7 @@
 		copyright = `© ${new Date().getFullYear()} Site name. All rights reserved.`,
 		legal = [],
 		social = [],
+		slot_newsletter = undefined,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -61,10 +70,13 @@
 		const columnOf = (item) => (all.some((c) => c.key === item.column) ? item.column : '1');
 		return all.map((c) => ({ ...c, items: items.filter((item) => columnOf(item) === c.key) })).filter((c) => c.items.length);
 	});
+	const logoShown = $derived(!!showLogo && !!logo?.src);
+	const named = $derived(has(siteName));
 </script>
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
-	<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
+	{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class="footer__logo" sizes="160px" />{/if}
+	<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
 	{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
 	{#if has(social)}
 		<ul class="footer__social">
@@ -102,6 +114,7 @@
 			{/each}
 		</ul>
 	{/if}
+	{@render slot_newsletter?.()}
 	<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
 	{#if has(legal)}
 		<ul class="footer__legal">

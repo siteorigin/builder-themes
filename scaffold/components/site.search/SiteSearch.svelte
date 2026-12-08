@@ -173,18 +173,18 @@
 	class={['site-search', 'so-section', `site-search--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="site-search__eyebrow">{eyebrow}</p>{/if}
+	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['site-search__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 	<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 	{#if has(heading)}
-		{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</h1>
-		{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</h3>
-		{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</h4>
-		{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</h5>
-		{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</h6>
-		{:else}<h2 data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</h2>
+		{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h1>
+		{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h3>
+		{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h4>
+		{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h5>
+		{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h6>
+		{:else}<h2 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h2>
 		{/if}
 	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="site-search__lead">{lead}</p>{/if}
+	{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['site-search__lead', so_o?.lead]}>{lead}</p>{/if}
 	<!-- Shown where the page's scripts never run, and gone once they start, so it never prints from a working page. -->
 	{#if !live}
 		<p class={['site-search__unavailable', 'so-state-off']} data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
@@ -197,11 +197,11 @@
 		data-search-ignore
 		onsubmit={submit}
 	>
-		<label class="site-search__label" for={uid + '-q'}>{label || text().searchLabel}</label>
+		<label class={['site-search__label', so_o?.label]} for={uid + '-q'}>{label || text().searchLabel}</label>
 		<input
 			bind:this={input}
 			id={uid + '-q'}
-			class="site-search__input"
+			class={['site-search__input', so_o?.field, so_o?.query]}
 			type="search"
 			name="q"
 			autocomplete="off"
@@ -216,7 +216,7 @@
 		{#if query}
 			<button class="site-search__clear" type="button" onclick={clear}>{String(clearLabel ?? '').trim() || text().searchClear}</button>
 		{/if}
-		<button class="so-btn so-btn--primary site-search__button" type="submit">{buttonLabel || text().searchButton}</button>
+		<button class={['so-btn', 'so-btn--primary', 'site-search__button', so_o?.submit]} type="submit">{buttonLabel || text().searchButton}</button>
 	</form>
 	<!-- Stays in the page while it is empty, so screen readers announce what it says next. -->
 	<p class="site-search__status" id={uid + '-status'} role="status" data-search-ignore>{message}{#if status === 'done' && found}{#each outcome as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}{#if found.total === 0}{' '}{noResultsMessage || text().searchAdvice}{/if}{/if}</p>

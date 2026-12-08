@@ -296,8 +296,10 @@
 			"styleControls": [
 				"gap",
 				"columns",
+				"gridTemplateRows",
 				"gridAutoFlow",
-				"gridAutoRows"
+				"gridAutoRows",
+				"gridAutoColumns"
 			]
 		},
 		"method": {

@@ -6,17 +6,24 @@
  * styles. Anything else it reads from a theme it reads with a fallback (`var(--so-x, <fallback>)`), or declares
  * itself. `tests/portability.test.ts` holds every theme and every component to this.
  *
- * The token list is the Builder's. The classes were taken from Foundation, the first theme: every class its base
- * stylesheet defines (each one either drawn by the Builder's runtime or relied on by a component). A change here is a
- * change to every theme.
+ * The token list is the Builder's, and the site grid's tokens until the Builder lists them too. The classes were taken
+ * from Foundation, the first theme: every class its base stylesheet defines (each one either drawn by the Builder's
+ * runtime or relied on by a component). A change here is a change to every theme.
  */
-import { CORE_TOKEN_IDS } from '@catalogue/pack';
+import { CORE_TOKEN_IDS as BUILDER_CORE_TOKEN_IDS } from '@catalogue/pack';
 
 /**
- * The tokens every theme defines (the Builder's own list, `CORE_TOKEN_IDS` in its catalogue/pack.ts). Components may
- * read any of them without a fallback.
+ * The site grid (siteorigin/builder#4894): its column count and the gutter between columns, which sections and the
+ * Builder's column grid share. Every theme defines them here first; once the pinned Builder lists them in its own
+ * `CORE_TOKEN_IDS`, this list can go.
  */
-export { CORE_TOKEN_IDS };
+export const SITE_GRID_TOKEN_IDS = ['grid.columns', 'grid.gutter'] as const;
+
+/**
+ * The tokens every theme defines: the Builder's own list (`CORE_TOKEN_IDS` in its catalogue/pack.ts) and the site
+ * grid's, each once. Components may read any of them without a fallback.
+ */
+export const CORE_TOKEN_IDS: readonly string[] = [...new Set([...BUILDER_CORE_TOKEN_IDS, ...SITE_GRID_TOKEN_IDS])];
 
 export type CoreTokenId = (typeof CORE_TOKEN_IDS)[number];
 

@@ -76,6 +76,56 @@
       "layout": "media-end"
     }
   },
+  "sized": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            {
+              "text": "happily leave behind",
+              "strong": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "image": {
+        "assetId": "@media:studio",
+        "alt": "Material samples and drawings spread across a studio table"
+      },
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    },
+    "overrides": {
+      "frame": {
+        "base": {
+          "columnSpan": "6"
+        }
+      },
+      "media": {
+        "base": {
+          "aspectRatio": "1/1"
+        }
+      },
+      "content": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      }
+    }
+  },
   "clinic": {
     "props": {
       "eyebrow": "Emergency appointments",

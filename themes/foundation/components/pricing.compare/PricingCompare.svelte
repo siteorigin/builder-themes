@@ -373,6 +373,8 @@
 		--so-btn-bg: var(--so-surface-ink, var(--so-color-brand));
 		--so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
 		--so-btn-bg-hover: initial;
+		/* Filled, with a hairline edge: none of a secondary button's heavier edge to take out of its padding. */
+		--so-btn-edge-give: 0px;
 		border: 1px solid transparent;
 		color: var(--so-surface-ink-text, var(--so-color-on-brand));
 	}
@@ -520,7 +522,7 @@
 		}
 		/* The cell's class outweighs the base stylesheet's button padding, whichever loads first. */
 		:where(.compare--four-plans) .compare__action-cell :global(:where(.compare__action)) {
-			padding-inline: 0.75em;
+			padding-inline: max(0px, calc(0.75em - var(--so-btn-edge-give, 0px)));
 		}
 		.compare__price {
 			font-family: var(--so-font-display);

@@ -20,6 +20,22 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
   { id: 'color.focus', label: 'Keyboard focus outline', group: 'color', value: '#2f6fed' },
   { id: 'color.error', label: 'Errors', group: 'color', value: '#b3261e' },
   { id: 'color.error-on-inverse', label: 'Errors on dark sections', group: 'color', value: '#ff8a80' },
+  // The secondary (outlined) button: its text follows the text around it, and its edge is a softer shade of that text,
+  // until a site gives them colours of their own. On dark and brand grounds it always follows the text there.
+  {
+    id: 'color.button-secondary',
+    label: 'Secondary button',
+    group: 'color',
+    value: 'currentColor',
+    description: 'The text of every secondary (outlined) button. Follows the text around it until it is given a color.'
+  },
+  {
+    id: 'color.button-secondary-edge',
+    label: 'Secondary button edge',
+    group: 'color',
+    value: 'color-mix(in srgb, currentColor 52%, transparent)',
+    description: "The edge of every secondary button. A softer shade of the button's text until it is given a color."
+  },
 
   // Font families
   { id: 'font.body', label: 'Body font', group: 'font', value: "'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif" },
@@ -30,6 +46,14 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
   { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.5rem + 2.8vw, 3.6rem)', lineHeight: '1.08', weight: 480, tracking: '-0.02em' } },
   { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.85rem, 1.35rem + 1.7vw, 2.7rem)', lineHeight: '1.12', weight: 480, tracking: '-0.015em' } },
   { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: body, size: '1.2rem', lineHeight: '1.35', weight: 600, tracking: '-0.01em' } },
+  // A subheading inside text (posts, text blocks): a step above the text around it, so its size is in em, and its
+  // font, leading, spacing and case are the surrounding text's until a site sets its own.
+  {
+    id: 'text.h4',
+    label: 'Heading 4',
+    group: 'text',
+    value: { family: 'inherit', size: '1.05em', lineHeight: 'inherit', weight: 600, tracking: 'inherit', transform: 'inherit' }
+  },
   { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.08rem, 1rem + 0.35vw, 1.25rem)', lineHeight: '1.6', weight: 400, tracking: '-0.005em' } },
   { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1rem', lineHeight: '1.625', weight: 400, tracking: '-0.011em' } },
   { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '0.875rem', lineHeight: '1.5', weight: 400, tracking: '0em' } },
@@ -59,6 +83,25 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
   { id: 'container.content', label: 'Content width', group: 'container', value: '1200px' },
   { id: 'container.gutter', label: 'Page gutter', group: 'container', value: 'clamp(1.25rem, 0.8rem + 2.4vw, 2.5rem)' },
 
+  // The site grid: the columns and the space between them that sections lay out on and the Builder's column grid
+  // shows. The Builder has no group of its own for them yet, so the count sits with the page widths and the gutter
+  // with the spacing sizes (docs/builder-gaps.md). The count is the desktop one: a section that lays out on it narrows
+  // it on tablet and phone itself, so no breakpoint rule ever overrides a site's own count.
+  {
+    id: 'grid.columns',
+    label: 'Grid columns',
+    group: 'container',
+    value: '12',
+    description: 'How many columns sections lay out on at desktop width. Sections use fewer on tablets and phones.'
+  },
+  {
+    id: 'grid.gutter',
+    label: 'Grid gutter',
+    group: 'space',
+    value: { token: 'space.lg' },
+    description: 'The space between grid columns. Follows Large spacing until it is given a value of its own.'
+  },
+
   // Radii
   { id: 'radius.sm', label: 'Small', group: 'radius', value: '6px' },
   { id: 'radius.md', label: 'Medium', group: 'radius', value: '12px' },
@@ -70,6 +113,13 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
     group: 'radius',
     value: { token: 'radius.pill' },
     description: 'The corners of every button the theme draws. Follows Pill until it is given a value of its own.'
+  },
+  {
+    id: 'space.button-secondary-edge',
+    label: 'Secondary button edge width',
+    group: 'space',
+    value: '1px',
+    description: 'How thick the edge of every secondary button is. The button keeps its size: its padding gives way.'
   },
 
   // Borders and shadows

@@ -1,25 +1,30 @@
 # SiteOrigin Builder themes
 
 The themes for [SiteOrigin Builder](https://github.com/siteorigin/builder): their components, and the tooling for
-making components and themes. Private repository. Every theme is authored here and built into the release files the
-app loads.
+making components and themes. Every theme is authored here and built into the release files the app loads.
 
 ## Themes
 
-SiteOrigin Builder sells themes. A theme is a big, coherent starting point: a set of components, page layouts,
+SiteOrigin Builder offers themes. A theme is a big, coherent starting point: a set of components, page layouts,
 patterns, complete demo websites (site kits), style variations, collection layouts and sample media, all in one design
 language. It is not a cage: a site can place a component from **any installed theme**, so every theme's components
 keep to the theme contract (below) and render on any other theme's site. Moving a site to an unrelated theme is a
 Redesign (a new project from one of that theme's kits, carrying the content over), not a remapping of components.
 
-- **Bundled themes** are free, open source (MIT-0) and ship inside the app: Foundation now, more later. They are
-  listed in `themes/bundled.ts` (`BUNDLED_THEMES`), with `foundation-alt`, the development fixture that keeps theme
-  switching tested. The Builder's `npm run build:packs` imports that file, and only that file, and commits the
-  releases it builds into the public Builder repository ("Bringing a theme into the Builder", below).
-- **Private themes** are the paid ones. They stay in this repository, are listed in `themes/index.ts`
-  (`PRIVATE_THEMES`), and will be built and signed separately; nothing about them reaches the Builder repository.
-- `themes/index.ts` exports `THEMES`: every theme, bundled then private. This repository's build, scripts and tests
-  use it.
+Every theme is in one of three states:
+
+- **Bundled**: Foundation, open source (MIT-0) and shipped inside the app, listed in `themes/bundled.ts`
+  (`BUNDLED_THEMES`) with `foundation-alt`, the development fixture that keeps theme switching tested. The Builder's
+  `npm run build:packs` imports that file, and only that file, and commits the releases it builds into the Builder
+  repository ("Bundled themes in the Builder", below). No other theme is bundled.
+- **Published**: a finished theme, listed in `PUBLISHED_THEMES` (`themes/index.ts`). CI builds it, signs its
+  `pack.json` with SiteOrigin's release key and packs it as a `.sopack`, which the Builder installs from its theme
+  catalogue ("Publishing a theme", below). Nothing about it is committed to the Builder repository.
+- **In progress**: a theme still being made, listed in `IN_PROGRESS_THEMES` (`themes/index.ts`). It is built and
+  tested here like the others, and never published.
+
+`themes/index.ts` exports `THEMES`: every theme, bundled, then published, then in progress. This repository's build,
+scripts and tests use it.
 
 ## How this repository relates to the Builder
 
@@ -46,8 +51,8 @@ Redesign (a new project from one of that theme's kits, carrying the content over
 
 ```
 themes/
-  bundled.ts            BUNDLED_THEMES: the free themes the Builder ships
-  index.ts              THEMES: bundled, then PRIVATE_THEMES; READY_PRIVATE_THEME_IDS, the private ones ready to ship
+  bundled.ts            BUNDLED_THEMES: Foundation and its fixture, which the Builder ships
+  index.ts              THEMES: bundled, then PUBLISHED_THEMES, then IN_PROGRESS_THEMES
   <theme>/
     index.ts            the theme's AuthoredPack (<THEME>_PACK)
     pack.ts             identity, licence, tokens, contrast pairs, base CSS, fonts, AI profile
@@ -80,9 +85,9 @@ docs/
 - `shared/` holds what the themes' build and this repository's tooling share: the theme contract
   (`core-contract.ts`) and its checks (`portability.ts`), what the Builder requires of a theme it ships
   (`builder-requirements.ts`), the design lint (`design-lint.ts`), the component folder loader (`components.ts`),
-  fixture lookup (`fixtures.ts`), the release build (`release.ts`, `build.ts`), the scaffolding (`scaffold.ts`) and
-  the foundations sheet (`foundations-sheet.ts`). Nothing in it reaches a release except through a theme's own
-  definitions.
+  fixture lookup (`fixtures.ts`), the release build (`release.ts`, `build.ts`), a published theme's signed `.sopack`
+  (`sopack.ts`), the scaffolding (`scaffold.ts`) and the foundations sheet (`foundations-sheet.ts`). Nothing in it
+  reaches a release except through a theme's own definitions.
 - `scaffold/components/` holds one plain template for each of Foundation's component IDs (`scaffold/README.md`):
   Foundation's contract with neutral sample text and a rendering with no design, which `npm run new-theme` copies
   into a new theme to be redesigned. `tests/scaffold.test.ts` holds each to Foundation's contract, so a change to a
@@ -106,8 +111,9 @@ docs/
 So that any theme's component renders on any theme's site, `shared/core-contract.ts` fixes what every theme provides
 and what every component may rely on:
 
-- **Core tokens** (`CORE_TOKEN_IDS`, the Builder's list in `catalogue/pack.ts`): the 49 tokens Foundation defines,
-  from `color.background` to `shadow.lg`. Every theme defines all of them; it may define more.
+- **Core tokens** (`CORE_TOKEN_IDS`): the Builder's list in `catalogue/pack.ts` (49 tokens, from `color.background`
+  to `shadow.lg`) and the site grid's `grid.columns` and `grid.gutter` (`SITE_GRID_TOKEN_IDS`, until the Builder lists
+  them), all of which Foundation defines. Every theme defines all of them; it may define more.
 - **Core classes** (`CORE_CLASSES`): the classes every theme's base stylesheet styles: buttons (`so-btn`,
   `so-btn--primary|secondary|light|text`), links (`so-link`, `so-plain-link`, `so-link__icon*`, `so-card-link`),
   section hooks (`so-section`, `so-surface`, `so-container`, `so-divider`), rich text (`so-rich*`), state and
@@ -140,8 +146,10 @@ npm run showcase                       # a whole site from a theme (Foundation b
 npm run showcase -- --mix foundation,<theme>   # plus a Mixed page: those themes' sections between the site theme's own
 node scripts/shoot-showcase.mjs <dir>  # every page of the built showcase at 360 and 1280 px
 npm run foundations -- --theme <id>    # a theme's foundations sheet: tokens, contrast, type, core actions on each ground
-npm run new-theme -- <id> "<Name>"     # a new private theme, registered in themes/index.ts
+npm run new-theme -- <id> "<Name>"     # a new theme, in progress, registered in themes/index.ts
 npm run new-component -- <theme> <componentId>   # a component stub in a theme
+npm run sopack                         # every published theme's signed .sopack and catalogue screenshots, in dist/sopack/
+npm run sopack -- --smoke --reproducible   # the same on Foundation under another ID, built twice and compared
 npm run typecheck
 npm test
 ```
@@ -153,7 +161,8 @@ records that commit in its `resources/packs.lock.json`.
 CI (`.github/workflows/ci.yml`) runs `npm run typecheck`, `npm test` and `npm run build:fast` on every push to a pull
 request, as one check, `Check`, on Linux and Node 24. It fetches only the `builder` submodule and uses no secrets. A red
 run names the theme, and the component when one is at fault: tests carry them in their names, and the build reports
-each failing theme and keeps building the rest.
+each failing theme and keeps building the rest. `.github/workflows/sopack.yml` builds every published theme's signed
+`.sopack` ("Publishing a theme", below).
 
 ## Making a theme
 
@@ -164,9 +173,9 @@ time. By hand:
 1. `npm run new-theme -- <id> "<Name>"` creates `themes/<id>/` from Foundation's tokens, base stylesheet, contrast
    pairs and fonts (so it meets the contract from its first build), every one of Foundation's component IDs from its
    plain template in `scaffold/components/` (so the Builder's features that look components up by ID work on it), and
-   its content, defaults and assistant examples wired into the pack, all empty, and adds it to `PRIVATE_THEMES`
-   (MIT-0 unless `--license` says otherwise). It builds, captures and passes `npm test` as it stands. A theme is
-   private until it is moved into `BUNDLED_THEMES` (below).
+   its content, defaults and assistant examples wired into the pack, all empty, and adds it to `IN_PROGRESS_THEMES`
+   (MIT-0 unless `--license` says otherwise). It builds, captures and passes `npm test` as it stands. It stays in
+   progress, never published, until it is moved into `PUBLISHED_THEMES` (below).
 2. Restyle `tokens.ts` and `base.css.ts` within the contract, set its fonts and AI guidance in `pack.ts`, and look
    at the result with `npm run foundations -- --theme <id>`.
 3. Redesign each plain component in the theme's own language, from its contract and fixtures rather than another
@@ -174,36 +183,55 @@ time. By hand:
    name the job (`hero.split`), so two themes each have a `hero.split` of their own design.
 4. `npm run build:fast`, `npm test`, then `npm run capture` and `npm run showcase -- --theme <id>` to look at it.
 5. Design it with `/recursive-design-improvement <id> --component <componentId>` (or `--family`, `--kit`, `--theme`).
-6. When it is finished, add its ID to `READY_PRIVATE_THEME_IDS` (`themes/index.ts`): `npm test` then holds it to
-   everything the Builder requires of a theme it ships (below), as it holds every bundled theme.
+6. When it is finished, publish it (below).
 
-## Bringing a theme into the Builder
+## What the Builder requires
 
-The Builder requires more of a theme it ships than the theme contract, and `shared/builder-requirements.ts` checks it
+The Builder requires more of a theme it offers than the theme contract, and `shared/builder-requirements.ts` checks it
 here, where it is cheapest to find: the release checks its `npm run build:packs` runs on every release (code that
 agrees with its manifest, no `--so-*` variable the theme doesn't define, even read with a fallback), and the components
 and page layouts it asks a site's theme for by name (`layout.section` with a `content` slot that takes anything,
 `shell.header`, `shell.footer`, `content.text`, `intro.page`, `media.gallery`, and the `intro`, `services`, `about`,
 `contact`, `pricing` and `faq` layouts), each in the shape the Builder writes into it. `tests/ship-readiness.test.ts`
-holds every ready theme to them and names what a theme lacks.
+holds every bundled and published theme to them and names what a theme lacks.
 
-A free theme reaches the Builder in this order, each repository waiting only on the step before:
+## Publishing a theme
 
-1. **Here.** Once it is ready, move it from `PRIVATE_THEMES` to `BUNDLED_THEMES` (`themes/bundled.ts`), after the
-   themes already there, and take its ID out of `READY_PRIVATE_THEME_IDS` (a bundled theme is always ready). It is
-   MIT-0, and nothing it imports or links to reaches a private theme, `themes/index.ts` or an alias the Builder lacks
-   (`@themes/*`, `@builder/*`). `npm test` passes before the Builder lists it. Commit, and push to `develop`.
-2. **In the Builder**, one pull request: add the ID to `BUNDLED_PACK_IDS` (`src/catalogue/pack.ts`) and
-   `LOCKED_RELEASES` (`scripts/packs/locked-releases.ts`: `resources/packs`, `devOnly: false`), and to the tests that
-   name the shipped packs (siteorigin/builder#3795 makes this a single declaration). Then run `npm run build:packs`
-   against a checkout of the pushed commit (`SITEORIGIN_BUILDER_THEMES`, or a `builder-themes` folder beside the
-   Builder's): clean, with its dependencies installed (`npm ci`, for its fonts), bundling exactly the themes the Builder
-   now locks, and with Playwright's Chromium to draw the thumbnails. Commit the releases and
-   `resources/packs.lock.json` it writes with those changes.
+Move the theme's line from `IN_PROGRESS_THEMES` to `PUBLISHED_THEMES` (`themes/index.ts`). `npm test` then holds it
+to everything above, and `npm run sopack` (scripts/sopack.ts) builds what the catalogue offers, into
+`dist/sopack/<id>/`:
+
+- `<id>-<version>.sopack`: its release, built through the pinned Builder with thumbnails, its `pack.json` signed
+  (`pack.sig`, the Builder's `npm run pack:sopack` format) and packed, then installed back through the Builder's
+  installed-theme path, which takes a release with Svelte code of its own only when a key it trusts signed it; and
+  `<id>-<version>.sopack.sha256`;
+- `screenshots/`: its catalogue screenshots, the home page of its default site kit at 1280×800 and 390×844;
+- `release.json`: the archive's size and SHA-256, the manifest digest a project pins, the key it was signed with,
+  `publishable`, the commits it was built from, and each screenshot's size, SHA-256 and alt text.
+
+`--reproducible` builds each release twice from empty caches and fails unless the archives are the same bytes.
+`.github/workflows/sopack.yml` runs it on every pull request and push to `develop`, with `--smoke` (Foundation under
+another ID) so the whole path is tested while no theme is published, and keeps the output as artifacts. It signs with
+this repository's public test key, which no released Builder trusts: that output says `"publishable": false` and is
+never published. Only its `release-key` job, dispatched by hand with `production` ticked, signs with SiteOrigin's
+release key, from the protected `theme-release` environment (siteorigin/builder#4978); given a key the pinned Builder
+does not trust, it fails. Generating the catalogue index and uploading to R2 are separate steps.
+
+## Bundled themes in the Builder
+
+The Builder ships Foundation and its fixture as releases committed to its own repository, refreshed from a pushed
+commit here:
+
+1. **Here.** Commit the change to a bundled theme, and push to `develop`. Nothing a bundled theme imports or links to
+   reaches another theme, `themes/index.ts` or an alias the Builder lacks (`@themes/*`, `@builder/*`), and it is MIT-0.
+2. **In the Builder**, run `npm run build:packs` against a checkout of the pushed commit (`SITEORIGIN_BUILDER_THEMES`,
+   or a `builder-themes` folder beside the Builder's): clean, with its dependencies installed (`npm ci`, for its
+   fonts), and with Playwright's Chromium to draw the thumbnails. Commit the releases and `resources/packs.lock.json`
+   it writes.
 3. **Here, once that lands:** point the `builder` submodule at it (`git -C builder fetch` and `git -C builder checkout
-   <commit>`, then commit the submodule), and `npm run setup`. From then on `tests/themes.test.ts` holds the bundled
-   list to the pinned Builder's: every theme it ships stays bundled here, as a development fixture or not as it locks
-   it, with the theme it starts new sites with first among those that are not fixtures.
+   <commit>`, then commit the submodule), and `npm run setup`. `tests/themes.test.ts` holds the bundled list to the
+   pinned Builder's: every theme it ships stays bundled here, as a development fixture or not as it locks it, with the
+   theme it starts new sites with first among those that are not fixtures.
 
 ## Rules that are easy to break
 
@@ -219,8 +247,9 @@ A free theme reaches the Builder in this order, each repository waiting only on 
 - **This repository is the source of truth** for every theme. The Builder carries only the bundled themes' built
   releases, which its `npm run build:packs` refreshes from a pushed commit here; a change made to those releases in
   the Builder is undone by the next refresh. Every theme change is made here first.
-- **Bundled themes stay open.** A bundled theme is MIT-0 and may use nothing private: no private theme's files, no
-  paid fonts or photos. A private theme may start from a bundled theme's files (they are MIT-0), never the reverse.
+- **Bundled themes stay self-contained.** A bundled theme is MIT-0 and uses nothing of another theme's: no other
+  theme's files, fonts or photos. Another theme may start from a bundled theme's files (they are MIT-0), never the
+  reverse.
   `tests/themes.test.ts` follows every import from `themes/bundled.ts`, and every link among a bundled theme's files,
   to hold it.
 - **No fabricated proof.** No invented testimonials, ratings, client logos, counts or scarcity in defaults,

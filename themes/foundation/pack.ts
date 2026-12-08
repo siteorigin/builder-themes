@@ -25,6 +25,7 @@ export const FOUNDATION = createPack({
       'Alternate the tone axis (default, muted, inverse) to create rhythm; avoid two Dark sections in a row.',
       'Begin the home page with a hero, inner pages with a Page introduction, and end most pages with a Call to action.',
       'Prefer site tokens (color.*, space.*, text.*) over literal values so that brand changes stay consistent.',
+      'Style every secondary (outlined) button at once with color.button-secondary (its text), color.button-secondary-edge and space.button-secondary-edge (its edge and the edge width), not button by button; on dark and brand sections it follows the text there.',
       'Keep headings short (under ten words) and supporting text to one or two sentences.'
     ]
   }

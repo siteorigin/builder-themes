@@ -14,15 +14,21 @@
  *   npm run showcase -- --no-serve   generate and build only (the site is in .tmp/showcase/build)
  *   npm run showcase -- --dev        generate and run the dev server instead (hot reload while editing the theme:
  *                                    re-run the showcase in another terminal to regenerate)
+ *   npm run showcase -- --starter <id>
+ *                                    one of the theme's site kits (or blank) in place of the component pages
+ *   npm run showcase -- --watch      the dev server, regenerating whenever a file in the theme's folder changes
+ *   npm run showcase -- --port <n>   the dev server's port (5173 unless given); a starter is generated in
+ *                                    .tmp/preview-<id>/, so several can run at once beside the showcase
  *
  * The SvelteKit project lives in `.tmp/showcase/` and keeps its node_modules between runs; the first run installs the
  * Builder template's locked dependencies (network needed once).
  */
 import { execFileSync, spawn } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, watch, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import type { ProjectState } from '@shared/types';
 import { registerPacks } from '@catalogue/index';
+import { createStarterState, type StarterId } from '@catalogue/starters';
 import { sampleAssetId } from '@engine/theme-content';
 import { generateProject, packFileCopies } from '@generator/index';
 import { SiteIconMaker, setSiteIconRenderer } from '@builder/main/project/site-icons';
@@ -37,23 +43,56 @@ const THEME = args.includes('--theme') ? args[args.indexOf('--theme') + 1] : 'fo
 const theme = THEMES.find((t) => t.id === THEME);
 if (!theme) throw new Error(`No theme has the ID "${THEME}".`);
 const MIX = args.includes('--mix') ? (args[args.indexOf('--mix') + 1] ?? '').split(',').map((id) => id.trim()).filter(Boolean) : undefined;
-const out = join(root, '.tmp', 'showcase');
+const STARTER = args.includes('--starter') ? (args[args.indexOf('--starter') + 1] as StarterId) : undefined;
+// --sync: regenerate in place for a running dev server, writing only the files that changed (the --watch loop's child).
+const SYNC = args.includes('--sync');
+const out = join(root, '.tmp', STARTER ? `preview-${STARTER}` : 'showcase');
+const PORT = args.includes('--port') ? args[args.indexOf('--port') + 1] : '5173';
+
+if (args.includes('--watch')) {
+  const child = args.filter((a) => a !== '--watch');
+  const gen = (extra: string[]) => execFileSync('npx', ['tsx', '--tsconfig', 'tsconfig.json', 'scripts/showcase.ts', ...child, ...extra], { cwd: root, stdio: 'inherit' });
+  gen(['--no-serve', '--no-build']);
+  spawn('npx', ['vite', 'dev', '--port', PORT, '--strictPort'], { cwd: out, stdio: 'inherit' });
+  let timer: NodeJS.Timeout | undefined;
+  watch(join(root, 'themes', THEME), { recursive: true }, () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      try {
+        gen(['--sync']);
+      } catch {
+        console.error('Regenerating failed; waiting for the next change.');
+      }
+    }, 300);
+  });
+  console.log(`Watching themes/${THEME} for changes.`);
+} else {
+  await generate();
+}
+
+async function generate(): Promise<void> {
 const templateDir = join(root, 'builder', 'templates', 'sveltekit-brochure', 'files');
 
-function writeProject(state: ProjectState, files: Map<string, string>): void {
+/** Writes a file unless it already holds exactly these bytes, so a running dev server reloads only what changed. */
+function put(path: string, data: string | Uint8Array): void {
+  if (existsSync(path)) {
+    const now = readFileSync(path);
+    if (now.equals(typeof data === 'string' ? Buffer.from(data) : Buffer.from(data))) return;
+  }
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, data);
+}
+
+function writeProject(state: ProjectState, files: Map<string, string>, releases: Awaited<ReturnType<typeof releaseOf>>[]): void {
   mkdirSync(out, { recursive: true });
   // Everything but the installed dependencies is written fresh, so nothing from an earlier run lingers.
-  for (const f of readdirSync(out)) if (f !== 'node_modules') rmSync(join(out, f), { recursive: true, force: true });
-  for (const f of readdirSync(templateDir)) copyFileSync(join(templateDir, f), join(out, f));
-  for (const [rel, content] of generateProject(state)) {
-    mkdirSync(dirname(join(out, rel)), { recursive: true });
-    writeFileSync(join(out, rel), content);
-  }
+  if (!SYNC) for (const f of readdirSync(out)) if (f !== 'node_modules') rmSync(join(out, f), { recursive: true, force: true });
+  for (const f of readdirSync(templateDir)) put(join(out, f), readFileSync(join(templateDir, f)));
+  for (const [rel, content] of generateProject(state)) put(join(out, rel), content);
   for (const copy of packFileCopies(state)) {
     const from = files.get(copy.file);
     if (!from) continue;
-    mkdirSync(dirname(join(out, copy.path)), { recursive: true });
-    copyFileSync(from, join(out, copy.path));
+    put(join(out, copy.path), readFileSync(from));
   }
   // Each sample picture's record names its theme's release's WebP copy, as the editor's import of it would.
   const byAsset = new Map(
@@ -62,8 +101,7 @@ function writeProject(state: ProjectState, files: Map<string, string>): void {
   for (const a of Object.values(state.assets.assets)) {
     const bytes = byAsset.get(a.id);
     if (!bytes) continue;
-    mkdirSync(dirname(join(out, a.file)), { recursive: true });
-    writeFileSync(join(out, a.file), bytes);
+    put(join(out, a.file), bytes);
   }
 }
 
@@ -71,21 +109,20 @@ const releases = await Promise.all(THEMES.map((t) => releaseOf(t, root)));
 const registered = releases.map((r) => r.pack);
 registerPacks(registered);
 const { files } = releases.find((r) => r.pack.id === THEME)!;
-const state = showcaseState({ site: THEME, packs: registered, fixture: (pack, id) => firstFixture(root, pack, id), mix: MIX });
-writeProject(state, files);
+const state = STARTER
+  ? createStarterState(STARTER, 'Studio', true, THEME)
+  : showcaseState({ site: THEME, packs: registered, fixture: (pack, id) => firstFixture(root, pack, id), mix: MIX });
+writeProject(state, files, releases);
 // The favicon and home-screen icons, drawn from the site's monogram as every save in the app draws them.
 setSiteIconRenderer(async (data, mime, icons, opts) => ({ ok: true, icons: await renderSiteIcons(data, mime, icons, opts) }));
 const made = await new SiteIconMaker().make(out, state, 60_000);
-for (const [rel, bytes] of made.files ?? []) {
-  const path = join(out, rel.startsWith('static/') ? rel : `static/${rel}`);
-  mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, bytes);
-}
+for (const [rel, bytes] of made.files ?? []) put(join(out, rel.startsWith('static/') ? rel : `static/${rel}`), bytes);
 const pages = state.site.pageOrder.map((id) => state.pages[id]);
 console.log(`Generated ${pages.length} pages (${pages.map((p) => `${p.title}: ${p.rootIds.length}`).join(', ')}) in ${out}`);
 
 const run = (cmd: string, cmdArgs: string[]) => execFileSync(cmd, cmdArgs, { cwd: out, stdio: 'inherit' });
 if (!existsSync(join(out, 'node_modules'))) run('npm', ['ci', '--no-audit', '--no-fund']);
+if (SYNC || args.includes('--no-build')) return;
 if (args.includes('--dev')) {
   spawn('npx', ['vite', 'dev', '--port', '5173'], { cwd: out, stdio: 'inherit' });
 } else {
@@ -94,4 +131,5 @@ if (args.includes('--dev')) {
   writeFileSync(join(out, 'pages.json'), JSON.stringify(showcasePages(state), null, 2) + '\n');
   console.log(`Built the static site in ${join(out, 'build')}`);
   if (!args.includes('--no-serve')) spawn('npx', ['vite', 'preview', '--port', '4173', '--strictPort'], { cwd: out, stdio: 'inherit' });
+}
 }

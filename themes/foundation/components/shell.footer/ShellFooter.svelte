@@ -3,14 +3,20 @@
 	 * Footer: the site's name and tagline with its social links, then up to four titled columns of page links (each link
 	 * in the column its `column` names) and one of contact details, each under a hairline, and a bottom row for the
 	 * copyright and legal links. "One row" sets the name beside a single row of every link instead. Dark by default.
+	 * With "Show logo" the site's logo stands beside the name, or in its place with "Show site name" off. A Signup form in
+	 * the Newsletter sign-up slot stands across the footer above the small print, on every page that shows the footer.
 	 */
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		siteName = 'Studio',
+		showLogo = false,
+		logo = null,
+		showSiteName = true,
 		tagline = 'Thoughtful design for homes and small workplaces.',
 		linksHeading = 'Explore',
 		links2Heading = '',
@@ -22,6 +28,7 @@
 		copyright = `© ${new Date().getFullYear()} Studio. All rights reserved.`,
 		legal = [],
 		social = [],
+		slot_newsletter = undefined,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -52,6 +59,11 @@
 		const columnOf = (item) => (all.some((c) => c.key === item.column) ? item.column : '1');
 		return all.map((c) => ({ ...c, items: items.filter((item) => columnOf(item) === c.key) })).filter((c) => c.items.length);
 	});
+	// The logo, when it is shown and has a picture. Beside a name it is decorative: the name stays in the footer, visible
+	// or else read by screen readers alone, so the brand is announced once. With no name it says what its own text says.
+	const logoShown = $derived(!!showLogo && !!logo?.src);
+	const named = $derived(has(siteName));
+	const nameHidden = $derived(logoShown && named && !showSiteName);
 	/** How many groups of links stand beside the brand: the columns, and the contact details. */
 	const groups = $derived(columns.length + (has(contact) ? 1 : 0));
 </script>
@@ -60,7 +72,14 @@
 	<div class="footer__inner">
 		<div class="footer__top">
 			<div class="footer__brand">
-				<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
+				{#if logoShown}
+					<div class={['footer__lockup', nameHidden && 'footer__lockup--alone']}>
+						<SoImage image={named ? { ...logo, decorative: true } : logo} class="footer__logo" sizes="220px" />
+						<p data-so-text={so_text?.('siteName')} class={['footer__name', nameHidden && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+					</div>
+				{:else}
+					<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
+				{/if}
 				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
 				{#if has(social)}
 					<ul class="footer__social">
@@ -102,6 +121,7 @@
 				</div>
 			{/if}
 		</div>
+		{@render slot_newsletter?.()}
 		<div class="footer__bottom">
 			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
 			{#if has(legal)}
@@ -121,6 +141,8 @@
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		padding-block: var(--so-space-section) var(--so-space-xl);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-inverse);
@@ -130,6 +152,8 @@
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
 		background: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
@@ -182,6 +206,34 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 	}
+	/* The logo stands level with the name, at about the height of its first line; shown alone it is a little taller.
+	   In a brand column too narrow for both, the name moves under the logo rather than squeezing beside it. */
+	.footer__lockup {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-xs) var(--so-space-sm);
+		min-width: 0;
+	}
+	:where(.footer__lockup) :global(.footer__logo) {
+		flex-shrink: 0;
+		width: auto;
+		min-width: 0;
+		max-width: min(100%, 160px);
+		height: 36px;
+		object-fit: contain;
+	}
+	:where(.footer__lockup--alone) :global(.footer__logo) {
+		max-width: min(100%, 220px);
+		height: 44px;
+	}
+	:where(.footer__lockup) .footer__name {
+		/* Beside the logo while it has 8rem to wrap in, so only a narrow column moves it under. */
+		flex: 1 1 8rem;
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
 	.footer__tagline {
 		max-width: 22em;
 		font-family: var(--so-text-body-family);
@@ -267,6 +319,23 @@
 		color: color-mix(in srgb, currentColor 72%, transparent);
 	}
 
+	/* The sign-up, the Signup form in the Newsletter sign-up slot: a card of its own across the footer, between the links
+	   and the small print, spaced by itself so the footer is as it was without one. A light card on the dark footer
+	   draws its focus rings and links in its own ink, not the footer's light ink, which would vanish on it. */
+	:where(.footer__inner) :global(.so-form) {
+		margin-block-start: var(--so-space-2xl);
+	}
+	:where(.footer--layout-minimal .footer__inner) :global(.so-form) {
+		margin-block-start: var(--so-space-xl);
+	}
+	:where(.footer__inner) :global(.so-form:where(:not(.so-form--tone-inverse))) {
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+	}
+
 	.footer__bottom {
 		display: flex;
 		align-items: start;
@@ -321,6 +390,7 @@
 			justify-content: start;
 			row-gap: 0;
 		}
+		:where(.footer__inner) :global(.so-form),
 		.footer__bottom {
 			margin-block-start: var(--so-space-xl);
 		}
@@ -417,8 +487,9 @@
 		}
 	}
 	/* Printed, the footer keeps who the publisher is, how to reach them and the copyright. Its page, social and legal
-	   links only lead around the site, which a sheet of paper cannot. */
+	   links only lead around the site, which a sheet of paper cannot, and its sign-up can't be sent from one. */
 	@media print {
+		:where(.footer__inner) :global(.so-form),
 		.footer__social,
 		.footer__explore,
 		.footer__legal {

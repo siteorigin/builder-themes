@@ -176,8 +176,10 @@
 			"label": "Collection grid",
 			"styleControls": [
 				"columns",
+				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
+				"gridAutoColumns",
 				"gap"
 			]
 		},

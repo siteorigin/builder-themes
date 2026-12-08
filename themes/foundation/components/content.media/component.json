@@ -174,89 +174,96 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "rich",
-					"id": "body",
-					"text": {
-						"$prop": "body"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "points",
-					"tag": "ul",
+					"id": "content",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-points",
-							"list": "points",
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "rich",
+							"id": "body",
+							"text": {
+								"$prop": "body"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "points",
+							"tag": "ul",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-point",
-									"tag": "li",
+									"kind": "repeat",
+									"id": "md-points",
+									"list": "points",
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-point-text",
-											"tag": "span",
-											"text": {
-												"$item": "text"
-											}
+											"kind": "element",
+											"id": "md-point",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-point-text",
+													"tag": "span",
+													"text": {
+														"$item": "text"
+													}
+												}
+											]
 										}
 									]
 								}
 							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "link",
+							"link": {
+								"$prop": "link"
+							},
+							"label": {
+								"$prop": "linkLabel"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "linkLabel"
+							}
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "primary",
-					"when": {
-						"$prop": "actionLabel"
-					}
-				},
-				{
-					"kind": "link",
-					"id": "link",
-					"link": {
-						"$prop": "link"
-					},
-					"label": {
-						"$prop": "linkLabel"
-					},
-					"appearance": "text",
-					"when": {
-						"$prop": "linkLabel"
-					}
 				}
 			]
 		}
@@ -268,6 +275,14 @@
 			"styleControls": [
 				"paddingBlock",
 				"background"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy column",
+			"styleControls": [
+				"maxWidth",
+				"columnSpan"
 			]
 		},
 		"heading": {
@@ -312,7 +327,9 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"maxWidth",
+				"columnSpan"
 			]
 		},
 		"media": {
