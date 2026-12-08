@@ -151,7 +151,7 @@
 	/* design-lint-allow selector-weight: the runtime ShopCard lays its body out as a column at two classes; a tag and two classes outweighs it by one element, and a placement's part style (three classes) still wins */
 	:where(.product-feature--layout-card) :global(div.shop-card__body.shop-card__body) {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, 1fr) fit-content(40%);
 		align-items: baseline;
 		gap: var(--so-space-2xs) var(--so-space-md);
 		padding-block-start: var(--so-space-2xs);
@@ -163,9 +163,21 @@
 	:where(.product-feature--layout-card) :global(.shop-card__title) {
 		grid-column: 1;
 	}
+	/*
+	 * The price's track is at most two fifths of the caption. A sale's two amounts wrap as whole units, a small space
+	 * apart, when they need to; an ordinary price stays on the title's first baseline.
+	 */
 	:where(.product-feature--layout-card) :global(.shop-price) {
 		grid-column: 2;
 		justify-content: end;
+		min-inline-size: 0;
+	}
+	/* design-lint-allow selector-weight: the runtime ShopPrice spaces its two amounts at two classes; a tag and two classes outweighs it by one element */
+	:where(.product-feature--layout-card) :global(span.shop-price.shop-price) {
+		gap: var(--so-space-2xs);
+	}
+	:where(.product-feature--layout-card) :global(.shop-price__now),
+	:where(.product-feature--layout-card) :global(.shop-price__was) {
 		white-space: nowrap;
 	}
 	:where(.product-feature--layout-card) :global(.shop-card__add) {
@@ -183,7 +195,6 @@
 		:where(.product-feature--layout-card) :global(.shop-price) {
 			grid-column: 1;
 			justify-content: start;
-			white-space: normal;
 		}
 		:where(.product-feature--layout-card) :global(.shop-card__add) {
 			justify-self: start;

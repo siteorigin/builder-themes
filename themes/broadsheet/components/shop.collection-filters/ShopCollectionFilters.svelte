@@ -234,12 +234,15 @@
 					</span>
 				</span>
 			</div>
-			<!-- In a narrow rail the same seven orders, as a labeled dropdown. -->
+			<!-- Under 54rem the same seven orders, as a labeled dropdown. -->
 			<div class="collection-filters__picker">
 				<label class={['collection-filters__kicker', so_o?.sort]} for="{id}-order">{text().browseSort}</label>
-				<select class={['collection-filters__select', so_o?.sort]} id="{id}-order" value={grid.view.sort} onchange={(event) => grid.sort(event.currentTarget.value)}>
-					{#each SORTS as [sort, word] (sort)}<option value={sort}>{text()[word]}</option>{/each}
-				</select>
+				<!-- The native dropdown, its own indicator traded for a drawn chevron that takes no clicks. -->
+				<span class="collection-filters__chooser">
+					<select class={['collection-filters__select', so_o?.sort]} id="{id}-order" value={grid.view.sort} onchange={(event) => grid.sort(event.currentTarget.value)}>
+						{#each SORTS as [sort, word] (sort)}<option value={sort}>{text()[word]}</option>{/each}
+					</select>
+				</span>
 			</div>
 		{/if}
 		{#if showFilters}
@@ -339,11 +342,30 @@
 			inline-size: 100%;
 		}
 	}
+	/* The dropdown keeps the native control; its chevron is drawn a small space in from its end, with room kept for it. */
+	.collection-filters__chooser {
+		position: relative;
+		display: block;
+	}
+	.collection-filters__chooser::after {
+		content: '';
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-end: var(--so-space-sm);
+		inline-size: 0.45em;
+		block-size: 0.45em;
+		border-block-end: 2px solid currentColor;
+		border-inline-end: 2px solid currentColor;
+		font-size: var(--so-text-small-size);
+		transform: translateY(-70%) rotate(45deg);
+		pointer-events: none;
+	}
 	.collection-filters__select {
 		box-sizing: border-box;
 		inline-size: 100%;
 		min-block-size: 44px;
-		padding-inline: var(--so-space-sm);
+		padding-inline: var(--so-space-sm) calc(var(--so-space-sm) + var(--so-space-lg));
+		appearance: none;
 		border: 1px solid color-mix(in srgb, currentColor 64%, transparent);
 		border-radius: var(--so-radius-sm);
 		background-color: transparent;
@@ -357,6 +379,16 @@
 	.collection-filters__select:where(:focus-visible) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
+	}
+	/* In forced colors the native indicator comes back and the drawn one steps aside. */
+	@media (forced-colors: active) {
+		.collection-filters__chooser::after {
+			display: none;
+		}
+		.collection-filters__select {
+			appearance: auto;
+			padding-inline-end: var(--so-space-sm);
+		}
 	}
 	.collection-filters__order {
 		min-inline-size: 44px;
@@ -580,6 +612,13 @@
 	}
 	.collection-filters__wrong:where(.collection-filters__field *) {
 		flex-basis: auto;
+	}
+	/* In a rail of 20rem or less, Apply takes a full row of its own under the fields, the row's small space above it. */
+	@container collection-filters (max-width: 20rem) {
+		.collection-filters__apply {
+			flex-basis: 100%;
+			margin-block-start: 0;
+		}
 	}
 	/* A field that Apply found wrong keeps a full-ink edge, twice as heavy, until the edit puts it right. */
 	:where(.collection-filters__bound) > input:where([aria-invalid='true']) {

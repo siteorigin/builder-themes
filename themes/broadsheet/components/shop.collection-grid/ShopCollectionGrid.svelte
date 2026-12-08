@@ -10,6 +10,7 @@
 	 * beside it once the measure fits them (four columns keep the head above, for room); with no heading or standfirst the plates take the measure. While the store is read, or when nothing is found or it cannot be
 	 * reached, it says so, with a button to try again.
 	 */
+	import { tick } from 'svelte';
 	import { has } from '../runtime/util.js';
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { collectionHref, collectionList, picture } from '../runtime/shop.svelte.js';
@@ -40,9 +41,47 @@
 	const SIZES = '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 40vw';
 	/** No entry has a picture: the plates give way to a small square for each initial. */
 	const bare = $derived(found.length > 0 && found.every((item) => !picture(item.image, SIZES)));
+
+	/**
+	 * A heading that would take more than four lines in the rail stands above the plates instead, as on a smaller
+	 * screen; a short one keeps the rail. Measured on the head itself, beside the plates, when the width, the fonts or
+	 * the heading change.
+	 */
+	let section = $state();
+	function fitRail() {
+		const intro = section?.querySelector('.collection-grid__intro');
+		const body = section?.querySelector('.collection-grid__body');
+		const title = intro?.querySelector('.collection-grid__heading');
+		if (!intro || !body) return;
+		intro.removeAttribute('data-stacked');
+		if (!title || !section.classList.contains('collection-grid--railed')) return;
+		const beside = Math.abs(intro.getBoundingClientRect().top - body.getBoundingClientRect().top) < 1;
+		const line = parseFloat(getComputedStyle(title).lineHeight);
+		if (beside && line > 0 && title.getBoundingClientRect().height > 4 * line + 1) intro.setAttribute('data-stacked', '');
+	}
+	$effect(() => {
+		if (!section || typeof ResizeObserver === 'undefined') return;
+		let width = -1;
+		const watch = new ResizeObserver(([entry]) => {
+			if (entry.contentRect.width === width) return;
+			width = entry.contentRect.width;
+			fitRail();
+		});
+		watch.observe(section);
+		document.fonts?.ready.then(fitRail);
+		return () => watch.disconnect();
+	});
+	$effect(() => {
+		void heading;
+		void headingLevel;
+		void lead;
+		void so_o?.heading;
+		tick().then(fitRail);
+	});
 </script>
 
 <section
+	bind:this={section}
 	class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, bare && 'collection-grid--bare', (has(heading) || has(lead)) && variant_layout !== 'four-columns' && 'collection-grid--railed', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
@@ -188,6 +227,10 @@
 	.collection-grid__body:where(.collection-grid--railed *) {
 		flex: 999 1 calc(3 * 14rem + 2 * var(--so-space-lg));
 		min-width: 0;
+	}
+	/* A heading that would run past four lines in the rail (marked by the script) keeps the head above the plates. */
+	.collection-grid__intro:where([data-stacked]) {
+		flex-basis: 100%;
 	}
 
 	/*
