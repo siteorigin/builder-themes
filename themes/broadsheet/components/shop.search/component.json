@@ -17,7 +17,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Search our products"
+			"default": "Search the shop"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -54,8 +54,9 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
-			"multiline": true
+			"default": "Find a back issue by its title or its issue number, or search the shop for a writer.",
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"label": {
 			"type": "string",
@@ -67,8 +68,9 @@
 		"placeholder": {
 			"type": "string",
 			"label": "Placeholder",
-			"default": "",
-			"group": "Search"
+			"default": "Issue 14",
+			"group": "Search",
+			"sampleDefault": true
 		},
 		"pageSize": {
 			"type": "number",

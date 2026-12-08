@@ -1,8 +1,8 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"heading": "Every back issue we still have, from the first winter number to the one that came out last month",
+			"lead": "We print a little over what subscribers need and keep the rest in the basement under the office. When an issue runs out we say so here and leave its page up, so the essays can still be found. Postage inside the country is included; the rest of the world pays what the post office charges us, and not a cent more."
 		}
 	},
 	"cards-in-full": {
@@ -10,14 +10,14 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
+			"quickAddLabel": "Add to order",
 			"pageSize": 4,
-			"moreLabel": "A show more label"
+			"moreLabel": "Show more issues"
 		}
 	},
 	"with-filters": {
 		"props": {
-			"lead": "A sentence or two on what this collection holds."
+			"lead": "Sort by date or price, or show only what is in stock."
 		},
 		"slots": {
 			"filters": [
@@ -27,12 +27,33 @@
 			]
 		}
 	},
+	"four-on-dark": {
+		"props": {
+			"heading": "New this season",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "four-columns",
+			"tone": "inverse"
+		}
+	},
+	"ceramics-studio": {
+		"props": {
+			"heading": "Cups, bowls and the odd teapot",
+			"lead": "Thrown and glazed in the back of the studio on Mill Lane. Each firing is small, so when a glaze sells out it is gone until spring.",
+			"quickAdd": true
+		},
+		"variants": {
+			"layout": "two-columns",
+			"tone": "muted"
+		}
+	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more"
+			"loadingMessage": "Fetching the shelves",
+			"emptyMessage": "Nothing on this shelf just now. New issues arrive each quarter.",
+			"errorMessage": "The shop is not answering just now. Try again in a minute.",
+			"retryLabel": "Try again"
 		}
 	},
 	"no-heading": {

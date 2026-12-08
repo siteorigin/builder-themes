@@ -19,7 +19,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Shop our products"
+			"default": "Back issues, and the other things we print",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -56,8 +57,9 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
-			"multiline": true
+			"default": "Every issue since the first is still in print. Orders leave the office on Tuesdays and Fridays, wrapped in last season’s proofs.",
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"source": {
 			"type": "enum",

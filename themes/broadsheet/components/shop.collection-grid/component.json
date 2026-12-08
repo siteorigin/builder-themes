@@ -18,7 +18,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Collections"
+			"default": "The shop, shelf by shelf",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -55,8 +56,9 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
-			"multiline": true
+			"default": "Back issues, subscriptions, and the prints and totes we make in small runs.",
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"collections": {
 			"type": "list",

@@ -1,19 +1,22 @@
 <script>
 	/**
-	 * Collection grid, plain: a heading and supporting copy, then the collections chosen (else the store's own list, up
-	 * to the number set), each with its picture and its title linked to its page. While the store is read, or when
-	 * nothing is found or it cannot be reached, it says so, with a button to try again. Its options (tone, and two,
-	 * three or four columns) are modifier classes for the theme to design. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Broadsheet's collection grid, the shop's departments: the heading and an italic standfirst on the start edge, then
+	 * the collections chosen (else the store's own list, up to the number set), each a numbered entry: its picture as a
+	 * square-cornered plate at 3:2, its number in small caps in the masthead red, and its title in the serif, the whole
+	 * entry one link to its page, named by its title. On a phone the entries read as a contents list, the plate small at
+	 * the start of each row; from tablet they stand as plates in columns, parted by space. On a desktop the heading and
+	 * standfirst keep to a narrow rail at the start, as a section's front page does, and the plates fill the wide track
+	 * beside it (four columns keep the head above, for room); with no heading or standfirst the plates take the measure. While the store is read, or when nothing is found or it cannot be
+	 * reached, it says so, with a button to try again.
 	 */
 	import { has } from '../runtime/util.js';
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { collectionHref, collectionList, picture } from '../runtime/shop.svelte.js';
 
 	let {
-		heading = 'Collections',
+		heading = 'The shop, shelf by shelf',
 		headingLevel = 'h2',
-		lead = '',
+		lead = 'Back issues, subscriptions, and the prints and totes we make in small runs.',
 		collections = [],
 		count = 6,
 		emptyMessage = '',
@@ -30,50 +33,225 @@
 		class: className = ''
 	} = $props();
 
+	const uid = $props.id();
 	const list = collectionList(() => ({ collections, count }));
 	const found = $derived(list.value ?? []);
 </script>
 
 <section
-	class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, so_o?.root, className]}
+	class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, (has(heading) || has(lead)) && variant_layout !== 'four-columns' && 'collection-grid--railed', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['collection-grid__heading', so_o?.heading]}>{heading}</svelte:element>
+	{#if has(heading) || has(lead)}
+		<div class="collection-grid__intro">
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['collection-grid__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['collection-grid__lead', so_o?.lead]}>{lead}</p>{/if}
+		</div>
 	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['collection-grid__lead', so_o?.lead]}>{lead}</p>{/if}
-	<ShopNote status={list.status} empty={!found.length} sampled={list.unreached} retry={list.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-	{#if found.length}
-		<ul class={['collection-grid__grid', so_o?.grid]}>
-			{#each found as item (item.id)}
-				{@const image = picture(item.image, '(min-width: 1024px) 33vw, 50vw')}
-				<li class={['collection-grid__card', so_o?.card]}>
-					<!-- The title names the link, so the picture beside it is decorative. -->
-					{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{:else}<div class={['collection-grid__image', so_o?.cardImage]}></div>{/if}
-					<a class={['collection-grid__title', so_o?.cardTitle]} href={collectionHref(item.handle)}>{item.title}</a>
-				</li>
-			{/each}
-		</ul>
-	{/if}
+	<div class="collection-grid__body">
+		<ShopNote status={list.status} empty={!found.length} sampled={list.unreached} retry={list.retry} {loadingMessage} {emptyMessage} {errorMessage} retryLabel={has(retryLabel) ? retryLabel : ''} />
+		{#if found.length}
+			<ul class={['collection-grid__grid', so_o?.grid]}>
+				{#each found as item (item.id)}
+					{@const image = picture(item.image, '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 40vw')}
+					<li class="collection-grid__card">
+						<!-- One link for the whole row, named by its title alone; the picture is decorative. -->
+						<a class={['so-card-link', 'collection-grid__link', so_o?.card]} href={collectionHref(item.handle)} aria-labelledby="{uid}-{item.id}">
+							{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{:else}<span class={['collection-grid__image', so_o?.cardImage]}><span class="collection-grid__initial" aria-hidden="true">{[...item.title.trim()][0] ?? ''}</span></span>{/if}
+							<span class="collection-grid__entry">
+								<span class={['collection-grid__title', so_o?.cardTitle]} id="{uid}-{item.id}">{item.title}</span>
+							</span>
+						</a>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.collection-grid--tone-default) {
+	.collection-grid {
+		counter-reset: collection-grid-entry;
+		padding-block: var(--so-space-section);
+		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.collection-grid--tone-muted) {
+	.collection-grid:where(.collection-grid--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.collection-grid--tone-inverse) {
+	.collection-grid:where(.collection-grid--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* The head: the heading on the start edge and the italic standfirst close under it, then room before the list. */
+	.collection-grid__intro {
+		margin-block-end: var(--so-space-2xl);
+	}
+	.collection-grid__heading {
+		max-width: 20em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		text-wrap: balance;
+	}
+	.collection-grid__lead {
+		max-inline-size: min(48ch, var(--so-container-reading));
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		font-style: italic;
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	:where(.collection-grid--tone-inverse) .collection-grid__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	/*
+	 * On a phone, a contents list: each row a small plate at the start and the number and title beside it. From tablet,
+	 * plates in columns (three, or the layout's count), the number and title under each.
+	 */
+	.collection-grid__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-md);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.collection-grid__card {
+		counter-increment: collection-grid-entry;
+		min-width: 0;
+	}
+	/* The entry is the link: a grid of the plate and the caption, a medium space between at every width. */
+	.collection-grid__link {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		gap: var(--so-space-md);
+		align-items: center;
+		min-width: 0;
+	}
+	.collection-grid__entry {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		min-width: 0;
+	}
+	@media (min-width: 768px) {
+		.collection-grid__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--so-space-2xl) var(--so-space-lg);
+		}
+		.collection-grid__grid:where(.collection-grid--layout-two-columns *) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.collection-grid__link {
+			grid-template-columns: minmax(0, 1fr);
+			align-items: start;
+		}
+	}
+	@media (min-width: 1024px) {
+		.collection-grid__grid:where(.collection-grid--layout-four-columns *) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		/* The head in a bounded start rail, the plates in the wide track, the most space of the section between. */
+		.collection-grid--railed {
+			display: grid;
+			grid-template-columns: minmax(0, clamp(18rem, 32%, 24rem)) minmax(0, 1fr);
+			column-gap: var(--so-space-2xl);
+			align-items: start;
+		}
+		.collection-grid__intro:where(.collection-grid--railed *) {
+			margin-block-end: 0;
+		}
+		.collection-grid__body {
+			min-width: 0;
+		}
+	}
+
+	/*
+	 * The plate: square-cornered at 3:2. Without a picture it stays a quiet frame, so the rows keep their line, with the
+	 * title's initial set in it in the serif, in the quieter ink, as a mark (hidden from the link's name, which is the
+	 * title alone).
+	 */
+	.collection-grid__image {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-radius: var(--so-radius-md);
+		background-color: var(--so-color-surface-alt);
+	}
+	.collection-grid__image:where(span) {
+		display: grid;
+		place-items: center;
+	}
+	.collection-grid__initial {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.collection-grid--tone-inverse) .collection-grid__initial {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	.collection-grid__image:where(.collection-grid--tone-muted *) {
+		background-color: color-mix(in srgb, var(--so-color-text) 14%, var(--so-color-background));
+	}
+	.collection-grid__image:where(.collection-grid--tone-inverse *) {
+		background-color: color-mix(in srgb, var(--so-color-on-inverse) 12%, var(--so-color-inverse));
+	}
+
+	/* The entry's number, a kicker in the masthead red: 01, 02, 03. */
+	.collection-grid__entry::before {
+		content: counter(collection-grid-entry, decimal-leading-zero);
+		margin-block-end: var(--so-space-2xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		color: var(--so-color-brand);
+		font-variant-numeric: tabular-nums;
+	}
+	:where(.collection-grid--tone-inverse) .collection-grid__entry::before {
+		color: var(--so-color-accent);
+	}
+
+	/* The title in the serif. The whole row is the link: hover turns the title to the masthead red, focus rings the row. */
+	.collection-grid__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		text-wrap: balance;
+	}
+	.collection-grid__link:where(:focus-visible) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: var(--so-space-2xs);
+	}
+	@media (hover: hover) {
+		.collection-grid__title:where(.collection-grid__link:hover *) {
+			color: var(--so-color-brand);
+		}
+		.collection-grid__title:where(.collection-grid--tone-inverse .collection-grid__link:hover *) {
+			color: var(--so-color-accent);
+		}
 	}
 </style>

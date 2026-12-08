@@ -1,21 +1,34 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"heading": "Everything we sell, sorted the way the office shelves are sorted, which is to say by whoever tidied last",
+			"lead": "Back issues go by number, oldest at the bottom. Subscriptions start with the next issue to be printed, not the one in the shops. Prints are made from the photographs we have run in the Review, and the totes are canvas, sewn two streets away."
 		}
 	},
 	"two-collections": {
 		"props": {
 			"count": 2
+		},
+		"variants": {
+			"layout": "two-columns"
+		}
+	},
+	"bakery-on-dark": {
+		"props": {
+			"heading": "What comes out of the oven",
+			"lead": "Bread every morning from seven, pastries until they run out, and cakes to order with two days’ notice."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "four-columns"
 		}
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more"
+			"loadingMessage": "Fetching the shelves",
+			"emptyMessage": "The shop has no departments yet.",
+			"errorMessage": "The shop is not answering just now. Try again in a minute.",
+			"retryLabel": "Try again"
 		}
 	},
 	"no-heading": {

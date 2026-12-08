@@ -1,23 +1,33 @@
 <script>
 	/**
-	 * Product grid, plain: a heading and supporting copy, then the products of a collection or the ones chosen, a page
-	 * at a time, each as the runtime's card, and a button to show more. The runtime reads the store and keeps a
-	 * visitor's sort, filters and place in the page's address; the Filters slot, shown only while the grid shows a
-	 * collection, holds the Collection filters block. While the store is read, or when nothing is found or it cannot be
-	 * reached, it says so, with a button to try again. Its options (tone, and two, three or four columns) are modifier
-	 * classes for the theme to design. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Broadsheet's product grid, the bookshop's shelf: from desktop, the heading and an italic standfirst stand in a
+	 * narrow start rail, with the Collection filters block in its slot under them (shown only while the grid shows a
+	 * collection), and beside the rail the products of a collection or the ones chosen, a page at a time, as covers at
+	 * 4:5 with the title in the serif under each and the price in small caps beneath, then a button to show more. With
+	 * nothing for the rail the shelf takes the whole measure; on smaller screens the rail stands above it. In cards with
+	 * a button, the buttons of a row line up at its foot. The runtime reads the store and keeps a visitor's sort, filters
+	 * and place in the page's address. While the store is read, or when nothing is found or it cannot be reached, it
+	 * says so, with a button to try again.
+	 *
+	 * Show more announces how many products it added, and when it was pressed from the keyboard and focus is still on
+	 * it (or went with it, after the last page), focus moves on to the first of them. While a page loads it stays in
+	 * place and focusable, marked unavailable, and a second press does nothing. If a page fails, it says so, and focus
+	 * stays on the button, which tries again.
+	 *
+	 * The runtime's card draws each product and its own rules weigh more than a section's, so the card styles add only
+	 * what it leaves to the theme (faces, tracking, the hover) and steer the tokens it reads.
 	 */
+	import { tick } from 'svelte';
 	import { has } from '../runtime/util.js';
 	import ShopCard from '../runtime/ShopCard.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { productGrid } from '../runtime/shop.svelte.js';
-	import { visitorText } from '../runtime/visitor-text.js';
+	import { fill, visitorText } from '../runtime/visitor-text.js';
 
 	let {
-		heading = 'Shop our products',
+		heading = 'Back issues, and the other things we print',
 		headingLevel = 'h2',
-		lead = '',
+		lead = 'Every issue since the first is still in print. Orders leave the office on Tuesdays and Fridays, wrapped in last season’s proofs.',
 		source = 'collection',
 		collection = null,
 		products = [],
@@ -48,69 +58,312 @@
 	const grid = productGrid(() => ({ source, collection, products, pageSize, sort, address: so_id }));
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), or at its level without one. */
 	const cardLevel = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
+	const filtered = $derived(!!slot_filters && grid.canSort);
+	const railed = $derived(has(heading) || has(lead) || filtered);
+
+	let shelf = $state();
+	let moreButton = $state();
+	/** How many products the last Show more added, for screen readers. */
+	let added = $state(0);
+	/** Show more stays focusable while a page loads (so focus never drops), but does nothing until it has. */
+	const waiting = $derived(grid.more === 'loading' || grid.status !== 'ready');
+	async function showMore(event) {
+		if (waiting) return;
+		const before = grid.products.length;
+		// A click with no pointer behind it (Enter or Space) moves focus on to what it brought.
+		const fromKeys = event.detail === 0;
+		added = 0;
+		await grid.showMore();
+		const now = grid.products.length;
+		await tick();
+		const focus = document.activeElement;
+		const kept = !focus || focus === moreButton || focus === document.body;
+		if (now <= before) {
+			// Nothing came (the page failed): focus stays on the button, which tries again.
+			if (fromKeys && kept && moreButton?.isConnected) moreButton.focus();
+			return;
+		}
+		added = now - before;
+		await tick();
+		if (!fromKeys || !kept) return;
+		shelf?.querySelectorAll(':scope > li')[before]?.querySelector('a')?.focus();
+	}
+	const status = $derived(
+		grid.more === 'loading'
+			? loadingMessage || text().browseLoading
+			: grid.more === 'error'
+				? errorMessage || text().browseFailed
+				: added
+					? fill(added === 1 ? text().browseOne : text().browseMany, { count: added })
+					: ''
+	);
 </script>
 
 <section
 	class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>
-	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
-	{#if slot_filters && grid.canSort}{@render slot_filters()}{/if}
-	<ShopNote status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-	{#if grid.products.length}
-		<ul class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading'}>
-			{#each grid.products as product (product.id)}
-				<li>
-					<ShopCard
-						{product}
-						heading={cardLevel}
-						sample={grid.sampled}
-						{showVendor}
-						{showBadge}
-						quickAddOn={quickAdd}
-						{quickAddLabel}
-						cardClass={so_o?.card}
-						imageClass={so_o?.cardImage}
-						titleClass={so_o?.cardTitle}
-						vendorClass={so_o?.cardVendor}
-						priceClass={so_o?.cardPrice}
-						badgeClass={so_o?.cardBadge}
-						actionClass={so_o?.cardAction}
-					/>
-				</li>
-			{/each}
-		</ul>
-	{/if}
-	{#if grid.hasMore}
-		<button type="button" class={['so-btn', 'so-btn--secondary', 'product-grid__more', so_o?.more]} disabled={grid.more === 'loading' || grid.status !== 'ready'} onclick={grid.showMore}>
-			{moreLabel || text().browseMore}
-		</button>
-		<p class="product-grid__status" role="status">
-			{grid.more === 'loading' ? loadingMessage || text().browseLoading : grid.more === 'error' ? errorMessage || text().browseFailed : ''}
-		</p>
-	{/if}
+	<div class={['product-grid__body', railed && 'product-grid__body--railed']}>
+		{#if railed}
+			<div class="product-grid__rail">
+				{#if has(heading) || has(lead)}
+					<div class="product-grid__intro">
+						{#if has(heading)}
+							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>
+						{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
+					</div>
+				{/if}
+				{#if filtered}<div class="product-grid__filters">{@render slot_filters()}</div>{/if}
+			</div>
+		{/if}
+		<div class="product-grid__main">
+			<ShopNote status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} retryLabel={has(retryLabel) ? retryLabel : ''} />
+			{#if grid.products.length}
+				<ul bind:this={shelf} class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading'}>
+					{#each grid.products as product (product.id)}
+						<li>
+							<ShopCard
+								{product}
+								heading={cardLevel}
+								sample={grid.sampled}
+								{showVendor}
+								{showBadge}
+								quickAddOn={quickAdd}
+								quickAddLabel={has(quickAddLabel) ? quickAddLabel : ''}
+								cardClass={so_o?.card}
+								imageClass={so_o?.cardImage}
+								titleClass={so_o?.cardTitle}
+								vendorClass={so_o?.cardVendor}
+								priceClass={so_o?.cardPrice}
+								badgeClass={so_o?.cardBadge}
+								actionClass={so_o?.cardAction}
+							/>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+			{#if grid.hasMore}
+				<button bind:this={moreButton} type="button" class={['so-btn', 'so-btn--secondary', 'product-grid__more', so_o?.more]} aria-disabled={waiting} onclick={showMore}>
+					{has(moreLabel) ? moreLabel : text().browseMore}
+				</button>
+			{/if}
+			<!-- Kept in the page, so what Show more brought is still announced when the button has gone. -->
+			<p class={['product-grid__status', grid.more === '' && 'so-visually-hidden']} role="status">{status}</p>
+		</div>
+	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.product-grid--tone-default) {
+	.product-grid {
+		padding-block: var(--so-space-section);
+		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.product-grid--tone-muted) {
+	.product-grid:where(.product-grid--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.product-grid--tone-inverse) {
+	.product-grid:where(.product-grid--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/*
+	 * The rail: the heading, the italic standfirst close under it, and the filters, above the shelf on smaller screens
+	 * and in a narrow start column beside it from desktop. With nothing in it, the shelf takes the whole measure.
+	 */
+	.product-grid__body {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-2xl);
+	}
+	.product-grid__rail {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		min-width: 0;
+	}
+	@media (min-width: 1024px) {
+		.product-grid__body:where(.product-grid__body--railed) {
+			grid-template-columns: minmax(0, clamp(18rem, 28%, 22rem)) minmax(0, 1fr);
+			align-items: start;
+		}
+		/*
+		 * Three and four columns need the room: the rail stands beside the shelf only once the measure also fits its covers
+		 * at their least (three of 12rem beside an 18rem rail, four of 10rem beside a 20rem one) and their gaps; until then
+		 * it stays above it, as on smaller screens, and the shelf takes the measure.
+		 */
+		.product-grid__body:where(.product-grid--layout-default .product-grid__body--railed),
+		.product-grid__body:where(.product-grid--layout-four-columns .product-grid__body--railed) {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: start;
+		}
+		.product-grid__rail:where(.product-grid--layout-default *) {
+			flex: 1 1 18rem;
+		}
+		.product-grid__main:where(.product-grid--layout-default *) {
+			flex: 999 1 calc(3 * 12rem + 2 * var(--so-space-xl));
+			min-width: 0;
+		}
+		.product-grid__rail:where(.product-grid--layout-four-columns *) {
+			flex: 1 1 20rem;
+		}
+		.product-grid__main:where(.product-grid--layout-four-columns *) {
+			flex: 999 1 calc(4 * 10rem + 3 * var(--so-space-xl));
+			min-width: 0;
+		}
+	}
+	.product-grid__heading {
+		max-width: 20em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		text-wrap: balance;
+	}
+	.product-grid__lead {
+		max-width: min(100%, 56ch);
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		font-style: italic;
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	:where(.product-grid--tone-inverse) .product-grid__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	.product-grid__main {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-xl);
+		min-width: 0;
+	}
+
+	/* The shelf: two covers across on a phone, three from tablet, the layout's count from desktop. Space parts them. */
+	.product-grid__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-2xl) var(--so-space-md);
+		align-self: stretch;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (min-width: 768px) {
+		.product-grid__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--so-space-xl);
+		}
+		.product-grid__grid:where(.product-grid--layout-two-columns *) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	/* Each card fills its row, so the buttons of a row (cards with a button) line up at its foot. */
+	:where(.product-grid__grid) > li {
+		display: grid;
+	}
+	@media (min-width: 1024px) {
+		.product-grid__grid:where(.product-grid--layout-four-columns *) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+	/* Show more while a page loads: still in place and focusable, but marked unavailable. */
+	.product-grid__more:where([aria-disabled='true']) {
+		cursor: progress;
+	}
+	.product-grid__status {
+		margin: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+	}
+
+	/*
+	 * Each card: a cover at 4:5, the title in the serif, the price in small caps beneath. The runtime reads these
+	 * tokens, so they are steered here: a square sold-out or sale tab, and an empty cover that stays a visible frame on
+	 * a soft or dark ground.
+	 */
+	:where(.product-grid) :global(.shop-card__frame) {
+		--so-radius-pill: var(--so-radius-sm);
+	}
+	:where(.product-grid--tone-muted) :global(.shop-card__frame) {
+		--so-color-surface-alt: color-mix(in srgb, var(--so-color-text) 14%, var(--so-color-background));
+	}
+	:where(.product-grid--tone-inverse) :global(.shop-card__frame) {
+		--so-color-surface-alt: color-mix(in srgb, var(--so-color-on-inverse) 12%, var(--so-color-inverse));
+	}
+	:where(.product-grid) :global(.shop-card__badge) {
+		font-family: var(--so-text-eyebrow-family);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+	:where(.product-grid) :global(.shop-card__vendor) {
+		font-family: var(--so-text-small-family);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+	}
+	:where(.product-grid) :global(.shop-card__title) {
+		font-family: var(--so-text-h3-family);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
+	}
+	:where(.product-grid) :global(.shop-card__body) {
+		flex-grow: 1;
+	}
+	/*
+	 * The price keeps close under its title, the slack below it. With Quick add the slack goes above the price instead,
+	 * so the price and its button stand together at the card's foot, level across the row; the body's small gap stays
+	 * the least between title and price.
+	 */
+	:where(.product-grid) :global(.shop-price) {
+		margin-block-end: auto;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-variant-numeric: lining-nums tabular-nums;
+		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+	:where(.product-grid) :global(.shop-price:where(:has(~ .shop-card__add))) {
+		margin-block: auto 0;
+	}
+	@media (hover: hover) {
+		:where(.product-grid) :global(.shop-card__title:where(:has(.shop-card__link:hover))) {
+			color: var(--so-color-brand);
+		}
+		:where(.product-grid--tone-inverse) :global(.shop-card__title:where(:has(.shop-card__link:hover))) {
+			color: var(--so-color-accent);
+		}
+	}
+	/* Sold out: the button stays, its label legible, behind a quieter edge. */
+	:where(.product-grid) :global(.shop-card__add:where(:disabled)) {
+		border-color: var(--so-color-border);
+		cursor: default;
+	}
+	:where(.product-grid--tone-inverse) :global(.shop-card__add:where(:disabled)) {
+		border-color: color-mix(in srgb, var(--so-color-on-inverse) 40%, var(--so-color-inverse));
+	}
+	@media (any-pointer: coarse) {
+		:where(.product-grid) :global(.shop-card__link) {
+			display: inline-block;
+			padding-block: var(--so-space-md);
+			margin-block: calc(var(--so-space-md) * -1);
+		}
 	}
 </style>
