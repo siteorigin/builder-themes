@@ -93,28 +93,36 @@
 	 * The index, once the selector is 26rem wide: the name lifted into a start rail level with the first line of values,
 	 * which move over to make room for it, a medium space between. The runtime lays each option out as a column its
 	 * rules keep, and a fieldset's legend is no item of it, so the rail is drawn out of the flow: each option keeps the
-	 * height of three lines of the name's type, the value chosen keeps to one line under the name, and a dropdown keeps
-	 * to the room left beside the rail. An Option name with its own style can be any size, so it keeps the name above
-	 * its values instead, and so does any option whose name runs past the three lines (measured in the script). Logical sides, so a right-to-left page mirrors it.
+	 * height of three lines of the name's type, the value chosen wraps under the name, and a dropdown keeps to the room
+	 * left beside the rail. An Option name with its own style can be any size, so it keeps the name above its values
+	 * instead, and so does any option whose name and value chosen run past the option (measured in the script). Logical
+	 * sides, so a right-to-left page mirrors it.
 	 */
 	@container (min-width: 26rem) {
 		:where(.variant-selector--index) :global(.shop-options__group) {
 			position: relative;
 			min-block-size: calc(var(--so-space-sm) + 3 * var(--so-text-eyebrow-line-height) * var(--so-text-eyebrow-size));
 		}
-		/* The name keeps its own direction, so a colon after a name in another script stays with it. */
+		/*
+		 * The name keeps its own direction, so a colon after a name in another script stays with it, and both its lines
+		 * keep to the page's start edge of the rail. Chromium aligns a plaintext line by its own direction even under
+		 * match-parent, so the name and the value chosen also stand as a column whose items keep to that edge.
+		 */
 		:where(.variant-selector--index) :global(.shop-options__legend) {
 			position: absolute;
 			inset-block-start: var(--so-space-sm);
 			inset-inline-start: 0;
+			display: flex;
+			flex-direction: column;
+			align-items: start;
 			inline-size: 9rem;
 			unicode-bidi: plaintext;
+			text-align: match-parent;
 		}
+		/* The value chosen wraps in the rail; a pair too long for its three lines moves above the values. */
 		:where(.variant-selector--index) :global(.shop-options__chosen) {
 			display: block;
-			overflow: hidden;
-			text-overflow: ellipsis;
-			white-space: nowrap;
+			overflow-wrap: anywhere;
 		}
 		:where(.variant-selector--index) :global(.shop-options__values),
 		:where(.variant-selector--index) :global(.shop-options__select) {
@@ -127,11 +135,11 @@
 		}
 		:where(.variant-selector--index) :global(.shop-options__legend:where([data-name-above])) {
 			position: static;
+			display: block;
 			inline-size: auto;
 		}
 		:where(.variant-selector--index) :global(.shop-options__chosen:where([data-name-above])) {
 			display: inline;
-			white-space: normal;
 		}
 		:where(.variant-selector--index) :global(.shop-options__values:where([data-name-above])),
 		:where(.variant-selector--index) :global(.shop-options__select:where([data-name-above])) {

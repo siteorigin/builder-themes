@@ -218,7 +218,8 @@
 	/*
 	 * The order row. Built in: the price, then the options and Add to cart on one start edge, the dropdowns filling the
 	 * column; once the column is 45rem wide, the options and a 24rem Add to cart group side by side in tracks of their
-	 * own under the price, the row no wider than 43rem and Add to cart level with the last choice. With your own blocks, they run on in a wrapping row.
+	 * own under the price, the row no wider than 43rem and Add to cart level with the last choice (with no options, it
+	 * stands under the price on the same start edge). With your own blocks, they run on in a wrapping row.
 	 */
 	.product-details__order {
 		display: flex;
@@ -263,6 +264,11 @@
 		.product-details__buy {
 			align-self: end;
 			inline-size: 100%;
+		}
+		/* With no options to choose, Add to cart takes the row under the price, on its start edge, at its own width. */
+		.product-details__buy:where(.product-details__options:not(:has(*)) + *) {
+			grid-column: 1 / -1;
+			inline-size: min(100%, 24rem);
 		}
 	}
 	/* The Details slot: a row of its own after the controls, its prose on a short measure. */
