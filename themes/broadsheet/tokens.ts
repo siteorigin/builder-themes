@@ -39,14 +39,14 @@ export const BROADSHEET_TOKENS: TokenDef[] = [
   },
 
   // Text styles
-  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.75rem, 1.2rem + 5.6vw, 5.25rem)', lineHeight: '1.02', weight: 600, tracking: '-0.018em' } },
+  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.75rem, 1.2rem + 5.6vw, 4.5rem)', lineHeight: '1.02', weight: 600, tracking: '-0.018em' } },
   { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.3rem, 1.4rem + 3.2vw, 3.75rem)', lineHeight: '1.06', weight: 600, tracking: '-0.014em' } },
   { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.8rem, 1.3rem + 1.8vw, 2.6rem)', lineHeight: '1.12', weight: 600, tracking: '-0.01em' } },
   { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.25rem, 1.15rem + 0.4vw, 1.45rem)', lineHeight: '1.28', weight: 600, tracking: '-0.004em' } },
   { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem)', lineHeight: '1.45', weight: 400, tracking: '0em' } },
-  { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1.125rem', lineHeight: '1.6', weight: 400, tracking: '0em' } },
+  { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: 'clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem)', lineHeight: '1.6', weight: 400, tracking: '0em' } },
   { id: 'text.small', label: 'Small', group: 'text', value: { family: label, size: '0.875rem', lineHeight: '1.45', weight: 400, tracking: '0.005em' } },
-  { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: label, size: '0.75rem', lineHeight: '1.3', weight: 650, tracking: '0.09em', transform: 'uppercase' } },
+  { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: label, size: '0.875rem', lineHeight: '1.3', weight: 650, tracking: '0.09em', transform: 'uppercase' } },
   { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2rem, 1.55rem + 1.6vw, 2.9rem)', lineHeight: '1.04', weight: 600, tracking: '-0.012em' } },
   {
     id: 'text.button',
@@ -67,8 +67,8 @@ export const BROADSHEET_TOKENS: TokenDef[] = [
   { id: 'space.3xl', label: '3XL', group: 'space', value: '88px' },
   { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(5.5rem, 2.3rem + 4.8vw, 7rem)' },
 
-  // Containers: a reading measure of about 64 characters of Newsreader at 18 px, a wide front page.
-  { id: 'container.reading', label: 'Reading width', group: 'container', value: '29rem' },
+  // Containers: a reading measure of about 76 characters of Newsreader at 20 px (REVIEW.md D4), a wide front page.
+  { id: 'container.reading', label: 'Reading width', group: 'container', value: '40rem' },
   { id: 'container.content', label: 'Content width', group: 'container', value: '1240px' },
   { id: 'container.gutter', label: 'Page gutter', group: 'container', value: 'clamp(1.25rem, 0.8rem + 2.4vw, 2.75rem)' },
 

@@ -23,18 +23,20 @@ const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '
 const SURFACES = `:where(
   [class*='--tone-'], .so-surface,
   .so-form, .so-overlay
-) { --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; --so-table-pin-fill: initial; }
+) { --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; --so-surface-link-line: initial; --so-table-pin-fill: initial; }
 :where(${ends('--tone-muted')}) { --so-table-pin-fill: var(--so-color-surface-alt); }
 :where(${ends('--tone-inverse')}) {
   --so-surface-ink: var(--so-color-on-inverse);
   --so-surface-ink-text: var(--so-color-inverse);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+  --so-surface-link-line: underline;
   --so-table-pin-fill: var(--so-color-inverse);
 }
 :where(${ends('--tone-brand')}) {
   --so-surface-ink: var(--so-color-on-brand);
   --so-surface-ink-text: var(--so-color-brand-strong);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
+  --so-surface-link-line: underline;
   --so-table-pin-fill: var(--so-color-brand);
 }`;
 
@@ -125,12 +127,12 @@ p { text-wrap: pretty; }
 .so-js .so-choice-off:not(#so-print) { display: none !important; }
 /* Arabic, Hebrew and other right-to-left scripts join their letters: tracking pulls them apart and capitals mean
    nothing, so every text style drops both. Chinese, Japanese and Korean take no Latin tracking either, and their
-   eyebrows step up a size, since those glyphs are small at 12px. Set on the text tokens, so every component follows. */
+   eyebrows step up a size, since those glyphs are small at 14px. Set on the text tokens, so every component follows. */
 :root:is(:dir(rtl), :lang(zh), :lang(ja), :lang(ko)) {
   ${TEXT_STYLES.map((t) => `--so-text-${t}-tracking: 0;`).join(' ')}
 }
 :root:dir(rtl) { ${TEXT_STYLES.map((t) => `--so-text-${t}-transform: none;`).join(' ')} }
-:root:is(:dir(rtl), :lang(zh), :lang(ja), :lang(ko)) { --so-text-eyebrow-size: 0.8125rem; }
+:root:is(:dir(rtl), :lang(zh), :lang(ja), :lang(ko)) { --so-text-eyebrow-size: 0.9375rem; }
 /* Headings in Chinese, Japanese and Korean break only where a line may; Korean keeps its words whole. */
 :is(:lang(zh), :lang(ja), :lang(ko)) :is(h1, h2, h3, h4, h5, h6) { line-break: strict; }
 :lang(ko) :is(h1, h2, h3, h4, h5, h6, p) { word-break: keep-all; }
@@ -179,13 +181,15 @@ ${SURFACES}
 :is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 
 .so-plain-link { background: var(--so-btn-bg, none); text-decoration: none; }
-/* A component sets --so-plain-link-rule and --so-plain-link-offset so its links' hover and pressed underline match its own
-   current-page mark. */
-.so-plain-link:hover { text-decoration: underline; text-decoration-thickness: var(--so-plain-link-rule, auto); text-underline-offset: var(--so-plain-link-offset, 3px); }
+/* A plain link (a headline, an entry's title, a footer link) answers the pointer in the masthead red alone, never an
+   underline, so a headline stays a headline (REVIEW.md D9). On a dark or brand ground, where the ink cannot turn red, it
+   takes the underline instead. A component that wants the underline (the section row's links) sets
+   --so-plain-link-line, and --so-plain-link-rule and --so-plain-link-offset to match its own current-page mark. */
+.so-plain-link:hover { text-decoration-line: var(--so-plain-link-line, var(--so-surface-link-line, none)); text-decoration-thickness: var(--so-plain-link-rule, auto); text-underline-offset: var(--so-plain-link-offset, 3px); }
 /* Under a pointer, a link set in the ink turns the masthead red (the ground's ink on dark and brand sections). */
 @media (hover: hover) { a.so-plain-link:hover { color: var(--so-surface-ink, var(--so-color-brand)); } }
-/* Pressed: the underline, and the deeper red (or the ground's own ink on a dark or brand ground); the box does not move. */
-a.so-plain-link:active { text-decoration: underline; text-decoration-thickness: var(--so-plain-link-rule, auto); text-underline-offset: var(--so-plain-link-offset, 3px); color: var(--so-surface-ink-hover, var(--so-color-brand-strong)); }
+/* Pressed: the deeper red (or, on a dark or brand ground, the underline and its own ink); the box does not move. */
+a.so-plain-link:active { text-decoration-line: var(--so-plain-link-line, var(--so-surface-link-line, none)); text-decoration-thickness: var(--so-plain-link-rule, auto); text-underline-offset: var(--so-plain-link-offset, 3px); color: var(--so-surface-ink-hover, var(--so-color-brand-strong)); }
 /* A button that changes what a component shows (a tab, a disclosure) while looking like a link. */
 :where(button:is(.so-link, .so-plain-link)) { padding: 0; border: 0; font: inherit; text-align: inherit; cursor: pointer; }
 :where(button.so-plain-link) { color: inherit; }
