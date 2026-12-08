@@ -2,7 +2,7 @@
 	"componentId": "shell.footer",
 	"contractVersion": 1,
 	"name": "Footer",
-	"description": "Site name, tagline and social links, up to four titled columns of page links and one of contact details, each hung from one rule, over a small-print row with the copyright and policy links; or, as one row, the name and page links over the small print. Each link’s Column says which column shows it. For a newsletter signup, place a section with a signup block directly above the footer.",
+	"description": "Site name, tagline and social links, up to four titled columns of page links and one of contact details, each hung from one rule, over a small-print row with the copyright and policy links; or, as one row, the name and page links over the small print. Each link’s Column says which column shows it. Its Newsletter sign-up slot holds one Signup form, shown across the footer above the small print on every page that shows the footer: a newsletter sign-up for the whole site goes there, not in a section above the footer.",
 	"category": "shell",
 	"tags": [
 		"footer",
@@ -293,6 +293,14 @@
 				"fontWeight",
 				"color"
 			]
+		}
+	},
+	"slots": {
+		"newsletter": {
+			"label": "Newsletter sign-up",
+			"description": "One Signup form, above the footer's small print.",
+			"componentIds": ["block.signup"],
+			"max": 1
 		}
 	},
 	"variantAxes": {

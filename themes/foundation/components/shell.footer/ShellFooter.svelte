@@ -3,7 +3,8 @@
 	 * Footer: the site's name and tagline with its social links, then up to four titled columns of page links (each link
 	 * in the column its `column` names) and one of contact details, each under a hairline, and a bottom row for the
 	 * copyright and legal links. "One row" sets the name beside a single row of every link instead. Dark by default.
-	 * With "Show logo" the site's logo stands beside the name, or in its place with "Show site name" off.
+	 * With "Show logo" the site's logo stands beside the name, or in its place with "Show site name" off. A Signup form in
+	 * the Newsletter sign-up slot stands across the footer above the small print, on every page that shows the footer.
 	 */
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
@@ -27,6 +28,7 @@
 		copyright = `© ${new Date().getFullYear()} Studio. All rights reserved.`,
 		legal = [],
 		social = [],
+		slot_newsletter = undefined,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -119,6 +121,7 @@
 				</div>
 			{/if}
 		</div>
+		{@render slot_newsletter?.()}
 		<div class="footer__bottom">
 			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
 			{#if has(legal)}
@@ -316,6 +319,23 @@
 		color: color-mix(in srgb, currentColor 72%, transparent);
 	}
 
+	/* The sign-up, the Signup form in the Newsletter sign-up slot: a card of its own across the footer, between the links
+	   and the small print, spaced by itself so the footer is as it was without one. A light card on the dark footer
+	   draws its focus rings and links in its own ink, not the footer's light ink, which would vanish on it. */
+	:where(.footer__inner) :global(.so-form) {
+		margin-block-start: var(--so-space-2xl);
+	}
+	:where(.footer--layout-minimal .footer__inner) :global(.so-form) {
+		margin-block-start: var(--so-space-xl);
+	}
+	:where(.footer__inner) :global(.so-form:where(:not(.so-form--tone-inverse))) {
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+	}
+
 	.footer__bottom {
 		display: flex;
 		align-items: start;
@@ -370,6 +390,7 @@
 			justify-content: start;
 			row-gap: 0;
 		}
+		:where(.footer__inner) :global(.so-form),
 		.footer__bottom {
 			margin-block-start: var(--so-space-xl);
 		}
@@ -466,8 +487,9 @@
 		}
 	}
 	/* Printed, the footer keeps who the publisher is, how to reach them and the copyright. Its page, social and legal
-	   links only lead around the site, which a sheet of paper cannot. */
+	   links only lead around the site, which a sheet of paper cannot, and its sign-up can't be sent from one. */
 	@media print {
+		:where(.footer__inner) :global(.so-form),
 		.footer__social,
 		.footer__explore,
 		.footer__legal {

@@ -2827,5 +2827,595 @@
     "variants": {
       "layout": "minimal"
     }
+  },
+  "newsletter": {
+    "props": {
+      "siteName": "Studio",
+      "tagline": "Calm, considered interiors for homes and small workplaces.",
+      "links": [
+        {
+          "id": "i1",
+          "label": "Services",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Projects",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/projects"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "About",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/about"
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Journal",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/journal"
+          }
+        },
+        {
+          "id": "i5",
+          "label": "Contact",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/contact"
+          }
+        }
+      ],
+      "contact": [
+        {
+          "id": "i1",
+          "label": "hello@example.com",
+          "link": {
+            "type": "email",
+            "target": "hello@example.com"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "+1 555 0134",
+          "link": {
+            "type": "tel",
+            "target": "+15550134"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "12 Harbor Lane, Millbrook",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Monday to Friday, 9am – 5pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ],
+      "copyright": "© {year} Studio. All rights reserved.",
+      "legal": [
+        {
+          "id": "i1",
+          "label": "Privacy",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/privacy"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Terms",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/terms"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "Accessibility",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/accessibility"
+          }
+        }
+      ],
+      "social": [
+        {
+          "id": "s1",
+          "icon": "instagram",
+          "label": "Studio on Instagram",
+          "link": {
+            "type": "url",
+            "target": "https://www.instagram.com/example"
+          }
+        },
+        {
+          "id": "s2",
+          "icon": "linkedin",
+          "label": "Studio on LinkedIn",
+          "link": {
+            "type": "url",
+            "target": "https://www.linkedin.com/company/example"
+          }
+        }
+      ]
+    },
+    "slots": {
+      "newsletter": [
+        {
+          "component": "block.signup",
+          "props": {
+            "heading": "A letter from the studio, four times a year",
+            "headingLevel": "h2",
+            "lead": "Finished projects and the materials we keep coming back to. We use your address for this and nothing else.",
+            "endpoint": "https://formspree.io/f/example"
+          }
+        }
+      ]
+    }
+  },
+  "newsletter-light": {
+    "props": {
+      "siteName": "Mill Lane Bakery",
+      "tagline": "Sourdough, pastries and coffee on the corner of Mill Lane. Order a loaf by 8pm and it will be waiting in the morning.",
+      "linksHeading": "Visit",
+      "links": [
+        {
+          "id": "i1",
+          "label": "Today’s bake",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/todays-bake"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Order for tomorrow",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/order-for-tomorrow"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "Cakes for occasions",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/cakes-for-occasions"
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Wholesale",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/wholesale"
+          }
+        },
+        {
+          "id": "i5",
+          "label": "Our story",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/our-story"
+          }
+        }
+      ],
+      "contactHeading": "Find us",
+      "contact": [
+        {
+          "id": "i1",
+          "label": "orders@milllanebakery.example",
+          "link": {
+            "type": "email",
+            "target": "orders@milllanebakery.example"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "+44 20 7946 0321",
+          "link": {
+            "type": "tel",
+            "target": "+442079460321"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "4 Mill Lane, Hebden",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Tuesday to Sunday, 7am – 3pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ],
+      "copyright": "© {year} Mill Lane Bakery Ltd. Registered in England and Wales, no. 09876543.",
+      "legal": [
+        {
+          "id": "i1",
+          "label": "Privacy",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/privacy"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Allergen information",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/allergen-information"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "Terms of sale",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/terms-of-sale"
+          }
+        }
+      ],
+      "social": [
+        {
+          "id": "s1",
+          "icon": "instagram",
+          "label": "Mill Lane Bakery on Instagram",
+          "link": {
+            "type": "url",
+            "target": "https://www.instagram.com/example"
+          }
+        },
+        {
+          "id": "s2",
+          "icon": "facebook",
+          "label": "Mill Lane Bakery on Facebook",
+          "link": {
+            "type": "url",
+            "target": "https://www.facebook.com/example"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "light"
+    },
+    "slots": {
+      "newsletter": [
+        {
+          "component": "block.signup",
+          "props": {
+            "eyebrow": "Hartley’s Bakery",
+            "heading": "Join the Saturday bread list",
+            "headingLevel": "h2",
+            "lead": "One email on Thursday with the weekend’s loaves.",
+            "endpoint": "https://formspree.io/f/example",
+            "fields": [
+              {
+                "label": "Email address",
+                "name": "email",
+                "type": "email",
+                "required": true,
+                "placeholder": "you@example.com"
+              }
+            ],
+            "submitLabel": "Join the list"
+          }
+        }
+      ]
+    }
+  },
+  "newsletter-inverse": {
+    "props": {
+      "siteName": "Studio",
+      "tagline": "Calm, considered interiors for homes and small workplaces.",
+      "links": [
+        {
+          "id": "i1",
+          "label": "Services",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Projects",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/projects"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "About",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/about"
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Journal",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/journal"
+          }
+        },
+        {
+          "id": "i5",
+          "label": "Contact",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/contact"
+          }
+        }
+      ],
+      "contact": [
+        {
+          "id": "i1",
+          "label": "hello@example.com",
+          "link": {
+            "type": "email",
+            "target": "hello@example.com"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "+1 555 0134",
+          "link": {
+            "type": "tel",
+            "target": "+15550134"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "12 Harbor Lane, Millbrook",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Monday to Friday, 9am – 5pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ],
+      "copyright": "© {year} Studio. All rights reserved.",
+      "legal": [
+        {
+          "id": "i1",
+          "label": "Privacy",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/privacy"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Terms",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/terms"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "Accessibility",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/accessibility"
+          }
+        }
+      ],
+      "social": [
+        {
+          "id": "s1",
+          "icon": "instagram",
+          "label": "Studio on Instagram",
+          "link": {
+            "type": "url",
+            "target": "https://www.instagram.com/example"
+          }
+        },
+        {
+          "id": "s2",
+          "icon": "linkedin",
+          "label": "Studio on LinkedIn",
+          "link": {
+            "type": "url",
+            "target": "https://www.linkedin.com/company/example"
+          }
+        }
+      ]
+    },
+    "slots": {
+      "newsletter": [
+        {
+          "component": "block.signup",
+          "props": {
+            "heading": "A letter from the studio, four times a year",
+            "headingLevel": "h2",
+            "lead": "Finished projects and the materials we keep coming back to. We use your address for this and nothing else.",
+            "endpoint": "https://formspree.io/f/example"
+          },
+          "variants": {
+            "tone": "inverse"
+          }
+        }
+      ]
+    }
+  },
+  "newsletter-minimal": {
+    "props": {
+      "siteName": "Studio",
+      "tagline": "Calm, considered interiors for homes and small workplaces.",
+      "links": [
+        {
+          "id": "i1",
+          "label": "Services",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Projects",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/projects"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "About",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/about"
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Journal",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/journal"
+          }
+        },
+        {
+          "id": "i5",
+          "label": "Contact",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/contact"
+          }
+        }
+      ],
+      "contact": [
+        {
+          "id": "i1",
+          "label": "hello@example.com",
+          "link": {
+            "type": "email",
+            "target": "hello@example.com"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "+1 555 0134",
+          "link": {
+            "type": "tel",
+            "target": "+15550134"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "12 Harbor Lane, Millbrook",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "i4",
+          "label": "Monday to Friday, 9am – 5pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ],
+      "copyright": "© {year} Studio. All rights reserved.",
+      "legal": [
+        {
+          "id": "i1",
+          "label": "Privacy",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/privacy"
+          }
+        },
+        {
+          "id": "i2",
+          "label": "Terms",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/terms"
+          }
+        },
+        {
+          "id": "i3",
+          "label": "Accessibility",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/accessibility"
+          }
+        }
+      ],
+      "social": [
+        {
+          "id": "s1",
+          "icon": "instagram",
+          "label": "Studio on Instagram",
+          "link": {
+            "type": "url",
+            "target": "https://www.instagram.com/example"
+          }
+        },
+        {
+          "id": "s2",
+          "icon": "linkedin",
+          "label": "Studio on LinkedIn",
+          "link": {
+            "type": "url",
+            "target": "https://www.linkedin.com/company/example"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "minimal"
+    },
+    "slots": {
+      "newsletter": [
+        {
+          "component": "block.signup",
+          "props": {
+            "heading": "A letter from the studio, four times a year",
+            "headingLevel": "h2",
+            "lead": "Finished projects and the materials we keep coming back to. We use your address for this and nothing else.",
+            "endpoint": "https://formspree.io/f/example"
+          }
+        }
+      ]
+    }
   }
 }
