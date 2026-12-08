@@ -265,7 +265,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         // The nameplate's balanced sides (REVIEW.md D13): search and the data at the start; a quiet link to write in,
         // then the filled action, at the end. Search shows once the site has a search page.
         showSearch: true,
-        startLabel: 'The data',
+        startLabel: 'Data and sources',
         startLink: pageLink('data'),
         endLabel: 'Write to us',
         endLink: pageLink('contact'),

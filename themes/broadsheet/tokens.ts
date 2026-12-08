@@ -41,7 +41,7 @@ export const BROADSHEET_TOKENS: TokenDef[] = [
   // Text styles
   { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.75rem, 1.2rem + 5.6vw, 4.5rem)', lineHeight: '1.02', weight: 600, tracking: '-0.018em' } },
   { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.3rem, 1.4rem + 3.2vw, 3.75rem)', lineHeight: '1.06', weight: 600, tracking: '-0.014em' } },
-  { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.8rem, 1.3rem + 1.8vw, 2.6rem)', lineHeight: '1.12', weight: 600, tracking: '-0.01em' } },
+  { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(2.05rem, 1.3rem + 1.8vw, 2.6rem)', lineHeight: '1.12', weight: 600, tracking: '-0.01em' } },
   { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.25rem, 1.15rem + 0.4vw, 1.45rem)', lineHeight: '1.28', weight: 600, tracking: '-0.004em' } },
   { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem)', lineHeight: '1.45', weight: 400, tracking: '0em' } },
   { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: 'clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem)', lineHeight: '1.6', weight: 400, tracking: '0em' } },

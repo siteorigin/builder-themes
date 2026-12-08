@@ -129,7 +129,15 @@
 		text-transform: var(--so-text-display-transform, none);
 		text-wrap: balance;
 	}
+	/* Start-aligned, the hero is an article's or a section's front, not a statement: its headline is Heading 1, so it
+	 * stands 4.3 times its 14 px label rather than 5 (REVIEW.md D7). */
 	:where(.hero--layout-start) .hero__heading {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 		text-wrap: pretty;
 	}
 

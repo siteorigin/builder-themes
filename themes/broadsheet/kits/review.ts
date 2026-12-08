@@ -42,7 +42,8 @@ export const REVIEW_KIT: SiteKit = siteKit(
           titleLevel: 'h1',
           lead: 'A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten: essays on the places where a city meets itself.',
           collection: ESSAYS,
-          category: 'lead'
+          category: 'lead',
+          tag: CURRENT_ISSUE
         }),
         // The issue's contents by department, newest first, on the same ground. Each section opens with one line, the
         // department's name, so its entries do not repeat it.
@@ -70,7 +71,8 @@ export const REVIEW_KIT: SiteKit = siteKit(
           headingLevel: 'h3',
           lead: 'Crossings is about the places where a city meets itself, and the people who keep them working. Start with the lead, a year spent mending a riverbank; the dispatches follow the night crew on the Orchard Street bridge and the keeper who opens the Mill Cut swing bridge.',
           collection: ESSAYS,
-          category: 'lead'
+          category: 'lead',
+          tag: CURRENT_ISSUE
         }),
         b.place('blog.issues', {
           eyebrow: '',
