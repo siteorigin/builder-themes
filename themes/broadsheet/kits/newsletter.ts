@@ -75,7 +75,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'sponsor', title: 'Sponsor', route: '/sponsor/', description: 'Sponsor an issue of {siteName}.' }, (b) => [
         b.place('intro.page', {
-          eyebrow: 'Sponsorship',
+          eyebrow: 'Sponsor',
           heading: 'One sponsor a letter, marked as theirs',
           lead: 'The sponsor’s name goes at the top of the letter and a short paragraph near the end, in their words and clearly labeled.'
         }),
@@ -228,16 +228,15 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
         links: [
           { label: 'Archive', link: collectionLink('issues') },
           { label: 'About', link: pageLink('about') },
-          { label: 'Sponsor', link: pageLink('sponsor') },
           { label: 'Questions', link: pageLink('faq') }
         ],
-        // The nameplate's balanced sides (REVIEW.md D13): search and the past letters at the start; a quiet link for
-        // sponsors, then the filled action, at the end. Search shows once the site has a search page.
+        // The nameplate's sides (REVIEW.md D13), each for a task the section row does not offer: search and support (a
+        // letter's sponsorship) at the start, and the outlined action, the sign-up, at the end. Sponsorship is a
+        // reader's or a business's way to support the letter, not a section to read, so it leaves the row for the
+        // utility side. Search shows once the site has a search page.
         showSearch: true,
-        startLabel: 'Past letters',
-        startLink: collectionLink('issues'),
-        endLabel: 'Sponsor a letter',
-        endLink: pageLink('sponsor'),
+        startLabel: 'Sponsor a letter',
+        startLink: pageLink('sponsor'),
         ctaLabel: 'Subscribe free',
         ctaLink: SIGNUP
       })

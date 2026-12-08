@@ -71,7 +71,9 @@
 </section>
 
 <style>
-	/* A section's room above and below; the section before it gives up its closing padding, so the gap is one section's. */
+	/* A section's room above and below; the base stylesheet joins it to a neighbour on its ground (one section gap) and,
+	 * across a change of ground, gives it `space.2xl` inside each edge, so a toned notice is an even band (REVIEW.md D1,
+	 * D3). */
 	.cta {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -91,7 +93,6 @@
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -110,9 +111,19 @@
 		align-items: inherit;
 		min-width: 0;
 	}
+	/* The notice is an opening whose gaps open up going down (REVIEW.md D19): the label `space.lg` over the headline, the
+	 * headline `space.md` over the standfirst and the standfirst `space.xl` over the button, so the standfirst reads
+	 * with the headline above it rather than with the button; with no standfirst the button keeps `space.xl` under the
+	 * headline. */
+	.cta__aside:where(.cta__head + *) {
+		margin-block-start: var(--so-space-md);
+	}
+	.cta__aside:where(.cta__head + *):where(:not(:has(> .cta__lead))) {
+		margin-block-start: var(--so-space-xl);
+	}
 
 	.cta__eyebrow {
-		margin-block-end: var(--so-space-md);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -146,7 +157,7 @@
 		text-transform: var(--so-text-h2-transform, none);
 	}
 
-	/* The microcopy: the standfirst's italic, quiet, on the reading measure (REVIEW.md D4). */
+	/* The microcopy: the standfirst's italic on the reading measure (REVIEW.md D4), in the ground's own ink (D8). */
 	.cta__lead {
 		max-width: var(--so-container-reading);
 		font-family: var(--so-text-lead-family);
@@ -156,7 +167,6 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
 	/* In the notice the lead is on the start edge on a phone; from tablet it is centred and balanced on the notice's
@@ -170,9 +180,6 @@
 			text-wrap: balance;
 		}
 	}
-	:where(.cta--tone-inverse) .cta__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
-	}
 
 	/* Stacked full width on a phone, the text link under the button; a row from tablet up. */
 	.cta__actions {
@@ -183,7 +190,7 @@
 		width: 100%;
 	}
 	.cta__actions:where(.cta__lead + *) {
-		margin-block-start: var(--so-space-lg);
+		margin-block-start: var(--so-space-xl);
 	}
 	:where(.cta__actions) :global(.cta__action) {
 		width: 100%;
@@ -238,6 +245,7 @@
 		.cta__aside:where(.cta--layout-start *) {
 			grid-column: 2;
 			align-items: start;
+			margin-block-start: 0;
 		}
 		/* Without a headline the narrow column would stand alone at the start: it takes the full measure instead. */
 		.cta__aside:where(.cta--layout-start *):where(:only-child) {

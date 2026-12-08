@@ -103,12 +103,13 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The kicker, heading and an italic standfirst on one start edge, then the archive after a generous space. */
+	/* The kicker, heading and an italic standfirst on one start edge (spaced by REVIEW.md D19), then the archive
+	   `space.xl` below: closer than the issues' `space.2xl` to each other, so the heading reads as theirs (D1). */
 	.issues__intro {
-		margin-block-end: var(--so-space-2xl);
+		margin-block-end: var(--so-space-xl);
 	}
 	.issues__eyebrow {
-		margin-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -131,9 +132,10 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.issues__lead {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -141,11 +143,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
-	}
-	:where(.issues--tone-inverse) .issues__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
 	.issues__list {
@@ -270,11 +268,11 @@
 	:where(.issues__body) :global(.issues__contents li::before) {
 		content: none;
 	}
+	/* The writer's credit, in italic as the author sets it, keeps the ink of the piece it credits, the ground's primary
+	   ink, so the reader takes the name with the title; only the issue's date steps down to the muted ink (REVIEW.md
+	   D7). */
 	:where(.issues__body) :global(.issues__contents em) {
-		color: var(--so-color-muted);
-	}
-	:where(.issues--tone-inverse .issues__body) :global(.issues__contents em) {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: inherit;
 	}
 
 	/* Stacked in Columns, an issue with contents and another after it keeps a small step of its own below its last piece,

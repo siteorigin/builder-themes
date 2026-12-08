@@ -248,10 +248,13 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
-	/* The standfirst on the reading measure, or its rail, and no narrower cap of its own (REVIEW.md D4). */
+	/* The standfirst on the reading measure, or its rail, and no narrower cap of its own (REVIEW.md D4); `space.md` under
+	   its heading, so the opening's gaps open up going down (D19); in the ground's primary ink, which it inherits
+	   (`color.text` on paper and the soft ground, `color.on-inverse` on the dark one), since the reader reads it as a
+	   sentence, not small print (D8). */
 	.shop-search__lead {
 		max-width: min(100%, var(--so-container-reading));
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -259,14 +262,10 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
-	:where(.shop-search--tone-inverse) .shop-search__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
-	}
 
-	/* The box: its label a small-caps kicker, what is typed set large in the serif, square, on the reading measure. */
+	/* The box: its label over it, what is typed set large in the serif, square, on the reading measure. */
 	.shop-search__form {
 		display: flex;
 		flex-direction: column;
@@ -283,13 +282,15 @@
 		display: flex;
 		align-items: stretch;
 	}
+	/* The field's label in the label face at the field's own size, `text.body`, at 600 and in sentence case (REVIEW.md
+	   D20). */
 	.shop-search__label {
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: none;
 	}
 	.shop-search__field {
 		box-sizing: border-box;

@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The site’s header on every page: the site name or logo, the navigation links (a link can hold a submenu), an optional action, an optional quiet link on each side of the name, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice shown with it (a closure, holiday hours or an announcement) and a menu that opens on a phone.",
+	"description": "The site’s header on every page: the site name or logo, the navigation links (a link can hold a submenu), an optional action, an optional utility link on each side of the name, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice shown with it (a closure, holiday hours or an announcement) and a menu that opens on a phone.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -105,7 +105,7 @@
 		"ctaStyle": {
 			"type": "enum",
 			"label": "Action style",
-			"default": "primary",
+			"default": "secondary",
 			"options": [
 				{
 					"value": "primary",
@@ -124,7 +124,7 @@
 			"default": "",
 			"maxLength": 40,
 			"group": "Beside the name",
-			"description": "A quiet link at the start of the name's row, after search (an archive, the latest issue). On a phone it moves into the menu."
+			"description": "A utility link at the start of the name's row, after search: a task the navigation does not offer (the current issue, the newsletter, support), never a second link to one of its pages. On a phone it moves into the menu."
 		},
 		"startLink": {
 			"type": "link",
@@ -141,7 +141,7 @@
 			"default": "",
 			"maxLength": 40,
 			"group": "Beside the name",
-			"description": "A quiet link at the end of the name's row, before the action (sign in, an about page). On a phone it moves into the menu."
+			"description": "A utility link at the end of the name's row, before the action: a task the navigation does not offer (sign in, the newsletter, support), never a second link to one of its pages. On a phone it moves into the menu."
 		},
 		"endLink": {
 			"type": "link",

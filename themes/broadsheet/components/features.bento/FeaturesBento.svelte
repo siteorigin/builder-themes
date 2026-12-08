@@ -93,14 +93,11 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/* The page's first section is its lead story: a section's room above, a section's and half again below, the front
-	   page's one major break before what follows (REVIEW.md D1, D11). */
-	.bento:where(:global(main) > :first-child) {
-		padding-block-end: calc(var(--so-space-section) * 1.5);
-	}
 
+	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
+	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
 	.bento__eyebrow {
-		margin-block-end: var(--so-space-md);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -122,14 +119,14 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-wrap: pretty;
 	}
+	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.bento__lead {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
 
@@ -139,7 +136,9 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
-		margin: var(--so-space-2xl) 0 0;
+		/* `space.xl` under the opening, under the item tier (`space.2xl`) between stories, so the heading reads as theirs
+		 * (REVIEW.md D1). */
+		margin: var(--so-space-xl) 0 0;
 		padding: 0;
 		list-style: none;
 	}
@@ -183,6 +182,9 @@
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
 	}
+	/* The lead's standfirst `space.md` under its headline (REVIEW.md D19), in the ground's primary ink, which it
+	   inherits: `color.text` on paper and the soft ground, `color.on-inverse` on the dark one, so the reader reads it
+	   as the story's first sentence, not small print (REVIEW.md D8). */
 	.bento__text:where(.bento__featured > *) {
 		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-md);
@@ -190,11 +192,6 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-style: italic;
-		color: var(--so-color-muted);
-	}
-	.bento__text:where(.bento--tone-inverse .bento__featured > *),
-	:where(.bento--tone-inverse) .bento__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 	:where(.bento__grid) :global(.bento__link) {
 		margin-block-start: var(--so-space-sm);

@@ -319,15 +319,17 @@
 		outline-offset: var(--so-space-2xs);
 	}
 
-	/* The rail's kickers: "Sort by" and each group's name, in small caps. */
+	/* The rail's labels, "Sort by" and each group's name, are a form's labels: the label face at a field's own size,
+	   `text.body`, at 600 and in sentence case, so the reader reads the question at the size of the answer they type;
+	   errors stay `text.small` (REVIEW.md D20). */
 	.collection-filters__kicker {
 		padding: 0;
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: none;
 	}
 
 	/*
@@ -392,7 +394,7 @@
 		background-color: transparent;
 		color: inherit;
 		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
+		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
@@ -582,7 +584,9 @@
 	/* A price range: two short fields in the label face, then Apply. */
 	/*
 	 * The fields keep their top line whatever error grows under one of them; Apply stands level with the fields, past
-	 * the one line of their names and the small space under it.
+	 * the one line of their names and the small space under it. "Min" and "Max" are labels like any field's, the label
+	 * face at the field's own size, `text.body`, at 600 and in sentence case; the figure typed in the field is the
+	 * same size at the reading weight (REVIEW.md D20).
 	 */
 	.collection-filters__price {
 		display: flex;
@@ -595,9 +599,11 @@
 		flex-direction: column;
 		gap: var(--so-space-2xs);
 		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
+		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-small-tracking);
+		text-transform: none;
 	}
 	:where(.collection-filters__bound) > input {
 		box-sizing: border-box;
@@ -609,11 +615,12 @@
 		background: transparent;
 		color: inherit;
 		font: inherit;
+		font-weight: var(--so-text-small-weight);
 		font-variant-numeric: tabular-nums;
 	}
 	.collection-filters__apply {
 		min-block-size: 44px;
-		margin-block-start: calc(var(--so-text-small-size) * var(--so-text-small-line-height) + var(--so-space-2xs));
+		margin-block-start: calc(var(--so-text-body-size) * var(--so-text-small-line-height) + var(--so-space-2xs));
 	}
 	.collection-filters__wrong {
 		flex-basis: 100%;

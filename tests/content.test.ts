@@ -279,8 +279,8 @@ describe("Broadsheet's content", () => {
   const header = (s: ProjectState) => Object.values(s.site.shell.header!.nodes)[0] as InstanceNode;
   const KITS = {
     review: { routes: ['/', '/issues/', '/about/', '/subscribe/', '/letters/', '/search/'], collection: 'essays', route: '/essays/', entries: 6, menu: ['Essays', 'Issues', 'About', 'Letters'] },
-    newsletter: { routes: ['/', '/about/', '/sponsor/', '/questions/', '/search/'], collection: 'issues', route: '/archive/', entries: 5, menu: ['Archive', 'About', 'Sponsor', 'Questions'] },
-    institute: { routes: ['/', '/people/', '/data/', '/contact/', '/search/'], collection: 'reports', route: '/reports/', entries: 4, menu: ['Reports', 'Data', 'People', 'Contact'] }
+    newsletter: { routes: ['/', '/about/', '/sponsor/', '/questions/', '/search/'], collection: 'issues', route: '/archive/', entries: 5, menu: ['Archive', 'About', 'Questions'] },
+    institute: { routes: ['/', '/people/', '/data/', '/contact/', '/search/'], collection: 'reports', route: '/reports/', entries: 4, menu: ['Reports', 'People', 'Contact'] }
   } as const;
 
   it('starts new projects from the Review kit and new blogs on the article layout, with no motion and no sample pictures', () => {
@@ -346,6 +346,48 @@ describe("Broadsheet's content", () => {
     expect(placed[0].definitionId).toBe('broadsheet.blog.featured');
     expect(header(s).props.startLink).toEqual({ type: 'collection', target: 'essays', term: { taxonomy: 'tags', id: 'issue-14' } });
     expect(header(s).props.ctaLink).toEqual({ type: 'page', target: pageAt(s, '/subscribe/').id });
+  });
+
+  it.each(Object.keys(KITS))('gives the %s kit’s masthead no utility link or action that goes where the section row goes (REVIEW.md D13)', (kit) => {
+    const s = createStarterState(kit, 'Harbor Review', false, THEME);
+    const props = header(s).props;
+    // A destination is the page, collection or term a link opens; an anchor on it is still the same door.
+    const destination = (link: LinkValue) => JSON.stringify([link.type, link.target, (link as { term?: unknown }).term ?? null]);
+    const row = new Set((props.links as Array<{ link: LinkValue }>).map((l) => destination(l.link)));
+    for (const [label, link] of [['startLabel', 'startLink'], ['endLabel', 'endLink'], ['ctaLabel', 'ctaLink']] as const) {
+      if (!props[label]) continue;
+      expect(row.has(destination(props[link] as LinkValue)), `${kit} ${props[label]}`).toBe(false);
+    }
+  });
+
+  it('keeps each kit’s masthead to the utility links D13 allows, with the action outlined by default', () => {
+    const props = (kit: string) => header(createStarterState(kit, 'Harbor Review', false, THEME)).props;
+    expect(props('review')).toMatchObject({ showSearch: true, startLabel: 'Issue 14', ctaLabel: 'Subscribe' });
+    expect(props('review').endLabel ?? '').toBe('');
+    for (const kit of ['newsletter', 'institute']) {
+      expect(props(kit), kit).toMatchObject({ showSearch: true, startLabel: kit === 'newsletter' ? 'Sponsor a letter' : 'Data and sources' });
+      expect(props(kit).endLabel ?? '', kit).toBe('');
+    }
+    for (const kit of Object.keys(KITS)) expect(props(kit).ctaStyle ?? 'secondary', kit).toBe('secondary');
+  });
+
+  it('sends the Institute’s action to the email sign-up on Home', () => {
+    const s = createStarterState('institute', 'Harbor Review', false, THEME);
+    const home = pageAt(s, '/');
+    expect(header(s).props).toMatchObject({ ctaLabel: 'Get reports by email', ctaLink: { type: 'page', target: home.id, anchor: 'signup' } });
+    expect(Object.values(home.nodes).some((n) => (n as { anchor?: string }).anchor === 'signup')).toBe(true);
+  });
+
+  it('labels each inner page’s front with the page’s own name as the menu gives it (REVIEW.md D12)', () => {
+    for (const kit of Object.keys(KITS)) {
+      const s = createStarterState(kit, 'Harbor Review', false, THEME);
+      const menu = new Map((header(s).props.links as Array<{ label: string; link: LinkValue }>).filter((l) => l.link.type === 'page').map((l) => [l.link.target, l.label]));
+      for (const page of Object.values(s.pages)) {
+        const intro = instances(s, page.id).find((n) => n.definitionId.endsWith('intro.page'));
+        if (!intro || !menu.has(page.id)) continue;
+        expect(intro.props.eyebrow ?? '', `${kit} ${page.route}`).toBe(menu.get(page.id));
+      }
+    }
   });
 
   it('sends the newsletter’s Subscribe button to the sign-up on Home, and leaves every form unconnected', () => {

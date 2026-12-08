@@ -1,11 +1,13 @@
 <script>
 	/**
 	 * Header, Broadsheet's masthead: an optional notice strip, then the site's name set large as a nameplate centred
-	 * between two balanced sides (search and one quiet link at the start, one quiet link and the action at the end), and
-	 * beneath it the section navigation in tracked capitals, closed by a single hairline (REVIEW.md D2, D13). On a wide
-	 * screen a sticky masthead lets the nameplate scroll away and keeps only the navigation row pinned; below desktop
-	 * width the row keeps the nameplate, the action and a square Menu button, and search, the quiet links and the
-	 * sections fold into the menu.
+	 * between two balanced sides (search as a magnifier and one utility link at the start, one utility link and the
+	 * action as an outlined button at the end), and beneath it the section navigation in tracked capitals, closed by a
+	 * single hairline (REVIEW.md D2, D13). A utility link serves a task the section row does not (search, the current
+	 * issue, the newsletter, support) and is set apart from the row by case and weight. On a wide screen a sticky
+	 * masthead lets the nameplate scroll away and keeps only the navigation row pinned; below desktop width the row keeps
+	 * the nameplate, the action and a square Menu button, and the sections, then search and the utility links, fold
+	 * into the menu.
 	 *
 	 * It keeps the behaviour the Builder and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
@@ -23,6 +25,7 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 	import { fillParts, visitorHome, visitorSearch, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
@@ -35,7 +38,7 @@
 		links = [],
 		ctaLabel = '',
 		ctaLink = null,
-		ctaStyle = 'primary',
+		ctaStyle = 'secondary',
 		startLabel = '',
 		startLink = null,
 		endLabel = '',
@@ -117,14 +120,14 @@
 	const noticeText = $derived(typeof notice === 'string' ? notice.trim() : '');
 	const noticeLinked = $derived(!!noticeText && has(noticeLabel) && !!noticeLink?.href);
 	const ctaShown = $derived(has(ctaLabel) && !!ctaLink?.href);
-	// The quiet links on either side of the nameplate, each once it has a label and somewhere to go.
+	// The utility links on either side of the nameplate, each once it has a label and somewhere to go.
 	const startShown = $derived(has(startLabel) && !!startLink?.href);
 	const endShown = $derived(has(endLabel) && !!endLink?.href);
 
 	// The search link shows only while the site has a search page to lead to, and is marked as the current page there.
 	const searchRoute = $derived(showSearch === true ? searchPage() : null);
 	const onSearchPage = $derived(!!searchRoute && route(searchRoute) === current);
-	// Only a header with something to fold away has a menu: the sections, search or a quiet link. The action stays on
+	// Only a header with something to fold away has a menu: the sections, search or a utility link. The action stays on
 	// the nameplate's row at every width, so a button that would open nothing is left out.
 	const hasMenu = $derived(groups.length > 0 || !!searchRoute || startShown || endShown);
 
@@ -421,12 +424,13 @@
 		</p>
 	{/if}
 	<div class="so-header__inner">
-		<!-- The nameplate's start side: search and one quiet link. -->
+		<!-- The nameplate's start side: search as a magnifier, named "Search" for screen readers, and one utility link. -->
 		{#if searchRoute || startShown}
 			<div class="so-header__start">
 				{#if searchRoute}
 					<a class="so-header__search so-plain-link" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
-						<span lang={textLang('searchLink')}>{text().searchLink}</span>
+						<SoIcon name="search" class="so-header__search-icon" />
+						<span class="so-visually-hidden" lang={textLang('searchButton')}>{text().searchButton}</span>
 					</a>
 				{/if}
 				{#if startShown}
@@ -447,7 +451,7 @@
 				{:else if !logo?.src}<span class={['so-header__name', so_o?.brand]} aria-hidden="true">{text().home}</span>{/if}
 			</span>
 		</a>
-		<!-- The nameplate's end side: one quiet link, then the action, which stays on this row at every width. -->
+		<!-- The nameplate's end side: one utility link, then the action, which stays on this row at every width. -->
 		{#if endShown || ctaShown}
 			<div class="so-header__end">
 				{#if endShown}
@@ -509,24 +513,26 @@
 						{/each}
 					</ul>
 				{/if}
-				<!-- Below desktop width the nameplate's sides fold into the menu, after the sections. -->
+				<!-- Below desktop width the nameplate's sides fold into the menu after the sections, in the utility links'
+				     voice: search as the magnifier and its word, then the utility links. -->
 				{#if searchRoute || startShown || endShown}
 					<ul class="so-header__more">
 						{#if searchRoute}
 							<li class="so-header__item">
-								<a class="so-header__link so-header__search so-plain-link" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} onclick={chose} bind:this={searchMenuLink}>
-									<span lang={textLang('searchLink')}>{text().searchLink}</span>
+								<a class="so-header__quiet so-header__search so-plain-link" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} onclick={chose} bind:this={searchMenuLink}>
+									<SoIcon name="search" class="so-header__search-icon" />
+									<span lang={textLang('searchButton')}>{text().searchButton}</span>
 								</a>
 							</li>
 						{/if}
 						{#if startShown}
 							<li class="so-header__item">
-								<SoLink data-so-text={so_text?.('startLabel')} link={startLink} appearance="plain" aria-current={isCurrent(startLink) ? 'page' : undefined} data-siteorigin-event={startLink.event} onclick={chose} class="so-header__link">{startLabel}</SoLink>
+								<SoLink data-so-text={so_text?.('startLabel')} link={startLink} appearance="plain" aria-current={isCurrent(startLink) ? 'page' : undefined} data-siteorigin-event={startLink.event} onclick={chose} class="so-header__quiet">{startLabel}</SoLink>
 							</li>
 						{/if}
 						{#if endShown}
 							<li class="so-header__item">
-								<SoLink data-so-text={so_text?.('endLabel')} link={endLink} appearance="plain" aria-current={isCurrent(endLink) ? 'page' : undefined} data-siteorigin-event={endLink.event} onclick={chose} class="so-header__link">{endLabel}</SoLink>
+								<SoLink data-so-text={so_text?.('endLabel')} link={endLink} appearance="plain" aria-current={isCurrent(endLink) ? 'page' : undefined} data-siteorigin-event={endLink.event} onclick={chose} class="so-header__quiet">{endLabel}</SoLink>
 							</li>
 						{/if}
 					</ul>
@@ -702,8 +708,8 @@
 		width: auto;
 	}
 
-	/* The nameplate's two sides, each centred on the nameplate's height: search and a quiet link at the start, a quiet
-	 * link and the action at the end, spaced as the section links are (REVIEW.md D13). */
+	/* The nameplate's two sides, each centred on the nameplate's height: search and a utility link at the start, a
+	 * utility link and the action at the end, spaced as the section links are (REVIEW.md D13). */
 	.so-header__start {
 		grid-area: start;
 		display: flex;
@@ -723,12 +729,8 @@
 		min-width: 0;
 	}
 
-	/* Search, the quiet links, the Menu button and the navigation links share the labels' voice: Libre Franklin in
-	 * tracked capitals. Search and the quiet links answer the pointer in red alone, as every link outside prose and
-	 * the section row does (REVIEW.md D9). */
-	.so-header__search,
+	/* The Menu button and the section links share the labels' voice: Libre Franklin in tracked capitals at 650. */
 	.so-header__toggle,
-	:where(.so-header__start, .so-header__end) :global(.so-header__quiet),
 	:where(.so-header__nav) :global(.so-header__link) {
 		display: inline-flex;
 		align-items: center;
@@ -740,6 +742,36 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
 		text-decoration: none;
+	}
+	/* Search and the utility links are set apart from the section row by case and weight together (REVIEW.md D13):
+	 * the same face and size, in sentence case at its regular weight with no tracking, so a reader sees the sections as
+	 * one row and these as the masthead's errands. They answer the pointer in red alone, as every link outside prose and
+	 * the section row does (D9). */
+	.so-header__search,
+	:where(.so-header__start, .so-header__end, .so-header__more) :global(.so-header__quiet) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		color: inherit;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: none;
+		text-decoration: none;
+	}
+	/* Search is the magnifier the reader looks for, its ink about twice the capitals beside it (2.4cap of box, whose ink
+	 * is 0.82 of it), so it reads as a control and not as a word link; its name is for screen readers. On the masthead
+	 * its 44 px target is centred on the icon and the icon's start sits on the container's edge. */
+	:where(.so-header__search) :global(.so-header__search-icon) {
+		flex: none;
+		inline-size: 2.4cap;
+		block-size: 2.4cap;
+	}
+	.so-header__search:where(.so-header__start > *) {
+		justify-content: center;
+		min-inline-size: 44px;
+		margin-inline-start: calc((2.4cap - 44px) / 2);
 	}
 	/* A short page name ("Data") is still a fingertip wide. */
 	:where(.so-header__nav) :global(.so-header__link) {
@@ -802,7 +834,7 @@
 	:where(.so-header__nav) :global(.so-header__link:where([aria-current='page'], .so-header__item--current > *)) {
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(.so-header__start, .so-header__end) :global(.so-header__quiet:where([aria-current='page'])) {
+	:where(.so-header__start, .so-header__end, .so-header__more) :global(.so-header__quiet:where([aria-current='page'])) {
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	:where(.so-header__list) :global(a.so-header__link:where([aria-current='page'], .so-header__item--current > *)) {
@@ -847,8 +879,10 @@
 		list-style: none;
 	}
 
-	/* The action: the masthead's one button, at the end of the nameplate's row at every width; a long label wraps
-	 * between its words rather than squeezing the nameplate. */
+	/* The action: the masthead's one button, at the end of the nameplate's row at every width, outlined by default
+	 * (ctaStyle secondary) so it reads as the masthead's one action without outweighing the nameplate; the core
+	 * button's size and type are kept (REVIEW.md D13, D17). A long label wraps between its words rather than squeezing
+	 * the nameplate. */
 	:where(.so-header__end) :global(.so-header__cta) {
 		min-inline-size: 0;
 		max-inline-size: 100%;
@@ -857,8 +891,8 @@
 		overflow-wrap: break-word;
 	}
 
-	/* Below desktop width: the nameplate, the action and the Menu button; the sections, then search and the quiet
-	 * links, open under them as a list of rows. */
+	/* Below desktop width: the nameplate, the action and the Menu button (REVIEW.md D13); the sections, then search and
+	 * the utility links in their own voice, open under them as a list of rows. */
 	@media (max-width: 1023.98px) {
 		.so-header__start {
 			display: none;
@@ -868,9 +902,14 @@
 		}
 		.so-header__more {
 			display: grid;
-			margin: 0;
+			margin: var(--so-space-xs) 0 0;
 			padding: 0;
 			list-style: none;
+		}
+		:where(.so-header__more) :global(.so-header__quiet) {
+			display: flex;
+			column-gap: var(--so-space-xs);
+			min-height: 48px;
 		}
 		.so-header__menu {
 			display: block;
@@ -940,11 +979,13 @@
 
 	/*
 	 * Desktop: the nameplate centred between its two sides, the section row beneath it, then the hairline. The row's
-	 * spacing is measured from the type (REVIEW.md D2): space.xl from the nameplate's glyphs to the row's and space.sm
-	 * from the row's glyphs to the hairline, so the row and its rule read as one band under the name. The name and each
-	 * section link are trimmed to their capitals and baseline (text-box), so their boxes are their glyphs; each link
-	 * keeps a 44 px target by padding half of what its capitals leave (44px - 1cap) above and below, and the row gives
-	 * that padding back in its margins. Without text-box the gaps open by the lines' leading.
+	 * spacing is measured from the type (REVIEW.md D2, round 5): space.xl from the nameplate's glyphs to the row's and
+	 * space.lg from the row's glyphs to the hairline, about twice the row's cap height, so with one rule below and open
+	 * space above the row reads as a line of its own between the name and the rule, not one seated on the rule. The
+	 * name, each section link and each utility link are trimmed to their capitals and baseline (text-box), so their boxes
+	 * are their glyphs and a side centred on the row centres on the name's capitals; each link keeps a 44 px target by
+	 * padding half of what its capitals leave (44px - 1cap) above and below, and the row gives that padding back in its
+	 * margins. Without text-box the gaps open by the lines' leading.
 	 */
 	@media (min-width: 1024px) {
 		.so-header__inner {
@@ -973,11 +1014,12 @@
 			flex-wrap: wrap;
 			justify-content: center;
 			column-gap: var(--so-space-xl);
-			margin-block: calc((1cap - 44px) / 2) calc(var(--so-space-sm) + (1cap - 44px) / 2);
+			margin-block: calc((1cap - 44px) / 2) calc(var(--so-space-lg) + (1cap - 44px) / 2);
 			font-family: var(--so-text-eyebrow-family);
 			font-size: var(--so-text-small-size);
 		}
-		:where(.so-header__list > li) > :global(.so-header__link) {
+		:where(.so-header__list > li) > :global(.so-header__link),
+		:where(.so-header__start, .so-header__end) :global(.so-header__quiet) {
 			display: block;
 			min-height: 0;
 			padding-block: calc((44px - 1cap) / 2);

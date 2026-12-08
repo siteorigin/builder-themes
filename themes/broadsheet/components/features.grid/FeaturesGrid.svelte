@@ -94,8 +94,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
+	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
 	.features__eyebrow {
-		margin-block-end: var(--so-space-md);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -118,19 +120,16 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.features__lead {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
-	}
-	:where(.features--tone-inverse) .features__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
 	/* The columns: one on a phone, two from tablet, then the layout's count. Each item after the first in its row
@@ -140,7 +139,9 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
-		margin: var(--so-space-2xl) 0 0;
+		/* `space.xl` under the opening, under the item tier (`space.2xl`) between items, so the heading reads as theirs
+		 * (REVIEW.md D1). */
+		margin: var(--so-space-xl) 0 0;
 		padding: 0;
 		list-style: none;
 	}

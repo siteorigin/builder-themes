@@ -72,10 +72,10 @@
 	"balanced": {
 		"props": {
 			"showSearch": true,
-			"startLabel": "Archive",
+			"startLabel": "Issue 14",
 			"startLink": {
 				"type": "url",
-				"target": "https://example.com/archive"
+				"target": "https://example.com/issues/14"
 			},
 			"links": [
 				{
@@ -310,7 +310,7 @@
 			]
 		}
 	},
-	"secondary-action": {
+	"primary-action": {
 		"props": {
 			"links": [
 				{
@@ -327,7 +327,7 @@
 				"type": "url",
 				"target": "https://example.com/action"
 			},
-			"ctaStyle": "secondary"
+			"ctaStyle": "primary"
 		}
 	},
 	"action-only": {

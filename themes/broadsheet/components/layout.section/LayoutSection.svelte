@@ -75,12 +75,6 @@
 	.section:where(.section--spacing-none) {
 		padding-block: 0;
 	}
-	/* The page's first section, on the standard spacing, is the page's lead (a newsletter's sign-up, an author's own
-	   opening): a section's room above, a section's and half again below, the front page's one major break before what
-	   follows (REVIEW.md D1, D11). A spacing the author chose stands. */
-	.section:where(.section--spacing-default):where(:global(main) > :first-child) {
-		padding-block-end: calc(var(--so-space-section) * 1.5);
-	}
 	/* Full width runs edge to edge: no gutter, no measure. */
 	.section:where(.section--width-full) {
 		padding-inline: 0;

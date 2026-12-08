@@ -7,12 +7,15 @@
  * sources; Contact gives the addresses and a form.
  */
 import type { SiteKit } from '@catalogue/content';
+import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, siteKit } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
 import { signupSection } from '../layouts';
 
 const REPORTS = '@collection:reports';
 const NO_LINK = { type: 'none', target: '' };
+/** The email sign-up on Home, where the masthead's action leads. */
+const SIGNUP: LinkValue = { ...pageLink('home'), anchor: 'signup' };
 
 /** A table property's value from plain rows: the first row names the columns, and the columns after the first are figures. */
 function table(head: string[], rows: string[][]) {
@@ -71,13 +74,18 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted' } }),
         // A section of its own: it opens with one line, its heading at the level of the page's other sections, centred
         // on the page's axis (REVIEW.md D11).
-        signupSection(b, {
-          heading: 'One email when a report is published',
-          headingLevel: 'h2',
-          lead: 'About six a year, each with the summary and a link to the data. Nothing else.',
-          submitLabel: 'Sign up',
-          align: 'center'
-        })
+        // The masthead's action comes here (SIGNUP).
+        signupSection(
+          b,
+          {
+            heading: 'One email when a report is published',
+            headingLevel: 'h2',
+            lead: 'About six a year, each with the summary and a link to the data. Nothing else.',
+            submitLabel: 'Sign up',
+            align: 'center'
+          },
+          { anchor: 'signup' }
+        )
       ]),
       kitPage({ key: 'people', title: 'People', route: '/people/', description: 'The people who research and write for {siteName}.' }, (b) => [
         b.place('intro.page', {
@@ -258,19 +266,18 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         siteName: '{siteName}',
         links: [
           { label: 'Reports', link: collectionLink('reports') },
-          { label: 'Data', link: pageLink('data') },
           { label: 'People', link: pageLink('people') },
           { label: 'Contact', link: pageLink('contact') }
         ],
-        // The nameplate's balanced sides (REVIEW.md D13): search and the data at the start; a quiet link to write in,
-        // then the filled action, at the end. Search shows once the site has a search page.
+        // The nameplate's sides (REVIEW.md D13), each for a task the section row does not offer: search and the data at
+        // the start, the tables a reader reuses rather than a section they read, so the data leaves the row for the
+        // utility side; at the end the outlined action, the email sign-up on Home. Search shows once the site has a
+        // search page.
         showSearch: true,
         startLabel: 'Data and sources',
         startLink: pageLink('data'),
-        endLabel: 'Write to us',
-        endLink: pageLink('contact'),
-        ctaLabel: 'Read the reports',
-        ctaLink: collectionLink('reports')
+        ctaLabel: 'Get reports by email',
+        ctaLink: SIGNUP
       })
     ],
     footer: (b) => [

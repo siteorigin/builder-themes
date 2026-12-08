@@ -720,11 +720,12 @@
 	}
 
 	/* One column at a reading measure, whatever the block's width: the kicker, the offer and the form on one start
-	   edge, the form a step under the offer. */
+	   edge, the form `space.xl` under the standfirst, at least as far as the standfirst sits under its heading, so the
+	   standfirst reads with the heading and the form as the next step (REVIEW.md D19). */
 	.so-form__inner {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--so-space-lg);
+		gap: var(--so-space-xl);
 		max-inline-size: var(--so-container-reading);
 		box-sizing: content-box;
 	}
@@ -739,13 +740,14 @@
 	.so-form__inner:where(.so-form--tone-inverse *) {
 		background-color: var(--so-color-inverse);
 	}
-	/* The eyebrow sits on the heading, and the lead under it. */
+	/* The opening's parts open up going down (REVIEW.md D19): the eyebrow `space.lg` over the heading, the heading
+	   `space.md` over the standfirst. */
 	.so-form__intro {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-xs);
 	}
 	.so-form__eyebrow {
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		font-weight: var(--so-text-eyebrow-weight);
@@ -784,17 +786,19 @@
 		line-height: var(--so-text-h2-line-height);
 		text-transform: var(--so-text-h2-transform, none);
 	}
-	/* The standfirst: the reading face in italic, quiet, on the form's reading measure and no narrower of its own
-	   (REVIEW.md D4). */
+	/* The standfirst: the reading face in italic at `text.lead`, a step over the body as every standfirst is, on the
+	   form's reading measure and no narrower of its own (REVIEW.md D4), `space.md` under its heading (D19), in the
+	   ground's own ink, not the small print's grey (D8). */
 	.so-form__lead {
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
-		font-weight: var(--so-text-body-weight);
-		letter-spacing: var(--so-text-body-tracking);
-		text-transform: var(--so-text-body-transform, none);
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		color: var(--so-form-muted);
+		color: var(--so-form-ink);
 		text-wrap: pretty;
 	}
 	/* Centred, from tablet width: a section's opening on the page's axis (REVIEW.md D11). The reading column stands in
@@ -852,14 +856,16 @@
 	.so-form__field:where(:has(> .so-form__row)) {
 		margin-block-end: 0;
 	}
-	/* Labels in the label face, over square fields. */
+	/* Labels in the label face at the input's own size, `text.body`, at 600 and in sentence case, over square fields:
+	   the reader reads the question at the size they type the answer; hints, notes and errors stay `text.small`
+	   (REVIEW.md D20). */
 	.so-form__label {
 		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
+		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
+		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
+		text-transform: none;
 		color: var(--so-form-ink);
 	}
 	.so-form__label:where(.so-form__field > *) {

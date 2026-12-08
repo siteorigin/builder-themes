@@ -277,10 +277,13 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
-	/* The standfirst on the reading measure, or its rail, and no narrower cap of its own (REVIEW.md D4). */
+	/* The standfirst on the reading measure, or its rail, and no narrower cap of its own (REVIEW.md D4); `space.md` under
+	   its heading, so the opening's gaps open up going down (D19); in the ground's primary ink, which it inherits
+	   (`color.text` on paper and the soft ground, `color.on-inverse` on the dark one), since the reader reads it as a
+	   sentence, not small print (D8). */
 	.product-grid__lead {
 		max-width: min(100%, var(--so-container-reading));
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -288,11 +291,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
-	}
-	:where(.product-grid--tone-inverse) .product-grid__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
 	.product-grid__main {

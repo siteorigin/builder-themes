@@ -177,8 +177,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
+	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
 	.page-list__eyebrow {
-		margin-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -201,9 +203,10 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.page-list__lead {
 		max-inline-size: var(--so-container-reading);
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -211,11 +214,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
-	}
-	:where(.page-list--tone-inverse) .page-list__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 	.page-list__filter:where(:not(:first-child)) {
 		margin-block-start: var(--so-space-xl);
@@ -235,8 +234,10 @@
 		padding: 0;
 		list-style: none;
 	}
+	/* The entries `space.xl` under the opening, under the item tier (`space.2xl`) they keep, so the heading reads as theirs
+	   (REVIEW.md D1). */
 	.page-list__cards:where(:not(:first-child)) {
-		margin-block-start: var(--so-space-2xl);
+		margin-block-start: var(--so-space-xl);
 	}
 	.page-list__cards:where(.page-list__filter + *) {
 		margin-block-start: var(--so-space-lg);

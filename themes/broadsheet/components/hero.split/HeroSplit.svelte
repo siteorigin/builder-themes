@@ -69,8 +69,10 @@
 </section>
 
 <style>
+	/* The page's lead, with a section's room above and below: the next section follows at the ordinary section gap, so
+	   the page has one section gap (REVIEW.md D1, D11). */
 	.hero {
-		padding-block: var(--so-space-section) calc(var(--so-space-section) * 1.5);
+		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -94,9 +96,11 @@
 		margin-inline: auto;
 	}
 
+	/* The opening's parts open up going down (REVIEW.md D19): the kicker `space.lg` over the headline, the headline
+	 * `space.md` over the standfirst, the standfirst `space.xl` over its actions. */
 	.hero__eyebrow {
 		grid-area: eyebrow;
-		margin-block-end: var(--so-space-md);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -121,11 +125,11 @@
 		text-wrap: balance;
 	}
 
-	/* The standfirst takes the reading measure whole, within its column (REVIEW.md D4). */
+	/* The standfirst takes the reading measure whole, within its column (REVIEW.md D4), in the ground's own ink (D8). */
 	.hero__lead {
 		grid-area: lead;
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-lg);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -133,11 +137,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
-	}
-	:where(.hero--tone-inverse) .hero__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
 	.hero__actions {

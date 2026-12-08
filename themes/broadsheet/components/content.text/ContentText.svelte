@@ -66,8 +66,9 @@
 		max-width: var(--so-container-reading);
 		margin-block-end: var(--so-space-2xl);
 	}
+	/* The dateline `space.lg` over the headline, so it reads at a glance and is not stuck to it (REVIEW.md D19). */
 	.text__eyebrow {
-		margin-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -78,6 +79,12 @@
 	}
 	:where(.text--tone-inverse) .text__eyebrow {
 		color: var(--so-color-accent);
+	}
+	/* A label with no headline under it is the piece's byline (an article's author, the lead essay's "By …"): it takes
+	   its headline's ink, the ground's primary ink, which it inherits, so the name reads with the headline above it
+	   rather than as a kicker (REVIEW.md D7). */
+	.text__eyebrow:where(:only-child) {
+		color: inherit;
 	}
 	.text__heading {
 		font-family: var(--so-text-h2-family);
@@ -99,7 +106,6 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 
-	/* design-lint-allow-component spacing-budget: the drop cap's two small em nudges set the letter to the lines and the text, not the section's rhythm. */
 	/*
 	 * The drop cap: the first letter of an opening paragraph in the headline face, sunk three lines deep (two on a phone).
 	 * Where the browser sets initial letters it fits them to the lines; elsewhere a floated letter comes close, its size

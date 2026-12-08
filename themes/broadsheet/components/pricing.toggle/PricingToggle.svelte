@@ -149,8 +149,10 @@
 		margin-inline: auto;
 	}
 
+	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
+	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
 	.billing__eyebrow {
-		margin-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -169,9 +171,10 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.billing__lead {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -179,7 +182,6 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
 
@@ -398,7 +400,6 @@
 	:where(.billing__actions) :global(.billing__action) {
 		width: 100%;
 	}
-	:where(.billing--tone-inverse) .billing__lead,
 	:where(.billing--tone-inverse) .billing__price-note {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}

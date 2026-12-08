@@ -147,8 +147,10 @@
 	:where(.media--layout-media-end) .media__head {
 		margin-block-start: 0;
 	}
+	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
+	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
 	.media__eyebrow {
-		margin-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);

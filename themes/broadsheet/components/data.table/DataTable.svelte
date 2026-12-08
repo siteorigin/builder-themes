@@ -122,18 +122,22 @@
 		}
 	}
 
+	/* The opening over what it introduces at `space.xl`, under the item tier (`space.2xl`) its entries keep, so the
+	   heading reads as theirs (REVIEW.md D1). */
 	.data-table__inner {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		row-gap: var(--so-space-2xl);
+		row-gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		min-width: 0;
 		margin-inline: auto;
 	}
 
+	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
+	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
 	.data-table__eyebrow {
-		margin-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);

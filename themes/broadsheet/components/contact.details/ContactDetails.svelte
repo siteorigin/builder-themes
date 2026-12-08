@@ -109,14 +109,17 @@
 		align-items: start;
 		max-width: var(--so-container-reading);
 	}
-	/* Over the list until desktop, where the two stand side by side. */
+	/* Over the list until desktop, where the two stand side by side: `space.xl` over the first method, closer than the
+	   methods sit to each other (REVIEW.md D1). */
 	@media (max-width: 1023.98px) {
 		.contact__intro:where(.contact--paired *) {
-			margin-block-end: var(--so-space-2xl);
+			margin-block-end: var(--so-space-xl);
 		}
 	}
+	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
+	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
 	.contact__eyebrow {
-		margin-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -137,8 +140,9 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.contact__lead {
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -146,14 +150,12 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
-	:where(.contact--tone-inverse) .contact__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
-	}
+	/* The action `space.xl` under the standfirst, further than the standfirst sits under its heading, so the opening's
+	   last step reads as the next one and never closes up on the words over it (REVIEW.md D19). */
 	:where(.contact__intro) :global(.contact__action) {
-		margin-block-start: var(--so-space-lg);
+		margin-block-start: var(--so-space-xl);
 	}
 
 	/*

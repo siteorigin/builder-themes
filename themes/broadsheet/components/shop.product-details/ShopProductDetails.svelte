@@ -197,6 +197,7 @@
 		text-transform: var(--so-text-h1-transform, none);
 		text-wrap: balance;
 	}
+	/* The vendor is the book's byline: in its title's ink, so the name reads before the small print (REVIEW.md D7). */
 	.product-details__vendor {
 		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-eyebrow-family);
@@ -205,10 +206,6 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-muted);
-	}
-	:where(.product-details--tone-inverse) .product-details__vendor {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
 	/*

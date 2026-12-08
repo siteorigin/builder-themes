@@ -305,9 +305,10 @@
 		color-scheme: dark;
 	}
 
-	/* The kicker, heading and an italic standfirst on one start edge. */
+	/* The kicker, heading and an italic standfirst on one start edge, their gaps opening up going down (REVIEW.md D19):
+	   the kicker `space.lg` over the heading, the heading `space.md` over the standfirst, the box `space.xl` under it. */
 	.site-search__eyebrow {
-		margin-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -326,9 +327,10 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.site-search__lead {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -336,7 +338,6 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		color: var(--search-quiet);
 		text-wrap: pretty;
 	}
 	/* Said in place of a box that would find nothing, where the page's scripts never run. */
@@ -373,8 +374,8 @@
 		display: none !important;
 	}
 
-	/* The label over the box, small type in the headings' weight; the box, its clear button and the search button one
-	   square shape edged in the ink. */
+	/* The label over the box in the label face at the box's own size, `text.body`, at 600 and in sentence case (REVIEW.md
+	   D20); the box, its clear button and the search button one square shape edged in the ink. */
 	.site-search__form {
 		max-width: var(--so-container-reading);
 	}
@@ -382,11 +383,11 @@
 		display: block;
 		margin-block-end: var(--so-space-xs);
 		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
+		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
+		text-transform: none;
 	}
 	/* The query and its Clear keep at least a dozen characters' room; a submit label too long to fit beside them drops
 	   to a full-width second line inside the same edge. */

@@ -169,12 +169,14 @@
 		container: posts / inline-size;
 	}
 
-	/* The kicker, heading and an italic standfirst on one start edge, then the index after a generous space. */
+	/* The kicker, heading and an italic standfirst on one start edge, then the index `space.xl` below: closer than the
+	   entries' `space.2xl` to each other, so the heading reads as its entries' own (REVIEW.md D1); the opening's parts
+	   are spaced by D19 (label `space.lg` over the heading, the heading `space.md` over the standfirst). */
 	.posts__intro {
-		margin-block-end: var(--so-space-2xl);
+		margin-block-end: var(--so-space-xl);
 	}
 	.posts__eyebrow {
-		margin-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -194,9 +196,10 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.posts__lead {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -204,7 +207,6 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
 
@@ -292,8 +294,9 @@
 	.posts__text:where(.posts__card--lead:not(.posts__card--pictured) *) {
 		max-width: var(--so-container-reading);
 	}
-	/* The meta line, small capitals in the label face under the standfirst: the category in red, the byline in full ink
-	   and the date quieter beside them (REVIEW.md D7, D11). */
+	/* The meta line, small capitals in the label face under the standfirst: the category in red, the byline in its
+	   headline's ink and the date a step quieter beside them in the ground's muted ink, so the name reads first (REVIEW.md
+	   D7, D11). */
 	.posts__meta {
 		order: 3;
 		display: flex;
@@ -338,13 +341,13 @@
 		content: '←' / '';
 	}
 
-	/* The dark ground: kickers in the light red, every quiet line in the paper ink at 80 per cent. */
+	/* The dark ground: kickers in the light red, the date in the paper ink at 80 per cent (its small print's muted ink),
+	   the standfirst in the ground's own ink (REVIEW.md D7, D8). */
 	:where(.posts--tone-inverse) .posts__eyebrow,
 	:where(.posts--tone-inverse) .posts__category,
 	:where(.posts--tone-inverse) .posts__more {
 		color: var(--so-color-accent);
 	}
-	:where(.posts--tone-inverse) .posts__lead,
 	:where(.posts--tone-inverse) .posts__date {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}

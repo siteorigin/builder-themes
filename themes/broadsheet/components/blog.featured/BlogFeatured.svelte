@@ -11,7 +11,7 @@
 	 * pins; the component only draws it. Its one link is the headline, a heading at the level the author gives it (a
 	 * front page's lead is its h1, the note a level below), which stretches over the story wherever a finger can tap.
 	 * The story comes before the note in the page's order, as it does on the page. Placed as the page's first section it
-	 * is the page's lead, and ends with the front page's major break.
+	 * is the page's lead, and the next section follows at the ordinary section gap (REVIEW.md D1).
 	 */
 	import { has, isDate } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -117,11 +117,6 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/* The page's first section is its lead story: a section's room above, a section's and half again below, the front
-	   page's one major break before what follows (REVIEW.md D1, D11). */
-	.featured:where(:global(main) > :first-child) {
-		padding-block-end: calc(var(--so-space-section) * 1.5);
-	}
 
 	/* Phone first: the issue line, the story, then the editor's note under it. */
 	.featured__inner {
@@ -180,20 +175,20 @@
 		text-transform: var(--so-text-h2-transform, none);
 	}
 	.featured__lead {
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-body-weight);
 		text-wrap: pretty;
 	}
+	/* Standing alone, its standfirst is the section's: `text.lead` in the ground's own ink (REVIEW.md D8). */
 	.featured__lead:where(.featured:not(.featured--noted) *) {
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		font-style: italic;
-		color: var(--so-color-muted);
 	}
 
 	/* The lead story. */
@@ -222,9 +217,11 @@
 		align-items: start;
 		min-width: 0;
 	}
+	/* The story's opening (REVIEW.md D19): its label `space.lg` over the headline, the headline `space.md` over the
+	   standfirst, so each part reads as the next step down, the label never stuck to the headline. */
 	.featured__category {
 		order: 0;
-		margin-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -245,19 +242,20 @@
 		text-wrap: balance;
 		overflow-wrap: break-word;
 	}
+	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.featured__text {
 		order: 2;
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
-	/* The byline in full ink, the date quieter after it, both small capitals held close under the standfirst. */
+	/* The byline in its headline's ink and the date a step quieter in the ground's muted ink, so the name reads first
+	   (REVIEW.md D7); both small capitals under the standfirst. */
 	.featured__meta {
 		order: 3;
 		display: flex;
@@ -280,12 +278,11 @@
 		color: var(--so-color-muted);
 	}
 
-	/* The dark ground: every quiet line in the paper ink at 80 per cent, the kicker in the light red. */
+	/* The dark ground: the small print (the date) in the paper ink at 80 per cent, the kicker in the light red; the
+	   standfirst keeps the ground's own ink (REVIEW.md D8). */
 	:where(.featured--tone-inverse) .featured__category {
 		color: var(--so-color-accent);
 	}
-	:where(.featured--tone-inverse:not(.featured--noted)) .featured__lead,
-	:where(.featured--tone-inverse) .featured__text,
 	:where(.featured--tone-inverse) .featured__date {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}

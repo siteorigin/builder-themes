@@ -703,8 +703,10 @@
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
 	}
+	/* The opening's parts open up going down (REVIEW.md D19): the kicker `space.lg` over the heading, the heading
+	   `space.md` over the standfirst, the form `space.xl` under the standfirst while it stands below it. */
 	.so-form__eyebrow {
-		margin-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -727,9 +729,10 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.so-form__lead {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -737,7 +740,6 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		color: var(--so-form-quiet);
 		text-wrap: pretty;
 	}
 
@@ -750,7 +752,7 @@
 		min-width: 0;
 	}
 	.so-form__form:where(:not(:first-child)) {
-		margin-block-start: var(--so-space-2xl);
+		margin-block-start: var(--so-space-xl);
 	}
 	.so-form__field {
 		display: grid;
@@ -758,15 +760,16 @@
 		row-gap: var(--so-space-xs);
 		min-width: 0;
 	}
-	/* A field's name (a question's legend too): small type in the headings' weight, so it reads as the field's title
-	   over the box and apart from the regular small hints under it. */
+	/* A field's name (a question's legend too): the label face at the input's own size, `text.body`, at 600 and in
+	   sentence case, so the reader reads the question at the size they type the answer, apart from the `text.small`
+	   hints, notes and errors (REVIEW.md D20). */
 	.so-form__label {
 		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
+		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
+		text-transform: none;
 	}
 	.so-form__required {
 		color: var(--so-form-quiet);

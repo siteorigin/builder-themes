@@ -59,7 +59,8 @@ export const REVIEW_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'issues', title: 'Issues', route: '/issues/', description: 'The current issue of {siteName} and the contents of recent ones.' }, (b) => [
         b.place('intro.page', {
-          eyebrow: 'The archive',
+          // The page's own name as the menu gives it (REVIEW.md D12), over what the page offers.
+          eyebrow: 'Issues',
           heading: 'The issues, and what is in them',
           lead: 'Four issues a year since the autumn of 2023, each built around one subject. The latest are below; subscribers read every back issue in full online.'
         }),
@@ -129,7 +130,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'subscribe', title: 'Subscribe', route: '/subscribe/', description: 'Subscribe to {siteName}: online, in print or as a gift.' }, (b) => [
         b.place('intro.page', {
-          eyebrow: 'Subscriptions',
+          eyebrow: 'Subscribe',
           heading: 'Read every issue, and the archive behind it',
           lead: 'Online, in print or as a gift. Every rate opens the whole archive, back to the first issue.'
         }),
@@ -309,13 +310,13 @@ export const REVIEW_KIT: SiteKit = siteKit(
           { label: 'About', link: pageLink('about') },
           { label: 'Letters', link: pageLink('letters') }
         ],
-        // The nameplate's balanced sides (REVIEW.md D13): search and the current issue at the start; a quiet link to
-        // write in, then the filled action, at the end. Search shows once the site has a search page.
+        // The nameplate's sides (REVIEW.md D13), each for a task the section row does not offer: search and the current
+        // issue (the issue's tag, where the row's Issues is the list of them) at the start; the outlined action at the
+        // end. Letters is in the row, so the masthead carries no second door to it. Search shows once the site has a
+        // search page.
         showSearch: true,
         startLabel: 'Issue 14',
         startLink: ISSUE_14,
-        endLabel: 'Write a letter',
-        endLink: pageLink('letters'),
         ctaLabel: 'Subscribe',
         ctaLink: pageLink('subscribe')
       })

@@ -143,12 +143,15 @@
 		margin-inline: auto;
 	}
 
-	/* The heading group, on the start edge, held apart from the plates by the widest space in the section. */
+	/* The heading group, on the start edge, the plates `space.xl` below, under the item tier (`space.2xl`), so the
+	   heading reads as the plates' own (REVIEW.md D1). */
 	.gallery__head {
-		margin-block-end: var(--so-space-2xl);
+		margin-block-end: var(--so-space-xl);
 	}
+	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
+	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
 	.gallery__eyebrow {
-		margin-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -173,7 +176,7 @@
 	/* The standfirst: italic, one step below the headline, on the reading measure. */
 	.gallery__lead {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -181,11 +184,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
-	}
-	:where(.gallery--tone-inverse) .gallery__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
 	/* The plates: one column on a phone, two on a tablet, three from desktop, rows parted by more space than columns. */

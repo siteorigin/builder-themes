@@ -92,6 +92,11 @@
 	.alternating__row-eyebrow {
 		color: var(--so-color-muted);
 	}
+	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
+	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
+	.alternating__eyebrow {
+		margin-block-end: var(--so-space-lg);
+	}
 	:where(.alternating--tone-inverse) .alternating__eyebrow {
 		color: var(--so-color-accent);
 	}
@@ -105,22 +110,23 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-wrap: pretty;
 	}
+	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.alternating__lead {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
 
-	/* A series of dispatches, one under another, parted by space. */
+	/* A series of dispatches, one under another, parted by space; the first `space.xl` under the opening, closer than the
+	   rows sit to each other, so the heading reads as theirs (REVIEW.md D1). */
 	.alternating__rows {
 		display: grid;
-		row-gap: var(--so-space-3xl);
-		margin: var(--so-space-2xl) 0 0;
+		row-gap: var(--so-space-2xl);
+		margin: var(--so-space-xl) 0 0;
 		padding: 0;
 		list-style: none;
 	}
@@ -184,7 +190,6 @@
 	:where(.alternating__row) :global(.alternating__link) {
 		margin-block-start: var(--so-space-sm);
 	}
-	:where(.alternating--tone-inverse) .alternating__lead,
 	:where(.alternating--tone-inverse) .alternating__row-eyebrow {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}

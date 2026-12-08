@@ -132,9 +132,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The head: the heading on the start edge and the italic standfirst close under it, then room before the list. */
+	/* The head: the heading on the start edge and the italic standfirst under it, then the list `space.xl` below: closer
+	   than the products sit to each other, so the heading reads as theirs (REVIEW.md D1). */
 	.collection-grid__intro {
-		margin-block-end: var(--so-space-2xl);
+		margin-block-end: var(--so-space-xl);
 	}
 	.collection-grid__heading {
 		max-width: calc(var(--so-container-reading) * 1.2);
@@ -146,9 +147,10 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.collection-grid__lead {
 		max-inline-size: var(--so-container-reading);
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -156,11 +158,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
-	}
-	:where(.collection-grid--tone-inverse) .collection-grid__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
 	/*

@@ -63,13 +63,15 @@
 </section>
 
 <style>
-	/* A section front, closed by space rather than a rule. On a phone everything shares one start edge; from tablet
-	 * width it is centred on the masthead's axis. */
+	/* A section front, closed by space rather than a rule: an inner page's lead, a section's room above and below, so
+	 * the next section on its ground follows at the ordinary section gap (REVIEW.md D1). On its own ground it is a band,
+	 * and the base stylesheet's ground joins give it `space.2xl` inside each edge (D3). On a phone everything shares one
+	 * start edge; from tablet width it is centred on the masthead's axis. */
 	.intro {
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		padding-block: var(--so-space-section) var(--so-space-2xl);
+		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -80,10 +82,6 @@
 	.intro:where(.intro--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
-	}
-	/* On its own ground the front is a closed band: the section's room below its words as above them (REVIEW.md D3). */
-	.intro:where(.intro--tone-muted, .intro--tone-inverse) {
-		padding-block-end: var(--so-space-section);
 	}
 
 	/* The trail: the label face, small and quiet, each step parted by a slash. */
@@ -137,9 +135,10 @@
 		}
 	}
 
-	/* The kicker names the section, in the masthead red. */
+	/* The kicker names the section, in the masthead red, `space.lg` over the title and the title `space.md` over the
+	 * standfirst, so the gaps open up going down and the kicker is not stuck to the title (REVIEW.md D19). */
 	.intro__eyebrow {
-		margin-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -165,21 +164,24 @@
 		text-wrap: balance;
 	}
 
-	/* The standfirst, italic on the reading measure, taken whole (REVIEW.md D4). */
+	/* The standfirst, italic on the reading measure, taken whole (REVIEW.md D4), in the ground's own ink: `color.text`
+	 * on paper and the soft ground, `color.on-inverse` on the dark one (D8). */
 	.intro__lead {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-lg);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
-	:where(.intro--tone-inverse) .intro__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+
+	/* On its own ground the band's last line gives up its half-leading, so the words sit as far inside the lower edge as
+	 * inside the upper one, by glyphs (REVIEW.md D3: above over below 0.9 to 1.1). */
+	.intro__lead:where(.intro--tone-muted *, .intro--tone-inverse *) {
+		margin-block-end: calc((1em - 1lh) / 2);
 	}
 
 	/* From tablet width the section front stands on the masthead's axis: the trail, kicker, title and standfirst

@@ -92,17 +92,21 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The opening over what it introduces at `space.xl`, under the item tier (`space.2xl`) its entries keep, so the
+	   heading reads as theirs (REVIEW.md D1). */
 	.testimonials__inner {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xl);
+		gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
 
+	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
+	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
 	.testimonials__eyebrow {
-		margin-block-end: var(--so-space-md);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -124,6 +128,7 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.testimonials__lead {
 		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-md);
@@ -134,7 +139,6 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
 
@@ -225,7 +229,6 @@
 		font-style: italic;
 		color: var(--so-color-muted);
 	}
-	:where(.testimonials--tone-inverse) .testimonials__lead,
 	:where(.testimonials--tone-inverse) .testimonials__role,
 	:where(.testimonials--tone-inverse) .testimonials__source {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));

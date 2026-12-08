@@ -64,9 +64,10 @@
 </section>
 
 <style>
-	/* A front page's break: a section's room above, a section's and half again below, before the first section. */
+	/* The page's lead, with a section's room above and below: the next section follows at the ordinary section gap, so
+	   the page has one section gap (REVIEW.md D1, D11). */
 	.hero {
-		padding-block: var(--so-space-section) calc(var(--so-space-section) * 1.5);
+		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -100,8 +101,10 @@
 		}
 	}
 
+	/* The opening's parts open up going down (REVIEW.md D19): the label `space.lg` over the headline, the headline
+	 * `space.md` over the standfirst, the standfirst `space.xl` over its actions. */
 	.hero__eyebrow {
-		margin-block-end: var(--so-space-md);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -142,10 +145,10 @@
 	}
 
 	/* The standfirst: the reading face in italic, one step below the headline, on the reading measure taken whole
-	 * (REVIEW.md D4). */
+	 * (REVIEW.md D4), in the ground's own ink (D8). */
 	.hero__lead {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-lg);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -153,7 +156,6 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
 
@@ -198,12 +200,11 @@
 		text-transform: var(--so-text-small-transform, none);
 	}
 
-	/* On the dark and brand grounds the quiet text is the ground's own text colour, softened by mixing, not opacity. */
-	:where(.hero--tone-inverse) .hero__lead,
+	/* On the dark and brand grounds the note, small print, is the ground's own text colour, softened by mixing, not
+	 * opacity. */
 	:where(.hero--tone-inverse) .hero__note {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
-	:where(.hero--tone-brand) .hero__lead,
 	:where(.hero--tone-brand) .hero__note {
 		color: var(--so-color-on-brand);
 	}

@@ -115,12 +115,13 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* One column on a phone and tablet: the heading group, then the recording. */
+	/* One column on a phone and tablet: the heading group, then the recording,
+	   `space.xl` apart: under the item tier (`space.2xl`), so the heading reads as its recording's own (REVIEW.md D1). */
 	.audio__inner {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
-		row-gap: var(--so-space-2xl);
+		row-gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -130,8 +131,10 @@
 	.audio__body {
 		min-width: 0;
 	}
+	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
+	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
 	.audio__eyebrow {
-		margin-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -156,7 +159,7 @@
 	/* The standfirst: italic, one step below the headline, on the reading measure. */
 	.audio__lead {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -164,11 +167,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
-	}
-	:where(.audio--tone-inverse) .audio__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
 	/* The recording: its title in the serif and its byline in small caps, then the player across the column. */
@@ -186,6 +185,8 @@
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
 	}
+	/* The byline is a label in tracked capitals in its title's ink, the ground's primary ink, which it inherits, so the
+	   name reads with the title rather than as small print (REVIEW.md D7). */
 	.audio__artist {
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
@@ -194,10 +195,6 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-muted);
-	}
-	:where(.audio--tone-inverse) .audio__artist {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 	/* The browser's own player, as wide as the column: its controls fit a phone's width. */
 	.audio__player {
