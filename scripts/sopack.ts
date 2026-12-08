@@ -25,9 +25,10 @@
  * The release key is SiteOrigin's Ed25519 key, given as PEM in SOPACK_RELEASE_KEY or in the file `--key-file` names,
  * under `--key-id` (siteorigin-2026 unless given); it must be the key the pinned Builder trusts under that ID. Without
  * one, releases are signed with this repository's test key and are not publishable: the command says so, and
- * `--require-production` fails instead. This file takes SOPACK_RELEASE_KEY out of the environment before any other
- * module loads (the themes', the Builder's, the browser that draws thumbnails and screenshots), then runs the command
- * (scripts/sopack-run.ts); CI goes further and gives the key only to a `--sign-only` step in a job of its own.
+ * `--require-production` fails instead. This file takes SOPACK_RELEASE_KEY out of the environment before any module of
+ * this repository or the Builder loads, and before the browser that draws thumbnails and screenshots starts (npm, tsx
+ * and its esbuild start before it, with the environment they were given), then runs the command (sopack-run.ts); CI
+ * goes further and gives the key only to a `--sign-only` step in a job of its own, which starts no browser.
  */
 import { holdReleaseKey } from './sopack-key';
 

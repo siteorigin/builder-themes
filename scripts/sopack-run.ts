@@ -54,14 +54,14 @@ const within = (dir: string, path: string) => {
   const r = relative(real(dir), real(path));
   return r !== '..' && !r.startsWith(`..${sep}`) && !isAbsolute(r);
 };
-const ours = (path: string) => within(root, path) && (within(join(root, 'dist'), path) || within(join(root, '.tmp'), path));
+const ours = (path: string, dirs = ['dist', '.tmp']) => within(root, path) && !within(join(root, '.git'), path) && dirs.some((d) => within(join(root, d), path));
 /** Whether `path` (as it really is) is in this checkout and git tracks anything in it; when git cannot say, it is. */
 const holdsTracked = (path: string) => {
   const inside = relative(real(root), real(path));
   if (inside === '..' || inside.startsWith(`..${sep}`) || isAbsolute(inside)) return false;
   return git('ls-files', '--', inside || '.') !== '';
 };
-if (!ours(work) || holdsTracked(work)) throw new Error(`${work} is not a folder of this checkout's .tmp/, so it is not cleared.`);
+if (!ours(work, ['.tmp']) || holdsTracked(work)) throw new Error(`${work} is not a folder of this checkout's .tmp/, so it is not cleared.`);
 if (!ours(out) || holdsTracked(out) || within(work, out) || within(out, work))
   throw new Error(`--out ${out} is not a folder of this checkout's dist/ or .tmp/ apart from the build's working folder (${work}).`);
 const github = !!process.env.GITHUB_ACTIONS;
