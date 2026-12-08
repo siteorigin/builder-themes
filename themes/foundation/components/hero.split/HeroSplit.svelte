@@ -38,9 +38,9 @@
 	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
 	// The picture's share of the page from desktop up, for the browser to pick its size: its columns of twelve, or
-	// with no copy beside it, a reading width.
+	// with no copy beside it, the reading width it is capped at.
 	const mediaColumns = $derived({ '6-6': 6, '7-5': 5, '4-8': 8 }[variant_proportions] ?? 7);
-	const sizes = $derived(hasContent ? `(min-width: 1024px) ${Math.round((mediaColumns / 12) * 100)}vw, 100vw` : '(min-width: 1024px) 60vw, 100vw');
+	const sizes = $derived(hasContent ? `(min-width: 1024px) ${Math.round((mediaColumns / 12) * 100)}vw, 100vw` : '(min-width: 1024px) 720px, 100vw');
 </script>
 
 <section
@@ -126,11 +126,13 @@
 		margin-inline: auto;
 	}
 
+	/* The Copy part: as wide as its place, whatever the container aligns, until a maximum width narrows it. */
 	.hero__content {
 		display: flex;
 		flex-direction: column;
 		align-items: start;
 		gap: var(--so-space-xs);
+		width: 100%;
 	}
 
 	.hero__eyebrow {

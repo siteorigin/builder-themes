@@ -146,11 +146,13 @@
 		margin-inline: auto;
 	}
 
-	/* The introduction: the title over the copy on a phone, side by side from desktop up. */
+	/* The Introduction part: the title over the copy on a phone, side by side from desktop up; as wide as its place,
+	   whatever the container aligns, until a maximum width narrows it. */
 	.hero__intro {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
+		width: 100%;
 	}
 
 	.hero__title {
