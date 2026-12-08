@@ -735,6 +735,10 @@
 	.so-form__inner:where(.so-form--tone-inverse *) {
 		background-color: var(--so-color-inverse);
 	}
+	/* A painted panel around one short field is as narrow as that field's measure; a longer form keeps the reading one. */
+	.so-form__inner:where(:is(.so-form--tone-muted, .so-form--tone-inverse) *):where(:has(> .so-form__body--short)) {
+		max-inline-size: min(var(--so-container-reading), 32rem);
+	}
 	/* The eyebrow sits on the heading, and the lead under it. */
 	.so-form__intro {
 		display: flex;

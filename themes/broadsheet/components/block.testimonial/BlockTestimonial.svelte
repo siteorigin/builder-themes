@@ -117,11 +117,12 @@
 	}
 
 	/* Narrow, the caption runs under the letter and as wide as its measure: the signature on the measure's end edge,
-	   then where it ran and the note on what it is, back on the letter's own edge. */
+	   the portrait or initials beside the name and town, then where it ran and the note on what it is, back on the
+	   letter's own edge. */
 	.testimonial__attribution {
 		display: grid;
 		grid-column: 1 / -1;
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr) auto auto;
 		justify-items: end;
 		align-content: start;
 		text-align: end;
@@ -131,18 +132,22 @@
 	}
 	:where(.testimonial__attribution) > :global(.testimonial__portrait) {
 		display: block;
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: start;
 		inline-size: 3rem;
 		aspect-ratio: 4 / 5;
-		margin-block-end: var(--so-space-xs);
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
 	}
 	.testimonial__initials {
 		display: grid;
 		place-items: center;
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: start;
 		inline-size: 2.75rem;
 		block-size: 2.75rem;
-		margin-block-end: var(--so-space-xs);
 		background-color: color-mix(in srgb, currentColor 8%, transparent);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -153,17 +158,25 @@
 	}
 	/* The signature: the name in the reading face's small capitals, as a paper sets it, and the town under it. */
 	.testimonial__name {
+		grid-column: 3;
+		grid-row: 1;
 		max-width: 34em;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
-		font-weight: var(--so-text-body-weight);
+		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		font-variant-caps: all-small-caps;
 		text-wrap: balance;
 	}
 	.testimonial__role {
+		grid-column: 3;
+		grid-row: 2;
 		max-width: 34em;
+	}
+	/* The name and town a small step after the mark. */
+	:where(.testimonial__attribution:has(> .testimonial__initials, > :global(.testimonial__portrait))) > :is(.testimonial__name, .testimonial__role) {
+		margin-inline-start: var(--so-space-xs);
 	}
 	.testimonial__role:where(.testimonial__name + *) {
 		margin-block-start: var(--so-space-2xs);
@@ -180,6 +193,7 @@
 		text-wrap: pretty;
 	}
 	.testimonial__disclosure {
+		grid-column: 1 / -1;
 		justify-self: start;
 		max-width: 48ch;
 		margin-block-start: var(--so-space-md);
@@ -199,6 +213,7 @@
 
 	/* Where the letter first ran: a text link standing alone, at least 24px tall, and 44px on a touch screen. */
 	:where(.testimonial__attribution) > :global(.testimonial__source) {
+		grid-column: 1 / -1;
 		justify-self: start;
 		min-block-size: 24px;
 		margin-block-start: var(--so-space-md);

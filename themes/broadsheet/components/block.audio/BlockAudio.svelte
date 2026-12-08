@@ -173,6 +173,10 @@
 		padding-block-start: var(--so-space-xs);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
+	/* With a line in the player's place, the group (and its rule) keeps to a reading measure; a player takes the column. */
+	.audio-block__listen:where(:has(> .audio-block__pending)) {
+		max-inline-size: var(--so-container-reading);
+	}
 	.audio-block__kicker {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);

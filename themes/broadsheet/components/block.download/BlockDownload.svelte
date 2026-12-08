@@ -21,6 +21,13 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	// A linked row is named by its file's title alone and described by its format and size, so a screen reader reads
+	// the name it acts on rather than the whole description. Only a row that links (an anchor) takes a name.
+	const uid = $props.id();
+	const linked = (item) => typeof item?.file?.href === 'string' && /^(https?:|mailto:|tel:|#|\/)/i.test(item.file.href);
+	const idOf = (item, part) => `${uid}-${item.id}-${part}`;
+	const described = (item) => [has(item.format) && idOf(item, 'format'), has(item.size) && idOf(item, 'size')].filter(Boolean).join(' ') || undefined;
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -36,10 +43,16 @@
 		<ul class={['download__list', so_o?.list]}>
 			{#each files as item (item.id)}
 				<li class="download__item">
-					<SoLink link={item.file} card="div" class="download__row">
-						{#if has(item.title)}<p data-so-text={so_text?.('files.title', item.id)} class={['download__title', so_o?.title]}>{item.title}</p>{/if}
-						{#if has(item.format)}<p class={['download__tile', so_o?.tile]}><span data-so-text={so_text?.('files.format', item.id)} class="download__format">{item.format}</span></p>{/if}
-						{#if has(item.size)}<p data-so-text={so_text?.('files.size', item.id)} class="download__size">{item.size}</p>{/if}
+					<SoLink
+						link={item.file}
+						card="div"
+						class="download__row"
+						aria-labelledby={linked(item) && has(item.title) ? idOf(item, 'title') : undefined}
+						aria-describedby={linked(item) && has(item.title) ? described(item) : undefined}
+					>
+						{#if has(item.title)}<p data-so-text={so_text?.('files.title', item.id)} class={['download__title', so_o?.title]} id={idOf(item, 'title')}>{item.title}</p>{/if}
+						{#if has(item.format)}<p class={['download__tile', so_o?.tile]} id={idOf(item, 'format')}><span data-so-text={so_text?.('files.format', item.id)} class="download__format">{item.format}</span></p>{/if}
+						{#if has(item.size)}<p data-so-text={so_text?.('files.size', item.id)} class="download__size" id={idOf(item, 'size')}>{item.size}</p>{/if}
 						{#if has(item.description)}<p data-so-text={so_text?.('files.description', item.id)} class="download__description">{@render prose(item.description)}</p>{/if}
 					</SoLink>
 				</li>

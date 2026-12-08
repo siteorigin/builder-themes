@@ -142,17 +142,23 @@
 		white-space: pre-line;
 		text-wrap: pretty;
 	}
-	/* A linked value stands alone: at least 24px tall, and 44px on a touch screen. Its words sit at the top of that
-	   target, so its first line keeps the same distance from the label as a plain value's. */
+	/* A linked value stands alone: at least 24px tall, and 44px on a touch screen. It is one inline box, so its words,
+	   a time range set apart in it and the arrow after it run as ordinary text, wrapping together with their spaces;
+	   its first line sits at the top of the target, as far from the label as a plain value's. */
 	:where(.facts__value) :global(.so-plain-link) {
-		display: inline-flex;
-		align-items: flex-start;
+		display: inline-block;
 		color: var(--so-surface-ink, var(--so-color-brand));
 		min-block-size: 24px;
 	}
-	/* Underlined under the pointer (the theme's own) and in focus; a small arrow after it says it goes somewhere. */
+	/* Underlined under the pointer (the theme's own) and in focus, and more heavily while pressed; a small arrow after it
+	   says it goes somewhere. */
 	:where(.facts__value) :global(.so-plain-link:where(:focus-visible)) {
 		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	:where(.facts__value) :global(.so-plain-link:where(:active)) {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
 		text-underline-offset: 3px;
 	}
 	:where(.facts__value) :global(.so-plain-link)::after {
@@ -210,9 +216,11 @@
 		.facts__heading {
 			grid-column: 1;
 			align-self: stretch;
-			/* As wide as the kicker needs, up to a narrow rail's width, so a long one keeps to a few lines. */
+			/* As wide as the kicker needs, up to a narrow rail's width, so a long one keeps to a few lines; a short step
+			   down, so it sits on the first label's line. */
 			inline-size: fit-content;
 			max-inline-size: min(17rem, 30cqi);
+			padding-block-start: var(--so-space-2xs);
 			margin-block-end: 0;
 			margin-inline-end: var(--so-space-lg);
 			padding-inline-end: var(--so-space-lg);

@@ -19,6 +19,8 @@
 	},
 	"empty": {
 		"props": {
+			"quote": "Each issue prints a selection of the letters we receive. We shorten some for space, and we print none without asking its writer first.",
+			"name": "The editors",
 			"role": "",
 			"disclosure": ""
 		}
