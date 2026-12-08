@@ -95,8 +95,9 @@
 	:where(.alternating--tone-inverse) .alternating__eyebrow {
 		color: var(--so-color-accent);
 	}
+	/* The heading no wider than 1.2 times the standfirst under it (REVIEW.md D5). */
 	.alternating__heading {
-		max-width: 20em;
+		max-width: calc(var(--so-container-reading) * 1.2);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -105,7 +106,7 @@
 		text-wrap: pretty;
 	}
 	.alternating__lead {
-		max-width: 34em;
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -171,8 +172,9 @@
 			content: none;
 		}
 	}
+	/* The copy on the reading measure, or its column where that is narrower (REVIEW.md D4). */
 	.alternating__text {
-		max-width: min(var(--so-container-reading), 52ch);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);

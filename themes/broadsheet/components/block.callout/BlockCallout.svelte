@@ -59,8 +59,8 @@
 		width: 100%;
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
-		/* The note's one measure, about 26 words of body text wide, for its prose and its button alike. */
-		--callout-measure: min(var(--so-container-reading), calc(26 * var(--so-text-body-size)));
+		/* The note's one measure, the page's reading measure whole (REVIEW.md D4), for its prose and its button alike. */
+		--callout-measure: var(--so-container-reading);
 	}
 	.callout:where(.callout--tone-muted) {
 		padding: var(--so-space-lg);
@@ -115,7 +115,7 @@
 		margin-block-start: 0;
 	}
 
-	/* The note itself: the reading face in italic, on a short measure. */
+	/* The note itself: the reading face in italic, on the reading measure. */
 	.callout__text {
 		grid-column: 1 / -1;
 		max-width: var(--callout-measure);

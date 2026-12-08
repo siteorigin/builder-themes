@@ -211,7 +211,7 @@
 		text-wrap: balance;
 	}
 	.compare__lead {
-		max-width: min(var(--so-container-reading), 34em);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -422,8 +422,8 @@
 		width: 100%;
 		margin-block-start: var(--so-space-sm);
 	}
+	/* The note is the table's small print, as wide as the table it notes (REVIEW.md D4). */
 	.compare__note {
-		max-width: 40em;
 		margin-block-start: var(--so-space-lg);
 		font-style: italic;
 		text-wrap: pretty;

@@ -159,9 +159,9 @@
 	.testimonials__letter {
 		margin: 0;
 	}
-	/* The letter in the reading face, on the reading measure. */
+	/* The letter in the reading face, taking its column up to the reading measure (REVIEW.md D4). */
 	.testimonials__quote {
-		max-width: min(var(--so-container-reading), 50ch);
+		max-width: var(--so-container-reading);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);

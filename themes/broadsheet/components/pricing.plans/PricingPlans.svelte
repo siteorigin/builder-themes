@@ -139,7 +139,7 @@
 		text-wrap: balance;
 	}
 	.pricing__lead {
-		max-width: min(var(--so-container-reading), 34em);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -196,9 +196,9 @@
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
 	}
+	/* The plan's sentence is read: body text in full ink, taking its column (REVIEW.md D4, D8). */
 	.pricing__description {
 		order: 2;
-		max-width: 30em;
 		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -206,7 +206,6 @@
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: var(--so-text-body-transform, none);
-		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
 
@@ -278,7 +277,6 @@
 		width: 100%;
 	}
 	:where(.pricing--tone-inverse) .pricing__lead,
-	:where(.pricing--tone-inverse) .pricing__description,
 	:where(.pricing--tone-inverse) .pricing__prefix,
 	:where(.pricing--tone-inverse) .pricing__period,
 	:where(.pricing--tone-inverse) .pricing__price-note {

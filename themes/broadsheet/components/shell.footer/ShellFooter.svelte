@@ -1,11 +1,10 @@
 <script>
 	/**
-	 * Footer, Broadsheet's colophon: the tagline set as a closing line with the social links at its end; then up to four
-	 * columns of page links, each under its heading (a link shows in the column its Column names), and the contact
-	 * details under theirs, between hairlines and parted by full-height rules as a newspaper's columns are; then the
-	 * publication's name set across the whole measure; then the copyright and the policy links in a last row of small
-	 * print. With One row, the name, every page link in one line, the social links and the small print. A link to the
-	 * page being shown is marked as the current page.
+	 * Footer, Broadsheet's colophon: the publication's name over its tagline and the social links in the start column;
+	 * beside them up to four columns of page links, each under its heading (a link shows in the column its Column names),
+	 * and the contact details under theirs, set apart by space alone; then the copyright and the policy links, the last
+	 * row of small print under the footer's one hairline (REVIEW.md D3). With One row, the name, every page link in one
+	 * line, the social links and the small print. A link to the page being shown is marked as the current page.
 	 *
 	 * The footer is on every page, so search services that index the site leave it out (data-search-ignore).
 	 *
@@ -152,7 +151,9 @@
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
-		padding-block: var(--so-space-section) var(--so-space-lg);
+		/* A section's room above the footer's lead; space.2xl under the small print's words, so the page ends on air
+		 * (REVIEW.md D3). */
+		padding-block: var(--so-space-section) var(--so-space-2xl);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -230,6 +231,14 @@
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--so-space-xl) var(--so-space-lg);
+		/* Set in the links' face, so its cap unit is theirs (below). */
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+	}
+	/* The hairline stands space.2xl below the columns' last words (REVIEW.md D3): the last link's target reaches half
+	 * of what its capitals leave of 44 px below its baseline, so the columns give that back. */
+	.footer__columns:where(:not(.footer--layout-minimal *)) {
+		margin-block-end: calc((1cap - 44px) / 2);
 	}
 	.footer__column {
 		min-width: 0;
@@ -256,13 +265,16 @@
 		padding: 0;
 		list-style: none;
 	}
+	/* Each link is trimmed to its capitals and baseline (text-box), and keeps a 44 px target by padding half of what its
+	 * capitals leave above and below, so its glyphs sit at a known depth in its box. A link that runs to two lines
+	 * keeps its line height between them. Without text-box the box opens by the line's leading. */
 	:where(.footer__list) :global(.footer__link) {
-		display: inline-flex;
-		align-items: center;
+		display: block;
+		width: fit-content;
+		max-width: 100%;
 		min-width: 44px;
-		min-height: 44px;
-		/* A link that runs to two lines keeps a gap from the next one. */
-		padding-block: var(--so-space-2xs);
+		padding-block: calc((44px - 1cap) / 2);
+		text-box: trim-both cap alphabetic;
 		color: inherit;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -293,15 +305,19 @@
 		overflow-wrap: anywhere;
 	}
 
-	/* The small print under a hairline: the copyright, then the policies, quieter than the columns. */
+	/* The small print, the footer's last row, under its one hairline: the copyright, then the policies, quieter than
+	 * the columns. From the glyphs (REVIEW.md D3): space.2xl from the columns to the hairline, space.lg from the
+	 * hairline to the copyright, space.2xl from the copyright to the page's end. The copyright and each policy link
+	 * keep a 44 px row with their trimmed words centred in it, so the imprint gives back half of what the capitals
+	 * leave of it above and below. */
 	.footer__imprint {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--so-space-2xs) var(--so-space-lg);
-		margin-block-start: var(--so-space-2xl);
-		padding-block-start: var(--so-space-md);
+		margin-block: var(--so-space-2xl) calc((1cap - 44px) / 2);
+		padding-block-start: calc(var(--so-space-lg) + (1cap - 44px) / 2);
 		border-block-start: var(--footer-rule);
 		color: color-mix(in srgb, currentColor 76%, var(--footer-ground));
 		font-family: var(--so-text-small-family);
@@ -310,6 +326,8 @@
 	}
 	.footer__copyright {
 		margin: 0;
+		padding-block: calc((44px - 1cap) / 2);
+		text-box: trim-both cap alphabetic;
 	}
 	.footer__legal {
 		display: flex;
@@ -320,10 +338,10 @@
 		list-style: none;
 	}
 	:where(.footer__legal) :global(.footer__link) {
-		display: inline-flex;
-		align-items: center;
+		display: block;
 		min-width: 44px;
-		min-height: 44px;
+		padding-block: calc((44px - 1cap) / 2);
+		text-box: trim-both cap alphabetic;
 		color: inherit;
 	}
 

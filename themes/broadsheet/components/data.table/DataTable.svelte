@@ -345,9 +345,9 @@
 		}
 	}
 
-	/* The source line closes the table after a space, as small italic print on its start edge. */
+	/* The source line closes the table after a space, as small italic print on its start edge, as wide as the table it
+	   notes (REVIEW.md D4). */
 	.data-table__source {
-		max-width: min(var(--so-container-reading), 50ch);
 		margin-block-start: var(--so-space-lg);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);

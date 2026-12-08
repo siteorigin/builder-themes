@@ -37,8 +37,7 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Latest",
-			"sampleDefault": true
+			"default": ""
 		},
 		"heading": {
 			"type": "string",
@@ -331,17 +330,6 @@
 											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "cardCategory",
-													"tag": "p",
-													"text": {
-														"$item": "category"
-													},
-													"when": {
-														"$prop": "showCategories"
-													}
-												},
-												{
 													"kind": "link",
 													"id": "cardTitle",
 													"link": {
@@ -369,15 +357,33 @@
 															}
 														},
 														{
-															"kind": "text",
-															"id": "cardMeta-byline",
+															"kind": "element",
+															"id": "cardMeta-credit",
 															"tag": "span",
-															"text": {
-																"$item": "byline"
-															},
-															"when": {
-																"$prop": "showAuthor"
-															}
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "cardCategory",
+																	"tag": "span",
+																	"text": {
+																		"$item": "category"
+																	},
+																	"when": {
+																		"$prop": "showCategories"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "cardMeta-byline",
+																	"tag": "span",
+																	"text": {
+																		"$item": "byline"
+																	},
+																	"when": {
+																		"$prop": "showAuthor"
+																	}
+																}
+															]
 														}
 													]
 												},

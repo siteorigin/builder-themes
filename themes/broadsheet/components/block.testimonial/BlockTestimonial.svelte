@@ -95,9 +95,9 @@
 		grid-column: 1 / -1;
 		margin: 0;
 	}
-	/* The letter in the reading face, roman, on a short measure; featured, at the standfirst's size. */
+	/* The letter in the reading face, roman, on the reading measure (REVIEW.md D4); featured, at the standfirst's size. */
 	.testimonial__quote {
-		max-width: min(var(--so-container-reading), 44ch);
+		max-width: var(--so-container-reading);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -195,7 +195,7 @@
 	.testimonial__disclosure {
 		grid-column: 1 / -1;
 		justify-self: start;
-		max-width: 48ch;
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-md);
 		font-style: italic;
 		text-align: start;

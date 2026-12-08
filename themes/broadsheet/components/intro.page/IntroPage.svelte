@@ -2,7 +2,9 @@
 	/**
 	 * Broadsheet's section front: with Breadcrumbs on, the trail from Home in the label face; then the kicker naming the
 	 * section in red, the page title and an italic standfirst, centred on the masthead's axis from tablet width (on one
-	 * start edge on a phone), closed by space rather than a rule.
+	 * start edge on a phone), closed by space rather than a rule. The standfirst takes the reading measure whole and the
+	 * title is no wider than 1.2 times it (REVIEW.md D4, D5); on its own ground the front is a band with the section's
+	 * room below its words as above them (D3).
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -79,6 +81,10 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	/* On its own ground the front is a closed band: the section's room below its words as above them (REVIEW.md D3). */
+	.intro:where(.intro--tone-muted, .intro--tone-inverse) {
+		padding-block-end: var(--so-space-section);
+	}
 
 	/* The trail: the label face, small and quiet, each step parted by a slash. */
 	.intro__breadcrumb {
@@ -146,8 +152,10 @@
 		color: var(--so-color-accent);
 	}
 
+	/* No wider than 1.2 times the standfirst's measure, so the eye drops from the title straight into the text under it
+	 * (REVIEW.md D5). */
 	.intro__heading {
-		max-width: 16em;
+		max-width: calc(1.2 * var(--so-container-reading));
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
 		line-height: var(--so-text-h1-line-height);
@@ -157,9 +165,9 @@
 		text-wrap: balance;
 	}
 
-	/* The standfirst, italic on a reading measure. */
+	/* The standfirst, italic on the reading measure, taken whole (REVIEW.md D4). */
 	.intro__lead {
-		max-width: min(var(--so-container-reading), 48ch);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-lg);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);

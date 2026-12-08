@@ -115,7 +115,7 @@
 		text-wrap: balance;
 	}
 	.steps__lead {
-		max-inline-size: min(var(--so-container-reading), 32rem);
+		max-inline-size: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -196,8 +196,9 @@
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: pretty;
 	}
+	/* Its column's width, up to the reading measure and no narrower cap of its own (REVIEW.md D4). */
 	.steps__text {
-		max-width: 32em;
+		max-width: var(--so-container-reading);
 		margin-block-start: 0;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);

@@ -193,7 +193,7 @@
 		text-wrap: balance;
 	}
 	.tour__lead {
-		max-width: 34em;
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -328,7 +328,6 @@
 	}
 	.tour__text {
 		grid-column: 2;
-		max-width: 34em;
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -450,7 +449,7 @@
 	@media (min-width: 1024px) {
 		.tour:where(.tour--bare) {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, min(var(--so-container-reading), 32rem));
+			grid-template-columns: minmax(0, 1fr) minmax(0, var(--so-container-reading));
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}

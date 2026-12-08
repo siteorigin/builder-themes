@@ -121,9 +121,10 @@
 		text-wrap: balance;
 	}
 
+	/* The standfirst takes the reading measure whole, within its column (REVIEW.md D4). */
 	.hero__lead {
 		grid-area: lead;
-		max-width: min(var(--so-container-reading), 54ch);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-lg);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);

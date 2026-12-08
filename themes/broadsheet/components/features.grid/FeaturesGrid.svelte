@@ -2,12 +2,12 @@
 	/**
 	 * Broadsheet's columns of type: a kicker, heading and standfirst on one start edge, then the items as text columns,
 	 * each opening with its number in the label face and its title in the headline face, parted from the column before
-	 * it in the row by a thin column rule. An item's icon is a small plain mark under its number, never in a box; a
-	 * picture runs across the top of its column. "Heading pinned beside cards" holds the introduction in a start rail
+	 * it in the row by a thin column rule. The number is the item's one mark: its icon is not drawn, so a number is
+	 * never doubled by a picture of the same item (REVIEW.md D16); the icon field stays for the themes that draw it. A
+	 * photograph runs across the top of its column, and a logo sits beside the number. "Heading pinned beside cards" holds the introduction in a start rail
 	 * while the columns run beside it.
 	 */
 	import { has } from '../runtime/util.js';
-	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -63,8 +63,6 @@
 					<div class="features__mark">
 						{#if has(item.image) && !wide(item.image)}
 							<SoImage image={item.image} sizes="auto, 4rem" class="features__logo" />
-						{:else if !has(item.image)}
-							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 						{/if}
 					</div>
 					<div class="features__copy">
@@ -109,8 +107,9 @@
 	:where(.features--tone-inverse) .features__eyebrow {
 		color: var(--so-color-accent);
 	}
+	/* The heading no wider than 1.2 times the standfirst under it (REVIEW.md D5). */
 	.features__heading {
-		max-width: 20em;
+		max-width: calc(var(--so-container-reading) * 1.2);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -120,7 +119,7 @@
 		text-wrap: balance;
 	}
 	.features__lead {
-		max-width: 34em;
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -152,7 +151,7 @@
 		align-items: start;
 		min-width: 0;
 	}
-	/* The item's number, in the label face and the masthead red, with its small plain icon or mark on the same line. */
+	/* The item's number, in the label face and the masthead red, with a logo, where the item has one, on the same line. */
 	.features__mark {
 		display: flex;
 		align-items: center;
@@ -175,10 +174,6 @@
 	}
 	:where(.features--tone-inverse) .features__mark::before {
 		color: var(--so-color-accent);
-	}
-	:where(.features__mark) :global(.features__icon) {
-		width: 1.125rem;
-		height: 1.125rem;
 	}
 	/* A logo or wordmark keeps its colours and proportions at one height. */
 	:where(.features__mark) :global(.features__logo) {
@@ -212,12 +207,9 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-body-tracking);
 	}
+	/* The copy is a sentence the reader reads: body text in the section's full ink (REVIEW.md D8). */
 	.features__text {
 		display: inline;
-		color: var(--so-color-muted);
-	}
-	:where(.features--tone-inverse) .features__text {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 	:where(.features__card) :global(.features__link) {
 		margin-block-start: var(--so-space-sm);

@@ -101,12 +101,13 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The rail: kicker, heading and an italic standfirst on one start edge, the action after them. */
+	/* The rail: kicker, heading and an italic standfirst on one start edge, the action after them, on the reading
+	   measure and no narrower cap of their own (REVIEW.md D4). */
 	.contact__intro {
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		max-width: min(var(--so-container-reading), 34em);
+		max-width: var(--so-container-reading);
 	}
 	/* Over the list until desktop, where the two stand side by side. */
 	@media (max-width: 1023.98px) {
@@ -128,7 +129,6 @@
 		color: var(--so-color-accent);
 	}
 	.contact__heading {
-		max-width: 16em;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);

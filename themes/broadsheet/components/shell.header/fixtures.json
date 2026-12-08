@@ -69,6 +69,60 @@
 			}
 		}
 	},
+	"balanced": {
+		"props": {
+			"showSearch": true,
+			"startLabel": "Archive",
+			"startLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"endLabel": "Sign in",
+			"endLink": {
+				"type": "url",
+				"target": "https://example.com/sign-in"
+			},
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			}
+		}
+	},
 	"submenu-without-a-page": {
 		"props": {
 			"links": [
@@ -397,6 +451,16 @@
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/action"
+			},
+			"startLabel": "The latest issue in full",
+			"startLink": {
+				"type": "url",
+				"target": "https://example.com/latest"
+			},
+			"endLabel": "Letters to the editor",
+			"endLink": {
+				"type": "url",
+				"target": "https://example.com/letters"
 			}
 		}
 	},

@@ -17,7 +17,6 @@
 	},
 	"empty": {
 		"props": {
-			"eyebrow": "",
 			"lead": ""
 		}
 	},
@@ -58,7 +57,6 @@
 	},
 	"other-business": {
 		"props": {
-			"eyebrow": "Evening classes",
 			"heading": "Join the spring term of life drawing",
 			"lead": "Tuesdays from 7 to 9 in the old print works. Easels and paper are provided.",
 			"primaryLabel": "Book a place for $180",

@@ -166,7 +166,7 @@
 		text-wrap: balance;
 	}
 	.tabs__lead {
-		max-width: min(var(--so-container-reading), 48ch);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -271,7 +271,7 @@
 		text-wrap: balance;
 	}
 	:where(.tabs__content) :global(.tabs__copy) {
-		max-width: min(var(--so-container-reading), 54ch);
+		max-width: var(--so-container-reading);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);

@@ -527,7 +527,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="so-form__lead">{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class={['so-form__body', oneShort && 'so-form__body--short']}>
+		<div class="so-form__body">
 			<form
 				class="so-form__form"
 				method="POST"
@@ -735,10 +735,6 @@
 	.so-form__inner:where(.so-form--tone-inverse *) {
 		background-color: var(--so-color-inverse);
 	}
-	/* A painted panel around one short field is as narrow as that field's measure; a longer form keeps the reading one. */
-	.so-form__inner:where(:is(.so-form--tone-muted, .so-form--tone-inverse) *):where(:has(> .so-form__body--short)) {
-		max-inline-size: min(var(--so-container-reading), 32rem);
-	}
 	/* The eyebrow sits on the heading, and the lead under it. */
 	.so-form__intro {
 		display: flex;
@@ -758,7 +754,6 @@
 		color: var(--so-color-accent);
 	}
 	.so-form__heading {
-		max-width: 20em;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		font-weight: var(--so-text-h3-weight);
@@ -767,10 +762,9 @@
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
 	}
-	/* The standfirst: the reading face in italic, quiet, on a short measure. A ch is the face's wide zero, which lets
-	   50ch run past seventy letters of italic text, so the measure is held to about sixty-five. */
+	/* The standfirst: the reading face in italic, quiet, on the form's reading measure and no narrower of its own
+	   (REVIEW.md D4). */
 	.so-form__lead {
-		max-inline-size: min(var(--so-container-reading), 46ch, 29rem);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -785,11 +779,6 @@
 		min-width: 0;
 		/* Measured on its own, so two short fields pair by the column's width, not the block's. */
 		container: signup-body / inline-size;
-	}
-	/* A form of one short field, beside an offer or alone, with a notice under it or not, keeps to a short measure at
-	   the start of its column; its row still decides by its own width whether the field and the button join. */
-	.so-form__body:where(.so-form__body--short) {
-		max-inline-size: min(var(--so-container-reading), 32rem);
 	}
 	.so-form__form {
 		display: grid;
@@ -1234,15 +1223,10 @@
 	.so-form__send-label:where(.so-form__send-label--off) {
 		visibility: hidden;
 	}
-	/* Not connected yet: a quiet neutral button rather than a faded brand one, so it never competes with the heading,
-	   and it neither moves nor changes under the pointer (its hover fill is its own). */
+	/* Not connected yet: the button keeps its solid fill, so the field and the button stay one object with one edge,
+	   never a faint button edge against the field's (REVIEW.md D10); the notice above the fields says in words why it
+	   cannot send. It neither moves nor changes under the pointer (the theme's hover passes a disabled button by). */
 	.so-form__send:where(:disabled) {
-		--so-btn-bg: color-mix(in srgb, var(--so-form-ink) 7%, transparent);
-		--so-btn-bg-hover: var(--so-btn-bg);
-		--so-btn-fg: var(--so-form-muted);
-		border-color: color-mix(in srgb, var(--so-form-ink) 14%, transparent);
-		background: var(--so-btn-bg);
-		color: var(--so-btn-fg);
 		cursor: not-allowed;
 		box-shadow: none;
 		transform: none;
@@ -1251,9 +1235,7 @@
 	/* Sending: the button keeps its colours and its focus, and does not answer the pointer. The theme's press is a
 	   heavier rule than a component's, so holding still takes !important. */
 	.so-form__send:where([aria-disabled='true']) {
-		--so-btn-bg-hover: var(--so-btn-bg);
 		cursor: progress;
-		background: var(--so-btn-bg);
 		transform: none !important;
 		translate: none;
 	}

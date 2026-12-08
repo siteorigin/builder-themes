@@ -2,7 +2,7 @@
 	/**
 	 * Broadsheet's contents list: a kicker, heading and italic standfirst on one start edge, then an entry for each page
 	 * the author chose, in their order: the section it belongs to (its category) in small capitals, its title in the
-	 * headline face as the link, with a small arrow after it, and its description as an italic standfirst. The Builder
+	 * headline face as the link, with a small arrow after it, and its description in italic body text. The Builder
 	 * fills each entry from its page unless the entry has its own.
 	 *
 	 * By default (Three columns) it is a contents page: each entry is one row of the list on three shared columns from
@@ -190,8 +190,9 @@
 	:where(.page-list--tone-inverse) .page-list__eyebrow {
 		color: var(--so-color-accent);
 	}
+	/* The heading no wider than 1.2 times the standfirst under it (REVIEW.md D5). */
 	.page-list__heading {
-		max-width: 20em;
+		max-width: calc(var(--so-container-reading) * 1.2);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -201,7 +202,7 @@
 		text-wrap: balance;
 	}
 	.page-list__lead {
-		max-inline-size: min(var(--so-container-reading), 32rem);
+		max-inline-size: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -329,9 +330,9 @@
 			margin-block: min(0px, calc((1lh - 44px) / 2));
 		}
 	}
-	/* The description: an italic standfirst, quiet. */
+	/* The description is a sentence the reader reads: body text in italic, in the section's full ink, taking its column
+	   (REVIEW.md D4, D8). */
 	.page-list__text {
-		max-width: 34em;
 		margin: 0;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -340,11 +341,7 @@
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: var(--so-text-body-transform, none);
 		font-style: italic;
-		color: var(--so-color-muted);
 		text-wrap: pretty;
-	}
-	:where(.page-list--tone-inverse) .page-list__text {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
 	/*
@@ -418,7 +415,7 @@
 	@media (min-width: 1024px) {
 		.page-list__entry:where(.page-list--layout-default *),
 		.page-list__entry:where(.page-list--layout-default .page-list__cards--sectioned *) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, min(var(--so-container-reading), 32rem)) minmax(0, 0.8fr);
+			grid-template-columns: minmax(0, 1fr) minmax(0, var(--so-container-reading)) minmax(0, 0.8fr);
 			column-gap: var(--so-space-2xl);
 		}
 		.page-list__section:where(.page-list--layout-default *) {

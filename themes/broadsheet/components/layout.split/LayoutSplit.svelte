@@ -57,7 +57,9 @@
 	 * otherwise space parts them. On a phone they stack, Primary first, parted by space.
 	 */
 	.split {
-		--split-measure: min(var(--so-container-reading), 32rem);
+		/* The article measure: the page's reading measure whole, and prose in a column takes its column, no narrower
+		   cap of its own (REVIEW.md D4). */
+		--split-measure: var(--so-container-reading);
 		--split-gap: var(--so-space-2xl);
 		/* The columns answer to the room the band gives them, not to the window: a split placed in a narrow slot of a
 		   wide page stacks as it would on a phone. */
@@ -103,13 +105,6 @@
 		max-width: var(--split-measure);
 	}
 
-	/* Plain prose in either column keeps to a measure of no more than seventy characters a line, unless the author sets
-	   its width; headings, media and other blocks keep the column's room. The ch is taken from whichever face is drawing
-	   the zero, which until the site's own face arrives can be a wider fallback (Georgia's runs past the column), so
-	   29rem holds the same measure meanwhile. */
-	:where(.split__primary, .split__secondary) > :global(:is(p, .so-rich)) {
-		max-width: min(var(--so-container-reading), 47ch, 29rem);
-	}
 	/* Paragraphs that follow each other in a column read as one passage, a little closer than the line's worth that sets
 	   off its headings and other blocks. Where the author has set the column's own gap, theirs stands. */
 	:where(.split__primary:not(.split__primary--styled), .split__secondary:not(.split__secondary--styled)) > :global(p + p) {

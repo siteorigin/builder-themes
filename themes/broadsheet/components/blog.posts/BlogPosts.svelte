@@ -1,9 +1,11 @@
 <script>
 	/**
 	 * Broadsheet's index of a collection's newest entries. Standard and Text only are the index proper: a dateline column
-	 * at the start, then the kicker, headline, standfirst and small-caps byline on the reading measure, rows parted by
-	 * space (and by a hairline only when there are no standfirsts, the compact index). Grid and Featured first set the
-	 * entries as columns of type parted by column rules, Featured first under a lead entry set large across the measure;
+	 * at the start, then the headline, standfirst and small-caps meta line (category and byline) on the reading measure,
+	 * rows parted by space (and by a hairline only when there are no standfirsts, the compact index). Grid and Featured
+	 * first set the entries as columns of type parted by column rules, Featured first under a lead entry that takes the
+	 * row; every entry, the lead too, is a Heading 3 under the section's Heading 2, so the index never opens a second
+	 * lead under the page's own (REVIEW.md D11), and its category rides in its meta line rather than as a kicker;
 	 * Masonry lets the columns run to their own heights under the same rules; Image left, Image right and Alternating set
 	 * a 3:2 picture beside each entry's text. Pictures are optional everywhere: an entry without one reads complete.
 	 *
@@ -16,7 +18,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Latest',
+		eyebrow = '',
 		heading = 'Recently published',
 		headingLevel = 'h2',
 		lead = 'The newest pieces first, each with its writer and the day it was published.',
@@ -98,6 +100,7 @@
 					{@const image = pictured && has(item.image)}
 					{@const dated = showDate && has(item.dateLabel)}
 					{@const authored = showAuthor && has(item.byline)}
+					{@const filed = showCategories && has(item.category)}
 					{@const cue = more && has(item.title)}
 					<li class={['posts__item', first && 'posts__item--lead']}>
 						<article
@@ -117,15 +120,19 @@
 								</div>
 							{/if}
 							<div class="posts__body">
-								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
 								<!-- An entry with no title has no headline link: a link with no words would name nothing. -->
 								{#if has(item.title)}<SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>{/if}
-								{#if dated || authored}
+								{#if dated || authored || filed}
 									<p class={['posts__meta', so_o?.cardMeta]}>
 										{#if dated}
 											<span class="posts__date">{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
 										{/if}
-										{#if authored}<span class="posts__byline">{item.byline}</span>{/if}
+										{#if filed || authored}
+											<span class="posts__credit">
+												{#if filed}<span class={['posts__category', so_o?.cardCategory]}>{item.category}</span>{/if}
+												{#if authored}<span class="posts__byline">{item.byline}</span>{/if}
+											</span>
+										{/if}
 									</p>
 								{/if}
 								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
@@ -175,8 +182,9 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
+	/* A section opening's heading is no wider than 1.2 times the standfirst under it (REVIEW.md D5). */
 	.posts__heading {
-		max-width: 20em;
+		max-width: calc(var(--so-container-reading) * 1.2);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -186,7 +194,7 @@
 		text-wrap: balance;
 	}
 	.posts__lead {
-		max-width: min(var(--so-container-reading), 34em);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -257,20 +265,9 @@
 		width: 100%;
 		min-width: 0;
 	}
-	.posts__category {
-		order: 0;
-		margin-block-end: var(--so-space-xs);
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-brand);
-	}
+	/* Every entry's headline is a Heading 3 and takes its column (REVIEW.md D4, D11). */
 	:where(.posts__body) :global(.posts__title) {
 		order: 1;
-		max-width: 24em;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -280,40 +277,22 @@
 		text-wrap: balance;
 		overflow-wrap: break-word;
 	}
-	/* The lead entry's headline is a step up from the rest at every width: a section title on a phone or in a narrow
-	   slot, a page title from 900px. */
-	:where(.posts__card--lead) :global(.posts__title) {
-		max-width: 18em;
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform, none);
-	}
+	/* The excerpt is a sentence the reader reads: body text in full ink, taking its column (REVIEW.md D4, D8). */
 	.posts__text {
 		order: 2;
-		max-width: min(var(--so-container-reading), 50ch);
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-body-weight);
-		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
-	/* The lead's standfirst is the italic lead at every width, so it reads as a standfirst on a phone too. Set after the
-	   shared excerpt so its metrics win at the same weight. */
-	.posts__text:where(.posts__card--lead *) {
-		max-width: min(var(--so-container-reading), 34em);
-		margin-block-start: var(--so-space-sm);
-		font-family: var(--so-text-lead-family);
-		font-size: var(--so-text-lead-size);
-		line-height: var(--so-text-lead-line-height);
-		font-weight: var(--so-text-lead-weight);
-		font-style: italic;
+	/* The lead entry takes the row: without a picture beside it, its excerpt stands alone and keeps the reading measure. */
+	.posts__text:where(.posts__card--lead:not(.posts__card--pictured) *) {
+		max-width: var(--so-container-reading);
 	}
-	/* The byline in full ink and the date quieter beside it, both small capitals in the label face, under the standfirst. */
+	/* The meta line, small capitals in the label face under the standfirst: the category in red, the byline in full ink
+	   and the date quieter beside them (REVIEW.md D7, D11). */
 	.posts__meta {
 		order: 3;
 		display: flex;
@@ -328,8 +307,14 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		font-variant-numeric: tabular-nums;
 	}
-	.posts__byline {
+	.posts__credit {
 		order: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-2xs) var(--so-space-sm);
+	}
+	.posts__category {
+		color: var(--so-color-brand);
 	}
 	.posts__date {
 		order: 1;
@@ -359,7 +344,6 @@
 		color: var(--so-color-accent);
 	}
 	:where(.posts--tone-inverse) .posts__lead,
-	:where(.posts--tone-inverse) .posts__text,
 	:where(.posts--tone-inverse) .posts__date {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
@@ -403,7 +387,7 @@
 			order: -1;
 			margin-block-end: var(--so-space-xs);
 		}
-		:where(.posts--layout-standard, .posts--layout-text) .posts__byline {
+		:where(.posts--layout-standard, .posts--layout-text) .posts__credit {
 			order: 3;
 			margin-block-start: var(--so-space-sm);
 		}
@@ -465,32 +449,22 @@
 			justify-items: center;
 			text-align: center;
 		}
-		/* The lead entry without a picture stands on the axis too: headline, standfirst and byline centred. */
-		.posts__card--lead:where(:not(.posts__card--pictured)) {
-			justify-items: center;
-			text-align: center;
-		}
-		.posts__body:where(.posts__card--lead:not(.posts__card--pictured) *) {
-			align-items: center;
-		}
-		.posts__meta:where(.posts__card--lead:not(.posts__card--pictured) *) {
-			justify-content: center;
-		}
+		/* The entries, the lead among them, start on their columns' edges under the centred opening (REVIEW.md D11). */
 		/* The index keeps to one centred column, its date rail and reading measure together, rather than hugging the start
 		 * edge and leaving the rest of the page empty. A picture in any row widens the column by its own track. */
 		.posts__list:where(.posts--layout-standard *, .posts--layout-text *) {
 			width: 100%;
-			max-width: calc(11rem + var(--so-space-lg) + 38rem);
+			max-width: calc(11rem + var(--so-space-lg) + var(--so-container-reading));
 			margin-inline: auto;
 		}
 		.posts__list:where(.posts--layout-standard *):where(:has(.posts__card--pictured)) {
-			max-width: calc(11rem + 2 * var(--so-space-lg) + 52rem);
+			max-width: calc(11rem + 2 * var(--so-space-lg) + var(--so-container-reading) + 14rem);
 		}
 		.posts__list:where(.posts--undated *) {
-			max-width: 38rem;
+			max-width: var(--so-container-reading);
 		}
 		.posts__list:where(.posts--undated.posts--layout-standard *):where(:has(.posts__card--pictured)) {
-			max-width: calc(var(--so-space-lg) + 52rem);
+			max-width: calc(var(--so-space-lg) + var(--so-container-reading) + 14rem);
 		}
 
 		/* The index proper: the date in its own column at the start, the entry on the reading measure beside it, and a
@@ -501,16 +475,13 @@
 			gap: 0 var(--so-space-lg);
 		}
 		.posts__card:where(.posts--layout-standard *):where(.posts__card--pictured) {
-			grid-template-columns: 11rem minmax(0, 38rem) minmax(0, 14rem);
+			grid-template-columns: 11rem minmax(0, var(--so-container-reading)) minmax(0, 14rem);
 		}
 		:where(.posts--layout-standard, .posts--layout-text) .posts__body {
 			display: contents;
 		}
 		:where(.posts--layout-standard, .posts--layout-text) .posts__media {
 			grid-area: 1 / 3 / span 5;
-		}
-		:where(.posts--layout-standard, .posts--layout-text) .posts__category {
-			grid-area: 1 / 2;
 		}
 		:where(.posts--layout-standard .posts__body, .posts--layout-text .posts__body) :global(.posts__title) {
 			grid-area: 2 / 2;
@@ -524,7 +495,7 @@
 		:where(.posts--layout-standard, .posts--layout-text) .posts__date {
 			grid-area: 1 / 1 / span 5;
 		}
-		:where(.posts--layout-standard, .posts--layout-text) .posts__byline {
+		:where(.posts--layout-standard, .posts--layout-text) .posts__credit {
 			grid-area: 4 / 2;
 			margin-block-start: var(--so-space-sm);
 		}
@@ -536,13 +507,10 @@
 			grid-template-columns: minmax(0, 1fr);
 		}
 		.posts__card:where(.posts--undated *):where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 38rem) minmax(0, 14rem);
+			grid-template-columns: minmax(0, var(--so-container-reading)) minmax(0, 14rem);
 		}
 		:where(.posts--undated) .posts__media {
 			grid-area: 1 / 2 / span 5;
-		}
-		:where(.posts--undated) .posts__category {
-			grid-area: 1 / 1;
 		}
 		:where(.posts--undated .posts__body) :global(.posts__title) {
 			grid-area: 2 / 1;
@@ -550,7 +518,7 @@
 		:where(.posts--undated) .posts__text {
 			grid-area: 3 / 1;
 		}
-		:where(.posts--undated) .posts__byline {
+		:where(.posts--undated) .posts__credit {
 			grid-area: 4 / 1;
 		}
 		:where(.posts--undated) .posts__more {
@@ -590,16 +558,6 @@
 		}
 		.posts__list:where(.posts--layout-masonry *):where(:not(.posts__list--columns-2)) {
 			column-count: 3;
-		}
-		/* The lead's headline steps up to a page title. */
-		:where(.posts__card--lead) :global(.posts__title) {
-			max-width: 18em;
-			font-family: var(--so-text-h1-family);
-			font-size: var(--so-text-h1-size);
-			line-height: var(--so-text-h1-line-height);
-			font-weight: var(--so-text-h1-weight);
-			letter-spacing: var(--so-text-h1-tracking);
-			text-transform: var(--so-text-h1-transform, none);
 		}
 	}
 	@container posts (min-width: 1100px) {

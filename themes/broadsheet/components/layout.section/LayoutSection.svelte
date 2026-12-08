@@ -44,9 +44,9 @@
 <style>
 	/*
 	 * Broadsheet's open band: the author's own headings, text, pictures and components on one start edge, the edge every
-	 * Broadsheet section's type stands on, stacked with a line's worth of space between them. An optional kicker is the
-	 * author's own line in the Eyebrow style, stacked close over its heading in a group of their own. Each tone paints
-	 * its ground; the spacing, width, height and position options are the band's room, never a box inside it.
+	 * Broadsheet section's type stands on, stacked with a line's worth of space between them. A band opens once, with one
+	 * line: a label in the Eyebrow style or a heading, never a kicker stacked over a heading (REVIEW.md D11). Each tone
+	 * paints its ground; the spacing, width, height and position options are the band's room, never a box inside it.
 	 */
 	.section {
 		padding-block: var(--so-space-section);
@@ -125,10 +125,15 @@
 	.section__container:where(.section--width-full > *) {
 		max-width: 100%;
 	}
-	/* Plain prose placed at the content or the reading width keeps to a measure of no more than seventy characters a
-	   line, unless the author sets its width; media and other blocks keep the container's room. */
+	/* Plain prose placed at the content or the reading width takes the reading measure whole, unless the author sets
+	   its width; media and other blocks keep the container's room (REVIEW.md D4). */
 	:where(.section--width-default > .section__container, .section--width-reading > .section__container) > :global(:is(p, .so-rich)) {
-		max-width: min(var(--so-container-reading), 49ch);
+		max-width: var(--so-container-reading);
+	}
+	/* A heading that opens the band is no wider than 1.2 times the reading measure the text under it takes, so the eye
+	   drops from it straight into that text (REVIEW.md D5). */
+	:where(.section--width-default > .section__container) > :global(:where(h1, h2, h3):first-child) {
+		max-width: calc(1.2 * var(--so-container-reading));
 	}
 	/* Paragraphs that follow each other read as one passage, a little closer than the line's worth that sets off headings,
 	   actions and other blocks. Where the author has set the container's own layout or gap, theirs stands. */

@@ -1,7 +1,6 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Subscriptions, gifts, libraries and writing for the Review",
 			"heading": "Everything readers have asked us before subscribing, giving a year as a gift or pitching their first essay",
 			"lead": "If yours is not here, write to the managing editor at the address on the masthead page. We answer within two working days, and the questions that come up more than twice end up on this page, which we revise before each issue goes to the printer.",
 			"items": [
@@ -276,7 +275,6 @@
 					]
 				}
 			],
-			"eyebrow": "Reading course",
 			"heading": "Four weeks on how a city is made",
 			"lead": "Read each week’s pieces before the Thursday meeting. Every issue named here is in the library’s reading room."
 		}
@@ -303,14 +301,12 @@
 	},
 	"empty": {
 		"props": {
-			"eyebrow": "",
 			"lead": "",
 			"items": []
 		}
 	},
 	"other-business": {
 		"props": {
-			"eyebrow": "Before your visit",
 			"heading": "What new patients ask the clinic",
 			"lead": "Call the front desk if your question is not here. We pick up from 8 a.m. on weekdays.",
 			"items": [

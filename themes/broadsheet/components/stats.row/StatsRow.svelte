@@ -4,7 +4,8 @@
 	 * standfirst on one start edge, each figure is a row: from tablet the figure at the h2 size in tabular numerals,
 	 * with its unit in small capitals after it, holds a start track shared by every row and sized to the widest figure,
 	 * and the sentence that explains it (the label)
-	 * takes the wide column on the same baseline, with its context in the label face under it. On a phone each entry is
+	 * takes the wide column on the same baseline, with its context under it, both read as body text in full ink
+	 * (REVIEW.md D8); the kicker and the unit are labels (D7). On a phone each entry is
 	 * one full-width track, the figure and unit over the sentence. Space parts the entries. The note on where the
 	 * figures come from closes the ledger as small print.
 	 *
@@ -178,7 +179,7 @@
 	}
 	.stats__label {
 		grid-row: 2;
-		max-width: min(var(--so-container-reading), 50ch);
+		max-width: var(--so-container-reading);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -187,17 +188,17 @@
 		text-transform: var(--so-text-body-transform, none);
 		text-wrap: pretty;
 	}
+	/* The context is a sentence the reader reads, like the label over it: body text in full ink (REVIEW.md D8). */
 	.stats__context {
 		grid-row: 3;
-		max-width: min(var(--so-container-reading), 50ch);
+		max-width: var(--so-container-reading);
 		margin: 0;
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
 		text-wrap: pretty;
 	}
 	/* The note closes the ledger as small print, on the sentence column's start edge. */
@@ -219,7 +220,6 @@
 	}
 	:where(.stats--tone-inverse) .stats__lead,
 	:where(.stats--tone-inverse) .stats__unit,
-	:where(.stats--tone-inverse) .stats__context,
 	:where(.stats--tone-inverse) .stats__note {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
@@ -276,9 +276,9 @@
 	}
 
 	@media (min-width: 1024px) {
-		/* Three across: the figure, the sentence on a capped measure, then its context in a third column just after it. */
+		/* Three across: the figure, the sentence up to the reading measure, then its context in a third column after it. */
 		.stats__body:where(.stats--layout-three-columns *) {
-			grid-template-columns: fit-content(25%) minmax(0, min(var(--so-container-reading), 45ch)) minmax(0, 1fr);
+			grid-template-columns: fit-content(25%) minmax(0, var(--so-container-reading)) minmax(0, 1fr);
 		}
 		.stats__context:where(.stats--layout-three-columns *) {
 			grid-column: 3;

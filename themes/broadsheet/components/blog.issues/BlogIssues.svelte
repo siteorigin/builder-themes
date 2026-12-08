@@ -120,8 +120,9 @@
 	:where(.issues--tone-inverse) .issues__eyebrow {
 		color: var(--so-color-accent);
 	}
+	/* The heading no wider than 1.2 times the standfirst under it (REVIEW.md D5). */
 	.issues__heading {
-		max-width: 20em;
+		max-width: calc(var(--so-container-reading) * 1.2);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -131,7 +132,7 @@
 		text-wrap: balance;
 	}
 	.issues__lead {
-		max-width: min(var(--so-container-reading), 52ch);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -190,9 +191,10 @@
 	:where(.issues--tone-inverse) .issues__date {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
+	/* The title and contents on the reading measure, or their column where it is narrower (REVIEW.md D4). */
 	.issues__body {
 		min-width: 0;
-		max-width: min(var(--so-container-reading), 30em);
+		max-width: var(--so-container-reading);
 	}
 	.issues__title {
 		font-family: var(--so-text-h3-family);
@@ -358,7 +360,7 @@
 		 * to 21rem, and the pieces on their measure beside it. Each issue and its body take the list's columns
 		 * (subgrid), so the contents share one start edge down the page, an issue with no title included. */
 		.issues__list:where(.issues--layout-rows *) {
-			grid-template-columns: 11rem fit-content(21rem) minmax(0, min(var(--so-container-reading), 30em));
+			grid-template-columns: 11rem fit-content(21rem) minmax(0, var(--so-container-reading));
 			column-gap: var(--so-space-lg);
 		}
 		.issues__issue:where(.issues--layout-rows *) {

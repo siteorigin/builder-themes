@@ -172,7 +172,7 @@
 	}
 	/* The standfirst: italic, one step below the headline, on the reading measure. */
 	.gallery__lead {
-		max-width: min(var(--so-container-reading), 52ch);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -247,7 +247,6 @@
 	}
 	.gallery__caption {
 		grid-row: 3;
-		max-width: min(var(--so-container-reading), 52ch);
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);

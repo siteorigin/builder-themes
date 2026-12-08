@@ -2,7 +2,7 @@
 	"componentId": "features.grid",
 	"contractVersion": 1,
 	"name": "Services grid",
-	"description": "A heading followed by repeatable cards, each with an icon or its own picture (a full-colour logo, app icon or thumbnail), a title, description and optional link. Use for services, features, benefits or products.",
+	"description": "A heading followed by repeatable items set as numbered columns of type, each with a title, description, an optional picture (a full-colour logo, app icon or thumbnail) and an optional link. Use for services, features, benefits or products.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -73,7 +73,8 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "sparkles"
+					"default": "sparkles",
+					"description": "Kept for themes that draw an icon. This theme numbers each item instead, and the number is its one mark."
 				},
 				"image": {
 					"type": "image",
@@ -82,7 +83,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A full-colour logo, app icon or thumbnail shown in place of the icon. A picture of a photo’s shape runs across the card; a logo, icon or wordmark shows as a mark."
+					"description": "A full-colour logo, app icon or thumbnail. A picture of a photo’s shape runs across the column; a logo, icon or wordmark shows beside the item’s number."
 				},
 				"title": {
 					"type": "string",
@@ -361,14 +362,6 @@
 				"color"
 			],
 			"list": "items"
-		},
-		"cardIcon": {
-			"nodeId": "cardIcon",
-			"label": "Card icon",
-			"styleControls": [
-				"color",
-				"background"
-			]
 		}
 	},
 	"variantAxes": {

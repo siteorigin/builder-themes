@@ -136,10 +136,12 @@
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
 	}
+	/* The description is a sentence the reader reads: body text in full ink, on its column up to the reading measure
+	   (REVIEW.md D4, D8). */
 	.feature__description {
 		grid-row: 4;
 		grid-column: 1 / -1;
-		max-width: min(var(--so-container-reading), 48ch);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -147,11 +149,7 @@
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: var(--so-text-body-transform, none);
-		color: var(--so-color-muted);
 		text-wrap: pretty;
-	}
-	:where(.feature--tone-inverse) .feature__description {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
 	/* The link stands alone: at least 24px tall, and 44px on a touch screen. */

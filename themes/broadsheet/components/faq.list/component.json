@@ -21,8 +21,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Subscriptions",
-			"sampleDefault": true
+			"default": "",
+			"description": "A section opens with one line: leave this empty under a heading."
 		},
 		"heading": {
 			"type": "string",

@@ -110,7 +110,7 @@
 	}
 	/* The standfirst: italic, one step below the headline, on the reading measure. */
 	.map-section__lead {
-		max-width: min(var(--so-container-reading), 52ch);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -180,8 +180,8 @@
 			content: '\00a0\2190' / '';
 		}
 	}
+	/* The address is the plate's caption: as wide as the plate (REVIEW.md D4). */
 	:where(.map-section__figure) :global(.so-map__address) {
-		max-inline-size: 52ch;
 		text-wrap: pretty;
 		text-align: start;
 	}

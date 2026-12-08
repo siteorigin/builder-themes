@@ -1,10 +1,12 @@
 <script>
 	/**
-	 * Broadsheet's notice: no panel and no rules, only type and space. Start-aligned (the default), the kicker and a large headline
-	 * take the wide column, and the one-line microcopy (the supporting text) with the action and its text link take the
+	 * Broadsheet's notice: no panel and no rules, only type and space. Start-aligned, a large headline takes the wide
+	 * column, and the one-line microcopy (the supporting text) with the action and its text link take the
 	 * narrow one, parted by a generous gutter, the narrow column's last line level with the headline's. Centred, the same
 	 * notice stands in one column in the middle of the page, like a house notice between two stories. Generous space
-	 * above and below, more than a section's, so the notice reads as the page's last word.
+	 * above and below, more than a section's, so the notice reads as the page's last word. It opens with one line, the
+	 * headline, and no kicker over it (REVIEW.md D11); the microcopy takes the reading measure, never a narrower cap of
+	 * its own (D4).
 	 *
 	 * Owner's override (house taste over the brief's first draft): no column rule between the two columns; the gutter
 	 * alone parts them. The tone paints the section's ground: there is no inset panel on the brand colour.
@@ -13,7 +15,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Subscriptions',
+		eyebrow = '',
 		heading = 'Four issues a year, and the whole archive while you wait',
 		headingLevel = 'h2',
 		lead = 'Posted to your door each quarter. Cancel any time.',
@@ -144,9 +146,9 @@
 		text-transform: var(--so-text-h2-transform, none);
 	}
 
-	/* The microcopy: the standfirst's italic, quiet, on a short measure. */
+	/* The microcopy: the standfirst's italic, quiet, on the reading measure (REVIEW.md D4). */
 	.cta__lead {
-		max-width: min(var(--so-container-reading), 40ch);
+		max-width: var(--so-container-reading);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -157,15 +159,13 @@
 		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
-	/* In the notice the lead is a short measure on a phone, on the start edge; from tablet it is centred and balanced on
-	 * the notice's axis, as short as a deck. */
+	/* In the notice the lead is on the start edge on a phone; from tablet it is centred and balanced on the notice's
+	 * axis. */
 	.cta__lead:where(.cta--layout-default *) {
-		max-width: min(100%, var(--so-container-reading), 30ch);
 		text-align: start;
 	}
 	@media (min-width: 600px) {
 		.cta__lead:where(.cta--layout-default *) {
-			max-width: min(var(--so-container-reading), 48ch);
 			text-align: center;
 			text-wrap: balance;
 		}

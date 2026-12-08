@@ -3,8 +3,10 @@
 	 * Broadsheet's screenshot hero, a spread: from desktop the kicker, headline, italic standfirst and actions take a wide
 	 * opening column and the product shot sits as a plate in the narrower end column, its top level with the headline,
 	 * with its caption under it in the label face. The window frame is a hairline plate with its title in a strip above
-	 * the picture; the plain frame is the picture alone. Centred, the introduction stands over the plate at full width. Published with no picture, the plate and its caption
-	 * go and the copy keeps one column; the editor keeps the empty plate so a picture can be added.
+	 * the picture; the plain frame is the picture alone. Centred, the introduction stands over the plate at full width.
+	 * Either way the standfirst takes the reading measure and the headline is no wider than 1.2 times it, and the
+	 * caption takes its plate's width (REVIEW.md D4, D5). Published with no picture, the plate and its caption go and
+	 * the copy keeps one column; the editor keeps the empty plate so a picture can be added.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -128,9 +130,11 @@
 		color: var(--so-color-accent);
 	}
 
+	/* No wider than 1.2 times the standfirst's measure, so the eye drops from it straight into the standfirst
+	 * (REVIEW.md D5). */
 	.hero__heading {
 		grid-area: heading;
-		max-width: 16em;
+		max-width: calc(1.2 * var(--so-container-reading));
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
 		line-height: var(--so-text-display-line-height);
@@ -156,7 +160,7 @@
 
 	.hero__lead {
 		grid-area: lead;
-		max-width: min(var(--so-container-reading), 54ch);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-lg);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -232,8 +236,8 @@
 	:where(.hero--frame-window .hero__frame) :global(.so-img--placeholder) {
 		border: 0;
 	}
+	/* The caption takes its plate's width (REVIEW.md D4). */
 	.hero__caption {
-		max-width: 40em;
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);

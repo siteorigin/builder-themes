@@ -1,9 +1,11 @@
 <script>
 	/**
-	 * Broadsheet's FAQ is set as an interview: after the kicker, heading and italic standfirst (on the page's axis from
-	 * tablet width, on the start edge on a phone), each question stands in the headline face's semibold, opening with a
-	 * bold capital "Q" in the label face and the brand's red, in a centred column at a reading measure. The answer opens beneath in text
-	 * size, on the question's edge and at a reading measure. The pairs are parted by space alone, never a rule or a box.
+	 * Broadsheet's FAQ is set as an interview: after the heading and italic standfirst (on the page's axis from tablet
+	 * width, on the start edge on a phone; one opening line, so no kicker over the heading by default, REVIEW.md D11),
+	 * each question stands in the headline face's semibold, opening with a bold capital "Q" in the label face and the
+	 * brand's red, in a centred column. The answer opens beneath in text size, on the question's edge, on the reading
+	 * measure taken whole, as the standfirst is (D4); the heading is no wider than 1.2 times it (D5). The pairs are
+	 * parted by space alone, never a rule or a box.
 	 *
 	 * Each row is a native disclosure (`details` and `summary`), so it opens with the keyboard and reads correctly
 	 * without any script; the "Q" (a row number when the rows are not offered as questions) is drawn with an empty alternative, so a screen reader hears only the question. A small
@@ -16,7 +18,7 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'Subscriptions',
+		eyebrow = '',
 		heading = 'Questions readers ask before subscribing',
 		headingLevel = 'h2',
 		lead = 'If yours is not here, write to the managing editor. We answer within two working days.',
@@ -103,8 +105,9 @@
 	:where(.faq--tone-inverse) .faq__eyebrow {
 		color: var(--so-color-accent);
 	}
+	/* No wider than 1.2 times the standfirst's measure (REVIEW.md D5). */
 	.faq__heading {
-		max-width: 18em;
+		max-width: calc(1.2 * var(--so-container-reading));
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -114,7 +117,7 @@
 		text-wrap: balance;
 	}
 	.faq__lead {
-		max-width: min(var(--so-container-reading), 34em);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -127,14 +130,15 @@
 		text-wrap: pretty;
 	}
 
-	/* The interview: one column at a reading measure, each pair a unit parted from the next by space. */
+	/* The interview: one column on the reading measure, the "Q" hanging before it, each pair a unit parted from the
+	 * next by space. */
 	.faq__list {
 		counter-reset: faq-row;
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-xs);
 		/* The plus stands in one end column close to the questions, at the end of a row that is clickable across. */
-		max-width: calc(min(var(--so-container-reading, 40rem), 32rem) + var(--faq-hang));
+		max-width: calc(var(--so-container-reading) + var(--faq-hang));
 	}
 
 	/* The question: the "Q" in its own start column, the words, then the plus, level with the first line. */
@@ -210,9 +214,10 @@
 		}
 	}
 
-	/* The answer in text size on the question's edge, below the focus ring's reach. */
+	/* The answer in text size on the question's edge, below the focus ring's reach, on the reading measure taken whole
+	 * (REVIEW.md D4). */
 	.faq__answer {
-		max-width: calc(min(var(--so-container-reading, 40rem), 34em) + var(--faq-hang));
+		max-width: calc(var(--so-container-reading) + var(--faq-hang));
 		padding-block: var(--so-space-xs) var(--so-space-lg);
 		padding-inline-start: var(--faq-hang);
 		font-family: var(--so-text-body-family);
@@ -244,7 +249,7 @@
 	}
 	@media (min-width: 1024px) {
 		.faq__list {
-			max-width: calc(var(--so-container-reading, 40rem) + var(--faq-hang) + var(--so-space-xl));
+			max-width: calc(var(--so-container-reading) + var(--faq-hang) + var(--so-space-xl));
 		}
 		.faq__mark {
 			padding-inline-start: var(--so-space-xl);

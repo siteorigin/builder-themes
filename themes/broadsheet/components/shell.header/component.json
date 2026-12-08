@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The site’s header on every page: the site name or logo, the navigation links (a link can hold a submenu), an optional action, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice shown with it (a closure, holiday hours or an announcement) and a menu that opens on a phone.",
+	"description": "The site’s header on every page: the site name or logo, the navigation links (a link can hold a submenu), an optional action, an optional quiet link on each side of the name, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice shown with it (a closure, holiday hours or an announcement) and a menu that opens on a phone.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -117,6 +117,40 @@
 				}
 			],
 			"group": "Action"
+		},
+		"startLabel": {
+			"type": "string",
+			"label": "Start link label",
+			"default": "",
+			"maxLength": 40,
+			"group": "Beside the name",
+			"description": "A quiet link at the start of the name's row, after search (an archive, the latest issue). On a phone it moves into the menu."
+		},
+		"startLink": {
+			"type": "link",
+			"label": "Start link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Beside the name"
+		},
+		"endLabel": {
+			"type": "string",
+			"label": "End link label",
+			"default": "",
+			"maxLength": 40,
+			"group": "Beside the name",
+			"description": "A quiet link at the end of the name's row, before the action (sign in, an about page). On a phone it moves into the menu."
+		},
+		"endLink": {
+			"type": "link",
+			"label": "End link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Beside the name"
 		},
 		"showSearch": {
 			"type": "boolean",

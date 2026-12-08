@@ -327,7 +327,7 @@
 		text-wrap: balance;
 	}
 	.site-search__lead {
-		max-width: min(var(--so-container-reading), 49ch);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -376,7 +376,7 @@
 	/* The label over the box, small type in the headings' weight; the box, its clear button and the search button one
 	   square shape edged in the ink. */
 	.site-search__form {
-		max-width: 40rem;
+		max-width: var(--so-container-reading);
 	}
 	.site-search__label {
 		display: block;
@@ -565,11 +565,11 @@
 		text-wrap: balance;
 		overflow-wrap: break-word;
 	}
+	/* A title is a heading: it answers the pointer in the masthead red alone (the kicker's red on the dark ground), never
+	   an underline (REVIEW.md D9). */
 	@media (hover: hover) {
 		.site-search__link:where(:hover) {
-			text-decoration: underline;
-			text-decoration-thickness: max(1px, 0.0625em);
-			text-underline-offset: 0.2em;
+			color: var(--search-kicker);
 		}
 	}
 	/* Wherever a finger can tap, a title is a fingertip in both directions however short, still on the start edge. */
@@ -581,8 +581,10 @@
 			min-inline-size: 44px;
 		}
 	}
+	/* The passage is a sentence the reader reads: the body size in the full ink (REVIEW.md D8), on the reading measure
+	   (D4), in italics as the brief's index sets it. */
 	.site-search__excerpt {
-		max-width: min(var(--so-container-reading), 52ch);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -591,7 +593,7 @@
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: var(--so-text-body-transform, none);
 		font-style: italic;
-		color: var(--search-quiet);
+		color: var(--search-ink);
 		text-wrap: pretty;
 	}
 	/* The searched words: underlined in red in a title, upright and in full ink in an italic passage. */

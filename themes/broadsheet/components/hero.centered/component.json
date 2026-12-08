@@ -17,9 +17,9 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "The winter issue",
+			"default": "",
 			"group": "Text",
-			"sampleDefault": true
+			"description": "A front page's statement carries no kicker: the masthead already names the publication. Give one on another page."
 		},
 		"heading": {
 			"type": "string",

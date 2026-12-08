@@ -127,7 +127,7 @@
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 3px;
 	}
-	/* A linked file says so beside its name with a small arrow in the link ink, read by no screen reader (the link's own
+	/* A linked file says so beside its name with a small arrow in its ink, read by no screen reader (the link's own
 	   words name it). A file with no link has none. */
 	.download__title:where(:global(a) > *)::after {
 		content: '→' / '';
@@ -144,15 +144,8 @@
 	.download__title:where(:global(a:not([download]):dir(rtl)) > *)::after {
 		content: '←' / '';
 	}
-	/* A file that links is set in the link ink, and its name takes an underline under the pointer, in focus and pressed. */
-	.download__title:where(:global(a) > *) {
-		color: var(--so-surface-ink, var(--so-color-brand));
-	}
-	.download__title:where(:global(a:focus-visible) > *, :global(a:active) > *) {
-		text-decoration: underline;
-		text-decoration-thickness: max(1px, 0.0625em);
-		text-underline-offset: 0.2em;
-	}
+	/* A file's name is a heading that links: it answers the pointer in the link ink alone, never an underline, so it
+	   stays a headline (REVIEW.md D9); the row's focus ring marks it in focus. */
 	.download__title {
 		grid-column: 1 / -1;
 		max-width: 26em;
@@ -168,15 +161,11 @@
 	@media (hover: hover) {
 		.download__title:where(:global(a:hover) > *) {
 			color: var(--so-surface-ink, var(--so-color-brand));
-			text-decoration: underline;
-			text-decoration-thickness: max(1px, 0.0625em);
-			text-underline-offset: 0.2em;
 		}
 	}
-	/* Pressed: the deeper ink (or the ground's own on a dark or brand ground) and a heavier underline; the row stays put. */
+	/* Pressed: the deeper ink (or the ground's own on a dark or brand ground); the row stays put. */
 	.download__title:where(:global(a:active) > *) {
 		color: var(--so-surface-ink-hover, var(--so-color-brand-strong));
-		text-decoration-thickness: 2px;
 	}
 	.download__tile {
 		margin: 0;
@@ -197,9 +186,11 @@
 		font-variant-numeric: tabular-nums;
 		color: var(--so-color-muted);
 	}
+	/* The line about a file is a sentence the reader reads: body text in full ink on the reading measure (REVIEW.md D4,
+	   D8); the size beside the format stays small print. */
 	.download__description {
 		grid-column: 1 / -1;
-		max-width: min(var(--so-container-reading), 45ch);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -207,11 +198,9 @@
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: var(--so-text-body-transform, none);
-		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
-	:where(.download--tone-inverse) .download__size,
-	:where(.download--tone-inverse) .download__description {
+	:where(.download--tone-inverse) .download__size {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 </style>

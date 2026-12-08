@@ -1,9 +1,11 @@
 <script>
 	/**
-	 * Header, Broadsheet's masthead: an optional notice strip, then the site's name set large as a nameplate on its own
-	 * row (with the search link at its end), and beneath it the section navigation in tracked capitals with the one
-	 * action at its end, closed by a single hairline. On a wide screen a sticky masthead lets the nameplate scroll away
-	 * and keeps only the navigation row pinned; below desktop width the navigation folds into a square Menu button.
+	 * Header, Broadsheet's masthead: an optional notice strip, then the site's name set large as a nameplate centred
+	 * between two balanced sides (search and one quiet link at the start, one quiet link and the action at the end), and
+	 * beneath it the section navigation in tracked capitals, closed by a single hairline (REVIEW.md D2, D13). On a wide
+	 * screen a sticky masthead lets the nameplate scroll away and keeps only the navigation row pinned; below desktop
+	 * width the row keeps the nameplate, the action and a square Menu button, and search, the quiet links and the
+	 * sections fold into the menu.
 	 *
 	 * It keeps the behaviour the Builder and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
@@ -34,6 +36,10 @@
 		ctaLabel = '',
 		ctaLink = null,
 		ctaStyle = 'primary',
+		startLabel = '',
+		startLink = null,
+		endLabel = '',
+		endLink = null,
 		showSearch = false,
 		notice = '',
 		noticeLabel = '',
@@ -63,6 +69,8 @@
 	let toggle = $state();
 	let nav = $state();
 	let searchLink = $state();
+	// The same search link inside the phone menu, where the nameplate's row has no room for it.
+	let searchMenuLink = $state();
 	// The item ID of the link whose submenu is open; one at a time.
 	let openSub = $state(null);
 	// Whether keyboard focus sits on a part of the masthead that scrolls away under a sticky header.
@@ -109,12 +117,16 @@
 	const noticeText = $derived(typeof notice === 'string' ? notice.trim() : '');
 	const noticeLinked = $derived(!!noticeText && has(noticeLabel) && !!noticeLink?.href);
 	const ctaShown = $derived(has(ctaLabel) && !!ctaLink?.href);
-	// Only a header with links or an action has a menu: a button that opens nothing is left out.
-	const hasMenu = $derived(groups.length > 0 || ctaShown);
+	// The quiet links on either side of the nameplate, each once it has a label and somewhere to go.
+	const startShown = $derived(has(startLabel) && !!startLink?.href);
+	const endShown = $derived(has(endLabel) && !!endLink?.href);
 
 	// The search link shows only while the site has a search page to lead to, and is marked as the current page there.
 	const searchRoute = $derived(showSearch === true ? searchPage() : null);
 	const onSearchPage = $derived(!!searchRoute && route(searchRoute) === current);
+	// Only a header with something to fold away has a menu: the sections, search or a quiet link. The action stays on
+	// the nameplate's row at every width, so a button that would open nothing is left out.
+	const hasMenu = $derived(groups.length > 0 || !!searchRoute || startShown || endShown);
 
 	function closeMenu() {
 		if (menu?.open) menu.open = false;
@@ -220,12 +232,12 @@
 	 * whether it took the key.
 	 */
 	function searchKey(event) {
-		const link = searchLink;
-		if (!link?.isConnected || event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.shiftKey) return false;
+		const link = [searchLink, searchMenuLink].find((el) => el?.isConnected && shown(el));
+		if (!link || event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.shiftKey) return false;
 		if (!(event.key === 'k' || event.key === 'K') || event.ctrlKey === event.metaKey) return false;
 		const typing = event.composedPath().some((el) => el instanceof Element && el.matches('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="combobox"], [role="searchbox"]'));
 		const doc = link.ownerDocument;
-		if (typing || !shown(link) || [...doc.querySelectorAll('dialog[open], [aria-modal="true"]')].some(shown)) return false;
+		if (typing || [...doc.querySelectorAll('dialog[open], [aria-modal="true"]')].some(shown)) return false;
 		const box = onSearchPage ? [...doc.querySelectorAll('input[type="search"]')].find((el) => !el.matches(':disabled') && !el.closest('[inert]') && shown(el)) : null;
 		event.preventDefault();
 		if (box) box.focus();
@@ -244,7 +256,7 @@
 		if (menu?.open && header && !header.contains(event.target)) closeMenu();
 		// Focus on a part of a sticky masthead that may have scrolled away (anything but the navigation's own list)
 		// shows the whole masthead while it stays there.
-		revealed = !!header?.contains(event.target) && !event.target.closest?.('.so-header__list, .so-header__sub');
+		revealed = !!header?.contains(event.target) && !event.target.closest?.('.so-header__list, .so-header__sub, .so-header__more');
 	}
 
 	/**
@@ -408,6 +420,19 @@
 		</p>
 	{/if}
 	<div class="so-header__inner">
+		<!-- The nameplate's start side: search and one quiet link. -->
+		{#if searchRoute || startShown}
+			<div class="so-header__start">
+				{#if searchRoute}
+					<a class="so-header__search so-plain-link" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
+						<span lang={textLang('searchLink')}>{text().searchLink}</span>
+					</a>
+				{/if}
+				{#if startShown}
+					<SoLink data-so-text={so_text?.('startLabel')} link={startLink} appearance="plain" aria-current={isCurrent(startLink) ? 'page' : undefined} data-siteorigin-event={startLink.event} onclick={chose} class="so-header__quiet">{startLabel}</SoLink>
+				{/if}
+			</div>
+		{/if}
 		<!-- Without a visible name or a logo's own words, the link is still named for screen readers. -->
 		<a
 			class={['so-header__brand', `so-header__brand--${logoSize}`]}
@@ -421,19 +446,12 @@
 				{:else if !logo?.src}<span class={['so-header__name', so_o?.brand]} aria-hidden="true">{text().home}</span>{/if}
 			</span>
 		</a>
-		{#if searchRoute}
-			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
-				<span lang={textLang('searchLink')}>{text().searchLink}</span>
-			</a>
-		{/if}
-		{#if hasMenu}
-			<!-- The browser says whether the menu is expanded, so the button's name stays the same either way. -->
-			<details class="so-header__menu" hidden bind:this={menu} ontoggle={onMenuToggle}>
-				<summary class="so-header__toggle" aria-controls="so-site-nav" bind:this={toggle}><span lang={textLang('menu')}>{text().menu}</span></summary>
-			</details>
-			<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
-			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
-				<span id={navNameId} hidden lang={textLang('mainNav')}>{text().mainNav}</span>
+		<!-- The nameplate's end side: one quiet link, then the action, which stays on this row at every width. -->
+		{#if endShown || ctaShown}
+			<div class="so-header__end">
+				{#if endShown}
+					<SoLink data-so-text={so_text?.('endLabel')} link={endLink} appearance="plain" aria-current={isCurrent(endLink) ? 'page' : undefined} data-siteorigin-event={endLink.event} onclick={chose} class="so-header__quiet">{endLabel}</SoLink>
+				{/if}
 				{#if ctaShown}
 					<SoLink
 						data-so-text={so_text?.('ctaLabel')}
@@ -444,6 +462,16 @@
 						class={['so-header__cta', so_o?.action]}>{ctaLabel}</SoLink
 					>
 				{/if}
+			</div>
+		{/if}
+		{#if hasMenu}
+			<!-- The browser says whether the menu is expanded, so the button's name stays the same either way. -->
+			<details class="so-header__menu" hidden bind:this={menu} ontoggle={onMenuToggle}>
+				<summary class="so-header__toggle" aria-controls="so-site-nav" bind:this={toggle}><span lang={textLang('menu')}>{text().menu}</span></summary>
+			</details>
+			<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
+			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
+				<span id={navNameId} hidden lang={textLang('mainNav')}>{text().mainNav}</span>
 				{#if groups.length}
 					<ul class="so-header__list">
 						{#each groups as { item, children } (item.id)}
@@ -478,6 +506,28 @@
 								<li class={['so-header__item', isCurrent(item.link) && 'so-header__item--current']}>{@render menuLink(item)}</li>
 							{/if}
 						{/each}
+					</ul>
+				{/if}
+				<!-- Below desktop width the nameplate's sides fold into the menu, after the sections. -->
+				{#if searchRoute || startShown || endShown}
+					<ul class="so-header__more">
+						{#if searchRoute}
+							<li class="so-header__item">
+								<a class="so-header__link so-header__search so-plain-link" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} onclick={chose} bind:this={searchMenuLink}>
+									<span lang={textLang('searchLink')}>{text().searchLink}</span>
+								</a>
+							</li>
+						{/if}
+						{#if startShown}
+							<li class="so-header__item">
+								<SoLink data-so-text={so_text?.('startLabel')} link={startLink} appearance="plain" aria-current={isCurrent(startLink) ? 'page' : undefined} data-siteorigin-event={startLink.event} onclick={chose} class="so-header__link">{startLabel}</SoLink>
+							</li>
+						{/if}
+						{#if endShown}
+							<li class="so-header__item">
+								<SoLink data-so-text={so_text?.('endLabel')} link={endLink} appearance="plain" aria-current={isCurrent(endLink) ? 'page' : undefined} data-siteorigin-event={endLink.event} onclick={chose} class="so-header__link">{endLabel}</SoLink>
+							</li>
+						{/if}
 					</ul>
 				{/if}
 			</nav>
@@ -580,8 +630,8 @@
 
 	.so-header__inner {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto auto;
-		grid-template-areas: 'brand search menu' 'nav nav nav';
+		grid-template-columns: minmax(0, 1fr) minmax(0, max-content) auto;
+		grid-template-areas: 'brand end menu' 'nav nav nav';
 		align-items: center;
 		column-gap: var(--so-space-md);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -643,9 +693,33 @@
 		width: auto;
 	}
 
-	/* Search, the Menu button and the navigation links share the labels' voice: Libre Franklin in tracked capitals. */
+	/* The nameplate's two sides, each centred on the nameplate's height: search and a quiet link at the start, a quiet
+	 * link and the action at the end, spaced as the section links are (REVIEW.md D13). */
+	.so-header__start {
+		grid-area: start;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-self: start;
+		column-gap: var(--so-space-xl);
+		min-width: 0;
+	}
+	.so-header__end {
+		grid-area: end;
+		display: flex;
+		align-items: center;
+		justify-content: end;
+		justify-self: end;
+		column-gap: var(--so-space-xl);
+		min-width: 0;
+	}
+
+	/* Search, the quiet links, the Menu button and the navigation links share the labels' voice: Libre Franklin in
+	 * tracked capitals. Search and the quiet links answer the pointer in red alone, as every link outside prose and
+	 * the section row does (REVIEW.md D9). */
 	.so-header__search,
 	.so-header__toggle,
+	:where(.so-header__start, .so-header__end) :global(.so-header__quiet),
 	:where(.so-header__nav) :global(.so-header__link) {
 		display: inline-flex;
 		align-items: center;
@@ -661,9 +735,6 @@
 	/* A short page name ("Data") is still a fingertip wide. */
 	:where(.so-header__nav) :global(.so-header__link) {
 		min-inline-size: 44px;
-	}
-	.so-header__search {
-		grid-area: search;
 	}
 	.so-header__search:where([aria-current='page']) {
 		color: var(--so-surface-ink, var(--so-color-brand));
@@ -707,30 +778,25 @@
 	.so-header__item {
 		margin: 0;
 	}
-	/* One underline for every state of a masthead link: the page the visitor is on, a link under the pointer and one
+	/* One underline for every state of a section link: the page the visitor is on, a link under the pointer and one
 	 * being pressed all show the same 2 px rule at the same depth, so a current link under the pointer shows one rule,
-	 * not two. The base stylesheet's hover and pressed underline on plain links reads these two. */
+	 * not two. The base stylesheet's hover and pressed underline on plain links reads these three; the section row is
+	 * the one place outside prose where a link underlines (REVIEW.md D9). */
 	.so-header__nav {
 		--so-plain-link-rule: 2px;
 		--so-plain-link-offset: 0.5em;
 	}
-	.so-header__search {
-		text-decoration-thickness: 2px;
-		text-underline-offset: 0.5em;
+	.so-header__list {
+		--so-plain-link-line: underline;
 	}
-	.so-header__search:where([aria-current='page'], :active) {
-		text-decoration-line: underline;
-	}
-	@media (hover: hover) {
-		.so-header__search:where(:hover) {
-			text-decoration-line: underline;
-		}
-	}
-	/* The page the visitor is on is marked by colour and the same rule. */
+	/* The page the visitor is on is marked by colour, and in the section row by the same rule. */
 	:where(.so-header__nav) :global(.so-header__link:where([aria-current='page'], .so-header__item--current > *)) {
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(.so-header__nav) :global(a.so-header__link:where([aria-current='page'], .so-header__item--current > *)) {
+	:where(.so-header__start, .so-header__end) :global(.so-header__quiet:where([aria-current='page'])) {
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:where(.so-header__list) :global(a.so-header__link:where([aria-current='page'], .so-header__item--current > *)) {
 		text-decoration: underline;
 		text-decoration-thickness: var(--so-plain-link-rule);
 		text-underline-offset: var(--so-plain-link-offset);
@@ -772,10 +838,30 @@
 		list-style: none;
 	}
 
-	/* The action: the masthead's one button, at the end of the nameplate's row on a wide screen. */
+	/* The action: the masthead's one button, at the end of the nameplate's row at every width; a long label wraps
+	 * rather than squeezing the nameplate. */
+	:where(.so-header__end) :global(.so-header__cta) {
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		white-space: normal;
+		text-wrap: balance;
+	}
 
-	/* Below desktop width: the nameplate beside the Menu button; the navigation opens under them as a list of rows. */
+	/* Below desktop width: the nameplate, the action and the Menu button; the sections, then search and the quiet
+	 * links, open under them as a list of rows. */
 	@media (max-width: 1023.98px) {
+		.so-header__start {
+			display: none;
+		}
+		:where(.so-header__end) :global(.so-header__quiet) {
+			display: none;
+		}
+		.so-header__more {
+			display: grid;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
 		.so-header__menu {
 			display: block;
 		}
@@ -804,13 +890,6 @@
 		.so-header__sub-toggle {
 			min-width: 44px;
 		}
-		/* In the open menu the action leads, full width, its label free to wrap. */
-		:where(.so-header__nav) :global(.so-header__cta) {
-			width: 100%;
-			max-width: 100%;
-			margin-block: var(--so-space-sm) var(--so-space-md);
-			white-space: normal;
-		}
 	}
 
 	@media (min-width: 768px) {
@@ -823,80 +902,71 @@
 		}
 	}
 
-	/* Tablet: the nameplate already sets at the page-title size, so it centres between two ears (search at the start,
-	 * the Menu toggle at the end) on the axis the page fronts below it use. A phone keeps one start edge. */
+	/* Tablet: the nameplate already sets at the page-title size, so it centres between two ears (the Menu toggle at the
+	 * start, the action at the end) on the axis the page fronts below it use. A phone keeps one start edge. */
 	@media (min-width: 768px) and (max-width: 1023.98px) {
-		/* Each ear keeps the Menu toggle's room, so a long name wraps between them instead of squeezing the toggle. */
+		/* Each ear keeps its control's room, so a long name wraps between them instead of squeezing either. */
 		.so-header__inner {
-			grid-template-columns: minmax(5.5rem, 1fr) minmax(0, max-content) minmax(max-content, 1fr);
-			grid-template-areas: 'search brand menu' 'nav nav nav';
+			grid-template-columns: minmax(max-content, 1fr) minmax(0, max-content) minmax(min-content, 1fr);
+			grid-template-areas: 'menu brand end' 'nav nav nav';
 		}
 		.so-header__brand {
 			justify-self: center;
 			text-align: center;
 			text-wrap: balance;
 		}
-		.so-header__search {
-			justify-self: start;
-		}
 		.so-header__menu {
-			justify-self: end;
+			justify-self: start;
 		}
 	}
 
-	/* Desktop: the nameplate with search and the action at its end, the section navigation on the row beneath. The
-	 * navigation shares the masthead's grid, so its action can sit on the nameplate's row while its links fill the
-	 * second; its own box lets clicks through to the nameplate it overlaps. */
+	/*
+	 * Desktop: the nameplate centred between its two sides, the section row beneath it, then the hairline. The row's
+	 * spacing is measured from the type (REVIEW.md D2): space.xl from the nameplate's glyphs to the row's and space.sm
+	 * from the row's glyphs to the hairline, so the row and its rule read as one band under the name. The name and each
+	 * section link are trimmed to their capitals and baseline (text-box), so their boxes are their glyphs; each link
+	 * keeps a 44 px target by padding half of what its capitals leave (44px - 1cap) above and below, and the row gives
+	 * that padding back in its margins. Without text-box the gaps open by the lines' leading.
+	 */
 	@media (min-width: 1024px) {
-		/* The nameplate centred between two ears, search on the left and the action on the right, as a newspaper's is. */
 		.so-header__inner {
 			grid-template-columns: minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr);
-			grid-template-areas: 'search brand menu' 'nav nav nav';
+			grid-template-areas: 'start brand end' 'nav nav nav';
 		}
+		/* The name's glyphs with space.xl above and below them, so the sides, centred on the row, centre on the name. */
 		.so-header__brand {
 			justify-self: center;
-			padding-block: var(--so-space-xl) var(--so-space-md);
-			/* A long name wraps short of the ears rather than running under the action. */
+			padding-block: var(--so-space-xl);
+			/* A long name wraps short of the sides rather than running under them. */
 			max-width: min(38rem, 54vw);
 			text-align: center;
 			text-wrap: balance;
 		}
-		.so-header__search {
-			justify-self: start;
+		.so-header__name {
+			text-box: trim-both cap alphabetic;
 		}
 		.so-header__nav {
-			grid-column: 1 / -1;
-			grid-row: 1 / span 2;
-			display: grid;
-			grid-template-columns: subgrid;
-			grid-template-rows: subgrid;
-			pointer-events: none;
+			grid-area: nav;
 		}
-		/* The sections centred under the name, above the masthead's one hairline. */
+		/* The sections centred under the name, above the masthead's one hairline. The row is set in the links' face, so
+		 * its cap unit is theirs. */
 		.so-header__list {
-			grid-column: 1 / -1;
-			grid-row: 2;
 			display: flex;
 			flex-wrap: wrap;
 			justify-content: center;
 			column-gap: var(--so-space-xl);
-			padding-block: var(--so-space-2xs);
-			pointer-events: auto;
+			margin-block: calc((1cap - 44px) / 2) calc(var(--so-space-sm) + (1cap - 44px) / 2);
+			font-family: var(--so-text-eyebrow-family);
+			font-size: var(--so-text-small-size);
 		}
-		/* Search and the action centre on the nameplate's words, not on its padded box. */
-		.so-header__search {
-			margin-block-start: calc(var(--so-space-xl) - var(--so-space-md));
+		:where(.so-header__list > li) > :global(.so-header__link) {
+			display: block;
+			min-height: 0;
+			padding-block: calc((44px - 1cap) / 2);
+			text-box: trim-both cap alphabetic;
 		}
-		:where(.so-header__nav) :global(.so-header__cta) {
-			grid-column: -2;
-			grid-row: 1;
-			justify-self: end;
-			align-self: center;
-			margin-block-start: calc(var(--so-space-xl) - var(--so-space-md));
-			min-inline-size: 0;
-			max-inline-size: 100%;
-			text-wrap: balance;
-			pointer-events: auto;
+		.so-header__more {
+			display: none;
 		}
 		/* With a submenu, the chevron button narrows on a fine pointer; a coarse one keeps 44 px. */
 		.so-header__sub-toggle {
@@ -955,6 +1025,13 @@
 	@media (min-width: 1024px) and (pointer: coarse) {
 		.so-header__sub-toggle {
 			min-width: 44px;
+		}
+	}
+	/* On paper the masthead is the name alone, as the theme's print rules leave the navigation and search. */
+	@media print {
+		.so-header__start,
+		.so-header__end {
+			display: none;
 		}
 	}
 	@media (min-width: 1024px) and (hover: hover) {

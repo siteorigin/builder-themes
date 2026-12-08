@@ -716,8 +716,9 @@
 	:where(.so-form--tone-inverse) .so-form__eyebrow {
 		color: var(--so-color-accent);
 	}
+	/* The heading and the standfirst take the reading measure, or the rail beside the form, and no narrower cap of
+	   their own (REVIEW.md D4, D5). */
 	.so-form__heading {
-		max-width: 16em;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -727,7 +728,7 @@
 		text-wrap: balance;
 	}
 	.so-form__lead {
-		max-width: min(var(--so-container-reading), 34em);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -745,7 +746,7 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-lg);
-		max-width: 40rem;
+		max-width: var(--so-container-reading);
 		min-width: 0;
 	}
 	.so-form__form:where(:not(:first-child)) {

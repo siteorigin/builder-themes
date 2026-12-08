@@ -107,8 +107,9 @@
 	:where(.bento--tone-inverse) .bento__eyebrow {
 		color: var(--so-color-accent);
 	}
+	/* The heading no wider than 1.2 times the standfirst under it (REVIEW.md D5). */
 	.bento__heading {
-		max-width: 20em;
+		max-width: calc(var(--so-container-reading) * 1.2);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -117,7 +118,7 @@
 		text-wrap: pretty;
 	}
 	.bento__lead {
-		max-width: 34em;
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -157,13 +158,13 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-wrap: pretty;
 	}
+	/* A brief's copy is a sentence the reader reads: body text in the section's full ink, taking its column (REVIEW.md
+	   D4, D8). */
 	.bento__text {
-		max-width: min(var(--so-container-reading), 48ch);
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
-		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
 	/* The lead's headline at a page title's size, its standfirst in italic under it. */
@@ -177,14 +178,15 @@
 		letter-spacing: var(--so-text-h1-tracking);
 	}
 	.bento__text:where(.bento__featured > *) {
-		max-width: 46ch;
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-style: italic;
+		color: var(--so-color-muted);
 	}
-	:where(.bento--tone-inverse) .bento__text,
+	.bento__text:where(.bento--tone-inverse .bento__featured > *),
 	:where(.bento--tone-inverse) .bento__lead {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}

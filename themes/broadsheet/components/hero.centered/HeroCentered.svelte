@@ -1,15 +1,17 @@
 <script>
 	/**
-	 * Broadsheet's lead story: a red kicker, the headline at the largest display size, an italic standfirst one step
-	 * below it, the actions, and the note set as a byline in the label face. Centred, it is a front page's lead under
-	 * the masthead; start-aligned, the headline spans the full measure from the page's start edge and the standfirst
-	 * and byline keep to a reading measure under it. No picture and no rules: space does the work.
+	 * Broadsheet's statement: the headline at the largest display size, an italic standfirst one step below it, the
+	 * actions, and the note set as a byline in the label face. Centred, it is a front page's lead under the masthead;
+	 * start-aligned, it stands on the page's start edge. Either way the standfirst and byline take the reading measure
+	 * and the headline is a balanced block no wider than 1.2 times it (REVIEW.md D4, D5). On a front page it carries no
+	 * kicker, since the masthead already names the publication (D12); an optional red kicker stays for other pages.
+	 * No picture and no rules: space does the work.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'The winter issue',
+		eyebrow = '',
 		heading = 'Long reads, short weeks',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
@@ -115,9 +117,10 @@
 		color: var(--so-color-on-brand);
 	}
 
-	/* The lead headline: centred it keeps to a balanced block; start-aligned it runs the full measure. */
+	/* The lead headline: a balanced block no wider than 1.2 times the standfirst's measure, so the eye drops from it
+	 * straight into the standfirst (REVIEW.md D5). */
 	.hero__heading {
-		max-width: 22em;
+		max-width: calc(1.2 * var(--so-container-reading));
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
 		line-height: var(--so-text-display-line-height);
@@ -127,13 +130,13 @@
 		text-wrap: balance;
 	}
 	:where(.hero--layout-start) .hero__heading {
-		max-width: 20em;
 		text-wrap: pretty;
 	}
 
-	/* The standfirst: the reading face in italic, one step below the headline, on a reading measure. */
+	/* The standfirst: the reading face in italic, one step below the headline, on the reading measure taken whole
+	 * (REVIEW.md D4). */
 	.hero__lead {
-		max-width: min(var(--so-container-reading), 54ch);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-lg);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -162,7 +165,7 @@
 	/* The note is the dateline: the tracked label face with even figures, quiet, close under the standfirst when no
 	 * actions come between. */
 	.hero__note {
-		max-width: 40em;
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -177,9 +180,8 @@
 	.hero__note:where(.hero__lead + *) {
 		margin-block-start: var(--so-space-sm);
 	}
-	/* After the actions the note is practical small print, not a dateline: sentence case on a short measure. */
+	/* After the actions the note is practical small print, not a dateline: sentence case on the reading measure. */
 	.hero__note:where(.hero__actions + *) {
-		max-width: min(var(--so-container-reading), 44ch);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);

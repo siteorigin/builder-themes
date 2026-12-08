@@ -147,7 +147,7 @@
 		text-wrap: balance;
 	}
 	.collection-grid__lead {
-		max-inline-size: min(48ch, var(--so-container-reading));
+		max-inline-size: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);

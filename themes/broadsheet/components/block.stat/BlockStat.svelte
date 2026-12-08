@@ -109,7 +109,7 @@
 	.stat__label {
 		flex: 1 1 18ch;
 		min-width: 0;
-		max-width: min(var(--so-container-reading), 30em);
+		max-width: var(--so-container-reading);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -118,8 +118,9 @@
 		text-transform: var(--so-text-body-transform, none);
 		text-wrap: balance;
 	}
+	/* The source note is small print, on the block's reading measure and no narrower cap (REVIEW.md D4, D8). */
 	.stat__footnote {
-		max-width: 50ch;
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);

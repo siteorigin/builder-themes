@@ -139,10 +139,11 @@
 		color: var(--so-color-accent);
 	}
 
-	/* The editor's note: a short heading in the headline face and the text in the reading face, quieter. */
+	/* The editor's note: a short heading in the headline face and its sentences in the reading face, in full ink
+	   (REVIEW.md D8), taking its column, or the reading measure when it stands alone (D4). */
 	.featured__note {
 		grid-area: note;
-		max-width: min(var(--so-container-reading), 34em);
+		max-width: var(--so-container-reading);
 	}
 	.featured__note:where(.featured--noted *) {
 		margin-block-start: var(--so-space-xl);
@@ -156,9 +157,10 @@
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
 	}
-	/* Alone, before a story is published, the note is the section's own heading and standfirst. */
+	/* Alone, before a story is published, the note is the section's own heading and standfirst: the heading no wider
+	   than 1.2 times the standfirst (REVIEW.md D5). */
 	.featured__heading:where(.featured:not(.featured--noted) *) {
-		max-width: 20em;
+		max-width: calc(var(--so-container-reading) * 1.2);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -172,7 +174,6 @@
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-body-weight);
-		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
 	.featured__lead:where(.featured:not(.featured--noted) *) {
@@ -181,6 +182,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		font-style: italic;
+		color: var(--so-color-muted);
 	}
 
 	/* The lead story. */
@@ -234,7 +236,7 @@
 	}
 	.featured__text {
 		order: 2;
-		max-width: min(var(--so-container-reading), 30em);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -271,7 +273,7 @@
 	:where(.featured--tone-inverse) .featured__category {
 		color: var(--so-color-accent);
 	}
-	:where(.featured--tone-inverse) .featured__lead,
+	:where(.featured--tone-inverse:not(.featured--noted)) .featured__lead,
 	:where(.featured--tone-inverse) .featured__text,
 	:where(.featured--tone-inverse) .featured__date {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));

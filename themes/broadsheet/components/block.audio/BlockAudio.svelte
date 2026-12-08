@@ -204,8 +204,8 @@
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
 	}
+	/* The credit is the player's caption: it takes the player's width, as a caption takes its figure's (REVIEW.md D4). */
 	.audio-block__artist {
-		max-inline-size: min(50ch, var(--so-container-reading));
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -218,7 +218,6 @@
 	/* No recording: a plain line in small print under the caption, in the quiet ink. */
 	.audio-block__pending {
 		margin-block-start: var(--so-space-xs);
-		max-inline-size: min(50ch, var(--so-container-reading));
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -287,7 +286,7 @@
 		}
 	}
 	:where(.audio-block__transcript) :global(.audio-block__transcript-text) {
-		max-width: min(var(--so-container-reading), 34em);
+		max-width: var(--so-container-reading);
 		padding-block: var(--so-space-xs) var(--so-space-md);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);

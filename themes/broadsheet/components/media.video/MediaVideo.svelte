@@ -111,7 +111,7 @@
 	}
 	/* The standfirst: italic, one step below the headline, on the reading measure. */
 	.video__lead {
-		max-width: min(var(--so-container-reading), 52ch);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -173,8 +173,8 @@
 			outline-color: Highlight !important;
 		}
 	}
+	/* A caption takes its figure's width, at the small size (REVIEW.md D4). */
 	.video__caption {
-		max-width: 52ch;
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);

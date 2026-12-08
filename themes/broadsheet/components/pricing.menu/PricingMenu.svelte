@@ -149,7 +149,7 @@
 		text-wrap: balance;
 	}
 	.menu__lead {
-		max-width: min(var(--so-container-reading), 34em);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -192,9 +192,10 @@
 		padding: 0;
 		list-style: none;
 	}
+	/* A rate and its terms take the reading measure, and no narrower cap of their own (REVIEW.md D4). */
 	.menu__item {
 		min-width: 0;
-		max-width: 36em;
+		max-width: var(--so-container-reading);
 	}
 	/* The name and its price on one start-aligned line, sharing a baseline; a long name wraps and the price follows it. */
 	.menu__line {
@@ -234,7 +235,6 @@
 		text-wrap: pretty;
 	}
 	.menu__description {
-		max-width: min(var(--so-container-reading), 45ch);
 		margin-block-start: var(--so-space-xs);
 	}
 	/* Badges are small capitals under the terms: words, not pills. */
@@ -256,7 +256,7 @@
 		color: var(--so-color-muted);
 	}
 	.menu__note {
-		max-width: min(var(--so-container-reading), 45ch);
+		max-width: var(--so-container-reading);
 		font-style: italic;
 	}
 	:where(.menu--tone-inverse) .menu__lead,

@@ -69,9 +69,8 @@
 		--map-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
-	/* The caption line under the frame: the label face, small and quiet, on a measure of its own. */
+	/* The caption line under the frame: the label face, small and quiet, as wide as the frame (REVIEW.md D4). */
 	.map-block__caption {
-		max-inline-size: min(50ch, var(--so-container-reading));
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);

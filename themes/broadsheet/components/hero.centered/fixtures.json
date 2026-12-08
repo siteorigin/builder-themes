@@ -22,5 +22,18 @@
 			"lead": "",
 			"note": ""
 		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "The winter issue"
+		}
+	},
+	"kicker-start": {
+		"props": {
+			"eyebrow": "The winter issue"
+		},
+		"variants": {
+			"layout": "start"
+		}
 	}
 }

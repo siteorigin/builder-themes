@@ -3,46 +3,17 @@
 		"slots": {
 			"content": [
 				{
-					"kind": "element",
-					"tag": "div",
+					"kind": "text",
+					"tag": "h2",
+					"text": "Four issues a year, delivered to your door",
 					"styles": {
 						"base": {
-							"layout": "stack",
-							"gap": {
-								"token": "space.xs"
-							}
+							"textStyle": {
+								"token": "text.h2"
+							},
+							"maxWidth": "18em"
 						}
-					},
-					"children": [
-						{
-							"kind": "text",
-							"tag": "p",
-							"text": "Subscriptions",
-							"styles": {
-								"base": {
-									"textStyle": {
-										"token": "text.eyebrow"
-									},
-									"color": {
-										"token": "color.brand"
-									}
-								}
-							}
-						},
-						{
-							"kind": "text",
-							"tag": "h2",
-							"text": "Four issues a year, delivered to your door",
-							"styles": {
-								"base": {
-									"textStyle": {
-										"token": "text.h2"
-									},
-									"maxWidth": "18em"
-								}
-							}
-						}
-					]
+					}
 				},
 				{
 					"kind": "text",
@@ -108,46 +79,17 @@
 		"slots": {
 			"content": [
 				{
-					"kind": "element",
-					"tag": "div",
+					"kind": "text",
+					"tag": "h2",
+					"text": "Why we still print on paper",
 					"styles": {
 						"base": {
-							"layout": "stack",
-							"gap": {
-								"token": "space.xs"
-							}
+							"textStyle": {
+								"token": "text.h2"
+							},
+							"maxWidth": "18em"
 						}
-					},
-					"children": [
-						{
-							"kind": "text",
-							"tag": "p",
-							"text": "From the editor",
-							"styles": {
-								"base": {
-									"textStyle": {
-										"token": "text.eyebrow"
-									},
-									"color": {
-										"token": "color.brand"
-									}
-								}
-							}
-						},
-						{
-							"kind": "text",
-							"tag": "h2",
-							"text": "Why we still print on paper",
-							"styles": {
-								"base": {
-									"textStyle": {
-										"token": "text.h2"
-									},
-									"maxWidth": "18em"
-								}
-							}
-						}
-					]
+					}
 				},
 				{
 					"kind": "text",
@@ -227,46 +169,17 @@
 		"slots": {
 			"content": [
 				{
-					"kind": "element",
-					"tag": "div",
+					"kind": "text",
+					"tag": "h2",
+					"text": "An evening with the writers of Crossings",
 					"styles": {
 						"base": {
-							"layout": "stack",
-							"gap": {
-								"token": "space.xs"
-							}
+							"textStyle": {
+								"token": "text.h2"
+							},
+							"maxWidth": "18em"
 						}
-					},
-					"children": [
-						{
-							"kind": "text",
-							"tag": "p",
-							"text": "The reading",
-							"styles": {
-								"base": {
-									"textStyle": {
-										"token": "text.eyebrow"
-									},
-									"color": {
-										"token": "color.accent"
-									}
-								}
-							}
-						},
-						{
-							"kind": "text",
-							"tag": "h2",
-							"text": "An evening with the writers of Crossings",
-							"styles": {
-								"base": {
-									"textStyle": {
-										"token": "text.h2"
-									},
-									"maxWidth": "18em"
-								}
-							}
-						}
-					]
+					}
 				},
 				{
 					"kind": "text",
@@ -313,46 +226,17 @@
 		"slots": {
 			"content": [
 				{
-					"kind": "element",
-					"tag": "div",
+					"kind": "text",
+					"tag": "h2",
+					"text": "Every essay, dispatch and letter The Lantern Review has published since its first issue in the autumn of 2023, gathered in one place",
 					"styles": {
 						"base": {
-							"layout": "stack",
-							"gap": {
-								"token": "space.xs"
-							}
+							"textStyle": {
+								"token": "text.h2"
+							},
+							"maxWidth": "18em"
 						}
-					},
-					"children": [
-						{
-							"kind": "text",
-							"tag": "p",
-							"text": "From the archive, every issue since the autumn of 2023",
-							"styles": {
-								"base": {
-									"textStyle": {
-										"token": "text.eyebrow"
-									},
-									"color": {
-										"token": "color.brand"
-									}
-								}
-							}
-						},
-						{
-							"kind": "text",
-							"tag": "h2",
-							"text": "Every essay, dispatch and letter The Lantern Review has published since its first issue in the autumn of 2023, gathered in one place",
-							"styles": {
-								"base": {
-									"textStyle": {
-										"token": "text.h2"
-									},
-									"maxWidth": "18em"
-								}
-							}
-						}
-					]
+					}
 				},
 				{
 					"kind": "text",
@@ -401,46 +285,17 @@
 		"slots": {
 			"content": [
 				{
-					"kind": "element",
-					"tag": "div",
+					"kind": "text",
+					"tag": "h2",
+					"text": "Registering takes ten minutes",
 					"styles": {
 						"base": {
-							"layout": "stack",
-							"gap": {
-								"token": "space.xs"
-							}
+							"textStyle": {
+								"token": "text.h2"
+							},
+							"maxWidth": "18em"
 						}
-					},
-					"children": [
-						{
-							"kind": "text",
-							"tag": "p",
-							"text": "New patients",
-							"styles": {
-								"base": {
-									"textStyle": {
-										"token": "text.eyebrow"
-									},
-									"color": {
-										"token": "color.brand"
-									}
-								}
-							}
-						},
-						{
-							"kind": "text",
-							"tag": "h2",
-							"text": "Registering takes ten minutes",
-							"styles": {
-								"base": {
-									"textStyle": {
-										"token": "text.h2"
-									},
-									"maxWidth": "18em"
-								}
-							}
-						}
-					]
+					}
 				},
 				{
 					"kind": "text",
@@ -544,45 +399,19 @@
 		"slots": {
 			"content": [
 				{
-					"kind": "element",
-					"tag": "div",
+					"kind": "text",
+					"tag": "p",
+					"text": "The making of an issue",
 					"styles": {
 						"base": {
-							"layout": "stack",
-							"gap": {
-								"token": "space.xs"
+							"textStyle": {
+								"token": "text.eyebrow"
+							},
+							"color": {
+								"token": "color.brand"
 							}
 						}
-					},
-					"children": [
-						{
-							"kind": "text",
-							"tag": "p",
-							"text": "The making of an issue",
-							"styles": {
-								"base": {
-									"textStyle": {
-										"token": "text.eyebrow"
-									},
-									"color": {
-										"token": "color.brand"
-									}
-								}
-							}
-						},
-						{
-							"kind": "text",
-							"tag": "h2",
-							"text": "A year from first idea to the printer",
-							"styles": {
-								"base": {
-									"textStyle": {
-										"token": "text.h2"
-									}
-								}
-							}
-						}
-					]
+					}
 				},
 				{
 					"kind": "text",

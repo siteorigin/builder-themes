@@ -2,7 +2,7 @@
 	"componentId": "content.pullquote",
 	"contractVersion": 1,
 	"name": "Pull quote",
-	"description": "A line lifted from the article and set large between its paragraphs, with a hanging quotation mark and its source in small capitals. From desktop it projects from the reading column into the margin before it.",
+	"description": "A line lifted from the article and set between its paragraphs in italic, a step up from the text, with a hanging quotation mark and its source in small capitals. It stays in the article's column; only the mark hangs into the margin.",
 	"category": "content",
 	"tags": [
 		"quote",
@@ -119,19 +119,6 @@
 				},
 				"inverse": {
 					"label": "Dark"
-				}
-			}
-		},
-		"layout": {
-			"label": "Layout",
-			"prop": "variant_layout",
-			"default": "default",
-			"options": {
-				"default": {
-					"label": "Into the margin"
-				},
-				"column": {
-					"label": "In the column"
 				}
 			}
 		}

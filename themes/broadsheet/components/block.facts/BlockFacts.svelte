@@ -131,7 +131,7 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 	.facts__value {
-		max-width: min(var(--so-container-reading), 34em);
+		max-width: var(--so-container-reading);
 		margin: 0;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -152,9 +152,12 @@
 		max-inline-size: 100%;
 		color: var(--so-surface-ink, var(--so-color-brand));
 		min-block-size: 24px;
+		/* Already in the red at rest, a value is not a heading: the theme's plain link answers the pointer with its
+		   underline here, as REVIEW.md D9 leaves to a component that needs one. */
+		--so-plain-link-line: underline;
 	}
-	/* Underlined under the pointer (the theme's own) and in focus, and more heavily while pressed; a small arrow after it
-	   says it goes somewhere. */
+	/* Underlined under the pointer (the theme's plain link, with the line set above) and in focus, and more heavily
+	   while pressed; a small arrow after it says it goes somewhere. */
 	:where(.facts__value) :global(.so-plain-link:where(:focus-visible)) {
 		text-decoration: underline;
 		text-underline-offset: 3px;

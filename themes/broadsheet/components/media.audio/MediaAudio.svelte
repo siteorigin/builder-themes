@@ -155,7 +155,7 @@
 	}
 	/* The standfirst: italic, one step below the headline, on the reading measure. */
 	.audio__lead {
-		max-width: min(var(--so-container-reading), 52ch);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -258,7 +258,7 @@
 	}
 	/* The transcript reads as running text, on the reading measure. */
 	:where(.audio__transcript) :global(.audio__transcript-text) {
-		max-width: min(var(--so-container-reading), 60ch);
+		max-width: var(--so-container-reading);
 		padding-block: var(--so-space-xs) var(--so-space-md);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -293,7 +293,7 @@
 			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 		}
 		.audio__body:where(:not(.audio--player *)) {
-			max-width: min(var(--so-container-reading), 52ch);
+			max-width: var(--so-container-reading);
 		}
 	}
 </style>

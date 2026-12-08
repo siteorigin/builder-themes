@@ -156,7 +156,7 @@
 	}
 	/* The standfirst: italic, one step below the headline, on the reading measure. */
 	.carousel__lead {
-		max-width: min(var(--so-container-reading), 52ch);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -238,8 +238,8 @@
 	:where(.carousel__figure) :global(.carousel__image:where(:not(.so-img--placeholder))) {
 		display: block;
 	}
+	/* A caption takes its picture's width, at the small size (REVIEW.md D4). */
 	.carousel__caption {
-		max-width: min(var(--so-container-reading), 52ch);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);

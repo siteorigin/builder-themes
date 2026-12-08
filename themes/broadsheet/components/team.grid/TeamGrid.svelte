@@ -3,7 +3,7 @@
 	 * Broadsheet's staff box: the people behind the publication set like the masthead's staff list, not a wall of
 	 * portraits. After the kicker, heading and italic standfirst on one start edge, the people run in columns of type
 	 * parted by thin column rules: each opens with the role in small capitals, then the name in the headline face and a
-	 * line about them in the label face. A linked name carries a small arrow after it. A portrait is optional and small, a 4:5 plate at the start of its entry with
+	 * line about them in the reading face (REVIEW.md D8). A linked name carries a small arrow after it. A portrait is optional and small, a 4:5 plate at the start of its entry with
 	 * the words beside it; an entry without one is words alone, so the box reads complete with no pictures at all.
 	 *
 	 * The role is written after the name, so a screen reader hears the name first, and shown above it, as a masthead
@@ -118,8 +118,9 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* The standfirst on the reading measure (REVIEW.md D4). */
 	.team__lead {
-		max-width: min(var(--so-container-reading), 34em);
+		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -224,22 +225,20 @@
 			align-content: center;
 		}
 	}
+	/* The bio is a sentence the reader reads: body text in full ink, taking its column (REVIEW.md D4, D8). */
 	.team__bio {
 		grid-area: bio;
-		max-width: 30em;
 		margin-block-start: var(--so-space-xs);
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
 		text-wrap: pretty;
 	}
 	:where(.team--tone-inverse) .team__lead,
-	:where(.team--tone-inverse) .team__role,
-	:where(.team--tone-inverse) .team__bio {
+	:where(.team--tone-inverse) .team__role {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 

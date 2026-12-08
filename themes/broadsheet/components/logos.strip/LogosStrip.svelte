@@ -1,10 +1,12 @@
 <script>
 	/**
 	 * Broadsheet's "Stocked at" line: the label in small capitals at the start, then the stockists' marks at
-	 * one optical size in one row that wraps, set like a line of type rather than a wall of logos. A mark without an
-	 * image is the name in the headline face's italic; a logo keeps its proportions at one height, in the ground's ink.
-	 * On a phone the label stands over the marks; from tablet it holds the start of the line and the marks run beside
-	 * it. No rules and no boxes: space parts the marks.
+	 * one optical size in one row that wraps, set like a line of type rather than a wall of logos; a logo keeps its
+	 * proportions at one height, in the ground's ink. A name without a logo is set upright in the reading face, and
+	 * names with no logos among them are a list: one name a line, in columns (one on a phone, two from tablet, three
+	 * from desktop, the site grid's gutter between), so each reads as one place (REVIEW.md D14). On a phone the label
+	 * stands over the marks; from tablet it holds the start of the line and the marks run beside it. No rules and no
+	 * boxes: space parts the marks.
 	 *
 	 * The Ticker layout is the one movement the theme allows, and only because the author chose it: the row moves past
 	 * slowly, looping without a seam, once the page's scripts run and the marks are wider than the line; until then, for
@@ -44,6 +46,8 @@
 	const MOTION = 'screen and (prefers-reduced-motion: no-preference)';
 
 	const ticker = $derived(variant_layout === 'ticker');
+	/** Every entry a name without a logo: a list of names in columns, unless the ticker is moving them past. */
+	const named = $derived(has(logos) && logos.every((logo) => !has(logo.logo)));
 	/** The page runs, the browser can measure the row, and the visitor's screen and settings allow the ticker to move. */
 	let motion = $state(false);
 	/** Not in the editor's Edit mode, where the row holds still to be selected and typed into. */
@@ -115,6 +119,7 @@
 		ticker && `logos--speed-${speed}`,
 		ticker && `logos--direction-${direction}`,
 		ticker && live && 'logos--live',
+		named && !(ticker && live) && 'logos--names',
 		moving && 'logos--moving',
 		moving && direction === 'end' && 'logos--toward-end',
 		moving && choice === 'pause' && 'logos--paused',
@@ -264,24 +269,17 @@
 		mix-blend-mode: normal;
 	}
 
-	/* A name without a logo is set as a mark: the headline face's italic at the body size, in the ground's ink, so a
-	 * row of shop names reads as a line of type rather than a row of headings. A face with no italic stays upright
-	 * rather than slanted by the browser. */
+	/* A name without a logo is set upright in the reading face at the body size, in the ground's ink, so a run of shop
+	 * names reads as type rather than a row of marks (REVIEW.md D14). */
 	.logos__wordmark {
-		font-family: var(--so-text-h3-family);
+		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
-		text-transform: var(--so-text-h3-transform, none);
-		font-style: italic;
-		font-synthesis-style: none;
+		text-transform: var(--so-text-body-transform, none);
 		color: var(--so-color-text);
-		text-wrap: balance;
-	}
-	/* Japanese and Chinese have no italic: their names stand upright. */
-	.logos__wordmark:where(:lang(ja), :lang(zh), :lang(ko)) {
-		font-style: normal;
+		text-wrap: pretty;
 	}
 	:where(.logos--tone-inverse) .logos__wordmark {
 		color: var(--so-color-on-inverse);
@@ -310,6 +308,28 @@
 		}
 		.logos__row {
 			column-gap: var(--so-space-md);
+		}
+	}
+
+	/* Names alone are a list: one name a line, flowing down one column and then the next, the site grid's gutter between
+	 * them. */
+	.logos__row:where(.logos--names *) {
+		display: block;
+		column-gap: var(--so-grid-gutter);
+	}
+	.logos__item:where(.logos--names *) {
+		display: block;
+		break-inside: avoid;
+	}
+	@media (min-width: 768px) {
+		.logos__row:where(.logos--names *) {
+			column-count: 2;
+			column-gap: var(--so-grid-gutter);
+		}
+	}
+	@media (min-width: 1024px) {
+		.logos__row:where(.logos--names *) {
+			column-count: 3;
 		}
 	}
 

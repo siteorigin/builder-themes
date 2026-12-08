@@ -19,9 +19,9 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Subscriptions",
+			"default": "",
 			"group": "Text",
-			"sampleDefault": true
+			"description": "A notice opens with one line, its headline; leave this empty unless the notice has no headline."
 		},
 		"heading": {
 			"type": "string",

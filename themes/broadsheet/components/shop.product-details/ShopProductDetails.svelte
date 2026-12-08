@@ -253,7 +253,7 @@
 		/* Stacked: the head and the spread share one centred column on the reading measure, set from its start. */
 		.product-details__head:where(.product-details--layout-stacked *),
 		.product-details__spread:where(.product-details--layout-stacked *) {
-			max-inline-size: min(var(--so-container-reading), 32rem);
+			max-inline-size: var(--so-container-reading);
 			margin-inline: auto;
 		}
 	}
@@ -341,13 +341,12 @@
 			grid-row: var(--product-details-last-group);
 		}
 	}
-	/* The Details slot: a row of its own after the controls, its prose on a short measure. */
 	/*
-	 * The Details slot: a row of its own close under the controls, its plain prose small in the secondary ink, on a short
-	 * measure; then a full space before the synopsis.
+	 * The Details slot: a row of its own close under the controls, its plain prose small in the secondary ink, on the
+	 * reading measure (REVIEW.md D4); then a full space before the synopsis.
 	 */
 	.product-details__more {
-		max-inline-size: min(var(--so-container-reading), 50ch);
+		max-inline-size: var(--so-container-reading);
 		margin-block-start: calc(var(--so-space-sm) - var(--so-space-xl));
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -512,9 +511,9 @@
 		border-color: color-mix(in srgb, currentColor 64%, transparent);
 	}
 
-	/* The description, the merchant's own words, on a short reading measure. */
+	/* The description, the merchant's own words, on the reading measure (REVIEW.md D4). */
 	:where(.product-details__text) :global(.product-details__description) {
-		max-inline-size: min(var(--so-container-reading), 47ch);
+		max-inline-size: var(--so-container-reading);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);

@@ -101,7 +101,8 @@
 	 * its caption lines, then the kicker, headline, copy and actions (the plate and its lines last with Image last).
 	 */
 	.media {
-		--media-measure: min(var(--so-container-reading), 32rem);
+		/* The copy's measure: the page's reading measure whole (REVIEW.md D4). */
+		--media-measure: var(--so-container-reading);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-areas: 'figure' 'points' 'head' 'body' 'actions';
@@ -185,12 +186,12 @@
 		margin-block-start: var(--so-space-xl);
 	}
 
-	/* The caption lines: the label face, small and quiet, each after a small square mark. */
+	/* The caption lines: the label face, small and quiet, each after a small square mark. They take the rail beside the
+	   plate, or the plate's width under it, and no measure of their own (REVIEW.md D4). */
 	.media__points {
 		grid-area: points;
 		display: grid;
 		row-gap: var(--so-space-xs);
-		max-inline-size: 36ch;
 		margin: var(--so-space-sm) 0 0;
 		padding: 0;
 		list-style: none;
