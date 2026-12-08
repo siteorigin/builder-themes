@@ -8,8 +8,8 @@
  * - what keeps this repository's bundled themes and the pinned Builder's list in step (bundledListProblems), and what a
  *   bundled theme may import, since the Builder imports `themes/bundled.ts` with its own aliases (bundledImportProblems).
  *
- * The tests hold every theme ready to ship (`READY_THEMES`, themes/index.ts) to all of it. Build-time only: nothing here
- * reaches a release. Paths in messages under `src/` and `scripts/` are the Builder's.
+ * The tests hold every bundled and published theme (`READY_THEMES`, themes/index.ts) to all of it. Build-time only:
+ * nothing here reaches a release. Paths in messages under `src/` and `scripts/` are the Builder's.
  */
 import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { builtinModules } from 'node:module';

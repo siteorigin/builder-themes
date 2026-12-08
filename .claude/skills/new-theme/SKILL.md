@@ -112,8 +112,7 @@ to say whether a capture keeps it.
 
 1. **Talk to the author.** A few questions at a time, with `AskUserQuestion` where there are sensible options and
    free text where there are not: who the sites are for (the kinds of business, their visitors), the mood in their
-   words and sites or objects they admire or dislike, free (bundled, MIT-0) or paid (private), and anything already
-   decided (a name, a font, a colour). Then draft the rest yourself and propose it; the author reacts better to a
+   words and sites or objects they admire or dislike, and anything already decided (a name, a font, a colour). Then draft the rest yourself and propose it; the author reacts better to a
    draft than to a blank form.
 2. **Write `themes/<id>/BRIEF.md`** from `references/brief.md`: audience, mood, materials (faces, colour, surfaces,
    shape, motion, imagery, voice), a named structural move for every component family (the families are the prefixes
@@ -129,9 +128,8 @@ to say whether a capture keeps it.
 ## Stage 2: scaffold
 
 1. `npm run new-theme -- <id> "<Name>"`. The theme's folder already holds `BRIEF.md`; the scaffold keeps it. Leave
-   the licence as the scaffold sets it (MIT-0), for a paid theme too: this repository's build checks every theme as a
-   bundled pack, which takes only open licences, and a paid theme's commercial licence comes with the separate signed
-   build private themes will get (`AGENTS.md`, Themes). Record in the brief that its licence is still to be set.
+   the licence as the scaffold sets it (MIT-0) unless the brief names another open one. The theme starts in progress
+   (`IN_PROGRESS_THEMES`): built and tested, never published, until the handover.
 2. Check the scaffold (Prerequisites above), then `npm run build:fast -- --only <id>` and `npx vitest run
    tests/portability.test.ts`. Record it in Progress and commit.
 
@@ -226,27 +224,27 @@ into `createPack` the way Foundation's is:
 
 1. Update the theme's entry in `docs/THEMES.md` to what shipped (no longer `Planned`): its moves as built, not as
    briefed.
-2. Add the theme's ID to `READY_PRIVATE_THEME_IDS` (`themes/index.ts`), so `npm test` holds it to everything the
-   Builder requires of a theme it ships (`AGENTS.md`, "Bringing a theme into the Builder").
-3. `npm run typecheck`, `npm test` and `npm run build -- --only <id>`, all green. Fix what fails; never weaken a test.
+2. Publish it: move its line from `IN_PROGRESS_THEMES` to `PUBLISHED_THEMES` (`themes/index.ts`), so `npm test` holds
+   it to everything the Builder requires of a theme it offers (`AGENTS.md`, "What the Builder requires").
+3. `npm run typecheck`, `npm test`, `npm run build -- --only <id>` and `npm run sopack -- --only <id> --reproducible`
+   (its signed `.sopack` and catalogue screenshots, signed here with the test key), all green. Fix what fails; never
+   weaken a test.
 4. Commit, and end with the summary:
    - the branch and its commits since `develop`;
    - a table of every family: score, rounds, status;
    - **what is under the bar and why**, and what was sent back;
    - the gates with their dates;
-   - how to try it: the showcase, the release in `dist/packs/<id>/`. The app loads the bundled themes' releases,
-     which its `npm run build:packs` builds from a pushed commit here, so a free theme reaches the app once it is in
-     `BUNDLED_THEMES` and the Builder lists it among the bundled packs (`AGENTS.md`, "Bringing a theme into the
-     Builder"); a paid theme waits for the separate signed build (`AGENTS.md`, Themes);
+   - how to try it: the showcase, the release in `dist/packs/<id>/`, and the catalogue screenshots in
+     `dist/sopack/<id>/screenshots/`. The app installs a published theme from the catalogue, once CI has signed it
+     with SiteOrigin's release key (`AGENTS.md`, "Publishing a theme");
    - the pull request is the author's to open, into `develop`. Offer to open it.
 
 ## Rules
 
 - **The contract holds throughout.** Every component relies only on the core tokens and classes
   (`shared/core-contract.ts`); `tests/portability.test.ts` must pass after every family.
-- **A bundled theme stays open**: no private theme's files, paid fonts or photos. A paid theme's captures go to the
-  Codex reviews (the same reviewer `/recursive-design-improvement` uses) and nowhere else: no uploads, no screenshots
-  in a pull request, issue or comment. A free theme's may go in its pull request.
+- **A bundled theme stays self-contained**: no other theme's files, fonts or photos. Captures go to the Codex reviews
+  (the same reviewer `/recursive-design-improvement` uses), and may go in the theme's pull request.
 - **One theme, one branch.** Never commit theme work to `develop` directly. Stage files by name; never `git add -A`.
   Captures and sheets stay in `.tmp/`.
 - **No fabricated proof** and **no AI attribution** anywhere (`AGENTS.md`).
