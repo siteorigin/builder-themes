@@ -68,7 +68,7 @@ const out = resolve(root, opt('out') ?? (smoke ? join('.tmp', 'sopack-smoke') : 
 // Each theme's folder in `out` is replaced whole: inside the repository, only somewhere built output goes. Compared as
 // the folders really are, so a link (dist/x → themes/) cannot lead it into the sources.
 const real = (path: string): string => {
-  if (existsSync(path)) return realpathSync(path);
+  if (existsSync(path)) return realpathSync.native(path);
   const parent = dirname(path);
   return parent === path ? path : join(real(parent), basename(path));
 };
@@ -206,8 +206,10 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
   const packs: { packed: Packed; dir: string }[] = [];
   for (let n = 1; n <= built.passes; n++) {
     const release = passDir(dir, n, built.id);
+    // Checked before anything is signed: a release changed since it was built is never signed at all.
+    if (createHash('sha256').update(readFileSync(join(release, PACK_MANIFEST))).digest('hex') !== built.digests[n - 1])
+      throw new Error(`pass ${n}'s release changed after it was built: build it again.`);
     const packed = await packRelease(release, built.id, key);
-    if (packed.manifestDigest !== built.digests[n - 1]) throw new Error(`pass ${n}'s release changed after it was built: build it again.`);
     const file = `${release}.sopack`;
     writeFileSync(file, packed.archive);
     await installed(file, key, { id: built.id, version: built.version, manifestDigest: packed.manifestDigest });
@@ -244,6 +246,12 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
   writeFileSync(join(stage, 'release.json'), JSON.stringify(record, null, 2) + '\n');
   // The previous output is set aside, not removed, until the new one is in place.
   const dest = join(out, built.id);
+  // Never a folder holding the repository's own files, however `out` reached it.
+  if (existsSync(dest)) {
+    const inside = relative(real(root), real(dest));
+    const tracked = inside && !inside.startsWith(`..${sep}`) && inside !== '..' && !isAbsolute(inside) ? git('ls-files', '--', inside) : '';
+    if (tracked !== '') throw new Error(`${dest} holds files this repository tracks, so it is not replaced.`);
+  }
   const aside = join(out, `.staging-${process.pid}`, `${built.id}.previous`);
   const had = existsSync(dest);
   if (had) renameSync(dest, aside);

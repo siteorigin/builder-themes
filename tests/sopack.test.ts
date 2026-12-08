@@ -154,6 +154,7 @@ describe('the catalogue screenshots', () => {
     expect(catalogueKit(pack({ siteKits: kits, defaults: { siteKit: 'shop' } }))).toEqual({ id: 'shop', name: 'Shop' });
     const three = [...(kits as unknown as object[]), { id: 'journal', name: 'Journal' }] as never;
     expect(catalogueKit(pack({ siteKits: three, defaults: { siteKit: 'shop' } }))).toEqual({ id: 'shop', name: 'Shop' });
+    expect(catalogueKit(pack({ siteKits: three, defaults: { siteKit: 'journal' } }))).toEqual({ id: 'journal', name: 'Journal' });
     expect(catalogueKit(pack({ siteKits: kits }))).toEqual({ id: 'studio', name: 'Studio' });
     expect(catalogueKit(pack({ siteKits: kits, defaults: { siteKit: 'gone' } }))).toEqual({ id: 'studio', name: 'Studio' });
     expect(() => catalogueKit(pack({}))).toThrow('harbor has no site kit');

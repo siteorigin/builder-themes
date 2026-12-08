@@ -10,9 +10,9 @@ name: Sopack
 # output says `"publishable": false` and is never published. The `release-key` job signs with SiteOrigin's release key,
 # which lives only in the `theme-release` environment. That environment, not this file, is what guards the key: it
 # must have a required reviewer and allow `develop` alone before the key is put in it (siteorigin/builder#4978), since
-# any branch's copy of this file could name it. The job runs on a manual dispatch of `develop` with `production`
-# ticked, and the key reaches only its signing step, after the browser work is done; with nothing published, or a key
-# the pinned Builder does not trust, it fails.
+# any branch's copy of this file could name it. It runs on a manual dispatch of `develop` with `production` ticked,
+# after `release-build` has built the releases and screenshots in a job of its own; the key reaches only its signing
+# step, which runs no browser. With nothing published, or a key the pinned Builder does not trust, it fails.
 on:
   pull_request:
   push:
@@ -70,12 +70,13 @@ jobs:
           path: dist/sopack-smoke/
           if-no-files-found: error
 
-  release-key:
-    name: Sopack (release key)
+  # The release build: the browser work and the theme code run here, in a job that never sees the release key, and
+  # hand the unsigned build to the signing job.
+  release-build:
+    name: Sopack (release build)
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.production }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    environment: theme-release
     steps:
       - name: Only develop is signed with the release key
         run: |
@@ -99,7 +100,47 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Published themes, built twice, unsigned
-        run: npm run sopack -- --reproducible --build-only
+        run: npm run sopack -- --reproducible --build-only --require-production
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sopack-unsigned
+          path: .tmp/sopack/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  # The signing job: a fresh checkout of the same commit and a fresh install, no browser, and the release key only in
+  # its signing step. It signs nothing that differs from what was built, nor a build of another commit.
+  release-key:
+    name: Sopack (release key)
+    needs: release-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: theme-release
+    steps:
+      - name: Only develop is signed with the release key
+        run: |
+          if [ "$GITHUB_REF" != refs/heads/develop ]; then
+            echo "::error::The release key signs develop only, and this run is on $GITHUB_REF."
+            exit 1
+          fi
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Check out the builder submodule
+        run: |
+          git submodule update --init --depth 1 --checkout -- builder
+          test "$(git -C builder rev-parse HEAD)" = "$(git rev-parse HEAD:builder)"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: sopack-unsigned
+          path: .tmp/sopack/
       # The only step that sees the key. It fails rather than fall back to the test key.
       - name: Sign with the release key
         env:
