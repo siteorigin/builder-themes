@@ -4,12 +4,15 @@
  * - Article, the entry layout a new blog starts with: the story's front (its department as the kicker, the headline at
  *   display size, the excerpt as an italic standfirst and the date as the dateline), then the text on the reading
  *   measure with the writer's name in the start rail and a drop cap on the first paragraph. A quote block in the text
- *   becomes a margin note (content.text). The featured picture, when there is one, is a captioned plate between them;
- *   the tags and the previous and next entries close the page.
- * - Essay: the Article with a pull quote lifted from the piece set large before the text, read from the collection's
- *   own `pullQuote` field (a kit's essays have one), and left out for an entry without one.
- * - Index, the archive layout: the entries as a newspaper index, a dateline column at the start and the department,
- *   headline, standfirst and byline on the reading measure beside it, rows parted by space and no boxes.
+ *   is an extract that stays in the article's column (content.text, REVIEW.md D15). The featured picture, when there
+ *   is one, is a captioned plate between them; the tags and the previous and next entries close the page. The front
+ *   keeps its department as its label: an article head is a lead, not a statement (D12).
+ * - Essay: the Article with a pull quote lifted from the piece and set in italic before the text, in the article's
+ *   column, read from the collection's own `pullQuote` field (a kit's essays have one), and left out for an entry
+ *   without one.
+ * - Index, the archive layout: the entries as a newspaper index, a dateline column at the start and the headline,
+ *   standfirst and meta line (the department and the byline) on the reading measure beside it, rows parted by space
+ *   and no boxes. The department rides in the meta line, never as a kicker over each headline (D11).
  *
  * Every node reads the entry it is shown for through `{ $entry: field }` (an index's rows through `{ $item: field }`),
  * so a new collection starts with a finished page that the author then edits like any page.
@@ -73,7 +76,7 @@ export const ARTICLE_LAYOUT = collectionLayout(
   {
     id: 'article',
     name: 'Article',
-    description: 'The story’s front (department, headline, italic standfirst and dateline), then the text on the reading measure with the byline in the margin, a drop cap and margin notes, and links to the previous and next entries.',
+    description: 'The story’s front (department, headline, italic standfirst and dateline), then the text on the reading measure with the byline in the margin and a drop cap, and links to the previous and next entries.',
     tags: ['blog', 'post', 'article', 'news', 'journal', 'newsletter', 'report'],
     target: 'entry',
     kind: 'editorial'
@@ -85,7 +88,7 @@ export const ESSAY_LAYOUT = collectionLayout(
   {
     id: 'essay',
     name: 'Essay',
-    description: 'The Article with a pull quote set large before the text, from the collection’s Pull quote field: for long essays.',
+    description: 'The Article with a pull quote in italic before the text, from the collection’s Pull quote field: for long essays.',
     tags: ['essay', 'long read', 'feature', 'magazine', 'pull quote'],
     target: 'entry',
     kind: 'editorial'
@@ -105,7 +108,7 @@ export const INDEX_LAYOUT = collectionLayout(
   {
     id: 'index',
     name: 'Index',
-    description: 'The entries as a newspaper index: a dateline column, then each entry’s department, headline, standfirst and byline on the reading measure, rows parted by space.',
+    description: 'The entries as a newspaper index: a dateline column, then each entry’s headline, standfirst, department and byline on the reading measure, rows parted by space.',
     tags: ['blog', 'archive', 'index', 'contents', 'list'],
     target: 'archive',
     kind: 'editorial'
@@ -115,13 +118,17 @@ export const INDEX_LAYOUT = collectionLayout(
     /** The headline's link fills a 44px tap target (WCAG 2.5.5) however short the title is. */
     const headlineTarget = 'display: inline-flex; align-items: center; min-height: 44px';
     const date = b.text('date', 'p', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' }, styles: { ...label, color: tok('color.muted') } });
-    const words = b.el('words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xs'), maxWidth: '40rem', minWidth: '0' } } }, [
+    // The meta line under the standfirst, as blog.posts sets it: the department in red, then the byline.
+    const meta = b.el('meta', 'div', { name: 'Meta line', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, gap: tok('space.sm'), ...label } } }, [
       b.rich('categories', { $item: 'categories.links' }, { name: 'Department', when: { $item: 'categories' }, styles: { ...label, color: tok('color.brand') } }),
+      b.text('author', 'p', { $item: 'author' }, { name: 'Byline', when: { $item: 'author' }, styles: { ...label } })
+    ]);
+    const words = b.el('words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xs'), maxWidth: '40rem', minWidth: '0' } } }, [
       b.el('headline', 'div', { name: 'Headline', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } } }, [
         b.link('title', { $item: 'entryLink' }, { $item: 'title' }, 'plain', { name: 'Title', styles: { customCss: headlineTarget } })
       ]),
       b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Standfirst', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body'), fontStyle: 'italic' } }),
-      b.text('author', 'p', { $item: 'author' }, { name: 'Byline', when: { $item: 'author' }, styles: { ...label, color: tok('color.muted') } })
+      meta
     ]);
     // A dateline column at the start from tablet up; on a phone the date sits over the headline.
     const row = b.el('entry', 'article', { name: 'Entry', styles: { base: { layout: 'grid', gridTemplate: '10rem minmax(0, 1fr)', columnGap: tok('space.xl'), rowGap: tok('space.xs'), align: 'start' }, phone: { layout: 'stack', gap: tok('space.xs') } } }, [

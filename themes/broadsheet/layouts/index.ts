@@ -7,6 +7,11 @@
  * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name. The
  * rest are the pages a publication has: three front pages (an issue, a newsletter, a research group), the index, back
  * issues, the masthead, data, rates for sponsors, a subscription offer, a photo essay and a policy.
+ *
+ * A front page has one lead (REVIEW.md D11): a statement hero with no kicker, a lead story carrying its section label,
+ * or a newsletter's sign-up. Every later section opens once, with one line, a heading or a label, so a component that
+ * starts with a kicker over its heading has the kicker cleared here. Runs of entries stay on the page's ground, the
+ * soft ground marks one section of another kind, and the dark ground is the footer's.
  */
 import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink } from '@catalogue/content-dsl';
@@ -16,7 +21,6 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
 
 const muted = { variant: { tone: 'muted' } };
-const dark = { variant: { tone: 'inverse' } };
 
 /**
  * The subscription notice's button. A banner starts with one that writes to an example address; content sends it to
@@ -24,9 +28,12 @@ const dark = { variant: { tone: 'inverse' } };
  */
 const subscribe = { primaryLink: pageLink('subscribe') };
 
-/** A signup form in a section of its own on the reading measure, not connected to any service until the author connects it. */
+/**
+ * A signup form in a section of its own on the reading measure, not connected to any service until the author connects
+ * it. It opens with one line, its heading, so the kicker the block starts with is cleared (REVIEW.md D11).
+ */
 export const signupSection = (b: ContentBuilder, props: Record<string, unknown> = {}, opts: { anchor?: string; tone?: string } = {}) => {
-  const signup = b.place('block.signup', { endpoint: '', accessKey: '', ...props });
+  const signup = b.place('block.signup', { eyebrow: '', endpoint: '', accessKey: '', ...props });
   return b.place('layout.section', {}, { variant: { width: 'reading', ...(opts.tone ? { tone: opts.tone } : {}) }, slots: { content: [signup] }, ...(opts.anchor ? { anchor: opts.anchor } : {}) });
 };
 
@@ -36,12 +43,12 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'services', name: 'Services', description: 'A section front, what you offer as columns of type parted by rules, and how it works as numbered notes.', category: 'services', tags: ['services', 'what we offer', 'subscription', 'membership'] }, (b) => [
     intro(b),
     b.place('features.grid'),
-    b.place('content.steps', {}, muted)
+    b.place('content.steps', { eyebrow: '' }, muted)
   ]),
   pageLayout({ id: 'about', name: 'About', description: 'A section front, the editor’s letter with a drop cap, and the staff box.', category: 'about', tags: ['about', 'story', 'masthead', 'who we are'] }, (b) => [
     intro(b),
-    b.place('content.text'),
-    b.place('team.grid', {}, muted)
+    b.place('content.text', { eyebrow: '' }),
+    b.place('team.grid', { eyebrow: '' }, muted)
   ]),
   pageLayout({ id: 'contact', name: 'Contact', description: 'A section front, the addresses for letters, tips and advertising, and a form for letters to the editor.', category: 'contact', tags: ['contact', 'letters', 'get in touch', 'form'] }, (b) => [
     intro(b),
@@ -57,20 +64,22 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'faq', name: 'Questions', description: 'A section front and the questions readers ask, set as an interview.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
 
   // Front pages.
-  pageLayout({ id: 'home-issue', name: 'Home: the issue', description: 'The current issue’s cover line, its pieces led by the opening essay, the departments inside, and a subscription notice.', category: 'home', tags: ['home', 'magazine', 'quarterly', 'issue', 'journal'] }, (b) => [
-    b.place('hero.centered', { primaryLabel: 'See the back issues', primaryLink: pageLink('issues'), secondaryLabel: 'Subscribe', secondaryLink: pageLink('subscribe') }, { variant: { layout: 'start' } }),
-    b.place('blog.posts', { count: 4 }, { variant: { layout: 'featured' } }),
-    b.place('tabs.showcase', {}, muted),
+  // A statement hero, then the index it promises: no entry set larger than the section's heading.
+  pageLayout({ id: 'home-issue', name: 'Home: the issue', description: 'The current issue’s cover line as a centred statement, its pieces as an index, the departments inside, and a subscription notice.', category: 'home', tags: ['home', 'magazine', 'quarterly', 'issue', 'journal'] }, (b) => [
+    b.place('hero.centered', { primaryLabel: 'See the back issues', primaryLink: pageLink('issues'), secondaryLabel: 'Subscribe', secondaryLink: pageLink('subscribe') }),
+    b.place('blog.posts', { count: 4 }, { variant: { layout: 'standard' } }),
+    b.place('tabs.showcase', { eyebrow: '' }, muted),
     b.place('cta.banner', subscribe)
   ]),
-  pageLayout({ id: 'home-newsletter', name: 'Home: newsletter', description: 'A sign-up at the top, this week’s letter in full with a drop cap and margin notes, then the earlier issues.', category: 'home', tags: ['home', 'newsletter', 'email', 'weekly', 'letter'] }, (b) => [
-    b.place('hero.centered', {}, { variant: { layout: 'start' } }),
-    signupSection(b),
-    b.place('content.text'),
-    b.place('blog.posts', { heading: 'Earlier issues', lead: '', count: 3 }, { variant: { layout: 'text' } })
+  // The sign-up is the lead (its title, standfirst and field one opening), then the issues as a dated index, which the
+  // collection keeps current.
+  pageLayout({ id: 'home-newsletter', name: 'Home: newsletter', description: 'The sign-up as the page’s lead, then the issues as a dated index.', category: 'home', tags: ['home', 'newsletter', 'email', 'weekly', 'letter'] }, (b) => [
+    signupSection(b, { headingLevel: 'h1' }, { anchor: 'signup' }),
+    b.place('blog.posts', { heading: 'Recent issues', lead: '', count: 6 }, { variant: { layout: 'text' } })
   ]),
+  // The lead story is the first section and carries its section label; more stories follow on the same ground.
   pageLayout({ id: 'home-front', name: 'Home: front page', description: 'A front page: the lead story set large over two columns of briefs, the latest from the index, and a notice.', category: 'home', tags: ['home', 'front page', 'news', 'reports', 'research'] }, (b) => [
-    b.place('features.bento'),
+    b.place('features.bento', { eyebrow: 'From the winter issue', heading: '', lead: '' }),
     b.place('blog.posts', { count: 6 }, { variant: { layout: 'grid' } }),
     b.place('cta.banner', subscribe)
   ]),
@@ -89,14 +98,14 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'team', name: 'Masthead', description: 'A section front, the staff box, and how a piece goes from pitch to print.', category: 'team', tags: ['team', 'people', 'staff', 'masthead', 'contributors'] }, (b) => [
     intro(b),
     b.place('team.grid', { eyebrow: '' }),
-    b.place('content.steps', {}, muted)
+    b.place('content.steps', { eyebrow: '' }, muted)
   ]),
   pageLayout({ id: 'data', name: 'Data', description: 'A section front, a plain table with its source, the figures as a ledger, and a note on method.', category: 'other', tags: ['data', 'tables', 'figures', 'research', 'sources'] }, (b) => [
     intro(b),
-    b.place('data.table'),
-    b.place('stats.row', {}, muted),
+    b.place('data.table', { eyebrow: '' }),
+    b.place('stats.row', { eyebrow: '' }, muted),
     b.place('content.text', {
-      eyebrow: 'Method',
+      eyebrow: '',
       heading: 'How these figures were counted',
       body: [
         'Say where each figure comes from, the period it covers and who counted it. Name anything left out, and why.',
@@ -107,21 +116,22 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'sponsor', name: 'Sponsorship', description: 'A section front, the rates as a list grouped by kind, the terms in figures, and a notice to ask about a date.', category: 'pricing', tags: ['sponsor', 'advertise', 'rates', 'media kit', 'newsletter'] }, (b) => [
     intro(b),
     b.place('pricing.menu', { eyebrow: '' }),
-    b.place('stats.row', {}, muted),
+    b.place('stats.row', { eyebrow: '' }, muted),
     b.place('cta.banner', { eyebrow: '', heading: 'Ask about a date', lead: 'Write with the issue you have in mind and a line about what you would like to say.', primaryLabel: 'Write to us', primaryLink: pageLink('contact') })
   ]),
-  pageLayout({ id: 'landing', name: 'Subscription offer', description: 'A page of its own for one offer, with no shared menu: the pitch, what comes with it, the rates, questions and one notice.', category: 'landing', tags: ['landing', 'subscribe', 'offer', 'campaign'], showHeader: false }, (b) => [
-    // A page of its own, without the shared menu: its buttons go to its rates.
+  pageLayout({ id: 'landing', name: 'Subscription offer', description: 'A page of its own for one offer, with no shared menu: the pitch, what comes with it, the rates, questions and one closing notice.', category: 'landing', tags: ['landing', 'subscribe', 'offer', 'campaign'], showHeader: false }, (b) => [
+    // A page of its own, without the shared menu: its buttons go to its rates. The closing notice is the one section on
+    // the soft ground; the dark ground stays the footer's.
     b.place('hero.centered', { primaryLabel: 'See the rates', primaryLink: { type: 'anchor', target: 'rates' } }, { variant: { layout: 'start' } }),
     b.place('features.grid'),
-    b.place('pricing.plans', {}, { anchor: 'rates' }),
-    b.place('faq.list', {}, muted),
-    b.place('cta.banner', { primaryLabel: 'See the rates', primaryLink: { type: 'anchor', target: 'rates' } }, dark)
+    b.place('pricing.plans', { eyebrow: '' }, { anchor: 'rates' }),
+    b.place('faq.list'),
+    b.place('cta.banner', { primaryLabel: 'See the rates', primaryLink: { type: 'anchor', target: 'rates' } }, muted)
   ]),
   pageLayout({ id: 'portfolio', name: 'Photo essay', description: 'A section front, numbered plates with their captions, and the essay that goes with them.', category: 'portfolio', tags: ['photo essay', 'gallery', 'pictures', 'portfolio', 'plates'] }, (b) => [
     intro(b),
-    b.place('media.gallery'),
-    b.place('content.text')
+    b.place('media.gallery', { eyebrow: '' }),
+    b.place('content.text', { eyebrow: '' })
   ]),
   pageLayout({ id: 'legal', name: 'Policy', description: 'A plain page for a privacy policy, terms or another policy: the title and the text on the reading measure.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal', 'cookies'] }, (b) => [
     intro(b),

@@ -762,6 +762,24 @@
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
 	}
+	/* A sign-up that leads its page (a newsletter's Home, REVIEW.md D11) is that page's h1 and takes Heading 1, as a
+	   heading at the second level takes Heading 2: the title's size follows the level the author gives it. */
+	.so-form__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		line-height: var(--so-text-h1-line-height);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	.so-form__heading:where(h2) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		line-height: var(--so-text-h2-line-height);
+		text-transform: var(--so-text-h2-transform, none);
+	}
 	/* The standfirst: the reading face in italic, quiet, on the form's reading measure and no narrower of its own
 	   (REVIEW.md D4). */
 	.so-form__lead {

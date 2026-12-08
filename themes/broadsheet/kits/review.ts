@@ -1,9 +1,10 @@
 /**
  * The Review kit: a quarterly of long essays about cities (The Lantern Review in the theme's brief). Home is the
- * current issue: its cover line, then its contents by department with the lead essay at the head of the Essays, then a
- * subscription notice. The essays are a collection on the Essay layout (a drop cap, margin notes and a pull quote),
- * filed by department and by issue; Issues lists every issue with its contents; About is the masthead; Subscribe has
- * the rates and the questions; Letters is how to write in.
+ * current issue: its lead essay as the page's lead, under the issue line and beside the editor's note, then the issue's
+ * contents by department on the same ground, then a subscription notice on the soft ground (REVIEW.md D11). The essays
+ * are a collection on the Essay layout (a drop cap and a pull quote), filed by department and by issue; Issues lists
+ * every issue with its contents; About is the masthead; Subscribe has the rates and the questions; Letters is how to
+ * write in.
  */
 import type { LinkValue } from '@shared/types';
 import type { SiteKit } from '@catalogue/content';
@@ -30,25 +31,21 @@ export const REVIEW_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} is a quarterly of long essays about cities: the people who run them, mend them and keep them open late.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        b.place(
-          'hero.centered',
-          {
-            eyebrow: 'Issue 14, Winter 2026',
-            heading: 'Crossings',
-            lead: 'A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten: essays on the places where a city meets itself.',
-            note: 'Published in the first week of December',
-            primaryLabel: 'Read the issue',
-            primaryLink: ISSUE_14,
-            secondaryLabel: SUBSCRIBE.label,
-            secondaryLink: SUBSCRIBE.link
-          },
-          { variant: { layout: 'default' } }
-        ),
-        // The contents by department, newest first: the lead essay heads the Essays. The section names the department, so
-        // its entries do not repeat it.
-        b.place('blog.posts', { collection: ESSAYS, category: 'essays', tag: CURRENT_ISSUE, showCategories: false, eyebrow: 'Essays', heading: 'The long pieces', lead: 'Three essays, each the work of a season. The lead opens the issue.', count: 3, columns: '2' }, { variant: { layout: 'featured' } }),
-        b.place('blog.posts', { collection: ESSAYS, category: 'dispatches', tag: CURRENT_ISSUE, showCategories: false, eyebrow: 'Dispatches', heading: 'From the field', lead: 'Shorter pieces, each written where it happened.', count: 2 }, { variant: { layout: 'standard' } }),
-        b.place('blog.posts', { collection: ESSAYS, category: 'reviews', tag: CURRENT_ISSUE, showCategories: false, eyebrow: 'Reviews', heading: 'Books about cities', lead: '', count: 2 }, { variant: { layout: 'standard' } }),
+        // The lead story: the issue line, the newest essay of the issue set large under its department, and the issue's
+        // title and cover line as the editor's note beside it.
+        b.place('blog.featured', {
+          eyebrow: 'Issue 14, Winter 2026',
+          heading: 'Crossings',
+          lead: 'A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten: essays on the places where a city meets itself.',
+          collection: ESSAYS,
+          category: 'essays',
+          tag: CURRENT_ISSUE
+        }),
+        // The issue's contents by department, newest first, on the same ground. Each section opens with one line, the
+        // department's name, so its entries do not repeat it.
+        b.place('blog.posts', { collection: ESSAYS, category: 'essays', tag: CURRENT_ISSUE, showCategories: false, heading: 'Essays', lead: '', count: 3, columns: '3' }, { variant: { layout: 'grid' } }),
+        b.place('blog.posts', { collection: ESSAYS, category: 'dispatches', tag: CURRENT_ISSUE, showCategories: false, heading: 'Dispatches', lead: '', count: 2 }, { variant: { layout: 'standard' } }),
+        b.place('blog.posts', { collection: ESSAYS, category: 'reviews', tag: CURRENT_ISSUE, showCategories: false, heading: 'Reviews', lead: '', count: 2 }, { variant: { layout: 'standard' } }),
         b.place('cta.banner', {
           heading: 'Every essay online, and the paperbacks if you want them',
           lead: 'Online from $6 a month, with every essay the day it is published. In print for $80 a year: four sewn paperbacks, posted in the first week of each season. Cancel any time.',
@@ -107,7 +104,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who makes {siteName}, and what it publishes.' }, (b) => [
         b.place('intro.page'),
         b.place('content.text', {
-          eyebrow: 'What we publish',
+          eyebrow: '',
           heading: 'Essays about cities, by writers who stayed long enough',
           body: [
             'Each issue leads with three essays, then a few shorter dispatches and a book review or two. Each piece starts with a person whose work keeps some part of a city going: a bridge keeper, a librarian, a crew that resurfaces a road between midnight and six.',
@@ -118,10 +115,11 @@ export const REVIEW_KIT: SiteKit = siteKit(
           ]
         }),
         b.place('team.grid', {
+          eyebrow: '',
           heading: 'The people who make {siteName}',
           people: defaultItems('team.grid', 'people', (person, i) => (i === 0 ? { bio: 'Started the quarterly after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.' } : {}))
         }, { variant: { tone: 'muted' } }),
-        b.place('content.steps', { actionLabel: 'Write to the editors', actionLink: pageLink('letters') })
+        b.place('content.steps', { eyebrow: '', actionLabel: 'Write to the editors', actionLink: pageLink('letters') })
       ]),
       kitPage({ key: 'subscribe', title: 'Subscribe', route: '/subscribe/', description: 'Subscribe to {siteName}: online, in print or as a gift.' }, (b) => [
         b.place('intro.page', {
@@ -173,6 +171,10 @@ export const REVIEW_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: ''
         }, { variant: { tone: 'muted' } })
+      ]),
+      // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
+      kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
+        b.place('site.search', { eyebrow: '', heading: 'Search the Review', headingLevel: 'h1', lead: 'Every essay, dispatch and letter the Review has published. Search by title, by a writer or by a line you remember.', placeholder: 'A title, a writer or a line' })
       ])
     ],
     collections: [
@@ -301,6 +303,13 @@ export const REVIEW_KIT: SiteKit = siteKit(
           { label: 'About', link: pageLink('about') },
           { label: 'Letters', link: pageLink('letters') }
         ],
+        // The nameplate's balanced sides (REVIEW.md D13): search and the current issue at the start; a quiet link to
+        // write in, then the filled action, at the end. Search shows once the site has a search page.
+        showSearch: true,
+        startLabel: 'Issue 14',
+        startLink: ISSUE_14,
+        endLabel: 'Write a letter',
+        endLink: pageLink('letters'),
         ctaLabel: 'Subscribe',
         ctaLink: pageLink('subscribe')
       })

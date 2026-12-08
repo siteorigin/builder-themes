@@ -1,8 +1,8 @@
 /**
  * The Newsletter kit: a weekly email letter by one writer about gardening and the weather (Fieldnotes in the theme's
- * brief). Home asks for the reader's address first, then prints this week's letter in full; the Archive is a
- * collection of numbered past letters; About, Sponsor and Questions round it off. Every sign-up form waits for the
- * author to connect a mailing service.
+ * brief). Home's lead is the sign-up (its title, standfirst and field one opening), then the letters as a dated index,
+ * which the Archive collection keeps current, so nobody pastes a letter onto Home each week (REVIEW.md D11). About,
+ * Sponsor and Questions round it off. Every sign-up form waits for the author to connect a mailing service.
  */
 import type { LinkValue } from '@shared/types';
 import type { SiteKit } from '@catalogue/content';
@@ -13,44 +13,32 @@ const ISSUES = '@collection:issues';
 /** The sign-up form at the top of Home, which the header's button and other pages' notices go to. */
 const SIGNUP: LinkValue = { ...pageLink('home'), anchor: 'signup' };
 const WRITER = 'Ada Whitlock';
-const SIGNUP_COPY = { eyebrow: 'By email', heading: 'Get the letter on Friday', lead: 'One email a week and nothing else. Every letter ends with a link to stop them, and it works the first time.', submitLabel: 'Sign up' };
+/** The sign-up on the other pages: it opens with one line, its heading. */
+const SIGNUP_COPY = { heading: 'Get the letter on Friday', lead: 'One email a week and nothing else. Every letter ends with a link to stop them, and it works the first time.', submitLabel: 'Sign up' };
 
 export const NEWSLETTER_KIT: SiteKit = siteKit(
   {
     id: 'newsletter',
     name: 'Newsletter',
-    description: 'A weekly email letter by one writer: a sign-up and this week’s letter on Home, an archive of numbered issues, About, sponsorship rates and questions.',
+    description: 'A weekly email letter by one writer: a sign-up and the latest letters on Home, an archive of numbered issues, About, sponsorship rates and questions.',
     tags: ['newsletter', 'email', 'weekly', 'writer', 'letter', 'blog'],
     siteDescription: '{siteName} is a weekly letter about gardening and the weather, written from one small garden and sent every Friday morning.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        b.place(
-          'hero.centered',
+        // The sign-up is the page's lead: the title, the standfirst and the field, one opening. The header's button
+        // comes here.
+        signupSection(
+          b,
           {
-            eyebrow: 'A letter from the garden',
             heading: 'Weather, soil, and one job worth doing before Monday',
-            lead: 'Every Friday morning, a letter from a small garden on a windy hill: what the week’s weather did, what I planted and what I lost, and what to do this weekend. Free, and about five minutes long.',
-            note: `By ${WRITER}, every Friday at seven`
+            headingLevel: 'h1',
+            lead: `Every Friday morning, a letter from a small garden on a windy hill: what the week’s weather did, what I planted and what I lost, and what to do this weekend. Free, about five minutes long, and written by ${WRITER}.`,
+            submitLabel: 'Sign up'
           },
-          { variant: { layout: 'default' } }
+          { anchor: 'signup' }
         ),
-        signupSection(b, SIGNUP_COPY, { anchor: 'signup', tone: 'muted' }),
-        // This week's letter, in full. When the next one goes out, this one moves to the archive.
-        b.place('content.text', {
-          eyebrow: 'No. 118, December 4, 2026',
-          heading: 'Where the cold goes at night',
-          body: [
-            'On Tuesday morning the lawn at the top of the garden was green and the lawn at the bottom was white. Same grass, same night, forty feet apart. If you have ever wondered why one corner of your garden loses its dahlias in October while the rest hold on until November, this is why.',
-            'Cold air is heavy. On a still, clear night the ground gives up its heat to the sky, the air just above it chills, and that chilled air slides downhill like water, pooling in every hollow it finds. Gardeners call these hollows frost pockets, and most gardens have one.',
-            '> Mine is the corner by the compost bins, where the fence stops the cold from draining any further.',
-            'You can find yours without a thermometer. Go out early on the next clear, still morning after a cold night and look for the place where the frost lies longest. That is where the cold collects, and that is where the tender plants should not go.',
-            '### What to do this weekend',
-            'If a frost pocket is where you have put the fuchsias, the lemon verbena or anything else that sulks below freezing, lift them into pots and move them up the slope, or under the eaves of the house, before the next clear night.',
-            'And if you are planning a hedge, think about where it stops. A hedge across the bottom of a slope makes a dam for cold air. Leave a gap at the lowest point and the cold will drain through it and away.',
-            'Next week: the seed catalogs are in, and the three pages of each I read before anything else.'
-          ]
-        }, { variant: { layout: 'stacked' } }),
-        b.place('blog.posts', { collection: ISSUES, eyebrow: 'The archive', heading: 'Earlier letters', lead: '', count: 3, showCategories: false, showAuthor: false }, { variant: { layout: 'standard' } })
+        // The letters as a dated index, newest first: the collection keeps it current.
+        b.place('blog.posts', { collection: ISSUES, heading: 'Recent letters', lead: '', count: 6, showCategories: false, showAuthor: false }, { variant: { layout: 'standard' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who writes {siteName}, and from where.' }, (b) => [
         b.place('intro.page', {
@@ -69,14 +57,14 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           ]
         }),
         b.place('features.grid', {
-          eyebrow: 'From the notebook',
           heading: 'What goes into the Friday letter',
           lead: '',
+          // Each item's number is its one mark (REVIEW.md D16).
           items: [
-            { icon: 'sun', title: 'The week’s weather', description: 'What the notebook says: rain, frost, wind and sun, and how this week compares with the same week in other years.', linkLabel: '', link: { type: 'none', target: '' } },
-            { icon: 'shovel', title: 'The work', description: 'What I did in the garden, what worked and what I would do differently.', linkLabel: '', link: { type: 'none', target: '' } },
-            { icon: 'sprout', title: 'One plant', description: 'A single plant looked at closely: where it likes to grow and what it will put up with.', linkLabel: '', link: { type: 'none', target: '' } },
-            { icon: 'calendar', title: 'This weekend', description: 'One job worth doing before Monday, and why now rather than next month.', linkLabel: '', link: { type: 'none', target: '' } }
+            { title: 'The week’s weather', description: 'What the notebook says: rain, frost, wind and sun, and how this week compares with the same week in other years.', linkLabel: '', link: { type: 'none', target: '' } },
+            { title: 'The work', description: 'What I did in the garden, what worked and what I would do differently.', linkLabel: '', link: { type: 'none', target: '' } },
+            { title: 'One plant', description: 'A single plant looked at closely: where it likes to grow and what it will put up with.', linkLabel: '', link: { type: 'none', target: '' } },
+            { title: 'This weekend', description: 'One job worth doing before Monday, and why now rather than next month.', linkLabel: '', link: { type: 'none', target: '' } }
           ]
         }, { variant: { layout: 'four-columns' } }),
         signupSection(b, SIGNUP_COPY, { tone: 'muted' })
@@ -99,7 +87,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           note: 'I take sponsors whose work has to do with gardens, weather or the outdoors, and turn down the rest. A sponsor’s products are never reviewed in the letter.'
         }),
         b.place('stats.row', {
-          eyebrow: 'The terms',
+          eyebrow: '',
           heading: 'The arrangement in figures',
           lead: '',
           items: [
@@ -111,7 +99,6 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           note: ''
         }, { variant: { tone: 'muted' } }),
         b.place('cta.banner', {
-          eyebrow: 'Booking',
           heading: 'Ask about a Friday',
           lead: 'Write with the Fridays or the month you have in mind and a line about what you do. I reply within a week.',
           primaryLabel: 'Email about a date',
@@ -133,6 +120,10 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           ]
         }),
         signupSection(b, SIGNUP_COPY, { tone: 'muted' })
+      ]),
+      // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
+      kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
+        b.place('site.search', { eyebrow: '', heading: 'Search the letters', headingLevel: 'h1', lead: 'Every letter in the archive. Search by a plant, a month or a line you remember.', placeholder: 'A plant, a month or a line' })
       ])
     ],
     collections: [
@@ -152,6 +143,24 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
         archiveLayout: 'index',
         inMenu: true,
         entries: [
+          {
+            title: 'No. 118: Where the cold goes at night',
+            terms: { categories: ['winter'], tags: ['frost'] },
+            publishedAt: '2026-12-04',
+            draft: false,
+            author: WRITER,
+            excerpt: 'Why one corner of the garden loses its dahlias in October while the rest hold on until November, how to find your frost pocket without a thermometer, and what to move before the next clear night.',
+            body: [
+              'On Tuesday morning the lawn at the top of the garden was green and the lawn at the bottom was white. Same grass, same night, forty feet apart. If you have ever wondered why one corner of your garden loses its dahlias in October while the rest hold on until November, this is why.',
+              'Cold air is heavy. On a still, clear night the ground gives up its heat to the sky, the air just above it chills, and that chilled air slides downhill like water, pooling in every hollow it finds. Gardeners call these hollows frost pockets, and most gardens have one.',
+              '> Mine is the corner by the compost bins, where the fence stops the cold from draining any further.',
+              'You can find yours without a thermometer. Go out early on the next clear, still morning after a cold night and look for the place where the frost lies longest. That is where the cold collects, and that is where the tender plants should not go.',
+              '### What to do this weekend',
+              'If a frost pocket is where you have put the fuchsias, the lemon verbena or anything else that sulks below freezing, lift them into pots and move them up the slope, or under the eaves of the house, before the next clear night.',
+              'And if you are planning a hedge, think about where it stops. A hedge across the bottom of a slope makes a dam for cold air. Leave a gap at the lowest point and the cold will drain through it and away.',
+              'Next week: the seed catalogs are in, and the three pages of each I read before anything else.'
+            ].join('\n\n')
+          },
           {
             title: 'No. 117: Leave the leaves',
             terms: { categories: ['autumn'], tags: ['leaves', 'soil'] },
@@ -218,10 +227,15 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           { label: 'Sponsor', link: pageLink('sponsor') },
           { label: 'Questions', link: pageLink('faq') }
         ],
+        // The nameplate's balanced sides (REVIEW.md D13): search and the past letters at the start; a quiet link for
+        // sponsors, then the filled action, at the end. Search shows once the site has a search page.
+        showSearch: true,
+        startLabel: 'Past letters',
+        startLink: collectionLink('issues'),
+        endLabel: 'Sponsor a letter',
+        endLink: pageLink('sponsor'),
         ctaLabel: 'Subscribe free',
-        ctaLink: SIGNUP,
-        // The hero and the signup bands carry the filled button; the masthead's stays quiet.
-        ctaStyle: 'secondary'
+        ctaLink: SIGNUP
       })
     ],
     footer: (b) => [

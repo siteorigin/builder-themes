@@ -272,9 +272,9 @@ describe("Broadsheet's content", () => {
   const BROADSHEET_PACK = THEMES.find((t) => t.id === THEME)!;
   const header = (s: ProjectState) => Object.values(s.site.shell.header!.nodes)[0] as InstanceNode;
   const KITS = {
-    review: { routes: ['/', '/issues/', '/about/', '/subscribe/', '/letters/'], collection: 'essays', route: '/essays/', entries: 6, menu: ['Essays', 'Issues', 'About', 'Letters'] },
-    newsletter: { routes: ['/', '/about/', '/sponsor/', '/questions/'], collection: 'issues', route: '/archive/', entries: 4, menu: ['Archive', 'About', 'Sponsor', 'Questions'] },
-    institute: { routes: ['/', '/people/', '/data/', '/contact/'], collection: 'reports', route: '/reports/', entries: 4, menu: ['Reports', 'Data', 'People', 'Contact'] }
+    review: { routes: ['/', '/issues/', '/about/', '/subscribe/', '/letters/', '/search/'], collection: 'essays', route: '/essays/', entries: 6, menu: ['Essays', 'Issues', 'About', 'Letters'] },
+    newsletter: { routes: ['/', '/about/', '/sponsor/', '/questions/', '/search/'], collection: 'issues', route: '/archive/', entries: 5, menu: ['Archive', 'About', 'Sponsor', 'Questions'] },
+    institute: { routes: ['/', '/people/', '/data/', '/contact/', '/search/'], collection: 'reports', route: '/reports/', entries: 4, menu: ['Reports', 'Data', 'People', 'Contact'] }
   } as const;
 
   it('starts new projects from the Review kit and new blogs on the article layout, with no motion and no sample pictures', () => {
@@ -327,7 +327,7 @@ describe("Broadsheet's content", () => {
     expect(leftovers(s)).toEqual([]);
   });
 
-  it('puts the Review’s essays on the essay layout, its pull quote from each essay’s own field, and leads Home with the issue’s contents', () => {
+  it('puts the Review’s essays on the essay layout, its pull quote from each essay’s own field, and leads Home with the issue’s lead essay', () => {
     const s = createStarterState('review', 'Harbor Review', false, THEME);
     const essays = s.collections.essays;
     const used = Object.values(essays.settings.template!.nodes).map((n) => (n as { definitionId?: string }).definitionId).filter(Boolean);
@@ -335,9 +335,10 @@ describe("Broadsheet's content", () => {
     expect(Object.keys(essays.settings.fields ?? {})).toContain('pullQuote');
     expect(Object.values(essays.entries).filter((e) => e.values?.pullQuote).length).toBeGreaterThan(0);
     const home = pageAt(s, '/');
-    const hero = instances(s, home.id).find((n) => n.definitionId.endsWith('hero.centered'))!;
-    expect(hero.props.primaryLink).toEqual({ type: 'collection', target: 'essays', term: { taxonomy: 'tags', id: 'issue-14' } });
-    expect(hero.props.secondaryLink).toEqual({ type: 'page', target: pageAt(s, '/subscribe/').id });
+    const placed = instances(s, home.id);
+    expect(placed.some((n) => n.definitionId.endsWith('hero.centered'))).toBe(false);
+    expect(placed[0].definitionId).toBe('broadsheet.blog.featured');
+    expect(header(s).props.startLink).toEqual({ type: 'collection', target: 'essays', term: { taxonomy: 'tags', id: 'issue-14' } });
     expect(header(s).props.ctaLink).toEqual({ type: 'page', target: pageAt(s, '/subscribe/').id });
   });
 

@@ -1,21 +1,21 @@
 /**
  * Broadsheet's patterns: the arrangements its pages are made of, filled for a purpose and offered in Insert beside its
  * components, grouped by component category. Each gives only what differs from the components' own defaults, and a
- * button's page with its label, so a site without that page gets neither.
+ * button's page with its label, so a site without that page gets neither. Every section opens once, with one line
+ * (REVIEW.md D11): a component that starts with a kicker over its heading has the kicker cleared here.
  */
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern } from '@catalogue/content-dsl';
 import { signupSection } from '../layouts';
 
 const muted = { variant: { tone: 'muted' } };
-const dark = { variant: { tone: 'inverse' } };
 /** The subscription notice's button, to the site's Subscribe page. */
 const subscribe = { primaryLink: pageLink('subscribe') };
 
 export const BROADSHEET_PATTERNS: Pattern[] = [
   // Openings.
-  pattern({ id: 'issue-front', name: 'Issue front', description: 'The issue’s cover line set large, then its lead story with the editor’s note beside it.', category: 'hero', tags: ['hero', 'issue', 'front page', 'magazine', 'cover'] }, (b) => [
-    b.place('hero.centered', { primaryLabel: 'Subscribe', primaryLink: pageLink('subscribe') }, { variant: { layout: 'start' } }),
+  // A front page has one lead: the issue's lead story, under its issue line, is it, with no statement hero over it.
+  pattern({ id: 'issue-front', name: 'Issue front', description: 'The issue line, then its lead story set large with the editor’s note beside it: a front page’s lead.', category: 'hero', tags: ['hero', 'issue', 'front page', 'magazine', 'cover', 'lead story'] }, (b) => [
     b.place('blog.featured')
   ]),
   pattern({ id: 'lead-essay', name: 'Lead essay', description: 'A long headline across the full width with its standfirst and a captioned picture, then the essay’s opening with a drop cap.', category: 'hero', tags: ['hero', 'essay', 'feature', 'long read', 'opening'] }, (b) => [
@@ -33,8 +33,8 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
   ]),
 
   // The article.
-  pattern({ id: 'article-with-pull-quote', name: 'Article with a pull quote', description: 'The text with a drop cap and margin notes, a line from it lifted out at display size, then the text continuing.', category: 'content', tags: ['article', 'essay', 'pull quote', 'long read', 'text'] }, (b) => [
-    b.place('content.text'),
+  pattern({ id: 'article-with-pull-quote', name: 'Article with a pull quote', description: 'The text with a drop cap, a line from it lifted out in italic in the same column, then the text continuing.', category: 'content', tags: ['article', 'essay', 'pull quote', 'long read', 'text'] }, (b) => [
+    b.place('content.text', { eyebrow: '' }),
     b.place('content.pullquote'),
     // Text without a kicker or headline continues the article and opens plainly.
     b.place('content.text', {
@@ -52,13 +52,13 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
     b.place('cta.banner', subscribe, muted)
   ]),
   pattern({ id: 'back-issues', name: 'Back issues', description: 'Every issue with its number, date and contents, then a notice to subscribe for the next.', category: 'content', tags: ['issues', 'archive', 'back issues', 'contents'] }, (b) => [
-    b.place('blog.issues'),
+    b.place('blog.issues', { eyebrow: '' }),
     b.place('cta.banner', subscribe, muted)
   ]),
   pattern({ id: 'table-and-method', name: 'Table and method', description: 'A plain table with its source, then a short note on how the figures were counted.', category: 'content', tags: ['data', 'table', 'figures', 'method', 'research'] }, (b) => [
-    b.place('data.table'),
+    b.place('data.table', { eyebrow: '' }),
     b.place('content.text', {
-      eyebrow: 'Method',
+      eyebrow: '',
       heading: 'How we counted',
       body: ['Say where each figure comes from, the period it covers and who counted it. Name anything left out, and why.']
     }, { variant: { layout: 'stacked' } })
@@ -66,27 +66,28 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
 
   // Letters and the masthead.
   pattern({ id: 'letters-page', name: 'Letters page', description: 'Readers’ letters in columns parted by rules, then the form for writing one.', category: 'social-proof', tags: ['letters', 'readers', 'testimonials', 'form'] }, (b) => [
-    b.place('testimonials.grid'),
+    b.place('testimonials.grid', { eyebrow: '' }),
     // Not connected to any form service until the author connects it.
-    b.place('contact.form', { endpoint: '', accessKey: '' })
+    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' })
   ]),
   pattern({ id: 'staff-box', name: 'Staff box', description: 'The masthead’s staff list, then how a piece goes from pitch to print.', category: 'social-proof', tags: ['team', 'masthead', 'staff', 'contributors', 'writers'] }, (b) => [
-    b.place('team.grid'),
-    b.place('content.steps', {}, muted)
+    b.place('team.grid', { eyebrow: '' }),
+    b.place('content.steps', { eyebrow: '' }, muted)
   ]),
-  pattern({ id: 'by-the-numbers', name: 'By the numbers', description: 'A ledger of figures on a soft band, each with the sentence that explains it.', category: 'social-proof', tags: ['stats', 'numbers', 'figures', 'ledger'] }, (b) => [b.place('stats.row', {}, muted)]),
+  pattern({ id: 'by-the-numbers', name: 'By the numbers', description: 'A ledger of figures on a soft band, each with the sentence that explains it.', category: 'social-proof', tags: ['stats', 'numbers', 'figures', 'ledger'] }, (b) => [b.place('stats.row', { eyebrow: '' }, muted)]),
 
   // Subscriptions.
   pattern({ id: 'rates-and-questions', name: 'Rates and questions', description: 'The rates box, then the questions readers ask before subscribing.', category: 'conversion', tags: ['pricing', 'subscribe', 'rates', 'faq'] }, (b) => [
-    b.place('pricing.plans'),
+    b.place('pricing.plans', { eyebrow: '' }),
     b.place('faq.list', {}, muted)
   ]),
   pattern({ id: 'signup', name: 'Newsletter sign-up', description: 'The email sign-up on the reading measure, in a section of its own.', category: 'conversion', tags: ['newsletter', 'signup', 'email', 'subscribe'] }, (b) => [signupSection(b)]),
-  pattern({ id: 'closing-notice', name: 'Closing notice', description: 'A subscription notice on a dark band, to end a page.', category: 'conversion', tags: ['cta', 'subscribe', 'notice', 'closing'] }, (b) => [b.place('cta.banner', subscribe, dark)]),
+  // The soft ground marks a closing notice; the dark ground is the footer's.
+  pattern({ id: 'closing-notice', name: 'Closing notice', description: 'A subscription notice on the soft ground, to end a page.', category: 'conversion', tags: ['cta', 'subscribe', 'notice', 'closing'] }, (b) => [b.place('cta.banner', subscribe, muted)]),
 
   // Pictures.
   pattern({ id: 'photo-essay', name: 'Photo essay', description: 'Numbered plates with their captions, then the essay that goes with them.', category: 'media', tags: ['gallery', 'photo essay', 'plates', 'pictures'] }, (b) => [
-    b.place('media.gallery'),
+    b.place('media.gallery', { eyebrow: '' }),
     b.place('content.text', { eyebrow: '', heading: '' })
   ]),
 
