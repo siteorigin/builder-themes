@@ -3,14 +3,19 @@
 	 * Footer: the site's name and tagline with its social links, then up to four titled columns of page links (each link
 	 * in the column its `column` names) and one of contact details, each under a hairline, and a bottom row for the
 	 * copyright and legal links. "One row" sets the name beside a single row of every link instead. Dark by default.
+	 * With "Show logo" the site's logo stands beside the name, or in its place with "Show site name" off.
 	 */
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		siteName = 'Studio',
+		showLogo = false,
+		logo = null,
+		showSiteName = true,
 		tagline = 'Thoughtful design for homes and small workplaces.',
 		linksHeading = 'Explore',
 		links2Heading = '',
@@ -52,6 +57,11 @@
 		const columnOf = (item) => (all.some((c) => c.key === item.column) ? item.column : '1');
 		return all.map((c) => ({ ...c, items: items.filter((item) => columnOf(item) === c.key) })).filter((c) => c.items.length);
 	});
+	// The logo, when it is shown and has a picture. Beside a name it is decorative: the name stays in the footer, visible
+	// or else read by screen readers alone, so the brand is announced once. With no name it says what its own text says.
+	const logoShown = $derived(!!showLogo && !!logo?.src);
+	const named = $derived(typeof siteName === 'string' && !!siteName.trim());
+	const nameHidden = $derived(logoShown && named && !showSiteName);
 	/** How many groups of links stand beside the brand: the columns, and the contact details. */
 	const groups = $derived(columns.length + (has(contact) ? 1 : 0));
 </script>
@@ -60,7 +70,14 @@
 	<div class="footer__inner">
 		<div class="footer__top">
 			<div class="footer__brand">
-				<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
+				{#if logoShown}
+					<div class={['footer__lockup', nameHidden && 'footer__lockup--alone']}>
+						<SoImage image={named ? { ...logo, decorative: true } : logo} class="footer__logo" sizes="220px" />
+						<p data-so-text={so_text?.('siteName')} class={['footer__name', nameHidden && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+					</div>
+				{:else}
+					<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
+				{/if}
 				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
 				{#if has(social)}
 					<ul class="footer__social">
@@ -186,6 +203,30 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 	}
+	/* The logo stands level with the name, at about the height of its first line; shown alone it is a little taller. */
+	.footer__lockup {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-sm);
+		min-width: 0;
+	}
+	:where(.footer__lockup) :global(.footer__logo) {
+		flex-shrink: 0;
+		width: auto;
+		min-width: 0;
+		max-width: min(100%, 160px);
+		height: 36px;
+		object-fit: contain;
+	}
+	:where(.footer__lockup--alone) :global(.footer__logo) {
+		max-width: min(100%, 220px);
+		height: 44px;
+	}
+	:where(.footer__lockup) .footer__name {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
 	.footer__tagline {
 		max-width: 22em;
 		font-family: var(--so-text-body-family);

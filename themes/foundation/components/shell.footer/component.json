@@ -23,6 +23,27 @@
 			"default": "Studio",
 			"sampleDefault": true
 		},
+		"showLogo": {
+			"type": "boolean",
+			"label": "Show logo",
+			"default": false,
+			"description": "Shows the shared header’s logo beside the site name, or the logo chosen for the footer below."
+		},
+		"logo": {
+			"type": "image",
+			"label": "Footer logo",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Leave empty to show the shared header’s logo, which then changes with it. Choose a picture to give the footer one of its own, such as a light version for a dark footer."
+		},
+		"showSiteName": {
+			"type": "boolean",
+			"label": "Show site name",
+			"default": true,
+			"description": "With a logo, turn this off to show the logo alone. Screen readers still read the name."
+		},
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
