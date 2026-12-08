@@ -263,8 +263,11 @@
 		border-radius: calc(var(--so-radius-lg) - var(--so-space-xs));
 	}
 
-	/* From tablet the copy takes five of twelve columns beside the picture, its first line level with the frame's
-	   inner edge. */
+	/* From tablet a panel lies on the site's grid: the copy takes five twelfths of its columns beside the picture, a
+	   grid gutter apart, so both edges fall on the page's grid lines, and its first line sits level with the frame's
+	   inner edge. The copy's share is rounded to whole columns, never all of them, and the picture starts on the line
+	   after it, so on any column count the two fill one row (a one-column site splits in halves). A panel with no picture
+	   gives the copy every column. */
 	@media (min-width: 768px) {
 		.tabs__showcase {
 			gap: var(--so-space-2xl);
@@ -273,21 +276,25 @@
 			gap: var(--so-space-md);
 		}
 		.tabs__panel {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-		}
-		.tabs__panel--text {
-			grid-template-columns: minmax(0, 1fr);
+			--tabs-columns: max(2, var(--so-grid-columns));
+			--tabs-line: calc(max(1, min(var(--tabs-columns) - 1, var(--tabs-columns) * 5 / 12)) + 1);
+			grid-template-columns: repeat(var(--tabs-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
 		}
 		.tabs__content {
+			grid-column: 1 / var(--tabs-line);
 			padding-block-start: var(--so-space-xs);
+		}
+		:where(.tabs__panel--text) > .tabs__content {
+			grid-column: 1 / -1;
+		}
+		.tabs__frame {
+			grid-column: var(--tabs-line) / -1;
 		}
 	}
 	@media (min-width: 1024px) {
 		.tabs__lead {
 			margin-block-start: var(--so-space-md);
-		}
-		.tabs__panel {
-			gap: var(--so-space-2xl);
 		}
 	}
 </style>

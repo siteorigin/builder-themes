@@ -93,30 +93,46 @@
 		}
 	}
 
+	/* From tablet the two columns lie on the site's grid, a grid gutter apart, so their edges fall on the page's grid
+	   lines. The proportions are the first column's share of twelve: 1:1 six, 2:1 eight, 1:2 four, 3:2 seven and 2:3
+	   five. That share is rounded to whole columns, never all of them, and the second column starts on the line after
+	   it, so on any column count the two fill one row (a one-column site splits in halves). */
 	@media (min-width: 768px) {
 		.split__inner {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			--split-share: 6;
+			--split-columns: max(2, var(--so-grid-columns));
+			--split-line: calc(max(1, min(var(--split-columns) - 1, var(--split-columns) * var(--split-share) / 12)) + 1);
+			grid-template-columns: repeat(var(--split-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
 		}
 		:where(.split--ratio-wide-left) > .split__inner {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+			--split-share: 8;
 		}
 		:where(.split--ratio-wide-right) > .split__inner {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			--split-share: 4;
 		}
 		:where(.split--ratio-wider-left) > .split__inner {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+			--split-share: 7;
 		}
 		:where(.split--ratio-wider-right) > .split__inner {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			--split-share: 5;
+		}
+		.split__primary {
+			grid-column: 1 / var(--split-line);
+		}
+		.split__secondary {
+			grid-column: var(--split-line) / -1;
 		}
 
-		/* A hairline the full height of the taller column, between the two. */
+		/* A hairline the full height of the taller column, down the middle of the gutter between the two: Primary
+		   reaches half a gutter into it and draws the line on that edge, so both columns' content keeps to its grid
+		   lines. */
 		:where(.split--divider-line) > .split__inner {
 			align-items: stretch;
-			column-gap: var(--so-space-xl);
 		}
 		:where(.split--divider-line:not(.split--side-end) > .split__inner) > .split__primary {
-			padding-inline-end: var(--so-space-xl);
+			margin-inline-end: calc(var(--so-grid-gutter) / -2);
+			padding-inline-end: calc(var(--so-grid-gutter) / 2 - 1px);
 			border-inline-end: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		}
 
@@ -125,9 +141,14 @@
 		   phones still stack it on top. */
 		:where(.split--side-end > .split__inner) > .split__primary {
 			order: 1;
+			grid-column: var(--split-line) / -1;
+		}
+		:where(.split--side-end > .split__inner) > .split__secondary {
+			grid-column: 1 / var(--split-line);
 		}
 		:where(.split--divider-line.split--side-end > .split__inner) > .split__primary {
-			padding-inline-start: var(--so-space-xl);
+			margin-inline-start: calc(var(--so-grid-gutter) / -2);
+			padding-inline-start: calc(var(--so-grid-gutter) / 2 - 1px);
 			border-inline-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		}
 
