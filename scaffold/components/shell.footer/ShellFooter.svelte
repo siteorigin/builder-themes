@@ -3,7 +3,8 @@
 	 * Footer, plain: the site's name, its tagline and social links, then up to four columns of page links, each under
 	 * its heading (a link shows in the column its Column names), and the contact details under theirs, then the
 	 * copyright and the policy links. With One row, every page link is in one list, in list order, with no column
-	 * headings or contact details. A link to the page being shown is marked as the current page. It keeps the contract
+	 * headings or contact details. A Signup form in the Newsletter sign-up slot comes before the small print. A link to
+	 * the page being shown is marked as the current page. It keeps the contract
 	 * and carries no design: redesign it in the theme's own language.
 	 *
 	 * With Show logo, the logo (the footer's own, or else the shared header's, which the editor hands it) stands before
@@ -37,6 +38,7 @@
 		copyright = `© ${new Date().getFullYear()} Site name. All rights reserved.`,
 		legal = [],
 		social = [],
+		slot_newsletter = undefined,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -112,6 +114,7 @@
 			{/each}
 		</ul>
 	{/if}
+	{@render slot_newsletter?.()}
 	<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
 	{#if has(legal)}
 		<ul class="footer__legal">
