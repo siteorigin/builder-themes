@@ -232,9 +232,9 @@ Bar: 8
 | Gate A1: brief | approved; reopened 2026-12-08 by Gate B rounds 1 to 4 (`REVIEW.md` D11 to D16); approved again 2026-12-08 | 2026-12-07 | fe263cd |
 | Scaffold | done: 61 IDs, build and portability green; 9 contracts drift from Foundation on develop (see ledger) | 2026-12-07 | 4c68c76 |
 | Gate A2: foundations | approved (Codex 8; small caps as tracked capitals, light red accent, red focus); reopened 2026-12-08 by Gate B rounds 1 to 4 (the usage map, `REVIEW.md` D1 to D11 and D17); approved again 2026-12-08 | 2026-12-07 | 5a3cbb5 |
-| Content | pending | | |
-| Owner review step 6 | the map applied to every component, kit, layout and pattern; D18 (the site grid) added; measured at 360/768/1280 (`REVIEW.md`, Step 6); review landed on its third pass | 2026-12-08 | 7c9799a to 90ba72f |
-| Gate B: showcase and kits | four rounds of notes (`REVIEW.md`); step 6 applied; at the gate again | 2026-12-08 | 90ba72f |
+| Content | done: three kits with layouts, patterns, variations and collections (row recorded late) | 2026-12-08 | 55b7600 |
+| Owner review step 6 | the map applied to every component, kit, layout and pattern; D18 (the site grid) and the 20/18 px body added to the map after A2's approval, not yet before the author at a gate; measured at 360/768/1280 (`REVIEW.md`, Step 6); review landed on its third pass; **not re-scored by the design loop** | 2026-12-08 | 7c9799a to 90ba72f |
+| Gate B: showcase and kits | Change, round 5 (`REVIEW.md`): nine questions, reopening A1 (D13) and A2 (D1, D2, D3, D7, D8, D13; new roles for an opening's parts, a form label, the footer's type); next: synthesis, apply, design-loop re-score, back to Gate B | 2026-12-08 | a5ba5b8 shown; intake fa98617 |
 | Handover | pending | | |
 
 | Family | Status | Score | Rounds | Send-backs | Distinctness | Commit | Notes |
@@ -262,6 +262,8 @@ Bar: 8
 | block | done | 8.4 | 15 in two halves (callout, stat, feature, facts, testimonial, download: 7.4, 7.8, 8.1, 8.3, 8.4; audio, video, map, embed, table, signup: 6.2, 6.6, 7.0, 7.3, 7.6, 7.8, 8.0, 8.1, 8.3, 8.4) | 4 (facts: kicker rail; testimonial: signature rail; audio: listening sidebar; signup: one reading column; then distinct) | distinct (all twelve) | e37ea46, 9218433, b4dc224, 116c76c | Audio carries its own "Listen" translations (no visitor-text key); focus rings checked in source; example.com media not served in captures; long posterless video titles sit slightly off centre (CSS cannot shrink-wrap a wrapped title) |
 
 ### Theme review
+
+Historical: scored before step 6 and round 5; the current theme has not been scored.
 
 2026-12-08, one outer pass at the bar of 8: 7.5 (diagnosis), 8.0 (re-score), 8.3 (final re-score), 8.4 (re-score of
 four regression fixes, final; nothing left, no gate failing).

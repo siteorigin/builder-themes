@@ -10,8 +10,10 @@ An index: each decision lives in the code it governs (a token, a comment beside 
 its check. The first come from the usage map at Gate A2, later ones from the author's notes. Each keeps its ID for
 good; a changed decision is edited in place with the round that changed it.
 
-All of these were approved at Gates A1 and A2 (reopened 2026-12-08 by rounds 1 to 4, approved again the same day) and
-applied to the whole theme in step 6 (below); round 5 reopens some of them, named in its findings. D1 to D10, D17 and D18 are the usage map (A2; D18 added in step 6, 2026-12-08, for the site grid); D11 is
+D1 to D17 were approved at Gates A1 and A2 (reopened 2026-12-08 by rounds 1 to 4, approved again the same day, 004888d)
+and applied to the whole theme in step 6 (below). D18 and D8's 18 px on phones were added in step 6, after that
+approval (D8's sizes are the author's pick from page slices); neither has been before the author at a gate. Round 5
+reopens others, named in its findings. D1 to D10, D17 and D18 are the usage map (A2; D18 added in step 6, 2026-12-08, for the site grid); D11 is
 the map's Composition line and changes the brief (A1 and A2); D12 to D16 change the brief (A1), with their values in
 the map. Ranges come from reference synthesis (`owner-review.md`, step 4) on a **pool of 33 sites chosen for their fit
 to this brief** (the product is writing; type-led; serif text; a publication's shell; paper surfaces; one colour),
@@ -181,6 +183,8 @@ Seen on the review kit, live, at desktop width: the home page, Issues and Letter
 - **5.5** The footer is clumsy and not elegant. The nameplate is large, perhaps the masthead's size; the copyright
   sits hard against the hairline above it; the text is large throughout. Its internal rhythm may be part of it. The
   author is not sure how to fix it, only that something is wrong. (every page, footer)
+  After the intake: the footer's overall spacing needs looking at. It looks cheap, not premium, perhaps because
+  everything is too tight. Benchmark it against reference footers.
 - **5.6** In "Every essay online, and the paperbacks if you want them", why is the text under the heading ("Online
   from $6 a month…") associated with the button? There is a gap under the heading, then the text, then the button
   close under it. The three should be evenly spaced, or the button set a little further from the text. (review home,
@@ -232,7 +236,8 @@ changes, and applied wherever it reaches: every kit, the layouts, the patterns a
    nameplate to row to rule, by glyphs, and their ratio.
 3. **The footer's scale and rhythm** (5.5): a masthead-size name, large supporting text, spacing chosen part by part.
    Changes D3 and adds a footer type hierarchy (A2, B). Measure: the footer name against the masthead's, each text
-   role's size, the internal gaps and D3's three distances.
+   role's size, the internal gaps and D3's three distances; the author asks whether it is too tight overall, so the
+   synthesis benchmarks whole footers from the pool, not single gaps.
 4. **What each masthead link is for** (5.12): every kit's masthead repeats a menu destination under another label.
    Which distinct reader task each utility link serves, inside D13 (B; A1 if the side roles change). Measure: a destination and task
    matrix per kit, and how mastheads part utility links from navigation.
