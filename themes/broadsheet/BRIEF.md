@@ -56,9 +56,10 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
   the phone menu is opaque and in flow.
 - **Alignment and rhythm:** a newspaper front: the masthead, the hero, a section front and each section's one-line
   opening are centred on the page's axis, and a section's entries start on their columns' edges; the footer sits
-  start-aligned on the same container edges; on a phone everything shares one start edge. Vertical space comes in three tiers only: `space.2xl` between items and from
-  an introduction to its content, `space.section` between sections (never under 5.5rem), and `space.section` × 1.5
-  as the one major break, after the hero.
+  start-aligned on the same container edges; on a phone everything shares one start edge. Vertical space comes in two tiers: `space.2xl` between items (a section's
+  heading a step closer to its first entry), and `space.section` between sections (never under 5.5rem), after the lead
+  as after any section; a band of another ground sits about one section gap from the words either side (`REVIEW.md` D1,
+  D3, D19 for the parts of an opening).
 - **Shape:** square. Radii are 0 for buttons, fields, pictures and panels; `radius.pill` stays a true pill so other
   themes' components still draw. Buttons are rectangles: primary is solid ink with a paper label in Libre Franklin
   small caps; secondary is an ink outline; a text link button is the label with an arrow. Pictures are cropped
@@ -80,7 +81,7 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   the actions, centred on the page's ground, with no kicker, since the masthead already names the publication); no
   hero, and the lead story itself as the first section, carrying its section label (`features.bento`,
   `blog.featured`); or, on a newsletter, the sign-up as the hero, its title, standfirst and field one opening.
-- **After the lead, the major break, then what the lead promises.** Under a statement hero, an index of the latest
+- **After the lead, the next section at the ordinary section gap, then what the lead promises.** Under a statement hero, an index of the latest
   entries: the hero is the page's lead, so no entry there is set larger than the section's heading, and the newest
   entry is not a second lead with its own kicker and headline. Under a lead story, more stories on the same ground.
   Under a newsletter's sign-up, the issues as a dated index, which the collection keeps current.
@@ -94,12 +95,14 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
 ## Moves by family
 
 - `shell`: a masthead. The header centres the site's name in Newsreader on its own line between two balanced sides,
-  search and a quiet link at the start, a quiet link and the primary action as a filled button at the end, and
+  search as an icon and at most one utility link at the start, at most one utility link and the action as an
+  outlined button at the end, each utility link for a task the section row does not offer, and
   centres the section navigation in small caps on a row beneath (`REVIEW.md` D13); one hairline
   under the whole masthead is its only rule. Current, hovered and pressed links share one underline; the name has no
   hover treatment. On scroll it collapses to one quiet bar. The footer is a colophon on the dark ground, start-aligned
-  on the page's container edges: the name at heading size over the tagline in the start column, the link columns
-  sized to their links beside it, and the small print last under the footer's one hairline. Space separates
+  on the page's container edges and the site grid: four equal spans of the
+  site grid, a small name over the tagline in the first and an index group in each of the others, the index in one
+  small size, and the small print last under the footer's one hairline (`REVIEW.md` D3). Space separates
   everything else: no column rules. Foundation's header is one quiet row and its footer hangs columns from a strong
   rule; Broadsheet's header is a two-tier centred nameplate, and its footer is ruled only once.
 - `hero`: the front page. `hero.centered` is a centred lead headline (start-aligned in its `start` layout) at the largest display size, held to a
