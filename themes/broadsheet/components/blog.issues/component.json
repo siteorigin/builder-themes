@@ -347,40 +347,31 @@
 											]
 										},
 										{
-											"kind": "element",
+											"kind": "link",
 											"id": "issueTitle",
-											"tag": "h3",
-											"itemHeading": true,
-											"when": {
+											"link": {
+												"$item": "link"
+											},
+											"label": {
 												"$item": "title"
 											},
-											"children": [
-												{
-													"kind": "link",
-													"id": "md-title-link",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "title"
-													},
-													"appearance": "plain",
-													"when": {
-														"$item": "link"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-title-text",
-													"tag": "span",
-													"text": {
-														"$item": "title"
-													},
-													"unless": {
-														"$item": "link"
-													}
-												}
-											]
+											"appearance": "plain",
+											"when": {
+												"$item": "link"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "md-title-text",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"unless": {
+												"$item": "link"
+											},
+											"itemHeading": true
 										},
 										{
 											"kind": "rich",

@@ -152,7 +152,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             terms: { categories: ['winter'], tags: ['frost'] },
             publishedAt: '2026-12-04',
             draft: false,
-            author: WRITER,
+            authors: [{ credit: WRITER }],
             excerpt: 'Why one corner of the garden loses its dahlias in October while the rest hold on until November, how to find your frost pocket without a thermometer, and what to move before the next clear night.',
             body: [
               'On Tuesday morning the lawn at the top of the garden was green and the lawn at the bottom was white. Same grass, same night, forty feet apart. If you have ever wondered why one corner of your garden loses its dahlias in October while the rest hold on until November, this is why.',
@@ -170,7 +170,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             terms: { categories: ['autumn'], tags: ['leaves', 'soil'] },
             publishedAt: '2026-11-27',
             draft: false,
-            author: WRITER,
+            authors: [{ credit: WRITER }],
             excerpt: 'Why I stopped raking the borders, what the blackbirds found under the leaves, and the one place I still clear them.',
             body: [
               'For years I raked every leaf off the borders by the middle of November and felt good about it. Then I stopped, one wet autumn when I had no time, and the borders did better the next spring than they ever had.',
@@ -184,7 +184,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             terms: { categories: ['autumn'], tags: ['rain', 'soil'] },
             publishedAt: '2026-11-20',
             draft: false,
-            author: WRITER,
+            authors: [{ credit: WRITER }],
             excerpt: 'Five inches of rain in three weeks, and what it means for clay: stay off the beds, and let the worms do the digging.',
             body: [
               'The rain gauge has been emptied every morning for three weeks, and the notebook says this is the wettest November in the eleven years I have kept it.',
@@ -197,7 +197,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             terms: { categories: ['autumn'], tags: ['bulbs', 'soil'] },
             publishedAt: '2026-11-13',
             draft: false,
-            author: WRITER,
+            authors: [{ credit: WRITER }],
             excerpt: 'The packet says October. The soil says when it is ready. How to tell, and why it matters more than the date.',
             body: [
               'Garlic wants a cold spell to split into cloves, and it wants to have rooted before the ground freezes. Between those two is a window that moves a little every year.',
@@ -209,7 +209,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             terms: { categories: ['autumn'], tags: ['frost'] },
             publishedAt: '2026-11-06',
             draft: false,
-            author: WRITER,
+            authors: [{ credit: WRITER }],
             excerpt: 'It came on a clear night after a warm day, as it always does. What it took, what it left, and how I knew it was coming.',
             body: [
               'The first frost came nine days earlier than the notebook’s average, on a clear night after a still, warm afternoon. Those are the nights to watch for.',

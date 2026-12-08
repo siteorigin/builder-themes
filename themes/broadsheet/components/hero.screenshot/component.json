@@ -362,9 +362,6 @@
 			]
 		}
 	},
-	"clippedPictures": [
-		"media"
-	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

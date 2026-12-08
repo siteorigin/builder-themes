@@ -197,7 +197,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             terms: { categories: ['housing'], tags: ['rents'] },
             publishedAt: '2026-11-18',
             draft: false,
-            author: 'Lena Ortiz and Sam Adeyemi',
+            authors: [{ credit: 'Lena Ortiz' }, { credit: 'Sam Adeyemi' }],
             excerpt: 'Asking rents within half a mile of the container terminal rose by more than three quarters, the most of any distance band we measured. Ten years of listings, matched to the streets they came from.',
             body: [
               'In 2016 the streets closest to the container terminal were the cheapest place to rent a one-bedroom apartment in Harbor City. Ten years later they are the most expensive.',
@@ -216,7 +216,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             terms: { categories: ['transport'], tags: ['buses', 'shifts'] },
             publishedAt: '2026-10-28',
             draft: false,
-            author: 'Ruth Kimani',
+            authors: [{ credit: 'Ruth Kimani' }],
             excerpt: 'Most riders after midnight are going to or from work. A survey on four night routes, and what it says about where the next cuts should not fall.',
             body: [
               'Night buses are the first thing a transit budget looks at when it needs to save money, because so few people seem to ride them.',
@@ -229,7 +229,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             terms: { categories: ['work'], tags: ['shifts'] },
             publishedAt: '2026-09-30',
             draft: false,
-            author: 'Tom Bell',
+            authors: [{ credit: 'Tom Bell' }],
             excerpt: 'Twelve-hour shifts, rotas posted four days ahead, and what that does to childcare, second jobs and sleep.',
             body: [
               'The terminal runs around the clock, and so do the people who work there. We interviewed forty of them over the summer about how their shifts are set.',
@@ -241,7 +241,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             terms: { categories: ['transport'], tags: ['ferries'] },
             publishedAt: '2026-08-26',
             draft: false,
-            author: 'Ruth Kimani',
+            authors: [{ credit: 'Ruth Kimani' }],
             excerpt: 'The ferry is the fastest way across the harbor and the most expensive. Who pays the fare, who takes the long way round, and what a single fare would change.',
             body: [
               'For people on the east side of the harbor the ferry takes eleven minutes to reach the city center. The bus takes forty, and costs a third as much.',

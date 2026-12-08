@@ -211,7 +211,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             terms: { categories: ['lead'], tags: ['issue-14', 'rivers'] },
             publishedAt: '2026-12-06',
             draft: false,
-            author: 'Ruth Ainsley',
+            authors: [{ credit: 'Ruth Ainsley' }],
             excerpt: 'Ruth Ainsley spent four seasons with the volunteers who rebuild a riverbank by hand, and found a kind of civic life that keeps no minutes.',
             values: { pullQuote: 'The bank does not care who paid for it. It only knows whether somebody came back after the last flood.' },
             body: [
@@ -231,7 +231,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             terms: { categories: ['essays'], tags: ['issue-14', 'bridges', 'night-work'] },
             publishedAt: '2026-12-05',
             draft: false,
-            author: 'Tomas Lindqvist',
+            authors: [{ credit: 'Tomas Lindqvist' }],
             excerpt: 'One night in October, from the rail bridge at the river’s mouth to the footbridge by the waterworks: what nine crossings say about the city that argued over each of them.',
             values: { pullQuote: 'A bridge is an argument that two places belong to each other. Every one of these nine was opposed by somebody.' },
             body: [
@@ -247,7 +247,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             terms: { categories: ['essays'], tags: ['issue-14', 'libraries', 'night-work'] },
             publishedAt: '2026-12-04',
             draft: false,
-            author: 'Priya Natarajan',
+            authors: [{ credit: 'Priya Natarajan' }],
             excerpt: 'Four branch libraries still stay open until ten. A season at their desks with the people who use them after dark, and the staff who keep the lights on.',
             values: { pullQuote: 'After eight o’clock the library stops being a place to borrow books and becomes a place to be.' },
             body: [
@@ -263,7 +263,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             terms: { categories: ['dispatches'], tags: ['issue-14', 'bridges', 'night-work'] },
             publishedAt: '2026-12-03',
             draft: false,
-            author: 'Daniel Reyes',
+            authors: [{ credit: 'Daniel Reyes' }],
             excerpt: 'The crew who rebuilt the bridge’s east span worked from midnight to six. Notes from the deck, between the welding and the first bus.',
             body: [
               'The bridge closes to traffic at midnight, and the crew arrive ten minutes later in two vans and a flatbed. By half past, the floodlights are up and the east span looks like a stage set.',
@@ -275,7 +275,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             terms: { categories: ['dispatches'], tags: ['issue-14', 'bridges', 'rivers'] },
             publishedAt: '2026-12-02',
             draft: false,
-            author: 'Joel Okafor',
+            authors: [{ credit: 'Joel Okafor' }],
             excerpt: 'The keeper on the Mill Cut opens the span eleven times on a busy day. A shift in the control room, watching the water.',
             body: [
               'The control room sits on a steel stalk above the bridge, and from it you can see a mile of river in both directions. The keeper watches it the way other people watch the weather.',
@@ -287,7 +287,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             terms: { categories: ['reviews'], tags: ['issue-14', 'books'] },
             publishedAt: '2026-12-01',
             draft: false,
-            author: 'Samuel Petrakis',
+            authors: [{ credit: 'Samuel Petrakis' }],
             excerpt: 'Hannah Cole’s The Walking Map argues that a city is the size of the walk its oldest residents can still manage. It is a better argument than it first sounds.',
             body: [
               'Hannah Cole begins with her grandmother, who at ninety could still walk from her flat to the market and back, and measured her city by that walk. Everything inside it was home; everything beyond it was somewhere else.',

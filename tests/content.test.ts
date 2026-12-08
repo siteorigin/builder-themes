@@ -325,7 +325,7 @@ describe("Broadsheet's content", () => {
     expect(collection.settings.archiveTemplate).toBeTruthy();
     const entries = Object.values(collection.entries);
     expect(entries).toHaveLength(want.entries);
-    expect(entries.every((e) => !e.draft && e.publishedAt && e.author && e.excerpt)).toBe(true);
+    expect(entries.every((e) => !e.draft && e.publishedAt && e.authors?.length && e.excerpt)).toBe(true);
     for (const entry of entries) for (const [grouping, ids] of Object.entries(entry.terms ?? {})) for (const id of ids) expect(Object.keys(collection.settings.taxonomies![grouping].terms), `${entry.title} ${grouping}`).toContain(id);
     const links = header(s).props.links as Array<{ label: string; link: LinkValue }>;
     expect(links.map((l) => l.label)).toEqual(want.menu);
