@@ -2,9 +2,10 @@
  * Start a new theme: `themes/<id>/` from Foundation's tokens, base stylesheet, contrast pairs and fonts (so it meets
  * the theme contract from its first build), every one of Foundation's component IDs as a plain template to redesign
  * (scaffold/README.md), its content, defaults and assistant examples wired into the pack, all empty, registered among
- * the private themes in `themes/index.ts`.
+ * the themes in progress in `themes/index.ts` (IN_PROGRESS_THEMES): built and tested here, never published until it is
+ * moved into PUBLISHED_THEMES.
  *
- *   npm run new-theme -- <id> "<Name>"                     a private theme
+ *   npm run new-theme -- <id> "<Name>"                     a theme in progress
  *   npm run new-theme -- <id> "<Name>" --license MIT        another licence for its components (SPDX; one the
  *                                                          Builder accepts for published sites)
  */

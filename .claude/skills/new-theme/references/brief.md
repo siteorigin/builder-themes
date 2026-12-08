@@ -14,7 +14,7 @@ The families are the prefixes in `themes/foundation/components/order.json` (`she
 
 <One paragraph: what the theme is, for whom, and the feeling a visitor leaves with.>
 
-Free (bundled, MIT-0) | Paid (private). Licence: <SPDX>.
+Licence: <SPDX> (MIT-0 unless the author chose another open one).
 
 ## Audience
 

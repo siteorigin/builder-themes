@@ -20,7 +20,6 @@ bash .claude/skills/new-theme/scripts/codex.sh "$o" --schema .claude/skills/new-
 - **Verify before you act.** Check each finding against the files and the pixels. A finding that does not hold is
   declined, with the reason, in the ledger; it is never silently dropped. The author's words outrank Codex
   (DESIGN.md §2, House taste).
-- A paid theme's captures go to these Codex calls and nowhere else: no uploads, no pull request, issue or comment.
 
 ## Overlap (stage 1)
 

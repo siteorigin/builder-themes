@@ -363,9 +363,8 @@ Skipped with `--no-pr`: the commit stays on the current branch for whoever drive
 2. With `--approve push`, pause here. Otherwise `git push -u origin <branch>`.
 3. Open the pull request into `develop`: a title in the commit convention under 72 characters, and a body with what
    changed and why, the score table (Final's), the score tree at kit or theme scope, what was declined and what stays
-   under the bar, and the path of the kept before-and-after image. **Images**: a bundled (free) theme's PR may embed
-   screenshots only through an image host the repository names (it names none yet, so none are embedded); a private
-   (paid) theme's screenshots never go anywhere public. No AI attribution anywhere.
+   under the bar, and the path of the kept before-and-after image. **Images**: a PR may embed screenshots only through an
+   image host the repository names (it names none yet, so none are embedded). No AI attribution anywhere.
 4. **CI**: `gh pr checks <n>`. With no checks configured, record "no CI". Otherwise
    `gh pr checks <n> --watch --fail-fast` in the foreground (with a timeout under ten minutes, repeated), and fix what
    the change broke: a test that pinned the old markup or contract, a type error in a changed file. Rerun only those

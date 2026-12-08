@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { BUNDLED_PACK_IDS } from '@catalogue/pack';
 import { LOCKED_RELEASES } from '@builder-scripts/packs/locked-releases';
-import { ADOPTED_COMPONENTS, BUNDLED_THEMES, FOUNDATION_ALT_PACK, FOUNDATION_PACK, PRIVATE_THEMES, THEMES } from '@themes/index';
+import { ADOPTED_COMPONENTS, BUNDLED_THEMES, FOUNDATION_ALT_PACK, FOUNDATION_PACK, IN_PROGRESS_THEMES, PUBLISHED_THEMES, THEMES } from '@themes/index';
 import { bundledImportProblems, bundledListProblems, tsconfigAliases } from '../shared/builder-requirements';
 import { componentFolder } from '../shared/fixtures';
 import { readJson } from '../shared/components';
@@ -40,8 +40,8 @@ describe('themes', () => {
     expect(new Set(THEMES.map((t) => t.id)).size).toBe(THEMES.length);
   });
 
-  it('lists every theme once: the bundled ones first, then the private ones', () => {
-    expect(THEMES).toEqual([...BUNDLED_THEMES, ...PRIVATE_THEMES]);
+  it('lists every theme once: the bundled ones first, then the published ones, then those in progress', () => {
+    expect(THEMES).toEqual([...BUNDLED_THEMES, ...PUBLISHED_THEMES, ...IN_PROGRESS_THEMES]);
     // The Builder refuses a bundled theme's sample picture under any other licence: one public-domain notice covers them all.
     for (const t of BUNDLED_THEMES) for (const m of t.media ?? []) expect(m.license, `${t.id}: ${m.id}`).toBe('CC0-1.0');
   });
@@ -49,10 +49,10 @@ describe('themes', () => {
   it('bundles every theme the pinned Builder ships, as it ships them, and may bundle a free theme before it does', () => {
     // A theme is bundled here, in a pushed commit, before the Builder's build:packs can build it and list it (AGENTS.md).
     expect(BUNDLED_PACK_IDS).toContain('foundation');
-    expect(bundledListProblems(BUNDLED_THEMES, PRIVATE_THEMES, { ids: BUNDLED_PACK_IDS, locked: LOCKED_RELEASES })).toEqual([]);
+    expect(bundledListProblems(BUNDLED_THEMES, [...PUBLISHED_THEMES, ...IN_PROGRESS_THEMES], { ids: BUNDLED_PACK_IDS, locked: LOCKED_RELEASES })).toEqual([]);
   });
 
-  it('keeps everything a bundled theme imports or reads to what the Builder can take with it: no private theme, no alias of ours', () => {
+  it('keeps everything a bundled theme imports or reads to what the Builder can take with it: no other theme, no alias of ours', () => {
     const localAliases = tsconfigAliases('tsconfig.json').filter((a) => !tsconfigAliases(join('builder', 'tsconfig.base.json')).includes(a));
     expect(localAliases).toEqual(expect.arrayContaining(['@themes/', '@builder/', '@builder-scripts/']));
     expect(bundledImportProblems(process.cwd(), BUNDLED_THEMES, localAliases)).toEqual([]);

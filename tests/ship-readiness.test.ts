@@ -1,5 +1,5 @@
 /**
- * Every theme ready to ship (every bundled theme, and the private ones marked ready in themes/index.ts) meets what
+ * Every theme that reaches the Builder (every bundled theme, and every published one in themes/index.ts) meets what
  * SiteOrigin Builder requires of it (shared/builder-requirements.ts) here, before it reaches the Builder: the release
  * checks the Builder's `npm run build:packs` runs, and the components and page layouts the Builder asks a site's theme
  * for by name, which its own engine then uses to make a new site, add pages and link them from the menus. The checks
@@ -16,7 +16,7 @@ import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
 import { applyOperations } from '@engine/apply';
 import { titleOnlyPage } from '@builder/renderer/src/lib/page-start';
-import { BUNDLED_THEMES, FOUNDATION_PACK, PRIVATE_THEMES, READY_PRIVATE_THEME_IDS, READY_THEMES, readyThemes } from '@themes/index';
+import { BUNDLED_THEMES, FOUNDATION_PACK, IN_PROGRESS_THEMES, PUBLISHED_THEMES, READY_THEMES } from '@themes/index';
 import { BUILDER_COMPONENTS, BUILDER_PAGE_LAYOUTS, bundledImportProblems, bundledListProblems, releaseProblems, siteThemeProblems } from '../shared/builder-requirements';
 import { loadedRelease } from './helpers/release';
 
@@ -36,14 +36,9 @@ const ready = READY_THEMES.map((t) => [t.id, t] as const);
 const shipped = BUNDLED_THEMES.filter((t) => !t.devOnly).map((t) => [t.id, t] as const);
 
 describe('a theme ready to ship', () => {
-  it('is every bundled theme, then each private theme marked ready, in the order they are listed', () => {
-    const a = { id: 'a' }, b = { id: 'b' }, c = { id: 'c' }, d = { id: 'd' };
-    expect(readyThemes([a], [b, c, d], ['d', 'b'])).toEqual([a, b, d]);
-    expect(readyThemes([a], [b, c], [])).toEqual([a]);
-    // A mark names a private theme, once: a theme moved into BUNDLED_THEMES is ready without one.
-    const privateIds = PRIVATE_THEMES.map((t) => t.id);
-    expect(READY_PRIVATE_THEME_IDS.filter((id) => !privateIds.includes(id))).toEqual([]);
-    expect(new Set(READY_PRIVATE_THEME_IDS).size).toBe(READY_PRIVATE_THEME_IDS.length);
+  it('is every bundled theme, then every published one, and never a theme in progress', () => {
+    expect(READY_THEMES).toEqual([...BUNDLED_THEMES, ...PUBLISHED_THEMES]);
+    for (const t of IN_PROGRESS_THEMES) expect(READY_THEMES, t.id).not.toContain(t);
   });
 
   it.each(ready)("%s passes the release checks of the Builder's npm run build:packs", async (_id, theme) => {
@@ -102,7 +97,7 @@ describe("a ready theme through the Builder's engine", () => {
   });
 
   // The Builder's tests make the showcase from every theme it ships (tests/unit/showcase-starter.test.ts), which fails
-  // when its menus can't hold a link to each page. A private theme is never offered it: the packaged app refuses it.
+  // when its menus can't hold a link to each page. A published theme is installed, never shipped, so it is not offered it.
   it.each(shipped)('%s makes the showcase, its menus holding a link to every page', (id) => {
     const s = createStarterState('showcase', 'Harbor Studio', false, id);
     expect(s.site.themeId).toBe(id);
@@ -263,11 +258,11 @@ describe('the bundled themes and the pinned Builder', () => {
     expect(bundledListProblems([theme('foundation'), theme('harbor'), theme('fixture-two', { devOnly: true }), foundation[1]], [], builder)).toEqual([]);
   });
 
-  it('refuses a bundled theme that is not MIT-0, a duplicate ID and a private fixture', () => {
+  it('refuses a bundled theme that is not MIT-0, a duplicate ID and a fixture that is not bundled', () => {
     expect(bundledListProblems([...foundation, theme('harbor', { license: 'Proprietary' })], [], builder)).toEqual(['harbor is bundled under the licence "Proprietary": a bundled theme is MIT-0.']);
     expect(bundledListProblems([theme('foundation'), theme('foundation-alt', { devOnly: true, license: 'Proprietary' })], [], builder)).toEqual(['foundation-alt is bundled under the licence "Proprietary": a bundled theme is MIT-0.']);
     expect(bundledListProblems(foundation, [theme('foundation')], builder)).toEqual(['More than one theme has the ID "foundation".']);
-    expect(bundledListProblems(foundation, [theme('studio', { devOnly: true })], builder)).toEqual(['studio is a development fixture, so it is bundled, not private.']);
+    expect(bundledListProblems(foundation, [theme('studio', { devOnly: true })], builder)).toEqual(['studio is a development fixture, so it is bundled, not published or in progress.']);
   });
 
   it('refuses to drop a theme the Builder ships, change its standing, or start new sites with another', () => {
@@ -340,12 +335,12 @@ describe('the check of what a bundled theme imports', () => {
     expect(problems({ 'themes/harbor/node_modules': { link: 'themes/studio' } })).toEqual([]);
   });
 
-  it('names a private theme reached by any import, the list of private themes, a file outside the themes, an alias of ours and a missing file', () => {
+  it('names a theme that is not bundled reached by any import, the list of those themes, a file outside the themes, an alias of ours and a missing file', () => {
     const studio = 'themes/studio/index.ts, in studio, which is not a bundled theme';
     expect(problems({ 'shared/label.ts': "export { STUDIO as label } from '../themes/studio';\n" })).toEqual([`shared/label.ts imports ../themes/studio: ${studio}.`]);
     expect(problems({ 'shared/label.ts': "export * as label from '../themes/studio/index.js';\n" })).toEqual([`shared/label.ts imports ../themes/studio/index.js: ${studio}.`]);
     expect(problems({ 'shared/label.ts': "export type Label = import('../themes/studio').Studio;\nexport const label = 'Harbor';\n" })).toEqual([`shared/label.ts imports ../themes/studio: ${studio}.`]);
-    expect(problems({ 'themes/bundled.ts': "import { THEMES } from './index';\nexport const BUNDLED_THEMES = THEMES;\n" })).toEqual(['themes/bundled.ts imports ./index: themes/index.ts, which lists the private themes.']);
+    expect(problems({ 'themes/bundled.ts': "import { THEMES } from './index';\nexport const BUNDLED_THEMES = THEMES;\n" })).toEqual(['themes/bundled.ts imports ./index: themes/index.ts, which lists the themes that are not bundled.']);
     expect(problems({ 'shared/label.ts': "export { notes as label } from '../catalogue/notes';\n" })).toEqual(['shared/label.ts imports ../catalogue/notes: catalogue/notes.ts, outside the bundled themes and shared/.']);
     expect(problems({ 'shared/label.ts': "import { STUDIO } from '@themes/studio';\nexport const label = STUDIO.id;\n" })).toEqual(['shared/label.ts imports @themes/studio through @themes/*, an alias the Builder does not have.']);
     expect(problems({ 'shared/label.ts': "export const label = await import('./gone');\n" })).toEqual(['shared/label.ts imports ./gone, which is not there.']);
@@ -353,7 +348,7 @@ describe('the check of what a bundled theme imports', () => {
     expect(problems({ 'shared/label.ts': "export const label = require('../themes/studio');\n" })).toEqual([`shared/label.ts imports ../themes/studio: ${studio}.`]);
   });
 
-  it('names an import whose path is worked out as it runs, a link to a private theme’s file, and a private sample picture', () => {
+  it('names an import whose path is worked out as it runs, a link to another theme’s file, and another theme’s sample picture', () => {
     const computed = 'shared/label.ts imports a module whose path is worked out as it runs, which this check cannot follow.';
     expect(problems({ 'shared/label.ts': "const which = 'studio';\nexport const label = await import(`../themes/${which}`);\n" })).toEqual([computed]);
     expect(problems({ 'shared/label.ts': "export { label } from './loader.cjs';\n", 'shared/loader.cjs': "const which = '../themes/studio';\nmodule.exports = require(which);\n" })).toEqual([
@@ -374,7 +369,7 @@ describe('the check of what a bundled theme imports', () => {
     expect(problems({}, ['themes/harbor/media/gone.jpg'])[0]).toMatch(/^harbor's sample picture photo-1 is .*gone\.jpg, which is not there\.$/);
   });
 
-  it('names a font whose files are a private theme’s', () => {
+  it('names a font whose files are another theme’s', () => {
     expect(problems(fontFiles('../../../themes/studio/fonts/studio-sans.woff2'), undefined, [font])).toEqual([
       "harbor's font Harbor Sans reads themes/studio/fonts/studio-sans.woff2, in studio, which is not a bundled theme."
     ]);
