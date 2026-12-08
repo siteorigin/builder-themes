@@ -203,11 +203,13 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 	}
-	/* The logo stands level with the name, at about the height of its first line; shown alone it is a little taller. */
+	/* The logo stands level with the name, at about the height of its first line; shown alone it is a little taller.
+	   In a brand column too narrow for both, the name moves under the logo rather than squeezing beside it. */
 	.footer__lockup {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs) var(--so-space-sm);
 		min-width: 0;
 	}
 	:where(.footer__lockup) :global(.footer__logo) {
@@ -223,6 +225,8 @@
 		height: 44px;
 	}
 	:where(.footer__lockup) .footer__name {
+		/* Beside the logo while it has 8rem to wrap in, so only a narrow column moves it under. */
+		flex: 1 1 8rem;
 		min-width: 0;
 		overflow-wrap: anywhere;
 	}
