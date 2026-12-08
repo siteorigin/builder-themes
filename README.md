@@ -22,9 +22,9 @@ is in one of three states:
 
 - **Bundled** (`themes/bundled.ts`): Foundation and its development fixture, built into the Builder by its own
   `npm run build:packs` from a checkout of this repository.
-- **Published** (`PUBLISHED_THEMES`, `themes/index.ts`): finished themes, each built, signed and offered in the
-  Builder's theme catalogue. `npm run sopack` builds each one's signed `.sopack` and catalogue screenshots into
-  `dist/sopack/<id>/`, as CI does (`.github/workflows/sopack.yml`).
+- **Published** (`PUBLISHED_THEMES`, `themes/index.ts`): finished themes, each built and signed for the Builder's
+  theme catalogue (its index and upload are steps of their own). `npm run sopack` builds each one's signed `.sopack`
+  and catalogue screenshots into `dist/sopack/<id>/`, as CI does (`.github/workflows/sopack.yml`).
 - **In progress** (`IN_PROGRESS_THEMES`, `themes/index.ts`): built and tested here, never published.
 
 ```sh

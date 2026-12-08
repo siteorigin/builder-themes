@@ -235,8 +235,9 @@ into `createPack` the way Foundation's is:
    - **what is under the bar and why**, and what was sent back;
    - the gates with their dates;
    - how to try it: the showcase, the release in `dist/packs/<id>/`, and the catalogue screenshots in
-     `dist/sopack/<id>/screenshots/`. The app installs a published theme from the catalogue, once CI has signed it
-     with SiteOrigin's release key (`AGENTS.md`, "Publishing a theme");
+     `dist/sopack/<id>/screenshots/`. The app installs a published theme from the catalogue once CI has signed it
+     with SiteOrigin's release key and it is in the catalogue's index and uploaded, which are steps of their own
+     (`AGENTS.md`, "Publishing a theme");
    - the pull request is the author's to open, into `develop`. Offer to open it.
 
 ## Rules

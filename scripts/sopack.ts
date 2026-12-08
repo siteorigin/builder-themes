@@ -29,8 +29,9 @@
  * `--sign-only` step.
  */
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { basename, join, resolve } from 'node:path';
+import { basename, isAbsolute, join, relative, resolve } from 'node:path';
 import { PACK_MANIFEST, type AuthoredPack } from '@catalogue/pack';
 import { FOUNDATION_PACK, PUBLISHED_THEMES } from '../themes/index';
 import { stageRelease } from '../shared/build';
@@ -62,11 +63,22 @@ if (buildOnly && signOnly) throw new Error('Pass --build-only or --sign-only, no
 if (smoke && only) throw new Error('--smoke packs its own theme: leave --only out.');
 const work = join(root, '.tmp', smoke ? 'sopack-smoke-work' : 'sopack');
 const out = resolve(root, opt('out') ?? (smoke ? join('.tmp', 'sopack-smoke') : join('dist', 'sopack')));
+// Each theme's folder in `out` is replaced whole: inside the repository, only somewhere built output goes.
+const within = (dir: string, path: string) => {
+  const r = relative(dir, path);
+  return !r.startsWith('..') && !isAbsolute(r);
+};
+const builtOutput = within(join(root, 'dist'), out) || within(join(root, '.tmp'), out);
+if ((within(root, out) && !builtOutput) || within(work, out) || within(out, work))
+  throw new Error(`--out ${out} would overwrite this repository's own files or the build's working folder: name a folder under dist/ or .tmp/ (not .tmp itself), or outside the repository.`);
 const github = !!process.env.GITHUB_ACTIONS;
+const requireProduction = flag('require-production');
 
 const themes: AuthoredPack[] = smoke ? [smokeTheme(FOUNDATION_PACK)] : PUBLISHED_THEMES.filter((t) => !only || t.id === only);
 if (only && !themes.length) throw new Error(`No published theme has the ID "${only}" (PUBLISHED_THEMES, themes/index.ts).`);
 if (!themes.length) {
+  // A run meant to sign releases for publishing that signs nothing is not a success.
+  if (requireProduction) throw new Error('No theme is published yet (PUBLISHED_THEMES in themes/index.ts is empty): there is nothing to sign with the release key.');
   console.log('No theme is published yet (PUBLISHED_THEMES in themes/index.ts is empty): nothing to pack. `npm run sopack -- --smoke` runs the whole path on a stand-in.');
   process.exit(0);
 }
@@ -74,7 +86,7 @@ if (!themes.length) {
 // The key is settled before anything is built, so a key that is set up wrong fails at once.
 const key: SigningKey | null = buildOnly
   ? null
-  : signingKey({ privateKeyPem: opt('key-file') ? readFileSync(opt('key-file')!, 'utf8') : keyFromEnv, keyId: opt('key-id'), requireProduction: flag('require-production') });
+  : signingKey({ privateKeyPem: opt('key-file') ? readFileSync(opt('key-file')!, 'utf8') : keyFromEnv, keyId: opt('key-id'), requireProduction });
 if (key && !key.production) {
   const say = `Signed with this repository's test key (${key.keyId}), not SiteOrigin's release key: the output is not publishable.`;
   console.warn(github ? `::warning title=Test key::${say}` : `⚠ ${say}`);
@@ -85,9 +97,17 @@ interface Built {
   id: string;
   name: string;
   version: string;
-  /** The release folders: one, or two to compare. */
-  passes: string[];
+  /** How many times the release was built: once, or twice to compare (`pass-<n>/<id>/`). */
+  passes: number;
+  /** What it was built from, which the signing step must still be at. */
+  source: Source;
   screenshots: CatalogueScreenshot[];
+}
+
+interface Source {
+  commit: string | null;
+  dirty: boolean;
+  builder: string | null;
 }
 
 const git = (...a: string[]) => {
@@ -97,28 +117,60 @@ const git = (...a: string[]) => {
     return null;
   }
 };
+const source = (): Source => ({ commit: git('rev-parse', 'HEAD'), dirty: git('status', '--porcelain') !== '', builder: git('-C', 'builder', 'rev-parse', 'HEAD') });
+const passDir = (dir: string, n: number, id: string) => join(dir, `pass-${n}`, id);
+
+/**
+ * Run `fn` with the clock set to noon (UTC) on the day of the commit being built, moving on in real time from there, so
+ * anything a release draws from the date (a `{year}` in a copyright line) is the commit's, and two builds of one commit
+ * agree whenever they run. Only what reads the time of day is moved: how long things take is measured as before.
+ */
+async function atCommitTime<T>(fn: () => Promise<T>): Promise<T> {
+  const seconds = Number(git('log', '-1', '--format=%ct', 'HEAD'));
+  if (!seconds) return fn();
+  const RealDate = Date;
+  const offset = (Math.floor(seconds / 86400) * 86400 + 43200) * 1000 - RealDate.now();
+  class CommitDate extends RealDate {
+    constructor(...args: unknown[]) {
+      if (args.length) super(...(args as [number]));
+      else super(RealDate.now() + offset);
+    }
+    static override now() {
+      return RealDate.now() + offset;
+    }
+  }
+  globalThis.Date = CommitDate as DateConstructor;
+  try {
+    return await fn();
+  } finally {
+    globalThis.Date = RealDate;
+  }
+}
 
 /** Build `theme`'s release (twice, with `--reproducible`) and its screenshots into `.tmp/sopack/<id>/`. */
 async function build(theme: AuthoredPack, browser: import('playwright').Browser): Promise<void> {
   // What the Builder's own release build checks, and the components and layouts it asks a site's theme for.
+  const dir = join(work, theme.id);
+  // An earlier build is gone before anything else, so a build that fails leaves nothing behind to sign.
+  rmSync(dir, { recursive: true, force: true });
   const problems = [...(await releaseProblems(theme, root)), ...(await siteThemeProblems(theme))];
   if (problems.length) throw new Error(`not ready to publish:\n    ${problems.join('\n    ')}`);
-  const dir = join(work, theme.id);
-  rmSync(dir, { recursive: true, force: true });
-  const passes: string[] = [];
-  let first: Awaited<ReturnType<typeof stageRelease>> | undefined;
-  for (let n = 1; n <= (reproducible ? 2 : 1); n++) {
-    // Each pass draws every thumbnail afresh: a cached one would hide a renderer that draws differently each time.
-    const release = join(dir, `pass-${n}`, theme.id);
-    const staged = await stageRelease(theme, root, release, { require: true, cache: join(dir, `pass-${n}-previews`) });
-    first ??= staged;
-    passes.push(release);
-    console.log(`  ${theme.id} pass ${n}: ${staged.previews} previews, digest ${staged.digest.slice(0, 12)}`);
-  }
-  const { catalogueScreenshots } = await import('./catalogue-screenshots');
-  const screenshots = await catalogueScreenshots(first!.release, dir, browser);
-  const { pack } = first!.release;
-  writeFileSync(join(dir, 'build.json'), JSON.stringify({ id: pack.id, name: pack.name, version: pack.version, passes, screenshots } satisfies Built, null, 2) + '\n');
+  const from = source();
+  const passes = reproducible ? 2 : 1;
+  const { first, screenshots } = await atCommitTime(async () => {
+    let first: Awaited<ReturnType<typeof stageRelease>> | undefined;
+    for (let n = 1; n <= passes; n++) {
+      // Each pass draws every thumbnail afresh: a cached one would hide a renderer that draws differently each time.
+      const staged = await stageRelease(theme, root, passDir(dir, n, theme.id), { require: true, cache: join(dir, `pass-${n}-previews`) });
+      first ??= staged;
+      console.log(`  ${theme.id} pass ${n}: ${staged.previews} previews, digest ${staged.digest.slice(0, 12)}`);
+    }
+    const { catalogueScreenshots } = await import('./catalogue-screenshots');
+    return { first: first!, screenshots: await catalogueScreenshots(first!.release, dir, browser) };
+  });
+  const { pack } = first.release;
+  const built: Built = { id: pack.id, name: pack.name, version: pack.version, passes, source: from, screenshots };
+  writeFileSync(join(dir, 'build.json'), JSON.stringify(built, null, 2) + '\n');
 }
 
 /** Sign, pack and install-check what `build` left for `theme`, and write its output folder. */
@@ -126,10 +178,22 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
   const dir = join(work, theme.id);
   if (!existsSync(join(dir, 'build.json'))) throw new Error(`nothing built in ${dir}: run --build-only first.`);
   const built = JSON.parse(readFileSync(join(dir, 'build.json'), 'utf8')) as Built;
-  if (built.id !== theme.id) throw new Error(`${dir}/build.json is ${built.id}'s.`);
-  if (reproducible && built.passes.length < 2) throw new Error('it was built once, so there is nothing to compare: build it with --build-only --reproducible.');
+  if (built.id !== theme.id || (built.passes !== 1 && built.passes !== 2)) throw new Error(`${dir}/build.json is not a build of ${theme.id}: build it again.`);
+  // The release is signed for what it was built from, which must be what is checked out now; with the release key, a
+  // commit with no changes on top.
+  const now = source();
+  const at = (s: Source) => `${s.commit ?? 'an unknown commit'}${s.dirty ? ' with changes' : ''} (builder ${s.builder ?? 'unknown'})`;
+  if (built.source.commit !== now.commit || built.source.builder !== now.builder || built.source.dirty !== now.dirty)
+    throw new Error(`it was built from ${at(built.source)}, and this is ${at(now)}: build it again here.`);
+  if (key.production && (now.dirty || !now.commit)) throw new Error(`the release key signs only a clean commit, and this is ${at(now)}.`);
+  if (reproducible && built.passes < 2) throw new Error('it was built once, so there is nothing to compare: build it with --build-only --reproducible.');
+  for (const s of built.screenshots) {
+    const png = readFileSync(join(dir, s.path));
+    if (createHash('sha256').update(png).digest('hex') !== s.sha256) throw new Error(`${s.path} changed after it was taken: build it again.`);
+  }
   const packs: { packed: Packed; dir: string }[] = [];
-  for (const release of built.passes) {
+  for (let n = 1; n <= built.passes; n++) {
+    const release = passDir(dir, n, built.id);
     const packed = await packRelease(release, built.id, key);
     const file = `${release}.sopack`;
     writeFileSync(file, packed.archive);
@@ -144,7 +208,7 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
   const manifest = JSON.parse(readFileSync(join(release, PACK_MANIFEST), 'utf8')) as { format: number; schemaVersion: number };
   const archive = `${built.id}-${built.version}.sopack`;
   // Written beside the output, and put in place whole only once every file is there.
-  const stage = join(out, '.staging', built.id);
+  const stage = join(out, `.staging-${process.pid}`, built.id);
   rmSync(stage, { recursive: true, force: true });
   mkdirSync(join(stage, 'screenshots'), { recursive: true });
   writeFileSync(join(stage, archive), packed.archive);
@@ -161,13 +225,22 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
     keyId: key.keyId,
     publishable: key.production,
     reproducible: packs.length === 2,
-    source: { commit: git('rev-parse', 'HEAD'), dirty: git('status', '--porcelain') !== '', builder: git('-C', 'builder', 'rev-parse', 'HEAD') },
+    source: built.source,
     screenshots: built.screenshots
   };
   writeFileSync(join(stage, 'release.json'), JSON.stringify(record, null, 2) + '\n');
-  rmSync(join(out, built.id), { recursive: true, force: true });
-  renameSync(stage, join(out, built.id));
-  rmSync(join(out, '.staging'), { recursive: true, force: true });
+  // The previous output is set aside, not removed, until the new one is in place.
+  const dest = join(out, built.id);
+  const aside = join(out, `.staging-${process.pid}`, `${built.id}.previous`);
+  const had = existsSync(dest);
+  if (had) renameSync(dest, aside);
+  try {
+    renameSync(stage, dest);
+  } catch (e) {
+    if (had) renameSync(aside, dest);
+    throw e;
+  }
+  rmSync(join(out, `.staging-${process.pid}`), { recursive: true, force: true });
   return `${built.id} ${built.version}: ${basename(archive)}, ${packed.archive.length} bytes, sha256 ${packed.sha256.slice(0, 12)}, manifest ${packed.manifestDigest.slice(0, 12)}, signed with ${key.keyId}${key.production ? '' : ' (not publishable)'}${packs.length === 2 ? ', the same bytes built twice' : ''} → ${join(out, built.id)}`;
 }
 

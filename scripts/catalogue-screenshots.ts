@@ -41,16 +41,24 @@ export function catalogueKit(pack: Awaited<ReturnType<typeof releaseOf>>['pack']
 
 /** Photograph `release`'s catalogue screenshots into `<out>/screenshots/`. */
 export async function catalogueScreenshots(release: Awaited<ReturnType<typeof releaseOf>>, out: string, browser: Browser): Promise<CatalogueScreenshot[]> {
-  const { pack, files, bytes } = release;
-  const kit = catalogueKit(pack);
+  const kit = catalogueKit(release.pack);
+  const { pack } = release;
+  // The release is the registered theme of its name while the site is made and generated, as when it is installed.
   const previous = listThemes();
   registerPacks([...previous.filter((t) => t.id !== pack.id), pack]);
-  let project;
   try {
-    project = starterProject(pack.id, kit.id);
+    return await photograph(release, kit, out, browser);
   } finally {
     registerPacks(previous);
   }
+}
+
+/** The layout's site icons and web manifest, which are the site's, not the theme's. */
+const SITE_FILES = /^\/(favicon\.(ico|png|svg)|apple-touch-icon(-[\w-]+)?\.png|(site\.)?(manifest\.json|webmanifest)|manifest\.webmanifest)$/;
+
+async function photograph(release: Awaited<ReturnType<typeof releaseOf>>, kit: { id: string; name: string }, out: string, browser: Browser): Promise<CatalogueScreenshot[]> {
+  const { pack, files, bytes } = release;
+  const project = starterProject(pack.id, kit.id);
   const home = project.cases.find((c) => project.state.pages[c.pageId].route === '/');
   if (!home) throw new Error(`${pack.id}'s ${kit.name} site kit has no home page.`);
   const rendered = await renderCases({ state: project.state, cases: [home] }, { shell: true });
@@ -87,8 +95,7 @@ export async function catalogueScreenshots(release: Awaited<ReturnType<typeof re
           if (font) return route.fulfill({ contentType: 'font/woff2', path: font });
           const image = images.get(posix.basename(url.pathname));
           if (image) return route.fulfill({ contentType: 'image/webp', body: image });
-          // The layout's site icons and manifest are not part of the theme.
-          if (!/^\/(favicon|apple-touch-icon|manifest)/.test(url.pathname)) missing.add(url.pathname);
+          if (!SITE_FILES.test(url.pathname)) missing.add(url.pathname);
           return route.abort();
         });
         await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
