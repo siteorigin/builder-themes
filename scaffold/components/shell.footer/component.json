@@ -132,9 +132,8 @@
 			"fields": {
 				"label": {
 					"type": "string",
-					"label": "Label",
-					"default": "hello@example.com",
-					"sampleDefault": true
+					"label": "Text shown",
+					"default": ""
 				},
 				"link": {
 					"type": "link",
@@ -213,7 +212,7 @@
 			"fields": {
 				"icon": {
 					"type": "icon",
-					"label": "Mark",
+					"label": "Platform",
 					"default": "instagram",
 					"required": true
 				},

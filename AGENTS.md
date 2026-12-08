@@ -106,8 +106,9 @@ docs/
 So that any theme's component renders on any theme's site, `shared/core-contract.ts` fixes what every theme provides
 and what every component may rely on:
 
-- **Core tokens** (`CORE_TOKEN_IDS`, the Builder's list in `catalogue/pack.ts`): the 49 tokens Foundation defines,
-  from `color.background` to `shadow.lg`. Every theme defines all of them; it may define more.
+- **Core tokens** (`CORE_TOKEN_IDS`): the Builder's list in `catalogue/pack.ts` (49 tokens, from `color.background`
+  to `shadow.lg`) and the site grid's `grid.columns` and `grid.gutter` (`SITE_GRID_TOKEN_IDS`, until the Builder lists
+  them), all of which Foundation defines. Every theme defines all of them; it may define more.
 - **Core classes** (`CORE_CLASSES`): the classes every theme's base stylesheet styles: buttons (`so-btn`,
   `so-btn--primary|secondary|light|text`), links (`so-link`, `so-plain-link`, `so-link__icon*`, `so-card-link`),
   section hooks (`so-section`, `so-surface`, `so-container`, `so-divider`), rich text (`so-rich*`), state and

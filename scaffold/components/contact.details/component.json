@@ -86,8 +86,7 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "hello@example.com",
-					"sampleDefault": true
+					"default": ""
 				},
 				"link": {
 					"type": "link",
