@@ -39,13 +39,18 @@ what it is made of.
 
 **At a gate**, commit first, then show the author what they are approving (the files' paths, the images read into the
 conversation, the open questions) and ask with `AskUserQuestion`: **Approve**, **Change** (their notes), or **Stop
-here**. Never approve on the author's behalf, and never pass a gate on silence. Changes go round the stage again and
-come back to the gate. An approval is recorded in the brief's Progress section with the date and the commit it
+here**. Never approve on the author's behalf, and never pass a gate on silence. **Change** notes, at any gate, go
+through [references/owner-review.md](references/owner-review.md): written up into `themes/<id>/REVIEW.md` (their meaning kept, their wording cleaned), split
+into observations, traced to their source, grouped by cause, routed to the gate whose decision they change, settled
+by reference synthesis where nothing settles them yet, and written as design decisions where they govern. The work goes round the stage
+it belongs to and comes back to the gate with the round's findings table. An approval is recorded in the brief's Progress section with the date and the commit it
 approved.
 
 **An approval covers what it showed.** Later work that changes what a gate approved reopens it: the brief after A1
 (`themes/<id>/BRIEF.md`'s sections above Progress; edits to Progress itself do not count), the foundations after A2 (`tokens.ts`, `base.css.ts`,
-`fonts.ts`, `contrast.ts`, `pack.ts`, the motion default), the theme after B. Check with `git diff <approved
+`fonts.ts`, `contrast.ts`, `pack.ts`, the motion default, and the usage map in `REVIEW.md`'s Decisions), the theme after B.
+The design loop may change an approved file when a finding needs it, but never quietly: it records the change in the
+run ledger as reopening the gate, and the next gate shows it first. Check with `git diff <approved
 commit>..HEAD -- <those files>` before each later gate: a changed brief or foundations go back in front of the author
 at the next gate (the new sheet beside the approved one), and any change after Gate B goes back to Gate B before the
 handover.
@@ -118,7 +123,9 @@ to say whether a capture keeps it.
    shape, motion, imagery, voice), a named structural move for every component family (the families are the prefixes
    in Foundation's `components/order.json`), the theme's own new components, its kits, and how it differs from every
    theme in `docs/THEMES.md`. Moves follow DESIGN.md §4 and House taste (§2): conventional structures made the
-   theme's own by one strong move, never novelty for its own sake.
+   theme's own by one strong move, never novelty for its own sake. Say what each recurring element is for and when it
+   appears: a label over a heading, an action in the masthead, a note beside running text, a quote. An element the
+   brief cannot give a job to is left out.
 3. **Check it against the other themes.** One Codex call (`references/codex.md`, "Overlap") with `docs/THEMES.md` and
    the brief, which flags every overlap by theme and family. Revise every `high` overlap, then check once more.
    Anything still flagged goes to the gate as an open question, not hidden.
@@ -145,8 +152,20 @@ to say whether a capture keeps it.
    Foundation's sheet beside it (`npm run foundations -- --theme foundation`) so a theme that is Foundation in other
    colours is caught now. Fix what holds, then draw the sheet again: the author approves the sheet of the committed
    foundations, never one drawn before the last fix.
-4. `npm run build:fast -- --only <id>` and `npx vitest run tests/portability.test.ts tests/content.test.ts`.
-5. **Gate A2.** Show the sheet, the focus captures and the contrast summary. On approval, record it and commit.
+4. **The usage map** (`references/foundations.md`, "The usage map"): write `themes/<id>/REVIEW.md` from
+   `references/review-template.md` with its first Decisions, which value each role uses and what the reader gains:
+   the rhythm tier between items, sections and the major break; the measure of each text role in characters; how a
+   heading pairs with its standfirst; the size of each role; where hairlines are drawn. Each sits inside DESIGN.md
+   §3's ranges or the range a reference synthesis found (`references/owner-review.md`, step 4), or says why it
+   departs.
+5. **The page slice**: `npm run showcase -- --theme <id>` renders the scaffold's plain components on the new
+   foundations under the site's header and footer, so values are seen together, not as specimens. Measure it with
+   `node scripts/measure.mjs http://localhost:4173/ --width <w>` at 1280, 768 and 360 and fix every break of the usage
+   map before the gate.
+6. `npm run build:fast -- --only <id>` and `npx vitest run tests/portability.test.ts tests/content.test.ts`.
+7. **Gate A2.** Show the sheet, the focus captures, the contrast summary, the usage map and the page slice (its
+   address and the measurements). The author approves the values and how they are used together. On approval, record
+   it and commit.
 
 ## Stage 4: components
 
@@ -215,10 +234,17 @@ into `createPack` the way Foundation's is:
 2. `npm run showcase -- --theme <id>` (served at http://localhost:4173: every component under the site header and
    footer) and `npm run capture -- --starter <kit> --theme <id>` for every kit (its pages, without the header and
    footer). Collection entries and archives are not captured by either yet: list the collection layouts as unseen.
-3. **Gate B.** Show the showcase address, the kit captures, the score tree from the theme run (written into
-   Progress), everything under the bar, sent back or unjudged, with reasons, and any change to the brief or the
-   foundations since their gates. Changes go to the stage they belong to (a token to foundations, a section to
-   components, a page to content) and come back here.
+3. **Gate B.** Start every kit as a live preview (`npm run showcase -- --theme <id> --starter <kit> --watch --port
+   <n>`, one port each) beside the showcase, so the author clicks through the real sites and sees each fix land. Show
+   those addresses, the score tree from the theme run (written into Progress), everything under the bar, sent back or
+   unjudged, with reasons. Any change to the brief, the foundations or the usage map since their gates comes first,
+   beside what was approved. Before showing, read every kit's home page top to bottom as a list of ground, alignment
+   and heading size, and bring each to the usage map's Composition line, as the author will read it.
+4. **Owner review.** The author's **Change** notes go through
+   [references/owner-review.md](references/owner-review.md). A finding that changes the brief or the usage map is
+   settled there and the gate it belongs to is reopened; the rest are fixed at the layer that owns them, measured on
+   every kit and the showcase, and brought back to Gate B with the round's findings table. A note is never fixed only
+   where it was seen.
 
 ## Stage 7: handover
 
