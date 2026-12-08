@@ -164,8 +164,10 @@ to say whether a capture keeps it.
    map before the gate.
 6. `npm run build:fast -- --only <id>` and `npx vitest run tests/portability.test.ts tests/content.test.ts`.
 7. **Gate A2.** Show the sheet, the focus captures, the contrast summary, the usage map and the page slice (its
-   address and the measurements). The author approves the values and how they are used together. On approval, record
-   it and commit.
+   address and the measurements). The author approves the values and how they are used together. A value that changes
+   what the author sees (a size, a measure, a gap) is shown as page slices on a real page at 1280 and 390, beside the
+   approved value when it revises one, never as numbers alone: the author judges what they can see. On approval, record it and
+   commit.
 
 ## Stage 4: components
 
