@@ -121,7 +121,7 @@
 				</div>
 			{/if}
 		</div>
-		<div class="footer__newsletter">{@render slot_newsletter?.()}</div>
+		{@render slot_newsletter?.()}
 		<div class="footer__bottom">
 			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
 			{#if has(legal)}
@@ -319,19 +319,16 @@
 		color: color-mix(in srgb, currentColor 72%, transparent);
 	}
 
-	/* The sign-up: a card of its own across the footer, between the links and the small print. A light card on the dark
-	   footer draws its focus rings and links in its own ink, not the footer's light ink, which would vanish on it. */
-	.footer__newsletter {
+	/* The sign-up, the Signup form in the Newsletter sign-up slot: a card of its own across the footer, between the links
+	   and the small print, spaced by itself so the footer is as it was without one. A light card on the dark footer
+	   draws its focus rings and links in its own ink, not the footer's light ink, which would vanish on it. */
+	:where(.footer__inner) :global(.so-form) {
 		margin-block-start: var(--so-space-2xl);
 	}
-	/* Nothing in the slot: no gap where it would be. */
-	.footer__newsletter:where(:empty) {
-		display: none;
-	}
-	:where(.footer--layout-minimal) .footer__newsletter {
+	:where(.footer--layout-minimal .footer__inner) :global(.so-form) {
 		margin-block-start: var(--so-space-xl);
 	}
-	:where(.footer__newsletter) :global(.so-form:where(:not(.so-form--tone-inverse))) {
+	:where(.footer__inner) :global(.so-form:where(:not(.so-form--tone-inverse))) {
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;
@@ -393,7 +390,7 @@
 			justify-content: start;
 			row-gap: 0;
 		}
-		.footer__newsletter,
+		:where(.footer__inner) :global(.so-form),
 		.footer__bottom {
 			margin-block-start: var(--so-space-xl);
 		}
@@ -492,7 +489,7 @@
 	/* Printed, the footer keeps who the publisher is, how to reach them and the copyright. Its page, social and legal
 	   links only lead around the site, which a sheet of paper cannot, and its sign-up can't be sent from one. */
 	@media print {
-		.footer__newsletter,
+		:where(.footer__inner) :global(.so-form),
 		.footer__social,
 		.footer__explore,
 		.footer__legal {
