@@ -48,8 +48,7 @@
 				"radius",
 				"paddingBlock",
 				"paddingInline",
-				"maxWidth",
-				"columnSpan"
+				"maxWidth"
 			]
 		},
 		"secondary": {
@@ -63,8 +62,7 @@
 				"radius",
 				"paddingBlock",
 				"paddingInline",
-				"maxWidth",
-				"columnSpan"
+				"maxWidth"
 			]
 		}
 	},

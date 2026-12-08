@@ -201,8 +201,13 @@ describe("Foundation's splits on the site grid", () => {
 
   it('lets a site owner size the columns of Content with image and Split layout', () => {
     const controls = (id: string, part: string) => component(id).parts?.[part]?.styleControls ?? [];
-    for (const [id, part] of [['content.media', 'content'], ['content.media', 'frame'], ['layout.split', 'primary'], ['layout.split', 'secondary']])
-      expect(controls(id, part), `${id} ${part}`).toEqual(expect.arrayContaining(['maxWidth', 'columnSpan']));
+    for (const part of ['content', 'frame']) expect(controls('content.media', part), part).toEqual(expect.arrayContaining(['maxWidth', 'columnSpan']));
+    // Split layout's proportions are its column spans; a span of a column's own could wrap a pinned column above the
+    // other. Each column takes a width cap inside its share.
+    for (const part of ['primary', 'secondary']) {
+      expect(controls('layout.split', part), part).toContain('maxWidth');
+      expect(controls('layout.split', part), part).not.toContain('columnSpan');
+    }
     expect(controls('content.media', 'media')).toContain('aspectRatio');
     expect(component('content.media').source).toContain("class={['media__content', so_o?.content]}");
     expect(component('content.media').source).toContain("class={['media__frame', so_o?.frame]}");
