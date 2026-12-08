@@ -291,16 +291,17 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   --so-btn-bg: var(--so-surface-ink, var(--so-color-text)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-background));
   --so-btn-bg-hover: var(--so-surface-ink-hover, color-mix(in srgb, var(--so-color-text) 82%, var(--so-color-background)));
 }
-:is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
+:is(a, button).so-btn--primary:where(:not(:disabled, [aria-disabled='true'])):hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
 /* Pressed, the button keeps its colours, whatever they were set to, and takes an inner stroke in its label's colour:
-   feedback without movement or a contrast drop. */
-:is(a, button).so-btn--primary:active { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--so-btn-fg, currentColor) 70%, transparent); }
+   feedback without movement or a contrast drop. A disabled button takes neither this nor the hover. */
+:is(a, button).so-btn--primary:where(:not(:disabled, [aria-disabled='true'])):active { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--so-btn-fg, currentColor) 70%, transparent); }
 /* Strong enough to read as the button's edge (about 3:1 against the page), quieter than the label. */
 .so-btn--secondary { border-color: color-mix(in srgb, currentColor 64%, transparent); }
-/* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. */
-:is(a, button).so-btn--secondary:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); }
+/* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. A disabled
+   button (Sold out) takes neither this nor the press below. */
+:is(a, button).so-btn--secondary:where(:not(:disabled, [aria-disabled='true'])):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); }
 /* Pressed, the secondary button deepens its tint and keeps the solid edge. */
-:is(a, button).so-btn--secondary:active { border-color: currentColor; background: color-mix(in srgb, currentColor 12%, var(--so-btn-bg, transparent)); }
+:is(a, button).so-btn--secondary:where(:not(:disabled, [aria-disabled='true'])):active { border-color: currentColor; background: color-mix(in srgb, currentColor 12%, var(--so-btn-bg, transparent)); }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */

@@ -1,0 +1,901 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "The complete archive of the Review, from the first issue on",
+			"heading": "Every issue we have published since the spring of 2023, with every essay, dispatch and letter inside it",
+			"lead": "Fourteen issues so far, each built around one subject and each between six and nine essays long. The newest is first. Subscribers can read every back issue in full; everyone else can read the first essay of each one, and the letters, for free.",
+			"items": [
+				{
+					"id": "a",
+					"number": "14",
+					"date": "Winter 2026, published 4 December",
+					"title": "Crossings: bridges, ferries, tunnels and the people who keep a divided city joined together",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issues/14"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "What the river keeps: a year on the lower Wye with the people who mend its banks"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Eleven nights on the Orchard Street bridge"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Nine Bridges"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Tomas Lindqvist",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Reading Rooms"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "A correction to Issue 13, and three letters about bus fares"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "The editors",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "b",
+					"number": "13",
+					"date": "Autumn 2026",
+					"title": "Departures",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The Last Ferry"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Hannah Okafor",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Night buses"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"one-issue": {
+		"props": {
+			"eyebrow": "Current issue",
+			"heading": "Issue 14 is out now",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"number": "14",
+					"date": "Winter 2026",
+					"title": "Crossings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issues/14"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "What the river keeps",
+										"link": {
+											"type": "url",
+											"target": "https://example.com/essays/river"
+										}
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Eleven nights on the Orchard Street bridge",
+										"link": {
+											"type": "url",
+											"target": "https://example.com/essays/bridge"
+										}
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Nine Bridges"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Tomas Lindqvist",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Reading Rooms"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"newsletter": {
+		"props": {
+			"eyebrow": "Fieldnotes",
+			"heading": "Past letters",
+			"lead": "A letter every Sunday on gardening and the weather. The newest are first.",
+			"items": [
+				{
+					"id": "a",
+					"number": "212",
+					"date": "6 December",
+					"title": "The first hard frost",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/212"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "What to do with the dahlias now"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ines Marlow",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "A reader asks about leaf mold"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ines Marlow",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "b",
+					"number": "211",
+					"date": "29 November",
+					"title": "Bare-root season",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/211"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Planting a hedge in a weekend"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ines Marlow",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Rain gauge, November"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ines Marlow",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "c",
+					"number": "210",
+					"date": "22 November",
+					"title": "Leaves",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/210"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Leaf mold in two winters"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ines Marlow",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "d",
+					"number": "209",
+					"date": "15 November",
+					"title": "Garlic, at last",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/209"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Which cloves to plant"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ines Marlow",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "A frost table for the month"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ines Marlow",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"newsletter-columns": {
+		"props": {
+			"eyebrow": "Fieldnotes",
+			"heading": "This month’s letters",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"number": "212",
+					"date": "6 December",
+					"title": "The first hard frost",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/212"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "What to do with the dahlias now"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ines Marlow",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "A reader asks about leaf mold"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ines Marlow",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "b",
+					"number": "211",
+					"date": "29 November",
+					"title": "Bare-root season",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/211"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Planting a hedge in a weekend"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ines Marlow",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "c",
+					"number": "210",
+					"date": "22 November",
+					"title": "Leaves",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/210"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Leaf mold in two winters"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ines Marlow",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "d",
+					"number": "209",
+					"date": "15 November",
+					"title": "Garlic, at last",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/209"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Which cloves to plant"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ines Marlow",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"no-contents": {
+		"props": {
+			"heading": "Back issues",
+			"eyebrow": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"number": "14",
+					"date": "Winter 2026",
+					"title": "Crossings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issues/14"
+					},
+					"contents": []
+				},
+				{
+					"id": "b",
+					"number": "13",
+					"date": "Autumn 2026",
+					"title": "Departures",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issues/13"
+					},
+					"contents": []
+				},
+				{
+					"id": "c",
+					"number": "12",
+					"date": "Summer 2026",
+					"title": "Common ground",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issues/12"
+					},
+					"contents": []
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"short-title": {
+		"props": {
+			"heading": "Special issues",
+			"eyebrow": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"number": "15",
+					"date": "Spring 2026",
+					"title": "Q",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issues/q"
+					},
+					"contents": []
+				},
+				{
+					"id": "b",
+					"number": "12",
+					"date": "Summer 2026",
+					"title": "Common ground",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issues/12"
+					},
+					"contents": []
+				}
+			]
+		}
+	},
+	"columns-tight-gap": {
+		"props": {
+			"eyebrow": "Fieldnotes",
+			"heading": "This month’s letters",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"number": "212",
+					"date": "6 December",
+					"title": "The first hard frost",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/212"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "What to do with the dahlias now"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ines Marlow",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "A reader asks about leaf mold"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ines Marlow",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "b",
+					"number": "211",
+					"date": "29 November",
+					"title": "Bare-root season",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/211"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Planting a hedge in a weekend"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ines Marlow",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "c",
+					"number": "210",
+					"date": "22 November",
+					"title": "Leaves",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/210"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Leaf mold in two winters"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ines Marlow",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "d",
+					"number": "209",
+					"date": "15 November",
+					"title": "Garlic, at last",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/209"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Which cloves to plant"
+									},
+									{
+										"text": ", "
+									},
+									{
+										"text": "Ines Marlow",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"gap": "12px"
+				}
+			}
+		}
+	},
+	"three-columns-tight-gap": {
+		"props": {
+			"heading": "Back issues",
+			"eyebrow": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"number": "14",
+					"date": "Winter 2026",
+					"title": "Crossings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issues/14"
+					},
+					"contents": []
+				},
+				{
+					"id": "b",
+					"number": "13",
+					"date": "Autumn 2026",
+					"title": "Departures",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issues/13"
+					},
+					"contents": []
+				},
+				{
+					"id": "c",
+					"number": "12",
+					"date": "Summer 2026",
+					"title": "Common ground",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issues/12"
+					},
+					"contents": []
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"gap": "12px"
+				}
+			}
+		}
+	},
+	"two-issues-columns": {
+		"variants": {
+			"layout": "columns"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "issue-14",
+					"number": "14",
+					"date": "Winter 2026",
+					"title": "Crossings",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "What the river keeps, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Eleven nights on the Orchard Street bridge, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Nine Bridges, "
+									},
+									{
+										"text": "Tomas Lindqvist",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Reading Rooms, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "issue-13",
+					"number": "13",
+					"date": "Autumn 2026",
+					"title": "Departures",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The Last Ferry, "
+									},
+									{
+										"text": "Hannah Okafor",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "A signal box at the end of the line, "
+									},
+									{
+										"text": "Tomas Lindqvist",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Night buses, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				}
+			]
+		}
+	}
+}

@@ -34,32 +34,214 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['split__container', so_o?.container]}>
-		<div class={['split__primary', so_o?.primary]}>
+		<div class={['split__primary', so_o?.primary && 'split__primary--styled', so_o?.primary]}>
 			{@render slot_primary?.()}
 		</div>
-		<div class={['split__secondary', so_o?.secondary]}>
-			{@render slot_secondary?.()}
+		<!-- The rail holds Secondary: no box of its own, except pinned beside a rule, where it is what stays in view and
+		     carries the rule in the gutter, so Secondary's own border and fill stay inside its column. -->
+		<div class="split__rail">
+			<div class={['split__secondary', so_o?.secondary]}>
+				{@render slot_secondary?.()}
+			</div>
 		</div>
 	</div>
 </section>
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Broadsheet's split: two columns on one start edge in the proportions chosen, the whole held so its wide column
+	 * never runs past the article measure, so running text in either never runs long. In the unequal proportions the
+	 * narrow column has a role of its own: at the start (Wide right, Wider right) it is the rail for the section's title
+	 * or its facts, beside the article; at the end (Wide left, Wider left) it is the sidebar of notes after it. A column
+	 * rule stands in the gutter only when the author asks for one (Hairline between) and both columns hold something;
+	 * otherwise space parts them. On a phone they stack, Primary first, parted by space.
 	 */
-	:where(.split--tone-default) {
+	.split {
+		--split-measure: min(var(--so-container-reading), 32rem);
+		--split-gap: var(--so-space-2xl);
+		padding-block: var(--so-space-section);
+		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.split--tone-muted) {
+	.split:where(.split--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.split--tone-inverse) {
+	.split:where(.split--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.split__container {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+		gap: var(--split-gap);
+	}
+	/* Each column stacks what it holds with a line's worth of space. */
+	.split__primary,
+	.split__secondary {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		min-width: 0;
+		max-width: var(--split-measure);
+	}
+
+	/* Paragraphs that follow each other in the main column read as one passage, a little closer than the line's worth
+	   that sets off its headings and other blocks. Where the author has set the column's own gap, theirs stands. */
+	:where(.split__primary:not(.split__primary--styled)) > :global(p + p) {
+		margin-block-start: calc(var(--so-space-md) - var(--so-space-lg));
+	}
+
+	/* Stacked on a phone, a column left empty takes no room. From tablet it keeps its place, so the other keeps its side.
+	   (The editor's own copy puts a drop target in an empty column.) */
+	@media (max-width: 767.98px) {
+		.split__primary:where(:empty),
+		.split__secondary:where(:empty) {
+			display: none;
+		}
+	}
+
+	.split__rail {
+		display: contents;
+	}
+
+	/*
+	 * From tablet the columns stand side by side in their proportions, mirrored for the other side. Each column is its
+	 * share of the article measure wide, and the grid is only as wide as the two columns and the gap between them, so
+	 * the article never runs past its measure and the gutter is the gap set (the author's own Column gap included): the
+	 * tracks are flexible, so the grid takes the real gap off before it shares out the rest. Where the page is narrower
+	 * the columns give way together, in their proportions. What the page has left over collects after Secondary, as a
+	 * page's outer margin does.
+	 */
+	@media (min-width: 768px) {
+		.split__container {
+			--split-pn: 1;
+			--split-sn: 1;
+			--split-wide: 1;
+			--split-p: 1fr;
+			--split-s: 1fr;
+			inline-size: fit-content;
+			max-inline-size: 100%;
+			grid-template-columns: minmax(0, var(--split-p)) minmax(0, var(--split-s));
+		}
+		.split__container:where(.split--ratio-wide-left > *) {
+			--split-pn: 2;
+			--split-wide: 2;
+			--split-p: 2fr;
+		}
+		.split__container:where(.split--ratio-wide-right > *) {
+			--split-sn: 2;
+			--split-wide: 2;
+			--split-s: 2fr;
+		}
+		.split__container:where(.split--ratio-wider-left > *) {
+			--split-pn: 3;
+			--split-sn: 2;
+			--split-wide: 3;
+			--split-p: 3fr;
+			--split-s: 2fr;
+		}
+		.split__container:where(.split--ratio-wider-right > *) {
+			--split-pn: 2;
+			--split-sn: 3;
+			--split-wide: 3;
+			--split-p: 2fr;
+			--split-s: 3fr;
+		}
+		/* Each column asks for its share of the measure, which sets the grid's width; it never runs past its track. */
+		.split__primary {
+			inline-size: calc(var(--split-measure) * var(--split-pn) / var(--split-wide));
+			max-inline-size: 100%;
+		}
+		.split__secondary {
+			inline-size: calc(var(--split-measure) * var(--split-sn) / var(--split-wide));
+			max-inline-size: 100%;
+		}
+		.split__primary {
+			grid-column: 1;
+			grid-row: 1;
+		}
+		.split__secondary {
+			grid-column: 2;
+			grid-row: 1;
+		}
+		.split__secondary:where(.split--sticky-pin-secondary *) {
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+			align-self: start;
+		}
+
+		/*
+		 * With a rule between them (and something on both sides), the columns keep their two tracks and the one gutter, the
+		 * author's own Column gap included, and the rule stands in the middle of it. The rule is drawn by a box hung off
+		 * Secondary's start edge that takes the gutter's width from the Columns gap itself (an empty grid whose one gap is
+		 * inherited from the Columns), so it finds the middle of whatever gap is set; the box is moved half its own width
+		 * towards Secondary and the rule is its start edge.
+		 */
+		.split__container:where(.split--divider-line > *):where(:has(> .split__primary:not(:empty)):has(> .split__rail > .split__secondary:not(:empty))) {
+			position: relative;
+		}
+		/* Beside a column that scrolls, the rule runs the height of the taller column, so Secondary's words follow the
+		   Columns' alignment like Primary's. */
+		.split__container:where(.split--divider-line:not(.split--sticky-pin-secondary) > *):where(:has(> .split__primary:not(:empty)):has(> .split__rail > .split__secondary:not(:empty)))::before {
+			content: '';
+			position: absolute;
+			grid-column: 2;
+			grid-row: 1;
+			inset-block: 0;
+			inset-inline-end: 100%;
+			display: grid;
+			grid-template-columns: 0 0;
+			column-gap: inherit;
+			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+			translate: 50% 0;
+		}
+		/* Pinned, the rail is what stays in view: it holds Secondary, hangs the rule off its start edge the height of
+		   Secondary, and travels with it. */
+		.split__rail:where(.split--divider-line.split--sticky-pin-secondary > .split__container:has(> .split__primary:not(:empty)) > *):where(:has(> .split__secondary:not(:empty))) {
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+			display: block;
+			grid-column: 2;
+			grid-row: 1;
+			align-self: start;
+			min-width: 0;
+			column-gap: inherit;
+		}
+		.split__rail:where(.split--divider-line.split--sticky-pin-secondary > .split__container:has(> .split__primary:not(:empty)) > *):where(:has(> .split__secondary:not(:empty)))::before {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline-end: 100%;
+			display: grid;
+			grid-template-columns: 0 0;
+			column-gap: inherit;
+			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+			translate: 50% 0;
+		}
+		.split__secondary:where(.split--divider-line.split--sticky-pin-secondary > .split__container:has(> .split__primary:not(:empty)) > .split__rail > *):where(:not(:empty)) {
+			position: static;
+		}
+		/* Right to left, Secondary is on the other side, so the rule's box moves the other way. */
+		.split__container:where(:dir(rtl))::before,
+		.split__rail:where(:dir(rtl))::before {
+			translate: -50% 0;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.split {
+			--split-gap: var(--so-space-3xl);
+		}
+	}
+
+	/* Printed, the pinned column takes its place after the other. */
+	@media print {
+		.split__secondary:where(.split--sticky-pin-secondary *),
+		.split__rail:where(.split--sticky-pin-secondary *) {
+			position: static;
+		}
 	}
 </style>

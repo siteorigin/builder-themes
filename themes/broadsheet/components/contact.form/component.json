@@ -21,14 +21,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
+			"default": "Letters",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Send us a message",
-			"group": "Text"
+			"default": "Send a letter to the editors",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what to include in a message and how soon you reply.",
+			"default": "We print a few letters in every issue, edited for length, with the writer’s name and town. Tips and corrections get a reply within a week.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -230,15 +231,15 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Phone",
-					"name": "phone",
-					"type": "tel",
+					"label": "Town",
+					"name": "town",
+					"type": "text",
 					"required": false,
 					"placeholder": ""
 				},
 				{
 					"id": "item-4",
-					"label": "Message",
+					"label": "Your letter",
 					"name": "message",
 					"type": "textarea",
 					"required": true,

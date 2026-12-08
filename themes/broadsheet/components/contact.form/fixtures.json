@@ -8,15 +8,74 @@
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "Name", "name": "name", "type": "text", "required": true, "placeholder": "" },
-				{ "id": "field-2", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "name@example.com" },
-				{ "id": "field-3", "label": "Phone", "name": "phone", "type": "tel", "required": false, "placeholder": "" },
-				{ "id": "field-4", "label": "Website", "name": "website", "type": "url", "required": false, "placeholder": "https://" },
-				{ "id": "field-5", "label": "A number", "name": "number", "type": "number", "required": false, "placeholder": "" },
-				{ "id": "field-6", "label": "A date", "name": "date", "type": "date", "required": false, "placeholder": "" },
-				{ "id": "field-7", "label": "A time", "name": "time", "type": "time", "required": false, "placeholder": "" },
-				{ "id": "field-8", "label": "Message", "name": "message", "type": "textarea", "required": true, "placeholder": "A placeholder in the long text field" }
-			]
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-4",
+					"label": "Your website",
+					"name": "website",
+					"type": "url",
+					"required": false,
+					"placeholder": "https://"
+				},
+				{
+					"id": "field-5",
+					"label": "Copies wanted",
+					"name": "number",
+					"type": "number",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-6",
+					"label": "Date of the reading",
+					"name": "date",
+					"type": "date",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-7",
+					"label": "Arrival time",
+					"name": "time",
+					"type": "time",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-8",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": "What you would like to ask the editors"
+				}
+			],
+			"eyebrow": "Readings",
+			"heading": "Book copies for a reading",
+			"lead": "Tell us how many copies of the issue you need and when the reading is. We reply within two working days."
 		}
 	},
 	"choices-and-files": {
@@ -25,45 +84,107 @@
 			"fields": [
 				{
 					"id": "field-1",
-					"label": "A single choice",
-					"name": "single-choice",
+					"label": "Which section is it for?",
+					"name": "section",
 					"type": "choice",
 					"required": true,
 					"options": [
-						{ "id": "choice-1", "label": "The first choice", "value": "first" },
-						{ "id": "choice-2", "label": "The second choice", "value": "second" },
-						{ "id": "choice-3", "label": "The third choice", "value": "third" }
+						{
+							"id": "choice-1",
+							"label": "Essays",
+							"value": "essays"
+						},
+						{
+							"id": "choice-2",
+							"label": "Dispatches",
+							"value": "dispatches"
+						},
+						{
+							"id": "choice-3",
+							"label": "Letters",
+							"value": "letters"
+						}
 					]
 				},
 				{
 					"id": "field-2",
-					"label": "Any number of choices",
-					"name": "multiple-choice",
+					"label": "What does it cover?",
+					"name": "subjects",
 					"type": "checkboxes",
 					"required": true,
 					"options": [
-						{ "id": "choice-1", "label": "The first choice", "value": "first" },
-						{ "id": "choice-2", "label": "The second choice", "value": "second" },
-						{ "id": "choice-3", "label": "The third choice", "value": "third" }
+						{
+							"id": "choice-1",
+							"label": "A city or a neighborhood",
+							"value": "city"
+						},
+						{
+							"id": "choice-2",
+							"label": "Work and the people who do it",
+							"value": "work"
+						},
+						{
+							"id": "choice-3",
+							"label": "Books, libraries and reading rooms",
+							"value": "books"
+						}
 					]
 				},
 				{
 					"id": "field-3",
-					"label": "A dropdown",
-					"name": "dropdown",
+					"label": "How long will it run?",
+					"name": "length",
 					"type": "select",
 					"required": false,
-					"placeholder": "Pick one",
+					"placeholder": "Choose a length",
 					"options": [
-						{ "id": "choice-1", "label": "The first choice", "value": "first" },
-						{ "id": "choice-2", "label": "The second choice", "value": "second" }
+						{
+							"id": "choice-1",
+							"label": "Under 2,000 words",
+							"value": "short"
+						},
+						{
+							"id": "choice-2",
+							"label": "2,000 to 6,000 words",
+							"value": "long"
+						}
 					]
 				},
-				{ "id": "field-4", "label": "A file", "name": "file", "type": "file", "required": false, "accept": ".pdf,.docx", "hint": "PDF or Word, up to 5 MB" },
-				{ "id": "field-5", "label": "A checkbox the visitor may tick", "name": "optional-checkbox", "type": "checkbox", "required": false },
-				{ "id": "field-6", "label": "A checkbox the visitor must tick", "name": "required-checkbox", "type": "checkbox", "required": true },
-				{ "id": "field-7", "label": "Page", "name": "page", "type": "hidden", "value": "" }
-			]
+				{
+					"id": "field-4",
+					"label": "Your pitch or draft",
+					"name": "draft",
+					"type": "file",
+					"required": false,
+					"accept": ".pdf,.docx",
+					"hint": "PDF or Word, up to 5 MB"
+				},
+				{
+					"id": "field-5",
+					"label": "Send me the editors’ notes each issue",
+					"name": "notes",
+					"type": "checkbox",
+					"required": false
+				},
+				{
+					"id": "field-6",
+					"label": "This piece has not been published elsewhere",
+					"name": "original",
+					"type": "checkbox",
+					"required": true
+				},
+				{
+					"id": "field-7",
+					"label": "Page",
+					"name": "page",
+					"type": "hidden",
+					"value": ""
+				}
+			],
+			"eyebrow": "Pitches",
+			"heading": "Pitch an essay",
+			"lead": "Tell us the story in a paragraph and why now. We read every pitch and answer within three weeks.",
+			"submitLabel": "Send pitch"
 		}
 	},
 	"privacy-notice": {
@@ -73,42 +194,95 @@
 				{
 					"type": "p",
 					"spans": [
-						{ "text": "A line on how the answers are used, with a link to the " },
-						{ "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
-						{ "text": "." }
+						{
+							"text": "We keep your letter and address only to reply and to print what you allow. Read the "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
 					]
 				}
 			],
-			"submitLabel": "Send message",
-			"successMessage": "A sentence that says the message was sent and what happens next.",
-			"errorMessage": "A sentence that says the message was not sent and what to do instead."
+			"submitLabel": "Send letter",
+			"successMessage": "Thank you. Your letter has reached the editors, and we will write back if we print it.",
+			"errorMessage": "Your letter did not send. Please try again, or write to letters@example.com."
 		}
 	},
 	"long-labels": {
 		"props": {
-			"eyebrow": "A short label that runs longer than most",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the form holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the form holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"eyebrow": "Letters, corrections and tips for the editors",
+			"heading": "Write to the editors of The Lantern Review about anything you read in this issue",
+			"lead": "We print a few letters in every issue, edited for length, with the writer’s name and town. Corrections run in the next issue and online the same week. Tips about a city’s ferries, bridges or reading rooms get a reply from the section editor within seven days, and we never print an email address.",
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "A label long enough to wrap onto a second line beside a short field", "name": "name", "type": "text", "required": true, "placeholder": "A placeholder long enough to run past the end of the field" },
-				{ "id": "field-2", "label": "The email address a reply should go to, written in full", "name": "email", "type": "email", "required": true, "placeholder": "" },
+				{
+					"id": "field-1",
+					"label": "Your name as you would like it printed under the letter",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": "First and last name",
+					"hint": "A town is optional, and we print it after your name if you give one."
+				},
+				{
+					"id": "field-2",
+					"label": "The email address a reply from the editors should go to",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
 				{
 					"id": "field-3",
-					"label": "A question whose choices each run to a full sentence",
-					"name": "question",
+					"label": "Which issue are you writing about?",
+					"name": "issue",
 					"type": "choice",
 					"required": false,
 					"options": [
-						{ "id": "choice-1", "label": "A first choice that runs long enough to wrap onto a second line on a phone", "value": "first" },
-						{ "id": "choice-2", "label": "A second, shorter choice", "value": "second" }
+						{
+							"id": "choice-1",
+							"label": "Issue 14, Crossings, the winter issue on bridges, ferries and the reading rooms that stay open late",
+							"value": "14"
+						},
+						{
+							"id": "choice-2",
+							"label": "An earlier issue",
+							"value": "earlier"
+						}
 					]
 				},
-				{ "id": "field-4", "label": "A file, with a hint under the chooser that runs longer than most", "name": "file", "type": "file", "required": false, "hint": "A hint on the kinds and sizes of file the form takes, long enough to wrap onto a second line" },
-				{ "id": "field-5", "label": "A long text field with a label that wraps onto a second line on a phone", "name": "message", "type": "textarea", "required": true, "placeholder": "" },
-				{ "id": "field-6", "label": "A checkbox whose label is a whole sentence, long enough to wrap onto a second line beside its box", "name": "consent", "type": "checkbox", "required": true }
+				{
+					"id": "field-4",
+					"label": "A photograph or a document that supports a correction",
+					"name": "file",
+					"type": "file",
+					"required": false,
+					"hint": "A photograph, a PDF or a Word document, up to 5 MB, that shows where the printed piece went wrong"
+				},
+				{
+					"id": "field-5",
+					"label": "Your letter, in up to 300 words, which we may edit for length",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-6",
+					"label": "I agree that the editors may print this letter, edited for length, with my name and town",
+					"name": "consent",
+					"type": "checkbox",
+					"required": true
+				}
 			],
-			"submitLabel": "A send button with a much longer label"
+			"submitLabel": "Send this letter to the editors"
 		}
 	},
 	"sparse": {
@@ -118,8 +292,22 @@
 			"lead": "",
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
-				{ "id": "field-2", "label": "Message", "name": "message", "type": "textarea", "required": true, "placeholder": "" }
+				{
+					"id": "field-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Letter",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
 			]
 		}
 	},
@@ -127,8 +315,22 @@
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
-				{ "id": "field-2", "label": "Email again", "name": "email", "type": "email", "required": false, "placeholder": "" }
+				{
+					"id": "field-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Confirm your email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": ""
+				}
 			]
 		}
 	},
@@ -136,8 +338,22 @@
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
-				{ "id": "field-2", "label": "A question with nothing to choose", "name": "question", "type": "choice", "required": true, "options": [] }
+				{
+					"id": "field-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Which issue are you writing about?",
+					"name": "question",
+					"type": "choice",
+					"required": true,
+					"options": []
+				}
 			]
 		}
 	},
@@ -149,9 +365,182 @@
 			"lead": "",
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "الاسم", "name": "name", "type": "text", "required": true, "placeholder": "" },
-				{ "id": "field-2", "label": "البريد الإلكتروني", "name": "email", "type": "email", "required": true, "placeholder": "name@example.com" },
-				{ "id": "field-3", "label": "الرسالة", "name": "message", "type": "textarea", "required": true, "placeholder": "" }
+				{
+					"id": "field-1",
+					"label": "الاسم",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "البريد الإلكتروني",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "الرسالة",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			]
+		}
+	},
+	"clinic": {
+		"props": {
+			"eyebrow": "Appointments",
+			"heading": "Ask for an appointment",
+			"lead": "Tell us what brings you in and when suits you. The front desk replies the same working day.",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-3",
+					"label": "Preferred day",
+					"name": "date",
+					"type": "date",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-4",
+					"label": "What brings you in",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"submitLabel": "Ask for an appointment"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"subscribers": {
+		"props": {
+			"eyebrow": "Subscriptions",
+			"heading": "A question about your subscription",
+			"lead": "Missed an issue, moved house or want to give a year as a gift? Write here and the subscriptions desk will answer within two days.",
+			"endpoint": "https://forms.example.com/f/sample",
+			"submitLabel": "Send question"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"unnamed-fields": {
+		"props": {
+			"eyebrow": "Letters",
+			"heading": "Send a letter",
+			"lead": "",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "  ",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "Your email address"
+				},
+				{
+					"id": "field-3",
+					"label": "",
+					"name": "issue",
+					"type": "choice",
+					"required": false,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "Issue 14",
+							"value": "14"
+						},
+						{
+							"id": "choice-2",
+							"label": "An earlier issue",
+							"value": "earlier"
+						}
+					]
+				},
+				{
+					"id": "field-5",
+					"label": "",
+					"name": "__",
+					"type": "textarea",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-4",
+					"label": "",
+					"name": "consent",
+					"type": "checkbox",
+					"required": false
+				}
+			],
+			"submitLabel": "   "
+		}
+	},
+	"unlabelled-consent": {
+		"props": {
+			"eyebrow": "Letters",
+			"heading": "Send a letter",
+			"lead": "",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Your name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Your letter",
+					"name": "letter",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-3",
+					"label": "",
+					"name": "consent",
+					"type": "checkbox",
+					"required": true
+				}
 			]
 		}
 	}

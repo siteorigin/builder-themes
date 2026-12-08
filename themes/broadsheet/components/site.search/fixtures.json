@@ -1,25 +1,25 @@
 {
 	"own-words": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A heading for this search",
-			"lead": "A sentence that says what this search finds.",
-			"label": "Words to look for",
-			"placeholder": "A word or phrase",
+			"eyebrow": "Letters",
+			"heading": "Find a letter",
+			"lead": "Every letter we have printed, with the writer’s town and the issue it ran in.",
+			"label": "Words from the letter",
+			"placeholder": "A writer, a town or a phrase",
 			"buttonLabel": "Find",
 			"clearLabel": "Empty the box",
-			"emptyMessage": "Type something to search for first.",
-			"noResultsMessage": "Try another word, or a shorter one."
+			"emptyMessage": "Type a word or two from the letter first.",
+			"noResultsMessage": "Try a shorter phrase, or the writer’s last name alone."
 		}
 	},
 	"long-copy": {
 		"props": {
-			"eyebrow": "A longer label that runs on past a few words",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"label": "A longer label for the search box that names what the visitor can type into it",
-			"placeholder": "A longer placeholder that may not fit the box on a phone",
-			"buttonLabel": "A longer button label"
+			"eyebrow": "The archive of The Lantern Review, back to the first issue",
+			"heading": "Search every essay, dispatch and letter the Review has published since the spring of 2023",
+			"lead": "The archive keeps every long essay on the city’s bridges and last ferries, every dispatch from its reading rooms, and the letters readers sent back about them. Search by a title, by a writer’s name, or by a line you remember from a piece. Subscribers can read every result in full; everyone else can read a few pieces each month.",
+			"label": "A title, a writer’s name or a line you remember from a piece in any issue",
+			"placeholder": "For example, the night ferry from the old pier",
+			"buttonLabel": "Search the archive"
 		}
 	},
 	"page-title": {
@@ -37,9 +37,21 @@
 		}
 	},
 	"muted": {
-		"variants": { "tone": "muted" }
+		"variants": {
+			"tone": "muted"
+		}
 	},
 	"inverse": {
-		"variants": { "tone": "inverse" }
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"clinic": {
+		"props": {
+			"eyebrow": "Help",
+			"heading": "Search our patient guides",
+			"lead": "Find what to bring to an appointment, how to prepare for a scan, and when the clinic is open on holidays.",
+			"placeholder": "Parking or fasting"
+		}
 	}
 }

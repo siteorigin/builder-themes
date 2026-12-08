@@ -1,17 +1,19 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"eyebrow": "Issue 14, the winter issue, published 4 December and on sale until the end of February",
+			"heading": "Inside this issue, and what we left out of it for the spring",
+			"lead": "Seven essays on the crossings that hold a city together, from the night crew on the Orchard Street bridge to the last ferry on the estuary and the librarians who keep a branch open until midnight. Two of them run past 9,000 words. We also print a correction to Issue 13, three letters about bus fares and a reading list for the long evenings."
 		}
 	},
 	"filtered": {
 		"props": {
-			"heading": "A heading for this section",
+			"eyebrow": "The latest dispatch",
+			"heading": "",
+			"lead": "",
 			"collection": "posts",
-			"category": "a-category",
-			"tag": "a-tag"
+			"category": "dispatches",
+			"tag": ""
 		}
 	},
 	"empty": {
@@ -19,6 +21,17 @@
 			"eyebrow": "",
 			"heading": "",
 			"lead": ""
+		}
+	},
+	"newsletter": {
+		"props": {
+			"eyebrow": "Fieldnotes No. 212, Sunday 6 December",
+			"heading": "Also this week",
+			"lead": "The first hard frost, what to do with the dahlias now, and a reader’s question about leaf mold."
+		},
+		"variants": {
+			"layout": "standard",
+			"tone": "muted"
 		}
 	}
 }

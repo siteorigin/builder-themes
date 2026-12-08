@@ -1,29 +1,29 @@
 {
 	"long-values": {
 		"props": {
-			"eyebrow": "A short label that runs longer than most",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"actionLabel": "An action with a longer label",
+			"eyebrow": "Letters, tips, corrections and everything else",
+			"heading": "Write to the editors about anything you read in the Review, or anything you think we should",
+			"lead": "We read every letter and print a few in each issue, edited for length and clarity. Tips get a reply within a week. If you have found a mistake, tell us which issue and page, and we will print the correction in the next issue with your name, unless you would rather we did not.",
+			"actionLabel": "Send a letter through our form",
 			"actionLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/letters"
 			},
 			"items": [
 				{
 					"id": "item-1",
 					"icon": "mail",
-					"label": "Email for general questions and anything else",
-					"value": "a.long.mailbox.name@a-much-longer-domain-name.example.com",
+					"label": "Letters for publication and general correspondence",
+					"value": "letters.to.the.editors@a-much-longer-domain-name.example.com",
 					"link": {
 						"type": "email",
-						"target": "a.long.mailbox.name@a-much-longer-domain-name.example.com"
+						"target": "letters.to.the.editors@a-much-longer-domain-name.example.com"
 					}
 				},
 				{
 					"id": "item-2",
 					"icon": "phone",
-					"label": "Phone",
+					"label": "Subscriptions",
 					"value": "+1 555 0134 extension 2025",
 					"link": {
 						"type": "tel",
@@ -33,8 +33,8 @@
 				{
 					"id": "item-3",
 					"icon": "map-pin",
-					"label": "Address",
-					"value": "Second floor, a building with a long name, a street with a long name, a town, a region and a postcode",
+					"label": "Post",
+					"value": "The Lantern Review, Second floor, The Old Corn Exchange, Market Street, and a long town name",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/map"
@@ -43,8 +43,8 @@
 				{
 					"id": "item-4",
 					"icon": "clock",
-					"label": "Hours",
-					"value": "Weekdays, 9am to 5pm, and the first weekend of each month by arrangement",
+					"label": "Office hours",
+					"value": "Tuesday to Thursday, 10 a.m. to 4 p.m., and by appointment in the week an issue goes to press",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -59,17 +59,67 @@
 				{
 					"id": "item-1",
 					"icon": "mail",
-					"label": "Email",
-					"value": "hello@example.com",
+					"label": "Letters",
+					"value": "letters@example.com",
 					"link": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "letters@example.com"
 					}
 				},
 				{
 					"id": "item-2",
+					"icon": "lightbulb",
+					"label": "Tips",
+					"value": "tips@example.com",
+					"link": {
+						"type": "email",
+						"target": "tips@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "pen-tool",
+					"label": "Pitches",
+					"value": "pitches@example.com",
+					"link": {
+						"type": "email",
+						"target": "pitches@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "search",
+					"label": "Corrections",
+					"value": "corrections@example.com",
+					"link": {
+						"type": "email",
+						"target": "corrections@example.com"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "megaphone",
+					"label": "Advertising",
+					"value": "ads@example.com",
+					"link": {
+						"type": "email",
+						"target": "ads@example.com"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "newspaper",
+					"label": "Press",
+					"value": "press@example.com",
+					"link": {
+						"type": "email",
+						"target": "press@example.com"
+					}
+				},
+				{
+					"id": "item-7",
 					"icon": "phone",
-					"label": "Phone",
+					"label": "Subscriptions",
 					"value": "+1 555 0134",
 					"link": {
 						"type": "tel",
@@ -77,63 +127,13 @@
 					}
 				},
 				{
-					"id": "item-3",
-					"icon": "phone",
-					"label": "Second phone",
-					"value": "+1 555 0178",
-					"link": {
-						"type": "tel",
-						"target": "+15550178"
-					}
-				},
-				{
-					"id": "item-4",
-					"icon": "map-pin",
-					"label": "Address",
-					"value": "Street address, Town",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"icon": "map-pin",
-					"label": "Second address",
-					"value": "Another street, Another town",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-6",
-					"icon": "clock",
-					"label": "Hours",
-					"value": "Weekdays, 9am to 5pm",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-7",
-					"icon": "mail",
-					"label": "Second email",
-					"value": "info@example.com",
-					"link": {
-						"type": "email",
-						"target": "info@example.com"
-					}
-				},
-				{
 					"id": "item-8",
-					"icon": "link",
-					"label": "Website",
-					"value": "example.com",
+					"icon": "clock",
+					"label": "Office hours",
+					"value": "Tuesday to Thursday, 10 a.m. to 4 p.m.",
 					"link": {
-						"type": "url",
-						"target": "https://example.com"
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -145,11 +145,11 @@
 				{
 					"id": "item-1",
 					"icon": "mail",
-					"label": "Email",
-					"value": "hello@example.com",
+					"label": "Letters",
+					"value": "letters@example.com",
 					"link": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "letters@example.com"
 					}
 				}
 			]
@@ -164,12 +164,354 @@
 	},
 	"no-methods": {
 		"props": {
-			"actionLabel": "An action",
+			"eyebrow": "Pitches",
+			"heading": "Writing for the Review",
+			"lead": "We commission most essays from pitches. Read the guidelines first, then send us three paragraphs and two links to work you have published.",
+			"actionLabel": "Read the guidelines",
 			"actionLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/pitches"
 			},
 			"items": []
+		}
+	},
+	"clinic": {
+		"props": {
+			"eyebrow": "Contact",
+			"heading": "Book a first appointment",
+			"lead": "Call or email the front desk. We answer the same working day.",
+			"actionLabel": "Book online",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Front desk",
+					"value": "+1 555 0172",
+					"link": {
+						"type": "tel",
+						"target": "+15550172"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "desk@example.com",
+					"link": {
+						"type": "email",
+						"target": "desk@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Clinic",
+					"value": "40 Elm Row, Upper floor",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Weekdays, 8 a.m. to 7 p.m.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"blank-values": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Letters",
+					"value": "letters@example.com",
+					"link": {
+						"type": "email",
+						"target": "letters@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "lightbulb",
+					"label": "Tips",
+					"value": "   ",
+					"link": {
+						"type": "email",
+						"target": "tips@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "phone",
+					"label": " ",
+					"value": "",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Office hours",
+					"value": "Tuesday to Thursday, 10 a.m. to 4 p.m.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"two-columns": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Letters",
+					"value": "letters@example.com",
+					"link": {
+						"type": "email",
+						"target": "letters@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "lightbulb",
+					"label": "Tips",
+					"value": "tips@example.com",
+					"link": {
+						"type": "email",
+						"target": "tips@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "pen-tool",
+					"label": "Pitches",
+					"value": "pitches@example.com",
+					"link": {
+						"type": "email",
+						"target": "pitches@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "search",
+					"label": "Corrections",
+					"value": "corrections@example.com",
+					"link": {
+						"type": "email",
+						"target": "corrections@example.com"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "megaphone",
+					"label": "Advertising",
+					"value": "ads@example.com",
+					"link": {
+						"type": "email",
+						"target": "ads@example.com"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "newspaper",
+					"label": "Press",
+					"value": "press@example.com",
+					"link": {
+						"type": "email",
+						"target": "press@example.com"
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "phone",
+					"label": "Subscriptions",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-8",
+					"icon": "clock",
+					"label": "Office hours",
+					"value": "Tuesday to Thursday, 10 a.m. to 4 p.m.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"columns": 2
+				}
+			}
+		}
+	},
+	"gap-only": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Letters",
+					"value": "letters@example.com",
+					"link": {
+						"type": "email",
+						"target": "letters@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "lightbulb",
+					"label": "Tips",
+					"value": "tips@example.com",
+					"link": {
+						"type": "email",
+						"target": "tips@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "pen-tool",
+					"label": "Pitches",
+					"value": "pitches@example.com",
+					"link": {
+						"type": "email",
+						"target": "pitches@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "search",
+					"label": "Corrections",
+					"value": "corrections@example.com",
+					"link": {
+						"type": "email",
+						"target": "corrections@example.com"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "megaphone",
+					"label": "Advertising",
+					"value": "ads@example.com",
+					"link": {
+						"type": "email",
+						"target": "ads@example.com"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "newspaper",
+					"label": "Press",
+					"value": "press@example.com",
+					"link": {
+						"type": "email",
+						"target": "press@example.com"
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "phone",
+					"label": "Subscriptions",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-8",
+					"icon": "clock",
+					"label": "Office hours",
+					"value": "Tuesday to Thursday, 10 a.m. to 4 p.m.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"gap": "40px"
+				}
+			}
+		}
+	},
+	"list-only-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"actionLabel": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Letters for publication and general correspondence",
+					"value": "letters.to.the.editors@a-much-longer-domain-name.example.com",
+					"link": {
+						"type": "email",
+						"target": "letters.to.the.editors@a-much-longer-domain-name.example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Subscriptions",
+					"value": "+1 555 0134 extension 2025",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Post",
+					"value": "The Lantern Review, Second floor, The Old Corn Exchange, Market Street, and a long town name",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Office hours",
+					"value": "Tuesday to Thursday, 10 a.m. to 4 p.m., and by appointment in the week an issue goes to press",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
 		}
 	}
 }

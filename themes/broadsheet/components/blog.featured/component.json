@@ -28,12 +28,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Issue 14, published 4 December",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "In this issue"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -70,8 +71,9 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
-			"multiline": true
+			"default": "Seven essays on the crossings that hold a city together: its bridges, its last ferries and the reading rooms that stay open late. The editor’s pick leads; “Nine Bridges” and “Reading Rooms” follow inside.",
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"collection": {
 			"type": "string",

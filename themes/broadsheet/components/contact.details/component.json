@@ -18,14 +18,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
+			"default": "Letters",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Contact details",
-			"group": "Text"
+			"default": "Write to the editors",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -63,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on the best way to reach you and how soon you reply.",
+			"default": "We read every letter and print a few in each issue, edited for length. Tips get a reply within a week.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -102,41 +103,41 @@
 				{
 					"id": "item-1",
 					"icon": "mail",
-					"label": "Email",
-					"value": "hello@example.com",
+					"label": "Letters",
+					"value": "letters@example.com",
 					"link": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "letters@example.com"
 					}
 				},
 				{
 					"id": "item-2",
-					"icon": "phone",
-					"label": "Phone",
-					"value": "+1 555 0134",
+					"icon": "lightbulb",
+					"label": "Tips",
+					"value": "tips@example.com",
 					"link": {
-						"type": "tel",
-						"target": "+15550134"
+						"type": "email",
+						"target": "tips@example.com"
 					}
 				},
 				{
 					"id": "item-3",
-					"icon": "map-pin",
-					"label": "Address",
-					"value": "Street address, Town",
+					"icon": "megaphone",
+					"label": "Advertising",
+					"value": "ads@example.com",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "email",
+						"target": "ads@example.com"
 					}
 				},
 				{
 					"id": "item-4",
-					"icon": "clock",
-					"label": "Hours",
-					"value": "Weekdays, 9am to 5pm",
+					"icon": "phone",
+					"label": "Subscriptions",
+					"value": "+1 555 0134",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "tel",
+						"target": "+15550134"
 					}
 				}
 			],

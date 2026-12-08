@@ -21,14 +21,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
+			"default": "The archive",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Search this site",
-			"group": "Text"
+			"default": "Search every issue",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,9 +67,10 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Find a page by its title, or by words you remember from it.",
+			"default": "Every essay, dispatch and letter since the first issue in the spring of 2023. Search by title, by a writer or by a line you remember.",
 			"multiline": true,
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"label": {
 			"type": "string",
@@ -80,8 +82,9 @@
 		"placeholder": {
 			"type": "string",
 			"label": "Placeholder",
-			"default": "",
-			"group": "Search box"
+			"default": "A title or a writer",
+			"group": "Search box",
+			"sampleDefault": true
 		},
 		"buttonLabel": {
 			"type": "string",

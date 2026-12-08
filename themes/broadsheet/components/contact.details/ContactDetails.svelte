@@ -1,51 +1,83 @@
 <script>
 	/**
-	 * Contact details, plain: an eyebrow, a heading, supporting copy and an optional action, then the ways to get in
-	 * touch, each with its icon, a label and its value, the value a link where it has one (an email address, a phone
-	 * number, a map). It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Broadsheet's letters to the editor: the kicker, heading, standfirst and one optional action on a start rail, then
+	 * the ways to write in as a short colophon, each method named in small capitals at the start of its line (with its
+	 * small plain icon) and its address or number in the reading face beside it. Lines are parted by space, never ruled.
+	 * From desktop the rail and the colophon stand side by side; below it they stack on one start edge.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'Contact details',
+		eyebrow = 'Letters',
+		heading = 'Write to the editors',
 		headingLevel = 'h2',
-		lead = 'A sentence on the best way to reach you and how soon you reply.',
+		lead = 'We read every letter and print a few in each issue, edited for length. Tips get a reply within a week.',
 		items,
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
 		so_text,
 		so_oi,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	// What a method's line shows: its value, trimmed. A method with no value leaves its link out of the page, so no
+	// target goes without words, and keeps it in Edit to be filled in.
+	const shownOf = (item) => String(item?.value ?? '').trim();
+	// The methods a visitor sees: those with a value. In Edit every method stays, to be filled in.
+	const listed = $derived(so_editing ? (items ?? []) : (items ?? []).filter((item) => shownOf(item)));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
+	// A value that is one email address, in the parts a narrow line may break it between: its name with the "@", then
+	// each part of its domain from its dot on. Null for any other value.
+	function emailParts(value) {
+		const address = typeof value === 'string' ? value.trim() : '';
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(address)) return null;
+		const at = address.indexOf('@') + 1;
+		return [address.slice(0, at), ...address.slice(at).split(/(?=\.)/)];
+	}
 </script>
 
+<!-- An email address too long for its line breaks after its "@" or before a dot, never inside a part. The breaks add
+     nothing to the text a visitor copies. -->
+{#snippet value(copy)}{@const parts = emailParts(copy)}{#if parts}{#each parts as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{copy}{/if}{/snippet}
+
 <section
-	class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	class={['contact', 'so-section', `contact--tone-${variant_tone}`, hasIntro && listed.length && 'contact--paired', so_o?.root, className]}
+	id={so_id}
+	data-appear={so_appear}
+	data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="contact__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['contact__heading', so_o?.heading]}>{heading}</svelte:element>
+	{#if hasIntro}
+		<div class="contact__intro">
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="contact__eyebrow">{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['contact__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class="contact__lead">{lead}</p>{/if}
+			{#if has(actionLabel)}
+				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class="contact__action">{actionLabel}</SoLink>
+			{/if}
+		</div>
 	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="contact__lead">{lead}</p>{/if}
-	{#if has(actionLabel)}
-		<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class="contact__action">{actionLabel}</SoLink>
-	{/if}
-	{#if has(items)}
-		<ul class={['contact__list', so_o?.list]}>
-			{#each items as item (item.id)}
+	{#if listed.length}
+		<ul class={['contact__list', so_o?.list && 'contact__list--styled', so_o?.list]}>
+			{#each listed as item (item.id)}
+				{@const shown = shownOf(item)}
 				<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-					<SoIcon name={item.icon} class="contact__icon" />
-					<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
-					<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
+					<span class="contact__label">
+						<SoIcon name={item.icon} class="contact__icon" />
+						<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
+					</span>
+					{#if shown || so_editing}
+						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{@render value(so_editing ? item.value : shown)}</SoLink>
+					{/if}
 				</li>
 			{/each}
 		</ul>
@@ -53,22 +85,202 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.contact--tone-default) {
+	.contact {
+		padding-block: var(--so-space-section);
+		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.contact--tone-muted) {
+	.contact:where(.contact--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.contact--tone-inverse) {
+	.contact:where(.contact--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* The rail: kicker, heading and an italic standfirst on one start edge, the action after them. */
+	.contact__intro {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		max-width: min(var(--so-container-reading), 34em);
+	}
+	/* Over the list until desktop, where the two stand side by side. */
+	@media (max-width: 1023.98px) {
+		.contact__intro:where(.contact--paired *) {
+			margin-block-end: var(--so-space-2xl);
+		}
+	}
+	.contact__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.contact--tone-inverse) .contact__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.contact__heading {
+		max-width: 16em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		text-wrap: balance;
+	}
+	.contact__lead {
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		font-style: italic;
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	:where(.contact--tone-inverse) .contact__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	:where(.contact__intro) :global(.contact__action) {
+		margin-block-start: var(--so-space-lg);
+	}
+
+	/*
+	 * The colophon: one method a line (or as many columns as the author sets), its name in small capitals, its address in
+	 * the reading face. Every name takes one width, so the addresses share a start edge down the list; where a method's
+	 * cell is too narrow for both (a phone, or a column of several), the address goes under its name.
+	 */
+	.contact__list {
+		--contact-name: min(12rem, 40%);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-sm);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.contact__method {
+		container: contact-method / inline-size;
+		display: flex;
+		flex-wrap: wrap;
+		align-content: start;
+		align-items: start;
+		column-gap: var(--so-space-lg);
+		row-gap: var(--so-space-2xs);
+		min-width: 0;
+	}
+	/* A name keeps its words whole wherever they fit (break-word, unlike the page's anywhere, counts whole words in the
+	   name's narrowest width), so its track never splits one. */
+	.contact__label {
+		display: inline-flex;
+		flex: 0 0 var(--contact-name);
+		align-items: start;
+		overflow-wrap: break-word;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-muted);
+	}
+	/* Beside its value, the name's first line sits level with the value's first line: lowered by half the difference
+	   between their line boxes, so a name that wraps still starts beside its value. */
+	@media (min-width: 600px) {
+		.contact__label {
+			padding-block-start: calc((var(--so-text-lead-size) * var(--so-text-body-line-height) - var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height)) / 2);
+		}
+	}
+	:where(.contact--tone-inverse) .contact__label {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	/* The icon is a small plain mark at the label's size, never in a box. */
+	/* Centred on the name's first line. */
+	:where(.contact__label) :global(.contact__icon) {
+		flex: none;
+		width: 1.25em;
+		height: 1.25em;
+		margin-block-start: calc((1lh - 1.25em) / 2);
+	}
+	/* The address takes the rest of its line, up to a reading measure, and goes under the name whenever less than an
+	   address's room (12rem) is left beside it, so the addresses beside their names always share one start edge. */
+	:where(.contact__method) :global(.contact__value) {
+		flex: 1 1 12rem;
+		min-width: 0;
+		max-inline-size: var(--so-container-reading);
+		min-block-size: 24px;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		color: inherit;
+		overflow-wrap: anywhere;
+	}
+	@media (any-pointer: coarse) {
+		/* A linked value starts where a plain one does; its fingertip's height runs on below the words. */
+		:where(.contact__method) :global(a.contact__value) {
+			display: inline-flex;
+			align-items: start;
+			min-block-size: 44px;
+			min-inline-size: 44px;
+		}
+	}
+
+	/* A method's cell too narrow for a name and a short address side by side (a phone, or one of several columns): the
+	   name and the address each take the full width, the address just under the name. */
+	@container contact-method (max-width: 23.99rem) {
+		.contact__label {
+			flex-basis: 100%;
+			padding-block-start: 0;
+		}
+		:where(.contact__method) :global(.contact__value) {
+			flex-basis: 100%;
+		}
+	}
+
+	/* From tablet the methods sit a line's worth apart. In the list as it comes, every name shares one track as wide as
+	   the longest name (up to 12rem), and the addresses one start edge a small step after it; where the author has laid
+	   the list out themselves, each method keeps its own reflow. */
+	@media (min-width: 600px) {
+		.contact__list {
+			gap: var(--so-space-lg);
+		}
+		.contact__list:where(:not(.contact__list--styled)) {
+			grid-template-columns: fit-content(12rem) minmax(0, 1fr);
+			column-gap: var(--so-space-sm);
+		}
+		.contact__method:where(.contact__list:not(.contact__list--styled) > *) {
+			display: grid;
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+			column-gap: normal;
+			/* A size container cannot share its parent's tracks, and a name with its address in the list as it comes
+			   never needs the narrow-cell reflow. */
+			container-type: normal;
+		}
+	}
+
+	/* From desktop, with a rail to stand beside: the rail at the start, the colophon in the wider column beside it. A
+	   colophon on its own keeps the section's width. */
+	@media (min-width: 1024px) {
+		.contact:where(.contact--paired) {
+			display: grid;
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			column-gap: var(--so-space-3xl);
+			align-items: start;
+		}
+		.contact__list:where(.contact--paired *) {
+			padding-block-start: var(--so-space-xs);
+		}
 	}
 </style>

@@ -1,3 +1,600 @@
 {
-	"default": {}
+	"note": {
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Subscriptions",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "Four issues a year, delivered to your door",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "18em"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A year of The Lantern Review is four printed issues and the full archive online. Gift subscriptions start with the issue you choose.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em",
+							"color": {
+								"token": "color.muted"
+							}
+						}
+					}
+				},
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "row",
+							"gap": {
+								"token": "space.sm"
+							},
+							"wrap": true,
+							"align": "center"
+						}
+					},
+					"children": [
+						{
+							"kind": "link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/subscribe"
+							},
+							"label": "Subscribe for a year",
+							"appearance": "primary"
+						},
+						{
+							"kind": "link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/gift"
+							},
+							"label": "Give a year as a gift",
+							"appearance": "secondary"
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"width": "reading"
+		}
+	},
+	"reading-letter": {
+		"variants": {
+			"width": "reading",
+			"tone": "muted"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "From the editor",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "Why we still print on paper",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "18em"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "div",
+					"rich": true,
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Every issue of the Review is set, proofed and printed before a word of it goes online. Paper makes us finish things: an essay that has to fit forty pages cannot sprawl, and a correction that has to wait three months gets checked twice."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The website keeps the archive open to everyone. The printed issue is still where the work is done."
+								}
+							]
+						}
+					],
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"brand-compact": {
+		"variants": {
+			"tone": "brand",
+			"spacing": "compact"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Issue 14 is at the printer",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Subscribers will have it by the second week of December.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em"
+						}
+					}
+				}
+			]
+		}
+	},
+	"dark-spacious": {
+		"variants": {
+			"tone": "inverse",
+			"spacing": "spacious",
+			"position": "center",
+			"height": "medium"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "The reading",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.accent"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "An evening with the writers of Crossings",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "18em"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Thursday 11 December at the Harbor Library reading room, doors at seven. Free, with a glass of something warm.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em"
+						}
+					}
+				},
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "row",
+							"gap": {
+								"token": "space.sm"
+							},
+							"wrap": true,
+							"align": "center"
+						}
+					},
+					"children": [
+						{
+							"kind": "link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/reading"
+							},
+							"label": "Save a seat",
+							"appearance": "primary"
+						}
+					]
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "From the archive, every issue since the spring of 2023",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "Every essay, dispatch and letter The Lantern Review has published since its first issue in the spring of 2023, gathered in one place",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "18em"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The archive keeps every long essay on the city’s bridges and last ferries, every dispatch from its reading rooms, and the letters readers sent back about them. Subscribers can read every piece in full; everyone else can read a few each month, and every letter we print is free to read.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em",
+							"color": {
+								"token": "color.muted"
+							}
+						}
+					}
+				}
+			]
+		},
+		"variants": {
+			"width": "reading"
+		}
+	},
+	"sparse": {
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The Lantern Review is published four times a year in the city it writes about.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"clinic": {
+		"variants": {
+			"tone": "muted"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "New patients",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "Registering takes ten minutes",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "18em"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Bring a photo ID and a list of any medicines you take. We see new patients the same week, Monday to Saturday.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em",
+							"color": {
+								"token": "color.muted"
+							}
+						}
+					}
+				},
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "row",
+							"gap": {
+								"token": "space.sm"
+							},
+							"wrap": true,
+							"align": "center"
+						}
+					},
+					"children": [
+						{
+							"kind": "link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/register"
+							},
+							"label": "Register online",
+							"appearance": "primary"
+						}
+					]
+				}
+			]
+		}
+	},
+	"passage": {
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "How an issue is made",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Each issue starts a year ahead with one subject and a list of the people who know it best. Writers walk the city with them for a season before a word is drafted.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Drafts come in during the autumn and are edited with their writers, line by line, until each piece fits its pages. Nothing is cut without the writer in the room.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The issue goes to press in the first week of the season it is named for, and the website follows a week later.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"kicker": {
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The making of an issue",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.eyebrow"
+							},
+							"color": {
+								"token": "color.brand"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A year from first idea to the printer",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Each issue starts with one subject and a list of the people who know it best. Writers walk the city with them for a season before a word is drafted.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The issue goes to press in the first week of the season it is named for, and the website follows a week later.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		}
+	}
 }

@@ -36,32 +36,109 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
-	<div class={['section__container', so_o?.container]}>
+	<div class={['section__container', so_o?.container && 'section__container--styled', so_o?.container]}>
 		{@render slot_content?.()}
 	</div>
 </section>
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Broadsheet's open band: the author's own headings, text, pictures and components on one start edge, the edge every
+	 * Broadsheet section's type stands on, stacked with a line's worth of space between them. An optional kicker is the
+	 * author's own first line in the Eyebrow style. Each tone paints its ground; the spacing, width, height and position
+	 * options are the band's room, never a box inside it.
 	 */
-	:where(.section--tone-default) {
+	.section {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.section--tone-muted) {
+	.section:where(.section--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.section--tone-inverse) {
+	.section:where(.section--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	:where(.section--tone-brand) {
+	.section:where(.section--tone-brand) {
 		background-color: var(--so-color-brand);
 		color: var(--so-color-on-brand);
+	}
+
+	.section:where(.section--spacing-compact) {
+		padding-block: max(var(--so-space-2xl), calc(var(--so-space-section) * 0.66));
+	}
+	.section:where(.section--spacing-spacious) {
+		padding-block: calc(var(--so-space-section) * 1.33);
+	}
+	.section:where(.section--spacing-none) {
+		padding-block: 0;
+	}
+	/* Full width runs edge to edge: no gutter, no measure. */
+	.section:where(.section--width-full) {
+		padding-inline: 0;
+	}
+
+	/*
+	 * A band that may stand taller than its content is a column, so its content can sit at the foot or in the middle:
+	 * a named height, or a content position chosen for the room a Min height in its styles makes.
+	 */
+	.section:where(.section--height-medium, .section--height-tall, .section--height-screen, .section--position-center, .section--position-end) {
+		display: flex;
+		flex-direction: column;
+	}
+	.section:where(.section--height-medium) {
+		min-height: 28rem;
+	}
+	.section:where(.section--height-tall) {
+		min-height: 32rem;
+	}
+	.section:where(.section--height-screen) {
+		min-height: calc(100svh - var(--so-header-offset, 4.5rem));
+	}
+	.section:where(.section--position-center) {
+		justify-content: center;
+	}
+	.section:where(.section--position-end) {
+		justify-content: end;
+	}
+
+	/* The content on the site's content width, or on the reading measure at the same start edge. */
+	.section__container {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.section__container:where(.section--width-reading > *) {
+		max-width: var(--so-container-reading);
+		margin-inline: max(0px, calc((100% - var(--so-container-content)) / 2)) auto;
+	}
+	.section__container:where(.section--width-full > *) {
+		max-width: 100%;
+	}
+	/* Plain prose placed at the content or the reading width keeps to a measure of no more than seventy characters a
+	   line, unless the author sets its width; media and other blocks keep the container's room. */
+	:where(.section--width-default > .section__container, .section--width-reading > .section__container) > :global(:is(p, .so-rich)) {
+		max-width: min(var(--so-container-reading), 49ch);
+	}
+	/* Paragraphs that follow each other read as one passage, a little closer than the line's worth that sets off headings,
+	   actions and other blocks. Where the author has set the container's own layout or gap, theirs stands. */
+	:where(.section__container:not(.section__container--styled)) > :global(p + p) {
+		margin-block-start: calc(var(--so-space-md) - var(--so-space-lg));
+	}
+	/* A paragraph that opens the section straight before a heading is its kicker, and sits close over the heading;
+	   the heading keeps its line's worth below. */
+	:where(.section__container:not(.section__container--styled)) > :global(p:first-child + :is(h1, h2, h3, h4, h5, h6)) {
+		margin-block-start: calc(var(--so-space-xs) - var(--so-space-lg));
+	}
+
+	@media (min-width: 1024px) {
+		.section:where(.section--height-tall) {
+			min-height: 40rem;
+		}
 	}
 </style>
