@@ -1,7 +1,14 @@
 /**
- * Every theme authored in this repository: the bundled ones (bundled.ts), then the private, paid ones, which stay in
- * this repository and are built separately. `npm run build` builds them all into the release files SiteOrigin Builder
- * loads; the tests and scripts here read them from this list. `npm run new-theme` adds a theme to PRIVATE_THEMES.
+ * Every theme authored in this repository, in one of three states:
+ *
+ * - **bundled** (bundled.ts): Foundation and its development fixture, built into SiteOrigin Builder by its
+ *   `npm run build:packs`;
+ * - **published**: finished themes, each built and signed as a `.sopack` by `npm run sopack` and listed in the
+ *   catalogue the Builder installs themes from;
+ * - **in progress**: themes still being made, built and tested here and never published.
+ *
+ * `npm run build` builds them all; the tests and scripts here read them from these lists. `npm run new-theme` adds a
+ * theme to IN_PROGRESS_THEMES, and a finished one is moved, line and all, into PUBLISHED_THEMES.
  */
 import type { AuthoredPack } from '@catalogue/pack';
 import { BUNDLED_THEMES } from './bundled';
@@ -10,28 +17,23 @@ export { BUNDLED_THEMES };
 export { FOUNDATION_PACK } from './foundation';
 export { FOUNDATION_ALT_PACK } from './foundation-alt';
 
-/** The private themes, sold rather than bundled. `npm run new-theme` adds each new one on a line of its own. */
-export const PRIVATE_THEMES: AuthoredPack[] = [
+/**
+ * The published themes: `npm test` holds each, as it holds every bundled one, to everything SiteOrigin Builder requires
+ * of a theme it offers (shared/builder-requirements.ts), and `npm run sopack` builds, signs and checks each one's
+ * release for the catalogue. One theme a line.
+ */
+export const PUBLISHED_THEMES: AuthoredPack[] = [
+];
+
+/** The themes in progress, never published. `npm run new-theme` adds each new one on a line of its own. */
+export const IN_PROGRESS_THEMES: AuthoredPack[] = [
 ];
 
 /** Themes whose components are another theme's, adopted unchanged: their sources and fixtures are that theme's. */
 export const ADOPTED_COMPONENTS: Record<string, string> = { 'foundation-alt': 'foundation' };
 
-/**
- * The private themes finished and ready to ship, by ID. `npm test` holds a ready theme, as it holds every bundled one, to
- * everything SiteOrigin Builder requires of a theme it ships (shared/builder-requirements.ts): the Builder's own release
- * checks, and the components and page layouts it asks a site's theme for by name. Mark a theme ready here once it has
- * them all; one in progress needn't.
- */
-export const READY_PRIVATE_THEME_IDS: string[] = [];
+/** Every theme: bundled, then published, then in progress. */
+export const THEMES: AuthoredPack[] = [...BUNDLED_THEMES, ...PUBLISHED_THEMES, ...IN_PROGRESS_THEMES];
 
-/** Every theme: bundled, then private. */
-export const THEMES: AuthoredPack[] = [...BUNDLED_THEMES, ...PRIVATE_THEMES];
-
-/** The themes ready to ship: every bundled theme, then the private ones marked ready, in the order they are listed. */
-export function readyThemes<T extends { id: string }>(bundled: readonly T[], privateThemes: readonly T[], readyIds: readonly string[]): T[] {
-  return [...bundled, ...privateThemes.filter((t) => readyIds.includes(t.id))];
-}
-
-/** The themes held to everything the Builder requires. */
-export const READY_THEMES: AuthoredPack[] = readyThemes(BUNDLED_THEMES, PRIVATE_THEMES, READY_PRIVATE_THEME_IDS);
+/** The themes that reach the Builder, held to everything it requires: every bundled theme, then every published one. */
+export const READY_THEMES: AuthoredPack[] = [...BUNDLED_THEMES, ...PUBLISHED_THEMES];

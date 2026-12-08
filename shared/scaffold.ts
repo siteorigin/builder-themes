@@ -47,14 +47,14 @@ const FROM_FOUNDATION = ['tokens.ts', 'base.css.ts', 'contrast.ts', 'fonts.ts'];
  */
 export const TEMPLATES_DIR = join('scaffold', 'components');
 
-/** The private themes' list in `themes/index.ts`, one theme a line, which a new theme joins at the end. */
-const PRIVATE_LIST = /(^export const PRIVATE_THEMES: AuthoredPack\[\] = \[\n)([\s\S]*?)(^\];)/m;
+/** The in-progress themes' list in `themes/index.ts`, one theme a line, which a new theme joins at the end. */
+const IN_PROGRESS_LIST = /(^export const IN_PROGRESS_THEMES: AuthoredPack\[\] = \[\n)([\s\S]*?)(^\];)/m;
 
 /**
  * A new theme in `themes/<id>/`: its pack (Foundation's tokens, base stylesheet, contrast pairs and fonts to start
  * from, so it meets the theme contract from the first build), every one of Foundation's component IDs from its plain
  * template, in Foundation's order, its content, defaults and assistant examples wired into the pack (all empty), and an
- * entry in `themes/index.ts`'s private themes. Returns the files written.
+ * entry in `themes/index.ts`'s themes in progress. Returns the files written.
  */
 export function newTheme(root: string, id: string, name: string, opts: { license?: string; description?: string } = {}): string[] {
   if (!PACK_ID_RE.test(id)) throw new Error(`"${id}" is not a theme ID: lowercase letters, digits and hyphens, starting with a letter.`);
@@ -67,7 +67,7 @@ export function newTheme(root: string, id: string, name: string, opts: { license
   if (existsSync(`${dir}.ts`)) throw new Error(`"${id}" would clash with themes/${id}.ts: choose another ID.`);
   const index = join(root, 'themes', 'index.ts');
   const indexSource = readFileSync(index, 'utf8');
-  if (!PRIVATE_LIST.test(indexSource)) throw new Error('themes/index.ts has no PRIVATE_THEMES list (one theme a line, `];` on a line of its own) to add the theme to.');
+  if (!IN_PROGRESS_LIST.test(indexSource)) throw new Error('themes/index.ts has no IN_PROGRESS_THEMES list (one theme a line, `];` on a line of its own) to add the theme to.');
   const foundation = join(root, 'themes', 'foundation');
   const order = JSON.parse(readFileSync(join(foundation, 'components', 'order.json'), 'utf8')) as string[];
   const templates = join(root, TEMPLATES_DIR);
@@ -155,7 +155,7 @@ export const ${C}_PACK: AuthoredPack = ${C}.define(loadComponents());
   const lines = indexSource.split('\n');
   const lastImport = lines.reduce((at, line, i) => (line.startsWith('import ') ? i : at), -1);
   lines.splice(lastImport + 1, 0, `import { ${C}_PACK } from './${id}';`);
-  const registered = lines.join('\n').replace(PRIVATE_LIST, (_m, open: string, items: string, close: string) => `${open}${items}  ${C}_PACK,\n${close}`);
+  const registered = lines.join('\n').replace(IN_PROGRESS_LIST, (_m, open: string, items: string, close: string) => `${open}${items}  ${C}_PACK,\n${close}`);
   writeFileSync(index, registered);
   written.push('themes/index.ts');
   return written;

@@ -37,7 +37,7 @@ afterAll(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force:
 /**
  * A copy of the repository's theme folders to scaffold into, under .tmp/ so its imports resolve as the real ones do:
  * the Foundation files the scaffold copies (never its components: only their order), the plain templates and the
- * shared helpers, and a registry with no private theme yet.
+ * shared helpers, and a registry with no published theme and none in progress yet.
  */
 function stage(): string {
   mkdirSync(join(repo, '.tmp'), { recursive: true });
@@ -50,7 +50,7 @@ function stage(): string {
   writeFileSync(join(root, 'themes', 'bundled.ts'), 'export const BUNDLED_THEMES = [];\n');
   writeFileSync(
     join(root, 'themes', 'index.ts'),
-    "import type { AuthoredPack } from '@catalogue/pack';\nimport { BUNDLED_THEMES } from './bundled';\n\n/** Private themes. */\nexport const PRIVATE_THEMES: AuthoredPack[] = [\n];\n\nexport const THEMES: AuthoredPack[] = [...BUNDLED_THEMES, ...PRIVATE_THEMES];\n"
+    "import type { AuthoredPack } from '@catalogue/pack';\nimport { BUNDLED_THEMES } from './bundled';\n\n/** Published themes. */\nexport const PUBLISHED_THEMES: AuthoredPack[] = [\n];\n\n/** Themes in progress. */\nexport const IN_PROGRESS_THEMES: AuthoredPack[] = [\n];\n\nexport const THEMES: AuthoredPack[] = [...BUNDLED_THEMES, ...PUBLISHED_THEMES, ...IN_PROGRESS_THEMES];\n"
   );
   return root;
 }
@@ -137,6 +137,7 @@ describe('a new theme', () => {
   let root = '';
   let theme = '';
   let pack: AuthoredPack;
+  let published: AuthoredPack[] = [];
   let files: string[] = [];
   let index = '';
   beforeAll(async () => {
@@ -144,16 +145,19 @@ describe('a new theme', () => {
     files = newTheme(root, 'studio-north', 'Studio North');
     theme = join(root, 'themes', 'studio-north');
     index = readFileSync(join(root, 'themes', 'index.ts'), 'utf8');
-    const { PRIVATE_THEMES } = (await import(pathToFileURL(join(root, 'themes', 'index.ts')).href)) as { PRIVATE_THEMES: AuthoredPack[] };
-    pack = PRIVATE_THEMES[0];
+    const lists = (await import(pathToFileURL(join(root, 'themes', 'index.ts')).href)) as Record<'PUBLISHED_THEMES' | 'IN_PROGRESS_THEMES', AuthoredPack[]>;
+    published = lists.PUBLISHED_THEMES;
+    pack = lists.IN_PROGRESS_THEMES[0];
   });
   const def = (componentId: string) => pack.components.find((c) => c.componentId === componentId)!;
   const manifest = (componentId: string) => JSON.parse(readFileSync(join(theme, 'components', componentId, 'component.json'), 'utf8')) as Manifest;
 
-  it("is registered among the private themes, MIT-0, with every one of Foundation's component IDs in Foundation's order", () => {
+  it("is registered among the themes in progress, never published, MIT-0, with every one of Foundation's component IDs in Foundation's order", () => {
     expect(files).toContain('themes/index.ts');
     expect(index).toContain("import { BUNDLED_THEMES } from './bundled';\nimport { STUDIO_NORTH_PACK } from './studio-north';\n");
-    expect(index).toContain('export const PRIVATE_THEMES: AuthoredPack[] = [\n  STUDIO_NORTH_PACK,\n];');
+    expect(index).toContain('export const IN_PROGRESS_THEMES: AuthoredPack[] = [\n  STUDIO_NORTH_PACK,\n];');
+    expect(index).toContain('export const PUBLISHED_THEMES: AuthoredPack[] = [\n];');
+    expect(published).toEqual([]);
     expect(pack).toMatchObject({ id: 'studio-north', name: 'Studio North', license: 'MIT-0' });
     expect(pack.devOnly).toBeFalsy();
     expect(ORDER.length).toBeGreaterThanOrEqual(61);
@@ -306,12 +310,14 @@ describe('new-theme and new-component', () => {
   it('adds each theme on its own line, whatever comments the list holds, and names its constants apart from its files', async () => {
     const root = stage();
     const index = join(root, 'themes', 'index.ts');
-    writeFileSync(index, readFileSync(index, 'utf8').replace('[\n];', '[\n  // the first private theme comes here\n];'));
+    const list = 'IN_PROGRESS_THEMES: AuthoredPack[] = [\n';
+    writeFileSync(index, readFileSync(index, 'utf8').replace(`${list}];`, `${list}  // the first theme in progress comes here\n];`));
     newTheme(root, 'fonts', 'Fonts');
     newTheme(root, 'quiet', 'Quiet');
-    expect(readFileSync(index, 'utf8')).toContain('[\n  // the first private theme comes here\n  FONTS_PACK,\n  QUIET_PACK,\n];');
-    const { THEMES } = (await import(pathToFileURL(index).href)) as { THEMES: AuthoredPack[] };
+    expect(readFileSync(index, 'utf8')).toContain(`${list}  // the first theme in progress comes here\n  FONTS_PACK,\n  QUIET_PACK,\n];`);
+    const { THEMES, PUBLISHED_THEMES } = (await import(pathToFileURL(index).href)) as Record<'THEMES' | 'PUBLISHED_THEMES', AuthoredPack[]>;
     expect(THEMES.map((t) => t.id)).toEqual(['fonts', 'quiet']);
+    expect(PUBLISHED_THEMES).toEqual([]);
   });
 
   it("starts a theme in a folder that holds only its brief, keeping the brief, and refuses one that holds more", () => {
