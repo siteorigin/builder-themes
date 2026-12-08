@@ -65,10 +65,10 @@ export const BROADSHEET_TOKENS: TokenDef[] = [
   { id: 'space.xl', label: 'XL', group: 'space', value: '36px' },
   { id: 'space.2xl', label: '2XL', group: 'space', value: '56px' },
   { id: 'space.3xl', label: '3XL', group: 'space', value: '88px' },
-  { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(3.5rem, 2.3rem + 4.8vw, 7rem)' },
+  { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(5.5rem, 2.3rem + 4.8vw, 7rem)' },
 
   // Containers: a reading measure of about 64 characters of Newsreader at 18 px, a wide front page.
-  { id: 'container.reading', label: 'Reading width', group: 'container', value: '32rem' },
+  { id: 'container.reading', label: 'Reading width', group: 'container', value: '29rem' },
   { id: 'container.content', label: 'Content width', group: 'container', value: '1240px' },
   { id: 'container.gutter', label: 'Page gutter', group: 'container', value: 'clamp(1.25rem, 0.8rem + 2.4vw, 2.75rem)' },
 

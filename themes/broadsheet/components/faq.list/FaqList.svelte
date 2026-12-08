@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * Broadsheet's FAQ is set as an interview: after the kicker, heading and italic standfirst on one start edge, each
-	 * question stands in the headline face's semibold, opening with a bold capital "Q" in the label face and the brand's red that hangs in
-	 * the start margin, so the questions' words keep the intro's edge on a desktop. The answer opens beneath in text
+	 * Broadsheet's FAQ is set as an interview: after the kicker, heading and italic standfirst (on the page's axis from
+	 * tablet width, on the start edge on a phone), each question stands in the headline face's semibold, opening with a
+	 * bold capital "Q" in the label face and the brand's red, in a centred column at a reading measure. The answer opens beneath in text
 	 * size, on the question's edge and at a reading measure. The pairs are parted by space alone, never a rule or a box.
 	 *
 	 * Each row is a native disclosure (`details` and `summary`), so it opens with the keyboard and reads correctly
@@ -224,13 +224,27 @@
 		text-wrap: pretty;
 	}
 
-	/* On a desktop the "Q" hangs in the margin, so the questions and answers keep the intro's edge. */
 	/* On a desktop the rows take the reading width, with room for the hanging marker before it and a space.xl gutter
 	 * before the plus's end column; the question and the answer each keep their own measure inside it. */
+	/* From tablet width the section opens on the page's axis, as every section front does under the centred masthead,
+	 * and the interview stands centred under it as one bounded column, its rows still reading from their start edge. */
+	@media (min-width: 768px) {
+		.faq__intro {
+			display: grid;
+			justify-items: center;
+			text-align: center;
+		}
+		.faq__lead {
+			text-wrap: balance;
+		}
+		.faq__list {
+			justify-self: center;
+			width: 100%;
+		}
+	}
 	@media (min-width: 1024px) {
 		.faq__list {
 			max-width: calc(var(--so-container-reading, 40rem) + var(--faq-hang) + var(--so-space-xl));
-			margin-inline-start: calc(var(--faq-hang) * -1);
 		}
 		.faq__mark {
 			padding-inline-start: var(--so-space-xl);

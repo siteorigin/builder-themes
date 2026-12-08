@@ -32,7 +32,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             lead: 'Every Friday morning, a letter from a small garden on a windy hill: what the week’s weather did, what I planted and what I lost, and what to do this weekend. Free, and about five minutes long.',
             note: `By ${WRITER}, every Friday at seven`
           },
-          { variant: { layout: 'start' } }
+          { variant: { layout: 'default' } }
         ),
         signupSection(b, SIGNUP_COPY, { anchor: 'signup', tone: 'muted' }),
         // This week's letter, in full. When the next one goes out, this one moves to the archive.
@@ -49,7 +49,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             'And if you are planning a hedge, think about where it stops. A hedge across the bottom of a slope makes a dam for cold air. Leave a gap at the lowest point and the cold will drain through it and away.',
             'Next week: the seed catalogs are in, and the three pages of each I read before anything else.'
           ]
-        }),
+        }, { variant: { layout: 'stacked' } }),
         b.place('blog.posts', { collection: ISSUES, eyebrow: 'The archive', heading: 'Earlier letters', lead: '', count: 3, showCategories: false, showAuthor: false }, { variant: { layout: 'standard' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who writes {siteName}, and from where.' }, (b) => [
@@ -69,8 +69,8 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           ]
         }),
         b.place('features.grid', {
-          eyebrow: 'In each letter',
-          heading: 'Four parts, in the same order every week',
+          eyebrow: 'From the notebook',
+          heading: 'What goes into the Friday letter',
           lead: '',
           items: [
             { icon: 'sun', title: 'The week’s weather', description: 'What the notebook says: rain, frost, wind and sun, and how this week compares with the same week in other years.', linkLabel: '', link: { type: 'none', target: '' } },
@@ -90,10 +90,10 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
         b.place('pricing.menu', {
           eyebrow: '',
           heading: 'Rates',
-          lead: 'Prices are in US dollars. A Friday in the letter carries your name at the top, up to 80 words near the end and one link; the archive page carries your name and link for a calendar month.',
+          lead: 'Prices are in US dollars.',
           items: [
             { category: 'In the letter', name: 'One Friday', price: '$250', description: 'Your name at the top and a paragraph of up to 80 words near the end, with one link.', tags: '' },
-            { category: 'In the letter', name: 'A month of Fridays', price: '$900', description: 'Four or five letters in a row, with a different paragraph each week if you like.', tags: 'Booked a month ahead' },
+            { category: 'In the letter', name: 'A month of Fridays', price: '$900', description: 'Four or five letters in a row, with a different paragraph each week if you like.', tags: 'Book at least four weeks ahead' },
             { category: 'On the site', name: 'The archive page', price: '$150 a month', description: 'A line with your name and link at the top of the archive, for a calendar month.', tags: '' }
           ],
           note: 'I take sponsors whose work has to do with gardens, weather or the outdoors, and turn down the rest. A sponsor’s products are never reviewed in the letter.'
@@ -116,19 +116,19 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           lead: 'Write with the Fridays or the month you have in mind and a line about what you do. I reply within a week.',
           primaryLabel: 'Email about a date',
           primaryLink: { type: 'email', target: 'sponsor@example.com' }
-        })
+        }, { variant: { layout: 'default' } })
       ]),
       kitPage({ key: 'faq', title: 'Questions', route: '/questions/', description: 'Questions readers ask about {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Questions', heading: 'What readers ask before signing up', lead: '' }),
+        b.place('intro.page', { eyebrow: 'Questions', heading: 'What readers ask before signing up', lead: 'If yours is not here, reply to any letter, or write to letters@example.com if you have not signed up yet. I read every one.' }),
         b.place('faq.list', {
           eyebrow: '',
           heading: '',
-          lead: 'If yours is not here, reply to any letter. I read every reply.',
+          lead: '',
           items: [
             { question: 'Is it free?', answer: ['Yes, and it will stay free. Most letters carry a short paragraph from a sponsor, marked as theirs, which pays for the mailing service.'] },
             { question: 'When does it arrive?', answer: ['Every Friday at seven in the morning, Eastern time. If it has not come by eight, look in your spam folder and mark it as safe.'] },
             { question: 'Where is the garden?', answer: ['On a windy hill a mile from the sea, in USDA zone 7, on heavy clay. If your garden is colder, drier or sandier, the timings will be different and the reasons will be the same.'] },
-            { question: 'Can I write back?', answer: ['Please do. Reply to any letter and it comes to me. I answer what I can, and some questions turn into letters of their own, with your name left out unless you ask for it in.'] },
+            { question: 'Can I write to you?', answer: ['Yes. Reply to any letter you receive, or use the email address above. I answer what I can, and some questions turn into letters of their own, with your name left out unless you ask for it in.'] },
             { question: 'How do I stop it?', answer: ['Every letter ends with a link that stops them. One click, no questions, and no letter asking you to stay.'] }
           ]
         }),
@@ -219,7 +219,9 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           { label: 'Questions', link: pageLink('faq') }
         ],
         ctaLabel: 'Subscribe free',
-        ctaLink: SIGNUP
+        ctaLink: SIGNUP,
+        // The hero and the signup bands carry the filled button; the masthead's stays quiet.
+        ctaStyle: 'secondary'
       })
     ],
     footer: (b) => [

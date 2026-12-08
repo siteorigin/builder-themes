@@ -143,7 +143,7 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Street address, Town",
+					"label": "Postal submissions by arrangement",
 					"link": {
 						"type": "none",
 						"target": ""

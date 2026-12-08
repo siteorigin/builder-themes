@@ -293,7 +293,7 @@
 	}
 	.posts__text {
 		order: 2;
-		max-width: min(var(--so-container-reading), 34em);
+		max-width: min(var(--so-container-reading), 50ch);
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -305,6 +305,7 @@
 	/* The lead's standfirst is the italic lead at every width, so it reads as a standfirst on a phone too. Set after the
 	   shared excerpt so its metrics win at the same weight. */
 	.posts__text:where(.posts__card--lead *) {
+		max-width: min(var(--so-container-reading), 34em);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -393,18 +394,8 @@
 	}
 
 	/* The index on a phone or in a narrow slot: the dateline leads each row, over its headline, as it heads the row's
-	   start column on a wider page, and the rows sit a little closer so they scan by date. */
+	   start column on a wider page; rows keep the item tier, space.2xl, as they do at every width. */
 	@container posts (max-width: 679.98px) {
-		.posts__list:where(.posts--layout-standard *, .posts--layout-text *):where(:not(.posts--compact *)) {
-			row-gap: var(--so-space-xl);
-		}
-		/* Grid and Featured first stack their entries a step closer, as a group; the lead keeps the full space after it. */
-		.posts__list:where(.posts--layout-grid *, .posts--layout-featured *) {
-			row-gap: var(--so-space-xl);
-		}
-		.posts__item--lead:where(:not(:last-child)) {
-			padding-block-end: calc(var(--so-space-2xl) - var(--so-space-xl));
-		}
 		:where(.posts--layout-standard, .posts--layout-text) .posts__meta {
 			display: contents;
 		}
@@ -450,7 +441,6 @@
 		 * follow after a generous space. */
 		.posts__item--lead {
 			grid-column: 1 / -1;
-			padding-block-end: var(--so-space-lg);
 		}
 		.posts__card--lead {
 			display: grid;
@@ -466,6 +456,41 @@
 		}
 		:where(.posts__card--lead) .posts__body {
 			grid-area: 1 / 1;
+		}
+
+		/* Under the centred masthead the section opens on the page's axis: the kicker, heading and standfirst centred over
+		 * the entries, which fill the measure or keep to a centred column of their own. */
+		.posts__intro {
+			display: grid;
+			justify-items: center;
+			text-align: center;
+		}
+		/* The lead entry without a picture stands on the axis too: headline, standfirst and byline centred. */
+		.posts__card--lead:where(:not(.posts__card--pictured)) {
+			justify-items: center;
+			text-align: center;
+		}
+		.posts__body:where(.posts__card--lead:not(.posts__card--pictured) *) {
+			align-items: center;
+		}
+		.posts__meta:where(.posts__card--lead:not(.posts__card--pictured) *) {
+			justify-content: center;
+		}
+		/* The index keeps to one centred column, its date rail and reading measure together, rather than hugging the start
+		 * edge and leaving the rest of the page empty. A picture in any row widens the column by its own track. */
+		.posts__list:where(.posts--layout-standard *, .posts--layout-text *) {
+			width: 100%;
+			max-width: calc(11rem + var(--so-space-lg) + 38rem);
+			margin-inline: auto;
+		}
+		.posts__list:where(.posts--layout-standard *):where(:has(.posts__card--pictured)) {
+			max-width: calc(11rem + 2 * var(--so-space-lg) + 52rem);
+		}
+		.posts__list:where(.posts--undated *) {
+			max-width: 38rem;
+		}
+		.posts__list:where(.posts--undated.posts--layout-standard *):where(:has(.posts__card--pictured)) {
+			max-width: calc(var(--so-space-lg) + 52rem);
 		}
 
 		/* The index proper: the date in its own column at the start, the entry on the reading measure beside it, and a

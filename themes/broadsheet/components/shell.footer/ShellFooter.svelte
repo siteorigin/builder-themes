@@ -1,10 +1,11 @@
 <script>
 	/**
-	 * Footer, Broadsheet's colophon: the publication's name, its tagline and social links in the first column, then up
-	 * to four columns of page links, each under its heading (a link shows in the column its Column names), and the
-	 * contact details under theirs, the columns parted by vertical rules as a newspaper's are; then the copyright and the
-	 * policy links in a last row of small print. With One row, the name, every page link in one line, and the small
-	 * print. A link to the page being shown is marked as the current page.
+	 * Footer, Broadsheet's colophon: the tagline set as a closing line with the social links at its end; then up to four
+	 * columns of page links, each under its heading (a link shows in the column its Column names), and the contact
+	 * details under theirs, between hairlines and parted by full-height rules as a newspaper's columns are; then the
+	 * publication's name set across the whole measure; then the copyright and the policy links in a last row of small
+	 * print. With One row, the name, every page link in one line, the social links and the small print. A link to the
+	 * page being shown is marked as the current page.
 	 *
 	 * The footer is on every page, so search services that index the site leave it out (data-search-ignore).
 	 *
@@ -68,50 +69,46 @@
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class="footer__inner">
-		<div class="footer__masthead">
-			<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
-			{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
-			{#if has(social)}
-				<ul class="footer__social">
-					{#each social as item (item.id)}
-						{#if has(item.link)}
-							<li>
-								<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
-									<SoIcon name={item.icon} />
-								</SoLink>
-							</li>
-						{/if}
-					{/each}
-				</ul>
-			{/if}
-		</div>
-		{#each columns as column (column.key)}
-			<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
-				{#if has(column.heading) && !oneRow}
-					{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
-					{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
-					{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
-					{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
-				{/if}
-				<ul class="footer__list">
-					{#each column.items as item (item.id)}
-						<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-					{/each}
-				</ul>
-			</nav>
-		{/each}
-		{#if contactShown.length && !oneRow}
-			<div class="footer__column footer__column--contact">
-				{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
-				<ul class="footer__list">
-					{#each contactShown as item (item.id)}
-						<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-					{/each}
-				</ul>
+		{#if oneRow}
+			{@render name()}
+		{:else}
+			<div class="footer__lead">
+				{@render name()}
+				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+				{@render socialLinks()}
 			</div>
 		{/if}
-	</div>
-	<div class="footer__imprint">
+		{#if columns.length || (contactShown.length && !oneRow)}
+			<div class="footer__columns">
+				{#each columns as column (column.key)}
+					<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
+						{#if has(column.heading) && !oneRow}
+							{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
+							{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
+							{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
+							{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
+						{/if}
+						<ul class="footer__list">
+							{#each column.items as item (item.id)}
+								<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+							{/each}
+						</ul>
+					</nav>
+				{/each}
+				{#if contactShown.length && !oneRow}
+					<div class="footer__column footer__column--contact">
+						{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
+						<ul class="footer__list">
+							{#each contactShown as item (item.id)}
+								<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+							{/each}
+						</ul>
+					</div>
+				{/if}
+			</div>
+		{/if}
+		{#if oneRow}{@render socialLinks()}{/if}
+		<div class="footer__imprint">
 			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
 			{#if legalShown.length}
 				<ul class="footer__legal">
@@ -120,8 +117,29 @@
 					{/each}
 				</ul>
 			{/if}
+		</div>
 	</div>
 </footer>
+
+{#snippet name()}
+	<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
+{/snippet}
+
+{#snippet socialLinks()}
+	{#if has(social)}
+		<ul class="footer__social">
+			{#each social as item (item.id)}
+				{#if has(item.link)}
+					<li>
+						<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
+							<SoIcon name={item.icon} />
+						</SoLink>
+					</li>
+				{/if}
+			{/each}
+		</ul>
+	{/if}
+{/snippet}
 
 <style>
 	/*
@@ -134,7 +152,7 @@
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
-		padding-block: var(--so-space-2xl) var(--so-space-xl);
+		padding-block: var(--so-space-section) var(--so-space-lg);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -147,46 +165,44 @@
 		color: var(--so-color-text);
 	}
 
+	/* The colophon: the name and tagline, the link columns, then the small print. */
 	.footer__inner {
-		--footer-rule: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		--footer-rule: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+		container-type: inline-size;
 		display: grid;
-		gap: var(--so-space-xl) var(--so-space-lg);
-		grid-template-columns: repeat(2, minmax(0, 1fr));
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
 
-	/* The publication's name, its tagline and its social marks lead the colophon. */
-	.footer__masthead {
-		grid-column: 1 / -1;
-		display: grid;
-		align-content: start;
+	/* The nameplate again, as the masthead sets it, over the tagline in the italic of the standfirsts and the social
+	 * marks. */
+	.footer__lead {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
 		gap: var(--so-space-sm);
+		padding-block-end: var(--so-space-2xl);
 	}
-	.footer__name {
-		margin: 0;
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-h3-weight);
-		line-height: var(--so-text-h3-line-height);
-		letter-spacing: var(--so-text-h2-tracking);
-		overflow-wrap: anywhere;
+	/* With no columns under it the imprint's own margin is the one gap before the hairline. */
+	.footer__lead:where(:not(:has(+ .footer__columns))) {
+		padding-block-end: 0;
 	}
 	.footer__tagline {
 		margin: 0;
-		max-width: 30ch;
-		color: color-mix(in srgb, currentColor 80%, var(--footer-ground));
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
+		max-width: 34ch;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
 		font-style: italic;
-		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		line-height: var(--so-text-h3-line-height);
+		text-wrap: pretty;
 	}
 	.footer__social {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--so-space-2xs);
-		margin: var(--so-space-xs) 0 0;
+		margin: 0;
 		margin-inline-start: calc(-1 * var(--so-space-sm));
 		padding: 0;
 		list-style: none;
@@ -198,14 +214,35 @@
 		height: 44px;
 		color: inherit;
 	}
+	@media (hover: hover) {
+		:where(.footer__social) :global(.footer__social-link:where(:hover)) {
+			color: var(--so-surface-ink-hover, var(--so-color-brand-strong));
+		}
+	}
+	:where(.footer__social) :global(.footer__social-link:where(:active)) {
+		color: var(--so-surface-ink-hover, var(--so-color-brand-strong));
+	}
 
-	/* A column of links under its heading in tracked capitals. */
+	/* The columns, each under its heading in tracked capitals, set apart by space alone: two to a row on a phone, a
+	 * column alone in its row (and the contact details, whose addresses need the room) taking the whole row. On a desktop
+	 * they sit together at the start of their column, each as wide as its links. */
+	.footer__columns {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-xl) var(--so-space-lg);
+	}
 	.footer__column {
 		min-width: 0;
 	}
+	.footer__column:where(:nth-child(odd):last-child, .footer__column--contact) {
+		grid-column: 1 / -1;
+	}
+	.footer__column:where(:nth-child(odd):has(+ .footer__column--contact)) {
+		grid-column: 1 / -1;
+	}
 	.footer__heading {
-		margin: 0 0 var(--so-space-sm);
-		color: color-mix(in srgb, currentColor 80%, var(--footer-ground));
+		margin: 0 0 var(--so-space-xs);
+		color: color-mix(in srgb, currentColor 76%, var(--footer-ground));
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		font-weight: var(--so-text-eyebrow-weight);
@@ -224,30 +261,49 @@
 		align-items: center;
 		min-width: 44px;
 		min-height: 44px;
+		/* A link that runs to two lines keeps a gap from the next one. */
+		padding-block: var(--so-space-2xs);
 		color: inherit;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-small-line-height);
-		text-decoration: none;
 		overflow-wrap: anywhere;
+	}
+	/* One underline for every state of a footer link: the current page, under the pointer and pressed show the same
+	 * rule at the same depth. The base stylesheet's hover and pressed underline on plain links reads these two. */
+	.footer__inner {
+		--so-plain-link-rule: 1px;
+		--so-plain-link-offset: 0.3em;
 	}
 	:where(.footer__inner) :global(.footer__link:where([aria-current='page'])) {
 		text-decoration: underline;
-		text-decoration-thickness: 2px;
-		text-underline-offset: 0.3em;
+		text-decoration-thickness: var(--so-plain-link-rule);
+		text-underline-offset: var(--so-plain-link-offset);
 	}
 
-	/* The small print: the copyright, then the policies, in the label face, quieter than the columns. */
+	/* The name in the headline face at the masthead's size. */
+	.footer__name {
+		margin: 0;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+	}
+
+	/* The small print under a hairline: the copyright, then the policies, quieter than the columns. */
 	.footer__imprint {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--so-space-xs) var(--so-space-lg);
-		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
-		margin: var(--so-space-xl) auto 0;
-		padding-inline: var(--so-container-gutter);
-		color: color-mix(in srgb, currentColor 80%, var(--footer-ground));
+		gap: var(--so-space-2xs) var(--so-space-lg);
+		margin-block-start: var(--so-space-2xl);
+		padding-block-start: var(--so-space-md);
+		border-block-start: var(--footer-rule);
+		color: color-mix(in srgb, currentColor 76%, var(--footer-ground));
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -269,104 +325,90 @@
 		min-width: 44px;
 		min-height: 44px;
 		color: inherit;
-		text-decoration: none;
 	}
 
-	/* Phone: link columns pair up under the name; the contact details take a whole row, and so does a link column left
-	 * alone in its row, at the end or before the contact details. */
-	@media (max-width: 767.98px) {
-		.footer__column:where(:nth-child(even):last-child, :nth-child(even):has(+ .footer__column--contact), .footer__column--contact) {
+	/* Tablet: three columns to a row. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.footer__columns {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.footer__columns:where(:not(:has(> :nth-child(3)))) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.footer__column:where(:nth-child(n)) {
+			grid-column: auto;
+		}
+	}
+
+	/* Desktop: the tagline in the start column and the link columns beside it in one row, each as wide as its links,
+	 * then the small print across the whole measure. */
+	@media (min-width: 1024px) {
+		.footer__inner:where(:not(.footer--layout-minimal *)) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-space-2xl);
+		}
+		/* Four groups or more take a wider share of the row from the lead. */
+		.footer__inner:where(:not(.footer--layout-minimal *)):where(:has(> .footer__columns > :nth-child(4))) {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		}
+
+		.footer__inner:where(:not(.footer--layout-minimal *)) > :global(*) {
 			grid-column: 1 / -1;
 		}
-	}
-
-	/* Tablet: up to two groups sit in one row beside the name; three or more go under it, three to a row. A rule
-	 * parts a column from the one before it in its row, never from nothing. */
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		/* The end column a little wider: it is where the contact details go, and an address of 25 characters should keep
-		   to one line rather than break inside a word. */
-		.footer__inner {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr);
+		.footer__lead:where(:not(.footer--layout-minimal *)) {
+			grid-column: 1;
+			padding-block-end: 0;
 		}
-		.footer__column {
-			padding-inline-start: var(--so-space-lg);
-			border-inline-start: var(--footer-rule);
+		.footer__columns:where(.footer__lead + *) {
+			grid-column: 2;
 		}
-		.footer__column:where(:nth-child(3n + 2)) {
-			padding-inline-start: 0;
-			border-inline-start: 0;
-		}
-		.footer__inner:where(:not(:has(> :nth-child(4)))) {
-			grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
-		}
-		.footer__inner:where(:not(:has(> :nth-child(3)))) {
-			grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-		}
-		.footer__inner:where(:not(:has(> :nth-child(2)))) {
-			grid-template-columns: minmax(0, 1fr);
-		}
-		.footer__masthead:where(.footer__inner:not(:has(> :nth-child(4))) > *) {
-			grid-column: auto;
-		}
-		.footer__column:where(.footer__inner:not(:has(> :nth-child(4))) > *) {
-			padding-inline-start: var(--so-space-lg);
-			border-inline-start: var(--footer-rule);
-		}
-	}
-	@media (min-width: 768px) {
-		.footer__name {
-			font-family: var(--so-text-h2-family);
-			font-size: var(--so-text-h2-size);
-			font-weight: var(--so-text-h2-weight);
-			line-height: var(--so-text-h2-line-height);
-			letter-spacing: var(--so-text-h2-tracking);
-		}
-	}
-
-	/* Desktop: one row of columns, the name's column wider, every column after it parted by a rule. */
-	@media (min-width: 1024px) {
-		.footer__inner {
-			grid-template-columns: minmax(0, 1.4fr);
-			grid-auto-columns: minmax(auto, 1fr);
-			column-gap: var(--so-space-md);
+		.footer__columns {
+			grid-template-columns: none;
 			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, max-content);
+			justify-content: start;
+			column-gap: var(--so-space-2xl);
 		}
-		.footer__masthead,
-		.footer__column {
-			grid-row: 1;
+		/* Four groups or more close up to the item gap so they still sit in one row. */
+		.footer__columns:where(:has(> :nth-child(4))) {
+			column-gap: var(--so-space-lg);
+		}
+		.footer__column:where(:nth-child(n)) {
 			grid-column: auto;
-		}
-		.footer__column {
-			padding-inline-start: var(--so-space-lg);
-			border-inline-start: var(--footer-rule);
 		}
 		:where(.footer__list) :global(.footer__link) {
 			overflow-wrap: break-word;
 		}
-		/* With four groups or more the name's column is narrow, so the name balances its lines. */
-		.footer__name:where(.footer__inner:has(> :nth-child(5)) *) {
-			text-wrap: balance;
+	}
+	/* On a wide screen the name gets back a little of that share, so a two-word name stays on one line. */
+	@media (min-width: 1280px) {
+		.footer__inner:where(:not(.footer--layout-minimal *)):where(:has(> .footer__columns > :nth-child(4))) {
+			grid-template-columns: minmax(0, 9fr) minmax(0, 15fr);
 		}
 	}
 
-	/* One row: the name, then every link on one line, then the small print. */
-	.footer__inner:where(.footer--layout-minimal *) {
-		grid-template-columns: none;
-		grid-auto-flow: row;
+	/* One row: the name at its heading size in the display face, every link on one line, the social marks, then the
+	 * small print. */
+	.footer__name:where(.footer--layout-minimal *) {
+		margin: 0 0 var(--so-space-sm);
+		font-family: var(--so-font-display);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
 	}
-	.footer__masthead:where(.footer--layout-minimal *) {
-		grid-row: auto;
-		grid-column: auto;
-	}
-	.footer__column:where(.footer--layout-minimal *) {
-		grid-row: auto;
-		grid-column: auto;
-		padding-inline-start: 0;
-		border-inline-start: 0;
+	.footer__columns:where(.footer--layout-minimal *) {
+		display: block;
 	}
 	.footer__list:where(.footer--layout-minimal *) {
 		display: flex;
 		flex-wrap: wrap;
 		column-gap: var(--so-space-lg);
+	}
+	.footer__social:where(.footer--layout-minimal *) {
+		margin-inline: calc(-1 * var(--so-space-sm)) 0;
+	}
+	.footer__imprint:where(.footer--layout-minimal *) {
+		margin-block-start: var(--so-space-md);
 	}
 </style>

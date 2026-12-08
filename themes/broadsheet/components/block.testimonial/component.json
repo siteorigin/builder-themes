@@ -65,7 +65,7 @@
 		"disclosure": {
 			"type": "string",
 			"label": "Disclosure",
-			"default": "A sample letter: replace it with a reader’s own words, printed with their permission.",
+			"default": "Printed with the writer’s permission.",
 			"multiline": true,
 			"sampleDefault": true
 		}

@@ -260,6 +260,20 @@
 			grid-column: 1 / -1;
 		}
 	}
+	/* The plain ledger stands on the masthead's axis from tablet width: the opening centred, then the figures and their
+	 * sentences as one bounded block (the figure track as wide as its figures, the sentences on the reading measure),
+	 * each line still reading from its start edge. */
+	@media (min-width: 768px) {
+		.stats__intro:where(.stats--layout-default *) {
+			display: grid;
+			justify-items: center;
+			text-align: center;
+		}
+		.stats__body:where(.stats--layout-default *) {
+			grid-template-columns: fit-content(25%) minmax(0, var(--so-container-reading));
+			justify-content: center;
+		}
+	}
 
 	@media (min-width: 1024px) {
 		/* Three across: the figure, the sentence on a capped measure, then its context in a third column just after it. */

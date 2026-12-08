@@ -46,14 +46,14 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           {
             eyebrow: 'Housing, transport and work',
             heading: 'Research on how a port city lives and works',
-            lead: 'A staff of five, one city, and every report published with the data behind it, free to read and free to reuse.',
+            lead: 'A staff of five and one city. The tables behind our reports are published with their sources, free to read and free to reuse.',
             note: 'Independent, and paid for by none of the industries we study',
             primaryLabel: 'Read the reports',
             primaryLink: collectionLink('reports'),
             secondaryLabel: 'See the data',
             secondaryLink: pageLink('data')
           },
-          { variant: { layout: 'start' } }
+          { variant: { layout: 'default' } }
         ),
         // The front page: the newest report set large, the next three in columns under it.
         b.place('blog.posts', { collection: REPORTS, eyebrow: 'Reports', heading: 'Recently published', lead: '', count: 4, columns: '3' }, { variant: { layout: 'featured' } }),
@@ -62,9 +62,9 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           heading: 'Every figure can be checked',
           lead: '',
           items: [
-            { icon: 'file-text', title: 'The data comes with it', description: 'Every table in a report is on the Data page, with a note on where each figure came from and when it was collected.', linkLabel: 'See the data', link: pageLink('data') },
-            { icon: 'users', title: 'Read before it is published', description: 'Two outside readers check each report’s method and figures before it goes out, and are named at the end of it.', linkLabel: '', link: NO_LINK },
-            { icon: 'scale', title: 'Funded in the open', description: 'Every grant and gift over $500 is listed in our annual accounts, with who gave it and what it was for.', linkLabel: '', link: NO_LINK }
+            { icon: 'file-text', title: 'The data comes with it', description: 'The tables our reports rest on are on the Data page, each with a note on where its figures came from and when they were collected.', linkLabel: 'See the data', link: pageLink('data') },
+            { icon: 'users', title: 'Read before it is published', description: 'A second member of staff checks each report’s method and figures before it goes out. How each table was counted is on the Data page.', linkLabel: 'How we count', link: { ...pageLink('data'), anchor: 'method' } },
+            { icon: 'scale', title: 'Funded in the open', description: 'We take no money from the industries we study. Ask who paid for any report and we will tell you.', linkLabel: 'Ask us', link: pageLink('contact') }
           ]
         }, { variant: { tone: 'muted' } }),
         signupSection(b, {
@@ -78,14 +78,14 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'People',
           heading: 'A staff of five, and who does what',
-          lead: 'Each report has a lead author and a second reader on the staff, and two readers from outside.'
+          lead: 'Each report has a lead author, and a second reader on the staff who checks the method and the figures.'
         }),
         b.place('team.grid', {
           eyebrow: '',
           heading: 'Staff',
-          lead: 'Write to any of us at firstname@example.com.',
+          lead: 'Questions about a figure go to Sam Adeyemi, the data editor, at data@example.com. Anything else reaches us through Contact.',
           people: [
-            { portrait: { assetId: null, alt: '' }, name: 'Lena Ortiz', role: 'Director', bio: 'Leads the housing work and edits every report before it goes to outside readers.', link: NO_LINK },
+            { portrait: { assetId: null, alt: '' }, name: 'Lena Ortiz', role: 'Director', bio: 'Leads the housing work and edits every report before its second reader sees it.', link: NO_LINK },
             { portrait: { assetId: null, alt: '' }, name: 'Sam Adeyemi', role: 'Data editor', bio: 'Builds the tables, keeps the Data page and answers questions about how a figure was counted.', link: NO_LINK },
             { portrait: { assetId: null, alt: '' }, name: 'Ruth Kimani', role: 'Transport research', bio: 'Studies the buses and ferries, and spends more nights at bus stops than anyone should.', link: NO_LINK },
             { portrait: { assetId: null, alt: '' }, name: 'Tom Bell', role: 'Work and wages', bio: 'Researches shift work at the port and the warehouses around it.', link: NO_LINK },
@@ -96,8 +96,8 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           eyebrow: 'How we are run',
           heading: 'Who decides what we study',
           body: [
-            'The staff choose the subjects, in a meeting each January that sets the year’s reports. A board of five volunteers from the city meets four times a year to check the accounts and the plan, and does not see a report before it is published.',
-            'We take no money from developers, landlords, the port authority or the transport companies we study. Every grant and gift over $500 is listed in the annual accounts.'
+            'The staff choose the subjects, in a meeting each January that sets the year’s reports. A board of five volunteers from the city meets four times a year to check the money and the plan, and does not see a report before it is published.',
+            'We take no money from developers, landlords, the port authority or the transport companies we study. Ask who paid for any report, and the director will tell you.'
           ]
         }, { variant: { tone: 'muted' } })
       ]),
@@ -105,12 +105,12 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'Data',
           heading: 'The tables behind the reports',
-          lead: 'Every figure we publish, with where it came from. Use them freely, and say where you found them.'
+          lead: 'The rent and night-bus tables behind two of our reports, each with where its figures came from. Use them freely, and say where you found them.'
         }),
         b.place('data.table', {
           eyebrow: 'Housing',
           heading: 'Asking rents near the port',
-          lead: 'Source: one-bedroom listings collected by {siteName} from three rental sites in the first week of January each year, matched to the street they came from. Median of each band.',
+          lead: 'Source: one-bedroom listings {siteName} collected from three rental sites in the first week of January each year, with streets grouped by distance from the terminal gate. From the report Rents near the port, 2016 to 2026.',
           caption: 'Median monthly asking rent for a one-bedroom apartment, by distance from the container terminal',
           table: table(RENTS_HEAD, RENTS),
           rowHeaders: true
@@ -118,7 +118,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         b.place('data.table', {
           eyebrow: 'Transport',
           heading: 'Who rides the night buses',
-          lead: 'Source: {siteName}’s survey of 1,214 riders on four night routes, October 2026. Each rider gave one main reason, so every route adds up to 100 percent.',
+          lead: 'Source: {siteName}’s rider survey on four night routes, October 2026, described in the report, Who rides the night buses. Each rider gave one main reason, so every route adds up to 100 percent.',
           caption: 'The main reason riders gave for traveling after midnight, by route',
           table: table(
             ['Reason for the trip', 'N1', 'N4', 'N7', 'N9'],
@@ -130,7 +130,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             ]
           ),
           rowHeaders: true
-        }, { variant: { tone: 'muted' } }),
+        }),
         b.place('content.text', {
           eyebrow: 'Method',
           heading: 'How the figures were counted',
@@ -138,14 +138,14 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             'Each table names its source under it. Where we collected the figures ourselves, the report that first used them describes how, and the full files are available by writing to the data editor.',
             'We correct mistakes in the open: a corrected table says so in its source line, with the date and what changed.'
           ]
-        }, { variant: { layout: 'stacked' } })
+        }, { variant: { layout: 'stacked', tone: 'muted' }, anchor: 'method' })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Questions about a report, or the data', lead: 'We answer within two working days.' }),
+        b.place('intro.page', { eyebrow: 'Contact', heading: 'Questions about a report, the data or a deadline', lead: 'Each desk has its own address. For general questions, use the General address below.' }),
         b.place('contact.details', {
           eyebrow: '',
           heading: 'Who to write to',
-          lead: 'Journalists, officials and residents write to the same addresses, and get the same answers.',
+          lead: 'Questions about a report go to General, requests for a table or its files to Data, and press deadlines to Press.',
           items: [
             { icon: 'mail', label: 'General', value: 'lab@example.com', link: { type: 'email', target: 'lab@example.com' } },
             { icon: 'file-text', label: 'Data', value: 'data@example.com', link: { type: 'email', target: 'data@example.com' } },
@@ -194,7 +194,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
               'In 2016 the streets closest to the container terminal were the cheapest place to rent a one-bedroom apartment in Harbor City. Ten years later they are the most expensive.',
               '### What we did',
               'We collected every one-bedroom listing on three rental sites in the first week of January, each year from 2016 to 2026, and matched each to its street. We then grouped the streets by their distance from the terminal gate and took the median of each group.',
-              '> Listings are asking rents, not what tenants pay. Our survey of tenants, published in 2025, found the two within a few percent of each other.',
+              '> Listings are asking rents, not what tenants pay. They show the price a new tenant meets, which is where a rise shows first.',
               '### What we found',
               markdownTable(RENTS_HEAD, RENTS),
               'Rents in the band closest to the terminal rose by more than three quarters over the decade. In the rest of the city they rose by about a quarter.',

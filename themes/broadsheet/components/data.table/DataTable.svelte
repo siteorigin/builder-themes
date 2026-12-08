@@ -42,12 +42,15 @@
 	 * shows it instead. */
 	let frame = $state();
 	let more = $state(false);
+	/** Whether the region scrolls at all: the pinned row headings' divider only draws while it does. */
+	let overflows = $state(false);
 	$effect(() => {
 		const region = frame?.querySelector('.so-table__scroll');
 		if (!region) return;
 		const check = () => {
 			const max = region.scrollWidth - region.clientWidth;
-			more = max > 1 && Math.abs(region.scrollLeft) < max - 1;
+			overflows = max > 1;
+			more = overflows && Math.abs(region.scrollLeft) < max - 1;
 		};
 		check();
 		const observer = new ResizeObserver(check);
@@ -77,7 +80,7 @@
 			</div>
 		{/if}
 		<div class="data-table__body">
-			<div class={['data-table__frame', more && 'data-table__frame--more']} bind:this={frame}>
+			<div class={['data-table__frame', more && 'data-table__frame--more', !overflows && 'data-table__frame--fits']} bind:this={frame}>
 				<span class="data-table__more" role="img" aria-label="More columns"><SoIcon name="arrow-right" class="data-table__more-icon" /></span>
 				<SoTable {table} {caption} label={headingText} {rowHeaders} class="data-table__region" />
 			</div>
@@ -153,10 +156,24 @@
 		text-wrap: balance;
 	}
 
-	/* The table keeps a measure for its columns (about fourteen characters' room each), never wider than the page. */
+	/* The table keeps a measure for its columns (room for the row names, then a figure's width and its gutters for each
+	 * column after), never wider than the page. */
 	.data-table__body {
 		min-width: 0;
-		max-width: min(100%, calc(var(--data-table-columns, 4) * 14rem));
+		max-width: min(100%, calc(18rem + (var(--data-table-columns, 4) - 1) * 9rem));
+	}
+	/* From tablet width the opening centres on the masthead's axis and the table stands under it as one bounded block;
+	 * the figures and the source line keep the block's start edge. A phone keeps one start edge. */
+	@media (min-width: 768px) {
+		.data-table__intro {
+			display: grid;
+			justify-items: center;
+			text-align: center;
+		}
+		.data-table__body {
+			justify-self: center;
+			width: 100%;
+		}
 	}
 
 	/* The runtime Table's parts. Its caption is the table's title in the label face. */
@@ -252,6 +269,11 @@
 			--so-table-cell-padding-inline: var(--so-space-2xs);
 		}
 	}
+	/* The pinned row headings' divider draws only while the values actually scroll beneath them, at every width. */
+	/* design-lint-allow selector-weight: the runtime Table edges its pinned row headings at its own class and scope (two classes, and it loads after the section's styles); Data table's one part is its root, so nothing a placement styles is outweighed */
+	:where(.data-table__frame--fits) :global(.so-table__cell.so-table__cell.so-table__cell:first-child) {
+		border-inline-end: 0;
+	}
 	/* The caption stays on screen at the region's start while a wide table scrolls beneath it. */
 	:where(.data-table__body) :global(.so-table__caption) {
 		position: sticky;
@@ -325,7 +347,7 @@
 
 	/* The source line closes the table after a space, as small italic print on its start edge. */
 	.data-table__source {
-		max-width: 40em;
+		max-width: min(var(--so-container-reading), 50ch);
 		margin-block-start: var(--so-space-lg);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);

@@ -69,9 +69,9 @@
 </section>
 
 <style>
-	/* More room than a section above and below: the notice stands apart from the story before it. */
+	/* A section's room above and below; the section before it gives up its closing padding, so the gap is one section's. */
 	.cta {
-		padding-block: calc(var(--so-space-section) * 1.25);
+		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -94,9 +94,12 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
-	:where(.cta--layout-default) .cta__panel {
-		align-items: center;
-		text-align: center;
+	/* Centred from tablet width, on the masthead's axis; on a phone it shares the page's start edge. */
+	@media (min-width: 600px) {
+		:where(.cta--layout-default) .cta__panel {
+			align-items: center;
+			text-align: center;
+		}
 	}
 	.cta__head,
 	.cta__aside {
@@ -131,6 +134,15 @@
 		text-transform: var(--so-text-h1-transform, none);
 		text-wrap: balance;
 	}
+	/* The centred notice closes a page rather than opening one: a section heading's size, under the lead story's. */
+	.cta__heading:where(.cta--layout-default *) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
 
 	/* The microcopy: the standfirst's italic, quiet, on a short measure. */
 	.cta__lead {
@@ -145,8 +157,8 @@
 		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
-	/* In the centred notice the lead is centred as a block but its prose keeps a start edge, so it never reads as
-	 * centred prose: a short measure on a phone, a wider balanced one from tablet. */
+	/* In the notice the lead is a short measure on a phone, on the start edge; from tablet it is centred and balanced on
+	 * the notice's axis, as short as a deck. */
 	.cta__lead:where(.cta--layout-default *) {
 		max-width: min(100%, var(--so-container-reading), 30ch);
 		text-align: start;
@@ -154,6 +166,7 @@
 	@media (min-width: 600px) {
 		.cta__lead:where(.cta--layout-default *) {
 			max-width: min(var(--so-container-reading), 48ch);
+			text-align: center;
 			text-wrap: balance;
 		}
 	}

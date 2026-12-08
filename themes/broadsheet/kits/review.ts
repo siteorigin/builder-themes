@@ -42,7 +42,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             secondaryLabel: SUBSCRIBE.label,
             secondaryLink: SUBSCRIBE.link
           },
-          { variant: { layout: 'start' } }
+          { variant: { layout: 'default' } }
         ),
         // The contents by department, newest first: the lead essay heads the Essays. The section names the department, so
         // its entries do not repeat it.
@@ -54,9 +54,9 @@ export const REVIEW_KIT: SiteKit = siteKit(
           lead: 'Online from $6 a month, with every essay the day it is published. In print for $80 a year: four sewn paperbacks, posted in the first week of each season. Cancel any time.',
           primaryLabel: SUBSCRIBE.label,
           primaryLink: SUBSCRIBE.link
-        })
+        }, { variant: { layout: 'default', tone: 'muted' } })
       ]),
-      kitPage({ key: 'issues', title: 'Issues', route: '/issues/', description: 'Every issue of {siteName}, with its contents.' }, (b) => [
+      kitPage({ key: 'issues', title: 'Issues', route: '/issues/', description: 'The current issue of {siteName} and the contents of recent ones.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'The archive',
           heading: 'The issues, and what is in them',
@@ -73,7 +73,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
         }),
         b.place('blog.issues', {
           eyebrow: '',
-          heading: '',
+          heading: 'Recent issues',
           lead: '',
           // The current issue links to its pieces; the back issues are listed with their contents.
           items: defaultItems('blog.issues', 'items', (issue, i) =>
@@ -110,7 +110,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
           eyebrow: 'What we publish',
           heading: 'Essays about cities, by writers who stayed long enough',
           body: [
-            'We publish six essays an issue, and a handful of shorter dispatches. Each one starts with a person whose work keeps some part of a city going: a bridge keeper, a librarian, a crew that resurfaces a road between midnight and six.',
+            'Each issue leads with three essays, then a few shorter dispatches and a book review or two. Each piece starts with a person whose work keeps some part of a city going: a bridge keeper, a librarian, a crew that resurfaces a road between midnight and six.',
             'We ask our writers to spend a season with them before they write a word. Most come back with more than they can use, and the essays are better for what was left out.',
             '> Every essay is checked against the writer’s notes and recordings before it goes to print.',
             'We take no advertising inside the issue. Subscriptions pay for the writing, the printing and the post, and nothing else pays for any of it.',
@@ -139,7 +139,15 @@ export const REVIEW_KIT: SiteKit = siteKit(
             actionLink: SUBSCRIPTIONS_DESK
           }))
         }),
-        b.place('faq.list', {}, { variant: { tone: 'muted' } })
+        b.place('faq.list', {
+          items: defaultItems('faq.list', 'items', (item) =>
+            item.question === 'When will my first issue arrive?'
+              ? { answer: [{ type: 'p', spans: [{ text: 'Issues are posted in the first week of March, June, September and December. Subscribe on or before the twentieth of the month before, and the next one is yours; after that, your first is the one that follows, and you can read the current issue online the day you join.' }] }] }
+              : /pitch/i.test(String(item.question))
+                ? { answer: [{ type: 'p', spans: [{ text: 'We do. Send three hundred words about the place and the person at its centre, and say why you are the one to write it. We reply to every pitch within three weeks.' }] }] }
+                : {}
+          )
+        }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'letters', title: 'Letters', route: '/letters/', description: 'Write to the editors of {siteName}.' }, (b) => [
         b.place('intro.page', {
@@ -150,7 +158,10 @@ export const REVIEW_KIT: SiteKit = siteKit(
         b.place('contact.details', {
           eyebrow: '',
           heading: 'Where to send what',
-          lead: 'Letters for print go to the first address. Tips, advertising and subscriptions each have their own address or number.'
+          lead: 'Letters for print go to the first address. Tips, advertising and subscriptions each have a desk of their own.',
+          items: defaultItems('contact.details', 'items', (item) =>
+            item.label === 'Subscriptions' ? { icon: 'mail', value: 'subscriptions@example.com', link: SUBSCRIPTIONS_DESK } : {}
+          )
         }),
         // Not connected to any form service until the author connects it.
         b.place('contact.form', {
@@ -158,6 +169,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
           heading: 'Send a letter',
           lead: 'Say which essay you are answering. Letters we print carry the writer’s name and town, and may be cut for length.',
           submitLabel: 'Send the letter',
+          privacyNotice: [{ type: 'p', spans: [{ text: 'Or email your letter to ' }, { text: 'letters@example.com', link: { type: 'email', target: 'letters@example.com' } }, { text: '. We keep your name and town only to print what you allow.' }] }],
           endpoint: '',
           accessKey: ''
         }, { variant: { tone: 'muted' } })

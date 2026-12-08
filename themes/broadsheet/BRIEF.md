@@ -54,6 +54,11 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
   between rows of a compact index that has no standfirsts. Space separates everything else. No heavy rules, no
   cards, no tinted boxes. The desktop dropdown is the one floating surface and carries the one faint layered shadow;
   the phone menu is opaque and in flow.
+- **Alignment and rhythm:** a newspaper front: the masthead, section openings, the hero's deck, the lead essay and
+  the call to action are centred on the page's axis; the footer sits start-aligned on the same container edges; on a
+  phone everything shares one start edge. Vertical space comes in three tiers only: `space.2xl` between items and from
+  an introduction to its content, `space.section` between sections (never under 5.5rem), and `space.section` × 1.5
+  as the one major break, after the hero.
 - **Shape:** square. Radii are 0 for buttons, fields, pictures and panels; `radius.pill` stays a true pill so other
   themes' components still draw. Buttons are rectangles: primary is solid ink with a paper label in Libre Franklin
   small caps; secondary is an ink outline; a text link button is the label with an arrow. Pictures are cropped
@@ -69,21 +74,23 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
 
 ## Moves by family
 
-- `shell`: a masthead. The header sets the site's name large in Newsreader on its own line, with the date or issue
-  line and the primary action at its ends, and the section navigation in small caps on a row beneath, closed by one
-  hairline; on scroll it collapses to one quiet bar. The footer is a colophon on the dark ground: columns parted by
-  column rules, the publication's address and ISSN-style small print in the last row. Foundation's header is one
-  quiet row and its footer hangs columns from a strong rule; Broadsheet's header is two-tier with a nameplate, and its
-  footer's columns are divided vertically, with no top rule.
-- `hero`: the front page. `hero.centered` is a start-aligned lead headline at the largest display size spanning the
+- `shell`: a masthead. The header centres the site's name in Newsreader on its own line, with search at the start
+  and the primary action at the end, and centres the section navigation in small caps on a row beneath; one hairline
+  under the whole masthead is its only rule. Current, hovered and pressed links share one underline; the name has no
+  hover treatment. On scroll it collapses to one quiet bar. The footer is a colophon on the dark ground, start-aligned
+  on the page's container edges: the name at heading size over the tagline in the start column, the link columns
+  sized to their links beside it, and the small print last under the footer's one hairline. Space separates
+  everything else: no column rules. Foundation's header is one quiet row and its footer hangs columns from a strong
+  rule; Broadsheet's header is a two-tier centred nameplate, and its footer is ruled only once.
+- `hero`: the front page. `hero.centered` is a centred lead headline (start-aligned in its `start` layout) at the largest display size spanning the
   full measure, a kicker above, an italic standfirst and a small-caps byline and dateline close below, no picture.
   `hero.split` spans the headline across the full width first, then puts the standfirst and byline in the wide column
   and the captioned picture in the narrow one on a 2:1 grid, so the headline leads whether or not there is a picture.
   `hero.screenshot` is a spread: the title and standfirst in a wide opening column, the product shot as a plate in a
   narrow end column, its top level with the headline, "Fig. 1" and the caption under it. Foundation's heroes put a soft serif beside a large picture, or
   a framed shot under the copy, with no caption, byline or rail.
-- `intro`: a section front: the kicker (section name), the page title, an italic standfirst and the dateline, all on
-  one start edge, closed by generous space, no rule. Foundation's is a compact title with a breadcrumb.
+- `intro`: a section front: the kicker (section name), the page title, an italic standfirst and the dateline, centred
+  on the masthead's axis from tablet width (one start edge on a phone), closed by generous space, no rule. Foundation's is a compact title with a breadcrumb.
 - `logos`: a "Read by" line: a small-caps label at the start, then the marks at one optical size in one row that
   wraps. Foundation's marks float free with no label.
 - `features`: columns of type. `features.grid` is three or four text columns parted by column rules, each a numbered

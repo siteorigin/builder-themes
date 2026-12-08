@@ -243,6 +243,19 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
+	/* From tablet width the opening stands on the masthead's axis over the columns, as every section front does; the
+	 * entries keep their start edge in their columns, and a phone keeps one start edge. */
+	@media (min-width: 768px) {
+		.team__intro {
+			display: grid;
+			justify-items: center;
+			text-align: center;
+		}
+		.team__lead {
+			text-wrap: balance;
+		}
+	}
+
 	/* From 600 px the entries in a row share its role, name and line tracks, so a name stays level with its
 	 * neighbours' when its entry has no role, and the role track closes when no entry in the row has one. The rows of
 	 * entries stand apart by space. */

@@ -67,10 +67,10 @@
 	}
 
 	.section:where(.section--spacing-compact) {
-		padding-block: max(var(--so-space-2xl), calc(var(--so-space-section) * 0.66));
+		padding-block: var(--so-space-2xl);
 	}
 	.section:where(.section--spacing-spacious) {
-		padding-block: calc(var(--so-space-section) * 1.33);
+		padding-block: calc(var(--so-space-section) * 1.5);
 	}
 	.section:where(.section--spacing-none) {
 		padding-block: 0;
@@ -116,6 +116,11 @@
 	.section__container:where(.section--width-reading > *) {
 		max-width: var(--so-container-reading);
 		margin-inline: max(0px, calc((100% - var(--so-container-content)) / 2)) auto;
+	}
+	/* A form alone on the reading measure stands on the page's axis, so it is not stranded at the start of a wide band;
+	 * its own lines keep their start edge. */
+	.section__container:where(.section--width-reading > *):where(:has(> :global(.so-form:only-child))) {
+		margin-inline: auto;
 	}
 	.section__container:where(.section--width-full > *) {
 		max-width: 100%;

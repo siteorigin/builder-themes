@@ -16,7 +16,7 @@
 	 * classes are hooks: the Builder's header script, the Light/Dark switch and Cart button it puts before the menu
 	 * button in .so-header__inner, and the theme's print and scroll rules read them.
 	 */
-	import { onMount, tick } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
@@ -65,6 +65,11 @@
 	let searchLink = $state();
 	// The item ID of the link whose submenu is open; one at a time.
 	let openSub = $state(null);
+	// Whether keyboard focus sits on a part of the masthead that scrolls away under a sticky header.
+	let revealed = $state(false);
+	// An open phone menu with no room for one row under the masthead stops sticking, so it scrolls with the page.
+	let cramped = $state(false);
+	let crampedAt = 0;
 	// Until the script starts (or where it never runs) no submenu is hidden.
 	let live = $state(false);
 
@@ -124,6 +129,32 @@
 	// Opening or closing the phone menu folds any open submenu away, unless focus is already inside the navigation.
 	function onMenuToggle() {
 		if (!menu?.open || !nav?.contains(nav.ownerDocument.activeElement)) openSub = null;
+		measureNav();
+	}
+
+	/** The open menu scrolls within what is left of the window under the masthead (and its notice) as it stands; with
+	 * less room than one row and the panel's inset it lets go of the window and runs on down the page. */
+	function measureNav() {
+		if (!menu?.open || !nav) {
+			cramped = false;
+			return;
+		}
+		const win = nav.ownerDocument.defaultView;
+		if (cramped) {
+			// Back in the window only once it grows past the height that ran out of room.
+			if (win.innerHeight <= crampedAt) return;
+			cramped = false;
+			void tick().then(measureNav);
+			return;
+		}
+		const top = Math.max(0, nav.getBoundingClientRect().top);
+		const inset = parseFloat(win.getComputedStyle(nav).paddingBlockEnd) || 0;
+		if (win.innerHeight - top < 44 + inset) {
+			cramped = true;
+			crampedAt = win.innerHeight;
+			return;
+		}
+		nav.style.setProperty('--so-header-nav-top', `${top}px`);
 	}
 
 	// Arriving on another page closes any open submenu.
@@ -211,6 +242,9 @@
 	// Focus that leaves the header closes the phone menu; moving between its button and its links keeps it open.
 	function onFocusin(event) {
 		if (menu?.open && header && !header.contains(event.target)) closeMenu();
+		// Focus on a part of a sticky masthead that may have scrolled away (anything but the navigation's own list)
+		// shows the whole masthead while it stays there.
+		revealed = !!header?.contains(event.target) && !event.target.closest?.('.so-header__list, .so-header__sub');
 	}
 
 	/**
@@ -252,7 +286,10 @@
 		if (!el) return;
 		void sticky;
 		const win = el.ownerDocument.defaultView;
-		const update = () => publishOffset(el);
+		const update = () => {
+			publishOffset(el);
+			untrack(measureNav);
+		};
 		// Chromium can resolve window units against the old size for a frame after the resize event.
 		let frame = 0;
 		const resized = () => {
@@ -361,7 +398,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', sticky && revealed && 'so-header--revealed', cramped && 'so-header--cramped', live && 'so-header--live', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<p class="so-header__notice">
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
@@ -378,8 +415,11 @@
 			aria-label={nameShown || logoAlt ? undefined : name || text().home}
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
-			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />{/if}
-			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
+			<span class="so-header__plate">
+				{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />{/if}
+				{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>
+				{:else if !logo?.src}<span class={['so-header__name', so_o?.brand]} aria-hidden="true">{text().home}</span>{/if}
+			</span>
 		</a>
 		{#if searchRoute}
 			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
@@ -474,6 +514,23 @@
 		position: sticky;
 		top: calc(-1 * var(--so-header-lift, 0px));
 	}
+	/* A keyboard visitor who reaches the notice, the nameplate, search or the action brings the whole masthead back
+	 * into view, so the focused control is never above the window. */
+	.so-header:where(.so-header--sticky.so-header--revealed) {
+		top: 0;
+	}
+	.so-header:where(.so-header--cramped) {
+		position: relative;
+		top: auto;
+	}
+	/* Until the script can measure the room, a phone menu opened early runs down the page rather than under a pinned
+	 * masthead (the media query keeps the desktop masthead pinned). */
+	@media (max-width: 1023.98px) {
+		.so-header:where(:not(.so-header--live):has(.so-header__menu[open])) {
+			position: relative;
+			top: auto;
+		}
+	}
 	.so-header:where(.so-header--surface-surface) {
 		background: var(--so-color-surface);
 	}
@@ -497,13 +554,20 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		text-align: center;
-		text-wrap: balance;
+		text-align: start;
+		text-wrap: pretty;
 		/* A light strip even under a dark header: its links and focus ring take the light ground's colours. */
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;
 		padding-inline: max(var(--so-container-gutter), calc((100% - 64ch) / 2));
+	}
+	/* From tablet width the notice centres on the masthead's axis; on a phone it shares the nameplate's start edge. */
+	@media (min-width: 768px) {
+		.so-header__notice {
+			text-align: center;
+			text-wrap: balance;
+		}
 	}
 	:where(.so-header__notice) :global(.so-header__notice-link) {
 		margin-inline-start: 0.5em;
@@ -537,32 +601,34 @@
 		justify-self: start;
 		display: inline-flex;
 		align-items: center;
-		gap: var(--so-space-sm);
 		min-width: 0;
 		min-height: 44px;
 		padding-block: var(--so-space-md);
 		color: inherit;
 		text-decoration: none;
 	}
-	/* Its focus ring sits just inside the link, clear of the page's top edge and the hairline. */
+	.so-header__plate {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--so-space-sm);
+		min-width: 0;
+	}
+	/* The focus ring fits the name and logo, clear of the page's top edge and the hairline; the whole padded link
+	 * stays the target. */
 	.so-header__brand:where(:focus-visible) {
+		outline: none;
+	}
+	.so-header__plate:where(.so-header__brand:focus-visible *) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
-		outline-offset: calc(-1 * var(--so-space-2xs));
+		outline-offset: var(--so-space-2xs);
 	}
 	.so-header__name {
-		font-family: var(--so-text-h3-family);
+		font-family: var(--so-font-display);
 		font-size: var(--so-text-h3-size);
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
 		overflow-wrap: anywhere;
-		text-decoration-thickness: 0.05em;
-		text-underline-offset: 0.12em;
-	}
-	@media (hover: hover) {
-		.so-header__name:where(.so-header__brand:hover > *) {
-			text-decoration-line: underline;
-		}
 	}
 	:where(.so-header__brand--small) :global(.so-header__logo) {
 		height: 28px;
@@ -617,6 +683,14 @@
 	.so-header__toggle::-webkit-details-marker {
 		display: none;
 	}
+	@media (hover: hover) {
+		.so-header__toggle:where(:hover) {
+			background: color-mix(in srgb, currentColor 6%, transparent);
+		}
+	}
+	.so-header__toggle:where(:active) {
+		background: color-mix(in srgb, currentColor 12%, transparent);
+	}
 	.so-header__toggle:where(.so-header__menu[open] > *) {
 		border-color: currentColor;
 		background: color-mix(in srgb, currentColor 10%, transparent);
@@ -633,12 +707,33 @@
 	.so-header__item {
 		margin: 0;
 	}
-	/* The page the visitor is on is marked by colour and a short rule under its words. */
-	:where(.so-header__nav) :global(.so-header__link:where([aria-current='page'], .so-header__item--current > *)) {
-		color: var(--so-surface-ink, var(--so-color-brand));
-		text-decoration: underline;
+	/* One underline for every state of a masthead link: the page the visitor is on, a link under the pointer and one
+	 * being pressed all show the same 2 px rule at the same depth, so a current link under the pointer shows one rule,
+	 * not two. The base stylesheet's hover and pressed underline on plain links reads these two. */
+	.so-header__nav {
+		--so-plain-link-rule: 2px;
+		--so-plain-link-offset: 0.5em;
+	}
+	.so-header__search {
 		text-decoration-thickness: 2px;
 		text-underline-offset: 0.5em;
+	}
+	.so-header__search:where([aria-current='page'], :active) {
+		text-decoration-line: underline;
+	}
+	@media (hover: hover) {
+		.so-header__search:where(:hover) {
+			text-decoration-line: underline;
+		}
+	}
+	/* The page the visitor is on is marked by colour and the same rule. */
+	:where(.so-header__nav) :global(.so-header__link:where([aria-current='page'], .so-header__item--current > *)) {
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:where(.so-header__nav) :global(a.so-header__link:where([aria-current='page'], .so-header__item--current > *)) {
+		text-decoration: underline;
+		text-decoration-thickness: var(--so-plain-link-rule);
+		text-underline-offset: var(--so-plain-link-offset);
 	}
 
 	/* A link with others under it: the link, then a chevron button that opens them. */
@@ -685,9 +780,12 @@
 			display: block;
 		}
 		.so-header__nav {
-			max-height: calc(100dvh - 6rem);
+			max-height: calc(100dvh - var(--so-header-nav-top, 6rem));
 			overflow-y: auto;
 			padding-block-end: var(--so-space-lg);
+		}
+		.so-header__nav:where(.so-header--cramped *, .so-header:not(.so-header--live) *) {
+			max-height: none;
 		}
 		.so-header__nav:where(.so-header__menu:not([open]) ~ *) {
 			display: none;
@@ -717,7 +815,7 @@
 
 	@media (min-width: 768px) {
 		.so-header__name {
-			font-family: var(--so-text-h2-family);
+			font-family: var(--so-font-display);
 			font-size: var(--so-text-h2-size);
 			font-weight: var(--so-text-h2-weight);
 			line-height: var(--so-text-h2-line-height);
@@ -725,19 +823,46 @@
 		}
 	}
 
+	/* Tablet: the nameplate already sets at the page-title size, so it centres between two ears (search at the start,
+	 * the Menu toggle at the end) on the axis the page fronts below it use. A phone keeps one start edge. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		/* Each ear keeps the Menu toggle's room, so a long name wraps between them instead of squeezing the toggle. */
+		.so-header__inner {
+			grid-template-columns: minmax(5.5rem, 1fr) minmax(0, max-content) minmax(max-content, 1fr);
+			grid-template-areas: 'search brand menu' 'nav nav nav';
+		}
+		.so-header__brand {
+			justify-self: center;
+			text-align: center;
+			text-wrap: balance;
+		}
+		.so-header__search {
+			justify-self: start;
+		}
+		.so-header__menu {
+			justify-self: end;
+		}
+	}
+
 	/* Desktop: the nameplate with search and the action at its end, the section navigation on the row beneath. The
 	 * navigation shares the masthead's grid, so its action can sit on the nameplate's row while its links fill the
 	 * second; its own box lets clicks through to the nameplate it overlaps. */
 	@media (min-width: 1024px) {
-		.so-header__brand {
-			padding-block: var(--so-space-xl) var(--so-space-sm);
+		/* The nameplate centred between two ears, search on the left and the action on the right, as a newspaper's is. */
+		.so-header__inner {
+			grid-template-columns: minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr);
+			grid-template-areas: 'search brand menu' 'nav nav nav';
 		}
-		.so-header__name {
-			font-family: var(--so-text-h1-family);
-			font-size: var(--so-text-h1-size);
-			font-weight: var(--so-text-h1-weight);
-			line-height: var(--so-text-h1-line-height);
-			letter-spacing: var(--so-text-h1-tracking);
+		.so-header__brand {
+			justify-self: center;
+			padding-block: var(--so-space-xl) var(--so-space-md);
+			/* A long name wraps short of the ears rather than running under the action. */
+			max-width: min(38rem, 54vw);
+			text-align: center;
+			text-wrap: balance;
+		}
+		.so-header__search {
+			justify-self: start;
 		}
 		.so-header__nav {
 			grid-column: 1 / -1;
@@ -747,26 +872,30 @@
 			grid-template-rows: subgrid;
 			pointer-events: none;
 		}
+		/* The sections centred under the name, above the masthead's one hairline. */
 		.so-header__list {
 			grid-column: 1 / -1;
 			grid-row: 2;
 			display: flex;
 			flex-wrap: wrap;
-			column-gap: var(--so-space-lg);
+			justify-content: center;
+			column-gap: var(--so-space-xl);
 			padding-block: var(--so-space-2xs);
 			pointer-events: auto;
 		}
 		/* Search and the action centre on the nameplate's words, not on its padded box. */
 		.so-header__search {
-			margin-block-start: calc(var(--so-space-xl) - var(--so-space-sm));
+			margin-block-start: calc(var(--so-space-xl) - var(--so-space-md));
 		}
 		:where(.so-header__nav) :global(.so-header__cta) {
 			grid-column: -2;
 			grid-row: 1;
 			justify-self: end;
 			align-self: center;
-			margin-block-start: calc(var(--so-space-xl) - var(--so-space-sm));
-			white-space: nowrap;
+			margin-block-start: calc(var(--so-space-xl) - var(--so-space-md));
+			min-inline-size: 0;
+			max-inline-size: 100%;
+			text-wrap: balance;
 			pointer-events: auto;
 		}
 		/* With a submenu, the chevron button narrows on a fine pointer; a coarse one keeps 44 px. */

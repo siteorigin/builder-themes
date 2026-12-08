@@ -62,9 +62,9 @@
 </section>
 
 <style>
-	/* A front page opens with more air than a section: a section's room and half again above, a section's below. */
+	/* A front page's break: a section's room above, a section's and half again below, before the first section. */
 	.hero {
-		padding-block: calc(var(--so-space-section) * 1.25) var(--so-space-section);
+		padding-block: var(--so-space-section) calc(var(--so-space-section) * 1.5);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -81,18 +81,21 @@
 		color: var(--so-color-on-brand);
 	}
 
+	/* On a phone every line shares the page's start edge; from tablet width Centred stands on the masthead's axis. */
 	.hero__container {
 		display: flex;
 		flex-direction: column;
-		align-items: center;
+		align-items: start;
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
-		text-align: center;
-	}
-	:where(.hero--layout-start) .hero__container {
-		align-items: start;
 		text-align: start;
+	}
+	@media (min-width: 600px) {
+		.hero__container:where(.hero--layout-default *) {
+			align-items: center;
+			text-align: center;
+		}
 	}
 
 	.hero__eyebrow {
@@ -216,57 +219,11 @@
 		}
 	}
 
-	/* Centred, the kicker and headline stand on the axis; the standfirst and the note read from one start edge in a
-	 * centred reading column under them. */
-	.hero__lead:where(.hero--layout-default *),
-	.hero__note:where(.hero--layout-default *) {
-		width: min(100%, var(--so-container-reading));
-		max-width: none;
-		text-align: start;
-	}
-
-	/* From desktop, Centred is a front-page deck: the kicker and headline stand on the axis across the measure, and the
-	 * deck under them splits either side of it, the standfirst ending at the axis and the actions and dateline starting
-	 * from it. A standfirst alone returns to the axis. */
-	@media (min-width: 1024px) {
-		.hero__container:where(.hero--layout-default *) {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-			column-gap: var(--so-space-3xl);
-			align-items: start;
-		}
-		.hero__eyebrow:where(.hero--layout-default *),
-		.hero__heading:where(.hero--layout-default *) {
-			grid-column: 1 / -1;
-			justify-self: center;
-		}
+	/* Centred, the deck is one group on the axis under the headline: the standfirst balanced on its reading measure,
+	 * the actions (centred from tablet, above) and the note under it. */
+	@media (min-width: 600px) {
 		.hero__lead:where(.hero--layout-default *) {
-			grid-column: 1;
-			grid-row: 3 / span 2;
-			justify-self: end;
-			margin-block-start: var(--so-space-xl);
-		}
-		.hero__lead:where(.hero--layout-default *):where(:last-child) {
-			grid-column: 1 / -1;
-			justify-self: center;
-		}
-		.hero__actions:where(.hero--layout-default *) {
-			grid-column: 2;
-			grid-row: 3;
-			justify-self: start;
-			justify-content: start;
-			margin-block-start: var(--so-space-xl);
-		}
-		.hero__note:where(.hero--layout-default *) {
-			grid-column: 2;
-			justify-self: start;
-		}
-		.hero__note:where(.hero--layout-default .hero__lead + *) {
-			grid-row: 3;
-			margin-block-start: calc(var(--so-space-xl) + var(--so-space-2xs));
-		}
-		.hero__note:where(.hero--layout-default .hero__actions + *) {
-			grid-row: 4;
+			text-wrap: balance;
 		}
 	}
 </style>

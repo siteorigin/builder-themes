@@ -118,9 +118,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The opening to the text is the item tier, space.2xl, at every width. */
 	.text__head {
 		max-width: 40rem;
-		margin-block-end: var(--so-space-xl);
+		margin-block-end: var(--so-space-2xl);
 	}
 	.text__eyebrow {
 		margin-block-end: var(--so-space-xs);
@@ -157,8 +158,9 @@
 
 	/* design-lint-allow-component spacing-budget: the drop cap's two small em nudges set the letter to the lines and the text, not the section's rhythm. */
 	/*
-	 * The drop cap: the first letter of an opening paragraph in the headline face, sunk three lines deep. Where the
-	 * browser sets initial letters it fits them to the lines; elsewhere a floated letter comes close.
+	 * The drop cap: the first letter of an opening paragraph in the headline face, sunk three lines deep (two on a phone).
+	 * Where the browser sets initial letters it fits them to the lines; elsewhere a floated letter comes close, its size
+	 * worked from the body's line height (three lines of 1.6 and a cap height), not a type step.
 	 */
 	:where(.text--opening) :global(.text__body > p:where(:first-child)::first-letter) {
 		float: inline-start;
@@ -179,6 +181,18 @@
 			font-size: inherit;
 			line-height: inherit;
 			initial-letter: 3;
+		}
+	}
+	/* On a phone's narrow column the letter sinks two lines, so it never takes a third of the measure. */
+	@media (max-width: 599.98px) {
+		:where(.text--opening) :global(.text__body > p:where(:first-child)::first-letter) {
+			font-size: 3.3em;
+		}
+		@supports (initial-letter: 2) {
+			:where(.text--opening) :global(.text__body > p:where(:first-child)::first-letter) {
+				font-size: inherit;
+				initial-letter: 2;
+			}
 		}
 	}
 	/* Japanese, Chinese and Korean have no first letter to drop. */
@@ -206,6 +220,18 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
+	/* On a tablet every layout stands on the axis (the title rail only opens at desktop width): the centred opening over
+	 * the article's column, the column centred, its lines start-aligned and its notes in line. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.text__head {
+			margin-inline: auto;
+			text-align: center;
+		}
+		:where(.text) :global(.text__body) {
+			max-width: var(--text-measure);
+			margin-inline: auto;
+		}
+	}
 	/*
 	 * From desktop: the start rail, the article and the end margin. The text takes the article and the margin, as a grid
 	 * of its own whose quote blocks sit in the margin beside the paragraph before them.
@@ -213,7 +239,8 @@
 	@media (min-width: 1024px) {
 		.text {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, var(--text-measure)) minmax(0, 0.8fr);
+			/* Equal outer tracks keep the article's column on the masthead's axis. */
+			grid-template-columns: minmax(0, 1fr) minmax(0, var(--text-measure)) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}
@@ -221,9 +248,11 @@
 			grid-column: 1;
 			margin-block-end: 0;
 		}
+		/* Heading above text: the dateline and headline centred over the article's column, the lead essay's opening. */
 		:where(.text--layout-stacked) .text__head {
-			grid-column: 2 / -1;
-			margin-block-end: var(--so-space-xl);
+			grid-column: 2;
+			margin-block-end: var(--so-space-2xl);
+			text-align: center;
 		}
 		:where(.text) :global(.text__body) {
 			grid-column: 2 / -1;

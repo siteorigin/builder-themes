@@ -234,6 +234,7 @@
 		text-wrap: pretty;
 	}
 	.menu__description {
+		max-width: min(var(--so-container-reading), 45ch);
 		margin-block-start: var(--so-space-xs);
 	}
 	/* Badges are small capitals under the terms: words, not pills. */
@@ -255,7 +256,7 @@
 		color: var(--so-color-muted);
 	}
 	.menu__note {
-		max-width: 40em;
+		max-width: min(var(--so-container-reading), 45ch);
 		font-style: italic;
 	}
 	:where(.menu--tone-inverse) .menu__lead,
@@ -265,11 +266,21 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
-	/* Categories beside: from tablet each kind's name holds a start rail level with its first item, the items in the
-	 * wide column; the note takes the wide column's edge when a kind is named (with none, there is no rail to clear). */
+	/* Categories beside: from tablet each kind's name holds a rail level with its first item, the items on the reading
+	 * measure beside it, the pair centred; the note takes the rates' edge when a kind is named. */
 	@media (min-width: 768px) {
+		/* The opening stands on the masthead's axis, as every section front does from tablet width. */
+		.menu__intro {
+			display: grid;
+			justify-items: center;
+			text-align: center;
+		}
+		/* The kinds and their rates as one centred block: a rail as wide as a kind's name, the rates on the reading
+		 * measure, every group on the same two tracks. */
 		.menu__group:where(.menu--layout-default *) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+			--menu-rail: 10rem;
+			grid-template-columns: var(--menu-rail) minmax(0, var(--so-container-reading));
+			justify-content: center;
 			column-gap: var(--so-space-lg);
 		}
 		.menu__category:where(.menu--layout-default *) {
@@ -283,7 +294,7 @@
 			grid-column: 1 / -1;
 		}
 		.menu__note:where(.menu--layout-default .menu__groups--named + *) {
-			margin-inline-start: calc((100% - var(--so-space-lg)) / 4 + var(--so-space-lg));
+			margin-inline-start: max(0px, calc((100% - 10rem - var(--so-space-lg) - var(--so-container-reading)) / 2 + 10rem + var(--so-space-lg)));
 		}
 
 		/* Two columns: the kinds side by side in two columns of type, each named above its items, the second parted from

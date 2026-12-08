@@ -9,7 +9,7 @@
 				"type": "url",
 				"target": "https://example.com/issues/14/letters"
 			},
-			"disclosure": "A sample letter: replace it with a reader’s own words, printed with their permission. Letters may be shortened, and we never print one without asking its writer first."
+			"disclosure": "Letters may be shortened, and we never print one without asking its writer first."
 		}
 	},
 	"no-initials": {

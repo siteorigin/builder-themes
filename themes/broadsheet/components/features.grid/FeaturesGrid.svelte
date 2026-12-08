@@ -224,6 +224,13 @@
 	}
 
 	@media (min-width: 768px) {
+		/* The opening stands on the masthead's axis over the columns, as every section front does from tablet width (the
+		 * pinned layout keeps its start rail). */
+		.features__intro:where(:not(.features--layout-sticky-split *)) {
+			display: grid;
+			justify-items: center;
+			text-align: center;
+		}
 		.features__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}

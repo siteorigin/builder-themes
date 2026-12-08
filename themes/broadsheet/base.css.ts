@@ -57,7 +57,7 @@ const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
 /**
- * A section on the page's own ground followed by a Call to action on it too: the notice keeps its own, larger opening
+ * A section on the page's own ground followed by a Call to action on it too: the notice keeps its own opening
  * room and the section before it gives up its closing padding, so the two paddings do not stack into a gap twice a
  * section's. Only on the page's ground, where a notice's band and the page are one colour whatever paints its panel, and
  * only between sections that keep their default spacing: a section set Compact, Spacious or to a height keeps it.
@@ -179,11 +179,13 @@ ${SURFACES}
 :is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 
 .so-plain-link { background: var(--so-btn-bg, none); text-decoration: none; }
-.so-plain-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* A component sets --so-plain-link-rule and --so-plain-link-offset so its links' hover and pressed underline match its own
+   current-page mark. */
+.so-plain-link:hover { text-decoration: underline; text-decoration-thickness: var(--so-plain-link-rule, auto); text-underline-offset: var(--so-plain-link-offset, 3px); }
 /* Under a pointer, a link set in the ink turns the masthead red (the ground's ink on dark and brand sections). */
 @media (hover: hover) { a.so-plain-link:hover { color: var(--so-surface-ink, var(--so-color-brand)); } }
 /* Pressed: the underline, and the deeper red (or the ground's own ink on a dark or brand ground); the box does not move. */
-a.so-plain-link:active { text-decoration: underline; text-underline-offset: 3px; color: var(--so-surface-ink-hover, var(--so-color-brand-strong)); }
+a.so-plain-link:active { text-decoration: underline; text-decoration-thickness: var(--so-plain-link-rule, auto); text-underline-offset: var(--so-plain-link-offset, 3px); color: var(--so-surface-ink-hover, var(--so-color-brand-strong)); }
 /* A button that changes what a component shows (a tab, a disclosure) while looking like a link. */
 :where(button:is(.so-link, .so-plain-link)) { padding: 0; border: 0; font: inherit; text-align: inherit; cursor: pointer; }
 :where(button.so-plain-link) { color: inherit; }

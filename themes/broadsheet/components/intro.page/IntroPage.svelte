@@ -1,8 +1,8 @@
 <script>
 	/**
 	 * Broadsheet's section front: with Breadcrumbs on, the trail from Home in the label face; then the kicker naming the
-	 * section in red, the page title and an italic standfirst, all on one start edge inside the page's measure, closed
-	 * by space rather than a rule.
+	 * section in red, the page title and an italic standfirst, centred on the masthead's axis from tablet width (on one
+	 * start edge on a phone), closed by space rather than a rule.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -61,14 +61,13 @@
 </section>
 
 <style>
-	/* A section front, closed by space rather than a rule. On a phone and tablet everything shares one start edge; from
-	 * desktop the section's name stands in a start rail, level with the title's first line, and the trail, title and
-	 * standfirst take the wide column. With no section name the column is the whole measure. */
+	/* A section front, closed by space rather than a rule. On a phone everything shares one start edge; from tablet
+	 * width it is centred on the masthead's axis. */
 	.intro {
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		padding-block: var(--so-space-section) calc(var(--so-space-section) * 0.75);
+		padding-block: var(--so-space-section) var(--so-space-2xl);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -175,34 +174,18 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
-	@media (min-width: 1024px) {
+	/* From tablet width the section front stands on the masthead's axis: the trail, kicker, title and standfirst
+	 * centred as one stack, the standfirst balanced on its reading measure. */
+	@media (min-width: 768px) {
 		.intro {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 5fr);
-			justify-items: start;
-			column-gap: var(--so-space-2xl);
+			align-items: center;
+			text-align: center;
 		}
-		.intro:where(:not(:has(> .intro__eyebrow))) {
-			grid-template-columns: minmax(0, 1fr);
-		}
-		.intro__breadcrumb {
-			grid-row: 1;
-			grid-column: -2;
-		}
-		.intro__eyebrow {
-			grid-row: 2;
-			grid-column: 1;
-			align-self: first baseline;
-			margin-block-end: 0;
-		}
-		.intro__heading {
-			grid-row: 2;
-			grid-column: -2;
-			align-self: first baseline;
+		.intro__crumbs {
+			justify-content: center;
 		}
 		.intro__lead {
-			grid-row: 3;
-			grid-column: -2;
+			text-wrap: balance;
 		}
 	}
 	.intro__crumb-link:where(:active) {

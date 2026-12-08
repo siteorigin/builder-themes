@@ -19,7 +19,7 @@
 		initials = '',
 		sourceLabel = '',
 		sourceLink = null,
-		disclosure = 'A sample letter: replace it with a reader’s own words, printed with their permission.',
+		disclosure = 'Printed with the writer’s permission.',
 		variant_size = 'default',
 		variant_tone = 'default',
 		so_text,

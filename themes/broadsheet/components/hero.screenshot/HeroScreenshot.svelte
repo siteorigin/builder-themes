@@ -85,7 +85,7 @@
 
 <style>
 	.hero {
-		padding-block: calc(var(--so-space-section) * 1.25) var(--so-space-section);
+		padding-block: var(--so-space-section) calc(var(--so-space-section) * 1.5);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
