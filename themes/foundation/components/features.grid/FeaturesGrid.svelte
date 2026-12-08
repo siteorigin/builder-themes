@@ -226,9 +226,10 @@
 		/* Pinned: the heading stays in view beside one column of cards while they scroll past. They lie on the site's
 		   grid, the heading taking five twelfths of its columns and the cards the rest, a grid gutter apart, so both
 		   edges fall on the page's grid lines. The heading's share is rounded to whole columns, never all of them, and
-		   the cards start on the line after it, so on any column count the two fill one row. */
+		   the cards start on the line after it, so on any column count the two fill one row (on a single column, they
+		   stack). */
 		:where(.features--layout-sticky-split) .features__inner {
-			--features-line: calc(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * 5 / 12)) + 1);
+			--features-line: calc(min(var(--so-grid-columns), max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * 5 / 12)) + 1));
 			display: grid;
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
 			align-items: start;

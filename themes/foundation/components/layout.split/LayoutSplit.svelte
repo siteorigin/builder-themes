@@ -96,11 +96,11 @@
 	/* From tablet the two columns lie on the site's grid, a grid gutter apart, so their edges fall on the page's grid
 	   lines. The proportions are the first column's share of twelve: 1:1 six, 2:1 eight, 1:2 four, 3:2 seven and 2:3
 	   five. That share is rounded to whole columns, never all of them, and the second column starts on the line after
-	   it, so on any column count the two fill one row. */
+	   it, so on any column count the two fill one row (on a single column, they stack). */
 	@media (min-width: 768px) {
 		.split__inner {
 			--split-share: 6;
-			--split-line: calc(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * var(--split-share) / 12)) + 1);
+			--split-line: calc(min(var(--so-grid-columns), max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * var(--split-share) / 12)) + 1));
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}

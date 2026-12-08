@@ -235,14 +235,14 @@
 	/* From desktop the row lies on the site's grid: the copy takes five twelfths of its columns and the picture seven,
 	   on the side the row chose, a grid gutter apart, so both edges fall on the page's grid lines. The first column's
 	   share is rounded to whole columns, never all of them, and the second starts on the line after it, so on any column
-	   count the two fill one row. */
+	   count the two fill one row (on a single column, they stack). */
 	@media (min-width: 1024px) {
 		.alternating__lead {
 			margin-block-start: var(--so-space-md);
 		}
 		.alternating__row {
 			--alternating-share: 5;
-			--alternating-line: calc(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * var(--alternating-share) / 12)) + 1);
+			--alternating-line: calc(min(var(--so-grid-columns), max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * var(--alternating-share) / 12)) + 1));
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}

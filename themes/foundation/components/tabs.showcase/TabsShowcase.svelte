@@ -266,7 +266,8 @@
 	/* From tablet a panel lies on the site's grid: the copy takes five twelfths of its columns beside the picture, a
 	   grid gutter apart, so both edges fall on the page's grid lines, and its first line sits level with the frame's
 	   inner edge. The copy's share is rounded to whole columns, never all of them, and the picture starts on the line
-	   after it, so on any column count the two fill one row. A panel with no picture gives the copy every column. */
+	   after it, so on any column count the two fill one row (on a single column, they stack). A panel with no picture
+	   gives the copy every column. */
 	@media (min-width: 768px) {
 		.tabs__showcase {
 			gap: var(--so-space-2xl);
@@ -275,7 +276,7 @@
 			gap: var(--so-space-md);
 		}
 		.tabs__panel {
-			--tabs-line: calc(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * 5 / 12)) + 1);
+			--tabs-line: calc(min(var(--so-grid-columns), max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * 5 / 12)) + 1));
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}

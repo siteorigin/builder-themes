@@ -128,20 +128,73 @@ describe('the site grid', () => {
  * each split's first column a share of that count rather than a track of its own.
  */
 describe("Foundation's splits on the site grid", () => {
-  const SPLITS = ['content.media', 'tabs.showcase', 'features.alternating', 'features.grid', 'layout.split'];
   const component = (id: string) => FOUNDATION_PACK.components.find((c) => c.componentId === id)!;
-  const style = (id: string) => /<style>([\s\S]*)<\/style>/.exec(component(id).source ?? '')?.[1] ?? '';
+  /** The component's stylesheet without its comments, its whitespace collapsed, so rules read as one line each. */
+  const style = (id: string) =>
+    (/<style>([\s\S]*)<\/style>/.exec(component(id).source ?? '')?.[1] ?? '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ');
+  /** The line a split's second column starts on: its first column's share of the count, whole columns, never all of them. */
+  const line = (name: string, share: string) =>
+    `--${name}-line: calc(min(var(--so-grid-columns), max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * ${share} / 12)) + 1));`;
+  const at = (name: string, first: string) => `grid-column: ${first === 'start' ? `1 / var(--${name}-line)` : `var(--${name}-line) / -1`};`;
+  /** Each section: its line, the shares it sets, and the rules that place each column, as the stylesheet writes them. */
+  const SPLITS: Record<string, string[]> = {
+    'content.media': [
+      line('media', 'var(--media-share)'),
+      '.media__inner { --media-share: 7;',
+      ':where(.media--layout-media-end) .media__inner { --media-share: 5; }',
+      `.media__frame { order: -1; ${at('media', 'start')} }`,
+      `.media__content { ${at('media', 'end')} }`,
+      `:where(.media--layout-media-end) .media__frame { order: 0; ${at('media', 'end')} }`,
+      `:where(.media--layout-media-end) .media__content { ${at('media', 'start')} }`
+    ],
+    'tabs.showcase': [
+      line('tabs', '5'),
+      `.tabs__content { ${at('tabs', 'start')}`,
+      `.tabs__frame { ${at('tabs', 'end')} }`,
+      ':where(.tabs__panel--text) > .tabs__content { grid-column: 1 / -1; }'
+    ],
+    'features.alternating': [
+      line('alternating', 'var(--alternating-share)'),
+      '.alternating__row { --alternating-share: 5;',
+      '.alternating__row:where(.alternating__row--frame-start) { --alternating-share: 7; }',
+      `.alternating__copy { ${at('alternating', 'start')} }`,
+      `.alternating__frame { ${at('alternating', 'end')} }`,
+      `:where(.alternating__row--frame-start) > .alternating__frame { order: -1; ${at('alternating', 'start')} }`,
+      `:where(.alternating__row--frame-start) > .alternating__copy { ${at('alternating', 'end')} }`
+    ],
+    'features.grid': [
+      `:where(.features--layout-sticky-split) .features__inner { ${line('features', '5')}`,
+      `inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem); align-self: start; ${at('features', 'start')} }`,
+      `:where(.features--layout-sticky-split) .features__grid { ${at('features', 'end')}`,
+      ':where(.features--layout-sticky-split) .features__grid:where(:only-child) { grid-column: 1 / -1; }'
+    ],
+    'layout.split': [
+      `.split__inner { --split-share: 6; ${line('split', 'var(--split-share)')}`,
+      ...Object.entries({ 'wide-left': 8, 'wide-right': 4, 'wider-left': 7, 'wider-right': 5 }).map(
+        ([ratio, share]) => `:where(.split--ratio-${ratio}) > .split__inner { --split-share: ${share}; }`
+      ),
+      `.split__primary { ${at('split', 'start')} }`,
+      `.split__secondary { ${at('split', 'end')} }`,
+      `:where(.split--side-end > .split__inner) > .split__primary { order: 1; ${at('split', 'end')} }`,
+      `:where(.split--side-end > .split__inner) > .split__secondary { ${at('split', 'start')} }`
+    ]
+  };
 
-  it.each(SPLITS)('%s splits on the site’s columns, a grid gutter apart', (id) => {
+  it.each(Object.keys(SPLITS))('%s places its columns on the site’s columns, a grid gutter apart', (id) => {
     const css = style(id);
     expect(css).toContain('grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));');
     expect(css).toContain('column-gap: var(--so-grid-gutter);');
-    // Each split's line is its first column's share of the count, whole columns, never all of them.
-    expect(css).toMatch(/max\(1, min\(var\(--so-grid-columns\) - 1, var\(--so-grid-columns\) \* (?:\d+|var\(--[\w-]+\)) \/ 12\)\) \+ 1\)/);
+    for (const rule of SPLITS[id]) expect(css, rule).toContain(rule);
     // No proportions as tracks of their own, no twelve columns of its own, and no wider gap of the section's own.
     expect(css).not.toMatch(/minmax\(0, [\d.]+fr\) minmax\(0, [\d.]+fr\)/);
-    expect(css).not.toMatch(/repeat\(12,/);
-    expect(css).not.toMatch(/column-gap: var\(--so-space-3xl\)/);
+    expect(css).not.toMatch(/repeat\(\s*12\s*,/);
+    expect(css).not.toContain('column-gap: var(--so-space-3xl)');
+  });
+
+  it('keeps Content with image stacked, a row each, until desktop', () => {
+    expect(style('content.media')).toContain(
+      '@media (min-width: 768px) and (max-width: 1023.98px) { .media__content { grid-row: 1; } .media__frame { grid-row: 2; } }'
+    );
   });
 
   it('lets a site owner size the columns of Content with image and Split layout', () => {
