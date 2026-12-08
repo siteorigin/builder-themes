@@ -40,7 +40,7 @@
 		<!-- The rail holds Secondary: no box of its own, except pinned beside a rule, where it is what stays in view and
 		     carries the rule in the gutter, so Secondary's own border and fill stay inside its column. -->
 		<div class="split__rail">
-			<div class={['split__secondary', so_o?.secondary]}>
+			<div class={['split__secondary', so_o?.secondary && 'split__secondary--styled', so_o?.secondary]}>
 				{@render slot_secondary?.()}
 			</div>
 		</div>
@@ -88,9 +88,16 @@
 		max-width: var(--split-measure);
 	}
 
-	/* Paragraphs that follow each other in the main column read as one passage, a little closer than the line's worth
-	   that sets off its headings and other blocks. Where the author has set the column's own gap, theirs stands. */
-	:where(.split__primary:not(.split__primary--styled)) > :global(p + p) {
+	/* Plain prose in either column keeps to a measure of no more than seventy characters a line, unless the author sets
+	   its width; headings, media and other blocks keep the column's room. The ch is taken from whichever face is drawing
+	   the zero, which until the site's own face arrives can be a wider fallback (Georgia's runs past the column), so
+	   29rem holds the same measure meanwhile. */
+	:where(.split__primary, .split__secondary) > :global(:is(p, .so-rich)) {
+		max-width: min(var(--so-container-reading), 47ch, 29rem);
+	}
+	/* Paragraphs that follow each other in a column read as one passage, a little closer than the line's worth that sets
+	   off its headings and other blocks. Where the author has set the column's own gap, theirs stands. */
+	:where(.split__primary:not(.split__primary--styled), .split__secondary:not(.split__secondary--styled)) > :global(p + p) {
 		margin-block-start: calc(var(--so-space-md) - var(--so-space-lg));
 	}
 

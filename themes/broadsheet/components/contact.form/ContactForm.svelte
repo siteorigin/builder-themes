@@ -867,9 +867,22 @@
 		cursor: default;
 	}
 
-	/* Why the form cannot send yet: small and quiet over the first field, a little closer to it than the fields are to
-	   one another. In Edit, a question or consent box with no words of its own says so in the error colour. */
-	.so-form__setup,
+	/* Why the form cannot send yet, the only word on its disabled button: in the reading face and the form's own ink over
+	   the first field, so it reads as a statement about the form rather than a field's help, a little closer to the
+	   first field than the fields are to one another. */
+	.so-form__setup {
+		max-width: min(var(--so-container-reading), 49ch);
+		margin: 0;
+		margin-block-end: calc(var(--so-space-sm) - var(--so-space-lg));
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+		color: var(--so-form-ink);
+	}
+	/* In Edit, a question or consent box with no words of its own says so, small and in the error colour. */
 	.so-form__flag {
 		max-width: 40em;
 		margin: 0;
@@ -879,12 +892,6 @@
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-form-quiet);
-	}
-	.so-form__setup {
-		margin-block-end: calc(var(--so-space-sm) - var(--so-space-lg));
-	}
-	.so-form__flag {
 		color: var(--so-form-error);
 	}
 

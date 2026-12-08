@@ -228,8 +228,11 @@
 			min-inline-size: 44px;
 			align-content: center;
 		}
-		/* In Columns, a linked title with contents under it sits in the middle of its target, and the rail above it closes
-		   up, since the target already adds room over the words. */
+		/* In Columns, a linked title with contents under it sits at the foot of its target, next to the pieces it heads,
+		   and the rail above it closes up, since the target already adds room over the words. */
+		:where(.issues--layout-columns .issues__body:has(:global(.issues__contents)) .issues__title) :global(.issues__title-link) {
+			align-content: end;
+		}
 		.issues__rail:where(.issues--layout-columns .issues__issue:has(:global(.issues__contents)):has(:global(.issues__title-link)) *) {
 			margin-block-end: var(--so-space-2xs);
 		}
@@ -272,6 +275,14 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
+	/* Stacked in Columns, an issue with contents and another after it keeps a small step of its own below its last piece,
+	   on top of the list's gap. */
+	@container issues (max-width: 679.98px) {
+		.issues__issue:where(.issues--layout-columns *):where(:has(:global(.issues__contents))):where(:not(:last-child)) {
+			padding-block-end: var(--so-space-xs);
+		}
+	}
+
 	@container issues (min-width: 680px) {
 		/* Rows: the number and date stacked in a start column, the title and contents beside them. */
 		.issues__issue:where(.issues--layout-rows *) {
@@ -305,6 +316,10 @@
 			padding-inline-start: var(--so-space-lg);
 			border-inline-start: var(--issues-rule);
 		}
+		/* An issue left alone at the start of the last row takes the whole row, its contents still on their measure. */
+		.issues__issue:where(.issues--layout-columns *):where(:nth-child(odd):last-child) {
+			grid-column: 1 / -1;
+		}
 	}
 	@container issues (min-width: 900px) {
 		.issues__list:where(.issues--layout-columns *) {
@@ -319,12 +334,19 @@
 			padding-inline-start: var(--so-space-lg);
 			border-inline-start: var(--issues-rule);
 		}
+		.issues__issue:where(.issues--layout-columns *):where(:nth-child(odd):last-child) {
+			grid-column: auto;
+		}
+		.issues__issue:where(.issues--layout-columns *):where(:nth-child(3n + 1):last-child) {
+			grid-column: 1 / -1;
+		}
 		/* Two issues stand as a pair and four two by two, rather than leaving a column empty or one alone, the rule opening
 		   the second of each pair. */
 		.issues__list:where(.issues--layout-columns *):where(:has(> .issues__issue:is(:nth-child(2), :nth-child(4)):last-child)) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.issues__issue:where(.issues--layout-columns .issues__list:has(> .issues__issue:is(:nth-child(2), :nth-child(4)):last-child) > *) {
+			grid-column: auto;
 			padding-inline-start: 0;
 			border-inline-start: 0;
 		}

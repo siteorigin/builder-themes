@@ -226,6 +226,8 @@
 		onsubmit={submit}
 	>
 		<label class="site-search__label" for={uid + '-q'}>{words(label) || text().searchLabel}</label>
+		<!-- A long example, said in full between the label and the box, so it is read before the box is reached. -->
+		{#if hint}<p class="site-search__hint" id={uid + '-hint'}>{hint}</p>{/if}
 		<!-- The box, the clear button and the submit button are one shape. -->
 		<div class="site-search__row">
 			<!-- The query keeps a fingertip's room at its end for Clear, there or not, so the words never move under it. -->
@@ -253,7 +255,6 @@
 			</div>
 			<button class="so-btn so-btn--primary site-search__button" type="submit">{words(buttonLabel) || text().searchButton}</button>
 		</div>
-		{#if hint}<p class="site-search__hint" id={uid + '-hint'}>{hint}</p>{/if}
 	</form>
 	<!-- Stays in the page while it is empty, so screen readers announce what it says next. -->
 	<p class="site-search__status" id={uid + '-status'} role="status" data-search-ignore>{message}{#if status === 'done' && found}{#each outcome as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}{#if found.total === 0}{' '}{words(noResultsMessage) || text().searchAdvice}{/if}{/if}</p>
@@ -496,10 +497,10 @@
 		text-align: center;
 	}
 
-	/* A long example, said in full under the box. */
+	/* A long example, said in full under the label and close to it, a small step over the box. */
 	.site-search__hint {
 		max-width: 40em;
-		margin-block-start: var(--so-space-xs);
+		margin-block: calc(var(--so-space-2xs) - var(--so-space-xs)) var(--so-space-xs);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);

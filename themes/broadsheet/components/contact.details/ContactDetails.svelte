@@ -156,11 +156,12 @@
 
 	/*
 	 * The colophon: one method a line (or as many columns as the author sets), its name in small capitals, its address in
-	 * the reading face. Every name takes one width, so the addresses share a start edge down the list; where a method's
-	 * cell is too narrow for both (a phone, or a column of several), the address goes under its name.
+	 * the reading face. Every name takes one width (up to 9rem, a small step before its address), so the addresses share
+	 * a start edge down the list; where a method's cell is too narrow for both (a phone, or a column of several), the
+	 * address goes under its name.
 	 */
 	.contact__list {
-		--contact-name: min(12rem, 40%);
+		--contact-name: min(9rem, 40%);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-sm);
@@ -174,7 +175,7 @@
 		flex-wrap: wrap;
 		align-content: start;
 		align-items: start;
-		column-gap: var(--so-space-lg);
+		column-gap: var(--so-space-sm);
 		row-gap: var(--so-space-2xs);
 		min-width: 0;
 	}
