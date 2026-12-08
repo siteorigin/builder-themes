@@ -1,4 +1,99 @@
-/** Broadsheet's patterns: none yet (docs/CONTENT.md). */
+/**
+ * Broadsheet's patterns: the arrangements its pages are made of, filled for a purpose and offered in Insert beside its
+ * components, grouped by component category. Each gives only what differs from the components' own defaults, and a
+ * button's page with its label, so a site without that page gets neither.
+ */
 import type { Pattern } from '@catalogue/content';
+import { pageLink, pattern } from '@catalogue/content-dsl';
+import { signupSection } from '../layouts';
 
-export const BROADSHEET_PATTERNS: Pattern[] = [];
+const muted = { variant: { tone: 'muted' } };
+const dark = { variant: { tone: 'inverse' } };
+/** The subscription notice's button, to the site's Subscribe page. */
+const subscribe = { primaryLink: pageLink('subscribe') };
+
+export const BROADSHEET_PATTERNS: Pattern[] = [
+  // Openings.
+  pattern({ id: 'issue-front', name: 'Issue front', description: 'The issue’s cover line set large, then its lead story with the editor’s note beside it.', category: 'hero', tags: ['hero', 'issue', 'front page', 'magazine', 'cover'] }, (b) => [
+    b.place('hero.centered', { primaryLabel: 'Subscribe', primaryLink: pageLink('subscribe') }, { variant: { layout: 'start' } }),
+    b.place('blog.featured')
+  ]),
+  pattern({ id: 'lead-essay', name: 'Lead essay', description: 'A long headline across the full width with its standfirst and a captioned picture, then the essay’s opening with a drop cap.', category: 'hero', tags: ['hero', 'essay', 'feature', 'long read', 'opening'] }, (b) => [
+    b.place('hero.split'),
+    // The opening of the same piece: the byline in the start rail, a drop cap on the first paragraph.
+    b.place('content.text', {
+      eyebrow: 'By Ruth Ainsley',
+      heading: '',
+      body: [
+        'The river is lowest in October, and that is when the volunteers come down to the bank with their boots and a trailer of cut willow. They work from the water side, standing in the shallows, driving stakes in a line a foot apart and weaving the green rods between them.',
+        '> The willow is cut the same week it goes in. Left more than a few days, it will not take root.',
+        'By spring the stakes have rooted and the weave has filled with silt. By the second summer it is a bank again, and nobody walking the path above would know that it had ever gone.'
+      ]
+    })
+  ]),
+
+  // The article.
+  pattern({ id: 'article-with-pull-quote', name: 'Article with a pull quote', description: 'The text with a drop cap and margin notes, a line from it lifted out at display size, then the text continuing.', category: 'content', tags: ['article', 'essay', 'pull quote', 'long read', 'text'] }, (b) => [
+    b.place('content.text'),
+    b.place('content.pullquote'),
+    // Text without a kicker or headline continues the article and opens plainly.
+    b.place('content.text', {
+      eyebrow: '',
+      heading: '',
+      body: [
+        'Nobody keeps a record of who turned up. The work happens on weekday mornings, in the weeks when the river is low enough to stand in, and the people who do it are mostly gone by the time anyone else is up.',
+        'What they leave behind is a bank that holds through the winter, and a list of names in a notebook that one of them keeps in a plastic bag in her coat.'
+      ]
+    })
+  ]),
+  pattern({ id: 'dispatches', name: 'Dispatches', description: 'Shorter pieces from the field, each with its number and title in a start rail and the copy beside it.', category: 'content', tags: ['dispatches', 'features', 'briefs', 'series'] }, (b) => [b.place('features.alternating')]),
+  pattern({ id: 'contents-and-notice', name: 'Contents and a notice', description: 'The latest entries as an index, then a subscription notice.', category: 'content', tags: ['blog', 'index', 'latest', 'contents', 'subscribe'] }, (b) => [
+    b.place('blog.posts', {}, { variant: { layout: 'standard' } }),
+    b.place('cta.banner', subscribe, muted)
+  ]),
+  pattern({ id: 'back-issues', name: 'Back issues', description: 'Every issue with its number, date and contents, then a notice to subscribe for the next.', category: 'content', tags: ['issues', 'archive', 'back issues', 'contents'] }, (b) => [
+    b.place('blog.issues'),
+    b.place('cta.banner', subscribe, muted)
+  ]),
+  pattern({ id: 'table-and-method', name: 'Table and method', description: 'A plain table with its source, then a short note on how the figures were counted.', category: 'content', tags: ['data', 'table', 'figures', 'method', 'research'] }, (b) => [
+    b.place('data.table'),
+    b.place('content.text', {
+      eyebrow: 'Method',
+      heading: 'How we counted',
+      body: ['Say where each figure comes from, the period it covers and who counted it. Name anything left out, and why.']
+    }, { variant: { layout: 'stacked' } })
+  ]),
+
+  // Letters and the masthead.
+  pattern({ id: 'letters-page', name: 'Letters page', description: 'Readers’ letters in columns parted by rules, then the form for writing one.', category: 'social-proof', tags: ['letters', 'readers', 'testimonials', 'form'] }, (b) => [
+    b.place('testimonials.grid'),
+    // Not connected to any form service until the author connects it.
+    b.place('contact.form', { endpoint: '', accessKey: '' })
+  ]),
+  pattern({ id: 'staff-box', name: 'Staff box', description: 'The masthead’s staff list, then how a piece goes from pitch to print.', category: 'social-proof', tags: ['team', 'masthead', 'staff', 'contributors', 'writers'] }, (b) => [
+    b.place('team.grid'),
+    b.place('content.steps', {}, muted)
+  ]),
+  pattern({ id: 'by-the-numbers', name: 'By the numbers', description: 'A ledger of figures on a soft band, each with the sentence that explains it.', category: 'social-proof', tags: ['stats', 'numbers', 'figures', 'ledger'] }, (b) => [b.place('stats.row', {}, muted)]),
+
+  // Subscriptions.
+  pattern({ id: 'rates-and-questions', name: 'Rates and questions', description: 'The rates box, then the questions readers ask before subscribing.', category: 'conversion', tags: ['pricing', 'subscribe', 'rates', 'faq'] }, (b) => [
+    b.place('pricing.plans'),
+    b.place('faq.list', {}, muted)
+  ]),
+  pattern({ id: 'signup', name: 'Newsletter sign-up', description: 'The email sign-up on the reading measure, in a section of its own.', category: 'conversion', tags: ['newsletter', 'signup', 'email', 'subscribe'] }, (b) => [signupSection(b)]),
+  pattern({ id: 'closing-notice', name: 'Closing notice', description: 'A subscription notice on a dark band, to end a page.', category: 'conversion', tags: ['cta', 'subscribe', 'notice', 'closing'] }, (b) => [b.place('cta.banner', subscribe, dark)]),
+
+  // Pictures.
+  pattern({ id: 'photo-essay', name: 'Photo essay', description: 'Numbered plates with their captions, then the essay that goes with them.', category: 'media', tags: ['gallery', 'photo essay', 'plates', 'pictures'] }, (b) => [
+    b.place('media.gallery'),
+    b.place('content.text', { eyebrow: '', heading: '' })
+  ]),
+
+  // Columns with blocks in them.
+  pattern({ id: 'facts-and-note', name: 'Facts beside an editor’s note', description: 'Two columns: the publication’s facts on one side, an editor’s note on the other.', category: 'layout', tags: ['split', 'facts', 'callout', 'note', 'columns'] }, (b) => {
+    const facts = b.place('block.facts');
+    const note = b.place('block.callout');
+    return [b.place('layout.split', {}, { variant: { ratio: 'wide-right' }, slots: { primary: [facts], secondary: [note] } })];
+  })
+];

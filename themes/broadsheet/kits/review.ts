@@ -1,0 +1,300 @@
+/**
+ * The Review kit: a quarterly of long essays about cities (The Lantern Review in the theme's brief). Home is the
+ * current issue: its cover line, then its contents by department with the lead essay at the head of the Essays, then a
+ * subscription notice. The essays are a collection on the Essay layout (a drop cap, margin notes and a pull quote),
+ * filed by department and by issue; Issues lists every issue with its contents; About is the masthead; Subscribe has
+ * the rates and the questions; Letters is how to write in.
+ */
+import type { LinkValue } from '@shared/types';
+import type { SiteKit } from '@catalogue/content';
+import { collectionLink, kitPage, pageLink, siteKit } from '@catalogue/content-dsl';
+import { defaultItems } from '../defaults';
+
+const ESSAYS = '@collection:essays';
+/** The current issue's pieces: the archive of its tag in the essays collection. */
+const ISSUE_14: LinkValue = { ...collectionLink('essays'), term: { taxonomy: 'tags', id: 'issue-14' } };
+const SUBSCRIBE = { label: 'Subscribe from $6 a month', link: pageLink('subscribe') };
+
+/** A line of an issue's contents: the piece's title, a comma, and its writer in italics. */
+const piece = (title: string, writer: string) => [{ text: `${title}, ` }, { text: writer, em: true }];
+
+export const REVIEW_KIT: SiteKit = siteKit(
+  {
+    id: 'review',
+    name: 'Review',
+    description: 'A quarterly of long essays: the current issue on Home, the essays by department, the back issues, the masthead, subscriptions and letters.',
+    tags: ['magazine', 'quarterly', 'essays', 'journal', 'publication', 'literary', 'review'],
+    siteDescription: '{siteName} is a quarterly of long essays about cities: the people who run them, mend them and keep them open late.',
+    pages: [
+      kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
+        b.place(
+          'hero.centered',
+          {
+            eyebrow: 'Issue 14, Winter 2026',
+            heading: 'Crossings',
+            lead: 'A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten: essays on the places where a city meets itself.',
+            note: 'Published in the first week of December',
+            primaryLabel: 'Read the issue',
+            primaryLink: ISSUE_14,
+            secondaryLabel: SUBSCRIBE.label,
+            secondaryLink: SUBSCRIBE.link
+          },
+          { variant: { layout: 'start' } }
+        ),
+        // The contents by department, newest first: the lead essay heads the Essays. The section names the department, so
+        // its entries do not repeat it.
+        b.place('blog.posts', { collection: ESSAYS, category: 'essays', showCategories: false, eyebrow: 'Essays', heading: 'The long pieces', lead: 'Three essays, each the work of a season. The lead opens the issue.', count: 3, columns: '2' }, { variant: { layout: 'featured' } }),
+        b.place('blog.posts', { collection: ESSAYS, category: 'dispatches', showCategories: false, eyebrow: 'Dispatches', heading: 'From the field', lead: 'Shorter pieces, each written where it happened.', count: 2 }, { variant: { layout: 'standard' } }),
+        b.place('blog.posts', { collection: ESSAYS, category: 'reviews', showCategories: false, eyebrow: 'Reviews', heading: 'Books about cities', lead: '', count: 2 }, { variant: { layout: 'standard' } }),
+        b.place('cta.banner', {
+          lead: 'Four sewn paperbacks a year, posted in the first week of each season, and every essay online the day it is published. Cancel any time.',
+          primaryLabel: SUBSCRIBE.label,
+          primaryLink: SUBSCRIBE.link
+        })
+      ]),
+      kitPage({ key: 'issues', title: 'Issues', route: '/issues/', description: 'Every issue of {siteName}, with its contents.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'The archive',
+          heading: 'The issues, and what is in them',
+          lead: 'Four issues a year since the autumn of 2023, each built around one subject. The latest are below; subscribers read every back issue in full online.'
+        }),
+        b.place('blog.issues', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          // The current issue links to its pieces; the back issues are listed with their contents.
+          items: defaultItems('blog.issues', 'items', (issue, i) =>
+            i === 0
+              ? {
+                  link: ISSUE_14,
+                  contents: [
+                    {
+                      type: 'ul',
+                      items: [
+                        piece('What the river keeps', 'Ruth Ainsley'),
+                        piece('Nine Bridges', 'Tomas Lindqvist'),
+                        piece('Reading Rooms', 'Priya Natarajan'),
+                        piece('Eleven nights on the Orchard Street bridge', 'Daniel Reyes'),
+                        piece('At the swing bridge, waiting for the tide', 'Joel Okafor'),
+                        piece('A city you can walk across', 'Samuel Petrakis')
+                      ]
+                    }
+                  ]
+                }
+              : issue
+          )
+        }),
+        b.place('cta.banner', {
+          heading: 'The next issue is posted in March',
+          lead: 'Subscribe by 20 February and the spring issue is yours, with every back issue online while you wait.',
+          primaryLabel: SUBSCRIBE.label,
+          primaryLink: SUBSCRIBE.link
+        }, { variant: { tone: 'muted' } })
+      ]),
+      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who makes {siteName}, and what it publishes.' }, (b) => [
+        b.place('intro.page'),
+        b.place('content.text', {
+          eyebrow: 'What we publish',
+          heading: 'Essays about cities, by writers who stayed long enough',
+          body: [
+            'We publish six essays an issue, and a handful of shorter dispatches. Each one starts with a person whose work keeps some part of a city going: a bridge keeper, a librarian, a crew that resurfaces a road between midnight and six.',
+            'We ask our writers to spend a season with them before they write a word. Most come back with more than they can use, and the essays are better for what was left out.',
+            '> Every essay is checked against the writer’s notes and recordings before it goes to print.',
+            'We take no advertising inside the issue. Subscriptions pay for the writing, the printing and the post, and nothing else pays for any of it.',
+            'If you have a story about the place where you live, the pitch guide below says how to send it.'
+          ]
+        }),
+        b.place('team.grid', {
+          heading: 'The people who make {siteName}',
+          people: defaultItems('team.grid', 'people', (person, i) => (i === 0 ? { bio: 'Started the quarterly after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.' } : {}))
+        }, { variant: { tone: 'muted' } }),
+        b.place('content.steps', { actionLabel: 'Write to the editors', actionLink: pageLink('letters') })
+      ]),
+      kitPage({ key: 'subscribe', title: 'Subscribe', route: '/subscribe/', description: 'Subscribe to {siteName}: online, in print or as a gift.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Subscriptions',
+          heading: 'Read every issue, and the archive behind it',
+          lead: 'Online, in print or as a gift. Every rate opens the whole archive, back to the first issue.'
+        }),
+        b.place('pricing.plans', {
+          eyebrow: '',
+          heading: 'Three ways to read',
+          plans: defaultItems('pricing.plans', 'plans', (plan, i) => (i === 2 ? { description: 'A year of the quarterly for someone else, starting with the issue you choose.' } : {}))
+        }),
+        b.place('faq.list', {}, { variant: { tone: 'muted' } })
+      ]),
+      kitPage({ key: 'letters', title: 'Letters', route: '/letters/', description: 'Write to the editors of {siteName}.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Letters',
+          heading: 'Write back to any essay',
+          lead: 'Agree, disagree or tell us what we missed. The writers read every letter and answer some of them in the next issue.'
+        }),
+        b.place('contact.details', {
+          eyebrow: '',
+          heading: 'Where to send what',
+          lead: 'Letters for print go to the first address. Tips, advertising and subscriptions each have their own address or number.'
+        }),
+        // Not connected to any form service until the author connects it.
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'Send a letter',
+          lead: 'Say which essay you are answering. Letters we print carry the writer’s name and town, and may be cut for length.',
+          submitLabel: 'Send the letter',
+          endpoint: '',
+          accessKey: ''
+        }, { variant: { tone: 'muted' } })
+      ])
+    ],
+    collections: [
+      {
+        key: 'essays',
+        settings: {
+          name: 'Essays',
+          singularName: 'Essay',
+          route: '/essays/',
+          kind: 'editorial',
+          // Each piece is filed under its department and its issue; the issue's tag archive is its contents.
+          taxonomies: {
+            categories: { label: 'Departments', terms: { essays: { label: 'Essays' }, dispatches: { label: 'Dispatches' }, reviews: { label: 'Reviews' } } },
+            tags: {
+              label: 'Tags',
+              terms: { 'issue-14': { label: 'Issue 14' }, bridges: { label: 'Bridges' }, rivers: { label: 'Rivers' }, libraries: { label: 'Libraries' }, 'night-work': { label: 'Night work' }, books: { label: 'Books' } }
+            }
+          },
+          // The line the Essay layout lifts out of the piece and sets large before the text.
+          fields: { pullQuote: { type: 'string', label: 'Pull quote', default: '', multiline: true } }
+        },
+        entryLayout: 'essay',
+        archiveLayout: 'index',
+        inMenu: true,
+        entries: [
+          {
+            title: 'What the river keeps',
+            terms: { categories: ['essays'], tags: ['issue-14', 'rivers'] },
+            publishedAt: '2026-12-06',
+            draft: false,
+            author: 'Ruth Ainsley',
+            excerpt: 'Ruth Ainsley spent four seasons with the volunteers who rebuild a riverbank by hand, and found a kind of civic life that keeps no minutes.',
+            values: { pullQuote: 'The bank does not care who paid for it. It only knows whether somebody came back after the last flood.' },
+            body: [
+              'The river is lowest in October, and that is when the volunteers come down to the bank. They arrive in ones and twos from half past seven, park on the verge by the old pumping station, and carry the tools down the steps in the order they will need them: the stakes first, then the mallets, then the bundles of willow cut the afternoon before.',
+              'Nobody is in charge, exactly. A retired surveyor named Alan keeps the tide table and decides which stretch to work on, and a woman who runs the bakery on the high street brings a flask and a tin of something, and between them the morning gets organized. By nine there are usually eleven or twelve people standing in the shallows.',
+              '> The willow has to go in within a few days of cutting. Left longer, it dries and will not root.',
+              '### A wall that grows',
+              'The method is older than anyone on the bank. Stakes go in a foot apart along the line of the old edge, and the green rods are woven between them, low and tight, like the side of a basket. The river does the rest: silt settles behind the weave, the stakes root, and by the second summer the bank has a living face again.',
+              'It is slow work, and it is never finished. Every winter flood takes a little back. The volunteers keep a notebook, sealed in a plastic bag, in which they record what they rebuilt and what the river took, and the two columns have been close to even for nine years.',
+              '### Who comes back',
+              'I asked almost everyone why they did it, and almost nobody gave the same answer twice. Some came for the river, some for the company, one man because his doctor told him to get out of the house. What they had in common was that they came back, week after week, to a job that would need doing again next year.',
+              'The council pays for the willow and the insurance. Everything else is given: the tools, the flasks, the lifts from the station, the mornings. When the river rose in February and took forty yards of the new weave, the notebook records the loss in one line, and the next entry is dated the following Saturday.'
+            ].join('\n\n')
+          },
+          {
+            title: 'Nine Bridges',
+            terms: { categories: ['essays'], tags: ['issue-14', 'bridges', 'night-work'] },
+            publishedAt: '2026-12-05',
+            draft: false,
+            author: 'Tomas Lindqvist',
+            excerpt: 'One night in October, from the rail bridge at the river’s mouth to the footbridge by the waterworks: what nine crossings say about the city that argued over each of them.',
+            values: { pullQuote: 'A bridge is an argument that two places belong to each other. Every one of these nine was opposed by somebody.' },
+            body: [
+              'I started at the rail bridge a little after ten, because the last freight train crosses at a quarter to eleven and I wanted to feel it go over. The bridge shook, and so did I, and then the river was quiet again and I set off upstream.',
+              'There are nine bridges between the mouth of the river and the waterworks, and you can walk all of them in a night if you do not stop for long. I stopped for a long time at most of them.',
+              '> The oldest of the nine is the stone bridge on Mill Lane, built in 1841. The newest, the cycle bridge, opened in 2019.',
+              'Each was fought over. The newspapers of the day are full of letters: the bridge would bring the wrong people across, it would cost too much, it would spoil the view. Reading them now, what is striking is how often the people who lost the argument ended up using the bridge every day.',
+              'By three in the morning I was on the swing bridge, talking to the keeper about tides. By five I was at the waterworks, watching the first bus cross the last bridge, and the city had joined itself together again for another day.'
+            ].join('\n\n')
+          },
+          {
+            title: 'Reading Rooms',
+            terms: { categories: ['essays'], tags: ['issue-14', 'libraries', 'night-work'] },
+            publishedAt: '2026-12-04',
+            draft: false,
+            author: 'Priya Natarajan',
+            excerpt: 'Four branch libraries still stay open until ten. A season at their desks with the people who use them after dark, and the staff who keep the lights on.',
+            values: { pullQuote: 'After eight o’clock the library stops being a place to borrow books and becomes a place to be.' },
+            body: [
+              'The Wren Street library closes its doors at ten, and at a quarter to the librarian walks the floor saying the same thing to everyone, quietly, by name. Most of them already have their coats on.',
+              'Four branches in the city still keep these hours. They were kept on, the story goes, because nobody remembered to cut them, and now that the evening readers are counted, nobody wants to.',
+              '> The evening hours cost the city about the same as one bus route for a year.',
+              'I spent a season at the desks: students with nowhere quiet at home, night-shift workers waiting for a shift, an old man who reads the same newspaper every night and returns it to its rail.',
+              'The staff know all of them. What they do after eight is not quite in any job description, and it is the part of the work they talk about most.'
+            ].join('\n\n')
+          },
+          {
+            title: 'Eleven nights on the Orchard Street bridge',
+            terms: { categories: ['dispatches'], tags: ['issue-14', 'bridges', 'night-work'] },
+            publishedAt: '2026-12-03',
+            draft: false,
+            author: 'Daniel Reyes',
+            excerpt: 'The crew who rebuilt the bridge’s east span worked from midnight to six. Notes from the deck, between the welding and the first bus.',
+            body: [
+              'The bridge closes to traffic at midnight, and the crew arrive ten minutes later in two vans and a flatbed. By half past, the floodlights are up and the east span looks like a stage set.',
+              'I went back on eleven nights over a month. The work changed every time; the rhythm never did. Tea at two, a break at four, and at a quarter to six everything packed away so the first bus could cross on time.'
+            ].join('\n\n')
+          },
+          {
+            title: 'At the swing bridge, waiting for the tide',
+            terms: { categories: ['dispatches'], tags: ['issue-14', 'bridges', 'rivers'] },
+            publishedAt: '2026-12-02',
+            draft: false,
+            author: 'Joel Okafor',
+            excerpt: 'The keeper on the Mill Cut opens the span eleven times on a busy day. A shift in the control room, watching the water.',
+            body: [
+              'The control room sits on a steel stalk above the bridge, and from it you can see a mile of river in both directions. The keeper watches it the way other people watch the weather.',
+              'Every opening is logged by hand in a ledger that goes back to 1964. On the day I visited there were seven, and the keeper knew five of the boats by name.'
+            ].join('\n\n')
+          },
+          {
+            title: 'A city you can walk across',
+            terms: { categories: ['reviews'], tags: ['issue-14', 'books'] },
+            publishedAt: '2026-12-01',
+            draft: false,
+            author: 'Samuel Petrakis',
+            excerpt: 'Hannah Cole’s The Walking Map argues that a city is the size of the walk its oldest residents can still manage. It is a better argument than it first sounds.',
+            body: [
+              'Hannah Cole begins with her grandmother, who at ninety could still walk from her flat to the market and back, and measured her city by that walk. Everything inside it was home; everything beyond it was somewhere else.',
+              'The book stretches that idea further than it will go in places, but its best chapters, on benches, crossings and the width of pavements, should be read by anyone who draws a street plan.'
+            ].join('\n\n')
+          }
+        ]
+      }
+    ]
+  },
+  {
+    header: (b) => [
+      b.place('shell.header', {
+        siteName: '{siteName}',
+        // The sections in the order a reader looks for them; the nameplate leads Home.
+        links: [
+          { label: 'Essays', link: collectionLink('essays') },
+          { label: 'Issues', link: pageLink('issues') },
+          { label: 'About', link: pageLink('about') },
+          { label: 'Letters', link: pageLink('letters') }
+        ],
+        ctaLabel: 'Subscribe',
+        ctaLink: pageLink('subscribe')
+      })
+    ],
+    footer: (b) => [
+      b.place('shell.footer', {
+        siteName: '{siteName}',
+        tagline: 'A quarterly of long essays about cities, published in March, June, September and December.',
+        linksHeading: 'Read',
+        links2Heading: 'The magazine',
+        links: [
+          { label: 'Essays', link: collectionLink('essays'), column: '1' },
+          { label: 'Issues', link: pageLink('issues'), column: '1' },
+          { label: 'About', link: pageLink('about'), column: '2' },
+          { label: 'Subscribe', link: pageLink('subscribe'), column: '2' },
+          { label: 'Letters', link: pageLink('letters'), column: '2' }
+        ],
+        contact: [
+          { label: 'letters@example.com', link: { type: 'email', target: 'letters@example.com' } },
+          { label: 'subscriptions@example.com', link: { type: 'email', target: 'subscriptions@example.com' } },
+          { label: 'Two rooms above the hardware store, Wren Street', link: { type: 'none', target: '' } }
+        ],
+        copyright: '© {year} {siteName}. Printed and posted four times a year.'
+      })
+    ]
+  }
+);

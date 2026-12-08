@@ -266,3 +266,89 @@ describe('the Journal kit', () => {
     }
   });
 });
+
+describe("Broadsheet's content", () => {
+  const THEME = 'broadsheet';
+  const BROADSHEET_PACK = THEMES.find((t) => t.id === THEME)!;
+  const header = (s: ProjectState) => Object.values(s.site.shell.header!.nodes)[0] as InstanceNode;
+  const KITS = {
+    review: { routes: ['/', '/issues/', '/about/', '/subscribe/', '/letters/'], collection: 'essays', route: '/essays/', entries: 6, menu: ['Essays', 'Issues', 'About', 'Letters'] },
+    newsletter: { routes: ['/', '/about/', '/sponsor/', '/questions/'], collection: 'issues', route: '/archive/', entries: 4, menu: ['Archive', 'About', 'Sponsor', 'Questions'] },
+    institute: { routes: ['/', '/people/', '/data/', '/contact/'], collection: 'reports', route: '/reports/', entries: 4, menu: ['Reports', 'Data', 'People', 'Contact'] }
+  } as const;
+
+  it('starts new projects from the Review kit and new blogs on the article layout, with no motion and no sample pictures', () => {
+    expect(BROADSHEET_PACK.defaults).toEqual({ siteKit: 'review', entryLayout: 'article', motion: { entrance: 'none', speed: 'standard' } });
+    expect(pack(THEME).switchFamily).toBe('broadsheet');
+    expect(BROADSHEET_PACK.siteKits!.map((k) => k.id)).toEqual(['review', 'newsletter', 'institute']);
+    expect(BROADSHEET_PACK.media ?? []).toEqual([]);
+    expect(startersFor(THEME)[0]).toMatchObject({ id: 'review', kit: true });
+    expect(BROADSHEET_PACK.collectionLayouts!.map((l) => [l.id, l.target])).toEqual([['article', 'entry'], ['essay', 'entry'], ['index', 'archive']]);
+  });
+
+  it('has the page layouts the Builder asks for by name, and one of every kind', () => {
+    const ids = BROADSHEET_PACK.pageLayouts!.map((l) => l.id);
+    expect(ids.slice(0, 6)).toEqual(['intro', 'services', 'about', 'contact', 'pricing', 'faq']);
+    expect(new Set(BROADSHEET_PACK.pageLayouts!.map((l) => l.category))).toEqual(new Set(PAGE_LAYOUT_CATEGORIES));
+    const intro = BROADSHEET_PACK.pageLayouts!.find((l) => l.id === 'intro')!;
+    expect(intro.tree.rootIds).toHaveLength(1);
+    expect(intro.tree.nodes[intro.tree.rootIds[0]]).toMatchObject({ componentId: 'intro.page', props: { heading: '{pageTitle}' } });
+    const categories = new Set(BROADSHEET_PACK.components.map((c) => c.category));
+    for (const p of BROADSHEET_PACK.patterns!) expect(categories, p.id).toContain(p.category);
+  });
+
+  it('sends the issue front’s buttons to Issues and Subscribe, or shows none without them', () => {
+    const heroOf = (st: ProjectState, pageId: string) => instances(st, pageId).find((n) => n.definitionId.endsWith('hero.centered'))!;
+    const withPages = applyOperations(siteWithPages(THEME, ['issues', 'subscribe']), [{ type: 'page.create', title: 'Front', route: '/front/', layoutId: 'home-issue' }]);
+    expect(heroOf(withPages.state, withPages.results[0].pageId as string).props).toMatchObject({
+      primaryLink: { type: 'page', target: pageAt(withPages.state, '/issues/').id },
+      secondaryLink: { type: 'page', target: pageAt(withPages.state, '/subscribe/').id }
+    });
+    const without = applyOperations(createStarterState('blank', 'Harbor Review', false, THEME), [{ type: 'page.create', title: 'Front', route: '/front/', layoutId: 'home-issue' }]);
+    expect(heroOf(without.state, without.results[0].pageId as string).props).toMatchObject({ primaryLabel: '', primaryLink: { type: 'none' }, secondaryLabel: '', secondaryLink: { type: 'none' } });
+    expect(leftovers(without.state)).toEqual([]);
+  });
+
+  it.each(Object.entries(KITS))('makes the %s kit with every page it promises, its collection published and in the menu first', (kit, want) => {
+    const s = createStarterState(kit, 'Harbor Review', false, THEME);
+    expect(s.site.themeId).toBe(THEME);
+    expect(s.site.pageOrder.map((id) => s.pages[id].route)).toEqual(want.routes);
+    const collection = s.collections[want.collection];
+    expect(collection.settings).toMatchObject({ route: want.route, kind: 'editorial' });
+    expect(collection.settings.template).toBeTruthy();
+    expect(collection.settings.archiveTemplate).toBeTruthy();
+    const entries = Object.values(collection.entries);
+    expect(entries).toHaveLength(want.entries);
+    expect(entries.every((e) => !e.draft && e.publishedAt && e.author && e.excerpt)).toBe(true);
+    for (const entry of entries) for (const [grouping, ids] of Object.entries(entry.terms ?? {})) for (const id of ids) expect(Object.keys(collection.settings.taxonomies![grouping].terms), `${entry.title} ${grouping}`).toContain(id);
+    const links = header(s).props.links as Array<{ label: string; link: LinkValue }>;
+    expect(links.map((l) => l.label)).toEqual(want.menu);
+    expect(links[0].link).toEqual({ type: 'collection', target: want.collection });
+    expect(leftovers(s)).toEqual([]);
+  });
+
+  it('puts the Review’s essays on the essay layout, its pull quote from each essay’s own field, and leads Home with the issue’s contents', () => {
+    const s = createStarterState('review', 'Harbor Review', false, THEME);
+    const essays = s.collections.essays;
+    const used = Object.values(essays.settings.template!.nodes).map((n) => (n as { definitionId?: string }).definitionId).filter(Boolean);
+    expect(used).toEqual(expect.arrayContaining(['broadsheet.content.pullquote', 'broadsheet.content.text']));
+    expect(Object.keys(essays.settings.fields ?? {})).toContain('pullQuote');
+    expect(Object.values(essays.entries).filter((e) => e.values?.pullQuote).length).toBeGreaterThan(0);
+    const home = pageAt(s, '/');
+    const hero = instances(s, home.id).find((n) => n.definitionId.endsWith('hero.centered'))!;
+    expect(hero.props.primaryLink).toEqual({ type: 'collection', target: 'essays', term: { taxonomy: 'tags', id: 'issue-14' } });
+    expect(hero.props.secondaryLink).toEqual({ type: 'page', target: pageAt(s, '/subscribe/').id });
+    expect(header(s).props.ctaLink).toEqual({ type: 'page', target: pageAt(s, '/subscribe/').id });
+  });
+
+  it('sends the newsletter’s Subscribe button to the sign-up on Home, and leaves every form unconnected', () => {
+    const s = createStarterState('newsletter', 'Harbor Review', false, THEME);
+    const home = pageAt(s, '/');
+    expect(header(s).props.ctaLink).toMatchObject({ type: 'page', target: home.id, anchor: 'signup' });
+    expect(Object.values(home.nodes).some((n) => (n as { anchor?: string }).anchor === 'signup')).toBe(true);
+    for (const kit of Object.keys(KITS)) {
+      const st = createStarterState(kit, 'Harbor Review', false, THEME);
+      for (const page of Object.values(st.pages)) for (const n of instances(st, page.id)) if (/contact\.form|block\.signup/.test(n.definitionId)) expect(n.props.endpoint ?? '', `${kit} ${page.route}`).toBe('');
+    }
+  });
+});
