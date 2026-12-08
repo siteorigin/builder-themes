@@ -121,7 +121,7 @@
 				</div>
 			{/if}
 		</div>
-		{#if slot_newsletter}<div class="footer__newsletter">{@render slot_newsletter()}</div>{/if}
+		<div class="footer__newsletter">{@render slot_newsletter?.()}</div>
 		<div class="footer__bottom">
 			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
 			{#if has(legal)}
@@ -323,6 +323,10 @@
 	   footer draws its focus rings and links in its own ink, not the footer's light ink, which would vanish on it. */
 	.footer__newsletter {
 		margin-block-start: var(--so-space-2xl);
+	}
+	/* Nothing in the slot: no gap where it would be. */
+	.footer__newsletter:where(:empty) {
+		display: none;
 	}
 	:where(.footer--layout-minimal) .footer__newsletter {
 		margin-block-start: var(--so-space-xl);
