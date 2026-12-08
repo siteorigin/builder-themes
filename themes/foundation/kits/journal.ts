@@ -12,6 +12,7 @@ export const JOURNAL_KIT: SiteKit = siteKit(
     id: 'journal',
     name: 'Journal',
     description: 'A blog-led site: the latest posts on Home, a journal of articles, and About and Contact pages.',
+    siteTypes: ['publication'],
     tags: ['blog', 'journal', 'news', 'writing', 'magazine'],
     siteDescription: '{siteName}: notes on making calm, practical homes, from the people who design them.',
     pages: [
@@ -60,7 +61,7 @@ export const JOURNAL_KIT: SiteKit = siteKit(
             terms: { categories: ['planning'], tags: ['kitchens', 'lighting'] },
             publishedAt: '2026-10-14',
             draft: false,
-            author: 'Hannah Wells',
+            authors: [{ credit: 'Hannah Wells' }],
             excerpt: 'Before choosing a single cabinet, settle how you cook, who else is in the room and where the light falls.',
             featuredImage: sampleRef('kitchen'),
             body: [
@@ -78,7 +79,7 @@ export const JOURNAL_KIT: SiteKit = siteKit(
             terms: { categories: ['colour'], tags: ['paint', 'lighting'] },
             publishedAt: '2026-09-02',
             draft: false,
-            author: 'Sofia Alvarez',
+            authors: [{ credit: 'Sofia Alvarez' }],
             excerpt: 'Why the same white looks warm in one room and grey in the next, and how to test it properly.',
             featuredImage: sampleRef('bedroom'),
             body: [
@@ -91,7 +92,7 @@ export const JOURNAL_KIT: SiteKit = siteKit(
             terms: { categories: ['small-spaces'], tags: ['reading', 'lighting'] },
             publishedAt: '2026-07-21',
             draft: false,
-            author: 'Hannah Wells',
+            authors: [{ credit: 'Hannah Wells' }],
             excerpt: 'A good chair, a good lamp and somewhere to put the cup down: the rest is optional.',
             featuredImage: sampleRef('reading'),
             body: 'You do not need a library. You need a chair you can sit in for an hour, a lamp behind your shoulder and a surface within reach.'

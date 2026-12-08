@@ -7,7 +7,8 @@ import type { InstanceNode, ProjectState } from '@shared/types';
 import type { ThemePack } from '@catalogue/pack';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { sampleAssetId } from '@engine/theme-content';
-import { defFile, generateProject } from '@generator/index';
+import { generateProject } from '@generator/index';
+import { defFile } from '@shared/component-paths';
 import { THEMES } from '@themes/index';
 import { HOME, MIXED_PAGE, firstFixture, mixedPlacements, showcasePages, showcaseState } from '../scripts/showcase-state';
 import { packOf } from '../shared/release';
@@ -166,10 +167,13 @@ describe('the showcase', () => {
     });
     expect(() => showcaseState({ site: 'foundation', packs, fixture, mix: ['foundation', 'foundation'] })).toThrow(/two or more/);
     expect(() => mixedPlacements('foundation', ['foundation', 'nowhere'])).toThrow(/No theme has the ID "nowhere"/);
-    // `foundation-hero.split` and `foundation.hero.split` would both be written as foundation-hero-split.svelte.
-    const clash = variantPack('foundation-hero', (c) => c === 'features.grid', () => 'split');
-    withPacks([clash], () => {
-      expect(() => showcaseState({ site: 'foundation', packs: [...packs, clash], fixture, mix: ['foundation', 'foundation-hero'] })).toThrow(/would both be generated/);
+    // `foundation-hero.split` and `foundation.hero.split` differ only in punctuation: the Builder names their files apart
+    // (siteorigin/builder#3799), so both are shown rather than refused.
+    const near = variantPack('foundation-hero', (c) => c === 'features.grid', () => 'split');
+    withPacks([near], () => {
+      const state = showcaseState({ site: 'foundation', packs: [...packs, near], fixture, mix: ['foundation', 'foundation-hero'] });
+      const files = Object.values(state.components).map((d) => defFile(d));
+      expect(new Set(files).size).toBe(files.length);
     });
   });
 });

@@ -17,7 +17,7 @@ import { evaluatePairs, isFailing } from '@shared/contrast';
 import { followedText } from '@shared/styles';
 import { formRefusesClashes, formRefusesUnchoosable, isFormContract, namesFormFields, offersFormChoices, readsFormServices } from '@shared/form-contract';
 import { createStarterState } from '@catalogue/starters';
-import { applyOperations } from '@engine/apply';
+import { applyOperations } from '@pipeline/apply';
 import { generateProject } from '@generator/index';
 import { missingSectionLinks, unlinkedButtons, unlinkedMenuLinks } from '@generator/checks';
 import { sampleAssetId } from '@engine/theme-content';

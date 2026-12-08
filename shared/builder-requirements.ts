@@ -21,9 +21,9 @@ import { conditionHolds, conditionRef } from '@shared/types';
 import { isEmptyPropValue } from '@shared/required';
 import { TEXT_LIMITS } from '@shared/text-limits';
 import { restrictsKinds } from '@engine/slots';
-import { slotIdent } from '@generator/index';
+import { slotIdent } from '@shared/component-names';
 import { codeContractNames, packManifestProblems } from '@builder/main/codecheck';
-import { buildFont, buildPack, packTokenProblems } from '@builder/main/packs/build';
+import { buildFont, buildPack, packKitProblems, packTokenProblems } from '@builder/main/packs/build';
 
 type Kind = PropSchema['type'];
 /** A list the Builder writes items into, with the fields it writes in each item (any other starts as its default). */
@@ -237,12 +237,13 @@ export async function siteThemeProblems(theme: Pick<AuthoredPack, 'components' |
 
 /**
  * The problems the Builder's `npm run build:packs` refuses a release for (scripts/build-packs.ts, `stage`), short of its
- * thumbnails: code that disagrees with its manifest, and `--so-*` variables the theme does not define, read with a
- * fallback or not. The release is built as build:packs builds it, with its fonts from `root`.
+ * thumbnails: a site kit that names no site type, code that disagrees with its manifest, and `--so-*` variables the
+ * theme does not define read without a fallback. The release is built as build:packs builds it, with its fonts from
+ * `root`.
  */
 export async function releaseProblems(authored: AuthoredPack, root: string): Promise<string[]> {
   const { pack } = buildPack(authored, root);
-  return [...(await packManifestProblems(pack.components)), ...packTokenProblems(pack)];
+  return [...packKitProblems(pack), ...(await packManifestProblems(pack.components)), ...packTokenProblems(pack)];
 }
 
 type Listed = Pick<AuthoredPack, 'id' | 'license' | 'devOnly'>;

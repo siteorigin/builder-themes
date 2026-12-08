@@ -7,6 +7,7 @@ export default defineConfig({
     alias: {
       '@shared': resolve('builder/src/shared'),
       '@engine': resolve('builder/src/engine'),
+      '@pipeline': resolve('builder/src/pipeline'),
       '@generator': resolve('builder/src/generator'),
       '@catalogue': resolve('builder/src/catalogue'),
       '@agent': resolve('builder/src/agent'),

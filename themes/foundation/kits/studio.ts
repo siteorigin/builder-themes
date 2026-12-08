@@ -11,6 +11,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
     id: 'studio',
     name: 'Studio',
     description: 'A portfolio for a design practice: the work first, then how you work, who you are and how to reach you.',
+    siteTypes: ['portfolio'],
     tags: ['portfolio', 'studio', 'design', 'architecture', 'photography'],
     siteDescription: '{siteName} is a design studio. See the work, how we go about it, and how to start a project.',
     pages: [

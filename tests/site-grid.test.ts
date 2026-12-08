@@ -14,7 +14,7 @@ import { createPack } from '@catalogue/dsl';
 import { styleVariation } from '@catalogue/content-dsl';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
-import { applyOperations } from '@engine/apply';
+import { applyOperations } from '@pipeline/apply';
 import { STYLES_DIR, generateProject } from '@generator/index';
 import { FOUNDATION_PACK, THEMES } from '@themes/index';
 import { CORE_TOKEN_IDS, SITE_GRID_TOKEN_IDS } from '../shared/core-contract';
