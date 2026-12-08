@@ -225,11 +225,11 @@ Bar: 8
 | blog | pending | | | | | | |
 | media | done | 8.2 | 6 (6.9, 7.5, 7.8, 8.0, 8.1, 8.2) | 1 (media.gallery: restyle to a picture-essay opener, then distinct) | distinct (gallery, carousel, map, embed, video, audio) | 23cdb60, a32c83d, b762b7a | Video and audio fixtures point at example.com media the capture host does not serve (accepted allowance); the library Download link and the player error state are checked in source |
 | cta | done | 8.0 | 3 with batch 2 | 1 (cta.banner: restyle, default moved to the start-aligned notice, then distinct) | distinct (banner) | ab1620d, ee79c83 | Default action links to an email address so it renders without a site page |
-| contact | pending | | | | | | |
-| site | pending | | | | | | |
-| shop | pending | | | | | | |
-| layout | pending | | | | | | |
-| block | pending | | | | | | |
+| contact | done | 8.9 | 11 with batch 4 (5.0, 7.8, 8.0, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9) | 0 | distinct (details, form) | 4000019, 0d14d8e | Colophon list with a shared label track; blank contact methods are filtered on publish but the frozen outline cannot hide them in Edit (contract limitation); the script-required notice is hidden in captures (scripts on) and checked in source |
+| site | done | 8.9 | 11 with batch 4 | 0 | distinct (search) | 4000019, 0d14d8e | Search results need page scripts; checked in source |
+| shop | done | 8.7 | 21 in two halves (cards, grid, collections, filters, search: 6.6, 7.4, 7.8, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, plus one void round from mismatched captures; details, gallery, price, purchase, options: 6.9, 7.2, 7.6, 7.8, 8.1, 8.2, 8.4, 8.5, 8.7) | 3 (product-card: two-track bookshop caption; product-gallery: captioned cover plate; purchase: one order row; then distinct) | distinct (all ten) | 08680b9, 4d2a795, a93b0b4, b25e84b, a49b4c0, 3b8533f, e91ff2b, 4d8058e | Runtime limits: control edge and gallery ratio hooks, sample artwork and collections fixed by the runtime, no option names or option-free products from fixtures; missing visitor-text keys for a product or collection label and for a malformed price; captures do not hydrate, so search results, price errors and caption updates were checked in source |
+| layout | done | 8.9 | 11 with batch 4 | 0 | distinct (section, split) | 4000019, 0d14d8e | Split rule sits centred in the authored gutter; prose capped at min(reading, 47ch, 29rem) because ch measures the fallback face before the web font loads |
+| block | done | 8.4 | 15 in two halves (callout, stat, feature, facts, testimonial, download: 7.4, 7.8, 8.1, 8.3, 8.4; audio, video, map, embed, table, signup: 6.2, 6.6, 7.0, 7.3, 7.6, 7.8, 8.0, 8.1, 8.3, 8.4) | 4 (facts: kicker rail; testimonial: signature rail; audio: listening sidebar; signup: one reading column; then distinct) | distinct (all twelve) | e37ea46, 9218433, b4dc224, 116c76c | Audio carries its own "Listen" translations (no visitor-text key); focus rings checked in source; example.com media not served in captures; long posterless video titles sit slightly off centre (CSS cannot shrink-wrap a wrapped title) |
 
 ### Theme review
 
