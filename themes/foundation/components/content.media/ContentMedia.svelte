@@ -39,7 +39,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class="media__inner">
-		<div class="media__content">
+		<div class={['media__content', so_o?.content]}>
 			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
 			{#if has(heading)}
 				<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -207,7 +207,16 @@
 		border-radius: calc(var(--so-radius-lg) - var(--so-space-xs));
 	}
 
+	/* From tablet the copy and the picture sit on the site's grid, each across all of it until desktop puts them side
+	   by side, so a column span set on either from tablet up has the page's columns to take. */
 	@media (min-width: 768px) {
+		.media__inner {
+			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+		}
+		.media__content,
+		.media__frame {
+			grid-column: 1 / -1;
+		}
 		.media__actions {
 			flex-direction: row;
 			flex-wrap: wrap;
@@ -219,20 +228,32 @@
 		}
 	}
 
-	/* From desktop the picture takes seven of twelve columns, first unless the layout puts it last. */
+	/* From desktop the picture takes seven twelfths of the site's columns, first unless the layout puts it last, and the
+	   copy the rest, a grid gutter apart, so both edges fall on the page's grid lines. The first column's share is
+	   rounded to whole columns, never all of them, and the second starts on the line after it, so on any column count
+	   the two fill one row. */
 	@media (min-width: 1024px) {
 		.media__inner {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-			gap: var(--so-space-3xl);
+			--media-share: 7;
+			--media-line: calc(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * var(--media-share) / 12)) + 1);
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.media--layout-media-end) .media__inner {
+			--media-share: 5;
 		}
 		.media__frame {
 			order: -1;
+			grid-column: 1 / var(--media-line);
 		}
-		:where(.media--layout-media-end) .media__inner {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		.media__content {
+			grid-column: var(--media-line) / -1;
 		}
 		:where(.media--layout-media-end) .media__frame {
 			order: 0;
+			grid-column: var(--media-line) / -1;
+		}
+		:where(.media--layout-media-end) .media__content {
+			grid-column: 1 / var(--media-line);
 		}
 	}
 </style>

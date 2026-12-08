@@ -270,6 +270,14 @@
 				"background"
 			]
 		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy column",
+			"styleControls": [
+				"maxWidth",
+				"columnSpan"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -312,7 +320,9 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"maxWidth",
+				"columnSpan"
 			]
 		},
 		"media": {

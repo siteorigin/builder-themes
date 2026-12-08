@@ -223,18 +223,25 @@
 			padding: var(--so-space-xl);
 		}
 
-		/* Pinned: the heading stays in view beside one column of cards while they scroll past. */
+		/* Pinned: the heading stays in view beside one column of cards while they scroll past. They lie on the site's
+		   grid, the heading taking five twelfths of its columns and the cards the rest, a grid gutter apart, so both
+		   edges fall on the page's grid lines. The heading's share is rounded to whole columns, never all of them, and
+		   the cards start on the line after it, so on any column count the two fill one row. */
 		:where(.features--layout-sticky-split) .features__inner {
+			--features-line: calc(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * 5 / 12)) + 1);
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
 			align-items: start;
+			column-gap: var(--so-grid-gutter);
 		}
 		:where(.features--layout-sticky-split) .features__intro {
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
 			align-self: start;
+			grid-column: 1 / var(--features-line);
 		}
 		:where(.features--layout-sticky-split) .features__grid {
+			grid-column: var(--features-line) / -1;
 			grid-template-columns: minmax(0, 1fr);
 		}
 		/* With the heading cleared, the cards take the whole row. */
@@ -259,9 +266,6 @@
 		:where(.features--layout-four-columns) .features__card {
 			padding-inline: var(--so-space-lg);
 		}
-		:where(.features--layout-sticky-split) .features__inner {
-			column-gap: var(--so-space-3xl);
-		}
 		:where(.features--layout-sticky-split) .features__grid {
 			grid-template-columns: minmax(0, 1fr);
 		}
@@ -274,6 +278,10 @@
 		}
 		:where(.features--layout-sticky-split) .features__intro {
 			position: static;
+			grid-column: 1 / -1;
+		}
+		:where(.features--layout-sticky-split) .features__grid {
+			grid-column: 1 / -1;
 		}
 	}
 </style>
