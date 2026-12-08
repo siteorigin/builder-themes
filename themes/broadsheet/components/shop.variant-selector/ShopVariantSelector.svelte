@@ -29,20 +29,37 @@
 	const own = (part) => /(^|\s)so-o-/.test(so_o?.[part] ?? '');
 
 	/**
-	 * The index's rail holds three lines of a name. An option whose name (and the value chosen under it) runs longer is
-	 * marked, and sets its name above its values instead; measured once the fonts are in and whenever the selector's
-	 * width or the choice changes. Each part is marked itself: Chromium can leave a part inside the size container styled
-	 * as before when only an ancestor's attribute changes.
+	 * The index's rail holds three lines of a name. One placement holds for the whole selector: if any option's name,
+	 * with any of its values under it, would run longer, every name sits above its values instead. It is weighed against
+	 * every value, not the one chosen, so choosing never moves the names; it is measured again only when the product,
+	 * the selector's width or the fonts change. Each part is marked itself: Chromium can leave a part inside the size
+	 * container styled as before when only an ancestor's attribute changes.
 	 */
 	let root = $state();
 	function fit() {
-		for (const group of root?.querySelectorAll('.shop-options__group') ?? []) {
-			const parts = [group, ...group.querySelectorAll('.shop-options__legend, .shop-options__chosen, .shop-options__values, .shop-options__select')];
-			for (const part of parts) part.removeAttribute('data-name-above');
+		const groups = [...(root?.querySelectorAll('.shop-options__group') ?? [])];
+		const parts = groups.flatMap((group) => [group, ...group.querySelectorAll('.shop-options__legend, .shop-options__chosen, .shop-options__values, .shop-options__select')]);
+		for (const part of parts) part.removeAttribute('data-name-above');
+		let above = false;
+		for (const group of groups) {
 			const name = group.querySelector('.shop-options__legend');
-			if (!name || getComputedStyle(name).position !== 'absolute') continue;
-			if (name.getBoundingClientRect().bottom > group.getBoundingClientRect().bottom + 0.5) for (const part of parts) part.setAttribute('data-name-above', '');
+			if (above || !name || getComputedStyle(name).position !== 'absolute') continue;
+			// A hidden copy of the name, in the same place, tried with each value under it in turn.
+			const probe = name.cloneNode(true);
+			probe.removeAttribute('id');
+			probe.setAttribute('aria-hidden', 'true');
+			probe.style.visibility = 'hidden';
+			group.append(probe);
+			const said = probe.querySelector('.shop-options__chosen');
+			const bottom = group.getBoundingClientRect().bottom + 0.5;
+			for (const value of said ? [...group.querySelectorAll('.shop-options__name')].map((n) => n.textContent) : ['']) {
+				if (said) said.textContent = value;
+				if (probe.getBoundingClientRect().bottom > bottom) above = true;
+				if (above) break;
+			}
+			probe.remove();
 		}
+		if (above) for (const part of parts) part.setAttribute('data-name-above', '');
 	}
 	$effect(() => {
 		if (!root || typeof ResizeObserver === 'undefined') return;
@@ -58,7 +75,6 @@
 	});
 	$effect(() => {
 		void shop?.product;
-		void shop?.selected?.map((choice) => choice.value).join();
 		tick().then(fit);
 	});
 </script>
@@ -77,6 +93,12 @@
 		container-type: inline-size;
 		inline-size: 100%;
 		min-width: 0;
+		row-gap: var(--so-space-md);
+	}
+	/* The options stand apart by the Options' own gap; each Option's gap spaces its name and values. */
+	/* design-lint-allow selector-weight: the runtime ShopOptions spaces its groups at two classes; a tag and two classes outweighs it by one element so the Options gap reaches them */
+	:where(.variant-selector) :global(div.shop-options.shop-options) {
+		gap: inherit;
 	}
 	/* Each option's name, a small-caps kicker; the value chosen under it, quieter. */
 	:where(.variant-selector) :global(.shop-options__legend) {
@@ -95,7 +117,8 @@
 	 * rules keep, and a fieldset's legend is no item of it, so the rail is drawn out of the flow: each option keeps the
 	 * height of three lines of the name's type, the value chosen wraps under the name, and a dropdown keeps to the room
 	 * left beside the rail. An Option name with its own style can be any size, so it keeps the name above its values
-	 * instead, and so does any option whose name and value chosen run past the option (measured in the script). Logical
+	 * instead, and so, for every option at once, does a selector where any name and one of its values would run past
+	 * the option (measured in the script). Logical
 	 * sides, so a right-to-left page mirrors it.
 	 */
 	@container (min-width: 26rem) {
@@ -119,7 +142,7 @@
 			unicode-bidi: plaintext;
 			text-align: match-parent;
 		}
-		/* The value chosen wraps in the rail; a pair too long for its three lines moves above the values. */
+		/* The value chosen wraps in the rail; a pair too long for its three lines moves every name above the values. */
 		:where(.variant-selector--index) :global(.shop-options__chosen) {
 			display: block;
 			overflow-wrap: anywhere;
@@ -128,7 +151,7 @@
 		:where(.variant-selector--index) :global(.shop-options__select) {
 			margin-inline-start: calc(9rem + var(--so-space-md));
 		}
-		/* An option whose name runs past the rail's three lines (marked by the script) sets it above its values instead. */
+		/* Where a name runs past the rail's three lines (marked by the script), every name sits above its values instead. */
 		:where(.variant-selector--index) :global(.shop-options__group:where([data-name-above])) {
 			position: static;
 			min-block-size: auto;
