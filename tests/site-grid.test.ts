@@ -121,3 +121,34 @@ describe('the site grid', () => {
     expect(vars.get('--so-grid-columns')).toBe('12');
   });
 });
+
+/**
+ * Foundation's split and multi-column sections (siteorigin/builder#4894, #90) lay their columns on the site grid, so
+ * their edges fall on the same lines as every other section's: the site's column count, a grid gutter between, and
+ * each split's first column a share of that count rather than a track of its own.
+ */
+describe("Foundation's splits on the site grid", () => {
+  const SPLITS = ['content.media', 'tabs.showcase', 'features.alternating', 'features.grid', 'layout.split'];
+  const component = (id: string) => FOUNDATION_PACK.components.find((c) => c.componentId === id)!;
+  const style = (id: string) => /<style>([\s\S]*)<\/style>/.exec(component(id).source ?? '')?.[1] ?? '';
+
+  it.each(SPLITS)('%s splits on the site’s columns, a grid gutter apart', (id) => {
+    const css = style(id);
+    expect(css).toContain('grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));');
+    expect(css).toContain('column-gap: var(--so-grid-gutter);');
+    // Each split's line is its first column's share of the count, whole columns, never all of them.
+    expect(css).toMatch(/max\(1, min\(var\(--so-grid-columns\) - 1, var\(--so-grid-columns\) \* (?:\d+|var\(--[\w-]+\)) \/ 12\)\) \+ 1\)/);
+    // No proportions as tracks of their own, no twelve columns of its own, and no wider gap of the section's own.
+    expect(css).not.toMatch(/minmax\(0, [\d.]+fr\) minmax\(0, [\d.]+fr\)/);
+    expect(css).not.toMatch(/repeat\(12,/);
+    expect(css).not.toMatch(/column-gap: var\(--so-space-3xl\)/);
+  });
+
+  it('lets a site owner size the columns of Content with image and Split layout', () => {
+    const controls = (id: string, part: string) => component(id).parts?.[part]?.styleControls ?? [];
+    for (const [id, part] of [['content.media', 'content'], ['content.media', 'frame'], ['layout.split', 'primary'], ['layout.split', 'secondary']])
+      expect(controls(id, part), `${id} ${part}`).toEqual(expect.arrayContaining(['maxWidth', 'columnSpan']));
+    expect(controls('content.media', 'media')).toContain('aspectRatio');
+    expect(component('content.media').source).toContain("class={['media__content', so_o?.content]}");
+  });
+});
