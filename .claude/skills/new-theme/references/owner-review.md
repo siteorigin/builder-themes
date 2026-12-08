@@ -1,22 +1,53 @@
-# Owner review: turning the author's notes into rules
+# Owner review: turning the author's notes into design decisions
 
 At every gate the author looks at real output and says what they see, in their own words, in any order: "where does
 the gap under the menu come from?", "nobody sets a hero headline that wide over a standfirst that narrow", "that
 eyebrow is tiny". These notes are the most valuable input a theme gets. The reviewer's score does not replace them: a
-theme the reviewer scores 8.5 can still fail the author's eye, and when it does, the system was missing a rule.
+theme the reviewer scores 8.5 can still fail the author's eye, and when it does, the system was missing a decision.
 
-So a note is never fixed only where it was seen. Each one is a symptom of a rule the theme lacks or breaks. The run
-finds the rule, settles its value by reference synthesis when no rule exists, writes it where the system enforces it,
-and applies it everywhere it reaches. The author writes notes and judges results. They never have to say which token
-or component is at fault, and they never sort their own notes.
+So a note is never fixed only where it was seen. Each one points at a decision the theme never made, or made and does
+not keep. The run finds that decision, settles its value by reference synthesis when nothing settles it yet, writes it
+where it governs, and applies it everywhere it reaches. The author writes notes and judges results. They never have to
+say which token or component is at fault, and they never sort their own notes.
 
-## Where the notes go
+## How a decision is written
 
-`themes/<id>/REVIEW.md`, committed with the theme (the template is `review-template.md`). It holds two things:
+A decision says what a role does and what the reader gains, never only what to avoid:
 
-- **Rules**: the theme's usage rules, each with an ID (`R1`, `R2`…). The first ones are written at Gate A2 (the usage
-  map, `foundations.md`); every round of notes can add or change them. The design loop pastes this section into every
-  reviewer brief.
+- **Role, value, reader.** "A standfirst reads as one block with its heading: 55 to 75 characters and at least half
+  the heading's measure, so the eye drops straight from one to the other." Not "never hold a standfirst to 464 px".
+- **By role, not by page.** It names the role it governs (a standfirst, items in a section, a caption), so every page
+  that has that role keeps it.
+- **A range where the role allows one**, from DESIGN.md §3 or a reference synthesis, rather than one theme's number.
+- **Fitting a scale is not a reason.** The reason is what the reader gains on the real page.
+
+What a check fails on is the other side of a decision, and lives in the check, with its exceptions each named and
+given a reason. A decision that can only be written as a prohibition is not ready: find what the role should do.
+
+## Where a decision lives
+
+Where it governs, so the next person meets it at the code they are changing:
+
+1. **The value** in the theme's `tokens.ts` when a token carries it (a size, a width, a space step).
+2. **The decision** as a comment beside the code it governs: the component, the base stylesheet or the layout that
+   applies it, in the role, value and reader form above.
+3. **The check**, when it is measurable: the measurement (`measure.mjs` gaps, type or widths), the pages and widths it
+   runs on, and, once a check script or the capture gate can answer it, there, with the decision and its exceptions in
+   the check's header. A decision with no check is held by review alone, and the index says so.
+4. **The index**: one line in `themes/<id>/REVIEW.md`'s Decisions, so the design loop can paste them into every
+   reviewer brief and a break is a finding that names the decision.
+
+A decision holds for one theme until the author says it holds for every theme; then it moves into `docs/DESIGN.md`
+(§2 House taste or §3 foundations) and the theme's line points there.
+
+## What REVIEW.md holds
+
+`themes/<id>/REVIEW.md`, committed with the theme (the template is `review-template.md`), holds two things and nothing
+else:
+
+- **Decisions**: a short index, each with an ID (`D1`, `D2`…), the decision in one line, where it came from, its
+  synthesis, where it lives and its check. The first ones are the usage map at Gate A2 (`foundations.md`); every round
+  of notes can add or change them.
 - **Rounds**: one section per round of notes, dated, naming the gate and the commit the author looked at, with the
   notes first and the findings below them as the run's reading. REVIEW.md is committed and public, so the notes are
   written up, not pasted: each observation the author made, in their terms and with their examples, in plain,
@@ -32,7 +63,7 @@ was said:
 | The finding would change | It belongs to | Examples |
 |---|---|---|
 | Whether an element exists, what it is for, which pattern carries it | **A1**, the brief | an eyebrow over the hero, an action in a centered masthead, stockists set as a quote, a margin note |
-| A value, or which value a relation uses | **A2**, the foundations and the usage map | a heading and its standfirst, the measure of prose, the smallest size of a role, the gap between sections |
+| A value, or which value a role uses | **A2**, the foundations and the usage map | a heading and its standfirst, the measure of prose, the smallest size of a role, the gap between sections |
 | How one section or page is composed with approved values | **B**, the theme | the footer's spacing, the gap under the nav, an archive list's width, an aside stranded from its text |
 
 A finding that changes something an earlier gate approved reopens that gate: the change and its reason go in front of
@@ -55,10 +86,11 @@ node scripts/measure.mjs http://localhost:5173/<page>/ --width 1280      # and 7
 ```
 
 `measure.mjs` prints every vertical gap with the margins, paddings and gaps that make it, every font size in use, and
-every width a text block is held to, each named by the token it matches or marked `off-token`. A value that matches a
-token by number is a lead, not proof: open the declaration that wins (the component's style, the base stylesheet, the
-layout) and name it. Write the finding as the measured fact and its source: "nav to hairline is 20 px:
-`.so-header__brand` padding-end `space.md` + `.so-header__list` padding-start `space.2xs`; neither is a rhythm tier".
+every width a text block is held to, each named by the tokens its parts use or marked `off-token`. A value that
+matches a token by number is a lead, not proof: open the declaration that wins (the component's style, the base
+stylesheet, the layout) and name it. Write the finding as the measured fact and its source: "nav to hairline is
+20 px: `.so-header__brand` padding-end `space.md` + `.so-header__list` padding-start `space.2xs`; neither is a rhythm
+tier".
 
 Line length is measured in characters on real copy, not only in pixels: the same 464 px is a good measure for body
 text and a cramped one for a list of titles.
@@ -72,20 +104,20 @@ Observations repeat across pages because they share a cause. Group them by the q
 
 | Question | Typical notes | What answers it |
 |---|---|---|
-| **Rhythm**: which tier does each relation use? | "where does that gap come from", "cramped", "the footer spacing is wrong" | the spacing tiers (DESIGN.md §3.3) and the usage map's row for that relation |
-| **Measure**: which width does each role get? | "fat, skinny, fat, skinny", "why 464", "headline wide, standfirst narrow" | the container and reading widths, and a pairing rule (a heading and its standfirst, a section's opening and its content) |
-| **Type**: the smallest size of each role, and the step between neighbors | "too small", "12 px next to 84 px" | the text tokens, and which role uses which |
-| **Purpose**: does it earn its place, and is it the right element? | "why is there an eyebrow", "a list forced into a quote", "what is that doing on the right" | the brief's description of the element, the component's markup, defaults or variant |
-| **Structure**: is this how the pattern is normally built? | "who puts a button in a centered masthead" | the component's composition, settled by reference synthesis |
-| **Borders and alignment** | "rules everywhere", "doesn't line up with the body" | DESIGN.md House taste on rules and alignment, and the shared edges |
+| **Rhythm**: which tier does each relation use? | "where does that gap come from", "cramped", "the footer spacing is wrong" | the spacing tiers (DESIGN.md §3.3) and the usage map's line for that relation |
+| **Measure**: which width does each role get? | "fat, skinny, fat, skinny", "why 464", "headline wide, standfirst narrow" | the container and reading widths, and how a heading pairs with the text beneath it |
+| **Type**: the size of each role, and the step between neighbors | "too small", "12 px next to 84 px" | the text tokens, and which role uses which |
+| **Purpose**: what is the element for, and is it the right one? | "why is there an eyebrow", "a list forced into a quote", "what is that doing on the right" | the brief's description of the element, the component's markup, defaults or variant |
+| **Structure**: how is this pattern usually built? | "who puts a button in a centered masthead" | the component's composition, settled by reference synthesis |
+| **Lines and edges**: where are hairlines drawn, and which edges are shared? | "lines everywhere", "doesn't line up with the body" | DESIGN.md House taste and Alignment, and the shared edges |
 
 Then decide the layer that owns the cause (DESIGN.md "Theme-level and component-level rules"): a token, the base
-stylesheet, a layout, one component, a kit, or the copy. A question that already has a rule (the theme breaks it) goes
-to step 5. A question with no rule goes to step 4.
+stylesheet, a layout, one component, a kit, or the copy. A question the theme has already decided (and does not keep)
+goes to step 5. A question nothing decides yet goes to step 4.
 
 ## Step 4: reference synthesis
 
-A value nobody has settled is settled by measuring how comparable, well-made sites do it, never by opinion. For each
+A value nothing settles yet is settled by measuring how comparable, well-made sites do it, never by opinion. For each
 open question:
 
 1. Gather at least five live pages of the same kind as the one in question: an editorial front page against front
@@ -94,42 +126,38 @@ open question:
 2. Measure each with the same tool and widths (`node scripts/measure.mjs <url> --width 1280`, then 390), after its
    fonts load. Note the copy length and the face, since both move a measure.
 3. Synthesize a range and read the outliers before trusting it.
-4. Record the synthesis in REVIEW.md as the range, the number and kind of pages, and the widths: "synthesized from 6
-   editorial front pages at 1280: standfirst 560 to 680 px, 55 to 75 characters". The pages themselves, their URLs and
-   where they were found stay in the run's working notes in `.tmp/`, never in a commit, a pull request or the repo.
+4. Record the synthesis beside the decision as the range, the number and kind of pages, and the widths: "synthesized
+   from 6 editorial front pages at 1280: standfirst 560 to 680 px, 55 to 75 characters". The pages themselves, their
+   URLs and where they were found stay in the run's working notes in `.tmp/`, never in a commit, a pull request or
+   the repo.
 
 The range is evidence for a decision, not the decision. The theme's value sits inside it unless the brief's character
-needs it outside, and then REVIEW.md says why.
+needs it outside, and then the decision says why.
 
-## Step 5: write the rule where the system enforces it
+## Step 5: write the decision where it governs
 
-One rule per question, with an ID, in every place that applies:
-
-1. **The value** in the theme's `tokens.ts` when a token carries it (a size, a width, a space step).
-2. **The rule** in REVIEW.md's Rules when it holds for this theme, or in `docs/DESIGN.md` (§2 House taste, §3
-   foundations) when the author confirms it holds for every theme. Rules are ranges by role ("a standfirst is 45 to 75
-   characters and at least half its heading's measure"), not one theme's exact number.
-3. **The check**: how a break is caught without the author. Name the measurement (`measure.mjs` gaps, type, widths) and
-   the page and width it runs on; when the design lint or the capture gate can answer it, add it there.
-4. **The reviewer**: the design loop pastes REVIEW.md's Rules into every brief, so a break of a rule is a finding with
-   its ID, priced, and cannot be outscored.
+One decision per question, written as above and placed as "Where a decision lives" says: the value, the comment beside
+the code, the check, and the index line.
 
 ## Step 6: apply it everywhere it reaches
 
-Fix the cause at the layer it belongs to. A token moves every component at once; a component rule goes to every
-component it names, not only the one the author saw; a usage rule is checked on every page of every kit and the
-showcase. Measure again at 1280, 768 and 360, and record before and after in the round's findings. Run the design loop
-on what changed so the reviewer scores it with the new rules in its brief.
+Fix the cause at the layer it belongs to. A token moves every component at once; a component decision goes to every
+component with that role, not only the one the author saw; a usage decision is measured on every page of every kit
+and the showcase. Measure again at 1280, 768 and 360, and record before and after in the round's findings. Run the
+design loop on what changed so the reviewer scores it with the decisions in its brief.
 
 ## Step 7: back to the gate
 
-Show the author the round's findings table (observation, measurement and source, question, rule, change, before and
-after) beside the live previews. Their next notes open the next round. A note the run disagrees with is argued in the
-table with its measurement and synthesis, and the author decides.
+Show the author the round's findings table (observation, measurement and source, question, decision, change, before
+and after) beside the live previews. Their next notes open the next round. A note the run disagrees with is argued in
+the table with its measurement and synthesis, and the author decides.
 
-## Keeping the rules honest
+## Keeping the system small
 
-- One note does not make a house rule. A rule moves into DESIGN.md only when the author says it holds for every theme.
-- Prefer a range per role to a single number, and a hard check only for what is stable and repeatable.
-- Purpose, optical balance and whether an aside feels attached to its text stay with the author. Measurement proves
-  the agreed geometry; it does not decide whether the theme works.
+- One note does not make a house decision. A decision moves into DESIGN.md only when the author says it holds for
+  every theme.
+- Change a decision in place rather than adding a second one beside it. Two decisions about one role are one too
+  many.
+- A hard check only for what is stable and repeatable. Purpose, optical balance and whether an aside feels attached
+  to its text stay with the author: measurement proves the agreed geometry, it does not decide whether the theme
+  works.

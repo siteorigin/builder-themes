@@ -101,15 +101,15 @@ landed as one commit{ and a pull request into develop | on {branch} (--no-pr)}, 
 ## Rules that hold for the whole run
 
 - **DESIGN.md is the standard, verbatim.** `scripts/design-standard.sh` cuts §2 House taste, §5, §6, §7 and the
-  theme-level/component-level rules out of the document at run time, and the brief pastes them, with the Rules of the
+  theme-level/component-level rules out of the document at run time, and the brief pastes them, with the Decisions of the
   theme's `REVIEW.md` when it has one.
-- **Values are settled by reference synthesis, not opinion.** When a finding turns on a value no rule settles (a
+- **Values are settled by reference synthesis, not opinion.** When a finding turns on a value nothing settles yet (a
   measure, a size, a gap, how a pattern is usually built), measure at least five comparable live pages with
   `scripts/measure.mjs` and synthesize a range, as `.claude/skills/new-theme/references/owner-review.md` step 4 says.
-  The range and the kind of pages go in the ledger and, when it becomes a rule, in `REVIEW.md`; the pages and where
+  The range and the kind of pages go in the ledger and, when it becomes a decision, beside it in `REVIEW.md`; the pages and where
   they were found stay in `.tmp/`, never in a commit or pull request. For an interactive widget's keyboard or role
   behavior, the WAI-ARIA Authoring Practices pattern page settles a dispute.
-- **The author's rules outrank the reviewer.** `REVIEW.md`'s Rules and House taste (DESIGN.md §2) come from the
+- **The author's decisions outrank the reviewer.** `REVIEW.md`'s Decisions and House taste (DESIGN.md §2) come from the
   author; where they differ, `REVIEW.md` wins for its theme. Decline a more distinctive structure, removing an element
   the brief gives a job to, or tightening a hero's air, and say so in the next round's notes. The owner's words beat
   the reviewer's lists.
@@ -118,7 +118,7 @@ landed as one commit{ and a pull request into develop | on {branch} (--no-pr)}, 
   component finding; a kit, layout or pattern file for a content finding. A component never hard-codes a colour, a
   font, a type size or tracking to dodge a token; a theme's base stylesheet never reaches into one component's private
   classes; a component relies only on the theme contract (`AGENTS.md`). Follow `docs/SVELTE.md` for every component
-  edit and `docs/CONTENT.md` for content. A fix that changes a foundation file the theme's Gate A2 approved, or a rule
+  edit and `docs/CONTENT.md` for content. A fix that changes a foundation file the theme's Gate A2 approved, or a decision
   in `REVIEW.md`, is recorded in the ledger as `reopens A2` with before and after, so the next gate shows it first.
 - **No fabricated proof**, ever: no invented testimonials, ratings, client logos, counts or scarcity, whatever a
   reviewer asks for (`AGENTS.md`).
@@ -208,7 +208,7 @@ pixels is not this skill's score).
 
 Write the brief once into the ledger from `references/brief-template.md`: the subject and who places it, its move, the
 hosts and the weakest-host rule, distinctness when it applies, the standard pasted from `standard.md` (with the
-Rules of `themes/<theme>/REVIEW.md` when the theme has one), what the gates
+Decisions of `themes/<theme>/REVIEW.md` when the theme has one), what the gates
 already checked, the image list, the file map, and what to return. At kit and theme scope use the page brief
 (`references/recursion.md`). Then keep going: the brief is not presented for approval.
 

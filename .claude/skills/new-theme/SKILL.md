@@ -42,13 +42,13 @@ conversation, the open questions) and ask with `AskUserQuestion`: **Approve**, *
 here**. Never approve on the author's behalf, and never pass a gate on silence. **Change** notes, at any gate, go
 through [references/owner-review.md](references/owner-review.md): written up into `themes/<id>/REVIEW.md` (their meaning kept, their wording cleaned), split
 into observations, traced to their source, grouped by cause, routed to the gate whose decision they change, settled
-by reference synthesis where no rule exists, and written as rules the system enforces. The work goes round the stage
+by reference synthesis where nothing settles them yet, and written as design decisions where they govern. The work goes round the stage
 it belongs to and comes back to the gate with the round's findings table. An approval is recorded in the brief's Progress section with the date and the commit it
 approved.
 
 **An approval covers what it showed.** Later work that changes what a gate approved reopens it: the brief after A1
 (`themes/<id>/BRIEF.md`'s sections above Progress; edits to Progress itself do not count), the foundations after A2 (`tokens.ts`, `base.css.ts`,
-`fonts.ts`, `contrast.ts`, `pack.ts`, the motion default, and the usage map in `REVIEW.md`'s Rules), the theme after B.
+`fonts.ts`, `contrast.ts`, `pack.ts`, the motion default, and the usage map in `REVIEW.md`'s Decisions), the theme after B.
 The design loop may change an approved file when a finding needs it, but never quietly: it records the change in the
 run ledger as reopening the gate, and the next gate shows it first. Check with `git diff <approved
 commit>..HEAD -- <those files>` before each later gate: a changed brief or foundations go back in front of the author
@@ -155,10 +155,11 @@ to say whether a capture keeps it.
    colours is caught now. Fix what holds, then draw the sheet again: the author approves the sheet of the committed
    foundations, never one drawn before the last fix.
 4. **The usage map** (`references/foundations.md`, "The usage map"): write `themes/<id>/REVIEW.md` from
-   `references/review-template.md` with its first Rules, which value each relation uses: the rhythm tier between
-   items, sections and the major break; the measure of each text role in characters; a heading's pairing with its
-   standfirst; the smallest size of each role; where rules are drawn. Each sits inside DESIGN.md §3's ranges or the
-   range a reference synthesis found (`references/owner-review.md`, step 4), or says why it departs.
+   `references/review-template.md` with its first Decisions, which value each role uses and what the reader gains:
+   the rhythm tier between items, sections and the major break; the measure of each text role in characters; how a
+   heading pairs with its standfirst; the size of each role; where hairlines are drawn. Each sits inside DESIGN.md
+   §3's ranges or the range a reference synthesis found (`references/owner-review.md`, step 4), or says why it
+   departs.
 5. **The page slice**: `npm run showcase -- --theme <id>` renders the scaffold's plain components on the new
    foundations under the site's header and footer, so values are seen together, not as specimens. Measure it with
    `node scripts/measure.mjs http://localhost:4173/ --width <w>` at 1280, 768 and 360 and fix every break of the usage

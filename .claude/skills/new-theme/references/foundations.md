@@ -32,24 +32,25 @@ shape, the rhythm of space. Foundation's sheet goes to the reviewer beside this 
 The sheet shows each value on its own. A theme can pass it and still fail on the page, because what the author reads
 is how values meet: a 12 px label over an 84 px heading, a wide headline over a narrow standfirst, two section
 paddings stacked into one gap. The usage map decides those relations before any component is designed, as the first
-Rules in `themes/<id>/REVIEW.md` (`review-template.md`), each with an ID and a check:
+Decisions in `themes/<id>/REVIEW.md` (`review-template.md`), each written as role, value and what the reader gains
+(`owner-review.md`, "How a decision is written"), with an ID and a check:
 
 | Relation | The map says | Default |
 |---|---|---|
-| **Rhythm** | the tier for items within a section, for section to section, and for the one major break (after the hero), and that two paddings never stack into a larger gap | DESIGN.md §3.3 |
+| **Rhythm** | the tier for items within a section, for section to section, and for the one major break (after the hero), each gap made by one of them | DESIGN.md §3.3 |
 | **Measure** | the width of each text role in characters (prose, a standfirst, a list of titles, a form, a caption) and the container each sits in | prose 45 to 75 characters (§3.1) |
 | **Pairing** | how a heading's measure relates to the text beneath it, in a hero and in a section's opening | a standfirst at least half its heading's measure |
-| **Type floor** | the smallest size of each role (body, small print, labels, captions) and the largest step between neighbors | §3.1 |
-| **Rules and edges** | where a hairline is drawn and which edges the header, sections and footer share | House taste (§2), Alignment (§4) |
+| **Type by role** | the size of each role (body, small print, labels, captions) and the step between neighbors | §3.1 |
+| **Lines and edges** | where a hairline is drawn and which edges the header, sections and footer share | House taste (§2), Alignment (§4) |
 
 Where DESIGN.md gives no range, or the brief needs a value outside it, settle it by reference synthesis
-(`owner-review.md`, step 4) and record the synthesized range beside the rule.
+(`owner-review.md`, step 4) and record the synthesized range beside the decision.
 
 ## The page slice
 
 `npm run showcase -- --theme <id>` renders the scaffold's plain components on the new foundations, under the site's
 header and footer. It is the first place the values are seen together. Measure it at 1280, 768 and 360
-(`node scripts/measure.mjs http://localhost:4173/ --width <w>`) and fix every break of the usage map before Gate A2:
+(`node scripts/measure.mjs http://localhost:4173/ --width <w>`) and bring every role to its decision before Gate A2:
 the author approves the map and the slice beside the sheet.
 
 ## The sheet
