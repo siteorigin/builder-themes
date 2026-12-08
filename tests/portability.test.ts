@@ -39,6 +39,8 @@ describe('a secondary button, on any ground', () => {
     expect(rule).toContain('color: var(--so-btn-fg, var(--so-surface-ink-secondary, var(--so-color-button-secondary, currentColor)));');
     expect(rule).toContain('border-color: var(--so-surface-ink-secondary-edge, var(--so-color-button-secondary-edge, color-mix(in srgb, currentColor 52%, transparent)));');
     expect(rule).toContain('border-width: var(--so-space-button-secondary-edge, 1px);');
+    // Every other button gives none, whatever button it sits in.
+    expect(FOUNDATION_BASE_CSS).toMatch(/\.so-btn \{[^}]*--so-btn-edge-give: 0px;/);
     // A heavier edge comes out of the padding, on both axes.
     expect(rule).toContain('--so-btn-edge-give: calc(var(--so-space-button-secondary-edge, 1px) - 1px);');
     expect(rule).toContain('padding: max(0px, calc(0.7em - var(--so-btn-edge-give))) max(0px, calc(1.35em - var(--so-btn-edge-give)));');

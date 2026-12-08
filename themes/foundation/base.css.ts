@@ -267,6 +267,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 }
 
 .so-btn {
+  /* None of a secondary button's heavier edge to give, unless it is one: never inherited from a button around it. */
+  --so-btn-edge-give: 0px;
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
   min-height: 46px; padding: 0.7em 1.35em;
   border: 1px solid transparent; border-radius: var(--so-radius-button);
