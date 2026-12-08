@@ -143,6 +143,8 @@
 		justify-self: start;
 		max-inline-size: var(--callout-measure);
 		margin-block-start: var(--so-space-lg);
+		/* A label that wraps breaks into even lines. */
+		text-wrap: balance;
 	}
 	:where(.callout) > :global(.callout__action:where(:first-child)) {
 		margin-block-start: 0;

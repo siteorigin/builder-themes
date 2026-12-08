@@ -210,7 +210,9 @@
 		.facts__heading {
 			grid-column: 1;
 			align-self: stretch;
-			inline-size: min(11rem, 26cqi);
+			/* As wide as the kicker needs, up to a narrow rail's width, so a long one keeps to a few lines. */
+			inline-size: fit-content;
+			max-inline-size: min(17rem, 30cqi);
 			margin-block-end: 0;
 			margin-inline-end: var(--so-space-lg);
 			padding-inline-end: var(--so-space-lg);

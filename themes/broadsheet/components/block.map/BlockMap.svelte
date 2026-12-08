@@ -109,12 +109,37 @@
 	:where(.map-block) :global(.so-map__frame.so-map__frame.so-map__frame)::before {
 		max-block-size: min(24rem, var(--so-container-reading));
 	}
-	/* Show map in focus: a ring a step inside the frame, in the page's ink over the frame's soft ground, on the frame's
-	   own corners. */
-	/* design-lint-allow selector-weight: the runtime MapFrame draws its button's focus ring at its own class, scope and state (three); this one must outweigh it on every host */
+	/* Narrow, the pin and the words to press stack at the frame's start, a gutter inside its edge; the whole frame is
+	   still the button, on the frame's own corners. */
+	/* design-lint-allow selector-weight: the runtime MapFrame lays out its button at its own class and scope (two classes, and it loads after the block's styles); Map's one part is its root, so nothing a placement styles is outweighed */
 	:where(.map-block) :global(.so-map__show.so-map__show.so-map__show) {
+		align-items: flex-start;
+		padding: var(--so-space-lg);
 		border-radius: inherit;
+		text-align: start;
 	}
+	/* The words in the theme's own type: Show map as a button's label, the place's name as a subheading. */
+	/* design-lint-allow selector-weight: the runtime MapFrame sets its label's weight at its own class and scope (two classes, and it loads after the block's styles); Map's one part is its root, so nothing a placement styles is outweighed */
+	:where(.map-block) :global(.so-map__label.so-map__label.so-map__label) {
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		line-height: var(--so-text-button-line-height);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: var(--so-text-button-tracking);
+		text-transform: var(--so-text-button-transform, none);
+	}
+	/* design-lint-allow selector-weight: the runtime MapFrame sets its title's measure at its own class and scope (two classes, and it loads after the block's styles); Map's one part is its root, so nothing a placement styles is outweighed */
+	:where(.map-block) :global(.so-map__title.so-map__title.so-map__title) {
+		max-inline-size: 24em;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		text-wrap: balance;
+	}
+	/* Show map in focus: a ring a step inside the frame, in the page's ink over the frame's soft ground. */
 	/* design-lint-allow selector-weight: the runtime MapFrame draws its button's focus ring at its own class, scope and state (three); this one must outweigh it on every host */
 	:where(.map-block) :global(.so-map__show.so-map__show.so-map__show:focus-visible) {
 		outline: 2px solid var(--so-color-text);
@@ -143,27 +168,6 @@
 		}
 		:where(.map-block) :global(:where(.so-map__show) > :not(svg)) {
 			grid-column: 2;
-		}
-		/* The words in the theme's own type: Show map as a button's label, the place's name as a subheading. */
-		/* design-lint-allow selector-weight: the runtime MapFrame sets its label's weight at its own class and scope (two classes, and it loads after the block's styles); Map's one part is its root, so nothing a placement styles is outweighed */
-		:where(.map-block) :global(.so-map__label.so-map__label.so-map__label) {
-			font-family: var(--so-text-button-family);
-			font-size: var(--so-text-button-size);
-			line-height: var(--so-text-button-line-height);
-			font-weight: var(--so-text-button-weight);
-			letter-spacing: var(--so-text-button-tracking);
-			text-transform: var(--so-text-button-transform, none);
-		}
-		/* design-lint-allow selector-weight: the runtime MapFrame sets its title's measure at its own class and scope (two classes, and it loads after the block's styles); Map's one part is its root, so nothing a placement styles is outweighed */
-		:where(.map-block) :global(.so-map__title.so-map__title.so-map__title) {
-			max-inline-size: 24em;
-			font-family: var(--so-text-h3-family);
-			font-size: var(--so-text-h3-size);
-			line-height: var(--so-text-h3-line-height);
-			font-weight: var(--so-text-h3-weight);
-			letter-spacing: var(--so-text-h3-tracking);
-			text-transform: var(--so-text-h3-transform, none);
-			text-wrap: balance;
 		}
 	}
 	/* The host's notice in small print, in the quiet ink. */

@@ -64,15 +64,16 @@
 	 * tones paint a ground and hold the letter inside it. The figure measures its own width, so the signature moves
 	 * into its rail only where there is room for one beside the letter.
 	 *
-	 * The figure is a grid of the letter's measure and the rail (empty, so no width, until the signature moves in), over
-	 * six rows: a flexible one, then one each for the portrait, the name and the town, which together run level with the
-	 * letter, then the source and the disclosure under it. The flexible row takes whatever height the letter has beyond
-	 * the signature's, so the signature sits against the letter's closing lines.
+	 * The figure is a grid of the letter's measure and the rail's two tracks, the portrait or initials and the words
+	 * (both empty, so no width, until the signature moves in), over five rows: a flexible one, then one each for the
+	 * name and the town, which together run level with the letter, the mark beside both, then the source and the
+	 * disclosure under it. The flexible row takes whatever height the letter has beyond the signature's, so the
+	 * signature sits against the letter's closing lines.
 	 */
 	.testimonial {
 		display: grid;
-		grid-template-columns: minmax(0, max-content) auto;
-		grid-template-rows: 1fr repeat(5, auto);
+		grid-template-columns: minmax(0, max-content) auto auto;
+		grid-template-rows: 1fr repeat(4, auto);
 		justify-content: start;
 		width: 100%;
 		margin: 0;
@@ -219,7 +220,7 @@
 	@container (width >= 44rem) {
 		.testimonial__body {
 			grid-column: 1;
-			grid-row: 1 / 5;
+			grid-row: 1 / 4;
 		}
 		.testimonial__attribution {
 			grid-column: 1 / -1;
@@ -234,30 +235,37 @@
 		.testimonial__attribution > :global(*) {
 			pointer-events: auto;
 		}
-		:where(.testimonial__attribution) > :global(:is(.testimonial__portrait, .testimonial__initials, .testimonial__name, .testimonial__role)) {
+		/* The portrait or initials lead the signature, beside both its lines, a gutter past the letter; the name and
+		   town follow a small step after the mark (a gutter past the letter when there is none). */
+		:where(.testimonial__attribution) > :global(:is(.testimonial__portrait, .testimonial__initials)) {
 			grid-column: 2;
+			grid-row: 2 / 4;
+			align-self: start;
+			margin-block-end: 0;
+			margin-inline-start: var(--so-space-xl);
+		}
+		.testimonial__name,
+		.testimonial__role {
+			grid-column: 3;
 			max-inline-size: 12rem;
 			margin-inline-start: var(--so-space-xl);
 		}
-		:where(.testimonial__attribution) > :global(.testimonial__portrait),
-		.testimonial__initials {
-			grid-row: 2;
+		:where(.testimonial__attribution:has(> .testimonial__initials, > :global(.testimonial__portrait))) > :is(.testimonial__name, .testimonial__role) {
+			margin-inline-start: var(--so-space-xs);
 		}
 		.testimonial__name {
-			grid-row: 3;
-			max-inline-size: 12rem;
+			grid-row: 2;
 		}
 		.testimonial__role {
-			grid-row: 4;
-			max-inline-size: 12rem;
+			grid-row: 3;
 		}
 		:where(.testimonial__attribution) > :global(.testimonial__source) {
 			grid-column: 1;
-			grid-row: 5;
+			grid-row: 4;
 		}
 		.testimonial__disclosure {
 			grid-column: 1;
-			grid-row: 6;
+			grid-row: 5;
 		}
 		/* The caption no longer starts under the letter, so its first line keeps the letter's step itself. */
 		.testimonial__disclosure:where(.testimonial__body + * > :first-child),

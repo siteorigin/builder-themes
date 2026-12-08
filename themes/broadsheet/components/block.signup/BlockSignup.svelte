@@ -702,9 +702,6 @@
 		--so-form-on-tick: var(--so-surface-ink-text, var(--so-color-background));
 		--so-form-error: var(--so-surface-ink, var(--so-color-error));
 	}
-	.so-form:where(.so-form--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-	}
 	/* The dark ground: the fields a step above it rather than paper holes in it, and the browser draws its own parts of
 	   them (the caret, autofill) for a dark page. */
 	.so-form:where(.so-form--tone-inverse) {
@@ -715,7 +712,6 @@
 		--so-form-tick: var(--so-color-on-inverse);
 		--so-form-on-tick: var(--so-color-inverse);
 		--so-form-error: var(--so-color-error-on-inverse);
-		background-color: var(--so-color-inverse);
 		color-scheme: dark;
 	}
 
@@ -729,9 +725,15 @@
 		box-sizing: content-box;
 	}
 	/* On the page's own ground the form has no edge or padding and shares the column's start edge; a painted ground
-	   holds it a step inside. */
+	   is the reading column's own, not the block's, and holds it a step inside. */
 	.so-form__inner:where(.so-form--tone-muted *, .so-form--tone-inverse *) {
 		padding: var(--so-space-lg);
+	}
+	.so-form__inner:where(.so-form--tone-muted *) {
+		background-color: var(--so-color-surface-alt);
+	}
+	.so-form__inner:where(.so-form--tone-inverse *) {
+		background-color: var(--so-color-inverse);
 	}
 	/* The eyebrow sits on the heading, and the lead under it. */
 	.so-form__intro {
@@ -992,6 +994,7 @@
 	/* The privacy notice, across the form above its button: small and quiet, its links the theme's own. */
 	:where(.so-form__form) > :global(.so-form__privacy) {
 		grid-column: 1 / -1;
+		max-inline-size: min(100%, 50ch);
 		margin-block: 0 var(--so-space-sm);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);

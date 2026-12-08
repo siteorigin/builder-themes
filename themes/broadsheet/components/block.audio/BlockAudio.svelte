@@ -163,7 +163,7 @@
 		--audio-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
-	/* At the top, under a rule in the ink as a paper's sidebar opens: the kicker and the player (or, with nothing to
+	/* At the top, under a hairline in a quieter share of the ink, as a paper's sidebar opens: the kicker and the player (or, with nothing to
 	   play, the line that says so) as one group. */
 	.audio-block__listen {
 		display: grid;
@@ -171,7 +171,7 @@
 		justify-items: start;
 		width: 100%;
 		padding-block-start: var(--so-space-xs);
-		border-block-start: 2px solid currentColor;
+		border-block-start: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.audio-block__kicker {
 		font-family: var(--so-text-eyebrow-family);
@@ -209,8 +209,7 @@
 		color: var(--audio-quiet);
 		text-wrap: pretty;
 	}
-	/* No recording: a plain line in small print in the player's place, at full ink so it reads as news rather than a
-	   credit. */
+	/* No recording: a plain line in small print in the player's place, in the quiet ink. */
 	.audio-block__pending {
 		max-inline-size: min(50ch, var(--so-container-reading));
 		font-family: var(--so-text-small-family);
@@ -220,6 +219,7 @@
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
 		font-style: italic;
+		color: var(--audio-quiet);
 		text-wrap: pretty;
 	}
 

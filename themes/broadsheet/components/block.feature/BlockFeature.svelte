@@ -127,7 +127,7 @@
 	.feature__title {
 		grid-row: 3;
 		grid-column: 1 / -1;
-		max-width: min(var(--so-container-reading), 24em);
+		max-width: min(var(--so-container-reading), 28em);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);

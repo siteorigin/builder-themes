@@ -183,6 +183,12 @@
 			letter-spacing: var(--so-text-h2-tracking);
 			text-transform: var(--so-text-h2-transform, none);
 		}
+		/* Centred without a poster, the title keeps a shorter measure, so its wrapped lines fill more of the group's
+		   column and the group sits where it looks centred. */
+		/* design-lint-allow selector-weight: the runtime VideoPlayer sets its title's measure at its own class and scope (two classes); Video's one part is its root */
+		:where(.video-block) :global(:where(.so-video:not(.so-video--poster)) .so-video__title.so-video__title.so-video__title) {
+			max-inline-size: min(16em, var(--so-container-reading));
+		}
 	}
 
 	/* Nothing to show: nothing at all to visitors, where the editor keeps the frame and its note for the author.
