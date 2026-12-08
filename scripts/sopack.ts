@@ -17,7 +17,8 @@
  *                                            no theme is published)
  *   npm run sopack -- --reproducible         build each release twice, from empty thumbnail caches, and fail unless the
  *                                            two archives are the same bytes
- *   npm run sopack -- --build-only           build the releases and screenshots into .tmp/sopack/ and stop: no key is read
+ *   npm run sopack -- --build-only           build the releases and screenshots into .tmp/sopack/ (with --smoke,
+ *                                            .tmp/sopack-smoke-work/) and stop: no key is read
  *   npm run sopack -- --sign-only            sign, pack and check what --build-only built, and write the output
  *
  * The release key is SiteOrigin's Ed25519 key, given as PEM in SOPACK_RELEASE_KEY or in the file `--key-file` names,

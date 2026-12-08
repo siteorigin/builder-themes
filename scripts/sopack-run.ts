@@ -34,6 +34,14 @@ const opt = (name: string) => {
   return value;
 };
 const flag = (name: string) => args.includes(`--${name}`);
+// Anything else is a mistake, not something to ignore.
+const FLAGS = ['smoke', 'build-only', 'sign-only', 'reproducible', 'require-production'];
+const OPTIONS = ['only', 'key-file', 'key-id'];
+for (let i = 0; i < args.length; i++) {
+  const name = args[i].replace(/^--/, '');
+  if (OPTIONS.includes(name)) i++;
+  else if (!FLAGS.includes(name) || !args[i].startsWith('--')) throw new Error(`Unknown argument ${args[i]}: see scripts/sopack.ts.`);
+}
 const smoke = flag('smoke');
 const only = opt('only');
 const buildOnly = flag('build-only');
