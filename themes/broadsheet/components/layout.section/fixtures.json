@@ -544,31 +544,45 @@
 		"slots": {
 			"content": [
 				{
-					"kind": "text",
-					"tag": "p",
-					"text": "The making of an issue",
+					"kind": "element",
+					"tag": "div",
 					"styles": {
 						"base": {
-							"textStyle": {
-								"token": "text.eyebrow"
-							},
-							"color": {
-								"token": "color.brand"
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
 							}
 						}
-					}
-				},
-				{
-					"kind": "text",
-					"tag": "h2",
-					"text": "A year from first idea to the printer",
-					"styles": {
-						"base": {
-							"textStyle": {
-								"token": "text.h2"
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "The making of an issue",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "A year from first idea to the printer",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									}
+								}
 							}
 						}
-					}
+					]
 				},
 				{
 					"kind": "text",
@@ -586,6 +600,48 @@
 					"kind": "text",
 					"tag": "p",
 					"text": "The issue goes to press in the first week of the season it is named for, and the website follows a week later.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"opening-paragraph": {
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Every issue of the Review starts with a question a reader sent us. This winter it was a simple one: who keeps the city’s bridges standing through the night?",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Nine crossings, one night shift",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The engineers start at the swing bridge an hour before dusk and walk all nine crossings before dawn, writing down every sound the bridges make.",
 					"styles": {
 						"base": {
 							"textStyle": {

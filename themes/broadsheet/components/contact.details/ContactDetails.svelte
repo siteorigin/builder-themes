@@ -33,6 +33,8 @@
 	const shownOf = (item) => String(item?.value ?? '').trim();
 	// The methods a visitor sees: those with a value. In Edit every method stays, to be filled in.
 	const listed = $derived(so_editing ? (items ?? []) : (items ?? []).filter((item) => shownOf(item)));
+	// A value that goes somewhere (a call, an email, a map): the same test the link itself makes before it becomes one.
+	const goes = (link) => typeof link?.href === 'string' && /^(https?:|mailto:|tel:|#|\/)/i.test(link.href);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
 	// A value that is one email address, in the parts a narrow line may break it between: its name with the "@", then
 	// each part of its domain from its dot on. Null for any other value.
@@ -76,7 +78,7 @@
 						<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
 					</span>
 					{#if shown || so_editing}
-						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{@render value(so_editing ? item.value : shown)}</SoLink>
+						<SoLink link={item.link} appearance="plain" class="contact__value"><span data-so-text={so_text?.('items.value', item.id)}>{@render value(so_editing ? item.value : shown)}</span>{#if goes(item.link)}<span class="contact__arrow" aria-hidden="true">&#8288;<svg viewBox="0 0 16 16" focusable="false"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></span>{/if}</SoLink>
 					{/if}
 				</li>
 			{/each}
@@ -227,11 +229,29 @@
 		color: inherit;
 		overflow-wrap: anywhere;
 	}
+	/* A value that goes somewhere ends in a small arrow in its own ink, held to its last word and left out of what a
+	   visitor selects and copies; a value that goes nowhere has none. */
+	.contact__arrow {
+		margin-inline-start: var(--so-space-2xs);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.contact__arrow svg {
+		display: inline-block;
+		inline-size: var(--so-text-small-size);
+		block-size: var(--so-text-small-size);
+		vertical-align: -0.05em;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.5;
+	}
+	.contact__arrow:where(:dir(rtl)) svg {
+		scale: -1 1;
+	}
 	@media (any-pointer: coarse) {
 		/* A linked value starts where a plain one does; its fingertip's height runs on below the words. */
 		:where(.contact__method) :global(a.contact__value) {
-			display: inline-flex;
-			align-items: start;
+			display: block;
 			min-block-size: 44px;
 			min-inline-size: 44px;
 		}

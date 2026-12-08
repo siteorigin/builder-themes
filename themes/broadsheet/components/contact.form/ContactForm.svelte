@@ -757,11 +757,13 @@
 		row-gap: var(--so-space-xs);
 		min-width: 0;
 	}
+	/* A field's name (a question's legend too): small type in the headings' weight, so it reads as the field's title
+	   over the box and apart from the regular small hints under it. */
 	.so-form__label {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
+		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
 	}

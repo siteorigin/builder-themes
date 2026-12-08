@@ -45,8 +45,8 @@
 	/*
 	 * Broadsheet's open band: the author's own headings, text, pictures and components on one start edge, the edge every
 	 * Broadsheet section's type stands on, stacked with a line's worth of space between them. An optional kicker is the
-	 * author's own first line in the Eyebrow style. Each tone paints its ground; the spacing, width, height and position
-	 * options are the band's room, never a box inside it.
+	 * author's own line in the Eyebrow style, stacked close over its heading in a group of their own. Each tone paints
+	 * its ground; the spacing, width, height and position options are the band's room, never a box inside it.
 	 */
 	.section {
 		padding-block: var(--so-space-section);
@@ -129,11 +129,6 @@
 	   actions and other blocks. Where the author has set the container's own layout or gap, theirs stands. */
 	:where(.section__container:not(.section__container--styled)) > :global(p + p) {
 		margin-block-start: calc(var(--so-space-md) - var(--so-space-lg));
-	}
-	/* A paragraph that opens the section straight before a heading is its kicker, and sits close over the heading;
-	   the heading keeps its line's worth below. */
-	:where(.section__container:not(.section__container--styled)) > :global(p:first-child + :is(h1, h2, h3, h4, h5, h6)) {
-		margin-block-start: calc(var(--so-space-xs) - var(--so-space-lg));
 	}
 
 	@media (min-width: 1024px) {
