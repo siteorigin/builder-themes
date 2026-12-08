@@ -58,7 +58,7 @@ jobs:
       - name: Published themes, built twice and signed with the test key
         run: npm run sopack -- --reproducible
       - name: The same path on Foundation under another ID
-        run: npm run sopack -- --smoke --reproducible --out dist/sopack-smoke
+        run: npm run sopack -- --smoke --reproducible
       - uses: actions/upload-artifact@v7
         with:
           name: sopack-test-key-not-publishable

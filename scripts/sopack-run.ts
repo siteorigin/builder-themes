@@ -4,8 +4,8 @@
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
 import { PACK_MANIFEST, type AuthoredPack } from '@catalogue/pack';
 import { FOUNDATION_PACK, PUBLISHED_THEMES } from '../themes/index';
 import { stageRelease } from '../shared/build';
@@ -42,28 +42,8 @@ const reproducible = flag('reproducible');
 if (buildOnly && signOnly) throw new Error('Pass --build-only or --sign-only, not both.');
 if (smoke && only) throw new Error('--smoke packs its own theme: leave --only out.');
 const work = join(root, '.tmp', smoke ? 'sopack-smoke-work' : 'sopack');
-const out = resolve(root, opt('out') ?? (smoke ? join('.tmp', 'sopack-smoke') : join('dist', 'sopack')));
-// Each theme's folder in `out` is replaced whole, and the working folder cleared: both must really be folders of this
-// checkout's dist/ or .tmp/ (compared as they really are, so a link cannot lead elsewhere), and hold nothing tracked.
-const real = (path: string): string => {
-  if (existsSync(path)) return realpathSync.native(path);
-  const parent = dirname(path);
-  return parent === path ? path : join(real(parent), basename(path));
-};
-const within = (dir: string, path: string) => {
-  const r = relative(real(dir), real(path));
-  return r !== '..' && !r.startsWith(`..${sep}`) && !isAbsolute(r);
-};
-const ours = (path: string, dirs = ['dist', '.tmp']) => within(root, path) && !within(join(root, '.git'), path) && dirs.some((d) => within(join(root, d), path));
-/** Whether `path` (as it really is) is in this checkout and git tracks anything in it; when git cannot say, it is. */
-const holdsTracked = (path: string) => {
-  const inside = relative(real(root), real(path));
-  if (inside === '..' || inside.startsWith(`..${sep}`) || isAbsolute(inside)) return false;
-  return git('ls-files', '--', inside || '.') !== '';
-};
-if (!ours(work, ['.tmp']) || holdsTracked(work)) throw new Error(`${work} is not a folder of this checkout's .tmp/, so it is not cleared.`);
-if (!ours(out) || holdsTracked(out) || within(work, out) || within(out, work))
-  throw new Error(`--out ${out} is not a folder of this checkout's dist/ or .tmp/ apart from the build's working folder (${work}).`);
+// Fixed folders, as `npm run build` writes dist/packs/: each theme's folder in them is replaced whole.
+const out = join(root, 'dist', smoke ? 'sopack-smoke' : 'sopack');
 const github = !!process.env.GITHUB_ACTIONS;
 const requireProduction = flag('require-production');
 
@@ -224,15 +204,6 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
   writeFileSync(join(stage, 'release.json'), JSON.stringify(record, null, 2) + '\n');
   // The previous output is set aside, not removed, until the new one is in place.
   const dest = join(out, built.id);
-  // Never a link, nor a folder holding the repository's own files, however `out` reached it.
-  const there = (() => {
-    try {
-      return lstatSync(dest);
-    } catch {
-      return null;
-    }
-  })();
-  if (there && (there.isSymbolicLink() || !there.isDirectory() || holdsTracked(dest))) throw new Error(`${dest} is a link, a file, or holds files this repository tracks, so it is not replaced.`);
   const aside = join(out, `.staging-${process.pid}`, `${built.id}.previous`);
   const had = existsSync(dest);
   if (had) renameSync(dest, aside);
