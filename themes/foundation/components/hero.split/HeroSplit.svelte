@@ -37,9 +37,10 @@
 	// yet is left out of the published site, so it does not count.
 	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
-	// The picture's share of the page from desktop up, for the browser to pick its size: its columns of twelve.
+	// The picture's share of the page from desktop up, for the browser to pick its size: its columns of twelve, or
+	// with no copy beside it, a reading width.
 	const mediaColumns = $derived({ '6-6': 6, '7-5': 5, '4-8': 8 }[variant_proportions] ?? 7);
-	const sizes = $derived(`(min-width: 1024px) ${Math.round((mediaColumns / 12) * 100)}vw, 100vw`);
+	const sizes = $derived(hasContent ? `(min-width: 1024px) ${Math.round((mediaColumns / 12) * 100)}vw, 100vw` : '(min-width: 1024px) 60vw, 100vw');
 </script>
 
 <section
@@ -115,11 +116,10 @@
 		--hero-media-span: 8;
 	}
 
-	/* The Container part: the copy and the picture, a grid of one column on a phone. */
+	/* The Container part: the copy and the picture, a column on a phone, where a column span means nothing. */
 	.hero__inner {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		align-items: center;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: var(--so-container-content);
@@ -187,6 +187,8 @@
 
 	/* The Image container part: its width, height and aspect ratio are the picture's, which fills it. */
 	.hero__figure {
+		width: 100%;
+		max-width: 100%;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
 	}
@@ -197,6 +199,7 @@
 	:where(.hero__figure) :global(.hero__media) {
 		width: 100%;
 		height: 100%;
+		min-height: 0;
 		aspect-ratio: inherit;
 		object-fit: inherit;
 		object-position: inherit;
@@ -208,16 +211,26 @@
 		background: color-mix(in srgb, currentColor 4%, transparent);
 	}
 
-	/* From tablet up the copy and the picture sit on the site's grid, each across all of it until desktop, so a span
-	   chosen for either lands on the same columns as the sections around it. */
+	/* From tablet up the copy and the picture sit on the site's grid, each across all of it and on a row of its own
+	   until desktop, so a span chosen for either lands on the same columns as the sections around it and they still
+	   stack. */
 	@media (min-width: 768px) {
 		.hero__inner {
+			display: grid;
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			align-items: center;
 			column-gap: var(--so-grid-gutter);
 		}
-		.hero__content,
-		.hero__figure {
+		.hero__content {
+			grid-row: 1;
 			grid-column: 1 / -1;
+		}
+		.hero__figure {
+			grid-row: 2;
+			grid-column: 1 / -1;
+		}
+		.hero__figure:where(:only-child) {
+			grid-row: 1;
 		}
 		.hero__actions {
 			flex-direction: row;
@@ -234,9 +247,11 @@
 	   their outer and inner edges meet the grid's lines. */
 	@media (min-width: 1024px) {
 		.hero__content {
+			grid-row: auto;
 			grid-column: auto / span var(--hero-copy-span);
 		}
 		.hero__figure {
+			grid-row: auto;
 			grid-column: auto / span var(--hero-media-span);
 		}
 		/* With no copy, the picture alone spans the frame at a reading width rather than leaving a column empty. */

@@ -135,10 +135,11 @@
 		--hero-copy-span: 8;
 	}
 
-	/* The Container part: the introduction over the screenshot, a grid of one column on a phone. */
+	/* The Container part: the introduction over the screenshot, a column on a phone, where a column span means
+	   nothing. */
 	.hero__inner {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: var(--so-container-content);
@@ -237,6 +238,9 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
+		width: 100%;
+		max-width: 100%;
+		min-height: 0;
 		object-fit: cover;
 	}
 
@@ -321,16 +325,25 @@
 		opacity: 0.78;
 	}
 
-	/* From tablet up the introduction and the screenshot sit on the site's grid, each across all of it, so a span chosen
-	   for either lands on the same columns as the sections around it. */
+	/* From tablet up the introduction and the screenshot sit on the site's grid, each across all of it and on a row of
+	   its own until desktop, so a span chosen for either lands on the same columns as the sections around it and they
+	   still stack. */
 	@media (min-width: 768px) {
 		.hero__inner {
+			display: grid;
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
-		.hero__intro,
-		.hero__figure {
+		.hero__intro {
+			grid-row: 1;
 			grid-column: 1 / -1;
+		}
+		.hero__figure {
+			grid-row: 2;
+			grid-column: 1 / -1;
+		}
+		.hero__figure:where(:only-child) {
+			grid-row: 1;
 		}
 		.hero__actions {
 			flex-direction: row;
@@ -366,6 +379,10 @@
 	@media (min-width: 1024px) {
 		.hero__inner {
 			row-gap: var(--so-space-3xl);
+		}
+		.hero__intro,
+		.hero__figure {
+			grid-row: auto;
 		}
 		.hero__intro {
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
