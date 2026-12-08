@@ -236,8 +236,9 @@ Bar: 8
 | Scaffold | done: 61 IDs, build and portability green; 9 contracts drift from Foundation on develop (see ledger) | 2026-12-07 | 4c68c76 |
 | Gate A2: foundations | approved (Codex 8; small caps as tracked capitals, light red accent, red focus); reopened 2026-12-08 by Gate B rounds 1 to 4 (the usage map, `REVIEW.md` D1 to D11 and D17); approved again 2026-12-08 | 2026-12-07 | 5a3cbb5 |
 | Content | done: three kits with layouts, patterns, variations and collections (row recorded late) | 2026-12-08 | 55b7600 |
-| Owner review step 6 | the map applied to every component, kit, layout and pattern; D18 (the site grid) and the 20/18 px body added to the map after A2's approval, not yet before the author at a gate; measured at 360/768/1280 (`REVIEW.md`, Step 6); review landed on its third pass; **not re-scored by the design loop** | 2026-12-08 | 7c9799a to 90ba72f |
+| Owner review step 6 | the map applied to every component, kit, layout and pattern; D18 (the site grid) and the 20/18 px body added to the map after A2's approval, not yet before the author at a gate; measured at 360/768/1280 (`REVIEW.md`, Step 6); review landed on its third pass; re-scored with round 5 below | 2026-12-08 | 7c9799a to 90ba72f |
 | Gate B: showcase and kits | Change, round 5 (`REVIEW.md`): nine questions, reopening A1 (D13) and A2 (D1, D2, D3, D7, D8, D13; new roles for an opening's parts, a form label, the footer's type); next: synthesis, apply, design-loop re-score, back to Gate B | 2026-12-08 | a5ba5b8 shown; intake fa98617 |
+| Round 5 applied and re-scored | decisions from the pool (0c41ab4); design-loop re-score of the whole theme, 8.6 → 8.8 at the bar of 8 (Theme review, below), reopening D3 (44 px footer rows for touch); next: back to Gate B | 2026-12-09 | 0c41ab4; re-score in the next commit |
 | Handover | pending | | |
 
 | Family | Status | Score | Rounds | Send-backs | Distinctness | Commit | Notes |
@@ -266,9 +267,22 @@ Bar: 8
 
 ### Theme review
 
-Historical: scored before step 6 and round 5; the current theme has not been scored.
+2026-12-09, after round 5, one outer pass at the bar of 8: 8.6 (diagnosis, max effort), 8.7 (re-score), 8.8 (final
+re-score, one touch-target gate in source), 8.8 (regression re-score, final; one more touch-target gate in source,
+fixed and checked in source). Every kit page at the bar in both looks.
 
-2026-12-08, one outer pass at the bar of 8: 7.5 (diagnosis), 8.0 (re-score), 8.3 (final re-score), 8.4 (re-score of
+```
+theme broadsheet                 8.6 → 8.8   pass 1 of 2 (no second pass: at the bar, no finding of 0.3 left)
+├── kit review       home 9.1, about 8.9, issues 8.9, letters 8.8, search 8.8, subscribe 8.9 (late edition the same)
+├── kit newsletter   home 8.9, about 8.9, questions 8.8, search 8.8, sponsor 8.6 (late edition the same)
+├── kit institute    home 8.8, contact 8.7, data 9.0, people 8.9, search 8.8 (late edition the same)
+├── showcase         home 8.7, heroes 8.8, features 8.7, content 8.7, contact 8.7, blog 8.8, pricing 8.4, proof 8.2,
+│                    media 8.0; under the bar: blocks 6.0 (the showcase tool places blocks bare; deferred, as before)
+├── foreign:foundation 8.4, thumbnails 7.8 (product card's caption cropped by the Insert framing; blank source tiles)
+└── blog.posts 8.9, blog.featured 9.0
+```
+
+Earlier, 2026-12-08 (before step 6 and round 5), one outer pass at the bar of 8: 7.5 (diagnosis), 8.0 (re-score), 8.3 (final re-score), 8.4 (re-score of
 four regression fixes, final; nothing left, no gate failing).
 
 ```

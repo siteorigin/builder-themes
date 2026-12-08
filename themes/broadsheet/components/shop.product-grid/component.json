@@ -57,7 +57,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Every issue since the first is still in print. Orders leave the office on Tuesdays and Fridays, wrapped in last season’s proofs.",
+			"default": "We list the issues still in print. Orders leave the office on Tuesdays and Fridays, wrapped in last season’s proofs.",
 			"multiline": true,
 			"sampleDefault": true
 		},

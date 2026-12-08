@@ -409,12 +409,11 @@
 	}
 
 	/*
-	 * From desktop the list sits on the article's three columns (as Text section sets them): the section names set to
-	 * the start rail's end edge, beside their titles; the titles and standfirsts on the reading measure; the pictures in
-	 * the end margin.
+	 * From desktop a list with section names sits on the article's three columns (as Text section sets them): the
+	 * section names set to the start rail's end edge, beside their titles; the titles and standfirsts on the reading
+	 * measure; the pictures in the end margin. A list without them keeps to its heading's edge, with no empty rail.
 	 */
 	@media (min-width: 1024px) {
-		.page-list__entry:where(.page-list--layout-default *),
 		.page-list__entry:where(.page-list--layout-default .page-list__cards--sectioned *) {
 			grid-template-columns: minmax(0, 1fr) minmax(0, var(--so-container-reading)) minmax(0, 0.8fr);
 			column-gap: var(--so-space-2xl);
@@ -422,10 +421,10 @@
 		.page-list__section:where(.page-list--layout-default *) {
 			text-align: end;
 		}
-		.page-list__copy:where(.page-list--layout-default *) {
+		.page-list__copy:where(.page-list--layout-default .page-list__cards--sectioned *) {
 			grid-column: 2;
 		}
-		:where(.page-list--layout-default .page-list__entry) :global(.page-list__image) {
+		:where(.page-list--layout-default .page-list__cards--sectioned .page-list__entry) :global(.page-list__image) {
 			grid-column: 3;
 			justify-self: start;
 			inline-size: var(--page-list-thumb);

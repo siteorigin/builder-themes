@@ -151,6 +151,10 @@
 	 */
 	.footer {
 		--footer-ground: var(--so-color-inverse);
+		/* On a page shorter than the window its ground runs on below it to the window's foot, so the page never shows a
+		 * strip of paper under the colophon: the ground drawn again as a border image set out 100vh below its bottom
+		 * edge, which takes no room, changes no layout and adds nothing to scroll. */
+		border-image: conic-gradient(var(--footer-ground) 0 0) fill 0 / 0 / 0 0 100vh 0;
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
@@ -160,9 +164,9 @@
 		 * footer sits about one section gap from the words above; space.2xl under the small print's words, so the page
 		 * ends on air (REVIEW.md D1, D3). */
 		padding-block: var(--so-space-2xl);
-		/* The index's row: about twice the link size apart, the pool's pitch, and never under a 24 px target (REVIEW.md
-		 * D3; WCAG 2.5.8). */
-		--footer-row: max(24px, calc(var(--so-text-small-size) * 2));
+		/* The index's row: a 44 px touch row wherever a finger is likely (DESIGN.md, accessibility); on a desktop with a
+		 * mouse, about twice the link size apart, the pool's pitch, never under a 24 px target (below; REVIEW.md D3). */
+		--footer-row: 44px;
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -283,14 +287,16 @@
 		list-style: none;
 	}
 	/* Each link at text.small in the label face at its regular weight. It is trimmed to its capitals and baseline
-	 * (text-box), and keeps its row (`--footer-row`, about twice its size and at least a 24 px target) by padding half
+	 * (text-box), and keeps its row (`--footer-row`: 44 px wherever a finger may be, on a mouse-only desktop about twice its size) by padding half
 	 * of what its capitals leave above and below, so its glyphs sit at a known depth in its box. A link that runs to two
 	 * lines keeps its line height between them. Without text-box the box opens by the line's leading. */
 	:where(.footer__list) :global(.footer__link) {
 		display: block;
 		width: fit-content;
 		max-width: 100%;
-		min-width: 24px;
+		box-sizing: border-box;
+		min-width: var(--footer-row);
+		min-height: var(--footer-row);
 		padding-block: calc((var(--footer-row) - 1cap) / 2);
 		text-box: trim-both cap alphabetic;
 		color: inherit;
@@ -301,16 +307,11 @@
 		letter-spacing: var(--so-text-small-tracking);
 		overflow-wrap: anywhere;
 	}
-	/* The current page's link is underlined, at this weight and depth; under the pointer and pressed a link turns red
-	 * alone (the base stylesheet's plain-link rules, with --so-surface-link-hover above). */
-	.footer__inner {
-		--so-plain-link-rule: 1px;
-		--so-plain-link-offset: 0.3em;
-	}
+	/* The current page's link is set in the label face's heavier weight, the one its headings take, not underlined:
+	 * the section row's underline is the only one outside prose (REVIEW.md D9). Under the pointer and pressed a link
+	 * turns red alone (the base stylesheet's plain-link rules, with --so-surface-link-hover above). */
 	:where(.footer__inner) :global(.footer__link:where([aria-current='page'])) {
-		text-decoration: underline;
-		text-decoration-thickness: var(--so-plain-link-rule);
-		text-underline-offset: var(--so-plain-link-offset);
+		font-weight: var(--so-text-eyebrow-weight);
 	}
 
 	/* The name as a sign-off, smaller than the masthead's nameplate: the display face at text.lead's size (REVIEW.md
@@ -361,7 +362,9 @@
 	}
 	:where(.footer__legal) :global(.footer__link) {
 		display: block;
-		min-width: 24px;
+		box-sizing: border-box;
+		min-width: var(--footer-row);
+		min-height: var(--footer-row);
 		padding-block: calc((var(--footer-row) - 1cap) / 2);
 		text-box: trim-both cap alphabetic;
 		color: inherit;
@@ -374,6 +377,11 @@
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
+		/* The tagline over the index keeps to two of its three tracks (and never past the reading measure), so it reads
+		 * as the sign-off's line, not a banner across the colophon; from desktop it takes the first span (below). */
+		.footer__tagline:where(:not(.footer--layout-minimal *)) {
+			max-width: min(var(--so-container-reading), calc((100cqi - 2 * var(--so-grid-gutter)) * 2 / 3 + var(--so-grid-gutter)));
+		}
 		.footer__column:where(:nth-child(n)) {
 			grid-column: auto;
 		}
@@ -382,6 +390,12 @@
 	/* Desktop: the colophon on the site grid across the whole container (REVIEW.md D3, D18): four equal tracks the
 	 * grid's gutter apart, which on its twelve columns are four spans of three. The name and tagline take the first and
 	 * the index groups one each of the others, wrapping under them past three; the small print runs across all four. */
+	/* Compact rows only where no pointer is coarse: a touch-capable desktop keeps the 44 px rows. */
+	@media (min-width: 1024px) and (pointer: fine) and (not (any-pointer: coarse)) {
+		.footer {
+			--footer-row: max(24px, calc(var(--so-text-small-size) * 2));
+		}
+	}
 	@media (min-width: 1024px) {
 		.footer__inner:where(:not(.footer--layout-minimal *)) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));

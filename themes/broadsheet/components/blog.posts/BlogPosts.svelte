@@ -148,6 +148,9 @@
 
 <style>
 	.posts {
+		/* The dated index's date column: wide enough for the longest English date in its tracked capitals ("September
+		 * 30, 2026") on one line; a longer localised date wraps. */
+		--posts-date-track: 12rem;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
@@ -458,11 +461,11 @@
 		 * edge and leaving the rest of the page empty. A picture in any row widens the column by its own track. */
 		.posts__list:where(.posts--layout-standard *, .posts--layout-text *) {
 			width: 100%;
-			max-width: calc(11rem + var(--so-space-lg) + var(--so-container-reading));
+			max-width: calc(var(--posts-date-track) + var(--so-space-lg) + var(--so-container-reading));
 			margin-inline: auto;
 		}
 		.posts__list:where(.posts--layout-standard *):where(:has(.posts__card--pictured)) {
-			max-width: calc(11rem + 2 * var(--so-space-lg) + var(--so-container-reading) + 14rem);
+			max-width: calc(var(--posts-date-track) + 2 * var(--so-space-lg) + var(--so-container-reading) + 14rem);
 		}
 		.posts__list:where(.posts--undated *) {
 			max-width: var(--so-container-reading);
@@ -475,11 +478,11 @@
 		 * picture, where there is one, in a narrow column at the end. */
 		.posts__card:where(.posts--layout-standard *, .posts--layout-text *) {
 			display: grid;
-			grid-template-columns: 11rem minmax(0, 1fr);
+			grid-template-columns: var(--posts-date-track) minmax(0, 1fr);
 			gap: 0 var(--so-space-lg);
 		}
 		.posts__card:where(.posts--layout-standard *):where(.posts__card--pictured) {
-			grid-template-columns: 11rem minmax(0, var(--so-container-reading)) minmax(0, 14rem);
+			grid-template-columns: var(--posts-date-track) minmax(0, var(--so-container-reading)) minmax(0, 14rem);
 		}
 		:where(.posts--layout-standard, .posts--layout-text) .posts__body {
 			display: contents;

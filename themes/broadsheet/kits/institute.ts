@@ -112,7 +112,8 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             'The staff choose the subjects, in a meeting each January that sets the year’s reports. A board of five volunteers from the city meets four times a year to check the money and the plan, and does not see a report before it is published.',
             'We take no money from developers, landlords, the port authority or the transport companies we study. Ask who paid for any report, and the director will tell you.'
           ]
-        }, { variant: { tone: 'muted' } })
+          // A question for a title: above the text, as on Data's methods note, not broken into a rail's short lines.
+        }, { variant: { tone: 'muted', layout: 'stacked' } })
       ]),
       kitPage({ key: 'data', title: 'Data', route: '/data/', description: 'The tables behind the reports of {siteName}, with their sources.' }, (b) => [
         b.place('intro.page', {

@@ -70,10 +70,13 @@ export const REVIEW_KIT: SiteKit = siteKit(
           eyebrow: 'Issue 14, Winter 2026',
           heading: 'In this issue',
           headingLevel: 'h3',
-          lead: 'Crossings is about the places where a city meets itself, and the people who keep them working. Start with the lead, a year spent mending a riverbank; the dispatches follow the night crew on the Orchard Street bridge and the keeper who opens the Mill Cut swing bridge.',
+          lead: 'Crossings is about the people who keep a city’s meeting places working. After the lead, the dispatches follow the night crew on the Orchard Street bridge and the keeper of the Mill Cut swing bridge.',
           collection: ESSAYS,
           category: 'lead',
           tag: CURRENT_ISSUE
+        }, {
+          // Under the section front's title, the lead's headline is a step below it, not a second page title.
+          overrides: { cardTitle: { base: { textStyle: { token: 'text.h2' } } } }
         }),
         b.place('blog.issues', {
           eyebrow: '',
@@ -120,7 +123,8 @@ export const REVIEW_KIT: SiteKit = siteKit(
             'We take no advertising inside the issue. Subscriptions pay for the writing, the printing and the post, and nothing else pays for any of it.',
             'If you have a story about the place where you live, the pitch guide below says how to send it.'
           ]
-        }),
+          // A full sentence for a title: above the text, at the reading measure, not broken into a rail's short lines.
+        }, { variant: { layout: 'stacked' } }),
         b.place('team.grid', {
           eyebrow: '',
           heading: 'The people who make {siteName}',

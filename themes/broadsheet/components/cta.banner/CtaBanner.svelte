@@ -229,14 +229,14 @@
 		}
 	}
 
-	/* Start-aligned from desktop: the headline in the wide column, the microcopy and action in the narrow one, the
-	 * narrow column's last line level with the headline's last line. */
+	/* Start-aligned from desktop: the headline in the wide column, the microcopy and action in the narrow one, both
+	 * starting on one line, so the headline is read first and the microcopy never stands above it. */
 	@media (min-width: 1024px) {
 		.cta__panel:where(.cta--layout-start *) {
 			display: grid;
 			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 			column-gap: var(--so-space-2xl);
-			align-items: end;
+			align-items: start;
 		}
 		.cta__head:where(.cta--layout-start *) {
 			grid-column: 1;

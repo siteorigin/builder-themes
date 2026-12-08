@@ -227,15 +227,16 @@
 		min-width: 0;
 		font-variant-numeric: lining-nums tabular-nums;
 	}
+	/* A rate's terms and the menu's note are sentences the buyer reads, not small print: `text.body` in the ground's
+	 * own ink (REVIEW.md D8). */
 	.menu__description,
 	.menu__note {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
 		text-wrap: pretty;
 	}
 	.menu__description {
@@ -263,9 +264,7 @@
 		max-width: var(--so-container-reading);
 		font-style: italic;
 	}
-	:where(.menu--tone-inverse) .menu__description,
-	:where(.menu--tone-inverse) .menu__badge,
-	:where(.menu--tone-inverse) .menu__note {
+	:where(.menu--tone-inverse) .menu__badge {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 

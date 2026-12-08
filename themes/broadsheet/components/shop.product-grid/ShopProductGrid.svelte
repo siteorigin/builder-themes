@@ -28,7 +28,7 @@
 	let {
 		heading = 'Back issues, and the other things we print',
 		headingLevel = 'h2',
-		lead = 'Every issue since the first is still in print. Orders leave the office on Tuesdays and Fridays, wrapped in last season’s proofs.',
+		lead = 'We list the issues still in print. Orders leave the office on Tuesdays and Fridays, wrapped in last season’s proofs.',
 		source = 'collection',
 		collection = null,
 		products = [],

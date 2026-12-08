@@ -163,7 +163,8 @@
 			return;
 		}
 		const top = Math.max(0, nav.getBoundingClientRect().top);
-		const inset = parseFloat(win.getComputedStyle(nav).paddingBlockEnd) || 0;
+		const style = win.getComputedStyle(nav);
+		const inset = (parseFloat(style.paddingBlockStart) || 0) + (parseFloat(style.paddingBlockEnd) || 0);
 		if (win.innerHeight - top < 44 + inset) {
 			cramped = true;
 			crampedAt = win.innerHeight;
@@ -914,10 +915,15 @@
 		.so-header__menu {
 			display: block;
 		}
+		/* It scrolls, so it clips at its edges: space.xs inside each side and above the first row, given back outside,
+		 * holds a link's focus ring (2 px at a 3 px offset) while the labels keep to the grid's edge and their rows. */
 		.so-header__nav {
 			max-height: calc(100dvh - var(--so-header-nav-top, 6rem));
 			overflow-y: auto;
-			padding-block-end: var(--so-space-lg);
+			margin-inline: calc(-1 * var(--so-space-xs));
+			margin-block-start: calc(-1 * var(--so-space-xs));
+			padding-inline: var(--so-space-xs);
+			padding-block: var(--so-space-xs) var(--so-space-lg);
 		}
 		.so-header__nav:where(.so-header--cramped *, .so-header:not(.so-header--live) *) {
 			max-height: none;
@@ -1028,7 +1034,7 @@
 		.so-header__more {
 			display: none;
 		}
-		/* With a submenu, the chevron button narrows on a fine pointer; a coarse one keeps 44 px. */
+		/* With a submenu, the chevron button narrows where every pointer is fine; any coarse one keeps 44 px (below). */
 		.so-header__sub-toggle {
 			min-width: 28px;
 		}
@@ -1084,7 +1090,8 @@
 			--so-surface-link-hover: inherit;
 		}
 	}
-	@media (min-width: 1024px) and (pointer: coarse) {
+	/* Any coarse pointer, a touch-capable desktop's included, keeps the 44 px chevron. */
+	@media (min-width: 1024px) and (any-pointer: coarse) {
 		.so-header__sub-toggle {
 			min-width: 44px;
 		}

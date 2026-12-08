@@ -305,11 +305,12 @@
 		border-end-end-radius: 0;
 		background-color: transparent;
 		color: inherit;
-		font-family: var(--so-text-lead-family);
-		font-size: var(--so-text-lead-size);
-		line-height: var(--so-text-lead-line-height);
-		font-weight: var(--so-text-lead-weight);
-		letter-spacing: var(--so-text-lead-tracking);
+		/* The query at the reading size, the size its label is set at (REVIEW.md D20). */
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
 	}
 	/* Focus: a ring inset on the field's own ground, clear of the button joined to it. */
 	.shop-search__field:where(:focus-visible) {
