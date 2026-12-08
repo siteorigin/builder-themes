@@ -44,6 +44,10 @@ score, or tightening a hero's or section introduction's vertical air). Existing 
 
 {the output of scripts/design-standard.sh, verbatim}
 
+{When themes/<theme>/REVIEW.md exists: its Rules section, verbatim, headed "The author's rules for this theme". These
+come from the author's gates and outrank your score as House taste does: a break of one is a finding that names the
+rule's ID, priced, and a page that breaks one cannot reach the bar.}
+
 ## What is already checked
 
 Mechanical gates ran before this review and passed: no horizontal overflow at any width and no touch target under

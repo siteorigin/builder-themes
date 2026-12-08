@@ -101,17 +101,25 @@ landed as one commit{ and a pull request into develop | on {branch} (--no-pr)}, 
 ## Rules that hold for the whole run
 
 - **DESIGN.md is the standard, verbatim.** `scripts/design-standard.sh` cuts §2 House taste, §5, §6, §7 and the
-  theme-level/component-level rules out of the document at run time, and the brief pastes them. No standards research:
-  the one outside lookup allowed is the WAI-ARIA Authoring Practices pattern page for an interactive widget (tabs, a
-  carousel, the header's menu, a disclosure), once, with `WebFetch`, when a keyboard or role finding is in dispute.
-- **House taste outranks the reviewer** (DESIGN.md §2). Decline a more distinctive structure, removing an element, or
-  tightening a hero's air, and say so in the next round's notes. The owner's words beat the reviewer's lists.
+  theme-level/component-level rules out of the document at run time, and the brief pastes them, with the Rules of the
+  theme's `REVIEW.md` when it has one.
+- **Values are settled by reference synthesis, not opinion.** When a finding turns on a value no rule settles (a
+  measure, a size, a gap, how a pattern is usually built), measure at least five comparable live pages with
+  `scripts/measure.mjs` and synthesize a range, as `.claude/skills/new-theme/references/owner-review.md` step 4 says.
+  The range and the kind of pages go in the ledger and, when it becomes a rule, in `REVIEW.md`; the pages and where
+  they were found stay in `.tmp/`, never in a commit or pull request. For an interactive widget's keyboard or role
+  behavior, the WAI-ARIA Authoring Practices pattern page settles a dispute.
+- **The author's rules outrank the reviewer.** `REVIEW.md`'s Rules and House taste (DESIGN.md §2) come from the
+  author; where they differ, `REVIEW.md` wins for its theme. Decline a more distinctive structure, removing an element
+  the brief gives a job to, or tightening a hero's air, and say so in the next round's notes. The owner's words beat
+  the reviewer's lists.
 - **Fixes go where they belong** (DESIGN.md "Theme-level and component-level rules"): a token, a contrast pair, a font
   or the base stylesheet for a theme finding; the component's markup, scoped styles, variants or defaults for a
   component finding; a kit, layout or pattern file for a content finding. A component never hard-codes a colour, a
   font, a type size or tracking to dodge a token; a theme's base stylesheet never reaches into one component's private
   classes; a component relies only on the theme contract (`AGENTS.md`). Follow `docs/SVELTE.md` for every component
-  edit and `docs/CONTENT.md` for content.
+  edit and `docs/CONTENT.md` for content. A fix that changes a foundation file the theme's Gate A2 approved, or a rule
+  in `REVIEW.md`, is recorded in the ledger as `reopens A2` with before and after, so the next gate shows it first.
 - **No fabricated proof**, ever: no invented testimonials, ratings, client logos, counts or scarcity, whatever a
   reviewer asks for (`AGENTS.md`).
 - **Mechanical gates run before every review** (Step 4b). Codex is never spent on captures that fail them.
@@ -199,7 +207,8 @@ pixels is not this skill's score).
 ## Step 2 — The brief
 
 Write the brief once into the ledger from `references/brief-template.md`: the subject and who places it, its move, the
-hosts and the weakest-host rule, distinctness when it applies, the standard pasted from `standard.md`, what the gates
+hosts and the weakest-host rule, distinctness when it applies, the standard pasted from `standard.md` (with the
+Rules of `themes/<theme>/REVIEW.md` when the theme has one), what the gates
 already checked, the image list, the file map, and what to return. At kit and theme scope use the page brief
 (`references/recursion.md`). Then keep going: the brief is not presented for approval.
 
@@ -300,7 +309,10 @@ For every finding, before you touch code:
 - **Hold the reviewer to House taste** (DESIGN.md §2). A finding that asks for a less conventional structure, removes
   an element, tightens a hero's air, adds a resting underline or a rule between things space separates, or invents
   proof is **declined**, with the rule named, and told to the reviewer next round.
-- **Condemnation test**: a reading of a rule that would condemn every component in the theme is a wrong reading.
+- **A finding that faults the whole theme is traced, not dismissed.** When a reading of a rule would fault every
+  component, the cause is usually shared: a token, the base stylesheet or the usage map. Trace it with
+  `scripts/measure.mjs` and fix it at that layer (recording `reopens A2`), or show from the rule's text and the
+  measurement that the reading is wrong.
 
 Then triage into three: **fix** (most findings, and every gate failure), **decline** (the reviewer is wrong, or it
 breaks House taste or a settled decision: the argument goes into the next round's notes so the reviewer adjudicates
