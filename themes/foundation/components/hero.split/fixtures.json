@@ -125,5 +125,64 @@
         "alt": "オーク材の家具とリネンのカーテンがある明るいリビング"
       }
     }
+  },
+  "photo-media-start-wide-image": {
+    "props": {
+      "eyebrow": "Cookery school",
+      "heading": "Learn to cook in a real home kitchen",
+      "lead": "Evening classes on Mill Lane: one dish a night, cooked from scratch with a teacher beside you, then eaten together at the table.",
+      "primaryLabel": "Book a class",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/classes"
+      },
+      "secondaryLabel": "See this month’s dishes",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/menu"
+      },
+      "image": {
+        "assetId": "@media:kitchen",
+        "alt": "A calm kitchen with timber cabinets and a stone worktop"
+      }
+    },
+    "variants": {
+      "layout": "media-start",
+      "proportions": "4-8"
+    }
+  },
+  "resized-parts": {
+    "props": {
+      "eyebrow": "Interior design studio",
+      "heading": "Calm, considered spaces for everyday life",
+      "lead": "We design homes and small workplaces that feel good to live and work in, with clear plans, honest materials and no surprises.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:hero",
+        "alt": "A bright living room with oak furniture and linen curtains"
+      }
+    },
+    "overrides": {
+      "content": {
+        "base": {
+          "columnSpan": "4"
+        }
+      },
+      "figure": {
+        "base": {
+          "columnSpan": "8",
+          "aspectRatio": "16/9"
+        }
+      }
+    }
   }
 }

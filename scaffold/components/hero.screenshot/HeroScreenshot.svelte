@@ -2,8 +2,8 @@
 	/**
 	 * Screenshot hero, plain: an eyebrow, a heading, supporting copy and up to two actions, then a large picture in a
 	 * frame with a caption under it. The window frame shows the frame's title above the picture; the plain frame leaves
-	 * it out. Its layout and frame options are modifier classes for the theme to design. It keeps the contract and
-	 * carries no design: redesign it in the theme's own language.
+	 * it out. Its layout, frame and proportions options are modifier classes for the theme to design. It keeps the
+	 * contract and carries no design: redesign it in the theme's own language.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -25,6 +25,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
+		variant_proportions = '7-5',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -42,33 +43,38 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
+		`hero--proportions-${variant_proportions}`,
 		so_o?.root,
 		className
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__container', so_o?.container]}>
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-		{#if has(heading)}
-			<svelte:element
-				this={headingLevel}
-				data-so-text={so_text?.('heading')}
-				data-appear={headingEntrance === 'words' ? 'words' : undefined}
-				class={['hero__heading', so_o?.heading]}
-			>{heading}</svelte:element>
-		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-		{#if has(primaryLabel) || has(secondaryLabel)}
-			<div class={['hero__actions', so_o?.actions]}>
-				{#if has(primaryLabel)}
-					<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel)}
+			<div class={['hero__intro', so_o?.content]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element
+						this={headingLevel}
+						data-so-text={so_text?.('heading')}
+						data-appear={headingEntrance === 'words' ? 'words' : undefined}
+						class={['hero__heading', so_o?.heading]}
+					>{heading}</svelte:element>
 				{/if}
-				{#if has(secondaryLabel)}
-					<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(primaryLabel) || has(secondaryLabel)}
+					<div class={['hero__actions', so_o?.actions]}>
+						{#if has(primaryLabel)}
+							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+						{/if}
+						{#if has(secondaryLabel)}
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+						{/if}
+					</div>
 				{/if}
 			</div>
 		{/if}
-		<figure class="hero__figure">
+		<figure class={['hero__figure', so_o?.figure]}>
 			<div class={['hero__frame', so_o?.frame]}>
 				{#if variant_frame === 'window' && has(frameTitle)}
 					<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>

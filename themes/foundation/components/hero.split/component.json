@@ -147,66 +147,73 @@
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
-						},
-						{
 							"kind": "element",
-							"id": "actions",
+							"id": "content",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "link",
-									"id": "action",
-									"link": {
-										"$prop": "primaryLink"
-									},
-									"label": {
-										"$prop": "primaryLabel"
-									},
-									"appearance": "primary",
-									"when": {
-										"$prop": "primaryLabel"
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
 									}
 								},
 								{
-									"kind": "link",
-									"id": "secondaryAction",
-									"link": {
-										"$prop": "secondaryLink"
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
 									},
-									"label": {
-										"$prop": "secondaryLabel"
+									"text": {
+										"$prop": "heading"
 									},
-									"appearance": "secondary",
 									"when": {
-										"$prop": "secondaryLabel"
+										"$prop": "heading"
 									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "primaryLink"
+											},
+											"label": {
+												"$prop": "primaryLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "primaryLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "secondaryAction",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"appearance": "secondary",
+											"when": {
+												"$prop": "secondaryLabel"
+											}
+										}
+									]
 								}
 							]
 						}
@@ -233,6 +240,16 @@
 				"maxWidth",
 				"gap",
 				"align"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy",
+			"styleControls": [
+				"maxWidth",
+				"gap",
+				"align",
+				"columnSpan"
 			]
 		},
 		"eyebrow": {
@@ -308,11 +325,23 @@
 				"minHeight"
 			]
 		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Image container",
+			"styleControls": [
+				"width",
+				"maxWidth",
+				"height",
+				"aspectRatio",
+				"columnSpan"
+			]
+		},
 		"media": {
 			"nodeId": "media",
 			"label": "Image",
 			"styleControls": [
-				"aspectRatio",
+				"objectFit",
+				"objectPosition",
 				"parallax",
 				"radius",
 				"shadow"
@@ -346,6 +375,25 @@
 				},
 				"media-start": {
 					"label": "Image first on wide screens"
+				}
+			}
+		},
+		"proportions": {
+			"label": "Column proportions",
+			"prop": "variant_proportions",
+			"default": "5-7",
+			"options": {
+				"5-7": {
+					"label": "Copy 5 columns, image 7"
+				},
+				"6-6": {
+					"label": "Copy 6 columns, image 6"
+				},
+				"7-5": {
+					"label": "Copy 7 columns, image 5"
+				},
+				"4-8": {
+					"label": "Copy 4 columns, image 8"
 				}
 			}
 		}
@@ -457,7 +505,8 @@
 									"prop": "lead"
 								}
 							}
-						]
+						],
+						"part": "content"
 					}
 				]
 			}
