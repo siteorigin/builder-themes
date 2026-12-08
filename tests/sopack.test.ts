@@ -1,0 +1,114 @@
+/**
+ * A published theme's release, signed and packed as a `.sopack` (shared/sopack.ts), installs through the Builder's own
+ * installed-theme path, which takes a release with Svelte code of its own only when it is signed; two builds of it are
+ * the same bytes; and the test key it is signed with when there is no release key is never taken for the release key.
+ * Foundation under another ID stands in for a published theme, since none is published yet.
+ */
+import { afterAll, describe, expect, it, vi } from 'vitest';
+import { generateKeyPairSync } from 'node:crypto';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { PACK_MANIFEST } from '@catalogue/pack';
+import { installPackFile } from '@builder/main/packs/install-file';
+import { PACK_SIGNATURE } from '@builder/main/packs/signing';
+import { readZipEntries } from '@builder/main/unzip';
+import { zipEntries } from '@builder/main/zip';
+import { FOUNDATION_PACK, IN_PROGRESS_THEMES, PUBLISHED_THEMES } from '@themes/index';
+import { stageRelease } from '../shared/build';
+import { RELEASE_KEY_ID, TEST_KEY_ID, difference, installed, packRelease, signingKey, smokeTheme, testKey } from '../shared/sopack';
+
+// Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
+vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
+
+const dirs: string[] = [];
+const temp = (prefix: string) => {
+  const d = mkdtempSync(join(tmpdir(), prefix));
+  dirs.push(d);
+  return d;
+};
+afterAll(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
+
+const theme = smokeTheme(FOUNDATION_PACK);
+
+/** The smoke theme's release built afresh, signed with `key` and written as a `.sopack`. */
+async function build(key = testKey()) {
+  const dir = join(temp('so-sopack-'), theme.id);
+  const { digest, release } = await stageRelease(theme, process.cwd(), dir);
+  const packed = await packRelease(dir, theme.id, key);
+  const file = join(temp('so-sopack-out-'), `${theme.id}.sopack`);
+  writeFileSync(file, packed.archive);
+  return { dir, digest, packed, file, version: release.pack.version };
+}
+
+describe('a signed release', () => {
+  it('installs through the Builder, signed, with the digest its manifest has; and two builds are the same bytes', async () => {
+    const a = await build();
+    const b = await build();
+    expect(a.packed.manifestDigest).toBe(a.digest);
+    await installed(a.file, testKey(), { id: theme.id, version: a.version, manifestDigest: a.digest });
+    expect(difference(a, b)).toBeNull();
+    expect(b.packed.sha256).toBe(a.packed.sha256);
+    // The archive holds exactly the signed manifest, its signature and the files the manifest lists.
+    const listed = Object.keys((JSON.parse(readFileSync(join(a.dir, PACK_MANIFEST), 'utf8')) as { files: object }).files);
+    const names = (await readZipEntries(a.file)).map((e) => e.path).sort();
+    expect(names).toEqual([PACK_MANIFEST, PACK_SIGNATURE, ...listed].map((f) => `${theme.id}/${f}`).sort());
+  });
+
+  it('is refused by a Builder that does not trust the test key, and when a file is changed after signing', async () => {
+    const { file, dir } = await build();
+    const refused = await installPackFile(file, temp('so-sopack-user-'), new Set<string>());
+    expect(refused).toMatchObject({ ok: false });
+    expect(!refused.ok && refused.message).toContain(TEST_KEY_ID);
+    // One listed file changed after signing: the manifest's hash of it no longer matches.
+    const entries = await readZipEntries(file);
+    const victim = entries.find((e) => e.path.endsWith('.woff2'))!.path;
+    const data = await Promise.all(
+      entries.map(async (e) => ({ name: e.path, data: e.path === victim ? Buffer.from('changed') : readFileSync(join(dir, e.path.slice(theme.id.length + 1))) }))
+    );
+    const tampered = join(temp('so-sopack-tampered-'), `${theme.id}.sopack`);
+    writeFileSync(tampered, await zipEntries(data));
+    await expect(installed(tampered, testKey(), { id: theme.id, version: '0', manifestDigest: '' })).rejects.toThrow(/does not install it/);
+  });
+
+  it('names what differs between two builds that are not the same bytes', async () => {
+    const a = await build();
+    const b = await build();
+    const changed = { ...b, packed: { ...b.packed, archive: Buffer.concat([b.packed.archive, Buffer.from([0])]) } };
+    expect(difference(a, changed)).toBe('pack.json is the same, but the archives differ.');
+    const manifest = JSON.parse(readFileSync(join(b.dir, PACK_MANIFEST), 'utf8')) as { files: Record<string, { sha256: string }> };
+    const file = Object.keys(manifest.files)[0];
+    manifest.files[file].sha256 = '0'.repeat(64);
+    writeFileSync(join(b.dir, PACK_MANIFEST), JSON.stringify(manifest));
+    expect(difference(a, { ...changed, packed: { ...changed.packed, manifestDigest: 'other' } })).toBe(`1 file differs: ${file}.`);
+  });
+});
+
+describe('the signing key', () => {
+  it('is the fixed test key, never publishable, when no release key is given', () => {
+    const key = signingKey({});
+    expect(key).toMatchObject({ keyId: TEST_KEY_ID, production: false });
+    expect(key.publicKey).toBe(testKey().publicKey);
+    expect(signingKey({ privateKeyPem: '  \n' }).production).toBe(false);
+  });
+
+  it('refuses the test key when production is required, and a release key that is not the one the Builder trusts', () => {
+    expect(() => signingKey({ requireProduction: true })).toThrow(/refuses the test key/);
+    const ed = generateKeyPairSync('ed25519').privateKey.export({ type: 'pkcs8', format: 'pem' }).toString();
+    expect(() => signingKey({ privateKeyPem: ed })).toThrow(`not the one the pinned Builder trusts as "${RELEASE_KEY_ID}"`);
+    expect(() => signingKey({ privateKeyPem: ed, keyId: 'someone-else' })).toThrow(/trusts no key "someone-else"/);
+    const rsa = generateKeyPairSync('rsa', { modulusLength: 1024 }).privateKey.export({ type: 'pkcs8', format: 'pem' }).toString();
+    expect(() => signingKey({ privateKeyPem: rsa })).toThrow(/is rsa, not Ed25519/);
+    expect(() => signingKey({ privateKeyPem: 'not a key' })).toThrow(/could not be read/);
+  });
+});
+
+describe('the themes packed', () => {
+  it('are the published ones: never a bundled theme, which the Builder refuses to install from a file, nor one in progress', () => {
+    const ids = PUBLISHED_THEMES.map((t) => t.id);
+    expect(ids).not.toContain('foundation');
+    expect(ids).not.toContain('foundation-alt');
+    for (const t of IN_PROGRESS_THEMES) expect(ids).not.toContain(t.id);
+    expect(theme).toMatchObject({ id: 'sopack-smoke', devOnly: false });
+  });
+});

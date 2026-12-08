@@ -54,17 +54,37 @@ export function annotation({ theme, failure }: BuildFailure): string {
   return `::error title=${escape(`${theme} release`, true)}::${escape(failure)}`;
 }
 
-async function buildTheme(authored: AuthoredPack, { root, out, previews: drawing }: BuildOptions): Promise<string> {
+/** A theme's release written to `dir` (a folder named after the theme), with what it was made from. */
+export interface StagedRelease {
+  release: Awaited<ReturnType<typeof releaseOf>>;
+  /** The SHA-256 of the release's pack.json: its manifest digest, which a project pins. */
+  digest: string;
+  /** How many thumbnails the release carries, and how many of them were drawn rather than found in the cache. */
+  previews: number;
+  drawn: number;
+}
+
+/**
+ * Write `authored`'s release into `dir`, as the Builder's `npm run build:packs` writes one: the pack, its fonts, its
+ * sample pictures and, with `previews`, its thumbnails (cached in `previews.cache`). Nothing checks it here: the caller
+ * loads it as the app will.
+ */
+export async function stageRelease(authored: AuthoredPack, root: string, dir: string, previews?: { require: boolean; cache: string }): Promise<StagedRelease> {
   const release = await releaseOf(authored, root);
   const { pack, files, bytes: media } = release;
-  const { previews, bytes: thumbs, drawn } = drawing
-    ? await releasePreviews(release, join(root, '.tmp', 'pack-previews'), drawing)
+  const { previews: records, bytes: thumbs, drawn } = previews
+    ? await releasePreviews(release, previews.cache, { require: previews.require })
     : { previews: undefined, bytes: new Map<string, Buffer>(), drawn: 0 };
+  const digest = writeRelease(dir, { ...pack, ...(records ? { previews: records } : {}) }, files, new Map([...media, ...thumbs]));
+  return { release, digest, previews: thumbs.size, drawn };
+}
+
+async function buildTheme(authored: AuthoredPack, { root, out, previews: drawing }: BuildOptions): Promise<string> {
   const dir = join(out, authored.devOnly ? 'packs-dev' : 'packs');
   // Named after the pack, as the loader requires, inside a folder the app skips.
-  const stage = join(dir, '.staging', pack.id);
-  const bytes = new Map([...media, ...thumbs]);
-  const digest = writeRelease(stage, { ...pack, ...(previews ? { previews } : {}) }, files, bytes);
+  const stage = join(dir, '.staging', authored.id);
+  const { release, digest, previews, drawn } = await stageRelease(authored, root, stage, drawing && { ...drawing, cache: join(root, '.tmp', 'pack-previews') });
+  const { pack, files, bytes: media } = release;
   // The release must load exactly as the app will load it, or it is not put in place.
   await loadPackDir(stage, { dir, source: 'bundled' }).catch((e: Error) => {
     rmSync(stage, { recursive: true, force: true });
@@ -73,5 +93,5 @@ async function buildTheme(authored: AuthoredPack, { root, out, previews: drawing
   rmSync(join(dir, pack.id), { recursive: true, force: true });
   renameSync(stage, join(dir, pack.id));
   rmSync(join(dir, '.staging'), { recursive: true, force: true });
-  return `${pack.id} ${pack.version}: ${files.size} font files, ${media.size} sample pictures, ${thumbs.size} previews (${drawn} drawn), digest ${digest.slice(0, 12)}`;
+  return `${pack.id} ${pack.version}: ${files.size} font files, ${media.size} sample pictures, ${previews} previews (${drawn} drawn), digest ${digest.slice(0, 12)}`;
 }
