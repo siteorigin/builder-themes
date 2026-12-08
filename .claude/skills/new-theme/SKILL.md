@@ -240,7 +240,8 @@ into `createPack` the way Foundation's is:
    <n>`, one port each) beside the showcase, so the author clicks through the real sites and sees each fix land. Show
    those addresses, the score tree from the theme run (written into Progress), everything under the bar, sent back or
    unjudged, with reasons. Any change to the brief, the foundations or the usage map since their gates comes first,
-   beside what was approved.
+   beside what was approved. Before showing, read every kit's home page top to bottom as a list of ground, alignment
+   and heading size, and bring each to the usage map's Composition line, as the author will read it.
 4. **Owner review.** The author's **Change** notes go through
    [references/owner-review.md](references/owner-review.md). A finding that changes the brief or the usage map is
    settled there and the gate it belongs to is reopened; the rest are fixed at the layer that owns them, measured on

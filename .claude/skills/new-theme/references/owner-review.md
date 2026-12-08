@@ -52,7 +52,7 @@ else:
   notes first and the findings below them as the run's reading. REVIEW.md is committed and public, so the notes are
   written up, not pasted: each observation the author made, in their terms and with their examples, in plain,
   neutral sentences. No profanity, no asides about people or tools, nothing private, and nothing added, softened or
-  dropped. A note the run disagrees with is still recorded. The author's own words, as given in the conversation or
+  dropped. Every note is recorded. The author's own words, as given in the conversation or
   on the pull request, go to `.tmp/new-theme/<id>/notes-<round>.md` and are never committed.
 
 ## Which gate takes which note
@@ -149,8 +149,11 @@ design loop on what changed so the reviewer scores it with the decisions in its 
 ## Step 7: back to the gate
 
 Show the author the round's findings table (observation, measurement and source, question, decision, change, before
-and after) beside the live previews. Their next notes open the next round. A note the run disagrees with is argued in
-the table with its measurement and synthesis, and the author decides.
+and after) beside the live previews. Their next notes open the next round.
+
+Every note ends in a decision. The author's observation is the evidence that something is wrong; the trace says why,
+and the synthesis sets the value. A synthesis compares like with like: the gaps inside one page with each other, a
+role's size with its neighbors', not one site's number with another's in isolation.
 
 ## Keeping the system small
 
