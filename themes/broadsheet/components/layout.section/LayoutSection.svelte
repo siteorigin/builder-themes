@@ -130,6 +130,14 @@
 	:where(.section__container:not(.section__container--styled)) > :global(p + p) {
 		margin-block-start: calc(var(--so-space-md) - var(--so-space-lg));
 	}
+	/* A heading between passages belongs to the one after it: more room above it than the line's worth, and close over
+	   the text it opens. A heading that opens the band, and a gap the author has set, stay as they are. */
+	:where(.section__container:not(.section__container--styled)) > :global(:where(p, .so-rich) + :is(h2, h3, h4, h5, h6)) {
+		margin-block-start: calc(var(--so-space-xl) - var(--so-space-lg));
+	}
+	:where(.section__container:not(.section__container--styled)) > :global(:where(p, .so-rich) + :where(h2, h3, h4, h5, h6) + :is(p, .so-rich)) {
+		margin-block-start: calc(var(--so-space-sm) - var(--so-space-lg));
+	}
 
 	@media (min-width: 1024px) {
 		.section:where(.section--height-tall) {

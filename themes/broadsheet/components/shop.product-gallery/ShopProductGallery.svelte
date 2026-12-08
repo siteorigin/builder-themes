@@ -1,12 +1,13 @@
 <script>
 	/**
 	 * Broadsheet's product gallery: the pictures of the product in the Product details section around it, the main one
-	 * a captioned cover plate, square-cornered at 4:5, following the options chosen. Where there is room the plate takes
-	 * the wide track and a narrow column beside it carries the caption (the picture's number, then its description in
-	 * the italic serif, under a hairline), with the thumbnails at the same shape as an index of plates: Below sets that
-	 * column at the plate's end and the thumbnails in a row under the plate; Beside sets it at the plate's start, the
-	 * thumbnails a single strip in it under the caption, against the plate. In a narrow column the caption sits right
-	 * under the plate and the thumbnails below it. Outside that section it tells the editor where it belongs and shows visitors nothing.
+	 * a captioned cover plate, square-cornered at 4:5, following the options chosen. The caption (the picture's number,
+	 * then its description in the italic serif, under a hairline) and the thumbnails, at the same shape as an index of
+	 * plates, read as one folio: Below sets them under the plate on its start edge, the caption first and the thumbnails
+	 * close beneath it; Beside, on a tablet or wider with room in the gallery, sets them as a rail at the plate's start, the
+	 * thumbnails a single strip under the caption, against the plate. Without thumbnails, a wide Below sets the caption
+	 * beside the plate's foot. On a phone the plate keeps the full width whichever is chosen. Outside that section it tells
+	 * the editor where it belongs and shows visitors nothing.
 	 *
 	 * The runtime draws the gallery square and the thumbnails' edge faint, and its own rules weigh more than a block's,
 	 * so the plate's 4:5 and the thumbnails' resting edge at 3:1 are set one element heavier than the runtime and one
@@ -89,17 +90,20 @@
 </div>
 
 <style>
-	/* The plate keeps a cover's size, with its column beside it, in a wide column, and fills a narrow one. */
+	/*
+	 * The plate keeps a cover's size, with its column beside it, in a wide column, and fills a narrow one. The rows sit a
+	 * small space apart, so the caption and the thumbnails under it read as one folio.
+	 */
 	.product-gallery {
 		container: product-gallery / inline-size;
 		max-inline-size: calc(min(var(--so-container-reading), 32rem) + 12rem + var(--so-space-lg));
 		min-width: 0;
-		gap: var(--so-space-sm) var(--so-space-lg);
+		gap: var(--so-space-xs) var(--so-space-lg);
 	}
 	/*
-	 * Narrow: the plate, at most a cover's 32rem, its caption right under it, then the thumbnails. The runtime's gallery
-	 * box steps aside, so the plate, the thumbnails and the caption are laid out together; the Gallery's gap, both ways,
-	 * reaches them at every width.
+	 * Narrow: the plate, at most a cover's 32rem, its caption right under it, then the thumbnails, all on the plate's start
+	 * edge. The runtime's gallery box steps aside, so the plate, the thumbnails and the caption are laid out together; the
+	 * Gallery's gap, both ways, reaches them at every width.
 	 */
 	.product-gallery__layout {
 		display: grid;
@@ -113,7 +117,7 @@
 	:where(.product-gallery__layout) :global(.shop-gallery__frame) {
 		grid-row: 1;
 	}
-	/* The caption's hairline keeps to the caption's own measure, a small space above the number. */
+	/* The caption's hairline keeps to the caption's own measure, the smallest space above the number and below it. */
 	.product-gallery__caption {
 		grid-row: 2;
 		justify-self: start;
@@ -122,16 +126,22 @@
 		align-items: start;
 		gap: var(--so-space-2xs);
 		margin: 0;
-		padding-block-start: var(--so-space-xs);
+		padding-block-start: var(--so-space-2xs);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 	}
 	:where(.product-gallery__layout) :global(.shop-gallery__thumbnails) {
 		grid-row: 3;
 	}
-	/* In the narrow layout the thumbnails always run along a line, whatever side they take where there is room. */
-	/* design-lint-allow selector-weight: the runtime turns Beside thumbnails into a column at two classes from 768px; a tag and two classes outweighs it so a narrow gallery keeps its thumbnails in a row */
+	/*
+	 * In the narrow layout the thumbnails always run along a line, whatever side they take where there is room. The tray's
+	 * clearance round each thumbnail sits outside the edge it shares with the plate and the caption, so the thumbnails'
+	 * own edges line up with them and keep the row's small space below the caption.
+	 */
+	/* design-lint-allow selector-weight: the runtime turns Beside thumbnails into a column and sets the tray's margin at two classes; a tag and two classes outweighs it so a narrow gallery keeps its thumbnails in a row */
 	:where(.product-gallery__layout) :global(ul.shop-gallery__thumbnails.shop-gallery__thumbnails) {
 		flex-direction: row;
+		margin-block-start: calc(-1 * var(--so-space-2xs));
+		margin-inline-start: calc(-1 * var(--so-space-2xs));
 	}
 	/* The picture's number in the label face, tabular; its description in the italic serif, as a plate's caption is. */
 	.product-gallery__number {
@@ -152,9 +162,9 @@
 	}
 
 	/*
-	 * Below, once the 32rem plate, a rail and the gap between fit, the plate takes its 32rem track and the caption the rest
-	 * beside it. With thumbnails to show, the caption stands level with them, its hairline at the thumbnails' top edge, so
-	 * the folio reads with the one chosen; without any, it is set down to the plate's foot.
+	 * Below, once the 32rem plate, a rail and the gap between fit, the plate takes its 32rem track. With thumbnails to
+	 * show, the caption and the thumbnails stay under it on its start edge, the folio over the index it numbers; without
+	 * any, the caption takes the rest of the width beside the plate, set down to its foot.
 	 */
 	@container product-gallery (min-width: 41rem) {
 		.product-gallery__layout {
@@ -172,45 +182,48 @@
 			align-self: end;
 		}
 		.product-gallery__caption:where(.product-gallery--indexed *) {
+			grid-column: 1;
 			grid-row: 2;
+			justify-self: start;
 			align-self: start;
-			margin-block-start: var(--so-space-2xs);
 		}
 		:where(.product-gallery__layout) :global(.shop-gallery__thumbnails) {
 			grid-column: 1;
-			grid-row: 2;
+			grid-row: 3;
 		}
 	}
 	/*
 	 * Beside, with a strip of thumbnails to show, the plate moves to the end and the rail at its start carries the caption
 	 * and then the thumbnails in a single strip against it. It needs only the strip, the gap and a plate of 16rem, so it
-	 * holds in a narrow slot too, the Product details' cover column among them. Without a strip, the plate keeps the
+	 * holds in a narrow slot too, the Product details' cover column among them, but only on a tablet or wider: on a phone
+	 * the plate keeps the full width and the folio goes under it, as Below's does. Without a strip, the plate keeps the
 	 * start as Below's does.
 	 */
-	@container product-gallery (min-width: 22.5rem) {
-		.product-gallery__layout:where(.product-gallery--strip-beside *) {
-			grid-template-columns: minmax(5rem, 1fr) minmax(0, 32rem);
-			grid-template-rows: auto minmax(0, 1fr);
-			align-items: start;
-		}
-		:where(.product-gallery--strip-beside) :global(.shop-gallery__frame) {
-			grid-column: 2;
-			grid-row: 1 / span 2;
-		}
-		.product-gallery__caption:where(.product-gallery--strip-beside *) {
-			grid-column: 1;
-			grid-row: 1;
-			justify-self: stretch;
-			align-self: start;
-			margin-block-start: 0;
-		}
-		:where(.product-gallery--strip-beside) :global(.shop-gallery__thumbnails) {
-			grid-column: 1;
-			grid-row: 2;
-		}
-		/* design-lint-allow selector-weight: as above, a tag and two classes outweighs the runtime's two-class row */
-		:where(.product-gallery--strip-beside .product-gallery__layout) :global(ul.shop-gallery__thumbnails.shop-gallery__thumbnails) {
-			flex-direction: column;
+	@media (min-width: 768px) {
+		@container product-gallery (min-width: 22.5rem) {
+			.product-gallery__layout:where(.product-gallery--strip-beside *) {
+				grid-template-columns: minmax(5rem, 1fr) minmax(0, 32rem);
+				grid-template-rows: auto minmax(0, 1fr);
+				align-items: start;
+			}
+			:where(.product-gallery--strip-beside) :global(.shop-gallery__frame) {
+				grid-column: 2;
+				grid-row: 1 / span 2;
+			}
+			.product-gallery__caption:where(.product-gallery--strip-beside *) {
+				grid-column: 1;
+				grid-row: 1;
+				justify-self: stretch;
+				align-self: start;
+			}
+			:where(.product-gallery--strip-beside) :global(.shop-gallery__thumbnails) {
+				grid-column: 1;
+				grid-row: 2;
+			}
+			/* design-lint-allow selector-weight: as above, a tag and two classes outweighs the runtime's two-class row */
+			:where(.product-gallery--strip-beside .product-gallery__layout) :global(ul.shop-gallery__thumbnails.shop-gallery__thumbnails) {
+				flex-direction: column;
+			}
 		}
 	}
 

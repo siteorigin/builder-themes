@@ -162,10 +162,12 @@
 			justify-content: center;
 		}
 		/* design-lint-allow selector-weight: the runtime VideoPlayer lays out its cover at its own class and scope (two classes, and it loads after the block's styles); Video's one part is its root, so nothing a placement styles is outweighed */
+		/* The glyph stands level with the title's first line, a small step down for its optical centre, so a title that
+		   runs to more lines grows under it rather than moving it down; the group as a whole stays centred. */
 		:where(.video-block) :global(.so-video__icon.so-video__icon.so-video__icon) {
-			grid-row: 1 / span 3;
-			align-self: center;
-			margin-block-end: 0;
+			grid-row: 2 / span 2;
+			align-self: start;
+			margin-block: var(--so-space-2xs) 0;
 		}
 		:where(.video-block) :global(:where(.so-video__play) > :not(svg)) {
 			grid-column: 2;

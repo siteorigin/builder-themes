@@ -204,6 +204,7 @@
 
 <style>
 	.shop-search {
+		container: shop-search / inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
@@ -218,8 +219,11 @@
 	}
 
 	/*
-	 * The head: the heading and the italic standfirst close under it, then the box. From desktop they stand in a narrow
-	 * start rail with the box beside them, level with their foot.
+	 * The head: the heading and the italic standfirst close under it, then the box. From desktop they stand in a start
+	 * rail wide enough for a long heading and standfirst, with the box beside them, level with their foot; the rail gives
+	 * way first, so the box keeps its reading measure. The rail needs a desktop screen and room in the section itself for
+	 * the box's reading measure, the gutter and a rail of 16rem (52rem at Broadsheet's 32rem reading width; a query
+	 * cannot read a token), so a search placed in a narrow column stays stacked.
 	 */
 	.shop-search__top {
 		display: grid;
@@ -227,9 +231,11 @@
 		gap: var(--so-space-xl) var(--so-space-2xl);
 	}
 	@media (min-width: 1024px) {
-		.shop-search__top:where(.shop-search__top--railed) {
-			grid-template-columns: minmax(0, min(38%, 26rem)) minmax(0, 1fr);
-			align-items: start;
+		@container shop-search (min-width: 52rem) {
+			.shop-search__top:where(.shop-search__top--railed) {
+				grid-template-columns: minmax(0, min(42%, 30rem)) minmax(min(100%, var(--so-container-reading)), 1fr);
+				align-items: start;
+			}
 		}
 	}
 	.shop-search__heading {

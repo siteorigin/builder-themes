@@ -37,13 +37,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Essays",
+			"default": "Latest",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Recently in the magazine",
+			"default": "Recently published",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -81,7 +81,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Long reads about the people who keep a city running, four issues a year, every one of them kept in the archive.",
+			"default": "The newest pieces first, each with its writer and the day it was published.",
 			"multiline": true,
 			"sampleDefault": true
 		},

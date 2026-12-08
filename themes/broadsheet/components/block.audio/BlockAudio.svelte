@@ -107,13 +107,11 @@
 	const download = $derived(showDownload && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
 </script>
 
-<div class={['audio-block', `audio-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['audio-block', `audio-block--tone-${variant_tone}`, !playable && pending && 'audio-block--pending', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="audio-block__listen">
 		<p class="audio-block__kicker">{listen}</p>
 		{#if playable}
 			<audio class="audio-block__player" controls preload="metadata" {src} aria-label={name} onerror={(event) => fail(event.currentTarget)} {@attach checkPlayer}></audio>
-		{:else if pending}
-			<p class="audio-block__pending" tabindex="-1" bind:this={pendingLine}>{pending}</p>
 		{/if}
 	</div>
 	{#if has(title) || has(artist)}
@@ -121,6 +119,10 @@
 			{#if has(title)}<p data-so-text={so_text?.('title')} class="audio-block__title">{title}</p>{/if}
 			{#if has(artist)}<p data-so-text={so_text?.('artist')} class="audio-block__artist">{artist}</p>{/if}
 		</div>
+	{/if}
+	<!-- With nothing to play, the recording is named first and the line that says so follows it. -->
+	{#if !playable && pending}
+		<p class="audio-block__pending" tabindex="-1" bind:this={pendingLine}>{pending}</p>
 	{/if}
 	{#if has(transcript)}
 		<details class="audio-block__transcript">
@@ -163,8 +165,8 @@
 		--audio-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
-	/* At the top, under a hairline in a quieter share of the ink, as a paper's sidebar opens: the kicker and the player (or, with nothing to
-	   play, the line that says so) as one group. */
+	/* At the top, under a hairline in a quieter share of the ink, as a paper's sidebar opens: the kicker and the player as
+	   one group. With nothing to play, the kicker heads the recording's title and the line that says so follows them. */
 	.audio-block__listen {
 		display: grid;
 		row-gap: var(--so-space-xs);
@@ -174,7 +176,7 @@
 		border-block-start: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	/* With a line in the player's place, the group (and its rule) keeps to a reading measure; a player takes the column. */
-	.audio-block__listen:where(:has(> .audio-block__pending)) {
+	.audio-block__listen:where(.audio-block--pending *) {
 		max-inline-size: var(--so-container-reading);
 	}
 	.audio-block__kicker {
@@ -213,8 +215,9 @@
 		color: var(--audio-quiet);
 		text-wrap: pretty;
 	}
-	/* No recording: a plain line in small print in the player's place, in the quiet ink. */
+	/* No recording: a plain line in small print under the caption, in the quiet ink. */
 	.audio-block__pending {
+		margin-block-start: var(--so-space-xs);
 		max-inline-size: min(50ch, var(--so-container-reading));
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);

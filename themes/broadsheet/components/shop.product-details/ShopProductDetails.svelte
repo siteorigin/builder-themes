@@ -57,6 +57,13 @@
 	const shop = productDetails(() => ({ product }));
 
 	/**
+	 * How many option groups the built-in controls show, when there are several: each then takes a row of the order
+	 * row's grid, so Add to cart can stand level with the last of them.
+	 */
+	const groups = $derived(variant_content !== 'blocks' && shop.hasChoices ? (shop.product?.options.length ?? 0) : 0);
+	const stepped = $derived(groups > 1);
+
+	/**
 	 * The built-in gallery's caption: the description of the picture it shows. It reads the same list the runtime's
 	 * gallery builds and the thumbnail pressed, so it follows the picture shown, and the variant chosen.
 	 */
@@ -123,7 +130,11 @@
 				{/if}
 			</div>
 			<div class="product-details__text">
-				<div class={['product-details__order', variant_content !== 'blocks' && 'product-details__order--built', `product-details__order--${optionStyle}`]}>
+				<div
+					class={['product-details__order', variant_content !== 'blocks' && 'product-details__order--built', `product-details__order--${optionStyle}`, stepped && 'product-details__order--groups']}
+					style:--product-details-groups={stepped ? groups : undefined}
+					style:--product-details-last-group={stepped ? groups + 1 : undefined}
+				>
 					{#if variant_content !== 'blocks'}
 						<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={['product-details__price', so_o?.price]} />
 						<div class="product-details__options">
@@ -250,8 +261,9 @@
 	/*
 	 * The order row. Built in: the price, then the options and Add to cart on one start edge, the dropdowns filling the
 	 * column; once the column is 45rem wide, the options and a 24rem Add to cart group side by side in tracks of their
-	 * own under the price, the row no wider than 43rem and Add to cart level with the first choice (with no options, it
-	 * stands under the price on the same start edge). With your own blocks, they run on in a wrapping row.
+	 * own under the price, the row no wider than 43rem and Add to cart level with the choice (the last one, when there
+	 * are several); with no options, it stands under the price on the same start edge. With your own blocks, they run on
+	 * in a wrapping row.
 	 */
 	.product-details__order {
 		display: flex;
@@ -308,6 +320,25 @@
 		.product-details__buy:where(.product-details__options:not(:has(*)) + *) {
 			grid-column: 1 / -1;
 			inline-size: min(100%, 24rem);
+		}
+		/*
+		 * With several option groups (Color, then Size), each group takes a row of the grid, the options' own gap still
+		 * between them, and Add to cart stands from the last one's top line, the choice that completes the order. What came
+		 * of adding grows under the button in that row, so the button never moves.
+		 */
+		.product-details__options:where(.product-details__order--groups *) {
+			display: grid;
+			grid-row: 2 / span var(--product-details-groups);
+			grid-template-rows: subgrid;
+		}
+		/* design-lint-allow selector-weight: the runtime lays its options out as a flex column at two classes; a tag and two classes outweighs it so each group joins the order row's grid */
+		:where(.product-details__order--groups .product-details__options) > :global(div.shop-options.shop-options) {
+			display: grid;
+			grid-row: 1 / -1;
+			grid-template-rows: subgrid;
+		}
+		.product-details__buy:where(.product-details__order--groups *) {
+			grid-row: var(--product-details-last-group);
 		}
 	}
 	/* The Details slot: a row of its own after the controls, its prose on a short measure. */

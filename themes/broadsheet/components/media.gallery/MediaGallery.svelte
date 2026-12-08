@@ -23,7 +23,7 @@
 		eyebrow = 'Photo essay',
 		heading = 'Eleven nights on the Orchard Street bridge',
 		headingLevel = 'h2',
-		lead = 'Daniel Reyes photographed the crew who rebuilt the bridge’s east span between midnight and six, while the city slept and the buses waited at the barrier.',
+		lead = 'Mara Lindqvist photographed the crew who rebuilt the bridge’s east span between midnight and six, while the city slept and the buses waited at the barrier.',
 		images = [
 			{ id: 'plate-1', image: { assetId: null, alt: '' }, caption: 'The east span at one in the morning, its deck boards lifted for the first time since 1987.', action: 'image', link: { type: 'none', target: '' } },
 			{ id: 'plate-2', image: { assetId: null, alt: '' }, caption: 'Welders from the city’s bridge crew take their break on the footway.', action: 'image', link: { type: 'none', target: '' } },

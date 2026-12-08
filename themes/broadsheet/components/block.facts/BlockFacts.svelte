@@ -142,11 +142,14 @@
 		white-space: pre-line;
 		text-wrap: pretty;
 	}
-	/* A linked value stands alone: at least 24px tall, and 44px on a touch screen. It is one inline box, so its words,
-	   a time range set apart in it and the arrow after it run as ordinary text, wrapping together with their spaces;
-	   its first line sits at the top of the target, as far from the label as a plain value's. */
+	/* A linked value stands alone: at least 24px tall, and 44px on a touch screen. It is a block only as wide as its
+	   words, so they, a time range set apart in it and the arrow after it run as ordinary text, wrapping together with
+	   their spaces; its first line sits at the top of the target, as far from the label as a plain value's, and gives
+	   the row its baseline, so a label stays level with the first line of a value that wraps. */
 	:where(.facts__value) :global(.so-plain-link) {
-		display: inline-block;
+		display: block;
+		inline-size: fit-content;
+		max-inline-size: 100%;
 		color: var(--so-surface-ink, var(--so-color-brand));
 		min-block-size: 24px;
 	}

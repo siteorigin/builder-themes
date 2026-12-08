@@ -11,9 +11,12 @@ import { collectionLink, kitPage, pageLink, siteKit } from '@catalogue/content-d
 import { defaultItems } from '../defaults';
 
 const ESSAYS = '@collection:essays';
-/** The current issue's pieces: the archive of its tag in the essays collection. */
-const ISSUE_14: LinkValue = { ...collectionLink('essays'), term: { taxonomy: 'tags', id: 'issue-14' } };
+/** The current issue's tag: its pieces on Home and Issues, and the archive the cover links to. */
+const CURRENT_ISSUE = 'issue-14';
+const ISSUE_14: LinkValue = { ...collectionLink('essays'), term: { taxonomy: 'tags', id: CURRENT_ISSUE } };
 const SUBSCRIBE = { label: 'Subscribe from $6 a month', link: pageLink('subscribe') };
+/** Where a subscription is taken: the address the footer gives for subscriptions. */
+const SUBSCRIPTIONS_DESK: LinkValue = { type: 'email', target: 'subscriptions@example.com' };
 
 /** A line of an issue's contents: the piece's title, a comma, and its writer in italics. */
 const piece = (title: string, writer: string) => [{ text: `${title}, ` }, { text: writer, em: true }];
@@ -43,11 +46,12 @@ export const REVIEW_KIT: SiteKit = siteKit(
         ),
         // The contents by department, newest first: the lead essay heads the Essays. The section names the department, so
         // its entries do not repeat it.
-        b.place('blog.posts', { collection: ESSAYS, category: 'essays', showCategories: false, eyebrow: 'Essays', heading: 'The long pieces', lead: 'Three essays, each the work of a season. The lead opens the issue.', count: 3, columns: '2' }, { variant: { layout: 'featured' } }),
-        b.place('blog.posts', { collection: ESSAYS, category: 'dispatches', showCategories: false, eyebrow: 'Dispatches', heading: 'From the field', lead: 'Shorter pieces, each written where it happened.', count: 2 }, { variant: { layout: 'standard' } }),
-        b.place('blog.posts', { collection: ESSAYS, category: 'reviews', showCategories: false, eyebrow: 'Reviews', heading: 'Books about cities', lead: '', count: 2 }, { variant: { layout: 'standard' } }),
+        b.place('blog.posts', { collection: ESSAYS, category: 'essays', tag: CURRENT_ISSUE, showCategories: false, eyebrow: 'Essays', heading: 'The long pieces', lead: 'Three essays, each the work of a season. The lead opens the issue.', count: 3, columns: '2' }, { variant: { layout: 'featured' } }),
+        b.place('blog.posts', { collection: ESSAYS, category: 'dispatches', tag: CURRENT_ISSUE, showCategories: false, eyebrow: 'Dispatches', heading: 'From the field', lead: 'Shorter pieces, each written where it happened.', count: 2 }, { variant: { layout: 'standard' } }),
+        b.place('blog.posts', { collection: ESSAYS, category: 'reviews', tag: CURRENT_ISSUE, showCategories: false, eyebrow: 'Reviews', heading: 'Books about cities', lead: '', count: 2 }, { variant: { layout: 'standard' } }),
         b.place('cta.banner', {
-          lead: 'Four sewn paperbacks a year, posted in the first week of each season, and every essay online the day it is published. Cancel any time.',
+          heading: 'Every essay online, and the paperbacks if you want them',
+          lead: 'Online from $6 a month, with every essay the day it is published. In print for $80 a year: four sewn paperbacks, posted in the first week of each season. Cancel any time.',
           primaryLabel: SUBSCRIBE.label,
           primaryLink: SUBSCRIBE.link
         })
@@ -57,6 +61,15 @@ export const REVIEW_KIT: SiteKit = siteKit(
           eyebrow: 'The archive',
           heading: 'The issues, and what is in them',
           lead: 'Four issues a year since the autumn of 2023, each built around one subject. The latest are below; subscribers read every back issue in full online.'
+        }),
+        // The current issue's front: its lead essay set large, with the editor's note on what else is inside.
+        b.place('blog.featured', {
+          eyebrow: 'Issue 14, Winter 2026',
+          heading: 'In this issue',
+          lead: 'Crossings is about the places where a city meets itself, and the people who keep them working. Start with the lead, a year spent mending a riverbank; the dispatches follow the night crew on the Orchard Street bridge and the keeper who opens the Mill Cut swing bridge.',
+          collection: ESSAYS,
+          category: 'essays',
+          tag: CURRENT_ISSUE
         }),
         b.place('blog.issues', {
           eyebrow: '',
@@ -86,7 +99,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
         }),
         b.place('cta.banner', {
           heading: 'The next issue is posted in March',
-          lead: 'Subscribe by 20 February and the spring issue is yours, with every back issue online while you wait.',
+          lead: 'Subscribe in print by 20 February and the spring issue is posted to you; online, every back issue is yours while you wait.',
           primaryLabel: SUBSCRIBE.label,
           primaryLink: SUBSCRIBE.link
         }, { variant: { tone: 'muted' } })
@@ -119,7 +132,12 @@ export const REVIEW_KIT: SiteKit = siteKit(
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'Three ways to read',
-          plans: defaultItems('pricing.plans', 'plans', (plan, i) => (i === 2 ? { description: 'A year of the quarterly for someone else, starting with the issue you choose.' } : {}))
+          // Each rate is taken by email to the subscriptions desk until the author connects a shop, and says so.
+          plans: defaultItems('pricing.plans', 'plans', (plan, i) => ({
+            ...(i === 2 ? { description: 'A year of the quarterly for someone else, starting with the issue you choose.' } : {}),
+            actionLabel: ['Subscribe online by email', 'Subscribe in print by email', 'Give a year by email'][i] ?? plan.actionLabel,
+            actionLink: SUBSCRIPTIONS_DESK
+          }))
         }),
         b.place('faq.list', {}, { variant: { tone: 'muted' } })
       ]),

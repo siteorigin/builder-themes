@@ -4,7 +4,8 @@
 	 * narrow start rail, with the Collection filters block in its slot under them (shown only while the grid shows a
 	 * collection), and beside the rail the products of a collection or the ones chosen, a page at a time, as covers at
 	 * 4:5 with the title in the serif under each and the price in small caps beneath, then a button to show more. With
-	 * nothing for the rail the shelf takes the whole measure; on smaller screens the rail stands above it. In cards with
+	 * nothing for the rail the shelf takes the whole measure; on smaller screens the rail stands above it, and so it does on
+	 * a desktop when its heading would run past four lines beside the covers. In cards with
 	 * a button, the buttons of a row line up at its foot. The runtime reads the store and keeps a visitor's sort, filters
 	 * and place in the page's address. While the store is read, or when nothing is found or it cannot be reached, it
 	 * says so, with a button to try again.
@@ -61,6 +62,48 @@
 	const filtered = $derived(!!slot_filters && grid.canSort);
 	const railed = $derived(has(heading) || has(lead) || filtered);
 
+	/**
+	 * A heading that would take more than four lines in the rail stands above the shelf instead, with the filters under
+	 * it, as on a smaller screen; a short one keeps the rail. Measured on the heading itself, beside the covers, when the
+	 * width, the fonts, the heading, the layout or what the rail holds change: a layout that brings the rail back leaves
+	 * the width as it was, so it is measured again once the new tracks are drawn.
+	 */
+	let section = $state();
+	function fitRail() {
+		const body = section?.querySelector('.product-grid__body');
+		const rail = body?.querySelector(':scope > .product-grid__rail');
+		const main = body?.querySelector(':scope > .product-grid__main');
+		const title = rail?.querySelector('.product-grid__heading');
+		if (!body) return;
+		body.removeAttribute('data-stacked');
+		if (!rail || !main || !title) return;
+		const beside = Math.abs(rail.getBoundingClientRect().top - main.getBoundingClientRect().top) < 1;
+		const line = parseFloat(getComputedStyle(title).lineHeight);
+		if (beside && line > 0 && title.getBoundingClientRect().height > 4 * line + 1) body.setAttribute('data-stacked', '');
+	}
+	$effect(() => {
+		if (!section || typeof ResizeObserver === 'undefined') return;
+		let width = -1;
+		const watch = new ResizeObserver(([entry]) => {
+			if (entry.contentRect.width === width) return;
+			width = entry.contentRect.width;
+			fitRail();
+		});
+		watch.observe(section);
+		document.fonts?.ready.then(fitRail);
+		return () => watch.disconnect();
+	});
+	$effect(() => {
+		void heading;
+		void headingLevel;
+		void lead;
+		void so_o?.heading;
+		void variant_layout;
+		void railed;
+		void filtered;
+		tick().then(fitRail);
+	});
+
 	let shelf = $state();
 	let moreButton = $state();
 	/** How many products the last Show more added, for screen readers. */
@@ -100,6 +143,7 @@
 </script>
 
 <section
+	bind:this={section}
 	class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
@@ -213,6 +257,14 @@
 		.product-grid__main:where(.product-grid--layout-four-columns *) {
 			flex: 999 1 calc(4 * 10rem + 3 * var(--so-space-xl));
 			min-width: 0;
+		}
+		/*
+		 * A heading that would run past four lines in the rail (marked by the script) sets the heading, the standfirst and
+		 * the filters above the shelf together, space.2xl between them and the covers as on smaller screens.
+		 */
+		.product-grid__body:where(:global([data-stacked])) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 	.product-grid__heading {

@@ -16,10 +16,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Issue 14, published 4 December',
-		heading = 'In this issue',
+		eyebrow = 'Featured reading',
+		heading = 'Editor’s note',
 		headingLevel = 'h2',
-		lead = 'Six essays on the crossings that hold a city together: its bridges, its river at night and the reading rooms that stay open late. The editor’s pick leads; “Nine Bridges” and “Reading Rooms” follow inside.',
+		lead = 'One piece we chose for new readers, to give a fair sense of what we publish and a good place to start.',
 		collection = '',
 		category = '',
 		tag = '',
@@ -37,6 +37,7 @@
 
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 	const hasNote = $derived(has(heading) || has(lead));
+	const pictured = $derived(entries.some((item) => has(item.image)));
 </script>
 
 <section
@@ -46,6 +47,8 @@
 		`featured--tone-${variant_tone}`,
 		`featured--layout-${variant_layout}`,
 		hasNote && entries.length > 0 && 'featured--noted',
+		hasNote && entries.length > 0 && !pictured && 'featured--type',
+		has(eyebrow) && 'featured--issued',
 		so_o?.root,
 		className
 	]}
@@ -142,7 +145,7 @@
 		max-width: min(var(--so-container-reading), 34em);
 	}
 	.featured__note:where(.featured--noted *) {
-		margin-block-start: var(--so-space-2xl);
+		margin-block-start: var(--so-space-xl);
 	}
 	.featured__heading {
 		font-family: var(--so-text-h3-family);
@@ -273,6 +276,13 @@
 	:where(.featured--tone-inverse) .featured__date {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
+	/* Under an issue line the red is the issue's: the story's department steps back to the quiet ink, in the same type. */
+	.featured__category:where(.featured--issued *) {
+		color: var(--so-color-muted);
+	}
+	.featured__category:where(.featured--issued.featured--tone-inverse *) {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
 
 	/* Image left, from tablet: the picture at the story's start, the type beside it. */
 	@container featured (min-width: 680px) {
@@ -281,16 +291,32 @@
 		}
 	}
 
-	/* From desktop the note takes a narrow end column beside the story, parted from it by a column rule. */
+	/* On a tablet a story set all in type keeps its note beside it, in a narrower end track, so the front still reads
+	   as a lead with its companion; a pictured story keeps the note under it until desktop. */
+	@container featured (min-width: 680px) and (max-width: 899.98px) {
+		.featured__inner:where(.featured--type *) {
+			grid-template-columns: minmax(0, 1fr) minmax(14rem, 32%);
+			grid-template-areas: 'issue issue' 'story note';
+			column-gap: var(--so-space-lg);
+		}
+		.featured__note:where(.featured--type *) {
+			margin-block-start: 0;
+			padding-inline-start: var(--so-space-sm);
+			border-inline-start: var(--featured-rule);
+		}
+	}
+
+	/* From desktop the note takes the end third beside the story, never narrower than a short paragraph's measure, parted
+	   from it by a column rule in the gutter, so the note reads as the story's companion rather than a strip at the edge. */
 	@container featured (min-width: 900px) {
 		.featured__inner:where(.featured--noted *) {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+			grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
 			grid-template-areas: 'issue issue' 'story note';
+			column-gap: var(--so-space-xl);
 		}
 		.featured__note:where(.featured--noted *) {
 			margin-block-start: 0;
-			margin-inline-start: var(--so-space-xl);
-			padding-inline-start: var(--so-space-xl);
+			padding-inline-start: var(--so-space-lg);
 			border-inline-start: var(--featured-rule);
 		}
 	}

@@ -189,7 +189,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             publishedAt: '2026-11-18',
             draft: false,
             author: 'Lena Ortiz and Sam Adeyemi',
-            excerpt: 'Asking rents within half a mile of the container terminal rose faster than anywhere else in the city. Ten years of listings, matched to the streets they came from.',
+            excerpt: 'Asking rents within half a mile of the container terminal rose by more than three quarters, the most of any distance band we measured. Ten years of listings, matched to the streets they came from.',
             body: [
               'In 2016 the streets closest to the container terminal were the cheapest place to rent a one-bedroom apartment in Harbor City. Ten years later they are the most expensive.',
               '### What we did',

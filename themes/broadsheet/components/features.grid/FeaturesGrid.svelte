@@ -302,6 +302,14 @@
 			border-inline-start: 0;
 		}
 	}
+	/* On a tablet's two tracks an odd last item takes the row on its reading measure, rather than standing beside an
+	 * empty track. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.features__card:where(:nth-child(2n + 1):last-child:not(:only-child)) {
+			grid-column: 1 / -1;
+			padding-inline-end: 0;
+		}
+	}
 	@media (min-width: 1024px) {
 		.features__card:where(.features--layout-four-columns *:nth-child(4n + 1):nth-last-child(2), .features--layout-four-columns *:nth-child(4n + 2):last-child) {
 			grid-column: span 2;

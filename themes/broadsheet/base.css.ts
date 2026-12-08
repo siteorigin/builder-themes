@@ -56,6 +56,13 @@ const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-defaul
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
+/**
+ * A section on the page's own ground followed by a Call to action on it too: the notice keeps its own, larger opening
+ * room and the section before it gives up its closing padding, so the two paddings do not stack into a gap twice a
+ * section's. Only on the page's ground, where a notice's band and the page are one colour whatever paints its panel, and
+ * only between sections that keep their default spacing: a section set Compact, Spacious or to a height keeps it.
+ */
+const BEFORE_NOTICE = `${SECTION_ROOT}${ends('--tone-default')}:not(${EXPLICIT_SPACING}):has(+ section.so-section.cta${ends('--tone-default')}:not([class*='so-o-'], ${EXPLICIT_SPACING}))`;
 
 /**
  * Every tab's panel shown at once, each under its tab's label, without the row of tabs: in print, and on screen inside
@@ -175,6 +182,8 @@ ${SURFACES}
 .so-plain-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* Under a pointer, a link set in the ink turns the masthead red (the ground's ink on dark and brand sections). */
 @media (hover: hover) { a.so-plain-link:hover { color: var(--so-surface-ink, var(--so-color-brand)); } }
+/* Pressed: the underline, and the deeper red (or the ground's own ink on a dark or brand ground); the box does not move. */
+a.so-plain-link:active { text-decoration: underline; text-underline-offset: 3px; color: var(--so-surface-ink-hover, var(--so-color-brand-strong)); }
 /* A button that changes what a component shows (a tab, a disclosure) while looking like a link. */
 :where(button:is(.so-link, .so-plain-link)) { padding: 0; border: 0; font: inherit; text-align: inherit; cursor: pointer; }
 :where(button.so-plain-link) { color: inherit; }
@@ -458,6 +467,7 @@ ${ALL_PANELS()}
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+${BEFORE_NOTICE} { padding-block-end: 0; }
 `;
 
 /** Foundation base stylesheet: reset, document defaults and shared primitive styles. */

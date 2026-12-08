@@ -67,6 +67,18 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	/* A split placed straight in another split's column, on the default tone and not styled itself, is part of that
+	   column: it takes no section inset of its own and stands on the column's ground, with that ground's ink for its
+	   links, focus rings and pinned table headings (which a tone otherwise resets to the page's). */
+	.split:where(.split--tone-default:not([class*='so-o-'])):where(.split__primary > *, .split__secondary > *) {
+		padding: 0;
+		background-color: transparent;
+		color: inherit;
+		--so-surface-ink: inherit;
+		--so-surface-ink-text: inherit;
+		--so-surface-ink-hover: inherit;
+		--so-table-pin-fill: inherit;
+	}
 	.split:where(.split--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 	}

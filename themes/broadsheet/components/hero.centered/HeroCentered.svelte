@@ -209,6 +209,12 @@
 			justify-content: start;
 		}
 	}
+	/* On a tablet the start-aligned headline nearly fills the page, so its last line could hold one word: balanced there. */
+	@media (min-width: 600px) and (max-width: 1023.98px) {
+		:where(.hero--layout-start) .hero__heading {
+			text-wrap: balance;
+		}
+	}
 
 	/* Centred, the kicker and headline stand on the axis; the standfirst and the note read from one start edge in a
 	 * centred reading column under them. */

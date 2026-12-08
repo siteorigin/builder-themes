@@ -44,8 +44,9 @@
 
 	/**
 	 * A heading that would take more than four lines in the rail stands above the plates instead, as on a smaller
-	 * screen; a short one keeps the rail. Measured on the head itself, beside the plates, when the width, the fonts or
-	 * the heading change.
+	 * screen; a short one keeps the rail. Measured on the head itself, beside the plates, when the width, the fonts, the
+	 * heading or the layout change: a layout that brings the rail back leaves the width as it was, so it is measured
+	 * again once the new tracks are drawn.
 	 */
 	let section = $state();
 	function fitRail() {
@@ -76,6 +77,7 @@
 		void headingLevel;
 		void lead;
 		void so_o?.heading;
+		void variant_layout;
 		tick().then(fitRail);
 	});
 </script>

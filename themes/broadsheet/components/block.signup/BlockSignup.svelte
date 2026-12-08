@@ -767,9 +767,10 @@
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
 	}
-	/* The standfirst: the reading face in italic, quiet, on a short measure. */
+	/* The standfirst: the reading face in italic, quiet, on a short measure. A ch is the face's wide zero, which lets
+	   50ch run past seventy letters of italic text, so the measure is held to about sixty-five. */
 	.so-form__lead {
-		max-inline-size: min(var(--so-container-reading), 50ch);
+		max-inline-size: min(var(--so-container-reading), 46ch, 29rem);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);

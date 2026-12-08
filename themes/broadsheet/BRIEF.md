@@ -222,7 +222,7 @@ Bar: 8
 | pricing | done | 8.2 | 4 with batch 3 (7.5, 7.9, 8.0, 8.2) | 1 (pricing.plans: restyle to rate-first with a wide recommended plan, then distinct) | distinct (plans, toggle, compare, menu) | 7f768e5 | Long annual toggle label wraps to three lines (tracked capitals in a 44 px segment) |
 | data | done | 8.2 | 4 with batch 3 (7.5, 7.9, 8.0, 8.2) | 0 | distinct (table) | 7f768e5 | Row groups have no programmatic association: SoTable has no row-group hooks (Builder runtime gap, Foundation shares it) |
 | faq | done | 8.2 | 4 with batch 3 (7.5, 7.9, 8.0, 8.2) | 0 | distinct (list) | 7f768e5 | Interview column with hanging Q markers |
-| blog | pending | | | | | | |
+| blog | done (in the theme review) | 8.5 | 4 with the theme review (7.5, 8.3, 8.5, 8.5) | 0 | distinct (posts, featured, issues) | see Theme review | Reviewed through the kits, the only place a collection shows entries; blog.featured placed on the Review's Issues page; an undated index (dates off) checked in source |
 | media | done | 8.2 | 6 (6.9, 7.5, 7.8, 8.0, 8.1, 8.2) | 1 (media.gallery: restyle to a picture-essay opener, then distinct) | distinct (gallery, carousel, map, embed, video, audio) | 23cdb60, a32c83d, b762b7a | Video and audio fixtures point at example.com media the capture host does not serve (accepted allowance); the library Download link and the player error state are checked in source |
 | cta | done | 8.0 | 3 with batch 2 | 1 (cta.banner: restyle, default moved to the start-aligned notice, then distinct) | distinct (banner) | ab1620d, ee79c83 | Default action links to an email address so it renders without a site page |
 | contact | done | 8.9 | 11 with batch 4 (5.0, 7.8, 8.0, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9) | 0 | distinct (details, form) | 4000019, 0d14d8e | Colophon list with a shared label track; blank contact methods are filtered on publish but the frozen outline cannot hide them in Edit (contract limitation); the script-required notice is hidden in captures (scripts on) and checked in source |
@@ -233,4 +233,30 @@ Bar: 8
 
 ### Theme review
 
-Not run yet.
+2026-12-08, one outer pass at the bar of 8: 7.5 (diagnosis), 8.0 (re-score), 8.3 (final re-score), 8.4 (re-score of
+four regression fixes, final; nothing left, no gate failing).
+
+```
+theme broadsheet                 7.5 → 8.4   pass 1 of 2 (no second pass: at the bar, no finding of 0.3 left)
+├── kit review       home 7.4 → 8.6, issues 7.2 → 8.5, about 8.3 → 8.5, letters 7.9 → 8.3, subscribe 8.0 → 8.6
+│                    (late edition 8.3 to 8.5)
+├── kit newsletter   home 7.6 → 8.7, about 8.2 → 8.5, questions 7.6 → 8.3, sponsor 7.7 → 8.5 (late edition 8.3 to 8.6)
+├── kit institute    home 7.8 → 8.6, contact 8.0 → 8.3, data 8.5 → 8.7, people 8.1 → 8.4 (late edition 8.3 to 8.6)
+├── showcase         home 8.3, heroes 8.2, features 8.3, content 8.2, contact 8.2, blog 8.2
+│                    under the bar: blocks 6.0, media 7.3, proof 7.8, pricing 7.8 (see below)
+├── foreign:foundation 8.0 → 8.2, thumbnails 6.3 → 7.4
+└── children
+    ├── blog.posts      7.3 → 8.5   at bar (child loop, 4 reviews)
+    ├── blog.featured   6.9 → 8.4   at bar (same loop; 8.6 in its own final)
+    ├── media.gallery   declined: empty plates are the settled Insert state (no sample pictures)
+    └── media.carousel  declined: same decision
+```
+
+Under the bar, left for a person: showcase/blocks (the showcase tooling, scripts/showcase-state.ts, stacks bare blocks
+at the page root; no kit places a block outside a section), showcase/media (empty plates, declined above), showcase/proof
+(stockists and letters read as proof; framing them as fictional was refused as a house decision), showcase/pricing (the
+shop sections are blank without a catalogue in captures, a runtime limitation), thumbnails (blank media and slot
+tiles). Declined: Fieldnotes' header keeps Subscribe free to its sign-up (the form waits for a mailing service);
+research data is not labelled illustrative (no visible sample labels); block.embed cannot group its Open link with
+its title (runtime markup); block.facts keeps its ruled kicker rail (the theme's move). Theme files changed:
+base.css.ts only (the join before a same-tone notice, and a pressed state for plain links).

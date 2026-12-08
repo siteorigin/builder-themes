@@ -26,12 +26,12 @@
 	} = $props();
 
 	const shop = productAround();
-	/** Whether the placement styles a part itself; the editor's own part markers do not count. */
-	const own = (part) => /(^|\s)so-o-/.test(so_o?.[part] ?? '');
 
 	/**
 	 * The index's rail holds three lines of a name. One placement holds for the whole selector: if any option's name,
-	 * with any of its values under it, would run longer, every name sits above its values instead. It is weighed against
+	 * with any of its values under it, would run longer, every name sits above its values instead. A name in its own
+	 * style is weighed as it is drawn, so a colour leaves the rail in place and a larger size moves the names only when
+	 * they no longer fit. It is weighed against
 	 * every value, not the one chosen, so choosing never moves the names; it is measured again only when the product,
 	 * the presentation, the Option or Option name styles, the selector's width or the fonts change. Each part is marked itself: Chromium can leave a part inside the size
 	 * container styled as before when only an ancestor's attribute changes.
@@ -84,7 +84,7 @@
 	});
 </script>
 
-<div bind:this={root} class={['variant-selector', `variant-selector--presentation-${variant_presentation}`, !own('legend') && 'variant-selector--index', so_o?.root, className]} id={so_id}>
+<div bind:this={root} class={['variant-selector', `variant-selector--presentation-${variant_presentation}`, 'variant-selector--index', so_o?.root, className]} id={so_id}>
 	{#if shop}
 		<ShopOptions presentation={variant_presentation} groupClass={so_o?.group} legendClass={so_o?.legend} optionClass={so_o?.option} swatchClass={so_o?.swatch} />
 	{:else}
@@ -121,9 +121,8 @@
 	 * which move over to make room for it, a medium space between. The runtime lays each option out as a column its
 	 * rules keep, and a fieldset's legend is no item of it, so the rail is drawn out of the flow: each option keeps the
 	 * height of three lines of the name's type, the value chosen wraps under the name, and a dropdown keeps to the room
-	 * left beside the rail. An Option name with its own style can be any size, so it keeps the name above its values
-	 * instead, and so, for every option at once, does a selector where any name and one of its values would run past
-	 * the option (measured in the script). Logical
+	 * left beside the rail. A selector where any name and one of its values would run past the option (measured in the
+	 * script, with an Option name in its own style as it is drawn) sets every name above its values instead. Logical
 	 * sides, so a right-to-left page mirrors it.
 	 */
 	@container (min-width: 26rem) {

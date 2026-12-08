@@ -259,6 +259,11 @@
 			margin-block-end: 0;
 			margin-inline-start: var(--so-space-xl);
 		}
+		/* The initials' own rule above weighs more than the shared one (it carries the component's scope), so they move
+		   to the signature's rows here too. The runtime's portrait keeps the shared rule. */
+		.testimonial__initials {
+			grid-row: 2 / 4;
+		}
 		.testimonial__name,
 		.testimonial__role {
 			grid-column: 3;

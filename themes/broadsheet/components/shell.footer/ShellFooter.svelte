@@ -283,8 +283,10 @@
 	/* Tablet: up to two groups sit in one row beside the name; three or more go under it, three to a row. A rule
 	 * parts a column from the one before it in its row, never from nothing. */
 	@media (min-width: 768px) and (max-width: 1023.98px) {
+		/* The end column a little wider: it is where the contact details go, and an address of 25 characters should keep
+		   to one line rather than break inside a word. */
 		.footer__inner {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr);
 		}
 		.footer__column {
 			padding-inline-start: var(--so-space-lg);

@@ -47,7 +47,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             '### What to do this weekend',
             'If a frost pocket is where you have put the fuchsias, the lemon verbena or anything else that sulks below freezing, lift them into pots and move them up the slope, or under the eaves of the house, before the next clear night.',
             'And if you are planning a hedge, think about where it stops. A hedge across the bottom of a slope makes a dam for cold air. Leave a gap at the lowest point and the cold will drain through it and away.',
-            'Next week: the wettest November in my notebooks, and what it has done to the soil.'
+            'Next week: the seed catalogs are in, and the three pages of each I read before anything else.'
           ]
         }),
         b.place('blog.posts', { collection: ISSUES, eyebrow: 'The archive', heading: 'Earlier letters', lead: '', count: 3, showCategories: false, showAuthor: false }, { variant: { layout: 'standard' } })
@@ -90,7 +90,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
         b.place('pricing.menu', {
           eyebrow: '',
           heading: 'Rates',
-          lead: 'Prices are in US dollars. Each includes the sponsor’s name at the top, a paragraph near the end and one link.',
+          lead: 'Prices are in US dollars. A Friday in the letter carries your name at the top, up to 80 words near the end and one link; the archive page carries your name and link for a calendar month.',
           items: [
             { category: 'In the letter', name: 'One Friday', price: '$250', description: 'Your name at the top and a paragraph of up to 80 words near the end, with one link.', tags: '' },
             { category: 'In the letter', name: 'A month of Fridays', price: '$900', description: 'Four or five letters in a row, with a different paragraph each week if you like.', tags: 'Booked a month ahead' },
@@ -113,7 +113,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
         b.place('cta.banner', {
           eyebrow: 'Booking',
           heading: 'Ask about a Friday',
-          lead: 'Write with the dates you have in mind and a line about what you do. I reply within a week.',
+          lead: 'Write with the Fridays or the month you have in mind and a line about what you do. I reply within a week.',
           primaryLabel: 'Email about a date',
           primaryLink: { type: 'email', target: 'sponsor@example.com' }
         })

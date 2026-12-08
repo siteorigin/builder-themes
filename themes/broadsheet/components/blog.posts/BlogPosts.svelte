@@ -16,10 +16,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Essays',
-		heading = 'Recently in the magazine',
+		eyebrow = 'Latest',
+		heading = 'Recently published',
 		headingLevel = 'h2',
-		lead = 'Long reads about the people who keep a city running, four issues a year, every one of them kept in the archive.',
+		lead = 'The newest pieces first, each with its writer and the day it was published.',
 		collection = '',
 		category = '',
 		tag = '',
@@ -70,11 +70,13 @@
 	const more = $derived(showReadMore && has(readMoreLabel));
 	// The compact index: rows with no standfirst under the headline, which a hairline parts where space alone would not.
 	const compact = $derived(indexed && !(showExcerpt && entries.some((item) => has(item.excerpt))));
+	// An index with no date to show keeps no empty dateline column: its rows start at the section's edge, under the heading.
+	const undated = $derived(indexed && !(showDate && entries.some((item) => has(item.dateLabel))));
 	const sizes = (first) => (first ? SIZES.lead : indexed ? SIZES.index : beside ? SIZES.side : SIZES[across]);
 </script>
 
 <section
-	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, compact && 'posts--compact', so_o?.root, className]}
+	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, compact && 'posts--compact', undated && 'posts--undated', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -96,6 +98,7 @@
 					{@const image = pictured && has(item.image)}
 					{@const dated = showDate && has(item.dateLabel)}
 					{@const authored = showAuthor && has(item.byline)}
+					{@const cue = more && has(item.title)}
 					<li class={['posts__item', first && 'posts__item--lead']}>
 						<article
 							class={[
@@ -104,7 +107,7 @@
 								image && 'posts__card--pictured',
 								image && beside && 'posts__card--side',
 								image && variant_layout === 'alternating' && index % 2 === 1 && 'posts__card--flip',
-								more && 'posts__card--more',
+								cue && 'posts__card--more',
 								so_o?.card
 							]}
 						>
@@ -126,7 +129,7 @@
 									</p>
 								{/if}
 								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-								{#if more}<span class={['posts__more', so_o?.cardReadMore]} aria-hidden="true">{readMoreLabel}</span>{/if}
+								{#if cue}<span class={['posts__more', so_o?.cardReadMore]} aria-hidden="true">{readMoreLabel}</span>{/if}
 							</div>
 						</article>
 					</li>
@@ -215,7 +218,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		gap: var(--so-space-md);
+		gap: var(--so-space-sm);
 		height: 100%;
 	}
 	.posts__media {
@@ -299,12 +302,22 @@
 		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
+	/* The lead's standfirst is the italic lead at every width, so it reads as a standfirst on a phone too. Set after the
+	   shared excerpt so its metrics win at the same weight. */
+	.posts__text:where(.posts__card--lead *) {
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		font-style: italic;
+	}
 	/* The byline in full ink and the date quieter beside it, both small capitals in the label face, under the standfirst. */
 	.posts__meta {
 		order: 3;
 		display: flex;
 		flex-wrap: wrap;
-		column-gap: var(--so-space-md);
+		gap: var(--so-space-2xs) var(--so-space-sm);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -379,18 +392,45 @@
 		padding-block-end: var(--so-space-2xl);
 	}
 
+	/* The index on a phone or in a narrow slot: the dateline leads each row, over its headline, as it heads the row's
+	   start column on a wider page, and the rows sit a little closer so they scan by date. */
+	@container posts (max-width: 679.98px) {
+		.posts__list:where(.posts--layout-standard *, .posts--layout-text *):where(:not(.posts--compact *)) {
+			row-gap: var(--so-space-xl);
+		}
+		/* Grid and Featured first stack their entries a step closer, as a group; the lead keeps the full space after it. */
+		.posts__list:where(.posts--layout-grid *, .posts--layout-featured *) {
+			row-gap: var(--so-space-xl);
+		}
+		.posts__item--lead:where(:not(:last-child)) {
+			padding-block-end: calc(var(--so-space-2xl) - var(--so-space-xl));
+		}
+		:where(.posts--layout-standard, .posts--layout-text) .posts__meta {
+			display: contents;
+		}
+		:where(.posts--layout-standard, .posts--layout-text) .posts__date {
+			order: -1;
+			margin-block-end: var(--so-space-xs);
+		}
+		:where(.posts--layout-standard, .posts--layout-text) .posts__byline {
+			order: 3;
+			margin-block-start: var(--so-space-sm);
+		}
+	}
+
 	/*
 	 * Measured against the section's own width, at about the widths a section across the page has on a 768, 1024 and
 	 * 1280 px screen. Below the first, every layout is one column, each picture above its text.
 	 */
 	@container posts (min-width: 680px) {
 		/* Columns of type: each entry carries a column rule halfway across the gutter before it, and the list clips the
-		 * rule the first entry of each row would draw past the start edge, so the rules follow the columns at any count. */
+		 * rule the first entry of each row would draw past the start edge, so the rules follow the columns at any count.
+		 * The clip leaves room for a headline's focus ring, which its touch-size box carries past the list's edge. */
 		.posts__list:where(.posts--layout-grid *, .posts--layout-featured *) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			column-gap: var(--posts-gutter);
 			overflow: clip;
-			overflow-clip-margin: var(--so-space-xs);
+			overflow-clip-margin: var(--so-space-md);
 		}
 		.posts__item:where(.posts--layout-grid *, .posts--layout-featured *)::before {
 			content: '';
@@ -466,6 +506,31 @@
 		:where(.posts--layout-standard, .posts--layout-text) .posts__more {
 			grid-area: 5 / 2;
 		}
+		/* With no date in the list the rail goes: the entry takes the start track, its picture still at the end. */
+		.posts__card:where(.posts--undated *) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.posts__card:where(.posts--undated *):where(.posts__card--pictured) {
+			grid-template-columns: minmax(0, 38rem) minmax(0, 14rem);
+		}
+		:where(.posts--undated) .posts__media {
+			grid-area: 1 / 2 / span 5;
+		}
+		:where(.posts--undated) .posts__category {
+			grid-area: 1 / 1;
+		}
+		:where(.posts--undated .posts__body) :global(.posts__title) {
+			grid-area: 2 / 1;
+		}
+		:where(.posts--undated) .posts__text {
+			grid-area: 3 / 1;
+		}
+		:where(.posts--undated) .posts__byline {
+			grid-area: 4 / 1;
+		}
+		:where(.posts--undated) .posts__more {
+			grid-area: 5 / 1;
+		}
 
 		/* Image left, Image right and Alternating: the picture beside the text, two parts to three. */
 		.posts__card--side {
@@ -486,6 +551,14 @@
 			grid-area: 1 / 1;
 		}
 	}
+	/* Two tracks on a tablet: an entry left alone on the last row takes the row, its text still on the reading measure,
+	   rather than standing beside an empty track. (A grid of two columns the author chose keeps its pairs at every width.) */
+	@container posts (min-width: 680px) and (max-width: 899.98px) {
+		.posts__item:where(.posts--layout-grid *):where(:last-child:nth-child(odd)),
+		.posts__item:where(.posts--layout-featured *):where(:last-child:nth-child(even):not(:first-child)) {
+			grid-column: 1 / -1;
+		}
+	}
 	@container posts (min-width: 900px) {
 		.posts__list:where(.posts--layout-grid *, .posts--layout-featured *):where(:not(.posts__list--columns-2)) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -493,7 +566,7 @@
 		.posts__list:where(.posts--layout-masonry *):where(:not(.posts__list--columns-2)) {
 			column-count: 3;
 		}
-		/* The lead's headline steps up to a page title, its standfirst to the italic lead. */
+		/* The lead's headline steps up to a page title. */
 		:where(.posts__card--lead) :global(.posts__title) {
 			max-width: 18em;
 			font-family: var(--so-text-h1-family);
@@ -502,14 +575,6 @@
 			font-weight: var(--so-text-h1-weight);
 			letter-spacing: var(--so-text-h1-tracking);
 			text-transform: var(--so-text-h1-transform, none);
-		}
-		:where(.posts__card--lead) .posts__text {
-			margin-block-start: var(--so-space-sm);
-			font-family: var(--so-text-lead-family);
-			font-size: var(--so-text-lead-size);
-			line-height: var(--so-text-lead-line-height);
-			font-weight: var(--so-text-lead-weight);
-			font-style: italic;
 		}
 	}
 	@container posts (min-width: 1100px) {
@@ -521,15 +586,16 @@
 		}
 	}
 
-	/* The headline is a fingertip tall however short it is (WCAG 2.5.5's 44 px) where a finger is likely. */
+	/* The headline is a fingertip tall however short it is (WCAG 2.5.5's 44 px) where a finger is likely: its box grows
+	   into the space around it and gives that space back, so a one-line headline sits as close to its date and
+	   standfirst as two lines do. */
 	:where(.posts__body) :global(a.posts__title) {
 		min-block-size: 24px;
 	}
 	@media (any-pointer: coarse) {
 		:where(.posts__body) :global(a.posts__title) {
-			display: block;
-			min-block-size: 44px;
-			align-content: center;
+			padding-block: max(0px, calc((44px - 1lh) / 2));
+			margin-block: min(0px, calc((1lh - 44px) / 2));
 		}
 	}
 	/*

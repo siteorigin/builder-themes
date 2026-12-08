@@ -15,7 +15,7 @@
 	 * keyboard goes (Clear all) or can no longer be used (a value that empties), focus moves on to the next value that
 	 * can, else the sort in use, else the controls as a whole.
 	 */
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import ShopHint from '../runtime/ShopHint.svelte';
 	import { gridAround } from '../runtime/shop.svelte.js';
 	import { fill, visitorText } from '../runtime/visitor-text.js';
@@ -148,18 +148,39 @@
 		if (root && typeof ResizeObserver !== 'undefined') return followSort(root);
 	});
 	/**
-	 * The price fields' own text, emptied with everything else. Each follows its end of the range in use, read as text,
-	 * so it is set again only when that end changes, never by another filter changing.
+	 * The price fields' own text, emptied with everything else. Each follows its end of the range in use, set again only
+	 * when that end changes, never by another filter changing. What the visitor typed stays as they wrote it (12,50 is not
+	 * turned into 12.5) while it reads as the end now in use; an end that comes some other way, as going back to an
+	 * earlier page, is written as the page's language writes a number, without grouping, when that reads back the same,
+	 * and in plain digits when it would not.
 	 */
-	const appliedLow = $derived(range?.min === undefined ? '' : String(range.min));
-	const appliedHigh = $derived(range?.max === undefined ? '' : String(range.max));
+	const appliedLow = $derived(range?.min);
+	const appliedHigh = $derived(range?.max);
+	const lang = (typeof document !== 'undefined' && document.documentElement.lang) || undefined;
+	function written(n) {
+		if (n === undefined) return '';
+		// A language whose numerals the field cannot read back (a numbering system without decimal digits) gets the plain
+		// digits instead, so the end it shows can be applied again.
+		try {
+			const text = new Intl.NumberFormat(lang, { useGrouping: false, maximumFractionDigits: 20 }).format(n);
+			return read(text) === n ? text : String(n);
+		} catch {
+			return String(n);
+		}
+	}
 	let low = $state('');
 	let high = $state('');
 	$effect(() => {
-		low = appliedLow;
+		const n = appliedLow;
+		untrack(() => {
+			if (read(low) !== n) low = written(n);
+		});
 	});
 	$effect(() => {
-		high = appliedHigh;
+		const n = appliedHigh;
+		untrack(() => {
+			if (read(high) !== n) high = written(n);
+		});
 	});
 	function clearAll(event) {
 		hold(event);

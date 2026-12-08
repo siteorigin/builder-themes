@@ -173,6 +173,11 @@
 			text-underline-offset: 0.2em;
 		}
 	}
+	/* Pressed: the deeper ink (or the ground's own on a dark or brand ground) and a heavier underline; the row stays put. */
+	.download__title:where(:global(a:active) > *) {
+		color: var(--so-surface-ink-hover, var(--so-color-brand-strong));
+		text-decoration-thickness: 2px;
+	}
 	.download__tile {
 		margin: 0;
 		font-family: var(--so-text-eyebrow-family);

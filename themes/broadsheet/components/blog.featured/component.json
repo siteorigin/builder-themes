@@ -28,13 +28,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Issue 14, published 4 December",
+			"default": "Featured reading",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "In this issue"
+			"default": "Editor’s note"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -71,7 +71,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Six essays on the crossings that hold a city together: its bridges, its river at night and the reading rooms that stay open late. The editor’s pick leads; “Nine Bridges” and “Reading Rooms” follow inside.",
+			"default": "One piece we chose for new readers, to give a fair sense of what we publish and a good place to start.",
 			"multiline": true,
 			"sampleDefault": true
 		},

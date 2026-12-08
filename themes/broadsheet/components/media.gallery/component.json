@@ -61,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Daniel Reyes photographed the crew who rebuilt the bridge’s east span between midnight and six, while the city slept and the buses waited at the barrier.",
+			"default": "Mara Lindqvist photographed the crew who rebuilt the bridge’s east span between midnight and six, while the city slept and the buses waited at the barrier.",
 			"sampleDefault": true,
 			"multiline": true
 		},
