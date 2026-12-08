@@ -212,7 +212,8 @@
 	   take. Until then each keeps a row of its own, however narrow a span makes it. */
 	@media (min-width: 768px) {
 		.media__inner {
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			--media-columns: max(2, var(--so-grid-columns));
+			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		.media__content,
@@ -241,11 +242,11 @@
 	/* From desktop the picture takes seven twelfths of the site's columns, first unless the layout puts it last, and the
 	   copy the rest, a grid gutter apart, so both edges fall on the page's grid lines. The first column's share is
 	   rounded to whole columns, never all of them, and the second starts on the line after it, so on any column count
-	   the two fill one row (on a single column, they stack). */
+	   the two fill one row (a one-column site splits in halves). */
 	@media (min-width: 1024px) {
 		.media__inner {
 			--media-share: 7;
-			--media-line: calc(min(var(--so-grid-columns), max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * var(--media-share) / 12)) + 1));
+			--media-line: calc(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-share) / 12)) + 1);
 		}
 		:where(.media--layout-media-end) .media__inner {
 			--media-share: 5;
