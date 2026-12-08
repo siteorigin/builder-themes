@@ -173,14 +173,16 @@
     },
     "overrides": {
       "content": {
-        "base": {
+        "desktop": {
           "columnSpan": "4"
         }
       },
       "figure": {
         "base": {
-          "columnSpan": "8",
           "aspectRatio": "16/9"
+        },
+        "desktop": {
+          "columnSpan": "8"
         }
       }
     }
