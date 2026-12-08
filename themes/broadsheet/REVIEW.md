@@ -1,0 +1,166 @@
+# Broadsheet: review
+
+The theme's design decisions and the author's notes, gate by gate, with what the run made of them
+(`.claude/skills/new-theme/references/owner-review.md`). The Decisions section is pasted into every design review's
+brief for this theme.
+
+## Decisions
+
+An index: each decision lives in the code it governs (a token, a comment beside the component or stylesheet) and in
+its check. The first come from the usage map at Gate A2, later ones from the author's notes. Each keeps its ID for
+good; a changed decision is edited in place with the round that changed it.
+
+All of these are **proposed** at Gates A1 and A2 (reopened 2026-12-08 by rounds 1 to 4) and applied to nothing yet:
+"Where it lives" is where each will go once the author approves it. D1 to D10 and D17 are the usage map (A2); D11 is
+the map's Composition line and changes the brief (A1 and A2); D12 to D16 change the brief (A1), with their values in
+the map. Ranges come from reference synthesis (`owner-review.md`, step 4) on a **pool of 33 sites chosen for their fit
+to this brief** (the product is writing; type-led; serif text; a publication's shell; paper surfaces; one colour),
+each probed live and scored, 21 publications and 12 one-writer sites, found by name and checked by eye, not by
+library search. Each value was measured on the page in those sites that carries the role, at 1280 and 390, after
+fonts load. Counts below are of pool sites only; six structure-only sites (near misses on face or colour) are named
+apart where they add a layout, and never counted in a value. Every value is decided by that synthesis, or by the brief where the brief's character puts it outside the range (D2's
+one hairline), with the reason given. An earlier sample chosen by page type alone is superseded. Pages, addresses and images stay in the run's
+working notes. Every check below runs at 360, 768 and 1280.
+
+| ID | Decision: role, value, what the reader gains | From | Synthesis (the pool) | Where it lives | Check |
+|---|---|---|---|---|---|
+| D1 | **Rhythm, three tiers.** Items within a section and an opening to its content are `space.2xl` apart; section to section is `space.section`; the one major break, after the page's lead, is `space.section` × 1.5. Each gap is made by one of them and measured from the type, so the reader feels three distances and no fourth | A2 (approved 2026-12-07, brief), restated for the map | DESIGN.md §3.3. Section gaps on pool fronts at 1280: 46 to 106 px (9 sites); ours, 98, sits in the upper part, as the brief's unhurried rhythm asks | `tokens.ts` space tokens; `BRIEF.md` Alignment and rhythm | `measure.mjs` on every kit page and the showcase at 360, 768 and 1280 names the rule behind each gap: every gap between bands made by one tier; the gaps from the type checked with the run's glyph profile by review at Gate B until a repo check measures them |
+| D2 | **Rhythm, the masthead.** The section row hangs close under its hairline's line and well clear of the nameplate: `space.xl` from the nameplate's glyphs to the row's glyphs, `space.sm` from the row's glyphs to the hairline, so the row and its rule read as one band under the name. One hairline, under the row: the pool puts the row between two on 7 of 9, but the brief's character asks for one rule under the masthead and no second line above the row | round 1, 1.1 | 9 pool mastheads with a row, 1280, by glyphs: name to row 14 to 99 (median 44); row to hairline 8 to 29 (median 13.5, 8 sites; palladium has no rule); the first about 2.6 times the second. The row sits between two hairlines on 7 of 9. 390: the row becomes a menu button | `ShellHeader.svelte` | `profile.mjs header` (the run's glyph profile, to become a repo script at Gate B) on every kit and the showcase at 768 and 1280: both glyph gaps within 3 px of their tokens |
+| D3 | **Rhythm, closed bands and the footer.** A band a ground change closes has the same space on both sides of its words: a toned intro has `space.section` below as above, so it reads as one even block. The footer's small print is its last row, under one hairline: from the glyphs, `space.2xl` from the columns to the hairline, `space.lg` from the hairline to the copyright, `space.2xl` from the copyright to the page's end | round 1, 1.13; round 2, 2.2 | 9 pool footers whose copyright is the last row, 1280: columns to copyright 30 to 109 px (median 64), copyright to the end 19 to 103 (median 37), a hairline over the copyright on about half. Ours: 81 and 56, inside both. Against each site's own section gap the pool runs 1.3× and 0.63×; ours 0.82× and 0.57×, because our section gap is larger than theirs | `IntroPage.svelte`; `ShellFooter.svelte` | `band.mjs` (glyph profile of a band) on every kit page with a toned band at 768 and 1280: above over below 0.9 to 1.1 by glyphs; `profile.mjs footer` on every kit and the showcase: the three glyph gaps within 3 px of their tokens |
+| D4 | **Measure, by role.** One reading measure, `container.reading` 40rem (640 px), holds running text that stands alone: article prose (about 76 characters on a median line of `text.body` at 20 px, with D8), a standfirst or section lead (about 60 of `text.lead`), a form and an FAQ's answers. It is 0.54 of the container at 1280, inside the 0.44 to 0.74 of pool sites whose article column sits in a wider container. A heading in an opening follows D5. Text in a grid (a feature's copy, a bio, an index entry) takes its column; a title in a list runs 14 to 50 characters a line there; a caption takes its figure's width at `text.small`, except `content.media`'s rail caption, which takes the rail (the brief's move: apparatus beside a wide figure). No component sets a narrower cap of its own, so the page does not step wide, narrow, wide, narrow. On a phone each fills the column less the gutter. DESIGN.md caps paragraphs at 70 characters; Broadsheet departs for article prose because 21 of 27 pool sites set it longer and the median is 75 (siteorigin/builder-themes#102 proposes the rule by role) | round 1, 1.2, 1.5, 1.6, 1.7 | 27 pool articles, 1280: a median line holds 61 to 97 characters (median 75; 70 or under on 6: inference 61, knight 64, openphil 68, newsprint 69, practical and semafor 70); column 563 to 895 px (median 664); body 16 to 24 px (median 20). On 17 the column sits in a wider container at 0.44 to 0.74 of it (median 0.61), shared with the headline and figures, centred or pushed over by a rail; on 6 the page is one column and the container is the column (0.94 to 1.31); on 4 (fence, larb, lrb, thefp) the container was not read. Newsreader is narrow: 76 characters at 18 px is 578 px (0.48), so the body goes to 20 px (D8). 390: 37 to 56 characters (median 46), gutter 10 to 28 (median 18), and lawliberty's 40. Standfirsts 36 to 104 characters (median 59). Sign-up forms 310 to 770 px, and niemanlab's 1144, a band the container's width (median 515 of 15); FAQ 680 to 703 (2 sites). Index titles 14 to 50 (median 28). Captions 9 to 18 px (median 14) | `tokens.ts` `container.reading`; every component's text cap | `measure.mjs` widths at 360, 768 and 1280 on every kit page and the showcase: standalone running text at `container.reading`, grid text at its column, no narrower cap. Characters on a median line held by review at Gate B with the run's `span.mjs` count on a sample of each role, until a repo check counts them |
+| D5 | **Pairing.** In a stacked opening, where the standfirst sits under the heading on one axis (`hero.centered`, `hero.screenshot`'s opening column, `intro.page`, a section's opening), the heading is no wider than 1.2 times the standfirst's measure (48rem over a 40rem standfirst), so the eye drops from the heading straight into the text under it. `hero.split` is not a stacked opening: its headline spans the spread over a 2:1 grid, and the rule does not apply | round 1, 1.2 | 10 pool heroes with a standfirst, 1280: heading over standfirst width 0.53 to 1.19 (median 0.89); the two near one width on 8. The cap, 1.2, is the pool's widest | `HeroCentered.svelte`, `HeroScreenshot.svelte`, `IntroPage.svelte`, every section opening | `measure.mjs` widths at 768 and 1280 on every kit home and the showcase's stacked openings: heading over standfirst at most 1.2 |
+| D6 | **Type, the display size.** `text.display` tops out at 72 px at 1280, so a statement headline leads without filling the frame | round 1, 1.2, 1.3 | pool statement heroes 28 to 80 px (median 41, 6 sites), lead stories 30 to 72 (median 40, 14); DESIGN.md §3.1 48 to 72. 72 is the brief's "largest display size" for a statement, inside the range | `tokens.ts` `text.display` | `measure.mjs` type at 1280: display at most 72 |
+| D7 | **Type, labels.** `text.eyebrow` owns the tracked-capital labels: kickers, categories, bylines and datelines, a stat's unit. It is 14 px. In an opening (a section front, an article head, a section's one label) the heading stands 3 (`text.h2`) to 4.3 (`text.h1`) times its label, so the label reads at a glance. DESIGN.md §3.1 says 12 to 13: Broadsheet departs because the pool sits higher | round 1, 1.3, 1.9 | 23 pool article heads, 1280: labels 10.8 to 22 px (median 14), heading over label 1.6 to 5.3 (median 2.9), and fence's 8.1 (a 113 px display title over a 14 px label); index-item labels 10 to 16 (median 13) | `tokens.ts` `text.eyebrow` | `measure.mjs` type: every label 14 px; in each opening, heading over its label 2.3 to 4.9 (an index entry's title over its meta line is not an opening and is not held to it) |
+| D8 | **Type, running sentences.** `text.body` is 20 px Newsreader. A sentence the reader reads (an article, a card's excerpt, a feature's copy, a bio, a stat's context) is `text.body` in `color.text`; `text.small` in `color.muted` is for the small print: roles, captions, source notes, the copyright. Dates and bylines are labels (D7). So the reading face reads at the size comparable publications set it | round 1, 1.4, 1.8, 1.9; round 2, 2.3 | pool article body 16 to 24 px (median 20, 10 sites at exactly 20); teasers 13.9 to 20.8 (median 17), serif on 11 of 17, in the title's colour on 10 of 16; bios 13 to 20 (median 16, 7 sites) | `tokens.ts` `text.body`; `BlogPosts.svelte`, `FeaturesGrid.svelte`, `FeaturesBento.svelte`, `BlogFeatured.svelte`, `ContentPages.svelte`, `BlockFeature.svelte`, `BlockDownload.svelte`, `PricingPlans.svelte`, `PricingToggle.svelte`, `StatsRow.svelte`, `TeamGrid.svelte` | `measure.mjs` type: body 20 px; no sentence over 40 characters in `text.small`; review |
+| D9 | **Lines and edges.** The masthead, every section and the footer share `container.content`'s two edges and its gutter, so the page has one frame. Hairlines are drawn in four places: under the masthead, under a table's head, between rows of a compact index without standfirsts, and over the footer's small print. A column rule parts two columns of running text. An underline is for links in prose and the section row's current, hovered and pressed link; a heading that is a link answers the pointer in the brand red alone, never an underline, so a headline stays a headline | A2 (brief); round 2, 2.1 (the author's decision) | the author's decision; House taste | `base.css.ts`; each heading link; `container.content` in every section | the masthead's, each section's and the footer's `container.content` box at 768 and 1280 read in the browser (held by review until a repo check reads them): one pair of edges; hover every heading link on every kit page and the showcase: no underline |
+| D10 | **Edges, a field and its button.** A field and its button in one row are one object with one edge: the button a solid fill flush against or inside the field's edge, the two one height, never a fainter edge meeting a stronger one. A form not connected yet keeps that shape and says so in words above it | round 4, 4.3 | 19 pool forms, 1280: a row with a 3 to 20 px gap on 10, joined flush on 5, stacked on 3; filled buttons on 13; no filled button beside a heavier field; one height on 12. Joined is the brief's "one object"; at 390 joined forms stay joined | `BlockSignup.svelte`, `SiteSearch.svelte`, `base.css.ts` form hooks | review on every kit's sign-up and search at 360 and 1280, at rest, focused and not connected |
+| D11 | **Composition, a front page** (A1 and A2). Read top to bottom: the masthead, then the page's one lead, then the major break. The lead is one of three: a statement hero (centred, no kicker), after which the section is an index whose newest entry is no larger than the section's heading (`text.h3` entries under a `text.h2` heading) and carries its category in its meta line; a lead story as the first section, carrying its section label, with more stories after it on the same ground; or, on a newsletter, the sign-up as the hero (the title, the standfirst and the field, one opening), followed by the issues as a dated index (the author's decision: the Builder's collection list keeps it current, where a whole issue on Home would need pasting by hand each week). Each later section opens once, with one line (a label or a heading), centred on the masthead's axis, and its entries start on their columns' edges. A section front (`intro.page`'s kicker, title and standfirst) is an inner page's lead, not a section's opening, and keeps its three parts. Runs of entries stay on the page's ground; the soft ground marks one section of another kind (how the work is done, a closing notice or sign-up); the dark ground is the footer's. On a phone, one start edge | round 3, 3.2; round 4, 4.1 | 30 pool fronts at 1280 (one per site; a site can show two kinds): story-led 22, statement-led 6, a sign-up lead on 3 (craigmod, on his home and his newsletter page; tangle; benkuhn, inline in his statement), and burkeman's sign-up is his second section. After a lead story, more stories with no section opening on 12 of 16. One line per opening on all 22 fronts that have openings; no kicker over a section heading anywhere. Openings centred on 7, start 12, mixed 3; under a centred nameplate centred 6, start 4, mixed 2. The ground changes for a section of another kind on 11. After a sign-up lead, an index or archive of entries on 3 of 4 pages (craigmod's newsletter page, tangle, benkuhn; craigmod's home follows with a book), and after burkeman's a list of selected posts; the whole latest issue on none; one structure-only newsletter does the same | `BRIEF.md` "How a front page is built"; `BlogPosts.svelte`, every section opening; the kits' home pages | read every kit home top to bottom as ground, alignment and heading size at 360, 768 and 1280, against this line |
+| D12 | **A statement hero carries no kicker**: the masthead already names the publication, so the headline leads alone. A lead story, an article head and a section front keep their label | round 1, 1.3 | pool: statement heroes, a kicker on 0 of 6; lead stories, a section label on 7 of 10 | `BRIEF.md` hero move; the kits' home heroes | review |
+| D13 | **The masthead's nameplate row is balanced** (A1, its composition; A2, its styling): the nameplate centred, a start side and an end side on the container's edges, each centred on the nameplate's height and of matched weight. Start: search and one quiet text link. End: one quiet text link, then the primary action as a filled button. On a phone the row keeps the nameplate, the menu button and the action | round 1, 1.12; round 3, 3.1 | 16 pool mastheads with a centred nameplate: items on both sides on 11, one side on 2, none on 3; a filled action at the end on 8, each beside a quieter link or icon (the synthesis's §4 lists each site's sides); menu or search at the start on 7 of the 11. The author: a button alone in a corner is not the pattern; the sides balance | `BRIEF.md` shell move; `ShellHeader.svelte` | a pixel profile of each side at 1280: the two sides' ink within 20% of each other, both centred on the nameplate within 3 px; hover and press the action; review |
+| D14 | **Names without logos are a list**: one name a line, in columns, upright in the body face, grouped under a small heading where they group, so each reads as one place, not a run of marks | round 1, 1.10 | one pool site has a stockist list: two columns of plain names and towns at body size under italic region heads (fewer than 8; the earlier sample also set them as lists) | `BRIEF.md` logos move; `LogosStrip.svelte` | review at 360 and 1280 |
+| D15 | **A quote in an article stays in its column.** A quotation in the text (`content.text`'s blockquote) is an extract: `text.body`, indented `space.lg` from the start edge, one body line above and below. A pull quote (`content.pullquote`) is `text.h3` in italic, its hanging mark may sit in the margin, its words do not. The margin note is withdrawn: the Builder's rich text has no aside, so a margin note is always a quote moved out of its text | round 1, 1.11 | 5 pool articles with quotes (fewer than 8): in the column on 5 of 5, none in the margin; extracts at 0.9 to 1.0 of the body, indented 22 to 27 px (one at 50), 24 to 32 above and below; the one pull quote 1.5× the body (1.38 at 390). Two structure-only sites agree. Ours: `text.h3` over 20 px body is 1.16×, under the one pull quote; Newsreader italic at 23.2 carries it, and Gate B looks at it on the essay | `BRIEF.md` content moves and review kit; `ContentText.svelte`, `ContentPullquote.svelte` | `measure.mjs` on the review kit's essay at 768 and 1280: quotes inside the column, extract size and indent on the tokens |
+| D16 | **An item in a column of type carries one mark, its number**; the item's icon is not drawn, so a number is not doubled by a picture of the same item | round 4, 4.2 | pool: numbered runs on 6 sites, all numerals alone; no number with an icon anywhere | `BRIEF.md` features move; `FeaturesGrid.svelte` | review |
+| D17 | **The buttons stay as they are**: the core buttons keep their shape, size and type (`text.button`, tracked capitals) | round 1, 1.15 | the author's decision | `base.css.ts` `.so-btn` | none: retained |
+
+## Round 1: Gate B, 2026-12-08, 04a6fb3
+
+Seen on the component showcase and the three kits (review, newsletter, institute) at desktop width.
+
+### Notes
+
+- **1.1** The gap between the masthead's section links and the hairline under them looks out of place in the page's
+  rhythm. Where does it come from? (institute, showcase)
+- **1.2** The hero heading runs about three quarters of the content width while the standfirst under it is held to
+  464 px. The author has not seen a wide heading over a narrow standfirst on well-made sites. (every kit, showcase)
+- **1.3** The hero's 12 px label sits over an 84 px heading: the step between them needs checking. What does a label do
+  above a heading that size? If one is kept, it should be larger. (showcase, newsletter, institute)
+- **1.4** The body copy in the feature cards ("Most riders after midnight…") reads too small. (institute)
+- **1.5** Content held to 464 px (the email sign-up, the issues list, feature copy) alternates with wide blocks down the
+  page: wide, narrow, wide, narrow. How was 464 chosen? (institute, review)
+- **1.6** The FAQ's width, raised in an earlier round, is still wrong. (showcase)
+- **1.7** How were the widths of the masthead section's heading and the text under it set? (showcase)
+- **1.8** The team bios, 14 px in Libre Franklin, read as too small. (showcase)
+- **1.9** In the stats, "by the numbers", "Four a year since the autumn of 2023" and "Issue 15" under it are too
+  small. (showcase)
+- **1.10** The stockists, bookshop names in italics across a wide space, read as a list forced into a quote. (showcase)
+- **1.11** In issue 118, the right-aligned "Mine is the corner of the compost bins" sits all the way on the right. A
+  quote set like that is strange. (newsletter)
+- **1.12** A button in a centred masthead is unusual; how do other sites build it? (institute)
+- **1.13** The footer's spacing is wrong apart from its top padding: the space above and below the copyright line is
+  cramped against the rest of the page's rhythm. The showcase's footer is the worst; the review's is better, though
+  the space above and below its copyright is still in question. (every kit, showcase)
+- **1.14** The feature cards use the same icon every time. Fine as long as users are never shown it. (showcase)
+- **1.15** The buttons are fine.
+
+The author also asked where notes like these belong in the process and how they reach the design as structured,
+token-level decisions: this document and `owner-review.md` are the answer.
+
+### Findings
+
+Measured at `04a6fb3` at 1280 with `measure.mjs` (element boxes; the run's `m-*-1280.txt` and `home-*-1280.txt`) and
+`profile.mjs` (the run's `evidence/profile-*-1280.txt`), which reports each gap three ways: between element boxes,
+between line boxes (a Range over the text) and between inked glyphs (a pixel scan). "From the type" means glyphs.
+Kits: review, newsletter, institute; the showcase is Broadsheet's component showcase. "Change" is what each decision
+will do once approved; nothing is applied yet.
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 1.1 | Gap under the masthead's links | name to links: glyphs 48, line boxes 20, boxes 0; links to hairline: glyphs 21 to 23, line boxes 5, boxes 1 (every kit; the showcase 14 by glyphs, its current link's underline) | `.so-header__brand` padding-end `space.md`, `.so-header__list` padding `space.2xs`, and each link's 44 px touch box; no rhythm role sets either gap | Rhythm | A2 | D2 | name to links `space.xl`, links to hairline `space.sm`, by glyphs | 48, 21 to 23 → 36, 12 (pending) |
+| 1.2 | Wide heading over a narrow standfirst | standfirst 464 px at 23.2 px under the heading at 84 px: newsletter and institute (centred) 1193 px, 0.39; showcase (`start` layout) 1193 px, 0.39; review (centred, one word, "Crossings") 368 px, standfirst wider | centred `.hero__heading` max-width 22em (1848 px), `start` layout 20em (1680 px), neither binding at 1280, so the container (1193) sets it; `.hero__lead` `min(container.reading, 54ch)`, 464 | Measure, Pairing | A2 | D4, D5, D6 | `container.reading` 40rem; hero heading at most 1.2 times the standfirst; display at most 72 px | heading over standfirst 2.6 → at most 1.2 (pending) |
+| 1.3 | 12 px label over an 84 px heading | `text.eyebrow` 12 px over `text.display` 84 px: 7 to 1 (every kit's hero) | `.hero__eyebrow` uses `text.eyebrow`; the kits fill it | Type, Purpose | A1, A2 | D7, D12 | no kicker on a front page's hero; labels 14 px elsewhere | 7 to 1 → no label; 3 to 4.3 to 1 where labels stay (pending) |
+| 1.4 | Feature card copy too small | 18 px Newsreader in `color.muted`, 6.6 to 1 against the page, where body text runs at 16 to 1 (institute home, showcase) | `.features__text`, `.posts__text` and other body-size sentences use `color.muted` | Type | A2 | D8 | body-size sentences in `color.text`; `text.body` 20 px | 6.6 → 16 to 1; 18 → 20 px (pending) |
+| 1.5 | Wide, narrow, wide, narrow | `container.reading` 464 px holds the hero standfirst, section leads (41 to 51 characters at 23.2 px), feature copy, forms and prose (61 characters on a median line at 18 px, 67 at most) under headings 749 to 1193 px wide | `tokens.ts` `container.reading` 29rem, and component caps narrower still (`.so-form__heading` 464, `.so-form__lead` 455) | Measure | A2 | D4 | one reading measure, taken whole | 464 → 640 px (pending) |
+| 1.6 | FAQ width | answers 464 px inside a 492 px cap, questions at 23.2 px, in a 1193 px container (showcase pricing) | `.faq__answer` `min(container.reading, 34em)` plus the hanging Q | Measure | A2 | D4 | the FAQ's column follows the reading measure | 464 → 640 px (pending) |
+| 1.7 | Masthead section widths | heading 749 px at 41.6 px, lead 464 px (showcase proof) | `.team__heading` max-width 18em (749 px at `text.h2`); `.team__lead` `container.reading` | Measure, Pairing | A2 | D4, D5 | the lead on the reading measure | 0.62 → 0.85 (pending) |
+| 1.8 | Team bios too small | 14 px Libre Franklin 400 (showcase proof) | `.team__bio` uses `text.small` for running text | Type | A2 | D8 | `text.body` | 14 px sans → 20 px serif (pending) |
+| 1.9 | Stats text too small | "by the numbers" 12 px tracked capitals; "Four a year…" 18 px Newsreader in `color.text`; "Issue 15…" 14 px Libre Franklin in `color.muted`; the figures 41.6 px, `text.h2` (showcase proof) | `.stats__eyebrow` and `.stats__unit` `text.eyebrow`; `.stats__label` `text.body`; `.stats__context` and `.stats__note` `text.small` | Type | A2 | D7, D8 | the eyebrow and unit 14 px; the sentence label and the context `text.body` 20 px in `color.text`; the source note stays small print | eyebrow and unit 12 → 14; label 18 → 20; context 14 sans → 20 serif (pending) |
+| 1.10 | Stockists set as a quote | names as 18 px italic wordmarks run across the strip (showcase proof) | `logos.strip` draws a client without a logo as an italic wordmark | Purpose | A1 | D14 | a list in columns | italic run → columns of names (pending) |
+| 1.11 | Aside stranded at the far right | a quote set as a margin note in 14 px sans, right of the column, its end on the container's (newsletter home) | `content.text` moves each rich-text blockquote to the margin | Purpose, Structure | A1 | D15 | quotes stay in the column | margin note → in the column (pending) |
+| 1.12 | Button in a centred masthead | an outlined 12.8 px button level with the nameplate at the end (institute "Read the reports") | `shell.header` puts the call to action in the end ear on desktop | Structure | A1 | D13 | a balanced nameplate row: search and a quiet link at the start, a quiet link and the filled action at the end | a lone outlined button → balanced sides (pending) |
+| 1.13 | Footer spacing around the copyright | columns to hairline: glyphs 70 to 74, boxes 56; hairline to copyright: glyphs 20, boxes 16; copyright to the page's end: glyphs 26 to 29, boxes 24 (every kit and the showcase) | `.footer__imprint` margin-start `space.2xl`, padding-start `space.md`; the footer's padding-end `space.lg`; none measured from the type | Rhythm | A2 | D3 | by glyphs, `space.2xl`, `space.lg`, `space.2xl` | 70 to 74, 20, 26 to 29 → 56, 24, 56 (pending) |
+| 1.14 | One icon repeated | the showcase's feature cards draw one icon for every item | `features.grid` fixtures | none: the author accepts it while users never see it; 4.2 removes the icon beside a number | | D16 | | |
+| 1.15 | Buttons | | | none: retained | A2 | D17 | none | |
+
+## Round 2: Gate B, 2026-12-08, round 1's patches (now `park/broadsheet-rounds-1-3`)
+
+Seen on the institute kit at desktop width, on round 1's component patches, since parked. Traced again at `04a6fb3`.
+
+### Notes
+
+- **2.1** On the home page, the lead story's headline ("Rents near the port, 2016 to 2026") is underlined under the
+  pointer. A heading should not be underlined on hover, and no heading in the theme should be. (institute home)
+- **2.2** On the People page, the first band has less space below its text than above it; the two should be equal.
+  (institute, People)
+- **2.3** The cards are acceptable. (institute)
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 2.1 | Heading links underlined on hover | the same at `04a6fb3`: every plain link underlines under the pointer, headline links included | `base.css.ts` `.so-plain-link:hover` and `a.so-plain-link:active` | Lines | A2 | D9 | heading links answer in red alone | underline → none (pending) |
+| 2.2 | People page's first band uneven | glyphs 101 above, 62 below (0.61); line boxes 98, 62; boxes 98, 56 (institute People, 1280; `evidence/band-institute-people-1280.txt`) | `.intro` padding-block `space.section space.2xl` on its own ground | Rhythm | A2 | D3 | `space.section` below as above | 0.61 → 1 (pending) |
+| 2.3 | Cards acceptable | on the patch that set card copy in `color.text` | | none: supports D8 | | D8 | | |
+
+## Round 3: Gate B, 2026-12-08, rounds 1 and 2's patches (parked)
+
+Seen on the institute kit's home page at desktop width.
+
+### Notes
+
+- **3.1** The masthead's action ("Read the reports", then a link in the section row) is poor: under the pointer its
+  highlight has no space at its left and right, and the author disagrees with the underline it carries at rest.
+  (institute)
+- **3.2** The home page's composition does not work: a centred hero, then straight into a centred section opening
+  ("Reports", "Recently published"), then another centred heading under that, all on the same white ground. The author
+  has not seen well-made sites run a centred hero into a centred heading and another centred heading on one ground.
+  (institute home)
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 3.1 | The action's hover has no room; underlined at rest | on the patch: underlined at rest; under the pointer the secondary button's fill, tight to the letters | the patch set the action's padding to 0 and an underline; the fill is `base.css.ts` `.so-btn--secondary:hover` | Structure, Lines | A1 (its place), A2 (its styling), B (checked on the kits) | D13 | the action leaves the section row for the nameplate row's end side, a filled button beside a quiet link | (pending) |
+| 3.2 | Centred hero, centred section opening, centred lead headline, one ground | at `04a6fb3`: hero kicker 12 and heading 84 centred (1193 wide); section kicker 12 and heading 41.6 centred; the lead's kicker 12 and headline 60 centred; all on the page's ground (institute home, 1280) | `BRIEF.md` centres "section openings … and the lead essay"; the institute home places `blog.posts` in its `featured` layout under a statement hero, and the lead entry is `text.h1` | Structure, Type | A1, A2 | D11 | one opening per section; one lead per page; entries no larger than the section heading | three openings → one, then the index (pending) |
+
+## Round 4: Gate B, 2026-12-08, rounds 1 to 3's patches (parked)
+
+Seen on the institute kit's home page at desktop width, after round 3's patch put the section and the lead on the start
+edge.
+
+### Notes
+
+- **4.1** The hero still runs into headings with no change of ground to set them apart. Why is the section now on the
+  start edge? Why are there two labels and two headings one after the other ("Reports", "Recently published",
+  "Housing", "Rents near the port")? (institute home)
+- **4.2** Every item in "Every figure can be checked" has a tiny icon beside its number. Why pair a number with an icon?
+  The author knows of no site that does. (institute home)
+- **4.3** The newsletter sign-up's field has a hard border and the button beside it a faint one, and the two borders
+  meet. (institute home)
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 4.1 | Two openings stacked under the hero, no ground change; start edge questioned | at `04a6fb3`: as 3.2. The patch moved them to the start edge and kept both | as 3.2; aligning was the wrong fix: the stack of openings is the cause | Structure | A1, A2 | D11 | as 3.2; openings centred on the masthead's axis, one line each (the pool: centred is ordinary under a centred nameplate) | (pending) |
+| 4.2 | A number and an icon on every item | `.features__mark`: the number in red labels and a 1.125rem icon on one line (institute home, showcase) | `FeaturesGrid.svelte` draws `item.icon` beside the number; the institute kit fills the icons | Purpose | A1 | D16 | the number alone | number and icon → number (pending) |
+| 4.3 | Hard field edge meets a faint button edge | field edge `color.text` at 64%; the not-connected button fill `color.text` at 7%, edge at 14%; the two flush in one row (institute home; every kit's sign-up, none connected) | `BlockSignup.svelte` `.so-form__control` and `.so-form__send:where(:disabled)` | Lines and edges | A2, then B | D10 | one edge; the button keeps its fill when not connected, and the notice says why | 64% edge beside a 14% edge → one edge (pending) |

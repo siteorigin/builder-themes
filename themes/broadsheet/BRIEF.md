@@ -40,8 +40,8 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
   reads well at length. Libre Franklin (Fontsource, OFL, variable) for everything that labels: kickers, bylines,
   datelines, navigation, buttons, form labels, table heads, captions. Kickers and datelines are Libre Franklin
   semibold in small caps (`font-variant-caps: all-small-caps`) with +0.06em tracking. Headlines Newsreader 600 at
-  display size with -0.015em tracking; standfirsts Newsreader 400 italic one step below the heading. Body 18 px at
-  desktop on a 1.6 line height, a 64-character measure. Both are new to the Builder: they go into `fonts.ts` as pack
+  display size with -0.015em tracking; standfirsts Newsreader 400 italic one step below the heading. Body 20 px at
+  desktop on a 1.6 line height, about 76 characters a line (`REVIEW.md` D4, D8; decided at Gate A2 by the pool's median, was 18 px). Both are new to the Builder: they go into `fonts.ts` as pack
   font sources with their packages in `package.json`.
 - **Colour:** a cool off-white paper ground (`#f4f4f1`, never pure white, and cooler than Foundation's warm paper), ink
   text (`#17181a`, slightly cool), one brand red (`#b4231a`, a masthead red) for kickers, the active section, links
@@ -54,9 +54,9 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
   between rows of a compact index that has no standfirsts. Space separates everything else. No heavy rules, no
   cards, no tinted boxes. The desktop dropdown is the one floating surface and carries the one faint layered shadow;
   the phone menu is opaque and in flow.
-- **Alignment and rhythm:** a newspaper front: the masthead, section openings, the hero's deck, the lead essay and
-  the call to action are centred on the page's axis; the footer sits start-aligned on the same container edges; on a
-  phone everything shares one start edge. Vertical space comes in three tiers only: `space.2xl` between items and from
+- **Alignment and rhythm:** a newspaper front: the masthead, the hero, a section front and each section's one-line
+  opening are centred on the page's axis, and a section's entries start on their columns' edges; the footer sits
+  start-aligned on the same container edges; on a phone everything shares one start edge. Vertical space comes in three tiers only: `space.2xl` between items and from
   an introduction to its content, `space.section` between sections (never under 5.5rem), and `space.section` × 1.5
   as the one major break, after the hero.
 - **Shape:** square. Radii are 0 for buttons, fields, pictures and panels; `radius.pill` stays a true pill so other
@@ -72,18 +72,39 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
 - **Voice:** like a good editor: plain, specific, a little dry. Headline: "Long reads, short weeks". Button:
   "Subscribe for $6 a month" (the price in the label when there is one).
 
+## How a front page is built
+
+A front page has one lead, and every section opens once. Read top to bottom (`REVIEW.md` D11):
+
+- **The masthead, then the lead.** One of three: a statement hero (`hero.centered`: the headline, its standfirst and
+  the actions, centred on the page's ground, with no kicker, since the masthead already names the publication); no
+  hero, and the lead story itself as the first section, carrying its section label (`features.bento`,
+  `blog.featured`); or, on a newsletter, the sign-up as the hero, its title, standfirst and field one opening.
+- **After the lead, the major break, then what the lead promises.** Under a statement hero, an index of the latest
+  entries: the hero is the page's lead, so no entry there is set larger than the section's heading, and the newest
+  entry is not a second lead with its own kicker and headline. Under a lead story, more stories on the same ground.
+  Under a newsletter's sign-up, the issues as a dated index, which the collection keeps current.
+- **One opening per section.** A section opens with one line, a label or a heading, centred on the masthead's axis. An
+  entry's category sits in its meta line with the byline and date, never as a second kicker under the section's
+  opening. A section front (`intro.page`: kicker, title, standfirst) is an inner page's lead, not a section's opening,
+  and keeps its three parts.
+- **Grounds.** Runs of entries stay on the page's paper. The soft grey paper marks one section of another kind (how
+  the work is done, a closing notice or sign-up); the dark ground is the footer's. On a phone, one start edge.
+
 ## Moves by family
 
-- `shell`: a masthead. The header centres the site's name in Newsreader on its own line, with search at the start
-  and the primary action at the end, and centres the section navigation in small caps on a row beneath; one hairline
+- `shell`: a masthead. The header centres the site's name in Newsreader on its own line between two balanced sides,
+  search and a quiet link at the start, a quiet link and the primary action as a filled button at the end, and
+  centres the section navigation in small caps on a row beneath (`REVIEW.md` D13); one hairline
   under the whole masthead is its only rule. Current, hovered and pressed links share one underline; the name has no
   hover treatment. On scroll it collapses to one quiet bar. The footer is a colophon on the dark ground, start-aligned
   on the page's container edges: the name at heading size over the tagline in the start column, the link columns
   sized to their links beside it, and the small print last under the footer's one hairline. Space separates
   everything else: no column rules. Foundation's header is one quiet row and its footer hangs columns from a strong
   rule; Broadsheet's header is a two-tier centred nameplate, and its footer is ruled only once.
-- `hero`: the front page. `hero.centered` is a centred lead headline (start-aligned in its `start` layout) at the largest display size spanning the
-  full measure, a kicker above, an italic standfirst and a small-caps byline and dateline close below, no picture.
+- `hero`: the front page. `hero.centered` is a centred lead headline (start-aligned in its `start` layout) at the largest display size, held to a
+  balanced block over its standfirst rather than the full measure, an italic standfirst and a small-caps byline and
+  dateline close below, no picture; on a front page it carries no kicker (`REVIEW.md` D5, D12).
   `hero.split` spans the headline across the full width first, then puts the standfirst and byline in the wide column
   and the captioned picture in the narrow one on a 2:1 grid, so the headline leads whether or not there is a picture.
   `hero.screenshot` is a spread: the title and standfirst in a wide opening column, the product shot as a plate in a
@@ -92,16 +113,18 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
 - `intro`: a section front: the kicker (section name), the page title, an italic standfirst and the dateline, centred
   on the masthead's axis from tablet width (one start edge on a phone), closed by generous space, no rule. Foundation's is a compact title with a breadcrumb.
 - `logos`: a "Read by" line: a small-caps label at the start, then the marks at one optical size in one row that
-  wraps. Foundation's marks float free with no label.
+  wraps; names without logos are a list in columns, one name a line, upright in the body face (`REVIEW.md` D14).
+  Foundation's marks float free with no label.
 - `features`: columns of type. `features.grid` is three or four text columns parted by column rules, each a numbered
-  run-in head (bold first words, then the paragraph), no icons in boxes. `features.bento` is a front page: the lead
+  run-in head (bold first words, then the paragraph); the number is the item's one mark, and its icon is not drawn
+  (`REVIEW.md` D16). `features.bento` is a front page: the lead
   item's headline and standfirst take a full-width opening row at display size, then the other items follow as briefs
   in two equal columns parted by a column rule; an optional captioned picture sits inside one brief, never in a large
   cell. `features.alternating` is a series of dispatches: each row has a start rail holding its section number and
   title, and the copy with its optional figure in the wide column, the same side every row. Foundation's are an
   asymmetric bento with a picture in the large cell, cards with pinned links, and rows alternating picture sides.
-- `content`: the article. `content.text` is a long-form column at a 64-character measure with a drop cap on the first
-  paragraph and an optional margin note. `content.steps` and `content.steps-media` hang large numerals in a start
+- `content`: the article. `content.text` is a long-form column on the reading measure with a drop cap on the first
+  paragraph; a quote in the text stays in the column, and nothing moves into the margin (`REVIEW.md` D15). `content.steps` and `content.steps-media` hang large numerals in a start
   margin beside each step's paragraph, like numbered notes. `content.media` gives the figure a wide row with its
   caption and source in a narrow rail beside it, then the copy on the reading measure below. `content.pages` is a
   contents list: entry titles in rows with the section name in small caps at the start. Foundation's steps are joined
@@ -158,9 +181,9 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
 
 ## Its own components
 
-- `content.pullquote`: a pull quote lifted from the piece. It projects from the article measure into the start margin
-  at display size, with a hanging quotation mark and the source in small caps on the article's start edge; at narrow
-  widths it comes back into the reading column and keeps the hanging mark. No existing ID does this job:
+- `content.pullquote`: a pull quote lifted from the piece. It sits in the article's column, larger than the text and
+  in italic, its quotation mark hanging into the start margin and the source in small caps on the article's start edge
+  (`REVIEW.md` D15). No existing ID does this job:
   testimonials are a customer's words with provenance, and `block.testimonial` sits in a column. Closest:
   Foundation's `testimonials.grid` featured quote and `block.testimonial`.
 - `blog.issues`: a newsletter or journal's issue archive: each issue's number and date in a start column, its title,
@@ -170,15 +193,14 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
 ## Kits
 
 - `review`: The Lantern Review, a fictional quarterly of long essays about cities. Pages: home (the current issue's
-  number, date and contents grouped by department, the lead essay at the head of its department, then a subscription
-  notice), Essays (a collection, with an entry page using a
-  drop cap, margin notes and a pull quote), Issues, About (the staff box), Subscribe (rates box and FAQ), Letters
+  lead essay as the page's lead, then the rest of the issue's contents grouped by department, then a subscription
+  notice), Essays (a collection, with an entry page using a drop cap and pull quotes), Issues, About (the staff box), Subscribe (rates box and FAQ), Letters
   (contact). Collection: essays.
 - `newsletter`: Fieldnotes, a fictional weekly email newsletter by one writer on gardening and weather. Pages: home (a
-  signup, then one complete latest issue), Archive (numbered issues, a collection), About, Sponsor (rates and the
+  sign-up as its lead, then the issues as a dated index), Archive (numbered issues, a collection), About, Sponsor (rates and the
   audience in numbers), FAQ. Collection: issues.
-- `institute`: Harbour Policy Lab, a fictional five-person research group. Pages: home (a front page of recent
-  reports), Reports (collection, an entry with tables and figures), People (staff box), Data (tables with sources),
+- `institute`: Harbour Policy Lab, a fictional five-person research group. Pages: home (a statement hero, then
+  recent reports as an index, how the work is done on the soft paper, and a sign-up), Reports (collection, an entry with tables and figures), People (staff box), Data (tables with sources),
   Contact. Collection: reports.
 
 ## How it differs
@@ -207,11 +229,11 @@ Bar: 8
 
 | Step | Status | Date | Commit |
 | --- | --- | --- | --- |
-| Gate A1: brief | approved | 2026-12-07 | fe263cd |
+| Gate A1: brief | approved; reopened 2026-12-08 by Gate B rounds 1 to 4 (`REVIEW.md` D11 to D16); approved again 2026-12-08 | 2026-12-07 | fe263cd |
 | Scaffold | done: 61 IDs, build and portability green; 9 contracts drift from Foundation on develop (see ledger) | 2026-12-07 | 4c68c76 |
-| Gate A2: foundations | approved (Codex 8; small caps as tracked capitals, light red accent, red focus) | 2026-12-07 | 5a3cbb5 |
+| Gate A2: foundations | approved (Codex 8; small caps as tracked capitals, light red accent, red focus); reopened 2026-12-08 by Gate B rounds 1 to 4 (the usage map, `REVIEW.md` D1 to D11 and D17); approved again 2026-12-08 | 2026-12-07 | 5a3cbb5 |
 | Content | pending | | |
-| Gate B: showcase and kits | pending | | |
+| Gate B: showcase and kits | four rounds of notes (`REVIEW.md`); waits on A1 and A2 | 2026-12-08 | 04a6fb3 |
 | Handover | pending | | |
 
 | Family | Status | Score | Rounds | Send-backs | Distinctness | Commit | Notes |
