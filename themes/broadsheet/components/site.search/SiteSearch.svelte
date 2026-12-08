@@ -373,7 +373,8 @@
 		display: none !important;
 	}
 
-	/* The label over the box; the box, its clear button and the search button one square shape edged in the ink. */
+	/* The label over the box, small type in the headings' weight; the box, its clear button and the search button one
+	   square shape edged in the ink. */
 	.site-search__form {
 		max-width: 40rem;
 	}
@@ -383,7 +384,7 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
+		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
 	}

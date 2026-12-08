@@ -842,5 +842,68 @@
 				}
 			}
 		}
+	},
+	"nested-narrow": {
+		"variants": {
+			"ratio": "wide-left"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Crossings, the winter issue",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The city has nine bridges, two ferries and fourteen public reading rooms, and every one of them depends on a handful of people most of us never see."
+				}
+			],
+			"secondary": [
+				{
+					"component": "layout.split",
+					"variants": {
+						"divider": "line",
+						"sticky": "pin-secondary"
+					},
+					"slots": {
+						"primary": [
+							{
+								"kind": "text",
+								"tag": "h3",
+								"text": "Inside this issue",
+								"styles": {
+									"base": {
+										"textStyle": {
+											"token": "text.h3"
+										}
+									}
+								}
+							},
+							{
+								"kind": "text",
+								"tag": "p",
+								"text": "Seven essays, four dispatches and eleven letters from readers."
+							}
+						],
+						"secondary": [
+							{
+								"kind": "text",
+								"tag": "p",
+								"text": "Out in print on 4 December, online a week later."
+							}
+						]
+					}
+				}
+			]
+		}
 	}
 }

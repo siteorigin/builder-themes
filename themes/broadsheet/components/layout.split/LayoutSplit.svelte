@@ -59,6 +59,9 @@
 	.split {
 		--split-measure: min(var(--so-container-reading), 32rem);
 		--split-gap: var(--so-space-2xl);
+		/* The columns answer to the room the band gives them, not to the window: a split placed in a narrow slot of a
+		   wide page stacks as it would on a phone. */
+		container: split / inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
@@ -101,9 +104,9 @@
 		margin-block-start: calc(var(--so-space-md) - var(--so-space-lg));
 	}
 
-	/* Stacked on a phone, a column left empty takes no room. From tablet it keeps its place, so the other keeps its side.
-	   (The editor's own copy puts a drop target in an empty column.) */
-	@media (max-width: 767.98px) {
+	/* Stacked (on a phone, or in a narrow slot), a column left empty takes no room. Side by side it keeps its place, so
+	   the other keeps its side. (The editor's own copy puts a drop target in an empty column.) */
+	@container split (max-width: 41.99rem) {
 		.split__primary:where(:empty),
 		.split__secondary:where(:empty) {
 			display: none;
@@ -115,14 +118,14 @@
 	}
 
 	/*
-	 * From tablet the columns stand side by side in their proportions, mirrored for the other side. Each column is its
-	 * share of the article measure wide, and the grid is only as wide as the two columns and the gap between them, so
-	 * the article never runs past its measure and the gutter is the gap set (the author's own Column gap included): the
-	 * tracks are flexible, so the grid takes the real gap off before it shares out the rest. Where the page is narrower
-	 * the columns give way together, in their proportions. What the page has left over collects after Secondary, as a
-	 * page's outer margin does.
+	 * From 42rem of room (a tablet's page, or a slot as wide) the columns stand side by side in their proportions,
+	 * mirrored for the other side. Each column is its share of the article measure wide, and the grid is only as wide as
+	 * the two columns and the gap between them, so the article never runs past its measure and the gutter is the gap set
+	 * (the author's own Column gap included): the tracks are flexible, so the grid takes the real gap off before it
+	 * shares out the rest. Where the room is narrower the columns give way together, in their proportions. What the
+	 * page has left over collects after Secondary, as a page's outer margin does.
 	 */
-	@media (min-width: 768px) {
+	@container split (min-width: 42rem) {
 		.split__container {
 			--split-pn: 1;
 			--split-sn: 1;
@@ -238,8 +241,9 @@
 		}
 	}
 
-	@media (min-width: 1024px) {
-		.split {
+	/* From 56rem of room (a desktop page), the gutter opens to the widest space. */
+	@container split (min-width: 56rem) {
+		.split__container {
 			--split-gap: var(--so-space-3xl);
 		}
 	}

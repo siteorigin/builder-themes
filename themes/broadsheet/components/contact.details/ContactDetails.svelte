@@ -78,7 +78,7 @@
 						<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
 					</span>
 					{#if shown || so_editing}
-						<SoLink link={item.link} appearance="plain" class="contact__value"><span data-so-text={so_text?.('items.value', item.id)}>{@render value(so_editing ? item.value : shown)}</span>{#if goes(item.link)}<span class="contact__arrow" aria-hidden="true">&#8288;<svg viewBox="0 0 16 16" focusable="false"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></span>{/if}</SoLink>
+						<SoLink link={item.link} appearance="plain" class={['contact__value', emailParts(so_editing ? item.value : shown) && 'contact__value--email']}><span data-so-text={so_text?.('items.value', item.id)}>{@render value(so_editing ? item.value : shown)}</span>{#if goes(item.link)}<span class="contact__arrow" aria-hidden="true">&#8288;<svg viewBox="0 0 16 16" focusable="false"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></span>{/if}</SoLink>
 					{/if}
 				</li>
 			{/each}
@@ -266,6 +266,11 @@
 		}
 		:where(.contact__method) :global(.contact__value) {
 			flex-basis: 100%;
+		}
+		/* An address or opening hours over two lines or more there takes lines of even length; an email address keeps
+		   to its own break points. */
+		:where(.contact__method) :global(.contact__value:where(:not(.contact__value--email))) {
+			text-wrap: balance;
 		}
 	}
 
