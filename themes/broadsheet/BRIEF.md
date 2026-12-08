@@ -233,7 +233,8 @@ Bar: 8
 | Scaffold | done: 61 IDs, build and portability green; 9 contracts drift from Foundation on develop (see ledger) | 2026-12-07 | 4c68c76 |
 | Gate A2: foundations | approved (Codex 8; small caps as tracked capitals, light red accent, red focus); reopened 2026-12-08 by Gate B rounds 1 to 4 (the usage map, `REVIEW.md` D1 to D11 and D17); approved again 2026-12-08 | 2026-12-07 | 5a3cbb5 |
 | Content | pending | | |
-| Gate B: showcase and kits | four rounds of notes (`REVIEW.md`); waits on A1 and A2 | 2026-12-08 | 04a6fb3 |
+| Owner review step 6 | the map applied to every component, kit, layout and pattern; D18 (the site grid) added; measured at 360/768/1280 (`REVIEW.md`, Step 6); review landed on its third pass | 2026-12-08 | 7c9799a to 90ba72f |
+| Gate B: showcase and kits | four rounds of notes (`REVIEW.md`); step 6 applied; at the gate again | 2026-12-08 | 90ba72f |
 | Handover | pending | | |
 
 | Family | Status | Score | Rounds | Send-backs | Distinctness | Commit | Notes |
