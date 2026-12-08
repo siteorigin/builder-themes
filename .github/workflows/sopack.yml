@@ -1,0 +1,103 @@
+name: Sopack
+
+# Every published theme (PUBLISHED_THEMES, themes/index.ts) built into the signed `.sopack` the catalogue offers, with
+# its catalogue screenshots (`npm run sopack`, scripts/sopack.ts): built twice from empty caches, and failed unless
+# the two archives are the same bytes, each installed back through the pinned Builder's installed-theme path, which
+# takes a release with code of its own only when it is signed. `--smoke` runs the same path on Foundation under
+# another ID, so it is exercised while no theme is published.
+#
+# Pull requests and pushes are signed with this repository's public test key, which no released Builder trusts: their
+# output says `"publishable": false` and is never published. The `release-key` job signs with SiteOrigin's release key,
+# which lives only in the `theme-release` environment (siteorigin/builder#4978: required reviewer, `develop` only). It
+# runs on a manual dispatch with `production` ticked, and the key reaches only its signing step, after the browser
+# work is done.
+on:
+  pull_request:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+    inputs:
+      production:
+        description: Sign with SiteOrigin's release key (the theme-release environment)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels the run on its previous head; a run on develop always finishes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test-key:
+    name: Sopack (test key)
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.production) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Check out the builder submodule
+        run: |
+          git submodule update --init --depth 1 --checkout -- builder
+          test "$(git -C builder rev-parse HEAD)" = "$(git rev-parse HEAD:builder)"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Published themes, built twice and signed with the test key
+        run: npm run sopack -- --reproducible
+      - name: The same path on Foundation under another ID
+        run: npm run sopack -- --smoke --reproducible --out dist/sopack-smoke
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sopack-test-key-not-publishable
+          path: dist/sopack/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sopack-smoke-not-publishable
+          path: dist/sopack-smoke/
+          if-no-files-found: error
+
+  release-key:
+    name: Sopack (release key)
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.production }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: theme-release
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Check out the builder submodule
+        run: |
+          git submodule update --init --depth 1 --checkout -- builder
+          test "$(git -C builder rev-parse HEAD)" = "$(git rev-parse HEAD:builder)"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Published themes, built twice, unsigned
+        run: npm run sopack -- --reproducible --build-only
+      # The only step that sees the key. It fails rather than fall back to the test key.
+      - name: Sign with the release key
+        env:
+          SOPACK_RELEASE_KEY: ${{ secrets.SOPACK_RELEASE_KEY }}
+        run: npm run sopack -- --reproducible --sign-only --require-production
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sopack-release
+          path: dist/sopack/
+          if-no-files-found: warn

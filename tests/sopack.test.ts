@@ -17,6 +17,7 @@ import { zipEntries } from '@builder/main/zip';
 import { FOUNDATION_PACK, IN_PROGRESS_THEMES, PUBLISHED_THEMES } from '@themes/index';
 import { stageRelease } from '../shared/build';
 import { RELEASE_KEY_ID, TEST_KEY_ID, difference, installed, packRelease, signingKey, smokeTheme, testKey } from '../shared/sopack';
+import { catalogueKit } from '../scripts/catalogue-screenshots';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
@@ -110,5 +111,16 @@ describe('the themes packed', () => {
     expect(ids).not.toContain('foundation-alt');
     for (const t of IN_PROGRESS_THEMES) expect(ids).not.toContain(t.id);
     expect(theme).toMatchObject({ id: 'sopack-smoke', devOnly: false });
+  });
+});
+
+describe('the catalogue screenshots', () => {
+  it("show the site kit New project selects first, else the theme's first, and a theme without one says so", () => {
+    const kits = [{ id: 'studio', name: 'Studio' }, { id: 'shop', name: 'Shop' }] as never;
+    const pack = (p: object) => ({ id: 'harbor', ...p }) as Parameters<typeof catalogueKit>[0];
+    expect(catalogueKit(pack({ siteKits: kits, defaults: { siteKit: 'shop' } }))).toEqual({ id: 'shop', name: 'Shop' });
+    expect(catalogueKit(pack({ siteKits: kits }))).toEqual({ id: 'studio', name: 'Studio' });
+    expect(catalogueKit(pack({ siteKits: kits, defaults: { siteKit: 'gone' } }))).toEqual({ id: 'studio', name: 'Studio' });
+    expect(() => catalogueKit(pack({}))).toThrow('harbor has no site kit');
   });
 });
