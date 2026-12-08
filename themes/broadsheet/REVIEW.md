@@ -256,6 +256,26 @@ changes, and applied wherever it reaches: every kit, the layouts, the patterns a
 9. **A byline's emphasis** (5.7): the byline inherits the headline's ink. Extends D7 (A2). Measure: byline, headline,
    date and category on one entry, on each ground.
 
+### Applied, 2026-12-09 (`0c41ab4`)
+
+Measured on the live kits by glyphs unless named; review home at 1280 unless named. Reviewed: codex-23 (revise, 8
+findings), codex-24 (land).
+
+| Note | Decision | Before → after |
+|---|---|---|
+| 5.1 | D13 | search "SEARCH THIS SITE" in 14/650 capitals → a magnifier about twice the neighbouring cap height, named "Search" |
+| 5.2 | D13 | utility links 14/650 tracked capitals, as the row → 14/400 sentence case |
+| 5.3 | D13 | the action filled ink, 46 px → outlined (`so-btn--secondary`), 46 px (D17); sides 134/120, 185/161, 194/212 px, centred within 0.3 px |
+| 5.4 | D2 | section row to the hairline 12 → 24 px; name to row 36 |
+| 5.5 | D3 | footer name 41.6 → 23.2 px (19.2 at 360); links 20 px serif → 14 px label face, row 28 px; columns crowded in the right half → four spans of three on the grid; columns to hairline 56 → 36, hairline to copyright 25 → 24 (box), copyright to end 56; top padding a section gap → `space.2xl` |
+| 5.6 | D19 | subscription band heading to standfirst 56 then standfirst to button 36 (shrinking) → 36 then 48 (growing) |
+| 5.7 | D7 | byline kept in its headline's ink, date muted (the pool's majority); the same now in articles, issues and audio |
+| 5.8 | D1 | lead to Essays 156 → 107 (one section gap); heading to first entry 74 → 54 (under entries' 64); across a ground change 205 → 121 |
+| 5.9 | D19, D12 | label to heading 15 → 31 px; Issues' label "The archive" → "Issues", the page's own name; every inner page's label matches its menu |
+| 5.10 | D8 | standfirsts `color.muted` (5.9:1 on `surface-alt`) → `color.text` on every ground's reading ink |
+| 5.11 | D20 | form labels 14 px → 20 px (18 at 360), label face, 600, sentence case |
+| 5.12 | D13 | utility links repeating a menu page: 6 of 9 → 0; Review keeps "Issue 14"; the newsletter's Sponsor and the institute's Data move from the row to the utility side |
+
 ## Step 6: the map applied, 2026-12-08
 
 Applied to the whole theme in 7c9799a, 7428e3d, 25543a3, bdcb1c2, 9fa62df and 21d9f49; reviewed three times by an
