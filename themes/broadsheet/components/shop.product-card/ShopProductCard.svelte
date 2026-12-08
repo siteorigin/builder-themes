@@ -142,8 +142,9 @@
 		font-variant-numeric: lining-nums tabular-nums;
 	}
 	/*
-	 * As a card, a bookshop caption under a hairline: the title, and the byline over it, in a wide start track flush with
-	 * the cover's start edge, and the price in a narrow end track flush with its end edge, on the caption's first line.
+	 * As a card, a bookshop caption close under a hairline: the byline over the whole caption, then the title in a wide
+	 * start track flush with the cover's start edge and the price in a narrow end track flush with its end edge, on the
+	 * title's first line.
 	 * Quick add hangs under the price in the same end track. Only when the caption has too little room for two tracks
 	 * does the price drop below the title.
 	 */
@@ -153,18 +154,17 @@
 		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: baseline;
 		gap: var(--so-space-2xs) var(--so-space-md);
-		padding-block-start: var(--so-space-sm);
+		padding-block-start: var(--so-space-2xs);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 	}
 	:where(.product-feature--layout-card) :global(.shop-card__vendor) {
-		grid-column: 1;
+		grid-column: 1 / -1;
 	}
 	:where(.product-feature--layout-card) :global(.shop-card__title) {
 		grid-column: 1;
 	}
 	:where(.product-feature--layout-card) :global(.shop-price) {
 		grid-column: 2;
-		grid-row: 1;
 		justify-content: end;
 		white-space: nowrap;
 	}
@@ -182,7 +182,6 @@
 		}
 		:where(.product-feature--layout-card) :global(.shop-price) {
 			grid-column: 1;
-			grid-row: auto;
 			justify-content: start;
 			white-space: normal;
 		}

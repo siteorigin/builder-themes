@@ -7,7 +7,7 @@
 	 * square beside its number and title instead of an empty plate. On a phone the entries read as a contents list, the plate small at
 	 * the start of each row; from tablet they stand as plates in columns, parted by space. On a desktop the heading and
 	 * standfirst keep to a narrow rail at the start, as a section's front page does, and the plates fill the wide track
-	 * beside it (four columns keep the head above, for room); with no heading or standfirst the plates take the measure. While the store is read, or when nothing is found or it cannot be
+	 * beside it once the measure fits them (four columns keep the head above, for room); with no heading or standfirst the plates take the measure. While the store is read, or when nothing is found or it cannot be
 	 * reached, it says so, with a button to try again.
 	 */
 	import { has } from '../runtime/util.js';
@@ -169,19 +169,25 @@
 		.collection-grid__grid:where(.collection-grid--layout-four-columns *) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
-		/* The head in a bounded start rail, the plates in the wide track, the most space of the section between. */
-		.collection-grid--railed {
-			display: grid;
-			grid-template-columns: minmax(0, clamp(18rem, 32%, 24rem)) minmax(0, 1fr);
-			column-gap: var(--so-space-2xl);
-			align-items: start;
-		}
-		.collection-grid__intro:where(.collection-grid--railed *) {
-			margin-block-end: 0;
-		}
-		.collection-grid__body {
-			min-width: 0;
-		}
+	}
+	/*
+	 * The head in a start rail beside the plates, the most space of the section between, only once the measure fits the
+	 * rail, that gutter and three plates of at least 14rem with a large space between; until then the head stays above
+	 * them, the same space under it.
+	 */
+	.collection-grid--railed {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: start;
+		gap: var(--so-space-2xl);
+	}
+	.collection-grid__intro:where(.collection-grid--railed *) {
+		flex: 1 1 18rem;
+		margin-block-end: 0;
+	}
+	.collection-grid__body:where(.collection-grid--railed *) {
+		flex: 999 1 calc(3 * 14rem + 2 * var(--so-space-lg));
+		min-width: 0;
 	}
 
 	/*

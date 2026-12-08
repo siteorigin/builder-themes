@@ -225,8 +225,9 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* The standfirst on a short measure: ch counts this italic's wide figures, and a rem cap holds if a fallback face sets it. */
 	.product-grid__lead {
-		max-width: min(100%, 56ch);
+		max-width: min(100%, 40ch, var(--so-container-reading), 30rem);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);

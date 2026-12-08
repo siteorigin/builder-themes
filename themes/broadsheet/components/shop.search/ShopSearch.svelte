@@ -267,6 +267,7 @@
 		max-inline-size: var(--so-container-reading);
 	}
 	.shop-search__panel {
+		container: shop-search-panel / inline-size;
 		min-width: 0;
 		max-inline-size: var(--so-container-reading);
 	}
@@ -307,13 +308,37 @@
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: calc(-2px - var(--so-space-2xs));
 	}
-	/* The button's outer corners round as the field's do; the seam between them stays square. */
+	/*
+	 * The button's outer corners round as the field's do; the seam between them stays square. It takes at most two
+	 * fifths of the joined row, its words wrapping within that, never inside a word.
+	 */
 	.shop-search__submit {
-		flex: none;
+		flex: 0 1 auto;
+		max-inline-size: 40%;
+		min-inline-size: min-content;
 		min-block-size: 56px;
 		border-radius: var(--so-radius-md);
 		border-start-start-radius: 0;
 		border-end-start-radius: 0;
+		white-space: normal;
+		overflow-wrap: normal;
+		word-break: normal;
+		text-wrap: balance;
+	}
+	/* In a panel under 18rem the button stands full width under the field, a small space apart, both fully rounded. */
+	@container shop-search-panel (max-width: 17.98rem) {
+		.shop-search__row {
+			flex-direction: column;
+			gap: var(--so-space-xs);
+		}
+		.shop-search__field {
+			border-radius: var(--so-radius-md);
+		}
+		.shop-search__submit {
+			max-inline-size: none;
+			inline-size: 100%;
+			border-radius: var(--so-radius-md);
+		}
 	}
 	/* Too few characters to search for: a small line under the box. */
 	.shop-search__hint {

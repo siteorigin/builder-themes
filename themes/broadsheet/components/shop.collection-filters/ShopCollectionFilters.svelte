@@ -2,7 +2,7 @@
 	/**
 	 * Broadsheet's collection filters: the sorting and Shopify's own filters, with their counts, of the collection the
 	 * Product grid around it shows, set like a newspaper's index rail. The sort is a run-in line of words after a
-	 * small-caps "Sort by" (on a line of its own in a narrow rail), the order in use pressed on a shallow fill, as a
+	 * small-caps "Sort by" where it has 54rem, else a labeled dropdown under it, the order in use pressed on a shallow fill, as a
 	 * paper's section index marks the page you are on. Each filter group follows under its own small-caps name: its values an inline row of toggles in the label face,
 	 * each with a square box and its count, the whole toggle the target; a price range is two short fields and Apply.
 	 * A quiet text button clears what is chosen. Outside a grid of a collection it tells the editor where it belongs and
@@ -189,7 +189,7 @@
 	});
 	/** A field's text that is not a number, said in the browser's own words for a value of the wrong form. */
 	let malformed = $state('');
-	function setPrice(event) {
+	async function setPrice(event) {
 		event.preventDefault();
 		const [a, b] = [read(low), read(high)];
 		lowWrong = Number.isNaN(a);
@@ -202,7 +202,10 @@
 			malformed = probe.validationMessage;
 		}
 		const first = lowWrong || inverted ? lowField : highWrong ? highField : null;
-		if (first) return first.focus();
+		if (first) {
+			await tick();
+			return first.focus();
+		}
 		grid.price(priceFilter(low, high));
 	}
 </script>
@@ -245,12 +248,16 @@
 					<legend class={['collection-filters__kicker', so_o?.legend]}>{group.label}</legend>
 					{#if group.type === 'PRICE_RANGE'}
 						<form class={['collection-filters__price', so_o?.group]} onsubmit={setPrice}>
-							<label class="collection-filters__bound">{text().browseMin}<input name="min" inputmode="decimal" autocomplete="off" bind:this={lowField} bind:value={low} aria-invalid={lowWrong || inverted || undefined} aria-describedby={[lowWrong && `${id}-low`, inverted && `${id}-wrong`].filter(Boolean).join(' ') || undefined} /></label>
-							<label class="collection-filters__bound">{text().browseMax}<input name="max" inputmode="decimal" autocomplete="off" bind:this={highField} bind:value={high} aria-invalid={highWrong || inverted || undefined} aria-describedby={[highWrong && `${id}-high`, inverted && `${id}-wrong`].filter(Boolean).join(' ') || undefined} /></label>
+							<div class="collection-filters__field">
+								<label class="collection-filters__bound">{text().browseMin}<input name="min" inputmode="decimal" autocomplete="off" bind:this={lowField} bind:value={low} aria-invalid={lowWrong || inverted || undefined} aria-describedby={[lowWrong && `${id}-low`, inverted && `${id}-wrong`].filter(Boolean).join(' ') || undefined} /></label>
+								{#if lowWrong}<p class="collection-filters__wrong" id="{id}-low" role="alert">{malformed || text().browseRange}</p>{/if}
+							</div>
+							<div class="collection-filters__field">
+								<label class="collection-filters__bound">{text().browseMax}<input name="max" inputmode="decimal" autocomplete="off" bind:this={highField} bind:value={high} aria-invalid={highWrong || inverted || undefined} aria-describedby={[highWrong && `${id}-high`, inverted && `${id}-wrong`].filter(Boolean).join(' ') || undefined} /></label>
+								{#if highWrong}<p class="collection-filters__wrong" id="{id}-high" role="alert">{malformed || text().browseRange}</p>{/if}
+							</div>
 							<button type="submit" class="so-btn so-btn--secondary collection-filters__apply">{text().shopApply}</button>
-							<!-- Each error names its field in small caps for the eye; the field it describes already gives its name. -->
-							{#if lowWrong}<p class="collection-filters__wrong" id="{id}-low" role="alert"><span class="collection-filters__which" aria-hidden="true">{text().browseMin}</span> {malformed || text().browseRange}</p>{/if}
-							{#if highWrong}<p class="collection-filters__wrong" id="{id}-high" role="alert"><span class="collection-filters__which" aria-hidden="true">{text().browseMax}</span> {malformed || text().browseRange}</p>{/if}
+							<!-- A minimum above the maximum marks both fields; its one message follows the row. -->
 							{#if inverted}<p class="collection-filters__wrong" id="{id}-wrong" role="alert">{text().browseRange}</p>{/if}
 						</form>
 					{:else}
@@ -301,8 +308,8 @@
 
 	/*
 	 * The sort: a run-in line, the kicker in a track of its own and the orders after it as words, wrapping in theirs, so
-	 * no order falls under the kicker. The one in use is checked in the ink on a shallow fill. In a rail under 24rem the
-	 * same orders are a dropdown under the kicker instead.
+	 * no order falls under the kicker. The one in use is checked in the ink on a shallow fill. Under 54rem, in a rail or
+	 * a narrow column, the same orders are a labeled dropdown under the kicker instead.
 	 */
 	.collection-filters__sort {
 		display: grid;
@@ -320,7 +327,7 @@
 	.collection-filters__picker {
 		display: none;
 	}
-	@container collection-filters (max-width: 23.98rem) {
+	@container collection-filters (max-width: 53.98rem) {
 		.collection-filters__sort {
 			display: none;
 		}
@@ -520,10 +527,14 @@
 	}
 
 	/* A price range: two short fields in the label face, then Apply. */
+	/*
+	 * The fields keep their top line whatever error grows under one of them; Apply stands level with the fields, past
+	 * the one line of their names and the small space under it.
+	 */
 	.collection-filters__price {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: end;
+		align-items: start;
 		gap: var(--so-space-xs);
 	}
 	.collection-filters__bound {
@@ -549,6 +560,7 @@
 	}
 	.collection-filters__apply {
 		min-block-size: 44px;
+		margin-block-start: calc(var(--so-text-small-size) * var(--so-text-small-line-height) + var(--so-space-2xs));
 	}
 	.collection-filters__wrong {
 		flex-basis: 100%;
@@ -559,13 +571,15 @@
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 	}
-	/* The field an error belongs to, a small-caps word before it. */
-	.collection-filters__which {
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
+	/* Each end of the range with its own error, if any, directly under its field. */
+	.collection-filters__field {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		max-inline-size: 6.5rem;
+	}
+	.collection-filters__wrong:where(.collection-filters__field *) {
+		flex-basis: auto;
 	}
 	/* A field that Apply found wrong keeps a full-ink edge, twice as heavy, until the edit puts it right. */
 	:where(.collection-filters__bound) > input:where([aria-invalid='true']) {
