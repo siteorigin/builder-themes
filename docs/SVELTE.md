@@ -221,7 +221,10 @@ pins row headings while the other columns scroll, and prints every column on the
 A site can place a component from any installed theme, so a component renders on a site whose theme is not its own.
 It relies on its site's theme only for what every theme provides (`shared/core-contract.ts`):
 
-- **Core tokens** (`CORE_TOKEN_IDS`, Foundation's 49): read them freely, without a fallback.
+- **Core tokens** (`CORE_TOKEN_IDS`: the Builder's 49 and the site grid's `grid.columns` and `grid.gutter`): read
+  them freely, without a fallback. `grid.columns` is the desktop column count, a bare number for `repeat()` or
+  `calc()`; a section that lays out on it narrows it on tablet and phone itself. `grid.gutter` is the space between
+  grid columns, not the page's edge margin (`container.gutter`).
 - **Core classes** (`CORE_CLASSES`): `so-section`, `so-surface`, `so-btn` and its appearances, `so-link`,
   `so-plain-link`, `so-rich*`, `so-state-off`, `so-visually-hidden`, `so-choice-*`, `so-tablist`, `so-filter*`, the
   `so-form*` and `so-header*` hooks, and the classes the runtime helpers draw. Every theme's base stylesheet styles

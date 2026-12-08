@@ -22,6 +22,16 @@ Theme-level needs, open on their own:
 - [#1006](https://github.com/siteorigin/builder/issues/1006): the built-in fonts ship no italic faces, so italics are
   synthesised. Don't set an italic in a component's CSS until it lands.
 
+- [siteorigin/builder#4899](https://github.com/siteorigin/builder/issues/4899): the site grid tokens (`grid.columns`,
+  `grid.gutter`) have no group of their own in the Builder, which accepts only its eight, so the count is filed with
+  the page widths (`container`) and the gutter with the spacing sizes (`space`). The Builder reads a token's group from
+  its ID in places (a style value's token must start with the group's name, `validateStyleValue`; a component package's
+  tokens likewise, `tokenShapeOk`), and edits a `container` or `space` token as a length. Until #4899 lands, its menus
+  offer the grid tokens for gaps, padding and widths but refuse them when chosen, Site styles refuses a bare column
+  count, and a project component that reads a grid variable is refused on import. Components may read
+  `--so-grid-columns` and `--so-grid-gutter` in their own CSS meanwhile; refresh Foundation's release into the Builder
+  together with #4899.
+
 When something new turns up, check the Builder really can't do it, open an issue on `siteorigin/builder` under #1071,
 and add it here.
 

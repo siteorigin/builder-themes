@@ -83,6 +83,25 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
   { id: 'container.content', label: 'Content width', group: 'container', value: '1200px' },
   { id: 'container.gutter', label: 'Page gutter', group: 'container', value: 'clamp(1.25rem, 0.8rem + 2.4vw, 2.5rem)' },
 
+  // The site grid: the columns and the space between them that sections lay out on and the Builder's column grid
+  // shows. The Builder has no group of its own for them yet, so the count sits with the page widths and the gutter
+  // with the spacing sizes (docs/builder-gaps.md). The count is the desktop one: a section that lays out on it narrows
+  // it on tablet and phone itself, so no breakpoint rule ever overrides a site's own count.
+  {
+    id: 'grid.columns',
+    label: 'Grid columns',
+    group: 'container',
+    value: '12',
+    description: 'How many columns sections lay out on at desktop width. Sections use fewer on tablets and phones.'
+  },
+  {
+    id: 'grid.gutter',
+    label: 'Grid gutter',
+    group: 'space',
+    value: { token: 'space.lg' },
+    description: 'The space between grid columns. Follows Large spacing until it is given a value of its own.'
+  },
+
   // Radii
   { id: 'radius.sm', label: 'Small', group: 'radius', value: '6px' },
   { id: 'radius.md', label: 'Medium', group: 'radius', value: '12px' },

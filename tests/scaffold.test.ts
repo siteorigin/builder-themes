@@ -65,10 +65,12 @@ function schemaShape(schema: Record<string, unknown>): Record<string, unknown> {
  * What a placement and the Builder's features rely on: the manifest without its catalogue description (which may
  * describe a design), its examples, and each property's default copy and help. Properties, parts, slots, variant axes,
  * insertion, form and shop bindings are all kept. Of its outline (docs/SVELTE.md), which follows its own markup, only
- * whether it declares one, and for its buttons alone or the whole section.
+ * whether it declares one, and for its buttons alone or the whole section. Its paint model and clipped pictures
+ * describe its own markup and stylesheet, Foundation's design rather than its contract, so a plain template leaves
+ * them out.
  */
 function contractShape(m: Manifest) {
-  const { description: _description, examples: _examples, properties, outline, ...rest } = m as Manifest & { outline?: { buttonsOnly?: boolean } };
+  const { description: _description, examples: _examples, properties, outline, paint: _paint, clippedPictures: _clipped, ...rest } = m as Manifest & { outline?: { buttonsOnly?: boolean }; paint?: unknown; clippedPictures?: unknown };
   return { ...rest, outline: outline ? (outline.buttonsOnly ? 'buttons' : 'section') : 'none', properties: Object.fromEntries(Object.entries(properties).map(([k, p]) => [k, schemaShape(p)])) };
 }
 
@@ -245,7 +247,9 @@ describe('a new theme', () => {
       const rules = (css.match(/[^{}]+\{[^{}]*\}/g) ?? []).map((r) => r.replace(/\s+/g, ' ').trim());
       const block = /`([a-z-]+)--tone-\$\{variant_tone\}`/.exec(source)?.[1];
       const ground = (o: string) => `:where(.${block}--tone-${o}) { background-color: var(--so-color-${GROUNDS[o][0]}); color: var(--so-color-${GROUNDS[o][1]}); }`;
-      expect(rules, 'a ground for each tone option, and nothing else').toEqual(Object.keys(c.variantAxes?.tone?.options ?? {}).map(ground));
+      // A block with nothing to load (a map, a video, an embed) marks its root empty, and shows nothing outside Edit.
+      const empty = source.includes(`\`${block}--empty\``) ? [`:global(:where(html:not([data-so-editing]))) .${block}--empty { display: none !important; }`] : [];
+      expect(rules, 'a ground for each tone option, and nothing else').toEqual([...Object.keys(c.variantAxes?.tone?.options ?? {}).map(ground), ...empty]);
       expect(foundationCopyIn(source)).toEqual([]);
       expect(foundationCopyIn(JSON.stringify(manifest(componentId)))).toEqual([]);
       expect(componentPortabilityProblems(c, classesIn(pack.baseCss))).toEqual([]);
