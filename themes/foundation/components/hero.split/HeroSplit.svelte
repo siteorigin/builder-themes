@@ -37,10 +37,6 @@
 	// yet is left out of the published site, so it does not count.
 	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
-	// The picture's share of the page from desktop up, for the browser to pick its size: its columns of twelve, or
-	// with no copy beside it, the reading width it is capped at.
-	const mediaColumns = $derived({ '6-6': 6, '7-5': 5, '4-8': 8 }[variant_proportions] ?? 7);
-	const sizes = $derived(hasContent ? `(min-width: 1024px) ${Math.round((mediaColumns / 12) * 100)}vw, 100vw` : '(min-width: 1024px) 720px, 100vw');
 </script>
 
 <section
@@ -81,7 +77,11 @@
 			</div>
 		{/if}
 		<figure class={['hero__figure', so_o?.figure]}>
-			<SoImage {image} eager={so_eager} {sizes} frame={so_px?.media} class={['hero__media', so_o?.media]} />
+			<!-- How wide the picture shows, for the browser to pick its size: seven of the grid's twelve columns from desktop
+			     up (the default proportions), capped by the 1200px container, and the whole width below. Written out as it
+			     is, so the page's head can ask for the same picture first (the Builder preloads it only from plain sizes);
+			     the other proportions and a picture with no copy beside it show within a column or two of it. -->
+			<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 690px, (min-width: 1024px) 58vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
 		</figure>
 	</div>
 </section>
