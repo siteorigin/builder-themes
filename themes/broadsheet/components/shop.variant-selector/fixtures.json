@@ -1,3 +1,28 @@
 {
-	"default": {}
+	"right-to-left": {
+		"lang": "ar",
+		"variants": {
+			"presentation": "swatches"
+		}
+	},
+	"own-value-edge": {
+		"overrides": {
+			"option": {
+				"base": {
+					"border": "2px solid currentColor"
+				}
+			}
+		}
+	},
+	"own-name-style": {
+		"overrides": {
+			"legend": {
+				"base": {
+					"textStyle": {
+						"token": "text.h3"
+					}
+				}
+			}
+		}
+	}
 }

@@ -1,13 +1,22 @@
 {
 	"own-labels": {
 		"props": {
-			"quantityLabel": "A quantity label",
-			"buttonLabel": "A button label"
+			"quantityLabel": "How many copies",
+			"buttonLabel": "Add to order"
 		}
 	},
 	"no-quantity": {
 		"props": {
 			"showQuantity": false
+		}
+	},
+	"own-quantity-edge": {
+		"overrides": {
+			"quantity": {
+				"base": {
+					"border": "2px solid currentColor"
+				}
+			}
 		}
 	}
 }

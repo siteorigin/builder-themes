@@ -77,7 +77,7 @@
 		"showVendor": {
 			"type": "boolean",
 			"label": "Show vendor",
-			"default": false
+			"default": true
 		},
 		"showThumbnails": {
 			"type": "boolean",

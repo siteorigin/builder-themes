@@ -11,5 +11,28 @@
 		"variants": {
 			"thumbnails": "beside"
 		}
+	},
+	"own-square-plate": {
+		"overrides": {
+			"image": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
+			}
+		}
+	},
+	"own-wide-plate": {
+		"overrides": {
+			"image": {
+				"base": {
+					"aspectRatio": "3/2"
+				}
+			},
+			"thumbnail": {
+				"base": {
+					"border": "2px solid currentColor"
+				}
+			}
+		}
 	}
 }

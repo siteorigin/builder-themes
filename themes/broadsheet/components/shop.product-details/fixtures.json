@@ -3,7 +3,7 @@
 		"props": {
 			"showVendor": true,
 			"optionStyle": "swatches",
-			"buttonLabel": "A button label"
+			"buttonLabel": "Add to order"
 		}
 	},
 	"dropdowns-and-no-extras": {
@@ -11,7 +11,8 @@
 			"optionStyle": "dropdowns",
 			"showThumbnails": false,
 			"showQuantity": false,
-			"showDescription": false
+			"showDescription": false,
+			"showVendor": false
 		}
 	},
 	"details-after-controls": {
@@ -20,7 +21,7 @@
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A sentence of your own after the built-in controls, such as how an order is sent."
+					"text": "Orders leave the office on Tuesdays and Fridays. Postage inside the country is included."
 				}
 			]
 		}
@@ -63,7 +64,7 @@
 				{
 					"component": "shop.purchase",
 					"props": {
-						"buttonLabel": "A button label"
+						"buttonLabel": "Add to order"
 					}
 				}
 			]
@@ -71,11 +72,77 @@
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more",
+			"loadingMessage": "Fetching the issue from the shop",
+			"emptyMessage": "That issue is out of print and no longer in the shop.",
+			"errorMessage": "The shop is not answering just now. Try again in a minute.",
+			"retryLabel": "Try again",
 			"headingLevel": "h2"
+		}
+	},
+	"stacked-on-dark": {
+		"props": {
+			"showVendor": true
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		}
+	},
+	"own-shapes": {
+		"props": {
+			"optionStyle": "buttons"
+		},
+		"overrides": {
+			"image": {
+				"base": {
+					"aspectRatio": "3/2"
+				}
+			},
+			"option": {
+				"base": {
+					"border": "0"
+				}
+			}
+		}
+	},
+	"own-blocks-styled": {
+		"variants": {
+			"content": "blocks"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"overrides": {
+						"image": {
+							"base": {
+								"aspectRatio": "1/1"
+							}
+						}
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price"
+				},
+				{
+					"component": "shop.variant-selector",
+					"overrides": {
+						"option": {
+							"base": {
+								"border": "0"
+							}
+						}
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"buttonLabel": "Add to order"
+					}
+				}
+			]
 		}
 	}
 }
