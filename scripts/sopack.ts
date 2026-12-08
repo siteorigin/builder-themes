@@ -30,8 +30,8 @@
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { basename, isAbsolute, join, relative, resolve } from 'node:path';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { PACK_MANIFEST, type AuthoredPack } from '@catalogue/pack';
 import { FOUNDATION_PACK, PUBLISHED_THEMES } from '../themes/index';
 import { stageRelease } from '../shared/build';
@@ -43,6 +43,8 @@ import type { CatalogueScreenshot } from './catalogue-screenshots';
 // First, before anything can start a process that would inherit it.
 const keyFromEnv = process.env.SOPACK_RELEASE_KEY;
 delete process.env.SOPACK_RELEASE_KEY;
+// The date a release draws (a `{year}`) is read in UTC, whatever the machine's own time zone.
+process.env.TZ = 'UTC';
 
 const root = process.cwd();
 const args = process.argv.slice(2);
@@ -63,10 +65,16 @@ if (buildOnly && signOnly) throw new Error('Pass --build-only or --sign-only, no
 if (smoke && only) throw new Error('--smoke packs its own theme: leave --only out.');
 const work = join(root, '.tmp', smoke ? 'sopack-smoke-work' : 'sopack');
 const out = resolve(root, opt('out') ?? (smoke ? join('.tmp', 'sopack-smoke') : join('dist', 'sopack')));
-// Each theme's folder in `out` is replaced whole: inside the repository, only somewhere built output goes.
+// Each theme's folder in `out` is replaced whole: inside the repository, only somewhere built output goes. Compared as
+// the folders really are, so a link (dist/x → themes/) cannot lead it into the sources.
+const real = (path: string): string => {
+  if (existsSync(path)) return realpathSync(path);
+  const parent = dirname(path);
+  return parent === path ? path : join(real(parent), basename(path));
+};
 const within = (dir: string, path: string) => {
-  const r = relative(dir, path);
-  return !r.startsWith('..') && !isAbsolute(r);
+  const r = relative(real(dir), real(path));
+  return r !== '..' && !r.startsWith(`..${sep}`) && !isAbsolute(r);
 };
 const builtOutput = within(join(root, 'dist'), out) || within(join(root, '.tmp'), out);
 if ((within(root, out) && !builtOutput) || within(work, out) || within(out, work))
@@ -99,6 +107,8 @@ interface Built {
   version: string;
   /** How many times the release was built: once, or twice to compare (`pass-<n>/<id>/`). */
   passes: number;
+  /** Each pass's manifest digest, as it was built: what is signed must still be it. */
+  digests: string[];
   /** What it was built from, which the signing step must still be at. */
   source: Source;
   screenshots: CatalogueScreenshot[];
@@ -157,19 +167,21 @@ async function build(theme: AuthoredPack, browser: import('playwright').Browser)
   if (problems.length) throw new Error(`not ready to publish:\n    ${problems.join('\n    ')}`);
   const from = source();
   const passes = reproducible ? 2 : 1;
-  const { first, screenshots } = await atCommitTime(async () => {
+  const { first, digests, screenshots } = await atCommitTime(async () => {
     let first: Awaited<ReturnType<typeof stageRelease>> | undefined;
+    const digests: string[] = [];
     for (let n = 1; n <= passes; n++) {
       // Each pass draws every thumbnail afresh: a cached one would hide a renderer that draws differently each time.
       const staged = await stageRelease(theme, root, passDir(dir, n, theme.id), { require: true, cache: join(dir, `pass-${n}-previews`) });
       first ??= staged;
+      digests.push(staged.digest);
       console.log(`  ${theme.id} pass ${n}: ${staged.previews} previews, digest ${staged.digest.slice(0, 12)}`);
     }
     const { catalogueScreenshots } = await import('./catalogue-screenshots');
-    return { first: first!, screenshots: await catalogueScreenshots(first!.release, dir, browser) };
+    return { first: first!, digests, screenshots: await catalogueScreenshots(first!.release, dir, browser) };
   });
   const { pack } = first.release;
-  const built: Built = { id: pack.id, name: pack.name, version: pack.version, passes, source: from, screenshots };
+  const built: Built = { id: pack.id, name: pack.name, version: pack.version, passes, digests, source: from, screenshots };
   writeFileSync(join(dir, 'build.json'), JSON.stringify(built, null, 2) + '\n');
 }
 
@@ -178,7 +190,7 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
   const dir = join(work, theme.id);
   if (!existsSync(join(dir, 'build.json'))) throw new Error(`nothing built in ${dir}: run --build-only first.`);
   const built = JSON.parse(readFileSync(join(dir, 'build.json'), 'utf8')) as Built;
-  if (built.id !== theme.id || (built.passes !== 1 && built.passes !== 2)) throw new Error(`${dir}/build.json is not a build of ${theme.id}: build it again.`);
+  if (built.id !== theme.id || (built.passes !== 1 && built.passes !== 2) || built.digests?.length !== built.passes) throw new Error(`${dir}/build.json is not a build of ${theme.id}: build it again.`);
   // The release is signed for what it was built from, which must be what is checked out now; with the release key, a
   // commit with no changes on top.
   const now = source();
@@ -195,6 +207,7 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
   for (let n = 1; n <= built.passes; n++) {
     const release = passDir(dir, n, built.id);
     const packed = await packRelease(release, built.id, key);
+    if (packed.manifestDigest !== built.digests[n - 1]) throw new Error(`pass ${n}'s release changed after it was built: build it again.`);
     const file = `${release}.sopack`;
     writeFileSync(file, packed.archive);
     await installed(file, key, { id: built.id, version: built.version, manifestDigest: packed.manifestDigest });

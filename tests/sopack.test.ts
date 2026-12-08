@@ -128,6 +128,7 @@ describe('the signing key', () => {
     expect(() => signingKey({ requireProduction: true })).toThrow(/refuses the test key/);
     const ed = generateKeyPairSync('ed25519').privateKey.export({ type: 'pkcs8', format: 'pem' }).toString();
     expect(() => signingKey({ privateKeyPem: ed })).toThrow(`not the one the pinned Builder trusts as "${RELEASE_KEY_ID}"`);
+    expect(() => signingKey({ privateKeyPem: ed, keyId: STAND_IN.keyId, requireProduction: true })).toThrow(`not the one the pinned Builder trusts as "${STAND_IN.keyId}"`);
     expect(() => signingKey({ privateKeyPem: ed, keyId: STAND_IN.keyId })).toThrow(`not the one the pinned Builder trusts as "${STAND_IN.keyId}"`);
     expect(() => signingKey({ privateKeyPem: ed, keyId: 'someone-else' })).toThrow(/trusts no key "someone-else"/);
     const rsa = generateKeyPairSync('rsa', { modulusLength: 1024 }).privateKey.export({ type: 'pkcs8', format: 'pem' }).toString();
@@ -152,7 +153,7 @@ describe('the catalogue screenshots', () => {
     const pack = (p: object) => ({ id: 'harbor', ...p }) as Parameters<typeof catalogueKit>[0];
     expect(catalogueKit(pack({ siteKits: kits, defaults: { siteKit: 'shop' } }))).toEqual({ id: 'shop', name: 'Shop' });
     const three = [...(kits as unknown as object[]), { id: 'journal', name: 'Journal' }] as never;
-    expect(catalogueKit(pack({ siteKits: three, defaults: { siteKit: 'journal' } }))).toEqual({ id: 'journal', name: 'Journal' });
+    expect(catalogueKit(pack({ siteKits: three, defaults: { siteKit: 'shop' } }))).toEqual({ id: 'shop', name: 'Shop' });
     expect(catalogueKit(pack({ siteKits: kits }))).toEqual({ id: 'studio', name: 'Studio' });
     expect(catalogueKit(pack({ siteKits: kits, defaults: { siteKit: 'gone' } }))).toEqual({ id: 'studio', name: 'Studio' });
     expect(() => catalogueKit(pack({}))).toThrow('harbor has no site kit');
