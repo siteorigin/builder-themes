@@ -1,0 +1,153 @@
+---
+name: release
+description: Release the published themes. Checks everything a release run needs (the commit, the theme-release environment, the key ID the pinned Builder trusts, versions against the live catalogue), runs the full checks on develop's head, dispatches the Sopack workflow's production run, waits for its reviewer and its signing job, and verifies the signed releases it produces. Use when the user wants to release, ship or publish the themes, or to resume or check a release run.
+---
+
+# /release
+
+Takes `develop`'s head to signed theme releases. It checks what can be checked first, here, so the run on GitHub fails
+only where something has changed underneath it, then dispatches the run, waits for the people who have to approve it,
+and checks what it signed.
+
+```
+/release                     the whole release
+/release --check             preflight and the full checks only: no dispatch
+/release --resume <run-id>   pick up a release run already dispatched, at whatever stage it is
+```
+
+Read first: `AGENTS.md` ("Publishing a theme"), and `.github/workflows/sopack.yml` as it stands on `origin/develop`.
+
+## What a release is, today
+
+The Sopack workflow's production run (`gh workflow run sopack.yml --ref develop -f production=true`) releases every
+theme in `PUBLISHED_THEMES` at the version its `pack.ts` gives; it takes no per-theme input. Its jobs:
+
+1. `release-build` builds each release twice from empty caches and its catalogue screenshots, unsigned.
+2. `release-key` runs in the `theme-release` environment. **It waits for that environment's required reviewer**, then
+   signs with `SOPACK_RELEASE_KEY` under the environment's `SOPACK_RELEASE_KEY_ID` and uploads `sopack-release`: each
+   theme's `.sopack`, its `.sha256`, `release.json` and screenshots.
+
+Generating and signing the catalogue index (#95) and uploading the releases and index to R2 (#96) are not built yet.
+Until they land, a release ends with the signed artifact, and nothing reaches `https://themes.siteorigin.com/`. When
+they land, their workflow is dispatched after step 5 below, and this file is updated in the same pull request.
+
+## Rules
+
+- **Never read, print or log a secret.** The environments' variables (key IDs, `CATALOGUE_BASE_URL`, `R2_BUCKET`) are
+  fine to read; their secrets are not, and nothing here needs them.
+- **Never approve the deployment.** The `theme-release` reviewer is the human check on every release: the skill tells
+  the user the run is waiting and links it, and never calls the pending-deployments API, whoever is signed in.
+- **Never change the release setup**: no secrets, environments, variables, protection rules or R2 objects. A preflight
+  failure there is reported, not fixed.
+- **Never fix anything on `develop` to get a release through.** A failing check stops the release; the fix goes through
+  a pull request (offer `/work` for it), and the release starts again from the new head.
+- **Never re-run a failed release job** to see whether it passes. Read why it failed, and report it.
+- This is the release itself, not CI: watching its run is the job. Pull request checks are still never consulted.
+- No AI attribution anywhere.
+
+## 1. Preflight
+
+```bash
+bash .claude/skills/release/scripts/preflight.sh
+```
+
+Read-only. It checks, each on a line of its own:
+
+- HEAD is `origin/develop`, the tree is clean, `builder/` is at the pinned commit and dependencies are installed (if
+  not, and the user asked for a release from develop: `git switch develop && git pull --ff-only && npm run setup`,
+  then run it again; never discard someone's changes to get there);
+- `sopack.yml` on develop takes `production` and signs with `--key-id "$SOPACK_RELEASE_KEY_ID"`;
+- `theme-release` requires a reviewer and allows `develop` alone;
+- the pinned Builder's `TRUSTED_PACK_KEYS` has the environment's `SOPACK_RELEASE_KEY_ID`, or the signing step would
+  fail after the whole build and the reviewer's approval;
+- no release run is already going (`--resume` it instead);
+- no published theme's version is already in the live catalogue index. A theme that changed since its last release
+  needs a new version (`version` in `themes/<id>/pack.ts`), through a pull request: ask the user what the new version
+  is, never guess one. While the catalogue has no index (404), nothing is published, and every version is new.
+
+It writes `.tmp/release/`: `commit`, `key-id`, `published.json` (themes and versions, trusted key IDs) and, when there
+is one, `catalogue-index.json`. Any `FAIL` stops the release: report the failing lines as they are, and what would fix
+each.
+
+## 2. The full checks, on that commit
+
+A release is a stabilization point, so the whole suite runs, not a selection: what CI's `Check` runs, and what the
+Sopack workflow's test-key job runs, which catches a static-HTML baseline out of date or a release that does not build
+the same bytes twice before the reviewer is asked.
+
+```bash
+npm run typecheck
+npm test
+npm run build:fast
+npm run sopack -- --reproducible          # signed with the test key; needs Playwright's Chromium
+```
+
+Through spotexec when `spotexec supported -q` prints `true` (the `spotexec` skill: `sx` each, in the background, with a
+log and an exit file; exit 125 is spotexec failing, so run that one again once, then locally). Otherwise here, one at
+a time, each in the background with a log in `.tmp/release/` and an exit file, waiting with a foreground until-loop
+(`end=$((SECONDS+300)); until [ -f "$L.exit" ] || [ $SECONDS -ge $end ]; do sleep 15; done`, repeated). If
+`$HOME/.claude/skills/work/scripts/heavy.sh` exists, run the type check through it.
+
+Any failure stops the release. Report the failing tests or theme by name, with the lines that say why. A static-HTML
+baseline change in particular is a reviewed change: `npm run sopack` prints the rows, and accepting them is a pull
+request of its own, never part of a release.
+
+`/release --check` stops here, with the preflight and the checks' results.
+
+## 3. Dispatch
+
+Check that `origin/develop` is still the commit in `.tmp/release/commit` (`git fetch -q origin develop`); if it moved,
+go back to step 1. Then:
+
+```bash
+since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+gh workflow run sopack.yml -R siteorigin/builder-themes --ref develop -f production=true
+```
+
+Find the run it started: the `workflow_dispatch` run of `sopack.yml` created at or after `$since` whose `headSha` is
+the checked commit (`gh run list -R siteorigin/builder-themes --workflow sopack.yml --event workflow_dispatch --limit 5
+--json databaseId,headSha,createdAt,url`, a few times over a minute if it is not listed yet). Write its ID to
+`.tmp/release/run`. A run whose `headSha` is anything else is not this release: stop.
+
+Tell the user the run's URL, the commit, and the themes and versions it is releasing.
+
+## 4. Wait
+
+```bash
+bash .claude/skills/release/scripts/wait-run.sh "$(cat .tmp/release/run)"     # in the background, with an exit file
+```
+
+It polls until someone has to act, and its last line and exit code say which:
+
+- **2, waiting.** `release-build` passed and `release-key` waits for the `theme-release` reviewer. Tell the user, with
+  the run's link, that it needs their approval (or the reviewer's) in GitHub, and run the wait again. If no one has
+  approved after an hour, end the turn saying where the run stands and that `/release --resume <run-id>` picks it up.
+  The build artifact is kept 30 days; past that, the run must be dispatched again.
+- **3, still running.** Run the wait again. `release-build` takes up to half an hour.
+- **1, failed.** Read why: `gh run view <run-id> -R siteorigin/builder-themes --log-failed | tail -120`. Report the job,
+  the step and the lines that say why. "trusts no key" means the pinned Builder does not trust the environment's key ID
+  (preflight should have caught it: say what changed). "Only develop is signed" means the run was not on develop. A
+  rejected deployment means the reviewer refused it: report that, and stop.
+- **0, success.** Go on.
+
+## 5. Verify what was signed
+
+```bash
+run=$(cat .tmp/release/run)
+rm -rf ".tmp/release/$run" && gh run download "$run" -R siteorigin/builder-themes -n sopack-release -D ".tmp/release/$run"
+node .claude/skills/release/scripts/verify.mjs ".tmp/release/$run" "$(cat .tmp/release/commit)" \
+  "$(git rev-parse HEAD:builder)" "$(cat .tmp/release/key-id)" .tmp/release/published.json
+```
+
+It holds every release to the plan: every published theme and no other, each at its version, `publishable`, signed
+under the environment's key ID, built twice to the same bytes, from the checked commit and the pinned Builder, with an
+archive matching its recorded size and SHA-256 and every screenshot present. A `FAIL` means the release is not to be
+published: report it.
+
+## 6. Report
+
+- the run's URL, the commit, and who approved it if the run shows it;
+- per theme: ID, version, archive name, size, SHA-256, manifest digest and key ID, from `verify.mjs`;
+- where the signed files are (`.tmp/release/<run-id>/`, and the run's `sopack-release` artifact);
+- that the catalogue publish (#95, #96) is not built yet, so nothing is in the catalogue, until this file says
+  otherwise.

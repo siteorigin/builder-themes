@@ -234,6 +234,10 @@ never published. Only its `release-key` job, dispatched by hand with `production
 release key, from the protected `theme-release` environment (siteorigin/builder#4978); given a key the pinned Builder
 does not trust, it fails. Generating the catalogue index and uploading to R2 are separate steps.
 
+`/release` (`.claude/skills/release/`) runs a release from `develop`'s head: it checks the commit, the `theme-release`
+environment, the key ID the pinned Builder trusts and the versions against the live catalogue, runs the full checks,
+dispatches the production run, waits for its reviewer (whom it never stands in for) and verifies what was signed.
+
 ## The Builder's test releases
 
 The Builder keeps Foundation and its fixture as releases committed to its own repository, for its development and

@@ -1,0 +1,58 @@
+#!/usr/bin/env node
+/**
+ * Check a downloaded `sopack-release` artifact against what was meant to be released: every published theme at its
+ * version, signed with the release key under the expected ID, built twice to the same bytes, from the dispatched
+ * commit and the pinned Builder, with archives that match their recorded SHA-256.
+ *
+ *   node .claude/skills/release/scripts/verify.mjs <artifact dir> <commit> <builder commit> <key id> <published.json>
+ *
+ * Prints one line per release and exits 1 if any check fails.
+ */
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const [dir, commit, builder, keyId, publishedFile] = process.argv.slice(2);
+if (!publishedFile) {
+  console.error('usage: verify.mjs <artifact dir> <commit> <builder commit> <key id> <published.json>');
+  process.exit(2);
+}
+const { themes } = JSON.parse(readFileSync(publishedFile, 'utf8'));
+let failed = false;
+const fail = (msg) => {
+  console.log(`FAIL  ${msg}`);
+  failed = true;
+};
+
+const found = readdirSync(dir, { withFileTypes: true })
+  .filter((e) => e.isDirectory() && existsSync(join(dir, e.name, 'release.json')))
+  .map((e) => e.name);
+for (const { id } of themes) if (!found.includes(id)) fail(`${id}: no release in the artifact`);
+for (const id of found) if (!themes.some((t) => t.id === id)) fail(`${id}: released, but not a published theme`);
+
+for (const { id, version } of themes.filter((t) => found.includes(t.id))) {
+  const r = JSON.parse(readFileSync(join(dir, id, 'release.json'), 'utf8'));
+  const problems = [];
+  if (r.id !== id) problems.push(`id is ${r.id}`);
+  if (r.version !== version) problems.push(`version ${r.version}, not ${version}`);
+  if (r.publishable !== true) problems.push('not publishable (signed with the test key)');
+  if (r.keyId !== keyId) problems.push(`signed under ${r.keyId}, not ${keyId}`);
+  if (r.reproducible !== true) problems.push('not built twice to the same bytes');
+  if (r.source?.commit !== commit) problems.push(`built from ${r.source?.commit}, not ${commit}`);
+  if (r.source?.dirty !== false) problems.push('built from a dirty checkout');
+  if (r.source?.builder !== builder) problems.push(`built on Builder ${r.source?.builder}, not ${builder}`);
+  const archive = join(dir, id, r.archive?.path ?? '');
+  if (!r.archive?.path || !existsSync(archive)) problems.push('archive missing');
+  else {
+    const bytes = readFileSync(archive);
+    const sha = createHash('sha256').update(bytes).digest('hex');
+    if (sha !== r.archive.sha256) problems.push('archive SHA-256 differs from release.json');
+    if (bytes.length !== r.archive.bytes) problems.push('archive size differs from release.json');
+    const side = join(dir, id, `${r.archive.path}.sha256`);
+    if (!existsSync(side) || readFileSync(side, 'utf8').split(/\s+/)[0] !== sha) problems.push('.sha256 file missing or different');
+  }
+  for (const s of r.screenshots ?? []) if (!existsSync(join(dir, id, s.path))) problems.push(`screenshot ${s.path} missing`);
+  if (problems.length) fail(`${id} ${version}: ${problems.join('; ')}`);
+  else console.log(`ok    ${id} ${version}: ${r.archive.path}, ${r.archive.bytes} bytes, sha256 ${r.archive.sha256}, manifest ${r.manifestDigest}, ${r.keyId}`);
+}
+process.exit(failed ? 1 : 0);

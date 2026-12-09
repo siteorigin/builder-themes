@@ -7,11 +7,12 @@ name: Sopack
 #
 # Pull requests and pushes are signed with this repository's public test key, which no released Builder trusts: their
 # output says `"publishable": false` and is never published. The `release-key` job signs with SiteOrigin's release key,
-# which lives only in the `theme-release` environment. That environment, not this file, is what guards the key: it
-# must have a required reviewer and allow `develop` alone before the key is put in it (siteorigin/builder#4978), since
-# any branch's copy of this file could name it. It runs on a manual dispatch of `develop` with `production` ticked,
-# after `release-build` has built the releases and screenshots in a job of its own; the key reaches only its signing
-# step, which runs no browser. Given a key the pinned Builder does not trust, it fails.
+# which lives only in the `theme-release` environment, under the ID its SOPACK_RELEASE_KEY_ID variable names. That
+# environment, not this file, is what guards the key: it requires a reviewer and allows `develop` alone
+# (siteorigin/builder#4978), since any branch's copy of this file could name it. It runs on a manual dispatch of
+# `develop` with `production` ticked, after `release-build` has built the releases and screenshots in a job of its own;
+# the key reaches only its signing step, which runs no browser. Given a key the pinned Builder does not trust under that
+# ID, it fails.
 on:
   pull_request:
   push:
@@ -134,11 +135,18 @@ jobs:
         with:
           name: sopack-unsigned
           path: .tmp/sopack/
-      # The only step that sees the key. It fails rather than fall back to the test key.
+      # The only step that sees the key. It fails rather than fall back to the test key, or to scripts/sopack.ts's
+      # default key ID when the environment names none.
       - name: Sign with the release key
         env:
           SOPACK_RELEASE_KEY: ${{ secrets.SOPACK_RELEASE_KEY }}
-        run: npm run sopack -- --reproducible --sign-only --require-production
+          SOPACK_RELEASE_KEY_ID: ${{ vars.SOPACK_RELEASE_KEY_ID }}
+        run: |
+          if [ -z "$SOPACK_RELEASE_KEY_ID" ]; then
+            echo "::error::The theme-release environment names no SOPACK_RELEASE_KEY_ID."
+            exit 1
+          fi
+          npm run sopack -- --reproducible --sign-only --require-production --key-id "$SOPACK_RELEASE_KEY_ID"
       - uses: actions/upload-artifact@v7
         with:
           name: sopack-release
