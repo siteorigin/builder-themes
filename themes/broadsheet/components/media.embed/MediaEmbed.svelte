@@ -194,11 +194,20 @@
 		font-weight: var(--so-text-button-weight, var(--so-text-eyebrow-weight));
 	}
 	@media screen {
+		/* The mark stands out of the flow in the room kept after the words, so the line marks the words alone
+		   (REVIEW.md D21). */
+		:where(.embed-section__figure) :global(.so-embed__open) {
+			--embed-mark: 1.2em;
+			position: relative;
+			padding-inline-end: var(--embed-mark);
+		}
 		:where(.embed-section__figure) :global(.so-embed__open::after) {
-			content: '\00a0\2197' / '';
+			content: '\2197' / '';
+			position: absolute;
+			inset-inline-end: 0;
 		}
 		:where(.embed-section__figure) :global(.so-embed__open:where(:dir(rtl))::after) {
-			content: '\00a0\2196' / '';
+			content: '\2196' / '';
 		}
 	}
 	/*
@@ -216,7 +225,7 @@
 	:where(.embed-section__figure) :global(.so-embed__open:where(.so-embed:has(.so-embed__show--waiting) *)) {
 		align-items: center !important;
 		min-height: 44px;
-		padding-inline: var(--so-space-sm);
+		padding-inline: var(--so-space-sm) calc(var(--so-space-sm) + var(--embed-mark, 0px));
 		border-radius: var(--so-radius-button);
 		background-color: var(--so-color-text);
 		color: var(--so-color-background) !important;
@@ -226,6 +235,11 @@
 		letter-spacing: var(--so-text-button-tracking);
 		text-transform: var(--so-text-button-transform, none);
 		text-decoration: none !important;
+	}
+	@media screen {
+		:where(.embed-section__figure) :global(.so-embed__open:where(.so-embed:has(.so-embed__show--waiting) *)::after) {
+			inset-inline-end: var(--so-space-sm);
+		}
 	}
 	:where(.embed-section--tone-inverse .embed-section__figure) :global(.so-embed__open:where(.so-embed:has(.so-embed__show--waiting) *)) {
 		background-color: var(--so-color-on-inverse);

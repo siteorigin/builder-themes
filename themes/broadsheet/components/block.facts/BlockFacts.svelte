@@ -73,6 +73,7 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 		--facts-rule: var(--so-color-border);
+		--facts-link-hover: var(--so-surface-link-hover, var(--so-color-brand-strong));
 	}
 	.facts:where(.facts--tone-muted) {
 		padding: var(--so-space-lg);
@@ -159,6 +160,8 @@
 		/* Already in the red at rest, a value is not a heading: the theme's plain link answers the pointer with its
 		   underline here, as REVIEW.md D9 leaves to a component that needs one. */
 		--so-plain-link-line: underline;
+		/* And in the deeper red on light grounds, as every link already in the red (REVIEW.md D22). */
+		--so-surface-link-hover: var(--facts-link-hover);
 	}
 	/* Underlined under the pointer (the theme's plain link, with the line set above) and in focus, and more heavily
 	   while pressed; a small arrow after it says it goes somewhere, out of the flow so the line marks the words alone

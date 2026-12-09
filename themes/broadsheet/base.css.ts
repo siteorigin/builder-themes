@@ -170,16 +170,23 @@ ${SURFACES}
 
 .so-rich > * + * { margin-top: 1em; }
 /* Inline links are the masthead red on light grounds and the ground's ink on dark and brand ones. */
-.so-rich a { color: var(--so-surface-ink, var(--so-color-brand)); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 72%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
+.so-rich a { color: var(--so-surface-ink, var(--so-color-brand)); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 72%, transparent); transition: color 150ms cubic-bezier(0.2, 0, 0, 1), text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
+/* A link already in the red turns the deeper red, words and underline together, wherever it stands (REVIEW.md D22).
+   At the resting rule's own weight, so a colour a page gives the link holds under the pointer too. */
+.so-rich a:where(:hover) { color: var(--so-surface-ink, var(--so-color-brand-strong)); }
+/* So does the collection's name over a list the Builder writes itself (a tag's page), over that list's own scoped rule. */
+.so-archive .so-archive__eyebrow a:hover { color: var(--so-surface-ink, var(--so-color-brand-strong)); }
 .so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
 .so-rich h4 { font-size: 1.05em; font-weight: 600; }
 .so-rich blockquote { padding-inline-start: 1em; border-inline-start: 1px solid color-mix(in srgb, currentColor 28%, transparent); font-style: italic; }
 .so-rich--number { padding-inline-start: 1.5em; list-style: decimal; display: grid; gap: 0.65em; }
 .so-rich--number > * + * { margin-top: 0; }
 
-.so-link { color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-btn-bg, none); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 72%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
-/* A text link answers the pointer with a fuller, thicker underline, scaled with the text it sits in. */
+.so-link { color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-btn-bg, none); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 72%, transparent); transition: color 150ms cubic-bezier(0.2, 0, 0, 1), text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
+/* A text link answers the pointer in the deeper red (REVIEW.md D22), with a fuller, thicker underline scaled with the
+   text it sits in. */
+.so-link:where(a:hover, button:hover) { color: var(--so-surface-ink, var(--so-color-brand-strong)); }
 :is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 
 .so-plain-link { background: var(--so-btn-bg, none); text-decoration: none; }

@@ -618,6 +618,10 @@
 		}
 	}
 	@media (hover: hover) {
+		/* The deeper red on light grounds, as every link already in the red (REVIEW.md D22). */
+		:where(.posts:not(.posts--tone-inverse) .posts__card--more:hover) .posts__more {
+			color: var(--so-color-brand-strong);
+		}
 		:where(.posts__card--more:hover) .posts__more {
 			text-decoration: underline;
 			text-underline-offset: 0.2em;

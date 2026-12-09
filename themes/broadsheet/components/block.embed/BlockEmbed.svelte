@@ -165,13 +165,25 @@
 	.embed-block__caption:where(.embed-block:has(:global(.so-embed__show)) > *) {
 		margin-block-start: var(--so-space-2xs);
 	}
+	/* The mark stands out of the flow in the room kept after the words, so the hover's line marks the words alone
+	   (REVIEW.md D21). On paper the runtime prints the address there instead. */
+	@media screen {
+		:where(.embed-block) :global(.so-embed__open) {
+			position: relative;
+			padding-inline-end: 1.35em;
+		}
+		:where(.embed-block) :global(.so-embed__open)::after {
+			position: absolute;
+			inset-inline-end: 0;
+		}
+	}
 	:where(.embed-block) :global(.so-embed__open)::after {
 		content: '↗' / '';
-		margin-inline-start: var(--so-space-2xs);
 	}
 	@media (hover: hover) {
 		/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
 		:where(.embed-block) :global(.so-embed__open.so-embed__open.so-embed__open:hover) {
+			color: var(--so-surface-ink, var(--so-color-brand-strong));
 			text-decoration: underline;
 			text-decoration-thickness: 2px;
 			text-underline-offset: 0.2em;

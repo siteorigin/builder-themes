@@ -224,6 +224,7 @@
 	@media (hover: hover) {
 		/* design-lint-allow selector-weight: the runtime MapFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Map's one part is its root, so nothing a placement styles is outweighed */
 		:where(.map-block) :global(.so-map__directions.so-map__directions.so-map__directions:hover) {
+			color: var(--so-surface-ink, var(--so-color-brand-strong));
 			text-decoration: underline;
 			text-decoration-thickness: 2px;
 			text-underline-offset: 0.2em;

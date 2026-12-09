@@ -467,15 +467,37 @@ describe("Broadsheet's arrow links", () => {
   // unlike an inline block, can't wrap to a line of its own.
   const arrow: Array<[string, string, string]> = [
     ['the text button', 'themes/broadsheet/base.css.ts', '.so-btn--text::after {'],
+    ['block.embed', 'themes/broadsheet/components/block.embed/BlockEmbed.svelte', ':where(.embed-block) :global(.so-embed__open)::after {'],
     ['block.facts', 'themes/broadsheet/components/block.facts/BlockFacts.svelte', ':where(.facts__value) :global(.so-plain-link)::after {'],
     ['block.map', 'themes/broadsheet/components/block.map/BlockMap.svelte', ':where(.map-block) :global(.so-map__directions)::after {'],
     ['blog.posts', 'themes/broadsheet/components/blog.posts/BlogPosts.svelte', '.posts__more::after {'],
+    ['media.embed', 'themes/broadsheet/components/media.embed/MediaEmbed.svelte', ':where(.embed-section__figure) :global(.so-embed__open::after) {'],
     ['media.map', 'themes/broadsheet/components/media.map/MediaMap.svelte', ':where(.map-section__figure) :global(.so-map__directions::after) {']
   ];
   it.each(arrow)('keeps the arrow of %s out of the underline (REVIEW.md D21)', (_, file, selector) => {
     const source = readFileSync(file, 'utf8');
     expect(source).toContain(selector);
     expect(source.slice(source.indexOf(selector)).split('}')[0]).toContain('position: absolute;');
+  });
+});
+
+describe("Broadsheet's red links", () => {
+  // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
+  const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';
+  const red: Array<[string, string, string, string]> = [
+    ['a text link', 'base.css.ts', '.so-link:where(a:hover, button:hover) {', deeper],
+    ['a link in rich text', 'base.css.ts', '.so-rich a:where(:hover) {', deeper],
+    ['a text button', 'base.css.ts', ':is(a, button).so-btn--text:hover {', deeper],
+    ['a tag page’s collection link', 'base.css.ts', '.so-archive .so-archive__eyebrow a:hover {', deeper],
+    ['block.embed', 'components/block.embed/BlockEmbed.svelte', '.so-embed__open:hover) {', deeper],
+    ['block.map', 'components/block.map/BlockMap.svelte', '.so-map__directions:hover) {', deeper],
+    ['blog.posts', 'components/blog.posts/BlogPosts.svelte', ':where(.posts:not(.posts--tone-inverse) .posts__card--more:hover) .posts__more {', 'color: var(--so-color-brand-strong);'],
+    ['block.facts', 'components/block.facts/BlockFacts.svelte', '.facts {', '--facts-link-hover: var(--so-surface-link-hover, var(--so-color-brand-strong));']
+  ];
+  it.each(red)('turns %s the deeper red on hover (REVIEW.md D22)', (_, file, selector, want) => {
+    const source = readFileSync(`themes/broadsheet/${file}`, 'utf8');
+    expect(source).toContain(selector);
+    expect(source.slice(source.indexOf(selector)).split('}')[0]).toContain(want);
   });
 });
 
