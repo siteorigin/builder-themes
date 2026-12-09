@@ -136,7 +136,12 @@ It polls until someone has to act, and its last line and exit code say which:
 
 ```bash
 run=$(cat .tmp/release/run)
-rm -rf ".tmp/release/$run" && gh run download "$run" -R siteorigin/builder-themes -n sopack-release -D ".tmp/release/$run"
+# The artifact's zip, fetched and unpacked as it is: `gh run download` refused this artifact once ("file exists") though
+# the zip holds each file once.
+aid=$(gh api "repos/siteorigin/builder-themes/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name == "sopack-release") | .id')
+rm -rf ".tmp/release/$run" && mkdir -p ".tmp/release/$run" \
+  && gh api "repos/siteorigin/builder-themes/actions/artifacts/$aid/zip" > ".tmp/release/$run.zip" \
+  && unzip -q ".tmp/release/$run.zip" -d ".tmp/release/$run"
 node .claude/skills/release/scripts/verify.mjs ".tmp/release/$run" "$(cat .tmp/release/commit)" \
   "$(git rev-parse HEAD:builder)" "$(cat .tmp/release/key-id)" .tmp/release/published.json
 ```
