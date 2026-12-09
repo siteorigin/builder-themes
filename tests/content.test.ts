@@ -444,16 +444,14 @@ describe("Broadsheet's footer", () => {
   const source = readFileSync('themes/broadsheet/components/shell.footer/ShellFooter.svelte', 'utf8');
   const rule = (selector: string) => source.slice(source.indexOf(`\t${selector} {`)).split('}')[0];
 
-  it('opens at space.section and gives the copyright space.xl above and below (REVIEW.md D3)', () => {
+  it('opens at space.section, keeps three quarters of it over the hairline and space.xl around the copyright (REVIEW.md D3)', () => {
     expect(rule('.footer')).toContain('padding-block: var(--so-space-section) var(--so-space-xl);');
-    expect(rule('.footer__imprint')).toContain('margin-block: var(--so-space-2xl) ');
+    expect(rule('.footer__imprint')).toContain('margin-block: calc(var(--so-space-section) * 0.75) ');
     expect(rule('.footer__imprint')).toContain('padding-block-start: calc(var(--so-space-xl) +');
   });
 
-  it('keeps its links 44 px apart on a phone and space.2xl on desktop, space.xl under a heading (REVIEW.md D3)', () => {
-    expect(source).toContain('--footer-row: 44px;');
-    expect(source).toContain('--footer-pitch: var(--footer-row);');
-    expect(source).toContain('--footer-pitch: var(--so-space-2xl);');
+  it('keeps its links 44 px apart at every width, space.xl under a heading (REVIEW.md D3)', () => {
+    expect(source.match(/--footer-row:[^;]*;/g)).toEqual(['--footer-row: 44px;']);
     expect(rule('.footer__list:where(.footer__heading + *)')).toContain('margin-block-start: calc(var(--so-space-xl) +');
   });
 

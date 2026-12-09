@@ -164,10 +164,9 @@
 		 * ends on the small print's own strip under the hairline, with `space.xl` above and below its words, so the
 		 * copyright sits in the middle of its strip rather than floating over a second section edge (REVIEW.md D3). */
 		padding-block: var(--so-space-section) var(--so-space-xl);
-		/* The small print's and the social marks' row, a 44 px target, and the index's, from one link to the next: the same
-		 * 44 px on a phone and `space.2xl` from desktop (below; REVIEW.md D3). */
+		/* One row for the index, the social marks and the small print, at every width: 44 px from one link to the next,
+		 * which is also its touch target (REVIEW.md D3). */
 		--footer-row: 44px;
-		--footer-pitch: var(--footer-row);
 		/* The ink of everything under the name and the headings: the tagline, the links and the small print. */
 		--footer-quiet: color-mix(in srgb, currentColor 76%, var(--footer-ground));
 		background-color: var(--so-color-inverse);
@@ -256,10 +255,10 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 	}
-	/* The hairline stands space.2xl below the index's last words (REVIEW.md D3): the last link's target reaches half of
+	/* The hairline stands three quarters of space.section below the index's last words (REVIEW.md D3): the last link's target reaches half of
 	 * what its capitals leave of its row below its baseline, so the index gives that back. */
 	.footer__columns:where(:not(.footer--layout-minimal *)) {
-		margin-block-end: calc((1cap - var(--footer-pitch)) / 2);
+		margin-block-end: calc((1cap - var(--footer-row)) / 2);
 	}
 	.footer__column {
 		min-width: 0;
@@ -272,8 +271,7 @@
 	}
 	/* A group's heading: the links' own face in sentence case at `text.label`, a step over their size, in the footer's
 	 * full ink and the heavier weight, trimmed to its capitals and baseline. Its first link's capitals stand space.xl
-	 * below it (the link's padding given back), nearer than the links stand to each other, so it heads its group
-	 * (REVIEW.md D3). */
+	 * below it (the link's padding given back), a little more than the links keep between them (REVIEW.md D3). */
 	.footer__heading {
 		margin: 0;
 		font-family: var(--so-text-small-family);
@@ -290,10 +288,10 @@
 		list-style: none;
 	}
 	.footer__list:where(.footer__heading + *) {
-		margin-block-start: calc(var(--so-space-xl) + (1cap - var(--footer-pitch)) / 2);
+		margin-block-start: calc(var(--so-space-xl) + (1cap - var(--footer-row)) / 2);
 	}
 	/* Each link at text.small in the label face at its regular weight. It is trimmed to its capitals and baseline
-	 * (text-box), and keeps its row (`--footer-pitch`, never under 44 px) by padding half
+	 * (text-box), and keeps its row (`--footer-row`) by padding half
 	 * of what its capitals leave above and below, so its glyphs sit at a known depth in its box. A link that runs to two
 	 * lines keeps its line height between them. Without text-box the box opens by the line's leading. */
 	:where(.footer__list) :global(.footer__link) {
@@ -302,8 +300,8 @@
 		max-width: 100%;
 		box-sizing: border-box;
 		min-width: var(--footer-row);
-		min-height: var(--footer-pitch);
-		padding-block: calc((var(--footer-pitch) - 1cap) / 2);
+		min-height: var(--footer-row);
+		padding-block: calc((var(--footer-row) - 1cap) / 2);
 		text-box: trim-both cap alphabetic;
 		color: var(--footer-quiet);
 		font-family: var(--so-text-small-family);
@@ -336,8 +334,8 @@
 	}
 
 	/* The small print, the footer's last row, under its one hairline: the copyright, then the policies, quieter than
-	 * the index. From the glyphs (REVIEW.md D3): space.2xl from the index to the hairline, then space.xl from the hairline
-	 * to the copyright and from the copyright to the page's end. The copyright and each policy link keep a 44 px row
+	 * the index. From the glyphs (REVIEW.md D3): three quarters of the footer's top padding from the index to the hairline,
+	 * then space.xl, about half of that, from the hairline to the copyright and from the copyright to the page's end. The copyright and each policy link keep a 44 px row
 	 * with their trimmed words centred in it, so the imprint gives back half of what the capitals leave of it above and
 	 * below. */
 	.footer__imprint {
@@ -346,7 +344,7 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--so-space-2xs) var(--so-space-lg);
-		margin-block: var(--so-space-2xl) calc((1cap - var(--footer-row)) / 2);
+		margin-block: calc(var(--so-space-section) * 0.75) calc((1cap - var(--footer-row)) / 2);
 		padding-block-start: calc(var(--so-space-xl) + (1cap - var(--footer-row)) / 2);
 		border-block-start: var(--footer-rule);
 		color: var(--footer-quiet);
@@ -398,9 +396,6 @@
 	 * grid's gutter apart, which on its twelve columns are four spans of three. The name and tagline take the first and
 	 * the index groups one each of the others, wrapping under them past three; the small print runs across all four. */
 	@media (min-width: 1024px) {
-		.footer:where(:not(.footer--layout-minimal)) {
-			--footer-pitch: var(--so-space-2xl);
-		}
 		.footer__inner:where(:not(.footer--layout-minimal *)) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
