@@ -71,9 +71,9 @@
 </section>
 
 <style>
-	/* A section's room above and below; the base stylesheet joins it to a neighbour on its ground (one section gap) and,
-	 * across a change of ground, gives it `space.2xl` inside each edge, so a toned notice is an even band (REVIEW.md D1,
-	 * D3). */
+	/* A section's room above and below; the base stylesheet joins it to a neighbour on its ground (one section gap). On
+	 * a ground of its own it keeps the whole of it inside both edges, so a toned notice is an even band whose edges are
+	 * larger than the gaps inside it (REVIEW.md D1, D3). */
 	.cta {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);

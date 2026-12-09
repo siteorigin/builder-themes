@@ -160,10 +160,10 @@
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		/* Its links answer the pointer in the accent red, never an underline, as on a dark section (REVIEW.md D9). */
 		--so-surface-link-hover: var(--so-color-accent);
-		/* A band of another ground: space.2xl inside its top edge, with the last section's space.2xl outside it, so the
-		 * footer sits about one section gap from the words above; space.2xl under the small print's words, so the page
-		 * ends on air (REVIEW.md D1, D3). */
-		padding-block: var(--so-space-2xl);
+		/* The footer opens as every section does, `space.section` inside its top edge, larger than any gap inside it. It
+		 * ends on the small print's own strip under the hairline, with `space.xl` above and below its words, so the
+		 * copyright sits in the middle of its strip rather than floating over a second section edge (REVIEW.md D3). */
+		padding-block: var(--so-space-section) var(--so-space-xl);
 		/* The index's row: a 44 px touch row wherever a finger is likely (DESIGN.md, accessibility); on a desktop with a
 		 * mouse, about twice the link size apart, the pool's pitch, never under a 24 px target (below; REVIEW.md D3). */
 		--footer-row: 44px;
@@ -197,22 +197,22 @@
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		gap: var(--so-space-md);
+		gap: var(--so-space-lg);
 		padding-block-end: var(--so-space-2xl);
 	}
 	/* With no index under it the imprint's own margin is the one gap before the hairline. */
 	.footer__lead:where(:not(:has(+ .footer__columns))) {
 		padding-block-end: 0;
 	}
-	/* The tagline is a sentence the reader reads, so it is set at the body size in the reading face (REVIEW.md D8), in
-	 * the italic of a sign-off. */
+	/* The tagline is the sign-off's line, not running text: the reading face in italic at `text.label`'s 16 px and line
+	 * height, about the links' x-height, so it sits with the index beside it (REVIEW.md D3). */
 	.footer__tagline {
 		margin: 0;
 		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
+		font-size: var(--so-text-label-size, var(--so-text-small-size));
 		font-style: italic;
 		font-weight: var(--so-text-body-weight);
-		line-height: var(--so-text-body-line-height);
+		line-height: var(--so-text-label-line-height, var(--so-text-small-line-height));
 		text-wrap: pretty;
 		text-box: trim-both cap alphabetic;
 	}
@@ -252,7 +252,7 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 	}
-	/* The hairline stands space.xl below the index's last words (REVIEW.md D3): the last link's target reaches half of
+	/* The hairline stands space.2xl below the index's last words (REVIEW.md D3): the last link's target reaches half of
 	 * what its capitals leave of 44 px below its baseline, so the index gives that back. */
 	.footer__columns:where(:not(.footer--layout-minimal *)) {
 		margin-block-end: calc((1cap - var(--footer-row)) / 2);
@@ -266,18 +266,16 @@
 	.footer__column:where(:nth-child(odd):has(+ .footer__column--contact)) {
 		grid-column: 1 / -1;
 	}
-	/* A group's heading: tracked capitals at the links' own size, quieter in ink, trimmed to its capitals and baseline,
-	 * space.md above its first link's capitals (the link's padding given back), so the heading reads as its group's own
-	 * label. */
+	/* A group's heading: the links' own face and size in sentence case, told from them by weight alone, trimmed to its
+	 * capitals and baseline, space.lg above its first link's capitals (the link's padding given back), a little more than
+	 * a desktop's links keep between them, so it heads its group without outweighing it (REVIEW.md D3). */
 	.footer__heading {
-		margin: 0 0 calc(var(--so-space-md) + (1cap - var(--footer-row)) / 2);
-		color: color-mix(in srgb, currentColor 76%, var(--footer-ground));
-		font-family: var(--so-text-eyebrow-family);
+		margin: 0 0 calc(var(--so-space-lg) + (1cap - var(--footer-row)) / 2);
+		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
-		font-weight: var(--so-text-eyebrow-weight);
-		line-height: var(--so-text-eyebrow-line-height);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform);
+		font-weight: var(--so-text-label-weight, var(--so-text-eyebrow-weight));
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
 		text-box: trim-both cap alphabetic;
 	}
 	.footer__list {
@@ -329,8 +327,8 @@
 	}
 
 	/* The small print, the footer's last row, under its one hairline: the copyright, then the policies, quieter than
-	 * the index. From the glyphs (REVIEW.md D3): space.xl from the index to the hairline, space.lg from the hairline to
-	 * the copyright, space.2xl from the copyright to the page's end. The copyright and each policy link keep a 44 px row
+	 * the index. From the glyphs (REVIEW.md D3): space.2xl from the index to the hairline, then space.xl from the hairline
+	 * to the copyright and from the copyright to the page's end. The copyright and each policy link keep a 44 px row
 	 * with their trimmed words centred in it, so the imprint gives back half of what the capitals leave of it above and
 	 * below. */
 	.footer__imprint {
@@ -339,8 +337,8 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--so-space-2xs) var(--so-space-lg);
-		margin-block: var(--so-space-xl) calc((1cap - var(--footer-row)) / 2);
-		padding-block-start: calc(var(--so-space-lg) + (1cap - var(--footer-row)) / 2);
+		margin-block: var(--so-space-2xl) calc((1cap - var(--footer-row)) / 2);
+		padding-block-start: calc(var(--so-space-xl) + (1cap - var(--footer-row)) / 2);
 		border-block-start: var(--footer-rule);
 		color: color-mix(in srgb, currentColor 76%, var(--footer-ground));
 		font-family: var(--so-text-small-family);
@@ -431,7 +429,8 @@
 	.footer__social:where(.footer--layout-minimal *) {
 		margin-inline: calc(-1 * var(--so-space-sm)) 0;
 	}
+	/* Its one line of links is no closer to the hairline than the copyright is (REVIEW.md D3). */
 	.footer__imprint:where(.footer--layout-minimal *) {
-		margin-block-start: var(--so-space-md);
+		margin-block-start: var(--so-space-xl);
 	}
 </style>

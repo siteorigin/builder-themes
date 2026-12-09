@@ -64,8 +64,8 @@
 
 <style>
 	/* A section front, closed by space rather than a rule: an inner page's lead, a section's room above and below, so
-	 * the next section on its ground follows at the ordinary section gap (REVIEW.md D1). On its own ground it is a band,
-	 * and the base stylesheet's ground joins give it `space.2xl` inside each edge (D3). On a phone everything shares one
+	 * the next section on its ground follows at the ordinary section gap (REVIEW.md D1). On its own ground it is a band
+	 * with the same section room inside each edge (D3). On a phone everything shares one
 	 * start edge; from tablet width it is centred on the masthead's axis. */
 	.intro {
 		display: flex;

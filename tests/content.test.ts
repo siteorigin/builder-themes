@@ -424,3 +424,22 @@ describe("Broadsheet's form labels", () => {
     expect(rule, `${file} ${selector}`).toContain('font-size: var(--so-text-label-size');
   });
 });
+
+describe("Broadsheet's footer", () => {
+  // REVIEW.md D3: the footer opens at one section padding and ends on the small print's own even strip; its tagline and
+  // group headings keep to the index's size, so neither outweighs the links.
+  const source = readFileSync('themes/broadsheet/components/shell.footer/ShellFooter.svelte', 'utf8');
+  const rule = (selector: string) => source.slice(source.indexOf(`\t${selector} {`)).split('}')[0];
+
+  it('opens at space.section and gives the copyright space.xl above and below (REVIEW.md D3)', () => {
+    expect(rule('.footer')).toContain('padding-block: var(--so-space-section) var(--so-space-xl);');
+    expect(rule('.footer__imprint')).toContain('margin-block: var(--so-space-2xl) ');
+    expect(rule('.footer__imprint')).toContain('padding-block-start: calc(var(--so-space-xl) +');
+  });
+
+  it('sets the tagline at text.label and the headings as the links, without capitals (REVIEW.md D3)', () => {
+    expect(rule('.footer__tagline')).toContain('font-size: var(--so-text-label-size');
+    expect(rule('.footer__heading')).toContain('font-size: var(--so-text-small-size)');
+    expect(rule('.footer__heading')).not.toMatch(/text-transform|eyebrow-(size|tracking)/);
+  });
+});

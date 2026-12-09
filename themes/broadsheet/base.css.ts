@@ -50,8 +50,6 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'])`;
 const TONES = ['default', 'muted', 'inverse', 'brand'];
 /** A section root on one tone's ground. */
 const ON = (tone: string) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}`;
-/** A section root on a tone's ground other than `tone`'s. */
-const OFF = (tone: string) => `${SECTION_ROOT}[class*='--tone-']:not(${ends(`--tone-${tone}`)})`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
@@ -63,22 +61,12 @@ const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-defaul
 const SAME_TONE = TONES
   .map((tone) => `${ON(tone)}:not(${ends('--spacing-none')}) + ${ON(tone)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
-/**
- * Two neighbouring sections on different grounds (REVIEW.md D1, D3): the first ends `space.2xl` under its words and the
- * second opens `space.2xl` over its own, so the words either side of the edge sit about one section gap apart, as on
- * one ground, never two; and a band of another ground, with `space.2xl` inside each edge, reads as one even block. The
- * same holds at the page's two fixed edges: a first section on a ground other than the masthead's paper opens at
- * `space.2xl`, and the last section, on any ground but the footer's dark one, ends at `space.2xl` over the footer.
- * A section whose author chose its room keeps it.
+/*
+ * A section on another ground (a band, a closing notice) is a section like any other (REVIEW.md D1, D3; DESIGN.md
+ * §3.3, "Section padding"): `space.section` inside both edges, the same top and bottom, never trimmed because its
+ * neighbour is on another ground, so a band's edges are larger than the gaps between its own rows and it never reads
+ * as stuffed. The change of ground parts it from its neighbours; only sections on one ground share one gap (above).
  */
-const GROUND_END = [
-  ...TONES.map((tone) => `${ON(tone)}:not(${EXPLICIT_SPACING}):has(+ ${OFF(tone)})`),
-  `:where(main) > ${SECTION_ROOT}[class*='--tone-']:last-child:not(${ends('--tone-inverse')}, ${EXPLICIT_SPACING})`
-].join(',\n');
-const GROUND_START = [
-  ...TONES.map((tone) => `${ON(tone)} + ${OFF(tone)}:not(${EXPLICIT_SPACING})`),
-  `:where(main) > ${OFF('default')}:first-child:not(${EXPLICIT_SPACING})`
-].join(',\n');
 
 /**
  * Every tab's panel shown at once, each under its tab's label, without the row of tabs: in print, and on screen inside
@@ -491,8 +479,6 @@ ${ALL_PANELS()}
    words either side are about one section gap apart there too. A section whose ground or padding the page has
    restyled, and one whose author chose its spacing, keep their own. */
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
-${GROUND_END} { padding-block-end: var(--so-space-2xl); }
-${GROUND_START} { padding-block-start: var(--so-space-2xl); }
 `;
 
 /** Foundation base stylesheet: reset, document defaults and shared primitive styles. */
