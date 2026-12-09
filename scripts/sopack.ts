@@ -23,7 +23,7 @@
  * beside its theme (shared/static-html.ts), and each of them passes the Builder's plain-HTML check once it is installed.
  *
  * The release key is SiteOrigin's Ed25519 key, given as PEM in SOPACK_RELEASE_KEY or in the file `--key-file` names,
- * under `--key-id` (siteorigin-2026 unless given); it must be the key the pinned Builder trusts under that ID. Without
+ * under `--key-id` (siteorigin-release-2026 unless given); it must be the key the pinned Builder trusts under that ID. Without
  * one, releases are signed with this repository's test key and are not publishable: the command says so, and
  * `--require-production` fails instead. This file takes SOPACK_RELEASE_KEY out of the environment before any other
  * module of this repository or the Builder loads (only sopack-key.ts, which holds it and imports nothing), and before
