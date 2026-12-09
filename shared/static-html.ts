@@ -19,7 +19,7 @@
  * attested component, placed on a page that asks for plain HTML on a site made with the theme, passes as the release
  * ships it and as the exports ship it, and the header and ticker checks hold only where the Builder says they do.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { InstanceNode, ProjectState } from '@shared/types';
 import { sha256Hex } from '@shared/sha256';
@@ -60,6 +60,8 @@ const isCheck = (v: unknown): v is StaticHtmlCheck => (STATIC_HTML_CHECK_KINDS a
 function readJson(root: string, rel: string): unknown {
   const file = join(root, rel);
   if (!existsSync(file)) return {};
+  // The file itself, as committed and reviewed: never a link to something else, such as a build's own output.
+  if (!lstatSync(file).isFile()) throw new Error(`${rel} must be a plain file.`);
   try {
     return JSON.parse(readFileSync(file, 'utf8'));
   } catch (e) {

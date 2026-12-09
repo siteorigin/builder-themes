@@ -5,7 +5,7 @@
  * published theme, its components attested as the Builder declares Foundation's.
  */
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { StaticHtmlRow } from '@catalogue/pack';
@@ -119,6 +119,11 @@ describe('the reviewed baseline', () => {
     expect(() => themeAttestations('harbor', root)).toThrow(/static-html-checks\.json is not JSON/);
     writeFileSync(join(root, declarationFile('harbor')), '{}');
     await expect(themeAttestations('harbor', root).reviewed()).rejects.toThrow(/hero\.split is not a check with its shipped and unmarked SHA-256 digests/);
+    // A baseline that links elsewhere (a build's own output) is never read as the reviewed one.
+    writeFileSync(join(root, 'candidates.json'), JSON.stringify(record));
+    rmSync(join(root, baselineFile('harbor')));
+    symlinkSync(join(root, 'candidates.json'), join(root, baselineFile('harbor')));
+    await expect(themeAttestations('harbor', root).reviewed()).rejects.toThrow('themes/harbor/static-html.json must be a plain file.');
   });
 
   it('is worked out afresh from the checkout for the smoke theme, Foundation’s as the Builder declares them', async () => {

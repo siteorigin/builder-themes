@@ -177,6 +177,8 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
   if (key.production && (now.dirty || !now.commit)) throw new Error(`the release key signs only a clean commit, and this is ${at(now)}.`);
   if (reproducible && built.passes < 2) throw new Error('it was built once, so there is nothing to compare: build it with --build-only --reproducible.');
   for (const s of built.screenshots) {
+    // Only a picture in screenshots/, so nothing it names is copied over the archive or out of the output folder.
+    if (typeof s.path !== 'string' || !/^screenshots\/[a-z0-9-]+\.png$/.test(s.path)) throw new Error(`${dir}/build.json names a screenshot at ${JSON.stringify(s.path)}: build it again.`);
     const png = readFileSync(join(dir, s.path));
     if (createHash('sha256').update(png).digest('hex') !== s.sha256) throw new Error(`${s.path} changed after it was taken: build it again.`);
   }
