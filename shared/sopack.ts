@@ -20,7 +20,7 @@ import { zipEntries } from '@builder/main/zip';
 import { placementProblems, stopsSigning, type Attestations } from './static-html';
 
 /** The key ID SiteOrigin's release key signs under, which the Builder trusts (signing.ts TRUSTED_PACK_KEYS). */
-export const RELEASE_KEY_ID = 'siteorigin-2026';
+export const RELEASE_KEY_ID = 'siteorigin-release-2026';
 /** The key ID of this repository's test key, which no Builder trusts. */
 export const TEST_KEY_ID = 'builder-themes-test';
 

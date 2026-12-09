@@ -63,6 +63,9 @@ export interface StagedRelease {
   /** How many thumbnails the release carries, and how many of them were drawn rather than found in the cache. */
   previews: number;
   drawn: number;
+  /** How many site kit covers it carries, and how many of them were drawn rather than found in the cache. */
+  covers: number;
+  coversDrawn: number;
 }
 
 /**
@@ -82,18 +85,22 @@ export async function stageRelease(
   const record = staticHtml ? await attest(built.pack, staticHtml) : {};
   const release = Object.keys(record).length ? { ...built, pack: { ...built.pack, staticHtml: { ...record } } } : built;
   const { pack, files, bytes: media } = release;
-  const { previews: records, bytes: thumbs, drawn } = previews
-    ? await releasePreviews(release, previews.cache, { require: previews.require })
-    : { previews: undefined, bytes: new Map<string, Buffer>(), drawn: 0 };
-  const digest = writeRelease(dir, { ...pack, ...(records ? { previews: records } : {}) }, files, new Map([...media, ...thumbs]));
-  return { release, digest, previews: thumbs.size, drawn };
+  // Drawing gives the thumbnails and the site kits with their covers; the kits replace the pack's own, as the Builder's
+  // build:packs writes them, since the files it draws are listed only where a kit names them.
+  const drawnRelease = previews ? await releasePreviews(release, previews.cache, { require: previews.require }) : undefined;
+  const thumbs = drawnRelease?.bytes ?? new Map<string, Buffer>();
+  const drawn = drawnRelease?.drawn ?? 0;
+  const manifest = drawnRelease ? { ...pack, previews: drawnRelease.previews, siteKits: drawnRelease.siteKits } : pack;
+  const digest = writeRelease(dir, manifest, files, new Map([...media, ...thumbs]));
+  const covers = drawnRelease?.covers ?? { count: 0, drawn: 0 };
+  return { release, digest, previews: thumbs.size - covers.count, drawn, covers: covers.count, coversDrawn: covers.drawn };
 }
 
 async function buildTheme(authored: AuthoredPack, { root, out, previews: drawing }: BuildOptions): Promise<string> {
   const dir = join(out, authored.devOnly ? 'packs-dev' : 'packs');
   // Named after the pack, as the loader requires, inside a folder the app skips.
   const stage = join(dir, '.staging', authored.id);
-  const { release, digest, previews, drawn } = await stageRelease(authored, root, stage, drawing && { ...drawing, cache: join(root, '.tmp', 'pack-previews') });
+  const { release, digest, previews, drawn, covers, coversDrawn } = await stageRelease(authored, root, stage, drawing && { ...drawing, cache: join(root, '.tmp', 'pack-previews') });
   const { pack, files, bytes: media } = release;
   // The release must load exactly as the app will load it, or it is not put in place.
   await loadPackDir(stage, { dir, source: 'bundled' }).catch((e: Error) => {
@@ -103,5 +110,5 @@ async function buildTheme(authored: AuthoredPack, { root, out, previews: drawing
   rmSync(join(dir, pack.id), { recursive: true, force: true });
   renameSync(stage, join(dir, pack.id));
   rmSync(join(dir, '.staging'), { recursive: true, force: true });
-  return `${pack.id} ${pack.version}: ${files.size} font files, ${media.size} sample pictures, ${previews} previews (${drawn} drawn), digest ${digest.slice(0, 12)}`;
+  return `${pack.id} ${pack.version}: ${files.size} font files, ${media.size} sample pictures, ${previews} previews (${drawn} drawn), ${covers} covers (${coversDrawn} drawn), digest ${digest.slice(0, 12)}`;
 }
