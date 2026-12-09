@@ -124,6 +124,8 @@ describe('the reviewed baseline', () => {
     rmSync(join(root, baselineFile('harbor')));
     symlinkSync(join(root, 'candidates.json'), join(root, baselineFile('harbor')));
     await expect(themeAttestations('harbor', root).reviewed()).rejects.toThrow('themes/harbor/static-html.json must be a plain file.');
+    rmSync(join(root, 'candidates.json'));
+    await expect(themeAttestations('harbor', root).reviewed()).rejects.toThrow('themes/harbor/static-html.json must be a plain file.');
   });
 
   it('is worked out afresh from the checkout for the smoke theme, Foundation’s as the Builder declares them', async () => {
