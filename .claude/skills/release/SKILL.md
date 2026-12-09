@@ -64,12 +64,14 @@ Read-only. It checks, each on a line of its own:
 - the pinned Builder's `TRUSTED_PACK_KEYS` has the environment's `SOPACK_RELEASE_KEY_ID`, or the signing step would
   fail after the whole build;
 - no release run is already going (`--resume` it instead);
-- no published theme's version is already in the live catalogue index. A theme that changed since its last release
-  needs a new version (`version` in `themes/<id>/pack.ts`), through a pull request: ask the user what the new version
-  is, never guess one. While the catalogue has no index (404), nothing is published, and every version is new.
+- which published themes' versions the live catalogue index already lists, read from its signed file's base64
+  `payload`. The run releases every published theme, so a version already listed is fine as long as it builds to the
+  digest the catalogue lists: a `note` says so, and step 5 checks it. A theme that changed since its last release needs
+  a new version (`version` in `themes/<id>/pack.ts`), through a pull request: ask the user what the new version is,
+  never guess one. While the catalogue has no index (404), nothing is published, and every version is new.
 
 It writes `.tmp/release/`: `commit`, `key-id`, `published.json` (themes and versions, trusted key IDs) and, when there
-is one, `catalogue-index.json`. Any `FAIL` stops the release: report the failing lines as they are, and what would fix
+is one, `catalogue-index.json` and `catalogue-digests.json` (each listed version's manifest digest). Any `FAIL` stops the release: report the failing lines as they are, and what would fix
 each. A `note` doesn't stop it: pass it on to the user.
 
 ## 2. The full checks, on that commit
@@ -144,12 +146,14 @@ rm -rf ".tmp/release/$run" && mkdir -p ".tmp/release/$run" \
   && gh api "repos/siteorigin/builder-themes/actions/artifacts/$aid/zip" > ".tmp/release/$run.zip" \
   && unzip -q ".tmp/release/$run.zip" -d ".tmp/release/$run"
 node .claude/skills/release/scripts/verify.mjs ".tmp/release/$run" "$(cat .tmp/release/commit)" \
-  "$(git rev-parse HEAD:builder)" "$(cat .tmp/release/key-id)" .tmp/release/published.json
+  "$(git rev-parse HEAD:builder)" "$(cat .tmp/release/key-id)" .tmp/release/published.json \
+  .tmp/release/catalogue-digests.json
 ```
 
 It holds every release to the plan: every published theme and no other, each at its version, `publishable`, signed
 under the environment's key ID, built twice to the same bytes, from the checked commit and the pinned Builder, with an
-archive matching its recorded size and SHA-256 and every screenshot present. A `FAIL` means the release is not to be
+archive matching its recorded size and SHA-256 and every screenshot present, and a version the catalogue already lists
+built to the manifest digest it lists (a version is published once). A `FAIL` means the release is not to be
 published: report it.
 
 ## 6. Report
