@@ -42,23 +42,23 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
   image properties, and `"list.field"` for a field of a stored list's items, that the markup shows only as words, a
   `SoImage` picture or `SoRichText` text, and otherwise only tests with `has()`. Never a heading level, a link, a
   setting, an attribute, a list's rows, or words that name something else (an element with an ID, a button that
-  acts). The Builder's `tests/unit/shipped-copy.test.ts` reads every bundled release's source and fails on a field the
-  markup uses another way, and on copy the list leaves out, so declare all of it.
+  acts). The Builder's `tests/unit/shipped-copy.test.ts` reads the source of every release committed to it and fails
+  on a field the markup uses another way, and on copy the list leaves out, so declare all of it.
 - `outline`: what the section shows, as the site's Markdown copies read it (`builder/docs/themes.md`, "What a
   section's Markdown copy reads"): a tree of `element`, `text`, `rich`, `link` and `repeat` nodes holding the words
   the markup shows, in its order, inside the elements that make them headings, lists, quotes and links, each with the
   `when`/`unless` that decides whether it shows. Give an element the ID of the part the markup styles on it. Leave out
-  styles, pictures, icons, controls and decoration. The Builder's `tests/unit/shipped-outlines.test.ts` holds every
-  bundled release's outlines to its markup (every `data-so-text` in order, inside the same parts), so a section with
-  words and no outline needs a reason listed there.
+  styles, pictures, icons, controls and decoration. The Builder's `tests/unit/shipped-outlines.test.ts` holds the
+  outlines of every release committed to it to its markup (every `data-so-text` in order, inside the same parts), so a
+  section with words and no outline needs a reason listed there.
 - `paint`: how the section paints its own text, for the Builder's element contrast check (`builder/docs/themes.md`,
   "How a section paints its text"): the elements from the root to each text it shows and each slot it renders, with
   their tag, classes (own first), part hook, the words or slot each shows, the list it repeats over, and the colours,
   text styles, fades and positions the stylesheet sets on each, rule by rule, keyed `base`, `axis-option` (joined by
   `+`) and `@tablet`, `@desktop` or `@phone`, in the stylesheet's order. A section without one gets no contrast findings
-  on its own text. The Builder's `tests/unit/section-paint.test.ts` reads every bundled release's source and fails on
-  anything the markup or the stylesheet doesn't bear out, so write conditions in `:where()` and keep each rule as strong
-  as the element's own class.
+  on its own text. The Builder's `tests/unit/section-paint.test.ts` reads the source of every release committed to it
+  and fails on anything the markup or the stylesheet doesn't bear out, so write conditions in `:where()` and keep each
+  rule as strong as the element's own class.
 - `clippedPictures`: the picture parts (`SoImage` with the part's hook) the markup draws inside an element whose
   stylesheet clips overflow (`hidden` or `clip`) at every size, so the Inspector offers Zoom image on them. The same
   test holds each one to its frame.

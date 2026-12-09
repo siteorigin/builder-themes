@@ -14,7 +14,7 @@ so theme switching stays tested.
 
 ## Foundation (`foundation`)
 
-Bundled, MIT-0. The first theme; its tokens and classes are the theme contract (`shared/core-contract.ts`).
+Published, MIT-0, and one of the two releases committed to the Builder for its tests. The first theme; its tokens and classes are the theme contract (`shared/core-contract.ts`).
 
 - **Audience:** service businesses, studios and personal sites; its kits are a small interior design studio
   (Business, Studio) and a blog-led Journal.

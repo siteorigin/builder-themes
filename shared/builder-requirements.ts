@@ -1,14 +1,15 @@
 /**
- * What SiteOrigin Builder requires of a theme it ships, checked here so a theme finds out before it reaches the Builder,
+ * What SiteOrigin Builder requires of a theme it offers, checked here so a theme finds out before it reaches the Builder,
  * the most expensive place to find out:
  *
  * - the release checks the Builder's `npm run build:packs` runs on every release it commits (releaseProblems);
  * - the components and page layouts the Builder asks a site's theme for by name (siteThemeProblems): without them a new
  *   site, Insert, Add page or a WordPress import does less, or fails;
- * - what keeps this repository's bundled themes and the pinned Builder's list in step (bundledListProblems), and what a
- *   bundled theme may import, since the Builder imports `themes/bundled.ts` with its own aliases (bundledImportProblems).
+ * - what keeps the releases committed to the Builder for its development and tests (`themes/bundled.ts`) and the pinned
+ *   Builder's list of them in step (bundledListProblems), and what those themes may import, since the Builder imports
+ *   `themes/bundled.ts` with its own aliases (bundledImportProblems).
  *
- * The tests hold every bundled and published theme (`READY_THEMES`, themes/index.ts) to all of it. Build-time only:
+ * The tests hold every theme that reaches the Builder (`READY_THEMES`, themes/index.ts) to all of it. Build-time only:
  * nothing here reaches a release. Paths in messages under `src/` and `scripts/` are the Builder's.
  */
 import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
@@ -249,33 +250,42 @@ export async function releaseProblems(authored: AuthoredPack, root: string): Pro
 type Listed = Pick<AuthoredPack, 'id' | 'license' | 'devOnly'>;
 
 /**
- * What keeps the bundled themes here and the pinned Builder's list in step. A theme may be bundled here before the
- * Builder lists it (the Builder's build:packs needs it bundled in a pushed commit first), but every theme the Builder
- * lists must be bundled here with the same standing (a development fixture or not), and the theme the Builder starts
- * new sites with (the first it lists that is not a fixture) must be the first bundled here that is not a fixture. The
- * Builder's two lists (its bundled IDs and its locked releases) must agree. Every bundled theme is MIT-0, no published or
- * in-progress theme (`others`) is a fixture, and no two themes share an ID.
+ * What keeps the releases committed to the Builder (BUNDLED_THEMES) and the pinned Builder's list of them in step. A
+ * theme may be listed here before the Builder lists it (the Builder's build:packs needs it in a pushed commit first),
+ * but every theme the Builder lists must be listed here with the same standing (a development fixture or not), and the
+ * theme the Builder starts new sites with (the first it lists that is not a fixture) must be the first listed here that
+ * is not a fixture. The Builder's two lists (its bundled IDs and its locked releases) must agree. Every theme committed
+ * to the Builder is MIT-0, no published or in-progress theme is a fixture, and no two themes share an ID: a theme both
+ * committed to the Builder and published (Foundation) is one theme, the same in both lists.
  */
-export function bundledListProblems(bundled: readonly Listed[], others: readonly Listed[], builder: { ids: readonly string[]; locked: readonly { id: string; devOnly: boolean }[] }): string[] {
+export function bundledListProblems(
+  bundled: readonly Listed[],
+  { published = [], inProgress = [] }: { published?: readonly Listed[]; inProgress?: readonly Listed[] },
+  builder: { ids: readonly string[]; locked: readonly { id: string; devOnly: boolean }[] }
+): string[] {
   const out: string[] = [];
-  const seen = new Set<string>();
-  for (const t of [...bundled, ...others]) {
-    if (seen.has(t.id)) out.push(`More than one theme has the ID "${t.id}".`);
-    seen.add(t.id);
-  }
-  for (const t of bundled) if (t.license !== 'MIT-0') out.push(`${t.id} is bundled under the licence "${t.license}": a bundled theme is MIT-0.`);
-  for (const t of others) if (t.devOnly) out.push(`${t.id} is a development fixture, so it is bundled, not published or in progress.`);
+  const owner = new Map<string, { theme: Listed; list: 'bundled' | 'published' | 'inProgress' }>();
+  const twice = new Set<string>();
+  for (const [list, themes] of [['bundled', bundled], ['published', published], ['inProgress', inProgress]] as const)
+    for (const t of themes) {
+      const before = owner.get(t.id);
+      if (before && !(before.list === 'bundled' && list === 'published' && before.theme === t)) twice.add(t.id);
+      owner.set(t.id, { theme: t, list });
+    }
+  for (const id of twice) out.push(`More than one theme has the ID "${id}".`);
+  for (const t of bundled) if (t.license !== 'MIT-0') out.push(`${t.id} is committed to the Builder under the licence "${t.license}": a release committed to the Builder is MIT-0.`);
+  for (const t of [...published, ...inProgress]) if (t.devOnly) out.push(`${t.id} is a development fixture, so it is in BUNDLED_THEMES alone, never published or in progress.`);
   for (const id of builder.ids) if (!builder.locked.some((r) => r.id === id)) out.push(`The pinned Builder lists ${id} among its bundled packs (src/catalogue/pack.ts) but locks no release of it (scripts/packs/locked-releases.ts).`);
   for (const r of builder.locked) if (!builder.ids.includes(r.id)) out.push(`The pinned Builder locks a release of ${r.id} (scripts/packs/locked-releases.ts) but does not list it among its bundled packs (src/catalogue/pack.ts).`);
-  for (const id of builder.ids) if (!bundled.some((t) => t.id === id)) out.push(`The pinned Builder ships ${id}, which is not in BUNDLED_THEMES.`);
+  for (const id of builder.ids) if (!bundled.some((t) => t.id === id)) out.push(`The pinned Builder commits a release of ${id}, which is not in BUNDLED_THEMES.`);
   for (const r of builder.locked) {
     const t = bundled.find((b) => b.id === r.id);
-    if (t && Boolean(t.devOnly) !== r.devOnly) out.push(`${r.id} ${t.devOnly ? 'is' : 'is not'} a development fixture here, and the pinned Builder locks it as ${r.devOnly ? 'one' : 'a shipped theme'}.`);
+    if (t && Boolean(t.devOnly) !== r.devOnly) out.push(`${r.id} ${t.devOnly ? 'is' : 'is not'} a development fixture here, and the pinned Builder locks it as ${r.devOnly ? 'one' : 'a theme that is not'}.`);
   }
   const fixture = new Set([...bundled.filter((t) => t.devOnly).map((t) => t.id), ...builder.locked.filter((r) => r.devOnly).map((r) => r.id)]);
   const builderDefault = builder.ids.find((id) => !fixture.has(id));
   const ownDefault = bundled.find((t) => !t.devOnly)?.id;
-  if (builderDefault && ownDefault !== builderDefault) out.push(`The pinned Builder starts new sites with ${builderDefault}, so it must be the first bundled theme that is not a development fixture (it is ${ownDefault ?? 'none'}).`);
+  if (builderDefault && ownDefault !== builderDefault) out.push(`The pinned Builder starts new sites with ${builderDefault}, so it must be the first theme in BUNDLED_THEMES that is not a development fixture (it is ${ownDefault ?? 'none'}).`);
   return out;
 }
 
@@ -338,10 +348,10 @@ function fontFiles(font: PackFontSource, root: string): string[] {
 /**
  * What a bundled theme reaches that the Builder's `npm run build:packs` cannot, or must not, take with it, through an
  * import from any file reachable from `themes/bundled.ts`, a link among a bundled theme's files or shared/ (which it
- * reads, as its components are), a sample picture's source, or a font's files: a published or in-progress theme, or themes/index.ts which lists them,
- * or anything else outside the bundled themes' folders and shared/ (and, for a font, the installed packages); a module
- * through an alias only this repository has (`localAliases`, such as `@themes/`); a module whose path is worked out as
- * it runs, which this check cannot follow; or a file that is not there. Each message names the file, what it imports,
+ * reads, as its components are), a sample picture's source, or a font's files: a theme not in `themes/bundled.ts`, or
+ * themes/index.ts which lists them, or anything else outside the bundled themes' folders and shared/ (and, for a font,
+ * the installed packages); a module through an alias only this repository has (`localAliases`, such as `@themes/`);
+ * a module whose path is worked out as it runs, which this check cannot follow; or a file that is not there. Each message names the file, what it imports,
  * links to or reads, and what that reaches.
  */
 export function bundledImportProblems(

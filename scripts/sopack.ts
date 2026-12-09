@@ -13,12 +13,10 @@
  *
  *   npm run sopack                           every published theme
  *   npm run sopack -- --only <id>            one of them
- *   npm run sopack -- --smoke                Foundation under another ID, into dist/sopack-smoke/ (the whole path, while
- *                                            no theme is published)
  *   npm run sopack -- --reproducible         build each release twice, from empty thumbnail caches, and fail unless the
  *                                            two archives are the same bytes
- *   npm run sopack -- --build-only           build the releases and screenshots into .tmp/sopack/ (with --smoke,
- *                                            .tmp/sopack-smoke-work/) and stop: no key is read
+ *   npm run sopack -- --build-only           build the releases and screenshots into .tmp/sopack/ and stop: no key is
+ *                                            read
  *   npm run sopack -- --sign-only            sign, pack and check what --build-only built, and write the output
  *
  * A release is signed only when the components it attests for plain HTML are exactly the reviewed baseline committed

@@ -1,10 +1,9 @@
 name: Sopack
 
-# Every published theme (PUBLISHED_THEMES, themes/index.ts) built into the signed `.sopack` the catalogue offers, with
-# its catalogue screenshots (`npm run sopack`, scripts/sopack.ts): built twice from empty caches, and failed unless
-# the two archives are the same bytes, each installed back through the pinned Builder's installed-theme path, which
-# takes a release with code of its own only when it is signed. `--smoke` runs the same path on Foundation under
-# another ID, so it is exercised while no theme is published.
+# Every published theme (PUBLISHED_THEMES, themes/index.ts: Foundation, and every finished theme) built into the signed
+# `.sopack` the catalogue offers, with its catalogue screenshots (`npm run sopack`, scripts/sopack.ts): built twice from
+# empty caches, and failed unless the two archives are the same bytes, each installed back under its own ID through the
+# pinned Builder's installed-theme path, which takes a release with code of its own only when it is signed.
 #
 # Pull requests and pushes are signed with this repository's public test key, which no released Builder trusts: their
 # output says `"publishable": false` and is never published. The `release-key` job signs with SiteOrigin's release key,
@@ -12,7 +11,7 @@ name: Sopack
 # must have a required reviewer and allow `develop` alone before the key is put in it (siteorigin/builder#4978), since
 # any branch's copy of this file could name it. It runs on a manual dispatch of `develop` with `production` ticked,
 # after `release-build` has built the releases and screenshots in a job of its own; the key reaches only its signing
-# step, which runs no browser. With nothing published, or a key the pinned Builder does not trust, it fails.
+# step, which runs no browser. Given a key the pinned Builder does not trust, it fails.
 on:
   pull_request:
   push:
@@ -57,17 +56,10 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Published themes, built twice and signed with the test key
         run: npm run sopack -- --reproducible
-      - name: The same path on Foundation under another ID
-        run: npm run sopack -- --smoke --reproducible
       - uses: actions/upload-artifact@v7
         with:
           name: sopack-test-key-not-publishable
           path: dist/sopack/
-          if-no-files-found: ignore
-      - uses: actions/upload-artifact@v7
-        with:
-          name: sopack-smoke-not-publishable
-          path: dist/sopack-smoke/
           if-no-files-found: error
 
   # The release build: the browser work and the theme code run here, in a job that never sees the release key, and
