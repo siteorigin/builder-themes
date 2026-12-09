@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { StaticHtmlRow } from '@catalogue/pack';
 import { FOUNDATION_PACK } from '@themes/index';
+import { STATIC_HTML_CHECKS } from '@builder-scripts/packs/locked-releases';
 import { packOf } from '../shared/release';
 import { smokeTheme } from '../shared/sopack';
 import { attest, baselineFile, declarationFile, smokeAttestations, stopsSigning, themeAttestations, unreviewed, type Attestations, type StaticHtmlRecord } from '../shared/static-html';
@@ -38,6 +39,12 @@ describe('the reviewed baseline', () => {
     expect(unreviewed(record, { ...record, 'cta.banner': row(split, {}) })).toEqual(['cta.banner is attested as static, and the baseline holds no review of it.']);
     const { 'hero.split': _, ...dropped } = record;
     expect(unreviewed(record, dropped)).toEqual(['hero.split is no longer attested, and the baseline still holds it: take it out of the baseline.']);
+    // Every difference, in component order.
+    expect(unreviewed(dropped, { ...record, 'logos.strip': row(record['logos.strip'], { unmarked: OTHER }), 'cta.banner': row(split, {}) })).toEqual([
+      'cta.banner is attested as static, and the baseline holds no review of it.',
+      'hero.split is attested as static, and the baseline holds no review of it.',
+      'logos.strip changed its unmarked since it was reviewed.'
+    ]);
   });
 
   it('lets a release be signed when its attestations are the baseline’s', async () => {
@@ -62,12 +69,29 @@ describe('the reviewed baseline', () => {
     expect(await stopsSigning(manifest, reviewed({}))).toContain('hero.split is attested as static, and the baseline holds no review of it.');
   });
 
+  it('stops signing a release that no longer attests a reviewed component, until the baseline drops it', async () => {
+    const fewer = { ...declared } as Record<string, string>;
+    delete fewer['logos.strip'];
+    const { 'logos.strip': _, ...rest } = record;
+    const withoutStrip = { ...manifest, staticHtml: rest };
+    const stop = await stopsSigning(withoutStrip, { ...reviewed(record), declared: fewer as typeof declared });
+    expect(stop).toContain('logos.strip is no longer attested, and the baseline still holds it: take it out of the baseline.');
+    expect(await stopsSigning(withoutStrip, { ...reviewed(rest), declared: fewer as typeof declared })).toBeNull();
+  });
+
   it('stops signing a release whose record is not what its declaration gives for its code, however valid the record', async () => {
     // A row for code the release ships, with its true digests, that the declaration does not attest: added to the
     // built pack.json, it would pass the loader's own check.
     const banner = (await attest(pack, { 'cta.banner': 'static' }))['cta.banner'];
     const added = { ...manifest, staticHtml: { ...record, 'cta.banner': banner } };
     expect(await stopsSigning(added, reviewed({ ...record, 'cta.banner': banner }))).toMatch(/does not record the static-HTML attestations its declaration gives.*cta\.banner/);
+    // One field of a recorded row changed, each on its own, and a recorded row left out.
+    for (const change of [{ check: 'header' }, { shipped: OTHER }, { unmarked: OTHER }] as const) {
+      const staticHtml = { ...record, 'hero.split': row(record['hero.split'], change) };
+      expect(await stopsSigning({ ...manifest, staticHtml }, reviewed(record))).toMatch(/does not record the static-HTML attestations/);
+    }
+    const { 'shell.header': _, ...partial } = record;
+    expect(await stopsSigning({ ...manifest, staticHtml: partial }, reviewed(record))).toMatch(/does not record .*shell\.header is no longer attested/);
     // A row whose code changed after the record was made.
     const edited = { ...manifest, components: pack.components.map((c) => (c.componentId === 'hero.split' ? { ...c, source: `${c.source}\n<!-- edited -->\n` } : c)) };
     expect(await stopsSigning(edited, reviewed(record))).toMatch(/does not record .*hero\.split changed its shipped, unmarked/);
@@ -99,6 +123,7 @@ describe('the reviewed baseline', () => {
 
   it('is worked out afresh from the checkout for the smoke theme, Foundation’s as the Builder declares them', async () => {
     const smoke = smokeAttestations(theme, process.cwd());
+    expect(smoke.declared).toBe(STATIC_HTML_CHECKS.foundation);
     const rows = await smoke.reviewed();
     expect(Object.keys(rows)).toEqual(Object.keys(smoke.declared));
     expect(rows['shell.header'].check).toBe('header');
@@ -106,5 +131,9 @@ describe('the reviewed baseline', () => {
     expect(smoke.baseline).toBeUndefined();
     const built = { id: pack.id, components: pack.components, staticHtml: await attest(pack, smoke.declared) };
     expect(await stopsSigning(built, smoke)).toBeNull();
+    // A staged release whose code changed after it was built, re-recorded to match itself, is not the checkout's.
+    const edited = pack.components.map((c) => (c.componentId === 'hero.split' ? { ...c, source: `${c.source}\n<!-- edited -->\n` } : c));
+    const restaged = { id: pack.id, components: edited, staticHtml: await attest({ id: pack.id, components: edited }, smoke.declared) };
+    expect(await stopsSigning(restaged, smoke)).toMatch(/hero\.split changed its shipped, unmarked since it was reviewed\..*build it again/s);
   });
 });

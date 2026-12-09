@@ -13,11 +13,12 @@ import { lstatSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createPack } from '@catalogue/dsl';
-import { PACK_MANIFEST, type AuthoredPack, type ThemePack } from '@catalogue/pack';
+import { PACK_MANIFEST, type AuthoredPack, type PackManifest, type ThemePack } from '@catalogue/pack';
 import { PACK_SIGNATURE, TRUSTED_PACK_KEYS, checkPackSignature, signPackManifest, trustPackKeyForTests } from '@builder/main/packs/signing';
 import { installPackFile } from '@builder/main/packs/install-file';
 import { loadPackDir } from '@builder/main/packs/loader';
 import { zipEntries } from '@builder/main/zip';
+import { placementProblems, stopsSigning, type Attestations } from './static-html';
 
 /** The key ID SiteOrigin's release key signs under, which the Builder trusts (signing.ts TRUSTED_PACK_KEYS). */
 export const RELEASE_KEY_ID = 'siteorigin-2026';
@@ -136,6 +137,38 @@ export async function installed(file: string, key: SigningKey, want: { id: strin
     untrust();
     rmSync(userDir, { recursive: true, force: true });
   }
+}
+
+/**
+ * Each built pass's `pack.json` (`dir` is a release folder; `digest` is its manifest's SHA-256 as it was built), read
+ * once and checked before any is signed: a release changed since it was built, or one whose static-HTML attestations
+ * are not the reviewed baseline (stopsSigning), is never signed at all. Returns the bytes to sign, in order.
+ */
+export async function checkedManifests(passes: readonly { dir: string; digest: string }[], attestations: Attestations): Promise<Buffer[]> {
+  const out: Buffer[] = [];
+  for (const [i, { dir, digest }] of passes.entries()) {
+    const manifest = readFileSync(join(dir, PACK_MANIFEST));
+    if (sha256(manifest) !== digest) throw new Error(`pass ${i + 1}'s release changed after it was built: build it again.`);
+    const stop = await stopsSigning(JSON.parse(manifest.toString('utf8')) as PackManifest, attestations);
+    if (stop) throw new Error(`pass ${i + 1}: ${stop}`);
+    out.push(manifest);
+  }
+  return out;
+}
+
+/**
+ * Sign the release in `dir` with the `manifest` checkedManifests passed, pack it into `<dir>.sopack`, install it back
+ * through the Builder (installed), and put what it attests through the Builder's plain-HTML check as a site installs it
+ * (placementProblems). Throws, with every reason, when any of it fails.
+ */
+export async function signedRelease(dir: string, id: string, key: SigningKey, manifest: Buffer, version: string): Promise<Packed> {
+  const packed = await packRelease(dir, id, key, manifest);
+  const file = `${dir}.sopack`;
+  writeFileSync(file, packed.archive);
+  const pack = await installed(file, key, { id, version, manifestDigest: packed.manifestDigest });
+  const problems = await placementProblems(pack);
+  if (problems.length) throw new Error(`the Builder's plain-HTML check does not hold for what it attests:\n    ${problems.join('\n    ')}`);
+  return packed;
 }
 
 /** Why two builds of a release differ, or null when their archives are the same bytes. */

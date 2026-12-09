@@ -6,13 +6,13 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { PACK_MANIFEST, type AuthoredPack, type PackManifest } from '@catalogue/pack';
+import { PACK_MANIFEST, type AuthoredPack } from '@catalogue/pack';
 import { FOUNDATION_PACK, PUBLISHED_THEMES } from '../themes/index';
 import { stageRelease } from '../shared/build';
 import { releaseFailure } from '../shared/release';
 import { releaseProblems, siteThemeProblems } from '../shared/builder-requirements';
-import { difference, installed, packRelease, signingKey, smokeTheme, type Packed, type SigningKey } from '../shared/sopack';
-import { placementProblems, smokeAttestations, stopsSigning, themeAttestations, type Attestations } from '../shared/static-html';
+import { checkedManifests, difference, signedRelease, signingKey, smokeTheme, type Packed, type SigningKey } from '../shared/sopack';
+import { smokeAttestations, themeAttestations, type Attestations } from '../shared/static-html';
 import type { CatalogueScreenshot } from './catalogue-screenshots';
 import { takeReleaseKey } from './sopack-key';
 
@@ -182,26 +182,15 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
   }
   // Every pass is checked before any is signed: a release changed since it was built, or one that attests components
   // for plain HTML other than the reviewed baseline in this checkout, is never signed at all.
-  const attestations = attestationsOf(theme);
-  const manifests: Buffer[] = [];
-  for (let n = 1; n <= built.passes; n++) {
-    const manifest = readFileSync(join(passDir(dir, n, built.id), PACK_MANIFEST));
-    if (createHash('sha256').update(manifest).digest('hex') !== built.digests[n - 1]) throw new Error(`pass ${n}'s release changed after it was built: build it again.`);
-    const stop = await stopsSigning(JSON.parse(manifest.toString('utf8')) as PackManifest, attestations);
-    if (stop) throw new Error(`pass ${n}: ${stop}`);
-    manifests.push(manifest);
-  }
+  const releases = built.digests.map((digest, i) => ({ dir: passDir(dir, i + 1, built.id), digest }));
+  const manifests = await checkedManifests(releases, attestationsOf(theme));
   const packs: { packed: Packed; dir: string }[] = [];
-  for (let n = 1; n <= built.passes; n++) {
-    const release = passDir(dir, n, built.id);
-    const packed = await packRelease(release, built.id, key, manifests[n - 1]);
-    const file = `${release}.sopack`;
-    writeFileSync(file, packed.archive);
-    const pack = await installed(file, key, { id: built.id, version: built.version, manifestDigest: packed.manifestDigest });
-    // The Builder's own plain-HTML check, against the release as a site installs it.
-    const placements = await placementProblems(pack);
-    if (placements.length) throw new Error(`pass ${n}: the Builder's plain-HTML check does not hold for what it attests:\n    ${placements.join('\n    ')}`);
-    packs.push({ packed, dir: release });
+  for (const [i, { dir: release }] of releases.entries()) {
+    try {
+      packs.push({ packed: await signedRelease(release, built.id, key, manifests[i], built.version), dir: release });
+    } catch (e) {
+      throw new Error(`pass ${i + 1}: ${(e as Error).message}`);
+    }
   }
   if (packs.length === 2) {
     const differs = difference(packs[0], packs[1]);

@@ -29,7 +29,7 @@ import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
 import { installComponent, makeInstance } from '@engine/install';
 import { applyOperations } from '@pipeline/apply';
-import { staticHtmlVerdict } from '@generator/static-pages';
+import { staticHeaderPageIds, staticHtmlVerdict } from '@generator/static-pages';
 import { withoutCodeMarkers } from '@builder/main/codecheck';
 import { STATIC_HTML_CHECKS, staticHtmlRecord } from '@builder-scripts/packs/locked-releases';
 import { packOf } from './release';
@@ -169,33 +169,43 @@ export async function stopsSigning(manifest: Pick<PackManifest, 'id' | 'componen
   return `it attests components for plain HTML that no one has reviewed. ${differences.join(' ')}\n${accept}`;
 }
 
-/** A page that asks for plain HTML, on a blank site made with `pack`, holding one placement of `componentId`. */
-function placed(pack: ThemePack, componentId: string, props: Record<string, unknown> = {}, variants?: Record<string, string>) {
+/**
+ * A page that asks for plain HTML, on a blank site made with `pack`, with one placement of `componentId`: alone on the
+ * page, with no shared header or footer around it, or as the site's shared header, which the page shows.
+ */
+function placed(pack: ThemePack, componentId: string, c: Case) {
   let state = createStarterState('blank', 'Static HTML check', false, pack.id);
   const pageId = state.site.homePageId;
-  // Only the placement: no shared header or footer around it.
-  state = applyOperations(state, [{ type: 'page.update', pageId, showHeader: false, showFooter: false, preferStaticHtml: true }]).state;
+  const asHeader = c.where === 'header';
+  state = applyOperations(state, [{ type: 'page.update', pageId, showHeader: asHeader, showFooter: false, preferStaticHtml: true }]).state;
   state = structuredClone(state);
   const defId = installComponent(state, componentId, pack.id);
-  const node: InstanceNode = makeInstance(state.components[defId], props, variants);
-  const page = state.pages[pageId];
-  state.pages[pageId] = { ...page, rootIds: [node.id], nodes: { [node.id]: node } };
+  const node: InstanceNode = makeInstance(state.components[defId], c.props ?? {}, c.variants);
+  const tree = { rootIds: [node.id], nodes: { [node.id]: node } };
+  if (asHeader) state.site.shell.header = tree;
+  else state.pages[pageId] = { ...state.pages[pageId], ...tree };
   return { state, pageId, defId };
 }
 
-type Case = { label: string; props?: Record<string, unknown>; variants?: Record<string, string>; blocker?: string };
+/** A placement, and what the Builder's check should say of it: plain HTML, or the reason the page keeps its scripts. */
+type Case = { label: string; where?: 'page' | 'header'; props?: Record<string, unknown>; variants?: Record<string, string>; blocker?: string };
 
 /** The placements each check is held to: passing where the Builder says the code needs no scripts, and kept off plain HTML where it says it does. */
-function cases(pack: ThemePack, componentId: string, check: StaticHtmlCheck): Case[] {
-  if (check === 'header')
+function cases(pack: ThemePack, componentId: string, check: StaticHtmlCheck): Case[] | string {
+  if (check === 'header') {
+    const quiet = { notice: '', sticky: true };
+    const notice = { notice: 'A notice', sticky: true };
     return [
-      { label: 'sticking without a notice', props: { notice: '', sticky: true } },
-      { label: 'sticking with a notice', props: { notice: 'A notice', sticky: true }, blocker: 'notice' }
+      { label: 'sticking without a notice', props: quiet },
+      { label: 'sticking with a notice', props: notice, blocker: 'notice' },
+      { label: 'as the shared header, sticking without a notice', where: 'header', props: quiet },
+      { label: 'as the shared header, sticking with a notice', where: 'header', props: notice, blocker: 'notice' }
     ];
+  }
   if (check === 'ticker') {
     const def = pack.components.find((c) => c.componentId === componentId)!;
     const axis = codeAxisProps(def).find(([, prop]) => prop === 'variant_layout')?.[0];
-    if (!axis) return [{ label: 'with no layout axis', blocker: 'ticker' }];
+    if (!axis) return `${componentId} (ticker) has no layout axis passed as variant_layout, which the ticker check reads.`;
     return [
       { label: 'wrapping', variants: { [axis]: 'wrap' } },
       { label: 'as a ticker', variants: { [axis]: 'ticker' }, blocker: 'ticker' }
@@ -204,39 +214,63 @@ function cases(pack: ThemePack, componentId: string, check: StaticHtmlCheck): Ca
   return [{ label: 'as placed' }];
 }
 
+/** What the Builder says of one placement, as `source`: whether the page is plain HTML, and whether it carries the checked header's script. */
+function verdictOf(state: ProjectState, pageId: string, defId: string, source: string) {
+  const checked: ProjectState = { ...state, components: { ...state.components, [defId]: { ...state.components[defId], source } } };
+  const verdict = staticHtmlVerdict(checked, pageId);
+  return { verdict, headerScript: staticHeaderPageIds(checked).includes(pageId) };
+}
+
 /**
  * What the Builder's plain-HTML check says against a signed release's attestations, one line per failure: with the
  * release registered alone, as the theme a site is made with, each attested component placed by itself on a page that
- * asks for plain HTML must pass (or be kept off it, for a header's notice or a ticker) both as the release ships its code
- * and as both exports ship it, without the editor's markers, whose digest must be the one the release records.
- * The registered packs are put back afterwards.
+ * asks for plain HTML (and a header as the site's shared header too) must pass, or be kept off plain HTML for a header's
+ * notice or a ticker, both as the release ships its code and as both exports ship it, without the editor's markers,
+ * whose digest must be the one the release records. A shared header served as plain HTML must bring the script that
+ * closes its menu. The registered packs are put back afterwards.
  */
 export async function placementProblems(pack: ThemePack): Promise<string[]> {
   if (!pack.signed) return [`${pack.id} is not loaded as signed, so the Builder takes none of its attestations.`];
   const problems: string[] = [];
+  // Each attested component's code as the exports ship it, worked out before the registry is swapped, so the swap,
+  // the verdicts and putting it back run with nothing else in between.
+  const exported = new Map<string, string>();
+  for (const [componentId, row] of Object.entries(pack.staticHtml ?? {})) {
+    const source = pack.components.find((c) => c.componentId === componentId)?.source;
+    if (typeof source !== 'string') problems.push(`${componentId}: the release ships no code for it.`);
+    else {
+      const unmarked = await withoutCodeMarkers(source);
+      if (sha256Hex(unmarked) !== row.unmarked) problems.push(`${componentId}: its code without the editor's markers is not the code the release records.`);
+      else exported.set(componentId, unmarked);
+    }
+  }
   const before = listThemes();
   registerPacks([pack]);
   try {
     for (const [componentId, row] of Object.entries(pack.staticHtml ?? {})) {
-      for (const c of cases(pack, componentId, row.check)) {
-        const { state, pageId, defId } = placed(pack, componentId, c.props, c.variants);
-        const def = state.components[defId];
-        const unmarked = await withoutCodeMarkers(def.source!);
-        if (sha256Hex(unmarked) !== row.unmarked) {
-          problems.push(`${componentId}: its code without the editor's markers is not the code the release records.`);
-          break;
-        }
+      const unmarked = exported.get(componentId);
+      if (unmarked === undefined) continue;
+      const held = cases(pack, componentId, row.check);
+      if (typeof held === 'string') {
+        problems.push(held);
+        continue;
+      }
+      for (const c of held) {
+        const { state, pageId, defId } = placed(pack, componentId, c);
         for (const [form, source] of [
-          ['as shipped', def.source!],
+          ['as shipped', state.components[defId].source!],
           ['as exported', unmarked]
         ] as const) {
-          const checked: ProjectState = { ...state, components: { ...state.components, [defId]: { ...def, source } } };
-          const verdict = staticHtmlVerdict(checked, pageId);
+          const { verdict, headerScript } = verdictOf(state, pageId, defId, source);
           const got = verdict.static ? null : verdict.blocker;
+          const where = `${componentId} (${row.check}) ${c.label}, ${form}`;
           if (got !== (c.blocker ?? null))
             problems.push(
-              `${componentId} (${row.check}) ${c.label}, ${form}: ${got ? `keeps its scripts (${got})` : 'is served as plain HTML'}, where the Builder should ${c.blocker ? `keep its scripts (${c.blocker})` : 'serve it as plain HTML'}.`
+              `${where}: ${got ? `keeps its scripts (${got})` : 'is served as plain HTML'}, where the Builder should ${c.blocker ? `keep its scripts (${c.blocker})` : 'serve it as plain HTML'}.`
             );
+          else if (c.where === 'header' && !verdict.static && verdict.part !== 'header')
+            problems.push(`${where}: keeps its scripts, but not for the shared header.`);
+          else if (c.where === 'header' && verdict.static && !headerScript) problems.push(`${where}: is served as plain HTML without the script that closes its menu.`);
         }
       }
     }

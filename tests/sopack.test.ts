@@ -17,7 +17,7 @@ import { readZipEntries } from '@builder/main/unzip';
 import { zipEntries } from '@builder/main/zip';
 import { FOUNDATION_PACK, IN_PROGRESS_THEMES, PUBLISHED_THEMES } from '@themes/index';
 import { stageRelease } from '../shared/build';
-import { RELEASE_KEY_ID, TEST_KEY_ID, difference, installed, packRelease, signingKey, smokeTheme, testKey } from '../shared/sopack';
+import { RELEASE_KEY_ID, TEST_KEY_ID, checkedManifests, difference, installed, packRelease, signedRelease, signingKey, smokeTheme, testKey } from '../shared/sopack';
 import { catalogueKit } from '../scripts/catalogue-screenshots';
 import { placementProblems, smokeAttestations, stopsSigning } from '../shared/static-html';
 
@@ -119,7 +119,38 @@ describe('a signed release', () => {
     ]);
     const unmarked = { ...record, 'hero.split': { ...record['hero.split'], unmarked: record['hero.split'].shipped } };
     expect(await placementProblems({ ...pack, staticHtml: unmarked })).toEqual([`hero.split: its code without the editor's markers is not the code the release records.`]);
+    const strip = { ...pack, components: pack.components.map((c) => (c.componentId === 'logos.strip' ? { ...c, variantAxes: undefined } : c)) };
+    expect(await placementProblems(strip)).toEqual(['logos.strip (ticker) has no layout axis passed as variant_layout, which the ticker check reads.']);
     expect(await placementProblems({ ...pack, signed: false })).toEqual([`${theme.id} is not loaded as signed, so the Builder takes none of its attestations.`]);
+  });
+
+  it('is signed only when every pass attests what the reviewed baseline holds, and only once the Builder’s check holds', async () => {
+    const { dir, digest, version } = await build();
+    const passes = [{ dir, digest }];
+    const reviewed = await attestations.reviewed();
+    const [manifest] = await checkedManifests(passes, attestations);
+    expect(manifest.equals(readFileSync(join(dir, PACK_MANIFEST)))).toBe(true);
+    // A changed attestation, and a new one, stop it before anything is signed.
+    const baseline = (rows: typeof reviewed) => ({ ...attestations, reviewed: async () => rows, baseline: 'themes/sopack-smoke/static-html.json' });
+    const changed = { ...reviewed, 'hero.split': { ...reviewed['hero.split'], shipped: reviewed['hero.centered'].shipped } };
+    await expect(checkedManifests(passes, baseline(changed))).rejects.toThrow(/^pass 1: .*hero\.split changed its shipped since it was reviewed/);
+    const { 'logos.strip': _, ...older } = reviewed;
+    await expect(checkedManifests(passes, baseline(older))).rejects.toThrow(/logos\.strip is attested as ticker, and the baseline holds no review of it/);
+    // So does a second pass that differs from the first, however its digest was recorded.
+    await expect(checkedManifests([...passes, { dir, digest: '0'.repeat(64) }], attestations)).rejects.toThrow(/pass 2's release changed after it was built/);
+    // Signed with what was checked, whatever is on disk by then, it installs and passes the Builder's check.
+    writeFileSync(join(dir, PACK_MANIFEST), '{}');
+    const packed = await signedRelease(dir, theme.id, testKey(), manifest, version);
+    expect(packed.manifestDigest).toBe(digest);
+    // signedRelease installed it as that digest, so the archive holds the checked bytes; the folder does again too.
+    expect(readFileSync(join(dir, PACK_MANIFEST)).equals(manifest)).toBe(true);
+    // An attestation the loader takes but the Builder's check does not bear out (an unmarked digest that is not the
+    // exported code's) is never published.
+    const m = JSON.parse(manifest.toString('utf8')) as PackManifest;
+    m.staticHtml!['hero.split'].unmarked = m.staticHtml!['hero.split'].shipped;
+    await expect(signedRelease(dir, theme.id, testKey(), Buffer.from(JSON.stringify(m, null, '\t') + '\n'), version)).rejects.toThrow(
+      /plain-HTML check does not hold for what it attests:\n {4}hero\.split: its code without the editor's markers is not the code the release records\./
+    );
   });
 
   it('names what differs between two builds that are not the same bytes', async () => {
