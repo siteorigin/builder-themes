@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Publish what `npm run catalogue` planned (<out>/uploads.json) to the catalogue's R2 bucket, through its S3 API, in the
-# plan's order: every archive and cover, then the index.
+# Publish what `npm run catalogue` planned (<out>/uploads.json) to the catalogue's R2 bucket, through its S3 API (R2 is
+# S3-compatible: the AWS CLI is only the client, pointed at R2's endpoint, and supports the conditional writes below).
 #
-#   scripts/catalogue-upload.sh <uploads.json> <index ETag | --first> [--index-only]
+#   scripts/catalogue-upload.sh <uploads.json> objects                       every archive and cover in the plan
+#   scripts/catalogue-upload.sh <uploads.json> index <index ETag | --first>  then, once they are checked, the index
+#   scripts/catalogue-upload.sh <uploads.json> renewal <index ETag>          the index alone, from a plan of nothing else
 #
 # - An archive or cover (`immutable`) is written only where nothing is (If-None-Match: *). If something is there
 #   already, it must be the same bytes (a run that stopped part-way and ran again), or this stops: a published path
@@ -10,15 +12,21 @@
 # - The index is written last, and only over the index the plan was built from: If-Match with the ETag that index was
 #   read with, or If-None-Match: * for the first index (--first). Another run that published in between makes this fail
 #   rather than overwrite it, and that run's index stands.
-# - With --index-only (the scheduled renewal), any object other than the index in the plan stops it before anything
-#   is written: the renewal's token could write anywhere in the bucket, and this is what keeps it to the index.
+# - `renewal` (the scheduled re-signing) stops before anything is written if the plan holds any object but the index:
+#   the renewal's token could write anywhere in the bucket, and this is what keeps it to the index.
 #
 # Needs R2_BUCKET, R2_ACCOUNT_ID, R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY in the environment, and the AWS CLI v2 with
 # conditional writes. It prints no secret.
 set -euo pipefail
 plan=${1:?uploads.json}
-etag=${2:?the index ETag, or --first}
-index_only=${3:-}
+phase=${2:?objects, index or renewal}
+etag=${3:-}
+case "$phase" in
+  objects) ;;
+  index|renewal) [ -n "$etag" ] || { echo "::error::Give the ETag of the index the plan was built from, or --first." >&2; exit 1; } ;;
+  *) echo "::error::Unknown phase $phase." >&2; exit 1 ;;
+esac
+[ "$phase" = renewal ] && [ "$etag" = --first ] && { echo "::error::A renewal re-signs a published index." >&2; exit 1; }
 : "${R2_BUCKET:?}" "${R2_ACCOUNT_ID:?}" "${R2_ACCESS_KEY_ID:?}" "${R2_SECRET_ACCESS_KEY:?}"
 export AWS_ACCESS_KEY_ID=$R2_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$R2_SECRET_ACCESS_KEY AWS_DEFAULT_REGION=auto
 # R2 does not take the checksums newer AWS CLIs add to every request by default.
@@ -31,7 +39,7 @@ trap 'rm -rf "$tmp"' EXIT
 count=$(jq length "$plan")
 last=$(jq -r '.[-1].key' "$plan")
 [ "$last" = index.json ] || { echo "::error::The plan does not end with the index." >&2; exit 1; }
-if [ "$index_only" = --index-only ] && [ "$count" -ne 1 ]; then
+if [ "$phase" = renewal ] && [ "$count" -ne 1 ]; then
   echo "::error::The renewal may write the index alone, and this plan has $count objects." >&2
   exit 1
 fi
@@ -43,6 +51,7 @@ for i in $(seq 0 $((count - 1))); do
   type=$(jq -r ".[$i].contentType" "$plan")
   cache=$(jq -r ".[$i].cacheControl" "$plan")
   immutable=$(jq -r ".[$i].immutable" "$plan")
+  if [ "$phase" = objects ]; then [ "$immutable" = true ] || continue; else [ "$immutable" = true ] && continue; fi
   [ "$(sha256sum "$file" | cut -d' ' -f1)" = "$sha" ] || { echo "::error::$file is not the SHA-256 the plan has for $key." >&2; exit 1; }
   if [ "$immutable" = true ]; then
     condition=(--if-none-match '*')

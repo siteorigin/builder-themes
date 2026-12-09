@@ -12,6 +12,8 @@ import { PACK_MANIFEST, type PackManifest } from '@catalogue/pack';
 import { COVER_VIEWPORTS, coverFile } from '@catalogue/content';
 import { verifyCatalogueIndex } from '@builder/main/packs/catalogue-index';
 import { trustPackKeyForTests } from '@builder/main/packs/signing';
+import { extractEntries, readZipEntries } from '@builder/main/unzip';
+import { zipEntries } from '@builder/main/zip';
 import { FOUNDATION_PACK } from '@themes/index';
 import { stageRelease as buildRelease } from '../shared/build';
 import { packRelease, signingKey, testKey, type SigningKey } from '../shared/sopack';
@@ -159,13 +161,33 @@ describe('a release entered in the index', () => {
   it('with production required, takes a release signed with a key the Builder trusts for theme code, and no other', async () => {
     // The Builder's own install check, which packing runs, trusts the stand-in only for this test.
     const untrust = trustPackKeyForTests(KEYS.release.keyId, KEYS.release.publicKey);
-    const signed = await releaseRun(signingKey({ privateKeyPem: KEYS.release.privateKey, keyId: KEYS.release.keyId })).finally(untrust);
-    expect((await stage(signed.dir, true)).release.digest).toBe(signed.digest);
+    try {
+      const signed = await releaseRun(signingKey({ privateKeyPem: KEYS.release.privateKey, keyId: KEYS.release.keyId }));
+      expect((await stage(signed.dir, true)).release.digest).toBe(signed.digest);
+    } finally {
+      untrust();
+    }
     // A record that claims to be publishable does not make a test-signed archive so.
     const test = await releaseRun();
     const record = JSON.parse(readFileSync(join(test.dir, 'release.json'), 'utf8'));
     writeFileSync(join(test.dir, 'release.json'), JSON.stringify({ ...record, publishable: true }));
     await expect(stage(test.dir, true)).rejects.toThrow(/does not trust/);
+  });
+  it('installs the whole archive as an app does, so a file changed after signing is refused', async () => {
+    const run = await releaseRun();
+    const record = JSON.parse(readFileSync(join(run.dir, 'release.json'), 'utf8'));
+    const archive = join(run.dir, record.archive.path);
+    const entries = await readZipEntries(archive);
+    const dir = temp('so-cat-repack-');
+    await extractEntries(archive, entries, '', dir);
+    // A file of the release the index says nothing of, which the signed manifest lists: one of its fonts.
+    const font = entries.find((e) => !e.directory && /\/fonts\/[^/]+\.woff2$/.test(e.path))!.path;
+    writeFileSync(join(dir, font), Buffer.concat([readFileSync(join(dir, font)), Buffer.from([0])]));
+    const files = entries.filter((e) => !e.directory).map((e) => ({ name: e.path, data: readFileSync(join(dir, e.path)) }));
+    const repacked = await zipEntries(files);
+    writeFileSync(archive, repacked);
+    writeFileSync(join(run.dir, 'release.json'), JSON.stringify({ ...record, archive: { ...record.archive, bytes: repacked.length, sha256: sha256(repacked) } }));
+    await expect(stage(run.dir)).rejects.toThrow(/does not install it/);
   });
 });
 
@@ -194,7 +216,11 @@ describe('the index', () => {
   it('keeps every release it listed, adds a newer version beside it, and leaves a release it already lists as it is', async () => {
     const old = await stage((await releaseRun()).dir);
     const first = publish(null, [old]);
-    const newer = await stage((await releaseRun(testKey(), '0.2.0')).dir);
+    // A later release of the theme, as staging gives one (a real one is built from a theme at that version).
+    const newer: StagedRelease = {
+      ...old,
+      release: { ...old.release, version: '0.2.0', digest: 'e'.repeat(64), archive: { ...old.release.archive, url: `${BASE}releases/foundation/0.2.0/${'d'.repeat(64)}.sopack`, sha256: 'd'.repeat(64) } }
+    };
     const second = publish(first.read, [newer, old], [], LATER);
     expect(second.next.index.sequence).toBe(2);
     expect(second.next.added).toEqual([newer]);

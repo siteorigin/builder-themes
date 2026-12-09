@@ -40,6 +40,7 @@ import { PACK_MANIFEST, comparePackVersions, type PackManifest } from '@catalogu
 import { PACK_SIGNATURE, TRUSTED_PACK_KEYS, checkPackSignature } from '@builder/main/packs/signing';
 import { extractEntries, readZipEntries } from '@builder/main/unzip';
 import { archiveOffers } from './release-offers';
+import { TEST_KEY_ID, installed, testKey } from './sopack';
 
 /** The key ID SiteOrigin's catalogue key signs under, which the Builder trusts (TRUSTED_CATALOGUE_KEYS). */
 export const CATALOGUE_KEY_ID = 'siteorigin-catalogue-2026';
@@ -182,11 +183,20 @@ export async function stageRelease(
   if (sha256(manifestBytes) !== record.manifestDigest) fail(`its ${PACK_MANIFEST} is not the manifest digest its release.json records.`);
   const manifest = JSON.parse(manifestBytes.toString('utf8')) as PackManifest;
   if (manifest.id !== record.id || manifest.version !== record.version) fail(`its ${PACK_MANIFEST} is ${manifest.id} ${manifest.version}.`);
+  const trusted = Object.hasOwn(TRUSTED_PACK_KEYS, record.keyId) ? TRUSTED_PACK_KEYS[record.keyId] : undefined;
   if (requireProduction) {
+    if (record.publishable !== true || !trusted) fail(`it is signed under "${record.keyId}", which the pinned Builder does not trust for theme code.`);
     const sig = (await archiveFile(archive, record.id, PACK_SIGNATURE, join(work, 'signature'))).toString('utf8');
     const checked = checkPackSignature(manifestBytes, sig, TRUSTED_PACK_KEYS);
     if (!checked.ok) fail(checked.reason);
   }
+  // The whole archive, installed as an app installs it: every file it ships, not only the ones the index describes. A
+  // release signed with the test key is installed trusting that key for the moment, as the release build checks it.
+  const publicKey = trusted ?? (record.keyId === TEST_KEY_ID ? testKey().publicKey : undefined);
+  if (!publicKey) fail(`it is signed under "${record.keyId}", which neither the pinned Builder nor this repository knows.`);
+  await installed(archive, { keyId: record.keyId, publicKey: publicKey!, production: !!trusted }, { id: record.id, version: record.version, manifestDigest: record.manifestDigest }).catch((e: Error) =>
+    fail(e.message)
+  );
 
   const offers = await archiveOffers(archive, manifest, join(work, 'offers'));
   const files: StagedRelease['files'] = [{ key: archiveKey(record.id, record.version, record.archive.sha256), file: archive, sha256: record.archive.sha256, contentType: 'application/zip' }];
@@ -265,10 +275,11 @@ export function nextIndex(
     theme.releases.push(s.release);
     added.push(s);
   }
-  // A theme is described by its newest release.
-  for (const theme of themes) {
+  // A theme a release was added to is described by its newest release; any other is left exactly as published, so an
+  // index re-signed with nothing new says what the last one said.
+  for (const theme of themes.filter((t) => added.some((s) => s.theme.id === t.id))) {
     const newest = theme.releases.reduce((a, b) => (comparePackVersions(b.version, a.version) > 0 ? b : a));
-    const own = staged.find((s) => s.theme.id === theme.id && s.release.version === newest.version);
+    const own = added.find((s) => s.theme.id === theme.id && s.release.version === newest.version);
     if (own) Object.assign(theme, { name: own.theme.name, description: own.theme.description, license: own.theme.license });
     theme.tags = themeTags(newest);
   }

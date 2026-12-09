@@ -119,7 +119,7 @@ export async function packRelease(dir: string, id: string, key: SigningKey, mani
  * The test key is trusted only while this runs; the release key needs nothing, the Builder trusts it. Returns the
  * release as the Builder loaded it; throws with the Builder's reason otherwise.
  */
-export async function installed(file: string, key: SigningKey, want: { id: string; version: string; manifestDigest: string }): Promise<ThemePack> {
+export async function installed(file: string, key: Pick<SigningKey, 'keyId' | 'publicKey' | 'production'>, want: { id: string; version: string; manifestDigest: string }): Promise<ThemePack> {
   const userDir = mkdtempSync(join(tmpdir(), 'so-sopack-install-'));
   const untrust = key.production ? () => undefined : trustPackKeyForTests(key.keyId, key.publicKey);
   try {
