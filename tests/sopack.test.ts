@@ -9,7 +9,8 @@ import { createHash, generateKeyPairSync } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { PACK_MANIFEST } from '@catalogue/pack';
+import { PACK_MANIFEST, type PackManifest } from '@catalogue/pack';
+import { listThemes } from '@catalogue/index';
 import { installPackFile } from '@builder/main/packs/install-file';
 import { PACK_SIGNATURE } from '@builder/main/packs/signing';
 import { readZipEntries } from '@builder/main/unzip';
@@ -18,6 +19,7 @@ import { FOUNDATION_PACK, IN_PROGRESS_THEMES, PUBLISHED_THEMES } from '@themes/i
 import { stageRelease } from '../shared/build';
 import { RELEASE_KEY_ID, TEST_KEY_ID, difference, installed, packRelease, signingKey, smokeTheme, testKey } from '../shared/sopack';
 import { catalogueKit } from '../scripts/catalogue-screenshots';
+import { placementProblems, smokeAttestations, stopsSigning } from '../shared/static-html';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
@@ -46,10 +48,13 @@ const theme = smokeTheme(FOUNDATION_PACK);
 /** The start of the SHA-256 of the test key's public half (SPKI PEM). */
 const TEST_KEY_FINGERPRINT = '5c6b07424cdc0a1c';
 
-/** The smoke theme's release built afresh, signed with `key` and written as a `.sopack`. */
+/** The smoke theme's components attested for plain HTML: Foundation's, as the Builder declares them. */
+const attestations = smokeAttestations(theme, process.cwd());
+
+/** The smoke theme's release built afresh, attesting what Foundation does, signed with `key` and written as a `.sopack`. */
 async function build(key = testKey()) {
   const dir = join(temp('so-sopack-'), theme.id);
-  const { digest, release } = await stageRelease(theme, process.cwd(), dir);
+  const { digest, release } = await stageRelease(theme, process.cwd(), dir, undefined, attestations.declared);
   const packed = await packRelease(dir, theme.id, key);
   const file = join(temp('so-sopack-out-'), `${theme.id}.sopack`);
   writeFileSync(file, packed.archive);
@@ -93,6 +98,28 @@ describe('a signed release', () => {
     await expect(installed(tampered, testKey(), { id: theme.id, version: '0', manifestDigest: '' })).rejects.toThrow(/does not match the hash the pack lists/);
     // The test key is trusted only while a check runs: after one that failed, the Builder refuses it again.
     expect(await installPackFile(file, temp('so-sopack-user-'), new Set<string>())).toMatchObject({ ok: false });
+  });
+
+  it('records the attestations the reviewed baseline holds, which the Builder honours, as shipped and as exported, once installed signed', async () => {
+    const { dir, file, digest, version } = await build();
+    const manifest = JSON.parse(readFileSync(join(dir, PACK_MANIFEST), 'utf8')) as PackManifest;
+    expect(Object.keys(manifest.staticHtml ?? {}).sort()).toEqual(Object.keys(attestations.declared).sort());
+    expect(await stopsSigning(manifest, attestations)).toBeNull();
+    const pack = await installed(file, testKey(), { id: theme.id, version, manifestDigest: digest });
+    expect(pack).toMatchObject({ signed: true, source: 'user' });
+    expect(await placementProblems(pack)).toEqual([]);
+    // The registered packs are put back as they were.
+    expect(listThemes().map((p) => p.id)).not.toContain(theme.id);
+    // A record the Builder's check does not bear out is named: a shipped digest that is not the code's keeps the page's
+    // scripts, an unmarked digest that is not the exported code's is refused, and an unsigned release vouches for nothing.
+    const record = pack.staticHtml!;
+    const shipped = { ...record, 'hero.split': { ...record['hero.split'], shipped: record['hero.centered'].shipped } };
+    expect(await placementProblems({ ...pack, staticHtml: shipped })).toEqual([
+      'hero.split (static) as placed, as shipped: keeps its scripts (code), where the Builder should serve it as plain HTML.'
+    ]);
+    const unmarked = { ...record, 'hero.split': { ...record['hero.split'], unmarked: record['hero.split'].shipped } };
+    expect(await placementProblems({ ...pack, staticHtml: unmarked })).toEqual([`hero.split: its code without the editor's markers is not the code the release records.`]);
+    expect(await placementProblems({ ...pack, signed: false })).toEqual([`${theme.id} is not loaded as signed, so the Builder takes none of its attestations.`]);
   });
 
   it('names what differs between two builds that are not the same bytes', async () => {

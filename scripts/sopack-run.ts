@@ -6,12 +6,13 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { PACK_MANIFEST, type AuthoredPack } from '@catalogue/pack';
+import { PACK_MANIFEST, type AuthoredPack, type PackManifest } from '@catalogue/pack';
 import { FOUNDATION_PACK, PUBLISHED_THEMES } from '../themes/index';
 import { stageRelease } from '../shared/build';
 import { releaseFailure } from '../shared/release';
 import { releaseProblems, siteThemeProblems } from '../shared/builder-requirements';
 import { difference, installed, packRelease, signingKey, smokeTheme, type Packed, type SigningKey } from '../shared/sopack';
+import { placementProblems, smokeAttestations, stopsSigning, themeAttestations, type Attestations } from '../shared/static-html';
 import type { CatalogueScreenshot } from './catalogue-screenshots';
 import { takeReleaseKey } from './sopack-key';
 
@@ -49,6 +50,8 @@ const signOnly = flag('sign-only');
 const reproducible = flag('reproducible');
 if (buildOnly && signOnly) throw new Error('Pass --build-only or --sign-only, not both.');
 if (smoke && only) throw new Error('--smoke packs its own theme: leave --only out.');
+// The smoke theme is published nowhere, and its attestations are reviewed in the Builder, not here.
+if (smoke && flag('require-production')) throw new Error('--smoke is never signed with the release key: leave --require-production out.');
 const work = join(root, '.tmp', smoke ? 'sopack-smoke-work' : 'sopack');
 // Fixed folders, as `npm run build` writes dist/packs/: each theme's folder in them is replaced whole.
 const out = join(root, 'dist', smoke ? 'sopack-smoke' : 'sopack');
@@ -68,10 +71,17 @@ if (!themes.length) {
 const key: SigningKey | null = buildOnly
   ? null
   : signingKey({ privateKeyPem: opt('key-file') ? readFileSync(opt('key-file')!, 'utf8') : keyFromEnv, keyId: opt('key-id'), requireProduction });
+if (smoke && key?.production) throw new Error('--smoke is never signed with the release key.');
 if (key && !key.production) {
   const say = `Signed with this repository's test key (${key.keyId}), not SiteOrigin's release key: the output is not publishable.`;
   console.warn(github ? `::warning title=Test key::${say}` : `⚠ ${say}`);
 }
+
+/**
+ * The components `theme` attests for plain HTML and the reviewed baseline they must match (shared/static-html.ts): a
+ * published theme's are committed beside it; the smoke theme's are Foundation's, as the Builder declares them.
+ */
+const attestationsOf = (theme: AuthoredPack): Attestations => (smoke ? smokeAttestations(theme, root) : themeAttestations(theme.id, root));
 
 /** What the build step leaves for the signing step, in `.tmp/sopack/<id>/build.json`. */
 interface Built {
@@ -133,12 +143,13 @@ async function build(theme: AuthoredPack, browser: import('playwright').Browser)
   if (problems.length) throw new Error(`not ready to publish:\n    ${problems.join('\n    ')}`);
   const from = source();
   const passes = reproducible ? 2 : 1;
+  const { declared } = attestationsOf(theme);
   const { first, digests, screenshots } = await atCommitTime(async () => {
     let first: Awaited<ReturnType<typeof stageRelease>> | undefined;
     const digests: string[] = [];
     for (let n = 1; n <= passes; n++) {
       // Each pass draws every thumbnail afresh: a cached one would hide a renderer that draws differently each time.
-      const staged = await stageRelease(theme, root, passDir(dir, n, theme.id), { require: true, cache: join(dir, `pass-${n}-previews`) });
+      const staged = await stageRelease(theme, root, passDir(dir, n, theme.id), { require: true, cache: join(dir, `pass-${n}-previews`) }, declared);
       first ??= staged;
       digests.push(staged.digest);
       console.log(`  ${theme.id} pass ${n}: ${staged.previews} previews, digest ${staged.digest.slice(0, 12)}`);
@@ -169,16 +180,27 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
     const png = readFileSync(join(dir, s.path));
     if (createHash('sha256').update(png).digest('hex') !== s.sha256) throw new Error(`${s.path} changed after it was taken: build it again.`);
   }
+  // Every pass is checked before any is signed: a release changed since it was built, or one that attests components
+  // for plain HTML other than the reviewed baseline in this checkout, is never signed at all.
+  const attestations = attestationsOf(theme);
+  const manifests: Buffer[] = [];
+  for (let n = 1; n <= built.passes; n++) {
+    const manifest = readFileSync(join(passDir(dir, n, built.id), PACK_MANIFEST));
+    if (createHash('sha256').update(manifest).digest('hex') !== built.digests[n - 1]) throw new Error(`pass ${n}'s release changed after it was built: build it again.`);
+    const stop = await stopsSigning(JSON.parse(manifest.toString('utf8')) as PackManifest, attestations);
+    if (stop) throw new Error(`pass ${n}: ${stop}`);
+    manifests.push(manifest);
+  }
   const packs: { packed: Packed; dir: string }[] = [];
   for (let n = 1; n <= built.passes; n++) {
     const release = passDir(dir, n, built.id);
-    // Checked before anything is signed: a release changed since it was built is never signed at all.
-    if (createHash('sha256').update(readFileSync(join(release, PACK_MANIFEST))).digest('hex') !== built.digests[n - 1])
-      throw new Error(`pass ${n}'s release changed after it was built: build it again.`);
-    const packed = await packRelease(release, built.id, key);
+    const packed = await packRelease(release, built.id, key, manifests[n - 1]);
     const file = `${release}.sopack`;
     writeFileSync(file, packed.archive);
-    await installed(file, key, { id: built.id, version: built.version, manifestDigest: packed.manifestDigest });
+    const pack = await installed(file, key, { id: built.id, version: built.version, manifestDigest: packed.manifestDigest });
+    // The Builder's own plain-HTML check, against the release as a site installs it.
+    const placements = await placementProblems(pack);
+    if (placements.length) throw new Error(`pass ${n}: the Builder's plain-HTML check does not hold for what it attests:\n    ${placements.join('\n    ')}`);
     packs.push({ packed, dir: release });
   }
   if (packs.length === 2) {
