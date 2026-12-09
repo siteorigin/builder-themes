@@ -136,8 +136,7 @@ It polls until someone has to act, and its last line and exit code say which:
 
 ```bash
 run=$(cat .tmp/release/run)
-# The artifact's zip, fetched and unpacked as it is: `gh run download` refused this artifact once ("file exists") though
-# the zip holds each file once.
+# The artifact's zip, fetched and unpacked into an empty folder: one download per run, and nothing else writing there.
 aid=$(gh api "repos/siteorigin/builder-themes/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name == "sopack-release") | .id')
 rm -rf ".tmp/release/$run" && mkdir -p ".tmp/release/$run" \
   && gh api "repos/siteorigin/builder-themes/actions/artifacts/$aid/zip" > ".tmp/release/$run.zip" \
