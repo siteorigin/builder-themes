@@ -114,8 +114,8 @@ it leaves out keeps the theme's value. Every pair in the theme's `contrast.ts` m
 Pictures live in `media/` with an `index.ts` listing each one: `id`, `src` (the file's absolute path, from
 `import.meta.url`), `name`, `alt` and `license`. Every theme's pictures are original, fictional and AI-generated, and
 dedicated to the public domain: `license` is always `CC0-1.0`. The Builder refuses any other licence in a first-party
-theme (a release SiteOrigin signs, as it signs every published theme, or one committed to the Builder), so the one
-notice it gives exported sites (Foundation's `media/NOTICE.md`) stays true for all of them. No picture of a real person or a real place, or of a real client's work presented as such. The build makes each one `media/<id>.webp`, at most 2400 pixels a side.
+theme (a release SiteOrigin signs, as it signs every published theme, or one committed to the Builder), so one
+public-domain notice (Foundation's `media/NOTICE.md`) covers them all. No picture of a real person or a real place, or of a real client's work presented as such. The build makes each one `media/<id>.webp`, at most 2400 pixels a side.
 
 Fixtures (`components/<id>/fixtures.json`) show the same pictures as `"@media:<id>"`.
 

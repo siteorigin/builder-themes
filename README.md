@@ -17,9 +17,9 @@ npm test
 that initialised it runs `git submodule deinit -f -- reference/pagesugar` before pulling, after saving any work in it, or
 the pull stops on the files that replace it.
 
-Built releases land in `dist/packs/<id>/` (`dist/packs-dev/foundation-alt/` for the development fixture). No theme
-ships inside the Builder: every theme, Foundation included, is installed from its theme catalogue. Every theme is in one
-of two states:
+Built releases land in `dist/packs/<id>/` (`dist/packs-dev/foundation-alt/` for the development fixture). Every
+theme, Foundation included, is installed from the Builder's theme catalogue. Every theme but the development fixture is
+in one of two states:
 
 - **Published** (`PUBLISHED_THEMES`, `themes/index.ts`): Foundation and every finished theme, each built and signed for
   the Builder's theme catalogue (its index and upload are steps of their own). `npm run sopack` builds each one's

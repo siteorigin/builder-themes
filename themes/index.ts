@@ -1,9 +1,9 @@
 /**
- * Every theme authored in this repository is **published** (built and signed as a `.sopack` by `npm run sopack` and
- * listed in the catalogue the Builder installs every theme from, Foundation included) or **in progress** (still being
- * made, built and tested here and never published). Apart from those, bundled.ts lists the two releases committed to
- * the Builder's repository for its development and tests: Foundation, and its development fixture foundation-alt,
- * which is never published.
+ * Every theme authored in this repository but the development fixture is **published** (built and signed as a `.sopack`
+ * by `npm run sopack` and listed in the catalogue the Builder installs every theme from, Foundation included) or **in
+ * progress** (still being made, built and tested here and never published). Apart from those, bundled.ts lists the two
+ * releases committed to the Builder's repository for its development and tests: Foundation, and its development fixture
+ * foundation-alt, which is never published.
  *
  * `npm run build` builds them all; the tests and scripts here read them from these lists. `npm run new-theme` adds a
  * theme to IN_PROGRESS_THEMES, and a finished one is moved, line and all, into PUBLISHED_THEMES.

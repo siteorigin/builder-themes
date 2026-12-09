@@ -11,20 +11,21 @@ language. It is not a cage: a site can place a component from **any installed th
 keep to the theme contract (below) and render on any other theme's site. Moving a site to an unrelated theme is a
 Redesign (a new project from one of that theme's kits, carrying the content over), not a remapping of components.
 
-No theme ships inside the Builder: every theme reaches people as a signed release in the Builder's theme catalogue.
-Every theme is in one of two states:
+Every theme reaches people as a signed release in the Builder's theme catalogue, Foundation included (the Builder's
+installer stops carrying a committed release with siteorigin/builder#5017). Every theme but the development fixture is
+in one of two states:
 
 - **Published**: a finished theme, Foundation among them, listed in `PUBLISHED_THEMES` (`themes/index.ts`). CI builds
-  it, signs its `pack.json` with SiteOrigin's release key and packs it as a `.sopack`, which the Builder installs from
-  its theme catalogue ("Publishing a theme", below).
+  and checks it on every pull request, and a release run signs its `pack.json` with SiteOrigin's release key and packs
+  it as a `.sopack`, which the Builder installs from its theme catalogue ("Publishing a theme", below).
 - **In progress**: a theme still being made, listed in `IN_PROGRESS_THEMES` (`themes/index.ts`). It is built and
   tested here like the others, and never published.
 
 Apart from those states, two releases are committed to the Builder's repository for its development and tests:
 Foundation (MIT-0, published as well) and `foundation-alt`, the development fixture that keeps theme switching tested
 and is never published. `themes/bundled.ts` lists them (`BUNDLED_THEMES`); the Builder's `npm run build:packs` imports
-that file, and only that file, and commits the releases it builds into the Builder repository ("The Builder's test
-releases", below). No other theme is listed there.
+that file, and only that file, and writes the releases it builds, which are committed to the Builder repository ("The
+Builder's test releases", below). No other theme is listed there.
 
 `themes/index.ts` exports `THEMES`: every theme once, the Builder's test releases first, then the other published
 themes, then those in progress. This repository's build, scripts and tests use it.
@@ -264,9 +265,9 @@ tests (a checkout loads them; nothing it ships to people does), refreshed from a
 - **This repository is the source of truth** for every theme. The Builder carries only its two test releases
   (Foundation's and its fixture's), which its `npm run build:packs` refreshes from a pushed commit here; a change made
   to those releases in the Builder is undone by the next refresh. Every theme change is made here first.
-- **Foundation stays self-contained.** Foundation and its fixture are MIT-0 and use nothing of another theme's: no
-  other theme's files, fonts or photos. Another theme may start from Foundation's files (they are MIT-0), never the
-  reverse.
+- **Foundation stays self-contained.** Foundation is MIT-0 and uses nothing of another theme's: no other theme's
+  files, fonts or photos. Its fixture, also MIT-0, uses only Foundation's and its own. Another theme may start from
+  Foundation's files (they are MIT-0), never the reverse.
   `tests/themes.test.ts` follows every import from `themes/bundled.ts`, and every link among those themes' files, to
   hold it.
 - **No fabricated proof.** No invented testimonials, ratings, client logos, counts or scarcity in defaults,

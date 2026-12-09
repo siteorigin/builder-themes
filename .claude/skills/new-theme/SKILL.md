@@ -250,7 +250,7 @@ into `createPack` the way Foundation's is:
 
 ## Stage 7: handover
 
-1. Update the theme's entry in `docs/THEMES.md` to what shipped (no longer `Planned`): its moves as built, not as
+1. Update the theme's entry in `docs/THEMES.md` to what was built (no longer `Planned`): its moves as built, not as
    briefed.
 2. Publish it: move its line from `IN_PROGRESS_THEMES` to `PUBLISHED_THEMES` (`themes/index.ts`), so `npm test` holds
    it to everything the Builder requires of a theme it offers (`AGENTS.md`, "What the Builder requires").
