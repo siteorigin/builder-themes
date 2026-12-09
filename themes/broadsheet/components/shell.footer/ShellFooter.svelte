@@ -165,7 +165,7 @@
 		 * copyright sits in the middle of its strip rather than floating over a second section edge (REVIEW.md D3). */
 		padding-block: var(--so-space-section) var(--so-space-xl);
 		/* The index's row: a 44 px touch row wherever a finger is likely (DESIGN.md, accessibility); on a desktop with a
-		 * mouse, about twice the link size apart, the pool's pitch, never under a 24 px target (below; REVIEW.md D3). */
+		 * mouse, `space.xl` from one link to the next, about two and a half times the link size (below; REVIEW.md D3). */
 		--footer-row: 44px;
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -247,7 +247,7 @@
 	.footer__columns {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--so-space-xl) var(--so-space-lg);
+		gap: var(--so-space-2xl) var(--so-space-lg);
 		/* Set in the links' face and size, so its cap unit is theirs (below). */
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -267,10 +267,10 @@
 		grid-column: 1 / -1;
 	}
 	/* A group's heading: the links' own face and size in sentence case, told from them by weight alone, trimmed to its
-	 * capitals and baseline, space.lg above its first link's capitals (the link's padding given back), a little more than
-	 * a desktop's links keep between them, so it heads its group without outweighing it (REVIEW.md D3). */
+	 * capitals and baseline, space.xl above its first link's capitals (the link's padding given back), more than the links
+	 * keep between them, so it heads its group without outweighing it (REVIEW.md D3). */
 	.footer__heading {
-		margin: 0 0 calc(var(--so-space-lg) + (1cap - var(--footer-row)) / 2);
+		margin: 0 0 calc(var(--so-space-xl) + (1cap - var(--footer-row)) / 2);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-label-weight, var(--so-text-eyebrow-weight));
@@ -285,7 +285,7 @@
 		list-style: none;
 	}
 	/* Each link at text.small in the label face at its regular weight. It is trimmed to its capitals and baseline
-	 * (text-box), and keeps its row (`--footer-row`: 44 px wherever a finger may be, on a mouse-only desktop about twice its size) by padding half
+	 * (text-box), and keeps its row (`--footer-row`: 44 px wherever a finger may be, space.xl on a mouse-only desktop) by padding half
 	 * of what its capitals leave above and below, so its glyphs sit at a known depth in its box. A link that runs to two
 	 * lines keeps its line height between them. Without text-box the box opens by the line's leading. */
 	:where(.footer__list) :global(.footer__link) {
@@ -391,7 +391,7 @@
 	/* Compact rows only where no pointer is coarse: a touch-capable desktop keeps the 44 px rows. */
 	@media (min-width: 1024px) and (pointer: fine) and (not (any-pointer: coarse)) {
 		.footer {
-			--footer-row: max(24px, calc(var(--so-text-small-size) * 2));
+			--footer-row: max(24px, var(--so-space-xl));
 		}
 	}
 	@media (min-width: 1024px) {

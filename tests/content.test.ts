@@ -425,6 +425,16 @@ describe("Broadsheet's form labels", () => {
   });
 });
 
+describe("Broadsheet's masthead", () => {
+  it('keeps space.2xl around the nameplate and space.xl under the section row (REVIEW.md D2)', () => {
+    const source = readFileSync('themes/broadsheet/components/shell.header/ShellHeader.svelte', 'utf8');
+    const desktop = source.slice(source.indexOf("/* The name's glyphs"));
+    const rule = (selector: string) => desktop.slice(desktop.indexOf(`\t\t${selector} {`)).split('}')[0];
+    expect(rule('.so-header__brand')).toContain('padding-block: var(--so-space-2xl);');
+    expect(rule('.so-header__list')).toContain('calc(var(--so-space-xl) + (1cap - 44px) / 2);');
+  });
+});
+
 describe("Broadsheet's footer", () => {
   // REVIEW.md D3: the footer opens at one section padding and ends on the small print's own even strip; its tagline and
   // group headings keep to the index's size, so neither outweighs the links.
@@ -435,6 +445,12 @@ describe("Broadsheet's footer", () => {
     expect(rule('.footer')).toContain('padding-block: var(--so-space-section) var(--so-space-xl);');
     expect(rule('.footer__imprint')).toContain('margin-block: var(--so-space-2xl) ');
     expect(rule('.footer__imprint')).toContain('padding-block-start: calc(var(--so-space-xl) +');
+  });
+
+  it('keeps its links space.xl apart with a mouse, and more than that under a heading (REVIEW.md D3)', () => {
+    expect(source).toContain('--footer-row: 44px;');
+    expect(source).toContain('--footer-row: max(24px, var(--so-space-xl));');
+    expect(rule('.footer__heading')).toContain('margin: 0 0 calc(var(--so-space-xl) +');
   });
 
   it('sets the tagline at text.label and the headings as the links, without capitals (REVIEW.md D3)', () => {

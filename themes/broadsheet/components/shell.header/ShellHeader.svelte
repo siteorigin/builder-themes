@@ -271,14 +271,14 @@
 	 * at its top inset, a fixed one where it is. First it measures how much of the header may scroll away as
 	 * --so-header-lift on the header: the notice, and on a wide screen (where the navigation has its own row and the
 	 * Menu button is not shown) the nameplate above the navigation too, so a sticky header is pinned that far above the
-	 * window's top edge and only its navigation row stays.
+	 * window's top edge and only its navigation row stays, with the room above it that it has below.
 	 */
 	function publishOffset(el) {
-		const edge = el.getBoundingClientRect().top;
+		const { top: edge, bottom: foot } = el.getBoundingClientRect();
 		const notice = el.querySelector('.so-header__notice');
-		const navRow = el.querySelector('.so-header__list');
+		const navRow = el.querySelector('.so-header__list')?.getBoundingClientRect();
 		const menuShown = menu ? getComputedStyle(menu).display !== 'none' : true;
-		const lifted = navRow && !menuShown ? navRow.getBoundingClientRect().top - edge : notice ? notice.getBoundingClientRect().bottom - edge : 0;
+		const lifted = navRow && !menuShown ? navRow.top - edge - (foot - navRow.bottom) : notice ? notice.getBoundingClientRect().bottom - edge : 0;
 		const lift = lifted > 0 ? lifted + 'px' : '';
 		if (el.style.getPropertyValue('--so-header-lift') !== lift) {
 			if (lift) el.style.setProperty('--so-header-lift', lift);
@@ -668,7 +668,8 @@
 		align-items: center;
 		min-width: 0;
 		min-height: 44px;
-		padding-block: var(--so-space-md);
+		/* Room above and below the row's controls on a phone, so they never touch the hairline (REVIEW.md D2). */
+		padding-block: var(--so-space-lg);
 		color: inherit;
 		text-decoration: none;
 	}
@@ -985,8 +986,8 @@
 
 	/*
 	 * Desktop: the nameplate centred between its two sides, the section row beneath it, then the hairline. The row's
-	 * spacing is measured from the type (REVIEW.md D2, round 5): space.xl from the nameplate's glyphs to the row's and
-	 * space.lg from the row's glyphs to the hairline, about twice the row's cap height, so with one rule below and open
+	 * spacing is measured from the type (REVIEW.md D2): space.2xl above the nameplate's glyphs and from them to the row's,
+	 * and space.xl from the row's glyphs to the hairline, so the masthead is unhurried, and with one rule below and open
 	 * space above the row reads as a line of its own between the name and the rule, not one seated on the rule. The
 	 * name, each section link and each utility link are trimmed to their capitals and baseline (text-box), so their boxes
 	 * are their glyphs and a side centred on the row centres on the name's capitals; each link keeps a 44 px target by
@@ -998,10 +999,10 @@
 			grid-template-columns: minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr);
 			grid-template-areas: 'start brand end' 'nav nav nav';
 		}
-		/* The name's glyphs with space.xl above and below them, so the sides, centred on the row, centre on the name. */
+		/* The name's glyphs with space.2xl above and below them, so the sides, centred on the row, centre on the name. */
 		.so-header__brand {
 			justify-self: center;
-			padding-block: var(--so-space-xl);
+			padding-block: var(--so-space-2xl);
 			/* A long name wraps short of the sides rather than running under them. */
 			max-width: min(38rem, 54vw);
 			text-align: center;
@@ -1020,7 +1021,7 @@
 			flex-wrap: wrap;
 			justify-content: center;
 			column-gap: var(--so-space-xl);
-			margin-block: calc((1cap - 44px) / 2) calc(var(--so-space-lg) + (1cap - 44px) / 2);
+			margin-block: calc((1cap - 44px) / 2) calc(var(--so-space-xl) + (1cap - 44px) / 2);
 			font-family: var(--so-text-eyebrow-family);
 			font-size: var(--so-text-small-size);
 		}
