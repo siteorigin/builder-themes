@@ -282,11 +282,11 @@
 		display: flex;
 		align-items: stretch;
 	}
-	/* The field's label in the label face at the field's own size, `text.body`, at 600 and in sentence case (REVIEW.md
+	/* The field's label in the label face at `text.label`, the field's x-height, at 600 and in sentence case (REVIEW.md
 	   D20). */
 	.shop-search__label {
 		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-body-size);
+		font-size: var(--so-text-label-size, var(--so-text-small-size));
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-small-tracking);
@@ -305,7 +305,7 @@
 		border-end-end-radius: 0;
 		background-color: transparent;
 		color: inherit;
-		/* The query at the reading size, the size its label is set at (REVIEW.md D20). */
+		/* The query at the reading size, `text.body`; its label at `text.label`, the same x-height (REVIEW.md D20). */
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);

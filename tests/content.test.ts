@@ -6,7 +6,7 @@
  * generate. Foundation's own expectations (its layouts by name, its kits' words and pictures) follow.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { ImageValue, InstanceNode, LinkValue, ProjectState } from '@shared/types';
@@ -399,5 +399,28 @@ describe("Broadsheet's content", () => {
       const st = createStarterState(kit, 'Harbor Review', false, THEME);
       for (const page of Object.values(st.pages)) for (const n of instances(st, page.id)) if (/contact\.form|block\.signup/.test(n.definitionId)) expect(n.props.endpoint ?? '', `${kit} ${page.route}`).toBe('');
     }
+  });
+});
+
+describe("Broadsheet's form labels", () => {
+  // REVIEW.md D20: a field's label is `text.label`, 16 px in the label face, whose x-height matches the 20 px reading
+  // face typed in the field; never the body size, which in the label face reads a quarter larger than the answer.
+  const LABELS = {
+    'contact.form/ContactForm.svelte': '.so-form__label',
+    'block.signup/BlockSignup.svelte': '.so-form__label',
+    'site.search/SiteSearch.svelte': '.site-search__label',
+    'shop.search/ShopSearch.svelte': '.shop-search__label',
+    'shop.collection-filters/ShopCollectionFilters.svelte': '.collection-filters__kicker'
+  };
+  const token = THEMES.find((t) => t.id === 'broadsheet')!.tokens.find((t) => t.id === 'text.label');
+
+  it('has a form-label size between small print and body (REVIEW.md D20)', () => {
+    expect(token?.value).toMatchObject({ size: '1rem', weight: 600 });
+  });
+
+  it.each(Object.entries(LABELS))('sets %s’s field label at text.label (REVIEW.md D20)', (file, selector) => {
+    const source = readFileSync(join('themes/broadsheet/components', file), 'utf8');
+    const rule = source.slice(source.indexOf(`\t${selector} {`)).split('}')[0];
+    expect(rule, `${file} ${selector}`).toContain('font-size: var(--so-text-label-size');
   });
 });

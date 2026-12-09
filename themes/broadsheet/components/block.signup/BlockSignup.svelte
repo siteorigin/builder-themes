@@ -856,12 +856,12 @@
 	.so-form__field:where(:has(> .so-form__row)) {
 		margin-block-end: 0;
 	}
-	/* Labels in the label face at the input's own size, `text.body`, at 600 and in sentence case, over square fields:
+	/* Labels in the label face at `text.label`, the input's x-height, at 600 and in sentence case, over square fields:
 	   the reader reads the question at the size they type the answer; hints, notes and errors stay `text.small`
 	   (REVIEW.md D20). */
 	.so-form__label {
 		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-body-size);
+		font-size: var(--so-text-label-size, var(--so-text-small-size));
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-small-tracking);

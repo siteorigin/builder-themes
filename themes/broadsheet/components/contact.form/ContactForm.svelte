@@ -760,12 +760,12 @@
 		row-gap: var(--so-space-xs);
 		min-width: 0;
 	}
-	/* A field's name (a question's legend too): the label face at the input's own size, `text.body`, at 600 and in
+	/* A field's name (a question's legend too): the label face at `text.label`, the input's x-height, at 600 and in
 	   sentence case, so the reader reads the question at the size they type the answer, apart from the `text.small`
 	   hints, notes and errors (REVIEW.md D20). */
 	.so-form__label {
 		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-body-size);
+		font-size: var(--so-text-label-size, var(--so-text-small-size));
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-small-tracking);

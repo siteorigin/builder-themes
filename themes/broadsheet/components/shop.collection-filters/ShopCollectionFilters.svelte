@@ -319,13 +319,13 @@
 		outline-offset: var(--so-space-2xs);
 	}
 
-	/* The rail's labels, "Sort by" and each group's name, are a form's labels: the label face at a field's own size,
-	   `text.body`, at 600 and in sentence case, so the reader reads the question at the size of the answer they type;
+	/* The rail's labels, "Sort by" and each group's name, are a form's labels: the label face at `text.label`, the
+	   field's x-height, at 600 and in sentence case, so the reader reads the question at the size of the answer they type;
 	   errors stay `text.small` (REVIEW.md D20). */
 	.collection-filters__kicker {
 		padding: 0;
 		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-body-size);
+		font-size: var(--so-text-label-size, var(--so-text-small-size));
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-small-tracking);
@@ -585,7 +585,7 @@
 	/*
 	 * The fields keep their top line whatever error grows under one of them; Apply stands level with the fields, past
 	 * the one line of their names and the small space under it. "Min" and "Max" are labels like any field's, the label
-	 * face at the field's own size, `text.body`, at 600 and in sentence case; the figure typed in the field is the
+	 * face at `text.label`, the field's x-height, at 600 and in sentence case; the figure typed in the field is the
 	 * same size at the reading weight (REVIEW.md D20).
 	 */
 	.collection-filters__price {
@@ -599,7 +599,7 @@
 		flex-direction: column;
 		gap: var(--so-space-2xs);
 		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-body-size);
+		font-size: var(--so-text-label-size, var(--so-text-small-size));
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-small-tracking);
@@ -620,7 +620,7 @@
 	}
 	.collection-filters__apply {
 		min-block-size: 44px;
-		margin-block-start: calc(var(--so-text-body-size) * var(--so-text-small-line-height) + var(--so-space-2xs));
+		margin-block-start: calc(var(--so-text-label-size, var(--so-text-small-size)) * var(--so-text-small-line-height) + var(--so-space-2xs));
 	}
 	.collection-filters__wrong {
 		flex-basis: 100%;

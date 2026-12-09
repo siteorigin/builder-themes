@@ -374,7 +374,7 @@
 		display: none !important;
 	}
 
-	/* The label over the box in the label face at the box's own size, `text.body`, at 600 and in sentence case (REVIEW.md
+	/* The label over the box in the label face at `text.label`, the box's x-height, at 600 and in sentence case (REVIEW.md
 	   D20); the box, its clear button and the search button one square shape edged in the ink. */
 	.site-search__form {
 		max-width: var(--so-container-reading);
@@ -383,7 +383,7 @@
 		display: block;
 		margin-block-end: var(--so-space-xs);
 		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-body-size);
+		font-size: var(--so-text-label-size, var(--so-text-small-size));
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-small-tracking);

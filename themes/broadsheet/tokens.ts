@@ -46,6 +46,9 @@ export const BROADSHEET_TOKENS: TokenDef[] = [
   { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem)', lineHeight: '1.45', weight: 400, tracking: '0em' } },
   { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: 'clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem)', lineHeight: '1.6', weight: 400, tracking: '0em' } },
   { id: 'text.small', label: 'Small', group: 'text', value: { family: label, size: '0.875rem', lineHeight: '1.45', weight: 400, tracking: '0.005em' } },
+  // A form's field label (REVIEW.md D20): the label face at 16 px, whose x-height matches the reading face's 20 px
+  // in the field beneath it, so the question reads at the size of the answer; a step between small print and body.
+  { id: 'text.label', label: 'Form label', group: 'text', value: { family: label, size: '1rem', lineHeight: '1.45', weight: 600, tracking: '0.005em' } },
   { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: label, size: '0.875rem', lineHeight: '1.3', weight: 650, tracking: '0.09em', transform: 'uppercase' } },
   { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2rem, 1.55rem + 1.6vw, 2.9rem)', lineHeight: '1.04', weight: 600, tracking: '-0.012em' } },
   {
