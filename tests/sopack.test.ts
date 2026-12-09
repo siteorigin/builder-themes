@@ -278,7 +278,9 @@ describe('the release record', () => {
       ['journal', ['publication'], 'home', ['home', 'about', 'contact']]
     ]);
     const business = manifest.siteKits!.find((k) => k.id === 'business')!;
-    expect(offers.siteKits[0]).toMatchObject({ name: business.name, description: business.description, tags: business.tags ?? [], samplePictures: true });
+    expect(offers.siteKits.map(({ id, name, description, tags, pages, samplePictures }) => ({ id, name, description, tags, pages, samplePictures }))).toEqual(
+      manifest.siteKits!.map((k) => ({ id: k.id, name: k.name, description: k.description, tags: k.tags ?? [], pages: k.pages.map((p) => ({ key: p.key, title: p.title })), samplePictures: true }))
+    );
     expect(offers.siteKits[0].pages[0]).toEqual({ key: 'home', title: business.pages[0].title });
     for (const kit of offers.siteKits) expect(kit.variation, kit.id).toBe(manifest.siteKits!.find((k) => k.id === kit.id)!.variation);
     expect(offers.defaultKit).toBe('business');
@@ -326,6 +328,8 @@ describe('the release record', () => {
     expect(() => releaseOffers(unlisted, read)).toThrow('which the release does not list');
     const resized = studio(manifest, (k) => ({ covers: k.covers!.map((c, i) => (i === 0 ? { ...c, width: 1440 } : c)) }));
     expect(() => releaseOffers(resized, read)).toThrow('covers/desktop.studio.home.webp is 1280×800, and the release lists it as 1440×800.');
+    const taller = studio(manifest, (k) => ({ covers: k.covers!.map((c, i) => (i === 1 ? { ...c, height: 900 } : c)) }));
+    expect(() => releaseOffers(taller, read)).toThrow('covers/phone.studio.home.webp is 390×844, and the release lists it as 390×900.');
   });
 
   it('names the default kit only when it is one of the kits, a kit variation, and sample pictures only for a kit that shows some', async () => {
@@ -344,7 +348,7 @@ describe('the release record', () => {
       ['journal', undefined, true]
     ]);
     expect(releaseOffers({ ...manifest, styleVariations: undefined }, read).styleVariations).toEqual([]);
-    expect(() => releaseOffers(studio(manifest, () => ({ id: 'blank' })), read)).toThrow("The Studio site kit's ID, blank, is New project's blank site");
+    for (const id of ['blank', 'showcase']) expect(() => releaseOffers(studio(manifest, () => ({ id })), read)).toThrow(`The Studio site kit's ID, ${id}, is New project's ${id} site`);
   });
 
   it('names the fonts the tokens set first, as the Builder compares families, of the theme and its variations', async () => {
@@ -366,6 +370,8 @@ describe('the release record', () => {
     const without = (page: string, viewport: string) => studio(manifest, (k) => ({ covers: k.covers!.filter((c) => !(c.page === page && c.viewport === viewport)) }));
     await expect(archiveOffers(file, without('home', 'phone'), temp('so-sopack-record-'))).rejects.toThrow('The Studio site kit (studio) has no phone cover of its Home page (home)');
     await expect(archiveOffers(file, without('process', 'desktop'), temp('so-sopack-record-'))).rejects.toThrow('The Studio site kit (studio) has no desktop cover of its Process page (process)');
+    const journal = { ...manifest, siteKits: manifest.siteKits!.map((k) => (k.id === 'journal' ? { ...k, covers: k.covers!.filter((c) => c.page !== 'contact') } : k)) };
+    await expect(archiveOffers(file, journal, temp('so-sopack-record-'))).rejects.toThrow('The Journal site kit (journal) has no desktop or phone cover of its Contact page (contact)');
     await expect(archiveOffers(file, studio(manifest, () => ({ covers: undefined })), temp('so-sopack-record-'))).rejects.toThrow('The Studio site kit (studio) has no desktop or phone cover of its Home page (home)');
     // A cover the manifest lists that the archive lacks is named.
     const elsewhere = studio(manifest, (k) => ({ covers: k.covers!.map((c, i) => (i === 0 ? { ...c, file: 'covers/desktop.studio.elsewhere.webp' } : c)) }));

@@ -60,6 +60,8 @@ for (const { id, version } of themes.filter((t) => found.includes(t.id))) {
     if (!existsSync(side) || readFileSync(side, 'utf8').split(/\s+/)[0] !== sha) problems.push('.sha256 file missing or different');
   }
   if (!r.offers?.siteKits?.length) problems.push('lists no site kit');
+  if (!r.offers?.covers?.length) problems.push('lists no cover');
+  for (const k of r.offers?.siteKits ?? []) if (!k.pages?.length) problems.push(`lists no page of ${k.id}`);
   // A kit's covers are drawn all or none: every page of every kit, on both screens.
   for (const k of r.offers?.siteKits ?? [])
     for (const p of k.pages ?? [])
