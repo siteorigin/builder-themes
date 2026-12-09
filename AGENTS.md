@@ -231,12 +231,12 @@ holds both files to the code it ships now.
 Foundation is always published, so the whole path always runs: its release installs back under its own ID. It signs with
 this repository's public test key, which no released Builder trusts: that output says `"publishable": false` and is
 never published. Only its `release-key` job, dispatched by hand with `production` ticked, signs with SiteOrigin's
-release key, from the protected `theme-release` environment (siteorigin/builder#4978); given a key the pinned Builder
+release key, from the `theme-release` environment, which only `develop` reaches (siteorigin/builder#4978); given a key the pinned Builder
 does not trust, it fails. Generating the catalogue index and uploading to R2 are separate steps.
 
 `/release` (`.claude/skills/release/`) runs a release from `develop`'s head: it checks the commit, the `theme-release`
 environment, the key ID the pinned Builder trusts and the versions against the live catalogue, runs the full checks,
-dispatches the production run, waits for its reviewer (whom it never stands in for) and verifies what was signed.
+dispatches the production run, waits for it to sign (no approval step) and verifies what was signed.
 
 ## The Builder's test releases
 
