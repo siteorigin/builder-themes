@@ -113,11 +113,23 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
   };
   const home = state.pages[state.site.homePageId];
   const byPage = new Map<string, GraphNode[]>(PAGES.map((p) => [p.route, []]));
+  const sectioned = sitePack.components.some((c) => c.componentId === 'layout.section');
+  const inside = new Map<string, GraphNode>();
   for (const entry of catalogueEntries(site)) {
     if (entry.componentId.startsWith('shell.')) continue;
     // Home's sections appear on Home in its order (below) and again on their own page.
     const page = PAGES.slice(1).find((p) => p.match(entry.componentId))!;
-    byPage.get(page.route)!.push(place(entry.componentId));
+    const node = place(entry.componentId);
+    const roots = byPage.get(page.route)!;
+    if (!entry.block || !sectioned) {
+      roots.push(node);
+      continue;
+    }
+    // A block has no page margins or section padding of its own: an owner places it in a section, and so does this.
+    const section = makeInstance(state.components[installComponent(state, 'layout.section', site)]);
+    section.slots = { ...section.slots, content: [node.id] };
+    inside.set(section.id, node);
+    roots.push(section);
   }
   for (const id of HOME.filter((id) => sitePack.components.some((c) => c.componentId === id))) byPage.get('/')!.push(place(id));
   const pages: Array<{ title: string; route: string }> = [...PAGES];
@@ -132,7 +144,7 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     // Home stays even with nothing on it (a theme of only a header and footer): the site needs its first page.
     if (!nodes.length && i > 0) continue;
     const id = i === 0 ? home.id : `pg_showcase${i}`;
-    state.pages[id] = { ...structuredClone(home), id, title: p.title, route: p.route, rootIds: nodes.map((n) => n.id), nodes: Object.fromEntries(nodes.map((n) => [n.id, n])) };
+    state.pages[id] = { ...structuredClone(home), id, title: p.title, route: p.route, rootIds: nodes.map((n) => n.id), nodes: Object.fromEntries(nodes.flatMap((n) => (inside.has(n.id) ? [n, inside.get(n.id)!] : [n])).map((n) => [n.id, n])) };
     state.site.pageOrder.push(id);
     links.push({ id: `i${i + 1}`, label: p.title, link: { type: 'page', target: id } });
   }

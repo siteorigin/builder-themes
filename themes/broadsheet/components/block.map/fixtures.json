@@ -1,10 +1,4 @@
 {
-	"titled-empty": {
-		"props": {
-			"title": "The Review’s office on Wren Street",
-			"caption": "Two rooms above a hardware store. Letters and visitors are welcome on Thursday afternoons."
-		}
-	},
 	"address": {
 		"props": {
 			"provider": "google",
@@ -29,6 +23,12 @@
 			"longitude": "-76.6064",
 			"title": "The clinic on Market Street",
 			"caption": "Step-free entrance on the side street. Parking for patients behind the building."
+		}
+	},
+	"titled-empty": {
+		"props": {
+			"title": "The Review’s office on Wren Street",
+			"caption": "Two rooms above a hardware store. Letters and visitors are welcome on Thursday afternoons."
 		}
 	}
 }

@@ -1,10 +1,4 @@
 {
-	"titled-empty": {
-		"props": {
-			"title": "Reading list for Issue 14",
-			"caption": "The books and reports behind this issue’s essays, kept in a shared document and added to as readers write in."
-		}
-	},
 	"click-to-load": {
 		"props": {
 			"url": "https://example.com/embed",
@@ -25,6 +19,12 @@
 			"url": "https://example.com/booking",
 			"title": "Book an appointment",
 			"caption": "Appointments are booked through our scheduling service. Cancel up to a day ahead at no charge."
+		}
+	},
+	"titled-empty": {
+		"props": {
+			"title": "Reading list for Issue 14",
+			"caption": "The books and reports behind this issue’s essays, kept in a shared document and added to as readers write in."
 		}
 	}
 }

@@ -72,8 +72,17 @@ describe('the showcase', () => {
     expect(sections(state, '/')).toEqual(HOME.map((id) => `foundation/${id}`));
     expect(sections(state, '/heroes/')).toEqual(['hero.centered', 'hero.split', 'hero.screenshot', 'intro.page'].map((id) => `foundation/${id}`));
     // Every section the theme ships is on one of its pages.
-    const placed = new Set(state.site.pageOrder.slice(1).flatMap((id) => sections(state, state.pages[id].route)));
+    const named = (n: InstanceNode) => `${state.components[n.definitionId].provenance?.pack}/${state.components[n.definitionId].componentId}`;
+    const placed = new Set(state.site.pageOrder.slice(1).flatMap((id) => Object.values(state.pages[id].nodes).map((n) => named(n as InstanceNode))));
     for (const c of packs.find((p) => p.id === 'foundation')!.components) if (c.category !== 'shell') expect(placed).toContain(`foundation/${c.componentId}`);
+    // A block has no page margins or section padding of its own: each stands in a section, as an owner places it.
+    const blocks = pageAt(state, '/blocks/')!;
+    expect(blocks.rootIds.length).toBeGreaterThan(0);
+    for (const id of blocks.rootIds) {
+      const section = blocks.nodes[id] as InstanceNode;
+      expect(named(section)).toBe('foundation/layout.section');
+      expect(section.slots!.content.map((c) => named(blocks.nodes[c] as InstanceNode))).toEqual([expect.stringMatching(/^foundation\/block\./)]);
+    }
     // The header and footer link every page, in order.
     for (const shell of [state.site.shell.header!, state.site.shell.footer!]) expect(menuTargets(shell)).toEqual(state.site.pageOrder);
     const packsUsed = new Set(Object.values(state.components).map((d) => d.provenance?.pack));

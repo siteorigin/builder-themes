@@ -1,10 +1,4 @@
 {
-	"titled-empty": {
-		"props": {
-			"title": "Night crossing on the Eastside ferry",
-			"caption": "Filmed on the last night crossing of the Eastside ferry, for the lead essay of Issue 13."
-		}
-	},
 	"long-caption": {
 		"props": {
 			"url": {
@@ -30,6 +24,12 @@
 			},
 			"title": "A tour of the video player on our help pages",
 			"caption": "Vimeo’s own short walkthrough of its player: how to pause, change the picture quality and watch full screen, for anyone following our boiler guides."
+		}
+	},
+	"titled-empty": {
+		"props": {
+			"title": "Night crossing on the Eastside ferry",
+			"caption": "Filmed on the last night crossing of the Eastside ferry, for the lead essay of Issue 13."
 		}
 	}
 }
