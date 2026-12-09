@@ -280,9 +280,10 @@ html:has(.so-viewer[open]) { overflow: hidden; }
    runs, they look the same, so nothing moves when they start working. */
 .so-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: var(--so-space-lg); }
 .so-filter__pill {
-  display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.35em 1.1em; border-radius: var(--so-radius-sm);
-  border: 1px solid color-mix(in srgb, currentColor 64%, transparent); background: none; color: inherit; font: inherit;
-  font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: 0.35em 1.1em; border-radius: var(--so-radius-sm);
+  border: 1px solid color-mix(in srgb, currentColor 64%, transparent); background: none; color: inherit;
+  /* A control, so in the label face and never the reading face (REVIEW.md D23). */
+  font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); font-weight: 500; letter-spacing: var(--so-text-small-tracking); cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
 .so-filter__pill:disabled { cursor: default; }

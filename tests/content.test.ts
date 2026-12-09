@@ -481,6 +481,32 @@ describe("Broadsheet's arrow links", () => {
   });
 });
 
+describe("Broadsheet's contents list", () => {
+  it('keeps its section names on the heading’s start edge, and starts space.2xl under the filter (REVIEW.md D23)', () => {
+    const source = readFileSync('themes/broadsheet/components/content.pages/ContentPages.svelte', 'utf8');
+    expect(source).toContain('grid-template-columns: 11rem minmax(0, var(--so-container-reading)) minmax(0, 1fr);');
+    expect(source).not.toContain('text-align: end');
+    expect(source.slice(source.indexOf('\t.page-list__cards:where(.page-list__filter + *) {')).split('}')[0]).toContain('margin-block-start: var(--so-space-2xl);');
+  });
+
+  it('sets filter buttons in the label face (REVIEW.md D23)', () => {
+    const base = readFileSync('themes/broadsheet/base.css.ts', 'utf8');
+    const pill = base.slice(base.indexOf('\n.so-filter__pill {')).split('\n}')[0];
+    expect(pill).toContain('font-family: var(--so-text-small-family);');
+    expect(pill).not.toContain('font: inherit');
+  });
+});
+
+describe("Broadsheet's pull quote", () => {
+  it('sets its source as a plain sentence in the ground’s ink (REVIEW.md D24)', () => {
+    const source = readFileSync('themes/broadsheet/components/content.pullquote/ContentPullquote.svelte', 'utf8');
+    const rule = source.slice(source.indexOf('\t.pullquote__source {')).split('}')[0];
+    expect(rule).toContain('font-size: var(--so-text-label-size, var(--so-text-small-size));');
+    expect(rule).toContain('font-weight: var(--so-text-small-weight);');
+    expect(rule).not.toMatch(/eyebrow|color:/);
+  });
+});
+
 describe("Broadsheet's red links", () => {
   // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
   const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';

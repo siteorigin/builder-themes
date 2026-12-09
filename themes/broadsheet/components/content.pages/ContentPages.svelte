@@ -7,9 +7,8 @@
 	 *
 	 * By default (Three columns) it is a contents page: each entry is one row of the list on three shared columns from
 	 * 600 px, its section at the start, its title and standfirst on the reading measure beside it, and its picture, if it
-	 * has one, small at the row's end; space parts the rows. From desktop the columns are the article's (Text section's
-	 * start rail, reading measure and end margin), the section names set against their titles. On a phone the section stands over its title. With Two
-	 * columns the entries run in two columns from tablet, each parted from the one before it by a column rule in the
+	 * has one, small at the row's end; space parts the rows, and the section names keep the heading's start edge at every
+	 * width. On a phone the section stands over its title. With Two columns the entries run in two columns from tablet, each parted from the one before it by a column rule in the
 	 * gutter, as tall as its own words, unless it opens a row among the entries shown (read from the list as laid out
 	 * once the page's script runs, so the rules stay right whatever a filter hides or the author's columns, flow or
 	 * gap); a picture heads an entry at 3:2, and in an entry roomy enough its section takes a short start rail.
@@ -216,6 +215,9 @@
 		font-style: italic;
 		text-wrap: pretty;
 	}
+	.page-list__filter {
+		margin-block-end: 0;
+	}
 	.page-list__filter:where(:not(:first-child)) {
 		margin-block-start: var(--so-space-xl);
 	}
@@ -239,8 +241,9 @@
 	.page-list__cards:where(:not(:first-child)) {
 		margin-block-start: var(--so-space-xl);
 	}
+	/* Under the filter, the item tier: the buttons belong to the heading over them, and the entries start afresh. */
 	.page-list__cards:where(.page-list__filter + *) {
-		margin-block-start: var(--so-space-lg);
+		margin-block-start: var(--so-space-2xl);
 	}
 	.page-list__card {
 		min-width: 0;
@@ -409,17 +412,14 @@
 	}
 
 	/*
-	 * From desktop a list with section names sits on the article's three columns (as Text section sets them): the
-	 * section names set to the start rail's end edge, beside their titles; the titles and standfirsts on the reading
-	 * measure; the pictures in the end margin. A list without them keeps to its heading's edge, with no empty rail.
+	 * From desktop the section names take the rail the issues list gives its dates, on the heading's own start edge, so
+	 * the heading, the filter and the list share one edge (REVIEW.md D23); the titles and standfirsts stand on the
+	 * reading measure beside them, and the pictures after those.
 	 */
 	@media (min-width: 1024px) {
 		.page-list__entry:where(.page-list--layout-default .page-list__cards--sectioned *) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, var(--so-container-reading)) minmax(0, 0.8fr);
+			grid-template-columns: 11rem minmax(0, var(--so-container-reading)) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
-		}
-		.page-list__section:where(.page-list--layout-default *) {
-			text-align: end;
 		}
 		.page-list__copy:where(.page-list--layout-default .page-list__cards--sectioned *) {
 			grid-column: 2;

@@ -130,7 +130,8 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   paragraph; a quote in the text stays in the column, and nothing moves into the margin (`REVIEW.md` D15). `content.steps` and `content.steps-media` hang large numerals in a start
   margin beside each step's paragraph, like numbered notes. `content.media` gives the figure a wide row with its
   caption and source in a narrow rail beside it, then the copy on the reading measure below. `content.pages` is a
-  contents list: entry titles in rows with the section name in small caps at the start. Foundation's steps are joined
+  contents list: entry titles in rows with the section name in small caps at the start, on the heading's own edge
+  (`REVIEW.md` D23). Foundation's steps are joined
   by one hairline; its media is a framed picture beside copy.
 - `tabs`: section tabs: the labels are small-caps section names on one row; the selected one is in full ink weight on
   a shallow grey-paper fill, the others muted, with a separate focus ring. The panel is a captioned figure beside text.
@@ -185,8 +186,8 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
 ## Its own components
 
 - `content.pullquote`: a pull quote lifted from the piece. It sits in the article's column, larger than the text and
-  in italic, its quotation mark hanging into the start margin and the source in small caps on the article's start edge
-  (`REVIEW.md` D15). No existing ID does this job:
+  in italic, its quotation mark hanging into the start margin and the source in the label face, sentence case, on the
+  article's start edge (`REVIEW.md` D15, D24). No existing ID does this job:
   testimonials are a customer's words with provenance, and `block.testimonial` sits in a column. Closest:
   Foundation's `testimonials.grid` featured quote and `block.testimonial`.
 - `blog.issues`: a newsletter or journal's issue archive: each issue's number and date in a start column, its title,
