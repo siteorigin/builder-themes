@@ -183,9 +183,9 @@
 </section>
 
 <style>
-	/* A line between stories, not a section of its own: less room above and below than a section takes. */
+	/* One short line, with a section's whole room above and below it (REVIEW.md D1). */
 	.logos {
-		padding-block: var(--so-space-2xl);
+		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);

@@ -306,6 +306,7 @@ findings), codex-24 (land).
 | Notes | Decision | Before → after (1280) | State |
 | --- | --- | --- | --- |
 | 6.2, 6.4, 6.6 | D1, D3 | a band's edges 56 → 98, the section outside it 56 → 98 | applied; reopens A2 |
+| 6.2 | D1 | the logo strip's padding 56 → 98 (88 on a phone), as any section's | applied; reopens A2 |
 | 6.5 | D3 | footer top 56 → 98; index to hairline 36 → 56; hairline to copyright 24 → 36; copyright to end 56 → 36 | applied; reopens A2 |
 | 6.7, 6.8 | D20 | label 20 → 16 px, `text.label` added | applied (`40c81dd`) |
 | 6.9, 6.10 | D3 | tagline 20 px on 32 → 16 px on 23; 16 → 24 under the name | applied; reopens A2 |

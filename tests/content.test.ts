@@ -455,6 +455,13 @@ describe("Broadsheet's masthead", () => {
   });
 });
 
+describe("Broadsheet's logo strip", () => {
+  it('keeps a section’s whole padding above and below its one line (REVIEW.md D1)', () => {
+    const source = readFileSync('themes/broadsheet/components/logos.strip/LogosStrip.svelte', 'utf8');
+    expect(source.slice(source.indexOf('\t.logos {')).split('}')[0]).toContain('padding-block: var(--so-space-section);');
+  });
+});
+
 describe("Broadsheet's arrow links", () => {
   // REVIEW.md D21: an underline marks a link's words. An arrow out of the flow takes no underline from its link and,
   // unlike an inline block, can't wrap to a line of its own.
