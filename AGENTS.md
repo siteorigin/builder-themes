@@ -254,7 +254,9 @@ refused; revocations come only from `catalogue/revoked.json`, a reviewed change,
 always rises. scripts/catalogue-upload.sh then writes each new archive (`releases/<id>/<version>/<sha256>.sopack`)
 and cover (`covers/<sha256>.webp`) only where nothing is, immutable and cached for a year, and the index last, only over
 the index it was built from (If-Match), cached for a minute. A weekly scheduled run, in the `theme-catalogue-renewal`
-environment (the catalogue key, never the release key), re-signs the index alone with a fresh 30-day expiry.
+environment (the catalogue key, never the release key), re-signs the index alone with a fresh 30-day expiry. The page a person sees at
+the catalogue's address is `catalogue/site/` (a Worker routed to `/` alone, so the bucket serves everything else),
+which lists the themes the index offers; it is deployed by hand with `npx wrangler deploy` from that folder.
 
 `/release` (`.claude/skills/release/`) runs a release from `develop`'s head: it checks the commit, the `theme-release`
 environment, the key ID the pinned Builder trusts and the versions against the live catalogue, runs the full checks,
