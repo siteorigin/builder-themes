@@ -131,8 +131,13 @@ open question:
    URLs and where they were found stay in the run's working notes in `.tmp/`, never in a commit, a pull request or
    the repo.
 
-The range is evidence for a decision, not the decision. The theme's value sits inside it unless the brief's character
-needs it outside, and then the decision says why.
+The range is evidence for a decision, not the decision. Filter the pool by the brief's character before reading a
+range (an unhurried review against unhurried magazines and reviews; a dense news front against news fronts), and place
+the theme where its brief sits in that range, never at a median by default. The theme's value sits inside it unless the
+brief's character needs it outside, and then the decision says why. When the range includes the value the author has
+called wrong, the range cannot settle it: draw two or three candidates on the real pages, look at them yourself first,
+and let the author pick (DESIGN.md House taste, "No change without a look"). A measurement never overrules the author's
+direction ("too tight") toward its opposite.
 
 ## Step 5: write the decision where it governs
 

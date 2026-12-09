@@ -184,6 +184,17 @@ Each one was learned by shipping the opposite and having it rejected.
   carries a mark (including a trailing "N more").
 - **Voice: a wink, not a comedy.** Plain and specific, allowed one light turn; headlines that
   are two parts with a turn beat flat statements.
+- **Values come from real pages of the same kind and job.** Benchmark only pages that share the
+  page's job and the brief's character (a quarterly review against unhurried magazines, not news
+  fronts), compare ratios on one page (a band's edge against its own rows and the section gap),
+  and place the theme where its brief sits in the range, not at the median. A pick that rested on
+  the wrong kind of page chose the wrong value: Broadsheet's bands and footer were halved to a
+  pool median drawn mostly from dense news fronts, against the owner's "too tight".
+- **No change without a look.** Before and after, side by side, drawn on the real pages it
+  touches with real copy; never decided from a list, a number or one screenshot.
+- **An off-scale value is a question.** First ask whether the scale lacks a step; work that keeps
+  reaching for one value is evidence for it. Broadsheet jumped from 14 px small print to 20 px
+  body with nothing between, and its form labels took the body size.
 - **The owner's words beat the reviewer's lists.** If a reviewer's "must not change" item
   contradicts something the owner said, the owner wins; record the override in a comment in
   the component's source so the next review does not file it as drift.
@@ -299,9 +310,18 @@ Foundation's space tokens: `space.2xs` 4, `space.xs` 8, `space.sm` 12, `space.md
   `space.xs`. Title to lead `space.sm` or `space.md`. Text block to action `space.lg` or
   `space.xl`. Heading group to content `space.2xl`. Label to input `space.xs`, field to field
   `space.lg`. Eyebrow, heading and lead stacked at one `space.md` is uniform stacking.
+- **Every gap has one owner [Theme].** A gap is set in one place: siblings by their parent's gap,
+  a one-off by the element's own top margin, sections by their own padding. Two owners stacked
+  (a margin and a padding, or two paddings) is a defect.
+- **A block's edge is larger than its inside [Theme].** Space inside an item is smaller than the
+  space between items, and the space between a band's or footer's rows is smaller than the air at
+  its edges. A box whose contents are spaced wider than its walls reads as stuffed.
 - **Section padding [Theme]** is `space.section`. A component never sets its own except for a
   deliberately compact option (a logo strip, a page introduction), and never below 80 px on
-  desktop for a section that stands alone.
+  desktop for a section that stands alone. The padding is the same at top and bottom, and a section on
+  another ground (a band, the footer) takes the same padding inside its edges: it is never
+  trimmed because the neighbouring section has a different ground. Sections on one ground share
+  one gap.
 - **Containers [Theme].** `container.content` (1200 px) for sections, `container.reading`
   (720 px) for prose, `container.gutter` at the edges. Every element inside a section starts
   on the same start edge.
