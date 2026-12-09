@@ -2,9 +2,11 @@
 /**
  * Check a downloaded `sopack-release` artifact against what was meant to be released: every published theme at its
  * version, signed with the release key under the expected ID, built twice to the same bytes, from the dispatched
- * commit and the pinned Builder, with archives that match their recorded SHA-256.
+ * commit and the pinned Builder, with archives that match their recorded SHA-256, and any version the live catalogue
+ * already lists built to the digest it lists (a version is published once).
  *
- *   node .claude/skills/release/scripts/verify.mjs <artifact dir> <commit> <builder commit> <key id> <published.json>
+ *   node .claude/skills/release/scripts/verify.mjs <artifact dir> <commit> <builder commit> <key id> <published.json> \
+ *     [catalogue-digests.json]
  *
  * Prints one line per release and exits 1 if any check fails.
  */
@@ -12,12 +14,14 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const [dir, commit, builder, keyId, publishedFile] = process.argv.slice(2);
+const [dir, commit, builder, keyId, publishedFile, catalogueFile] = process.argv.slice(2);
 if (!publishedFile) {
   console.error('usage: verify.mjs <artifact dir> <commit> <builder commit> <key id> <published.json>');
   process.exit(2);
 }
 const { themes } = JSON.parse(readFileSync(publishedFile, 'utf8'));
+// `<theme>@<version>` to the manifest digest the live catalogue lists for it (preflight.sh writes it).
+const catalogue = catalogueFile ? JSON.parse(readFileSync(catalogueFile, 'utf8')) : {};
 let failed = false;
 const fail = (msg) => {
   console.log(`FAIL  ${msg}`);
@@ -41,6 +45,9 @@ for (const { id, version } of themes.filter((t) => found.includes(t.id))) {
   if (r.source?.commit !== commit) problems.push(`built from ${r.source?.commit}, not ${commit}`);
   if (r.source?.dirty !== false) problems.push('built from a dirty checkout');
   if (r.source?.builder !== builder) problems.push(`built on Builder ${r.source?.builder}, not ${builder}`);
+  const listed = catalogue[`${id}@${version}`];
+  if (listed && r.manifestDigest !== listed)
+    problems.push(`the catalogue already lists ${version} as manifest ${listed}, and this built ${r.manifestDigest}: give the theme a new version`);
   const archive = join(dir, id, r.archive?.path ?? '');
   if (!r.archive?.path || !existsSync(archive)) problems.push('archive missing');
   else {
@@ -53,6 +60,6 @@ for (const { id, version } of themes.filter((t) => found.includes(t.id))) {
   }
   for (const s of r.screenshots ?? []) if (!existsSync(join(dir, id, s.path))) problems.push(`screenshot ${s.path} missing`);
   if (problems.length) fail(`${id} ${version}: ${problems.join('; ')}`);
-  else console.log(`ok    ${id} ${version}: ${r.archive.path}, ${r.archive.bytes} bytes, sha256 ${r.archive.sha256}, manifest ${r.manifestDigest}, ${r.keyId}`);
+  else console.log(`ok    ${id} ${version}${listed ? ' (already published, same release)' : ''}: ${r.archive.path}, ${r.archive.bytes} bytes, sha256 ${r.archive.sha256}, manifest ${r.manifestDigest}, ${r.keyId}`);
 }
 process.exit(failed ? 1 : 0);

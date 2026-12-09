@@ -67,7 +67,10 @@ count=$(jq '.themes | length' <<<"$published")
 active=$(gh run list -R "$repo" --workflow sopack.yml --event workflow_dispatch --limit 20 --json databaseId,status --jq '[.[] | select(.status != "completed") | .databaseId | tostring] | join(", ")' 2>/dev/null)
 [ -z "$active" ] && ok "no release run in progress" || bad "release runs already in progress: $active (finish them, or /release --resume <run-id>)"
 
-# The live catalogue: a version it already lists is published, and a theme that changed needs a new version.
+# The live catalogue. Its signed file holds the index as base64 canonical JSON in `payload` (the Builder's
+# SignedCatalogueIndex). A version it already lists is published once: a release of it now must come out as the same
+# manifest digest, which verify.mjs checks after the build against .tmp/release/catalogue-digests.json.
+printf '{}\n' >"$out/catalogue-digests.json"
 base=$(gh variable get CATALOGUE_BASE_URL --env theme-release 2>/dev/null) || base=""
 if [ -z "$base" ]; then
   bad "theme-release has no CATALOGUE_BASE_URL variable"
@@ -75,16 +78,21 @@ else
   code=$(curl -sS -o "$out/catalogue-index.json" -w '%{http_code}' "${base%/}/index.json" 2>/dev/null) || code=000
   case "$code" in
     200)
-      ok "catalogue index fetched from ${base%/}/index.json (.tmp/release/catalogue-index.json)"
-      for row in $(jq -r '.themes[] | .id + "@" + .version' <<<"$published"); do
-        id=${row%@*}; version=${row#*@}
-        hits=$(jq --arg id "$id" --arg v "$version" '[.. | objects | select(.id? == $id and .version? == $v)] | length' "$out/catalogue-index.json" 2>/dev/null || echo "?")
-        case "$hits" in
-          0) ok "$id $version is not in the catalogue yet" ;;
-          "?") note "could not read the catalogue index as JSON: compare $id $version against it by hand" ;;
-          *) bad "$id $version is already in the catalogue: if the theme changed since, bump its version in themes/$id/pack.ts" ;;
-        esac
-      done
+      if jq -e '.payload | @base64d | fromjson | .themes' "$out/catalogue-index.json" >/dev/null 2>&1; then
+        jq '[.payload | @base64d | fromjson | .themes[] | .id as $t | .releases[] | {key: ($t + "@" + .version), value: .digest}] | from_entries' \
+          "$out/catalogue-index.json" >"$out/catalogue-digests.json"
+        ok "catalogue index read from ${base%/}/index.json (not verified here; the app and #95's signer verify it)"
+        for row in $(jq -r '.themes[] | .id + "@" + .version' <<<"$published"); do
+          digest=$(jq -r --arg k "$row" '.[$k] // empty' "$out/catalogue-digests.json")
+          if [ -n "$digest" ]; then
+            note "${row/@/ } is already published (manifest ${digest:0:12}): this release must build to that digest, or the theme needs a new version"
+          else
+            ok "${row/@/ } is new to the catalogue"
+          fi
+        done
+      else
+        bad "${base%/}/index.json is not a signed catalogue index (no readable payload)"
+      fi
       ;;
     404) note "no catalogue index at ${base%/}/index.json yet: nothing is published" ;;
     *) bad "the catalogue answered $code for ${base%/}/index.json" ;;
