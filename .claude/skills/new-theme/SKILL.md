@@ -255,15 +255,15 @@ into `createPack` the way Foundation's is:
 2. Publish it: move its line from `IN_PROGRESS_THEMES` to `PUBLISHED_THEMES` (`themes/index.ts`), so `npm test` holds
    it to everything the Builder requires of a theme it offers (`AGENTS.md`, "What the Builder requires").
 3. `npm run typecheck`, `npm test`, `npm run build -- --only <id>` and `npm run sopack -- --only <id> --reproducible`
-   (its signed `.sopack` and catalogue screenshots, signed here with the test key), all green. Fix what fails; never
+   (its signed `.sopack`, kit covers and release record, signed here with the test key), all green. Fix what fails; never
    weaken a test.
 4. Commit, and end with the summary:
    - the branch and its commits since `develop`;
    - a table of every family: score, rounds, status;
    - **what is under the bar and why**, and what was sent back;
    - the gates with their dates;
-   - how to try it: the showcase, the release in `dist/packs/<id>/`, and the catalogue screenshots in
-     `dist/sopack/<id>/screenshots/`. The app installs a published theme from the catalogue once CI has signed it
+   - how to try it: the showcase, the release in `dist/packs/<id>/`, and the covers of its kits' pages in
+     `dist/sopack/<id>/covers/`. The app installs a published theme from the catalogue once CI has signed it
      with SiteOrigin's release key and it is in the catalogue's index and uploaded, which are steps of their own
      (`AGENTS.md`, "Publishing a theme");
    - the pull request is the author's to open, into `develop`. Offer to open it.

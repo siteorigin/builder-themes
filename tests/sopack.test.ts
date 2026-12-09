@@ -6,10 +6,11 @@
  */
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createHash, generateKeyPairSync } from 'node:crypto';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PACK_MANIFEST, type PackManifest } from '@catalogue/pack';
+import { COVER_VIEWPORTS, coverFile } from '@catalogue/content';
 import { listThemes } from '@catalogue/index';
 import { installPackFile } from '@builder/main/packs/install-file';
 import { PACK_SIGNATURE } from '@builder/main/packs/signing';
@@ -18,7 +19,8 @@ import { zipEntries } from '@builder/main/zip';
 import { BUNDLED_THEMES, FOUNDATION_PACK, IN_PROGRESS_THEMES, PUBLISHED_THEMES } from '@themes/index';
 import { stageRelease } from '../shared/build';
 import { RELEASE_KEY_ID, TEST_KEY_ID, checkedManifests, difference, installed, packRelease, signedRelease, signingKey, testKey } from '../shared/sopack';
-import { catalogueKit } from '../scripts/catalogue-screenshots';
+import { archiveOffers, offersProblem, releaseOffers } from '../shared/release-offers';
+import { webp } from './helpers/sharp-stand-in';
 import { placementProblems, stopsSigning, themeAttestations } from '../shared/static-html';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
@@ -206,16 +208,179 @@ describe('the themes packed', () => {
   });
 });
 
-describe('the catalogue screenshots', () => {
-  it("show the site kit New project selects first, else the theme's first, and a theme without one says so", () => {
-    const kits = [{ id: 'studio', name: 'Studio' }, { id: 'shop', name: 'Shop' }] as never;
-    const pack = (p: object) => ({ id: 'harbor', ...p }) as Parameters<typeof catalogueKit>[0];
-    expect(catalogueKit(pack({ siteKits: kits, defaults: { siteKit: 'shop' } }))).toEqual({ id: 'shop', name: 'Shop' });
-    const three = [...(kits as unknown as object[]), { id: 'journal', name: 'Journal' }] as never;
-    expect(catalogueKit(pack({ siteKits: three, defaults: { siteKit: 'shop' } }))).toEqual({ id: 'shop', name: 'Shop' });
-    expect(catalogueKit(pack({ siteKits: three, defaults: { siteKit: 'journal' } }))).toEqual({ id: 'journal', name: 'Journal' });
-    expect(catalogueKit(pack({ siteKits: kits }))).toEqual({ id: 'studio', name: 'Studio' });
-    expect(catalogueKit(pack({ siteKits: kits, defaults: { siteKit: 'gone' } }))).toEqual({ id: 'studio', name: 'Studio' });
-    expect(() => catalogueKit(pack({}))).toThrow('harbor has no site kit');
+describe('the release record', () => {
+  const sha256 = (b: Buffer) => createHash('sha256').update(b).digest('hex');
+  type Kit = NonNullable<PackManifest['siteKits']>[number];
+
+  /** The smallest WebP of the size given, carrying `mark` in a chunk of its own so no two covers are the same bytes. */
+  const marked = (width: number, height: number, mark: string) => {
+    const head = webp(width, height);
+    const data = Buffer.from(mark);
+    const chunk = Buffer.alloc(8 + data.length + (data.length % 2));
+    chunk.write('MARK', 0, 'latin1');
+    chunk.writeUInt32LE(data.length, 4);
+    data.copy(chunk, 8);
+    const out = Buffer.concat([head, chunk]);
+    out.writeUInt32LE(out.length - 8, 4);
+    return out;
+  };
+
+  /**
+   * Foundation's release with a cover of every kit page on both screens, as a build that draws them carries them (the
+   * tests draw nothing: each is a WebP of the cover's size with no pixels, marked with its file name), signed and packed.
+   */
+  async function withCovers() {
+    const dir = join(temp('so-sopack-covers-'), theme.id);
+    await stageRelease(theme, process.cwd(), dir, undefined, attestations.declared);
+    const manifest = JSON.parse(readFileSync(join(dir, PACK_MANIFEST), 'utf8')) as PackManifest;
+    mkdirSync(join(dir, 'covers'));
+    for (const kit of manifest.siteKits!) {
+      kit.covers = kit.pages.flatMap((p) =>
+        (['desktop', 'phone'] as const).map((viewport) => {
+          const { width, height } = COVER_VIEWPORTS[viewport];
+          const file = coverFile(kit.id, p.key, viewport);
+          const bytes = marked(width, height, file);
+          writeFileSync(join(dir, file), bytes);
+          manifest.files[file] = { size: bytes.length, sha256: sha256(bytes) };
+          return { page: p.key, viewport, file, width, height, alt: `${kit.name}: its ${p.title} page, ${viewport === 'desktop' ? 'at desktop width' : 'on a phone'}.` };
+        })
+      );
+    }
+    const packed = await packRelease(dir, theme.id, testKey(), Buffer.from(JSON.stringify(manifest, null, '\t') + '\n'));
+    const file = join(temp('so-sopack-out-'), `${theme.id}.sopack`);
+    writeFileSync(file, packed.archive);
+    return { dir, manifest, file, packed };
+  }
+  /** `manifest` with its Studio kit changed: the manifest alone, not the archive it was signed into. */
+  const studio = (manifest: PackManifest, change: (k: Kit) => Partial<Kit>): PackManifest => ({ ...manifest, siteKits: manifest.siteKits!.map((k) => (k.id === 'studio' ? { ...k, ...change(k) } : k)) });
+  /** The fields offersProblem reads of a release record, for offers made from `manifest`. */
+  const record = (manifest: PackManifest, offers: ReturnType<typeof releaseOffers>) => ({
+    id: manifest.id,
+    name: manifest.name,
+    version: manifest.version,
+    format: manifest.format,
+    schemaVersion: manifest.schemaVersion,
+    manifestDigest: '0'.repeat(64),
+    offers
+  });
+
+  it('lists every kit with its site types, pages and Home, the default kit, each variation with its swatches, the fonts, and every cover as the archive holds it', async () => {
+    const { manifest, file, dir, packed } = await withCovers();
+    // The fixture is a release the Builder installs, covers and all.
+    await installed(file, testKey(), { id: theme.id, version: manifest.version, manifestDigest: packed.manifestDigest });
+    // Changed in the build folder once packed: the record still holds what the archive does.
+    writeFileSync(join(dir, 'covers/desktop.journal.about.webp'), marked(1280, 800, 'drawn again'));
+    const out = temp('so-sopack-record-');
+    const offers = await archiveOffers(file, manifest, out);
+    expect(offers.siteKits.map((k) => [k.id, k.siteTypes, k.home, k.pages.map((p) => p.key)])).toEqual([
+      ['business', ['business'], 'home', ['home', 'about', 'contact']],
+      ['studio', ['portfolio'], 'home', ['home', 'work', 'process', 'about', 'contact']],
+      ['journal', ['publication'], 'home', ['home', 'about', 'contact']]
+    ]);
+    const business = manifest.siteKits!.find((k) => k.id === 'business')!;
+    expect(offers.siteKits.map(({ id, name, description, tags, pages, samplePictures }) => ({ id, name, description, tags, pages, samplePictures }))).toEqual(
+      manifest.siteKits!.map((k) => ({ id: k.id, name: k.name, description: k.description, tags: k.tags ?? [], pages: k.pages.map((p) => ({ key: p.key, title: p.title })), samplePictures: true }))
+    );
+    expect(offers.siteKits[0].pages[0]).toEqual({ key: 'home', title: business.pages[0].title });
+    for (const kit of offers.siteKits) expect(kit.variation, kit.id).toBe(manifest.siteKits!.find((k) => k.id === kit.id)!.variation);
+    expect(offers.defaultKit).toBe('business');
+    expect(offers.styleVariations.map((v) => v.id)).toEqual(['night', 'terracotta', 'mono', 'harbour']);
+    // Surface, ink and accent, as the Builder's picker shows an installed theme's variations.
+    expect(offers.styleVariations[0]).toEqual({ id: 'night', name: 'Night', swatches: ['#111614', '#ecebe5', '#e0a66b'] });
+    expect(offers.fonts).toEqual(['Inter', 'Fraunces', 'Lora']);
+    // Every page of every kit on both screens, in the kits' order, each the bytes the archive holds, copied out.
+    expect(offers.covers).toHaveLength(2 * 11);
+    expect(offers.covers.slice(0, 2).map((c) => [c.kit, c.page, c.viewport, c.file, c.width, c.height])).toEqual([
+      ['business', 'home', 'desktop', 'covers/desktop.business.home.webp', 1280, 800],
+      ['business', 'home', 'phone', 'covers/phone.business.home.webp', 390, 844]
+    ]);
+    const entries = await readZipEntries(file);
+    for (const c of offers.covers) {
+      const copied = readFileSync(join(out, c.file));
+      expect([copied.length, sha256(copied)], c.file).toEqual([c.size, c.sha256]);
+      expect(manifest.files[c.file], c.file).toEqual({ size: c.size, sha256: c.sha256 });
+      expect(entries.some((e) => e.path === `${theme.id}/${c.file}`), c.file).toBe(true);
+    }
+    expect(offers.covers.map((c) => [c.kit, c.page, c.viewport, c.alt])).toEqual(
+      manifest.siteKits!.flatMap((k) => k.covers!.map((c) => [k.id, c.page, c.viewport, c.alt]))
+    );
+    // The record is what the catalogue index lists, once each cover is given its URL.
+    expect(offersProblem(record(manifest, offers))).toBeNull();
+  });
+
+  it('refuses a kit without a site type or a Home page, and a cover that is not the file the release lists', async () => {
+    const { manifest, dir } = await withCovers();
+    const read = (rel: string) => readFileSync(join(dir, rel));
+    expect(() => releaseOffers(studio(manifest, () => ({ siteTypes: [] })), read)).toThrow('The Studio site kit (studio) names no site type');
+    const away = studio(manifest, (k) => ({ pages: k.pages.map((p) => ({ ...p, route: p.route === '/' ? '/start/' : p.route })) }));
+    expect(() => releaseOffers(away, read)).toThrow('The Studio site kit (studio) has no Home page');
+    // Home is the page at /, whatever its key and wherever it comes in the kit.
+    const start = releaseOffers(studio(manifest, (k) => ({ pages: [k.pages[1], { ...k.pages[0], key: 'start' }, ...k.pages.slice(2)], covers: [] })), read);
+    expect(start.siteKits[1]).toMatchObject({ home: 'start', pages: [{ key: 'work' }, { key: 'start' }, { key: 'process' }, { key: 'about' }, { key: 'contact' }] });
+    // One byte changed, its size kept.
+    const changed = (rel: string) => {
+      const bytes = Buffer.from(read(rel));
+      if (rel === 'covers/phone.studio.work.webp') bytes[bytes.length - 1] ^= 1;
+      return bytes;
+    };
+    expect(() => releaseOffers(manifest, changed)).toThrow("covers/phone.studio.work.webp in the archive is not the file the release's pack.json lists.");
+    const unlisted = studio(manifest, (k) => ({ covers: [...k.covers!, { ...k.covers![0], file: 'covers/desktop.studio.elsewhere.webp' }] }));
+    expect(() => releaseOffers(unlisted, read)).toThrow('which the release does not list');
+    const resized = studio(manifest, (k) => ({ covers: k.covers!.map((c, i) => (i === 0 ? { ...c, width: 1440 } : c)) }));
+    expect(() => releaseOffers(resized, read)).toThrow('covers/desktop.studio.home.webp is 1280×800, and the release lists it as 1440×800.');
+    const taller = studio(manifest, (k) => ({ covers: k.covers!.map((c, i) => (i === 1 ? { ...c, height: 900 } : c)) }));
+    expect(() => releaseOffers(taller, read)).toThrow('covers/phone.studio.home.webp is 390×844, and the release lists it as 390×900.');
+  });
+
+  it('names the default kit only when it is one of the kits, a kit variation, and sample pictures only for a kit that shows some', async () => {
+    const { manifest, dir } = await withCovers();
+    const read = (rel: string) => readFileSync(join(dir, rel));
+    const at = (defaults: PackManifest['defaults']) => releaseOffers({ ...manifest, defaults }, read).defaultKit;
+    expect(at({ ...manifest.defaults, siteKit: 'studio' })).toBe('studio');
+    expect(at({ ...manifest.defaults, siteKit: 'gone' })).toBeUndefined();
+    expect(at(undefined)).toBeUndefined();
+    const empty = { rootIds: [], nodes: {} };
+    const plain = studio(manifest, (k) => ({ variation: 'night', header: empty, footer: empty, collections: [], pages: k.pages.map(({ key, title, route }) => ({ key, title, route })) }));
+    const offers = releaseOffers(plain, read);
+    expect(offers.siteKits.map((k) => [k.id, k.variation, k.samplePictures])).toEqual([
+      ['business', undefined, true],
+      ['studio', 'night', false],
+      ['journal', undefined, true]
+    ]);
+    expect(releaseOffers({ ...manifest, styleVariations: undefined }, read).styleVariations).toEqual([]);
+    for (const id of ['blank', 'showcase']) expect(() => releaseOffers(studio(manifest, () => ({ id })), read)).toThrow(`The Studio site kit's ID, ${id}, is New project's ${id} site`);
+  });
+
+  it('names the fonts the tokens set first, as the Builder compares families, of the theme and its variations', async () => {
+    const { manifest, dir } = await withCovers();
+    const read = (rel: string) => readFileSync(join(dir, rel));
+    const fonts = (body: string, display: string, variations: PackManifest['styleVariations'] = []) =>
+      releaseOffers({ ...manifest, styleVariations: variations, tokens: manifest.tokens.map((t) => (t.id === 'font.body' ? { ...t, value: body } : t.id === 'font.display' ? { ...t, value: display } : t)) }, read).fonts;
+    // Unquoted, with a run of spaces, and in another case: the same family. A generic name or a fallback is no font.
+    expect(fonts('Inter  variable, sans-serif', '"DM Sans Variable", serif')).toEqual(['Inter', 'DM Sans']);
+    expect(fonts('serif', "'Comic Sans', 'Lora Variable', serif")).toEqual([]);
+    // A variation's own font, and one it reaches through a reference.
+    const night = { ...manifest.styleVariations![0], tokens: { 'font.display': { token: 'font.body' }, 'font.body': "'Lora Variable', serif" } };
+    expect(fonts("'Inter Variable', sans-serif", "'Inter Variable', sans-serif", [night])).toEqual(['Inter', 'Lora']);
+  });
+
+  it('is not written for a theme with no kit, a kit without every cover, or offers the catalogue index refuses', async () => {
+    const { manifest, file, dir } = await withCovers();
+    await expect(archiveOffers(file, { ...manifest, siteKits: [] }, temp('so-sopack-record-'))).rejects.toThrow('foundation has no site kit');
+    const without = (page: string, viewport: string) => studio(manifest, (k) => ({ covers: k.covers!.filter((c) => !(c.page === page && c.viewport === viewport)) }));
+    await expect(archiveOffers(file, without('home', 'phone'), temp('so-sopack-record-'))).rejects.toThrow('The Studio site kit (studio) has no phone cover of its Home page (home)');
+    await expect(archiveOffers(file, without('process', 'desktop'), temp('so-sopack-record-'))).rejects.toThrow('The Studio site kit (studio) has no desktop cover of its Process page (process)');
+    const journal = { ...manifest, siteKits: manifest.siteKits!.map((k) => (k.id === 'journal' ? { ...k, covers: k.covers!.filter((c) => c.page !== 'contact') } : k)) };
+    await expect(archiveOffers(file, journal, temp('so-sopack-record-'))).rejects.toThrow('The Journal site kit (journal) has no desktop or phone cover of its Contact page (contact)');
+    await expect(archiveOffers(file, studio(manifest, () => ({ covers: undefined })), temp('so-sopack-record-'))).rejects.toThrow('The Studio site kit (studio) has no desktop or phone cover of its Home page (home)');
+    // A cover the manifest lists that the archive lacks is named.
+    const elsewhere = studio(manifest, (k) => ({ covers: k.covers!.map((c, i) => (i === 0 ? { ...c, file: 'covers/desktop.studio.elsewhere.webp' } : c)) }));
+    await expect(archiveOffers(file, elsewhere, temp('so-sopack-record-'))).rejects.toThrow('the archive does not hold covers its pack.json lists: covers/desktop.studio.elsewhere.webp.');
+    const offers = releaseOffers(manifest, (rel) => readFileSync(join(dir, rel)));
+    // A colour the catalogue's picker can't paint as it is, and a cover of a page the kit lacks.
+    const swatch = { ...offers, styleVariations: offers.styleVariations.map((v, i) => (i === 0 ? { ...v, swatches: ['color(srgb 0.88 0.65 0.42)'] } : v)) };
+    expect(offersProblem(record(manifest, swatch))).toMatch(/styleVariations\.0\.swatches\.0/);
+    const stray = { ...offers, covers: [...offers.covers, { ...offers.covers[0], page: 'gone' }] };
+    expect(offersProblem(record(manifest, stray))).toMatch(/is a cover of the page "gone", which the kit lacks/);
   });
 });

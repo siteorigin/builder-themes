@@ -2,8 +2,9 @@
 /**
  * Check a downloaded `sopack-release` artifact against what was meant to be released: every published theme at its
  * version, signed with the release key under the expected ID, built twice to the same bytes, from the dispatched
- * commit and the pinned Builder, with archives that match their recorded SHA-256, and any version the live catalogue
- * already lists built to the digest it lists (a version is published once).
+ * commit and the pinned Builder, with archives that match their recorded SHA-256, the site kits and covers each release
+ * record lists (a cover of every kit page on both screens, each present with its recorded size and SHA-256), and any
+ * version the live catalogue already lists built to the digest it lists (a version is published once).
  *
  *   node .claude/skills/release/scripts/verify.mjs <artifact dir> <commit> <builder commit> <key id> <published.json> \
  *     [catalogue-digests.json]
@@ -58,7 +59,27 @@ for (const { id, version } of themes.filter((t) => found.includes(t.id))) {
     const side = join(dir, id, `${r.archive.path}.sha256`);
     if (!existsSync(side) || readFileSync(side, 'utf8').split(/\s+/)[0] !== sha) problems.push('.sha256 file missing or different');
   }
-  for (const s of r.screenshots ?? []) if (!existsSync(join(dir, id, s.path))) problems.push(`screenshot ${s.path} missing`);
+  if (!r.offers?.siteKits?.length) problems.push('lists no site kit');
+  if (!r.offers?.covers?.length) problems.push('lists no cover');
+  for (const k of r.offers?.siteKits ?? []) if (!k.pages?.length) problems.push(`lists no page of ${k.id}`);
+  // A kit's covers are drawn all or none: every page of every kit, on both screens.
+  for (const k of r.offers?.siteKits ?? [])
+    for (const p of k.pages ?? [])
+      for (const v of ['desktop', 'phone'])
+        if (!r.offers.covers?.some((c) => c.kit === k.id && c.page === p.key && c.viewport === v)) problems.push(`no ${v} cover of ${k.id}/${p.key}`);
+  for (const c of r.offers?.covers ?? []) {
+    // Only a cover file, so nothing it names reads outside the release's folder.
+    if (typeof c.file !== 'string' || !/^covers\/[a-z0-9.-]+\.webp$/.test(c.file)) {
+      problems.push(`a cover at ${JSON.stringify(c.file)}`);
+      continue;
+    }
+    const at = join(dir, id, c.file);
+    if (!existsSync(at)) problems.push(`cover ${c.file} missing`);
+    else {
+      const bytes = readFileSync(at);
+      if (bytes.length !== c.size || createHash('sha256').update(bytes).digest('hex') !== c.sha256) problems.push(`cover ${c.file} differs from release.json`);
+    }
+  }
   if (problems.length) fail(`${id} ${version}: ${problems.join('; ')}`);
   else console.log(`ok    ${id} ${version}${listed ? ' (already published, same release)' : ''}: ${r.archive.path}, ${r.archive.bytes} bytes, sha256 ${r.archive.sha256}, manifest ${r.manifestDigest}, ${r.keyId}`);
 }

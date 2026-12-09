@@ -3,17 +3,16 @@
  * does and how it is run.
  */
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { PACK_MANIFEST, type AuthoredPack } from '@catalogue/pack';
+import type { AuthoredPack, PackManifest } from '@catalogue/pack';
 import { PUBLISHED_THEMES } from '../themes/index';
 import { stageRelease } from '../shared/build';
 import { releaseFailure } from '../shared/release';
 import { releaseProblems, siteThemeProblems } from '../shared/builder-requirements';
 import { checkedManifests, difference, signedRelease, signingKey, type Packed, type SigningKey } from '../shared/sopack';
 import { themeAttestations } from '../shared/static-html';
-import type { CatalogueScreenshot } from './catalogue-screenshots';
+import { archiveOffers, offersProblem } from '../shared/release-offers';
 import { takeReleaseKey } from './sopack-key';
 
 const keyFromEnv = takeReleaseKey();
@@ -82,7 +81,6 @@ interface Built {
   digests: string[];
   /** What it was built from, which the signing step must still be at. */
   source: Source;
-  screenshots: CatalogueScreenshot[];
 }
 
 interface Source {
@@ -121,8 +119,8 @@ async function atCommitTime<T>(fn: () => Promise<T>): Promise<T> {
   }
 }
 
-/** Build `theme`'s release (twice, with `--reproducible`) and its screenshots into `.tmp/sopack/<id>/`. */
-async function build(theme: AuthoredPack, browser: import('playwright').Browser): Promise<void> {
+/** Build `theme`'s release (twice, with `--reproducible`) into `.tmp/sopack/<id>/`. */
+async function build(theme: AuthoredPack): Promise<void> {
   // What the Builder's own release build checks, and the components and layouts it asks a site's theme for.
   const dir = join(work, theme.id);
   // An earlier build is gone before anything else, so a build that fails leaves nothing behind to sign.
@@ -132,7 +130,7 @@ async function build(theme: AuthoredPack, browser: import('playwright').Browser)
   const from = source();
   const passes = reproducible ? 2 : 1;
   const { declared } = attestationsOf(theme);
-  const { first, digests, screenshots } = await atCommitTime(async () => {
+  const { first, digests } = await atCommitTime(async () => {
     let first: Awaited<ReturnType<typeof stageRelease>> | undefined;
     const digests: string[] = [];
     for (let n = 1; n <= passes; n++) {
@@ -142,11 +140,10 @@ async function build(theme: AuthoredPack, browser: import('playwright').Browser)
       digests.push(staged.digest);
       console.log(`  ${theme.id} pass ${n}: ${staged.previews} previews, digest ${staged.digest.slice(0, 12)}`);
     }
-    const { catalogueScreenshots } = await import('./catalogue-screenshots');
-    return { first: first!, digests, screenshots: await catalogueScreenshots(first!.release, dir, browser) };
+    return { first: first!, digests };
   });
   const { pack } = first.release;
-  const built: Built = { id: pack.id, name: pack.name, version: pack.version, passes, digests, source: from, screenshots };
+  const built: Built = { id: pack.id, name: pack.name, version: pack.version, passes, digests, source: from };
   writeFileSync(join(dir, 'build.json'), JSON.stringify(built, null, 2) + '\n');
 }
 
@@ -164,12 +161,6 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
     throw new Error(`it was built from ${at(built.source)}, and this is ${at(now)}: build it again here.`);
   if (key.production && (now.dirty || !now.commit)) throw new Error(`the release key signs only a clean commit, and this is ${at(now)}.`);
   if (reproducible && built.passes < 2) throw new Error('it was built once, so there is nothing to compare: build it with --build-only --reproducible.');
-  for (const s of built.screenshots) {
-    // Only a picture in screenshots/, so nothing it names is copied over the archive or out of the output folder.
-    if (typeof s.path !== 'string' || !/^screenshots\/[a-z0-9-]+\.png$/.test(s.path)) throw new Error(`${dir}/build.json names a screenshot at ${JSON.stringify(s.path)}: build it again.`);
-    const png = readFileSync(join(dir, s.path));
-    if (createHash('sha256').update(png).digest('hex') !== s.sha256) throw new Error(`${s.path} changed after it was taken: build it again.`);
-  }
   // Every pass is checked before any is signed: a release changed since it was built, or one that attests components
   // for plain HTML other than the reviewed baseline in this checkout, is never signed at all.
   const releases = built.digests.map((digest, i) => ({ dir: passDir(dir, i + 1, built.id), digest }));
@@ -186,30 +177,42 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
     const differs = difference(packs[0], packs[1]);
     if (differs) throw new Error(`two builds of the same commit are not the same archive: ${differs}`);
   }
-  const [{ packed, dir: release }] = packs;
-  const manifest = JSON.parse(readFileSync(join(release, PACK_MANIFEST), 'utf8')) as { format: number; schemaVersion: number };
+  const [{ packed }] = packs;
+  // The manifest signed, as checkedManifests read it: what the archive holds, whatever is on disk.
+  const manifest = JSON.parse(manifests[0].toString('utf8')) as PackManifest;
   const archive = `${built.id}-${built.version}.sopack`;
   // Written beside the output, and put in place whole only once every file is there.
   const stage = join(out, `.staging-${process.pid}`, built.id);
   rmSync(stage, { recursive: true, force: true });
-  mkdirSync(join(stage, 'screenshots'), { recursive: true });
+  mkdirSync(stage, { recursive: true });
   writeFileSync(join(stage, archive), packed.archive);
   writeFileSync(join(stage, `${archive}.sha256`), `${packed.sha256}  ${archive}\n`);
-  for (const s of built.screenshots) copyFileSync(join(dir, s.path), join(stage, s.path));
-  const record = {
-    id: built.id,
-    name: built.name,
-    version: built.version,
-    format: manifest.format,
-    schemaVersion: manifest.schemaVersion,
-    archive: { path: archive, bytes: packed.archive.length, sha256: packed.sha256 },
-    manifestDigest: packed.manifestDigest,
-    keyId: key.keyId,
-    publishable: key.production,
-    reproducible: packs.length === 2,
-    source: built.source,
-    screenshots: built.screenshots
-  };
+  // A release the catalogue could not list leaves nothing behind in the output folder.
+  const record = await (async () => {
+    const offers = await archiveOffers(join(stage, archive), manifest, stage);
+    const record = {
+      id: built.id,
+      name: built.name,
+      version: built.version,
+      description: manifest.description,
+      license: manifest.license,
+      format: manifest.format,
+      schemaVersion: manifest.schemaVersion,
+      archive: { path: archive, bytes: packed.archive.length, sha256: packed.sha256 },
+      manifestDigest: packed.manifestDigest,
+      keyId: key.keyId,
+      publishable: key.production,
+      reproducible: packs.length === 2,
+      source: built.source,
+      offers
+    };
+    const refused = offersProblem(record);
+    if (refused) throw new Error(`the catalogue could not list it: ${refused}`);
+    return record;
+  })().catch((e: unknown) => {
+    rmSync(join(out, `.staging-${process.pid}`), { recursive: true, force: true });
+    throw e;
+  });
   writeFileSync(join(stage, 'release.json'), JSON.stringify(record, null, 2) + '\n');
   // The previous output is set aside, not removed, until the new one is in place.
   const dest = join(out, built.id);
@@ -228,21 +231,16 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
 
 const failures: string[] = [];
 const started = Date.now();
-const browser = signOnly ? null : await (await import('playwright')).chromium.launch();
-try {
-  for (const theme of themes) {
-    try {
-      if (browser) await build(theme, browser);
-      if (key) console.log(await sign(theme, key));
-      else console.log(`${theme.id}: built into ${join(work, theme.id)}; sign it with --sign-only.`);
-    } catch (e) {
-      const failure = releaseFailure(theme, e);
-      failures.push(failure);
-      console.error(github ? `::error title=${theme.id} sopack::${failure.replace(/\n/g, '%0A')}` : `✗ ${failure}`);
-    }
+for (const theme of themes) {
+  try {
+    if (!signOnly) await build(theme);
+    if (key) console.log(await sign(theme, key));
+    else console.log(`${theme.id}: built into ${join(work, theme.id)}; sign it with --sign-only.`);
+  } catch (e) {
+    const failure = releaseFailure(theme, e);
+    failures.push(failure);
+    console.error(github ? `::error title=${theme.id} sopack::${failure.replace(/\n/g, '%0A')}` : `✗ ${failure}`);
   }
-} finally {
-  await browser?.close();
 }
 console.log(`${themes.length - failures.length} of ${themes.length} theme${themes.length === 1 ? '' : 's'} done in ${((Date.now() - started) / 1000).toFixed(1)}s.`);
 if (failures.length) process.exitCode = 1;

@@ -23,7 +23,7 @@ committed release with siteorigin/builder#5017). Every theme but the development
 
 - **Published** (`PUBLISHED_THEMES`, `themes/index.ts`): Foundation and every finished theme, each built and signed for
   the Builder's theme catalogue (its index and upload are steps of their own). `npm run sopack` builds each one's
-  signed `.sopack` and catalogue screenshots into `dist/sopack/<id>/`, as CI does (`.github/workflows/sopack.yml`).
+  signed `.sopack`, its kits' covers and its release record into `dist/sopack/<id>/`, as CI does (`.github/workflows/sopack.yml`).
 - **In progress** (`IN_PROGRESS_THEMES`, `themes/index.ts`): built and tested here, never published.
 
 Apart from those, `themes/bundled.ts` lists the two releases committed to the Builder's repository for its development
@@ -33,5 +33,5 @@ development fixture `foundation-alt`, which is never published.
 ```sh
 npm run new-theme -- studio-north "Studio North"        # a new theme, in progress
 npm run new-component -- studio-north hero.quiet        # a component in it
-npm run sopack -- --only foundation                     # Foundation's signed release and catalogue screenshots
+npm run sopack -- --only foundation                     # Foundation's signed release, kit covers and release record
 ```

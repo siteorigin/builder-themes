@@ -9,7 +9,7 @@
  */
 import { imageSize } from '../../shared/media';
 
-function webp(width: number, height: number): Buffer {
+export function webp(width: number, height: number): Buffer {
   const chunk = Buffer.alloc(18);
   chunk.write('VP8X', 0, 'latin1');
   chunk.writeUInt32LE(10, 4);
