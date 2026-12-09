@@ -51,6 +51,7 @@ working notes. Every check below runs at 360, 768 and 1280.
 | D22 | **Colour, a red link under the pointer.** On a light ground a link already in the red at rest turns the deeper red (`color.brand-strong`) on hover, its words and underline together, wherever it stands: in prose, in a list, beside a button, in a block. A link in the ink (a headline, a menu link, a contact detail) turns the red (D9). On the dark and brand grounds links keep those grounds' own inks | round 6, 6.19 (the author's pick from a drawn hover: a link beside a button darkened, one in a list kept its red) | the author's decision | `base.css.ts` `.so-link`, `.so-rich a`, `.so-btn--text`; `BlockFacts.svelte`, `BlockMap.svelte`, `BlockEmbed.svelte`, `BlogPosts.svelte` | `npm test` (`content.test.ts`, "Broadsheet's red links"); hover every link on the showcase and the kits |
 | D23 | **Alignment, a list and its filter.** A list's heading, its filter buttons and its entries share one start edge at every width; section names take a rail on that edge (11rem, as the issues list gives its dates), never one set towards the middle of the page. The filter is a control, so its buttons are in the label face (`text.small` at 500), their labels centred; the entries start `space.2xl` under it | round 6, 6.20, 6.21 (the author: the serif in the buttons, and a left-aligned opening over a centred list) | the author's decision. Measured on 47 showcase and kit pages at 1280: the contents list was the only section with a start-aligned opening over a list on another edge (142 px in); the rest are two columns side by side | `base.css.ts` `.so-filter__pill`; `ContentPages.svelte` | `npm test` (`content.test.ts`, "Broadsheet's contents list"); review |
 | D24 | **Type, a pull quote's source.** A plain sentence in the label face at `text.label`'s 16 px, regular, in the ground's own ink. The tracked capitals are for a kicker of a few words; a credit names a person, their work and the piece, and runs over two lines | round 6, 6.23 (the author: its colour and weight; picked from a drawn quote) | 9 magazine and news sites whose pull quotes name a source, at 1280: sentence case on 8, regular or medium weight on 7, full ink on 6, 12 to 32 px (median 14). Ours was 14 px capitals at 650 in grey | `ContentPullquote.svelte` | `npm test` (`content.test.ts`, "Broadsheet's pull quote"); review |
+| D25 | **Type, a kicker over a small heading.** Tracked capitals only over a heading at least twice the kicker's size at every width (an opening, D7). Over a smaller one (`text.h3`: 1.7 times at 1280, 1.4 on a phone) the kicker is sentence case in the label face at `text.small`'s 14 px and 600, in its own colour. Not a section name or date that takes a rail beside its title on a wide screen (D23): it is an index's column, and keeps its capitals where it stacks | round 6, 6.24 (the author: a kicker of that size over a heading of that size; picked B of two drawn) | 15 magazine and news fronts, 1280, a label over a 20 to 28 px heading: capitals on 8, heading over label 1.5 to 2.4 (median 2.0), labels mostly 10 to 12 px; sentence case on 7, 1.3 to 1.8 (median 1.5), labels 12 to 16. 12 px capitals were declined: 1.7 again on a phone, and round 1 found 12 px labels too small | the kicker in `block.audio`, `block.callout`, `block.download`, `block.feature`, `block.signup`; the badge in `pricing.compare`, `pricing.plans`, `pricing.toggle`; the role in `team.grid` | `npm test` (`content.test.ts`, "Broadsheet's kickers over small headings"); review |
 
 ## Round 1: Gate B, 2026-12-08, 04a6fb3
 
@@ -308,6 +309,7 @@ findings), codex-24 (land).
 - **6.21** The list's heading and filters start at the page's edge and its entries stand towards the middle. ("In this issue", showcase blog)
 - **6.22** The Blocks page is broken: its blocks touch the window's edge and each other. (showcase)
 - **6.23** A pull quote's source: its colour and its weight are wrong; compare how others set one. (pull quote)
+- **6.24** A kicker of that size is odd over a heading of that size. (the feature block, showcase blocks)
 
 ### Findings
 
@@ -331,6 +333,7 @@ findings), codex-24 (land).
 | 6.21 | D23 (new) | section names 142 px in from the heading → on its edge; filter to first entry 24 → 56 | applied |
 | 6.22 | none (the showcase, not the theme) | blocks placed bare on the page → each in a section, as an owner places them | applied, for every theme's showcase |
 | 6.23 | D24 (new) | source 14 px tracked capitals at 650, grey → 16 px sentence case at 400, ink | applied |
+| 6.24 | D25 (new) | nine kickers over `text.h3`: 14 px tracked capitals at 650 → 14 px sentence case at 600 | applied |
 
 ## Step 6: the map applied, 2026-12-08
 

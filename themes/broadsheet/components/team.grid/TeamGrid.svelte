@@ -2,7 +2,7 @@
 	/**
 	 * Broadsheet's staff box: the people behind the publication set like the masthead's staff list, not a wall of
 	 * portraits. After the kicker, heading and italic standfirst on one start edge, the people run in columns of type
-	 * parted by thin column rules: each opens with the role in small capitals, then the name in the headline face and a
+	 * parted by thin column rules: each opens with the role in the label face, then the name in the headline face and a
 	 * line about them in the reading face (REVIEW.md D8). A linked name carries a small arrow after it. A portrait is optional and small, a 4:5 plate at the start of its entry with
 	 * the words beside it; an entry without one is words alone, so the box reads complete with no pictures at all.
 	 *
@@ -171,15 +171,16 @@
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
 	}
+	/* Over a heading less than twice its size, so in sentence case, not tracked capitals (REVIEW.md D25). */
 	.team__role {
 		grid-area: role;
 		margin-block-end: var(--so-space-xs);
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-label-weight, 600);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-muted);
 	}
 	.team__name {

@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Broadsheet's signup is one column at a reading measure, the field and its button as one object under a kicker: a
-	 * red small-caps kicker, a heading in the headline face and an italic standfirst, then, with one short field, the
+	 * red kicker, a heading in the headline face and an italic standfirst, then, with one short field, the
 	 * field and the button joined in one square-cornered row edged in the ink, on a phone too (only a column narrower
 	 * than 18rem puts the button under the field); with more fields, labels above square fields and the button under
 	 * them. On its start edge (the default, as in a column beside other content) all of it keeps one start edge, however
@@ -746,14 +746,15 @@
 		display: flex;
 		flex-direction: column;
 	}
+	/* Over a heading less than twice its size, so in sentence case, not tracked capitals (REVIEW.md D25). */
 	.so-form__eyebrow {
 		margin-block-end: var(--so-space-lg);
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		line-height: var(--so-text-eyebrow-line-height);
-		text-transform: var(--so-text-eyebrow-transform, none);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-label-weight, 600);
+		letter-spacing: var(--so-text-small-tracking);
+		line-height: var(--so-text-small-line-height);
+		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	:where(.so-form--tone-inverse) .so-form__eyebrow {

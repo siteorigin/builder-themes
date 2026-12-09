@@ -4,7 +4,7 @@
 	 * size over the columns, one hairline under them, then the features in rows parted by space alone, with a check, a
 	 * dash or a short note under each plan. Groups of features are marked by extra space and a small-capitals label,
 	 * never a rule; space closes the table, then the plans' buttons and the note. The recommended plan is named by a red
-	 * small-capitals kicker over its name and its button is filled; its column is not shaded or boxed.
+	 * kicker over its name and its button is filled; its column is not shaded or boxed.
 	 *
 	 * A feature whose every plan is "Note only" with no note is a group's label: it heads the features under it, in a
 	 * row group of its own. On a phone each feature stacks its plans' values under it, each named by its plan.
@@ -274,14 +274,15 @@
 	.compare__flag {
 		grid-column: 1 / -1;
 	}
+	/* Over a heading less than twice its size, so in sentence case, not tracked capitals (REVIEW.md D25). */
 	.compare__flag {
 		margin-block-end: var(--so-space-xs);
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-label-weight, 600);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-brand);
 	}
 	:where(.compare--tone-inverse) .compare__eyebrow,

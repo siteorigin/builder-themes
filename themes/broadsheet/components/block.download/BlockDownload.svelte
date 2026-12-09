@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Broadsheet's downloads are a sidebar index, not tiles: the heading as a red small-caps kicker, then each file's
+	 * Broadsheet's downloads are a sidebar index, not tiles: the heading as a red kicker, then each file's
 	 * name in the headline face, its format in small capitals with its size beside it on the line under the name, and a
 	 * line about it in the reading face, the files parted by space alone. A file with a document behind it is one link
 	 * that downloads it under its own file name, through the site's runtime Link; under the pointer its name turns the
@@ -81,16 +81,17 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The heading is the sidebar's kicker. */
+	/* The heading is the sidebar's kicker: over a name less than twice its size, so in sentence case, not tracked
+	   capitals (REVIEW.md D25). */
 	.download__heading {
 		max-width: 40em;
 		margin-block-end: var(--so-space-md);
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-label-weight, 600);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-brand);
 		text-wrap: balance;
 	}

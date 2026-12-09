@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Broadsheet's feature is a brief, not a card: a picture at 3:2 (or, with none, a small mark in the kicker's red),
-	 * the badge as a red small-caps kicker standing over the title, the title in the headline face and a sentence or two
+	 * the badge as a red kicker standing over the title, the title in the headline face and a sentence or two
 	 * on a short measure, grouped by space alone. The badge follows the title in the source, so the title is read first;
 	 * on screen it stands over it as a kicker does. On the page's own ground there is no edge or padding; the soft and
 	 * dark tones paint a ground and hold the brief inside it.
@@ -99,8 +99,8 @@
 		grid-row: 2;
 		grid-column: 1;
 		align-self: center;
-		inline-size: calc(var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height));
-		block-size: calc(var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height));
+		inline-size: calc(var(--so-text-small-size) * var(--so-text-small-line-height));
+		block-size: calc(var(--so-text-small-size) * var(--so-text-small-line-height));
 		margin-block-end: var(--so-space-xs);
 		margin-inline-end: var(--so-space-xs);
 	}
@@ -108,17 +108,18 @@
 		color: var(--so-color-accent);
 	}
 
-	/* The badge as the kicker over the title. */
+	/* The badge as the kicker over the title: less than twice its size, so in sentence case, not tracked capitals
+	   (REVIEW.md D25). */
 	.feature__badge {
 		grid-row: 2;
 		grid-column: 1 / -1;
 		margin-block-end: var(--so-space-xs);
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-label-weight, 600);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-brand);
 	}
 	:where(.feature--tone-inverse) .feature__badge {

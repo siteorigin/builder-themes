@@ -507,6 +507,26 @@ describe("Broadsheet's pull quote", () => {
   });
 });
 
+describe("Broadsheet's kickers over small headings", () => {
+  it.each([
+    ['block.audio/BlockAudio', 'audio-block__kicker'],
+    ['block.callout/BlockCallout', 'callout__eyebrow'],
+    ['block.download/BlockDownload', 'download__heading'],
+    ['block.feature/BlockFeature', 'feature__badge'],
+    ['block.signup/BlockSignup', 'so-form__eyebrow'],
+    ['pricing.compare/PricingCompare', 'compare__flag'],
+    ['pricing.plans/PricingPlans', 'pricing__badge'],
+    ['pricing.toggle/PricingToggle', 'billing__badge'],
+    ['team.grid/TeamGrid', 'team__role'],
+  ])('%s sets .%s in sentence case (REVIEW.md D25)', (file, name) => {
+    const source = readFileSync(`themes/broadsheet/components/${file}.svelte`, 'utf8');
+    const rules = source.split(`\n\t.${name} {`).slice(1).map((rest) => rest.split('}')[0]).join('');
+    expect(rules).toContain('font-size: var(--so-text-small-size);');
+    expect(rules).toContain('text-transform: var(--so-text-small-transform, none);');
+    expect(rules).not.toContain('--so-text-eyebrow');
+  });
+});
+
 describe("Broadsheet's red links", () => {
   // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
   const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';

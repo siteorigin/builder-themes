@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Broadsheet's callout is an editor's note, not a box: a small mark and a red small-caps kicker on one line, the
+	 * Broadsheet's callout is an editor's note, not a box: a small mark and a red kicker on one line, the
 	 * heading under it, then the note itself in the reading face's italic, grouped by space alone. On the page's own
 	 * ground it has no edge or padding, so it shares the column's start edge; the soft and dark tones paint a ground and
 	 * hold the note inside it.
@@ -81,14 +81,15 @@
 	:where(.callout--tone-inverse) > :global(.callout__icon) {
 		color: var(--so-color-accent);
 	}
+	/* Over a heading less than twice its size, so in sentence case, not tracked capitals (REVIEW.md D25). */
 	.callout__eyebrow {
 		grid-column: 1 / -1;
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-label-weight, 600);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-brand);
 	}
 	/* Beside the mark, the kicker takes the second column; alone, the whole line. */

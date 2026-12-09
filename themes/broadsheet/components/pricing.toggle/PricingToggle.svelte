@@ -4,7 +4,7 @@
 	 * each leading with its rate (the name, then the price for the period chosen in one compact segmented control under
 	 * the introduction, then the sentence, the list and the button). On a desktop the recommended plan takes the wide
 	 * track, a list of four or more in two columns. The option that is on carries a small check beside its quiet fill.
-	 * The recommended plan (the one with a badge) is named by a red small-capitals kicker above its name; it is not
+	 * The recommended plan (the one with a badge) is named by a red kicker above its name; it is not
 	 * lifted, boxed or ruled. From tablet the columns share their rows, so names, prices, lists and buttons line up
 	 * across them. One button is filled: the only plan's with a button, else the first recommended plan's.
 	 *
@@ -296,15 +296,16 @@
 		align-content: start;
 		min-width: 0;
 	}
+	/* Over a heading less than twice its size, so in sentence case, not tracked capitals (REVIEW.md D25). */
 	.billing__badge {
 		grid-row: 1;
 		margin-block-end: var(--so-space-xs);
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-label-weight, 600);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-brand);
 	}
 	:where(.billing--tone-inverse) .billing__eyebrow,

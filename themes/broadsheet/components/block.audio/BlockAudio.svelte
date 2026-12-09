@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Broadsheet's audio is a listening sidebar, not a box: a small-caps kicker (Listen, in the page's language) over the
+	 * Broadsheet's audio is a listening sidebar, not a box: a red kicker (Listen, in the page's language) over the
 	 * browser's own player across the column, then the recording's title in the headline face with the line under it
 	 * (who reads it, its running time) set together as its caption, then the transcript behind a small-caps disclosure
 	 * and an optional download link. On the page's own ground there is no edge or padding; the card and dark tones paint
@@ -179,13 +179,14 @@
 	.audio-block__listen:where(.audio-block--pending *) {
 		max-inline-size: var(--so-container-reading);
 	}
+	/* Over a heading less than twice its size, so in sentence case, not tracked capitals (REVIEW.md D25). */
 	.audio-block__kicker {
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-label-weight, 600);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	/* Under the player, the recording's title and its credit and running time, set together as its caption. */
