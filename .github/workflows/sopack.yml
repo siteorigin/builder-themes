@@ -1,9 +1,9 @@
 name: Sopack
 
 # Every published theme (PUBLISHED_THEMES, themes/index.ts: Foundation, and every finished theme) built into the signed
-# `.sopack` the catalogue offers, with its kits' covers and release record (`npm run sopack`, scripts/sopack.ts): built twice from
-# empty caches, and failed unless the two archives are the same bytes, each installed back under its own ID through the
-# pinned Builder's installed-theme path, which takes a release with code of its own only when it is signed.
+# `.sopack` the catalogue offers, with its kits' covers and release record (`npm run sopack`, scripts/sopack.ts): built
+# twice from empty caches, and failed unless the two archives are the same bytes, each installed back under its own ID
+# through the pinned Builder's installed-theme path, which takes a release with code of its own only when it is signed.
 #
 # Pull requests and pushes are signed with this repository's public test key, which no released Builder trusts: their
 # output says `"publishable": false` and is never published. The `release-key` job signs with SiteOrigin's release key,

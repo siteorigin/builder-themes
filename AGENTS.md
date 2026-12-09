@@ -153,7 +153,7 @@ node scripts/shoot-showcase.mjs <dir>  # every page of the built showcase at 360
 npm run foundations -- --theme <id>    # a theme's foundations sheet: tokens, contrast, type, core actions on each ground
 npm run new-theme -- <id> "<Name>"     # a new theme, in progress, registered in themes/index.ts
 npm run new-component -- <theme> <componentId>   # a component stub in a theme
-npm run sopack                         # every published theme's signed .sopack, kit covers and release record, in dist/sopack/
+npm run sopack                         # every published theme's signed .sopack, covers and release record, in dist/sopack/
 npm run sopack -- --only foundation --reproducible   # one of them, built twice and compared
 npm run typecheck
 npm test
