@@ -1,0 +1,99 @@
+/** `npm run catalogue`: see scripts/catalogue.ts, which runs this once it holds the catalogue key. */
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import {
+  catalogueKey,
+  nextIndex,
+  readPublished,
+  signIndex,
+  stageRelease,
+  verifyingKeys,
+  writeOutput,
+  type PublishedIndex,
+  type ReleaseRecord,
+  type Revocation,
+  type StagedRelease
+} from '../shared/catalogue';
+import { takeCatalogueKey } from './catalogue-key';
+
+const root = resolve(import.meta.dirname, '..');
+const args = process.argv.slice(2);
+const FLAGS = ['first', 'renew', 'require-production'];
+const OPTIONS = ['releases', 'current', 'out', 'base-url', 'key-id', 'key-file', 'now'];
+for (let i = 0; i < args.length; i++) {
+  const name = args[i].replace(/^--/, '');
+  if (OPTIONS.includes(name) && args[i].startsWith('--') && i + 1 < args.length) i++;
+  else if (!FLAGS.includes(name) || !args[i].startsWith('--')) throw new Error(`Unknown or incomplete argument ${args[i]}: see scripts/catalogue.ts.`);
+}
+const opt = (name: string) => {
+  const i = args.indexOf(`--${name}`);
+  return i >= 0 ? args[i + 1] : undefined;
+};
+const flag = (name: string) => args.includes(`--${name}`);
+
+const renew = flag('renew');
+const first = flag('first');
+const releasesDir = opt('releases');
+const currentFile = opt('current');
+const requireProduction = flag('require-production');
+const out = resolve(opt('out') ?? join(root, '.tmp', 'catalogue'));
+const baseUrl = opt('base-url') ?? process.env.CATALOGUE_BASE_URL ?? 'https://themes.siteorigin.com/';
+const now = opt('now') ? new Date(opt('now')!) : new Date();
+if (Number.isNaN(now.getTime())) throw new Error(`--now ${opt('now')} is not a time.`);
+if (!/^https:\/\//.test(baseUrl)) throw new Error(`The catalogue's base URL must be https: ${baseUrl}`);
+if (renew && (releasesDir || first)) throw new Error('--renew re-signs the published index alone: it takes neither --releases nor --first.');
+if (!renew && !releasesDir) throw new Error('Pass --releases <dir> (a release run\'s sopack-release artifact), or --renew.');
+// The first index is asked for by name, so a published index that could not be fetched is never taken for none.
+if (!first && !currentFile) throw new Error('Pass --current <index.json> (the index published now), or --first when none is.');
+if (first && currentFile) throw new Error('Pass --current or --first, not both.');
+
+// The key is settled before anything is read, so a key that is set up wrong fails at once.
+const keyFile = opt('key-file');
+const key = catalogueKey({ privateKeyPem: keyFile ? readFileSync(keyFile, 'utf8') : takeCatalogueKey(), keyId: opt('key-id'), requireProduction });
+if (!key.production) console.warn(`⚠ Signed with this repository's catalogue test key (${key.keyId}), not SiteOrigin's catalogue key: the index is not publishable.`);
+
+const published: PublishedIndex | null = currentFile ? readPublished(readFileSync(currentFile), verifyingKeys(key), now) : null;
+
+/** The app version the Builder at `commit` is: the lowest a release built against it runs in. */
+function appVersionAt(commit: string): string {
+  const builder = join(root, 'builder');
+  const read = () => JSON.parse(execFileSync('git', ['-C', builder, 'show', `${commit}:package.json`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })).version as string;
+  try {
+    return read();
+  } catch {
+    // A shallow submodule may not hold the commit a release was built against: fetch just that one.
+    execFileSync('git', ['-C', builder, 'fetch', '--quiet', '--depth', '1', 'origin', commit], { stdio: 'inherit' });
+    return read();
+  }
+}
+
+// The files read out of the archives (the covers the plan uploads) live in the output. Only what this writes is
+// cleared first: the index, the plan and that folder.
+const work = join(out, 'files');
+for (const f of [work, join(out, 'index.json'), join(out, 'uploads.json')]) rmSync(f, { recursive: true, force: true });
+mkdirSync(work, { recursive: true });
+{
+  const publishedAt = now.toISOString().replace(/\.\d{3}Z$/, 'Z');
+  const staged: StagedRelease[] = [];
+  if (releasesDir) {
+    const dirs = readdirSync(releasesDir, { withFileTypes: true })
+      .filter((e) => e.isDirectory() && existsSync(join(releasesDir, e.name, 'release.json')))
+      .map((e) => resolve(releasesDir, e.name))
+      .sort();
+    if (!dirs.length) throw new Error(`${releasesDir} holds no release (a folder with a release.json).`);
+    for (const dir of dirs) {
+      const record = JSON.parse(readFileSync(join(dir, 'release.json'), 'utf8')) as ReleaseRecord;
+      staged.push(await stageRelease(dir, { baseUrl, appMin: appVersionAt(record.source.builder), publishedAt, work: join(work, record.id), requireProduction }));
+    }
+  }
+  const revocations: Revocation[] = renew ? [] : JSON.parse(readFileSync(join(root, 'catalogue', 'revoked.json'), 'utf8'));
+  const next = nextIndex(published?.index ?? null, staged, revocations, now);
+  const signed = signIndex(next.index, key, published?.seen ?? null, now);
+  const { planFile, plan } = writeOutput(out, signed, next.added);
+  for (const s of next.added) console.log(`+ ${s.theme.id} ${s.release.version}: manifest ${s.release.digest.slice(0, 12)}, ${s.release.offers.siteKits.length} kits, ${s.release.offers.covers.length} covers, runs in ${s.release.compatibility.app.min} and later`);
+  for (const u of next.unchanged) console.log(`= ${u.replace('@', ' ')}: already published, the same release`);
+  console.log(
+    `Index ${next.index.sequence} signed with ${key.keyId}${key.production ? '' : ' (not publishable)'}, expires ${next.index.expiresAt}: ${next.index.themes.length} themes, ${next.index.revoked.length} revoked, ${plan.length} uploads → ${planFile}`
+  );
+}
