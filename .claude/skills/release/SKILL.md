@@ -35,10 +35,10 @@ they land, their workflow is dispatched after step 5 below, and this file is upd
 
 - **Never read, print or log a secret.** The environments' variables (key IDs, `CATALOGUE_BASE_URL`, `R2_BUCKET`) are
   fine to read; their secrets are not, and nothing here needs them.
-- **No approval step, and never stand in for one.** `theme-release` has no required reviewer: what reaches `develop`,
-  through reviewed pull requests, is what gets signed, and the environment's `develop`-only branch policy is the
-  guard. If a reviewer is ever required again, the skill tells the user the run is waiting and links it, and never
-  calls the pending-deployments API itself.
+- **No approval step, and never stand in for one.** `theme-release` has no required reviewer: what reaches `develop`
+  is what gets signed, and the environment's `develop`-only branch policy is the guard. Whether `develop` takes changes
+  only through pull requests is up to its branch protection, which preflight reports. If a reviewer is ever required
+  again, the skill tells the user the run is waiting and links it, and never calls the pending-deployments API itself.
 - **Never change the release setup**: no secrets, environments, variables, protection rules or R2 objects. A preflight
   failure there is reported, not fixed.
 - **Never fix anything on `develop` to get a release through.** A failing check stops the release; the fix goes through
@@ -60,6 +60,7 @@ Read-only. It checks, each on a line of its own:
   then run it again; never discard someone's changes to get there);
 - `sopack.yml` on develop takes `production` and signs with `--key-id "$SOPACK_RELEASE_KEY_ID"`;
 - `theme-release` allows `develop` alone (and whether it requires a reviewer, which it does not by design);
+- whether `develop` takes changes only through pull requests: a `note`, not a failure, when it is not protected;
 - the pinned Builder's `TRUSTED_PACK_KEYS` has the environment's `SOPACK_RELEASE_KEY_ID`, or the signing step would
   fail after the whole build;
 - no release run is already going (`--resume` it instead);
@@ -69,7 +70,7 @@ Read-only. It checks, each on a line of its own:
 
 It writes `.tmp/release/`: `commit`, `key-id`, `published.json` (themes and versions, trusted key IDs) and, when there
 is one, `catalogue-index.json`. Any `FAIL` stops the release: report the failing lines as they are, and what would fix
-each.
+each. A `note` doesn't stop it: pass it on to the user.
 
 ## 2. The full checks, on that commit
 
@@ -122,8 +123,9 @@ bash .claude/skills/release/scripts/wait-run.sh "$(cat .tmp/release/run)"     # 
 It polls until someone has to act, and its last line and exit code say which:
 
 - **2, waiting.** `release-key` waits for a `theme-release` reviewer, which only happens if one has been required
-  again. Tell the user, with the run's link, that it needs their approval in GitHub, and run the wait again. If no one has
-  approved after an hour, end the turn saying where the run stands and that `/release --resume <run-id>` picks it up.
+  again. Tell the user, with the run's link, that it needs their approval in GitHub, and run the wait again. If no one
+  has approved after an hour, end the turn saying where the run stands and that `/release --resume <run-id>` picks it
+  up.
   The build artifact is kept 30 days; past that, the run must be dispatched again.
 - **3, still running.** Run the wait again. `release-build` takes up to half an hour.
 - **1, failed.** Read why: `gh run view <run-id> -R siteorigin/builder-themes --log-failed | tail -120`. Report the job,

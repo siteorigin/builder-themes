@@ -40,6 +40,11 @@ rules=$(gh api "repos/$repo/environments/theme-release" --jq '[.protection_rules
 case ",$rules," in *,required_reviewers,*) ok "theme-release requires a reviewer: the signing job will wait for approval" ;; *) ok "theme-release signs without waiting for a reviewer" ;; esac
 branches=$(gh api "repos/$repo/environments/theme-release/deployment-branch-policies" --jq '[.branch_policies[] | .type + ":" + .name] | join(",")' 2>/dev/null) || branches=""
 [ "$branches" = "branch:develop" ] && ok "theme-release allows develop alone" || bad "theme-release's branch policy is '${branches:-none}', not develop alone: do not release"
+# With no reviewer, whatever reaches develop is signed: whether develop takes only pull requests (a ruleset or classic
+# branch protection) is reported, never changed.
+pr_rule=$(gh api "repos/$repo/rules/branches/develop" --jq '[.[] | select(.type == "pull_request")] | length' 2>/dev/null) || pr_rule=0
+pr_classic=$(gh api "repos/$repo/branches/develop/protection" --jq 'if .required_pull_request_reviews then 1 else 0 end' 2>/dev/null) || pr_classic=0
+if [ "${pr_rule:-0}" != 0 ] || [ "${pr_classic:-0}" != 0 ]; then ok "develop takes changes only through pull requests"; else note "develop is not protected: anyone who can push to it directly gets that commit signed with the release key"; fi
 
 # The key ID the job signs under, and whether the pinned Builder trusts it.
 key_id=$(gh variable get SOPACK_RELEASE_KEY_ID --env theme-release 2>/dev/null) || key_id=""
