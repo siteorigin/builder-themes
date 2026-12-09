@@ -7,12 +7,12 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { PACK_MANIFEST, type AuthoredPack } from '@catalogue/pack';
-import { FOUNDATION_PACK, PUBLISHED_THEMES } from '../themes/index';
+import { PUBLISHED_THEMES } from '../themes/index';
 import { stageRelease } from '../shared/build';
 import { releaseFailure } from '../shared/release';
 import { releaseProblems, siteThemeProblems } from '../shared/builder-requirements';
-import { checkedManifests, difference, signedRelease, signingKey, smokeTheme, type Packed, type SigningKey } from '../shared/sopack';
-import { smokeAttestations, themeAttestations, type Attestations } from '../shared/static-html';
+import { checkedManifests, difference, signedRelease, signingKey, type Packed, type SigningKey } from '../shared/sopack';
+import { themeAttestations } from '../shared/static-html';
 import type { CatalogueScreenshot } from './catalogue-screenshots';
 import { takeReleaseKey } from './sopack-key';
 
@@ -36,52 +36,40 @@ const opt = (name: string) => {
 };
 const flag = (name: string) => args.includes(`--${name}`);
 // Anything else is a mistake, not something to ignore.
-const FLAGS = ['smoke', 'build-only', 'sign-only', 'reproducible', 'require-production'];
+const FLAGS = ['build-only', 'sign-only', 'reproducible', 'require-production'];
 const OPTIONS = ['only', 'key-file', 'key-id'];
 for (let i = 0; i < args.length; i++) {
   const name = args[i].replace(/^--/, '');
   if (OPTIONS.includes(name)) i++;
   else if (!FLAGS.includes(name) || !args[i].startsWith('--')) throw new Error(`Unknown argument ${args[i]}: see scripts/sopack.ts.`);
 }
-const smoke = flag('smoke');
 const only = opt('only');
 const buildOnly = flag('build-only');
 const signOnly = flag('sign-only');
 const reproducible = flag('reproducible');
 if (buildOnly && signOnly) throw new Error('Pass --build-only or --sign-only, not both.');
-if (smoke && only) throw new Error('--smoke packs its own theme: leave --only out.');
-// The smoke theme is published nowhere, and its attestations are reviewed in the Builder, not here.
-if (smoke && flag('require-production')) throw new Error('--smoke is never signed with the release key: leave --require-production out.');
-const work = join(root, '.tmp', smoke ? 'sopack-smoke-work' : 'sopack');
+const work = join(root, '.tmp', 'sopack');
 // Fixed folders, as `npm run build` writes dist/packs/: each theme's folder in them is replaced whole.
-const out = join(root, 'dist', smoke ? 'sopack-smoke' : 'sopack');
+const out = join(root, 'dist', 'sopack');
 const github = !!process.env.GITHUB_ACTIONS;
 const requireProduction = flag('require-production');
 
-const themes: AuthoredPack[] = smoke ? [smokeTheme(FOUNDATION_PACK)] : PUBLISHED_THEMES.filter((t) => !only || t.id === only);
+const themes: AuthoredPack[] = PUBLISHED_THEMES.filter((t) => !only || t.id === only);
 if (only && !themes.length) throw new Error(`No published theme has the ID "${only}" (PUBLISHED_THEMES, themes/index.ts).`);
-if (!themes.length) {
-  // A run meant to sign releases for publishing that signs nothing is not a success.
-  if (requireProduction) throw new Error('No theme is published yet (PUBLISHED_THEMES in themes/index.ts is empty): there is nothing to sign with the release key.');
-  console.log('No theme is published yet (PUBLISHED_THEMES in themes/index.ts is empty): nothing to pack. `npm run sopack -- --smoke` runs the whole path on a stand-in.');
-  process.exit(0);
-}
+// Foundation is always published, so a run that would pack nothing is a mistake, never a success.
+if (!themes.length) throw new Error('No theme is published (PUBLISHED_THEMES in themes/index.ts is empty): there is nothing to pack.');
 
 // The key is settled before anything is built, so a key that is set up wrong fails at once.
 const key: SigningKey | null = buildOnly
   ? null
   : signingKey({ privateKeyPem: opt('key-file') ? readFileSync(opt('key-file')!, 'utf8') : keyFromEnv, keyId: opt('key-id'), requireProduction });
-if (smoke && key?.production) throw new Error('--smoke is never signed with the release key.');
 if (key && !key.production) {
   const say = `Signed with this repository's test key (${key.keyId}), not SiteOrigin's release key: the output is not publishable.`;
   console.warn(github ? `::warning title=Test key::${say}` : `⚠ ${say}`);
 }
 
-/**
- * The components `theme` attests for plain HTML and the reviewed baseline they must match (shared/static-html.ts): a
- * published theme's are committed beside it; the smoke theme's are Foundation's, as the Builder declares them.
- */
-const attestationsOf = (theme: AuthoredPack): Attestations => (smoke ? smokeAttestations(theme, root) : themeAttestations(theme.id, root));
+/** The components `theme` attests for plain HTML and the reviewed baseline they must match: both committed beside it (shared/static-html.ts). */
+const attestationsOf = (theme: AuthoredPack) => themeAttestations(theme.id, root);
 
 /** What the build step leaves for the signing step, in `.tmp/sopack/<id>/build.json`. */
 interface Built {

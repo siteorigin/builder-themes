@@ -1,28 +1,27 @@
 /**
- * Every theme authored in this repository, in one of three states:
- *
- * - **bundled** (bundled.ts): Foundation and its development fixture, built into SiteOrigin Builder by its
- *   `npm run build:packs`;
- * - **published**: finished themes, each built and signed as a `.sopack` by `npm run sopack` and listed in the
- *   catalogue the Builder installs themes from;
- * - **in progress**: themes still being made, built and tested here and never published.
+ * Every theme authored in this repository but the development fixture is **published** (built and signed as a `.sopack`
+ * by `npm run sopack` and listed in the catalogue the Builder installs every theme from, Foundation included) or **in
+ * progress** (still being made, built and tested here and never published). Apart from those, bundled.ts lists the two
+ * releases committed to the Builder's repository for its development and tests: Foundation, and its development fixture
+ * foundation-alt, which is never published.
  *
  * `npm run build` builds them all; the tests and scripts here read them from these lists. `npm run new-theme` adds a
  * theme to IN_PROGRESS_THEMES, and a finished one is moved, line and all, into PUBLISHED_THEMES.
  */
 import type { AuthoredPack } from '@catalogue/pack';
 import { BUNDLED_THEMES } from './bundled';
+import { FOUNDATION_PACK } from './foundation';
 
-export { BUNDLED_THEMES };
-export { FOUNDATION_PACK } from './foundation';
+export { BUNDLED_THEMES, FOUNDATION_PACK };
 export { FOUNDATION_ALT_PACK } from './foundation-alt';
 
 /**
- * The published themes: `npm test` holds each, as it holds every bundled one, to everything SiteOrigin Builder requires
- * of a theme it offers (shared/builder-requirements.ts), and `npm run sopack` builds, signs and checks each one's
- * release for the catalogue. One theme a line.
+ * The published themes: `npm test` holds each to everything SiteOrigin Builder requires of a theme it offers
+ * (shared/builder-requirements.ts), and `npm run sopack` builds, signs and checks each one's release for the
+ * catalogue. One theme a line.
  */
 export const PUBLISHED_THEMES: AuthoredPack[] = [
+  FOUNDATION_PACK,
 ];
 
 /** The themes in progress, never published. `npm run new-theme` adds each new one on a line of its own. */
@@ -32,8 +31,11 @@ export const IN_PROGRESS_THEMES: AuthoredPack[] = [
 /** Themes whose components are another theme's, adopted unchanged: their sources and fixtures are that theme's. */
 export const ADOPTED_COMPONENTS: Record<string, string> = { 'foundation-alt': 'foundation' };
 
-/** Every theme: bundled, then published, then in progress. */
-export const THEMES: AuthoredPack[] = [...BUNDLED_THEMES, ...PUBLISHED_THEMES, ...IN_PROGRESS_THEMES];
+/**
+ * The themes that reach the Builder, held to everything it requires, each once: the releases committed to it
+ * (BUNDLED_THEMES), then the published themes not among them. Foundation is both, as one object.
+ */
+export const READY_THEMES: AuthoredPack[] = [...new Set([...BUNDLED_THEMES, ...PUBLISHED_THEMES])];
 
-/** The themes that reach the Builder, held to everything it requires: every bundled theme, then every published one. */
-export const READY_THEMES: AuthoredPack[] = [...BUNDLED_THEMES, ...PUBLISHED_THEMES];
+/** Every theme, once: those that reach the Builder, then those in progress. */
+export const THEMES: AuthoredPack[] = [...READY_THEMES, ...IN_PROGRESS_THEMES];

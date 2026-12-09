@@ -250,7 +250,7 @@ into `createPack` the way Foundation's is:
 
 ## Stage 7: handover
 
-1. Update the theme's entry in `docs/THEMES.md` to what shipped (no longer `Planned`): its moves as built, not as
+1. Update the theme's entry in `docs/THEMES.md` to what was built (no longer `Planned`): its moves as built, not as
    briefed.
 2. Publish it: move its line from `IN_PROGRESS_THEMES` to `PUBLISHED_THEMES` (`themes/index.ts`), so `npm test` holds
    it to everything the Builder requires of a theme it offers (`AGENTS.md`, "What the Builder requires").
@@ -272,7 +272,7 @@ into `createPack` the way Foundation's is:
 
 - **The contract holds throughout.** Every component relies only on the core tokens and classes
   (`shared/core-contract.ts`); `tests/portability.test.ts` must pass after every family.
-- **A bundled theme stays self-contained**: no other theme's files, fonts or photos. Captures go to the Codex reviews
+- **A theme stays self-contained**: no other theme's files, fonts or photos. Captures go to the Codex reviews
   (the same reviewer `/recursive-design-improvement` uses), and may go in the theme's pull request.
 - **One theme, one branch.** Never commit theme work to `develop` directly. Stage files by name; never `git add -A`.
   Captures and sheets stay in `.tmp/`.

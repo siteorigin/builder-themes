@@ -4,5 +4,5 @@ its checks (`portability.ts`), the design lint of DESIGN.md's mechanical rules (
 and the scaffolding behind `npm run new-theme` and `npm run new-component` (`scaffold.ts`).
 
 Never Svelte components: each theme owns its components, and runtime helpers come from the Builder's generated
-`../runtime/*`. A bundled theme imports these files relatively (`../../shared/…`), since the Builder builds it with
-only its own path aliases. (`@shared/*` is the Builder's `src/shared`, not this folder.)
+`../runtime/*`. Foundation and its fixture, which the Builder builds for its test releases, import these files
+relatively (`../../shared/…`), since the Builder builds them with only its own path aliases. (`@shared/*` is the Builder's `src/shared`, not this folder.)

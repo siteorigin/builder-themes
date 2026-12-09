@@ -2,7 +2,7 @@
  * A published theme's release, signed and packed as a `.sopack` (shared/sopack.ts), installs through the Builder's own
  * installed-theme path, which takes a release with Svelte code of its own only when it is signed; two builds of it are
  * the same bytes; and the test key it is signed with when there is no release key is never taken for the release key.
- * Foundation under another ID stands in for a published theme, since none is published yet.
+ * Foundation's own release is the one built: it is published, and installs under its own ID.
  */
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createHash, generateKeyPairSync } from 'node:crypto';
@@ -15,11 +15,11 @@ import { installPackFile } from '@builder/main/packs/install-file';
 import { PACK_SIGNATURE } from '@builder/main/packs/signing';
 import { readZipEntries } from '@builder/main/unzip';
 import { zipEntries } from '@builder/main/zip';
-import { FOUNDATION_PACK, IN_PROGRESS_THEMES, PUBLISHED_THEMES } from '@themes/index';
+import { BUNDLED_THEMES, FOUNDATION_PACK, IN_PROGRESS_THEMES, PUBLISHED_THEMES } from '@themes/index';
 import { stageRelease } from '../shared/build';
-import { RELEASE_KEY_ID, TEST_KEY_ID, checkedManifests, difference, installed, packRelease, signedRelease, signingKey, smokeTheme, testKey } from '../shared/sopack';
+import { RELEASE_KEY_ID, TEST_KEY_ID, checkedManifests, difference, installed, packRelease, signedRelease, signingKey, testKey } from '../shared/sopack';
 import { catalogueKit } from '../scripts/catalogue-screenshots';
-import { placementProblems, smokeAttestations, stopsSigning } from '../shared/static-html';
+import { placementProblems, stopsSigning, themeAttestations } from '../shared/static-html';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
@@ -44,14 +44,14 @@ const temp = (prefix: string) => {
 };
 afterAll(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
 
-const theme = smokeTheme(FOUNDATION_PACK);
+const theme = FOUNDATION_PACK;
 /** The start of the SHA-256 of the test key's public half (SPKI PEM). */
 const TEST_KEY_FINGERPRINT = '5c6b07424cdc0a1c';
 
-/** The smoke theme's components attested for plain HTML: Foundation's, as the Builder declares them. */
-const attestations = smokeAttestations(theme, process.cwd());
+/** Foundation's components attested for plain HTML, and the reviewed baseline its release is signed against. */
+const attestations = themeAttestations(theme.id, process.cwd());
 
-/** The smoke theme's release built afresh, attesting what Foundation does, signed with `key` and written as a `.sopack`. */
+/** Foundation's release built afresh, attesting what its declaration does, signed with `key` and written as a `.sopack`. */
 async function build(key = testKey()) {
   const dir = join(temp('so-sopack-'), theme.id);
   const { digest, release } = await stageRelease(theme, process.cwd(), dir, undefined, attestations.declared);
@@ -70,7 +70,7 @@ describe('a signed release', () => {
     expect(a.packed.sha256).toBe(createHash('sha256').update(readFileSync(a.file)).digest('hex'));
     await installed(a.file, testKey(), { id: theme.id, version: a.version, manifestDigest: a.digest });
     // Installed as anything else than what was built, it is refused.
-    await expect(installed(a.file, testKey(), { id: theme.id, version: '9.9.9', manifestDigest: a.digest })).rejects.toThrow(/not sopack-smoke 9\.9\.9/);
+    await expect(installed(a.file, testKey(), { id: theme.id, version: '9.9.9', manifestDigest: a.digest })).rejects.toThrow(/not foundation 9\.9\.9/);
     await expect(installed(a.file, testKey(), { id: theme.id, version: a.version, manifestDigest: '0'.repeat(64) })).rejects.toThrow(/digest is/);
     expect(difference(a, b)).toBeNull();
     expect(b.packed.sha256).toBe(a.packed.sha256);
@@ -131,7 +131,7 @@ describe('a signed release', () => {
     const [manifest] = await checkedManifests(passes, attestations);
     expect(manifest.equals(readFileSync(join(dir, PACK_MANIFEST)))).toBe(true);
     // A changed attestation, and a new one, stop it before anything is signed.
-    const baseline = (rows: typeof reviewed) => ({ ...attestations, reviewed: async () => rows, baseline: 'themes/sopack-smoke/static-html.json' });
+    const baseline = (rows: typeof reviewed) => ({ ...attestations, reviewed: async () => rows, baseline: 'themes/foundation/static-html.json' });
     const changed = { ...reviewed, 'hero.split': { ...reviewed['hero.split'], shipped: reviewed['hero.centered'].shipped } };
     await expect(checkedManifests(passes, baseline(changed))).rejects.toThrow(/^pass 1: .*hero\.split changed its shipped since it was reviewed/);
     const { 'logos.strip': _, ...older } = reviewed;
@@ -196,12 +196,13 @@ describe('the signing key', () => {
 });
 
 describe('the themes packed', () => {
-  it('are the published ones: never a bundled theme, which the Builder refuses to install from a file, nor one in progress', () => {
+  it('are the published ones, Foundation among them: never the development fixture, nor a theme in progress', () => {
     const ids = PUBLISHED_THEMES.map((t) => t.id);
-    expect(ids).not.toContain('foundation');
+    expect(PUBLISHED_THEMES).toContain(FOUNDATION_PACK);
     expect(ids).not.toContain('foundation-alt');
+    for (const t of BUNDLED_THEMES.filter((b) => b.devOnly)) expect(ids).not.toContain(t.id);
+    for (const t of PUBLISHED_THEMES) expect(t.devOnly, t.id).toBeFalsy();
     for (const t of IN_PROGRESS_THEMES) expect(ids).not.toContain(t.id);
-    expect(theme).toMatchObject({ id: 'sopack-smoke', devOnly: false });
   });
 });
 

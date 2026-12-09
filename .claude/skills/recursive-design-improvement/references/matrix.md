@@ -10,8 +10,8 @@ rule 6), and a theme is only as good as the foreign components it hosts.
 |---|---|---|
 | component, family | the component on its own theme (`native`) | `capture-matrix.sh component <theme> <id> <round>/<id>` |
 | | the component on Foundation's site, when the theme is not Foundation | `--hosts foundation` |
-| | the component on every other shipped theme's site (`THEMES` without `devOnly`) | `--hosts a,b,…` |
-| | while Foundation is the only shipped theme and the subject is Foundation's: on `foundation-alt`, the development fixture, so the matrix still has a second host | `--hosts foundation-alt` |
+| | the component on every other published theme's site (`PUBLISHED_THEMES`) | `--hosts a,b,…` |
+| | while Foundation is the only published theme and the subject is Foundation's: on `foundation-alt`, the development fixture, so the matrix still has a second host | `--hosts foundation-alt` |
 | kit | every page with the header and footer, in the look the kit ships in and in one other: a style variation (the one furthest from the default: a dark one, or the one with another display face), or `none`, the theme's own look, when the kit ships in a variation. `measurements.json` records each folder's look as `variation` | `capture-matrix.sh kit <theme> <kit> <round> --variations <v>` |
 | theme | the showcase (every component of the theme, with the shell) | `capture-matrix.sh showcase <theme> <round>` |
 | | each kit, as above | |
@@ -28,7 +28,7 @@ contract-conforming component). The review's `parts` carries one row per host (`
 
 Every theme rebuilds the same component IDs, so the biggest risk is a theme that is Foundation restyled. When the
 subject's theme is not Foundation (and not a theme that adopts Foundation's components, like `foundation-alt`), attach
-the same component ID's default capture at 1280 px from Foundation, and from every other shipped theme that has it,
+the same component ID's default capture at 1280 px from Foundation, and from every other published theme that has it,
 labelled `reference:<theme>`, and tell the reviewer:
 
 > A structure that reproduces another theme's component with different materials (the same grid, the same order, the

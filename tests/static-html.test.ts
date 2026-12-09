@@ -1,8 +1,8 @@
 /**
  * A published theme's release is signed only with the static-HTML attestations its reviewed baseline holds
  * (shared/static-html.ts): an unchanged attestation signs, and a changed or new one, or a reviewed one the release no
- * longer records, stops signing until the baseline is changed to hold it. Foundation under another ID stands in for a
- * published theme, its components attested as the Builder declares Foundation's.
+ * longer records, stops signing until the baseline is changed to hold it. Foundation is published like any other theme,
+ * and its committed baseline holds what the Builder declares it attests.
  */
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
@@ -12,20 +12,18 @@ import type { StaticHtmlRow } from '@catalogue/pack';
 import { FOUNDATION_PACK } from '@themes/index';
 import { STATIC_HTML_CHECKS } from '@builder-scripts/packs/locked-releases';
 import { packOf } from '../shared/release';
-import { smokeTheme } from '../shared/sopack';
-import { attest, baselineFile, declarationFile, smokeAttestations, stopsSigning, themeAttestations, unreviewed, type Attestations, type StaticHtmlRecord } from '../shared/static-html';
+import { attest, baselineFile, declarationFile, stopsSigning, themeAttestations, unreviewed, type Attestations, type StaticHtmlRecord } from '../shared/static-html';
 
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
 
 const dirs: string[] = [];
 afterAll(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
 
-const theme = smokeTheme(FOUNDATION_PACK);
-const { pack } = packOf(theme, process.cwd());
+const { pack } = packOf(FOUNDATION_PACK, process.cwd());
 const declared = { 'hero.split': 'static', 'shell.header': 'header', 'logos.strip': 'ticker' } as const;
 const record = await attest(pack, declared);
 const manifest = { id: pack.id, components: pack.components, staticHtml: { ...record } };
-const reviewed = (baseline: StaticHtmlRecord, file = 'themes/sopack-smoke/static-html.json'): Attestations => ({ declared, reviewed: async () => baseline, baseline: file });
+const reviewed = (baseline: StaticHtmlRecord, file = 'themes/foundation/static-html.json'): Attestations => ({ declared, reviewed: async () => baseline, baseline: file });
 const row = (r: StaticHtmlRow, change: Partial<StaticHtmlRow>) => ({ ...r, ...change });
 const OTHER = 'f'.repeat(64);
 
@@ -57,7 +55,7 @@ describe('the reviewed baseline', () => {
     const stale = { ...record, 'hero.split': row(record['hero.split'], { shipped: OTHER, unmarked: OTHER }) };
     const stop = await stopsSigning(manifest, reviewed(stale));
     expect(stop).toContain('hero.split changed its shipped, unmarked since it was reviewed.');
-    expect(stop).toContain('commit these rows as themes/sopack-smoke/static-html.json');
+    expect(stop).toContain('commit these rows as themes/foundation/static-html.json');
     expect(stop).toContain(JSON.stringify(record, null, '\t'));
     const recheck = await stopsSigning(manifest, reviewed({ ...record, 'shell.header': row(record['shell.header'], { check: 'static' }) }));
     expect(recheck).toContain('shell.header changed its check since it was reviewed (static → header).');
@@ -128,19 +126,19 @@ describe('the reviewed baseline', () => {
     await expect(themeAttestations('harbor', root).reviewed()).rejects.toThrow('themes/harbor/static-html.json must be a plain file.');
   });
 
-  it('is worked out afresh from the checkout for the smoke theme, Foundation’s as the Builder declares them', async () => {
-    const smoke = smokeAttestations(theme, process.cwd());
-    expect(smoke.declared).toBe(STATIC_HTML_CHECKS.foundation);
-    const rows = await smoke.reviewed();
-    expect(Object.keys(rows)).toEqual(Object.keys(smoke.declared));
+  it('holds Foundation’s own, committed beside it: the checks the Builder declares for it, and the code it ships now', async () => {
+    const foundation = themeAttestations('foundation', process.cwd());
+    expect(foundation.declared).toEqual(STATIC_HTML_CHECKS.foundation);
+    expect(foundation.baseline).toBe('themes/foundation/static-html.json');
+    const rows = await foundation.reviewed();
+    expect(Object.keys(rows)).toEqual(Object.keys(foundation.declared));
     expect(rows['shell.header'].check).toBe('header');
     expect(rows['logos.strip'].check).toBe('ticker');
-    expect(smoke.baseline).toBeUndefined();
-    const built = { id: pack.id, components: pack.components, staticHtml: await attest(pack, smoke.declared) };
-    expect(await stopsSigning(built, smoke)).toBeNull();
-    // A staged release whose code changed after it was built, re-recorded to match itself, is not the checkout's.
+    const built = { id: pack.id, components: pack.components, staticHtml: await attest(pack, foundation.declared) };
+    expect(await stopsSigning(built, foundation)).toBeNull();
+    // Code changed since it was reviewed, and re-recorded to match itself, is not the reviewed code.
     const edited = pack.components.map((c) => (c.componentId === 'hero.split' ? { ...c, source: `${c.source}\n<!-- edited -->\n` } : c));
-    const restaged = { id: pack.id, components: edited, staticHtml: await attest({ id: pack.id, components: edited }, smoke.declared) };
-    expect(await stopsSigning(restaged, smoke)).toMatch(/hero\.split changed its shipped, unmarked since it was reviewed\..*build it again/s);
+    const restaged = { id: pack.id, components: edited, staticHtml: await attest({ id: pack.id, components: edited }, foundation.declared) };
+    expect(await stopsSigning(restaged, foundation)).toMatch(/hero\.split changed its shipped, unmarked since it was reviewed\..*themes\/foundation\/static-html\.json/s);
   });
 });

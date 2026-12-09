@@ -24,15 +24,14 @@ import { join } from 'node:path';
 import type { InstanceNode, ProjectState } from '@shared/types';
 import { sha256Hex } from '@shared/sha256';
 import { codeAxisProps } from '@shared/variants';
-import { STATIC_HTML_CHECK_KINDS, type AuthoredPack, type PackManifest, type StaticHtmlCheck, type StaticHtmlRow, type ThemePack } from '@catalogue/pack';
+import { STATIC_HTML_CHECK_KINDS, type PackManifest, type StaticHtmlCheck, type StaticHtmlRow, type ThemePack } from '@catalogue/pack';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
 import { installComponent, makeInstance } from '@engine/install';
 import { applyOperations } from '@pipeline/apply';
 import { staticHeaderPageIds, staticHtmlVerdict } from '@generator/static-pages';
 import { withoutCodeMarkers } from '@builder/main/codecheck';
-import { STATIC_HTML_CHECKS, staticHtmlRecord } from '@builder-scripts/packs/locked-releases';
-import { packOf } from './release';
+import { staticHtmlRecord } from '@builder-scripts/packs/locked-releases';
 
 /** A theme's attested components, by component ID: the check each is attested with. */
 export type StaticHtmlDeclaration = Readonly<Record<string, StaticHtmlCheck>>;
@@ -48,7 +47,7 @@ export interface Attestations {
   declared: StaticHtmlDeclaration;
   /** The reviewed rows, as the checkout holds them now. */
   reviewed: () => Promise<StaticHtmlRecord>;
-  /** Where the reviewed rows are committed, for the message that says how to accept a change; none for the smoke theme. */
+  /** Where the reviewed rows are committed, for the message that says how to accept a change. */
   baseline?: string;
 }
 
@@ -103,24 +102,6 @@ export function themeAttestations(id: string, root: string): Attestations {
     declared: parseDeclaration(readJson(root, declarationFile(id)), declarationFile(id)),
     reviewed: async () => parseBaseline(readJson(root, baseline), baseline),
     baseline
-  };
-}
-
-/**
- * The smoke theme's (Foundation under another ID, sopack.ts smokeTheme): Foundation's declared checks, as the Builder
- * declares them, against rows worked out afresh from the checkout's Foundation. Foundation's code is reviewed where the
- * Builder refreshes its committed release, so the smoke run asks for no second review here; the rows are never read
- * from the staged release, so a release changed after it was built still fails. Never signed with the release key.
- */
-export function smokeAttestations(theme: AuthoredPack, root: string): Attestations {
-  const declared = STATIC_HTML_CHECKS.foundation;
-  return {
-    declared,
-    reviewed: async () => {
-      const { record, problems } = await staticHtmlRecord(packOf(theme, root).pack, declared);
-      if (problems.length) throw new Error(problems.join(' '));
-      return record;
-    }
   };
 }
 

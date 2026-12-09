@@ -12,8 +12,7 @@ import { createHash, createPrivateKey, createPublicKey, type KeyObject } from 'n
 import { lstatSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createPack } from '@catalogue/dsl';
-import { PACK_MANIFEST, type AuthoredPack, type PackManifest, type ThemePack } from '@catalogue/pack';
+import { PACK_MANIFEST, type PackManifest, type ThemePack } from '@catalogue/pack';
 import { PACK_SIGNATURE, TRUSTED_PACK_KEYS, checkPackSignature, signPackManifest, trustPackKeyForTests } from '@builder/main/packs/signing';
 import { installPackFile } from '@builder/main/packs/install-file';
 import { loadPackDir } from '@builder/main/packs/loader';
@@ -180,15 +179,4 @@ export function difference(a: { packed: Packed; dir: string }, b: { packed: Pack
   const changed = [...new Set([...Object.keys(fa), ...Object.keys(fb)])].sort().filter((f) => fa[f]?.sha256 !== fb[f]?.sha256);
   if (changed.length) return `${changed.length} ${changed.length === 1 ? 'file differs' : 'files differ'}: ${changed.slice(0, 5).join(', ')}${changed.length > 5 ? ', …' : ''}.`;
   return 'pack.json differs, though every file it lists is the same.';
-}
-
-/**
- * Foundation under another ID, published nowhere: what `npm run sopack -- --smoke` and the tests pack, so the whole
- * path (Svelte code of a theme's own, signed and installed) is exercised while no theme is published. Its components are
- * Foundation's, adopted as the development fixture adopts them.
- */
-export function smokeTheme(foundation: AuthoredPack): AuthoredPack {
-  const { components, ...meta } = foundation;
-  const pack = createPack({ ...meta, id: 'sopack-smoke', name: 'Sopack Smoke Test', description: 'Foundation under another ID, to test the signed release build.', devOnly: false });
-  return pack.define(components.map((d) => pack.adopt(d)));
 }
