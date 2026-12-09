@@ -1,18 +1,20 @@
 ---
 name: release
-description: Release the published themes. Checks everything a release run needs (the commit, the theme-release environment, the key ID the pinned Builder trusts, versions against the live catalogue), runs the full checks on develop's head, dispatches the Sopack workflow's production run, waits for its signing job, and verifies the signed releases it produces. Use when the user wants to release, ship or publish the themes, or to resume or check a release run.
+description: Release the published themes to the theme catalogue. Checks everything a release run needs (the commit, the theme-release environment, the key ID the pinned Builder trusts, versions against the live catalogue), runs the full checks on develop's head, dispatches the Sopack workflow's production run, verifies the signed releases it produces, publishes them with the Catalogue workflow and checks the live catalogue lists them. Use when the user wants to release, ship or publish the themes, or to resume or check a release run.
 ---
 
 # /release
 
-Takes `develop`'s head to signed theme releases. It checks what can be checked first, here, so the run on GitHub fails
-only where something has changed underneath it, then dispatches the run, waits for it to sign, and checks what it
-signed.
+Takes `develop`'s head to signed theme releases in the live catalogue (`https://themes.siteorigin.com/`). It checks
+what can be checked first, here, so the run on GitHub fails only where something has changed underneath it, then
+dispatches the run, waits for it to sign, checks what it signed, publishes exactly that, and checks the catalogue
+lists it.
 
 ```
 /release                     the whole release
 /release --check             preflight and the full checks only: no dispatch
 /release --resume <run-id>   pick up a release run already dispatched, at whatever stage it is
+/release --publish <run-id>  publish a release run already verified (step 6) and check the catalogue (step 7)
 ```
 
 Read first: `AGENTS.md` ("Publishing a theme"), and `.github/workflows/sopack.yml` as it stands on `origin/develop`.
@@ -27,9 +29,12 @@ theme in `PUBLISHED_THEMES` at the version its `pack.ts` gives; it takes no per-
    signs with `SOPACK_RELEASE_KEY` under the environment's `SOPACK_RELEASE_KEY_ID` and uploads `sopack-release`: each
    theme's `.sopack`, its `.sha256`, `release.json` and the covers it lists.
 
-Generating and signing the catalogue index (#95) and uploading the releases and index to R2 (#96) are not built yet.
-Until they land, a release ends with the signed artifact, and nothing reaches `https://themes.siteorigin.com/`. When
-they land, their workflow is dispatched after step 5 below, and this file is updated in the same pull request.
+Then the Catalogue workflow (`gh workflow run catalogue.yml --ref develop -f release_run=<run-id>`) publishes that
+run's releases as they were signed, never rebuilt: it builds the next catalogue index from the one published now and
+those releases (`npm run catalogue`, scripts/catalogue.ts), signs it with the catalogue key, uploads each new archive
+and cover to its content-addressed path, then the index (scripts/catalogue-upload.sh). A version is published once: a
+release the index already lists at the same digest is left as it is, and one at another digest stops the publish. Its
+weekly renewal re-signs the index alone, so it never lapses while nothing ships.
 
 ## Rules
 
@@ -156,10 +161,35 @@ archive matching its recorded size and SHA-256, a site kit listed, a cover of ev
 present with its recorded size and SHA-256, and a version the catalogue already lists built to the manifest digest it lists (a version is published
 once). A `FAIL` means the release is not to be published: report it.
 
-## 6. Report
+## 6. Publish
 
-- the run's URL and the commit;
+Only a release that step 5 verified is published. Dispatch the Catalogue workflow with the release run's ID:
+
+```bash
+since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+gh workflow run catalogue.yml -R siteorigin/builder-themes --ref develop -f release_run="$(cat .tmp/release/run)"
+```
+
+Find the run it started (`gh run list -R siteorigin/builder-themes --workflow catalogue.yml --event workflow_dispatch
+--limit 5 --json databaseId,createdAt,url`, the one created at or after `$since`) and wait for it with
+`scripts/wait-run.sh <catalogue-run-id>`. It runs in `theme-release`, with no approval step. If it fails, read why
+(`--log-failed`) and report it. Never re-run it blindly: an index that changed underneath it (another publish first)
+is the one case where running it again is right, and it says so.
+
+## 7. Check the catalogue
+
+```bash
+npx tsx --tsconfig tsconfig.json .claude/skills/release/scripts/live.ts ".tmp/release/$(cat .tmp/release/run)"
+```
+
+It reads the live index as an app does (verified with the catalogue keys the pinned Builder trusts, and usable now)
+and checks that it lists every release of the run at its digest, with an archive at its URL that is the bytes the run
+signed. A `FAIL` right after publishing can be the edge cache: it asks past it, so run it once more after a minute,
+then report it.
+
+## 8. Report
+
+- the release run's and the Catalogue run's URLs, and the commit;
 - per theme: ID, version, archive name, size, SHA-256, manifest digest and key ID, from `verify.mjs`;
-- where the signed files are (`.tmp/release/<run-id>/`, and the run's `sopack-release` artifact);
-- that the catalogue publish (#95, #96) is not built yet, so nothing is in the catalogue, until this file says
-  otherwise.
+- the live index's sequence and expiry, and each release's archive URL, from `live.ts`;
+- where the signed files are (`.tmp/release/<run-id>/`, and the run's `sopack-release` artifact).

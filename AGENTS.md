@@ -155,6 +155,7 @@ npm run new-theme -- <id> "<Name>"     # a new theme, in progress, registered in
 npm run new-component -- <theme> <componentId>   # a component stub in a theme
 npm run sopack                         # every published theme's signed .sopack, covers and release record, in dist/sopack/
 npm run sopack -- --only foundation --reproducible   # one of them, built twice and compared
+npm run catalogue -- --releases <dir> --current <index.json>   # the next catalogue index from a release run's output, test-signed
 npm run typecheck
 npm test
 ```
@@ -239,11 +240,26 @@ Foundation is always published, so the whole path always runs: its release insta
 this repository's public test key, which no released Builder trusts: that output says `"publishable": false` and is
 never published. Only its `release-key` job, dispatched by hand with `production` ticked, signs with SiteOrigin's
 release key, from the `theme-release` environment, which only `develop` reaches (siteorigin/builder#4978); given a key the pinned Builder
-does not trust, it fails. Generating the catalogue index and uploading to R2 are separate steps.
+does not trust, it fails.
+
+The catalogue (`https://themes.siteorigin.com/`, an R2 bucket) is where every published theme reaches people. Its one
+signed index lists every release, and `.github/workflows/catalogue.yml` publishes to it: dispatched on `develop` with a
+Sopack release run's ID, it publishes that run's releases exactly as they were signed, never rebuilt. `npm run
+catalogue` (scripts/catalogue.ts, shared/catalogue.ts) builds the next index from the one published now and those
+releases, each checked from its own archive (size, SHA-256, manifest digest, signature) and described from its own
+`pack.json` and covers, and signs it with the catalogue key (`SOPACK_CATALOGUE_KEY`, read out of the environment
+before anything else loads, as the release key is). The rules: a release once listed is never dropped; a version is
+published once, so the same release at the same version is left as it is and another release at that version is
+refused; revocations come only from `catalogue/revoked.json`, a reviewed change, and are never dropped; the sequence
+always rises. scripts/catalogue-upload.sh then writes each new archive (`releases/<id>/<version>/<sha256>.sopack`)
+and cover (`covers/<sha256>.webp`) only where nothing is, immutable and cached for a year, and the index last, only over
+the index it was built from (If-Match), cached for a minute. A weekly scheduled run, in the `theme-catalogue-renewal`
+environment (the catalogue key, never the release key), re-signs the index alone with a fresh 30-day expiry.
 
 `/release` (`.claude/skills/release/`) runs a release from `develop`'s head: it checks the commit, the `theme-release`
 environment, the key ID the pinned Builder trusts and the versions against the live catalogue, runs the full checks,
-dispatches the production run, waits for it to sign (no approval step) and verifies what was signed.
+dispatches the production run, waits for it to sign (no approval step), verifies what was signed, publishes it to
+the catalogue and checks the live catalogue lists it.
 
 ## The Builder's test releases
 
