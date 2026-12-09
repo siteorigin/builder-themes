@@ -187,25 +187,32 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
   mkdirSync(stage, { recursive: true });
   writeFileSync(join(stage, archive), packed.archive);
   writeFileSync(join(stage, `${archive}.sha256`), `${packed.sha256}  ${archive}\n`);
-  const offers = await archiveOffers(join(stage, archive), manifest, stage);
-  const record = {
-    id: built.id,
-    name: built.name,
-    version: built.version,
-    description: manifest.description,
-    license: manifest.license,
-    format: manifest.format,
-    schemaVersion: manifest.schemaVersion,
-    archive: { path: archive, bytes: packed.archive.length, sha256: packed.sha256 },
-    manifestDigest: packed.manifestDigest,
-    keyId: key.keyId,
-    publishable: key.production,
-    reproducible: packs.length === 2,
-    source: built.source,
-    offers
-  };
-  const refused = offersProblem(record);
-  if (refused) throw new Error(`the catalogue could not list it: ${refused}`);
+  // A release the catalogue could not list leaves nothing behind in the output folder.
+  const record = await (async () => {
+    const offers = await archiveOffers(join(stage, archive), manifest, stage);
+    const record = {
+      id: built.id,
+      name: built.name,
+      version: built.version,
+      description: manifest.description,
+      license: manifest.license,
+      format: manifest.format,
+      schemaVersion: manifest.schemaVersion,
+      archive: { path: archive, bytes: packed.archive.length, sha256: packed.sha256 },
+      manifestDigest: packed.manifestDigest,
+      keyId: key.keyId,
+      publishable: key.production,
+      reproducible: packs.length === 2,
+      source: built.source,
+      offers
+    };
+    const refused = offersProblem(record);
+    if (refused) throw new Error(`the catalogue could not list it: ${refused}`);
+    return record;
+  })().catch((e: unknown) => {
+    rmSync(join(out, `.staging-${process.pid}`), { recursive: true, force: true });
+    throw e;
+  });
   writeFileSync(join(stage, 'release.json'), JSON.stringify(record, null, 2) + '\n');
   // The previous output is set aside, not removed, until the new one is in place.
   const dest = join(out, built.id);

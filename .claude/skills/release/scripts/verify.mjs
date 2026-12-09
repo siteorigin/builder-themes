@@ -3,8 +3,8 @@
  * Check a downloaded `sopack-release` artifact against what was meant to be released: every published theme at its
  * version, signed with the release key under the expected ID, built twice to the same bytes, from the dispatched
  * commit and the pinned Builder, with archives that match their recorded SHA-256, the site kits and covers each release
- * record lists (every cover present with its recorded size and SHA-256), and any version the live catalogue already
- * lists built to the digest it lists (a version is published once).
+ * record lists (a cover of every kit page on both screens, each present with its recorded size and SHA-256), and any
+ * version the live catalogue already lists built to the digest it lists (a version is published once).
  *
  *   node .claude/skills/release/scripts/verify.mjs <artifact dir> <commit> <builder commit> <key id> <published.json> \
  *     [catalogue-digests.json]
@@ -60,7 +60,11 @@ for (const { id, version } of themes.filter((t) => found.includes(t.id))) {
     if (!existsSync(side) || readFileSync(side, 'utf8').split(/\s+/)[0] !== sha) problems.push('.sha256 file missing or different');
   }
   if (!r.offers?.siteKits?.length) problems.push('lists no site kit');
-  if (!r.offers?.covers?.length) problems.push('lists no cover');
+  // A kit's covers are drawn all or none: every page of every kit, on both screens.
+  for (const k of r.offers?.siteKits ?? [])
+    for (const p of k.pages ?? [])
+      for (const v of ['desktop', 'phone'])
+        if (!r.offers.covers?.some((c) => c.kit === k.id && c.page === p.key && c.viewport === v)) problems.push(`no ${v} cover of ${k.id}/${p.key}`);
   for (const c of r.offers?.covers ?? []) {
     // Only a cover file, so nothing it names reads outside the release's folder.
     if (typeof c.file !== 'string' || !/^covers\/[a-z0-9.-]+\.webp$/.test(c.file)) {

@@ -152,8 +152,8 @@ node .claude/skills/release/scripts/verify.mjs ".tmp/release/$run" "$(cat .tmp/r
 
 It holds every release to the plan: every published theme and no other, each at its version, `publishable`, signed
 under the environment's key ID, built twice to the same bytes, from the checked commit and the pinned Builder, with an
-archive matching its recorded size and SHA-256, a site kit listed, every cover it lists present with its recorded size
-and SHA-256, and a version the catalogue already lists built to the manifest digest it lists (a version is published
+archive matching its recorded size and SHA-256, a site kit listed, a cover of every kit page on both screens, each
+present with its recorded size and SHA-256, and a version the catalogue already lists built to the manifest digest it lists (a version is published
 once). A `FAIL` means the release is not to be published: report it.
 
 ## 6. Report

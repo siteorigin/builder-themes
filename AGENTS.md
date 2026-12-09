@@ -219,7 +219,7 @@ to everything above, and `npm run sopack` (scripts/sopack.ts) builds what the ca
   style variation with its swatches, the fonts, and each cover (kit, page, viewport, file, size, SHA-256, width, height,
   alt text). It is read from the signed `pack.json` and the archive's own cover files (`shared/release-offers.ts`), and
   put through the Builder's index parser before it is written. A published theme needs a site kit, every kit a site type
-  and a Home page, and every Home page both covers.
+  and a Home page, and every kit page both covers.
 
 A published theme's release can attest components as rendering the same without JavaScript, which a Builder honours
 from a SiteOrigin-signed release by serving a page built only from them as plain HTML (`shared/static-html.ts`).

@@ -17,6 +17,7 @@ import { parseCatalogueIndex } from '@builder/main/packs/catalogue-index';
 import { extractEntries, readZipEntries } from '@builder/main/unzip';
 import { variationSwatches } from '@builder/renderer/src/lib/site-look';
 import { canonicalJson } from '@shared/editorial/bytes';
+import { stackLeadsWith } from '@shared/fonts';
 import { imageSize } from './media';
 
 /** A cover as the record lists it: the index's, with its file in the release in place of its published URL. */
@@ -32,16 +33,15 @@ const sha256 = (b: Buffer) => createHash('sha256').update(b).digest('hex');
  * `Inter Variable`): each font token's first family, following `{ token }` references, that the release ships.
  */
 function tokenFonts(manifest: PackManifest): string[] {
-  const byFamily = new Map(manifest.fonts.map((f) => [f.family.toLowerCase(), f.name]));
   const fontTokens = manifest.tokens.filter((t) => t.group === 'font').map((t) => t.id);
   const names = new Set<string>();
   for (const variation of [undefined, ...(manifest.styleVariations ?? [])]) {
     for (const id of fontTokens) {
-      // The first family of the stack is the font it is set in; the rest are fallbacks.
+      // The first family of the stack is the font it is set in, compared as the Builder compares them; the rest are
+      // fallbacks.
       const stack = resolve(manifest, variation?.tokens, id);
-      const family = stack?.split(',')[0].trim().replace(/^(['"])(.*)\1$/, '$2').toLowerCase();
-      const name = family === undefined ? undefined : byFamily.get(family);
-      if (name) names.add(name);
+      const font = stack === undefined ? undefined : manifest.fonts.find((f) => stackLeadsWith(stack, f.family));
+      if (font) names.add(font.name);
     }
   }
   return [...names];
@@ -55,15 +55,20 @@ function resolve(manifest: PackManifest, over: Record<string, unknown> | undefin
   return typeof ref === 'string' && depth < 16 ? resolve(manifest, over, ref, depth + 1) : undefined;
 }
 
+/** The starting points New project offers beside a theme's kits (starter-options.ts): a kit with one of their IDs is never offered. */
+const NOT_KITS: ReadonlySet<string> = new Set(['blank', 'showcase']);
+
 /**
  * What the release whose signed `pack.json` is `manifest` offers. `cover` gives the bytes of one of its cover files, as
- * the archive holds them; each must be the size and SHA-256 the manifest lists for it, or this throws. Throws too for a
- * kit that names no site type, or has no Home page (a page at `/`), which the catalogue can't list.
+ * the archive holds them; each must be the size and SHA-256 the manifest lists for it, and the size in pixels, or this
+ * throws. Throws too for a kit that names no site type, has no Home page (a page at `/`) or takes the ID of a starting
+ * point that is not a kit, which the catalogue can't list.
  */
 export function releaseOffers(manifest: PackManifest, cover: (file: string) => Buffer): ReleaseOffers {
   const pack = manifest as unknown as ThemePack;
   const kits = manifest.siteKits ?? [];
   const siteKits = kits.map((kit) => {
+    if (NOT_KITS.has(kit.id)) throw new Error(`The ${kit.name} site kit's ID, ${kit.id}, is New project's ${kit.id} site, so the catalogue can't list it.`);
     if (!kit.siteTypes?.length) throw new Error(`The ${kit.name} site kit (${kit.id}) names no site type, so the catalogue can't list it.`);
     const home = kit.pages.find((p) => p.route === '/');
     if (!home) throw new Error(`The ${kit.name} site kit (${kit.id}) has no Home page (a page at /), so the catalogue can't list it.`);
@@ -87,7 +92,12 @@ export function releaseOffers(manifest: PackManifest, cover: (file: string) => B
       const bytes = cover(c.file);
       const sum = sha256(bytes);
       if (bytes.length !== listed.size || sum !== listed.sha256) throw new Error(`${c.file} in the archive is not the file the release's pack.json lists.`);
-      const size = imageSize(bytes);
+      let size: { width: number; height: number };
+      try {
+        size = imageSize(bytes);
+      } catch (e) {
+        throw new Error(`${c.file}: ${(e as Error).message}`);
+      }
       if (size.width !== c.width || size.height !== c.height) throw new Error(`${c.file} is ${size.width}×${size.height}, and the release lists it as ${c.width}×${c.height}.`);
       return { kit: kit.id, page: c.page, viewport: c.viewport, file: c.file, size: bytes.length, sha256: sum, width: c.width, height: c.height, alt: c.alt };
     })
@@ -104,8 +114,8 @@ export function releaseOffers(manifest: PackManifest, cover: (file: string) => B
 /**
  * What the signed release in the `.sopack` at `file` offers (releaseOffers), its `pack.json` being `manifest`, with the
  * covers of its kits' pages copied out of the archive into `<out>/covers/`, each the bytes the archive holds. A theme
- * with no site kit has nothing for the catalogue to show, and a kit without a desktop and a phone cover of its Home page
- * nothing for it to lead with: neither is listed.
+ * with no site kit has nothing for the catalogue to show, and a kit lacking a desktop or a phone cover of any of its pages
+ * was built without all its covers (the Builder draws a kit's covers all or none): neither is listed.
  */
 export async function archiveOffers(file: string, manifest: PackManifest, out: string): Promise<ReleaseOffers> {
   const kits = manifest.siteKits ?? [];
@@ -113,12 +123,16 @@ export async function archiveOffers(file: string, manifest: PackManifest, out: s
   const root = `${manifest.id}/`;
   const files = new Set(kits.flatMap((k) => (k.covers ?? []).map((c) => c.file)));
   const entries = (await readZipEntries(file)).filter((e) => !e.directory && e.path.startsWith(root) && files.has(e.path.slice(root.length)));
-  if (entries.length !== files.size) throw new Error('the archive does not hold every cover its pack.json lists.');
+  const held = new Set(entries.map((e) => e.path.slice(root.length)));
+  const absent = [...files].filter((f) => !held.has(f));
+  if (absent.length) throw new Error(`the archive does not hold covers its pack.json lists: ${absent.join(', ')}.`);
   await extractEntries(file, entries, root, out);
   const offers = releaseOffers(manifest, (rel) => readFileSync(join(out, rel)));
   for (const kit of offers.siteKits) {
-    const lacking = (['desktop', 'phone'] as const).filter((v) => !offers.covers.some((c) => c.kit === kit.id && c.page === kit.home && c.viewport === v));
-    if (lacking.length) throw new Error(`The ${kit.name} site kit (${kit.id}) has no ${lacking.join(' or ')} cover of its Home page: build it with its covers drawn.`);
+    for (const page of kit.pages) {
+      const lacking = (['desktop', 'phone'] as const).filter((v) => !offers.covers.some((c) => c.kit === kit.id && c.page === page.key && c.viewport === v));
+      if (lacking.length) throw new Error(`The ${kit.name} site kit (${kit.id}) has no ${lacking.join(' or ')} cover of its ${page.title} page (${page.key}): build it with its covers drawn.`);
+    }
   }
   return offers;
 }
