@@ -21,6 +21,9 @@
  *                                            .tmp/sopack-smoke-work/) and stop: no key is read
  *   npm run sopack -- --sign-only            sign, pack and check what --build-only built, and write the output
  *
+ * A release is signed only when the components it attests for plain HTML are exactly the reviewed baseline committed
+ * beside its theme (shared/static-html.ts), and each of them passes the Builder's plain-HTML check once it is installed.
+ *
  * The release key is SiteOrigin's Ed25519 key, given as PEM in SOPACK_RELEASE_KEY or in the file `--key-file` names,
  * under `--key-id` (siteorigin-2026 unless given); it must be the key the pinned Builder trusts under that ID. Without
  * one, releases are signed with this repository's test key and are not publishable: the command says so, and

@@ -209,6 +209,17 @@ to everything above, and `npm run sopack` (scripts/sopack.ts) builds what the ca
 - `release.json`: the archive's size and SHA-256, the manifest digest a project pins, the key it was signed with,
   `publishable`, the commits it was built from, and each screenshot's size, SHA-256 and alt text.
 
+A published theme's release can attest components as rendering the same without JavaScript, which a Builder honours
+from a SiteOrigin-signed release by serving a page built only from them as plain HTML (`shared/static-html.ts`).
+`themes/<id>/static-html-checks.json` declares them (component ID to check: `static`, `header` or `ticker`), and the
+build records each one's code in `pack.json`. `themes/<id>/static-html.json` is the reviewed baseline: each one's check
+and the SHA-256 of its code as shipped and without the editor's markers. `npm run sopack` signs nothing whose
+attestations are not exactly the baseline: a new one, a changed check or hash, or a dropped one stops it, and prints the
+rows to commit once the component's code has been read again. Accepting a change is that commit, reviewed in its pull
+request. After signing, each attested component of the installed release goes through the Builder's own plain-HTML
+check, as shipped and as the exports ship it. A theme with neither file attests nothing; `--smoke` attests Foundation's
+components as the Builder declares them, which the Builder reviews.
+
 `--reproducible` builds each release twice from empty caches and fails unless the archives are the same bytes.
 `.github/workflows/sopack.yml` runs it on every pull request and push to `develop`, with `--smoke` (Foundation under
 another ID) so the whole path is tested while no theme is published, and keeps the output as artifacts. It signs with

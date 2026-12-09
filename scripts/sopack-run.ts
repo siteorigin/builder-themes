@@ -11,7 +11,8 @@ import { FOUNDATION_PACK, PUBLISHED_THEMES } from '../themes/index';
 import { stageRelease } from '../shared/build';
 import { releaseFailure } from '../shared/release';
 import { releaseProblems, siteThemeProblems } from '../shared/builder-requirements';
-import { difference, installed, packRelease, signingKey, smokeTheme, type Packed, type SigningKey } from '../shared/sopack';
+import { checkedManifests, difference, signedRelease, signingKey, smokeTheme, type Packed, type SigningKey } from '../shared/sopack';
+import { smokeAttestations, themeAttestations, type Attestations } from '../shared/static-html';
 import type { CatalogueScreenshot } from './catalogue-screenshots';
 import { takeReleaseKey } from './sopack-key';
 
@@ -49,6 +50,8 @@ const signOnly = flag('sign-only');
 const reproducible = flag('reproducible');
 if (buildOnly && signOnly) throw new Error('Pass --build-only or --sign-only, not both.');
 if (smoke && only) throw new Error('--smoke packs its own theme: leave --only out.');
+// The smoke theme is published nowhere, and its attestations are reviewed in the Builder, not here.
+if (smoke && flag('require-production')) throw new Error('--smoke is never signed with the release key: leave --require-production out.');
 const work = join(root, '.tmp', smoke ? 'sopack-smoke-work' : 'sopack');
 // Fixed folders, as `npm run build` writes dist/packs/: each theme's folder in them is replaced whole.
 const out = join(root, 'dist', smoke ? 'sopack-smoke' : 'sopack');
@@ -68,10 +71,17 @@ if (!themes.length) {
 const key: SigningKey | null = buildOnly
   ? null
   : signingKey({ privateKeyPem: opt('key-file') ? readFileSync(opt('key-file')!, 'utf8') : keyFromEnv, keyId: opt('key-id'), requireProduction });
+if (smoke && key?.production) throw new Error('--smoke is never signed with the release key.');
 if (key && !key.production) {
   const say = `Signed with this repository's test key (${key.keyId}), not SiteOrigin's release key: the output is not publishable.`;
   console.warn(github ? `::warning title=Test key::${say}` : `⚠ ${say}`);
 }
+
+/**
+ * The components `theme` attests for plain HTML and the reviewed baseline they must match (shared/static-html.ts): a
+ * published theme's are committed beside it; the smoke theme's are Foundation's, as the Builder declares them.
+ */
+const attestationsOf = (theme: AuthoredPack): Attestations => (smoke ? smokeAttestations(theme, root) : themeAttestations(theme.id, root));
 
 /** What the build step leaves for the signing step, in `.tmp/sopack/<id>/build.json`. */
 interface Built {
@@ -133,12 +143,13 @@ async function build(theme: AuthoredPack, browser: import('playwright').Browser)
   if (problems.length) throw new Error(`not ready to publish:\n    ${problems.join('\n    ')}`);
   const from = source();
   const passes = reproducible ? 2 : 1;
+  const { declared } = attestationsOf(theme);
   const { first, digests, screenshots } = await atCommitTime(async () => {
     let first: Awaited<ReturnType<typeof stageRelease>> | undefined;
     const digests: string[] = [];
     for (let n = 1; n <= passes; n++) {
       // Each pass draws every thumbnail afresh: a cached one would hide a renderer that draws differently each time.
-      const staged = await stageRelease(theme, root, passDir(dir, n, theme.id), { require: true, cache: join(dir, `pass-${n}-previews`) });
+      const staged = await stageRelease(theme, root, passDir(dir, n, theme.id), { require: true, cache: join(dir, `pass-${n}-previews`) }, declared);
       first ??= staged;
       digests.push(staged.digest);
       console.log(`  ${theme.id} pass ${n}: ${staged.previews} previews, digest ${staged.digest.slice(0, 12)}`);
@@ -166,20 +177,22 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
   if (key.production && (now.dirty || !now.commit)) throw new Error(`the release key signs only a clean commit, and this is ${at(now)}.`);
   if (reproducible && built.passes < 2) throw new Error('it was built once, so there is nothing to compare: build it with --build-only --reproducible.');
   for (const s of built.screenshots) {
+    // Only a picture in screenshots/, so nothing it names is copied over the archive or out of the output folder.
+    if (typeof s.path !== 'string' || !/^screenshots\/[a-z0-9-]+\.png$/.test(s.path)) throw new Error(`${dir}/build.json names a screenshot at ${JSON.stringify(s.path)}: build it again.`);
     const png = readFileSync(join(dir, s.path));
     if (createHash('sha256').update(png).digest('hex') !== s.sha256) throw new Error(`${s.path} changed after it was taken: build it again.`);
   }
+  // Every pass is checked before any is signed: a release changed since it was built, or one that attests components
+  // for plain HTML other than the reviewed baseline in this checkout, is never signed at all.
+  const releases = built.digests.map((digest, i) => ({ dir: passDir(dir, i + 1, built.id), digest }));
+  const manifests = await checkedManifests(releases, attestationsOf(theme));
   const packs: { packed: Packed; dir: string }[] = [];
-  for (let n = 1; n <= built.passes; n++) {
-    const release = passDir(dir, n, built.id);
-    // Checked before anything is signed: a release changed since it was built is never signed at all.
-    if (createHash('sha256').update(readFileSync(join(release, PACK_MANIFEST))).digest('hex') !== built.digests[n - 1])
-      throw new Error(`pass ${n}'s release changed after it was built: build it again.`);
-    const packed = await packRelease(release, built.id, key);
-    const file = `${release}.sopack`;
-    writeFileSync(file, packed.archive);
-    await installed(file, key, { id: built.id, version: built.version, manifestDigest: packed.manifestDigest });
-    packs.push({ packed, dir: release });
+  for (const [i, { dir: release }] of releases.entries()) {
+    try {
+      packs.push({ packed: await signedRelease(release, built.id, key, manifests[i], built.version), dir: release });
+    } catch (e) {
+      throw new Error(`pass ${i + 1}: ${(e as Error).message}`);
+    }
   }
   if (packs.length === 2) {
     const differs = difference(packs[0], packs[1]);

@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import type { AuthoredPack } from '@catalogue/pack';
 import { writeRelease } from '@builder/main/packs/build';
 import { loadPackDir } from '@builder/main/packs/loader';
+import { attest, type StaticHtmlDeclaration } from './static-html';
 import { releaseFailure, releaseOf } from './release';
 import { releasePreviews } from './previews';
 
@@ -66,11 +67,20 @@ export interface StagedRelease {
 
 /**
  * Write `authored`'s release into `dir`, as the Builder's `npm run build:packs` writes one: the pack, its fonts, its
- * sample pictures and, with `previews`, its thumbnails (cached in `previews.cache`). Nothing checks it here: the caller
- * loads it as the app will.
+ * sample pictures, with `previews` its thumbnails (cached in `previews.cache`), and with `staticHtml` the code of the
+ * components it declares checked to render the same without JavaScript (shared/static-html.ts), recorded in its
+ * `pack.json`. Nothing checks it here: the caller loads it as the app will.
  */
-export async function stageRelease(authored: AuthoredPack, root: string, dir: string, previews?: { require: boolean; cache: string }): Promise<StagedRelease> {
-  const release = await releaseOf(authored, root);
+export async function stageRelease(
+  authored: AuthoredPack,
+  root: string,
+  dir: string,
+  previews?: { require: boolean; cache: string },
+  staticHtml?: StaticHtmlDeclaration
+): Promise<StagedRelease> {
+  const built = await releaseOf(authored, root);
+  const record = staticHtml ? await attest(built.pack, staticHtml) : {};
+  const release = Object.keys(record).length ? { ...built, pack: { ...built.pack, staticHtml: { ...record } } } : built;
   const { pack, files, bytes: media } = release;
   const { previews: records, bytes: thumbs, drawn } = previews
     ? await releasePreviews(release, previews.cache, { require: previews.require })
