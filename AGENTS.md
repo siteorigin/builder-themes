@@ -237,11 +237,12 @@ does not trust, it fails. Generating the catalogue index and uploading to R2 are
 ## The Builder's test releases
 
 The Builder keeps Foundation and its fixture as releases committed to its own repository, for its development and
-tests (a checkout loads them; nothing it ships to people does), refreshed from a pushed commit here:
+tests (a checkout loads them; once siteorigin/builder#5017 takes them out of its installer, nothing people install
+carries them), refreshed from a pushed commit here:
 
 1. **Here.** Commit the change to Foundation or its fixture, and push to `develop`. Nothing either imports or links to
-   reaches another theme, `themes/index.ts` or an alias the Builder lacks (`@themes/*`, `@builder/*`), and both are
-   MIT-0.
+   reaches a theme outside `BUNDLED_THEMES`, `themes/index.ts` or an alias the Builder lacks (`@themes/*`,
+   `@builder/*`), and both are MIT-0.
 2. **In the Builder**, run `npm run build:packs` against a checkout of the pushed commit (`SITEORIGIN_BUILDER_THEMES`,
    or a `builder-themes` folder beside the Builder's): clean, with its dependencies installed (`npm ci`, for its
    fonts), and with Playwright's Chromium to draw the thumbnails. Commit the releases and `resources/packs.lock.json`

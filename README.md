@@ -18,8 +18,8 @@ that initialised it runs `git submodule deinit -f -- reference/pagesugar` before
 the pull stops on the files that replace it.
 
 Built releases land in `dist/packs/<id>/` (`dist/packs-dev/foundation-alt/` for the development fixture). Every
-theme, Foundation included, is installed from the Builder's theme catalogue. Every theme but the development fixture is
-in one of two states:
+theme, Foundation included, is installed from the Builder's theme catalogue (the Builder's installer stops carrying a
+committed release with siteorigin/builder#5017). Every theme but the development fixture is in one of two states:
 
 - **Published** (`PUBLISHED_THEMES`, `themes/index.ts`): Foundation and every finished theme, each built and signed for
   the Builder's theme catalogue (its index and upload are steps of their own). `npm run sopack` builds each one's
