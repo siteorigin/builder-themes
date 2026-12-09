@@ -26,7 +26,13 @@ case "$phase" in
   index|renewal) [ -n "$etag" ] || { echo "::error::Give the ETag of the index the plan was built from, or --first." >&2; exit 1; } ;;
   *) echo "::error::Unknown phase $phase." >&2; exit 1 ;;
 esac
-[ "$phase" = renewal ] && [ "$etag" = --first ] && { echo "::error::A renewal re-signs a published index." >&2; exit 1; }
+# The index is written over exactly the one the plan was built from: a quoted ETag (never `*`, which matches any), or
+# --first where none is published yet, which only publishing may say.
+if [ "$phase" != objects ] && [ "$etag" != --first ] && ! [[ "$etag" =~ ^\"[^\"*]+\"$ ]]; then
+  echo "::error::\"$etag\" is not the quoted ETag of an index." >&2
+  exit 1
+fi
+if [ "$phase" = renewal ] && [ "$etag" = --first ]; then echo "::error::A renewal re-signs a published index." >&2; exit 1; fi
 : "${R2_BUCKET:?}" "${R2_ACCOUNT_ID:?}" "${R2_ACCESS_KEY_ID:?}" "${R2_SECRET_ACCESS_KEY:?}"
 export AWS_ACCESS_KEY_ID=$R2_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$R2_SECRET_ACCESS_KEY AWS_DEFAULT_REGION=auto
 # R2 does not take the checksums newer AWS CLIs add to every request by default.

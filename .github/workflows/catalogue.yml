@@ -37,6 +37,11 @@ concurrency:
   group: catalogue
   cancel-in-progress: false
 
+# bash with pipefail in every step, so a failed command in a pipeline (a download, a jq) fails the step.
+defaults:
+  run:
+    shell: bash
+
 env:
   AWS_DEFAULT_REGION: auto
   AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
