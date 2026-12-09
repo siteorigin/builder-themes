@@ -1,12 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CatalogueIndex, CatalogueRelease, CatalogueTheme } from '@catalogue/catalogue-index';
-import worker, { PAGE_CACHE, readIndex, renderPage } from '../catalogue/site/worker';
+import worker, { PAGE_CACHE, READABLE_PATH, readIndex, renderPage } from '../catalogue/site/worker';
 
 const release = (version: string, digest: string, status: CatalogueRelease['status'] = 'listed'): CatalogueRelease =>
   ({
     version,
     digest,
     status,
+    archive: { url: `https://themes.siteorigin.com/releases/foundation/${version}/${digest}.sopack`, size: 5_259_818, sha256: digest },
     offers: {
       siteKits: [{ id: 'business', name: 'Business' }],
       defaultKit: 'business',
@@ -50,6 +51,8 @@ describe('the catalogue home page', () => {
     expect(html).not.toContain('Gone');
     expect(html).not.toContain('0.11.0');
     expect(html).toContain('2026-12-09');
+    expect(html).toContain('href="https://themes.siteorigin.com/releases/foundation/0.10.0/c.sopack" download="foundation-0.10.0.sopack"');
+    expect(html).toContain('5.3 MB');
   });
 
   it('escapes what the index says', () => {
@@ -75,5 +78,15 @@ describe('the catalogue home page', () => {
     expect(res.headers.get('cache-control')).toBe(PAGE_CACHE);
     expect(res.headers.get('content-type')).toMatch(/^text\/html/);
     expect(await res.text()).toContain('<h2>Foundation</h2>');
+  });
+
+  it('serves the index readable at /themes.json, and nothing when it cannot be read', async () => {
+    const i = index([theme({ releases: [release('0.1.0', 'a')] })]);
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json(signed(i))));
+    const res = await worker.fetch(new Request(`https://themes.siteorigin.com${READABLE_PATH}`));
+    expect(res.headers.get('content-type')).toMatch(/^application\/json/);
+    expect(await res.text()).toBe(`${JSON.stringify(i, null, 2)}\n`);
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 500 })));
+    expect((await worker.fetch(new Request(`https://themes.siteorigin.com${READABLE_PATH}`))).status).toBe(503);
   });
 });

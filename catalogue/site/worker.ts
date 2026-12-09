@@ -1,11 +1,12 @@
 /**
- * The page a person sees at https://themes.siteorigin.com/: the themes the catalogue offers, read from its index on each
- * visit (cached for a minute, as the index is).
+ * What a person sees at https://themes.siteorigin.com/: the themes the catalogue offers, each with its download, read
+ * from the index on each visit (cached for a minute, as the index is). And `/themes.json`: the same index, readable.
  *
  * The catalogue itself is the R2 bucket on that domain: `index.json`, `releases/` and `covers/`, which SiteOrigin
- * Builder reads. A bucket serves nothing at `/`, so this Worker is routed to that one path and nothing else
- * (wrangler.toml): it never stands between the app and the catalogue. It shows what the index says and verifies
- * nothing; the app checks the index's signature, and every archive against it, before it installs a theme.
+ * Builder reads. A bucket serves nothing at `/`, and its signed `index.json` carries the index as base64, so this
+ * Worker is routed to those two paths and nothing else (wrangler.toml): it never stands between the app and the
+ * catalogue. It shows what the index says and verifies nothing; the app checks the index's signature, and every
+ * archive against it, before it installs a theme.
  *
  * Deployed by hand with `npx wrangler deploy` from this folder (AGENTS.md, "Publishing a theme").
  */
@@ -45,6 +46,9 @@ export function readIndex(signed: unknown): CatalogueIndex {
   return index;
 }
 
+/** A size in bytes, as a person reads it. */
+const megabytes = (bytes: number) => `${(bytes / 1_000_000).toFixed(1)} MB`;
+
 function themeCard(theme: CatalogueTheme, release: CatalogueRelease): string {
   const offers = release.offers;
   const cover =
@@ -61,6 +65,8 @@ function themeCard(theme: CatalogueTheme, release: CatalogueRelease): string {
       <div><dt>Site kits</dt><dd>${kits || 'None'}</dd></div>
       <div><dt>Licence</dt><dd>${escape(theme.license)}</dd></div>
     </dl>
+    <p class="download"><a class="button" href="${escape(release.archive.url)}" download="${escape(`${theme.id}-${release.version}.sopack`)}">Download ${escape(theme.name)} ${escape(release.version)}</a>
+    <span>.sopack, ${megabytes(release.archive.size)}</span></p>
   </div>
 </li>`;
 }
@@ -105,6 +111,10 @@ export function renderPage(index: CatalogueIndex | null): string {
   dt { color: var(--muted); min-width: 5.5rem; }
   dd { margin: 0; }
   .note { color: var(--muted); }
+  .download { margin: 1.5rem 0 0 !important; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: var(--muted); }
+  .button { display: inline-block; padding: 0.6rem 1.1rem; border-radius: 8px; background: var(--fg); color: var(--bg);
+    text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+  .button:hover { opacity: 0.88; }
   footer { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1.25rem; font-size: 0.9rem; color: var(--muted); }
   footer p { margin: 0 0 0.35rem; }
   a { color: inherit; }
@@ -114,13 +124,14 @@ export function renderPage(index: CatalogueIndex | null): string {
 <body>
 <main>
   <h1>SiteOrigin Builder themes</h1>
-  <p class="lead">Free themes for SiteOrigin Builder. Each is a set of components, site kits and style variations in one
-  design language. Open SiteOrigin Builder and start a new project to install one.</p>
+  <p class="lead">Free themes for SiteOrigin Builder. SiteOrigin Builder installs them from here when you start a new
+  project. To install one by hand, download it, then open Settings → Themes
+  in SiteOrigin Builder and pick the file with Choose file…</p>
   ${list}
   <footer>
     ${updated}
-    <p>SiteOrigin Builder reads the signed catalogue at <a href="/index.json">/index.json</a>. The themes are made in
-    <a href="${REPOSITORY}">siteorigin/builder-themes</a>.</p>
+    <p>The catalogue as JSON: <a href="/themes.json">/themes.json</a>. SiteOrigin Builder reads the signed copy,
+    <a href="/index.json">/index.json</a>. The themes are made in <a href="${REPOSITORY}">siteorigin/builder-themes</a>.</p>
   </footer>
 </main>
 </body>
@@ -128,17 +139,27 @@ export function renderPage(index: CatalogueIndex | null): string {
 `;
 }
 
+/** The readable copy's path: the index, as the signed copy carries it, decoded and indented. */
+export const READABLE_PATH = '/themes.json';
+
 export default {
   async fetch(request: Request): Promise<Response> {
     let index: CatalogueIndex | null = null;
     try {
-      // The bucket's index, from the same domain: this Worker answers `/` only, so this goes to the bucket.
+      // The bucket's index, from the same domain: this Worker answers its own two paths only, so this goes to the bucket.
       const res = await fetch(new URL('/index.json', request.url), { headers: { accept: 'application/json' } });
       if (res.ok) index = readIndex(await res.json());
     } catch {
       index = null;
     }
-    return new Response(request.method === 'HEAD' ? null : renderPage(index), {
+    const body = (text: string) => (request.method === 'HEAD' ? null : text);
+    if (new URL(request.url).pathname === READABLE_PATH) {
+      if (!index) return new Response(body('The catalogue index could not be read just now.\n'), { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+      return new Response(body(`${JSON.stringify(index, null, 2)}\n`), {
+        headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': PAGE_CACHE, 'access-control-allow-origin': '*', 'x-content-type-options': 'nosniff' }
+      });
+    }
+    return new Response(body(renderPage(index)), {
       headers: {
         'content-type': 'text/html; charset=utf-8',
         'cache-control': index ? PAGE_CACHE : 'no-store',
