@@ -172,11 +172,19 @@
 		column-gap: var(--so-space-lg) !important;
 	}
 	@media screen {
+		/* The mark stands out of the flow in the room kept after the words, so the line marks the words alone
+		   (REVIEW.md D21). */
+		:where(.map-section__figure) :global(.so-map__directions) {
+			position: relative;
+			padding-inline-end: 1.2em;
+		}
 		:where(.map-section__figure) :global(.so-map__directions::after) {
-			content: '\00a0\2192' / '';
+			content: '\2192' / '';
+			position: absolute;
+			inset-inline-end: 0;
 		}
 		:where(.map-section__figure) :global(.so-map__directions:where(:dir(rtl))::after) {
-			content: '\00a0\2190' / '';
+			content: '\2190' / '';
 		}
 	}
 	/* The address is the plate's caption: as wide as the plate (REVIEW.md D4). */

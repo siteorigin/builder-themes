@@ -322,11 +322,14 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 :is(a, button).so-btn--secondary:where(:not(:disabled, [aria-disabled='true'])):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); }
 /* Pressed, the secondary button deepens its tint and keeps the solid edge. */
 :is(a, button).so-btn--secondary:where(:not(:disabled, [aria-disabled='true'])):active { border-color: currentColor; background: color-mix(in srgb, currentColor 12%, var(--so-btn-bg, transparent)); }
-.so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
+.so-btn--text { position: relative; min-height: 0; padding-block: 0.2em; padding-inline: 0 1.35em; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
-   leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */
+   leaving it at the far edge. The arrow stands out of the flow, straight after the last word and in the padding kept
+   for it: an underline marks the words and never runs under the arrow (REVIEW.md D21), and the arrow can't wrap to a
+   line of its own, as an inline block would. Beside an icon the label is a flex row, and the arrow keeps to its end. */
 .so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; }
-.so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
+.so-btn--text::after { content: '→'; content: '→' / ''; position: absolute; margin-inline-start: 0.4em; }
+.so-btn--text:has(.so-link__icon)::after { inset-inline-end: 0; }
 /* Still on hover: the label darkens on light grounds and takes an underline everywhere; the arrow stays put. */
 :is(a, button).so-btn--text:hover { color: var(--so-surface-ink, var(--so-color-brand-strong)); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 /* Pressed, the underline thickens. */

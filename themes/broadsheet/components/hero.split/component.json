@@ -18,9 +18,9 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Essay",
+			"default": "",
 			"group": "Text",
-			"sampleDefault": true
+			"description": "A front page's main hero carries no kicker: the masthead already names the publication. Give one on another page."
 		},
 		"heading": {
 			"type": "string",

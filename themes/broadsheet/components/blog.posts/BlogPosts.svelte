@@ -327,8 +327,12 @@
 		order: 1;
 		color: var(--so-color-muted);
 	}
+	/* Its arrow stands out of the flow in the room kept after the words, so the hover's line marks the words alone
+	   (REVIEW.md D21). */
 	.posts__more {
 		order: 4;
+		position: relative;
+		padding-inline-end: calc(var(--so-space-xs) + 1.1em);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -338,6 +342,7 @@
 	}
 	.posts__more::after {
 		content: '→' / '';
+		position: absolute;
 		margin-inline-start: var(--so-space-xs);
 	}
 	.posts__more:where(:dir(rtl))::after {

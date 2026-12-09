@@ -11,7 +11,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Essay',
+		eyebrow = '',
 		heading = 'What the river keeps: a year on the lower Wye with the people who mend its banks',
 		headingLevel = 'h1',
 		headingEntrance = 'none',

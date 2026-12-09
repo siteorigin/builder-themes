@@ -203,9 +203,20 @@
 		color: var(--so-surface-ink, var(--so-color-brand));
 		text-decoration: none;
 	}
+	/* The arrow stands out of the flow in the room kept after the words, so the hover's line marks the words alone
+	   (REVIEW.md D21). On paper the runtime prints the address there instead. */
+	@media screen {
+		:where(.map-block) :global(.so-map__directions) {
+			position: relative;
+			padding-inline-end: 1.35em;
+		}
+		:where(.map-block) :global(.so-map__directions)::after {
+			position: absolute;
+			inset-inline-end: 0;
+		}
+	}
 	:where(.map-block) :global(.so-map__directions)::after {
 		content: '→' / '';
-		margin-inline-start: 0.4em;
 	}
 	:where(.map-block) :global(.so-map__directions:where(:dir(rtl)))::after {
 		content: '←' / '';

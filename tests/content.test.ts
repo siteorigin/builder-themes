@@ -378,6 +378,23 @@ describe("Broadsheet's content", () => {
     expect(Object.values(home.nodes).some((n) => (n as { anchor?: string }).anchor === 'signup')).toBe(true);
   });
 
+  it('opens every front page without a kicker: each kit’s Home, each home layout and the heroes’ own defaults (REVIEW.md D12)', () => {
+    const heroes = BROADSHEET_PACK.components.filter((c) => c.componentId.startsWith('hero.'));
+    const kickerByDefault = new Map(heroes.map((c) => [c.componentId, (c.properties.eyebrow?.default as string | undefined) ?? '']));
+    expect([...kickerByDefault].filter(([, eyebrow]) => eyebrow)).toEqual([]);
+    for (const kit of Object.keys(KITS)) {
+      const s = createStarterState(kit, 'Harbor Review', false, THEME);
+      const first = instances(s, pageAt(s, '/').id)[0];
+      if (first.definitionId.includes('.hero.')) expect(first.props.eyebrow ?? '', kit).toBe('');
+    }
+    const homes = BROADSHEET_PACK.pageLayouts!.filter((l) => l.category === 'home');
+    expect(homes.length).toBeGreaterThan(0);
+    for (const layout of homes) {
+      const first = layout.tree.nodes[layout.tree.rootIds[0]] as { componentId?: string; props?: Record<string, unknown> };
+      if (first.componentId?.startsWith('hero.')) expect(first.props?.eyebrow ?? '', layout.id).toBe('');
+    }
+  });
+
   it('labels each inner page’s front with the page’s own name as the menu gives it (REVIEW.md D12)', () => {
     for (const kit of Object.keys(KITS)) {
       const s = createStarterState(kit, 'Harbor Review', false, THEME);
@@ -435,6 +452,23 @@ describe("Broadsheet's masthead", () => {
     expect(rule('.so-header__nav')).toContain('padding-block-end: calc(var(--so-space-xl) - var(--so-space-lg));');
     expect(rule('.so-header__nav:where(.so-header--pinned *)')).toContain('padding-block-end: 0;');
     expect(rule('.so-header:where(.so-header--pinned:has(.so-header__list))')).toContain('margin-block-end: calc(var(--so-space-xl) - var(--so-space-lg));');
+  });
+});
+
+describe("Broadsheet's arrow links", () => {
+  // REVIEW.md D21: an underline marks a link's words. An arrow out of the flow takes no underline from its link and,
+  // unlike an inline block, can't wrap to a line of its own.
+  const arrow: Array<[string, string, string]> = [
+    ['the text button', 'themes/broadsheet/base.css.ts', '.so-btn--text::after {'],
+    ['block.facts', 'themes/broadsheet/components/block.facts/BlockFacts.svelte', ':where(.facts__value) :global(.so-plain-link)::after {'],
+    ['block.map', 'themes/broadsheet/components/block.map/BlockMap.svelte', ':where(.map-block) :global(.so-map__directions)::after {'],
+    ['blog.posts', 'themes/broadsheet/components/blog.posts/BlogPosts.svelte', '.posts__more::after {'],
+    ['media.map', 'themes/broadsheet/components/media.map/MediaMap.svelte', ':where(.map-section__figure) :global(.so-map__directions::after) {']
+  ];
+  it.each(arrow)('keeps the arrow of %s out of the underline (REVIEW.md D21)', (_, file, selector) => {
+    const source = readFileSync(file, 'utf8');
+    expect(source).toContain(selector);
+    expect(source.slice(source.indexOf(selector)).split('}')[0]).toContain('position: absolute;');
   });
 });
 

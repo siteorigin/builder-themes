@@ -148,8 +148,12 @@
 	   the row its baseline, so a label stays level with the first line of a value that wraps. */
 	:where(.facts__value) :global(.so-plain-link) {
 		display: block;
+		position: relative;
+		box-sizing: border-box;
 		inline-size: fit-content;
 		max-inline-size: 100%;
+		/* The arrow's room, after the last word. */
+		padding-inline-end: 1.3em;
 		color: var(--so-surface-ink, var(--so-color-brand));
 		min-block-size: 24px;
 		/* Already in the red at rest, a value is not a heading: the theme's plain link answers the pointer with its
@@ -157,7 +161,8 @@
 		--so-plain-link-line: underline;
 	}
 	/* Underlined under the pointer (the theme's plain link, with the line set above) and in focus, and more heavily
-	   while pressed; a small arrow after it says it goes somewhere. */
+	   while pressed; a small arrow after it says it goes somewhere, out of the flow so the line marks the words alone
+	   (REVIEW.md D21). */
 	:where(.facts__value) :global(.so-plain-link:where(:focus-visible)) {
 		text-decoration: underline;
 		text-underline-offset: 3px;
@@ -169,9 +174,11 @@
 	}
 	:where(.facts__value) :global(.so-plain-link)::after {
 		content: '→' / '';
-		margin-inline-start: 0.3em;
+		position: absolute;
+		margin-inline-start: var(--so-space-2xs);
 		font-size: var(--so-text-small-size);
-		line-height: inherit;
+		/* A whole line of the value's own, so the smaller arrow stands level with the words. */
+		line-height: calc(var(--so-text-body-size) * var(--so-text-body-line-height));
 	}
 	:where(.facts__value) :global(.so-plain-link:where(:dir(rtl)))::after {
 		content: '←' / '';
