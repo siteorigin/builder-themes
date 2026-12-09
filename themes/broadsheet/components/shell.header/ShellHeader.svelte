@@ -78,6 +78,8 @@
 	let openSub = $state(null);
 	// Whether keyboard focus sits on a part of the masthead that scrolls away under a sticky header.
 	let revealed = $state(false);
+	// Whether only the section row is in view, pinned to the window's top edge.
+	let pinned = $state(false);
 	// An open phone menu with no room for one row under the masthead stops sticking, so it scrolls with the page.
 	let cramped = $state(false);
 	let crampedAt = 0;
@@ -271,14 +273,14 @@
 	 * at its top inset, a fixed one where it is. First it measures how much of the header may scroll away as
 	 * --so-header-lift on the header: the notice, and on a wide screen (where the navigation has its own row and the
 	 * Menu button is not shown) the nameplate above the navigation too, so a sticky header is pinned that far above the
-	 * window's top edge and only its navigation row stays, with the room above it that it has below.
+	 * window's top edge and only its navigation row stays, with the room above it that its own margin leaves below it.
 	 */
 	function publishOffset(el) {
-		const { top: edge, bottom: foot } = el.getBoundingClientRect();
+		const edge = el.getBoundingClientRect().top;
 		const notice = el.querySelector('.so-header__notice');
-		const navRow = el.querySelector('.so-header__list')?.getBoundingClientRect();
+		const navRow = el.querySelector('.so-header__list');
 		const menuShown = menu ? getComputedStyle(menu).display !== 'none' : true;
-		const lifted = navRow && !menuShown ? navRow.top - edge - (foot - navRow.bottom) : notice ? notice.getBoundingClientRect().bottom - edge : 0;
+		const lifted = navRow && !menuShown ? navRow.getBoundingClientRect().top - edge - (parseFloat(getComputedStyle(navRow).marginBlockEnd) || 0) : notice ? notice.getBoundingClientRect().bottom - edge : 0;
 		const lift = lifted > 0 ? lifted + 'px' : '';
 		if (el.style.getPropertyValue('--so-header-lift') !== lift) {
 			if (lift) el.style.setProperty('--so-header-lift', lift);
@@ -288,12 +290,19 @@
 		const style = getComputedStyle(el);
 		const box = el.getBoundingClientRect();
 		const top = parseFloat(style.top);
-		const pinned = style.position === 'sticky' && Number.isFinite(top) ? top : style.position === 'fixed' ? box.top : NaN;
-		const bottom = pinned + box.height;
-		const reach = box.height > 0 && pinned < win.innerHeight - bottom ? Math.max(bottom, 0) : 0;
+		const inset = style.position === 'sticky' && Number.isFinite(top) ? top : style.position === 'fixed' ? box.top : NaN;
+		const bottom = inset + box.height;
+		const reach = box.height > 0 && inset < win.innerHeight - bottom ? Math.max(bottom, 0) : 0;
 		const value = Math.ceil(reach) + 'px';
 		const root = el.ownerDocument.documentElement;
 		if (root.style.getPropertyValue('--so-header-offset') !== value) root.style.setProperty('--so-header-offset', value);
+	}
+
+	/** Marks a sticky header whose nameplate has scrolled away, from where it stands against its own top inset. */
+	function markPinned(el) {
+		const style = getComputedStyle(el);
+		const top = parseFloat(style.top);
+		pinned = style.position === 'sticky' && top < 0 && el.getBoundingClientRect().top <= top + 0.5;
 	}
 
 	// Measured again whenever the header changes size (the links wrap, the fonts load) or the window does, and when the
@@ -303,8 +312,10 @@
 		if (!el) return;
 		void sticky;
 		const win = el.ownerDocument.defaultView;
+		const pin = () => markPinned(el);
 		const update = () => {
 			publishOffset(el);
+			pin();
 			untrack(measureNav);
 		};
 		// Chromium can resolve window units against the old size for a frame after the resize event.
@@ -320,9 +331,11 @@
 		const observer = new ResizeObserver(update);
 		observer.observe(el, { box: 'border-box' });
 		win.addEventListener('resize', resized);
+		win.addEventListener('scroll', pin, { passive: true });
 		return () => {
 			observer.disconnect();
 			win.removeEventListener('resize', resized);
+			win.removeEventListener('scroll', pin);
 			win.cancelAnimationFrame(frame);
 			el.ownerDocument.documentElement.style.removeProperty('--so-header-offset');
 			el.style.removeProperty('--so-header-lift');
@@ -415,7 +428,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', sticky && revealed && 'so-header--revealed', cramped && 'so-header--cramped', live && 'so-header--live', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', sticky && revealed && 'so-header--revealed', sticky && pinned && 'so-header--pinned', cramped && 'so-header--cramped', live && 'so-header--live', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<p class="so-header__notice">
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
@@ -987,9 +1000,9 @@
 	/*
 	 * Desktop: the nameplate centred between its two sides, the section row beneath it, then the hairline. The row's
 	 * spacing is measured from the type (REVIEW.md D2): space.2xl above the nameplate's glyphs and from them to the row's,
-	 * and space.xl from the row's glyphs to the hairline, so the masthead is unhurried, and with one rule below and open
-	 * space above the row reads as a line of its own between the name and the rule, not one seated on the rule. The
-	 * name, each section link and each utility link are trimmed to their capitals and baseline (text-box), so their boxes
+	 * and space.xl from the row's glyphs to the hairline (space.lg of it the row's own, the rest given up while pinned),
+	 * so the masthead is unhurried, and with one rule below and open space above the row reads as a line of its own
+	 * between the name and the rule, not one seated on the rule. The name, each section link and each utility link are trimmed to their capitals and baseline (text-box), so their boxes
 	 * are their glyphs and a side centred on the row centres on the name's capitals; each link keeps a 44 px target by
 	 * padding half of what its capitals leave (44px - 1cap) above and below, and the row gives that padding back in its
 	 * margins. Without text-box the gaps open by the lines' leading.
@@ -1013,6 +1026,15 @@
 		}
 		.so-header__nav {
 			grid-area: nav;
+			padding-block-end: calc(var(--so-space-xl) - var(--so-space-lg));
+		}
+		/* Pinned, the row keeps space.lg above and below its glyphs, a step under its room at rest. The header gives the
+		 * difference to its own margin at the same pace, so the page under it never moves (REVIEW.md D2). */
+		.so-header:where(.so-header--pinned:has(.so-header__list)) {
+			margin-block-end: calc(var(--so-space-xl) - var(--so-space-lg));
+		}
+		.so-header__nav:where(.so-header--pinned *) {
+			padding-block-end: 0;
 		}
 		/* The sections centred under the name, above the masthead's one hairline. The row is set in the links' face, so
 		 * its cap unit is theirs. */
@@ -1021,7 +1043,7 @@
 			flex-wrap: wrap;
 			justify-content: center;
 			column-gap: var(--so-space-xl);
-			margin-block: calc((1cap - 44px) / 2) calc(var(--so-space-xl) + (1cap - 44px) / 2);
+			margin-block: calc((1cap - 44px) / 2) calc(var(--so-space-lg) + (1cap - 44px) / 2);
 			font-family: var(--so-text-eyebrow-family);
 			font-size: var(--so-text-small-size);
 		}
@@ -1089,6 +1111,15 @@
 			--so-surface-ink-text: inherit;
 			--so-surface-ink-hover: inherit;
 			--so-surface-link-hover: inherit;
+		}
+	}
+	/* The row and the header's margin change together, so their sum is the same in every frame. */
+	@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+		.so-header:where(.so-header--sticky) {
+			transition: margin-block-end 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		.so-header__nav {
+			transition: padding-block-end 150ms cubic-bezier(0.2, 0, 0, 1);
 		}
 	}
 	/* Any coarse pointer, a touch-capable desktop's included, keeps the 44 px chevron. */

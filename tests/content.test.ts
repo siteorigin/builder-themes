@@ -426,18 +426,21 @@ describe("Broadsheet's form labels", () => {
 });
 
 describe("Broadsheet's masthead", () => {
-  it('keeps space.2xl around the nameplate and space.xl under the section row (REVIEW.md D2)', () => {
+  it('keeps space.2xl around the nameplate and space.xl under the section row, space.lg while pinned (REVIEW.md D2)', () => {
     const source = readFileSync('themes/broadsheet/components/shell.header/ShellHeader.svelte', 'utf8');
     const desktop = source.slice(source.indexOf("/* The name's glyphs"));
     const rule = (selector: string) => desktop.slice(desktop.indexOf(`\t\t${selector} {`)).split('}')[0];
     expect(rule('.so-header__brand')).toContain('padding-block: var(--so-space-2xl);');
-    expect(rule('.so-header__list')).toContain('calc(var(--so-space-xl) + (1cap - 44px) / 2);');
+    expect(rule('.so-header__list')).toContain('calc(var(--so-space-lg) + (1cap - 44px) / 2);');
+    expect(rule('.so-header__nav')).toContain('padding-block-end: calc(var(--so-space-xl) - var(--so-space-lg));');
+    expect(rule('.so-header__nav:where(.so-header--pinned *)')).toContain('padding-block-end: 0;');
+    expect(rule('.so-header:where(.so-header--pinned:has(.so-header__list))')).toContain('margin-block-end: calc(var(--so-space-xl) - var(--so-space-lg));');
   });
 });
 
 describe("Broadsheet's footer", () => {
-  // REVIEW.md D3: the footer opens at one section padding and ends on the small print's own even strip; its tagline and
-  // group headings keep to the index's size, so neither outweighs the links.
+  // REVIEW.md D3: the footer opens at one section padding and ends on the small print's own even strip; its group
+  // headings lead quieter links by a step of size, ink and weight.
   const source = readFileSync('themes/broadsheet/components/shell.footer/ShellFooter.svelte', 'utf8');
   const rule = (selector: string) => source.slice(source.indexOf(`\t${selector} {`)).split('}')[0];
 
@@ -447,15 +450,17 @@ describe("Broadsheet's footer", () => {
     expect(rule('.footer__imprint')).toContain('padding-block-start: calc(var(--so-space-xl) +');
   });
 
-  it('keeps its links space.xl apart with a mouse, and more than that under a heading (REVIEW.md D3)', () => {
+  it('keeps its links 44 px apart on a phone and space.2xl on desktop, space.xl under a heading (REVIEW.md D3)', () => {
     expect(source).toContain('--footer-row: 44px;');
-    expect(source).toContain('--footer-row: max(24px, var(--so-space-xl));');
-    expect(rule('.footer__heading')).toContain('margin: 0 0 calc(var(--so-space-xl) +');
+    expect(source).toContain('--footer-pitch: var(--footer-row);');
+    expect(source).toContain('--footer-pitch: var(--so-space-2xl);');
+    expect(rule('.footer__list:where(.footer__heading + *)')).toContain('margin-block-start: calc(var(--so-space-xl) +');
   });
 
-  it('sets the tagline at text.label and the headings as the links, without capitals (REVIEW.md D3)', () => {
+  it('sets the tagline and the headings at text.label over quieter links, without capitals (REVIEW.md D3)', () => {
     expect(rule('.footer__tagline')).toContain('font-size: var(--so-text-label-size');
-    expect(rule('.footer__heading')).toContain('font-size: var(--so-text-small-size)');
+    expect(rule('.footer__heading')).toContain('font-size: var(--so-text-label-size');
+    expect(rule(':where(.footer__list) :global(.footer__link)')).toContain('color: var(--footer-quiet)');
     expect(rule('.footer__heading')).not.toMatch(/text-transform|eyebrow-(size|tracking)/);
   });
 });

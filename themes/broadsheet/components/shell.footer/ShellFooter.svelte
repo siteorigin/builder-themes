@@ -164,9 +164,12 @@
 		 * ends on the small print's own strip under the hairline, with `space.xl` above and below its words, so the
 		 * copyright sits in the middle of its strip rather than floating over a second section edge (REVIEW.md D3). */
 		padding-block: var(--so-space-section) var(--so-space-xl);
-		/* The index's row: a 44 px touch row wherever a finger is likely (DESIGN.md, accessibility); on a desktop with a
-		 * mouse, `space.xl` from one link to the next, about two and a half times the link size (below; REVIEW.md D3). */
+		/* The small print's and the social marks' row, a 44 px target, and the index's, from one link to the next: the same
+		 * 44 px on a phone and `space.2xl` from desktop (below; REVIEW.md D3). */
 		--footer-row: 44px;
+		--footer-pitch: var(--footer-row);
+		/* The ink of everything under the name and the headings: the tagline, the links and the small print. */
+		--footer-quiet: color-mix(in srgb, currentColor 76%, var(--footer-ground));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -208,6 +211,7 @@
 	 * height, about the links' x-height, so it sits with the index beside it (REVIEW.md D3). */
 	.footer__tagline {
 		margin: 0;
+		color: var(--footer-quiet);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-label-size, var(--so-text-small-size));
 		font-style: italic;
@@ -253,9 +257,9 @@
 		font-size: var(--so-text-small-size);
 	}
 	/* The hairline stands space.2xl below the index's last words (REVIEW.md D3): the last link's target reaches half of
-	 * what its capitals leave of 44 px below its baseline, so the index gives that back. */
+	 * what its capitals leave of its row below its baseline, so the index gives that back. */
 	.footer__columns:where(:not(.footer--layout-minimal *)) {
-		margin-block-end: calc((1cap - var(--footer-row)) / 2);
+		margin-block-end: calc((1cap - var(--footer-pitch)) / 2);
 	}
 	.footer__column {
 		min-width: 0;
@@ -266,13 +270,14 @@
 	.footer__column:where(:nth-child(odd):has(+ .footer__column--contact)) {
 		grid-column: 1 / -1;
 	}
-	/* A group's heading: the links' own face and size in sentence case, told from them by weight alone, trimmed to its
-	 * capitals and baseline, space.xl above its first link's capitals (the link's padding given back), more than the links
-	 * keep between them, so it heads its group without outweighing it (REVIEW.md D3). */
+	/* A group's heading: the links' own face in sentence case at `text.label`, a step over their size, in the footer's
+	 * full ink and the heavier weight, trimmed to its capitals and baseline. Its first link's capitals stand space.xl
+	 * below it (the link's padding given back), nearer than the links stand to each other, so it heads its group
+	 * (REVIEW.md D3). */
 	.footer__heading {
-		margin: 0 0 calc(var(--so-space-xl) + (1cap - var(--footer-row)) / 2);
+		margin: 0;
 		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
+		font-size: var(--so-text-label-size, var(--so-text-small-size));
 		font-weight: var(--so-text-label-weight, var(--so-text-eyebrow-weight));
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
@@ -284,8 +289,11 @@
 		padding: 0;
 		list-style: none;
 	}
+	.footer__list:where(.footer__heading + *) {
+		margin-block-start: calc(var(--so-space-xl) + (1cap - var(--footer-pitch)) / 2);
+	}
 	/* Each link at text.small in the label face at its regular weight. It is trimmed to its capitals and baseline
-	 * (text-box), and keeps its row (`--footer-row`: 44 px wherever a finger may be, space.xl on a mouse-only desktop) by padding half
+	 * (text-box), and keeps its row (`--footer-pitch`, never under 44 px) by padding half
 	 * of what its capitals leave above and below, so its glyphs sit at a known depth in its box. A link that runs to two
 	 * lines keeps its line height between them. Without text-box the box opens by the line's leading. */
 	:where(.footer__list) :global(.footer__link) {
@@ -294,10 +302,10 @@
 		max-width: 100%;
 		box-sizing: border-box;
 		min-width: var(--footer-row);
-		min-height: var(--footer-row);
-		padding-block: calc((var(--footer-row) - 1cap) / 2);
+		min-height: var(--footer-pitch);
+		padding-block: calc((var(--footer-pitch) - 1cap) / 2);
 		text-box: trim-both cap alphabetic;
-		color: inherit;
+		color: var(--footer-quiet);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-small-weight);
@@ -305,10 +313,11 @@
 		letter-spacing: var(--so-text-small-tracking);
 		overflow-wrap: anywhere;
 	}
-	/* The current page's link is set in the label face's heavier weight, the one its headings take, not underlined:
+	/* The current page's link is set in the footer's full ink and the label face's heavier weight, not underlined:
 	 * the section row's underline is the only one outside prose (REVIEW.md D9). Under the pointer and pressed a link
 	 * turns red alone (the base stylesheet's plain-link rules, with --so-surface-link-hover above). */
 	:where(.footer__inner) :global(.footer__link:where([aria-current='page'])) {
+		color: inherit;
 		font-weight: var(--so-text-eyebrow-weight);
 	}
 
@@ -340,7 +349,7 @@
 		margin-block: var(--so-space-2xl) calc((1cap - var(--footer-row)) / 2);
 		padding-block-start: calc(var(--so-space-xl) + (1cap - var(--footer-row)) / 2);
 		border-block-start: var(--footer-rule);
-		color: color-mix(in srgb, currentColor 76%, var(--footer-ground));
+		color: var(--footer-quiet);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -388,13 +397,10 @@
 	/* Desktop: the colophon on the site grid across the whole container (REVIEW.md D3, D18): four equal tracks the
 	 * grid's gutter apart, which on its twelve columns are four spans of three. The name and tagline take the first and
 	 * the index groups one each of the others, wrapping under them past three; the small print runs across all four. */
-	/* Compact rows only where no pointer is coarse: a touch-capable desktop keeps the 44 px rows. */
-	@media (min-width: 1024px) and (pointer: fine) and (not (any-pointer: coarse)) {
-		.footer {
-			--footer-row: max(24px, var(--so-space-xl));
-		}
-	}
 	@media (min-width: 1024px) {
+		.footer:where(:not(.footer--layout-minimal)) {
+			--footer-pitch: var(--so-space-2xl);
+		}
 		.footer__inner:where(:not(.footer--layout-minimal *)) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -411,6 +417,10 @@
 		}
 		:where(.footer__list) :global(.footer__link) {
 			overflow-wrap: break-word;
+		}
+		/* A last policy shorter than its 44 px target still ends on the page's edge. */
+		:where(.footer__legal > li:last-child) :global(.footer__link) {
+			text-align: end;
 		}
 	}
 
