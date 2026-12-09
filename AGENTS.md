@@ -153,7 +153,7 @@ node scripts/shoot-showcase.mjs <dir>  # every page of the built showcase at 360
 npm run foundations -- --theme <id>    # a theme's foundations sheet: tokens, contrast, type, core actions on each ground
 npm run new-theme -- <id> "<Name>"     # a new theme, in progress, registered in themes/index.ts
 npm run new-component -- <theme> <componentId>   # a component stub in a theme
-npm run sopack                         # every published theme's signed .sopack and catalogue screenshots, in dist/sopack/
+npm run sopack                         # every published theme's signed .sopack, kit covers and release record, in dist/sopack/
 npm run sopack -- --only foundation --reproducible   # one of them, built twice and compared
 npm run typecheck
 npm test
@@ -210,9 +210,16 @@ to everything above, and `npm run sopack` (scripts/sopack.ts) builds what the ca
   (`pack.sig`, the Builder's `npm run pack:sopack` format) and packed, then installed back through the Builder's
   installed-theme path, which takes a release with Svelte code of its own only when a key it trusts signed it; and
   `<id>-<version>.sopack.sha256`;
-- `screenshots/`: its catalogue screenshots, the home page of its default site kit at 1280×800 and 390×844;
+- `covers/`: the covers of its site kits' pages (at 1280×800 and 390×844), as the release draws them and copied out of
+  the archive, which the catalogue shows before the theme is downloaded;
 - `release.json`: the archive's size and SHA-256, the manifest digest a project pins, the key it was signed with,
-  `publishable`, the commits it was built from, and each screenshot's size, SHA-256 and alt text.
+  `publishable`, the commits it was built from, and `offers`, what the release offers as the Builder's catalogue index
+  lists it (`CatalogueOffers`, with each cover's `file` where the index has its URL): each site kit (ID, name,
+  description, site types, tags, pages, Home, style variation, whether it has sample pictures), the default kit, each
+  style variation with its swatches, the fonts, and each cover (kit, page, viewport, file, size, SHA-256, width, height,
+  alt text). It is read from the signed `pack.json` and the archive's own cover files (`shared/release-offers.ts`), and
+  put through the Builder's index parser before it is written. A published theme needs a site kit, every kit a site type
+  and a Home page, and every Home page both covers.
 
 A published theme's release can attest components as rendering the same without JavaScript, which a Builder honours
 from a SiteOrigin-signed release by serving a page built only from them as plain HTML (`shared/static-html.ts`).

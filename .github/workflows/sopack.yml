@@ -1,7 +1,7 @@
 name: Sopack
 
 # Every published theme (PUBLISHED_THEMES, themes/index.ts: Foundation, and every finished theme) built into the signed
-# `.sopack` the catalogue offers, with its catalogue screenshots (`npm run sopack`, scripts/sopack.ts): built twice from
+# `.sopack` the catalogue offers, with its kits' covers and release record (`npm run sopack`, scripts/sopack.ts): built twice from
 # empty caches, and failed unless the two archives are the same bytes, each installed back under its own ID through the
 # pinned Builder's installed-theme path, which takes a release with code of its own only when it is signed.
 #
@@ -11,7 +11,7 @@ name: Sopack
 # environment, not this file, is what guards the key: it allows `develop` alone (siteorigin/builder#4978), since any
 # branch's copy of this file could name it. It has no required reviewer, so a release signs as soon as its build passes:
 # what reaches `develop` is what gets signed. It runs on a manual dispatch of
-# `develop` with `production` ticked, after `release-build` has built the releases and screenshots in a job of its own;
+# `develop` with `production` ticked, after `release-build` has built the releases and their covers in a job of its own;
 # the key reaches only its signing step, which runs no browser. Given a key the pinned Builder does not trust under that
 # ID, it fails.
 on:
