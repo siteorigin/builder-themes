@@ -36,7 +36,8 @@ if grep -q -- '--key-id "$SOPACK_RELEASE_KEY_ID"' <<<"$wf"; then ok "sopack.yml 
 
 # The environment's guard. Its setup is not this skill's to change: a failure here is reported, never fixed.
 rules=$(gh api "repos/$repo/environments/theme-release" --jq '[.protection_rules[].type] | join(",")' 2>/dev/null) || rules=""
-case ",$rules," in *,required_reviewers,*) ok "theme-release requires a reviewer" ;; *) bad "theme-release has no required reviewer (rules: ${rules:-none}): do not release" ;; esac
+# No reviewer by design: the signing job runs once the build passes, and develop alone may reach the key (below).
+case ",$rules," in *,required_reviewers,*) ok "theme-release requires a reviewer: the signing job will wait for approval" ;; *) ok "theme-release signs without waiting for a reviewer" ;; esac
 branches=$(gh api "repos/$repo/environments/theme-release/deployment-branch-policies" --jq '[.branch_policies[] | .type + ":" + .name] | join(",")' 2>/dev/null) || branches=""
 [ "$branches" = "branch:develop" ] && ok "theme-release allows develop alone" || bad "theme-release's branch policy is '${branches:-none}', not develop alone: do not release"
 
@@ -57,7 +58,7 @@ printf '%s\n' "$key_id" >"$out/key-id"
 count=$(jq '.themes | length' <<<"$published")
 [ "$count" -gt 0 ] && ok "published themes: $(jq -r '[.themes[] | .id + "@" + .version] | join(", ")' <<<"$published")" || bad "no published theme"
 
-# Runs already going: two release runs at once would race for the reviewer and the artifacts.
+# Runs already going: two release runs at once would race for the artifacts.
 active=$(gh run list -R "$repo" --workflow sopack.yml --event workflow_dispatch --limit 20 --json databaseId,status --jq '[.[] | select(.status != "completed") | .databaseId | tostring] | join(", ")' 2>/dev/null)
 [ -z "$active" ] && ok "no release run in progress" || bad "release runs already in progress: $active (finish them, or /release --resume <run-id>)"
 

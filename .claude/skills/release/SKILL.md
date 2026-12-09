@@ -1,13 +1,13 @@
 ---
 name: release
-description: Release the published themes. Checks everything a release run needs (the commit, the theme-release environment, the key ID the pinned Builder trusts, versions against the live catalogue), runs the full checks on develop's head, dispatches the Sopack workflow's production run, waits for its reviewer and its signing job, and verifies the signed releases it produces. Use when the user wants to release, ship or publish the themes, or to resume or check a release run.
+description: Release the published themes. Checks everything a release run needs (the commit, the theme-release environment, the key ID the pinned Builder trusts, versions against the live catalogue), runs the full checks on develop's head, dispatches the Sopack workflow's production run, waits for its signing job, and verifies the signed releases it produces. Use when the user wants to release, ship or publish the themes, or to resume or check a release run.
 ---
 
 # /release
 
 Takes `develop`'s head to signed theme releases. It checks what can be checked first, here, so the run on GitHub fails
-only where something has changed underneath it, then dispatches the run, waits for the people who have to approve it,
-and checks what it signed.
+only where something has changed underneath it, then dispatches the run, waits for it to sign, and checks what it
+signed.
 
 ```
 /release                     the whole release
@@ -23,7 +23,7 @@ The Sopack workflow's production run (`gh workflow run sopack.yml --ref develop 
 theme in `PUBLISHED_THEMES` at the version its `pack.ts` gives; it takes no per-theme input. Its jobs:
 
 1. `release-build` builds each release twice from empty caches and its catalogue screenshots, unsigned.
-2. `release-key` runs in the `theme-release` environment. **It waits for that environment's required reviewer**, then
+2. `release-key` runs in the `theme-release` environment, which needs no approval: once `release-build` passes, it
    signs with `SOPACK_RELEASE_KEY` under the environment's `SOPACK_RELEASE_KEY_ID` and uploads `sopack-release`: each
    theme's `.sopack`, its `.sha256`, `release.json` and screenshots.
 
@@ -35,8 +35,10 @@ they land, their workflow is dispatched after step 5 below, and this file is upd
 
 - **Never read, print or log a secret.** The environments' variables (key IDs, `CATALOGUE_BASE_URL`, `R2_BUCKET`) are
   fine to read; their secrets are not, and nothing here needs them.
-- **Never approve the deployment.** The `theme-release` reviewer is the human check on every release: the skill tells
-  the user the run is waiting and links it, and never calls the pending-deployments API, whoever is signed in.
+- **No approval step, and never stand in for one.** `theme-release` has no required reviewer: what reaches `develop`,
+  through reviewed pull requests, is what gets signed, and the environment's `develop`-only branch policy is the
+  guard. If a reviewer is ever required again, the skill tells the user the run is waiting and links it, and never
+  calls the pending-deployments API itself.
 - **Never change the release setup**: no secrets, environments, variables, protection rules or R2 objects. A preflight
   failure there is reported, not fixed.
 - **Never fix anything on `develop` to get a release through.** A failing check stops the release; the fix goes through
@@ -57,9 +59,9 @@ Read-only. It checks, each on a line of its own:
   not, and the user asked for a release from develop: `git switch develop && git pull --ff-only && npm run setup`,
   then run it again; never discard someone's changes to get there);
 - `sopack.yml` on develop takes `production` and signs with `--key-id "$SOPACK_RELEASE_KEY_ID"`;
-- `theme-release` requires a reviewer and allows `develop` alone;
+- `theme-release` allows `develop` alone (and whether it requires a reviewer, which it does not by design);
 - the pinned Builder's `TRUSTED_PACK_KEYS` has the environment's `SOPACK_RELEASE_KEY_ID`, or the signing step would
-  fail after the whole build and the reviewer's approval;
+  fail after the whole build;
 - no release run is already going (`--resume` it instead);
 - no published theme's version is already in the live catalogue index. A theme that changed since its last release
   needs a new version (`version` in `themes/<id>/pack.ts`), through a pull request: ask the user what the new version
@@ -73,7 +75,7 @@ each.
 
 A release is a stabilization point, so the whole suite runs, not a selection: what CI's `Check` runs, and what the
 Sopack workflow's test-key job runs, which catches a static-HTML baseline out of date or a release that does not build
-the same bytes twice before the reviewer is asked.
+the same bytes twice before anything is signed.
 
 ```bash
 npm run typecheck
@@ -119,15 +121,15 @@ bash .claude/skills/release/scripts/wait-run.sh "$(cat .tmp/release/run)"     # 
 
 It polls until someone has to act, and its last line and exit code say which:
 
-- **2, waiting.** `release-build` passed and `release-key` waits for the `theme-release` reviewer. Tell the user, with
-  the run's link, that it needs their approval (or the reviewer's) in GitHub, and run the wait again. If no one has
+- **2, waiting.** `release-key` waits for a `theme-release` reviewer, which only happens if one has been required
+  again. Tell the user, with the run's link, that it needs their approval in GitHub, and run the wait again. If no one has
   approved after an hour, end the turn saying where the run stands and that `/release --resume <run-id>` picks it up.
   The build artifact is kept 30 days; past that, the run must be dispatched again.
 - **3, still running.** Run the wait again. `release-build` takes up to half an hour.
 - **1, failed.** Read why: `gh run view <run-id> -R siteorigin/builder-themes --log-failed | tail -120`. Report the job,
   the step and the lines that say why. "trusts no key" means the pinned Builder does not trust the environment's key ID
   (preflight should have caught it: say what changed). "Only develop is signed" means the run was not on develop. A
-  rejected deployment means the reviewer refused it: report that, and stop.
+  rejected deployment means a reviewer refused it: report that, and stop.
 - **0, success.** Go on.
 
 ## 5. Verify what was signed
@@ -146,7 +148,7 @@ published: report it.
 
 ## 6. Report
 
-- the run's URL, the commit, and who approved it if the run shows it;
+- the run's URL and the commit;
 - per theme: ID, version, archive name, size, SHA-256, manifest digest and key ID, from `verify.mjs`;
 - where the signed files are (`.tmp/release/<run-id>/`, and the run's `sopack-release` artifact);
 - that the catalogue publish (#95, #96) is not built yet, so nothing is in the catalogue, until this file says
