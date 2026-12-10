@@ -119,7 +119,7 @@
           "aspectRatio": "1/1"
         }
       },
-      "content": {
+      "body": {
         "base": {
           "maxWidth": "26rem"
         }

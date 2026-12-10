@@ -59,6 +59,8 @@ export interface PartPlace {
 
 const GAPS = ['gap', 'rowGap', 'columnGap'];
 const SPANS = ['columnSpan', 'columnStart'];
+/** The width controls a split's side never offers: the canvas measures its edges to place the divider. */
+const SPLIT_WIDTHS = ['width', 'minWidth', 'maxWidth'];
 
 /** The part IDs an expression names as `so_o?.<id>` (not `so_oi`, which repeats a part already named). */
 function hooksIn(node: unknown, out: string[] = []): string[] {
@@ -195,6 +197,8 @@ export function styleControlProblems(def: StyleControlsSubject): string[] {
   for (const [partId, part] of Object.entries(def.parts)) {
     const controls = part.styleControls ?? [];
     const gaps = controls.filter((c) => GAPS.includes(c));
+    if (gaps.length && places.some((p) => p.part === partId && !p.helper && !p.classes.length))
+      problems.push(`${partId} declares ${gaps.join(', ')}, and an element it hooks has no class of its own, so nothing shows it is laid out as flex or grid.`);
     for (const place of gaps.length ? own(partId) : []) {
       const decls = declarationsOn(sheet, place.classes);
       if (!decls.some((d) => d.property === 'display' && /^(inline-)?(flex|grid)$/.test(d.value)))
@@ -233,6 +237,9 @@ export function styleControlProblems(def: StyleControlsSubject): string[] {
         if (place.parent !== handle.part) problems.push(`The split "${handle.label}" names ${partId}, whose nearest part around it is ${place.parent ?? 'none'}, not ${handle.part}.`);
       const spans = (def.parts[partId]?.styleControls ?? []).filter((c) => SPANS.includes(c));
       if (spans.length) problems.push(`The split "${handle.label}" names ${partId}, which declares ${spans.join(' and ')} of its own.`);
+      // The canvas places the divider from the two sides' edges: each fills its share, and a width goes on what it holds.
+      const widths = (def.parts[partId]?.styleControls ?? []).filter((c) => SPLIT_WIDTHS.includes(c));
+      if (widths.length) problems.push(`The split "${handle.label}" names ${partId}, which declares ${widths.join(' and ')}: a side fills its share, and a width goes on what it holds.`);
     }
     if (!def.parts[handle.part]?.variables?.[handle.variable]) problems.push(`The split "${handle.label}" binds ${handle.variable}, which ${handle.part} does not declare.`);
   }

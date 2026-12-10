@@ -325,6 +325,13 @@
 				"maxWidth"
 			]
 		},
+		"body": {
+			"nodeId": "body",
+			"label": "Figures and note",
+			"styleControls": [
+				"gap"
+			]
+		},
 		"grid": {
 			"nodeId": "grid",
 			"label": "Grid",
@@ -381,7 +388,7 @@
 			"variable": "--stats-split",
 			"between": [
 				"intro",
-				"grid"
+				"body"
 			],
 			"of": 12
 		}

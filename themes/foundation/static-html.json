@@ -36,8 +36,8 @@
 	},
 	"content.schedule": {
 		"check": "static",
-		"shipped": "02047a377c0d40c3fabb4617e6b259d67e2a9012ddc8c8a4ff302919f99c33f3",
-		"unmarked": "29ee7add920371f2c648bc91d306ef33970a4383a154914bea83b1edf355b312"
+		"shipped": "b5be305d57df2bf9976d4b21193a2cf8c84d6f3d9b6b7cd8c5f059913ef0f16e",
+		"unmarked": "28da064f46aa3ea0e75ca94d030110f6defffa2886094e8efe87fa55cb3e5a55"
 	},
 	"features.grid": {
 		"check": "static",
@@ -56,8 +56,8 @@
 	},
 	"stats.row": {
 		"check": "static",
-		"shipped": "fb14424b82eae7472864f63036df640ec82197b7925eb660d2ef52f11908fa6c",
-		"unmarked": "e7086a3607798724685da80a44d7ee8ab0fac5348196836c5685c68c5cca1793"
+		"shipped": "320048f0ce77307d4a9b82baa98a983ff0c402ec6a680805cec6f13f761fec2e",
+		"unmarked": "3abd290104e6e92216a05b773be0dd7ee146c0d507b68e5b29cd0e44bea42214"
 	},
 	"testimonials.grid": {
 		"check": "static",
@@ -176,8 +176,8 @@
 	},
 	"shell.header": {
 		"check": "header",
-		"shipped": "60694149908455d22952741d42bf22c43eb516e8b69640b0a986918c01486b7e",
-		"unmarked": "8f6c644b95cd833121e089f88460c5f1f3129186d4cd49c4e4352f7564ca39c0"
+		"shipped": "1ffab711647f47e0a02580d3628b7fbb1dc50b812afc73f9709bb3659af11a78",
+		"unmarked": "55efb8a2c69e945c35ab67140357da3e06fd1b7112f73d108b94ef159198181e"
 	},
 	"logos.strip": {
 		"check": "ticker",

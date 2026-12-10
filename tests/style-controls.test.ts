@@ -61,6 +61,11 @@ describe('the check', () => {
     expect(styleControlProblems(subject('demo', css('.demo__inner { display: flex; } .demo__grid { display: grid; }'), parts))).toEqual([]);
     expect(styleControlProblems(subject('demo', css('.demo__grid { display: grid; }'), parts))).toEqual(['container declares gap, and .demo__inner is never laid out as flex or grid.']);
     expect(styleControlProblems(subject('demo', css('.demo__inner { display: block; } .demo__grid { display: grid; }'), parts))).toEqual(['container declares gap, and .demo__inner is never laid out as flex or grid.']);
+    // A hook with no class of its own beside it: nothing can show the element is laid out.
+    const bare = `<script>let { so_o } = $props();</script>\n<section class={['demo', so_o?.root]}><div class={so_o?.stack}><p></p><p></p></div></section>\n<style>.demo { display: grid; }</style>`;
+    expect(styleControlProblems(subject('demo', bare, { root: {}, stack: { styleControls: ['gap'] } }))).toEqual([
+      'stack declares gap, and an element it hooks has no class of its own, so nothing shows it is laid out as flex or grid.'
+    ]);
     // Only a rule that selects the element by its own class lays it out: not one that selects something inside it.
     expect(styleControlProblems(subject('demo', css('.demo__inner :where(.demo__copy) { display: flex; } .demo__grid { display: grid; }'), parts))).toEqual([
       'container declares gap, and .demo__inner is never laid out as flex or grid.'
@@ -127,9 +132,15 @@ describe('the check', () => {
     expect(styleControlProblems(subject('demo', css, { ...parts, figure: { styleControls: ['columnSpan'] } }, split(['content', 'figure'])))).toEqual([
       'The split "Copy and picture" names figure, which declares columnSpan of its own.'
     ]);
-    expect(styleControlProblems(subject('demo', css, { ...parts, content: { styleControls: ['maxWidth', 'columnStart'] } }, split(['content', 'figure'])))).toEqual([
+    expect(styleControlProblems(subject('demo', css, { ...parts, content: { styleControls: ['gap', 'columnStart'] } }, split(['content', 'figure'])))).toEqual([
+      'content declares gap, and .demo__copy is never laid out as flex or grid.',
       'The split "Copy and picture" names content, which declares columnStart of its own.'
     ]);
+    // Each side fills its share, since the canvas places the divider from their edges.
+    for (const width of ['width', 'minWidth', 'maxWidth'])
+      expect(styleControlProblems(subject('demo', css, { ...parts, figure: { styleControls: [width, 'aspectRatio'] } }, split(['content', 'figure']))), width).toEqual([
+        `The split "Copy and picture" names figure, which declares ${width}: a side fills its share, and a width goes on what it holds.`
+      ]);
     expect(styleControlProblems(subject('demo', css, { ...parts, aside: {} }, split(['content', 'aside'])))).toEqual(['The split "Copy and picture" names aside, which the markup never shows.']);
     // Only a split is held to this.
     expect(styleControlProblems(subject('demo', css, parts, [{ ...split(['content', 'grid'])[0], kind: 'edge' }]))).toEqual([]);

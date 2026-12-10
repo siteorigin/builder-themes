@@ -41,7 +41,7 @@
 			</div>
 		{/if}
 		{#if has(items) || has(note)}
-			<div class="stats__body">
+			<div class={['stats__body', so_o?.body]}>
 				{#if has(items)}
 					<dl class={['stats__grid', so_o?.grid]}>
 						{#each items as item (item.id)}

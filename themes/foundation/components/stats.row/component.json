@@ -193,78 +193,85 @@
 						},
 						{
 							"kind": "element",
-							"id": "grid",
-							"tag": "dl",
+							"id": "body",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "repeat",
-									"id": "md-items",
-									"list": "items",
+									"kind": "element",
+									"id": "grid",
+									"tag": "dl",
 									"children": [
 										{
-											"kind": "element",
-											"id": "figure",
-											"tag": "div",
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
 											"children": [
 												{
 													"kind": "element",
-													"id": "label",
-													"tag": "dt",
+													"id": "figure",
+													"tag": "div",
 													"children": [
 														{
-															"kind": "text",
-															"id": "md-label",
-															"tag": "span",
-															"text": {
-																"$item": "label"
-															}
-														}
-													]
-												},
-												{
-													"kind": "element",
-													"id": "md-value-row",
-													"tag": "dd",
-													"children": [
+															"kind": "element",
+															"id": "label",
+															"tag": "dt",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-label",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	}
+																}
+															]
+														},
 														{
-															"kind": "text",
-															"id": "value",
-															"tag": "span",
-															"text": {
-																"$item": "value"
-															}
+															"kind": "element",
+															"id": "md-value-row",
+															"tag": "dd",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "value",
+																	"tag": "span",
+																	"text": {
+																		"$item": "value"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-unit",
+																	"tag": "span",
+																	"text": {
+																		"$item": "unit"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",
-															"id": "md-unit",
-															"tag": "span",
+															"id": "md-context",
+															"tag": "dd",
 															"text": {
-																"$item": "unit"
+																"$item": "context"
 															}
 														}
 													]
-												},
-												{
-													"kind": "text",
-													"id": "md-context",
-													"tag": "dd",
-													"text": {
-														"$item": "context"
-													}
 												}
 											]
 										}
 									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									}
 								}
 							]
-						},
-						{
-							"kind": "text",
-							"id": "note",
-							"tag": "p",
-							"text": {
-								"$prop": "note"
-							}
 						}
 					]
 				}
@@ -339,6 +346,13 @@
 				"maxWidth"
 			]
 		},
+		"body": {
+			"nodeId": "body",
+			"label": "Figures and note",
+			"styleControls": [
+				"gap"
+			]
+		},
 		"grid": {
 			"nodeId": "grid",
 			"label": "Grid",
@@ -395,7 +409,7 @@
 			"variable": "--stats-split",
 			"between": [
 				"intro",
-				"grid"
+				"body"
 			],
 			"of": 12
 		}

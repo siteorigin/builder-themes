@@ -78,8 +78,7 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline",
-				"maxWidth"
+				"paddingInline"
 			]
 		},
 		"secondary": {
@@ -92,8 +91,7 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline",
-				"maxWidth"
+				"paddingInline"
 			]
 		}
 	},

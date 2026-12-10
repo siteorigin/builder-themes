@@ -315,8 +315,16 @@
       ],
       "note": "Sample figures for a fictional clinic, from its booking system."
     },
-    "variants": {"layout": "split"},
-    "overrides": {"container": {"base": {"--stats-split": 3}}}
+    "variants": {
+      "layout": "split"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "--stats-split": 3
+        }
+      }
+    }
   },
   "split-most": {
     "props": {
@@ -351,7 +359,27 @@
       ],
       "note": "Sample figures for a fictional clinic, from its booking system."
     },
-    "variants": {"layout": "split"},
-    "overrides": {"container": {"base": {"--stats-split": 6}}}
+    "variants": {
+      "layout": "split"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "--stats-split": 6
+        }
+      }
+    }
+  },
+  "split-heading-note": {
+    "props": {
+      "eyebrow": "Riverside Physiotherapy",
+      "heading": "How quickly you will be seen",
+      "lead": "Waiting times we publish every quarter, so you can plan around them.",
+      "items": [],
+      "note": "Waiting times for the coming quarter are published in the first week of July."
+    },
+    "variants": {
+      "layout": "split"
+    }
   }
 }

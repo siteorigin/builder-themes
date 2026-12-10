@@ -292,7 +292,7 @@
 			"nodeId": "layout",
 			"label": "Steps and picture",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			],
 			"variables": {
 				"--tour-split": {

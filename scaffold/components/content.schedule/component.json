@@ -194,18 +194,32 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "primary",
-					"when": {
-						"$prop": "actionLabel"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "md-body",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						}
+					]
 				}
 			]
 		}
@@ -252,14 +266,6 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
-		},
-		"list": {
-			"nodeId": "list",
-			"label": "Schedule",
-			"styleControls": [
-				"maxWidth",
-				"gap"
 			]
 		},
 		"day": {

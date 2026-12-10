@@ -305,10 +305,10 @@ them on the canvas:
   right to left. A layout that puts the other part first moves `between[0]`'s columns in CSS, never the declaration.
 - **`between` are two parts the variable's part lays out**: the variable's part is the nearest part above each in the
   markup, neither is `root` or a part repeated for each item of a list, and neither declares `columnSpan` or
-  `columnStart`. Each fills the box its share gives it (a reading measure goes on what is inside it), since the
-  canvas places the divider from their edges: off the site grid, where the divider reads the share from those edges
-  rather than snapping to grid lines, neither side offers `maxWidth`. A variable with no handle (one share for every row of a list, say) is
-  still offered in the Inspector.
+  `columnStart`. Each fills the box its share gives it, since the canvas places the divider from their edges: neither
+  offers `width`, `minWidth` or `maxWidth`, and a reading measure goes on a part inside it (a heading, the text, an
+  inner column). A variable with no handle (one share for every row of a list, say) is still offered in the
+  Inspector.
 - **On the site grid**, scale the share of twelve to the site's column count and round it once to whole columns,
   never all of them, so the named part keeps its columns on either side, as every Foundation split on the grid does:
 
@@ -332,10 +332,10 @@ them on the canvas:
 ```
 
 A split that is not on the site grid (a heading rail beside its text, a picture beside a card's text) divides what its
-gap leaves: as a flex row of two, `flex: var(--faq-split) 1 0` and `flex: calc(12 - var(--faq-split)) 1 0`, which keeps
-the owner's gap working and mirrors by reordering, each part keeping its share; or, where a grid must keep a column for a missing first part, a first track of
-`calc((100% - <gap>) * var(--text-split) / 12)` beside `minmax(0, 1fr)`, its column gap the layout's own (offer
-`rowGap` there, not `gap`). A default that is a whole number of twelfths renders exactly as the fractions it replaces.
+gap leaves: as a flex row of two, `flex: var(--faq-split) 1 0` and `flex: calc(12 - var(--faq-split)) 1 0`, which
+mirrors by reordering, each part keeping its share; or, where a grid must keep a column for a missing first part, a
+first track of `calc((100% - <gap>) * var(--text-split) / 12)` beside `minmax(0, 1fr)`. Either way the gap across the
+split is the layout's own: the part offers `rowGap` (the space between the two stacked), never `gap` or `columnGap`. A default that is a whole number of twelfths renders exactly as the fractions it replaces.
 
 The divider shows only where the two sit side by side; stacked, the value waits for the next width that sets them
 beside each other. Review fixtures set it through `overrides` (`{ "container": { "base": { "--hero-split": 8 } } }`),

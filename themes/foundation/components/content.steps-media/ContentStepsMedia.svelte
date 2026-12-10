@@ -299,8 +299,8 @@
 	}
 
 	/* From tablet the picture sits beside the steps and stays in view while they scroll past, the steps taking their
-	   share of twelve (half by default) and the picture the rest. A row of two, so the shares divide what the gap
-	   leaves, whatever gap the owner sets. */
+	   share of twelve (half by default) and the picture the rest. A row of two, the shares dividing what the gap leaves;
+	   the gap between them is the layout's own, so the owner spaces the stacked steps and picture only. */
 	@media screen and (min-width: 768px) {
 		.tour__layout {
 			display: flex;

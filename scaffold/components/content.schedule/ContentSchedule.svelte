@@ -67,7 +67,7 @@
 			</div>
 		{/if}
 		{#if has(days) || has(actionLabel)}
-			<div class={['schedule__body', so_o?.list]}>
+			<div class="schedule__body">
 				{#each days as day (day.id)}
 					<div class="schedule__day">
 						{#if has(day.label)}

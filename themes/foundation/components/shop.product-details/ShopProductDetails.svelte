@@ -123,8 +123,8 @@
 		font-size: var(--so-text-lead-size);
 	}
 	/* From tablet the split layout sets the gallery beside the details, the gallery taking its share of twelve (half by
-	   default) and the details the rest: a row of two, so the shares divide what the gap leaves, whatever gap the owner
-	   sets. */
+	   default) and the details the rest: a row of two, the shares dividing what the gap leaves. The gap between them is
+	   the layout's own, so the owner spaces the stacked columns only. */
 	@media (min-width: 768px) {
 		:where(.product-details--layout-split) .product-details__columns {
 			display: flex;

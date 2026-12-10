@@ -337,7 +337,6 @@
 			"nodeId": "title",
 			"label": "Heading group",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -345,7 +344,6 @@
 			"nodeId": "copy",
 			"label": "Copy and buttons",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},

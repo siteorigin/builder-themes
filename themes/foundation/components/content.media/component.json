@@ -332,9 +332,7 @@
 		"content": {
 			"nodeId": "content",
 			"label": "Copy column",
-			"styleControls": [
-				"maxWidth"
-			]
+			"styleControls": []
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -388,8 +386,7 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline",
-				"maxWidth"
+				"paddingInline"
 			]
 		},
 		"media": {

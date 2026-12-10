@@ -275,7 +275,6 @@
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
-				"maxWidth",
 				"gap",
 				"align"
 			]
@@ -357,8 +356,6 @@
 			"nodeId": "figure",
 			"label": "Image container",
 			"styleControls": [
-				"width",
-				"maxWidth",
 				"height",
 				"aspectRatio"
 			]

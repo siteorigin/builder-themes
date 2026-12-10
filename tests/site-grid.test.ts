@@ -254,8 +254,12 @@ describe("Foundation's splits on the site grid", () => {
       for (const axis of ['proportions', 'ratio']) expect(Object.keys(component(id).variantAxes ?? {}), `${id} ${axis}`).not.toContain(axis);
       expect(style(id), id).toMatch(new RegExp(`\\{ ${variable}: ${value};`));
     }
-    for (const part of ['content', 'frame']) expect(controls('content.media', part), part).toContain('maxWidth');
-    for (const part of ['primary', 'secondary']) expect(controls('layout.split', part), part).toContain('maxWidth');
+    // Each side of a split fills its share, so the divider the canvas draws between them stands on the line it sets:
+    // a width goes on what a side holds.
+    for (const id of [...Object.keys(defaults), 'hero.split', 'hero.screenshot', 'layout.split', 'content.media'])
+      for (const handle of component(id).handles ?? [])
+        for (const side of handle.between) expect(controls(id, side), `${id} ${side}`).not.toEqual(expect.arrayContaining([expect.stringMatching(/^(width|minWidth|maxWidth)$/)]));
+    expect(controls('content.media', 'body')).toContain('maxWidth');
     expect(controls('content.media', 'media')).toContain('aspectRatio');
     expect(component('content.media').source).toContain("class={['media__content', so_o?.content]}");
     expect(component('content.media').source).toContain("class={['media__frame', so_o?.frame]}");

@@ -40,21 +40,25 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['stats__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
-			<dl class={['stats__grid', so_o?.grid]}>
-				{#each items as item (item.id)}
-					<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
-						<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-						<dd>
-							<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
-							{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
-						</dd>
-						{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
-					</div>
-				{/each}
-			</dl>
+		{#if has(items) || has(note)}
+			<div class={['stats__body', so_o?.body]}>
+				{#if has(items)}
+					<dl class={['stats__grid', so_o?.grid]}>
+						{#each items as item (item.id)}
+							<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
+								<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+								<dd>
+									<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
+									{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
+								</dd>
+								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
+							</div>
+						{/each}
+					</dl>
+				{/if}
+				{#if has(note)}<p data-so-text={so_text?.('note')} class={['stats__note', so_o?.note]}>{note}</p>{/if}
+			</div>
 		{/if}
-		{#if has(note)}<p data-so-text={so_text?.('note')} class={['stats__note', so_o?.note]}>{note}</p>{/if}
 	</div>
 </section>
 
@@ -78,7 +82,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	/*
-	 * The Container's split, in the split layout: how many of twelve columns the heading takes beside the figures.
+	 * The Container's split, in the split layout: how many of twelve columns the heading takes beside the figures and note.
 	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
 	 */
 	:where(.stats__inner) {
@@ -92,7 +96,7 @@
 			flex: var(--stats-split) 1 0;
 			min-width: 0;
 		}
-		:where(.stats--layout-split .stats__inner > .stats__grid) {
+		:where(.stats--layout-split .stats__inner > .stats__body) {
 			flex: calc(12 - var(--stats-split)) 1 0;
 			min-width: 0;
 		}
