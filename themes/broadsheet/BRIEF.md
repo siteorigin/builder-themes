@@ -51,7 +51,7 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
   used for the footer and one band per page at most. A page is at least 95 per cent ink and paper.
 - **Surfaces:** space first, then vertical rules. A vertical column rule (one pixel, ink at 20 per cent) parts two
   columns of running text; that is the theme's signature boundary, and it appears only where text sits beside text.
-  Horizontal rules are rare and always hairlines: one under the masthead's navigation, one under a table's head, one
+  Horizontal rules are rare and always hairlines: one under the masthead's navigation, one under a table's head, between its rows and over its total (`REVIEW.md` D38), one
   between rows of a compact index that has no standfirsts, one between steps that open (`REVIEW.md` D34). Space separates everything else. No heavy rules, no
   cards, no tinted boxes. The desktop dropdown is the one floating surface and carries the one faint layered shadow;
   the phone menu is opaque and in flow.
@@ -158,7 +158,8 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   group label, space at the end. `pricing.menu` is a list of rates grouped by kind, each a start-aligned line with the name and the price
   together, the billing period and terms beneath. Foundation lifts the recommended plan and keeps prices on an end
   edge.
-- `data`: `data.table` is a plain newspaper table: a hairline under the head, groups marked by extra space and a label,
+- `data`: `data.table` is a plain newspaper table: full-ink lines under the head and over the total, hairlines between the
+  rows (`REVIEW.md` D38), groups marked by extra space and a label,
   figures in tabular Libre Franklin, the source line under it after a space. Foundation's table uses cell hairlines.
 - `faq`: an interview: questions in Newsreader semibold, each opening with a small-caps "Q" hanging in the start
   margin, the answer in text size beneath, each pair spaced as a unit. Foundation puts the heading in a rail beside a

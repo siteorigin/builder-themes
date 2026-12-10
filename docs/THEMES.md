@@ -63,7 +63,7 @@ Planned. Bundled, MIT-0. Brief: `themes/broadsheet/BRIEF.md`.
 - **Colour:** cool off-white paper, cool ink, one masthead red for kickers and the active section, an ink dark ground
   for the footer.
 - **Surface model:** space first, then vertical column rules between columns of running text; horizontal hairlines
-  only under the masthead navigation and a table head; no cards, no heavy rules; square buttons and pictures with a
+  only under the masthead navigation, in tables and between the rows of compact lists; no cards, no heavy rules; square buttons and pictures with a
   caption line; no motion.
 - **Moves by family:**
   - `shell`: a two-tier masthead with the nameplate on its own line; a dark colophon footer with vertically divided
@@ -75,8 +75,8 @@ Planned. Bundled, MIT-0. Brief: `themes/broadsheet/BRIEF.md`.
     columns of briefs; dispatches with a grey category and a headline beside a large picture; an article on the reading measure with a drop cap, its heading centred over it; steps in ruled columns, each under a small grey "Step 1"; steps that open, parted by hairlines, beside a large picture; a heading, text and checked points beside a large picture.
   - `tabs`, `stats`, `testimonials`, `team`: small-caps section tabs; a figures ledger of rows; letters to the editor;
     a staff box.
-  - `pricing`, `data`, `faq`: a rates box in ruled columns with a red kicker on the recommended plan; plain tables with
-    one head hairline; an interview with a hanging "Q".
+  - `pricing`, `data`, `faq`: a rates box in ruled columns with a red kicker on the recommended plan; plain tables
+    with hairlines between the rows and a full-ink line over the total; an interview with a hanging "Q".
   - `blog`, `media`: an issue opened by its number and the editor's lead; an index of rows with a dateline column;
     numbered, captioned plates.
   - `cta`, `contact`, `site`, `layout`, `block`: a ruleless notice split headline-and-action; a colophon list of

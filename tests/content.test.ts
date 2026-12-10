@@ -618,6 +618,18 @@ describe("Broadsheet's article", () => {
   });
 });
 
+describe("Broadsheet's table", () => {
+  const styles = readFileSync('themes/broadsheet/components/data.table/DataTable.svelte', 'utf8').split('<style>')[1]!;
+  it('parts its rows with hairlines and its total with a full-ink line (REVIEW.md D38)', () => {
+    expect(styles).toContain('border-block-start: var(--data-table-line, 1px solid color-mix(in srgb, currentColor 20%, transparent));');
+    const total = styles.slice(styles.indexOf('tr:last-child:has(> :first-child strong):has(> :last-child strong)')).split('}')[0];
+    expect(total).toContain('--data-table-line: 1px solid currentColor;');
+  });
+  it('sets a row’s name as plain as its figures (REVIEW.md D38)', () => {
+    expect(styles).toContain('font-weight: var(--data-table-cell-weight, var(--so-text-small-weight));');
+  });
+});
+
 describe("Broadsheet's red links", () => {
   // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
   const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';

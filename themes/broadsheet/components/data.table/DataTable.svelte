@@ -1,10 +1,11 @@
 <script>
 	/**
 	 * Broadsheet's plain newspaper table: the kicker and heading on one start edge, the caption over the table in the
-	 * label face, column names in small capitals over one hairline, then the rows parted by space alone, every figure in
-	 * tabular Libre Franklin so a column of them lines up. A row with only its first cell filled is a group's label: it
-	 * takes extra space above it and the small capitals, never a rule. After a space the supporting text closes the
-	 * table as its source line, in small italic print.
+	 * label face, column names in small capitals over a full-ink line, then the rows parted by hairlines, every figure in
+	 * tabular Libre Franklin so a column of them lines up (REVIEW.md D38). A row with only its first cell filled is a
+	 * group's label: it takes extra space above it and the small capitals. A last row set in bold is the table's total: a
+	 * full-ink line over it parts it from the group above. After a space the supporting text closes the table as its
+	 * source line, in small italic print.
 	 *
 	 * The table is the site's runtime Table: each column's name is a header cell, so a screen reader announces it with
 	 * every cell below it; with row headings on, the first column names its row the same way and stays pinned at the
@@ -98,8 +99,8 @@
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
-		/* The runtime Table's cells: close rows, a gutter between columns. */
-		--so-table-cell-padding-block: var(--so-space-xs);
+		/* The runtime Table's cells: even rows, a gutter between columns. */
+		--so-table-cell-padding-block: var(--so-space-sm);
 		--so-table-cell-padding-inline: var(--so-space-lg);
 		/* Pinned row headings sit on the tone's own ground in its own ink, whichever theme's stylesheet the site loads. */
 		--so-table-pin-fill: var(--so-color-background);
@@ -189,23 +190,32 @@
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
 	}
-	/* Every cell in tabular Libre Franklin, with no rule of its own: the rows are parted by space alone. A group's
-	 * label row (below) swaps the face through the cell's own custom properties. */
+	/* Every cell in tabular Libre Franklin, a row's name as plain as its figures, under a hairline. The rows below that
+	 * differ (the first, a group's label, the total, the last) swap the line and the face through the cell's own custom
+	 * properties. */
 	/* design-lint-allow selector-weight: the runtime Table rules off every cell at its own class and scope (two classes, and it loads after the section's styles); Data table's one part is its root, so nothing a placement styles is outweighed */
 	:where(.data-table__body) :global(.so-table__cell.so-table__cell.so-table__cell) {
-		border-block-end: 0;
+		border-block-start: var(--data-table-line, 1px solid color-mix(in srgb, currentColor 20%, transparent));
+		border-block-end: var(--data-table-end-line, 0);
 		font-family: var(--data-table-cell-family, var(--so-text-small-family));
 		font-size: var(--data-table-cell-size, var(--so-text-small-size));
 		line-height: var(--data-table-cell-line-height, var(--so-text-small-line-height));
+		font-weight: var(--data-table-cell-weight, var(--so-text-small-weight));
 		letter-spacing: var(--data-table-cell-tracking, var(--so-text-small-tracking));
 		text-transform: var(--data-table-cell-transform, var(--so-text-small-transform, none));
 		font-variant-numeric: lining-nums tabular-nums;
 	}
-	/* The column names in small capitals over the table's one hairline. */
+	/* The last column ends where the lines do. */
+	/* design-lint-allow selector-weight: the runtime Table pads its cells at its own class and scope (two classes, and it loads after the section's styles); Data table's one part is its root, so nothing a placement styles is outweighed */
+	:where(.data-table__body) :global(.so-table__cell.so-table__cell.so-table__cell:where(:last-child:not(:first-child))) {
+		padding-inline-end: 0;
+	}
+	/* The column names in small capitals over a full-ink line. */
 	/* design-lint-allow selector-weight: the runtime Table sets its column names' size, weight and heavy rule at its own class and scope (two classes, and it loads after the section's styles); Data table's one part is its root, so nothing a placement styles is outweighed */
 	:where(.data-table__body) :global(.so-table__column-head.so-table__column-head.so-table__column-head) {
 		padding-block-end: var(--so-space-sm);
-		border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		border-block-start: 0;
+		border-block-end: 1px solid currentColor;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -214,13 +224,20 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		vertical-align: bottom;
 	}
-	/* The first row after the hairline stands a little clear of it. */
-	:where(.data-table__body) :global(:where(tbody > tr:first-child) > .so-table__cell) {
-		--so-table-cell-padding-block: var(--so-space-md) var(--so-space-xs);
+	/* The table closes on a hairline, unless it closes on its total. */
+	:where(.data-table__body) :global(:where(tbody > tr:last-child) > .so-table__cell) {
+		--data-table-end-line: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 	}
-	/* A group's label: a row with only its first cell filled takes extra space above it and the small capitals. */
+	/* The total: a last row whose first and last cells are in bold, under a full-ink line. */
+	:where(.data-table__body) :global(:where(tbody > tr:last-child:has(> :first-child strong):has(> :last-child strong)) > .so-table__cell) {
+		--data-table-line: 1px solid currentColor;
+		--data-table-end-line: 0;
+	}
+	/* A group's label: a row with only its first cell filled takes extra space above it and the small capitals, with no
+	 * line between it and its first row. */
 	:where(.data-table__body) :global(:where(tbody > tr:has(> :nth-child(2)):not(:has(> :not(:first-child):not(:empty)))) > .so-table__cell) {
-		--so-table-cell-padding-block: var(--so-space-2xl) var(--so-space-xs);
+		--so-table-cell-padding-block: var(--so-space-xl) var(--so-space-2xs);
+		--data-table-cell-weight: var(--so-text-eyebrow-weight);
 		--data-table-cell-family: var(--so-text-eyebrow-family);
 		--data-table-cell-size: var(--so-text-eyebrow-size);
 		--data-table-cell-line-height: var(--so-text-eyebrow-line-height);
@@ -229,7 +246,14 @@
 		vertical-align: bottom;
 	}
 	:where(.data-table__body) :global(:where(tbody > tr:first-child:has(> :nth-child(2)):not(:has(> :not(:first-child):not(:empty)))) > .so-table__cell) {
-		--so-table-cell-padding-block: var(--so-space-lg) var(--so-space-xs);
+		--so-table-cell-padding-block: var(--so-space-lg) var(--so-space-2xs);
+	}
+	:where(.data-table__body) :global(:where(tbody > tr:has(> :nth-child(2)):not(:has(> :not(:first-child):not(:empty))) + tr) > .so-table__cell) {
+		--data-table-line: 0;
+	}
+	/* The first row stands under the column names' own line. */
+	:where(.data-table__body) :global(:where(tbody > tr:first-child) > .so-table__cell) {
+		--data-table-line: 0;
 	}
 	/* The row headings take the width their names need (a group's label kept on one line), rather than the runtime's
 	 * fixed share; they stay pinned while a genuinely wide table's values scroll beneath them. */
