@@ -1,8 +1,8 @@
 <script>
 	/**
 	 * Broadsheet's section front: with Breadcrumbs on, the trail from Home in the label face; then the kicker naming the
-	 * section in red, the page title and an italic standfirst, centred on the masthead's axis from tablet width (on one
-	 * start edge on a phone), closed by space rather than a rule. The standfirst takes the reading measure whole and the
+	 * section in red, the page title and an italic standfirst, centred on the page's axis at every width (REVIEW.md D29),
+	 * closed by space rather than a rule. The standfirst takes the reading measure whole and the
 	 * title is no wider than 1.2 times it (REVIEW.md D4, D5); on its own ground the front is a band with the section's
 	 * room below its words as above them (D3).
 	 */
@@ -65,12 +65,13 @@
 <style>
 	/* A section front, closed by space rather than a rule: an inner page's lead, a section's room above and below, so
 	 * the next section on its ground follows at the ordinary section gap (REVIEW.md D1). On its own ground it is a band
-	 * with the same section room inside each edge (D3). On a phone everything shares one
-	 * start edge; from tablet width it is centred on the masthead's axis. */
+	 * with the same section room inside each edge (D3). The trail, kicker, title and standfirst are centred as one stack
+	 * at every width (D29). */
 	.intro {
 		display: flex;
 		flex-direction: column;
-		align-items: start;
+		align-items: center;
+		text-align: center;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
@@ -92,6 +93,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
+		justify-content: center;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -175,7 +177,7 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		font-style: italic;
-		text-wrap: pretty;
+		text-wrap: balance;
 	}
 
 	/* On its own ground the band's last line gives up its half-leading, so the words sit as far inside the lower edge as
@@ -184,20 +186,6 @@
 		margin-block-end: calc((1em - 1lh) / 2);
 	}
 
-	/* From tablet width the section front stands on the masthead's axis: the trail, kicker, title and standfirst
-	 * centred as one stack, the standfirst balanced on its reading measure. */
-	@media (min-width: 768px) {
-		.intro {
-			align-items: center;
-			text-align: center;
-		}
-		.intro__crumbs {
-			justify-content: center;
-		}
-		.intro__lead {
-			text-wrap: balance;
-		}
-	}
 	.intro__crumb-link:where(:active) {
 		text-decoration: underline;
 		background: color-mix(in srgb, currentColor 12%, transparent);
