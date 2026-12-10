@@ -94,15 +94,19 @@ async function releaseRun(key: SigningKey = testKey(), version = theme.version):
   const manifest = JSON.parse(readFileSync(join(built, PACK_MANIFEST), 'utf8')) as PackManifest;
   mkdirSync(join(built, 'covers'));
   for (const kit of manifest.siteKits!) {
-    kit.covers = kit.pages.flatMap((p) =>
-      (['desktop', 'phone'] as const).map((viewport) => {
-        const { width, height } = COVER_VIEWPORTS[viewport];
-        const file = coverFile(kit.id, p.key, viewport);
-        const bytes = marked(width, height, `${version}:${file}`);
-        writeFileSync(join(built, file), bytes);
-        manifest.files[file] = { size: bytes.length, sha256: sha256(bytes) };
-        return { page: p.key, viewport, file, width, height, alt: `${kit.name}: its ${p.title} page.` };
-      })
+    // The kit's own style, then each other style variation of the theme, as the Builder draws them (#5133).
+    const styles = [undefined, ...(manifest.styleVariations ?? []).map((v) => v.id).filter((id) => id !== kit.variation)];
+    kit.covers = styles.flatMap((variation) =>
+      kit.pages.flatMap((p) =>
+        (['desktop', 'phone'] as const).map((viewport) => {
+          const { width, height } = COVER_VIEWPORTS[viewport];
+          const file = coverFile(kit.id, p.key, viewport, variation);
+          const bytes = marked(width, height, `${version}:${file}`);
+          writeFileSync(join(built, file), bytes);
+          manifest.files[file] = { size: bytes.length, sha256: sha256(bytes) };
+          return { page: p.key, viewport, ...(variation ? { variation } : {}), file, width, height, alt: `${kit.name}: its ${p.title} page${variation ? `, in ${variation}` : ''}.` };
+        })
+      )
     );
   }
   const packed = await packRelease(built, theme.id, key, Buffer.from(JSON.stringify(manifest, null, '\t') + '\n'));
@@ -137,7 +141,18 @@ describe('a release entered in the index', () => {
     expect(s.release.compatibility.app).toEqual({ min: '0.1.0' });
     expect(s.release.offers.siteKits.map((k) => k.id)).toEqual(['business', 'studio', 'journal']);
     const pages = s.release.offers.siteKits.reduce((n, k) => n + k.pages.length, 0);
-    expect(s.release.offers.covers).toHaveLength(pages * 2);
+    // A desktop and a phone cover of every page, in the kit's own style (no variation) and in each other style.
+    const styles = [undefined, ...s.release.offers.styleVariations.map((v) => v.id)];
+    expect(styles).toEqual([undefined, 'night', 'terracotta', 'mono', 'harbour']);
+    expect(s.release.offers.covers).toHaveLength(pages * 2 * styles.length);
+    for (const kit of s.release.offers.siteKits)
+      for (const variation of styles)
+        for (const page of kit.pages)
+          for (const viewport of ['desktop', 'phone'])
+            expect(
+              s.release.offers.covers.filter((c) => c.kit === kit.id && c.variation === variation && c.page === page.key && c.viewport === viewport),
+              `${kit.id}/${variation}/${page.key}/${viewport}`
+            ).toHaveLength(1);
     for (const c of s.release.offers.covers) {
       expect(c.url).toBe(`${BASE}covers/${c.sha256}.webp`);
       const file = s.files.find((f) => f.key === `covers/${c.sha256}.webp`)!;
@@ -224,8 +239,8 @@ describe('the index', () => {
     const second = publish(first.read, [newer, old], [], LATER);
     expect(second.next.index.sequence).toBe(2);
     expect(second.next.added).toEqual([newer]);
-    expect(second.next.unchanged).toEqual(['foundation@0.1.0']);
-    expect(second.read.index.themes[0].releases.map((r) => r.version)).toEqual(['0.1.0', '0.2.0']);
+    expect(second.next.unchanged).toEqual([`foundation@${theme.version}`]);
+    expect(second.read.index.themes[0].releases.map((r) => r.version)).toEqual([theme.version, '0.2.0']);
     // The release already listed keeps the date it was first published.
     expect(second.read.index.themes[0].releases[0].publishedAt).toBe(first.read.index.themes[0].releases[0].publishedAt);
   });

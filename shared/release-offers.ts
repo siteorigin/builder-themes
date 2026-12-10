@@ -99,7 +99,18 @@ export function releaseOffers(manifest: PackManifest, cover: (file: string) => B
         throw new Error(`${c.file}: ${(e as Error).message}`);
       }
       if (size.width !== c.width || size.height !== c.height) throw new Error(`${c.file} is ${size.width}×${size.height}, and the release lists it as ${c.width}×${c.height}.`);
-      return { kit: kit.id, page: c.page, viewport: c.viewport, file: c.file, size: bytes.length, sha256: sum, width: c.width, height: c.height, alt: c.alt };
+      return {
+        kit: kit.id,
+        page: c.page,
+        viewport: c.viewport,
+        ...(c.variation !== undefined ? { variation: c.variation } : {}),
+        file: c.file,
+        size: bytes.length,
+        sha256: sum,
+        width: c.width,
+        height: c.height,
+        alt: c.alt
+      };
     })
   );
   return {
@@ -114,8 +125,9 @@ export function releaseOffers(manifest: PackManifest, cover: (file: string) => B
 /**
  * What the signed release in the `.sopack` at `file` offers (releaseOffers), its `pack.json` being `manifest`, with the
  * covers of its kits' pages copied out of the archive into `<out>/covers/`, each the bytes the archive holds. A theme
- * with no site kit has nothing for the catalogue to show, and a kit lacking a desktop or a phone cover of any of its pages
- * was built without all its covers (the Builder draws a kit's covers all or none): neither is listed.
+ * with no site kit has nothing for the catalogue to show, and a kit lacking a desktop or a phone cover of any of its pages,
+ * in its own style or in any other of the theme's style variations, was built without all its covers (the Builder draws a
+ * kit's covers all or none, in every style): neither is listed.
  */
 export async function archiveOffers(file: string, manifest: PackManifest, out: string): Promise<ReleaseOffers> {
   const kits = manifest.siteKits ?? [];
@@ -129,9 +141,18 @@ export async function archiveOffers(file: string, manifest: PackManifest, out: s
   await extractEntries(file, entries, root, out);
   const offers = releaseOffers(manifest, (rel) => readFileSync(join(out, rel)));
   for (const kit of offers.siteKits) {
-    for (const page of kit.pages) {
-      const lacking = (['desktop', 'phone'] as const).filter((v) => !offers.covers.some((c) => c.kit === kit.id && c.page === page.key && c.viewport === v));
-      if (lacking.length) throw new Error(`The ${kit.name} site kit (${kit.id}) has no ${lacking.join(' or ')} cover of its ${page.title} page (${page.key}): build it with its covers drawn.`);
+    // The kit's own style (no variation), then each of the theme's other style variations.
+    const styles = [undefined, ...offers.styleVariations.filter((v) => v.id !== kit.variation)];
+    for (const style of styles) {
+      for (const page of kit.pages) {
+        const lacking = (['desktop', 'phone'] as const).filter(
+          (v) => !offers.covers.some((c) => c.kit === kit.id && c.page === page.key && c.viewport === v && c.variation === style?.id)
+        );
+        if (lacking.length)
+          throw new Error(
+            `The ${kit.name} site kit (${kit.id}) has no ${lacking.join(' or ')} cover of its ${page.title} page (${page.key})${style ? ` in the ${style.name} style (${style.id})` : ''}: build it with its covers drawn.`
+          );
+      }
     }
   }
   return offers;

@@ -13,6 +13,8 @@ const release = (version: string, digest: string, status: CatalogueRelease['stat
       defaultKit: 'business',
       covers: [
         { kit: 'business', page: 'home', viewport: 'phone', url: 'https://themes.siteorigin.com/covers/p.webp', width: 390, height: 844, alt: 'phone' },
+        // In another style than the kit's own, listed first: the page still shows the kit's own.
+        { kit: 'business', page: 'home', viewport: 'desktop', variation: 'night', url: 'https://themes.siteorigin.com/covers/night.webp', width: 1280, height: 800, alt: 'Night' },
         { kit: 'business', page: 'home', viewport: 'desktop', url: `https://themes.siteorigin.com/covers/${version}.webp`, width: 1280, height: 800, alt: `Home ${version}` }
       ]
     }
@@ -48,6 +50,7 @@ describe('the catalogue home page', () => {
     expect(html).toContain('<h2>Foundation</h2>');
     expect(html).toContain('<dd>0.10.0</dd>');
     expect(html).toContain('covers/0.10.0.webp');
+    expect(html).not.toContain('covers/night.webp');
     expect(html).not.toContain('Gone');
     expect(html).not.toContain('0.11.0');
     expect(html).toContain('2026-12-09');
