@@ -551,6 +551,16 @@ describe("Broadsheet's repeated labels", () => {
   });
 });
 
+describe("Broadsheet's section tabs", () => {
+  it('mark the chosen tab with its bar alone, and repeat its name under no picture (REVIEW.md D33)', () => {
+    const [markup, styles] = readFileSync('themes/broadsheet/components/tabs.showcase/TabsShowcase.svelte', 'utf8').split('<style>');
+    expect(markup).not.toContain('<figcaption');
+    const chosen = [...styles!.matchAll(/([^{}]*)\{([^{}]*)\}/g)].filter(([, selector]) => selector!.includes("[aria-selected='true']"));
+    expect(chosen.length).toBeGreaterThan(0);
+    for (const [, , body] of chosen) expect(body).not.toMatch(/background|border|box-shadow/);
+  });
+});
+
 describe("Broadsheet's red links", () => {
   // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
   const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';

@@ -1,10 +1,10 @@
 <script>
 	/**
-	 * Broadsheet's section tabs: after the kicker, heading and italic standfirst on one start edge, the tabs are the
-	 * sections' names in small capitals on one row (wrapping only when they outgrow the page), the chosen one in full
-	 * ink on a shallow grey-paper fill (with the theme's red bar at its foot), the others muted; the focus ring is the theme's, apart from both. The panel is a
-	 * captioned figure beside text: the panel's heading, copy and action in the start column, and the picture at 3:2
-	 * in the wide one with its number and the section's name as its caption. Published with no picture, the figure
+	 * Broadsheet's section tabs: the opening and, under it, the sections' names in small capitals on one row (wrapping
+	 * only when they outgrow the page) are centred from tablet width and share the start edge on a phone. The chosen name
+	 * is in full ink over the theme's red bar, its one mark, as the masthead marks its current link; the others are muted
+	 * (REVIEW.md D33). The panel is a picture beside text: the panel's heading, copy and action in the start column, and
+	 * the picture at 3:2 in the wide one, with no caption, since the tab names it. Published with no picture, its frame
 	 * closes and the panel becomes two columns of type, the heading in a start rail and the copy beside it, parted by a
 	 * column rule; the editor keeps the empty frame so a picture can be added.
 	 *
@@ -106,10 +106,9 @@
 									<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
 								{/if}
 							</div>
-							<figure class="tabs__figure">
+							<div class="tabs__figure">
 								<SoImage image={tab.image} eager={so_eager} sizes="auto, (min-width: 1280px) 720px, (min-width: 768px) 58vw, 100vw" class="tabs__image" />
-								<figcaption class="tabs__caption"><span class="tabs__caption-number">{i + 1}</span> {label(tab, i)}</figcaption>
-							</figure>
+							</div>
 						</div>
 					{/each}
 				</div>
@@ -196,6 +195,8 @@
 		flex-wrap: wrap;
 		align-items: stretch;
 		gap: var(--so-space-2xs);
+		/* Out by a tab's own padding, so the first name starts on the opening's edge. */
+		margin-inline: calc(var(--so-space-xs) * -1);
 	}
 	/* On a phone, four tabs or more sit in two equal columns, so none is left alone on a row. */
 	@media (max-width: 599.98px) {
@@ -229,9 +230,8 @@
 		text-align: start;
 		overflow-wrap: anywhere;
 	}
-	/* The chosen section: full ink on a shallow fill of the ground's own ink, so it reads on paper, grey paper and ink. */
+	/* The chosen section: full ink, over the bar the theme's tab rows draw at its foot. */
 	:where(.tabs__list) :global(.tabs__tab:where([aria-selected='true'])) {
-		background-color: color-mix(in srgb, currentColor 8%, transparent);
 		color: var(--so-color-text);
 	}
 	:where(.tabs--tone-inverse .tabs__list) :global(.tabs__tab) {
@@ -294,10 +294,9 @@
 		}
 	}
 
-	/* The figure: the picture square-cornered at 3:2, so switching tabs never moves the page, its caption under it. */
+	/* The figure: the picture square-cornered at 3:2, so switching tabs never moves the page. */
 	.tabs__figure {
 		min-width: 0;
-		margin: 0;
 	}
 	:where(.tabs__figure) :global(.tabs__image) {
 		width: 100%;
@@ -305,33 +304,6 @@
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		border-radius: var(--so-radius-md);
-	}
-	.tabs__caption {
-		margin-block-start: var(--so-space-xs);
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-	}
-	.tabs__caption-number {
-		margin-inline-end: var(--so-space-2xs);
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
-		font-variant-numeric: tabular-nums;
-		color: var(--so-color-text);
-	}
-	:where(.tabs--tone-inverse) .tabs__caption {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
-	}
-	:where(.tabs--tone-inverse) .tabs__caption-number {
-		color: var(--so-color-on-inverse);
 	}
 
 	/* Published with no picture the figure closes; the editor keeps its frame so one can be added. */
@@ -342,6 +314,19 @@
 	/* From tablet the copy takes the start column and the figure the wide one, the copy's first line level with the
 	 * picture's top. With no picture, the heading holds a start rail and the copy runs beside it past a column rule. */
 	@media (min-width: 768px) {
+		/* The opening and its tabs stand on the masthead's axis, as every section's opening does (REVIEW.md D11). */
+		.tabs__intro {
+			display: grid;
+			justify-items: center;
+			text-align: center;
+		}
+		.tabs__lead {
+			text-wrap: balance;
+		}
+		.tabs__list {
+			justify-content: center;
+			margin-inline: 0;
+		}
 		:where(.tabs__list) :global(.tabs__tab) {
 			padding-inline: var(--so-space-md);
 		}

@@ -137,8 +137,9 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   contents list: entry titles in rows with the section name in small caps at the start, on the heading's own edge
   (`REVIEW.md` D23). Foundation's steps are joined
   by one hairline; its media is a framed picture beside copy.
-- `tabs`: section tabs: the labels are small-caps section names on one row; the selected one is in full ink weight on
-  a shallow grey-paper fill, the others muted, with a separate focus ring. The panel is a captioned figure beside text.
+- `tabs`: section tabs: the labels are small-caps section names on one row, centred under the opening; the selected one
+  is in full ink over a red line, as the masthead marks its current section, the others muted, with a separate focus
+  ring. The panel is a large picture beside text, with no caption, since the tab names it (`REVIEW.md` D33).
   Foundation frames a picture in the panel.
 - `stats`: "By the numbers": a ledger of rows, each a figure in Newsreader at heading size in a start column and the
   sentence that explains it in the wide column. Foundation sets oversized numerals with labels below them.
