@@ -300,7 +300,8 @@
 				"rowGap"
 			],
 			"variables": {
-				"--media-split": {
+				"pictureShare": {
+					"css": "--media-split",
 					"kind": "number",
 					"label": "Picture width",
 					"description": "How many of twelve columns the picture takes beside the copy, from desktop up; the copy takes the rest.",
@@ -434,12 +435,13 @@
 			"kind": "split",
 			"label": "Picture and copy",
 			"part": "container",
-			"variable": "--media-split",
+			"variable": "pictureShare",
 			"between": [
 				"frame",
 				"content"
 			],
-			"of": 12
+			"of": 12,
+			"sizing": "tracks"
 		}
 	],
 	"variantAxes": {

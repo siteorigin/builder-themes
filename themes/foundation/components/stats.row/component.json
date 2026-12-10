@@ -296,7 +296,8 @@
 				"rowGap"
 			],
 			"variables": {
-				"--stats-split": {
+				"headingShare": {
+					"css": "--stats-split",
 					"kind": "number",
 					"label": "Heading width",
 					"description": "How many of twelve columns the heading takes beside the figures in the split layout, from desktop up; the figures take the rest.",
@@ -406,12 +407,13 @@
 			"kind": "split",
 			"label": "Heading and figures",
 			"part": "container",
-			"variable": "--stats-split",
+			"variable": "headingShare",
 			"between": [
 				"intro",
 				"body"
 			],
-			"of": 12
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {

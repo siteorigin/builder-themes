@@ -27,7 +27,7 @@
 		"overrides": {
 			"container": {
 				"base": {
-					"--split-share": 8
+					"var:primaryShare": 8
 				}
 			}
 		}
@@ -74,7 +74,7 @@
 		"overrides": {
 			"container": {
 				"base": {
-					"--split-share": 7
+					"var:primaryShare": 7
 				}
 			}
 		}

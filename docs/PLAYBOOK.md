@@ -131,9 +131,11 @@ one class with every context in `:where()`, the runtime helpers for links, image
   the canvas lets an owner drag"). Give the root `paddingBlock` and `minHeight` (content centred when it is taller),
   measures `maxWidth`, picture frames `aspectRatio`, buttons, cards and panels their padding, stacks, rows and grids
   their gap (only `rowGap` where the column gap is the site grid's gutter), and the items of a taller-card grid
-  their row spans. Two parts side by side in proportions are a split: a variable on the part that lays them out and a
-  `split` handle between them (`docs/SVELTE.md`, "Splits"), never a proportions option or a column span on each; where
-  the two repeat for each item of a list, the variable alone, on the list's part.
+  their row spans. Two parts side by side in proportions are a split: a variable on the part that lays them out (an
+  ID for its meaning, its `css` the custom property it reads) and a `split` handle between them that says how it sizes
+  them (`tracks` on a grid, `space` sharing what the gap leaves; `docs/SVELTE.md`, "Splits"), never a proportions
+  option or a column span on each, and neither side a width of its own; where the two repeat for each item of a list,
+  the variable alone, on the list's part.
 - **Variant options** for alternatives an author chooses (tone, layout), as `<block>--<axis>-<option>` classes.
 - **Comments** explain each non-obvious decision and record any owner override.
 

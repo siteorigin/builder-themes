@@ -111,7 +111,7 @@
     "overrides": {
       "container": {
         "base": {
-          "--media-split": 6
+          "var:pictureShare": 6
         }
       },
       "media": {
@@ -507,7 +507,7 @@
     "overrides": {
       "container": {
         "base": {
-          "--media-split": 4
+          "var:pictureShare": 4
         }
       }
     }
@@ -579,7 +579,7 @@
     "overrides": {
       "container": {
         "base": {
-          "--media-split": 8
+          "var:pictureShare": 8
         }
       }
     }
@@ -619,7 +619,7 @@
     "overrides": {
       "container": {
         "base": {
-          "--media-split": 8
+          "var:pictureShare": 8
         }
       }
     }
@@ -662,7 +662,7 @@
     "overrides": {
       "container": {
         "base": {
-          "--media-split": 4
+          "var:pictureShare": 4
         }
       }
     }

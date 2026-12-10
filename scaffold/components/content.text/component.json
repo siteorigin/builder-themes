@@ -145,7 +145,8 @@
 				"rowGap"
 			],
 			"variables": {
-				"--text-split": {
+				"headingShare": {
+					"css": "--text-split",
 					"kind": "number",
 					"label": "Heading width",
 					"description": "How many of twelve columns the heading takes beside the text, from desktop up; the text takes the rest.",
@@ -209,12 +210,13 @@
 			"kind": "split",
 			"label": "Heading and text",
 			"part": "container",
-			"variable": "--text-split",
+			"variable": "headingShare",
 			"between": [
 				"intro",
 				"content"
 			],
-			"of": 12
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {

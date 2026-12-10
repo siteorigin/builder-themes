@@ -284,7 +284,8 @@
 		}
 		.tabs__panel {
 			--tabs-columns: max(2, var(--so-grid-columns));
-			--tabs-line: calc(max(1, min(var(--tabs-columns) - 1, var(--tabs-columns) * var(--tabs-split) / 12)) + 1);
+			--tabs-span: round(max(1, min(var(--tabs-columns) - 1, var(--tabs-columns) * var(--tabs-split) / 12)), 1);
+			--tabs-line: calc(var(--tabs-span) + 1);
 			grid-template-columns: repeat(var(--tabs-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}

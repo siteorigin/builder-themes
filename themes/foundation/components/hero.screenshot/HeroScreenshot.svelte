@@ -380,7 +380,8 @@
 		}
 		.hero__intro {
 			--hero-columns: max(2, var(--so-grid-columns));
-			--hero-line: calc(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)) + 1);
+			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
+			--hero-line: calc(var(--hero-span) + 1);
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			align-items: end;
 			column-gap: var(--so-grid-gutter);

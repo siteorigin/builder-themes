@@ -93,21 +93,22 @@
 	}
 	/*
 	 * The Container's split, in the sticky-split layout: how many of twelve columns the heading takes beside the
-	 * cards. Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
+	 * cards. Plainly: side by side from tablet up on twelve tracks, each across its share; stacked below.
 	 */
 	:where(.features__inner) {
 		--features-split: 5;
 	}
 	@media (min-width: 768px) {
 		:where(.features--layout-sticky-split .features__inner) {
-			display: flex;
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
 		:where(.features--layout-sticky-split .features__inner > .features__intro) {
-			flex: var(--features-split) 1 0;
+			grid-column: span var(--features-split);
 			min-width: 0;
 		}
 		:where(.features--layout-sticky-split .features__inner > .features__grid) {
-			flex: calc(12 - var(--features-split)) 1 0;
+			grid-column: span calc(12 - var(--features-split));
 			min-width: 0;
 		}
 	}

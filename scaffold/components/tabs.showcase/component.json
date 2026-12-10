@@ -409,7 +409,8 @@
 				"paddingInline"
 			],
 			"variables": {
-				"--tabs-split": {
+				"copyShare": {
+					"css": "--tabs-split",
 					"kind": "number",
 					"label": "Copy width",
 					"description": "How many of twelve columns each panel's copy takes beside its picture, from tablet up; the picture takes the rest.",

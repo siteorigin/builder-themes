@@ -728,7 +728,7 @@
     "overrides": {
       "panels": {
         "base": {
-          "--tabs-split": 4
+          "var:copyShare": 4
         }
       }
     }
@@ -816,7 +816,7 @@
     "overrides": {
       "panels": {
         "base": {
-          "--tabs-split": 8
+          "var:copyShare": 8
         }
       }
     }

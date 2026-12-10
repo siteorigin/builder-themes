@@ -127,7 +127,7 @@
         { "question": "Can I change an order once it is placed?", "answer": [{"type": "p", "spans": [{"text": "Up to two days before collection. After that the sponge is baked and the decoration is under way."}]}] }
       ]
     },
-    "overrides": {"container": {"base": {"--faq-split": 3}}}
+    "overrides": {"container": {"base": {"var:headingShare": 3}}}
   },
   "split-most": {
     "props": {
@@ -141,6 +141,6 @@
         { "question": "Can I change an order once it is placed?", "answer": [{"type": "p", "spans": [{"text": "Up to two days before collection. After that the sponge is baked and the decoration is under way."}]}] }
       ]
     },
-    "overrides": {"container": {"base": {"--faq-split": 6}}}
+    "overrides": {"container": {"base": {"var:headingShare": 6}}}
   }
 }

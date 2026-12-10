@@ -136,10 +136,8 @@ describe("Foundation's splits on the site grid", () => {
   const columns = (name: string) =>
     `--${name}-columns: max(2, var(--so-grid-columns));`;
   const tracks = (name: string) => `grid-template-columns: repeat(var(--${name}-columns), minmax(0, 1fr));`;
-  /** The line a split's second column starts on: its first column's share of the count, whole columns, never all of them. */
-  const line = (name: string, share: string) =>
-    `--${name}-line: calc(max(1, min(var(--${name}-columns) - 1, var(--${name}-columns) * ${share} / 12)) + 1);`;
-  /** A mirrored split's span: the named part's share of the count, rounded once, so it keeps its columns on either side. */
+  /** A split's span: the named part's share of the count, rounded once to whole columns, never all of them, so it keeps
+   * its columns on either side (the Builder's `tracks` sizing reads the same). */
   const span = (name: string, share: string) =>
     `--${name}-span: round(max(1, min(var(--${name}-columns) - 1, var(--${name}-columns) * ${share} / 12)), 1); --${name}-line: calc(var(--${name}-span) + 1);`;
   const flipped = (name: string) => `--${name}-line: calc(var(--${name}-columns) - var(--${name}-span) + 1);`;
@@ -158,7 +156,7 @@ describe("Foundation's splits on the site grid", () => {
     ],
     'tabs.showcase': [
       '.tabs__panels { --tabs-split: 5; }',
-      `.tabs__panel { ${columns('tabs')} ${line('tabs', 'var(--tabs-split)')} ${tracks('tabs')} column-gap: var(--so-grid-gutter); }`,
+      `.tabs__panel { ${columns('tabs')} ${span('tabs', 'var(--tabs-split)')} ${tracks('tabs')} column-gap: var(--so-grid-gutter); }`,
       `.tabs__content { ${at('tabs', 'start')}`,
       `.tabs__frame { ${at('tabs', 'end')} }`,
       ':where(.tabs__panel--text) > .tabs__content { grid-column: 1 / -1; }'
@@ -174,7 +172,7 @@ describe("Foundation's splits on the site grid", () => {
     ],
     'features.grid': [
       '.features__inner { --features-split: 5; display: flex;',
-      `:where(.features--layout-sticky-split) .features__inner { ${columns('features')} ${line('features', 'var(--features-split)')} display: grid; ${tracks('features')} align-items: start; column-gap: var(--so-grid-gutter); }`,
+      `:where(.features--layout-sticky-split) .features__inner { ${columns('features')} ${span('features', 'var(--features-split)')} display: grid; ${tracks('features')} align-items: start; column-gap: var(--so-grid-gutter); }`,
       `:where(.features--layout-sticky-split) .features__intro { position: sticky; inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem); align-self: start; ${at('features', 'start')} }`,
       `:where(.features--layout-sticky-split) .features__grid { ${at('features', 'end')}`,
       ':where(.features--layout-sticky-split) .features__grid:where(:only-child) { grid-column: 1 / -1; }'
@@ -199,7 +197,7 @@ describe("Foundation's splits on the site grid", () => {
     ],
     'hero.screenshot': [
       '.hero__intro { --hero-split: 7; display: grid;',
-      `.hero__intro { ${columns('hero')} ${line('hero', 'var(--hero-split)')} ${tracks('hero')} align-items: end; column-gap: var(--so-grid-gutter); }`,
+      `.hero__intro { ${columns('hero')} ${span('hero', 'var(--hero-split)')} ${tracks('hero')} align-items: end; column-gap: var(--so-grid-gutter); }`,
       `.hero__title { ${at('hero', 'start')} }`,
       `.hero__copy { ${at('hero', 'end')} }`
     ]
@@ -220,6 +218,13 @@ describe("Foundation's splits on the site grid", () => {
     );
   });
 
+  /** The variable of a part that maps to a custom property, with its ID. */
+  const cssVariable = (def: ReturnType<typeof component>, part: string, css: string) => {
+    const vars = (def.parts?.[part]?.variables ?? {}) as Record<string, { css?: string; default?: number }>;
+    const hit = Object.entries(vars).find(([, v]) => v.css === css);
+    return hit ? { id: hit[0], ...hit[1] } : undefined;
+  };
+
   it('lets a site owner drag the split of each, its columns keeping no span of their own', () => {
     const controls = (id: string, part: string) => component(id).parts?.[part]?.styleControls ?? [];
     // The split is the share of twelve the container's variable sets; a span of a column's own would fight it, so each
@@ -232,8 +237,10 @@ describe("Foundation's splits on the site grid", () => {
     };
     for (const [id, [part, variable, between, value]] of Object.entries(splits)) {
       const def = component(id);
-      expect(def.parts?.[part]?.variables?.[variable]?.default, id).toBe(value);
-      expect(def.handles, id).toEqual([expect.objectContaining({ kind: 'split', part, variable, between, of: 12 })]);
+      expect(cssVariable(def, part, variable)?.default, id).toBe(value);
+      expect(def.handles, id).toEqual([
+        expect.objectContaining({ kind: 'split', part, variable: cssVariable(def, part, variable)?.id, between, of: 12, sizing: 'tracks' })
+      ]);
       for (const side of between) expect(controls(id, side), `${id} ${side}`).not.toContain('columnSpan');
       for (const axis of ['proportions', 'ratio']) expect(Object.keys(def.variantAxes ?? {}), `${id} ${axis}`).not.toContain(axis);
     }
@@ -250,7 +257,7 @@ describe("Foundation's splits on the site grid", () => {
       'content.steps-media': ['layout', '--tour-split', 6]
     };
     for (const [id, [part, variable, value]] of Object.entries(defaults)) {
-      expect(component(id).parts?.[part]?.variables?.[variable]?.default, id).toBe(value);
+      expect(cssVariable(component(id), part, variable)?.default, id).toBe(value);
       for (const axis of ['proportions', 'ratio']) expect(Object.keys(component(id).variantAxes ?? {}), `${id} ${axis}`).not.toContain(axis);
       expect(style(id), id).toMatch(new RegExp(`\\{ ${variable}: ${value};`));
     }

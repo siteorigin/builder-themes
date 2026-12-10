@@ -235,7 +235,8 @@
 		   halves). */
 		:where(.features--layout-sticky-split) .features__inner {
 			--features-columns: max(2, var(--so-grid-columns));
-			--features-line: calc(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)) + 1);
+			--features-span: round(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)), 1);
+			--features-line: calc(var(--features-span) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--features-columns), minmax(0, 1fr));
 			align-items: start;

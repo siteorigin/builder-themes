@@ -156,7 +156,8 @@
 				"rowGap"
 			],
 			"variables": {
-				"--product-split": {
+				"galleryShare": {
+					"css": "--product-split",
 					"kind": "number",
 					"label": "Gallery width",
 					"description": "How many of twelve columns the gallery takes beside the details in the split layout, from tablet up; the details take the rest.",
@@ -302,12 +303,13 @@
 			"kind": "split",
 			"label": "Gallery and details",
 			"part": "columns",
-			"variable": "--product-split",
+			"variable": "galleryShare",
 			"between": [
 				"galleryColumn",
 				"details"
 			],
-			"of": 12
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"slots": {

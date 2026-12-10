@@ -280,15 +280,24 @@ describe('a new theme', () => {
       const ground = (o: string) => `:where(.${block}--tone-${o}) { background-color: var(--so-color-${GROUNDS[o][0]}); color: var(--so-color-${GROUNDS[o][1]}); }`;
       // A block with nothing to load (a map, a video, an embed) marks its root empty, and shows nothing outside Edit.
       const empty = source.includes(`\`${block}--empty\``) ? [`:global(:where(html:not([data-so-editing]))) .${block}--empty { display: none !important; }`] : [];
-      const variables = Object.entries(c.parts).flatMap(([id, p]) => Object.entries(p.variables ?? {}).map(([v, d]) => [id, v, d] as const));
+      // Each variable by the custom property it reads through (its `css`, which the pinned Builder's types may not name).
+      const variables = Object.entries(c.parts).flatMap(([id, p]) =>
+        Object.entries(p.variables ?? {}).map(([, d]) => [id, (d as unknown as { css: string }).css, d] as const)
+      );
       const defaults = variables.map(([, v]) => rules.find((r) => r.includes(`{ ${v}: `)));
       variables.forEach(([id, v, d], i) => {
         // On the element its part names, so both sides of the split inherit it.
         const own = new RegExp(`class=\\{\\['([a-z-]+__[a-z-]+)', so_o\\?\\.${id}\\]`).exec(source)?.[1];
         expect(defaults[i], `${v}'s default`).toEqual(`:where(.${own}) { ${v}: ${d.default}; }`);
       });
-      // From tablet up, nothing but the row: a flex box, each side's share of what the gap leaves, and a side reordered.
-      const allowed = new Set(['display: flex;', 'min-width: 0;', 'order: 1;', ...variables.flatMap(([, v]) => [`flex: var(${v}) 1 0;`, `flex: calc(12 - var(${v})) 1 0;`])]);
+      // From tablet up, nothing but the row, as its split sizes it: twelve tracks, each side across its share (`tracks`),
+      // or a flex box, each side its share of what the gap leaves (`space`); and a side reordered.
+      const sizing = new Set((c.handles ?? []).map((h) => (h as { sizing?: string }).sizing));
+      const row = (v: string) =>
+        sizing.has('tracks')
+          ? ['display: grid;', 'grid-template-columns: repeat(12, minmax(0, 1fr));', `grid-column: span var(${v});`, `grid-column: span calc(12 - var(${v}));`]
+          : ['display: flex;', `flex: var(${v}) 1 0;`, `flex: calc(12 - var(${v})) 1 0;`];
+      const allowed = new Set(['min-width: 0;', 'order: 1;', ...variables.flatMap(([, v]) => row(v))]);
       for (const rule of split) for (const decl of rule.slice(rule.indexOf('{') + 1, -1).split(/(?<=;)/).map((d) => d.trim()).filter(Boolean)) expect(allowed.has(decl), `${rule}: ${decl}`).toBe(true);
       expect(rules.filter((r) => !defaults.includes(r)), 'a ground for each tone option, and nothing else').toEqual([...Object.keys(c.variantAxes?.tone?.options ?? {}).map(ground), ...empty]);
       for (const rule of split) expect(unspecific(rule.slice(0, rule.indexOf('{'))), `${rule}: at no specificity`).toBe(true);

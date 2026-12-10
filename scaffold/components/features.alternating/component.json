@@ -349,7 +349,8 @@
 				"gap"
 			],
 			"variables": {
-				"--alternating-split": {
+				"copyShare": {
+					"css": "--alternating-split",
 					"kind": "number",
 					"label": "Copy width",
 					"description": "How many of twelve columns each row's copy takes beside its picture, from desktop up; the picture takes the rest.",

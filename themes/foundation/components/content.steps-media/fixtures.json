@@ -238,7 +238,7 @@
     "overrides": {
       "layout": {
         "base": {
-          "--tour-split": 4
+          "var:stepsShare": 4
         }
       }
     }
@@ -281,7 +281,7 @@
     "overrides": {
       "layout": {
         "base": {
-          "--tour-split": 8
+          "var:stepsShare": 8
         }
       }
     }
@@ -321,7 +321,7 @@
     "overrides": {
       "layout": {
         "base": {
-          "--tour-split": 8
+          "var:stepsShare": 8
         }
       }
     }
@@ -364,7 +364,7 @@
     "overrides": {
       "layout": {
         "base": {
-          "--tour-split": 4
+          "var:stepsShare": 4
         }
       }
     }

@@ -295,7 +295,8 @@
 				"rowGap"
 			],
 			"variables": {
-				"--tour-split": {
+				"stepsShare": {
+					"css": "--tour-split",
 					"kind": "number",
 					"label": "Steps width",
 					"description": "How many of twelve columns the steps take beside the picture, from tablet up; the picture takes the rest.",
@@ -374,12 +375,13 @@
 			"kind": "split",
 			"label": "Steps and picture",
 			"part": "layout",
-			"variable": "--tour-split",
+			"variable": "stepsShare",
 			"between": [
 				"list",
 				"stage"
 			],
-			"of": 12
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {

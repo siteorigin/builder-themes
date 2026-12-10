@@ -242,7 +242,8 @@
 				"align"
 			],
 			"variables": {
-				"--hero-split": {
+				"copyShare": {
+					"css": "--hero-split",
 					"kind": "number",
 					"label": "Copy width",
 					"description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest.",
@@ -377,12 +378,13 @@
 			"kind": "split",
 			"label": "Copy and picture",
 			"part": "container",
-			"variable": "--hero-split",
+			"variable": "copyShare",
 			"between": [
 				"content",
 				"figure"
 			],
-			"of": 12
+			"of": 12,
+			"sizing": "tracks"
 		}
 	],
 	"variantAxes": {

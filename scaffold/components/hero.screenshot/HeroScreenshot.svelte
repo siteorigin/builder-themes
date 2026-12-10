@@ -113,21 +113,22 @@
 	}
 	/*
 	 * The Introduction's split, outside the centred layout: how many of twelve columns the heading takes beside the
-	 * copy. Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
+	 * copy. Plainly: side by side from tablet up on twelve tracks, each across its share; stacked below.
 	 */
 	:where(.hero__intro) {
 		--hero-split: 7;
 	}
 	@media (min-width: 768px) {
 		:where(.hero:not(.hero--layout-centered) .hero__intro) {
-			display: flex;
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
 		:where(.hero:not(.hero--layout-centered) .hero__intro > .hero__title) {
-			flex: var(--hero-split) 1 0;
+			grid-column: span var(--hero-split);
 			min-width: 0;
 		}
 		:where(.hero:not(.hero--layout-centered) .hero__intro > .hero__copy) {
-			flex: calc(12 - var(--hero-split)) 1 0;
+			grid-column: span calc(12 - var(--hero-split));
 			min-width: 0;
 		}
 	}

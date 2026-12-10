@@ -287,7 +287,8 @@
 				"rowGap"
 			],
 			"variables": {
-				"--faq-split": {
+				"headingShare": {
+					"css": "--faq-split",
 					"kind": "number",
 					"label": "Heading width",
 					"description": "How many of twelve columns the heading takes beside the questions, from desktop up; the questions take the rest.",
@@ -389,12 +390,13 @@
 			"kind": "split",
 			"label": "Heading and questions",
 			"part": "container",
-			"variable": "--faq-split",
+			"variable": "headingShare",
 			"between": [
 				"intro",
 				"list"
 			],
-			"of": 12
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {

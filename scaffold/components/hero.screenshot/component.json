@@ -290,7 +290,8 @@
 				"columnSpan"
 			],
 			"variables": {
-				"--hero-split": {
+				"headingShare": {
+					"css": "--hero-split",
 					"kind": "number",
 					"label": "Heading width",
 					"description": "How many of twelve columns the heading takes beside the copy, from desktop up; the copy takes the rest.",
@@ -448,12 +449,13 @@
 			"kind": "split",
 			"label": "Heading and copy",
 			"part": "content",
-			"variable": "--hero-split",
+			"variable": "headingShare",
 			"between": [
 				"title",
 				"copy"
 			],
-			"of": 12
+			"of": 12,
+			"sizing": "tracks"
 		}
 	],
 	"variantAxes": {

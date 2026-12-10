@@ -65,21 +65,22 @@
 	}
 	/*
 	 * The Columns' split: how many of twelve columns Primary takes beside Secondary, Primary second on the end side.
-	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
+	 * Plainly: side by side from tablet up on twelve tracks, each across its share; stacked below.
 	 */
 	:where(.split__container) {
 		--split-share: 6;
 	}
 	@media (min-width: 768px) {
 		:where(.split__container) {
-			display: flex;
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
 		:where(.split__container > .split__primary) {
-			flex: var(--split-share) 1 0;
+			grid-column: span var(--split-share);
 			min-width: 0;
 		}
 		:where(.split__container > .split__secondary) {
-			flex: calc(12 - var(--split-share)) 1 0;
+			grid-column: span calc(12 - var(--split-share));
 			min-width: 0;
 		}
 		:where(.split--side-end .split__primary) {

@@ -540,7 +540,7 @@
     "overrides": {
       "container": {
         "base": {
-          "--features-split": 3
+          "var:headingShare": 3
         }
       }
     }
@@ -589,7 +589,7 @@
     "overrides": {
       "container": {
         "base": {
-          "--features-split": 7
+          "var:headingShare": 7
         }
       }
     }

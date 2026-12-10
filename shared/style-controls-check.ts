@@ -5,9 +5,11 @@
  * - a gap control (`gap`, `rowGap`, `columnGap`) is on an element the stylesheet lays out as flex or grid, whose items
  *   are not hairline-collapsed with negative margins, only `columnGap` where its items lay their rows on it (subgrid),
  *   and never `gap` or `columnGap` on a container whose column gap is the site grid's gutter (`--so-grid-gutter`);
- * - a part's variable (`parts.<id>.variables`) is set to its default on the part's own class, and read;
+ * - a part's variable (`parts.<id>.variables`, keyed by an ID named for its meaning) maps to a custom property of
+ *   the component's own (`css`), which the part's own class sets to the default and the stylesheet reads;
  * - a split handle's two parts sit inside the part that holds its variable, that part their nearest part around them,
- *   and take no column span or start of their own, which would fight the split.
+ *   and take no column span or start, and no width, of their own, which would fight the split; and it says how it
+ *   sizes them: `tracks`, on a part laid out as a grid, or `space`, on one laid out as flex or grid.
  *
  * What the Builder's loader already checks of a manifest (names, bounds, presets) it checks through the pinned
  * Builder; this is what only the markup and the stylesheet can tell.
@@ -19,6 +21,8 @@ type AstNode = { type: string; start: number; end: number; [key: string]: unknow
 
 /** A part's variable, as the manifest declares it under `parts.<id>.variables`. */
 export interface PartVariable {
+  /** The custom property the stylesheet reads it through. */
+  css?: string;
   kind?: string;
   default?: number;
   min?: number;
@@ -34,6 +38,8 @@ export interface SplitHandle {
   variable: string;
   between: [string, string];
   of?: number;
+  /** How the split sizes its two parts: on the part's grid tracks, or sharing the space the gap leaves. */
+  sizing?: string;
 }
 
 /** What this check reads of a component definition. */
@@ -61,6 +67,9 @@ const GAPS = ['gap', 'rowGap', 'columnGap'];
 const SPANS = ['columnSpan', 'columnStart'];
 /** The width controls a split's side never offers: the canvas measures its edges to place the divider. */
 const SPLIT_WIDTHS = ['width', 'minWidth', 'maxWidth'];
+/** A variable's ID, named for its meaning in the component, and the custom property of its own it maps to. */
+const VARIABLE_ID = /^[a-z][a-zA-Z0-9]{0,47}$/;
+const VARIABLE_CSS = /^--(?!so-)[a-z][a-z0-9-]{1,47}$/;
 
 /** The part IDs an expression names as `so_o?.<id>` (not `so_oi`, which repeats a part already named). */
 function hooksIn(node: unknown, out: string[] = []): string[] {
@@ -216,16 +225,29 @@ export function styleControlProblems(def: StyleControlsSubject): string[] {
       }
     }
 
-    for (const [name, variable] of Object.entries(part.variables ?? {})) {
+    for (const [id, variable] of Object.entries(part.variables ?? {})) {
+      const name = variable.css;
+      if (!VARIABLE_ID.test(id)) problems.push(`${partId} declares the variable ${id}: an ID is a lower-camel-case name for its meaning.`);
+      if (typeof name !== 'string' || !VARIABLE_CSS.test(name)) {
+        problems.push(`${partId} declares ${id}, which maps to no custom property of the component's own (css).`);
+        continue;
+      }
       const places = own(partId);
-      if (!places.length) problems.push(`${partId} declares ${name}, and has no element of its own with a class to set it on.`);
+      if (!places.length) problems.push(`${partId} declares ${id}, and has no element of its own with a class to set ${name} on.`);
       for (const place of places) {
         const set = baseDeclarationsOn(sheet, place.classes).findLast((d) => d.property === name);
-        if (!set) problems.push(`${partId} declares ${name}, and .${place.classes[0]} does not set its default.`);
-        else if (Number(set.value) !== variable.default) problems.push(`${partId} declares ${name} with the default ${variable.default}, and .${place.classes[0]} sets ${set.value}.`);
+        if (!set) problems.push(`${partId} declares ${id}, and .${place.classes[0]} does not set ${name} to its default.`);
+        else if (Number(set.value) !== variable.default) problems.push(`${partId} declares ${id} with the default ${variable.default}, and .${place.classes[0]} sets ${name} to ${set.value}.`);
       }
-      if (!sheet.declarations.some((d) => new RegExp(`var\\(\\s*${name}\\s*[,)]`).test(d.value))) problems.push(`${partId} declares ${name}, and the stylesheet never reads it.`);
+      if (!sheet.declarations.some((d) => new RegExp(`var\\(\\s*${name}\\s*[,)]`).test(d.value))) problems.push(`${partId} declares ${id}, and the stylesheet never reads ${name}.`);
     }
+  }
+
+  // An ID is unique across the parts, and so is the custom property it maps to.
+  const ids = Object.entries(def.parts).flatMap(([, p]) => Object.entries(p.variables ?? {}));
+  for (const [i, [id, v]] of ids.entries()) {
+    if (ids.findIndex(([other]) => other === id) !== i) problems.push(`Two parts declare the variable ${id}.`);
+    if (v.css && ids.findIndex(([, other]) => other.css === v.css) !== i) problems.push(`Two variables map to ${v.css}.`);
   }
 
   for (const handle of def.handles ?? []) {
@@ -242,6 +264,15 @@ export function styleControlProblems(def: StyleControlsSubject): string[] {
       if (widths.length) problems.push(`The split "${handle.label}" names ${partId}, which declares ${widths.join(' and ')}: a side fills its share, and a width goes on what it holds.`);
     }
     if (!def.parts[handle.part]?.variables?.[handle.variable]) problems.push(`The split "${handle.label}" binds ${handle.variable}, which ${handle.part} does not declare.`);
+    // How it sizes its parts, which the part's own layout must be able to do.
+    const laidOut = own(handle.part).map((place) => declarationsOn(sheet, place.classes).filter((d) => d.property === 'display').map((d) => d.value));
+    if (handle.sizing === 'tracks') {
+      if (!laidOut.length || !laidOut.every((ds) => ds.some((d) => /^(inline-)?grid$/.test(d))))
+        problems.push(`The split "${handle.label}" sizes its parts on tracks, and ${handle.part} is never laid out as a grid.`);
+    } else if (handle.sizing === 'space') {
+      if (!laidOut.length || !laidOut.every((ds) => ds.some((d) => /^(inline-)?(flex|grid)$/.test(d))))
+        problems.push(`The split "${handle.label}" shares out the space, and ${handle.part} is never laid out as flex or grid.`);
+    } else problems.push(`The split "${handle.label}" says nothing of how it sizes its parts: sizing is "tracks" or "space".`);
   }
   // A part drawn in several places (one per heading level, a form per state) says each thing once.
   return [...new Set(problems)];

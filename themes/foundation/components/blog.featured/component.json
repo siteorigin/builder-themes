@@ -340,7 +340,8 @@
 				"transitionEasing"
 			],
 			"variables": {
-				"--featured-split": {
+				"pictureShare": {
+					"css": "--featured-split",
 					"kind": "number",
 					"label": "Picture width",
 					"description": "How many of twelve columns the picture takes beside the text in the image-left layout, from tablet up; the text takes the rest.",
@@ -424,12 +425,13 @@
 			"kind": "split",
 			"label": "Picture and text",
 			"part": "card",
-			"variable": "--featured-split",
+			"variable": "pictureShare",
 			"between": [
 				"cardImage",
 				"cardBody"
 			],
-			"of": 12
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {

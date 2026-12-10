@@ -131,7 +131,7 @@
       "caption": "Pages from a sample pack. The project shown is illustrative."
     },
     "overrides": {
-      "content": { "base": { "--hero-split": 4 } }
+      "content": { "base": { "var:headingShare": 4 } }
     }
   },
   "split-most": {
@@ -148,7 +148,7 @@
       "caption": "Pages from a sample pack. The project shown is illustrative."
     },
     "overrides": {
-      "content": { "base": { "--hero-split": 8 } }
+      "content": { "base": { "var:headingShare": 8 } }
     }
   },
   "split-preset-equal": {
@@ -165,7 +165,7 @@
       "caption": "Pages from a sample pack. The project shown is illustrative."
     },
     "overrides": {
-      "content": { "base": { "--hero-split": 6 } }
+      "content": { "base": { "var:headingShare": 6 } }
     }
   }
 }

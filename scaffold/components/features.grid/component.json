@@ -325,7 +325,8 @@
 				"rowGap"
 			],
 			"variables": {
-				"--features-split": {
+				"headingShare": {
+					"css": "--features-split",
 					"kind": "number",
 					"label": "Heading width",
 					"description": "How many of twelve columns the pinned heading takes beside the cards in the sticky-split layout, from tablet up; the cards take the rest.",
@@ -447,12 +448,13 @@
 			"kind": "split",
 			"label": "Heading and cards",
 			"part": "container",
-			"variable": "--features-split",
+			"variable": "headingShare",
 			"between": [
 				"intro",
 				"grid"
 			],
-			"of": 12
+			"of": 12,
+			"sizing": "tracks"
 		}
 	],
 	"variantAxes": {

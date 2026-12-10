@@ -98,21 +98,22 @@
 	}
 	/*
 	 * The Container's split: how many of twelve columns the picture takes beside the copy. Plainly: side by side from
-	 * tablet up, each its share of what the gap leaves; stacked below.
+	 * tablet up on twelve tracks, each across its share; stacked below.
 	 */
 	:where(.media__inner) {
 		--media-split: 7;
 	}
 	@media (min-width: 768px) {
 		:where(.media__inner) {
-			display: flex;
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
 		:where(.media__inner > .media__frame) {
-			flex: var(--media-split) 1 0;
+			grid-column: span var(--media-split);
 			min-width: 0;
 		}
 		:where(.media__inner > .media__content) {
-			flex: calc(12 - var(--media-split)) 1 0;
+			grid-column: span calc(12 - var(--media-split));
 			min-width: 0;
 		}
 	}

@@ -268,9 +268,9 @@ above.
 
 Two parts side by side whose widths are one value (a hero's copy beside its picture, a split layout's two columns) are
 a **split**, never a variant axis of set proportions and never a column span on each: two spans add up to more than
-the grid once either is dragged, and the second wraps onto a row of its own. The value is a CSS custom property of the
-component's own, declared on the part that lays the two out, and a top-level `handles` entry draws a divider between
-them on the canvas:
+the grid once either is dragged, and the second wraps onto a row of its own. The value is a variable of the part that
+lays the two out, named by an ID for its meaning and read through a CSS custom property of the component's own, and a
+top-level `handles` entry draws a divider between them on the canvas:
 
 ```json
 "parts": {
@@ -279,7 +279,8 @@ them on the canvas:
     "label": "Container",
     "styleControls": ["maxWidth", "rowGap", "align"],
     "variables": {
-      "--hero-split": {
+      "copyShare": {
+        "css": "--hero-split",
         "kind": "number",
         "label": "Copy width",
         "description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest.",
@@ -290,17 +291,27 @@ them on the canvas:
   }
 },
 "handles": [
-  { "kind": "split", "label": "Copy and picture", "part": "container", "variable": "--hero-split", "between": ["content", "figure"], "of": 12 }
+  { "kind": "split", "label": "Copy and picture", "part": "container", "variable": "copyShare", "between": ["content", "figure"],
+    "of": 12, "sizing": "tracks" }
 ]
 ```
 
-- **The variable** is named `--<block>-<name>` (never `--so-*` or `--_*`), a whole number of twelfths for a split, its
-  `min` and `max` the range that still lays out well (a heading still fits its column), its presets the proportions
-  worth naming. A placement stores it like any style of the part, by size; it reaches the component in the part's
-  class, so it is never a prop.
+- **The variable's ID** names what it means in this component (`copyShare`, `headingShare`, `primaryShare`), in lower
+  camel case and once among the component's parts: two components with the same layout but a different meaning (a
+  hero's copy beside its picture, a hero's heading beside its copy) take different IDs. A placement stores it under
+  `var:<id>`, like any style of the part, by size (`{ "container": { "base": { "var:copyShare": 8 } } }`), so its
+  `css`, the custom property it reaches the stylesheet through (`--<block>-<name>`, never `--so-*` or `--_*`), can be
+  renamed without touching a site. It is a whole number of twelfths for a split, its `min` and `max` the range that
+  still lays out well (a heading still fits its column), its presets the proportions worth naming; it reaches the
+  component in the part's class, so it is never a prop.
 - **Its default is set on the part's own class**, outside any media query (`.hero__inner { --hero-split: 5; }`), so the
-  owner's class, one heavier, wins. The stylesheet reads it (`var(--hero-split)`); the Builder refuses a variable it
-  never reads.
+  owner's class, one heavier, wins. The stylesheet reads it (`var(--hero-split)`), never through a fallback alone; the
+  Builder refuses a variable it never reads.
+- **`sizing` says how the split sizes its parts**, and the CSS does exactly that, since the canvas draws the divider
+  and reads a drag by the same rule. `tracks`: the part is a grid and `between[0]` covers its first
+  `k = clamp(round(cols * value / 12), 1, cols - 1)` tracks from its outer side (CSS `round()`, ties up), `cols` being
+  the grid's track count, the divider on the gutter at track line `k`. `space`: the two share the part's width after
+  the gap between them, `between[0]` taking `value / 12` of it exactly.
 - **The share is `between[0]`'s**, counted from its outer edge, so the divider reads the same in a mirrored layout and
   right to left. A layout that puts the other part first moves `between[0]`'s columns in CSS, never the declaration.
 - **`between` are two parts the variable's part lays out**: the variable's part is the nearest part above each in the
@@ -309,8 +320,9 @@ them on the canvas:
   offers `width`, `minWidth` or `maxWidth`, and a reading measure goes on a part inside it (a heading, the text, an
   inner column). A variable with no handle (one share for every row of a list, say) is still offered in the
   Inspector.
-- **On the site grid**, scale the share of twelve to the site's column count and round it once to whole columns,
-  never all of them, so the named part keeps its columns on either side, as every Foundation split on the grid does:
+- **On the site grid** (`tracks`), scale the share of twelve to the site's column count and round it once to whole
+  columns, never all of them, so the named part keeps its columns on either side, as every Foundation split on the
+  grid does:
 
 ```css
 @media (min-width: 1024px) {
@@ -331,16 +343,17 @@ them on the canvas:
 }
 ```
 
-A split that is not on the site grid (a heading rail beside its text, a picture beside a card's text) divides what its
-gap leaves: as a flex row of two, `flex: var(--faq-split) 1 0` and `flex: calc(12 - var(--faq-split)) 1 0`, which
+A split that is not on the site grid (a heading rail beside its text, a picture beside a card's text) is `space`: it
+divides what its gap leaves, as a flex row of two, `flex: var(--faq-split) 1 0` and `flex: calc(12 - var(--faq-split)) 1 0`, which
 mirrors by reordering, each part keeping its share; or, where a grid must keep a column for a missing first part, a
 first track of `calc((100% - <gap>) * var(--text-split) / 12)` beside `minmax(0, 1fr)`. Either way the gap across the
-split is the layout's own: the part offers `rowGap` (the space between the two stacked), never `gap` or `columnGap`. A default that is a whole number of twelfths renders exactly as the fractions it replaces.
+split is the layout's own: the part offers `rowGap` (the space between the two stacked), never `gap` or `columnGap`. A
+default that is a whole number of twelfths renders exactly as the fractions it replaces.
 
 The divider shows only where the two sit side by side; stacked, the value waits for the next width that sets them
-beside each other. Review fixtures set it through `overrides` (`{ "container": { "base": { "--hero-split": 8 } } }`),
-one case at each end of its range. `tests/style-controls.test.ts` holds each variable to its default and its reader,
-and each split to its parts.
+beside each other. Review fixtures set it through `overrides` (`{ "container": { "base": { "var:copyShare": 8 } } }`),
+one case at each end of its range. `tests/style-controls.test.ts` holds each variable's custom property to its default
+on the part's class and its reader, and each split to its parts and to a layout its `sizing` can describe.
 
 ## Portability: the theme contract
 

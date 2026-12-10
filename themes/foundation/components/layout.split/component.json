@@ -2,7 +2,7 @@
 	"componentId": "layout.split",
 	"contractVersion": 1,
 	"name": "Split layout",
-	"description": "A section with two side-by-side areas, Primary and Secondary, in a choice of proportions (1:1, 2:1, 1:2, 3:2 or 2:3), optionally parted by a hairline. Add headings, text, images, buttons and components to each, such as an article beside a newsletter sign-up or callout. Primary can take the first or the second column on wider screens; the proportions size the columns in page order (from the left, or from the right in a right-to-left site) whichever one Primary takes. Secondary can stay in view while a longer Primary scrolls. Phones always show Primary above Secondary, so alternating rows of picture and text read the same way on a phone.",
+	"description": "A section with two side-by-side areas, Primary and Secondary, optionally parted by a hairline. Add headings, text, images, buttons and components to each, such as an article beside a newsletter sign-up or callout. Primary takes a share of twelve columns on wider screens (half by default, from a quarter to three quarters; drag the divider between the two or set Primary width) and Secondary the rest, whichever side Primary takes: the first column, or the second. Secondary can stay in view while a longer Primary scrolls. Phones always show Primary above Secondary, so alternating rows of picture and text read the same way on a phone.",
 	"category": "layout",
 	"tags": [
 		"split",
@@ -35,7 +35,8 @@
 				"align"
 			],
 			"variables": {
-				"--split-share": {
+				"primaryShare": {
+					"css": "--split-share",
 					"kind": "number",
 					"label": "Primary width",
 					"description": "How many of twelve columns Primary takes beside Secondary, from tablet up; Secondary takes the rest.",
@@ -100,12 +101,13 @@
 			"kind": "split",
 			"label": "Primary and Secondary",
 			"part": "container",
-			"variable": "--split-share",
+			"variable": "primaryShare",
 			"between": [
 				"primary",
 				"secondary"
 			],
-			"of": 12
+			"of": 12,
+			"sizing": "tracks"
 		}
 	],
 	"slots": {

@@ -96,37 +96,53 @@ describe('the check', () => {
     ).toEqual([]);
   });
 
-  it('wants a variable set to its default on its part’s own class, and read', () => {
+  it('wants a variable named for its meaning, its custom property set to its default on its part’s own class, and read', () => {
     const css = (rules: string) => `${markup}\n<style>${rules}</style>`;
-    const parts = { root: {}, container: { variables: { '--demo-split': { kind: 'number', default: 5, min: 3, max: 9, step: 1 } } } };
+    const variable = { css: '--demo-split', kind: 'number', default: 5, min: 3, max: 9, step: 1 };
+    const parts = { root: {}, container: { variables: { copyShare: variable } } };
     expect(styleControlProblems(subject('demo', css('.demo__inner { --demo-split: 5; } .demo__copy { grid-column: 1 / calc(var(--demo-split) + 1); }'), parts))).toEqual([]);
-    expect(styleControlProblems(subject('demo', css('.demo__copy { grid-column: 1 / calc(var(--demo-split) + 1); }'), parts))).toEqual(['container declares --demo-split, and .demo__inner does not set its default.']);
-    expect(styleControlProblems(subject('demo', css('.demo__inner { --demo-split: 6; } .demo__copy { grid-column: span var(--demo-split); }'), parts))).toEqual([
-      'container declares --demo-split with the default 5, and .demo__inner sets 6.'
+    expect(styleControlProblems(subject('demo', css('.demo__copy { grid-column: 1 / calc(var(--demo-split) + 1); }'), parts))).toEqual([
+      'container declares copyShare, and .demo__inner does not set --demo-split to its default.'
     ]);
-    expect(styleControlProblems(subject('demo', css('.demo__inner { --demo-split: 5; }'), parts))).toEqual(['container declares --demo-split, and the stylesheet never reads it.']);
+    expect(styleControlProblems(subject('demo', css('.demo__inner { --demo-split: 6; } .demo__copy { grid-column: span var(--demo-split); }'), parts))).toEqual([
+      'container declares copyShare with the default 5, and .demo__inner sets --demo-split to 6.'
+    ]);
+    expect(styleControlProblems(subject('demo', css('.demo__inner { --demo-split: 5; }'), parts))).toEqual(['container declares copyShare, and the stylesheet never reads --demo-split.']);
     // A read of another name that starts the same is no read of it.
     expect(styleControlProblems(subject('demo', css('.demo__inner { --demo-split: 5; } .demo__copy { order: var(--demo-split-line); }'), parts))).toEqual([
-      'container declares --demo-split, and the stylesheet never reads it.'
+      'container declares copyShare, and the stylesheet never reads --demo-split.'
     ]);
     // The default is the base rule's last word, never one set only at a size.
     expect(styleControlProblems(subject('demo', css('.demo__inner { --demo-split: 5; --demo-split: 6; } .demo__copy { order: var(--demo-split); }'), parts))).toEqual([
-      'container declares --demo-split with the default 5, and .demo__inner sets 6.'
+      'container declares copyShare with the default 5, and .demo__inner sets --demo-split to 6.'
     ]);
     expect(styleControlProblems(subject('demo', css('@media (min-width: 1024px) { .demo__inner { --demo-split: 5; } } .demo__copy { order: var(--demo-split); }'), parts))).toEqual([
-      'container declares --demo-split, and .demo__inner does not set its default.'
+      'container declares copyShare, and .demo__inner does not set --demo-split to its default.'
     ]);
-    expect(styleControlProblems(subject('demo', css('.demo__copy { order: var(--demo-split); }'), { ...parts, gone: { variables: { '--demo-gone': { kind: 'number', default: 1 } } } }))).toEqual([
-      'container declares --demo-split, and .demo__inner does not set its default.',
-      'gone declares --demo-gone, and has no element of its own with a class to set it on.',
-      'gone declares --demo-gone, and the stylesheet never reads it.'
+    const ok = '.demo__inner { --demo-split: 5; } .demo__copy { order: var(--demo-split); }';
+    expect(styleControlProblems(subject('demo', css(ok), { ...parts, gone: { variables: { goneShare: { css: '--demo-gone', kind: 'number', default: 1 } } } }))).toEqual([
+      'gone declares goneShare, and has no element of its own with a class to set --demo-gone on.',
+      'gone declares goneShare, and the stylesheet never reads --demo-gone.'
     ]);
+    // An ID is a name for its meaning, and maps to a custom property of the component's own; each once.
+    expect(styleControlProblems(subject('demo', css(ok), { ...parts, container: { variables: { '--demo-split': variable } } }))).toEqual([
+      'container declares the variable --demo-split: an ID is a lower-camel-case name for its meaning.'
+    ]);
+    for (const bad of [undefined, 'demo-split', '--so-demo'])
+      expect(styleControlProblems(subject('demo', css(ok), { ...parts, container: { variables: { copyShare: { ...variable, css: bad } } } })), String(bad)).toEqual([
+        "container declares copyShare, which maps to no custom property of the component's own (css)."
+      ]);
+    expect(styleControlProblems(subject('demo', css(ok), { ...parts, grid: { variables: { copyShare: variable } } }))).toEqual(
+      expect.arrayContaining(['Two parts declare the variable copyShare.', 'Two variables map to --demo-split.'])
+    );
   });
 
   it('wants a split’s parts inside the part with its variable, with no span of their own', () => {
-    const css = `${markup}\n<style>.demo__inner { --demo-split: 5; } .demo__copy { grid-column: 1 / calc(var(--demo-split) + 1); }</style>`;
-    const parts = { root: {}, container: { variables: { '--demo-split': { kind: 'number', default: 5 } } }, content: {}, figure: {}, grid: {} };
-    const split = (between: [string, string], part = 'container') => [{ kind: 'split', label: 'Copy and picture', part, variable: '--demo-split', between, of: 12 }];
+    const css = `${markup}\n<style>.demo__inner { --demo-split: 5; display: grid; } .demo__copy { grid-column: 1 / calc(var(--demo-split) + 1); }</style>`;
+    const parts = { root: {}, container: { variables: { copyShare: { css: '--demo-split', kind: 'number', default: 5 } } }, content: {}, figure: {}, grid: {} };
+    const split = (between: [string, string], part = 'container', sizing: string | null = 'tracks') => [
+      { kind: 'split', label: 'Copy and picture', part, variable: 'copyShare', between, of: 12, sizing: sizing ?? undefined }
+    ];
     expect(styleControlProblems(subject('demo', css, parts, split(['content', 'figure'])))).toEqual([]);
     expect(styleControlProblems(subject('demo', css, parts, split(['content', 'grid'])))).toEqual(['The split "Copy and picture" names grid, whose nearest part around it is root, not container.']);
     expect(styleControlProblems(subject('demo', css, { ...parts, figure: { styleControls: ['columnSpan'] } }, split(['content', 'figure'])))).toEqual([
@@ -142,12 +158,26 @@ describe('the check', () => {
         `The split "Copy and picture" names figure, which declares ${width}: a side fills its share, and a width goes on what it holds.`
       ]);
     expect(styleControlProblems(subject('demo', css, { ...parts, aside: {} }, split(['content', 'aside'])))).toEqual(['The split "Copy and picture" names aside, which the markup never shows.']);
+    // It says how it sizes its parts, and the part's layout can: tracks on a grid, space on flex or grid.
+    expect(styleControlProblems(subject('demo', css, parts, split(['content', 'figure'], 'container', 'space')))).toEqual([]);
+    expect(styleControlProblems(subject('demo', css, parts, split(['content', 'figure'], 'container', null)))).toEqual([
+      'The split "Copy and picture" says nothing of how it sizes its parts: sizing is "tracks" or "space".'
+    ]);
+    const flex = css.replace('display: grid', 'display: flex');
+    expect(styleControlProblems(subject('demo', flex, parts, split(['content', 'figure'])))).toEqual([
+      'The split "Copy and picture" sizes its parts on tracks, and container is never laid out as a grid.'
+    ]);
+    expect(styleControlProblems(subject('demo', flex, parts, split(['content', 'figure'], 'container', 'space')))).toEqual([]);
+    expect(styleControlProblems(subject('demo', css.replace('display: grid', 'display: block'), parts, split(['content', 'figure'], 'container', 'space')))).toEqual([
+      'The split "Copy and picture" shares out the space, and container is never laid out as flex or grid.'
+    ]);
     // Only a split is held to this.
     expect(styleControlProblems(subject('demo', css, parts, [{ ...split(['content', 'grid'])[0], kind: 'edge' }]))).toEqual([]);
     expect(styleControlProblems(subject('demo', css, parts, split(['content', 'figure'], 'root')))).toEqual([
       'The split "Copy and picture" names content, whose nearest part around it is container, not root.',
       'The split "Copy and picture" names figure, whose nearest part around it is container, not root.',
-      'The split "Copy and picture" binds --demo-split, which root does not declare.'
+      'The split "Copy and picture" binds copyShare, which root does not declare.',
+      'The split "Copy and picture" sizes its parts on tracks, and root is never laid out as a grid.'
     ]);
   });
 });

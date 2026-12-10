@@ -453,7 +453,7 @@
     "overrides": {
       "rows": {
         "base": {
-          "--alternating-split": 4
+          "var:copyShare": 4
         }
       }
     }
@@ -499,7 +499,7 @@
     "overrides": {
       "rows": {
         "base": {
-          "--alternating-split": 8
+          "var:copyShare": 8
         }
       }
     }
