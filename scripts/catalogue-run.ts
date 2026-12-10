@@ -11,6 +11,7 @@ import {
   verifyingKeys,
   writeOutput,
   type PublishedIndex,
+  type Debuts,
   type ReleaseRecord,
   type Revocation,
   type StagedRelease
@@ -90,13 +91,26 @@ mkdirSync(work, { recursive: true });
     }
   }
   const revocations: Revocation[] = renew ? [] : JSON.parse(readFileSync(join(root, 'catalogue', 'revoked.json'), 'utf8'));
-  const next = nextIndex(published?.index ?? null, staged, revocations, now);
+  // Reviewed files: the designs the gallery leads with, in order, and the first-appearance dates of themes and kits the
+  // index can't work out from the releases it lists. Both are applied by a renewal too, which uploads the index alone.
+  const featured = JSON.parse(readFileSync(join(root, 'catalogue', 'featured.json'), 'utf8')) as { theme: string; kit: string }[];
+  const debuts = JSON.parse(readFileSync(join(root, 'catalogue', 'debuts.json'), 'utf8')) as Debuts;
+  const next = nextIndex(published?.index ?? null, staged, revocations, now, undefined, { featured, debuts });
+  if (next.unfeatured.length) {
+    const say = `catalogue/featured.json features ${next.unfeatured.join(', ')}, which no listed release offers.`;
+    // A renewal keeps the index from lapsing whatever the file says; a publish stops, so the file is fixed first.
+    if (!renew) throw new Error(`${say} Take them out, or publish the release that offers them.`);
+    console.warn(`⚠ ${say} Left out of the index.`);
+  }
   const signed = signIndex(next.index, key, published?.seen ?? null, now);
-  const { planFile, plan } = writeOutput(out, signed, next.added);
-  for (const s of next.added) console.log(`+ ${s.theme.id} ${s.release.version}: manifest ${s.release.digest.slice(0, 12)}, ${s.release.offers.siteKits.length} kits, ${s.release.offers.covers.length} covers, runs in ${s.release.compatibility.app.min} and later`);
+  const { planFile, plan } = writeOutput(out, signed, [...next.added, ...next.enriched]);
+  const renders = (o: { renders?: unknown[] }) => o.renders?.length ?? 0;
+  for (const s of next.added)
+    console.log(`+ ${s.theme.id} ${s.release.version}: manifest ${s.release.digest.slice(0, 12)}, ${s.release.offers.siteKits.length} kits, ${s.release.offers.covers.length} covers, ${renders(s.release.offers)} full-length captures, runs in ${s.release.compatibility.app.min} and later`);
+  for (const e of next.enriched) console.log(`~ ${e.theme} ${e.version}: already published, the same release, now with its counts and ${e.files.length} new full-length captures`);
   for (const u of next.unchanged) console.log(`= ${u.replace('@', ' ')}: already published, the same release`);
   for (const r of next.replaced) console.log(`- ${r.replace('@', ' ')}: replaced, no longer listed (the daily sweep deletes its files 14 days from now)`);
   console.log(
-    `Index ${next.index.sequence} signed with ${key.keyId}${key.production ? '' : ' (not publishable)'}, expires ${next.index.expiresAt}: ${next.index.themes.length} themes, ${next.index.revoked.length} revoked, ${plan.length} uploads → ${planFile}`
+    `Index ${next.index.sequence} signed with ${key.keyId}${key.production ? '' : ' (not publishable)'}, expires ${next.index.expiresAt}: ${next.index.themes.length} themes, ${next.index.revoked.length} revoked, ${next.index.featured?.length ?? 0} featured, ${plan.length} uploads → ${planFile}`
   );
 }

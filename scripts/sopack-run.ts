@@ -3,7 +3,7 @@
  * does and how it is run.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import type { AuthoredPack, PackManifest } from '@catalogue/pack';
 import { PUBLISHED_THEMES } from '../themes/index';
@@ -12,7 +12,8 @@ import { releaseFailure } from '../shared/release';
 import { releaseProblems, siteThemeProblems } from '../shared/builder-requirements';
 import { checkedManifests, difference, signedRelease, signingKey, type Packed, type SigningKey } from '../shared/sopack';
 import { themeAttestations } from '../shared/static-html';
-import { archiveOffers, offersProblem } from '../shared/release-offers';
+import { CAPTURES_INDEX } from '@builder-scripts/packs/previews';
+import { archiveOffers, offersProblem, releaseRenders } from '../shared/release-offers';
 import { takeReleaseKey } from './sopack-key';
 
 const keyFromEnv = takeReleaseKey();
@@ -91,6 +92,11 @@ interface Source {
 
 const source = (): Source => ({ commit: git('rev-parse', 'HEAD'), dirty: git('status', '--porcelain') !== '', builder: git('-C', 'builder', 'rev-parse', 'HEAD') });
 const passDir = (dir: string, n: number, id: string) => join(dir, `pass-${n}`, id);
+/**
+ * Where the first pass writes the full-length captures of the theme's kit pages, beside the release and never in it
+ * (`captures.json` and `captures/`). They are drawn once: the second pass compares the archive, which holds none.
+ */
+const capturesDir = (dir: string) => join(dir, 'pass-1-captures');
 
 /**
  * Run `fn` with the clock set to noon (UTC) on the day of the commit being built, moving on in real time from there, so
@@ -135,10 +141,11 @@ async function build(theme: AuthoredPack): Promise<void> {
     const digests: string[] = [];
     for (let n = 1; n <= passes; n++) {
       // Each pass draws every thumbnail afresh: a cached one would hide a renderer that draws differently each time.
-      const staged = await stageRelease(theme, root, passDir(dir, n, theme.id), { require: true, cache: join(dir, `pass-${n}-previews`) }, declared);
+      const drawing = { require: true, cache: join(dir, `pass-${n}-previews`), ...(n === 1 ? { captures: capturesDir(dir) } : {}) };
+      const staged = await stageRelease(theme, root, passDir(dir, n, theme.id), drawing, declared);
       first ??= staged;
       digests.push(staged.digest);
-      console.log(`  ${theme.id} pass ${n}: ${staged.previews} previews, digest ${staged.digest.slice(0, 12)}`);
+      console.log(`  ${theme.id} pass ${n}: ${staged.previews} previews${n === 1 ? `, ${staged.captures} full-length captures` : ''}, digest ${staged.digest.slice(0, 12)}`);
     }
     return { first: first!, digests };
   });
@@ -189,7 +196,13 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
   writeFileSync(join(stage, `${archive}.sha256`), `${packed.sha256}  ${archive}\n`);
   // A release the catalogue could not list leaves nothing behind in the output folder.
   const record = await (async () => {
-    const offers = await archiveOffers(join(stage, archive), manifest, stage);
+    // The full-length captures the first pass drew beside the release, checked against it and copied out with it.
+    const captured = capturesDir(dir);
+    const archived = await archiveOffers(join(stage, archive), manifest, stage);
+    const renders = releaseRenders(captured, { id: built.id, version: built.version, digest: packed.manifestDigest }, archived);
+    cpSync(join(captured, 'captures'), join(stage, 'captures'), { recursive: true });
+    cpSync(join(captured, CAPTURES_INDEX), join(stage, CAPTURES_INDEX));
+    const offers = { ...archived, renders };
     const record = {
       id: built.id,
       name: built.name,

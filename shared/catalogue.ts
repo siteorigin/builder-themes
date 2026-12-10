@@ -28,10 +28,13 @@
 import { createHash, createPrivateKey, createPublicKey, type KeyObject } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import {
   CATALOGUE_INDEX_FORMAT,
+  type CatalogueFeatured,
   type CatalogueIndex,
   type CatalogueRelease,
+  type CatalogueRender,
   type CatalogueTheme,
   type RevokedRelease
 } from '@catalogue/catalogue-index';
@@ -44,7 +47,8 @@ import {
 import { PACK_MANIFEST, comparePackVersions, type PackManifest } from '@catalogue/pack';
 import { PACK_SIGNATURE, TRUSTED_PACK_KEYS, checkPackSignature } from '@builder/main/packs/signing';
 import { extractEntries, readZipEntries } from '@builder/main/unzip';
-import { archiveOffers } from './release-offers';
+import { CAPTURES_INDEX } from '@builder-scripts/packs/previews';
+import { archiveOffers, releaseRenders } from './release-offers';
 import { TEST_KEY_ID, installed, testKey } from './sopack';
 
 /** The key ID SiteOrigin's catalogue key signs under, which the Builder trusts (TRUSTED_CATALOGUE_KEYS). */
@@ -152,6 +156,8 @@ export interface StagedRelease {
 export const archiveKey = (id: string, version: string, sha: string) => `releases/${id}/${version}/${sha}.sopack`;
 /** The object key of a cover: content-addressed. */
 export const coverKey = (sha: string) => `covers/${sha}.webp`;
+/** The object key of a render, a kit page's full-length capture: content-addressed. */
+export const renderKey = (sha: string) => `renders/${sha}.webp`;
 const urlOf = (base: string, key: string) => new URL(key, base.endsWith('/') ? base : `${base}/`).toString();
 
 /** Read one file out of a release archive: `<id>/<name>`. */
@@ -203,13 +209,29 @@ export async function stageRelease(
     fail(e.message)
   );
 
-  const offers = await archiveOffers(archive, manifest, join(work, 'offers'));
+  const { renders: _recorded, ...offers } = await archiveOffers(archive, manifest, join(work, 'offers'));
   const files: StagedRelease['files'] = [{ key: archiveKey(record.id, record.version, record.archive.sha256), file: archive, sha256: record.archive.sha256, contentType: 'application/zip' }];
   const covers = offers.covers.map(({ file, ...c }) => {
     const key = coverKey(c.sha256);
     if (!files.some((f) => f.key === key)) files.push({ key, file: join(work, 'offers', file), sha256: c.sha256, contentType: 'image/webp' });
     return { ...c, url: urlOf(baseUrl, key) };
   });
+  // The full-length captures the release run drew beside the archive, each checked against the list naming this
+  // release (releaseRenders). A publishable release always has them.
+  const hasCaptures = existsSync(join(dir, CAPTURES_INDEX));
+  if (requireProduction && !hasCaptures) fail(`it has no full-length captures beside it (${CAPTURES_INDEX}).`);
+  let renders: CatalogueRender[] | undefined;
+  if (hasCaptures) {
+    try {
+      renders = releaseRenders(dir, { id: record.id, version: record.version, digest: record.manifestDigest }, offers).map(({ file, ...r }) => {
+        const key = renderKey(r.sha256);
+        if (!files.some((f) => f.key === key)) files.push({ key, file: join(dir, file), sha256: r.sha256, contentType: 'image/webp' });
+        return { ...r, url: urlOf(baseUrl, key) };
+      });
+    } catch (e) {
+      fail((e as Error).message);
+    }
+  }
   return {
     theme: { id: manifest.id, name: manifest.name, description: manifest.description, license: manifest.license },
     release: {
@@ -219,7 +241,7 @@ export async function stageRelease(
       publishedAt,
       status: 'listed',
       compatibility: { format: manifest.format, schemaVersion: manifest.schemaVersion, app: { min: appMin } },
-      offers: { ...offers, covers }
+      offers: { ...offers, covers, ...(renders ? { renders } : {}) }
     },
     files
   };
@@ -236,14 +258,59 @@ export interface Revocation {
   digest?: string;
 }
 
+/**
+ * When the catalogue's themes and their site kits first appeared, for those the published index has no date for
+ * (`catalogue/debuts.json`): the dates of releases the index no longer lists, which it can't work out itself. A theme
+ * and kit the index dates keeps that date; one neither dates takes the earliest `publishedAt` of a release offering it.
+ */
+export type Debuts = Record<string, { firstPublishedAt: string; kits?: Record<string, string> }>;
+
+/** What a publish adds beside the releases: the first-appearance dates to fall back on, and the featured order. */
+export interface IndexDetails {
+  debuts?: Debuts;
+  /**
+   * The designs the gallery leads with, in order (`catalogue/featured.json`); left as published when not given. Any the
+   * index can't offer (no listed release has the kit) is left out, and named in NextIndex `unfeatured`.
+   */
+  featured?: CatalogueFeatured[];
+}
+
 /** What `nextIndex` makes: the index, and which of the staged releases it adds (the rest it already listed). */
 export interface NextIndex {
   index: CatalogueIndex;
   added: StagedRelease[];
-  /** Releases it already listed, as theme@version. */
+  /**
+   * Releases it already listed at the same digest whose offers the staged release adds to (its content counts, its
+   * full-length captures), with the files that adds: the release itself, its archive and covers, stay as listed.
+   */
+  enriched: { theme: string; version: string; files: StagedRelease['files'] }[];
+  /** Releases it already listed, as theme@version, unchanged. */
   unchanged: string[];
   /** Releases the published index listed that a newer one replaced, as theme@version. */
   replaced: string[];
+  /** Featured designs left out, as theme/kit: no listed release offers the kit. */
+  unfeatured: string[];
+}
+
+const earliest = (times: string[]): string | undefined => times.reduce<string | undefined>((a, b) => (a === undefined || Date.parse(b) < Date.parse(a) ? b : a), undefined);
+
+/**
+ * `theme`'s first-appearance dates (#118): its own, and each kit any listed release offers, in the order they are
+ * offered. A date the theme already carries is kept, then `debuts`' date, then the earliest `publishedAt` of a listed
+ * release (offering the kit). A kit no listed release offers loses its date, as the index requires.
+ */
+function dateTheme(theme: CatalogueTheme, debuts: Debuts | undefined): void {
+  const seed = debuts && Object.hasOwn(debuts, theme.id) ? debuts[theme.id] : undefined;
+  theme.firstPublishedAt = theme.firstPublishedAt ?? seed?.firstPublishedAt ?? earliest(theme.releases.map((r) => r.publishedAt));
+  const kits = [...new Set(theme.releases.flatMap((r) => r.offers.siteKits.map((k) => k.id)))];
+  const had = new Map((theme.kitDebuts ?? []).map((d) => [d.kit, d.firstPublishedAt]));
+  theme.kitDebuts = kits.map((kit) => ({
+    kit,
+    firstPublishedAt:
+      had.get(kit) ??
+      (seed?.kits && Object.hasOwn(seed.kits, kit) ? seed.kits[kit] : undefined) ??
+      earliest(theme.releases.filter((r) => r.offers.siteKits.some((k) => k.id === kit)).map((r) => r.publishedAt))!
+  }));
 }
 
 /** A theme's tags: the tags of the kits of its newest release, each once, as many as the index takes. */
@@ -254,19 +321,23 @@ function themeTags(release: CatalogueRelease): string[] {
 
 /**
  * The index after `published` (null for the first): every release it lists, the staged releases it does not yet list,
- * and the revocations it makes and `revocations` adds, at the next sequence, issued at `now`. Throws for a staged
- * release whose theme and version the index lists with another digest, and for a revocation of a release it does not
- * list.
+ * and the revocations it makes and `revocations` adds, at the next sequence, issued at `now`, with every theme and kit
+ * dated and `details`' featured order. A staged release it lists at the same digest adds its content counts and
+ * full-length captures to that listing (so a release published before they existed is re-indexed with them), and
+ * leaves the rest as published. Throws for a staged release whose theme and version the index lists with another
+ * digest, and for a revocation of a release it does not list.
  */
 export function nextIndex(
   published: CatalogueIndex | null,
   staged: StagedRelease[],
   revocations: Revocation[],
   now: Date,
-  lifetimeDays = INDEX_LIFETIME_DAYS
+  lifetimeDays = INDEX_LIFETIME_DAYS,
+  details: IndexDetails = {}
 ): NextIndex {
   const themes: CatalogueTheme[] = structuredClone(published?.themes ?? []);
   const added: StagedRelease[] = [];
+  const enriched: NextIndex['enriched'] = [];
   const unchanged: string[] = [];
   const replaced: string[] = [];
   for (const s of staged) {
@@ -277,7 +348,16 @@ export function nextIndex(
         throw new Error(
           `${s.theme.id} ${s.release.version} is already published as manifest ${listed.digest}, and this release is ${s.release.digest}: a version is published once, so give the theme a new version.`
         );
-      unchanged.push(`${s.theme.id}@${s.release.version}`);
+      const { counts, renders } = s.release.offers;
+      const more = (counts !== undefined && !isDeepStrictEqual(counts, listed.offers.counts)) || (renders !== undefined && !isDeepStrictEqual(renders, listed.offers.renders));
+      if (!more) {
+        unchanged.push(`${s.theme.id}@${s.release.version}`);
+        continue;
+      }
+      if (counts !== undefined) listed.offers.counts = counts;
+      if (renders !== undefined) listed.offers.renders = renders;
+      // Only what the listing gains is uploaded: the archive and covers are the ones it already names.
+      enriched.push({ theme: s.theme.id, version: s.release.version, files: s.files.filter((f) => f.key.startsWith('renders/')) });
       continue;
     }
     const newer = theme?.releases.find((r) => comparePackVersions(r.version, s.release.version) > 0);
@@ -320,6 +400,13 @@ export function nextIndex(
     for (const r of theme.releases) if (r !== newest) replaced.push(`${theme.id}@${r.version}`);
     theme.releases = [newest];
   }
+  for (const theme of themes) dateTheme(theme, details.debuts);
+  // The featured order: as given, less any design no listed release offers; otherwise as published.
+  const unfeatured: string[] = [];
+  const offered = (f: CatalogueFeatured) => themes.some((t) => t.id === f.theme && t.releases.some((r) => r.status === 'listed' && r.offers.siteKits.some((k) => k.id === f.kit)));
+  const featured = details.featured
+    ? details.featured.filter((f) => offered(f) || (unfeatured.push(`${f.theme}/${f.kit}`), false))
+    : (published?.featured ?? []).filter(offered);
   const issuedAt = new Date(Math.floor(now.getTime() / 1000) * 1000);
   return {
     index: {
@@ -328,16 +415,19 @@ export function nextIndex(
       issuedAt: issuedAt.toISOString().replace('.000Z', 'Z'),
       expiresAt: new Date(issuedAt.getTime() + lifetimeDays * 86_400_000).toISOString().replace('.000Z', 'Z'),
       revoked,
-      themes
+      themes,
+      ...(featured.length ? { featured } : {})
     },
     added,
+    enriched,
     unchanged,
-    replaced
+    replaced,
+    unfeatured
   };
 }
 
-/** An object key the sweep may delete: a release archive or a cover, never the index or anything else. */
-export const SWEEPABLE_KEY = /^(releases\/[a-z0-9][a-z0-9-]*\/[0-9A-Za-z.+-]+\/[0-9a-f]{64}\.sopack|covers\/[0-9a-f]{64}\.webp)$/;
+/** An object key the sweep may delete: a release archive, a cover or a render, never the index or anything else. */
+export const SWEEPABLE_KEY = /^(releases\/[a-z0-9][a-z0-9-]*\/[0-9A-Za-z.+-]+\/[0-9a-f]{64}\.sopack|(covers|renders)\/[0-9a-f]{64}\.webp)$/;
 
 /**
  * How long a replaced release's archive and covers stay after the release that replaced it, and how old any object
@@ -442,8 +532,8 @@ export interface Upload {
   immutable: boolean;
 }
 
-/** The uploads that publish `added` and then the index in `indexFile`. */
-export function uploadPlan(added: StagedRelease[], indexFile: string): Upload[] {
+/** The uploads that publish `added` (new releases, and what enriched listings gain) and then the index in `indexFile`. */
+export function uploadPlan(added: { files: StagedRelease['files'] }[], indexFile: string): Upload[] {
   const seen = new Set<string>();
   const objects: Upload[] = [];
   for (const s of added)
@@ -457,7 +547,7 @@ export function uploadPlan(added: StagedRelease[], indexFile: string): Upload[] 
 }
 
 /** Write the signed index and its upload plan into `out`. */
-export function writeOutput(out: string, signed: string, added: StagedRelease[]): { indexFile: string; planFile: string; plan: Upload[] } {
+export function writeOutput(out: string, signed: string, added: { files: StagedRelease['files'] }[]): { indexFile: string; planFile: string; plan: Upload[] } {
   mkdirSync(out, { recursive: true });
   const indexFile = join(out, INDEX_KEY);
   writeFileSync(indexFile, signed);
