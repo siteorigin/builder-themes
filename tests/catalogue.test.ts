@@ -9,7 +9,9 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PACK_MANIFEST, type PackManifest } from '@catalogue/pack';
-import { COVER_VIEWPORTS, coverFile } from '@catalogue/content';
+import { CATALOGUE_PICTURE_LIMITS } from '@catalogue/catalogue-index';
+import { COVER_VIEWPORTS, captureFile, coverFile, type KitCapture } from '@catalogue/content';
+import { CAPTURES_INDEX, writeCaptures } from '@builder-scripts/packs/previews';
 import { verifyCatalogueIndex } from '@builder/main/packs/catalogue-index';
 import { trustPackKeyForTests } from '@builder/main/packs/signing';
 import { extractEntries, readZipEntries } from '@builder/main/unzip';
@@ -20,6 +22,8 @@ import { packRelease, signingKey, testKey, type SigningKey } from '../shared/sop
 import { themeAttestations } from '../shared/static-html';
 import {
   CATALOGUE_TEST_KEY_ID,
+  type Debuts,
+  type IndexDetails,
   IMMUTABLE_CACHE,
   INDEX_CACHE,
   catalogueKey,
@@ -40,6 +44,7 @@ import {
   type Revocation,
   type StagedRelease
 } from '../shared/catalogue';
+import { releaseCounts } from '../shared/release-offers';
 import { webp } from './helpers/sharp-stand-in';
 
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
@@ -93,9 +98,10 @@ const attestations = themeAttestations(theme.id, process.cwd());
 
 /**
  * A release run's output for Foundation at `version`: its release built with a cover of every kit page, signed with
- * `key` and packed, beside the `release.json` a run writes, in `<dir>/foundation/`.
+ * `key` and packed, beside the `release.json` a run writes, in `<dir>/foundation/`; unless `captures` is false, with a
+ * full-length capture of every kit page on both screens beside it, as the Builder writes them (writeCaptures).
  */
-async function releaseRun(key: SigningKey = testKey(), version = theme.version): Promise<{ dir: string; digest: string; archiveSha: string }> {
+async function releaseRun(key: SigningKey = testKey(), version = theme.version, { captures = true } = {}): Promise<{ dir: string; digest: string; archiveSha: string; manifest: PackManifest }> {
   const built = join(temp('so-cat-build-'), theme.id);
   await buildRelease({ ...theme, version }, process.cwd(), built, undefined, attestations.declared);
   const manifest = JSON.parse(readFileSync(join(built, PACK_MANIFEST), 'utf8')) as PackManifest;
@@ -132,7 +138,21 @@ async function releaseRun(key: SigningKey = testKey(), version = theme.version):
     source: { commit: 'a'.repeat(40), dirty: false, builder: 'b'.repeat(40) }
   };
   writeFileSync(join(dir, 'release.json'), JSON.stringify(record, null, 2));
-  return { dir, digest: packed.manifestDigest, archiveSha: packed.sha256 };
+  if (captures) {
+    const list: KitCapture[] = [];
+    const bytes = new Map<string, Buffer>();
+    for (const kit of manifest.siteKits!)
+      for (const p of kit.pages)
+        for (const viewport of ['desktop', 'phone'] as const) {
+          const file = captureFile(kit.id, p.key, viewport);
+          const width = CATALOGUE_PICTURE_LIMITS.renderWidth[viewport];
+          const height = viewport === 'desktop' ? 3200 : 5400;
+          bytes.set(file, marked(width, height, `${version}:${file}`));
+          list.push({ kit: kit.id, page: p.key, viewport, file, width, height, cut: false, alt: `${kit.name}: its ${p.title} page, from top to bottom.` });
+        }
+    writeCaptures(dir, { list, bytes, count: list.length, weight: 0, drawn: list.length }, { id: theme.id, version, digest: packed.manifestDigest });
+  }
+  return { dir, digest: packed.manifestDigest, archiveSha: packed.sha256, manifest };
 }
 
 const stage = (dir: string, requireProduction = false) => stageRelease(dir, { baseUrl: BASE, appMin: '0.1.0', publishedAt: '2026-12-09T06:00:00Z', work: temp('so-cat-work-'), requireProduction });
@@ -166,6 +186,41 @@ describe('a release entered in the index', () => {
       expect(sha256(readFileSync(file.file))).toBe(c.sha256);
     }
     expect(s.files[0]).toMatchObject({ key: `releases/foundation/${theme.version}/${run.archiveSha}.sopack`, sha256: run.archiveSha });
+    // What it brings, counted as the Builder counts an installed theme's: shell parts aside.
+    const { manifest } = run;
+    expect(s.release.offers.counts).toEqual(releaseCounts(manifest));
+    expect(s.release.offers.counts!.components).toBe(manifest.components.filter((c) => c.category !== 'shell').length);
+    expect(s.release.offers.counts!.components).toBeGreaterThan(0);
+    // A full-length capture of every page on both screens, at a content-addressed URL, uploaded with the release.
+    const renders = s.release.offers.renders!;
+    expect(renders).toHaveLength(pages * 2);
+    for (const r of renders) {
+      expect(r.url).toBe(`${BASE}renders/${r.sha256}.webp`);
+      expect(r).toMatchObject({ width: CATALOGUE_PICTURE_LIMITS.renderWidth[r.viewport] });
+      expect(r.variation).toBeUndefined();
+      expect(sha256(readFileSync(s.files.find((f) => f.key === `renders/${r.sha256}.webp`)!.file))).toBe(r.sha256);
+    }
+  });
+
+  it('checks the full-length captures against the release: its own list, each file, and every page on both screens', async () => {
+    const run = await releaseRun();
+    const list = JSON.parse(readFileSync(join(run.dir, CAPTURES_INDEX), 'utf8'));
+    const write = (o: unknown) => writeFileSync(join(run.dir, CAPTURES_INDEX), JSON.stringify(o));
+    write({ ...list, digest: '0'.repeat(64) });
+    await expect(stage(run.dir)).rejects.toThrow(/not this release/);
+    write({ ...list, captures: list.captures.slice(1) });
+    await expect(stage(run.dir)).rejects.toThrow(/no full-length desktop capture of its Home page/);
+    write({ ...list, captures: [{ ...list.captures[0], height: list.captures[0].height + 1 }, ...list.captures.slice(1)] });
+    await expect(stage(run.dir)).rejects.toThrow(/and captures\.json lists it as/);
+    write({ ...list, captures: [{ ...list.captures[0], file: '../release.json' }, ...list.captures.slice(1)] });
+    await expect(stage(run.dir)).rejects.toThrow(/is not where the capture/);
+    write(list);
+    const first = join(run.dir, list.captures[0].file);
+    writeFileSync(first, Buffer.concat([readFileSync(first), Buffer.from([0])]));
+    await expect(stage(run.dir)).rejects.toThrow(/is not the file captures\.json lists/);
+    // A publishable release always has them; one without is still read for a test index.
+    const bare = await releaseRun(undefined, undefined, { captures: false });
+    expect((await stage(bare.dir)).release.offers.renders).toBeUndefined();
   });
 
   it('refuses an archive that is not the one its record names, or a record that is not publishable when production is required', async () => {
@@ -216,8 +271,8 @@ describe('a release entered in the index', () => {
 describe('the index', () => {
   const key = catalogueTestKey();
   /** The index after `published` with `staged`, signed and read back as an app reads it. */
-  const publish = (published: ReturnType<typeof readPublished> | null, staged: StagedRelease[], revocations: Revocation[] = [], now = NOW) => {
-    const next = nextIndex(published?.index ?? null, staged, revocations, now);
+  const publish = (published: ReturnType<typeof readPublished> | null, staged: StagedRelease[], revocations: Revocation[] = [], now = NOW, details: IndexDetails = {}) => {
+    const next = nextIndex(published?.index ?? null, staged, revocations, now, undefined, details);
     const file = signIndex(next.index, key, published?.seen ?? null, now);
     return { next, file, read: readPublished(Buffer.from(file), verifyingKeys(key), now) };
   };
@@ -248,13 +303,17 @@ describe('the index', () => {
       digest: mark.repeat(64),
       publishedAt: '2026-12-16T06:00:00Z',
       archive: { ...s.release.archive, url: `${BASE}releases/foundation/${version}/${'d'.repeat(64)}.sopack`, sha256: 'd'.repeat(64) },
-      // Its covers are new pictures, but for the first, which it shares with the release before it.
+      // Its covers and renders are new pictures, but for the first cover, which it shares with the release before it.
       offers: {
         ...s.release.offers,
         covers: s.release.offers.covers.map((c, i) => {
           if (i === 0) return c;
           const sha = sha256(Buffer.from(`${version}:${c.sha256}`));
           return { ...c, sha256: sha, url: `${BASE}covers/${sha}.webp` };
+        }),
+        renders: s.release.offers.renders?.map((r) => {
+          const sha = sha256(Buffer.from(`${version}:${r.sha256}`));
+          return { ...r, sha256: sha, url: `${BASE}renders/${sha}.webp` };
         })
       }
     }
@@ -285,8 +344,9 @@ describe('the index', () => {
     const newer = later(old, '0.2.0', 'e');
     const second = publish(first.read, [newer], [], LATER);
     const key = (url: string) => objectKeyOf(url, BASE);
-    const oldKeys = [old.release.archive.url, ...old.release.offers.covers.map((c) => c.url)].map(key);
-    const newKeys = [newer.release.archive.url, ...newer.release.offers.covers.map((c) => c.url)].map(key);
+    const urls = (x: StagedRelease) => [x.release.archive.url, ...x.release.offers.covers.map((c) => c.url), ...(x.release.offers.renders ?? []).map((r) => r.url)];
+    const oldKeys = urls(old).map(key);
+    const newKeys = urls(newer).map(key);
     const bucket = (at: string) => [...new Set([...oldKeys, ...newKeys, 'index.json', 'robots.txt'])].map((k) => ({ key: k, lastModified: at }));
     const replaced = oldKeys.filter((k) => !newKeys.includes(k)).sort();
     expect(replaced).toHaveLength(oldKeys.length - 1);
@@ -310,6 +370,76 @@ describe('the index', () => {
     expect(() => objectKeyOf(`${BASE}covers/${'a'.repeat(64)}.webp?v=1`, BASE)).toThrow(/not a file under/);
     expect(() => objectKeyOf(`https://elsewhere.example.test/covers/${'a'.repeat(64)}.webp`, BASE)).toThrow(/not a file under/);
     expect(namedKeys(second.read.index, BASE)).toEqual(new Set(newKeys));
+  });
+
+  it('re-indexes a release it lists at the same digest with its counts and full-length captures, and nothing else', async () => {
+    // As 0.1.1 was first published: no counts, no captures.
+    const run = await releaseRun();
+    const full = await stage(run.dir);
+    const { counts: _c, renders: _r, ...bare } = full.release.offers;
+    const first = publish(null, [{ ...full, release: { ...full.release, offers: bare } }]);
+    const again = await stageRelease(run.dir, { baseUrl: BASE, appMin: '0.2.0', publishedAt: '2026-12-16T06:00:00Z', work: temp('so-cat-work-'), requireProduction: false });
+    const second = publish(first.read, [again], [], LATER);
+    expect(second.next.added).toEqual([]);
+    expect(second.next.unchanged).toEqual([]);
+    expect(second.next.enriched).toEqual([{ theme: 'foundation', version: theme.version, files: again.files.filter((f) => f.key.startsWith('renders/')) }]);
+    expect(second.next.enriched[0].files).toHaveLength(again.release.offers.renders!.length);
+    const listed = second.read.index.themes[0].releases[0];
+    expect(listed.offers.counts).toEqual(full.release.offers.counts);
+    expect(listed.offers.renders).toEqual(full.release.offers.renders);
+    // The listing is otherwise as first published: its date, archive, covers and the app versions it runs in.
+    const was = first.read.index.themes[0].releases[0];
+    expect({ ...listed, offers: { ...listed.offers, counts: undefined, renders: undefined } }).toEqual({ ...was, offers: { ...was.offers, counts: undefined, renders: undefined } });
+    // Apps that saw it without them take it.
+    expect(verifyCatalogueIndex(Buffer.from(second.file), { seen: first.read.seen, now: LATER, keys: verifyingKeys(key) }).ok).toBe(true);
+    // Once listed with them, the same release again changes nothing.
+    const third = publish(second.read, [again], [], new Date('2026-12-20T06:00:00Z'));
+    expect(third.next.enriched).toEqual([]);
+    expect(third.next.unchanged).toEqual([`foundation@${theme.version}`]);
+  });
+
+  it('dates each theme and kit once: kept across releases, from the reviewed debuts when the index has none, and from a new kit\'s release', async () => {
+    const s = await stage((await releaseRun()).dir);
+    const debuts: Debuts = { foundation: { firstPublishedAt: '2026-11-01T00:00:00Z', kits: { business: '2026-11-02T00:00:00Z' } } };
+    const first = publish(null, [s], [], NOW, { debuts });
+    const t = first.read.index.themes[0];
+    expect(t.firstPublishedAt).toBe('2026-11-01T00:00:00Z');
+    expect(t.kitDebuts).toEqual([
+      { kit: 'business', firstPublishedAt: '2026-11-02T00:00:00Z' },
+      { kit: 'studio', firstPublishedAt: s.release.publishedAt },
+      { kit: 'journal', firstPublishedAt: s.release.publishedAt }
+    ]);
+    // A later release, with a kit of its own and without journal: the dates the index has stay, the new kit takes the
+    // release's, and journal, no longer offered, loses its date.
+    const newer = later(s, '0.2.0', 'e');
+    const kits = [...newer.release.offers.siteKits.filter((k) => k.id !== 'journal'), { ...newer.release.offers.siteKits[0], id: 'shop' }];
+    const offers = { ...newer.release.offers, siteKits: kits, covers: newer.release.offers.covers.filter((c) => c.kit !== 'journal'), renders: newer.release.offers.renders!.filter((r) => r.kit !== 'journal') };
+    const second = publish(first.read, [{ ...newer, release: { ...newer.release, offers } }], [], LATER, { debuts: {} });
+    const u = second.read.index.themes[0];
+    expect(u.firstPublishedAt).toBe('2026-11-01T00:00:00Z');
+    expect(u.kitDebuts).toEqual([
+      { kit: 'business', firstPublishedAt: '2026-11-02T00:00:00Z' },
+      { kit: 'studio', firstPublishedAt: s.release.publishedAt },
+      { kit: 'shop', firstPublishedAt: '2026-12-16T06:00:00Z' }
+    ]);
+  });
+
+  it('leads with the featured designs in their order, left as published when none are given, and leaves out one no release offers', async () => {
+    const s = await stage((await releaseRun()).dir);
+    const featured = [
+      { theme: 'foundation', kit: 'studio' },
+      { theme: 'foundation', kit: 'business' }
+    ];
+    const first = publish(null, [s], [], NOW, { featured });
+    expect(first.read.index.featured).toEqual(featured);
+    // A renewal that gives none keeps them; one that gives a new order publishes it, with nothing else to upload.
+    const kept = publish(first.read, [], [], LATER);
+    expect(kept.read.index.featured).toEqual(featured);
+    const reordered = publish(first.read, [], [], LATER, { featured: [{ theme: 'foundation', kit: 'journal' }, { theme: 'foundation', kit: 'gone' }, { theme: 'other', kit: 'x' }] });
+    expect(reordered.read.index.featured).toEqual([{ theme: 'foundation', kit: 'journal' }]);
+    expect(reordered.next.unfeatured).toEqual(['foundation/gone', 'other/x']);
+    expect(reordered.next.added).toEqual([]);
+    expect(publish(first.read, [], [], LATER, { featured: [] }).read.index.featured).toBeUndefined();
   });
 
   it('refuses a version older than the one it lists: versions only rise', async () => {
@@ -397,7 +527,7 @@ describe('the index', () => {
 });
 
 describe('the uploads', () => {
-  it('put each archive and cover once, immutable, and the index last, short-lived', async () => {
+  it('put each archive, cover and render once, immutable, and the index last, short-lived', async () => {
     const s = await stage((await releaseRun()).dir);
     const out = temp('so-cat-out-');
     const signed = signIndex(nextIndex(null, [s], [], NOW).index, catalogueTestKey(), null, NOW);
@@ -406,7 +536,7 @@ describe('the uploads', () => {
     const rest = plan.slice(0, -1);
     expect(rest.every((u) => u.immutable && u.cacheControl === IMMUTABLE_CACHE)).toBe(true);
     expect(new Set(rest.map((u) => u.key)).size).toBe(rest.length);
-    expect(rest).toHaveLength(1 + s.release.offers.covers.length);
+    expect(rest).toHaveLength(1 + s.release.offers.covers.length + s.release.offers.renders!.length);
     for (const u of plan) expect(sha256(readFileSync(u.file))).toBe(u.sha256);
     // With nothing new, only the index is uploaded.
     expect(uploadPlan([], join(out, 'index.json')).map((u) => u.key)).toEqual(['index.json']);
