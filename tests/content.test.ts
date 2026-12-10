@@ -578,6 +578,18 @@ describe("Broadsheet's lists that open", () => {
   });
 });
 
+describe("Broadsheet's steps in order", () => {
+  it('open with their place as a small grey label, its word the author’s (REVIEW.md D35)', () => {
+    const [markup, styles] = readFileSync('themes/broadsheet/components/content.steps/ContentSteps.svelte', 'utf8').split('<style>');
+    expect(markup).toContain("stepLabel = 'Step'");
+    expect(markup).toContain('{has(stepLabel) ? `${stepLabel} ${index + 1}` : index + 1}');
+    expect(styles).not.toContain('--so-text-stat-');
+    const rule = styles!.slice(styles!.indexOf('\t.steps__label {')).split('}')[0];
+    expect(rule).toContain('font-size: var(--so-text-eyebrow-size);');
+    expect(rule).toContain('color: var(--so-color-muted);');
+  });
+});
+
 describe("Broadsheet's red links", () => {
   // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
   const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';

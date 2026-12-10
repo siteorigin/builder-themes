@@ -40,7 +40,7 @@ export const signupSection = (b: ContentBuilder, props: Record<string, unknown> 
 export const BROADSHEET_LAYOUTS: PageLayout[] = [
   // The page starters the Builder asks every theme for by name.
   pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title as a section front, ready for the sections you add.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
-  pageLayout({ id: 'services', name: 'Services', description: 'A section front, what you offer as columns of type parted by rules, and how it works as numbered notes.', category: 'services', tags: ['services', 'what we offer', 'subscription', 'membership'] }, (b) => [
+  pageLayout({ id: 'services', name: 'Services', description: 'A section front, what you offer as columns of type parted by rules, and how it works as numbered steps.', category: 'services', tags: ['services', 'what we offer', 'subscription', 'membership'] }, (b) => [
     intro(b),
     b.place('features.grid'),
     b.place('content.steps', { eyebrow: '' }, muted)

@@ -1,10 +1,11 @@
 <script>
 	/**
-	 * Broadsheet's numbered notes: after the kicker, headline and italic standfirst, each step hangs its numeral, large
-	 * in the headline face, in a start margin beside its title and paragraph. In a row, the steps run as columns of type
-	 * parted by column rules (two from tablet, up to four from desktop); beside the heading, the introduction holds a
-	 * start rail from desktop and the notes run down the wide column. The numeral is the step's marker; an icon the
-	 * author chooses for a step sits small and quiet under it, and a step with none shows the numeral alone.
+	 * Broadsheet's process in columns of type: after the kicker, headline and italic standfirst, each step opens with its
+	 * place in order ("Step 1") in small grey capitals over its title and paragraph, all on one edge (REVIEW.md D35). The
+	 * word is the author's (`stepLabel`), so it can be translated; without one the number stands alone. In a row, the
+	 * opening is centred from tablet and the steps run as columns parted by column rules (two from tablet, up to four from
+	 * desktop); beside the heading, the introduction holds a start rail from desktop and the steps run down the wide
+	 * column. An icon the author chooses for a step sits small and quiet before its label.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -15,6 +16,7 @@
 		heading = 'From pitch to print',
 		headingLevel = 'h2',
 		lead = 'We read every pitch we are sent. This is what happens after you send yours.',
+		stepLabel = 'Step',
 		steps,
 		actionLabel = '',
 		actionLink = null,
@@ -55,16 +57,16 @@
 		<ol class="steps__list">
 			{#each steps as step, index (step.id)}
 				<li class="steps__step">
-					<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">{index + 1}</span>
-					{#if has(step.icon)}<SoIcon name={step.icon} class="steps__icon" />{/if}
-					<div class="steps__copy">
-						{#if has(step.title)}
-							<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
-						{/if}
-						{#if has(step.description)}
-							<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
-						{/if}
-					</div>
+					<p class="steps__label">
+						{#if has(step.icon)}<SoIcon name={step.icon} class="steps__icon" />{/if}
+						<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>{has(stepLabel) ? `${stepLabel} ${index + 1}` : index + 1}</span>
+					</p>
+					{#if has(step.title)}
+						<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
+					{/if}
+					{#if has(step.description)}
+						<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+					{/if}
 				</li>
 			{/each}
 		</ol>
@@ -130,7 +132,7 @@
 		text-wrap: pretty;
 	}
 
-	/* The notes, one under another on a phone, parted by space. */
+	/* The steps, one under another on a phone, parted by space. */
 	.steps__list {
 		--steps-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 		display: grid;
@@ -141,52 +143,36 @@
 		padding: 0;
 		list-style: none;
 	}
-	/* The notes `space.xl` under the opening, under the item tier (`space.2xl`) they keep, so the heading reads as theirs
+	/* The steps `space.xl` under the opening, under the item tier (`space.2xl`) they keep, so the heading reads as theirs
 	   (REVIEW.md D1). */
 	.steps__list:where(.steps__intro + *) {
 		margin-block-start: var(--so-space-xl);
 	}
-	/* Each note: the numeral hangs in its own start column, on the first line of its copy. */
 	.steps__step {
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
-		grid-template-rows: auto 1fr;
-		column-gap: var(--so-space-sm);
-		align-items: start;
 		min-width: 0;
 	}
-	.steps__marker {
-		font-family: var(--so-text-stat-family);
-		font-size: min(var(--so-text-stat-size), calc(1.75 * var(--so-text-h3-size)));
-		line-height: 1;
-		font-weight: var(--so-text-stat-weight);
-		letter-spacing: var(--so-text-stat-tracking);
-		text-transform: var(--so-text-stat-transform, none);
+	/* The step's place in order: a detail that repeats on every step, so the kicker's capitals in the ground's grey,
+	 * never the red (REVIEW.md D32, D35). */
+	.steps__label {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		margin-block-end: var(--so-space-sm);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
 		font-variant-numeric: lining-nums tabular-nums;
-		align-self: first baseline;
-		min-inline-size: 1ch;
-		text-align: end;
 		color: var(--so-color-muted);
 	}
-	:where(.steps--tone-inverse) .steps__marker {
+	:where(.steps--tone-inverse) .steps__label {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
-	/* A chosen icon: a small plain mark under the numeral, never in a box. */
+	/* A chosen icon: a small plain mark before the label, never in a box. */
 	:where(.steps__step) :global(.steps__icon) {
-		grid-column: 1;
-		justify-self: end;
-		margin-block-start: var(--so-space-sm);
-		color: var(--so-color-muted);
-	}
-	:where(.steps--tone-inverse .steps__step) :global(.steps__icon) {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
-	}
-	/* The copy shares its first baseline with the numeral, whatever the host's sizes. */
-	.steps__copy {
-		grid-column: 2;
-		grid-row: 1 / span 2;
-		align-self: first baseline;
-		min-width: 0;
+		flex: none;
 	}
 	.steps__title {
 		font-family: var(--so-text-h3-family);
@@ -228,8 +214,20 @@
 		}
 	}
 
-	/* In a row: two columns from tablet, the second parted from the first by a column rule. */
+	/* In a row: the opening centred over the steps, which take two columns from tablet, the second parted from the first
+	 * by a column rule (REVIEW.md D11). */
 	@media (min-width: 768px) {
+		.steps__intro:where(.steps--layout-default *) {
+			display: grid;
+			justify-items: center;
+			text-align: center;
+		}
+		.steps__lead:where(.steps--layout-default *) {
+			text-wrap: balance;
+		}
+		.steps__actions:where(.steps--layout-default *) {
+			justify-content: center;
+		}
 		.steps__list:where(.steps--layout-default *) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -252,7 +250,7 @@
 
 	/*
 	 * From desktop, in a row: three columns, or four when there are exactly four steps, each parted from the one before
-	 * it in its row by a column rule. Beside the heading: the introduction takes a start rail and the notes run down the
+	 * it in its row by a column rule. Beside the heading: the introduction takes a start rail and the steps run down the
 	 * wide column, the action under them.
 	 */
 	@media (min-width: 1024px) {

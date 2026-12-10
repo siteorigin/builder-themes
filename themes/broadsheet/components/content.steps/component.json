@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Process steps",
-	"description": "A process in order: numbered steps, each with an icon, a title and a short description, with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
+	"description": "A process in order: numbered steps, each with a title and a short description (and an icon, if chosen), with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -69,6 +69,14 @@
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
+		},
+		"stepLabel": {
+			"type": "string",
+			"label": "Step wording",
+			"default": "Step",
+			"maxLength": 30,
+			"description": "The word before each step’s number, such as “Step 1”. Leave it empty to show the number alone.",
+			"group": "Text"
 		},
 		"steps": {
 			"type": "list",
