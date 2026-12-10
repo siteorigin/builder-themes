@@ -280,7 +280,7 @@
 					"presets": [
 						{
 							"value": 5,
-							"label": "Steps 5 : 7 picture"
+							"label": "Wide picture"
 						},
 						{
 							"value": 6,
@@ -288,7 +288,7 @@
 						},
 						{
 							"value": 7,
-							"label": "Steps 7 : 5 picture"
+							"label": "Wide steps"
 						}
 					]
 				}

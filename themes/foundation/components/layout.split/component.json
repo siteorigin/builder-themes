@@ -47,23 +47,23 @@
 					"presets": [
 						{
 							"value": 4,
-							"label": "Secondary wider (1 : 2)"
+							"label": "Widest Secondary"
 						},
 						{
 							"value": 5,
-							"label": "Secondary a little wider (2 : 3)"
+							"label": "Wide Secondary"
 						},
 						{
 							"value": 6,
-							"label": "Equal (1 : 1)"
+							"label": "Equal"
 						},
 						{
 							"value": 7,
-							"label": "Primary a little wider (3 : 2)"
+							"label": "Wide Primary"
 						},
 						{
 							"value": 8,
-							"label": "Primary wider (2 : 1)"
+							"label": "Widest Primary"
 						}
 					]
 				}

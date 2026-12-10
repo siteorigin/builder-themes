@@ -316,11 +316,11 @@
 					"presets": [
 						{
 							"value": 4,
-							"label": "Heading 4 : 8 copy"
+							"label": "Widest copy"
 						},
 						{
 							"value": 5,
-							"label": "Heading 5 : 7 copy"
+							"label": "Wide copy"
 						},
 						{
 							"value": 6,
@@ -328,7 +328,7 @@
 						},
 						{
 							"value": 7,
-							"label": "Heading 7 : 5 copy"
+							"label": "Wide heading"
 						}
 					]
 				}

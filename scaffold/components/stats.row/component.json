@@ -287,15 +287,15 @@
 					"presets": [
 						{
 							"value": 3,
-							"label": "Heading 1 : 3 figures"
+							"label": "Widest figures"
 						},
 						{
 							"value": 4,
-							"label": "Heading 1 : 2 figures"
+							"label": "Wide figures"
 						},
 						{
 							"value": 5,
-							"label": "Heading 5 : 7 figures"
+							"label": "Figures a little wider"
 						}
 					]
 				}

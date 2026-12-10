@@ -299,7 +299,7 @@
 					"presets": [
 						{
 							"value": 5,
-							"label": "Picture 5 : 7 copy"
+							"label": "Wide copy"
 						},
 						{
 							"value": 6,
@@ -307,11 +307,11 @@
 						},
 						{
 							"value": 7,
-							"label": "Picture 7 : 5 copy"
+							"label": "Wide picture"
 						},
 						{
 							"value": 8,
-							"label": "Picture 8 : 4 copy"
+							"label": "Widest picture"
 						}
 					]
 				}

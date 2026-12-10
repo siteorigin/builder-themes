@@ -442,11 +442,11 @@
 					"presets": [
 						{
 							"value": 4,
-							"label": "Copy 4 : 8 picture"
+							"label": "Widest picture"
 						},
 						{
 							"value": 5,
-							"label": "Copy 5 : 7 picture"
+							"label": "Wide picture"
 						},
 						{
 							"value": 6,
@@ -454,7 +454,7 @@
 						},
 						{
 							"value": 7,
-							"label": "Copy 7 : 5 picture"
+							"label": "Wide copy"
 						}
 					]
 				}

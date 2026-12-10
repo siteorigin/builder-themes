@@ -352,7 +352,7 @@
 					"presets": [
 						{
 							"value": 5,
-							"label": "Picture 5 : 7 text"
+							"label": "Wide text"
 						},
 						{
 							"value": 6,
@@ -360,7 +360,7 @@
 						},
 						{
 							"value": 7,
-							"label": "Picture 7 : 5 text"
+							"label": "Wide picture"
 						}
 					]
 				}

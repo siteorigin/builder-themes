@@ -313,15 +313,15 @@
 					"presets": [
 						{
 							"value": 3,
-							"label": "Heading 1 : 3 questions"
+							"label": "Widest questions"
 						},
 						{
 							"value": 4,
-							"label": "Heading 1 : 2 questions"
+							"label": "Wide questions"
 						},
 						{
 							"value": 5,
-							"label": "Heading 5 : 7 questions"
+							"label": "Questions a little wider"
 						}
 					]
 				}

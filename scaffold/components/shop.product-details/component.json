@@ -168,7 +168,7 @@
 					"presets": [
 						{
 							"value": 5,
-							"label": "Gallery 5 : 7 details"
+							"label": "Wide details"
 						},
 						{
 							"value": 6,
@@ -176,7 +176,7 @@
 						},
 						{
 							"value": 7,
-							"label": "Gallery 7 : 5 details"
+							"label": "Wide gallery"
 						}
 					]
 				}

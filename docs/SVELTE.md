@@ -285,7 +285,7 @@ top-level `handles` entry draws a divider between them on the canvas:
         "label": "Copy width",
         "description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest.",
         "min": 4, "max": 8, "step": 1, "default": 5,
-        "presets": [{ "value": 6, "label": "Equal" }, { "value": 7, "label": "Copy 7 : 5 picture" }]
+        "presets": [{ "value": 6, "label": "Equal" }, { "value": 7, "label": "Wide copy" }]
       }
     }
   }
@@ -302,8 +302,9 @@ top-level `handles` entry draws a divider between them on the canvas:
   `var:<id>`, like any style of the part, by size (`{ "container": { "base": { "var:copyShare": 8 } } }`), so its
   `css`, the custom property it reaches the stylesheet through (`--<block>-<name>`, never `--so-*` or `--_*`), can be
   renamed without touching a site. It is a whole number of twelfths for a split, its `min` and `max` the range that
-  still lays out well (a heading still fits its column), its presets the proportions worth naming; it reaches the
-  component in the part's class, so it is never a prop.
+  still lays out well (a heading still fits its column), its presets the proportions worth naming, each labelled by
+  what it looks like, never in an order a mirrored layout reverses ("Wide picture", "Equal"); it reaches the component
+  in the part's class, so it is never a prop.
 - **Its default is set on the part's own class**, outside any media query (`.hero__inner { --hero-split: 5; }`), so the
   owner's class, one heavier, wins. The stylesheet reads it (`var(--hero-split)`), never through a fallback alone; the
   Builder refuses a variable it never reads.

@@ -337,11 +337,11 @@
 					"presets": [
 						{
 							"value": 4,
-							"label": "Heading 4 : 8 cards"
+							"label": "Widest cards"
 						},
 						{
 							"value": 5,
-							"label": "Heading 5 : 7 cards"
+							"label": "Wide cards"
 						},
 						{
 							"value": 6,
