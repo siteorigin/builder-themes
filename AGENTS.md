@@ -79,6 +79,9 @@ themes/
 shared/                 build-time helpers shared between themes (never Svelte components)
 scaffold/components/    the plain templates a new theme starts from: Foundation's contracts, rendered plainly
 catalogue/port-plan.json  history: how PageSugar's components were first mapped onto Foundation
+catalogue/featured.json   the designs the theme catalogue leads with, in order
+catalogue/debuts.json     when themes and kits first appeared, for releases the index no longer lists
+catalogue/revoked.json    withdrawn releases
 reference/pagesugar/     PageSugar's catalogue, thumbnails and design docs: reading material, never built
 scripts/                build, capture, showcase, foundations, new-theme, new-component
 tests/
@@ -213,18 +216,25 @@ to everything above, and `npm run sopack` (scripts/sopack.ts) builds what the ca
   (`pack.sig`, the Builder's `npm run pack:sopack` format) and packed, then installed back through the Builder's
   installed-theme path, which takes a release with Svelte code of its own only when a key it trusts signed it; and
   `<id>-<version>.sopack.sha256`;
-- `covers/`: the covers of its site kits' pages (at 1280×800 and 390×844), in each kit's own style and again in each of
-  the theme's other style variations, as the release draws them and copied out of the archive, which the catalogue
-  shows before the theme is downloaded;
+- `covers/`: the covers of its site kits' pages (the first screen, drawn at 2×: 2560×1600 and 780×1688), in each kit's
+  own style and again in each of the theme's other style variations, as the release draws them and copied out of the
+  archive, which the catalogue shows before the theme is downloaded;
+- `captures/` and `captures.json`: the full-length capture of every kit page on both screens (the whole page at 2×,
+  2560 or 780 pixels wide), drawn by the Builder beside the release and never in it, and the Builder's list of them,
+  naming the release's manifest digest (`writeCaptures`). Today they are in each kit's own style;
+  siteorigin/builder#5283 adds the other style variations;
 - `release.json`: the archive's size and SHA-256, the manifest digest a project pins, the key it was signed with,
   `publishable`, the commits it was built from, and `offers`, what the release offers as the Builder's catalogue index
   lists it (`CatalogueOffers`, with each cover's `file` where the index has its URL): each site kit (ID, name,
   description, site types, tags, pages, Home, style variation, whether it has sample pictures), the default kit, each
   style variation with its swatches, the fonts, and each cover (kit, page, viewport, the style variation it is drawn in
-  when not the kit's own, file, size, SHA-256, width, height, alt text). It is read from the signed `pack.json` and the
-  archive's own cover files (`shared/release-offers.ts`), and put through the Builder's index parser before it is
-  written. A published theme needs a site kit, every kit a site type and a Home page, and every kit page both covers in
-  the kit's own style and in each of the theme's other style variations.
+  when not the kit's own, file, size, SHA-256, width, height, alt text), its content `counts` (components, shell parts
+  aside, page layouts and patterns, as Settings → Themes counts them) and each full-length capture as a `render`
+  (the same fields as a cover). It is read from the signed `pack.json`, the archive's own cover files and the captures
+  beside it, each checked against `captures.json` (`shared/release-offers.ts`), and put through the Builder's index
+  parser before it is written. A published theme needs a site kit, every kit a site type and a Home page, and every kit
+  page both covers in the kit's own style and in each of the theme's other style variations, and both full-length
+  captures in the kit's own style.
 
 A published theme's release can attest components as rendering the same without JavaScript, which a Builder honours
 from a SiteOrigin-signed release by serving a page built only from them as plain HTML (`shared/static-html.ts`).
@@ -260,11 +270,18 @@ release replaces the one before it; a version is published once and versions onl
 same version is left as it is, and another release at that version, or an older version, is refused (every app that
 saw a version remembers its digest and refuses an index that names it again as anything else, so a version is never
 overwritten: release the next one); revocations come only from `catalogue/revoked.json`, a reviewed change (a release no longer listed is
-named by its manifest digest), and are never dropped; the sequence always rises. scripts/catalogue-upload.sh then writes each new archive
-(`releases/<id>/<version>/<sha256>.sopack`) and cover (`covers/<sha256>.webp`) only where nothing is, immutable and
+named by its manifest digest), and are never dropped; the sequence always rises. A release the index already lists at the same digest gains the content counts and
+full-length captures it lacks (re-indexed), and keeps everything else as first published. Each theme and kit carries
+when it first appeared (`firstPublishedAt`, `kitDebuts`): kept from the published index, else from
+`catalogue/debuts.json` (reviewed dates of releases the index no longer lists), else the earliest release offering it.
+`catalogue/featured.json` is the order the gallery leads with; a publish applies it and stops on a design no listed
+release offers, and a renewal applies it too (leaving such a design out), so a change to it reaches the catalogue at
+the next renewal or a dispatch of the workflow with no run, with no theme release. scripts/catalogue-upload.sh then
+writes each new archive (`releases/<id>/<version>/<sha256>.sopack`), cover (`covers/<sha256>.webp`) and render
+(`renders/<sha256>.webp`) only where nothing is, immutable and
 cached for a year, and the index last, only over the index it was built from (If-Match), cached for a minute. A daily
-sweep (scripts/catalogue-sweep.sh, `npm run catalogue:sweep`) deletes the archives and covers the index no longer
-names, 14 days after the release that replaced them (counted from the index's newest `publishedAt`, which the
+sweep (scripts/catalogue-sweep.sh, `npm run catalogue:sweep`) deletes the archives, covers and renders the index no
+longer names, 14 days after the release that replaced them (counted from the index's newest `publishedAt`, which the
 weekly renewal never moves), so the bucket holds each theme's current release and nothing else. A weekly scheduled run, in the `theme-catalogue-renewal`
 environment (the catalogue key, never the release key), re-signs the index alone with a fresh 30-day expiry. The page a person sees at
 the catalogue's address is `catalogue/site/` (a Worker routed to `/` alone, so the bucket serves everything else),

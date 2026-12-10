@@ -373,7 +373,7 @@ describe('the index', () => {
   });
 
   it('re-indexes a release it lists at the same digest with its counts and full-length captures, and nothing else', async () => {
-    // As 0.1.1 was first published: no counts, no captures.
+    // As a release published before them was listed: no counts, no captures.
     const run = await releaseRun();
     const full = await stage(run.dir);
     const { counts: _c, renders: _r, ...bare } = full.release.offers;
