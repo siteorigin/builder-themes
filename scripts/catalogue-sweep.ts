@@ -3,9 +3,9 @@
  * them may be deleted now (shared/catalogue.ts sweepPlan). scripts/catalogue-sweep.sh lists the bucket, runs this, and
  * deletes what it says.
  *
- *   npm run catalogue:sweep -- --current <index.json> --written <ISO time> --objects <objects.json> --out <plan.json>
+ *   npm run catalogue:sweep -- --current <index.json> --objects <objects.json> --out <plan.json>
  *
- * `--current` is the published index, `--written` when it was written to the bucket, `--objects` the bucket's archives
+ * `--current` is the published index, `--objects` the bucket's archives
  * and covers (`[{ "key", "lastModified" }]`). Options: `--base-url <url>` (CATALOGUE_BASE_URL, or
  * https://themes.siteorigin.com/), `--now <ISO time>`, and `--test-key`, which reads an index signed with this
  * repository's catalogue test key rather than one the pinned Builder trusts (for trying it out). It writes `<plan.json>`:
@@ -13,10 +13,10 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { TRUSTED_CATALOGUE_KEYS } from '@builder/main/packs/catalogue-index';
-import { catalogueTestKey, readPublished, sweepPlan, verifyingKeys, type BucketObject } from '../shared/catalogue';
+import { catalogueTestKey, lastNamingChange, readPublished, sweepPlan, verifyingKeys, type BucketObject } from '../shared/catalogue';
 
 const args = process.argv.slice(2);
-const OPTIONS = ['current', 'written', 'objects', 'out', 'base-url', 'now'];
+const OPTIONS = ['current', 'objects', 'out', 'base-url', 'now'];
 for (let i = 0; i < args.length; i++) {
   const name = args[i].replace(/^--/, '');
   if (OPTIONS.includes(name) && args[i].startsWith('--') && i + 1 < args.length) i++;
@@ -34,13 +34,14 @@ const time = (name: string, value: string) => {
 };
 
 const now = opt('now') ? time('now', opt('now')!) : new Date();
-const written = time('written', need('written'));
 const baseUrl = opt('base-url') ?? process.env.CATALOGUE_BASE_URL ?? 'https://themes.siteorigin.com/';
 const keys = args.includes('--test-key') ? verifyingKeys(catalogueTestKey()) : TRUSTED_CATALOGUE_KEYS;
 const { index } = readPublished(readFileSync(need('current')), keys, now);
 const objects = JSON.parse(readFileSync(need('objects'), 'utf8')) as BucketObject[];
 if (!Array.isArray(objects) || !objects.every((o) => typeof o?.key === 'string' && typeof o?.lastModified === 'string'))
   throw new Error(`${opt('objects')} is not a list of { key, lastModified }.`);
-const plan = sweepPlan(index, baseUrl, objects, written, now);
+const plan = sweepPlan(index, baseUrl, objects, now);
 writeFileSync(need('out'), JSON.stringify(plan, null, 2) + '\n');
-console.log(`Index ${index.sequence}, written ${written.toISOString()}: ${objects.length} archives and covers in the bucket, ${plan.remove.length} to delete now, ${plan.waiting.length} no longer named but not yet a day old.`);
+console.log(
+  `Index ${index.sequence}, last published at ${lastNamingChange(index).toISOString()}: ${objects.length} archives and covers in the bucket, ${plan.remove.length} to delete now, ${plan.waiting.length} no longer named and kept until 14 days after that.`
+);

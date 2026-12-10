@@ -9,8 +9,8 @@
  * - The index lists each theme's current release alone: a new release replaces the ones before it. The Builder lets an
  *   index stop naming a release; it refuses one that names a version again with another digest, which every app that
  *   saw it remembers. A daily sweep (`sweepPlan`) then deletes from the bucket every archive and cover the index has
- *   stopped naming, once that index has been published long enough for every running app to have fetched it, so the
- *   catalogue holds each theme's current release and nothing else.
+ *   stopped naming, 14 days after the release that replaced it, so the catalogue holds each theme's current release
+ *   and nothing else, and someone still looking at the old one has two weeks before its pictures go.
  * - So a theme version is published once, and versions only rise: a release with the theme and version of the listed
  *   one and another manifest digest is refused, a release that is the listed one (the same digest) is left as it is,
  *   and a release older than the listed one is refused, since its version may be one an earlier index named.
@@ -340,12 +340,23 @@ export function nextIndex(
 export const SWEEPABLE_KEY = /^(releases\/[a-z0-9][a-z0-9-]*\/[0-9A-Za-z.+-]+\/[0-9a-f]{64}\.sopack|covers\/[0-9a-f]{64}\.webp)$/;
 
 /**
- * How long the index must have been published before the sweep deletes what it stopped naming, and how old an object
- * must be: a running Builder checks the catalogue every four hours (CATALOGUE_CHECK_INTERVAL_MS) and installs from the
- * last index it accepted until then, so an app that fetched the index before it changed can still ask for a replaced
- * release's archive or covers for that long. A day covers that with room for an app that slept through its check.
+ * How long a replaced release's archive and covers stay after the release that replaced it, and how old any object
+ * must be before the sweep deletes it. A running Builder installs from the index it last accepted for up to four hours
+ * (CATALOGUE_CHECK_INTERVAL_MS), and someone may have the old release's covers open for longer: two weeks covers both,
+ * and keeps a replaced release fetchable for a while if the new one has to be withdrawn.
  */
-export const SWEEP_GRACE_MS = 24 * 60 * 60 * 1000;
+export const SWEEP_GRACE_MS = 14 * 24 * 60 * 60 * 1000;
+
+/**
+ * When the index last changed what it names: its newest release's `publishedAt` (a publish always adds a release, and
+ * a renewal changes nothing it names), or when it was issued if it lists none. A file it no longer names stopped being
+ * named then or earlier, so the sweep counts its grace from here, never from when the index file was last written,
+ * which the weekly renewal moves.
+ */
+export function lastNamingChange(index: CatalogueIndex): Date {
+  const times = index.themes.flatMap((t) => t.releases.map((r) => new Date(r.publishedAt).getTime()));
+  return new Date(times.length ? Math.max(...times) : new Date(index.issuedAt).getTime());
+}
 
 /**
  * The bucket key a URL the index gives names: its path under `baseUrl`. Throws for a URL outside `baseUrl`, or with a
@@ -387,19 +398,21 @@ export interface SweepPlan {
 }
 
 /**
- * The archives and covers in the bucket that the published index (`index`, written at `indexWritten`) does not name:
- * deleted now when the index and the object are both older than SWEEP_GRACE_MS, and otherwise left for a later sweep.
- * It is worked out afresh from the bucket and the index each time, so a sweep that stopped part-way loses nothing.
+ * The archives and covers in the bucket that the published index does not name: deleted now when the index last
+ * changed what it names (lastNamingChange) and the object was written at least SWEEP_GRACE_MS ago, and otherwise left
+ * for a later sweep. It is worked out afresh from the bucket and the index each time, so a sweep that stopped part-way
+ * loses nothing.
  */
-export function sweepPlan(index: CatalogueIndex, baseUrl: string, objects: BucketObject[], indexWritten: Date, now: Date, grace = SWEEP_GRACE_MS): SweepPlan {
+export function sweepPlan(index: CatalogueIndex, baseUrl: string, objects: BucketObject[], now: Date, grace = SWEEP_GRACE_MS): SweepPlan {
   const named = namedKeys(index, baseUrl);
+  const changed = lastNamingChange(index);
   const plan: SweepPlan = { remove: [], waiting: [] };
   const old = (at: Date) => now.getTime() - at.getTime() >= grace;
   for (const o of objects) {
     if (!SWEEPABLE_KEY.test(o.key) || named.has(o.key)) continue;
     const at = new Date(o.lastModified);
     if (Number.isNaN(at.getTime())) throw new Error(`${o.key} has no time it was written (${o.lastModified}).`);
-    (old(indexWritten) && old(at) ? plan.remove : plan.waiting).push(o.key);
+    (old(changed) && old(at) ? plan.remove : plan.waiting).push(o.key);
   }
   plan.remove.sort();
   plan.waiting.sort();

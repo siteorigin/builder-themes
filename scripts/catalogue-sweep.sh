@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # Delete from the catalogue's R2 bucket the archives and covers the published index no longer names (the releases a
-# newer one replaced), once that index and the object are a day old (shared/catalogue.ts SWEEP_GRACE_MS): a running
-# Builder installs from the last index it accepted for up to four hours, so a file goes only once no app can still ask
-# for it. The Catalogue workflow runs it daily.
+# newer one replaced), 14 days after the release that replaced them was published (shared/catalogue.ts SWEEP_GRACE_MS),
+# so no app or person still looking at the old release finds its files gone. The Catalogue workflow runs it daily.
 #
 #   scripts/catalogue-sweep.sh            delete what is due, and list what is waiting
 #   scripts/catalogue-sweep.sh --dry-run  list both, delete nothing
@@ -32,14 +31,13 @@ trap 'rm -rf "$tmp"' EXIT
 
 s3 get-object --bucket "$R2_BUCKET" --key index.json "$tmp/index.json" --output json >"$tmp/index.meta"
 etag=$(jq -r .ETag "$tmp/index.meta")
-written=$(jq -r .LastModified "$tmp/index.meta")
 # Every archive and cover, every page of the listing (the CLI follows the continuation tokens).
 for prefix in releases/ covers/; do
   s3 list-objects-v2 --bucket "$R2_BUCKET" --prefix "$prefix" --output json >"$tmp/list-${prefix%/}.json"
 done
 jq -s '[.[] | .Contents // [] | .[] | { key: .Key, lastModified: .LastModified }]' "$tmp"/list-*.json >"$tmp/objects.json"
 
-(cd "$root" && npm run --silent catalogue:sweep -- --current "$tmp/index.json" --written "$written" --objects "$tmp/objects.json" --out "$tmp/plan.json")
+(cd "$root" && npm run --silent catalogue:sweep -- --current "$tmp/index.json" --objects "$tmp/objects.json" --out "$tmp/plan.json")
 
 jq -r '.waiting[]' "$tmp/plan.json" | sed 's/^/wait  /'
 count=$(jq '.remove | length' "$tmp/plan.json")

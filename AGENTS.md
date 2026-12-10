@@ -246,7 +246,10 @@ never published. Only its `release-key` job, dispatched by hand with `production
 release key, from the `theme-release` environment, which only `develop` reaches (siteorigin/builder#4978); given a key the pinned Builder
 does not trust, it fails.
 
-The catalogue (`https://themes.siteorigin.com/`, an R2 bucket) is where every published theme reaches people. Its one
+The catalogue (`https://themes.siteorigin.com/`, an R2 bucket) is where every published theme reaches people. The
+Builder reads one address, `index.json`, which is always the latest and is cached for a minute; every archive and cover
+it names is at a content-addressed path that never changes, so a cached file is always the bytes the index's SHA-256
+expects. Its one
 signed index lists each theme's current release, and `.github/workflows/catalogue.yml` publishes to it: dispatched on `develop` with a
 Sopack release run's ID, it publishes that run's releases exactly as they were signed, never rebuilt. `npm run
 catalogue` (scripts/catalogue.ts, shared/catalogue.ts) builds the next index from the one published now and those
@@ -261,8 +264,8 @@ named by its manifest digest), and are never dropped; the sequence always rises.
 (`releases/<id>/<version>/<sha256>.sopack`) and cover (`covers/<sha256>.webp`) only where nothing is, immutable and
 cached for a year, and the index last, only over the index it was built from (If-Match), cached for a minute. A daily
 sweep (scripts/catalogue-sweep.sh, `npm run catalogue:sweep`) deletes the archives and covers the index no longer
-names, once the index and the object are a day old (a running Builder installs from the index it last accepted for up
-to four hours), so the bucket holds each theme's current release and nothing else. A weekly scheduled run, in the `theme-catalogue-renewal`
+names, 14 days after the release that replaced them (counted from the index's newest `publishedAt`, which the
+weekly renewal never moves), so the bucket holds each theme's current release and nothing else. A weekly scheduled run, in the `theme-catalogue-renewal`
 environment (the catalogue key, never the release key), re-signs the index alone with a fresh 30-day expiry. The page a person sees at
 the catalogue's address is `catalogue/site/` (a Worker routed to `/` alone, so the bucket serves everything else),
 which lists the themes the index offers; it is deployed by hand with `npx wrangler deploy` from that folder.

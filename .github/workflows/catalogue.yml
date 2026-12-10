@@ -19,8 +19,8 @@ name: Catalogue
 # key, and writes `index.json` alone.
 #
 # Sweep (daily, or a dispatch with `sweep` ticked): scripts/catalogue-sweep.sh deletes the archives and covers the
-# published index no longer names (the releases a newer one replaced), once the index and the object are a day old, so
-# no running app that fetched the index before it changed can still ask for them. It runs in `theme-release` for the
+# published index no longer names (the releases a newer one replaced), 14 days after the release that replaced them, so
+# no app or person still looking at the old release finds its files gone. It runs in `theme-release` for the
 # bucket's credentials, and needs no key.
 #
 # The index is read through R2's S3 API, not the public URL, whose edge cache can be a minute behind.
@@ -32,7 +32,7 @@ on:
         type: string
         default: ''
       sweep:
-        description: Delete the archives and covers the index no longer names, once a day old (with no release run).
+        description: Delete the archives and covers the index no longer names, 14 days after they were replaced (with no release run).
         type: boolean
         default: false
   schedule:
