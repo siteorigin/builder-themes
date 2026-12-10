@@ -24,8 +24,9 @@ in one of two states:
 Apart from those states, two releases are committed to the Builder's repository for its development and tests:
 Foundation (MIT-0, published as well) and `foundation-alt`, the development fixture that keeps theme switching tested
 and is never published. `themes/bundled.ts` lists them (`BUNDLED_THEMES`); the Builder's `npm run build:packs` imports
-that file, and only that file, and writes the releases it builds, which are committed to the Builder repository ("The
-Builder's test releases", below). No other theme is listed there.
+that file, and only that file: it takes Foundation's signed release from a release run's output and builds the fixture
+from a checkout of the same commit, and both are committed to the Builder repository ("The Builder's test releases",
+below). No other theme is listed there.
 
 `themes/index.ts` exports `THEMES`: every theme once, the Builder's test releases first, then the other published
 themes, then those in progress. This repository's build, scripts and tests use it.
@@ -161,8 +162,9 @@ npm test
 ```
 
 `npm run build` writes `dist/packs/<id>/` (`dist/packs-dev/<id>/` for the fixture). The Builder does not read
-`dist/`: its `npm run build:packs` builds `BUNDLED_THEMES` from a committed, pushed commit of this repository and
-records that commit in its `resources/packs.lock.json`.
+`dist/`: its `npm run build:packs -- --release-dir=<dir>` takes Foundation's signed release from a release run's
+output and builds the fixture from the commit of this repository it was built from, and records that commit in its
+`resources/packs.lock.json`.
 
 CI (`.github/workflows/ci.yml`) runs `npm run typecheck`, `npm test` and `npm run build:fast` on every push to a pull
 request, as one check, `Check`, on Linux and Node 24. It fetches only the `builder` submodule and uses no secrets. A red
@@ -274,12 +276,14 @@ carries them), refreshed from a pushed commit here:
 1. **Here.** Commit the change to Foundation or its fixture, and push to `develop`. Nothing either imports or links to
    reaches a theme outside `BUNDLED_THEMES`, `themes/index.ts` or an alias the Builder lacks (`@themes/*`,
    `@builder/*`), and both are MIT-0.
-2. **In the Builder**, run `npm run build:packs -- --release-dir=<dir>`, `<dir>` being the Sopack workflow's
-   `sopack-release` artifact for the pushed commit, downloaded: Foundation's committed release is that signed release,
-   unpacked as it was signed, and the fixture is built from a checkout of the same commit (`SITEORIGIN_BUILDER_THEMES`,
-   or a `builder-themes` folder beside the Builder's): clean, with its dependencies installed (`npm ci`, for its
-   fonts), and with Playwright's Chromium to draw the thumbnails. Commit the releases and `resources/packs.lock.json`
-   it writes.
+2. **In the Builder**, once Foundation's new version is released (`/release`), run
+   `npm run build:packs -- --release-dir=<dir>`, `<dir>` being that production run's `sopack-release` artifact, downloaded (`gh run download
+   <run> -R siteorigin/builder-themes -n sopack-release -D .tmp/sopack-release`): Foundation's committed release is
+   that signed, publishable release, unpacked as it was signed, and the fixture is built from a checkout of the commit
+   it was built from (`SITEORIGIN_BUILDER_THEMES`, or a `builder-themes` folder beside the Builder's): clean, with its
+   dependencies installed (`npm ci`, for its fonts), and with Playwright's Chromium to draw the thumbnails. It needs the
+   Builder's whole history, not a shallow clone. Without `--release-dir` it only checks the committed releases. Commit
+   the releases and `resources/packs.lock.json` it writes.
 3. **Here, once that lands:** point the `builder` submodule at it (`git -C builder fetch` and `git -C builder checkout
    <commit>`, then commit the submodule), and `npm run setup`. `tests/themes.test.ts` holds `BUNDLED_THEMES` to the
    pinned Builder's list: every release it commits stays listed here, as a development fixture or not as it locks it,
