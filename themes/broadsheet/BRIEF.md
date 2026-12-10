@@ -159,8 +159,8 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   heading size; the recommended plan is marked in red capitals beside its name (`REVIEW.md` D46), never lifted. `pricing.plans` and `pricing.toggle` can also set the plans in boxes, the theme's one exception to "no
   cards": thin square frames with no tint and no shadow, the recommended plan's in full ink with its label on the top line (D47).
   `pricing.toggle`'s switch is one compact segmented control in small caps with a quiet selected fill.
-  `pricing.compare` is a plain table: a hairline under the plan names, groups marked by extra space and a small-caps
-  group label, space at the end. `pricing.menu` is a list of rates grouped by kind, each a start-aligned line with the name and the price
+  `pricing.compare` is a table like `data.table`: a full-ink line under the plan names, hairlines between the rows, groups
+  marked by extra space and a small-caps group label, and under the last line the small print beside the buttons (D48). `pricing.menu` is a list of rates grouped by kind, each a start-aligned line with the name and the price
   together, the billing period and terms beneath. Foundation lifts the recommended plan and keeps prices on an end
   edge.
 - `data`: `data.table` is a plain newspaper table: full-ink lines under the head and over the total, hairlines between the

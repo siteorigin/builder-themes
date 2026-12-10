@@ -1,10 +1,10 @@
 <script>
 	/**
 	 * Broadsheet's rates compared as a plain table: the plans' names in the headline face with their prices at heading
-	 * size over the columns, one hairline under them, then the features in rows parted by space alone, with a check, a
-	 * dash or a short note under each plan. Groups of features are marked by extra space and a small-capitals label,
-	 * never a rule; space closes the table, then the plans' buttons and the note. The recommended plan is named in red
-	 * under it and its button is filled; its column is not shaded or boxed.
+	 * size over the columns, a full-ink line under them, then the features in rows parted by hairlines, with a check, a
+	 * dash or a short note under each plan (REVIEW.md D48). Groups of features are marked by extra space and a
+	 * small-capitals label. Under the last line the note stands at the start edge with the plans' buttons beside it. The
+	 * recommended plan is named in red under it and its button is filled; its column is not shaded or boxed.
 	 *
 	 * A feature whose every plan is "Note only" with no note is a group's label: it heads the features under it, in a
 	 * row group of its own. On a phone each feature stacks its plans' values under it, each named by its plan.
@@ -148,7 +148,9 @@
 				{#if actions}
 					<tfoot class="compare__foot" role="rowgroup">
 						<tr class="compare__actions" role="row">
-							<td class="compare__corner" role="cell"></td>
+							<td class={['compare__corner', has(note) && 'compare__corner--note']} role="cell">
+								{#if has(note)}<p data-so-text={so_text?.('note')} class="compare__note">{note}</p>{/if}
+							</td>
 							{#each plans as plan (plan.key)}
 								<td class={['compare__action-cell', plan.key === variant_highlight && 'compare__action-cell--highlight']} role="cell" headers={planId(plan)}>
 									{#if has(plan.actionLabel)}
@@ -160,7 +162,7 @@
 					</tfoot>
 				{/if}
 			</table>
-			{#if has(note)}<p data-so-text={so_text?.('note')} class="compare__note">{note}</p>{/if}
+			{#if has(note) && !actions}<p data-so-text={so_text?.('note')} class="compare__note">{note}</p>{/if}
 		</div>
 	</div>
 </section>
@@ -239,13 +241,13 @@
 	.compare__table {
 		display: block;
 		width: 100%;
-		border-collapse: collapse;
+		border-collapse: separate;
+		border-spacing: 0;
 	}
 	.compare__head,
 	.compare__group,
 	.compare__foot,
-	.compare__plans,
-	.compare__actions {
+	.compare__plans {
 		display: block;
 	}
 	.compare__corner {
@@ -253,10 +255,10 @@
 		padding: 0;
 	}
 
-	/* The plans' heads: on a phone one under another, closed by the table's one hairline. */
+	/* The plans' heads: on a phone one under another, closed by a full-ink line. */
 	.compare__head {
 		padding-block-end: var(--so-space-md);
-		border-block-end: var(--compare-rule);
+		border-block-end: 1px solid currentColor;
 	}
 	/* On a phone each plan's head is one compact line, the name at the start and the price at the end, with its
 	 * terms wrapping beneath. */
@@ -343,8 +345,23 @@
 		justify-self: end;
 		text-align: end;
 	}
+	/* The recommended plan's label shares the line of the price's terms, so the terms stay under their price. */
+	@media (max-width: 767.98px) {
+		.compare__plan:where(:has(> .compare__flag)) {
+			grid-template-columns: minmax(0, 1fr) fit-content(50%);
+		}
+		.compare__flag {
+			grid-column: 1;
+		}
+		.compare__price:where(.compare__plan *) {
+			justify-self: end;
+		}
+		.compare__period:where(.compare__plan:has(> .compare__flag) *) {
+			grid-column: 2;
+		}
+	}
 
-	/* A group's label: extra space above it and the small capitals, no rule. */
+	/* A group's label: extra space above it and the small capitals, with no line between it and its first row. */
 	.compare__group-row {
 		display: block;
 	}
@@ -366,14 +383,12 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
-	.compare__group:where(:not(.compare__group--labelled)) {
-		padding-block-start: var(--so-space-sm);
-	}
 
-	/* A feature, then each plan's value under it, named by the plan. */
+	/* A feature, then each plan's value under it, named by the plan, over a hairline (REVIEW.md D48). */
 	.compare__row {
 		display: block;
-		padding-block: var(--so-space-xs);
+		padding-block: var(--so-space-sm);
+		border-block-end: var(--compare-rule);
 	}
 	.compare__feature {
 		display: block;
@@ -415,9 +430,17 @@
 		min-width: 0;
 	}
 
-	/* Space closes the table; then the buttons. */
+	/* Under the last line, the buttons; on a phone the note follows them. */
 	.compare__foot {
 		padding-block-start: var(--so-space-lg);
+	}
+	.compare__actions {
+		display: flex;
+		flex-direction: column;
+	}
+	.compare__corner:where(.compare__corner--note) {
+		display: block;
+		order: 1;
 	}
 	.compare__action-cell {
 		display: block;
@@ -427,7 +450,8 @@
 		width: 100%;
 		margin-block-start: var(--so-space-sm);
 	}
-	/* The note is the table's small print, as wide as the table it notes (REVIEW.md D4). */
+	/* The note is the table's small print: from tablet in the column of the features' names, beside the buttons; as wide as
+	 * the table where there are none (REVIEW.md D48). */
 	.compare__note {
 		margin-block-start: var(--so-space-lg);
 		font-style: italic;
@@ -444,7 +468,7 @@
 	}
 
 	/* From tablet, a table: the features take a third of the width (a quarter with four plans) and the plans share the
-	 * rest. The hairline under the plans' heads is the only one. */
+	 * rest. */
 	/* On a phone with two or three plans, where each plan's track has room for twelve characters of the small style,
 	 * a feature's values sit side by side under its name, each over its plan's name; four plans, or less room, keep
 	 * the stack. */
@@ -483,6 +507,17 @@
 	}
 
 	@media (min-width: 768px) {
+		.compare__inner {
+			row-gap: var(--so-space-2xl);
+		}
+		.compare__intro {
+			display: grid;
+			justify-items: center;
+			text-align: center;
+		}
+		.compare__lead {
+			text-wrap: balance;
+		}
 		.compare__table {
 			display: table;
 			table-layout: fixed;
@@ -506,12 +541,31 @@
 		.compare__actions {
 			display: table-row;
 		}
-		.compare__plans {
+		/* The cells draw the lines, each once, so the last is no darker than the rest. */
+		.compare__corner:where(.compare__plans > *),
+		.compare__plan {
+			border-block-end: 1px solid currentColor;
+		}
+		.compare__row {
+			border: 0;
+		}
+		.compare__feature,
+		.compare__cell {
 			border-block-end: var(--compare-rule);
 		}
 		.compare__corner {
 			display: table-cell;
 			width: 34%;
+		}
+		.compare__corner:where(.compare__corner--note) {
+			display: table-cell;
+			padding-block-start: var(--so-space-lg);
+			padding-inline-end: var(--so-space-lg);
+			vertical-align: top;
+		}
+		.compare__note:where(.compare__corner > *) {
+			margin-block-start: 0;
+			text-wrap: balance;
 		}
 		:where(.compare--four-plans) .compare__corner {
 			width: 28%;
@@ -535,12 +589,6 @@
 		.compare__period:where(.compare__plan *) {
 			text-align: start;
 		}
-		.compare__group-head {
-			padding-block-start: var(--so-space-2xl);
-		}
-		.compare__group-head:where(.compare__group:first-of-type *) {
-			padding-block-start: var(--so-space-lg);
-		}
 		.compare__price:where(:not(.compare--four-plans *)) {
 			font-family: var(--so-text-h2-family);
 			font-size: var(--so-text-h2-size);
@@ -552,11 +600,6 @@
 		.compare__group-head {
 			display: table-cell;
 		}
-		/* A group without a label opens the body with a little room under the hairline. */
-		.compare__feature:where(.compare__group:not(.compare__group--labelled) > :first-child > *),
-		.compare__cell:where(.compare__group:not(.compare__group--labelled) > :first-child > *) {
-			padding-block-start: var(--so-space-lg);
-		}
 		.compare__feature {
 			display: table-cell;
 			margin: 0;
@@ -565,6 +608,10 @@
 		}
 		.compare__cell {
 			padding-block: var(--so-space-sm);
+		}
+		/* A check or a note is level with the first line of its feature's name, which is set larger. */
+		.compare__value {
+			margin-block-start: calc((var(--so-text-body-size) * var(--so-text-body-line-height) - var(--so-text-small-size) * var(--so-text-small-line-height)) / 2);
 		}
 		/* The column header names the plan. */
 		.compare__cell-plan {
@@ -588,12 +635,16 @@
 	 * four plans keep their prices at the third heading's size, and their buttons a narrower inset. */
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		.compare__corner:where(.compare--four-plans *) {
-			width: 24%;
+			width: 21%;
 		}
 		.compare__plan,
 		.compare__cell,
 		.compare__action-cell {
 			padding-inline: var(--so-space-xs);
+		}
+		/* Room for "Recommended" on one line. */
+		.compare__plan:where(.compare--four-plans *) {
+			padding-inline-end: 0;
 		}
 		.compare__action-cell:where(.compare--four-plans *) :global(:where(.compare__action)) {
 			padding-inline: 0.6em;

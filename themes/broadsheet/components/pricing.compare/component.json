@@ -269,7 +269,7 @@
 			"type": "string",
 			"label": "Recommended label",
 			"default": "Recommended",
-			"description": "Shown above the recommended plan’s name. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
+			"description": "Shown under the recommended plan’s name and price. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
 			"group": "Plans"
 		},
 		"features": {
@@ -541,7 +541,7 @@
 			"label": "Note under the comparison",
 			"default": "Prices are in US dollars. An online subscription can be cancelled any month; print is refunded for any issue not yet posted.",
 			"multiline": true,
-			"description": "A short line under the comparison, such as what the prices include.",
+			"description": "A short line under the comparison, beside the buttons, such as what the prices include.",
 			"group": "Labels",
 			"sampleDefault": true
 		}

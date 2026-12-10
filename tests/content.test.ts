@@ -724,6 +724,25 @@ describe("Broadsheet's plans", () => {
   });
 });
 
+describe("Broadsheet's comparison", () => {
+  const source = readFileSync('themes/broadsheet/components/pricing.compare/PricingCompare.svelte', 'utf8');
+  const [phone, tablet] = [source.split('@media (min-width: 768px) {')[0]!, source.split('@media (min-width: 768px) {')[1]!];
+  const rule = (css: string, selector: string) => css.slice(css.indexOf(`\t${selector} {`)).split('}')[0];
+  it('parts its rows with hairlines under a full-ink line (REVIEW.md D48)', () => {
+    expect(rule(phone, '.compare__row')).toContain('border-block-end: var(--compare-rule);');
+    expect(rule(phone, '.compare__head')).toContain('border-block-end: 1px solid currentColor;');
+    expect(tablet).toMatch(/\.compare__plan \{\s*border-block-end: 1px solid currentColor;/);
+    expect(tablet).toMatch(/\.compare__feature,\s*\.compare__cell \{\s*border-block-end: var\(--compare-rule\);/);
+  });
+  it('centres its opening from tablet (REVIEW.md D48)', () => {
+    expect(rule(tablet, '.compare__intro')).toMatch(/justify-items: center;\s*text-align: center;/);
+  });
+  it('sets its small print under the last line, beside the buttons (REVIEW.md D48)', () => {
+    expect(source.slice(source.indexOf('<tr class="compare__actions"')).split('</td>')[0]).toContain('class="compare__note"');
+    expect(source).toContain('{#if has(note) && !actions}');
+  });
+});
+
 describe("Broadsheet's red links", () => {
   // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
   const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';
