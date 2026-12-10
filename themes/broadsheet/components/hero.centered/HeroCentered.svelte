@@ -1,11 +1,11 @@
 <script>
 	/**
 	 * Broadsheet's statement: the headline at the largest display size, an italic standfirst one step below it, the
-	 * actions, and the note set as a byline in the label face. Centred, it is a front page's lead under the masthead;
-	 * start-aligned, it stands on the page's start edge. Either way the standfirst and byline take the reading measure
-	 * and the headline is a balanced block no wider than 1.2 times it (REVIEW.md D4, D5). On a front page it carries no
-	 * kicker, since the masthead already names the publication (D12); an optional red kicker stays for other pages.
-	 * No picture and no rules: space does the work.
+	 * actions, and the note set as a byline in the label face. Centred, it is a front page's lead under the masthead,
+	 * centred on a phone too (REVIEW.md D26); start-aligned, it stands on the page's start edge. Either way the
+	 * standfirst and byline take the reading measure and the headline is a balanced block no wider than 1.2 times it
+	 * (D4, D5). On a front page it carries no kicker, since the masthead already names the publication (D12); an
+	 * optional red kicker stays for other pages. No picture and no rules: space does the work.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -84,21 +84,19 @@
 		color: var(--so-color-on-brand);
 	}
 
-	/* On a phone every line shares the page's start edge; from tablet width Centred stands on the masthead's axis. */
+	/* Centred stands on the page's axis at every width, phones too (REVIEW.md D26); Start on its start edge. */
 	.hero__container {
 		display: flex;
 		flex-direction: column;
-		align-items: start;
+		align-items: center;
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
-		text-align: start;
+		text-align: center;
 	}
-	@media (min-width: 600px) {
-		.hero__container:where(.hero--layout-default *) {
-			align-items: center;
-			text-align: center;
-		}
+	.hero__container:where(.hero--layout-start *) {
+		align-items: start;
+		text-align: start;
 	}
 
 	/* The opening's parts open up going down (REVIEW.md D19): the label `space.lg` over the headline, the headline
@@ -159,7 +157,7 @@
 		text-wrap: pretty;
 	}
 
-	/* Stacked full width on a phone; a row from tablet up. */
+	/* Stacked full width on a phone; a row from tablet up. Centred shares a row on a phone too, where it fits (below). */
 	.hero__actions {
 		display: flex;
 		flex-direction: column;
@@ -230,11 +228,27 @@
 		}
 	}
 
-	/* Centred, the deck is one group on the axis under the headline: the standfirst balanced on its reading measure,
-	 * the actions (centred from tablet, above) and the note under it. */
-	@media (min-width: 600px) {
-		.hero__lead:where(.hero--layout-default *) {
-			text-wrap: balance;
+	/* Centred on a phone, two actions share the row where both fit and stack at full width where they don't; one alone
+	 * keeps its own width (REVIEW.md D26). */
+	@media (max-width: 599.98px) {
+		.hero__actions:where(.hero--layout-default *) {
+			flex-direction: row;
+			flex-wrap: wrap;
+			justify-content: center;
 		}
+		:where(.hero--layout-default .hero__actions) :global(.hero__action) {
+			flex: 1 1 auto;
+			width: auto;
+		}
+		:where(.hero--layout-default .hero__actions) :global(.hero__action:where(:only-child)) {
+			flex: 0 1 auto;
+		}
+	}
+
+	/* Centred, the deck is one group on the axis under the headline, so its lines are balanced: the standfirst on its
+	 * reading measure, the actions and the note under it. */
+	.hero__lead:where(.hero--layout-default *),
+	.hero__note:where(.hero--layout-default *) {
+		text-wrap: balance;
 	}
 </style>

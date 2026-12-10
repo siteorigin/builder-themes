@@ -1,4 +1,21 @@
 {
+	"filled": {
+		"props": {
+			"heading": "Research on how a port city lives and works",
+			"lead": "A staff of five and one city. The tables behind our reports are published with their sources, free to read and free to reuse.",
+			"primaryLabel": "Read the reports",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reports"
+			},
+			"secondaryLabel": "See the data",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/data"
+			},
+			"note": "Independent, and paid for by none of the industries we study"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",

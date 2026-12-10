@@ -56,7 +56,7 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
   the phone menu is opaque and in flow.
 - **Alignment and rhythm:** a newspaper front: the masthead, the hero, a section front and each section's one-line
   opening are centred on the page's axis, and a section's entries start on their columns' edges; the footer sits
-  start-aligned on the same container edges; on a phone everything shares one start edge. Vertical space comes in two tiers: `space.2xl` between items (a section's
+  start-aligned on the same container edges; on a phone everything shares one start edge, except a centred hero, which stays centred (`REVIEW.md` D26). Vertical space comes in two tiers: `space.2xl` between items (a section's
   heading a step closer to its first entry), and `space.section` between sections (never under 5.5rem), after the lead
   as after any section; a band of another ground sits about one section gap from the words either side (`REVIEW.md` D1,
   D3, D19 for the parts of an opening).
@@ -90,7 +90,7 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   opening. A section front (`intro.page`: kicker, title, standfirst) is an inner page's lead, not a section's opening,
   and keeps its three parts.
 - **Grounds.** Runs of entries stay on the page's paper. The soft grey paper marks one section of another kind (how
-  the work is done, a closing notice or sign-up); the dark ground is the footer's. On a phone, one start edge.
+  the work is done, a closing notice or sign-up); the dark ground is the footer's. On a phone, one start edge under a centred hero.
 
 ## Moves by family
 

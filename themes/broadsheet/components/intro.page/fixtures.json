@@ -1,4 +1,11 @@
 {
+	"filled": {
+		"props": {
+			"eyebrow": "Issues",
+			"heading": "The issues, and what is in them",
+			"lead": "Four issues a year since the autumn of 2023, each built around one subject. The latest are below; subscribers read every back issue in full online."
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",

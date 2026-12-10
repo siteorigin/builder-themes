@@ -1,4 +1,18 @@
 {
+	"filled": {
+		"props": {
+			"primaryLabel": "Open the archive",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			},
+			"secondaryLabel": "See the rates",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rates"
+			}
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
