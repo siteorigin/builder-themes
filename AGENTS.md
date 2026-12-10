@@ -247,17 +247,22 @@ release key, from the `theme-release` environment, which only `develop` reaches 
 does not trust, it fails.
 
 The catalogue (`https://themes.siteorigin.com/`, an R2 bucket) is where every published theme reaches people. Its one
-signed index lists every release, and `.github/workflows/catalogue.yml` publishes to it: dispatched on `develop` with a
+signed index lists each theme's current release, and `.github/workflows/catalogue.yml` publishes to it: dispatched on `develop` with a
 Sopack release run's ID, it publishes that run's releases exactly as they were signed, never rebuilt. `npm run
 catalogue` (scripts/catalogue.ts, shared/catalogue.ts) builds the next index from the one published now and those
 releases, each checked from its own archive (size, SHA-256, manifest digest, signature) and described from its own
 `pack.json` and covers, and signs it with the catalogue key (`SOPACK_CATALOGUE_KEY`, read out of the environment
-before anything else loads, as the release key is). The rules: a release once listed is never dropped; a version is
-published once, so the same release at the same version is left as it is and another release at that version is
-refused; revocations come only from `catalogue/revoked.json`, a reviewed change, and are never dropped; the sequence
-always rises. scripts/catalogue-upload.sh then writes each new archive (`releases/<id>/<version>/<sha256>.sopack`)
-and cover (`covers/<sha256>.webp`) only where nothing is, immutable and cached for a year, and the index last, only over
-the index it was built from (If-Match), cached for a minute. A weekly scheduled run, in the `theme-catalogue-renewal`
+before anything else loads, as the release key is). The rules: the index lists each theme's current release alone, so a new
+release replaces the one before it; a version is published once and versions only rise, so the same release at the
+same version is left as it is, and another release at that version, or an older version, is refused (every app that
+saw a version remembers its digest and refuses an index that names it again as anything else, so a version is never
+overwritten: release the next one); revocations come only from `catalogue/revoked.json`, a reviewed change (a release no longer listed is
+named by its manifest digest), and are never dropped; the sequence always rises. scripts/catalogue-upload.sh then writes each new archive
+(`releases/<id>/<version>/<sha256>.sopack`) and cover (`covers/<sha256>.webp`) only where nothing is, immutable and
+cached for a year, and the index last, only over the index it was built from (If-Match), cached for a minute. A daily
+sweep (scripts/catalogue-sweep.sh, `npm run catalogue:sweep`) deletes the archives and covers the index no longer
+names, once the index and the object are a day old (a running Builder installs from the index it last accepted for up
+to four hours), so the bucket holds each theme's current release and nothing else. A weekly scheduled run, in the `theme-catalogue-renewal`
 environment (the catalogue key, never the release key), re-signs the index alone with a fresh 30-day expiry. The page a person sees at
 the catalogue's address is `catalogue/site/` (a Worker routed to `/` alone, so the bucket serves everything else),
 which lists the themes the index offers; it is deployed by hand with `npx wrangler deploy` from that folder.

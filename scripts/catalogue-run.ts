@@ -95,6 +95,7 @@ mkdirSync(work, { recursive: true });
   const { planFile, plan } = writeOutput(out, signed, next.added);
   for (const s of next.added) console.log(`+ ${s.theme.id} ${s.release.version}: manifest ${s.release.digest.slice(0, 12)}, ${s.release.offers.siteKits.length} kits, ${s.release.offers.covers.length} covers, runs in ${s.release.compatibility.app.min} and later`);
   for (const u of next.unchanged) console.log(`= ${u.replace('@', ' ')}: already published, the same release`);
+  for (const r of next.replaced) console.log(`- ${r.replace('@', ' ')}: replaced, no longer listed (the daily sweep deletes its files a day after this index is published)`);
   console.log(
     `Index ${next.index.sequence} signed with ${key.keyId}${key.production ? '' : ' (not publishable)'}, expires ${next.index.expiresAt}: ${next.index.themes.length} themes, ${next.index.revoked.length} revoked, ${plan.length} uploads → ${planFile}`
   );

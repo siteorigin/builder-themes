@@ -11,10 +11,17 @@ name: Catalogue
 # built from. It runs in `theme-release`, the environment that holds the catalogue key for publishing, which allows
 # `develop` alone.
 #
+# The index lists each theme's current release alone: a new release replaces the ones before it.
+#
 # Renewal (weekly, or a dispatch naming no run): the published index re-signed at the next sequence with a fresh
 # expiry, so it never lapses while nothing ships, and nothing else changed: no release and no new revocation, which
 # need the publishing path. It runs in `theme-catalogue-renewal`, which holds the catalogue key and never the release
 # key, and writes `index.json` alone.
+#
+# Sweep (daily, or a dispatch with `sweep` ticked): scripts/catalogue-sweep.sh deletes the archives and covers the
+# published index no longer names (the releases a newer one replaced), once the index and the object are a day old, so
+# no running app that fetched the index before it changed can still ask for them. It runs in `theme-release` for the
+# bucket's credentials, and needs no key.
 #
 # The index is read through R2's S3 API, not the public URL, whose edge cache can be a minute behind.
 on:
@@ -24,9 +31,15 @@ on:
         description: The Sopack release run whose signed releases to publish (its run ID). Empty re-signs the index alone.
         type: string
         default: ''
+      sweep:
+        description: Delete the archives and covers the index no longer names, once a day old (with no release run).
+        type: boolean
+        default: false
   schedule:
     # Mondays, 03:17 UTC: the index is good for 30 days, so it is renewed four times before it could lapse.
     - cron: '17 3 * * 1'
+    # Daily, 04:41 UTC: the sweep.
+    - cron: '41 4 * * *'
 
 permissions:
   contents: read
@@ -174,7 +187,7 @@ jobs:
 
   renew:
     name: Re-sign the index
-    if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.release_run == '') }}
+    if: ${{ (github.event_name == 'schedule' && github.event.schedule == '17 3 * * 1') || (github.event_name == 'workflow_dispatch' && inputs.release_run == '' && !inputs.sweep) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: theme-catalogue-renewal
@@ -241,3 +254,38 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           ETAG: ${{ steps.current.outputs.etag }}
         run: scripts/catalogue-upload.sh .tmp/renew/out/uploads.json renewal "$ETAG"
+
+  sweep:
+    name: Delete what the index no longer names
+    if: ${{ (github.event_name == 'schedule' && github.event.schedule == '41 4 * * *') || (github.event_name == 'workflow_dispatch' && inputs.release_run == '' && inputs.sweep) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: theme-release
+    steps:
+      - name: Only develop sweeps
+        run: |
+          if [ "$GITHUB_REF" != refs/heads/develop ]; then
+            echo "::error::The catalogue is swept from develop only, and this run is on $GITHUB_REF."
+            exit 1
+          fi
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Check out the builder submodule
+        run: |
+          git submodule update --init --depth 1 --checkout -- builder
+          test "$(git -C builder rev-parse HEAD)" = "$(git rev-parse HEAD:builder)"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Sweep
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          CATALOGUE_BASE_URL: ${{ vars.CATALOGUE_BASE_URL }}
+        run: scripts/catalogue-sweep.sh
