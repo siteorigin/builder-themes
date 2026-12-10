@@ -7,6 +7,7 @@ import { renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import type { AuthoredPack } from '@catalogue/pack';
 import { writeRelease } from '@builder/main/packs/build';
+import { writeCaptures } from '@builder-scripts/packs/previews';
 import { loadPackDir } from '@builder/main/packs/loader';
 import { attest, type StaticHtmlDeclaration } from './static-html';
 import { releaseFailure, releaseOf } from './release';
@@ -66,19 +67,23 @@ export interface StagedRelease {
   /** How many site kit covers it carries, and how many of them were drawn rather than found in the cache. */
   covers: number;
   coversDrawn: number;
+  /** How many full-length captures were written beside it (with `previews.captures`), else 0. */
+  captures: number;
 }
 
 /**
  * Write `authored`'s release into `dir`, as the Builder's `npm run build:packs` writes one: the pack, its fonts, its
  * sample pictures, with `previews` its thumbnails (cached in `previews.cache`), and with `staticHtml` the code of the
  * components it declares checked to render the same without JavaScript (shared/static-html.ts), recorded in its
- * `pack.json`. Nothing checks it here: the caller loads it as the app will.
+ * `pack.json`. With `previews.captures`, the full-length captures of its kits' pages are drawn too and written into
+ * that folder, beside the release and never in it (`captures.json` and `captures/`, the Builder's writeCaptures),
+ * naming the release's manifest digest. Nothing checks it here: the caller loads it as the app will.
  */
 export async function stageRelease(
   authored: AuthoredPack,
   root: string,
   dir: string,
-  previews?: { require: boolean; cache: string },
+  previews?: { require: boolean; cache: string; captures?: string },
   staticHtml?: StaticHtmlDeclaration
 ): Promise<StagedRelease> {
   const built = await releaseOf(authored, root);
@@ -87,13 +92,19 @@ export async function stageRelease(
   const { pack, files, bytes: media } = release;
   // Drawing gives the thumbnails and the site kits with their covers; the kits replace the pack's own, as the Builder's
   // build:packs writes them, since the files it draws are listed only where a kit names them.
-  const drawnRelease = previews ? await releasePreviews(release, previews.cache, { require: previews.require }) : undefined;
+  const drawnRelease = previews ? await releasePreviews(release, previews.cache, { require: previews.require, captures: !!previews.captures }) : undefined;
   const thumbs = drawnRelease?.bytes ?? new Map<string, Buffer>();
   const drawn = drawnRelease?.drawn ?? 0;
   const manifest = drawnRelease ? { ...pack, previews: drawnRelease.previews, siteKits: drawnRelease.siteKits } : pack;
   const digest = writeRelease(dir, manifest, files, new Map([...media, ...thumbs]));
   const covers = drawnRelease?.covers ?? { count: 0, drawn: 0 };
-  return { release, digest, previews: thumbs.size - covers.count, drawn, covers: covers.count, coversDrawn: covers.drawn };
+  let captures = 0;
+  if (previews?.captures) {
+    if (!drawnRelease?.captures) throw new Error('its full-length captures were not drawn.');
+    writeCaptures(previews.captures, drawnRelease.captures, { id: pack.id, version: pack.version, digest });
+    captures = drawnRelease.captures.count;
+  }
+  return { release, digest, previews: thumbs.size - covers.count, drawn, covers: covers.count, coversDrawn: covers.drawn, captures };
 }
 
 async function buildTheme(authored: AuthoredPack, { root, out, previews: drawing }: BuildOptions): Promise<string> {

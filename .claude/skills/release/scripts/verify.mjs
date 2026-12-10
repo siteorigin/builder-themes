@@ -80,6 +80,38 @@ for (const { id, version } of themes.filter((t) => found.includes(t.id))) {
       if (bytes.length !== c.size || createHash('sha256').update(bytes).digest('hex') !== c.sha256) problems.push(`cover ${c.file} differs from release.json`);
     }
   }
+  // Its content counts, and a full-length capture of every page of every kit on both screens, in the kit's own style,
+  // each beside the archive with its recorded size and SHA-256, and listed by the Builder's captures.json for this release.
+  const counts = r.offers?.counts;
+  if (!counts || !['components', 'pageLayouts', 'patterns'].every((k) => Number.isInteger(counts[k]) && counts[k] >= 0)) problems.push('lists no content counts');
+  if (!r.offers?.renders?.length) problems.push('lists no full-length capture');
+  for (const k of r.offers?.siteKits ?? [])
+    for (const p of k.pages ?? [])
+      for (const v of ['desktop', 'phone'])
+        if (!r.offers.renders?.some((c) => c.kit === k.id && c.page === p.key && c.viewport === v && c.variation === undefined)) problems.push(`no ${v} full-length capture of ${k.id}/${p.key}`);
+  const capturesList = join(dir, id, 'captures.json');
+  const captures = existsSync(capturesList) ? JSON.parse(readFileSync(capturesList, 'utf8')) : null;
+  if (!captures) problems.push('captures.json missing');
+  else if (captures.theme !== id || captures.version !== version || captures.digest !== r.manifestDigest) problems.push('captures.json is not of this release');
+  else {
+    // The Builder's list and the record agree, capture for capture.
+    const row = (c) => `${c.kit}/${c.variation ?? ''}/${c.page}/${c.viewport}/${c.file}/${c.size}/${c.sha256}/${c.width}x${c.height}`;
+    const listed = new Set((captures.captures ?? []).map(row));
+    const recorded = (r.offers?.renders ?? []).map(row);
+    if (listed.size !== recorded.length || recorded.some((x) => !listed.has(x))) problems.push('captures.json and release.json list different captures');
+  }
+  for (const c of r.offers?.renders ?? []) {
+    if (typeof c.file !== 'string' || !/^captures\/[A-Za-z0-9._-]+\.webp$/.test(c.file)) {
+      problems.push(`a full-length capture at ${JSON.stringify(c.file)}`);
+      continue;
+    }
+    const at = join(dir, id, c.file);
+    if (!existsSync(at)) problems.push(`capture ${c.file} missing`);
+    else {
+      const bytes = readFileSync(at);
+      if (bytes.length !== c.size || createHash('sha256').update(bytes).digest('hex') !== c.sha256) problems.push(`capture ${c.file} differs from release.json`);
+    }
+  }
   if (problems.length) fail(`${id} ${version}: ${problems.join('; ')}`);
   else console.log(`ok    ${id} ${version}${listed ? ' (already published, same release)' : ''}: ${r.archive.path}, ${r.archive.bytes} bytes, sha256 ${r.archive.sha256}, manifest ${r.manifestDigest}, ${r.keyId}`);
 }

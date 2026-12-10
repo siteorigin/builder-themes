@@ -6,10 +6,13 @@
  *   <id>-<version>.sopack          the release, as the Builder installs it
  *   <id>-<version>.sopack.sha256   its SHA-256, as `sha256sum -c` reads it
  *   covers/*.webp                  the covers of its site kits' pages, copied out of the archive
+ *   captures/*.webp, captures.json the full-length captures of its site kits' pages, drawn beside the release and never
+ *                                  in it, and the Builder's list of them, naming the release's manifest digest
  *   release.json                   the archive's size and SHA-256, the manifest digest a project pins, the key it was
  *                                  signed with, whether it is publishable, the commits it was built from, and what it
  *                                  offers as the catalogue index lists it: its site kits, default kit, style
- *                                  variations, fonts and covers (shared/release-offers.ts)
+ *                                  variations, fonts, covers, content counts and full-length captures (renders)
+ *                                  (shared/release-offers.ts)
  *
  *   npm run sopack                           every published theme
  *   npm run sopack -- --only <id>            one of them
