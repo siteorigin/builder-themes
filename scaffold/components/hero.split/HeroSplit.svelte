@@ -1,8 +1,8 @@
 <script>
 	/**
 	 * Split hero, plain: an eyebrow, a heading, supporting copy and up to two actions, then a large image (before them
-	 * with Image first). Its column proportions are modifier classes for the theme to design. It keeps the contract and
-	 * carries no design: redesign it in the theme's own language.
+	 * with Image first). The copy takes the share of twelve columns its split sets beside the picture. It keeps the
+	 * contract and carries no design: redesign it in the theme's own language.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -21,7 +21,6 @@
 		image = { src: null, alt: '' },
 		variant_tone = 'default',
 		variant_layout = 'default',
-		variant_proportions = '5-7',
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -45,7 +44,6 @@
 		'so-section',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
-		`hero--proportions-${variant_proportions}`,
 		so_o?.root,
 		className
 	]}
@@ -85,8 +83,8 @@
 	/*
 	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
 	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * section, so the block paints that ground under them. Besides the split the contract
+	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
 	 */
 	:where(.hero--tone-default) {
 		background-color: var(--so-color-background);
@@ -99,5 +97,25 @@
 	:where(.hero--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/*
+	 * The Container's split: how many of twelve columns the copy takes beside the picture. Plainly: side by side from
+	 * tablet up, each its share of what the gap leaves; stacked below.
+	 */
+	:where(.hero__container) {
+		--hero-split: 5;
+	}
+	@media (min-width: 768px) {
+		:where(.hero__container) {
+			display: flex;
+		}
+		:where(.hero__container > .hero__content) {
+			flex: var(--hero-split) 1 0;
+			min-width: 0;
+		}
+		:where(.hero__container > .hero__figure) {
+			flex: calc(12 - var(--hero-split)) 1 0;
+			min-width: 0;
+		}
 	}
 </style>

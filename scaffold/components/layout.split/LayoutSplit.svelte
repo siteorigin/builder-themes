@@ -1,12 +1,12 @@
 <script>
 	/**
 	 * Split layout, plain: two content areas, Primary then Secondary, for an author's own headings, text, pictures and
-	 * components. Its options (the proportions, tone, a divider between them, a Secondary that stays in view, and which
-	 * side Primary takes on wider screens while phones keep it on top) are modifier classes on the section for the theme
-	 * to design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * components, Primary taking the share of twelve columns its split sets beside Secondary. Its options (tone, a
+	 * divider between them, a Secondary that stays in view, and which side Primary takes on wider screens while phones
+	 * keep it on top) are modifier classes on the section for the theme to design. It keeps the contract and carries no
+	 * design: redesign it in the theme's own language.
 	 */
 	let {
-		variant_ratio = 'equal',
 		variant_tone = 'default',
 		variant_divider = 'none',
 		variant_sticky = 'flow',
@@ -25,7 +25,6 @@
 	class={[
 		'split',
 		'so-section',
-		`split--ratio-${variant_ratio}`,
 		`split--tone-${variant_tone}`,
 		`split--divider-${variant_divider}`,
 		`split--sticky-${variant_sticky}`,
@@ -49,8 +48,8 @@
 	/*
 	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
 	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * section, so the block paints that ground under them. Besides the split the contract
+	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
 	 */
 	:where(.split--tone-default) {
 		background-color: var(--so-color-background);
@@ -63,5 +62,28 @@
 	:where(.split--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/*
+	 * The Columns' split: how many of twelve columns Primary takes beside Secondary, Primary second on the end side.
+	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
+	 */
+	:where(.split__container) {
+		--split-share: 6;
+	}
+	@media (min-width: 768px) {
+		:where(.split__container) {
+			display: flex;
+		}
+		:where(.split__container > .split__primary) {
+			flex: var(--split-share) 1 0;
+			min-width: 0;
+		}
+		:where(.split__container > .split__secondary) {
+			flex: calc(12 - var(--split-share)) 1 0;
+			min-width: 0;
+		}
+		:where(.split--side-end .split__primary) {
+			order: 1;
+		}
 	}
 </style>

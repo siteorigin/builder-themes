@@ -36,7 +36,11 @@
 				{/if}
 			</div>
 		{/if}
-		{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['text__body', so_o?.body]} />{/if}
+		{#if has(body)}
+			<div class={['text__content', so_o?.content]}>
+				<SoRichText data-so-text={so_text?.('body')} value={body} class={['text__body', so_o?.body]} />
+			</div>
+		{/if}
 	</div>
 </section>
 
@@ -44,8 +48,8 @@
 	/*
 	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
 	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * section, so the block paints that ground under them. Besides the split the contract
+	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
 	 */
 	:where(.text--tone-default) {
 		background-color: var(--so-color-background);
@@ -58,5 +62,25 @@
 	:where(.text--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/*
+	 * The Container's split, outside the stacked layout: how many of twelve columns the heading takes beside the text.
+	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
+	 */
+	:where(.text__inner) {
+		--text-split: 4;
+	}
+	@media (min-width: 768px) {
+		:where(.text:not(.text--layout-stacked) .text__inner) {
+			display: flex;
+		}
+		:where(.text:not(.text--layout-stacked) .text__inner > .text__intro) {
+			flex: var(--text-split) 1 0;
+			min-width: 0;
+		}
+		:where(.text:not(.text--layout-stacked) .text__inner > .text__content) {
+			flex: calc(12 - var(--text-split)) 1 0;
+			min-width: 0;
+		}
 	}
 </style>

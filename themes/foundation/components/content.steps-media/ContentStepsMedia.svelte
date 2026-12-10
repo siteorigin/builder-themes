@@ -105,7 +105,7 @@
 					</li>
 				{/each}
 			</ol>
-			<div class="tour__stage">
+			<div class={['tour__stage', so_o?.stage]}>
 				{#each steps as step (step.id)}
 					<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
 						<SoImage image={step.image} sizes={SIZES} class={['tour__picture', so_o?.picture]} />
@@ -183,7 +183,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The Steps and picture part. Its split is how many of twelve columns the steps take beside the picture from tablet
+	   up. */
 	.tour__layout {
+		--tour-split: 6;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
@@ -295,18 +298,26 @@
 		display: none;
 	}
 
-	/* From tablet the picture sits beside the steps and stays in view while they scroll past. */
+	/* From tablet the picture sits beside the steps and stays in view while they scroll past, the steps taking their
+	   share of twelve (half by default) and the picture the rest. A row of two, so the shares divide what the gap
+	   leaves, whatever gap the owner sets. */
 	@media screen and (min-width: 768px) {
 		.tour__layout {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			display: flex;
 			align-items: start;
 			gap: var(--so-space-2xl);
+		}
+		.tour__steps {
+			flex: var(--tour-split) 1 0;
+			min-width: 0;
 		}
 		.tour__inline {
 			display: none;
 		}
 		.tour__stage {
 			display: block;
+			flex: calc(12 - var(--tour-split)) 1 0;
+			min-width: 0;
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
 			align-self: start;

@@ -127,7 +127,10 @@
 	}
 
 	/* The picture above the text, and beside it from tablets up in Image left (see the end). */
+	/* The Card part. Its split is how many of twelve columns the picture takes beside the text in the image-left
+	   layout. */
 	.featured-post__card {
+		--featured-split: 6;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -206,9 +209,12 @@
 		:where(.featured-post--layout-image-left) .featured-post__card:where(:dir(rtl)) {
 			flex-direction: row-reverse;
 		}
-		:where(.featured-post--layout-image-left .featured-post__card) :global(.featured-post__image),
+		:where(.featured-post--layout-image-left .featured-post__card) :global(.featured-post__image) {
+			flex: var(--featured-split) 1 0;
+			min-width: 0;
+		}
 		:where(.featured-post--layout-image-left) .featured-post__body {
-			flex: 1 1 0;
+			flex: calc(12 - var(--featured-split)) 1 0;
 			min-width: 0;
 		}
 	}

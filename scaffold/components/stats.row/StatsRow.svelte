@@ -62,8 +62,8 @@
 	/*
 	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
 	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * section, so the block paints that ground under them. Besides the split the contract
+	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
 	 */
 	:where(.stats--tone-default) {
 		background-color: var(--so-color-background);
@@ -76,5 +76,25 @@
 	:where(.stats--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/*
+	 * The Container's split, in the split layout: how many of twelve columns the heading takes beside the figures.
+	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
+	 */
+	:where(.stats__inner) {
+		--stats-split: 4;
+	}
+	@media (min-width: 768px) {
+		:where(.stats--layout-split .stats__inner) {
+			display: flex;
+		}
+		:where(.stats--layout-split .stats__inner > .stats__intro) {
+			flex: var(--stats-split) 1 0;
+			min-width: 0;
+		}
+		:where(.stats--layout-split .stats__inner > .stats__grid) {
+			flex: calc(12 - var(--stats-split)) 1 0;
+			min-width: 0;
+		}
 	}
 </style>

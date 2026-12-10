@@ -66,8 +66,8 @@
 	/*
 	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
 	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * section, so the block paints that ground under them. Besides the split the contract
+	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
 	 */
 	:where(.faq--tone-default) {
 		background-color: var(--so-color-background);
@@ -80,5 +80,25 @@
 	:where(.faq--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/*
+	 * The Container's split: how many of twelve columns the heading takes beside the questions. Plainly: side by side
+	 * from tablet up, each its share of what the gap leaves; stacked below.
+	 */
+	:where(.faq__inner) {
+		--faq-split: 4;
+	}
+	@media (min-width: 768px) {
+		:where(.faq__inner) {
+			display: flex;
+		}
+		:where(.faq__inner > .faq__intro) {
+			flex: var(--faq-split) 1 0;
+			min-width: 0;
+		}
+		:where(.faq__inner > .faq__list) {
+			flex: calc(12 - var(--faq-split)) 1 0;
+			min-width: 0;
+		}
 	}
 </style>

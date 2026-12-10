@@ -48,11 +48,13 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 {#snippet pictures()}
-	{#each steps as step (step.id)}
-		<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
-			<SoImage image={step.image} sizes="auto, 100vw" class={['tour__picture', so_o?.picture]} />
-		</figure>
-	{/each}
+	<div class={['tour__stage', so_o?.stage]}>
+		{#each steps as step (step.id)}
+			<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
+				<SoImage image={step.image} sizes="auto, 100vw" class={['tour__picture', so_o?.picture]} />
+			</figure>
+		{/each}
+	</div>
 {/snippet}
 
 <section
@@ -104,8 +106,8 @@
 	/*
 	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
 	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * section, so the block paints that ground under them. Besides the split the contract
+	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
 	 */
 	:where(.tour--tone-default) {
 		background-color: var(--so-color-background);
@@ -118,5 +120,25 @@
 	:where(.tour--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/*
+	 * The Steps and picture part's split: how many of twelve columns the steps take beside the picture. Plainly: side
+	 * by side from tablet up, each its share of what the gap leaves; stacked below.
+	 */
+	:where(.tour__layout) {
+		--tour-split: 6;
+	}
+	@media (min-width: 768px) {
+		:where(.tour__layout) {
+			display: flex;
+		}
+		:where(.tour__layout > .tour__steps) {
+			flex: var(--tour-split) 1 0;
+			min-width: 0;
+		}
+		:where(.tour__layout > .tour__stage) {
+			flex: calc(12 - var(--tour-split)) 1 0;
+			min-width: 0;
+		}
 	}
 </style>

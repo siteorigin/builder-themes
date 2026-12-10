@@ -81,8 +81,8 @@
 	/*
 	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
 	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * section, so the block paints that ground under them. Besides the split the contract
+	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
 	 */
 	:where(.media--tone-default) {
 		background-color: var(--so-color-background);
@@ -95,5 +95,25 @@
 	:where(.media--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/*
+	 * The Container's split: how many of twelve columns the picture takes beside the copy. Plainly: side by side from
+	 * tablet up, each its share of what the gap leaves; stacked below.
+	 */
+	:where(.media__inner) {
+		--media-split: 7;
+	}
+	@media (min-width: 768px) {
+		:where(.media__inner) {
+			display: flex;
+		}
+		:where(.media__inner > .media__frame) {
+			flex: var(--media-split) 1 0;
+			min-width: 0;
+		}
+		:where(.media__inner > .media__content) {
+			flex: calc(12 - var(--media-split)) 1 0;
+			min-width: 0;
+		}
 	}
 </style>

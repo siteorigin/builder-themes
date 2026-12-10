@@ -1,8 +1,5 @@
 {
 	"text-and-callout": {
-		"variants": {
-			"ratio": "wide-left"
-		},
 		"slots": {
 			"primary": [
 				{
@@ -26,11 +23,17 @@
 					"component": "block.callout"
 				}
 			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"--split-share": 8
+				}
+			}
 		}
 	},
 	"pinned-divider": {
 		"variants": {
-			"ratio": "wider-left",
 			"divider": "line",
 			"sticky": "pin-secondary"
 		},
@@ -67,6 +70,13 @@
 					"component": "block.facts"
 				}
 			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"--split-share": 7
+				}
+			}
 		}
 	},
 	"long-copy": {

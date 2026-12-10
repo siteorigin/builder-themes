@@ -109,9 +109,9 @@
       }
     },
     "overrides": {
-      "frame": {
+      "container": {
         "base": {
-          "columnSpan": "6"
+          "--media-split": 6
         }
       },
       "media": {
@@ -469,6 +469,201 @@
       "link": {
         "type": "url",
         "target": "https://example.com/about"
+      }
+    }
+  },
+  "split-least": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            {
+              "text": "happily leave behind",
+              "strong": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "image": {
+        "assetId": "@media:studio",
+        "alt": "Material samples and drawings spread across a studio table"
+      },
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "--media-split": 4
+        }
+      }
+    }
+  },
+  "split-most-end": {
+    "props": {
+      "eyebrow": "Renovations for listed and older homes, from survey to sign-off",
+      "heading": "We work with conservation officers, structural engineers and specialist plasterers so that an old house keeps its character while it gets the kitchen, heating and storage a family needs",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Older houses rarely have a straight wall or a standard window. We start with a measured survey and a conversation about what has to stay, then draw every change so it can be discussed with the council before anyone lifts a floorboard."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Where consent is needed we prepare the drawings and heritage statement, attend the site meeting and keep the schedule moving while the application is decided. "
+            },
+            {
+              "text": "Most applications take eight to ten weeks.",
+              "strong": true
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "Measured surveys of every room, including the loft and cellar where they can be reached safely"
+        },
+        {
+          "text": "Drawings and a heritage statement prepared for listed building consent, with changes made until the conservation officer is satisfied"
+        },
+        {
+          "text": "Lime plaster, sash window and joinery repairs by specialists we have worked with for years"
+        },
+        {
+          "text": "Underfloor heating and insulation chosen so the old fabric can still breathe"
+        },
+        {
+          "text": "A weekly written update from the site lead, with photographs"
+        },
+        {
+          "text": "A final walk-round and a written list of anything still to finish"
+        }
+      ],
+      "image": {
+        "assetId": "@media:bedroom",
+        "alt": "A bedroom with linen bedding, a tall window behind sheer curtains and a brass wall lamp"
+      },
+      "actionLabel": "Arrange a survey of your house this spring",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/survey"
+      },
+      "linkLabel": "Read how listed building consent works",
+      "link": {
+        "type": "url",
+        "target": "https://example.com/guides/consent"
+      }
+    },
+    "variants": {
+      "layout": "media-end"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "--media-split": 8
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            {
+              "text": "happily leave behind",
+              "strong": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "image": {
+        "assetId": "@media:studio",
+        "alt": "Material samples and drawings spread across a studio table"
+      },
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "--media-split": 8
+        }
+      }
+    }
+  },
+  "split-least-end": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            {
+              "text": "happily leave behind",
+              "strong": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "image": {
+        "assetId": "@media:studio",
+        "alt": "Material samples and drawings spread across a studio table"
+      },
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    },
+    "variants": {
+      "layout": "media-end"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "--media-split": 4
+        }
       }
     }
   }

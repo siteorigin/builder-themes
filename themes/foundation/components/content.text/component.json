@@ -144,11 +144,21 @@
 							]
 						},
 						{
-							"kind": "rich",
-							"id": "body",
-							"text": {
+							"kind": "element",
+							"id": "content",
+							"tag": "div",
+							"when": {
 								"$prop": "body"
-							}
+							},
+							"children": [
+								{
+									"kind": "rich",
+									"id": "body",
+									"text": {
+										"$prop": "body"
+									}
+								}
+							]
 						}
 					]
 				}
@@ -170,8 +180,33 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"--text-split": {
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the text, from desktop up; the text takes the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Heading 1 : 3 text"
+						},
+						{
+							"value": 4,
+							"label": "Heading 1 : 2 text"
+						},
+						{
+							"value": 5,
+							"label": "Heading 5 : 7 text"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -190,6 +225,14 @@
 				"maxWidth"
 			]
 		},
+		"content": {
+			"nodeId": "content",
+			"label": "Text column",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
 		"body": {
 			"nodeId": "body",
 			"label": "Text",
@@ -200,6 +243,19 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and text",
+			"part": "container",
+			"variable": "--text-split",
+			"between": [
+				"intro",
+				"content"
+			],
+			"of": 12
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

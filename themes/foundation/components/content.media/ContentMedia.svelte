@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Content with image: copy, a short list of checked points and a call to action beside a framed picture that
-	 * takes the wider column. The picture leads from desktop up unless the layout puts it last; on a phone it always
+	 * takes the wider column (seven of twelve by default, or the split the owner drags). The picture leads from desktop up unless the layout puts it last; on a phone it always
 	 * follows the copy.
 	 */
 	import { has } from '../runtime/util.js';
@@ -90,8 +90,10 @@
 	}
 
 	/* The Container part: its row gap spaces the copy and the picture stacked; from tablet up its column gap is the site
-	   grid's gutter. */
+	   grid's gutter. Its split is how many of twelve columns the picture takes beside the copy from desktop up: the
+	   owner drags it between the two. */
 	.media__inner {
+		--media-split: 7;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: center;
@@ -212,8 +214,7 @@
 	}
 
 	/* From tablet the copy and the picture sit on the site's grid, a grid gutter between its columns, each across all of
-	   it until desktop puts them side by side, so a column span set on either from tablet up has the page's columns to
-	   take. Until then each keeps a row of its own, however narrow a span makes it. */
+	   it and on a row of its own until desktop puts them side by side. */
 	@media (min-width: 768px) {
 		.media__inner {
 			--media-columns: max(2, var(--so-grid-columns));
@@ -243,17 +244,17 @@
 		}
 	}
 
-	/* From desktop the picture takes seven twelfths of the site's columns, first unless the layout puts it last, and the
-	   copy the rest, a grid gutter apart, so both edges fall on the page's grid lines. The first column's share is
-	   rounded to whole columns, never all of them, and the second starts on the line after it, so on any column count
-	   the two fill one row (a one-column site splits in halves). */
+	/* From desktop the picture takes its share of twelve of the site's columns (seven by default), first unless the
+	   layout puts it last, and the copy the rest, a grid gutter apart, so both edges fall on the page's grid lines. The
+	   picture's share is rounded once to whole columns, never all of them, and the copy starts on the line after it (or
+	   ends on the line before it), so on any column count the two fill one row (a one-column site splits in halves). */
 	@media (min-width: 1024px) {
 		.media__inner {
-			--media-share: 7;
-			--media-line: calc(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-share) / 12)) + 1);
+			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-split) / 12)), 1);
+			--media-line: calc(var(--media-span) + 1);
 		}
 		:where(.media--layout-media-end) .media__inner {
-			--media-share: 5;
+			--media-line: calc(var(--media-columns) - var(--media-span) + 1);
 		}
 		.media__frame {
 			order: -1;

@@ -266,7 +266,32 @@
 			"label": "Steps and picture",
 			"styleControls": [
 				"gap"
-			]
+			],
+			"variables": {
+				"--tour-split": {
+					"kind": "number",
+					"label": "Steps width",
+					"description": "How many of twelve columns the steps take beside the picture, from tablet up; the picture takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Steps 5 : 7 picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Steps 7 : 5 picture"
+						}
+					]
+				}
+			}
 		},
 		"list": {
 			"nodeId": "list",
@@ -302,6 +327,13 @@
 			],
 			"list": "steps"
 		},
+		"stage": {
+			"nodeId": "stage",
+			"label": "Picture column",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
 		"picture": {
 			"nodeId": "picture",
 			"label": "Picture",
@@ -312,6 +344,19 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Steps and picture",
+			"part": "layout",
+			"variable": "--tour-split",
+			"between": [
+				"list",
+				"stage"
+			],
+			"of": 12
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

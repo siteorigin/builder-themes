@@ -324,7 +324,32 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"variables": {
+				"--featured-split": {
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the picture takes beside the text in the image-left layout, from tablet up; the text takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Picture 5 : 7 text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Picture 7 : 5 text"
+						}
+					]
+				}
+			}
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
@@ -380,6 +405,19 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Picture and text",
+			"part": "card",
+			"variable": "--featured-split",
+			"between": [
+				"cardImage",
+				"cardBody"
+			],
+			"of": 12
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

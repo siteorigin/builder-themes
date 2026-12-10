@@ -361,7 +361,36 @@
 			"label": "Rows",
 			"styleControls": [
 				"gap"
-			]
+			],
+			"variables": {
+				"--alternating-split": {
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns each row's copy takes beside its picture, from desktop up; the picture takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Copy 4 : 8 picture"
+						},
+						{
+							"value": 5,
+							"label": "Copy 5 : 7 picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Copy 7 : 5 picture"
+						}
+					]
+				}
+			}
 		},
 		"row": {
 			"nodeId": "row",

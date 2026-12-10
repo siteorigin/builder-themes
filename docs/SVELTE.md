@@ -223,11 +223,10 @@ aspect-ratio corner, column spans. On a code component, a part's `styleControls`
 
 - **The section's `root`** gets a handle for every control it declares that has one.
 - **Every other part** gets one for each size control it declares (`width`, `maxWidth`, `height`, `minHeight`,
-  `aspectRatio`, `columnStart`, `columnSpan`, `rowSpan`). The pinned Builder stops there. The Builder change in flight
-  adds a handle for each spacing control a part declares (`paddingBlock`, `paddingInline`, `marginBlockStart`,
-  `marginBlockEnd`, `gap`, `rowGap`, `columnGap`): `paddingInline` alone gives only the inline padding edges, `rowGap`
-  only the row gap bars, `gap` both. A part that declares none gets none, and the Inspector offers every declared
-  control either way.
+  `aspectRatio`, `columnStart`, `columnSpan`, `rowSpan`) and each spacing control (`paddingBlock`, `paddingInline`,
+  `marginBlockStart`, `marginBlockEnd`, `gap`, `rowGap`, `columnGap`): `paddingInline` alone gives only the inline
+  padding edges, `rowGap` only the row gap bars, `gap` both. A part that declares none gets none, and the Inspector
+  offers every declared control either way (the Builder's `docs/themes.md`, "Canvas handles on a section's parts").
 
 A declared control makes a handle possible; the canvas still draws it only where the element's box gives it something
 to hold: a gap bar needs two items side by side or stacked, a span a grid around the item.
@@ -264,6 +263,82 @@ a grid item; a ratio on a box whose height nothing pins. With nothing set, the c
 with a fixture's `overrides` (the placement's own styles by part, `scripts/capture.ts`) and look at the capture.
 `tests/style-controls.test.ts` (`shared/style-controls-check.ts`) holds every theme's gap controls to the layouts
 above.
+
+### Splits: a part's own variable, and the divider bound to it
+
+Two parts side by side whose widths are one value (a hero's copy beside its picture, a split layout's two columns) are
+a **split**, never a variant axis of set proportions and never a column span on each: two spans add up to more than
+the grid once either is dragged, and the second wraps onto a row of its own. The value is a CSS custom property of the
+component's own, declared on the part that lays the two out, and a top-level `handles` entry draws a divider between
+them on the canvas:
+
+```json
+"parts": {
+  "container": {
+    "nodeId": "container",
+    "label": "Container",
+    "styleControls": ["maxWidth", "rowGap", "align"],
+    "variables": {
+      "--hero-split": {
+        "kind": "number",
+        "label": "Copy width",
+        "description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest.",
+        "min": 4, "max": 8, "step": 1, "default": 5,
+        "presets": [{ "value": 6, "label": "Equal" }, { "value": 7, "label": "Copy 7 : 5 picture" }]
+      }
+    }
+  }
+},
+"handles": [
+  { "kind": "split", "label": "Copy and picture", "part": "container", "variable": "--hero-split", "between": ["content", "figure"], "of": 12 }
+]
+```
+
+- **The variable** is named `--<block>-<name>` (never `--so-*` or `--_*`), a whole number of twelfths for a split, its
+  `min` and `max` the range that still lays out well (a heading still fits its column), its presets the proportions
+  worth naming. A placement stores it like any style of the part, by size; it reaches the component in the part's
+  class, so it is never a prop.
+- **Its default is set on the part's own class**, outside any media query (`.hero__inner { --hero-split: 5; }`), so the
+  owner's class, one heavier, wins. The stylesheet reads it (`var(--hero-split)`); the Builder refuses a variable it
+  never reads.
+- **The share is `between[0]`'s**, counted from its outer edge, so the divider reads the same in a mirrored layout and
+  right to left. A layout that puts the other part first moves `between[0]`'s columns in CSS, never the declaration.
+- **`between` are two parts the variable's part lays out**: the variable's part is the nearest part above each in the
+  markup, neither is `root` or a part repeated for each item of a list, and neither declares `columnSpan` or
+  `columnStart`. Each fills the box its share gives it (a reading measure goes on what is inside it), since the
+  canvas places the divider from their edges. A variable with no handle (one share for every row of a list, say) is
+  still offered in the Inspector.
+- **On the site grid**, scale the share of twelve to the site's column count and round it once to whole columns,
+  never all of them, so the named part keeps its columns on either side, as every Foundation split on the grid does:
+
+```css
+@media (min-width: 1024px) {
+  .hero__inner {
+    --hero-columns: max(2, var(--so-grid-columns));
+    --hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
+    --hero-line: calc(var(--hero-span) + 1);
+    grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
+    column-gap: var(--so-grid-gutter);
+  }
+  .hero__content { grid-column: 1 / var(--hero-line); }
+  .hero__figure { grid-column: var(--hero-line) / -1; }
+  /* The picture first: the copy keeps its columns, at the end. */
+  :where(.hero--layout-media-start) .hero__inner { --hero-line: calc(var(--hero-columns) - var(--hero-span) + 1); }
+  :where(.hero--layout-media-start) .hero__content { grid-column: var(--hero-line) / -1; }
+  :where(.hero--layout-media-start) .hero__figure { grid-column: 1 / var(--hero-line); }
+}
+```
+
+A split that is not on the site grid (a heading rail beside its text, a picture beside a card's text) divides what its
+gap leaves: as a flex row of two, `flex: var(--faq-split) 1 0` and `flex: calc(12 - var(--faq-split)) 1 0`, which keeps
+the owner's gap working and mirrors by reordering, each part keeping its share; or, where a grid must keep a column for a missing first part, a first track of
+`calc((100% - <gap>) * var(--text-split) / 12)` beside `minmax(0, 1fr)`, its column gap the layout's own (offer
+`rowGap` there, not `gap`). A default that is a whole number of twelfths renders exactly as the fractions it replaces.
+
+The divider shows only where the two sit side by side; stacked, the value waits for the next width that sets them
+beside each other. Review fixtures set it through `overrides` (`{ "container": { "base": { "--hero-split": 8 } } }`),
+one case at each end of its range. `tests/style-controls.test.ts` holds each variable to its default and its reader,
+and each split to its parts.
 
 ## Portability: the theme contract
 

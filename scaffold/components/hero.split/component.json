@@ -240,7 +240,36 @@
 				"maxWidth",
 				"rowGap",
 				"align"
-			]
+			],
+			"variables": {
+				"--hero-split": {
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Copy 4 : 8 picture"
+						},
+						{
+							"value": 5,
+							"label": "Copy 5 : 7 picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Copy 7 : 5 picture"
+						}
+					]
+				}
+			}
 		},
 		"content": {
 			"nodeId": "content",
@@ -248,8 +277,7 @@
 			"styleControls": [
 				"maxWidth",
 				"gap",
-				"align",
-				"columnSpan"
+				"align"
 			]
 		},
 		"eyebrow": {
@@ -332,8 +360,7 @@
 				"width",
 				"maxWidth",
 				"height",
-				"aspectRatio",
-				"columnSpan"
+				"aspectRatio"
 			]
 		},
 		"media": {
@@ -348,6 +375,19 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "container",
+			"variable": "--hero-split",
+			"between": [
+				"content",
+				"figure"
+			],
+			"of": 12
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -375,25 +415,6 @@
 				},
 				"media-start": {
 					"label": "Image first on wide screens"
-				}
-			}
-		},
-		"proportions": {
-			"label": "Column proportions",
-			"prop": "variant_proportions",
-			"default": "5-7",
-			"options": {
-				"5-7": {
-					"label": "Copy 5 columns, image 7"
-				},
-				"6-6": {
-					"label": "Copy 6 columns, image 6"
-				},
-				"7-5": {
-					"label": "Copy 7 columns, image 5"
-				},
-				"4-8": {
-					"label": "Copy 4 columns, image 8"
 				}
 			}
 		}

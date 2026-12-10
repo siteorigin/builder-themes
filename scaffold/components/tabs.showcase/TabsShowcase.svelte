@@ -86,11 +86,13 @@
 						tabindex="0"
 						data-tab-label={label(tab, i)}
 					>
-						{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
-						{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
-						{#if has(tab.actionLabel)}
-							<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
-						{/if}
+						<div class="tabs__content">
+							{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
+							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
+							{#if has(tab.actionLabel)}
+								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
+							{/if}
+						</div>
 						{#if has(tab.image)}
 							<figure class={['tabs__frame', so_o?.frame]}>
 								<SoImage image={tab.image} eager={so_eager} sizes="100vw" class={['tabs__image', so_o?.image]} />
@@ -107,8 +109,8 @@
 	/*
 	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
 	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * section, so the block paints that ground under them. Besides the split the contract
+	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
 	 */
 	:where(.tabs--tone-default) {
 		background-color: var(--so-color-background);
@@ -121,5 +123,25 @@
 	:where(.tabs--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/*
+	 * The Panels' split: how many of twelve columns each panel's copy takes beside its picture. Plainly: side by side
+	 * from tablet up, each its share of what the gap leaves; stacked below.
+	 */
+	:where(.tabs__panels) {
+		--tabs-split: 5;
+	}
+	@media (min-width: 768px) {
+		:where(.tabs__panel) {
+			display: flex;
+		}
+		:where(.tabs__panel > .tabs__content) {
+			flex: var(--tabs-split) 1 0;
+			min-width: 0;
+		}
+		:where(.tabs__panel > .tabs__frame) {
+			flex: calc(12 - var(--tabs-split)) 1 0;
+			min-width: 0;
+		}
 	}
 </style>

@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Alternating rows: each feature a framed picture beside its copy, the picture taking seven of twelve columns on
-	 * the side the row chooses, so a page of them zigzags. On a phone the picture always follows the text.
+	 * Alternating rows: each feature a framed picture beside its copy, the copy taking five of twelve columns (or the
+	 * share the owner sets) and the picture the rest, on the side the row chooses, so a page of them zigzags. On a phone the picture always follows the text.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -149,7 +149,9 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 	}
 
+	/* The Rows part. Its split is how many of twelve columns each row's copy takes beside its picture from desktop up. */
 	.alternating__rows {
+		--alternating-split: 5;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-3xl);
@@ -234,23 +236,23 @@
 		}
 	}
 
-	/* From desktop the row lies on the site's grid: the copy takes five twelfths of its columns and the picture seven,
-	   on the side the row chose, a grid gutter apart, so both edges fall on the page's grid lines. The first column's
-	   share is rounded to whole columns, never all of them, and the second starts on the line after it, so on any column
-	   count the two fill one row (a one-column site splits in halves). */
+	/* From desktop the row lies on the site's grid: the copy takes its share of twelve of its columns (five by default)
+	   and the picture the rest, on the side the row chose, a grid gutter apart, so both edges fall on the page's grid
+	   lines. The copy's share is rounded once to whole columns, never all of them, and the picture takes the rest
+	   beside it, so on any column count the two fill one row (a one-column site splits in halves). */
 	@media (min-width: 1024px) {
 		.alternating__lead {
 			margin-block-start: var(--so-space-md);
 		}
 		.alternating__row {
-			--alternating-share: 5;
 			--alternating-columns: max(2, var(--so-grid-columns));
-			--alternating-line: calc(max(1, min(var(--alternating-columns) - 1, var(--alternating-columns) * var(--alternating-share) / 12)) + 1);
+			--alternating-span: round(max(1, min(var(--alternating-columns) - 1, var(--alternating-columns) * var(--alternating-split) / 12)), 1);
+			--alternating-line: calc(var(--alternating-span) + 1);
 			grid-template-columns: repeat(var(--alternating-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		.alternating__row:where(.alternating__row--frame-start) {
-			--alternating-share: 7;
+			--alternating-line: calc(var(--alternating-columns) - var(--alternating-span) + 1);
 		}
 		.alternating__copy {
 			grid-column: 1 / var(--alternating-line);

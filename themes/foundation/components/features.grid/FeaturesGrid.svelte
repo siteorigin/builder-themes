@@ -101,7 +101,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The Container part. Its split is how many of twelve columns the pinned heading takes beside the cards in the
+	   sticky-split layout. */
 	.features__inner {
+		--features-split: 5;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -226,13 +229,13 @@
 		}
 
 		/* Pinned: the heading stays in view beside one column of cards while they scroll past. They lie on the site's
-		   grid, the heading taking five twelfths of its columns and the cards the rest, a grid gutter apart, so both
+		   grid, the heading taking its share of twelve of its columns (five by default) and the cards the rest, a grid gutter apart, so both
 		   edges fall on the page's grid lines. The heading's share is rounded to whole columns, never all of them, and
 		   the cards start on the line after it, so on any column count the two fill one row (a one-column site splits in
 		   halves). */
 		:where(.features--layout-sticky-split) .features__inner {
 			--features-columns: max(2, var(--so-grid-columns));
-			--features-line: calc(max(1, min(var(--features-columns) - 1, var(--features-columns) * 5 / 12)) + 1);
+			--features-line: calc(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--features-columns), minmax(0, 1fr));
 			align-items: start;

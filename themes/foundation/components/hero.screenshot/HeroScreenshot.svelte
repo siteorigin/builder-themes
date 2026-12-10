@@ -1,9 +1,9 @@
 <script>
 	/**
 	 * Screenshot hero: the heading beside its copy and buttons from desktop up, over a wide picture of the product in a
-	 * window frame (a bar of three dots and a title), with a caption beneath. The heading and the copy each span whole
-	 * columns of the site's grid (seven and five by default, or the proportions chosen), so their edges meet the sections
-	 * around it. The centred layout stacks the introduction in the middle; the plain frame leaves out the window's bar.
+	 * window frame (a bar of three dots and a title), with a caption beneath. The heading and the copy each lie across whole
+	 * columns of the site's grid (seven and five of twelve by default, or the split the owner drags), so their edges meet
+	 * the sections around it. The centred layout stacks the introduction in the middle; the plain frame leaves out the window's bar.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -25,7 +25,6 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
-		variant_proportions = '7-5',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -47,7 +46,6 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
-		`hero--proportions-${variant_proportions}`,
 		so_o?.root,
 		className
 	]}
@@ -57,7 +55,7 @@
 		{#if hasTitle || hasCopy}
 			<div class={['hero__intro', so_o?.content]}>
 				{#if hasTitle}
-					<div class="hero__title">
+					<div class={['hero__title', so_o?.title]}>
 						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 						{#if has(heading)}
 							<svelte:element
@@ -70,7 +68,7 @@
 					</div>
 				{/if}
 				{#if hasCopy}
-					<div class="hero__copy">
+					<div class={['hero__copy', so_o?.copy]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 						{#if hasActions}
 							<div class={['hero__actions', so_o?.actions]}>
@@ -106,10 +104,7 @@
 </section>
 
 <style>
-	/* The heading's and the copy's columns of the site's grid from desktop up, by the proportions chosen. */
 	.hero {
-		--hero-title-span: 7;
-		--hero-copy-span: 5;
 		padding-block: clamp(4.5rem, 3rem + 5vw, 8rem);
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
@@ -123,18 +118,6 @@
 	.hero:where(.hero--tone-inverse) {
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
-	}
-	.hero:where(.hero--proportions-6-6) {
-		--hero-title-span: 6;
-		--hero-copy-span: 6;
-	}
-	.hero:where(.hero--proportions-5-7) {
-		--hero-title-span: 5;
-		--hero-copy-span: 7;
-	}
-	.hero:where(.hero--proportions-4-8) {
-		--hero-title-span: 4;
-		--hero-copy-span: 8;
 	}
 
 	/* The Container part: the introduction over the screenshot, a column on a phone, where a column span means
@@ -150,8 +133,10 @@
 
 	/* The Introduction part: the title over the copy on a phone, side by side from desktop up (a grid gutter apart,
 	   so its row gap is the one to change); as wide as its place, whatever the container aligns, until a maximum width
-	   narrows it, centred in the centred layout. */
+	   narrows it, centred in the centred layout. Its split is how many of twelve columns the title takes beside the
+	   copy from desktop up: the owner drags it between the two. */
 	.hero__intro {
+		--hero-split: 7;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
@@ -382,8 +367,9 @@
 		}
 	}
 
-	/* From desktop the introduction lays out on the site's columns too: the title across seven and the copy across five
-	   by default, both resting on the same line. Centred, or with only one of them, it takes the whole width. */
+	/* From desktop the introduction lays out on the site's columns too: the title's share of twelve scaled to the
+	   site's column count and rounded, never all of it, and the copy across the rest (seven and five by default), both
+	   resting on the same line. Centred, or with only one of them, it takes the whole width. */
 	@media (min-width: 1024px) {
 		.hero__inner {
 			row-gap: var(--so-space-3xl);
@@ -393,15 +379,17 @@
 			grid-row: auto;
 		}
 		.hero__intro {
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			--hero-columns: max(2, var(--so-grid-columns));
+			--hero-line: calc(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)) + 1);
+			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			align-items: end;
 			column-gap: var(--so-grid-gutter);
 		}
 		.hero__title {
-			grid-column: auto / span var(--hero-title-span);
+			grid-column: 1 / var(--hero-line);
 		}
 		.hero__copy {
-			grid-column: auto / span var(--hero-copy-span);
+			grid-column: var(--hero-line) / -1;
 		}
 		:where(.hero--layout-centered) .hero__title,
 		:where(.hero--layout-centered) .hero__copy,

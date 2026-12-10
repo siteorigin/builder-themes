@@ -285,14 +285,42 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"--media-split": {
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the picture takes beside the copy, from desktop up; the copy takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Picture 5 : 7 copy"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Picture 7 : 5 copy"
+						},
+						{
+							"value": 8,
+							"label": "Picture 8 : 4 copy"
+						}
+					]
+				}
+			}
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Copy column",
 			"styleControls": [
-				"maxWidth",
-				"columnSpan"
+				"maxWidth"
 			]
 		},
 		"heading": {
@@ -348,8 +376,7 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"maxWidth",
-				"columnSpan"
+				"maxWidth"
 			]
 		},
 		"media": {
@@ -392,6 +419,19 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Picture and copy",
+			"part": "container",
+			"variable": "--media-split",
+			"between": [
+				"frame",
+				"content"
+			],
+			"of": 12
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

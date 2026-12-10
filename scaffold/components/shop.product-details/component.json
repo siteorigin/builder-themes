@@ -154,7 +154,32 @@
 			"label": "Columns",
 			"styleControls": [
 				"gap"
-			]
+			],
+			"variables": {
+				"--product-split": {
+					"kind": "number",
+					"label": "Gallery width",
+					"description": "How many of twelve columns the gallery takes beside the details in the split layout, from tablet up; the details take the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Gallery 5 : 7 details"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Gallery 7 : 5 details"
+						}
+					]
+				}
+			}
 		},
 		"gallery": {
 			"nodeId": "gallery",
@@ -180,6 +205,13 @@
 				"radius",
 				"width",
 				"height"
+			]
+		},
+		"galleryColumn": {
+			"nodeId": "galleryColumn",
+			"label": "Gallery column",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"details": {
@@ -265,6 +297,19 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Gallery and details",
+			"part": "columns",
+			"variable": "--product-split",
+			"between": [
+				"galleryColumn",
+				"details"
+			],
+			"of": 12
+		}
+	],
 	"slots": {
 		"gallery": {
 			"label": "Gallery column",

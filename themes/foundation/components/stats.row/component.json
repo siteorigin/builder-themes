@@ -286,8 +286,33 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"--stats-split": {
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the figures in the split layout, from desktop up; the figures take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Heading 1 : 3 figures"
+						},
+						{
+							"value": 4,
+							"label": "Heading 1 : 2 figures"
+						},
+						{
+							"value": 5,
+							"label": "Heading 5 : 7 figures"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -363,6 +388,19 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and figures",
+			"part": "container",
+			"variable": "--stats-split",
+			"between": [
+				"intro",
+				"grid"
+			],
+			"of": 12
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

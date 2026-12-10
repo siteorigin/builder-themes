@@ -407,7 +407,36 @@
 				"radius",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"variables": {
+				"--tabs-split": {
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns each panel's copy takes beside its picture, from tablet up; the picture takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Copy 4 : 8 picture"
+						},
+						{
+							"value": 5,
+							"label": "Copy 5 : 7 picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Copy 7 : 5 picture"
+						}
+					]
+				}
+			}
 		},
 		"frame": {
 			"nodeId": "frame",

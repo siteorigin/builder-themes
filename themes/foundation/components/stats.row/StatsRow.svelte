@@ -79,7 +79,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The Container part. Its split is how many of twelve columns the heading takes beside the figures in the split
+	   layout; the column gap between them is the layout's own, so the owner's gap is the rows' when they stack. */
 	.stats__inner {
+		--stats-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -236,10 +239,11 @@
 		:where(.stats--layout-three-columns) .stats__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		/* Heading beside the figures: a third for the heading, two figures across in the rest. */
+		/* Heading beside the figures: its share of twelve for the heading (a third by default), two figures across in the
+		   rest. */
 		:where(.stats--layout-split) .stats__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-3xl)) * var(--stats-split) / 12)) minmax(0, 1fr);
 			align-items: start;
 			column-gap: var(--so-space-3xl);
 		}

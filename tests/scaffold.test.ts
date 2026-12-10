@@ -69,6 +69,32 @@ function schemaShape(schema: Record<string, unknown>): Record<string, unknown> {
  * describe its own markup and stylesheet, Foundation's design rather than its contract, so a plain template leaves
  * them out.
  */
+/**
+ * A template's stylesheet as its top-level rules (one line each) and the rules of its tablet-up split row, the only
+ * media block a template has.
+ */
+function splitIn(css: string): { rules: string[]; split: string[] } {
+  const line = (r: string) => r.replace(/\s+/g, ' ').trim();
+  const media = /@media \(min-width: 768px\) \{((?:[^{}]+\{[^{}]*\})*)\s*\}/g;
+  const split = [...css.matchAll(media)].flatMap((m) => (m[1].match(/[^{}]+\{[^{}]*\}/g) ?? []).map(line));
+  const rest = css.replace(media, '');
+  expect(rest.replace(/[^{}]+\{[^{}]*\}/g, '').trim(), 'nothing but rules').toEqual('');
+  return { rules: (rest.match(/[^{}]+\{[^{}]*\}/g) ?? []).map(line), split };
+}
+
+/** Whether a selector weighs nothing: every class in it inside `:where()`, a `:global()` wrapping only that. */
+function unspecific(selector: string): boolean {
+  let s = selector;
+  for (let guard = 0; guard < 20 && /:where\(/.test(s); guard++) {
+    const i = s.indexOf(':where(');
+    let depth = 0;
+    let j = i + 6;
+    for (; j < s.length; j++) if (s[j] === '(') depth++; else if (s[j] === ')' && --depth === 0) break;
+    s = s.slice(0, i) + s.slice(j + 1);
+  }
+  return s.replace(/:global\(\s*\)/g, '').trim() === '';
+}
+
 function contractShape(m: Manifest) {
   const { description: _description, examples: _examples, properties, outline, paint: _paint, clippedPictures: _clipped, ...rest } = m as Manifest & { outline?: { buttonsOnly?: boolean }; paint?: unknown; clippedPictures?: unknown };
   return { ...rest, outline: outline ? (outline.buttonsOnly ? 'buttons' : 'section') : 'none', properties: Object.fromEntries(Object.entries(properties).map(([k, p]) => [k, schemaShape(p)])) };
@@ -245,15 +271,22 @@ describe('a new theme', () => {
       const c = def(componentId);
       const source = c.source!;
       // Its only styles are the grounds its tone options paint (every tone class takes its ground's link and button
-      // colours from the base stylesheet), one rule each, from the core tokens, at no specificity.
+      // colours from the base stylesheet), one rule each, from the core tokens, at no specificity; and, for a split the
+      // contract declares, its variable's default and, from tablet up, a plain row of the two parts sharing what the
+      // gap leaves (`splitIn`).
       const css = [...source.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1].replace(/\/\*[\s\S]*?\*\//g, '')).join('');
-      expect(css.replace(/[^{}]+\{[^{}]*\}/g, '').trim(), 'nothing but rules').toEqual('');
-      const rules = (css.match(/[^{}]+\{[^{}]*\}/g) ?? []).map((r) => r.replace(/\s+/g, ' ').trim());
+      const { rules, split } = splitIn(css);
       const block = /`([a-z-]+)--tone-\$\{variant_tone\}`/.exec(source)?.[1];
       const ground = (o: string) => `:where(.${block}--tone-${o}) { background-color: var(--so-color-${GROUNDS[o][0]}); color: var(--so-color-${GROUNDS[o][1]}); }`;
       // A block with nothing to load (a map, a video, an embed) marks its root empty, and shows nothing outside Edit.
       const empty = source.includes(`\`${block}--empty\``) ? [`:global(:where(html:not([data-so-editing]))) .${block}--empty { display: none !important; }`] : [];
-      expect(rules, 'a ground for each tone option, and nothing else').toEqual([...Object.keys(c.variantAxes?.tone?.options ?? {}).map(ground), ...empty]);
+      const variables = Object.values(c.parts).flatMap((p) => Object.entries(p.variables ?? {}));
+      const defaults = variables.map(([v, d]) => rules.find((r) => r.includes(`{ ${v}: `)));
+      variables.forEach(([v, d], i) => expect(defaults[i], `${v}'s default`).toMatch(new RegExp(`^:where\\([^ ]+\\) \\{ ${v}: ${d.default}; \\}$`)));
+      expect(rules.filter((r) => !defaults.includes(r)), 'a ground for each tone option, and nothing else').toEqual([...Object.keys(c.variantAxes?.tone?.options ?? {}).map(ground), ...empty]);
+      for (const rule of split) expect(unspecific(rule.slice(0, rule.indexOf('{'))), `${rule}: at no specificity`).toBe(true);
+      for (const [v] of variables) expect(split.some((r) => r.includes(`var(${v})`)), `${v} is read`).toBe(true);
+      expect(split.length > 0, 'a row only where the contract declares a split').toBe(variables.length > 0);
       expect(foundationCopyIn(source)).toEqual([]);
       expect(foundationCopyIn(JSON.stringify(manifest(componentId)))).toEqual([]);
       expect(componentPortabilityProblems(c, classesIn(pack.baseCss))).toEqual([]);

@@ -114,5 +114,33 @@
         { "question": "Week 6: Glazing and firing", "answer": [{ "type": "p", "spans": [{ "text": "You glaze two pieces, and collect them from the kiln a week later." }] }] }
       ]
     }
+  },
+  "split-least": {
+    "props": {
+      "eyebrow": "Orders",
+      "heading": "Questions about cakes and collection",
+      "lead": "Anything else, ask at the counter or call the shop between 7am and 3pm.",
+      "items": [
+        { "question": "How far ahead should I order a celebration cake?", "answer": [{"type": "p", "spans": [{"text": "Five days for most cakes, and two weeks for anything tiered. We bake to order, so a cake ordered today is ready from Saturday."}]}] },
+        { "question": "Can you make a cake without gluten or dairy?", "answer": [{"type": "p", "spans": [{"text": "We make a gluten-free sponge and a dairy-free one, but not both in one cake. Our kitchen handles flour all day, so we cannot promise a cake free of traces."}]}] },
+        { "question": "Do you deliver?", "answer": [{"type": "p", "spans": [{"text": "Within three miles of Harbour Street, on Fridays and Saturdays, for a flat $8. Further out, we will meet you at the shop door at a time that suits you."}]}] },
+        { "question": "Can I change an order once it is placed?", "answer": [{"type": "p", "spans": [{"text": "Up to two days before collection. After that the sponge is baked and the decoration is under way."}]}] }
+      ]
+    },
+    "overrides": {"container": {"base": {"--faq-split": 3}}}
+  },
+  "split-most": {
+    "props": {
+      "eyebrow": "Orders",
+      "heading": "Questions about cakes and collection",
+      "lead": "Anything else, ask at the counter or call the shop between 7am and 3pm.",
+      "items": [
+        { "question": "How far ahead should I order a celebration cake?", "answer": [{"type": "p", "spans": [{"text": "Five days for most cakes, and two weeks for anything tiered. We bake to order, so a cake ordered today is ready from Saturday."}]}] },
+        { "question": "Can you make a cake without gluten or dairy?", "answer": [{"type": "p", "spans": [{"text": "We make a gluten-free sponge and a dairy-free one, but not both in one cake. Our kitchen handles flour all day, so we cannot promise a cake free of traces."}]}] },
+        { "question": "Do you deliver?", "answer": [{"type": "p", "spans": [{"text": "Within three miles of Harbour Street, on Fridays and Saturdays, for a flat $8. Further out, we will meet you at the shop door at a time that suits you."}]}] },
+        { "question": "Can I change an order once it is placed?", "answer": [{"type": "p", "spans": [{"text": "Up to two days before collection. After that the sponge is baked and the decoration is under way."}]}] }
+      ]
+    },
+    "overrides": {"container": {"base": {"--faq-split": 6}}}
   }
 }

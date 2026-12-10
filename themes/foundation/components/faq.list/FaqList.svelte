@@ -74,7 +74,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The Container part. Its split is how many of twelve columns the heading takes beside the questions from desktop
+	   up. */
 	.faq__inner {
+		--faq-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -203,7 +206,8 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* From desktop the heading takes a third, beside the questions. */
+	/* From desktop the heading takes its share of twelve (a third by default) beside the questions, which take the
+	   rest. */
 	@media (min-width: 1024px) {
 		.faq__inner {
 			flex-direction: row;
@@ -211,14 +215,14 @@
 			gap: var(--so-space-3xl);
 		}
 		.faq__intro {
-			flex: 1 1 0;
+			flex: var(--faq-split) 1 0;
 			min-width: 0;
 		}
 		.faq__lead {
 			margin-block-start: var(--so-space-md);
 		}
 		.faq__list {
-			flex: 2 1 0;
+			flex: calc(12 - var(--faq-split)) 1 0;
 			min-width: 0;
 		}
 	}

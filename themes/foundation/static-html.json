@@ -6,13 +6,13 @@
 	},
 	"hero.split": {
 		"check": "static",
-		"shipped": "de417463bf678dd65fa494ddce3c7ad2e04d31f13c60870a595da3e201e96936",
-		"unmarked": "4f840481a649f97c50abb0266c84dd092aff1a2f748b77a6d392a2b6c3e22130"
+		"shipped": "6055e48a925e1d3a526e44c18767c0b3557c73f2f3a48312cf52412b9ba660cd",
+		"unmarked": "8b1e4dc11d30b4cc4e7bef8180627a00d119643597d9336148740b07e03fed3a"
 	},
 	"hero.screenshot": {
 		"check": "static",
-		"shipped": "36f242b01f4fcb7ca961c51bf5f8b24da9946e54a6d0831c06fca3d242586c50",
-		"unmarked": "9ea25885dbe907c6788bbd7825715a73e3ba398fdc0e6d46a83b4c409f1f23e0"
+		"shipped": "6181e05d160739744665985d3b776f731221d4ccdc435fbe393b9f0d63063cf4",
+		"unmarked": "ff39baae280c6120c3f12645797bcad7632e206d5f531eefc111e18a4358c858"
 	},
 	"intro.page": {
 		"check": "static",
@@ -21,13 +21,13 @@
 	},
 	"content.text": {
 		"check": "static",
-		"shipped": "4cfc8b18af497caf92b5218c140640214b342bb02c56037edb61bb57fcf89560",
-		"unmarked": "2be02bc5e0c7a3b2a3d5f2ff5a2e009f181ffbd1c3023b9fc5f58641949dc50d"
+		"shipped": "53391ce0e2b552d87bed0f6f378a625963a7a8e66854e1b774e5e0fa24848996",
+		"unmarked": "6db1df9f60945d94f990c04cf770c4f69b3b34ec6e7e2434f5c06c83be188163"
 	},
 	"content.media": {
 		"check": "static",
-		"shipped": "15d3eb76d3ed22b7649459ba251582e4c3e4afb34b9ea6d2edeb83d6482f63e8",
-		"unmarked": "008336a3e70e5f37f80c804cba234c83e138e1f0bcb391ff80e85d722ff3c26c"
+		"shipped": "6db07b3e8412175bed67f300dd083df0537c14c48b0e32c1ea89d39edbdea349",
+		"unmarked": "e4992f4ae96979db506fc86838d0a87ae3f41666c7b3a951d8b5b4c51eacbe0d"
 	},
 	"content.steps": {
 		"check": "static",
@@ -41,8 +41,8 @@
 	},
 	"features.grid": {
 		"check": "static",
-		"shipped": "ddb34016f3fb5787b1c439b1b894ee71d1fbf2a0c68c8125a3658186993d307e",
-		"unmarked": "d172df347535678cd0e7055c5c3b78ac86575aad443999f6a83e2bf49b7440e9"
+		"shipped": "69173caf29c7cd62f2c5ec5b844a71453ea2b996bbed34be52d59224a168ad08",
+		"unmarked": "96d5f0890c79c6c455c3ee9ffb18ae1a33f0459102cd477f3abb6ace963fd19e"
 	},
 	"features.bento": {
 		"check": "static",
@@ -51,13 +51,13 @@
 	},
 	"features.alternating": {
 		"check": "static",
-		"shipped": "898bdba0738792046a6bf51e701275f4827625dd2170f49c4912d8d6f0d7ef2a",
-		"unmarked": "92b9c84fa6da899504e7d61356d6b5b8ae88ad404b4460e80e423d3d3b40e3c0"
+		"shipped": "a188edef9250b76bc26548f6e148d4752a66fa02dea31f538472631808f094fb",
+		"unmarked": "3f21bef8f927673f50a55073d7b682609e54c4b96290d19348ddcfb3655826e0"
 	},
 	"stats.row": {
 		"check": "static",
-		"shipped": "5ee0918e9d8788c61515db08283d0a5b559d9679e583c073f43b183da6157343",
-		"unmarked": "90ddee7ee730ec54fb31b2c7539d4682cc4894b52ab622a95705020d9c93f857"
+		"shipped": "fb14424b82eae7472864f63036df640ec82197b7925eb660d2ef52f11908fa6c",
+		"unmarked": "e7086a3607798724685da80a44d7ee8ab0fac5348196836c5685c68c5cca1793"
 	},
 	"testimonials.grid": {
 		"check": "static",
@@ -101,13 +101,13 @@
 	},
 	"faq.list": {
 		"check": "static",
-		"shipped": "219d380a3c5e794d59d32b53a05ba5a5cb7664ada704c75e822e84141b2af145",
-		"unmarked": "249fcac6e3e9420093e7b6154f80da5494d73ce93a4bf726c346eba87c43edca"
+		"shipped": "6017e0a1bf94018caf89961585e974bed9fd852144af91f0f0d5e016230a9995",
+		"unmarked": "73ec9d9a94b8a5d902fa6482b058e43b3e4b755de93659441760434b499f288c"
 	},
 	"blog.featured": {
 		"check": "static",
-		"shipped": "c02a7aa68c745bf200ef3e5aa970bc082332929017cf6f2f3be41dff0b0ec17f",
-		"unmarked": "ac5e9b0d0c87d7a99709a64d9ca8c75459cd030d44dbdc17c84bf1b060aa3ef2"
+		"shipped": "b28bf1d372dff16115323e6e241c7dc85ce65129e50c4c02a5e2343f742c5ba3",
+		"unmarked": "671635e1eb6abe60741947b40d50ac975bf0596db453f1eb288e4b0869e84196"
 	},
 	"blog.posts": {
 		"check": "static",
@@ -121,8 +121,8 @@
 	},
 	"layout.split": {
 		"check": "static",
-		"shipped": "083ceed907881062a2e78e2881c54a80842a5e34389c7d37d6dd4f5ceef0bffe",
-		"unmarked": "083ceed907881062a2e78e2881c54a80842a5e34389c7d37d6dd4f5ceef0bffe"
+		"shipped": "a0a5a1386230405ff6f6fbe044ba48dd8fb09daaead8a57a6968dba17c932df6",
+		"unmarked": "a0a5a1386230405ff6f6fbe044ba48dd8fb09daaead8a57a6968dba17c932df6"
 	},
 	"block.feature": {
 		"check": "static",

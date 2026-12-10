@@ -130,7 +130,10 @@ one class with every context in `:where()`, the runtime helpers for links, image
 - **Handles:** a part's size and spacing controls are what the canvas lets an owner drag (`docs/SVELTE.md`, "What
   the canvas lets an owner drag"). Give the root `paddingBlock` and `minHeight` (content centred when it is taller),
   measures `maxWidth`, picture frames `aspectRatio`, buttons, cards and panels their padding, stacks, rows and grids
-  their gap (only `rowGap` where the column gap is the site grid's gutter), and real grid items their spans.
+  their gap (only `rowGap` where the column gap is the site grid's gutter), and the items of a taller-card grid
+  their row spans. Two parts side by side in proportions are a split: a variable on the part that lays them out and a
+  `split` handle between them (`docs/SVELTE.md`, "Splits"), never a proportions option or a column span on each; where
+  the two repeat for each item of a list, the variable alone, on the list's part.
 - **Variant options** for alternatives an author chooses (tone, layout), as `<block>--<axis>-<option>` classes.
 - **Comments** explain each non-obvious decision and record any owner override.
 
@@ -217,7 +220,8 @@ fixes on its FAQ and pricing grid.
    parts declare (a tall root, a wide gap, a card's padding, a square picture) and see each one
    show, the content still centred in a taller section and no column pulled off the site grid.
    A capture proves the rendering; that the handle appears and writes that style is seen in the
-   Builder's canvas.
+   Builder's canvas. A split (SVELTE.md, "Splits") gets a case at each end of its range, in each
+   layout that mirrors it: both parts still read, and their edges still meet the grid's lines.
 4. Then the design review against DESIGN §7, with §2 House taste as constraints, the captures
    and, for a port, the PageSugar thumbnail as the bar to meet or beat. Re-score the final
    round's fixes before ending. `/recursive-design-improvement <theme> --component <componentId>`

@@ -70,8 +70,8 @@
 	/*
 	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
 	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * section, so the block paints that ground under them. Besides the split the contract
+	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
 	 */
 	:where(.featured-post--tone-default) {
 		background-color: var(--so-color-background);
@@ -84,5 +84,25 @@
 	:where(.featured-post--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/*
+	 * The Card's split, in the image-left layout: how many of twelve columns the picture takes beside the text.
+	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
+	 */
+	:where(.featured-post__card) {
+		--featured-split: 6;
+	}
+	@media (min-width: 768px) {
+		:where(.featured-post--layout-image-left .featured-post__card) {
+			display: flex;
+		}
+		:where(.featured-post--layout-image-left .featured-post__card) :global(:where(.featured-post__image)) {
+			flex: var(--featured-split) 1 0;
+			min-width: 0;
+		}
+		:where(.featured-post--layout-image-left .featured-post__card > .featured-post__body) {
+			flex: calc(12 - var(--featured-split)) 1 0;
+			min-width: 0;
+		}
 	}
 </style>

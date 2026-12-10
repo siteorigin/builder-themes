@@ -46,7 +46,7 @@
 		<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 		{#if shop.product}
 			<div class={['product-details__columns', so_o?.columns]}>
-				<div class="product-details__column">
+				<div class={['product-details__column', so_o?.galleryColumn]}>
 					{#if variant_content === 'built-in'}<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />{:else}{@render slot_gallery?.()}{/if}
 				</div>
 				<div class={['product-details__column', so_o?.details]}>
@@ -89,7 +89,10 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
+	/* The Columns part. Its split is how many of twelve columns the gallery takes beside the details in the split
+	   layout. */
 	.product-details__columns {
+		--product-split: 6;
 		display: grid;
 		gap: var(--so-space-xl);
 	}
@@ -119,10 +122,19 @@
 	:where(.product-details__column) :global(.product-details__price) {
 		font-size: var(--so-text-lead-size);
 	}
+	/* From tablet the split layout sets the gallery beside the details, the gallery taking its share of twelve (half by
+	   default) and the details the rest: a row of two, so the shares divide what the gap leaves, whatever gap the owner
+	   sets. */
 	@media (min-width: 768px) {
 		:where(.product-details--layout-split) .product-details__columns {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			display: flex;
 			gap: var(--so-space-2xl);
+		}
+		:where(.product-details--layout-split .product-details__columns) > .product-details__column {
+			flex: calc(12 - var(--product-split)) 1 0;
+		}
+		:where(.product-details--layout-split .product-details__columns) > .product-details__column:where(:first-child) {
+			flex: var(--product-split) 1 0;
 		}
 	}
 </style>

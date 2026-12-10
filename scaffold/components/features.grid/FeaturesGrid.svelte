@@ -76,8 +76,8 @@
 	/*
 	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
 	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * section, so the block paints that ground under them. Besides the split the contract
+	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
 	 */
 	:where(.features--tone-default) {
 		background-color: var(--so-color-background);
@@ -90,5 +90,25 @@
 	:where(.features--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/*
+	 * The Container's split, in the sticky-split layout: how many of twelve columns the heading takes beside the
+	 * cards. Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
+	 */
+	:where(.features__inner) {
+		--features-split: 5;
+	}
+	@media (min-width: 768px) {
+		:where(.features--layout-sticky-split .features__inner) {
+			display: flex;
+		}
+		:where(.features--layout-sticky-split .features__inner > .features__intro) {
+			flex: var(--features-split) 1 0;
+			min-width: 0;
+		}
+		:where(.features--layout-sticky-split .features__inner > .features__grid) {
+			flex: calc(12 - var(--features-split)) 1 0;
+			min-width: 0;
+		}
 	}
 </style>
