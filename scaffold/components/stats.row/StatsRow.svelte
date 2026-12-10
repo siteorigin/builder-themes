@@ -30,34 +30,44 @@
 	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="stats__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['stats__heading', so_o?.heading]}>{heading}</svelte:element>
-	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="stats__lead">{lead}</p>{/if}
-	{#if has(items)}
-		<dl class={['stats__grid', so_o?.grid]}>
-			{#each items as item (item.id)}
-				<div class="stats__figure">
-					<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-					<dd>
-						<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
-						{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
-					</dd>
-					{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
-				</div>
-			{/each}
-		</dl>
-	{/if}
-	{#if has(note)}<p data-so-text={so_text?.('note')} class="stats__note">{note}</p>{/if}
+	<div class={['stats__inner', so_o?.container]}>
+		{#if has(eyebrow) || has(heading) || has(lead)}
+			<div class={['stats__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="stats__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['stats__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['stats__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if has(items) || has(note)}
+			<div class={['stats__body', so_o?.body]}>
+				{#if has(items)}
+					<dl class={['stats__grid', so_o?.grid]}>
+						{#each items as item (item.id)}
+							<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
+								<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+								<dd>
+									<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
+									{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
+								</dd>
+								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
+							</div>
+						{/each}
+					</dl>
+				{/if}
+				{#if has(note)}<p data-so-text={so_text?.('note')} class={['stats__note', so_o?.note]}>{note}</p>{/if}
+			</div>
+		{/if}
+	</div>
 </section>
 
 <style>
 	/*
 	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
 	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * section, so the block paints that ground under them. Besides the split the contract
+	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
 	 */
 	:where(.stats--tone-default) {
 		background-color: var(--so-color-background);
@@ -70,5 +80,25 @@
 	:where(.stats--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/*
+	 * The Container's split, in the split layout: how many of twelve columns the heading takes beside the figures and note.
+	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
+	 */
+	:where(.stats__inner) {
+		--stats-split: 4;
+	}
+	@media (min-width: 768px) {
+		:where(.stats--layout-split .stats__inner) {
+			display: flex;
+		}
+		:where(.stats--layout-split .stats__inner > .stats__intro) {
+			flex: var(--stats-split) 1 0;
+			min-width: 0;
+		}
+		:where(.stats--layout-split .stats__inner > .stats__body) {
+			flex: calc(12 - var(--stats-split)) 1 0;
+			min-width: 0;
+		}
 	}
 </style>

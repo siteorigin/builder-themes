@@ -275,23 +275,60 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
 			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--media-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the picture takes beside the copy, from desktop up; the copy takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide copy"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide picture"
+						},
+						{
+							"value": 8,
+							"label": "Widest picture"
+						}
+					]
+				}
+			}
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Copy column",
-			"styleControls": [
-				"maxWidth",
-				"columnSpan"
-			]
+			"styleControls": []
 		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"body": {
@@ -299,7 +336,8 @@
 			"label": "Text",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"points": {
@@ -308,7 +346,8 @@
 			"styleControls": [
 				"gap",
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"mark": {
@@ -319,6 +358,13 @@
 			],
 			"list": "points"
 		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Buttons",
+			"styleControls": [
+				"gap"
+			]
+		},
 		"frame": {
 			"nodeId": "frame",
 			"label": "Image frame",
@@ -328,9 +374,7 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline",
-				"maxWidth",
-				"columnSpan"
+				"paddingInline"
 			]
 		},
 		"media": {
@@ -343,13 +387,50 @@
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Button"
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
 		},
 		"link": {
 			"nodeId": "link",
-			"label": "Text link"
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color"
+			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Picture and copy",
+			"part": "container",
+			"variable": "pictureShare",
+			"between": [
+				"frame",
+				"content"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

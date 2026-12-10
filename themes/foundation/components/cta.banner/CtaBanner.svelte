@@ -35,11 +35,11 @@
 	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="cta__inner">
+	<div class={['cta__inner', so_o?.container]}>
 		<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel]}>
 			{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
 			{#if hasCopy}
-				<div class="cta__copy">
+				<div class={['cta__copy', so_o?.content]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="cta__eyebrow">{eyebrow}</p>{/if}
 					{#if has(heading)}
 						<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -48,7 +48,7 @@
 				</div>
 			{/if}
 			{#if hasActions}
-				<div class="cta__actions">
+				<div class={['cta__actions', so_o?.actions]}>
 					{#if has(primaryLabel)}
 						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="light" class={['cta__primary', so_o?.action]}>{primaryLabel}</SoLink>
 					{/if}
@@ -72,6 +72,8 @@
 		--so-surface-ink-secondary-edge: initial;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the panel centres it in the band; with none set, this does nothing. */
+		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -92,6 +94,8 @@
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
+		/* A minimum height taller than the copy and actions centres them in the panel. */
+		justify-content: center;
 		gap: var(--so-space-xl);
 		padding-block: var(--so-space-2xl);
 		padding-inline: var(--so-space-lg);
@@ -236,6 +240,7 @@
 		:where(.cta--layout-start) .cta__panel {
 			flex-direction: row;
 			flex-wrap: wrap;
+			align-content: center;
 			align-items: end;
 			justify-content: space-between;
 			padding-inline: var(--so-space-2xl);

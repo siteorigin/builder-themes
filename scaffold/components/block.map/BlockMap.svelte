@@ -33,8 +33,8 @@
 </script>
 
 <figure class={['map-block', `map-block--tone-${variant_tone}`, empty && `map-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<MapFrame {provider} {address} {latitude} {longitude} {title} />
-	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class="map-block__caption">{caption}</figcaption>{/if}
+	<MapFrame {provider} {address} {latitude} {longitude} {title} class={so_o?.frame} />
+	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['map-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
 
 <style>

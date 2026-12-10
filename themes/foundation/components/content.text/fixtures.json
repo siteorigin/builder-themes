@@ -465,5 +465,191 @@
         }
       ]
     }
+  },
+  "split-least": {
+    "props": {
+      "eyebrow": "Last updated March 2026",
+      "heading": "How we handle your details",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "We only keep the details we need to answer your enquiry and, if you become a client, to run your project. We never sell them or pass them to anyone for marketing."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "What we keep"
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "Your name, email address and phone number"
+              }
+            ],
+            [
+              {
+                "text": "Your address, once we arrange a site visit"
+              }
+            ],
+            [
+              {
+                "text": "Drawings, photographs and notes from your project"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "How long we keep it"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Enquiries that do not become projects are deleted after twelve months. Project records are kept for six years, as our insurers require."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "Asking us to delete it"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Write to "
+            },
+            {
+              "text": "privacy@example.com",
+              "link": {
+                "type": "email",
+                "target": "privacy@example.com"
+              }
+            },
+            {
+              "text": " and we will delete everything we hold within thirty days, or tell you why we must keep part of it."
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 3
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "eyebrow": "Last updated March 2026",
+      "heading": "How we handle your details",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "We only keep the details we need to answer your enquiry and, if you become a client, to run your project. We never sell them or pass them to anyone for marketing."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "What we keep"
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "Your name, email address and phone number"
+              }
+            ],
+            [
+              {
+                "text": "Your address, once we arrange a site visit"
+              }
+            ],
+            [
+              {
+                "text": "Drawings, photographs and notes from your project"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "How long we keep it"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Enquiries that do not become projects are deleted after twelve months. Project records are kept for six years, as our insurers require."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "Asking us to delete it"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Write to "
+            },
+            {
+              "text": "privacy@example.com",
+              "link": {
+                "type": "email",
+                "target": "privacy@example.com"
+              }
+            },
+            {
+              "text": " and we will delete everything we hold within thirty days, or tell you why we must keep part of it."
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 6
+        }
+      }
+    }
   }
 }

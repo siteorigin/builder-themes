@@ -62,14 +62,14 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section class={['page-list', 'so-section', `page-list--tone-${variant_tone}`, `page-list--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="page-list__inner">
+	<div class={['page-list__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="page-list__intro">
+			<div class={['page-list__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="page-list__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['page-list__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="page-list__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['page-list__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if cards.length > 0}
@@ -105,6 +105,8 @@
 	.page-list {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}

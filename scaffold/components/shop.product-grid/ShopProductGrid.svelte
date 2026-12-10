@@ -54,44 +54,46 @@
 	class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>
-	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
-	{#if slot_filters && grid.canSort}{@render slot_filters()}{/if}
-	<ShopNote status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-	{#if grid.products.length}
-		<ul class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading'}>
-			{#each grid.products as product (product.id)}
-				<li>
-					<ShopCard
-						{product}
-						heading={cardLevel}
-						sample={grid.sampled}
-						{showVendor}
-						{showBadge}
-						quickAddOn={quickAdd}
-						{quickAddLabel}
-						cardClass={so_o?.card}
-						imageClass={so_o?.cardImage}
-						titleClass={so_o?.cardTitle}
-						vendorClass={so_o?.cardVendor}
-						priceClass={so_o?.cardPrice}
-						badgeClass={so_o?.cardBadge}
-						actionClass={so_o?.cardAction}
-					/>
-				</li>
-			{/each}
-		</ul>
-	{/if}
-	{#if grid.hasMore}
-		<button type="button" class={['so-btn', 'so-btn--secondary', 'product-grid__more', so_o?.more]} disabled={grid.more === 'loading' || grid.status !== 'ready'} onclick={grid.showMore}>
-			{moreLabel || text().browseMore}
-		</button>
-		<p class="product-grid__status" role="status">
-			{grid.more === 'loading' ? loadingMessage || text().browseLoading : grid.more === 'error' ? errorMessage || text().browseFailed : ''}
-		</p>
-	{/if}
+	<div class={['product-grid__inner', so_o?.container]}>
+		{#if has(heading)}
+			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>
+		{/if}
+		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
+		{#if slot_filters && grid.canSort}{@render slot_filters()}{/if}
+		<ShopNote status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+		{#if grid.products.length}
+			<ul class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading'}>
+				{#each grid.products as product (product.id)}
+					<li>
+						<ShopCard
+							{product}
+							heading={cardLevel}
+							sample={grid.sampled}
+							{showVendor}
+							{showBadge}
+							quickAddOn={quickAdd}
+							{quickAddLabel}
+							cardClass={so_o?.card}
+							imageClass={so_o?.cardImage}
+							titleClass={so_o?.cardTitle}
+							vendorClass={so_o?.cardVendor}
+							priceClass={so_o?.cardPrice}
+							badgeClass={so_o?.cardBadge}
+							actionClass={so_o?.cardAction}
+						/>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+		{#if grid.hasMore}
+			<button type="button" class={['so-btn', 'so-btn--secondary', 'product-grid__more', so_o?.more]} disabled={grid.more === 'loading' || grid.status !== 'ready'} onclick={grid.showMore}>
+				{moreLabel || text().browseMore}
+			</button>
+			<p class="product-grid__status" role="status">
+				{grid.more === 'loading' ? loadingMessage || text().browseLoading : grid.more === 'error' ? errorMessage || text().browseFailed : ''}
+			</p>
+		{/if}
+	</div>
 </section>
 
 <style>

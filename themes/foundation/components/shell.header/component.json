@@ -199,6 +199,15 @@
 				"hidden"
 			]
 		},
+		"container": {
+			"nodeId": "container",
+			"label": "Header row",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
 		"brand": {
 			"nodeId": "brand",
 			"label": "Site name",
@@ -223,7 +232,9 @@
 				"textTransform",
 				"letterSpacing",
 				"color",
-				"background"
+				"background",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"linkCurrent": {
@@ -246,7 +257,10 @@
 				"textTransform",
 				"letterSpacing",
 				"color",
-				"background"
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	}

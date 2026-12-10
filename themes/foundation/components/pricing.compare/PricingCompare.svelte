@@ -52,14 +52,14 @@
 	class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--highlight-${variant_highlight}`, plans.length > 3 && 'compare--four-plans', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="compare__inner">
+	<div class={['compare__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="compare__intro">
+			<div class={['compare__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="compare__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['compare__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="compare__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['compare__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		<div class="compare__body">
@@ -69,7 +69,7 @@
 						<td class="compare__corner"></td>
 						{#each plans as plan (plan.key)}
 							{@const highlighted = plan.key === variant_highlight}
-							<th scope="col" class={['compare__plan', highlighted && 'compare__plan--highlight']}>
+							<th scope="col" class={['compare__plan', highlighted && 'compare__plan--highlight', so_o?.plan]}>
 								{#if highlighted && has(highlightLabel)}<p data-so-text={so_text?.('highlightLabel')} class="compare__flag">{highlightLabel}</p>{/if}
 								{#if has(plan.name)}<p class="compare__plan-name">{plan.name}</p>{/if}
 								{#if has(plan.price)}<p class={['compare__price', so_o?.price]}>{plan.price}</p>{/if}
@@ -88,7 +88,7 @@
 							{#each plans as plan (plan.key)}
 								{@const value = row[plan.key]}
 								{@const valueNote = row[`${plan.key}Note`]}
-								<td class={['compare__cell', plan.key === variant_highlight && 'compare__cell--highlight']}>
+								<td class={['compare__cell', plan.key === variant_highlight && 'compare__cell--highlight', so_o?.cell]}>
 									<!-- The plan's name labels the value where the columns stack; its column header says it otherwise. -->
 									<span class="compare__cell-plan" aria-hidden="true">{plan.name}</span>
 									<span class="compare__value">
@@ -110,14 +110,14 @@
 						{#each plans as plan (plan.key)}
 							<td class={['compare__action-cell', plan.key === variant_highlight && 'compare__action-cell--highlight']}>
 								{#if has(plan.actionLabel)}
-									<SoLink link={plan.actionLink} appearance="secondary" class="compare__action">{plan.actionLabel}</SoLink>
+									<SoLink link={plan.actionLink} appearance="secondary" class={['compare__action', so_o?.action]}>{plan.actionLabel}</SoLink>
 								{/if}
 							</td>
 						{/each}
 					</tr>
 				</tfoot>
 			</table>
-			{#if has(note)}<p data-so-text={so_text?.('note')} class="compare__note">{note}</p>{/if}
+			{#if has(note)}<p data-so-text={so_text?.('note')} class={['compare__note', so_o?.note]}>{note}</p>{/if}
 		</div>
 	</div>
 </section>
@@ -128,6 +128,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
 	.compare:where(.compare--tone-muted) {
 		background: var(--so-color-surface-alt);

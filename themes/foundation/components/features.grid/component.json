@@ -224,79 +224,93 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "card",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
-											"kind": "text",
-											"id": "cardTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "md-description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-link",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "element",
+											"id": "card",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "cardTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "cardText",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "md-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -313,7 +327,49 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--features-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the pinned heading takes beside the cards in the sticky-split layout, from tablet up; the cards take the rest.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Widest cards"
+						},
+						{
+							"value": 5,
+							"label": "Wide cards"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"heading": {
@@ -321,7 +377,17 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"grid": {
@@ -332,8 +398,7 @@
 				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
-				"gridAutoColumns",
-				"gap"
+				"gridAutoColumns"
 			]
 		},
 		"card": {
@@ -364,15 +429,48 @@
 			],
 			"list": "items"
 		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Card text",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"cardImage": {
+			"nodeId": "cardImage",
+			"label": "Card picture",
+			"styleControls": [
+				"height"
+			],
+			"list": "items"
+		},
 		"cardIcon": {
 			"nodeId": "cardIcon",
 			"label": "Card icon",
 			"styleControls": [
 				"color",
-				"background"
+				"background",
+				"width",
+				"height"
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and cards",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"grid"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -447,12 +545,14 @@
 				"classes": [
 					"features__inner"
 				],
+				"part": "container",
 				"children": [
 					{
 						"tag": "div",
 						"classes": [
 							"features__intro"
 						],
+						"part": "intro",
 						"rules": {
 							"layout-sticky-split@tablet": {
 								"position": "sticky",
@@ -503,6 +603,7 @@
 								"classes": [
 									"features__lead"
 								],
+								"part": "lead",
 								"rules": {
 									"base": {
 										"textStyle": "text.lead",
@@ -574,6 +675,7 @@
 										"classes": [
 											"features__text"
 										],
+										"part": "cardText",
 										"rules": {
 											"base": {
 												"color": {

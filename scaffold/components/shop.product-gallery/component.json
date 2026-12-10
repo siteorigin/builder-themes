@@ -30,7 +30,13 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline",
+				"paddingInline"
+			]
+		},
+		"gallery": {
+			"nodeId": "gallery",
+			"label": "Picture and thumbnails",
+			"styleControls": [
 				"gap"
 			]
 		},
@@ -55,7 +61,9 @@
 			"label": "Thumbnail",
 			"styleControls": [
 				"border",
-				"radius"
+				"radius",
+				"width",
+				"height"
 			]
 		}
 	},

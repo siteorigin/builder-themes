@@ -298,7 +298,8 @@
 				"background",
 				"border",
 				"radius",
-				"shadow"
+				"shadow",
+				"maxWidth"
 			]
 		},
 		"inner": {
@@ -308,6 +309,14 @@
 				"paddingBlock",
 				"paddingInline",
 				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap",
+				"maxWidth"
 			]
 		},
 		"eyebrow": {
@@ -323,7 +332,8 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"lead": {
@@ -331,7 +341,8 @@
 			"label": "Supporting text",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"label": {
@@ -352,7 +363,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"submit": {
@@ -366,7 +378,8 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},

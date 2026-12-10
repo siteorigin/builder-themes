@@ -216,13 +216,15 @@ to everything above, and `npm run sopack` (scripts/sopack.ts) builds what the ca
   (`pack.sig`, the Builder's `npm run pack:sopack` format) and packed, then installed back through the Builder's
   installed-theme path, which takes a release with Svelte code of its own only when a key it trusts signed it; and
   `<id>-<version>.sopack.sha256`;
-- `covers/`: the covers of its site kits' pages (the first screen, drawn at 2×: 2560×1600 and 780×1688), in each kit's
-  own style and again in each of the theme's other style variations, as the release draws them and copied out of the
-  archive, which the catalogue shows before the theme is downloaded;
+- `covers/` and `covers.json`: the covers of its site kits' pages (the first screen, drawn at 2×: 2560×1600 and
+  780×1688), in each kit's own style and again in each of the theme's other style variations, drawn by the Builder
+  beside the release and never in it, and the Builder's list of them, naming the release's manifest digest
+  (`writeCovers`). The catalogue publishes them, and the Builder shows every kit picture from there, whether the theme
+  is installed or not;
 - `captures/` and `captures.json`: the full-length capture of every kit page on both screens (the whole page at 2×,
-  2560 or 780 pixels wide), drawn by the Builder beside the release and never in it, and the Builder's list of them,
-  naming the release's manifest digest (`writeCaptures`). Today they are in each kit's own style;
-  siteorigin/builder#5283 adds the other style variations;
+  2560 or 780 pixels wide), in each kit's own style and again in each other style variation, as the covers are, drawn
+  by the Builder beside the release and never in it, and the Builder's list of them, naming the release's manifest
+  digest (`writeCaptures`);
 - `release.json`: the archive's size and SHA-256, the manifest digest a project pins, the key it was signed with,
   `publishable`, the commits it was built from, and `offers`, what the release offers as the Builder's catalogue index
   lists it (`CatalogueOffers`, with each cover's `file` where the index has its URL): each site kit (ID, name,
@@ -230,8 +232,8 @@ to everything above, and `npm run sopack` (scripts/sopack.ts) builds what the ca
   style variation with its swatches, the fonts, and each cover (kit, page, viewport, the style variation it is drawn in
   when not the kit's own, file, size, SHA-256, width, height, alt text), its content `counts` (components, shell parts
   aside, page layouts and patterns, as Settings → Themes counts them) and each full-length capture as a `render`
-  (the same fields as a cover). It is read from the signed `pack.json`, the archive's own cover files and the captures
-  beside it, each checked against `captures.json` (`shared/release-offers.ts`), and put through the Builder's index
+  (the same fields as a cover). It is read from the signed `pack.json` and the covers and captures beside it, each
+  checked against `covers.json` or `captures.json` (`shared/release-offers.ts`), and put through the Builder's index
   parser before it is written. A published theme needs a site kit, every kit a site type and a Home page, and every kit
   page both covers in the kit's own style and in each of the theme's other style variations, and both full-length
   captures in the kit's own style.
@@ -248,7 +250,8 @@ check, as shipped and as the exports ship it. A theme with neither file attests 
 theme's: its declaration is the checks the Builder declares for it (`STATIC_HTML_CHECKS`), and `tests/static-html.test.ts`
 holds both files to the code it ships now.
 
-`--reproducible` builds each release twice from empty caches and fails unless the archives are the same bytes.
+`--reproducible` builds each release twice from empty caches and fails unless the archives are the same bytes. The
+covers and captures, which no archive holds, are drawn by the first build alone.
 `.github/workflows/sopack.yml` runs it on every pull request and push to `develop`, and keeps the output as artifacts.
 Foundation is always published, so the whole path always runs: its release installs back under its own ID. It signs with
 this repository's public test key, which no released Builder trusts: that output says `"publishable": false` and is
@@ -264,7 +267,7 @@ signed index lists each theme's current release, and `.github/workflows/catalogu
 Sopack release run's ID, it publishes that run's releases exactly as they were signed, never rebuilt. `npm run
 catalogue` (scripts/catalogue.ts, shared/catalogue.ts) builds the next index from the one published now and those
 releases, each checked from its own archive (size, SHA-256, manifest digest, signature) and described from its own
-`pack.json` and covers, and signs it with the catalogue key (`SOPACK_CATALOGUE_KEY`, read out of the environment
+`pack.json` and the covers and captures beside it, and signs it with the catalogue key (`SOPACK_CATALOGUE_KEY`, read out of the environment
 before anything else loads, as the release key is). The rules: the index lists each theme's current release alone, so a new
 release replaces the one before it; a version is published once and versions only rise, so the same release at the
 same version is left as it is, and another release at that version, or an older version, is refused (every app that

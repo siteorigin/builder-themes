@@ -115,7 +115,15 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
 			]
 		},
 		"card": {
@@ -128,7 +136,8 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap"
+				"gap",
+				"maxWidth"
 			]
 		},
 		"cardImage": {
@@ -184,7 +193,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},

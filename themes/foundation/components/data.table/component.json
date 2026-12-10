@@ -174,7 +174,66 @@
 				"paddingBlock",
 				"background",
 				"color",
-				"hidden"
+				"hidden",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Lead",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"columnHead": {
+			"nodeId": "columnHead",
+			"label": "Column heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"rowHead": {
+			"nodeId": "rowHead",
+			"label": "Row heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"cell": {
+			"nodeId": "cell",
+			"label": "Cell",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			]
 		}
 	},

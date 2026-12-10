@@ -166,7 +166,9 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"gap",
+				"maxWidth"
 			]
 		},
 		"quote": {
@@ -174,7 +176,8 @@
 			"label": "Quote",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"attribution": {

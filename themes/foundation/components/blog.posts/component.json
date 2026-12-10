@@ -276,118 +276,132 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "list",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-item",
-									"tag": "li",
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
 											"kind": "element",
-											"id": "card",
-											"tag": "article",
-											"when": {
-												"$item": "pageLink"
-											},
+											"id": "md-item",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "cardCategory",
-													"tag": "p",
-													"text": {
-														"$item": "category"
-													},
+													"kind": "element",
+													"id": "card",
+													"tag": "article",
 													"when": {
-														"$prop": "showCategories"
-													}
-												},
-												{
-													"kind": "link",
-													"id": "cardTitle",
-													"link": {
 														"$item": "pageLink"
 													},
-													"label": {
-														"$item": "title"
-													},
-													"appearance": "plain"
-												},
-												{
-													"kind": "element",
-													"id": "cardMeta",
-													"tag": "p",
 													"children": [
 														{
-															"kind": "text",
-															"id": "cardMeta-date",
-															"tag": "span",
-															"text": {
-																"$item": "dateLabel"
-															},
-															"when": {
-																"$prop": "showDate"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "cardMeta-byline",
-															"tag": "span",
-															"text": {
-																"$item": "byline"
-															},
-															"when": {
-																"$prop": "showAuthor"
-															}
+															"kind": "element",
+															"id": "cardBody",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "cardCategory",
+																	"tag": "p",
+																	"text": {
+																		"$item": "category"
+																	},
+																	"when": {
+																		"$prop": "showCategories"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "cardTitle",
+																	"link": {
+																		"$item": "pageLink"
+																	},
+																	"label": {
+																		"$item": "title"
+																	},
+																	"appearance": "plain"
+																},
+																{
+																	"kind": "element",
+																	"id": "cardMeta",
+																	"tag": "p",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "cardMeta-date",
+																			"tag": "span",
+																			"text": {
+																				"$item": "dateLabel"
+																			},
+																			"when": {
+																				"$prop": "showDate"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "cardMeta-byline",
+																			"tag": "span",
+																			"text": {
+																				"$item": "byline"
+																			},
+																			"when": {
+																				"$prop": "showAuthor"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "text",
+																	"id": "cardText",
+																	"tag": "p",
+																	"text": {
+																		"$item": "excerpt"
+																	},
+																	"when": {
+																		"$prop": "showExcerpt"
+																	}
+																}
+															]
 														}
 													]
-												},
-												{
-													"kind": "text",
-													"id": "cardText",
-													"tag": "p",
-													"text": {
-														"$item": "excerpt"
-													},
-													"when": {
-														"$prop": "showExcerpt"
-													}
 												}
 											]
 										}
@@ -406,7 +420,16 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
 			]
 		},
 		"heading": {
@@ -414,7 +437,17 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"list": {
@@ -454,6 +487,15 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
+			]
+		},
+		"cardBody": {
+			"nodeId": "cardBody",
+			"label": "Card text",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"cardCategory": {

@@ -47,19 +47,19 @@
 	class={['bento', 'so-section', `bento--tone-${variant_tone}`, `bento--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="bento__inner">
+	<div class={['bento__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="bento__intro">
+			<div class={['bento__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="bento__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['bento__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="bento__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['bento__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		<ul class={['bento__grid', so_o?.grid]}>
 			<li class={['bento__featured', so_o?.featured]}>
-				<div class="bento__body">
+				<div class={['bento__body', so_o?.featuredBody]}>
 					<svelte:element this={itemHeading} class="bento__title">{featured?.title}</svelte:element>
 					{#if has(featured?.description)}<p class="bento__text bento__text--featured">{@render prose(featured.description)}</p>{/if}
 					{#if has(featured?.linkLabel)}
@@ -70,7 +70,7 @@
 			</li>
 			{#each items as item (item.id)}
 				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
-					<div class="bento__body">
+					<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
 						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{@render prose(item.description)}</p>{/if}
 						{#if has(item.linkLabel)}
@@ -96,6 +96,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
 	.bento:where(.bento--tone-muted) {
 		background: var(--so-color-surface-alt);

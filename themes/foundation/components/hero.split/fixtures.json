@@ -147,8 +147,14 @@
       }
     },
     "variants": {
-      "layout": "media-start",
-      "proportions": "4-8"
+      "layout": "media-start"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:copyShare": 4
+        }
+      }
     }
   },
   "resized-parts": {
@@ -172,17 +178,188 @@
       }
     },
     "overrides": {
-      "content": {
+      "container": {
         "desktop": {
-          "columnSpan": "4"
+          "var:copyShare": 4
         }
       },
       "figure": {
         "base": {
           "aspectRatio": "16/9"
-        },
-        "desktop": {
-          "columnSpan": "8"
+        }
+      }
+    }
+  },
+  "split-least": {
+    "props": {
+      "eyebrow": "Interior design studio",
+      "heading": "Calm, considered spaces for everyday life",
+      "lead": "We design homes and small workplaces that feel good to live and work in, with clear plans, honest materials and no surprises.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:hero",
+        "alt": "A bright living room with oak furniture and linen curtains"
+      }
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:copyShare": 4
+        }
+      }
+    }
+  },
+  "split-most-media-start": {
+    "props": {
+      "eyebrow": "Secondhand bookshop and reading room, open late on Thursdays",
+      "heading": "Secondhand books on every wall, a quiet reading room and coffee that's better than it needs to be",
+      "lead": "Browse the shelves of fiction, history and poetry, settle into an armchair for as long as you like, or ask us to find the out-of-print title you've been looking for. We buy collections too, and we'll come to you.",
+      "primaryLabel": "Search the catalogue online",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      },
+      "secondaryLabel": "Sell us your books",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/register"
+      },
+      "image": {
+        "assetId": "@media:reading",
+        "alt": "A reading corner with an armchair and shelves of books"
+      }
+    },
+    "variants": {
+      "layout": "media-start"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:copyShare": 8
+        }
+      }
+    }
+  },
+  "split-preset-equal": {
+    "props": {
+      "eyebrow": "Interior design studio",
+      "heading": "Calm, considered spaces for everyday life",
+      "lead": "We design homes and small workplaces that feel good to live and work in, with clear plans, honest materials and no surprises.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:hero",
+        "alt": "A bright living room with oak furniture and linen curtains"
+      }
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:copyShare": 6
+        }
+      }
+    }
+  },
+  "split-preset-wide-copy": {
+    "props": {
+      "eyebrow": "Interior design studio",
+      "heading": "Calm, considered spaces for everyday life",
+      "lead": "We design homes and small workplaces that feel good to live and work in, with clear plans, honest materials and no surprises.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:hero",
+        "alt": "A bright living room with oak furniture and linen curtains"
+      }
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:copyShare": 7
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "eyebrow": "Interior design studio",
+      "heading": "Calm, considered spaces for everyday life",
+      "lead": "We design homes and small workplaces that feel good to live and work in, with clear plans, honest materials and no surprises.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:hero",
+        "alt": "A bright living room with oak furniture and linen curtains"
+      }
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:copyShare": 8
+        }
+      }
+    }
+  },
+  "split-least-media-start": {
+    "props": {
+      "eyebrow": "Interior design studio",
+      "heading": "Calm, considered spaces for everyday life",
+      "lead": "We design homes and small workplaces that feel good to live and work in, with clear plans, honest materials and no surprises.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:hero",
+        "alt": "A bright living room with oak furniture and linen curtains"
+      }
+    },
+    "variants": {
+      "layout": "media-start"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:copyShare": 4
         }
       }
     }

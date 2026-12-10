@@ -22,7 +22,7 @@
 </script>
 
 <div class={['stat', `stat--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<dl class="stat__figure">
+	<dl class={['stat__figure', so_o?.figure]}>
 		{#if has(label)}<dt data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</dt>{/if}
 		<dd class="stat__reading">
 			<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>

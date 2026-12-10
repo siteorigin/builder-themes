@@ -39,7 +39,7 @@
 		<div class="callout__rail"></div>
 	</div>
 	{#if has(heading) || has(text) || has(actionLabel)}
-		<div class="callout__content">
+		<div class={['callout__content', so_o?.content]}>
 			{#if has(heading)}
 				<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['callout__heading', so_o?.heading]}>{heading}</svelte:element>
 			{/if}

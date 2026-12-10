@@ -495,5 +495,103 @@
     "variants": {
       "tone": "inverse"
     }
+  },
+  "sticky-split-least": {
+    "props": {
+      "eyebrow": "Courses",
+      "heading": "Learn to throw on the wheel",
+      "lead": "Small classes in our studio on Canal Street, with clay and firing included.",
+      "items": [
+        {
+          "icon": "calendar",
+          "title": "Six-week beginners",
+          "description": "Two hours every Tuesday evening. Centre, throw and trim a set of bowls.",
+          "linkLabel": "Beginners' dates",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/beginners"
+          }
+        },
+        {
+          "icon": "palette",
+          "title": "Glazing day",
+          "description": "One Saturday on colour and finish, for anyone who has thrown before.",
+          "linkLabel": "Glazing day dates",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/glazing"
+          }
+        },
+        {
+          "icon": "users",
+          "title": "Private sessions",
+          "description": "Up to four people, at a time that suits you.",
+          "linkLabel": "Ask about a session",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/private"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "sticky-split"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 3
+        }
+      }
+    }
+  },
+  "sticky-split-most": {
+    "props": {
+      "eyebrow": "Courses",
+      "heading": "Learn to throw on the wheel",
+      "lead": "Small classes in our studio on Canal Street, with clay and firing included.",
+      "items": [
+        {
+          "icon": "calendar",
+          "title": "Six-week beginners",
+          "description": "Two hours every Tuesday evening. Centre, throw and trim a set of bowls.",
+          "linkLabel": "Beginners' dates",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/beginners"
+          }
+        },
+        {
+          "icon": "palette",
+          "title": "Glazing day",
+          "description": "One Saturday on colour and finish, for anyone who has thrown before.",
+          "linkLabel": "Glazing day dates",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/glazing"
+          }
+        },
+        {
+          "icon": "users",
+          "title": "Private sessions",
+          "description": "Up to four people, at a time that suits you.",
+          "linkLabel": "Ask about a session",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/private"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "sticky-split"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 7
+        }
+      }
+    }
   }
 }

@@ -41,14 +41,14 @@
 </script>
 
 <section class={['tabs', 'so-section', `tabs--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="tabs__inner">
+	<div class={['tabs__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="tabs__intro">
+			<div class={['tabs__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="tabs__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['tabs__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="tabs__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['tabs__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		<div class="tabs__showcase">
@@ -90,8 +90,8 @@
 							{/if}
 						</div>
 						{#if has(tab.image)}
-							<figure class="tabs__frame">
-								<SoImage image={tab.image} eager={so_eager} sizes="(min-width: 1280px) 654px, (min-width: 768px) 50vw, 100vw" class="tabs__image" />
+							<figure class={['tabs__frame', so_o?.frame]}>
+								<SoImage image={tab.image} eager={so_eager} sizes="(min-width: 1280px) 654px, (min-width: 768px) 50vw, 100vw" class={['tabs__image', so_o?.image]} />
 							</figure>
 						{/if}
 					</div>
@@ -105,6 +105,8 @@
 	.tabs {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -205,6 +207,11 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 	}
 
+	/* The Panels part. Its split is how many of twelve columns each panel's copy takes beside its picture from tablet
+	   up. */
+	.tabs__panels {
+		--tabs-split: 5;
+	}
 	.tabs__panel {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -263,9 +270,9 @@
 		border-radius: calc(var(--so-radius-lg) - var(--so-space-xs));
 	}
 
-	/* From tablet a panel lies on the site's grid: the copy takes five twelfths of its columns beside the picture, a
-	   grid gutter apart, so both edges fall on the page's grid lines, and its first line sits level with the frame's
-	   inner edge. The copy's share is rounded to whole columns, never all of them, and the picture starts on the line
+	/* From tablet a panel lies on the site's grid: the copy takes its share of twelve of its columns (five by default)
+	   beside the picture, a grid gutter apart, so both edges fall on the page's grid lines, and its first line sits
+	   level with the frame's inner edge. The copy's share is rounded to whole columns, never all of them, and the picture starts on the line
 	   after it, so on any column count the two fill one row (a one-column site splits in halves). A panel with no picture
 	   gives the copy every column. */
 	@media (min-width: 768px) {
@@ -277,7 +284,8 @@
 		}
 		.tabs__panel {
 			--tabs-columns: max(2, var(--so-grid-columns));
-			--tabs-line: calc(max(1, min(var(--tabs-columns) - 1, var(--tabs-columns) * 5 / 12)) + 1);
+			--tabs-span: round(max(1, min(var(--tabs-columns) - 1, var(--tabs-columns) * var(--tabs-split) / 12)), 1);
+			--tabs-line: calc(var(--tabs-span) + 1);
 			grid-template-columns: repeat(var(--tabs-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}

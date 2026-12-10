@@ -275,7 +275,49 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--faq-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the questions, from desktop up; the questions take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Widest questions"
+						},
+						{
+							"value": 4,
+							"label": "Wide questions"
+						},
+						{
+							"value": 5,
+							"label": "Questions a little wider"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"heading": {
@@ -283,7 +325,24 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "List",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"item": {
@@ -292,7 +351,17 @@
 			"styleControls": [
 				"background",
 				"border",
-				"radius"
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "items"
+		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "Question row",
+			"styleControls": [
+				"paddingBlock"
 			],
 			"list": "items"
 		},
@@ -310,11 +379,26 @@
 			"label": "Item content",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "items"
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and questions",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"list"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

@@ -69,6 +69,32 @@ function schemaShape(schema: Record<string, unknown>): Record<string, unknown> {
  * describe its own markup and stylesheet, Foundation's design rather than its contract, so a plain template leaves
  * them out.
  */
+/**
+ * A template's stylesheet as its top-level rules (one line each) and the rules of its tablet-up split row, the only
+ * media block a template has.
+ */
+function splitIn(css: string): { rules: string[]; split: string[] } {
+  const line = (r: string) => r.replace(/\s+/g, ' ').trim();
+  const media = /@media \(min-width: 768px\) \{((?:[^{}]+\{[^{}]*\})*)\s*\}/g;
+  const split = [...css.matchAll(media)].flatMap((m) => (m[1].match(/[^{}]+\{[^{}]*\}/g) ?? []).map(line));
+  const rest = css.replace(media, '');
+  expect(rest.replace(/[^{}]+\{[^{}]*\}/g, '').trim(), 'nothing but rules').toEqual('');
+  return { rules: (rest.match(/[^{}]+\{[^{}]*\}/g) ?? []).map(line), split };
+}
+
+/** Whether a selector weighs nothing: every class in it inside `:where()`, a `:global()` wrapping only that. */
+function unspecific(selector: string): boolean {
+  let s = selector;
+  for (let guard = 0; guard < 20 && /:where\(/.test(s); guard++) {
+    const i = s.indexOf(':where(');
+    let depth = 0;
+    let j = i + 6;
+    for (; j < s.length; j++) if (s[j] === '(') depth++; else if (s[j] === ')' && --depth === 0) break;
+    s = s.slice(0, i) + s.slice(j + 1);
+  }
+  return s.replace(/:global\(\s*\)/g, '').trim() === '';
+}
+
 function contractShape(m: Manifest) {
   const { description: _description, examples: _examples, properties, outline, paint: _paint, clippedPictures: _clipped, ...rest } = m as Manifest & { outline?: { buttonsOnly?: boolean }; paint?: unknown; clippedPictures?: unknown };
   return { ...rest, outline: outline ? (outline.buttonsOnly ? 'buttons' : 'section') : 'none', properties: Object.fromEntries(Object.entries(properties).map(([k, p]) => [k, schemaShape(p)])) };
@@ -245,15 +271,40 @@ describe('a new theme', () => {
       const c = def(componentId);
       const source = c.source!;
       // Its only styles are the grounds its tone options paint (every tone class takes its ground's link and button
-      // colours from the base stylesheet), one rule each, from the core tokens, at no specificity.
+      // colours from the base stylesheet), one rule each, from the core tokens, at no specificity; and, for a split the
+      // contract declares, its variable's default and, from tablet up, a plain row of the two parts sharing what the
+      // gap leaves (`splitIn`).
       const css = [...source.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1].replace(/\/\*[\s\S]*?\*\//g, '')).join('');
-      expect(css.replace(/[^{}]+\{[^{}]*\}/g, '').trim(), 'nothing but rules').toEqual('');
-      const rules = (css.match(/[^{}]+\{[^{}]*\}/g) ?? []).map((r) => r.replace(/\s+/g, ' ').trim());
+      const { rules, split } = splitIn(css);
       const block = /`([a-z-]+)--tone-\$\{variant_tone\}`/.exec(source)?.[1];
       const ground = (o: string) => `:where(.${block}--tone-${o}) { background-color: var(--so-color-${GROUNDS[o][0]}); color: var(--so-color-${GROUNDS[o][1]}); }`;
       // A block with nothing to load (a map, a video, an embed) marks its root empty, and shows nothing outside Edit.
       const empty = source.includes(`\`${block}--empty\``) ? [`:global(:where(html:not([data-so-editing]))) .${block}--empty { display: none !important; }`] : [];
-      expect(rules, 'a ground for each tone option, and nothing else').toEqual([...Object.keys(c.variantAxes?.tone?.options ?? {}).map(ground), ...empty]);
+      // Each variable by the custom property it reads through (its `css`, which the pinned Builder's types may not name).
+      const variables = Object.entries(c.parts).flatMap(([id, p]) =>
+        Object.entries(p.variables ?? {}).map(([, d]) => [id, (d as unknown as { css: string }).css, d] as const)
+      );
+      const defaults = variables.map(([, v]) => rules.find((r) => r.includes(`{ ${v}: `)));
+      variables.forEach(([id, v, d], i) => {
+        // On the element its part names, so both sides of the split inherit it.
+        const own = new RegExp(`class=\\{\\['([a-z-]+__[a-z-]+)', so_o\\?\\.${id}\\]`).exec(source)?.[1];
+        expect(defaults[i], `${v}'s default`).toEqual(`:where(.${own}) { ${v}: ${d.default}; }`);
+      });
+      // From tablet up, nothing but the row, as its split sizes it: twelve tracks, each side across its share (`tracks`),
+      // or a flex box, each side its share of what the gap leaves (`space`); and a side reordered.
+      const sizing = new Set((c.handles ?? []).map((h) => (h as { sizing?: string }).sizing));
+      const row = (v: string) =>
+        sizing.has('tracks')
+          ? ['display: grid;', 'grid-template-columns: repeat(12, minmax(0, 1fr));', `grid-column: span var(${v});`, `grid-column: span calc(12 - var(${v}));`]
+          : ['display: flex;', `flex: var(${v}) 1 0;`, `flex: calc(12 - var(${v})) 1 0;`, `flex: 0 0 calc(100% * var(${v}) / 12);`, 'flex: 1 1 0;'];
+      const allowed = new Set(['min-width: 0;', 'order: 1;', ...variables.flatMap(([, v]) => row(v))]);
+      // And the row is laid out as its sizing says.
+      if (variables.length) expect(split.some((r) => r.includes(sizing.has('tracks') ? 'display: grid;' : 'display: flex;')), 'the row').toBe(true);
+      for (const rule of split) for (const decl of rule.slice(rule.indexOf('{') + 1, -1).split(/(?<=;)/).map((d) => d.trim()).filter(Boolean)) expect(allowed.has(decl), `${rule}: ${decl}`).toBe(true);
+      expect(rules.filter((r) => !defaults.includes(r)), 'a ground for each tone option, and nothing else').toEqual([...Object.keys(c.variantAxes?.tone?.options ?? {}).map(ground), ...empty]);
+      for (const rule of split) expect(unspecific(rule.slice(0, rule.indexOf('{'))), `${rule}: at no specificity`).toBe(true);
+      for (const [, v] of variables) expect(split.some((r) => r.includes(`var(${v})`)), `${v} is read`).toBe(true);
+      expect(split.length > 0, 'a row only where the contract declares a split').toBe(variables.length > 0);
       expect(foundationCopyIn(source)).toEqual([]);
       expect(foundationCopyIn(JSON.stringify(manifest(componentId)))).toEqual([]);
       expect(componentPortabilityProblems(c, classesIn(pack.baseCss))).toEqual([]);

@@ -566,7 +566,7 @@
 			</div>
 		</div>
 	{/if}
-	<div class="so-header__inner">
+	<div class={['so-header__inner', so_o?.container]}>
 		<!-- Without the visible name, the link is still named for screen readers. -->
 		<!-- The logo and the name are one lockup, the mark level with the name's first line. -->
 		<a class={['so-header__brand', 'so-action', `so-header__brand--${logoBox}`, logo?.src && nameShown && 'so-header__brand--lockup']} href={resolve(home())} aria-label={nameShown || logoAlt ? undefined : name || text().home} lang={nameShown || logoAlt || name ? undefined : textLang('home')}>

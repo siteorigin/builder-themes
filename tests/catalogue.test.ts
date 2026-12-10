@@ -10,8 +10,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PACK_MANIFEST, type PackManifest } from '@catalogue/pack';
 import { CATALOGUE_PICTURE_LIMITS, type CatalogueIndex } from '@catalogue/catalogue-index';
-import { COVER_VIEWPORTS, captureFile, coverFile, type KitCapture } from '@catalogue/content';
-import { CAPTURES_INDEX, writeCaptures } from '@builder-scripts/packs/previews';
+import { captureFile, coverFile, coverPixels, type KitCapture, type KitCover } from '@catalogue/content';
+import { CAPTURES_INDEX, COVERS_INDEX, writeCaptures, writeCovers } from '@builder-scripts/packs/previews';
 import { verifyCatalogueIndex } from '@builder/main/packs/catalogue-index';
 import { trustPackKeyForTests } from '@builder/main/packs/signing';
 import { extractEntries, readZipEntries } from '@builder/main/unzip';
@@ -97,32 +97,16 @@ function marked(width: number, height: number, mark: string): Buffer {
 const attestations = themeAttestations(theme.id, process.cwd());
 
 /**
- * A release run's output for Foundation at `version`: its release built with a cover of every kit page, signed with
- * `key` and packed, beside the `release.json` a run writes, in `<dir>/foundation/`; unless `captures` is false, with a
- * full-length capture of every kit page on both screens beside it, as the Builder writes them (writeCaptures).
+ * A release run's output for Foundation at `version`: its release built, signed with `key` and packed, beside the
+ * `release.json` a run writes, in `<dir>/foundation/`, with a cover of every kit page on both screens in every style
+ * beside it, as the Builder writes them (writeCovers); unless `captures` is false, with a full-length capture of every
+ * kit page on both screens too (writeCaptures).
  */
 async function releaseRun(key: SigningKey = testKey(), version = theme.version, { captures = true } = {}): Promise<{ dir: string; digest: string; archiveSha: string; manifest: PackManifest }> {
   const built = join(temp('so-cat-build-'), theme.id);
   await buildRelease({ ...theme, version }, process.cwd(), built, undefined, attestations.declared);
   const manifest = JSON.parse(readFileSync(join(built, PACK_MANIFEST), 'utf8')) as PackManifest;
-  mkdirSync(join(built, 'covers'));
-  for (const kit of manifest.siteKits!) {
-    // The kit's own style, then each other style variation of the theme, as the Builder draws them (#5133).
-    const styles = [undefined, ...(manifest.styleVariations ?? []).map((v) => v.id).filter((id) => id !== kit.variation)];
-    kit.covers = styles.flatMap((variation) =>
-      kit.pages.flatMap((p) =>
-        (['desktop', 'phone'] as const).map((viewport) => {
-          const { width, height } = COVER_VIEWPORTS[viewport];
-          const file = coverFile(kit.id, p.key, viewport, variation);
-          const bytes = marked(width, height, `${version}:${file}`);
-          writeFileSync(join(built, file), bytes);
-          manifest.files[file] = { size: bytes.length, sha256: sha256(bytes) };
-          return { page: p.key, viewport, ...(variation ? { variation } : {}), file, width, height, alt: `${kit.name}: its ${p.title} page${variation ? `, in ${variation}` : ''}.` };
-        })
-      )
-    );
-  }
-  const packed = await packRelease(built, theme.id, key, Buffer.from(JSON.stringify(manifest, null, '\t') + '\n'));
+  const packed = await packRelease(built, theme.id, key);
   const run = temp('so-cat-run-');
   const dir = join(run, theme.id);
   mkdirSync(dir);
@@ -138,6 +122,21 @@ async function releaseRun(key: SigningKey = testKey(), version = theme.version, 
     source: { commit: 'a'.repeat(40), dirty: false, builder: 'b'.repeat(40) }
   };
   writeFileSync(join(dir, 'release.json'), JSON.stringify(record, null, 2));
+  const covers: KitCover[] = [];
+  const coverBytes = new Map<string, Buffer>();
+  for (const kit of manifest.siteKits!) {
+    // The kit's own style, then each other style variation of the theme, as the Builder draws them (#5133).
+    const styles = [undefined, ...(manifest.styleVariations ?? []).map((v) => v.id).filter((id) => id !== kit.variation)];
+    for (const variation of styles)
+      for (const p of kit.pages)
+        for (const viewport of ['desktop', 'phone'] as const) {
+          const { width, height } = coverPixels(viewport);
+          const file = coverFile(kit.id, p.key, viewport, variation);
+          coverBytes.set(file, marked(width, height, `${version}:${file}`));
+          covers.push({ kit: kit.id, page: p.key, viewport, ...(variation ? { variation } : {}), file, width, height, alt: `${kit.name}: its ${p.title} page${variation ? `, in ${variation}` : ''}.` });
+        }
+  }
+  writeCovers(dir, { list: covers, bytes: coverBytes, count: covers.length, weight: 0, drawn: covers.length }, { id: theme.id, version, digest: packed.manifestDigest });
   if (captures) {
     const list: KitCapture[] = [];
     const bytes = new Map<string, Buffer>();
@@ -158,7 +157,7 @@ async function releaseRun(key: SigningKey = testKey(), version = theme.version, 
 const stage = (dir: string, requireProduction = false) => stageRelease(dir, { baseUrl: BASE, appMin: '0.1.0', publishedAt: '2026-12-09T06:00:00Z', work: temp('so-cat-work-'), requireProduction });
 
 describe('a release entered in the index', () => {
-  it('lists it from its own archive: its digest, archive URL, kits and every cover at a content-addressed URL', async () => {
+  it('lists it from its own archive and the pictures beside it: its digest, archive URL, kits and every cover at a content-addressed URL', async () => {
     const run = await releaseRun();
     const s = await stage(run.dir);
     expect(s.theme).toEqual({ id: 'foundation', name: theme.name, description: theme.description, license: 'MIT-0' });
@@ -205,6 +204,44 @@ describe('a release entered in the index', () => {
       expect(r.variation).toBeUndefined();
       expect(sha256(readFileSync(s.files.find((f) => f.key === `renders/${r.sha256}.webp`)!.file))).toBe(r.sha256);
     }
+  });
+
+  it('checks the covers beside the archive against the release: its own list, each file, and every page on both screens in every style', async () => {
+    const run = await releaseRun();
+    // The archive carries none: covers travel beside it.
+    expect((await readZipEntries(join(run.dir, `${theme.id}-${theme.version}.sopack`))).some((e) => e.path.includes('/covers/'))).toBe(false);
+    const list = JSON.parse(readFileSync(join(run.dir, COVERS_INDEX), 'utf8'));
+    const write = (o: unknown) => writeFileSync(join(run.dir, COVERS_INDEX), JSON.stringify(o));
+    write({ ...list, digest: '0'.repeat(64) });
+    await expect(stage(run.dir)).rejects.toThrow(/covers\.json is of foundation .* not this release/);
+    write({ ...list, covers: list.covers.slice(1) });
+    await expect(stage(run.dir)).rejects.toThrow(/has no desktop cover of its Home page \(home\): build it/);
+    write({ ...list, covers: list.covers.filter((c: KitCover) => !(c.variation === 'mono' && c.page === 'about')) });
+    await expect(stage(run.dir)).rejects.toThrow(/no desktop or phone cover of its About page \(about\) in the Monochrome style \(mono\)/);
+    write({ ...list, covers: [{ ...list.covers[0], variation: 'dusk' }, ...list.covers.slice(1)] });
+    await expect(stage(run.dir)).rejects.toThrow(/in the style "dusk", which is not one of the theme's other style variations/);
+    write({ ...list, covers: [...list.covers, list.covers[0]] });
+    await expect(stage(run.dir)).rejects.toThrow(/lists two desktop covers of business\/home/);
+    write({ ...list, covers: [{ ...list.covers[0], height: list.covers[0].height + 1 }, ...list.covers.slice(1)] });
+    await expect(stage(run.dir)).rejects.toThrow(/and covers\.json lists it as/);
+    write({ ...list, covers: [{ ...list.covers[0], file: '../release.json' }, ...list.covers.slice(1)] });
+    await expect(stage(run.dir)).rejects.toThrow(/is not where the cover/);
+    write(list);
+    // A byte changed in place: the same size, another picture.
+    const first = join(run.dir, list.covers[0].file);
+    const original = readFileSync(first);
+    const changed = Buffer.from(original);
+    changed[changed.length - 1] ^= 0xff;
+    writeFileSync(first, changed);
+    await expect(stage(run.dir)).rejects.toThrow(/is not the file covers\.json lists/);
+    // Drawn at another density than the Builder draws covers at, listed as it is.
+    const small = marked(1280, 800, 'half');
+    writeFileSync(first, small);
+    write({ ...list, covers: [{ ...list.covers[0], width: 1280, height: 800, size: small.length, sha256: sha256(small) }, ...list.covers.slice(1)] });
+    await expect(stage(run.dir)).rejects.toThrow(/is 1280×800; a desktop cover is 2560×1600/);
+    // None beside it at all.
+    rmSync(join(run.dir, COVERS_INDEX));
+    await expect(stage(run.dir)).rejects.toThrow(/foundation .*: no covers beside the release \(covers\.json\)/);
   });
 
   it('checks the full-length captures against the release: its own list, each file, and every page on both screens', async () => {

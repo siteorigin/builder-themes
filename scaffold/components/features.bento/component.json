@@ -391,7 +391,24 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
 			]
 		},
 		"heading": {
@@ -399,7 +416,17 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"grid": {
@@ -427,6 +454,14 @@
 				"transitionEasing"
 			]
 		},
+		"featuredBody": {
+			"nodeId": "featuredBody",
+			"label": "Featured card text",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
 		"featuredImage": {
 			"nodeId": "featuredImage",
 			"label": "Featured picture",
@@ -442,7 +477,6 @@
 			"nodeId": "card",
 			"label": "Card",
 			"styleControls": [
-				"columnSpan",
 				"rowSpan",
 				"background",
 				"border",
@@ -454,6 +488,15 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"cardBody": {
+			"nodeId": "cardBody",
+			"label": "Card text",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			],
 			"list": "items"
 		},

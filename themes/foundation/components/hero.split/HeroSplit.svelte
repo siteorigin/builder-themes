@@ -1,8 +1,9 @@
 <script>
 	/**
-	 * Split hero: the heading, copy and buttons beside a large framed picture from desktop up, each spanning whole
-	 * columns of the site's grid (five and seven by default, or the proportions chosen), so its edges meet the sections
-	 * around it; stacked on smaller screens with the picture last. The media-start layout puts the picture first.
+	 * Split hero: the heading, copy and buttons beside a large framed picture from desktop up, each across whole
+	 * columns of the site's grid (five and seven of twelve by default, or the split the owner drags), so its edges meet
+	 * the sections around it; stacked on smaller screens with the picture last. The media-start layout puts the picture
+	 * first.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -21,7 +22,6 @@
 		image = { src: null, alt: 'A calm, light-filled studio workspace' },
 		variant_tone = 'default',
 		variant_layout = 'default',
-		variant_proportions = '5-7',
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -45,7 +45,6 @@
 		'so-section',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
-		`hero--proportions-${variant_proportions}`,
 		so_o?.root,
 		className
 	]}
@@ -78,21 +77,20 @@
 		{/if}
 		<figure class={['hero__figure', so_o?.figure]}>
 			<!-- How wide the picture shows, for the browser to pick its size: seven of the grid's twelve columns from desktop
-			     up (the default proportions), capped by the 1200px container, and the whole width below. Written out as it
+			     up (the default split), capped by the 1200px container, and the whole width below. Written out as it
 			     is, so the page's head can ask for the same picture first (the Builder preloads it only from plain sizes);
-			     the other proportions and a picture with no copy beside it show within a column or two of it. -->
+			     another split and a picture with no copy beside it show within a column or two of it. -->
 			<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 690px, (min-width: 1024px) 58vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
 		</figure>
 	</div>
 </section>
 
 <style>
-	/* The copy's and the picture's columns of the site's grid from desktop up, by the proportions chosen. */
 	.hero {
-		--hero-copy-span: 5;
-		--hero-media-span: 7;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -103,21 +101,12 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	.hero:where(.hero--proportions-6-6) {
-		--hero-copy-span: 6;
-		--hero-media-span: 6;
-	}
-	.hero:where(.hero--proportions-7-5) {
-		--hero-copy-span: 7;
-		--hero-media-span: 5;
-	}
-	.hero:where(.hero--proportions-4-8) {
-		--hero-copy-span: 4;
-		--hero-media-span: 8;
-	}
 
-	/* The Container part: the copy and the picture, a column on a phone, where a column span means nothing. */
+	/* The Container part: the copy and the picture, a column on a phone. Its row gap spaces them stacked at every size;
+	   from tablet up its column gap is the site grid's gutter. Its split is how many of twelve columns the copy takes
+	   beside the picture from desktop up: the owner drags it between the two. */
 	.hero__inner {
+		--hero-split: 5;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -214,8 +203,7 @@
 	}
 
 	/* From tablet up the copy and the picture sit on the site's grid, each across all of it and on a row of its own
-	   until desktop, so a span chosen for either lands on the same columns as the sections around it and they still
-	   stack. */
+	   until desktop. */
 	@media (min-width: 768px) {
 		.hero__inner {
 			display: grid;
@@ -245,25 +233,38 @@
 		}
 	}
 
-	/* From desktop the copy and the picture sit side by side, each across whole columns: five and seven by default, so
-	   their outer and inner edges meet the grid's lines. */
+	/* From desktop the copy and the picture sit side by side across whole columns, the copy's share of twelve scaled to
+	   the site's column count and rounded once, never all of it: five and seven by default, so their outer and inner
+	   edges meet the grid's lines. The media-start layout puts the copy's columns last, the same count. */
 	@media (min-width: 1024px) {
+		.hero__inner {
+			--hero-columns: max(2, var(--so-grid-columns));
+			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
+			--hero-line: calc(var(--hero-span) + 1);
+			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
+		}
+		:where(.hero--layout-media-start) .hero__inner {
+			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
+		}
 		.hero__content {
-			grid-row: auto;
-			grid-column: auto / span var(--hero-copy-span);
+			grid-row: 1;
+			grid-column: 1 / var(--hero-line);
 		}
 		.hero__figure {
-			grid-row: auto;
-			grid-column: auto / span var(--hero-media-span);
+			grid-row: 1;
+			grid-column: var(--hero-line) / -1;
+		}
+		:where(.hero--layout-media-start) .hero__content {
+			grid-column: var(--hero-line) / -1;
+		}
+		:where(.hero--layout-media-start) .hero__figure {
+			grid-column: 1 / var(--hero-line);
 		}
 		/* With no copy, the picture alone spans the frame at a reading width rather than leaving a column empty. */
 		.hero__figure:where(:only-child) {
 			grid-column: 1 / -1;
 			justify-self: center;
 			width: min(100%, var(--so-container-reading));
-		}
-		:where(.hero--layout-media-start) .hero__figure {
-			order: -1;
 		}
 		.hero__lead {
 			margin-block-start: var(--so-space-sm);

@@ -253,7 +253,9 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"gap",
+				"maxWidth"
 			]
 		},
 		"heading": {
@@ -261,7 +263,8 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"row": {
@@ -270,7 +273,8 @@
 			"styleControls": [
 				"gridTemplate",
 				"paddingBlock",
-				"border"
+				"border",
+				"gap"
 			],
 			"list": "items"
 		},

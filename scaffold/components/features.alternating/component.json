@@ -304,7 +304,24 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
 			]
 		},
 		"heading": {
@@ -312,7 +329,17 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"rows": {
@@ -320,14 +347,61 @@
 			"label": "Rows",
 			"styleControls": [
 				"gap"
-			]
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--alternating-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns each row's copy takes beside its picture, from desktop up; the picture takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Widest picture"
+						},
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Row",
+			"styleControls": [
+				"rowGap"
+			],
+			"list": "items"
+		},
+		"rowCopy": {
+			"nodeId": "rowCopy",
+			"label": "Row copy",
+			"styleControls": [
+				"maxWidth"
+			],
+			"list": "items"
 		},
 		"rowTitle": {
 			"nodeId": "rowTitle",
 			"label": "Row title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "items"
 		},
@@ -336,7 +410,8 @@
 			"label": "Row text",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "items"
 		},
@@ -344,7 +419,8 @@
 			"nodeId": "rowImage",
 			"label": "Row image",
 			"styleControls": [
-				"objectPosition"
+				"objectPosition",
+				"aspectRatio"
 			],
 			"list": "items"
 		}

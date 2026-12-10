@@ -26,16 +26,21 @@
 	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="text__inner">
+	<div class={['text__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading)}
-			<div class="text__intro">
+			<div class={['text__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="text__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 			</div>
 		{/if}
-		{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['text__body', so_o?.body]} />{/if}
+		{#if has(body)}
+			<!-- The text's column: the whole of its share, whatever measure the text keeps inside it. -->
+			<div class={['text__content', so_o?.content]}>
+				<SoRichText data-so-text={so_text?.('body')} value={body} class={['text__body', so_o?.body]} />
+			</div>
+		{/if}
 	</div>
 </section>
 
@@ -43,6 +48,8 @@
 	.text {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -54,7 +61,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The Container part. Its split is how many of twelve columns the heading takes beside the text from desktop up;
+	   the column gap between them is the layout's own, so the owner's gap is the rows' when they stack. */
 	.text__inner {
+		--text-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -92,7 +102,10 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 	}
-	:where(.text__inner) :global(.text__body) {
+	.text__content {
+		min-width: 0;
+	}
+	:where(.text__content) :global(.text__body) {
 		max-width: 30em;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -102,20 +115,24 @@
 		text-transform: var(--so-text-body-transform, none);
 	}
 
-	/* From desktop the heading takes a third and the text the rest, in its own column whether or not the heading is
-	   there. Stacked, the two stay one above the other. */
+	/* From desktop the heading takes its share of twelve (a third by default) and the text the rest, in its own column
+	   whether or not the heading is there. Stacked, the two stay one above the other. */
 	@media (min-width: 1024px) {
 		.text__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-3xl)) * var(--text-split) / 12)) minmax(0, 1fr);
 			align-items: start;
 			column-gap: var(--so-space-3xl);
 		}
 		:where(.text--layout-stacked) .text__inner {
 			display: flex;
 		}
-		:where(.text__inner) :global(.text__body) {
+		.text__content {
 			grid-column: 2;
+		}
+		/* Beside the text the heading fills its share. */
+		.text__intro {
+			max-width: none;
 		}
 	}
 </style>

@@ -53,14 +53,14 @@
 	class={['schedule', 'so-section', `schedule--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="schedule__inner">
+	<div class={['schedule__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="schedule__intro">
+			<div class={['schedule__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="schedule__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['schedule__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="schedule__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['schedule__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(days) || has(actionLabel)}
@@ -99,6 +99,8 @@
 	.schedule {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -189,6 +191,7 @@
 		min-width: 0;
 	}
 	.schedule__item {
+		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 6.5em) minmax(0, 1fr);
 		column-gap: var(--so-space-md);
@@ -204,7 +207,21 @@
 		font-variant-numeric: tabular-nums;
 		overflow-wrap: anywhere;
 	}
-	/* The running order's line: a hairline down the items with a dot at each one's first line. */
+	/* The running order's line: a hairline down the items with a dot at each one's first line. The line is the item's,
+	   at the start of the text's column and the item's full height, so padding given to the Items part lengthens it
+	   rather than breaking it; it is drawn before the text, so the dot's ring sits over it. */
+	.schedule__item::before {
+		content: '';
+		position: absolute;
+		grid-column: 2;
+		inset-block: 0;
+		inset-inline-start: 0;
+		width: 1px;
+		background: var(--so-color-border);
+	}
+	:where(.schedule--tone-inverse) .schedule__item::before {
+		background: color-mix(in srgb, currentColor 30%, transparent);
+	}
 	.schedule__text {
 		position: relative;
 		display: flex;
@@ -214,21 +231,16 @@
 		/* Always beside the rail, so an item with no time, or with its time hidden, keeps its place on the line. */
 		grid-column: 2;
 		padding-block: var(--so-space-md);
-		padding-inline-start: var(--so-space-lg);
-		border-inline-start: 1px solid var(--so-color-border);
+		padding-inline-start: calc(var(--so-space-lg) + 1px);
 		/* Its line is the title's, so the dot below sits on the title's first line. */
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
-	}
-
-	:where(.schedule--tone-inverse) .schedule__text {
-		border-inline-start-color: color-mix(in srgb, currentColor 30%, transparent);
 	}
 	.schedule__text::before {
 		content: '';
 		position: absolute;
 		inset-block-start: calc(var(--so-space-md) + 0.5lh - 4px);
-		inset-inline-start: -5px;
+		inset-inline-start: -4px;
 		width: 9px;
 		height: 9px;
 		border-radius: 50%;

@@ -33,24 +33,24 @@
 </script>
 
 <section class={['embed-section', 'so-section', `embed-section--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="embed-section__inner">
+	<div class={['embed-section__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="embed-section__intro">
+			<div class={['embed-section__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="embed-section__eyebrow">{eyebrow}</p>{/if}
 				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if has(heading)}
-					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class="embed-section__heading">{heading}</h1>
-					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class="embed-section__heading">{heading}</h3>
-					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class="embed-section__heading">{heading}</h4>
-					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class="embed-section__heading">{heading}</h5>
-					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class="embed-section__heading">{heading}</h6>
-					{:else}<h2 data-so-text={so_text?.('heading')} class="embed-section__heading">{heading}</h2>
+					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['embed-section__heading', so_o?.heading]}>{heading}</h1>
+					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['embed-section__heading', so_o?.heading]}>{heading}</h3>
+					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['embed-section__heading', so_o?.heading]}>{heading}</h4>
+					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['embed-section__heading', so_o?.heading]}>{heading}</h5>
+					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['embed-section__heading', so_o?.heading]}>{heading}</h6>
+					{:else}<h2 data-so-text={so_text?.('heading')} class={['embed-section__heading', so_o?.heading]}>{heading}</h2>
 					{/if}
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="embed-section__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['embed-section__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<EmbedFrame {url} {title} {size} {height} {clickToLoad} />
+		<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={so_o?.frame} />
 	</div>
 </section>
 
@@ -62,6 +62,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A placement's min height leaves room above and below: the content sits in the middle of it. */
+		align-content: center;
 	}
 	.embed-section:where(.embed-section--tone-muted) {
 		background: var(--so-color-surface-alt);

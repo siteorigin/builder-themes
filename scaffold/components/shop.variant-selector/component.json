@@ -27,7 +27,13 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline",
+				"paddingInline"
+			]
+		},
+		"options": {
+			"nodeId": "options",
+			"label": "Option groups",
+			"styleControls": [
 				"gap"
 			]
 		},
@@ -56,7 +62,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"swatch": {
@@ -64,7 +71,9 @@
 			"label": "Swatch",
 			"styleControls": [
 				"radius",
-				"border"
+				"border",
+				"width",
+				"height"
 			]
 		}
 	},

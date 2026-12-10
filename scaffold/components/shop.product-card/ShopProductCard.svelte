@@ -37,26 +37,28 @@
 	class={['product-feature', 'so-section', `product-feature--tone-${variant_tone}`, `product-feature--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<ShopNote status={card.status} sampled={card.unreached} retry={card.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-	{#if card.value}
-		<ShopCard
-			product={card.value}
-			heading={headingLevel}
-			featured={variant_layout === 'featured'}
-			sample={card.sampled}
-			{showVendor}
-			{showBadge}
-			quickAddOn={quickAdd}
-			{quickAddLabel}
-			cardClass={so_o?.card}
-			imageClass={so_o?.cardImage}
-			titleClass={so_o?.cardTitle}
-			vendorClass={so_o?.cardVendor}
-			priceClass={so_o?.cardPrice}
-			badgeClass={so_o?.cardBadge}
-			actionClass={so_o?.cardAction}
-		/>
-	{/if}
+	<div class={['product-feature__inner', so_o?.container]}>
+		<ShopNote status={card.status} sampled={card.unreached} retry={card.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+		{#if card.value}
+			<ShopCard
+				product={card.value}
+				heading={headingLevel}
+				featured={variant_layout === 'featured'}
+				sample={card.sampled}
+				{showVendor}
+				{showBadge}
+				quickAddOn={quickAdd}
+				{quickAddLabel}
+				cardClass={so_o?.card}
+				imageClass={so_o?.cardImage}
+				titleClass={so_o?.cardTitle}
+				vendorClass={so_o?.cardVendor}
+				priceClass={so_o?.cardPrice}
+				badgeClass={so_o?.cardBadge}
+				actionClass={so_o?.cardAction}
+			/>
+		{/if}
+	</div>
 </section>
 
 <style>

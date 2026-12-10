@@ -7,7 +7,7 @@ import { renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import type { AuthoredPack } from '@catalogue/pack';
 import { writeRelease } from '@builder/main/packs/build';
-import { writeCaptures } from '@builder-scripts/packs/previews';
+import { writeCaptures, writeCovers } from '@builder-scripts/packs/previews';
 import { loadPackDir } from '@builder/main/packs/loader';
 import { attest, type StaticHtmlDeclaration } from './static-html';
 import { releaseFailure, releaseOf } from './release';
@@ -64,10 +64,8 @@ export interface StagedRelease {
   /** How many thumbnails the release carries, and how many of them were drawn rather than found in the cache. */
   previews: number;
   drawn: number;
-  /** How many site kit covers it carries, and how many of them were drawn rather than found in the cache. */
+  /** How many site kit covers and full-length captures were written beside it (with `previews.pictures`), else 0. */
   covers: number;
-  coversDrawn: number;
-  /** How many full-length captures were written beside it (with `previews.captures`), else 0. */
   captures: number;
 }
 
@@ -75,43 +73,48 @@ export interface StagedRelease {
  * Write `authored`'s release into `dir`, as the Builder's `npm run build:packs` writes one: the pack, its fonts, its
  * sample pictures, with `previews` its thumbnails (cached in `previews.cache`), and with `staticHtml` the code of the
  * components it declares checked to render the same without JavaScript (shared/static-html.ts), recorded in its
- * `pack.json`. With `previews.captures`, the full-length captures of its kits' pages are drawn too and written into
- * that folder, beside the release and never in it (`captures.json` and `captures/`, the Builder's writeCaptures),
- * naming the release's manifest digest. Nothing checks it here: the caller loads it as the app will.
+ * `pack.json`. With `previews.pictures`, the covers and full-length captures of its kits' pages are drawn too and
+ * written into that folder, beside the release and never in it (`covers.json` and `covers/`, `captures.json` and
+ * `captures/`: the Builder's writeCovers and writeCaptures), naming the release's manifest digest. Without it none are
+ * drawn: nothing but the catalogue shows them. Nothing checks it here: the caller loads it as the app will.
  */
 export async function stageRelease(
   authored: AuthoredPack,
   root: string,
   dir: string,
-  previews?: { require: boolean; cache: string; captures?: string },
+  previews?: { require: boolean; cache: string; pictures?: string },
   staticHtml?: StaticHtmlDeclaration
 ): Promise<StagedRelease> {
   const built = await releaseOf(authored, root);
   const record = staticHtml ? await attest(built.pack, staticHtml) : {};
   const release = Object.keys(record).length ? { ...built, pack: { ...built.pack, staticHtml: { ...record } } } : built;
   const { pack, files, bytes: media } = release;
-  // Drawing gives the thumbnails and the site kits with their covers; the kits replace the pack's own, as the Builder's
-  // build:packs writes them, since the files it draws are listed only where a kit names them.
-  const drawnRelease = previews ? await releasePreviews(release, previews.cache, { require: previews.require, captures: !!previews.captures }) : undefined;
+  // Drawing gives the thumbnails and the site kits as the release lists them (without pictures), which replace the
+  // pack's own, as the Builder's build:packs writes them.
+  const drawnRelease = previews ? await releasePreviews(release, previews.cache, { require: previews.require, pictures: !!previews.pictures }) : undefined;
   const thumbs = drawnRelease?.bytes ?? new Map<string, Buffer>();
   const drawn = drawnRelease?.drawn ?? 0;
   const manifest = drawnRelease ? { ...pack, previews: drawnRelease.previews, siteKits: drawnRelease.siteKits } : pack;
   const digest = writeRelease(dir, manifest, files, new Map([...media, ...thumbs]));
-  const covers = drawnRelease?.covers ?? { count: 0, drawn: 0 };
+  let covers = 0;
   let captures = 0;
-  if (previews?.captures) {
-    if (!drawnRelease?.captures) throw new Error('its full-length captures were not drawn.');
-    writeCaptures(previews.captures, drawnRelease.captures, { id: pack.id, version: pack.version, digest });
+  if (previews?.pictures) {
+    if (!drawnRelease?.covers) throw new Error('its site kits\' covers were not drawn.');
+    if (!drawnRelease.captures) throw new Error('its full-length captures were not drawn.');
+    const named = { id: pack.id, version: pack.version, digest };
+    writeCovers(previews.pictures, drawnRelease.covers, named);
+    writeCaptures(previews.pictures, drawnRelease.captures, named);
+    covers = drawnRelease.covers.count;
     captures = drawnRelease.captures.count;
   }
-  return { release, digest, previews: thumbs.size - covers.count, drawn, covers: covers.count, coversDrawn: covers.drawn, captures };
+  return { release, digest, previews: thumbs.size, drawn, covers, captures };
 }
 
 async function buildTheme(authored: AuthoredPack, { root, out, previews: drawing }: BuildOptions): Promise<string> {
   const dir = join(out, authored.devOnly ? 'packs-dev' : 'packs');
   // Named after the pack, as the loader requires, inside a folder the app skips.
   const stage = join(dir, '.staging', authored.id);
-  const { release, digest, previews, drawn, covers, coversDrawn } = await stageRelease(authored, root, stage, drawing && { ...drawing, cache: join(root, '.tmp', 'pack-previews') });
+  const { release, digest, previews, drawn } = await stageRelease(authored, root, stage, drawing && { ...drawing, cache: join(root, '.tmp', 'pack-previews') });
   const { pack, files, bytes: media } = release;
   // The release must load exactly as the app will load it, or it is not put in place.
   await loadPackDir(stage, { dir, source: 'bundled' }).catch((e: Error) => {
@@ -121,5 +124,5 @@ async function buildTheme(authored: AuthoredPack, { root, out, previews: drawing
   rmSync(join(dir, pack.id), { recursive: true, force: true });
   renameSync(stage, join(dir, pack.id));
   rmSync(join(dir, '.staging'), { recursive: true, force: true });
-  return `${pack.id} ${pack.version}: ${files.size} font files, ${media.size} sample pictures, ${previews} previews (${drawn} drawn), ${covers} covers (${coversDrawn} drawn), digest ${digest.slice(0, 12)}`;
+  return `${pack.id} ${pack.version}: ${files.size} font files, ${media.size} sample pictures, ${previews} previews (${drawn} drawn), digest ${digest.slice(0, 12)}`;
 }

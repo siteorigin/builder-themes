@@ -69,12 +69,12 @@
 </script>
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, columns.length > 1 && ['footer--columns', `footer--groups-${groups}`], so_o?.root, className]} id={so_id} data-search-ignore>
-	<div class="footer__inner">
-		<div class="footer__top">
+	<div class={['footer__inner', so_o?.container]}>
+		<div class={['footer__top', so_o?.columns]}>
 			<div class="footer__brand">
 				{#if logoShown}
 					<div class={['footer__lockup', nameHidden && 'footer__lockup--alone']}>
-						<SoImage image={named ? { ...logo, decorative: true } : logo} class="footer__logo" sizes="220px" />
+						<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="220px" />
 						<p data-so-text={so_text?.('siteName')} class={['footer__name', nameHidden && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
 					</div>
 				{:else}

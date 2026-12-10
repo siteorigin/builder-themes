@@ -43,7 +43,13 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline",
+				"paddingInline"
+			]
+		},
+		"purchase": {
+			"nodeId": "purchase",
+			"label": "Stock and buttons",
+			"styleControls": [
 				"gap"
 			]
 		},
@@ -65,7 +71,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"stock": {

@@ -12,8 +12,8 @@ import { releaseFailure } from '../shared/release';
 import { releaseProblems, siteThemeProblems } from '../shared/builder-requirements';
 import { checkedManifests, difference, signedRelease, signingKey, type Packed, type SigningKey } from '../shared/sopack';
 import { themeAttestations } from '../shared/static-html';
-import { CAPTURES_INDEX } from '@builder-scripts/packs/previews';
-import { archiveOffers, offersProblem, releaseRenders } from '../shared/release-offers';
+import { CAPTURES_INDEX, COVERS_INDEX } from '@builder-scripts/packs/previews';
+import { offersProblem, releaseCovers, releaseOffers, releaseRenders } from '../shared/release-offers';
 import { takeReleaseKey } from './sopack-key';
 
 const keyFromEnv = takeReleaseKey();
@@ -93,10 +93,11 @@ interface Source {
 const source = (): Source => ({ commit: git('rev-parse', 'HEAD'), dirty: git('status', '--porcelain') !== '', builder: git('-C', 'builder', 'rev-parse', 'HEAD') });
 const passDir = (dir: string, n: number, id: string) => join(dir, `pass-${n}`, id);
 /**
- * Where the first pass writes the full-length captures of the theme's kit pages, beside the release and never in it
- * (`captures.json` and `captures/`). They are drawn once: the second pass compares the archive, which holds none.
+ * Where the first pass writes the covers and full-length captures of the theme's kit pages, beside the release and
+ * never in it (`covers.json` and `covers/`, `captures.json` and `captures/`). They are drawn once: the second pass
+ * compares the archive, which holds none of them.
  */
-const capturesDir = (dir: string) => join(dir, 'pass-1-captures');
+const picturesDir = (dir: string) => join(dir, 'pass-1-pictures');
 
 /**
  * Run `fn` with the clock set to noon (UTC) on the day of the commit being built, moving on in real time from there, so
@@ -141,11 +142,11 @@ async function build(theme: AuthoredPack): Promise<void> {
     const digests: string[] = [];
     for (let n = 1; n <= passes; n++) {
       // Each pass draws every thumbnail afresh: a cached one would hide a renderer that draws differently each time.
-      const drawing = { require: true, cache: join(dir, `pass-${n}-previews`), ...(n === 1 ? { captures: capturesDir(dir) } : {}) };
+      const drawing = { require: true, cache: join(dir, `pass-${n}-previews`), ...(n === 1 ? { pictures: picturesDir(dir) } : {}) };
       const staged = await stageRelease(theme, root, passDir(dir, n, theme.id), drawing, declared);
       first ??= staged;
       digests.push(staged.digest);
-      console.log(`  ${theme.id} pass ${n}: ${staged.previews} previews${n === 1 ? `, ${staged.captures} full-length captures` : ''}, digest ${staged.digest.slice(0, 12)}`);
+      console.log(`  ${theme.id} pass ${n}: ${staged.previews} previews${n === 1 ? `, ${staged.covers} covers, ${staged.captures} full-length captures` : ''}, digest ${staged.digest.slice(0, 12)}`);
     }
     return { first: first!, digests };
   });
@@ -196,15 +197,20 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
   writeFileSync(join(stage, `${archive}.sha256`), `${packed.sha256}  ${archive}\n`);
   // A release the catalogue could not list leaves nothing behind in the output folder.
   const record = await (async () => {
-    // The full-length captures the first pass drew beside the release, checked against it and copied out with it.
-    const captured = capturesDir(dir);
-    const archived = await archiveOffers(join(stage, archive), manifest, stage);
-    const renders = releaseRenders(captured, { id: built.id, version: built.version, digest: packed.manifestDigest }, archived);
-    // Only the list and the files it lists, as checked: nothing else in the folder goes out with the release.
-    mkdirSync(join(stage, 'captures'), { recursive: true });
-    for (const r of renders) copyFileSync(join(captured, r.file), join(stage, r.file));
-    copyFileSync(join(captured, CAPTURES_INDEX), join(stage, CAPTURES_INDEX));
-    const offers = { ...archived, renders };
+    // What the signed pack.json offers, and the covers and full-length captures the first pass drew beside the release,
+    // each checked against the Builder's list naming this release and copied out with it.
+    const pictures = picturesDir(dir);
+    const signed = releaseOffers(manifest);
+    const named = { id: built.id, version: built.version, digest: packed.manifestDigest };
+    const covers = releaseCovers(pictures, named, signed);
+    const renders = releaseRenders(pictures, named, signed);
+    // Only the lists and the files they list, as checked: nothing else in the folder goes out with the release.
+    for (const [folder, list, files] of [['covers', COVERS_INDEX, covers], ['captures', CAPTURES_INDEX, renders]] as const) {
+      mkdirSync(join(stage, folder), { recursive: true });
+      for (const f of files) copyFileSync(join(pictures, f.file), join(stage, f.file));
+      copyFileSync(join(pictures, list), join(stage, list));
+    }
+    const offers = { ...signed, covers, renders };
     const record = {
       id: built.id,
       name: built.name,

@@ -251,7 +251,9 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"gap",
+				"maxWidth"
 			]
 		},
 		"heading": {
@@ -259,7 +261,8 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"list": {
@@ -282,7 +285,9 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"width",
+				"height"
 			]
 		},
 		"title": {

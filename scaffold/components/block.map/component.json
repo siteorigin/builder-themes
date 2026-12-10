@@ -86,7 +86,24 @@
 				"background",
 				"color",
 				"radius",
-				"hidden"
+				"hidden",
+				"gap",
+				"maxWidth"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Map frame",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"maxWidth"
 			]
 		}
 	},

@@ -28,14 +28,14 @@
 </script>
 
 <section class={['testimonials', 'so-section', `testimonials--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="testimonials__inner">
+	<div class={['testimonials__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="testimonials__intro">
+			<div class={['testimonials__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="testimonials__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['testimonials__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="testimonials__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['testimonials__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(items)}
@@ -54,7 +54,7 @@
 							<p data-so-text={so_text?.('items.quote', item.id)} class={['testimonials__quote', item.featured ? so_o?.featuredQuote : so_o?.quote, item.featured ? so_oi?.[item.id]?.featuredQuote : so_oi?.[item.id]?.quote]}>{item.quote}</p>
 						</blockquote>
 						<div class="testimonials__person">
-							{#if has(item.portrait)}<SoImage image={item.portrait} sizes="44px" class="testimonials__portrait" />{/if}
+							{#if has(item.portrait)}<SoImage image={item.portrait} sizes="44px" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
 							<div class="testimonials__signature">
 								<cite data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</cite>
 								{#if has(item.role)}<span data-so-text={so_text?.('items.role', item.id)} class="testimonials__role">{item.role}</span>{/if}
@@ -74,6 +74,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
 	.testimonials:where(.testimonials--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -191,8 +193,9 @@
 		min-width: 0;
 	}
 	:where(.testimonials__person) :global(.testimonials__portrait) {
+		/* Its own width, which a narrow signature never squeezes. */
+		flex: none;
 		width: 44px;
-		min-width: 44px;
 		min-height: 0;
 		aspect-ratio: 1 / 1;
 		object-fit: cover;

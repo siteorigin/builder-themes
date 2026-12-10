@@ -51,40 +51,47 @@
 		}
 		return [plain, ...named].filter((g) => g.items.length);
 	});
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
 <section
 	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="menu__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['menu__heading', so_o?.heading]}>{heading}</svelte:element>
-	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="menu__lead">{lead}</p>{/if}
-	{#each groups as group (group.key)}
-		<div class="menu__group">
-			{#if has(group.label)}
-				<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
-			{/if}
-			<ul class="menu__items">
-				{#each group.items as item (item.id)}
-					<li class={['menu__item', so_o?.item]}>
-						{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
-						<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
-						{#if has(item.price)}<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>{/if}
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="menu__description">{item.description}</p>{/if}
-						{#if has(badges(item.tags))}
-							<ul class="menu__badges">
-								{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
-							</ul>
-						{/if}
-					</li>
-				{/each}
-			</ul>
-		</div>
-	{/each}
-	{#if has(note)}<p data-so-text={so_text?.('note')} class="menu__note">{note}</p>{/if}
+	<div class={['menu__inner', so_o?.container]}>
+		{#if hasIntro}
+			<div class={['menu__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="menu__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['menu__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['menu__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+		{#each groups as group (group.key)}
+			<div class="menu__group">
+				{#if has(group.label)}
+					<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
+				{/if}
+				<ul class="menu__items">
+					{#each group.items as item (item.id)}
+						<li class={['menu__item', so_o?.item]}>
+							{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
+							<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
+							{#if has(item.price)}<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>{/if}
+							{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
+							{#if has(badges(item.tags))}
+								<ul class="menu__badges">
+									{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
+								</ul>
+							{/if}
+						</li>
+					{/each}
+				</ul>
+			</div>
+		{/each}
+		{#if has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
+	</div>
 </section>
 
 <style>

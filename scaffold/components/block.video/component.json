@@ -81,7 +81,24 @@
 				"background",
 				"color",
 				"radius",
-				"hidden"
+				"hidden",
+				"gap",
+				"maxWidth"
+			]
+		},
+		"player": {
+			"nodeId": "player",
+			"label": "Player",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"maxWidth"
 			]
 		}
 	},

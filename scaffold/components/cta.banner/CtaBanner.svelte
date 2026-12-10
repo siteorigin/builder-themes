@@ -27,25 +27,38 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
+	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 </script>
 
 <section
 	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel]}>
-		{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="cta__eyebrow">{eyebrow}</p>{/if}
-		{#if has(heading)}
-			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
-		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
-		{#if has(primaryLabel)}
-			<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
-		{/if}
-		{#if has(secondaryLabel)}
-			<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
-		{/if}
+	<div class={['cta__inner', so_o?.container]}>
+		<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel]}>
+			{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
+			{#if hasCopy}
+				<div class={['cta__copy', so_o?.content]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="cta__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if hasActions}
+				<div class={['cta__actions', so_o?.actions]}>
+					{#if has(primaryLabel)}
+						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
+					{/if}
+					{#if has(secondaryLabel)}
+						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
+					{/if}
+				</div>
+			{/if}
+		</div>
 	</div>
 </section>
 

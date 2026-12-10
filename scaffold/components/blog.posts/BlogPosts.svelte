@@ -61,36 +61,40 @@
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
-	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="posts__lead">{lead}</p>{/if}
-	{#if entries.length > 0}
-		<ul class={['posts__list', so_o?.list]}>
-			{#each entries as item (item.id)}
-				<li class="posts__item">
-					<article class={['posts__card', so_o?.card]}>
-						{#if pictured && has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/if}
-						{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-						<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
-						{#if dated(item) || authored(item)}
-							<p class={['posts__meta', so_o?.cardMeta]}>
-								{#if dated(item)}
-									{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}
+	<div class={['posts__inner', so_o?.container]}>
+		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
+		{#if has(heading)}
+			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
+		{/if}
+		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
+		{#if entries.length > 0}
+			<ul class={['posts__list', so_o?.list]}>
+				{#each entries as item (item.id)}
+					<li class="posts__item">
+						<article class={['posts__card', so_o?.card]}>
+							{#if pictured && has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/if}
+							<div class={['posts__body', so_o?.cardBody]}>
+								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
+								{#if dated(item) || authored(item)}
+									<p class={['posts__meta', so_o?.cardMeta]}>
+										{#if dated(item)}
+											{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}
+										{/if}
+										{#if authored(item)}<span>{item.byline}</span>{/if}
+									</p>
 								{/if}
-								{#if authored(item)}<span>{item.byline}</span>{/if}
-							</p>
-						{/if}
-						{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-						{#if showReadMore && has(readMoreLabel)}
-							<SoLink link={item.pageLink} appearance="text" tabindex="-1" aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</SoLink>
-						{/if}
-					</article>
-				</li>
-			{/each}
-		</ul>
-	{/if}
+								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+								{#if showReadMore && has(readMoreLabel)}
+									<SoLink link={item.pageLink} appearance="text" tabindex="-1" aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</SoLink>
+								{/if}
+							</div>
+						</article>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
 </section>
 
 <style>
