@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Broadsheet's list of rates: the items grouped by kind, each a start-aligned line with its name in the headline
-	 * face and its price beside it in the reading face, then its terms beneath in the label face and its badges in small
-	 * capitals. No dot leaders and no prices pushed to an end edge: the name and price are read together, like a
-	 * newspaper's rates box. In the default layout each kind's name holds a start rail beside its items from tablet; in
+	 * Broadsheet's list of rates: the items grouped by kind, each with its name in the headline face, its terms beneath
+	 * in the reading face and its badges in small capitals. From tablet the prices stand in a column of their own, every
+	 * one starting on the same edge, so they are read down like a rates box (REVIEW.md D49); on a phone a price stands at
+	 * the end of its name's line. No dot leaders. In the default layout each kind's name holds a start rail beside its items from tablet; in
 	 * Two columns the kinds sit side by side in two columns of type parted by a column rule, each named above its items.
 	 *
 	 * Items that name the same category are listed together under it, in the order each is first named; items that name
@@ -103,6 +103,8 @@
 
 <style>
 	.menu {
+		/* The prices' column, wide enough for "$300 a year" (REVIEW.md D49). */
+		--menu-price: 10rem;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
@@ -190,6 +192,7 @@
 		text-wrap: balance;
 	}
 	.menu__items {
+		container: menu-items / inline-size;
 		display: grid;
 		row-gap: var(--so-space-lg);
 		margin: 0;
@@ -201,10 +204,12 @@
 		min-width: 0;
 		max-width: var(--so-container-reading);
 	}
-	/* The name and its price on one start-aligned line, sharing a baseline; a long name wraps and the price follows it. */
+	/* On a phone the name and its price share a line and a baseline, the price at its end; a long name wraps and the
+	 * price follows it. */
 	.menu__line {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: space-between;
 		align-items: baseline;
 		column-gap: var(--so-space-sm);
 	}
@@ -217,7 +222,9 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 	}
+	/* A price that wraps under a long name keeps the line's end. */
 	.menu__price {
+		margin-inline-start: auto;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -281,7 +288,7 @@
 		 * measure, every group on the same two tracks. */
 		.menu__group:where(.menu--layout-default *) {
 			--menu-rail: 10rem;
-			grid-template-columns: var(--menu-rail) minmax(0, var(--so-container-reading));
+			grid-template-columns: var(--menu-rail) minmax(0, calc(var(--so-container-reading) + var(--so-space-lg) + var(--menu-price)));
 			justify-content: center;
 			column-gap: var(--so-space-lg);
 		}
@@ -296,12 +303,13 @@
 			grid-column: 1 / -1;
 		}
 		.menu__note:where(.menu--layout-default .menu__groups--named + *) {
-			margin-inline-start: max(0px, calc((100% - 10rem - var(--so-space-lg) - var(--so-container-reading)) / 2 + 10rem + var(--so-space-lg)));
+			margin-inline-start: max(0px, calc((100% - 10rem - var(--so-space-lg) * 2 - var(--so-container-reading) - var(--menu-price)) / 2 + 10rem + var(--so-space-lg)));
 		}
 
 		/* Two columns: the kinds side by side in two columns of type, each named above its items, the second parted from
 		 * the first by a column rule a little nearer the text before it (REVIEW.md D44). */
 		.menu__groups:where(.menu--layout-columns *) {
+			--menu-price: 7rem;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.menu__groups:where(.menu--layout-columns *):where(.menu__groups--single) {
@@ -314,6 +322,30 @@
 		}
 		.menu__group:where(.menu--layout-columns *:nth-child(2n + 1)) {
 			padding-inline-end: calc(var(--so-grid-gutter) / 2);
+		}
+	}
+	/* Where the rates have room (30rem, from tablet in one column and from desktop in two), the terms keep the reading
+	 * measure and the prices stand in a column of their own, every one starting on one edge (REVIEW.md D49). */
+	@container menu-items (min-width: 30rem) {
+		.menu__item {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) var(--menu-price);
+			align-items: baseline;
+			column-gap: var(--so-space-lg);
+			max-width: calc(var(--so-container-reading) + var(--so-space-lg) + var(--menu-price));
+		}
+		.menu__line {
+			display: contents;
+		}
+		.menu__name,
+		.menu__description,
+		.menu__badges {
+			grid-column: 1;
+		}
+		.menu__price {
+			grid-row: 1;
+			grid-column: 2;
+			margin-inline-start: 0;
 		}
 	}
 	/* Printed, a rate stays whole with its terms. */

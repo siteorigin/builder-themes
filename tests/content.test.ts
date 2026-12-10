@@ -743,6 +743,16 @@ describe("Broadsheet's comparison", () => {
   });
 });
 
+describe("Broadsheet's rates", () => {
+  const source = readFileSync('themes/broadsheet/components/pricing.menu/PricingMenu.svelte', 'utf8');
+  it('sets the prices in a column of their own from tablet (REVIEW.md D49)', () => {
+    const room = source.split('@container menu-items (min-width: 30rem) {')[1]!;
+    expect(room).toMatch(/\.menu__item \{\s*display: grid;\s*grid-template-columns: minmax\(0, 1fr\) var\(--menu-price\);/);
+    expect(room).toMatch(/\.menu__price \{\s*grid-row: 1;\s*grid-column: 2;/);
+    expect(source).toContain('--menu-price: 10rem;');
+  });
+});
+
 describe("Broadsheet's red links", () => {
   // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
   const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';

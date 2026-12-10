@@ -160,8 +160,8 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   cards": thin square frames with no tint and no shadow, the recommended plan's in full ink with its label on the top line (D47).
   `pricing.toggle`'s switch is one compact segmented control in small caps with a quiet selected fill.
   `pricing.compare` is a table like `data.table`: a full-ink line under the plan names, hairlines between the rows, groups
-  marked by extra space and a small-caps group label, and under the last line the small print beside the buttons (D48). `pricing.menu` is a list of rates grouped by kind, each a start-aligned line with the name and the price
-  together, the billing period and terms beneath. Foundation lifts the recommended plan and keeps prices on an end
+  marked by extra space and a small-caps group label, and under the last line the small print beside the buttons (D48). `pricing.menu` is a list of rates grouped by kind, each name with its terms beneath and its price in a
+  column of its own, every price starting on one edge (D49). Foundation lifts the recommended plan and keeps prices on an end
   edge.
 - `data`: `data.table` is a plain newspaper table: full-ink lines under the head and over the total, hairlines between the
   rows (`REVIEW.md` D38), groups marked by extra space and a label,

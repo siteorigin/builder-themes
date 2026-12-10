@@ -75,7 +75,7 @@ Planned. Bundled, MIT-0. Brief: `themes/broadsheet/BRIEF.md`.
     columns of briefs; dispatches with a grey category and a headline beside a large picture; an article on the reading measure with a drop cap, its heading centred over it; steps in ruled columns, each under a small grey "Step 1"; steps that open, parted by hairlines, beside a large picture; a heading, text and checked points beside a large picture.
   - `tabs`, `stats`, `testimonials`, `team`: small-caps section tabs; large serif figures in ruled columns; letters to the editor;
     a staff box.
-  - `pricing`, `data`, `faq`: a rates box in ruled columns with a red kicker on the recommended plan; plain tables
+  - `pricing`, `data`, `faq`: a rates box in ruled columns with red capitals on the recommended plan; plain tables
     with hairlines between the rows and a full-ink line over the total; an interview with a hanging "Q".
   - `blog`, `media`: an issue opened by its number and the editor's lead; an index of rows with a dateline column;
     numbered, captioned plates.
