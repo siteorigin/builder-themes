@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Broadsheet's downloads are a sidebar index, not tiles: the heading as a red kicker, then each file's
-	 * name in the headline face, its format in small capitals with its size beside it on the line under the name, and a
+	 * Broadsheet's downloads are a sidebar index, not tiles: the heading, then each file's name in the
+	 * headline face at the text's size, its format in small capitals with its size beside it on the line under the name, and a
 	 * line about it in the reading face, the files parted by space alone. A file with a document behind it is one link
 	 * that downloads it under its own file name, through the site's runtime Link; under the pointer its name turns the
 	 * links' red.
@@ -81,22 +81,17 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The heading is the sidebar's kicker: over a name less than twice its size, so in sentence case, not tracked
-	   capitals (REVIEW.md D25). */
+	/* The heading in the headline face, in the ground's own ink, over names a step below it (REVIEW.md D25). */
 	.download__heading {
-		max-width: 40em;
+		max-width: 26em;
 		margin-block-end: var(--so-space-md);
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-label-weight, 600);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-brand);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
-	}
-	:where(.download--tone-inverse) .download__heading {
-		color: var(--so-color-accent);
 	}
 
 	.download__list {
@@ -149,10 +144,10 @@
 	   stays a headline (REVIEW.md D9); the row's focus ring marks it in focus. */
 	.download__title {
 		grid-column: 1 / -1;
-		max-width: 26em;
+		max-width: 30em;
 		margin-block-end: var(--so-space-2xs);
 		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
+		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);

@@ -141,10 +141,10 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
 - `testimonials`: letters. Each quote is set as a letter to the editor: the text in serif, the sign-off (name, town)
   in small caps below, letters in columns parted by column rules. Foundation sets quotes large with one spanning two
   columns.
-- `team`: the staff box: roles in the label face, names in serif, grouped in columns like a masthead's staff list,
+- `team`: the staff box: names in serif with the role under each in small print (`REVIEW.md` D25), grouped in columns like a masthead's staff list,
   portraits optional and small at 4:5. Foundation's is a portrait grid with names below.
 - `pricing`: the rates box. `pricing.plans` sets plans as columns parted by column rules, each price in Newsreader at
-  heading size; the recommended plan is named by a red kicker above it (`REVIEW.md` D25), never lifted and never ruled.
+  heading size; the recommended plan is marked in red beside its name (`REVIEW.md` D25), never lifted and never ruled.
   `pricing.toggle`'s switch is one compact segmented control in small caps with a quiet selected fill.
   `pricing.compare` is a plain table: a hairline under the plan names, groups marked by extra space and a small-caps
   group label, space at the end. `pricing.menu` is a list of rates grouped by kind, each a start-aligned line with the name and the price
@@ -179,8 +179,8 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
 - `layout`: `layout.section` takes an optional kicker. `layout.split` gives its narrow start column a defined role, the
   section's title or metadata rail, and sets the wide column on the article measure; a column rule parts them only
   when both hold running text. Foundation's splits are set proportions with an optional hairline.
-- `block`: sidebars without boxes: a sentence-case kicker (`REVIEW.md` D25) grouped with its content by space, no rule. `block.callout` is
-  an editor's note in italic; `block.signup` is the field and button as one object under a kicker; `block.facts` is a
+- `block`: sidebars without boxes: a heading grouped with its content by space, with no kicker over it (`REVIEW.md` D25). `block.callout` is
+  an editor's note in italic; `block.signup` is the field and button as one object; `block.facts` is a
   two-column fact list; `block.stat` is the figure and its sentence on one line.
 
 ## Its own components

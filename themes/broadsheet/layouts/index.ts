@@ -30,10 +30,10 @@ const subscribe = { primaryLink: pageLink('subscribe') };
 
 /**
  * A signup form in a section of its own on the reading measure, not connected to any service until the author connects
- * it. It opens with one line, its heading, so the kicker the block starts with is cleared (REVIEW.md D11).
+ * it. It opens with one line, its heading (REVIEW.md D11).
  */
 export const signupSection = (b: ContentBuilder, props: Record<string, unknown> = {}, opts: { anchor?: string; tone?: string } = {}) => {
-  const signup = b.place('block.signup', { eyebrow: '', endpoint: '', accessKey: '', ...props });
+  const signup = b.place('block.signup', { endpoint: '', accessKey: '', ...props });
   return b.place('layout.section', {}, { variant: { width: 'reading', ...(opts.tone ? { tone: opts.tone } : {}) }, slots: { content: [signup] }, ...(opts.anchor ? { anchor: opts.anchor } : {}) });
 };
 

@@ -4,12 +4,10 @@
 	 * rate: the plan's name in the headline face, the price under it at heading size in the same face with its period
 	 * and terms on its baseline in the label face, then a sentence on what it is, what it includes, and the plan's
 	 * button. On a desktop the recommended plan takes the wide track, a list of four or more in two columns. The recommended
-	 * plan (the one with a badge) is named by a red kicker above its name;
+	 * plan (the one with a badge) is named in red beside its name;
 	 * it is not lifted, boxed or ruled. From tablet the columns share their rows, so names, prices, lists and buttons
 	 * line up across them. One button is filled: the only plan's with a button, else the first
 	 * recommended plan's.
-	 *
-	 * The badge is written after the name, so a screen reader hears the plan first, and shown above it as a kicker.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -70,8 +68,12 @@
 				{#each plans as plan (plan.id)}
 					{@const featured = has(plan.badge)}
 					<li class={['pricing__plan', featured && 'pricing__plan--featured', wide && featured && 'pricing__plan--wide', so_o?.plan, so_oi?.[plan.id]?.plan]}>
-						{#if has(plan.name)}<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>{/if}
-						{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
+						{#if has(plan.name) || featured}
+							<div class="pricing__head">
+								{#if has(plan.name)}<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>{/if}
+								{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
+							</div>
+						{/if}
 						<div class="pricing__body">
 							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{@render prose(plan.description)}</p>{/if}
 							<p class="pricing__price-row">
@@ -166,23 +168,29 @@
 		padding: 0;
 		list-style: none;
 	}
-	/* A plan's four rows: the kicker, the name, the body (the rate first, then the sentence and what it includes), the
+	/* A plan's three rows: the name and its badge, the body (the rate first, then the sentence and what it includes), the
 	 * button. */
 	.pricing__plan {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		grid-template-rows: repeat(3, auto) 1fr;
+		grid-template-rows: repeat(2, auto) 1fr;
 		align-content: start;
 		min-width: 0;
 	}
-	/* Over a heading less than twice its size, so in sentence case, not tracked capitals (REVIEW.md D25). */
-	.pricing__badge {
+	/* The badge stands after the name on its line, in small print, never over it (REVIEW.md D25). */
+	.pricing__head {
 		grid-row: 1;
-		margin-block-end: var(--so-space-xs);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	.pricing__badge {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-label-weight, 600);
+		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-brand);
@@ -192,7 +200,6 @@
 		color: var(--so-color-accent);
 	}
 	.pricing__name {
-		grid-row: 2;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -252,7 +259,7 @@
 	/* The plan's body flows in one track: the rate xs under the name, then the sentence, then what it includes, so one
 	 * plan's longer terms never open gaps in the others. */
 	.pricing__body {
-		grid-row: 3;
+		grid-row: 2;
 		display: flex;
 		flex-direction: column;
 		min-width: 0;
@@ -271,7 +278,7 @@
 
 	/* The button closes the column: full width on a phone, its own width from tablet, level across the plans. */
 	.pricing__actions {
-		grid-row: 4;
+		grid-row: 3;
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
@@ -287,7 +294,7 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
-	/* From tablet: two or three columns (two for four or more plans), each plan's kicker, name, body and button rows
+	/* From tablet: two or three columns (two for four or more plans), each plan's name, body and button rows
 	 * shared across its row, so names and buttons line up. Every plan after the first in its row carries the column rule. */
 	@media (min-width: 768px) {
 		.pricing__plans {
@@ -301,7 +308,7 @@
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 		.pricing__plan {
-			grid-row: span 4;
+			grid-row: span 3;
 			grid-template-rows: subgrid;
 			row-gap: 0;
 			padding-inline: calc(var(--so-grid-gutter) / 2);

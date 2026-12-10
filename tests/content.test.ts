@@ -507,23 +507,35 @@ describe("Broadsheet's pull quote", () => {
   });
 });
 
-describe("Broadsheet's kickers over small headings", () => {
+describe("Broadsheet's kickers", () => {
+  const read = (file: string) => readFileSync(`themes/broadsheet/components/${file}.svelte`, 'utf8');
+
+  it('are at most half of the smallest heading they stand over, and more than half of Heading 3 (REVIEW.md D25)', () => {
+    const tokens = readFileSync('themes/broadsheet/tokens.ts', 'utf8');
+    const smallest = (id: string) => Number(tokens.match(new RegExp(`id: '${id}'.*?size: '(?:clamp\\()?([\\d.]+)rem`))![1]);
+    expect(smallest('text.h2') / smallest('text.eyebrow')).toBeGreaterThanOrEqual(2);
+    expect(smallest('text.h3') / smallest('text.eyebrow')).toBeLessThan(2);
+  });
+
+  it.each(['block.audio/BlockAudio', 'block.callout/BlockCallout', 'block.download/BlockDownload', 'block.feature/BlockFeature', 'block.signup/BlockSignup'])('%s has none (REVIEW.md D25)', (file) => {
+    expect(read(file)).not.toMatch(/__(eyebrow|kicker|badge)\b/);
+    const manifest = JSON.parse(readFileSync(`themes/broadsheet/components/${file.split('/')[0]}/component.json`, 'utf8'));
+    expect(Object.keys(manifest.properties)).not.toEqual(expect.arrayContaining(['eyebrow']));
+    expect(Object.keys(manifest.properties)).not.toEqual(expect.arrayContaining(['badge']));
+  });
+
   it.each([
-    ['block.audio/BlockAudio', 'audio-block__kicker'],
-    ['block.callout/BlockCallout', 'callout__eyebrow'],
-    ['block.download/BlockDownload', 'download__heading'],
-    ['block.feature/BlockFeature', 'feature__badge'],
-    ['block.signup/BlockSignup', 'so-form__eyebrow'],
-    ['pricing.compare/PricingCompare', 'compare__flag'],
-    ['pricing.plans/PricingPlans', 'pricing__badge'],
-    ['pricing.toggle/PricingToggle', 'billing__badge'],
-    ['team.grid/TeamGrid', 'team__role'],
-  ])('%s sets .%s in sentence case (REVIEW.md D25)', (file, name) => {
-    const source = readFileSync(`themes/broadsheet/components/${file}.svelte`, 'utf8');
-    const rules = source.split(`\n\t.${name} {`).slice(1).map((rest) => rest.split('}')[0]).join('');
-    expect(rules).toContain('font-size: var(--so-text-small-size);');
-    expect(rules).toContain('text-transform: var(--so-text-small-transform, none);');
-    expect(rules).not.toContain('--so-text-eyebrow');
+    ['pricing.compare/PricingCompare', 'compare__plan-name', 'compare__flag'],
+    ['pricing.plans/PricingPlans', 'pricing__name', 'pricing__badge'],
+    ['pricing.toggle/PricingToggle', 'billing__name', 'billing__badge'],
+    ['team.grid/TeamGrid', 'team__name', 'team__role'],
+  ])('%s sets .%s before .%s, in small print (REVIEW.md D25)', (file, name, label) => {
+    const [markup, styles] = read(file).split('<style>');
+    expect(markup.indexOf(name)).toBeGreaterThan(-1);
+    expect(markup.indexOf(label)).toBeGreaterThan(markup.indexOf(name));
+    const rule = styles.slice(styles.indexOf(`\n\t.${label} {`)).split('}')[0];
+    expect(rule).toContain('font-weight: var(--so-text-small-weight);');
+    expect(rule).not.toMatch(/eyebrow|grid-row|grid-area|order: (-|0)/);
   });
 });
 

@@ -123,7 +123,6 @@
 	},
 	"long-copy": {
 		"props": {
-			"eyebrow": "The Review by email, four times a year and never more often",
 			"heading": "The lead essay of every issue in full, in your inbox on the morning it is published",
 			"lead": "One email on the day each issue is published, in March, June, September and December, with the lead essay in full and the first paragraph of every other piece in the issue. Nothing in between, no offers and no tracking pixels; one link at the foot of each email takes you off the list.",
 			"endpoint": "https://forms.example.com/f/sample",
@@ -142,7 +141,6 @@
 	},
 	"sparse": {
 		"props": {
-			"eyebrow": "",
 			"heading": "",
 			"lead": "",
 			"endpoint": "https://forms.example.com/f/sample"
@@ -173,7 +171,6 @@
 	},
 	"other-business": {
 		"props": {
-			"eyebrow": "Workshop news",
 			"heading": "Classes for the spring term",
 			"lead": "One email when the spring timetable is out, usually in early February.",
 			"endpoint": "https://forms.example.com/f/sample",
@@ -185,7 +182,6 @@
 	},
 	"opening": {
 		"props": {
-			"eyebrow": "",
 			"heading": "Weather, soil, and one job worth doing before Monday",
 			"headingLevel": "h1",
 			"lead": "Every Friday morning, a letter from a small garden on a windy hill: what the week’s weather did, what I planted and what I lost, and what to do this weekend.",

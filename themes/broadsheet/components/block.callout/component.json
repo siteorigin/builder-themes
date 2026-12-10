@@ -2,7 +2,7 @@
 	"componentId": "block.callout",
 	"contractVersion": 1,
 	"name": "Callout box",
-	"description": "A box with an icon, a short heading, a sentence or two and an optional button, for a note, an offer or a next step. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A box with a short heading, a sentence or two, an optional icon and an optional button, for a note, an offer or a next step. A block: it goes inside a column, a grid cell or a component’s slot.",
 	"category": "conversion",
 	"tags": [
 		"callout",
@@ -20,12 +20,7 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "pencil"
-		},
-		"eyebrow": {
-			"type": "string",
-			"label": "Eyebrow",
-			"default": "Editor’s note"
+			"default": ""
 		},
 		"heading": {
 			"type": "string",
@@ -87,7 +82,6 @@
 		}
 	},
 	"copyFields": [
-		"eyebrow",
 		"heading",
 		"text",
 		"actionLabel"
@@ -98,14 +92,6 @@
 			"id": "root",
 			"tag": "div",
 			"children": [
-				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
 				{
 					"kind": "text",
 					"id": "heading",
@@ -166,7 +152,7 @@
 		},
 		"icon": {
 			"nodeId": "icon",
-			"label": "Icon and rule",
+			"label": "Icon",
 			"styleControls": [
 				"color"
 			]

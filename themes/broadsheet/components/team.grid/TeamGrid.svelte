@@ -2,12 +2,9 @@
 	/**
 	 * Broadsheet's staff box: the people behind the publication set like the masthead's staff list, not a wall of
 	 * portraits. After the kicker, heading and italic standfirst on one start edge, the people run in columns of type
-	 * parted by thin column rules: each opens with the role in the label face, then the name in the headline face and a
+	 * parted by thin column rules: each opens with the name in the headline face, the role under it in small print, then a
 	 * line about them in the reading face (REVIEW.md D8). A linked name carries a small arrow after it. A portrait is optional and small, a 4:5 plate at the start of its entry with
 	 * the words beside it; an entry without one is words alone, so the box reads complete with no pictures at all.
-	 *
-	 * The role is written after the name, so a screen reader hears the name first, and shown above it, as a masthead
-	 * sets it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -53,16 +50,20 @@
 						{#if has(person.portrait)}
 							<SoImage image={person.portrait} sizes="auto, 6rem" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
 						{/if}
-						{#if has(person.name)}
-						<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
-							{#if has(person.link)}
-								<SoLink link={person.link} appearance="plain" class="team__link"><span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span><SoIcon name="arrow-right" class="team__arrow" /></SoLink>
-							{:else}
-								<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
-							{/if}
-						</svelte:element>
+						{#if has(person.name) || has(person.role)}
+							<div class="team__head">
+								{#if has(person.name)}
+								<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
+									{#if has(person.link)}
+										<SoLink link={person.link} appearance="plain" class="team__link"><span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span><SoIcon name="arrow-right" class="team__arrow" /></SoLink>
+									{:else}
+										<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+									{/if}
+								</svelte:element>
+								{/if}
+								{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
+							</div>
 						{/if}
-						{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
 						{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
 					</li>
 				{/each}
@@ -148,19 +149,19 @@
 		list-style: none;
 	}
 
-	/* An entry: the role over the name, then the line about them. With a portrait, the plate holds the start column
+	/* An entry: the name with the role under it, never over it (REVIEW.md D25), then the line about them. With a portrait, the plate holds the start column
 	 * and the words run beside it. */
 	.team__member {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		grid-template-areas: 'role' 'name' 'bio';
+		grid-template-areas: 'head' 'bio';
 		align-content: start;
 		min-width: 0;
 	}
 	.team__member:where(.team__member--portrait) {
 		grid-template-columns: 4.5rem minmax(0, 1fr);
-		grid-template-rows: auto auto 1fr;
-		grid-template-areas: 'portrait role' 'portrait name' 'portrait bio';
+		grid-template-rows: auto 1fr;
+		grid-template-areas: 'portrait head' 'portrait bio';
 		column-gap: var(--so-space-md);
 	}
 	:where(.team__member) :global(.team__portrait) {
@@ -171,20 +172,21 @@
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
 	}
-	/* Over a heading less than twice its size, so in sentence case, not tracked capitals (REVIEW.md D25). */
+	.team__head {
+		grid-area: head;
+		min-width: 0;
+	}
 	.team__role {
-		grid-area: role;
-		margin-block-end: var(--so-space-xs);
+		margin-block-start: var(--so-space-2xs);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-label-weight, 600);
+		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-muted);
 	}
 	.team__name {
-		grid-area: name;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -258,16 +260,15 @@
 		}
 	}
 
-	/* From 600 px the entries in a row share its role, name and line tracks, so a name stays level with its
-	 * neighbours' when its entry has no role, and the role track closes when no entry in the row has one. The rows of
-	 * entries stand apart by space. */
+	/* From 600 px the entries in a row share its name and line tracks, so the lines about them start level. The
+	 * rows of entries stand apart by space. */
 	@media (min-width: 600px) {
 		.team__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			row-gap: 0;
 		}
 		.team__member {
-			grid-row: span 3;
+			grid-row: span 2;
 			grid-template-rows: subgrid;
 			row-gap: 0;
 		}

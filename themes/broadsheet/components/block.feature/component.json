@@ -2,7 +2,7 @@
 	"componentId": "block.feature",
 	"contractVersion": 1,
 	"name": "Feature card",
-	"description": "One card with an icon or a picture, a title with an optional badge, a short description and an optional link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "One card with a title, a short description, an optional picture or icon and an optional link. A block: it goes inside a column, a grid cell or a component’s slot.",
 	"category": "content",
 	"tags": [
 		"feature",
@@ -20,7 +20,7 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "book-open"
+			"default": ""
 		},
 		"image": {
 			"type": "image",
@@ -68,12 +68,6 @@
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
-		"badge": {
-			"type": "string",
-			"label": "Badge",
-			"default": "Print edition",
-			"sampleDefault": true
-		},
 		"description": {
 			"type": "string",
 			"label": "Description",
@@ -97,7 +91,6 @@
 	},
 	"copyFields": [
 		"title",
-		"badge",
 		"description",
 		"image",
 		"linkLabel"
@@ -120,21 +113,6 @@
 					"when": {
 						"$prop": "title"
 					}
-				},
-				{
-					"kind": "element",
-					"id": "md-badge",
-					"tag": "p",
-					"children": [
-						{
-							"kind": "text",
-							"id": "badge",
-							"tag": "span",
-							"text": {
-								"$prop": "badge"
-							}
-						}
-					]
 				},
 				{
 					"kind": "text",
@@ -216,15 +194,6 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
-		},
-		"badge": {
-			"nodeId": "badge",
-			"label": "Badge",
-			"styleControls": [
-				"color",
-				"background",
-				"border"
 			]
 		},
 		"description": {

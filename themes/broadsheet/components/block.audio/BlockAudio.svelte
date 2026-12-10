@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Broadsheet's audio is a listening sidebar, not a box: a red kicker (Listen, in the page's language) over the
-	 * browser's own player across the column, then the recording's title in the headline face with the line under it
+	 * Broadsheet's audio is a listening sidebar, not a box: the browser's own player across the column
+	 * under a hairline, then the recording's title in the headline face with the line under it
 	 * (who reads it, its running time) set together as its caption, then the transcript behind a small-caps disclosure
 	 * and an optional download link. On the page's own ground there is no edge or padding; the card and dark tones paint
 	 * a ground and hold it inside.
@@ -66,8 +66,6 @@
 		// A new source gets a new try, and the line no longer speaks of the last one.
 		if (src && failed && failed !== src) announced = '';
 	});
-	// The kicker over the player, in the page's language.
-	const LISTEN = { en: 'Listen', es: 'Escuchar', fr: 'Écouter', de: 'Anhören', pt: 'Ouvir', it: 'Ascolta', nl: 'Luisteren', ja: '聴く', zh: '收听', 'zh-hant': '收聽', ko: '듣기' };
 	// With nothing to play, a line in the player's place says so in the page's language, and points to the transcript when
 	// there is one.
 	const language = visitorLanguage();
@@ -91,14 +89,6 @@
 		const base = code.split('-')[0];
 		return Object.hasOwn(PENDING, base) ? PENDING[base] : PENDING.en;
 	}
-	function listenText(code) {
-		code = String(code ?? 'en').toLowerCase();
-		if (Object.hasOwn(LISTEN, code)) return LISTEN[code];
-		if (/^zh-(hant|tw|hk|mo)/.test(code)) return LISTEN['zh-hant'];
-		const base = code.split('-')[0];
-		return Object.hasOwn(LISTEN, base) ? LISTEN[base] : LISTEN.en;
-	}
-	const listen = $derived(listenText(language?.()));
 	const pending = $derived.by(() => {
 		if (playable) return '';
 		const [none, read] = pendingText(language?.());
@@ -109,7 +99,6 @@
 
 <div class={['audio-block', `audio-block--tone-${variant_tone}`, !playable && pending && 'audio-block--pending', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="audio-block__listen">
-		<p class="audio-block__kicker">{listen}</p>
 		{#if playable}
 			<audio class="audio-block__player" controls preload="metadata" {src} aria-label={name} onerror={(event) => fail(event.currentTarget)} {@attach checkPlayer}></audio>
 		{/if}
@@ -165,12 +154,9 @@
 		--audio-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
-	/* At the top, under a hairline in a quieter share of the ink, as a paper's sidebar opens: the kicker and the player as
-	   one group. With nothing to play, the kicker heads the recording's title and the line that says so follows them. */
+	/* At the top, under a hairline in a quieter share of the ink, as a paper's sidebar opens: the player. With
+	   nothing to play, the recording's title opens it and the line that says so follows. */
 	.audio-block__listen {
-		display: grid;
-		row-gap: var(--so-space-xs);
-		justify-items: start;
 		width: 100%;
 		padding-block-start: var(--so-space-xs);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 40%, transparent);
@@ -178,16 +164,6 @@
 	/* With a line in the player's place, the group (and its rule) keeps to a reading measure; a player takes the column. */
 	.audio-block__listen:where(.audio-block--pending *) {
 		max-inline-size: var(--so-container-reading);
-	}
-	/* Over a heading less than twice its size, so in sentence case, not tracked capitals (REVIEW.md D25). */
-	.audio-block__kicker {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-label-weight, 600);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	/* Under the player, the recording's title and its credit and running time, set together as its caption. */
 	.audio-block__caption {

@@ -49,8 +49,8 @@
 		<ul class={['alternating__rows', so_o?.rows]}>
 			{#each items as item (item.id)}
 				<li class="alternating__row">
-					{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
 					<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
+					{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
 					{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
 					{#if has(item.linkLabel)}
 						<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
@@ -89,7 +89,9 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
+	/* A row's label stands over its copy, after the title, never over a title this size (REVIEW.md D25). */
 	.alternating__row-eyebrow {
+		margin-block: var(--so-space-sm) 0;
 		color: var(--so-color-muted);
 	}
 	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
@@ -162,21 +164,6 @@
 	}
 	:where(.alternating--tone-inverse) .alternating__title::before {
 		color: var(--so-color-accent);
-	}
-	/* Below desktop, a dispatch with a section label carries its number on the label's line, so two labels don't stack. */
-	@media (max-width: 1023.98px) {
-		.alternating__row-eyebrow::before {
-			content: counter(alternating-row, decimal-leading-zero);
-			margin-inline-end: var(--so-space-sm);
-			color: var(--so-color-brand);
-			font-variant-numeric: tabular-nums;
-		}
-		:where(.alternating--tone-inverse) .alternating__row-eyebrow::before {
-			color: var(--so-color-accent);
-		}
-		.alternating__title:where(.alternating__row-eyebrow + *)::before {
-			content: none;
-		}
 	}
 	/* The copy on the reading measure, or its column where that is narrower (REVIEW.md D4). */
 	.alternating__text {

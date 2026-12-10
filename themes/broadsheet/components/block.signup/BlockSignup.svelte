@@ -1,12 +1,12 @@
 <script>
 	/**
-	 * Broadsheet's signup is one column at a reading measure, the field and its button as one object under a kicker: a
-	 * red kicker, a heading in the headline face and an italic standfirst, then, with one short field, the
+	 * Broadsheet's signup is one column at a reading measure, the field and its button as one object: a heading
+	 * in the headline face and an italic standfirst, with no kicker over them (REVIEW.md D25), then, with one short field, the
 	 * field and the button joined in one square-cornered row edged in the ink, on a phone too (only a column narrower
 	 * than 18rem puts the button under the field); with more fields, labels above square fields and the button under
 	 * them. On its start edge (the default, as in a column beside other content) all of it keeps one start edge, however
 	 * wide the block. Centred, it is a section's opening (a newsletter's lead, a closing sign-up on the reading measure):
-	 * from tablet width the column stands on the page's axis, the kicker, heading and standfirst centred over the form,
+	 * from tablet width the column stands on the page's axis, the heading and standfirst centred over the form,
 	 * whose own lines keep their start edge; on a phone it keeps one start edge. No box on the page's own ground (it
 	 * shares the column's start edge); the soft and dark tones paint a ground and hold the form inside it.
 	 *
@@ -60,7 +60,6 @@
 	import SoTurnstile from '../runtime/Turnstile.svelte';
 
 	let {
-		eyebrow = 'By email',
 		heading = 'Four emails a year, and no others',
 		headingLevel = 'h3',
 		lead = 'One on the day each issue is published, with the lead essay in full and the contents of the rest.',
@@ -130,7 +129,7 @@
 	const unchoosable = $derived((fields ?? []).some((field) => ['choice', 'select', 'checkboxes'].includes(field?.type) && !choicesOf(field).length));
 	const ready = $derived(connected && !ambiguous && !unchoosable);
 	const noChoices = (field) => ['choice', 'select', 'checkboxes'].includes(field?.type) && !choicesOf(field).length;
-	const intro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const intro = $derived(has(heading) || has(lead));
 
 	// Short answers (a name, an email address, a phone number) pair up side by side on a wide form. In a run of an odd
 	// number of them the first takes the whole row, so no field is left alone in half of one.
@@ -517,7 +516,6 @@
 	<div class="so-form__inner">
 		{#if intro}
 			<div class="so-form__intro">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="so-form__eyebrow">{eyebrow}</p>{/if}
 				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if has(heading)}
 					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h1>
@@ -719,7 +717,7 @@
 		color-scheme: dark;
 	}
 
-	/* One column at a reading measure, whatever the block's width: the kicker, the offer and the form on one start
+	/* One column at a reading measure, whatever the block's width: the offer and the form on one start
 	   edge, the form `space.xl` under the standfirst, at least as far as the standfirst sits under its heading, so the
 	   standfirst reads with the heading and the form as the next step (REVIEW.md D19). */
 	.so-form__inner {
@@ -740,25 +738,10 @@
 	.so-form__inner:where(.so-form--tone-inverse *) {
 		background-color: var(--so-color-inverse);
 	}
-	/* The opening's parts open up going down (REVIEW.md D19): the eyebrow `space.lg` over the heading, the heading
-	   `space.md` over the standfirst. */
+	/* The opening's parts open up going down (REVIEW.md D19): the heading `space.md` over the standfirst. */
 	.so-form__intro {
 		display: flex;
 		flex-direction: column;
-	}
-	/* Over a heading less than twice its size, so in sentence case, not tracked capitals (REVIEW.md D25). */
-	.so-form__eyebrow {
-		margin-block-end: var(--so-space-lg);
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		font-weight: var(--so-text-label-weight, 600);
-		letter-spacing: var(--so-text-small-tracking);
-		line-height: var(--so-text-small-line-height);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-surface-ink, var(--so-color-brand));
-	}
-	:where(.so-form--tone-inverse) .so-form__eyebrow {
-		color: var(--so-color-accent);
 	}
 	.so-form__heading {
 		font-family: var(--so-text-h3-family);
@@ -803,7 +786,7 @@
 		text-wrap: pretty;
 	}
 	/* Centred, from tablet width: a section's opening on the page's axis (REVIEW.md D11). The reading column stands in
-	   the middle of the block, the kicker, heading and standfirst centred in it, the standfirst balanced, and the form
+	   the middle of the block, the heading and standfirst centred in it, the standfirst balanced, and the form
 	   under them across the same column, its own lines on its start edge. On a phone, one start edge. */
 	@media (min-width: 768px) {
 		.so-form__inner:where(.so-form--align-center *) {
@@ -1464,8 +1447,8 @@
 			--signup-ring: -4px;
 		}
 	}
-	/* Wide, as across a page: the kicker, heading and standfirst at the start, as wide as their own measure and no
-	   wider, and the form a gutter beside them, its top level with the kicker. */
+	/* Wide, as across a page: the heading and standfirst at the start, as wide as their own measure and no
+	   wider, and the form a gutter beside them, its top level with the heading. */
 	@container so-form (min-width: 56rem) {
 		.so-form__inner:where(.so-form--tone-muted *, .so-form--tone-inverse *) {
 			padding: var(--so-space-2xl);

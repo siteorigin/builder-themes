@@ -3,8 +3,8 @@
 	 * Broadsheet's rates compared as a plain table: the plans' names in the headline face with their prices at heading
 	 * size over the columns, one hairline under them, then the features in rows parted by space alone, with a check, a
 	 * dash or a short note under each plan. Groups of features are marked by extra space and a small-capitals label,
-	 * never a rule; space closes the table, then the plans' buttons and the note. The recommended plan is named by a red
-	 * kicker over its name and its button is filled; its column is not shaded or boxed.
+	 * never a rule; space closes the table, then the plans' buttons and the note. The recommended plan is named in red
+	 * under it and its button is filled; its column is not shaded or boxed.
 	 *
 	 * A feature whose every plan is "Note only" with no note is a group's label: it heads the features under it, in a
 	 * row group of its own. On a phone each feature stacks its plans' values under it, each named by its plan.
@@ -96,7 +96,6 @@
 						{#each plans as plan (plan.key)}
 							{@const highlighted = plan.key === variant_highlight}
 							<th scope="col" role="columnheader" id={planId(plan)} class={['compare__plan', highlighted && 'compare__plan--highlight']}>
-								{#if highlighted && has(highlightLabel)}<p data-so-text={so_text?.('highlightLabel')} class="compare__flag">{highlightLabel}</p>{/if}
 								{#if has(plan.name)}<p class="compare__plan-name">{plan.name}</p>{/if}
 								{#if has(plan.price) || has(plan.period)}
 									<p class="compare__price-row">
@@ -104,6 +103,7 @@
 										{#if has(plan.period)}<span class="compare__period">{plan.period}</span>{/if}
 									</p>
 								{/if}
+								{#if highlighted && has(highlightLabel)}<p data-so-text={so_text?.('highlightLabel')} class="compare__flag">{highlightLabel}</p>{/if}
 							</th>
 						{/each}
 					</tr>
@@ -271,16 +271,15 @@
 		text-align: start;
 		vertical-align: bottom;
 	}
+	/* The label stands after the name in small print, never over it (REVIEW.md D25): on a phone on the line under the
+	 * name, from tablet under the price and its terms, so the plans' names and prices stay level. */
 	.compare__flag {
 		grid-column: 1 / -1;
-	}
-	/* Over a heading less than twice its size, so in sentence case, not tracked capitals (REVIEW.md D25). */
-	.compare__flag {
-		margin-block-end: var(--so-space-xs);
+		order: 1;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-label-weight, 600);
+		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-brand);
@@ -340,6 +339,7 @@
 	}
 	.compare__period:where(.compare__plan *) {
 		grid-column: 1 / -1;
+		order: 2;
 		justify-self: end;
 		text-align: end;
 	}
@@ -525,6 +525,10 @@
 		.compare__plan {
 			padding-block: 0 var(--so-space-md);
 		}
+		/* The other plans keep one line of small print free where the recommended plan has its label, so prices stay level. */
+		.compare__plan:where(.compare__plans:has(.compare__flag) > :not(.compare__plan--highlight)) {
+			padding-block-end: calc(var(--so-space-md) + var(--so-text-small-size) * var(--so-text-small-line-height));
+		}
 		.compare__price-row:where(.compare__plan > *) {
 			display: flex;
 		}
@@ -580,7 +584,7 @@
 		}
 	}
 
-	/* On a tablet the plans' cells take tight insets, so each column keeps room for its kicker and its button's words;
+	/* On a tablet the plans' cells take tight insets, so each column keeps room for its name and its button's words;
 	 * four plans keep their prices at the third heading's size, and their buttons a narrower inset. */
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		.compare__corner:where(.compare--four-plans *) {

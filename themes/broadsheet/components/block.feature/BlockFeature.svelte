@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Broadsheet's feature is a brief, not a card: a picture at 3:2 (or, with none, a small mark in the kicker's red),
-	 * the badge as a red kicker standing over the title, the title in the headline face and a sentence or two
-	 * on a short measure, grouped by space alone. The badge follows the title in the source, so the title is read first;
-	 * on screen it stands over it as a kicker does. On the page's own ground there is no edge or padding; the soft and
+	 * Broadsheet's feature is a brief, not a card: a picture at 3:2, or a small red mark when the author picks one, the
+	 * title in the headline face and a sentence or two on a short measure, grouped by space alone. No kicker: the title is
+	 * less than twice a kicker's size (REVIEW.md D25). On the page's own ground there is no edge or padding; the soft and
 	 * dark tones paint a ground and hold the brief inside it.
 	 */
 	import { has } from '../runtime/util.js';
@@ -12,11 +11,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		icon = 'book-open',
+		icon = '',
 		image = { src: null, alt: '' },
 		title = 'Sewn, so it lies open flat',
 		headingLevel = 'h3',
-		badge = 'Print edition',
 		description = 'Each issue is sewn rather than glued, so it stays open on a desk or a train seat and keeps its spine on the shelf.',
 		linkLabel = '',
 		link = null,
@@ -45,7 +43,6 @@
 	{#if has(title)}
 		<svelte:element this={headingLevel} data-so-text={so_text?.('title')} class={['feature__title', so_o?.title]}>{title}</svelte:element>
 	{/if}
-	{#if has(badge)}<p data-so-text={so_text?.('badge')} class={['feature__badge', so_o?.badge]}>{badge}</p>{/if}
 	{#if has(description)}<p data-so-text={so_text?.('description')} class={['feature__description', so_o?.description]}>{@render prose(description)}</p>{/if}
 	{#if has(link) && has(linkLabel)}
 		<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['feature__link', so_o?.link]}>{linkLabel}</SoLink>
@@ -53,11 +50,10 @@
 </div>
 
 <style>
-	/* Each part on a row of its own at the column's start, in reading order: the picture or mark, the kicker, the
-	   title, the description and the link. A mark and the kicker it labels share their row. */
+	/* Each part on a row of its own at the column's start: the picture or mark, the title, the description, the link. */
 	.feature {
 		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr);
 		justify-items: start;
 		align-content: start;
 		width: 100%;
@@ -77,8 +73,6 @@
 
 	/* The picture leads at 3:2, square-cornered; the mark in its place is small and red, labelling the brief. */
 	:where(.feature) > :global(.feature__image) {
-		grid-row: 1;
-		grid-column: 1 / -1;
 		display: block;
 		width: 100%;
 		aspect-ratio: 3 / 2;
@@ -87,47 +81,16 @@
 		border-radius: var(--so-radius-md);
 	}
 	:where(.feature) > :global(.feature__icon) {
-		grid-row: 1;
-		grid-column: 1 / -1;
 		inline-size: 1.5rem;
 		block-size: 1.5rem;
 		margin-block-end: var(--so-space-xs);
 		color: var(--so-color-brand);
 	}
-	/* With a kicker, the mark stands beside it at one kicker line's height, so mark and kicker read as one label. */
-	:where(.feature:has(> .feature__badge)) > :global(.feature__icon) {
-		grid-row: 2;
-		grid-column: 1;
-		align-self: center;
-		inline-size: calc(var(--so-text-small-size) * var(--so-text-small-line-height));
-		block-size: calc(var(--so-text-small-size) * var(--so-text-small-line-height));
-		margin-block-end: var(--so-space-xs);
-		margin-inline-end: var(--so-space-xs);
-	}
 	:where(.feature--tone-inverse) > :global(.feature__icon) {
 		color: var(--so-color-accent);
 	}
 
-	/* The badge as the kicker over the title: less than twice its size, so in sentence case, not tracked capitals
-	   (REVIEW.md D25). */
-	.feature__badge {
-		grid-row: 2;
-		grid-column: 1 / -1;
-		margin-block-end: var(--so-space-xs);
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-label-weight, 600);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-brand);
-	}
-	:where(.feature--tone-inverse) .feature__badge {
-		color: var(--so-color-accent);
-	}
 	.feature__title {
-		grid-row: 3;
-		grid-column: 1 / -1;
 		max-width: min(var(--so-container-reading), 28em);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -140,8 +103,6 @@
 	/* The description is a sentence the reader reads: body text in full ink, on its column up to the reading measure
 	   (REVIEW.md D4, D8). */
 	.feature__description {
-		grid-row: 4;
-		grid-column: 1 / -1;
 		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-body-family);
@@ -155,8 +116,6 @@
 
 	/* The link stands alone: at least 24px tall, and 44px on a touch screen. */
 	:where(.feature) > :global(.feature__link) {
-		grid-row: 5;
-		grid-column: 1 / -1;
 		min-block-size: 24px;
 		margin-block-start: var(--so-space-md);
 	}
@@ -164,10 +123,5 @@
 		:where(.feature) > :global(.feature__link) {
 			min-block-size: 44px;
 		}
-	}
-	/* Beside a mark, the kicker takes the rest of their row. */
-	.feature__badge:where(:global(.feature__icon) ~ *) {
-		grid-column: 2;
-		min-width: 0;
 	}
 </style>
