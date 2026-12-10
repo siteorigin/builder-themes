@@ -346,6 +346,8 @@ describe('the index', () => {
     expect([...new Set(covers.map((c) => c.variation))]).toEqual([undefined, 'night', 'terracotta', 'mono', 'harbour']);
   });
 
+  /** A version above the theme's own, for a later release. */
+  const NEWER = theme.version.replace(/^(\d+)\.(\d+)\..*$/, (_, major: string, minor: string) => `${major}.${Number(minor) + 1}.0`);
   /** A later release of the theme, as staging gives one (a real one is built from a theme at that version). */
   const later = (s: StagedRelease, version: string, mark: string): StagedRelease => ({
     ...s,
@@ -374,18 +376,18 @@ describe('the index', () => {
   it('lists a theme\'s current release alone: a newer version replaces the one before, which a release it lists leaves as it is', async () => {
     const old = await stage((await releaseRun()).dir);
     const first = publish(null, [old]);
-    const newer = later(old, '0.2.0', 'e');
+    const newer = later(old, NEWER, 'e');
     const second = publish(first.read, [newer], [], LATER);
     expect(second.next.index.sequence).toBe(2);
     expect(second.next.added).toEqual([newer]);
     expect(second.next.replaced).toEqual([`foundation@${theme.version}`]);
-    expect(second.read.index.themes[0].releases.map((r) => r.version)).toEqual(['0.2.0']);
+    expect(second.read.index.themes[0].releases.map((r) => r.version)).toEqual([NEWER]);
     // An app that saw the old release accepts the index that no longer names it.
     expect(verifyCatalogueIndex(Buffer.from(second.file), { seen: first.read.seen, now: LATER, keys: verifyingKeys(key) }).ok).toBe(true);
     // The release it lists, staged again, is left as it is and keeps the date it was first published.
     const third = publish(second.read, [newer], [], new Date('2026-12-20T06:00:00Z'));
     expect(third.next.added).toEqual([]);
-    expect(third.next.unchanged).toEqual(['foundation@0.2.0']);
+    expect(third.next.unchanged).toEqual([`foundation@${NEWER}`]);
     expect(third.next.replaced).toEqual([]);
     expect(third.read.index.themes[0].releases[0].publishedAt).toBe(second.read.index.themes[0].releases[0].publishedAt);
   });
@@ -393,7 +395,7 @@ describe('the index', () => {
   it('sweeps what the index no longer names 14 days after the release that replaced it: never a file it names, nor one a new release shares', async () => {
     const old = await stage((await releaseRun()).dir);
     const first = publish(null, [old]);
-    const newer = later(old, '0.2.0', 'e');
+    const newer = later(old, NEWER, 'e');
     const second = publish(first.read, [newer], [], LATER);
     const key = (url: string) => objectKeyOf(url, BASE);
     const urls = (x: StagedRelease) => [x.release.archive.url, ...x.release.offers.covers.map((c) => c.url), ...(x.release.offers.renders ?? []).map((r) => r.url)];
@@ -494,7 +496,7 @@ describe('the index', () => {
     ]);
     // A later release, with a kit of its own and without journal: the dates the index has stay, the new kit takes the
     // release's, and journal, no longer offered, loses its date.
-    const newer = later(s, '0.2.0', 'e');
+    const newer = later(s, NEWER, 'e');
     const kits = [...newer.release.offers.siteKits.filter((k) => k.id !== 'journal'), { ...newer.release.offers.siteKits[0], id: 'shop' }];
     const offers = { ...newer.release.offers, siteKits: kits, covers: newer.release.offers.covers.filter((c) => c.kit !== 'journal'), renders: newer.release.offers.renders!.filter((r) => r.kit !== 'journal') };
     const second = publish(first.read, [{ ...newer, release: { ...newer.release, offers } }], [], LATER, { debuts: {} });
@@ -514,7 +516,7 @@ describe('the index', () => {
     const undated: CatalogueIndex = structuredClone(legacy.read.index);
     delete undated.themes[0].firstPublishedAt;
     delete undated.themes[0].kitDebuts;
-    const newer = later(s, '0.2.0', 'e');
+    const newer = later(s, NEWER, 'e');
     const next = nextIndex(undated, [newer], [], LATER);
     expect(next.index.themes[0].firstPublishedAt).toBe(s.release.publishedAt);
     expect(next.index.themes[0].kitDebuts!.map((d) => d.firstPublishedAt)).toEqual([s.release.publishedAt, s.release.publishedAt, s.release.publishedAt]);
@@ -548,43 +550,43 @@ describe('the index', () => {
     // Each design once, at its first place.
     expect(publish(first.read, [], [], LATER, { featured: [...featured, featured[0]] }).read.index.featured).toEqual(featured);
     // A published order loses a design once no listed release offers it.
-    const newer = later(s, '0.2.0', 'e');
+    const newer = later(s, NEWER, 'e');
     const offers = { ...newer.release.offers, siteKits: newer.release.offers.siteKits.filter((k) => k.id !== 'studio'), covers: newer.release.offers.covers.filter((c) => c.kit !== 'studio'), renders: newer.release.offers.renders!.filter((r) => r.kit !== 'studio') };
     expect(publish(first.read, [{ ...newer, release: { ...newer.release, offers } }], [], LATER).read.index.featured).toEqual([{ theme: 'foundation', kit: 'business' }]);
   });
 
   it('refuses a version older than the one it lists: versions only rise', async () => {
     const s = await stage((await releaseRun()).dir);
-    const first = publish(null, [later(s, '0.2.0', 'e')]);
-    expect(() => nextIndex(first.read.index, [s], [], LATER)).toThrow(/older than 0\.2\.0, which the catalogue lists: versions only rise/);
+    const first = publish(null, [later(s, NEWER, 'e')]);
+    expect(() => nextIndex(first.read.index, [s], [], LATER)).toThrow(new RegExp(`older than ${NEWER.replaceAll('.', '\\.')}, which the catalogue lists: versions only rise`));
   });
 
   it('revokes a release in the run that replaces it', async () => {
     const s = await stage((await releaseRun()).dir);
     const first = publish(null, [s]);
-    const second = publish(first.read, [later(s, '0.2.0', 'e')], [{ theme: 'foundation', version: theme.version, reason: 'Withdrawn in a test.' }], LATER);
+    const second = publish(first.read, [later(s, NEWER, 'e')], [{ theme: 'foundation', version: theme.version, reason: 'Withdrawn in a test.' }], LATER);
     expect(second.read.index.revoked.map((r) => r.digest)).toEqual([s.release.digest]);
-    expect(second.read.index.themes[0].releases.map((r) => r.version)).toEqual(['0.2.0']);
+    expect(second.read.index.themes[0].releases.map((r) => r.version)).toEqual([NEWER]);
   });
 
   it('keeps a revocation of a release a newer one replaced', async () => {
     const s = await stage((await releaseRun()).dir);
     const revocation = { theme: 'foundation', version: theme.version, reason: 'Withdrawn in a test.' };
     const first = publish(null, [s], [revocation]);
-    const second = publish(first.read, [later(s, '0.2.0', 'e')], [revocation], LATER);
-    expect(second.read.index.themes[0].releases.map((r) => r.version)).toEqual(['0.2.0']);
+    const second = publish(first.read, [later(s, NEWER, 'e')], [revocation], LATER);
+    expect(second.read.index.themes[0].releases.map((r) => r.version)).toEqual([NEWER]);
     expect(second.read.index.revoked).toEqual(first.read.index.revoked);
   });
 
   it('revokes a release a newer one replaced by its digest, and refuses one named by neither the index nor a digest', async () => {
     const s = await stage((await releaseRun()).dir);
     const first = publish(null, [s]);
-    const second = publish(first.read, [later(s, '0.2.0', 'e')], [], LATER);
+    const second = publish(first.read, [later(s, NEWER, 'e')], [], LATER);
     const withdrawn = { theme: 'foundation', version: theme.version, reason: 'Withdrawn in a test.' };
     expect(() => nextIndex(second.read.index, [], [withdrawn], LATER)).toThrow(/give its manifest digest/);
     const third = publish(second.read, [], [{ ...withdrawn, digest: s.release.digest }], new Date('2026-12-20T06:00:00Z'));
     expect(third.read.index.revoked.map((r) => r.digest)).toEqual([s.release.digest]);
-    expect(() => nextIndex(second.read.index, [], [{ theme: 'foundation', version: '0.2.0', reason: 'x', digest: 'f'.repeat(64) }], LATER)).toThrow(/lists it as/);
+    expect(() => nextIndex(second.read.index, [], [{ theme: 'foundation', version: NEWER, reason: 'x', digest: 'f'.repeat(64) }], LATER)).toThrow(/lists it as/);
   });
 
   it('refuses a version the index lists as another release: a version is published once', async () => {

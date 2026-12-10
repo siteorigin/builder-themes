@@ -10,7 +10,7 @@ import { FOUNDATION_CONTENT } from './content';
 export const FOUNDATION = createPack({
   id: 'foundation',
   name: 'Foundation',
-  version: '0.1.2',
+  version: '0.2.0',
   license: 'MIT-0',
   description: 'Clean and restrained, for service businesses, studios and personal sites.',
   tokens: FOUNDATION_TOKENS,
