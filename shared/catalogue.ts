@@ -291,8 +291,8 @@ export interface NextIndex {
   unfeatured: string[];
 }
 
-/** An instant as the index takes them: ISO 8601 in UTC, to the second or finer, and a real day and time. */
-const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
+/** An instant as the index takes them: ISO 8601 in UTC, to the second or the millisecond (the Builder's own rule), and a real day and time. */
+const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/;
 const instant = (t: unknown): string | undefined =>
   typeof t === 'string' && INSTANT.test(t) && !Number.isNaN(Date.parse(t)) && new Date(t).toISOString().slice(0, 19) === t.slice(0, 19) ? t : undefined;
 const earliest = (times: string[]): string | undefined =>

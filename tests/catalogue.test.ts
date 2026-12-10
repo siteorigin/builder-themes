@@ -487,7 +487,7 @@ describe('the index', () => {
     const kept = nextIndex(fine, [newer], [], LATER);
     expect(kept.index.themes[0].kitDebuts!.map((d) => d.firstPublishedAt)).toEqual(['2026-12-09T06:00:00.250Z', '2026-12-09T06:00:00.250Z', '2026-12-09T06:00:00.250Z']);
     // A reviewed date that is not one stands for nothing.
-    const bad = nextIndex(undated, [], [], LATER, undefined, { debuts: { foundation: { firstPublishedAt: '2026-02-30T00:00:00Z', kits: { business: 'soon' } } } });
+    const bad = nextIndex(undated, [], [], LATER, undefined, { debuts: { foundation: { firstPublishedAt: '2026-02-30T00:00:00Z', kits: { business: '2026-11-02T00:00:00.1Z' } } } });
     expect(bad.index.themes[0].firstPublishedAt).toBe(s.release.publishedAt);
     expect(bad.index.themes[0].kitDebuts![0].firstPublishedAt).toBe(s.release.publishedAt);
   });
