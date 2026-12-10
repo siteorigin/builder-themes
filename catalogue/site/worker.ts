@@ -53,7 +53,8 @@ function themeCard(theme: CatalogueTheme, release: CatalogueRelease): string {
   const offers = release.offers;
   // A kit in its own style: covers in the theme's other style variations name the one they are drawn in.
   const own = offers.covers.filter((c) => c.variation === undefined && c.viewport === 'desktop');
-  const cover = own.find((c) => c.kit === offers.defaultKit && c.page === 'home') ?? own[0];
+  const home = offers.siteKits.find((k) => k.id === offers.defaultKit)?.home;
+  const cover = own.find((c) => c.kit === offers.defaultKit && c.page === home) ?? own[0];
   const kits = offers.siteKits.map((k) => escape(k.name)).join(', ');
   return `<li class="theme">
   ${cover ? `<img src="${escape(cover.url)}" alt="${escape(cover.alt)}" width="${cover.width}" height="${cover.height}" loading="lazy">` : ''}

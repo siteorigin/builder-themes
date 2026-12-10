@@ -9,13 +9,19 @@ const release = (version: string, digest: string, status: CatalogueRelease['stat
     status,
     archive: { url: `https://themes.siteorigin.com/releases/foundation/${version}/${digest}.sopack`, size: 5_259_818, sha256: digest },
     offers: {
-      siteKits: [{ id: 'business', name: 'Business' }],
+      siteKits: [
+        { id: 'journal', name: 'Journal', home: 'home' },
+        { id: 'business', name: 'Business', home: 'start' }
+      ],
       defaultKit: 'business',
       covers: [
-        { kit: 'business', page: 'home', viewport: 'phone', url: 'https://themes.siteorigin.com/covers/p.webp', width: 390, height: 844, alt: 'phone' },
+        // Another kit's Home, and another page of the default kit: the page shows the default kit's own Home.
+        { kit: 'journal', page: 'home', viewport: 'desktop', url: 'https://themes.siteorigin.com/covers/journal.webp', width: 1280, height: 800, alt: 'Journal' },
+        { kit: 'business', page: 'about', viewport: 'desktop', url: 'https://themes.siteorigin.com/covers/about.webp', width: 1280, height: 800, alt: 'About' },
+        { kit: 'business', page: 'start', viewport: 'phone', url: 'https://themes.siteorigin.com/covers/p.webp', width: 390, height: 844, alt: 'phone' },
         // In another style than the kit's own, listed first: the page still shows the kit's own.
-        { kit: 'business', page: 'home', viewport: 'desktop', variation: 'night', url: 'https://themes.siteorigin.com/covers/night.webp', width: 1280, height: 800, alt: 'Night' },
-        { kit: 'business', page: 'home', viewport: 'desktop', url: `https://themes.siteorigin.com/covers/${version}.webp`, width: 1280, height: 800, alt: `Home ${version}` }
+        { kit: 'business', page: 'start', viewport: 'desktop', variation: 'night', url: 'https://themes.siteorigin.com/covers/night.webp', width: 1280, height: 800, alt: 'Night' },
+        { kit: 'business', page: 'start', viewport: 'desktop', url: `https://themes.siteorigin.com/covers/${version}.webp`, width: 1280, height: 800, alt: `Home ${version}` }
       ]
     }
   }) as unknown as CatalogueRelease;
@@ -51,6 +57,8 @@ describe('the catalogue home page', () => {
     expect(html).toContain('<dd>0.10.0</dd>');
     expect(html).toContain('covers/0.10.0.webp');
     expect(html).not.toContain('covers/night.webp');
+    expect(html).not.toContain('covers/journal.webp');
+    expect(html).not.toContain('covers/about.webp');
     expect(html).not.toContain('Gone');
     expect(html).not.toContain('0.11.0');
     expect(html).toContain('2026-12-09');

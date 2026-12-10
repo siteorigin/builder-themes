@@ -27,8 +27,9 @@ committed release with siteorigin/builder#5017). Every theme but the development
 - **In progress** (`IN_PROGRESS_THEMES`, `themes/index.ts`): built and tested here, never published.
 
 Apart from those, `themes/bundled.ts` lists the two releases committed to the Builder's repository for its development
-and tests, which its own `npm run build:packs` builds from a checkout of this repository: Foundation, and its
-development fixture `foundation-alt`, which is never published.
+and tests, which its own `npm run build:packs -- --release-dir=<dir>` refreshes: Foundation from its signed release
+(`<dir>`, the Sopack workflow's `sopack-release` artifact), and its development fixture `foundation-alt`, which is never
+published, built from a checkout of this repository at the same commit.
 
 ```sh
 npm run new-theme -- studio-north "Studio North"        # a new theme, in progress

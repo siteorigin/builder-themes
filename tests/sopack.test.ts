@@ -388,6 +388,12 @@ describe('the release record', () => {
     // A kit drawn in another style only in part: every page on both screens, in every style the theme has.
     const unstyled = studio(manifest, (k) => ({ covers: k.covers!.filter((c) => !(c.variation === 'mono' && c.page === 'process' && c.viewport === 'phone')) }));
     await expect(archiveOffers(file, unstyled, temp('so-sopack-record-'))).rejects.toThrow('The Studio site kit (studio) has no phone cover of its Process page (process) in the Monochrome style (mono)');
+    // The kit's own cover is required for itself: a cover in another style never stands in for it.
+    const ownMissing = studio(manifest, (k) => ({ covers: k.covers!.filter((c) => !(c.variation === undefined && c.page === 'work' && c.viewport === 'desktop')) }));
+    await expect(archiveOffers(file, ownMissing, temp('so-sopack-record-'))).rejects.toThrow('The Studio site kit (studio) has no desktop cover of its Work page (work): build it with its covers drawn.');
+    // Every style the theme has, even one no kit was drawn in.
+    const noHarbour = { ...manifest, siteKits: manifest.siteKits!.map((k) => ({ ...k, covers: k.covers!.filter((c) => c.variation !== 'harbour') })) };
+    await expect(archiveOffers(file, noHarbour, temp('so-sopack-record-'))).rejects.toThrow('The Business site kit (business) has no desktop or phone cover of its Home page (home) in the Harbour style (harbour)');
     const ownOnly = studio(manifest, (k) => ({ covers: k.covers!.filter((c) => c.variation === undefined) }));
     await expect(archiveOffers(file, ownOnly, temp('so-sopack-record-'))).rejects.toThrow('The Studio site kit (studio) has no desktop or phone cover of its Home page (home) in the Night style (night)');
     // A kit made in one of the theme's styles is drawn in the others, never again in its own.
