@@ -28,7 +28,6 @@
 import { createHash, createPrivateKey, createPublicKey, type KeyObject } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { isDeepStrictEqual } from 'node:util';
 import {
   CATALOGUE_INDEX_FORMAT,
   type CatalogueFeatured,
@@ -292,7 +291,11 @@ export interface NextIndex {
   unfeatured: string[];
 }
 
-const earliest = (times: string[]): string | undefined => times.reduce<string | undefined>((a, b) => (a === undefined || Date.parse(b) < Date.parse(a) ? b : a), undefined);
+/** An instant as the index writes them: ISO 8601 in UTC, to the second. */
+const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
+const instant = (t: string | undefined): string | undefined => (t !== undefined && INSTANT.test(t) && !Number.isNaN(Date.parse(t)) && new Date(t).toISOString().replace('.000Z', 'Z') === t ? t : undefined);
+const earliest = (times: string[]): string | undefined =>
+  times.map(instant).reduce<string | undefined>((a, b) => (b === undefined ? a : a === undefined || Date.parse(b) < Date.parse(a) ? b : a), undefined);
 
 /**
  * `theme`'s first-appearance dates (#118): its own, and each kit any listed release offers, in the order they are
@@ -301,14 +304,14 @@ const earliest = (times: string[]): string | undefined => times.reduce<string | 
  */
 function dateTheme(theme: CatalogueTheme, debuts: Debuts | undefined): void {
   const seed = debuts && Object.hasOwn(debuts, theme.id) ? debuts[theme.id] : undefined;
-  theme.firstPublishedAt = theme.firstPublishedAt ?? seed?.firstPublishedAt ?? earliest(theme.releases.map((r) => r.publishedAt));
+  theme.firstPublishedAt = theme.firstPublishedAt ?? instant(seed?.firstPublishedAt) ?? earliest(theme.releases.map((r) => r.publishedAt));
   const kits = [...new Set(theme.releases.flatMap((r) => r.offers.siteKits.map((k) => k.id)))];
   const had = new Map((theme.kitDebuts ?? []).map((d) => [d.kit, d.firstPublishedAt]));
   theme.kitDebuts = kits.map((kit) => ({
     kit,
     firstPublishedAt:
       had.get(kit) ??
-      (seed?.kits && Object.hasOwn(seed.kits, kit) ? seed.kits[kit] : undefined) ??
+      instant(seed?.kits && Object.hasOwn(seed.kits, kit) ? seed.kits[kit] : undefined) ??
       earliest(theme.releases.filter((r) => r.offers.siteKits.some((k) => k.id === kit)).map((r) => r.publishedAt))!
   }));
 }
@@ -348,16 +351,23 @@ export function nextIndex(
         throw new Error(
           `${s.theme.id} ${s.release.version} is already published as manifest ${listed.digest}, and this release is ${s.release.digest}: a version is published once, so give the theme a new version.`
         );
-      const { counts, renders } = s.release.offers;
-      const more = (counts !== undefined && !isDeepStrictEqual(counts, listed.offers.counts)) || (renders !== undefined && !isDeepStrictEqual(renders, listed.offers.renders));
-      if (!more) {
+      // Only what the listing lacks is added, never replaced: a capture it names stays named (so the sweep, which counts
+      // from the release's publishedAt, never deletes a picture the index stopped naming moments ago), and its archive
+      // and covers are the ones first published.
+      const counts = listed.offers.counts === undefined ? s.release.offers.counts : undefined;
+      const renders = listed.offers.renders === undefined ? s.release.offers.renders : undefined;
+      if (counts === undefined && renders === undefined) {
         unchanged.push(`${s.theme.id}@${s.release.version}`);
         continue;
       }
       if (counts !== undefined) listed.offers.counts = counts;
-      if (renders !== undefined) listed.offers.renders = renders;
-      // Only what the listing gains is uploaded: the archive and covers are the ones it already names.
-      enriched.push({ theme: s.theme.id, version: s.release.version, files: s.files.filter((f) => f.key.startsWith('renders/')) });
+      const files: StagedRelease['files'] = [];
+      if (renders !== undefined) {
+        listed.offers.renders = renders;
+        const keys = new Set(renders.map((r) => renderKey(r.sha256)));
+        files.push(...s.files.filter((f) => keys.has(f.key)));
+      }
+      enriched.push({ theme: s.theme.id, version: s.release.version, files });
       continue;
     }
     const newer = theme?.releases.find((r) => comparePackVersions(r.version, s.release.version) > 0);
@@ -394,18 +404,26 @@ export function nextIndex(
       throw new Error(`catalogue/revoked.json revokes ${r.theme} ${r.version}, which the catalogue does not list: give its manifest digest (its release.json's manifestDigest).`);
     if (!revoked.some((x) => x.digest === digest)) revoked.push({ theme: r.theme, version: r.version, digest, reason: r.reason });
   }
+  // Dated before the replaced releases leave, so a kit a replaced release offered keeps that release's date.
+  for (const theme of themes) dateTheme(theme, details.debuts);
   // A theme's new release replaces every one before it.
   for (const theme of themes.filter((t) => added.some((s) => s.theme.id === t.id))) {
     const newest = added.find((s) => s.theme.id === theme.id)!.release;
     for (const r of theme.releases) if (r !== newest) replaced.push(`${theme.id}@${r.version}`);
     theme.releases = [newest];
   }
-  for (const theme of themes) dateTheme(theme, details.debuts);
+  // A kit no listed release offers any more loses its date, as the index requires.
+  for (const theme of themes) {
+    const offered = new Set(theme.releases.flatMap((r) => r.offers.siteKits.map((k) => k.id)));
+    theme.kitDebuts = theme.kitDebuts?.filter((d) => offered.has(d.kit));
+  }
   // The featured order: as given, less any design no listed release offers; otherwise as published.
   const unfeatured: string[] = [];
   const offered = (f: CatalogueFeatured) => themes.some((t) => t.id === f.theme && t.releases.some((r) => r.status === 'listed' && r.offers.siteKits.some((k) => k.id === f.kit)));
+  const once = new Set<string>();
+  const first = (f: CatalogueFeatured) => !once.has(`${f.theme}/${f.kit}`) && !!once.add(`${f.theme}/${f.kit}`);
   const featured = details.featured
-    ? details.featured.filter((f) => offered(f) || (unfeatured.push(`${f.theme}/${f.kit}`), false))
+    ? details.featured.filter((f) => (offered(f) || (unfeatured.push(`${f.theme}/${f.kit}`), false)) && first(f))
     : (published?.featured ?? []).filter(offered);
   const issuedAt = new Date(Math.floor(now.getTime() / 1000) * 1000);
   return {

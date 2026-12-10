@@ -95,7 +95,18 @@ mkdirSync(work, { recursive: true });
   // index can't work out from the releases it lists. Both are applied by a renewal too, which uploads the index alone.
   const featured = JSON.parse(readFileSync(join(root, 'catalogue', 'featured.json'), 'utf8')) as { theme: string; kit: string }[];
   const debuts = JSON.parse(readFileSync(join(root, 'catalogue', 'debuts.json'), 'utf8')) as Debuts;
-  const next = nextIndex(published?.index ?? null, staged, revocations, now, undefined, { featured, debuts });
+  const withFiles = () => nextIndex(published?.index ?? null, staged, revocations, now, undefined, { featured, debuts });
+  let next = withFiles();
+  // A renewal keeps the index from lapsing whatever the reviewed files say: if the index they make can't be signed, it
+  // re-signs the published one as it is, and says why.
+  if (renew) {
+    try {
+      signIndex(next.index, key, published?.seen ?? null, now);
+    } catch (e) {
+      console.warn(`⚠ catalogue/featured.json or catalogue/debuts.json makes an index that can't be signed (${(e as Error).message}): renewed without them.`);
+      next = nextIndex(published?.index ?? null, staged, revocations, now);
+    }
+  }
   if (next.unfeatured.length) {
     const say = `catalogue/featured.json features ${next.unfeatured.join(', ')}, which no listed release offers.`;
     // A renewal keeps the index from lapsing whatever the file says; a publish stops, so the file is fixed first.

@@ -8,7 +8,7 @@
  * copied) where the index has the URL it is published at. Kits, pages, variations and covers keep the release's order.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, lstatSync, readFileSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   CATALOGUE_INDEX_FORMAT,
@@ -170,6 +170,9 @@ interface CapturesList {
 export function releaseRenders(dir: string, release: { id: string; version: string; digest: string }, offers: Pick<ReleaseOffers, 'siteKits' | 'styleVariations'>): ReleaseRender[] {
   const listFile = join(dir, CAPTURES_INDEX);
   if (!existsSync(listFile)) throw new Error(`no full-length captures beside the release (${CAPTURES_INDEX}): build it with its captures drawn.`);
+  // The list and its folder are a plain file and a plain folder beside the release, never links out of it.
+  if (!lstatSync(listFile).isFile()) throw new Error(`${CAPTURES_INDEX} is not a plain file.`);
+  if (!existsSync(join(dir, 'captures')) || !lstatSync(join(dir, 'captures')).isDirectory()) throw new Error('captures/ is not a plain folder beside the release.');
   const list = JSON.parse(readFileSync(listFile, 'utf8')) as CapturesList;
   if (list.theme !== release.id || list.version !== release.version || list.digest !== release.digest)
     throw new Error(`${CAPTURES_INDEX} is of ${list.theme} ${list.version} (manifest ${String(list.digest).slice(0, 12)}), not this release (${release.id} ${release.version}, manifest ${release.digest.slice(0, 12)}).`);
@@ -188,10 +191,13 @@ export function releaseRenders(dir: string, release: { id: string; version: stri
     if (!/^captures\/[A-Za-z0-9._-]+\.webp$/.test(c.file)) throw new Error(`${c.file} is not a capture file.`);
     const path = join(dir, c.file);
     if (!existsSync(path) || !lstatSync(path).isFile()) throw new Error(`${c.file} is missing.`);
+    // Weighed before it is read, so an oversized file is never read whole.
+    const weight = statSync(path).size;
+    if (weight > CATALOGUE_PICTURE_LIMITS.bytes) throw new Error(`${c.file} weighs ${weight} bytes, more than the ${CATALOGUE_PICTURE_LIMITS.bytes} the catalogue lists.`);
     const bytes = readFileSync(path);
     const sum = sha256(bytes);
     if (bytes.length !== c.size || sum !== c.sha256) throw new Error(`${c.file} is not the file ${CAPTURES_INDEX} lists.`);
-    if (bytes.length > CATALOGUE_PICTURE_LIMITS.bytes) throw new Error(`${c.file} weighs ${bytes.length} bytes, more than the ${CATALOGUE_PICTURE_LIMITS.bytes} the catalogue lists.`);
+    if (bytes.subarray(0, 4).toString('latin1') !== 'RIFF' || bytes.subarray(8, 12).toString('latin1') !== 'WEBP') throw new Error(`${c.file} is not a WebP picture.`);
     let size: { width: number; height: number };
     try {
       size = imageSize(bytes);

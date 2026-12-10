@@ -46,9 +46,13 @@ for (const id of readdirSync(dir).filter((d) => existsSync(join(dir, d, 'release
     else if (listed.archive.sha256 !== record.archive.sha256) notes.push(`its archive is the one first published (${listed.archive.sha256.slice(0, 12)}), the same pack.json`);
     // Its content counts and every full-length capture the run drew, each served as the index names it.
     if (JSON.stringify(listed.offers.counts) !== JSON.stringify(record.offers?.counts)) problems.push('its content counts are not the run\'s');
-    const want = (record.offers?.renders ?? []) as { sha256: string }[];
+    // Each capture where the run drew it: the same kit, page, screen and style, the same picture.
+    const at = (r: { kit: string; page: string; viewport: string; variation?: string; sha256: string; width: number; height: number }) =>
+      `${r.kit}/${r.variation ?? ''}/${r.page}/${r.viewport}/${r.sha256}/${r.width}x${r.height}`;
+    const want = ((record.offers?.renders ?? []) as Parameters<typeof at>[0][]).map(at);
     const renders = listed.offers.renders ?? [];
-    if (renders.length !== want.length || want.some((w) => !renders.some((r) => r.sha256 === w.sha256))) problems.push(`it lists ${renders.length} full-length captures, and the run drew ${want.length}`);
+    const have = new Set(renders.map(at));
+    if (renders.length !== want.length || want.some((w) => !have.has(w))) problems.push(`its ${renders.length} full-length captures are not the ${want.length} the run drew`);
     for (const r of renders) {
       const got = await fetch(r.url);
       const picture = got.ok ? new Uint8Array(await got.arrayBuffer()) : null;

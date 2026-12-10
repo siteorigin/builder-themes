@@ -93,6 +93,13 @@ for (const { id, version } of themes.filter((t) => found.includes(t.id))) {
   const captures = existsSync(capturesList) ? JSON.parse(readFileSync(capturesList, 'utf8')) : null;
   if (!captures) problems.push('captures.json missing');
   else if (captures.theme !== id || captures.version !== version || captures.digest !== r.manifestDigest) problems.push('captures.json is not of this release');
+  else {
+    // The Builder's list and the record agree, capture for capture.
+    const row = (c) => `${c.kit}/${c.variation ?? ''}/${c.page}/${c.viewport}/${c.file}/${c.size}/${c.sha256}/${c.width}x${c.height}`;
+    const listed = new Set((captures.captures ?? []).map(row));
+    const recorded = (r.offers?.renders ?? []).map(row);
+    if (listed.size !== recorded.length || recorded.some((x) => !listed.has(x))) problems.push('captures.json and release.json list different captures');
+  }
   for (const c of r.offers?.renders ?? []) {
     if (typeof c.file !== 'string' || !/^captures\/[A-Za-z0-9._-]+\.webp$/.test(c.file)) {
       problems.push(`a full-length capture at ${JSON.stringify(c.file)}`);

@@ -3,7 +3,7 @@
  * does and how it is run.
  */
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import type { AuthoredPack, PackManifest } from '@catalogue/pack';
 import { PUBLISHED_THEMES } from '../themes/index';
@@ -200,8 +200,10 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
     const captured = capturesDir(dir);
     const archived = await archiveOffers(join(stage, archive), manifest, stage);
     const renders = releaseRenders(captured, { id: built.id, version: built.version, digest: packed.manifestDigest }, archived);
-    cpSync(join(captured, 'captures'), join(stage, 'captures'), { recursive: true });
-    cpSync(join(captured, CAPTURES_INDEX), join(stage, CAPTURES_INDEX));
+    // Only the list and the files it lists, as checked: nothing else in the folder goes out with the release.
+    mkdirSync(join(stage, 'captures'), { recursive: true });
+    for (const r of renders) copyFileSync(join(captured, r.file), join(stage, r.file));
+    copyFileSync(join(captured, CAPTURES_INDEX), join(stage, CAPTURES_INDEX));
     const offers = { ...archived, renders };
     const record = {
       id: built.id,
