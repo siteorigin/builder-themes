@@ -56,6 +56,7 @@ working notes. Every check below runs at 360, 768 and 1280.
 | D27 | **Composition, a hero with a picture.** From desktop `hero.split` is two equal columns on the grid's gutter: the kicker, headline (`text.h1`), standfirst and actions as one group beside a square picture, each centred on the taller one's height, so no column has a hole under it. With no picture the headline spans the page at `text.display`. On a phone and tablet the picture follows the copy, as before | round 6, 6.27 (benchmarked component by component; the author passed the drawn version) | 60 magazine, news and foundation fronts opened at 1280, about 40 readable: on 11 the lead's words stand beside its picture, the picture 504 to 659 px wide on ten of them, its headline 30 to 59 px; most others stack the picture and the headline in one column. None sets the headline across the page over a small picture in a corner. Ours: picture 368 px, with 320 px of empty column under the action | `HeroSplit.svelte`; `BRIEF.md`; `docs/THEMES.md` | at 1024 and 1280 with a picture, for a short, the default and a long headline: the columns equal, the space above and below the shorter one equal within 1 px, no overflow |
 | D28 | **Composition, a hero with a screenshot.** `hero.screenshot` starts Centred: the headline, standfirst and actions over the shot, its plate the full width of the page's content (1193 px at 1280), so the shot can be read. Split, with the plate in a narrow end column, stays as a choice. On a phone Centred follows D26 | round 6, 6.28 (benchmarked component by component; the author passed the drawn version) | 55 software and reading-service pages at 1280: where the hero shows the product's screen, it stands under the words on about 24 and beside them on 4; under them it is 720 to 1258 px wide on the 14 measured, median 1088. Ours started at 460 | `HeroScreenshot.svelte`, its `component.json`; `BRIEF.md`; `docs/THEMES.md` | at 1280 the plate is as wide as the container; at 360 and 390 every line centred, no overflow |
 | D29 | **Alignment, a page's title band on a phone.** `intro.page` is centred at every width: the trail, kicker, title and standfirst as one stack, the standfirst in balanced lines. What follows it starts on the page's start edge (D11) | round 6, 6.29 (benchmarked component by component; the author passed the drawn version) | 16 section fronts and about pages on 12 live sites whose title is centred at 1280: at 390 it stays centred on 15. At 1280 ours is unchanged: title 60 px, theirs 32 to 80, median 50 | `IntroPage.svelte`; `BRIEF.md` | at 360 and 390 every line centred, no overflow, on every page of the three kits that opens with it |
+| D30 | **Type, an item in a column of type.** In `features.grid` the title stands on its own line in `text.h3` (23 px at 1280), `space.xs` over its text, so the titles can be picked out. The number and the column rules stay (D16, D18) | round 6, 6.30 (benchmarked component by component; the author passed the drawn version) | 14 live sites with three or four columns of short text: the title has its own line on 13 and runs into the text on 1; title to text 0 to 16 px, median 8 | `FeaturesGrid.svelte`; `BRIEF.md`; `docs/THEMES.md` | every title ends above its text's first line at 360, 390, 768, 1024 and 1280, no overflow |
 
 ## Round 1: Gate B, 2026-12-08, 04a6fb3
 
@@ -320,6 +321,7 @@ findings), codex-24 (land).
 - **6.27** The hero with a picture: a small picture low in a corner, and a hole under the button. (found by benchmark, showcase heroes)
 - **6.28** The hero with a screenshot: the shot is too small to read. (found by benchmark, showcase heroes)
 - **6.29** The page intro: centred on a desktop, it jumps to the left on a phone. (found by benchmark, review issues)
+- **6.30** The features grid: each title runs into its text, so the titles are hard to pick out. (found by benchmark, showcase features)
 
 ### Findings
 
@@ -349,6 +351,7 @@ findings), codex-24 (land).
 | 6.27 | D27 (new) | headline across the page over a 2:1 grid, picture 368 × 460 → equal columns, picture 568 × 568, headline 72 → 60 beside it | applied; reopens A1 (the brief's hero move) |
 | 6.28 | D28 (new) | starts Split, the plate 460 px → starts Centred, the plate 1193 px; Split unchanged | applied; reopens A1 (the brief's hero move) |
 | 6.29 | D29 (new) | phone only: every line on the start edge → centred; desktop and tablet unchanged | applied; reopens A1 and A2 (D11's one start edge on a phone) |
+| 6.30 | D30 (new) | title at body size on the text's first line → `text.h3` on its own line, 8 px over the text | applied; reopens A1 (the brief's features move) |
 
 ## Step 6: the map applied, 2026-12-08
 

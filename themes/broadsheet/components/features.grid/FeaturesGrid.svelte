@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Broadsheet's columns of type: a kicker, heading and standfirst on one start edge, then the items as text columns,
-	 * each opening with its number in the label face and its title in the headline face, parted from the column before
+	 * each opening with its number in the label face and its title on a line of its own in the headline face, parted from the column before
 	 * it in the row by a thin column rule. The number is the item's one mark: its icon is not drawn, so a number is
 	 * never doubled by a picture of the same item (REVIEW.md D16); the icon field stays for the themes that draw it. A
 	 * photograph runs across the top of its column, and a logo sits beside the number. "Heading pinned beside cards" holds the introduction in a start rail
@@ -191,26 +191,27 @@
 		object-fit: cover;
 		border-radius: var(--so-radius-md);
 	}
-	/* A run-in head: the title in the reading face's bold weight, then the paragraph on the same line. */
+	/* The title on its own line in the h3 style, so a reader can pick the titles out, with its text under it
+	 * (REVIEW.md D30). */
 	.features__copy {
 		max-width: var(--so-container-reading);
+	}
+	.features__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		text-wrap: balance;
+	}
+	/* The copy is a sentence the reader reads: body text in the section's full ink (REVIEW.md D8). */
+	.features__text {
+		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		text-wrap: pretty;
-	}
-	.features__title {
-		display: inline;
-		margin-inline-end: 0.3em;
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-body-tracking);
-	}
-	/* The copy is a sentence the reader reads: body text in the section's full ink (REVIEW.md D8). */
-	.features__text {
-		display: inline;
 	}
 	:where(.features__card) :global(.features__link) {
 		margin-block-start: var(--so-space-sm);

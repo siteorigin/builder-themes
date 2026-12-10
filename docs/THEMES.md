@@ -71,7 +71,7 @@ Planned. Bundled, MIT-0. Brief: `themes/broadsheet/BRIEF.md`.
   - `hero`: a full-measure lead headline with standfirst and byline; a lead story in equal columns with
     a square picture; a centred title over the shot as a captioned plate across the page.
   - `intro`: a section front: kicker, title, italic standfirst, dateline.
-  - `features` and `content`: text columns with numbered run-in heads; a full-width lead row over two columns of
+  - `features` and `content`: numbered text columns parted by rules; a full-width lead row over two columns of
     briefs; numbered dispatches in a start rail; an article measure with drop cap and margin notes; hanging numerals.
   - `tabs`, `stats`, `testimonials`, `team`: small-caps section tabs; a figures ledger of rows; letters to the editor;
     a staff box.

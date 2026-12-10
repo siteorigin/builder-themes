@@ -119,8 +119,8 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
 - `logos`: a "Read by" line: a small-caps label at the start, then the marks at one optical size in one row that
   wraps; names without logos are a list in columns, one name a line, upright in the body face (`REVIEW.md` D14).
   Foundation's marks float free with no label.
-- `features`: columns of type. `features.grid` is three or four text columns parted by column rules, each a numbered
-  run-in head (bold first words, then the paragraph); the number is the item's one mark, and its icon is not drawn
+- `features`: columns of type. `features.grid` is three or four text columns parted by column rules, each a number,
+  a title on its own line and a paragraph (`REVIEW.md` D30); the number is the item's one mark, and its icon is not drawn
   (`REVIEW.md` D16). `features.bento` is a front page: the lead
   item's headline and standfirst take a full-width opening row at display size, then the other items follow as briefs
   in two equal columns parted by a column rule; an optional captioned picture sits inside one brief, never in a large
