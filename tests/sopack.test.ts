@@ -235,15 +235,20 @@ describe('the release record', () => {
     const manifest = JSON.parse(readFileSync(join(dir, PACK_MANIFEST), 'utf8')) as PackManifest;
     mkdirSync(join(dir, 'covers'));
     for (const kit of manifest.siteKits!) {
-      kit.covers = kit.pages.flatMap((p) =>
-        (['desktop', 'phone'] as const).map((viewport) => {
-          const { width, height } = COVER_VIEWPORTS[viewport];
-          const file = coverFile(kit.id, p.key, viewport);
-          const bytes = marked(width, height, file);
-          writeFileSync(join(dir, file), bytes);
-          manifest.files[file] = { size: bytes.length, sha256: sha256(bytes) };
-          return { page: p.key, viewport, file, width, height, alt: `${kit.name}: its ${p.title} page, ${viewport === 'desktop' ? 'at desktop width' : 'on a phone'}.` };
-        })
+      // The kit's own style, then each other style variation of the theme, as the Builder draws them (#5133).
+      const styles = [undefined, ...(manifest.styleVariations ?? []).map((v) => v.id).filter((id) => id !== kit.variation)];
+      kit.covers = styles.flatMap((variation) =>
+        kit.pages.flatMap((p) =>
+          (['desktop', 'phone'] as const).map((viewport) => {
+            const { width, height } = COVER_VIEWPORTS[viewport];
+            const file = coverFile(kit.id, p.key, viewport, variation);
+            const bytes = marked(width, height, file);
+            writeFileSync(join(dir, file), bytes);
+            manifest.files[file] = { size: bytes.length, sha256: sha256(bytes) };
+            const shown = `${kit.name}: its ${p.title} page, ${viewport === 'desktop' ? 'at desktop width' : 'on a phone'}`;
+            return { page: p.key, viewport, ...(variation ? { variation } : {}), file, width, height, alt: variation ? `${shown}, in ${variation}.` : `${shown}.` };
+          })
+        )
       );
     }
     const packed = await packRelease(dir, theme.id, testKey(), Buffer.from(JSON.stringify(manifest, null, '\t') + '\n'));
@@ -288,12 +293,19 @@ describe('the release record', () => {
     // Surface, ink and accent, as the Builder's picker shows an installed theme's variations.
     expect(offers.styleVariations[0]).toEqual({ id: 'night', name: 'Night', swatches: ['#111614', '#ecebe5', '#e0a66b'] });
     expect(offers.fonts).toEqual(['Inter', 'Fraunces', 'Lora']);
-    // Every page of every kit on both screens, in the kits' order, each the bytes the archive holds, copied out.
-    expect(offers.covers).toHaveLength(2 * 11);
-    expect(offers.covers.slice(0, 2).map((c) => [c.kit, c.page, c.viewport, c.file, c.width, c.height])).toEqual([
-      ['business', 'home', 'desktop', 'covers/desktop.business.home.webp', 1280, 800],
-      ['business', 'home', 'phone', 'covers/phone.business.home.webp', 390, 844]
+    // Every page of every kit on both screens, in its own style and in each of the theme's four others, in the kits'
+    // order, each the bytes the archive holds, copied out.
+    expect(offers.covers).toHaveLength(2 * 11 * 5);
+    expect(offers.covers.slice(0, 2).map((c) => [c.kit, c.page, c.viewport, c.variation, c.file, c.width, c.height])).toEqual([
+      ['business', 'home', 'desktop', undefined, 'covers/desktop.business.home.webp', 1280, 800],
+      ['business', 'home', 'phone', undefined, 'covers/phone.business.home.webp', 390, 844]
     ]);
+    const styled = offers.covers.filter((c) => c.kit === 'business' && c.page === 'home' && c.viewport === 'desktop');
+    expect(styled.map((c) => [c.variation, c.file])).toEqual([
+      [undefined, 'covers/desktop.business.home.webp'],
+      ...['night', 'terracotta', 'mono', 'harbour'].map((v) => [v, `covers/desktop-style.business.home.${v}.webp`])
+    ]);
+    for (const c of offers.covers) expect(Object.hasOwn(c, 'variation'), c.file).toBe(c.variation !== undefined);
     const entries = await readZipEntries(file);
     for (const c of offers.covers) {
       const copied = readFileSync(join(out, c.file));
@@ -301,8 +313,8 @@ describe('the release record', () => {
       expect(manifest.files[c.file], c.file).toEqual({ size: c.size, sha256: c.sha256 });
       expect(entries.some((e) => e.path === `${theme.id}/${c.file}`), c.file).toBe(true);
     }
-    expect(offers.covers.map((c) => [c.kit, c.page, c.viewport, c.alt])).toEqual(
-      manifest.siteKits!.flatMap((k) => k.covers!.map((c) => [k.id, c.page, c.viewport, c.alt]))
+    expect(offers.covers.map((c) => [c.kit, c.page, c.viewport, c.variation, c.alt])).toEqual(
+      manifest.siteKits!.flatMap((k) => k.covers!.map((c) => [k.id, c.page, c.viewport, c.variation, c.alt]))
     );
     // The record is what the catalogue index lists, once each cover is given its URL.
     expect(offersProblem(record(manifest, offers))).toBeNull();
@@ -373,6 +385,20 @@ describe('the release record', () => {
     const journal = { ...manifest, siteKits: manifest.siteKits!.map((k) => (k.id === 'journal' ? { ...k, covers: k.covers!.filter((c) => c.page !== 'contact') } : k)) };
     await expect(archiveOffers(file, journal, temp('so-sopack-record-'))).rejects.toThrow('The Journal site kit (journal) has no desktop or phone cover of its Contact page (contact)');
     await expect(archiveOffers(file, studio(manifest, () => ({ covers: undefined })), temp('so-sopack-record-'))).rejects.toThrow('The Studio site kit (studio) has no desktop or phone cover of its Home page (home)');
+    // A kit drawn in another style only in part: every page on both screens, in every style the theme has.
+    const unstyled = studio(manifest, (k) => ({ covers: k.covers!.filter((c) => !(c.variation === 'mono' && c.page === 'process' && c.viewport === 'phone')) }));
+    await expect(archiveOffers(file, unstyled, temp('so-sopack-record-'))).rejects.toThrow('The Studio site kit (studio) has no phone cover of its Process page (process) in the Monochrome style (mono)');
+    // The kit's own cover is required for itself: a cover in another style never stands in for it.
+    const ownMissing = studio(manifest, (k) => ({ covers: k.covers!.filter((c) => !(c.variation === undefined && c.page === 'work' && c.viewport === 'desktop')) }));
+    await expect(archiveOffers(file, ownMissing, temp('so-sopack-record-'))).rejects.toThrow('The Studio site kit (studio) has no desktop cover of its Work page (work): build it with its covers drawn.');
+    // Every style the theme has, even one no kit was drawn in.
+    const noHarbour = { ...manifest, siteKits: manifest.siteKits!.map((k) => ({ ...k, covers: k.covers!.filter((c) => c.variation !== 'harbour') })) };
+    await expect(archiveOffers(file, noHarbour, temp('so-sopack-record-'))).rejects.toThrow('The Business site kit (business) has no desktop or phone cover of its Home page (home) in the Harbour style (harbour)');
+    const ownOnly = studio(manifest, (k) => ({ covers: k.covers!.filter((c) => c.variation === undefined) }));
+    await expect(archiveOffers(file, ownOnly, temp('so-sopack-record-'))).rejects.toThrow('The Studio site kit (studio) has no desktop or phone cover of its Home page (home) in the Night style (night)');
+    // A kit made in one of the theme's styles is drawn in the others, never again in its own.
+    const night = studio(manifest, (k) => ({ variation: 'night', covers: k.covers!.filter((c) => c.variation !== 'night') }));
+    expect((await archiveOffers(file, night, temp('so-sopack-record-'))).covers.filter((c) => c.kit === 'studio')).toHaveLength(2 * 5 * 4);
     // A cover the manifest lists that the archive lacks is named.
     const elsewhere = studio(manifest, (k) => ({ covers: k.covers!.map((c, i) => (i === 0 ? { ...c, file: 'covers/desktop.studio.elsewhere.webp' } : c)) }));
     await expect(archiveOffers(file, elsewhere, temp('so-sopack-record-'))).rejects.toThrow('the archive does not hold covers its pack.json lists: covers/desktop.studio.elsewhere.webp.');
@@ -382,5 +408,10 @@ describe('the release record', () => {
     expect(offersProblem(record(manifest, swatch))).toMatch(/styleVariations\.0\.swatches\.0/);
     const stray = { ...offers, covers: [...offers.covers, { ...offers.covers[0], page: 'gone' }] };
     expect(offersProblem(record(manifest, stray))).toMatch(/is a cover of the page "gone", which the kit lacks/);
+    // A cover in a style the release lacks, and a second cover of a page in one style.
+    const unknown = { ...offers, covers: offers.covers.map((c, i) => (i === 0 ? { ...c, variation: 'dusk' } : c)) };
+    expect(offersProblem(record(manifest, unknown))).toMatch(/style variation "dusk", which the release lacks/);
+    const twice = { ...offers, covers: [...offers.covers, offers.covers.find((c) => c.variation === 'night')!] };
+    expect(offersProblem(record(manifest, twice))).toMatch(/is a second desktop cover of that page in that style/);
   });
 });
