@@ -42,14 +42,14 @@
 </script>
 
 <section class={['product-details', 'so-section', `product-details--tone-${variant_tone}`, `product-details--content-${variant_content}`, `product-details--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="product-details__inner">
+	<div class={['product-details__inner', so_o?.container]}>
 		<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 		{#if shop.product}
-			<div class="product-details__columns">
+			<div class={['product-details__columns', so_o?.columns]}>
 				<div class="product-details__column">
 					{#if variant_content === 'built-in'}<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />{:else}{@render slot_gallery?.()}{/if}
 				</div>
-				<div class="product-details__column">
+				<div class={['product-details__column', so_o?.details]}>
 					{#if showVendor && has(shop.product.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
 					<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{shop.product.title}</svelte:element>
 					{#if variant_content !== 'blocks'}
@@ -71,6 +71,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
 	.product-details:where(.product-details--tone-muted) {
 		background: var(--so-color-surface-alt);

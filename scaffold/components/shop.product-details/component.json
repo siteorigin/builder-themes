@@ -138,7 +138,22 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"columns": {
+			"nodeId": "columns",
+			"label": "Columns",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"gallery": {
@@ -162,7 +177,16 @@
 			"label": "Thumbnail",
 			"styleControls": [
 				"border",
-				"radius"
+				"radius",
+				"width",
+				"height"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Details column",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"title": {
@@ -170,7 +194,8 @@
 			"label": "Title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"vendor": {
@@ -206,7 +231,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"purchase": {
@@ -226,7 +252,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"description": {

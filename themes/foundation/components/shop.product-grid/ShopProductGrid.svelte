@@ -44,7 +44,7 @@
 </script>
 
 <section class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="product-grid__inner">
+	<div class={['product-grid__inner', so_o?.container]}>
 		{#if has(heading) || has(lead)}
 			<div class="product-grid__intro">
 				{#if has(heading)}<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
@@ -77,6 +77,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
 	.product-grid:where(.product-grid--tone-muted) {
 		background: var(--so-color-surface-alt);

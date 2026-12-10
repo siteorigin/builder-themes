@@ -33,8 +33,8 @@
 </script>
 
 <figure class={['embed-block', `embed-block--tone-${variant_tone}`, empty && `embed-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<EmbedFrame {url} {title} {size} {height} {clickToLoad} />
-	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class="embed-block__caption">{caption}</figcaption>{/if}
+	<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={so_o?.frame} />
+	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['embed-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
 
 <style>

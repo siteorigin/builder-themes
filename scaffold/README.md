@@ -12,9 +12,10 @@ Each template is Foundation's component **contract** with a **plain rendering**:
   component's job rather than of Foundation's design.
 - `<Name>.svelte`: the contract rendered plainly. Semantic markup in document order, every property shown, every part
   on its element, every option a modifier class on the root, the behaviour the contract needs (tabs, a disclosure, the
-  forms' services, the store, search, the header's menu) and nothing else: no wrappers for a layout, no picture-frame
-  or motion of its own, and no styles but the grounds its tone options paint (below). What must stay out of sight,
-  such as the forms' trap field, uses the core `so-visually-hidden`. The theme's base stylesheet still draws the core
+  forms' services, the store, search, the header's menu) and nothing else: no wrapper that is only Foundation's design
+  (the elements its parts name, such as a container, an intro or a button row, stay), no picture-frame or motion of
+  its own, and no styles but the grounds its tone options paint (below). What must stay out of sight, such as the
+  forms' trap field, uses the core `so-visually-hidden`. The theme's base stylesheet still draws the core
   classes (buttons, links, rich text, images, forms, the header's hooks), so the page reads, but it carries none of
   Foundation's design.
 - `fixtures.json`: review cases with neutral sample text (long copy, one item, a full list, empty values), so

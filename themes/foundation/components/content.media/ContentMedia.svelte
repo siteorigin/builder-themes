@@ -38,7 +38,7 @@
 	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="media__inner">
+	<div class={['media__inner', so_o?.container]}>
 		<div class={['media__content', so_o?.content]}>
 			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
 			{#if has(heading)}
@@ -56,7 +56,7 @@
 				</ul>
 			{/if}
 			{#if has(actionLabel) || has(linkLabel)}
-				<div class="media__actions">
+				<div class={['media__actions', so_o?.actions]}>
 					{#if has(actionLabel)}
 						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
 					{/if}
@@ -76,6 +76,8 @@
 	.media {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -87,6 +89,8 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The Container part: its row gap spaces the copy and the picture stacked; from tablet up its column gap is the site
+	   grid's gutter. */
 	.media__inner {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);

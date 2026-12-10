@@ -31,9 +31,7 @@
 			"label": "Columns",
 			"styleControls": [
 				"maxWidth",
-				"gap",
 				"rowGap",
-				"columnGap",
 				"align"
 			]
 		},

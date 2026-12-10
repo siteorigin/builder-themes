@@ -40,12 +40,12 @@
 <figure class={['audio-block', `audio-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(title) || has(artist)}
 		<figcaption class="audio-block__caption">
-			{#if has(title)}<p data-so-text={so_text?.('title')} class="audio-block__title">{title}</p>{/if}
+			{#if has(title)}<p data-so-text={so_text?.('title')} class={['audio-block__title', so_o?.title]}>{title}</p>{/if}
 			{#if has(artist)}<p data-so-text={so_text?.('artist')} class="audio-block__artist">{artist}</p>{/if}
 		</figcaption>
 	{/if}
 	{#if src}
-		<audio class="audio-block__player" controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
+		<audio class={['audio-block__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
 	{/if}
 	{#if has(transcript)}
 		<details class="audio-block__transcript">

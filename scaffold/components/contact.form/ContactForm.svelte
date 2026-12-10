@@ -445,7 +445,7 @@
 {/snippet}
 
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="so-form__inner">
+	<div class={['so-form__inner', so_o?.container]}>
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 		<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
 		{#if has(heading)}
@@ -459,7 +459,7 @@
 		{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 		<form
-			class="so-form__form"
+			class={['so-form__form', so_o?.form]}
 			method="POST"
 			action={nativeAction}
 			enctype={sendsFiles ? 'multipart/form-data' : undefined}

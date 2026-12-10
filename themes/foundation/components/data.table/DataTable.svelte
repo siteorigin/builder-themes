@@ -34,24 +34,24 @@
 </script>
 
 <section class={['so-table', 'so-section', `so-table--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="so-table__inner">
+	<div class={['so-table__inner', so_o?.container]}>
 		{#if eyebrow || headingText || lead}
-			<div class="so-table__intro">
+			<div class={['so-table__intro', so_o?.intro]}>
 				{#if eyebrow}<p data-so-text={so_text?.('eyebrow')} class="so-table__eyebrow">{eyebrow}</p>{/if}
 				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if headingText}
-					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class="so-table__heading">{heading}</h1>
-					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class="so-table__heading">{heading}</h3>
-					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class="so-table__heading">{heading}</h4>
-					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class="so-table__heading">{heading}</h5>
-					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class="so-table__heading">{heading}</h6>
-					{:else}<h2 data-so-text={so_text?.('heading')} class="so-table__heading">{heading}</h2>
+					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h1>
+					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h3>
+					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h4>
+					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h5>
+					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h6>
+					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h2>
 					{/if}
 				{/if}
-				{#if lead}<p data-so-text={so_text?.('lead')} class="so-table__lead">{lead}</p>{/if}
+				{#if lead}<p data-so-text={so_text?.('lead')} class={['so-table__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<SoTable {table} {caption} label={headingText} {rowHeaders} />
+		<SoTable {table} {caption} label={headingText} {rowHeaders} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
 	</div>
 </section>
 
@@ -64,6 +64,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A placement's min height leaves room above and below: the content sits in the middle of it. */
+		align-content: center;
 	}
 	.so-table:where(.so-table--tone-muted) {
 		background: var(--so-color-surface-alt);

@@ -179,7 +179,16 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
 			]
 		},
 		"heading": {
@@ -188,7 +197,8 @@
 			"styleControls": [
 				"textStyle",
 				"color",
-				"textAlign"
+				"textAlign",
+				"maxWidth"
 			]
 		},
 		"row": {
@@ -198,6 +208,15 @@
 				"gap",
 				"justify"
 			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
+			],
+			"list": "logos"
 		},
 		"wordmark": {
 			"nodeId": "wordmark",

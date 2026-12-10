@@ -26,9 +26,9 @@
 	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="text__inner">
+	<div class={['text__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading)}
-			<div class="text__intro">
+			<div class={['text__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="text__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -43,6 +43,8 @@
 	.text {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}

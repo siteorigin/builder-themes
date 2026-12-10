@@ -31,7 +31,7 @@
 </script>
 
 <section class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="collection-grid__inner">
+	<div class={['collection-grid__inner', so_o?.container]}>
 		{#if has(heading) || has(lead)}
 			<div class="collection-grid__intro">
 				{#if has(heading)}<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['collection-grid__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
@@ -59,6 +59,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
 	.collection-grid:where(.collection-grid--tone-muted) {
 		background: var(--so-color-surface-alt);

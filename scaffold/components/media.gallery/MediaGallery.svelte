@@ -31,37 +31,44 @@
 
 	const uid = $props.id();
 	const settle = $derived(imageEntrance === 'settle');
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
 <section
 	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="gallery__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class="gallery__heading">{heading}</svelte:element>
-	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="gallery__lead">{lead}</p>{/if}
-	{#if has(images)}
-		<ul class={['gallery__grid', so_o?.grid]}>
-			{#each images as item (item.id)}
-				<li class="gallery__item">
-					<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
-						<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
-							<SoImage
-								image={item.action === 'image' ? thumbnail(item.image) : item.image}
-								sizes="auto, 100vw"
-								class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
-								data-appear={settle ? 'settle' : undefined}
-								data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
-							/>
-							{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
-						</figure>
-					</SoAction>
-				</li>
-			{/each}
-		</ul>
-	{/if}
+	<div class={['gallery__inner', so_o?.container]}>
+		{#if hasIntro}
+			<div class={['gallery__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="gallery__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['gallery__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if has(images)}
+			<ul class={['gallery__grid', so_o?.grid]}>
+				{#each images as item (item.id)}
+					<li class="gallery__item">
+						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
+							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
+								<SoImage
+									image={item.action === 'image' ? thumbnail(item.image) : item.image}
+									sizes="auto, 100vw"
+									class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
+									data-appear={settle ? 'settle' : undefined}
+									data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
+								/>
+								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+							</figure>
+						</SoAction>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
 </section>
 
 <style>

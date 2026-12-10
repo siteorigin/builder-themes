@@ -41,14 +41,14 @@
 </script>
 
 <section class={['tabs', 'so-section', `tabs--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="tabs__inner">
+	<div class={['tabs__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="tabs__intro">
+			<div class={['tabs__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="tabs__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['tabs__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="tabs__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['tabs__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		<div class="tabs__showcase">
@@ -90,8 +90,8 @@
 							{/if}
 						</div>
 						{#if has(tab.image)}
-							<figure class="tabs__frame">
-								<SoImage image={tab.image} eager={so_eager} sizes="(min-width: 1280px) 654px, (min-width: 768px) 50vw, 100vw" class="tabs__image" />
+							<figure class={['tabs__frame', so_o?.frame]}>
+								<SoImage image={tab.image} eager={so_eager} sizes="(min-width: 1280px) 654px, (min-width: 768px) 50vw, 100vw" class={['tabs__image', so_o?.image]} />
 							</figure>
 						{/if}
 					</div>
@@ -105,6 +105,8 @@
 	.tabs {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}

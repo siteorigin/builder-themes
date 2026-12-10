@@ -121,7 +121,23 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy",
+			"styleControls": [
+				"maxWidth",
+				"gap"
 			]
 		},
 		"eyebrow": {
@@ -137,7 +153,8 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"lead": {
@@ -145,7 +162,8 @@
 			"label": "Description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},

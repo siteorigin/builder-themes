@@ -223,7 +223,24 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
 			]
 		},
 		"heading": {
@@ -231,7 +248,31 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"layout": {
+			"nodeId": "layout",
+			"label": "Steps and picture",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Steps",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"step": {

@@ -28,6 +28,7 @@
 	// search engines. Nothing on Home, or where no page hands one down.
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
+	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead));
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
 	const textLang = visitorTextLang();
@@ -36,28 +37,34 @@
 </script>
 
 <section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	{#if steps.length}
-		<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
-		<nav class="intro__breadcrumb" aria-labelledby={nameId}>
-			<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
-			<ol class="intro__crumbs">
-				{#each steps as step, i (i)}
-					<li class="intro__crumb">
-						{#if i < steps.length - 1}
-							<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
-						{:else}
-							<span aria-current="page">{step.name}</span>
-						{/if}
-					</li>
-				{/each}
-			</ol>
-		</nav>
-	{/if}
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
-	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+	<div class={['intro__inner', so_o?.container]}>
+		{#if hasContent}
+			<div class={['intro__content', so_o?.content]}>
+				{#if steps.length}
+					<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
+					<nav class="intro__breadcrumb" aria-labelledby={nameId}>
+						<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
+						<ol class="intro__crumbs">
+							{#each steps as step, i (i)}
+								<li class="intro__crumb">
+									{#if i < steps.length - 1}
+										<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
+									{:else}
+										<span aria-current="page">{step.name}</span>
+									{/if}
+								</li>
+							{/each}
+						</ol>
+					</nav>
+				{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+	</div>
 </section>
 
 <style>

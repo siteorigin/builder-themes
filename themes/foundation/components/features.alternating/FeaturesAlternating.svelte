@@ -45,19 +45,19 @@
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="alternating__inner">
+	<div class={['alternating__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="alternating__intro">
+			<div class={['alternating__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="alternating__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="alternating__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		<ul class={['alternating__rows', so_o?.rows]}>
 			{#each items as item (item.id)}
-				<li class={['alternating__row', item.side === 'start' && 'alternating__row--frame-start']}>
+				<li class={['alternating__row', item.side === 'start' && 'alternating__row--frame-start', so_o?.row, so_oi?.[item.id]?.row]}>
 					<div class="alternating__copy">
 						{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
@@ -86,6 +86,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
 	.alternating:where(.alternating--tone-muted) {
 		background: var(--so-color-surface-alt);

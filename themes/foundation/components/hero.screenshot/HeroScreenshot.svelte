@@ -112,6 +112,8 @@
 		--hero-copy-span: 5;
 		padding-block: clamp(4.5rem, 3rem + 5vw, 8rem);
 		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -136,7 +138,7 @@
 	}
 
 	/* The Container part: the introduction over the screenshot, a column on a phone, where a column span means
-	   nothing. */
+	   nothing. Its row gap spaces them stacked at every size; from tablet up its column gap is the site grid's gutter. */
 	.hero__inner {
 		display: flex;
 		flex-direction: column;
@@ -146,13 +148,17 @@
 		margin-inline: auto;
 	}
 
-	/* The Introduction part: the title over the copy on a phone, side by side from desktop up; as wide as its place,
-	   whatever the container aligns, until a maximum width narrows it. */
+	/* The Introduction part: the title over the copy on a phone, side by side from desktop up (a grid gutter apart,
+	   so its row gap is the one to change); as wide as its place, whatever the container aligns, until a maximum width
+	   narrows it, centred in the centred layout. */
 	.hero__intro {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
 		width: 100%;
+	}
+	:where(.hero--layout-centered) .hero__intro {
+		margin-inline: auto;
 	}
 
 	.hero__title {

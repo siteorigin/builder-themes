@@ -304,7 +304,24 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
 			]
 		},
 		"heading": {
@@ -312,7 +329,17 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"rows": {
@@ -322,12 +349,21 @@
 				"gap"
 			]
 		},
+		"row": {
+			"nodeId": "row",
+			"label": "Row",
+			"styleControls": [
+				"rowGap"
+			],
+			"list": "items"
+		},
 		"rowTitle": {
 			"nodeId": "rowTitle",
 			"label": "Row title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "items"
 		},
@@ -336,7 +372,8 @@
 			"label": "Row text",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "items"
 		},
@@ -344,7 +381,8 @@
 			"nodeId": "rowImage",
 			"label": "Row image",
 			"styleControls": [
-				"objectPosition"
+				"objectPosition",
+				"aspectRatio"
 			],
 			"list": "items"
 		}

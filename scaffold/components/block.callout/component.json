@@ -161,7 +161,9 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"gap",
+				"maxWidth"
 			]
 		},
 		"icon": {
@@ -171,12 +173,20 @@
 				"color"
 			]
 		},
+		"content": {
+			"nodeId": "content",
+			"label": "Text and button",
+			"styleControls": [
+				"gap"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"text": {
@@ -184,12 +194,18 @@
 			"label": "Text",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Button"
+			"label": "Button",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
 		}
 	},
 	"variantAxes": {

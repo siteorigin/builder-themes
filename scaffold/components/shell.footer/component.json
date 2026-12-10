@@ -257,6 +257,28 @@
 				"color"
 			]
 		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"columns": {
+			"nodeId": "columns",
+			"label": "Columns",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
+			]
+		},
 		"brand": {
 			"nodeId": "brand",
 			"label": "Site name",

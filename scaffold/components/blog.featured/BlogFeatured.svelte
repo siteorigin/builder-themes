@@ -39,27 +39,31 @@
 	class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured-post__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
-	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="featured-post__lead">{lead}</p>{/if}
-	{#each entries as item (item.id)}
-		<article class={['featured-post__card', so_o?.card]}>
-			{#if has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['featured-post__image', so_o?.cardImage]} />{/if}
-			{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-			<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
-			{#if has(item.dateLabel) || has(item.byline)}
-				<p class={['featured-post__meta', so_o?.cardMeta]}>
-					{#if has(item.dateLabel)}
-						{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}
+	<div class={['featured-post__inner', so_o?.container]}>
+		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured-post__eyebrow">{eyebrow}</p>{/if}
+		{#if has(heading)}
+			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
+		{/if}
+		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['featured-post__lead', so_o?.lead]}>{lead}</p>{/if}
+		{#each entries as item (item.id)}
+			<article class={['featured-post__card', so_o?.card]}>
+				{#if has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['featured-post__image', so_o?.cardImage]} />{/if}
+				<div class={['featured-post__body', so_o?.cardBody]}>
+					{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+					<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
+					{#if has(item.dateLabel) || has(item.byline)}
+						<p class={['featured-post__meta', so_o?.cardMeta]}>
+							{#if has(item.dateLabel)}
+								{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}
+							{/if}
+							{#if has(item.byline)}<span>{item.byline}</span>{/if}
+						</p>
 					{/if}
-					{#if has(item.byline)}<span>{item.byline}</span>{/if}
-				</p>
-			{/if}
-			{#if has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-		</article>
-	{/each}
+					{#if has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+				</div>
+			</article>
+		{/each}
+	</div>
 </section>
 
 <style>

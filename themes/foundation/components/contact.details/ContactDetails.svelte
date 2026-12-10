@@ -41,27 +41,27 @@
 {#snippet value(copy)}{@const parts = emailParts(copy)}{#if parts}{#each parts as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{copy}{/if}{/snippet}
 
 <section class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="contact__inner">
+	<div class={['contact__inner', so_o?.container]}>
 		{#if hasIntro || has(actionLabel)}
-			<div class="contact__content">
+			<div class={['contact__content', so_o?.content]}>
 				{#if hasIntro}
-					<div class="contact__intro">
+					<div class={['contact__intro', so_o?.intro]}>
 						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="contact__eyebrow">{eyebrow}</p>{/if}
 						{#if has(heading)}
 							<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['contact__heading', so_o?.heading]}>{heading}</svelte:element>
 						{/if}
-						{#if has(lead)}<p data-so-text={so_text?.('lead')} class="contact__lead">{lead}</p>{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['contact__lead', so_o?.lead]}>{lead}</p>{/if}
 					</div>
 				{/if}
 				{#if has(actionLabel)}
-					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary">{actionLabel}</SoLink>
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={so_o?.action}>{actionLabel}</SoLink>
 				{/if}
 			</div>
 		{/if}
 		<ul class={['contact__list', so_o?.list]}>
 			{#each items as item (item.id)}
 				<li class={['contact__method', 'so-surface', so_o?.method, so_oi?.[item.id]?.method]}>
-					<div class="contact__icon"><SoIcon name={item.icon} /></div>
+					<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
 					<div class="contact__text">
 						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
 						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{@render value(item.value)}</SoLink>
@@ -78,6 +78,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
 	.contact:where(.contact--tone-muted) {
 		background: var(--so-color-surface-alt);

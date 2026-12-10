@@ -126,7 +126,7 @@
 	style:--logos-duration={moving ? duration : undefined}
 	style:--logos-seam={moving ? `${seam}px` : undefined}
 >
-	<div class="logos__inner">
+	<div class={['logos__inner', so_o?.container]}>
 		{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
 		{#if has(logos)}
 			<div class="logos__viewport" bind:this={viewport}>
@@ -135,7 +135,7 @@
 						{#each logos as logo (logo.id)}
 							<li class="logos__item">
 								{#if has(logo.logo)}
-									<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 120px, (min-width: 768px) 108px, 96px" class="logos__image" />
+									<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 120px, (min-width: 768px) 108px, 96px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
 								{:else}
 									<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
 								{/if}
@@ -147,7 +147,7 @@
 							{#each logos as logo (logo.id)}
 								<li class="logos__item">
 									{#if has(logo.logo)}
-										<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 120px, (min-width: 768px) 108px, 96px" class="logos__image" />
+										<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 120px, (min-width: 768px) 108px, 96px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
 									{:else}
 										<span class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
 									{/if}
@@ -178,6 +178,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
 	.logos:where(.logos--tone-muted) {
 		background: var(--so-color-surface-alt);

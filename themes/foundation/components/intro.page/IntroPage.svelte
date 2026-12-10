@@ -35,8 +35,8 @@
 </script>
 
 <section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="intro__inner">
-		<div class="intro__content">
+	<div class={['intro__inner', so_o?.container]}>
+		<div class={['intro__content', so_o?.content]}>
 			{#if steps.length}
 				<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
 				<nav class="intro__breadcrumb" aria-labelledby={nameId}>
@@ -67,6 +67,8 @@
 	.intro {
 		padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
 		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}

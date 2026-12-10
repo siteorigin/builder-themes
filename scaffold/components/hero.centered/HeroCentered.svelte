@@ -28,6 +28,9 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note));
 </script>
 
 <section
@@ -36,27 +39,31 @@
 >
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
 	<div class={['hero__container', so_o?.container]}>
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-		{#if has(heading)}
-			<svelte:element
-				this={headingLevel}
-				data-so-text={so_text?.('heading')}
-				data-appear={headingEntrance === 'words' ? 'words' : undefined}
-				class={['hero__heading', so_o?.heading]}
-			>{heading}</svelte:element>
-		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-		{#if has(primaryLabel) || has(secondaryLabel)}
-			<div class={['hero__actions', so_o?.actions]}>
-				{#if has(primaryLabel)}
-					<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+		{#if hasContent}
+			<div class={['hero__content', so_o?.content]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element
+						this={headingLevel}
+						data-so-text={so_text?.('heading')}
+						data-appear={headingEntrance === 'words' ? 'words' : undefined}
+						class={['hero__heading', so_o?.heading]}
+					>{heading}</svelte:element>
 				{/if}
-				{#if has(secondaryLabel)}
-					<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if hasActions}
+					<div class={['hero__actions', so_o?.actions]}>
+						{#if has(primaryLabel)}
+							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+						{/if}
+						{#if has(secondaryLabel)}
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+						{/if}
+					</div>
 				{/if}
+				{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
 			</div>
 		{/if}
-		{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
 	</div>
 </section>
 

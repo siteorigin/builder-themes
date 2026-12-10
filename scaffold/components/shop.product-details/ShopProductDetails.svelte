@@ -58,23 +58,31 @@
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-	{#if shop.product}
-		{#if variant_content === 'built-in'}
-			<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />
-		{:else}
-			{@render slot_gallery?.()}
+	<div class={['product-details__inner', so_o?.container]}>
+		<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+		{#if shop.product}
+			<div class={['product-details__columns', so_o?.columns]}>
+				<div class="product-details__column">
+					{#if variant_content === 'built-in'}
+						<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />
+					{:else}
+						{@render slot_gallery?.()}
+					{/if}
+				</div>
+				<div class={['product-details__column', so_o?.details]}>
+					{#if showVendor && has(shop.product.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
+					<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{shop.product.title}</svelte:element>
+					{#if variant_content !== 'blocks'}
+						<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={so_o?.price} />
+						<ShopOptions presentation={optionStyle} rootClass={so_o?.options} optionClass={so_o?.option} />
+						<ShopPurchase {showQuantity} {buttonLabel} rootClass={so_o?.purchase} buttonClass={so_o?.button} />
+					{/if}
+					{@render slot_details?.()}
+					{#if showDescription}<ShopDescription class={so_o?.description} />{/if}
+				</div>
+			</div>
 		{/if}
-		{#if showVendor && has(shop.product.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
-		<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{shop.product.title}</svelte:element>
-		{#if variant_content !== 'blocks'}
-			<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={so_o?.price} />
-			<ShopOptions presentation={optionStyle} rootClass={so_o?.options} optionClass={so_o?.option} />
-			<ShopPurchase {showQuantity} {buttonLabel} rootClass={so_o?.purchase} buttonClass={so_o?.button} />
-		{/if}
-		{@render slot_details?.()}
-		{#if showDescription}<ShopDescription class={so_o?.description} />{/if}
-	{/if}
+	</div>
 </section>
 
 <style>

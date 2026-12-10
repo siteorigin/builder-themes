@@ -29,18 +29,25 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
 <section
 	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="map-section__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class="map-section__heading">{heading}</svelte:element>
-	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="map-section__lead">{lead}</p>{/if}
-	<MapFrame {provider} {address} {latitude} {longitude} {title} class="map-section__map" />
+	<div class={['map-section__inner', so_o?.container]}>
+		{#if hasIntro}
+			<div class={['map-section__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="map-section__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+		<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
+	</div>
 </section>
 
 <style>

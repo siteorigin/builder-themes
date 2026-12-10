@@ -267,7 +267,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"color"
+				"color",
+				"minHeight"
 			]
 		},
 		"container": {
@@ -275,7 +276,7 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap",
+				"rowGap",
 				"align"
 			]
 		},
@@ -284,7 +285,7 @@
 			"label": "Introduction",
 			"styleControls": [
 				"maxWidth",
-				"gap",
+				"rowGap",
 				"align",
 				"columnSpan"
 			]

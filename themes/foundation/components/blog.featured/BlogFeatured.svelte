@@ -32,14 +32,14 @@
 </script>
 
 <section class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="featured-post__inner">
+	<div class={['featured-post__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class="featured-post__intro">
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured-post__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="featured-post__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['featured-post__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		{#each entries as item (item.id)}
@@ -47,7 +47,7 @@
 				{#if has(item.image)}
 					<SoImage image={item.image} sizes={variant_layout === 'image-left' ? '(min-width: 1280px) 584px, (min-width: 768px) 45vw, 100vw' : '(min-width: 1280px) 1200px, 100vw'} class={['featured-post__image', so_o?.cardImage]} />
 				{/if}
-				<div class="featured-post__body">
+				<div class={['featured-post__body', so_o?.cardBody]}>
 					{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
 					<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>
 					{#if has(item.dateLabel) || has(item.byline)}
@@ -71,6 +71,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
 	.featured-post:where(.featured-post--tone-muted) {
 		background: var(--so-color-surface-alt);

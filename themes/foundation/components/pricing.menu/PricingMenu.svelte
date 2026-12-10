@@ -54,14 +54,14 @@
 	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="menu__inner">
+	<div class={['menu__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="menu__intro">
+			<div class={['menu__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="menu__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['menu__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="menu__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['menu__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(groups)}
@@ -82,7 +82,7 @@
 											<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>
 										{/if}
 									</div>
-									{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="menu__description">{item.description}</p>{/if}
+									{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
 									{#if has(badges(item.tags))}
 										<ul class="menu__badges">
 											{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
@@ -95,7 +95,7 @@
 				{/each}
 			</div>
 		{/if}
-		{#if has(note)}<p data-so-text={so_text?.('note')} class="menu__note">{note}</p>{/if}
+		{#if has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
 	</div>
 </section>
 
@@ -105,6 +105,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
 	.menu:where(.menu--tone-muted) {
 		background: var(--so-color-surface-alt);

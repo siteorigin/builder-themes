@@ -37,7 +37,13 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline",
+				"paddingInline"
+			]
+		},
+		"filters": {
+			"nodeId": "filters",
+			"label": "Filter groups",
+			"styleControls": [
 				"gap"
 			]
 		},
@@ -61,7 +67,8 @@
 			"label": "Filter value",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"minHeight"
 			]
 		},
 		"sort": {
@@ -82,7 +89,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	}

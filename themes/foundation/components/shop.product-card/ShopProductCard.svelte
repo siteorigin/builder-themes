@@ -30,7 +30,7 @@
 </script>
 
 <section class={['product-feature', 'so-section', `product-feature--tone-${variant_tone}`, `product-feature--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="product-feature__inner">
+	<div class={['product-feature__inner', so_o?.container]}>
 		<ShopNote status={card.status} sampled={card.unreached} retry={card.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 		{#if card.value}
 			<div class="product-feature__card"><ShopCard product={card.value} heading={headingLevel} featured={variant_layout === 'featured'} sample={card.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} /></div>
@@ -44,6 +44,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
 	.product-feature:where(.product-feature--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -60,8 +62,8 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
-	:where(.product-feature--layout-card) .product-feature__card {
-		width: 100%;
+	/* The card's measure is on the card itself, so a width the owner gives the card takes its place. */
+	:where(.product-feature--layout-card .product-feature__card) :global(.shop-card) {
 		max-width: 22rem;
 	}
 </style>

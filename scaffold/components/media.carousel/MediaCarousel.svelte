@@ -29,31 +29,38 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
 <section
 	class={['carousel', 'so-section', `carousel--tone-${variant_tone}`, `carousel--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="carousel__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['carousel__heading', so_o?.heading]}>{heading}</svelte:element>
-	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="carousel__lead">{lead}</p>{/if}
-	{#if has(slides)}
-		<SoCarousel class="carousel__track" aria-label={has(heading) ? heading : undefined}>
-			{#each slides as item (item.id)}
-				<li class="carousel__slide">
-					<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
-						<figure class="carousel__figure">
-							<SoImage image={item.image} fallbackAlt="Slide" sizes="auto, 100vw" class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
-							{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
-						</figure>
-					</SoLink>
-				</li>
-			{/each}
-		</SoCarousel>
-	{/if}
+	<div class={['carousel__inner', so_o?.container]}>
+		{#if hasIntro}
+			<div class={['carousel__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="carousel__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['carousel__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['carousel__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if has(slides)}
+			<SoCarousel class="carousel__track" aria-label={has(heading) ? heading : undefined}>
+				{#each slides as item (item.id)}
+					<li class="carousel__slide">
+						<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
+							<figure class="carousel__figure">
+								<SoImage image={item.image} fallbackAlt="Slide" sizes="auto, 100vw" class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
+								{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+							</figure>
+						</SoLink>
+					</li>
+				{/each}
+			</SoCarousel>
+		{/if}
+	</div>
 </section>
 
 <style>

@@ -68,14 +68,14 @@
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
 >
-	<div class="posts__inner">
+	<div class={['posts__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class="posts__intro">
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="posts__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if entries.length > 0}
@@ -100,7 +100,7 @@
 									<SoImage image={item.image} sizes={sizes(first)} class={['posts__image', so_o?.cardImage]} />
 								</div>
 							{/if}
-							<div class="posts__body">
+							<div class={['posts__body', so_o?.cardBody]}>
 								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
 								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>
 								{#if (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
@@ -128,6 +128,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
 	.posts:where(.posts--tone-muted) {
 		background: var(--so-color-surface-alt);

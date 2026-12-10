@@ -275,7 +275,16 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
 			]
 		},
 		"content": {
@@ -291,7 +300,8 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"body": {
@@ -299,7 +309,8 @@
 			"label": "Text",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"points": {
@@ -308,7 +319,8 @@
 			"styleControls": [
 				"gap",
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"mark": {
@@ -318,6 +330,13 @@
 				"color"
 			],
 			"list": "points"
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Buttons",
+			"styleControls": [
+				"gap"
+			]
 		},
 		"frame": {
 			"nodeId": "frame",
@@ -343,11 +362,34 @@
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Button"
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
 		},
 		"link": {
 			"nodeId": "link",
-			"label": "Text link"
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {

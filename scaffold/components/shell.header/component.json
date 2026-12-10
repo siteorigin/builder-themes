@@ -199,6 +199,23 @@
 				"hidden"
 			]
 		},
+		"container": {
+			"nodeId": "container",
+			"label": "Header row",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
+			]
+		},
 		"brand": {
 			"nodeId": "brand",
 			"label": "Site name",
@@ -223,7 +240,9 @@
 				"textTransform",
 				"letterSpacing",
 				"color",
-				"background"
+				"background",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"linkCurrent": {
@@ -246,7 +265,10 @@
 				"textTransform",
 				"letterSpacing",
 				"color",
-				"background"
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	}

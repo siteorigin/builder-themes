@@ -48,6 +48,8 @@
 	.split {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the columns centres them in the band; with none set, this does nothing. */
+		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -59,6 +61,8 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The Container part: its row gap spaces the columns stacked on a phone; from tablet up its column gap is the site
+	   grid's gutter. */
 	.split__inner {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);

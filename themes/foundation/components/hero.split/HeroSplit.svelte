@@ -93,6 +93,8 @@
 		--hero-media-span: 7;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -116,7 +118,8 @@
 		--hero-media-span: 8;
 	}
 
-	/* The Container part: the copy and the picture, a column on a phone, where a column span means nothing. */
+	/* The Container part: the copy and the picture, a column on a phone, where a column span means nothing. Its row gap
+	   spaces them stacked at every size; from tablet up its column gap is the site grid's gutter. */
 	.hero__inner {
 		display: flex;
 		flex-direction: column;
