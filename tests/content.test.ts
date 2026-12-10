@@ -561,6 +561,23 @@ describe("Broadsheet's section tabs", () => {
   });
 });
 
+describe("Broadsheet's lists that open", () => {
+  const read = (file: string) => readFileSync(`themes/broadsheet/components/${file}`, 'utf8').split('<style>') as [string, string];
+  it('number no step, and repeat its title under no picture (REVIEW.md D34)', () => {
+    const [markup, styles] = read('content.steps-media/ContentStepsMedia.svelte');
+    expect(markup).not.toContain('<figcaption');
+    expect(styles).not.toContain('counter(');
+  });
+  it.each([
+    ['content.steps-media', 'content.steps-media/ContentStepsMedia.svelte', /tour__(chevron|trigger|title)/],
+    ['faq.list', 'faq.list/FaqList.svelte', /faq__(mark|toggle-icon|question)/]
+  ])("keep %s's icon in its title's colour (REVIEW.md D34)", (_, file, part) => {
+    const rules = [...read(file)[1].matchAll(/([^{}]*)\{([^{}]*)\}/g)].filter(([, selector]) => part.test(selector!) && !selector!.includes(':hover'));
+    expect(rules.length).toBeGreaterThan(0);
+    for (const [, , body] of rules) expect(body).not.toMatch(/(^|\s)color: (?!inherit)/);
+  });
+});
+
 describe("Broadsheet's red links", () => {
   // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
   const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';

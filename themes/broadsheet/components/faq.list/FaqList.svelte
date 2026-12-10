@@ -9,7 +9,7 @@
 	 *
 	 * Each row is a native disclosure (`details` and `summary`), so it opens with the keyboard and reads correctly
 	 * without any script; the "Q" (a row number when the rows are not offered as questions) is drawn with an empty alternative, so a screen reader hears only the question. A small
-	 * plus at the question's end turns to a cross while it is open. Printed, every answer is on the sheet. Whether the
+	 * plus at the question's end, in the question's own colour (REVIEW.md D34), turns to a cross while it is open. Printed, every answer is on the sheet. Whether the
 	 * rows are offered to search engines as questions and answers (`structuredData`) is the placement's choice, which
 	 * the Builder reads from it: the markup is the same either way.
 	 */
@@ -199,20 +199,18 @@
 		padding-inline-start: var(--so-space-md);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
-		color: var(--so-color-muted);
-	}
-	:where(.faq--tone-inverse) .faq__mark {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 	:where(.faq__mark) :global(.faq__toggle-icon) {
 		font-size: var(--so-text-small-size);
 	}
-	/* Under the pointer the question turns the brand's red, as a plain link does. */
+	/* Under the pointer the question and its plus turn the brand's red, as a plain link does. */
 	@media (hover: hover) {
-		.faq__question:where(.faq__summary:hover *) {
+		.faq__question:where(.faq__summary:hover *),
+		.faq__mark:where(.faq__summary:hover *) {
 			color: var(--so-color-brand);
 		}
-		.faq__question:where(.faq--tone-inverse .faq__summary:hover *) {
+		.faq__question:where(.faq--tone-inverse .faq__summary:hover *),
+		.faq__mark:where(.faq--tone-inverse .faq__summary:hover *) {
 			color: var(--so-color-accent);
 		}
 	}

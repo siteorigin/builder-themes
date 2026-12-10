@@ -52,7 +52,7 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
 - **Surfaces:** space first, then vertical rules. A vertical column rule (one pixel, ink at 20 per cent) parts two
   columns of running text; that is the theme's signature boundary, and it appears only where text sits beside text.
   Horizontal rules are rare and always hairlines: one under the masthead's navigation, one under a table's head, one
-  between rows of a compact index that has no standfirsts. Space separates everything else. No heavy rules, no
+  between rows of a compact index that has no standfirsts, one between steps that open (`REVIEW.md` D34). Space separates everything else. No heavy rules, no
   cards, no tinted boxes. The desktop dropdown is the one floating surface and carries the one faint layered shadow;
   the phone menu is opaque and in flow.
 - **Alignment and rhythm:** a newspaper front: the masthead, the hero, a section front and each section's one-line
@@ -131,8 +131,9 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   Foundation's are an asymmetric bento with a picture in the large cell, cards with pinned links, and rows alternating
   picture sides in framed, unequal columns.
 - `content`: the article. `content.text` is a long-form column on the reading measure with a drop cap on the first
-  paragraph; a quote in the text stays in the column, and nothing moves into the margin (`REVIEW.md` D15). `content.steps` and `content.steps-media` hang large numerals in a start
-  margin beside each step's paragraph, like numbered notes. `content.media` gives the figure a wide row with its
+  paragraph; a quote in the text stays in the column, and nothing moves into the margin (`REVIEW.md` D15). `content.steps` hangs large numerals in a start
+  margin beside each step's paragraph, like numbered notes. `content.steps-media` is a list of titles that open, parted
+  by hairlines, with no numbers, under its opening in one column beside a large picture (`REVIEW.md` D34). `content.media` gives the figure a wide row with its
   caption and source in a narrow rail beside it, then the copy on the reading measure below. `content.pages` is a
   contents list: entry titles in rows with the section name in small caps at the start, on the heading's own edge
   (`REVIEW.md` D23). Foundation's steps are joined

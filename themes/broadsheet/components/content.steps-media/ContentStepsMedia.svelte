@@ -1,21 +1,21 @@
 <script>
 	/**
-	 * Broadsheet's numbered notes with plates: after the kicker, headline and italic standfirst, the steps are a list of
-	 * notes, each hanging its numeral, large in the headline face, in a start margin beside its title. At most one is
-	 * open, the first until the visitor chooses another or closes it with its own button. Once the page's script runs,
-	 * its title is a button the width of the notes' reading lane, with a chevron at the lane's end that turns as it
-	 * opens, that opens its paragraph and shows its picture, and its numeral turns the masthead red. A step whose title is empty is named by its place ("2 of
-	 * 4"); a step with nothing to open is a plain note, with no button. Until the script runs every title is a plain
-	 * label, with no chevron. The picture is a plate at 3:2 with the step's number and title as its caption. From desktop
-	 * the notes and the plates sit side by side (the plates first with Picture first); below that, the plates follow the
-	 * notes, or lead them.
+	 * Broadsheet's steps with pictures: the kicker, headline and italic standfirst, then the steps as a list of titles
+	 * that open, in order, parted by hairlines and with no numbers (REVIEW.md D34). At most one is open, the first until
+	 * the visitor chooses another or closes it with its own button. Once the page's script runs, its title is a button
+	 * the width of the steps' lane that opens its paragraph and shows its picture, with a chevron at the lane's end, in
+	 * the title's own colour, that turns as it opens. A step whose title is empty is named by its place ("2 of 4"); a
+	 * step with nothing to open is a plain title, with no button. Until the script runs every title is a plain label,
+	 * with no chevron. The picture is a plate at 3:2, with no caption: the open step already names it. From desktop the
+	 * opening stands over the steps in one column, on their start edge, and the plate beside both, level with the opening
+	 * (the plate first with Picture first); below that, the plates follow the steps, or lead them.
 	 *
 	 * Until the page's script runs, nothing is closed: every step shows its paragraph and every plate shows, one under
-	 * another, and no numeral is marked open. Once it runs, the closed steps take so-state-off rather than leaving the
+	 * another. Once it runs, the closed steps take so-state-off rather than leaving the
 	 * page, so they still print, and the plates share one cell. On a stacked screen, while the open step has no
 	 * picture, the plates' row goes too. With no picture in any step, from desktop the kicker, headline and standfirst
-	 * take a start rail and the notes a reading lane beside it. Published, or in Preview, a step's empty plate never shows, and with
-	 * no picture in any step the plate column goes and the notes keep one reading column. While some step has a
+	 * take a start rail and the steps a reading lane beside it. Published, or in Preview, a step's empty plate never shows, and with
+	 * no picture in any step the plate column goes and the steps keep one reading column. While some step has a
 	 * picture the columns stay put whichever step is open, the plate column simply empty for a step without one. The
 	 * editor keeps the empty plates so pictures can be added.
 	 */
@@ -99,11 +99,10 @@
 
 {#snippet pictures()}
 	<div class="tour__plates">
-		{#each steps as step, index (step.id)}
-			<figure class={['tour__figure', !so_editing && !has(step.image) && 'tour__figure--empty', ready && open !== step.id && 'so-state-off']} id={pictureId(step)}>
+		{#each steps as step (step.id)}
+			<div class={['tour__figure', !so_editing && !has(step.image) && 'tour__figure--empty', ready && open !== step.id && 'so-state-off']} id={pictureId(step)}>
 				<SoImage image={step.image} sizes="auto, (min-width: 1024px) 60vw, 100vw" class={['tour__picture', so_o?.picture]} />
-				<figcaption class="tour__caption"><span class="tour__caption-number">{index + 1}</span> {step.title}</figcaption>
-			</figure>
+			</div>
 		{/each}
 	</div>
 {/snippet}
@@ -220,57 +219,34 @@
 		margin-block-start: 0;
 	}
 
-	/* The notes: a numeral hung in the start column of each, counted by the list, on a lane no wider than the reading
-	 * measure, which the buttons and their paragraphs share. */
+	/* The steps: titles parted by hairlines, on a lane no wider than the reading measure, which the buttons and their
+	 * paragraphs share. The lane's two ends carry no line (REVIEW.md D9, D34). */
 	.tour__steps {
-		counter-reset: tour-step;
 		display: grid;
 		max-inline-size: var(--so-container-reading);
-		row-gap: var(--so-space-lg);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 	.tour__step {
-		counter-increment: tour-step;
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
-		column-gap: var(--so-space-sm);
-		align-items: start;
 		min-width: 0;
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 	}
-	.tour__step::before {
-		content: counter(tour-step);
-		grid-row: 1 / span 2;
-		min-inline-size: 1ch;
-		font-family: var(--so-text-stat-family);
-		font-size: min(var(--so-text-stat-size), calc(2 * var(--so-text-h3-size)));
-		line-height: 0.8;
-		font-weight: var(--so-text-stat-weight);
-		letter-spacing: var(--so-text-stat-tracking);
-		text-transform: var(--so-text-stat-transform, none);
-		font-variant-numeric: lining-nums tabular-nums;
-		text-align: end;
-		color: var(--so-color-muted);
+	.tour__step:where(:first-child) {
+		padding-block-start: 0;
 	}
-	:where(.tour--tone-inverse) .tour__step::before {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
-	}
-	/* The open note's numeral is the active one, in the masthead red (the lighter accent on the dark ground). */
-	.tour__step:where(.tour__step--open)::before {
-		color: var(--so-color-brand);
-	}
-	.tour__step:where(.tour--tone-inverse .tour__step--open)::before {
-		color: var(--so-color-accent);
+	.tour__step:where(:last-child) {
+		padding-block-end: 0;
+		border-block-end: 0;
 	}
 
 	/*
-	 * The title: the headline face, quiet until its note is open. Once the script runs it is the note's button, the
-	 * whole width of the lane, its chevron at the lane's end.
+	 * The title: the headline face in the section's ink, open or closed. Once the script runs it is the step's button,
+	 * the whole width of the lane, its chevron at the lane's end.
 	 */
 	:where(.tour__step) :global(.tour__title) {
 		margin: 0;
-		grid-column: 2;
 		min-block-size: 24px;
 		text-align: start;
 		font-family: var(--so-text-h3-family);
@@ -282,33 +258,22 @@
 		color: inherit;
 		text-wrap: pretty;
 	}
-	/* A closed step's button is quiet; a plain label, and the open step's button, take the section's ink. */
 	:where(.tour__step) :global(.tour__trigger) {
-		color: var(--so-color-muted);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--so-space-sm);
 		inline-size: 100%;
 	}
-	/* The chevron: small and quiet at the lane's end, pointing down while its note is closed and up once it is open. */
+	/* The chevron: the title's own colour, under the pointer too, pointing down while its step is closed and up once it
+	 * is open (REVIEW.md D34). */
 	:where(.tour__step) :global(.tour__chevron) {
 		flex: none;
-		inline-size: 0.75em;
-		block-size: 0.75em;
-		color: var(--so-color-muted);
-	}
-	:where(.tour--tone-inverse .tour__step) :global(.tour__chevron) {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		inline-size: 0.85em;
+		block-size: 0.85em;
 	}
 	:where(.tour__step) :global(.tour__chevron:where([aria-expanded='true'] *)) {
 		transform: rotate(180deg);
-	}
-	:where(.tour--tone-inverse .tour__step) :global(.tour__trigger) {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
-	}
-	:where(.tour__step--open) :global(.tour__title) {
-		color: inherit;
 	}
 	@media (hover: hover) {
 		:where(.tour__step) :global(.tour__trigger:where(:hover)) {
@@ -319,7 +284,7 @@
 		}
 	}
 	/* Below desktop, and wherever a pointer is coarse, the button reaches 44 px by padding that its negative margins
-	 * take back, so the note keeps its lines where they are. */
+	 * take back, so the step keeps its lines where they are. */
 	@media (any-pointer: coarse), (max-width: 1023.98px) {
 		:where(.tour__step) :global(.tour__trigger) {
 			min-block-size: 44px;
@@ -328,7 +293,6 @@
 		}
 	}
 	.tour__text {
-		grid-column: 2;
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -365,77 +329,54 @@
 		object-fit: cover;
 		border-radius: var(--so-radius-md);
 	}
-	.tour__caption {
-		margin-block-start: var(--so-space-sm);
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
-		text-wrap: pretty;
-	}
-	:where(.tour--tone-inverse) .tour__caption {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
-	}
-	.tour__caption-number {
-		margin-inline-end: var(--so-space-xs);
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
-		font-variant-numeric: tabular-nums;
-		color: var(--so-color-text);
-	}
-	:where(.tour--tone-inverse) .tour__caption-number {
-		color: var(--so-color-on-inverse);
-	}
 
-	/* From desktop the notes and the plate sit side by side, the plate's top level with the first note. */
+	/* From desktop the opening and the steps share one column and the plate stands beside both, level with the opening,
+	 * so no space is left empty under the steps (REVIEW.md D34). The body gives its two parts to the section's grid. */
 	@media (min-width: 1024px) {
-		.tour__body {
+		.tour:where(:not(.tour--bare)) {
+			display: grid;
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-rows: auto 1fr;
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}
-		.tour__body:where(.tour--layout-media-first *) {
+		.tour:where(.tour--layout-media-first:not(.tour--bare)) {
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 		}
-		/* Each keeps its own track, so the notes hold their lane whether or not the open step has a plate. */
-		.tour__steps {
-			grid-row: 1;
-			grid-column: 1;
+		.tour__body:where(.tour:not(.tour--bare) *) {
+			display: contents;
+		}
+		/* Each keeps its own track, so the steps hold their lane whether or not the open one has a plate. */
+		.tour__intro:where(.tour:not(.tour--bare) *) {
+			grid-area: 1 / 1;
+		}
+		.tour__steps:where(.tour:not(.tour--bare) *) {
+			grid-area: 2 / 1;
+		}
+		.tour__steps:where(.tour:not(.tour--bare) .tour__intro + .tour__body *) {
+			margin-block-start: var(--so-space-xl);
 		}
 		.tour__plates {
-			grid-row: 1;
+			grid-area: 1 / 2 / span 2;
+		}
+		.tour__intro:where(.tour--layout-media-first:not(.tour--bare) *) {
 			grid-column: 2;
 		}
-		.tour__steps:where(.tour--layout-media-first *) {
+		.tour__steps:where(.tour--layout-media-first:not(.tour--bare) *) {
 			grid-column: 2;
 		}
 		.tour__plates:where(.tour--layout-media-first *) {
-			grid-column: 1;
-		}
-		.tour__steps:where(.tour__body--bare *) {
 			grid-column: 1;
 		}
 	}
 
 	/*
 	 * Published, or in Preview: a step's empty plate never shows, and with no picture in any step the plate column goes
-	 * and the notes keep one reading column. While some step has a picture the columns stay whichever step is open.
+	 * and the steps keep one reading column. While some step has a picture the columns stay whichever step is open.
 	 */
 	.tour__figure:where(.tour__figure--empty),
 	.tour__plates:where(.tour__body--bare *) {
 		display: none;
-	}
-	@media (min-width: 1024px) {
-		.tour__body:where(.tour__body--bare) {
-			grid-template-columns: minmax(0, 1fr);
-		}
 	}
 	/* Stacked, on screen once the script runs: while the open step has no picture, its empty plate row goes too. */
 	@media screen and (max-width: 1023.98px) {
@@ -444,7 +385,7 @@
 		}
 	}
 	/*
-	 * No picture in any step, from desktop: the kicker, headline and standfirst take a start rail, and the notes a lane
+	 * No picture in any step, from desktop: the kicker, headline and standfirst take a start rail, and the steps a lane
 	 * of the reading measure beside it, level with the kicker.
 	 */
 	@media (min-width: 1024px) {
@@ -458,7 +399,7 @@
 			grid-column: 2;
 			margin-block-start: 0;
 		}
-		/* With no kicker, headline or standfirst, the notes take the section's start edge. */
+		/* With no kicker, headline or standfirst, the steps take the section's start edge. */
 		.tour__body:where(.tour--bare *):where(:first-child) {
 			grid-column: 1 / -1;
 		}
