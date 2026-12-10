@@ -590,6 +590,19 @@ describe("Broadsheet's steps in order", () => {
   });
 });
 
+describe("Broadsheet's picture beside its words", () => {
+  it('sets its points as part of the text, never as a caption (REVIEW.md D36)', () => {
+    const [markup, styles] = readFileSync('themes/broadsheet/components/content.media/ContentMedia.svelte', 'utf8').split('<style>');
+    expect(markup).not.toContain('aria-describedby');
+    const copy = markup!.slice(markup!.indexOf('<div class="media__copy">'));
+    expect(copy.indexOf('media__body')).toBeLessThan(copy.indexOf('media__points'));
+    const rule = styles!.slice(styles!.indexOf('\t.media__points {')).split('}')[0];
+    expect(rule).toContain('font-size: var(--so-text-body-size);');
+    expect(rule).not.toContain('color:');
+    expect(styles).not.toContain('--so-color-muted');
+  });
+});
+
 describe("Broadsheet's red links", () => {
   // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
   const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';

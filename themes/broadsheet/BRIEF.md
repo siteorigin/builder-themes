@@ -134,8 +134,9 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   paragraph; a quote in the text stays in the column, and nothing moves into the margin (`REVIEW.md` D15). `content.steps` is a centred
   opening over columns of type parted by column rules, each step opening with a small grey "Step 1" over its title
   (`REVIEW.md` D35). `content.steps-media` is a list of titles that open, parted
-  by hairlines, with no numbers, under its opening in one column beside a large picture (`REVIEW.md` D34). `content.media` gives the figure a wide row with its
-  caption and source in a narrow rail beside it, then the copy on the reading measure below. `content.pages` is a
+  by hairlines, with no numbers, under its opening in one column beside a large picture (`REVIEW.md` D34). `content.media` is a
+  heading, its text and a short list of key points with check marks, in one column beside a large picture
+  (`REVIEW.md` D36). `content.pages` is a
   contents list: entry titles in rows with the section name in small caps at the start, on the heading's own edge
   (`REVIEW.md` D23). Foundation's steps are joined
   by one hairline; its media is a framed picture beside copy.

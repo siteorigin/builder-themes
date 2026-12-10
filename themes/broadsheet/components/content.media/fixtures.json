@@ -1,4 +1,7 @@
 {
+	"filled": {
+		"props": {}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -102,7 +105,7 @@
 	},
 	"kicker": {
 		"props": {
-			"eyebrow": "Photo essay",
+			"eyebrow": "Subscribe",
 			"heading": ""
 		}
 	}

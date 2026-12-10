@@ -2,7 +2,7 @@
 	"componentId": "content.media",
 	"contractVersion": 1,
 	"name": "Content with image",
-	"description": "A large image with a heading, text, an optional list of check-marked points and up to two actions, the image placed first or last.",
+	"description": "A heading, text, an optional list of check-marked points and up to two actions beside a large image, the image placed first or last.",
 	"category": "content",
 	"tags": [
 		"image",
@@ -26,7 +26,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Eleven nights on the Orchard Street bridge",
+			"default": "Four issues a year, through your door",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -71,15 +71,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "The bridge closes to traffic at midnight, and the crew arrives ten minutes later: four welders, a painter, two engineers and a foreman who has worked on it for twenty-two years."
-						}
-					]
-				},
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "Mara Lindqvist spent eleven nights with them last winter. Her pictures run in the issue beside Daniel Reyes’s essay on what it takes to keep a ninety-year-old crossing open."
+							"text": "Each season we print one issue: long essays, reports and a portfolio of photographs, on paper made to be kept."
 						}
 					]
 				}
@@ -96,22 +88,22 @@
 				"text": {
 					"type": "string",
 					"label": "Point",
-					"default": "Another caption line, such as where or when it was taken",
+					"default": "A short detail worth checking off",
 					"sampleDefault": true
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"text": "Photographs by Mara Lindqvist"
+					"text": "A new issue every season"
 				},
 				{
 					"id": "item-2",
-					"text": "Orchard Street bridge, January and February"
+					"text": "All fourteen issues online while you wait"
 				},
 				{
 					"id": "item-3",
-					"text": "From the winter issue, pages 42 to 57"
+					"text": "Postage in the US included"
 				}
 			],
 			"max": 6,
@@ -124,7 +116,7 @@
 			"label": "Image",
 			"default": {
 				"assetId": null,
-				"alt": "Welders at work under floodlights on the deck of the Orchard Street bridge"
+				"alt": "The winter issue lying open on a kitchen table"
 			},
 			"group": "Media"
 		},
