@@ -453,7 +453,8 @@
 		}
 	}
 
-	/* From desktop: as many columns as plans up to four; five or six take three to a row. */
+	/* From desktop: as many columns as plans up to four; five or six take three to a row. The buttons no longer
+	   fill their columns, so the column rules stand a little nearer the text before them (REVIEW.md D44). */
 	@media (min-width: 1024px) {
 		.billing__plans:where(.billing__plans--4) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -463,7 +464,8 @@
 		}
 		.billing__plan:where(.billing__plan) {
 			margin-block-start: 0;
-			padding-inline: calc(var(--so-grid-gutter) / 2);
+			margin-inline-start: calc(var(--so-grid-gutter) / -7);
+			padding-inline: calc(var(--so-grid-gutter) / 2 + var(--so-grid-gutter) / 7) calc(var(--so-grid-gutter) / 2);
 			border-inline-start: var(--billing-rule);
 		}
 		:where(.billing__actions) :global(.billing__action) {
@@ -479,6 +481,7 @@
 		.billing__plan:where(.billing__plans--2 > *:nth-child(2n + 1)),
 		.billing__plan:where(.billing__plans--3 > *:nth-child(3n + 1), .billing__plans--many > *:nth-child(3n + 1)),
 		.billing__plan:where(.billing__plans--4 > *:nth-child(4n + 1)) {
+			margin-inline-start: 0;
 			padding-inline-start: 0;
 			border-inline-start: 0;
 		}

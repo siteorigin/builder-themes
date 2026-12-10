@@ -227,7 +227,7 @@
 	}
 
 	/* A wide block sets the kicker in a narrow rail at the start, ruled off from the list by a hairline as tall as the
-	   list, a gutter either side, the way a paper's sidebar labels its column. */
+	   list and a little nearer the kicker (REVIEW.md D44), the way a paper's sidebar labels its column. */
 	@container (width >= 40rem) {
 		.facts__heading {
 			grid-column: 1;
@@ -235,11 +235,11 @@
 			/* As wide as the kicker needs, up to a narrow rail's width, so a long one keeps to a few lines; a short step
 			   down, so it sits on the first label's line. */
 			inline-size: fit-content;
-			max-inline-size: min(17rem, 30cqi);
+			max-inline-size: calc(min(17rem, 30cqi) - var(--so-grid-gutter) / 7);
 			padding-block-start: var(--so-space-2xs);
 			margin-block-end: 0;
-			margin-inline-end: calc(var(--so-grid-gutter) / 2);
-			padding-inline-end: calc(var(--so-grid-gutter) / 2);
+			margin-inline-end: calc(var(--so-grid-gutter) / 2 + var(--so-grid-gutter) / 7);
+			padding-inline-end: calc(var(--so-grid-gutter) / 2 - var(--so-grid-gutter) / 7);
 			border-inline-end: 1px solid var(--facts-rule);
 		}
 		.facts__list:where(.facts__heading + *) {

@@ -233,14 +233,15 @@
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-2xl);
 		}
-		/* Each rule stands in the middle of the gutter before its step, so every step keeps the same width. */
+		/* Each rule stands in the gutter before its step, a little nearer the text before it (REVIEW.md D44), so every step
+		 * keeps the same width. */
 		.steps__step:where(.steps--layout-default *) {
 			position: relative;
 		}
 		.steps__step:where(.steps--layout-default *)::after {
 			position: absolute;
 			inset-block: 0;
-			inset-inline-start: calc(var(--so-grid-gutter) / -2);
+			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);
 			border-inline-start: var(--steps-rule);
 		}
 		.steps__step:where(.steps--layout-default *:nth-child(2n))::after {

@@ -6,7 +6,7 @@
  * generate. Foundation's own expectations (its layouts by name, its kits' words and pictures) follow.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { ImageValue, InstanceNode, LinkValue, ProjectState } from '@shared/types';
@@ -682,6 +682,24 @@ describe("Broadsheet's staff box", () => {
   });
   it('shows a portrait at 160 px on a wide screen and 96 below (REVIEW.md D43)', () => {
     expect(source.match(/grid-template-columns: \d+rem/g)).toEqual(['grid-template-columns: 6rem', 'grid-template-columns: 10rem']);
+  });
+});
+
+describe("Broadsheet's column rules", () => {
+  // REVIEW.md D44: where text ends at a column rule, the rule stands a seventh of the gutter before its middle.
+  const read = (id: string) => {
+    const folder = `themes/broadsheet/components/${id}`;
+    return readFileSync(`${folder}/${readdirSync(folder).find((file) => file.endsWith('.svelte'))}`, 'utf8');
+  };
+  it.each(['stats.row', 'team.grid', 'testimonials.grid', 'content.steps'])('stand nearer the text before them in %s (REVIEW.md D44)', (id) => {
+    expect(read(id)).toContain('inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);');
+  });
+  it.each(['blog.issues', 'pricing.menu', 'pricing.plans', 'pricing.toggle'])('move without moving the text in %s (REVIEW.md D44)', (id) => {
+    expect(read(id)).toMatch(/margin-inline-start: calc\(var\(--so-grid-gutter\) \/ -7\);\s*padding-inline(-start)?: calc\(var\(--so-grid-gutter\) \/ 2 \+ var\(--so-grid-gutter\) \/ 7\)/);
+  });
+  it.each(['features.grid', 'features.bento', 'blog.posts', 'content.pages', 'blog.featured'])('stand in the middle beside a picture in %s (REVIEW.md D44)', (id) => {
+    expect(read(id)).toMatch(/--[a-z-]+-lean: calc\(var\(--so-grid-gutter\) \/ 7\);/);
+    expect(read(id)).toMatch(/--[a-z-]+-lean: 0px;/);
   });
 });
 

@@ -223,11 +223,13 @@
 	}
 
 	/*
-	 * The entries: one column on a phone, parted by space. From tablet every entry draws a column rule in the middle of
+	 * The entries: one column on a phone, parted by space. From tablet every entry draws a column rule in
 	 * the gutter before it; the first column's falls outside the list, which clips it (leaving room for a focus ring).
 	 */
 	.page-list__cards {
 		--page-list-gap: var(--so-grid-gutter);
+		/* How far a column rule stands from the gutter's middle towards the text before it (REVIEW.md D44). */
+		--page-list-lean: calc(var(--so-grid-gutter) / 7);
 		--page-list-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -433,7 +435,7 @@
 
 	/*
 	 * Two columns: from tablet the entries run in two columns, each parted from the one before it by a column rule in
-	 * the middle of the gutter, unless it opens a row among the entries shown.
+	 * the gutter, unless it opens a row among the entries shown.
 	 */
 	@media (min-width: 768px) {
 		.page-list__cards:where(.page-list--layout-two-columns *) {
@@ -442,6 +444,10 @@
 			column-gap: var(--page-list-gap);
 			row-gap: var(--so-space-2xl);
 		}
+		/* A picture fills its column, so the rules beside one stand in the gutter's middle. */
+		.page-list__cards:where(.page-list--layout-two-columns *):where(:has(:global(.page-list__image))) {
+			--page-list-lean: 0px;
+		}
 		.page-list__card:where(.page-list--layout-two-columns *) {
 			position: relative;
 		}
@@ -449,7 +455,7 @@
 			content: '';
 			position: absolute;
 			inset-block: 0;
-			inset-inline-start: calc(var(--page-list-gutter, var(--page-list-gap)) / -2);
+			inset-inline-start: calc(var(--page-list-gutter, var(--page-list-gap)) / -2 - var(--page-list-lean));
 			border-inline-start: var(--page-list-rule);
 		}
 		.page-list__card:where(.page-list--layout-two-columns .page-list__card--opens-two)::before {

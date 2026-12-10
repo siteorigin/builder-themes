@@ -300,7 +300,7 @@
 		}
 
 		/* Two columns: the kinds side by side in two columns of type, each named above its items, the second parted from
-		 * the first by a column rule. */
+		 * the first by a column rule a little nearer the text before it (REVIEW.md D44). */
 		.menu__groups:where(.menu--layout-columns *) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
@@ -308,7 +308,8 @@
 			grid-template-columns: minmax(0, 1fr);
 		}
 		.menu__group:where(.menu--layout-columns *:nth-child(2n)) {
-			padding-inline-start: calc(var(--so-grid-gutter) / 2);
+			margin-inline-start: calc(var(--so-grid-gutter) / -7);
+			padding-inline-start: calc(var(--so-grid-gutter) / 2 + var(--so-grid-gutter) / 7);
 			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 		}
 		.menu__group:where(.menu--layout-columns *:nth-child(2n + 1)) {

@@ -348,6 +348,8 @@
 			grid-column: 2;
 			grid-row: 1 / -1;
 			align-self: stretch;
+			/* A little nearer the text before it (REVIEW.md D44). */
+			margin-inline-start: calc(var(--so-grid-gutter) / -7);
 			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 			pointer-events: none;
 		}

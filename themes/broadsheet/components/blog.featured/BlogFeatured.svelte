@@ -121,6 +121,8 @@
 	/* Phone first: the issue line, the story, then the editor's note under it. */
 	.featured__inner {
 		--featured-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		/* A picture fills the story's column, so the rule beside one stands in the gutter's middle. */
+		--featured-lean: 0px;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-areas: 'issue' 'story' 'note';
@@ -301,6 +303,11 @@
 		}
 	}
 
+	/* Beside a story set all in type the rule stands a little nearer the text before it (REVIEW.md D44). */
+	.featured__inner:where(.featured--type *) {
+		--featured-lean: calc(var(--so-grid-gutter) / 7);
+	}
+
 	/* On a tablet a story set all in type keeps its note beside it, in a narrower end track, so the front still reads
 	   as a lead with its companion; a pictured story keeps the note under it until desktop. */
 	@container featured (min-width: 680px) and (max-width: 899.98px) {
@@ -316,13 +323,13 @@
 			content: '';
 			position: absolute;
 			inset-block: 0;
-			inset-inline-start: calc(var(--so-grid-gutter) / -2);
+			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--featured-lean));
 			border-inline-start: var(--featured-rule);
 		}
 	}
 
 	/* From desktop the note takes the end third beside the story, never narrower than a short paragraph's measure, parted
-	   from it by a column rule in the gutter's middle, the two columns the site grid's gutter apart (REVIEW.md D18), so
+	   from it by a column rule, the two columns the site grid's gutter apart (REVIEW.md D18), so
 	   the note reads as the story's companion rather than a strip at the edge. */
 	@container featured (min-width: 900px) {
 		.featured__inner:where(.featured--noted *) {
@@ -337,7 +344,7 @@
 			content: '';
 			position: absolute;
 			inset-block: 0;
-			inset-inline-start: calc(var(--so-grid-gutter) / -2);
+			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--featured-lean));
 			border-inline-start: var(--featured-rule);
 		}
 	}

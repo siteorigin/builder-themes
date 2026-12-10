@@ -167,8 +167,10 @@
 	/* Measured by its own width, so a narrow column of a page lays the entries out as a phone does. */
 	.posts__inner {
 		--posts-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
-		/* The site grid's gutter: a column rule sits in its middle (REVIEW.md D18). */
+		/* The site grid's gutter (REVIEW.md D18), and how far a column rule stands from its middle towards the text before
+		   it (REVIEW.md D44). */
 		--posts-gutter: var(--so-grid-gutter);
+		--posts-lean: calc(var(--so-grid-gutter) / 7);
 		container: posts / inline-size;
 	}
 
@@ -410,7 +412,11 @@
 	 * 1280 px screen. Below the first, every layout is one column, each picture above its text.
 	 */
 	@container posts (min-width: 680px) {
-		/* Columns of type: each entry carries a column rule halfway across the gutter before it, and the list clips the
+		/* A picture fills its column, so the rules beside one stand in the gutter's middle. */
+		.posts__list:where(:has(> .posts__item:not(.posts__item--lead) .posts__media)) {
+			--posts-lean: 0px;
+		}
+		/* Columns of type: each entry carries a column rule in the gutter before it, and the list clips the
 		 * rule the first entry of each row would draw past the start edge, so the rules follow the columns at any count.
 		 * The clip leaves room for a headline's focus ring, which its touch-size box carries past the list's edge. */
 		.posts__list:where(.posts--layout-grid *, .posts--layout-featured *) {
@@ -423,7 +429,7 @@
 			content: '';
 			position: absolute;
 			inset-block: 0;
-			inset-inline-start: calc(var(--posts-gutter) / -2);
+			inset-inline-start: calc(var(--posts-gutter) / -2 - var(--posts-lean));
 			border-inline-start: var(--posts-rule);
 		}
 		.posts__item:where(.posts__item--lead)::before {

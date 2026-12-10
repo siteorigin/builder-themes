@@ -136,6 +136,8 @@
 	/* A front page: the lead story across the top, then the briefs in two columns parted by a rule. */
 	.bento__grid {
 		--bento-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		/* How far the rule stands from the gutter's middle towards the text before it (REVIEW.md D44). */
+		--bento-lean: calc(var(--so-grid-gutter) / 7);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
@@ -229,7 +231,12 @@
 		border-radius: var(--so-radius-md);
 	}
 
-	/* The briefs' two columns sit the site grid's gutter apart, the column rule in the gutter's middle (REVIEW.md D18). */
+	/* A picture fills its column, so the rule beside one stands in the gutter's middle. */
+	.bento__grid:where(:has(:global(.bento__card-image))) {
+		--bento-lean: 0px;
+	}
+
+	/* The briefs' two columns sit the site grid's gutter apart (REVIEW.md D18), the column rule between them. */
 	@media (min-width: 768px) {
 		.bento__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -243,7 +250,7 @@
 			content: '';
 			position: absolute;
 			inset-block: 0;
-			inset-inline-start: calc(var(--so-grid-gutter) / -2);
+			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--bento-lean));
 			border-inline-start: var(--bento-rule);
 		}
 		/* A last brief with no partner takes the whole row, on the shared start edge. */

@@ -136,6 +136,9 @@
 	 * carries the column rule at its start. */
 	.features__grid {
 		--features-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		/* How far the rule stands from the gutter's middle towards the text before it (REVIEW.md D44): the item's box
+		   starts that much earlier and its text stays where it is. */
+		--features-lean: calc(var(--so-grid-gutter) / 7);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
@@ -217,6 +220,11 @@
 		margin-block-start: var(--so-space-sm);
 	}
 
+	/* A photo fills its column, so the rules beside one stand in the gutter's middle. */
+	.features__grid:where(:has(:global(.features__photo))) {
+		--features-lean: 0px;
+	}
+
 	@media (min-width: 768px) {
 		/* The opening stands on the masthead's axis over the columns, as every section front does from tablet width (the
 		 * pinned layout keeps its start rail). */
@@ -229,7 +237,8 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.features__card:where(:nth-child(2n)) {
-			padding-inline-start: calc(var(--so-grid-gutter) / 2);
+			margin-inline-start: calc(-1 * var(--features-lean));
+			padding-inline-start: calc(var(--so-grid-gutter) / 2 + var(--features-lean));
 			border-inline-start: var(--features-rule);
 		}
 		.features__card:where(:nth-child(2n + 1)) {
@@ -244,17 +253,19 @@
 		.features__grid:where(.features--layout-four-columns *) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
-		/* Every column carries the rule and half the site grid's gutter either side, so the rule sits in the gutter's
-		 * middle (REVIEW.md D18); then the first in each row of the layout's count drops them at its start, and the last
+		/* Every column carries the rule and half the site grid's gutter either side, the site
+		 * grid's (REVIEW.md D18); then the first in each row of the layout's count drops them at its start, and the last
 		 * at its end. */
 		.features__card:where(:nth-child(n)) {
-			padding-inline: calc(var(--so-grid-gutter) / 2);
+			margin-inline-start: calc(-1 * var(--features-lean));
+			padding-inline: calc(var(--so-grid-gutter) / 2 + var(--features-lean)) calc(var(--so-grid-gutter) / 2);
 			border-inline-start: var(--features-rule);
 		}
 		.features__card:where(.features--layout-default *:nth-child(3n + 1)),
 		.features__card:where(.features--layout-two-columns *:nth-child(2n + 1)),
 		.features__card:where(.features--layout-sticky-split *:nth-child(2n + 1)),
 		.features__card:where(.features--layout-four-columns *:nth-child(4n + 1)) {
+			margin-inline-start: 0;
 			padding-inline-start: 0;
 			border-inline-start: 0;
 		}
@@ -300,6 +311,7 @@
 	@media (min-width: 768px) {
 		.features__card:where(:only-child) {
 			grid-column: 1 / -1;
+			margin-inline-start: 0;
 			padding-inline: 0;
 			border-inline-start: 0;
 		}

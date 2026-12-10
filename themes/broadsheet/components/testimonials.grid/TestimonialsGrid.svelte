@@ -235,7 +235,7 @@
 	}
 
 	/* From tablet the opening is centred over two columns of letters. A column rule stands in the gutter before every
-	 * letter but the first in its row, as tall as the row. */
+	 * letter but the first in its row, as tall as the row and a little nearer the text before it (REVIEW.md D44). */
 	@media (min-width: 768px) {
 		.testimonials__inner {
 			gap: var(--so-space-2xl);
@@ -259,7 +259,7 @@
 		.testimonials__card::after {
 			position: absolute;
 			inset-block: 0;
-			inset-inline-start: calc(var(--so-grid-gutter) / -2);
+			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);
 			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 		}
 		.testimonials__card:where(:not(.testimonials__grid--across-1 > *):nth-child(2n))::after {

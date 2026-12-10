@@ -50,7 +50,7 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
   darker ink. The soft tone is a neutral grey paper (`#e8e8e4`); the dark ground is ink (`#141518`) with paper text,
   used for the footer and one band per page at most. A page is at least 95 per cent ink and paper.
 - **Surfaces:** space first, then vertical rules. A vertical column rule (one pixel, ink at 20 per cent) parts two
-  columns of running text; that is the theme's signature boundary, and it appears only where text sits beside text.
+  columns of running text, 8 px nearer the text before it than the gutter's middle (`REVIEW.md` D44); that is the theme's signature boundary, and it appears only where text sits beside text.
   Horizontal rules are rare and always hairlines: one under the masthead's navigation, one under a table's head, between its rows and over its total (`REVIEW.md` D38), one
   between rows of a compact index that has no standfirsts, one between steps that open (`REVIEW.md` D34). Space separates everything else. No heavy rules, no
   cards, no tinted boxes. The desktop dropdown is the one floating surface and carries the one faint layered shadow;

@@ -305,16 +305,16 @@
 			padding-block-start: var(--so-space-xs);
 		}
 
-		/* Columns: the issues side by side. Each after the first in its row starts with a column rule at its own start
-		 * edge and half the site grid's gutter inside it; the list's gap, half the gutter unless the author sets one, is
-		 * the space before the rule, so the rule always stands between two issues, by default in the gutter's middle
-		 * (REVIEW.md D18). */
+		/* Columns: the issues side by side. Each after the first in its row keeps half the site grid's gutter (REVIEW.md
+		 * D18) inside its start edge; the list's gap, half the gutter unless the author sets one, is the space before it.
+		 * The column rule stands a seventh of the gutter into that gap, a little nearer the text before it (REVIEW.md D44). */
 		.issues__list:where(.issues--layout-columns *) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			column-gap: calc(var(--so-grid-gutter) / 2);
 		}
 		.issues__issue:where(.issues--layout-columns *):where(:nth-child(even)) {
-			padding-inline-start: calc(var(--so-grid-gutter) / 2);
+			margin-inline-start: calc(var(--so-grid-gutter) / -7);
+			padding-inline-start: calc(var(--so-grid-gutter) / 2 + var(--so-grid-gutter) / 7);
 			border-inline-start: var(--issues-rule);
 		}
 		/* An issue left alone at the start of the last row takes the whole row, its contents still on their measure. */
@@ -328,11 +328,13 @@
 		}
 		/* Three to a row: the rule opens the second and third. */
 		.issues__issue:where(.issues--layout-columns *):where(:nth-child(even)) {
+			margin-inline-start: 0;
 			padding-inline-start: 0;
 			border-inline-start: 0;
 		}
 		.issues__issue:where(.issues--layout-columns *):where(:not(:nth-child(3n + 1))) {
-			padding-inline-start: calc(var(--so-grid-gutter) / 2);
+			margin-inline-start: calc(var(--so-grid-gutter) / -7);
+			padding-inline-start: calc(var(--so-grid-gutter) / 2 + var(--so-grid-gutter) / 7);
 			border-inline-start: var(--issues-rule);
 		}
 		.issues__issue:where(.issues--layout-columns *):where(:nth-child(odd):last-child) {
@@ -348,11 +350,13 @@
 		}
 		.issues__issue:where(.issues--layout-columns .issues__list:has(> .issues__issue:is(:nth-child(2), :nth-child(4)):last-child) > *) {
 			grid-column: auto;
+			margin-inline-start: 0;
 			padding-inline-start: 0;
 			border-inline-start: 0;
 		}
 		.issues__issue:where(.issues--layout-columns .issues__list:has(> .issues__issue:is(:nth-child(2), :nth-child(4)):last-child) > :nth-child(even)) {
-			padding-inline-start: calc(var(--so-grid-gutter) / 2);
+			margin-inline-start: calc(var(--so-grid-gutter) / -7);
+			padding-inline-start: calc(var(--so-grid-gutter) / 2 + var(--so-grid-gutter) / 7);
 			border-inline-start: var(--issues-rule);
 		}
 		/* Rows on a wide page read as a contents page: one title column for every issue, as wide as the longest title up

@@ -187,7 +187,7 @@
 	}
 	/* A sign stands against its figure. */
 	.stats__sign {
-		margin-inline-start: calc(-1 * var(--so-space-xs));
+		margin-inline-start: calc(var(--so-grid-gutter) / -7);
 	}
 	.stats__unit {
 		font-family: var(--so-text-eyebrow-family);
@@ -244,7 +244,8 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
-	/* From tablet the figures stand side by side under the centred opening, a column rule between them. */
+	/* From tablet the figures stand side by side under the centred opening, a column rule between them, a little nearer the text before
+	 * it (REVIEW.md D44). */
 	@media (min-width: 768px) {
 		.stats__inner:where(.stats--across *) {
 			row-gap: var(--so-space-2xl);
@@ -288,7 +289,7 @@
 		.stats__figure:where(.stats--across *)::after {
 			position: absolute;
 			inset-block: 0;
-			inset-inline-start: calc(var(--so-grid-gutter) / -2);
+			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);
 			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 		}
 		.stats__figure:where(.stats--across *:nth-child(2n))::after {
