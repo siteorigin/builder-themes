@@ -418,6 +418,15 @@ describe('the index', () => {
     expect(third.read.index.themes[0].releases[0].archive).toEqual(was.archive);
   });
 
+  it('re-indexes a listing that has its captures but no counts with the counts alone, uploading nothing', async () => {
+    const full = await stage((await releaseRun()).dir);
+    const { counts: _c, ...noCounts } = full.release.offers;
+    const first = publish(null, [{ ...full, release: { ...full.release, offers: noCounts } }]);
+    const second = publish(first.read, [full], [], LATER);
+    expect(second.next.enriched).toEqual([{ theme: 'foundation', version: theme.version, files: [] }]);
+    expect(second.read.index.themes[0].releases[0].offers.counts).toEqual(full.release.offers.counts);
+  });
+
   it('re-indexes a listed release built to another archive with the same pack.json, and keeps the archive first published', async () => {
     const run = await releaseRun();
     const full = await stage(run.dir);
@@ -435,6 +444,10 @@ describe('the index', () => {
     const s = await stage((await releaseRun()).dir);
     const debuts: Debuts = { foundation: { firstPublishedAt: '2026-11-01T00:00:00Z', kits: { business: '2026-11-02T00:00:00Z' } } };
     const first = publish(null, [s], [], NOW, { debuts });
+    // A date the index has wins over a reviewed one.
+    const reseeded = publish(first.read, [], [], LATER, { debuts: { foundation: { firstPublishedAt: '2026-10-01T00:00:00Z', kits: { business: '2026-10-02T00:00:00Z' } } } });
+    expect(reseeded.read.index.themes[0].firstPublishedAt).toBe('2026-11-01T00:00:00Z');
+    expect(reseeded.read.index.themes[0].kitDebuts![0]).toEqual({ kit: 'business', firstPublishedAt: '2026-11-02T00:00:00Z' });
     const t = first.read.index.themes[0];
     expect(t.firstPublishedAt).toBe('2026-11-01T00:00:00Z');
     expect(t.kitDebuts).toEqual([
@@ -468,6 +481,11 @@ describe('the index', () => {
     const next = nextIndex(undated, [newer], [], LATER);
     expect(next.index.themes[0].firstPublishedAt).toBe(s.release.publishedAt);
     expect(next.index.themes[0].kitDebuts!.map((d) => d.firstPublishedAt)).toEqual([s.release.publishedAt, s.release.publishedAt, s.release.publishedAt]);
+    // A release dated to the millisecond, as the index takes them, dates its kits too.
+    const fine: CatalogueIndex = structuredClone(undated);
+    fine.themes[0].releases[0].publishedAt = '2026-12-09T06:00:00.250Z';
+    const kept = nextIndex(fine, [newer], [], LATER);
+    expect(kept.index.themes[0].kitDebuts!.map((d) => d.firstPublishedAt)).toEqual(['2026-12-09T06:00:00.250Z', '2026-12-09T06:00:00.250Z', '2026-12-09T06:00:00.250Z']);
     // A reviewed date that is not one stands for nothing.
     const bad = nextIndex(undated, [], [], LATER, undefined, { debuts: { foundation: { firstPublishedAt: '2026-02-30T00:00:00Z', kits: { business: 'soon' } } } });
     expect(bad.index.themes[0].firstPublishedAt).toBe(s.release.publishedAt);

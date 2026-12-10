@@ -12,10 +12,12 @@ import {
   writeOutput,
   type PublishedIndex,
   type Debuts,
+  type IndexDetails,
   type ReleaseRecord,
   type Revocation,
   type StagedRelease
 } from '../shared/catalogue';
+import type { CatalogueFeatured } from '@catalogue/catalogue-index';
 import { takeCatalogueKey } from './catalogue-key';
 
 const root = resolve(import.meta.dirname, '..');
@@ -93,17 +95,23 @@ mkdirSync(work, { recursive: true });
   const revocations: Revocation[] = renew ? [] : JSON.parse(readFileSync(join(root, 'catalogue', 'revoked.json'), 'utf8'));
   // Reviewed files: the designs the gallery leads with, in order, and the first-appearance dates of themes and kits the
   // index can't work out from the releases it lists. Both are applied by a renewal too, which uploads the index alone.
-  const featured = JSON.parse(readFileSync(join(root, 'catalogue', 'featured.json'), 'utf8')) as { theme: string; kit: string }[];
-  const debuts = JSON.parse(readFileSync(join(root, 'catalogue', 'debuts.json'), 'utf8')) as Debuts;
-  const withFiles = () => nextIndex(published?.index ?? null, staged, revocations, now, undefined, { featured, debuts });
-  let next = withFiles();
-  // A renewal keeps the index from lapsing whatever the reviewed files say: if the index they make can't be signed, it
-  // re-signs the published one as it is, and says why.
-  if (renew) {
+  const reviewed = (): IndexDetails => {
+    const featured = JSON.parse(readFileSync(join(root, 'catalogue', 'featured.json'), 'utf8')) as unknown;
+    const debuts = JSON.parse(readFileSync(join(root, 'catalogue', 'debuts.json'), 'utf8')) as unknown;
+    if (!Array.isArray(featured)) throw new Error('catalogue/featured.json is not a list.');
+    if (debuts === null || typeof debuts !== 'object' || Array.isArray(debuts)) throw new Error('catalogue/debuts.json is not an object.');
+    return { featured: featured as CatalogueFeatured[], debuts: debuts as Debuts };
+  };
+  let next: ReturnType<typeof nextIndex>;
+  if (!renew) next = nextIndex(published?.index ?? null, staged, revocations, now, undefined, reviewed());
+  else {
+    // A renewal keeps the index from lapsing whatever the reviewed files say: if they can't be read, or the index they
+    // make can't be signed, it re-signs the published one as it is, and says why.
     try {
+      next = nextIndex(published?.index ?? null, staged, revocations, now, undefined, reviewed());
       signIndex(next.index, key, published?.seen ?? null, now);
     } catch (e) {
-      console.warn(`⚠ catalogue/featured.json or catalogue/debuts.json makes an index that can't be signed (${(e as Error).message}): renewed without them.`);
+      console.warn(`⚠ catalogue/featured.json or catalogue/debuts.json makes no index that can be signed (${(e as Error).message}): renewed without them.`);
       next = nextIndex(published?.index ?? null, staged, revocations, now);
     }
   }
