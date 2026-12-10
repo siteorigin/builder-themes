@@ -226,6 +226,10 @@ describe('the index', () => {
     expect(read.index.themes[0]).toMatchObject({ id: 'foundation', author: 'SiteOrigin', license: 'MIT-0' });
     expect(read.index.themes[0].tags).toEqual(expect.arrayContaining(['business', 'studio']));
     expect(read.index.themes[0].releases.map((r) => r.digest)).toEqual([s.release.digest]);
+    // Every cover as the app reads it back, its style with it: the kit's own (none) and each other style variation.
+    const covers = read.index.themes[0].releases[0].offers.covers;
+    expect(covers).toEqual(s.release.offers.covers);
+    expect([...new Set(covers.map((c) => c.variation))]).toEqual([undefined, 'night', 'terracotta', 'mono', 'harbour']);
   });
 
   it('keeps every release it listed, adds a newer version beside it, and leaves a release it already lists as it is', async () => {

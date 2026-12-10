@@ -211,16 +211,18 @@ to everything above, and `npm run sopack` (scripts/sopack.ts) builds what the ca
   (`pack.sig`, the Builder's `npm run pack:sopack` format) and packed, then installed back through the Builder's
   installed-theme path, which takes a release with Svelte code of its own only when a key it trusts signed it; and
   `<id>-<version>.sopack.sha256`;
-- `covers/`: the covers of its site kits' pages (at 1280×800 and 390×844), as the release draws them and copied out of
-  the archive, which the catalogue shows before the theme is downloaded;
+- `covers/`: the covers of its site kits' pages (at 1280×800 and 390×844), in each kit's own style and again in each of
+  the theme's other style variations, as the release draws them and copied out of the archive, which the catalogue
+  shows before the theme is downloaded;
 - `release.json`: the archive's size and SHA-256, the manifest digest a project pins, the key it was signed with,
   `publishable`, the commits it was built from, and `offers`, what the release offers as the Builder's catalogue index
   lists it (`CatalogueOffers`, with each cover's `file` where the index has its URL): each site kit (ID, name,
   description, site types, tags, pages, Home, style variation, whether it has sample pictures), the default kit, each
-  style variation with its swatches, the fonts, and each cover (kit, page, viewport, file, size, SHA-256, width, height,
-  alt text). It is read from the signed `pack.json` and the archive's own cover files (`shared/release-offers.ts`), and
-  put through the Builder's index parser before it is written. A published theme needs a site kit, every kit a site type
-  and a Home page, and every kit page both covers.
+  style variation with its swatches, the fonts, and each cover (kit, page, viewport, the style variation it is drawn in
+  when not the kit's own, file, size, SHA-256, width, height, alt text). It is read from the signed `pack.json` and the
+  archive's own cover files (`shared/release-offers.ts`), and put through the Builder's index parser before it is
+  written. A published theme needs a site kit, every kit a site type and a Home page, and every kit page both covers in
+  the kit's own style and in each of the theme's other style variations.
 
 A published theme's release can attest components as rendering the same without JavaScript, which a Builder honours
 from a SiteOrigin-signed release by serving a page built only from them as plain HTML (`shared/static-html.ts`).
@@ -272,7 +274,9 @@ carries them), refreshed from a pushed commit here:
 1. **Here.** Commit the change to Foundation or its fixture, and push to `develop`. Nothing either imports or links to
    reaches a theme outside `BUNDLED_THEMES`, `themes/index.ts` or an alias the Builder lacks (`@themes/*`,
    `@builder/*`), and both are MIT-0.
-2. **In the Builder**, run `npm run build:packs` against a checkout of the pushed commit (`SITEORIGIN_BUILDER_THEMES`,
+2. **In the Builder**, run `npm run build:packs -- --release-dir=<dir>`, `<dir>` being the Sopack workflow's
+   `sopack-release` artifact for the pushed commit, downloaded: Foundation's committed release is that signed release,
+   unpacked as it was signed, and the fixture is built from a checkout of the same commit (`SITEORIGIN_BUILDER_THEMES`,
    or a `builder-themes` folder beside the Builder's): clean, with its dependencies installed (`npm ci`, for its
    fonts), and with Playwright's Chromium to draw the thumbnails. Commit the releases and `resources/packs.lock.json`
    it writes.
