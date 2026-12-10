@@ -27,14 +27,15 @@ theme in `PUBLISHED_THEMES` at the version its `pack.ts` gives; it takes no per-
 1. `release-build` builds each release twice from empty caches, with its kits' covers, unsigned.
 2. `release-key` runs in the `theme-release` environment, which needs no approval: once `release-build` passes, it
    signs with `SOPACK_RELEASE_KEY` under the environment's `SOPACK_RELEASE_KEY_ID` and uploads `sopack-release`: each
-   theme's `.sopack`, its `.sha256`, `release.json` and the covers it lists.
+   theme's `.sopack`, its `.sha256`, `release.json`, and the covers and full-length captures beside it with the
+   Builder's `covers.json` and `captures.json`.
 
 Then the Catalogue workflow (`gh workflow run catalogue.yml --ref develop -f release_run=<run-id>`) publishes that
 run's releases as they were signed, never rebuilt: it builds the next catalogue index from the one published now and
-those releases (`npm run catalogue`, scripts/catalogue.ts), signs it with the catalogue key, uploads each new archive
-and cover to its content-addressed path, then the index (scripts/catalogue-upload.sh). The index lists each theme's
+those releases (`npm run catalogue`, scripts/catalogue.ts), signs it with the catalogue key, uploads each new archive,
+cover and full-length capture to its content-addressed path, then the index (scripts/catalogue-upload.sh). The index lists each theme's
 current release alone, so a new one replaces the one before, and the workflow's daily sweep (scripts/catalogue-sweep.sh)
-deletes the replaced release's archive and covers 14 days after. A version is published once and versions only rise: a release the index already lists at the same digest is left as it is, and one
+deletes the replaced release's archive, covers and captures 14 days after. A version is published once and versions only rise: a release the index already lists at the same digest is left as it is, and one
 at another digest, or older than the one listed, stops the publish. Its
 weekly renewal re-signs the index alone, so it never lapses while nothing ships.
 
@@ -160,7 +161,7 @@ node .claude/skills/release/scripts/verify.mjs ".tmp/release/$run" "$(cat .tmp/r
 It holds every release to the plan: every published theme and no other, each at its version, `publishable`, signed
 under the environment's key ID, built twice to the same bytes, from the checked commit and the pinned Builder, with an
 archive matching its recorded size and SHA-256, a site kit listed, a cover of every kit page on both screens, each
-present with its recorded size and SHA-256, its content counts and a full-length capture of every kit page on both screens
+present beside the archive with its recorded size and SHA-256 (checked against `covers.json`), its content counts and a full-length capture of every kit page on both screens
 beside the archive (checked against `captures.json`), and a version the catalogue already lists built to the manifest
 digest it lists (a version is published once). A `FAIL` means the release is not to be published: report it.
 

@@ -1,11 +1,14 @@
 /**
  * What a published theme's release offers, as its release record (`release.json`, scripts/sopack-run.ts) lists it for
- * the theme catalogue: its site kits, style variations, fonts and the covers of its kits' pages, read from the release's
- * own signed `pack.json` and the cover files in its archive, so the catalogue describes exactly what the download holds.
+ * the theme catalogue: its site kits, style variations, fonts and content counts, read from the release's own signed
+ * `pack.json`, so the catalogue describes exactly what the download holds; and the covers and full-length captures of
+ * its kits' pages, which travel beside the release, never in it (the Builder's writeCovers and writeCaptures), each
+ * checked against the Builder's list of them, which names the release's manifest digest.
  *
  * It is the Builder's catalogue index entry for the release's contents (CatalogueOffers, @catalogue/catalogue-index),
- * field for field, except that a cover names its file (its path in the release, and in the record's folder, where it is
- * copied) where the index has the URL it is published at. Kits, pages, variations and covers keep the release's order.
+ * field for field, except that a cover or render names its file (its path beside the release, and in the record's
+ * folder, where it is copied) where the index has the URL it is published at. Kits, pages, variations, covers and
+ * renders keep the Builder's order.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, readFileSync, statSync } from 'node:fs';
@@ -19,18 +22,17 @@ import {
   type CatalogueOffers,
   type CatalogueRender
 } from '@catalogue/catalogue-index';
-import { captureFile } from '@catalogue/content';
+import { COVER_VIEWPORTS, captureFile, coverFile, coverPixels } from '@catalogue/content';
 import type { PackManifest, ThemePack } from '@catalogue/pack';
-import { CAPTURES_INDEX } from '@builder-scripts/packs/previews';
+import { CAPTURES_INDEX, COVERS_INDEX } from '@builder-scripts/packs/previews';
 import { kitMedia } from '@engine/theme-content';
 import { parseCatalogueIndex } from '@builder/main/packs/catalogue-index';
-import { extractEntries, readZipEntries } from '@builder/main/unzip';
+import { webpPixels } from '@builder/main/packs/verify';
 import { variationSwatches } from '@catalogue/site-look';
 import { canonicalJson } from '@shared/editorial/bytes';
 import { stackLeadsWith } from '@shared/fonts';
-import { imageSize } from './media';
 
-/** A cover as the record lists it: the index's, with its file in the release in place of its published URL. */
+/** A cover as the record lists it: the index's, with its file beside the release in place of its published URL. */
 export type ReleaseCover = Omit<CatalogueCover, 'url'> & { file: string };
 
 /** A full-length capture as the record lists it: the index's render, with its file beside the release in place of its URL. */
@@ -38,9 +40,12 @@ export type ReleaseRender = Omit<CatalogueRender, 'url'> & { file: string };
 
 /**
  * What the release offers, as the catalogue index lists it once each cover's and render's `file` is given its URL. The
- * renders are the full-length captures drawn beside the release (releaseRenders), never in its archive.
+ * covers and renders are drawn beside the release (releaseCovers, releaseRenders), never in its archive.
  */
 export type ReleaseOffers = Omit<CatalogueOffers, 'covers' | 'renders'> & { covers: ReleaseCover[]; renders?: ReleaseRender[] };
+
+/** What the release's own `pack.json` says it offers (releaseOffers): everything but the pictures beside it. */
+export type PackOffers = Omit<ReleaseOffers, 'covers' | 'renders'>;
 
 const sha256 = (b: Buffer) => createHash('sha256').update(b).digest('hex');
 
@@ -75,12 +80,11 @@ function resolve(manifest: PackManifest, over: Record<string, unknown> | undefin
 const NOT_KITS: ReadonlySet<string> = new Set(['blank', 'showcase']);
 
 /**
- * What the release whose signed `pack.json` is `manifest` offers. `cover` gives the bytes of one of its cover files, as
- * the archive holds them; each must be the size and SHA-256 the manifest lists for it, and the size in pixels, or this
- * throws. Throws too for a kit that names no site type, has no Home page (a page at `/`) or takes the ID of a starting
- * point that is not a kit, which the catalogue can't list.
+ * What the release whose signed `pack.json` is `manifest` offers, its pictures aside (releaseCovers, releaseRenders).
+ * Throws for a kit that names no site type, has no Home page (a page at `/`) or takes the ID of a starting point that is
+ * not a kit, which the catalogue can't list.
  */
-export function releaseOffers(manifest: PackManifest, cover: (file: string) => Buffer): ReleaseOffers {
+export function releaseOffers(manifest: PackManifest): PackOffers {
   const pack = manifest as unknown as ThemePack;
   const kits = manifest.siteKits ?? [];
   const siteKits = kits.map((kit) => {
@@ -101,40 +105,11 @@ export function releaseOffers(manifest: PackManifest, cover: (file: string) => B
     };
   });
   const defaultKit = manifest.defaults?.siteKit;
-  const covers = kits.flatMap((kit) =>
-    (kit.covers ?? []).map((c): ReleaseCover => {
-      const listed = Object.hasOwn(manifest.files, c.file) ? manifest.files[c.file] : undefined;
-      if (!listed) throw new Error(`The ${kit.id} kit's ${c.viewport} cover of ${c.page} is ${c.file}, which the release does not list.`);
-      const bytes = cover(c.file);
-      const sum = sha256(bytes);
-      if (bytes.length !== listed.size || sum !== listed.sha256) throw new Error(`${c.file} in the archive is not the file the release's pack.json lists.`);
-      let size: { width: number; height: number };
-      try {
-        size = imageSize(bytes);
-      } catch (e) {
-        throw new Error(`${c.file}: ${(e as Error).message}`);
-      }
-      if (size.width !== c.width || size.height !== c.height) throw new Error(`${c.file} is ${size.width}×${size.height}, and the release lists it as ${c.width}×${c.height}.`);
-      return {
-        kit: kit.id,
-        page: c.page,
-        viewport: c.viewport,
-        ...(c.variation !== undefined ? { variation: c.variation } : {}),
-        file: c.file,
-        size: bytes.length,
-        sha256: sum,
-        width: c.width,
-        height: c.height,
-        alt: c.alt
-      };
-    })
-  );
   return {
     siteKits,
     ...(defaultKit !== undefined && kits.some((k) => k.id === defaultKit) ? { defaultKit } : {}),
     styleVariations: (manifest.styleVariations ?? []).map((v) => ({ id: v.id, name: v.name, swatches: variationSwatches(manifest.tokens, v) })),
     fonts: tokenFonts(manifest),
-    covers,
     counts: releaseCounts(manifest)
   };
 }
@@ -151,62 +126,109 @@ export function releaseCounts(manifest: PackManifest): CatalogueCounts {
   };
 }
 
-/** The list the Builder writes beside a release's full-length captures (writeCaptures, CAPTURES_INDEX). */
-interface CapturesList {
-  theme: string;
-  version: string;
-  digest: string;
-  captures: { kit: string; page: string; viewport: 'desktop' | 'phone'; variation?: string; file: string; width: number; height: number; cut: boolean; alt: string; size: number; sha256: string }[];
+/** One picture as the Builder lists it beside a release (writeCovers, writeCaptures). */
+interface ListedPicture {
+  kit: string;
+  page: string;
+  viewport: 'desktop' | 'phone';
+  variation?: string;
+  file: string;
+  width: number;
+  height: number;
+  alt: string;
+  size: number;
+  sha256: string;
 }
 
+/** What tells the two kinds of kit picture beside a release apart. */
+interface PictureKind {
+  folder: 'covers' | 'captures';
+  index: string;
+  what: 'cover' | 'capture';
+  /** Where the Builder keeps the picture of a kit page on a screen in a style. */
+  fileOf: (kit: string, page: string, viewport: 'desktop' | 'phone', variation?: string) => string;
+  /** The most it may weigh on `viewport`. */
+  maxBytes: (viewport: 'desktop' | 'phone') => number;
+  /** Why a picture of this size in pixels is not one, or null. */
+  sizeProblem: (c: ListedPicture) => string | null;
+}
+
+const COVERS: PictureKind = {
+  folder: 'covers',
+  index: COVERS_INDEX,
+  what: 'cover',
+  fileOf: coverFile,
+  maxBytes: (viewport) => Math.min(COVER_VIEWPORTS[viewport].maxBytes, CATALOGUE_PICTURE_LIMITS.bytes),
+  sizeProblem: (c) => {
+    const want = coverPixels(c.viewport);
+    return c.width === want.width && c.height === want.height ? null : `${c.file} is ${c.width}×${c.height}; a ${c.viewport} cover is ${want.width}×${want.height}.`;
+  }
+};
+
+const CAPTURES: PictureKind = {
+  folder: 'captures',
+  index: CAPTURES_INDEX,
+  what: 'capture',
+  fileOf: captureFile,
+  maxBytes: () => CATALOGUE_PICTURE_LIMITS.bytes,
+  sizeProblem: (c) =>
+    c.width !== CATALOGUE_PICTURE_LIMITS.renderWidth[c.viewport] || c.height > CATALOGUE_PICTURE_LIMITS.renderHeight
+      ? `${c.file} is ${c.width}×${c.height}; a ${c.viewport} capture is ${CATALOGUE_PICTURE_LIMITS.renderWidth[c.viewport]} pixels wide and at most ${CATALOGUE_PICTURE_LIMITS.renderHeight} tall.`
+      : null
+};
+
 /**
- * The full-length captures of a release's kit pages, as the Builder's pack build writes them beside it into `dir`
- * (`captures.json` and `captures/…`, writeCaptures), checked and listed as the catalogue lists them: `captures.json`
- * must name this release (its theme, version and manifest digest), every file must be a plain file in `captures/` with
- * its listed size, SHA-256 and pixel size, within what the catalogue may list (CATALOGUE_PICTURE_LIMITS), and every
- * page of every kit `offers` lists must have a desktop and a phone capture in the kit's own style. A capture in another
- * style is carried with its `variation`. Throws naming what is wrong.
+ * One kind of kit picture the Builder's pack build writes beside a release into `dir` (`<index>` and `<folder>/…`,
+ * writeCovers or writeCaptures), checked and listed as the catalogue lists them: the list must name this release (its
+ * theme, version and manifest digest), and each picture must be of a page of a kit `offers` lists, in the kit's own
+ * style or another of the theme's style variations, once, at the file the Builder names it, a plain WebP file in the
+ * folder with its listed size, SHA-256 and pixel size, within what the catalogue may list. Throws naming what is wrong.
  */
-export function releaseRenders(dir: string, release: { id: string; version: string; digest: string }, offers: Pick<ReleaseOffers, 'siteKits' | 'styleVariations'>): ReleaseRender[] {
-  const listFile = join(dir, CAPTURES_INDEX);
-  if (!existsSync(listFile)) throw new Error(`no full-length captures beside the release (${CAPTURES_INDEX}): build it with its captures drawn.`);
+function listedPictures(kind: PictureKind, dir: string, release: { id: string; version: string; digest: string }, offers: Pick<ReleaseOffers, 'siteKits' | 'styleVariations'>): (ListedPicture & { seen: string })[] {
+  const { folder, index, what } = kind;
+  const listFile = join(dir, index);
+  if (!existsSync(listFile)) throw new Error(`no ${what}s beside the release (${index}): build it with its ${what}s drawn.`);
   // The list and its folder are a plain file and a plain folder beside the release, never links out of it.
-  if (!lstatSync(listFile).isFile()) throw new Error(`${CAPTURES_INDEX} is not a plain file.`);
-  if (!existsSync(join(dir, 'captures')) || !lstatSync(join(dir, 'captures')).isDirectory()) throw new Error('captures/ is not a plain folder beside the release.');
-  const list = JSON.parse(readFileSync(listFile, 'utf8')) as CapturesList;
+  if (!lstatSync(listFile).isFile()) throw new Error(`${index} is not a plain file.`);
+  if (!existsSync(join(dir, folder)) || !lstatSync(join(dir, folder)).isDirectory()) throw new Error(`${folder}/ is not a plain folder beside the release.`);
+  const list = JSON.parse(readFileSync(listFile, 'utf8')) as { theme: string; version: string; digest: string } & Record<string, unknown>;
   if (list.theme !== release.id || list.version !== release.version || list.digest !== release.digest)
-    throw new Error(`${CAPTURES_INDEX} is of ${list.theme} ${list.version} (manifest ${String(list.digest).slice(0, 12)}), not this release (${release.id} ${release.version}, manifest ${release.digest.slice(0, 12)}).`);
-  if (!Array.isArray(list.captures)) throw new Error(`${CAPTURES_INDEX} lists no captures.`);
+    throw new Error(`${index} is of ${list.theme} ${list.version} (manifest ${String(list.digest).slice(0, 12)}), not this release (${release.id} ${release.version}, manifest ${release.digest.slice(0, 12)}).`);
+  const listed = list[folder];
+  if (!Array.isArray(listed)) throw new Error(`${index} lists no ${what}s.`);
   const kits = new Map(offers.siteKits.map((k) => [k.id, k]));
+  const variations = new Set(offers.styleVariations.map((v) => v.id));
   const seen = new Set<string>();
-  const renders = list.captures.map((c): ReleaseRender => {
+  const file = new RegExp(`^${folder}/[A-Za-z0-9._-]+\\.webp$`);
+  return (listed as ListedPicture[]).map((c) => {
     const kit = kits.get(c.kit);
-    if (!kit || !kit.pages.some((p) => p.key === c.page)) throw new Error(`${CAPTURES_INDEX} lists a capture of ${c.kit}/${c.page}, which the release does not offer.`);
+    if (!kit || !kit.pages.some((p) => p.key === c.page)) throw new Error(`${index} lists a ${what} of ${c.kit}/${c.page}, which the release does not offer.`);
     if (c.viewport !== 'desktop' && c.viewport !== 'phone') throw new Error(`${c.file} is on the screen "${c.viewport}".`);
+    if (c.variation !== undefined && (!variations.has(c.variation) || c.variation === kit.variation))
+      throw new Error(`${index} lists a ${what} of ${c.kit}/${c.page} in the style "${c.variation}", which is not one of the theme's other style variations.`);
     const at = `${c.kit}/${c.variation ?? ''}/${c.page}/${c.viewport}`;
-    if (seen.has(at)) throw new Error(`${CAPTURES_INDEX} lists two ${c.viewport} captures of ${c.kit}/${c.page}${c.variation ? ` in ${c.variation}` : ''}.`);
+    if (seen.has(at)) throw new Error(`${index} lists two ${c.viewport} ${what}s of ${c.kit}/${c.page}${c.variation ? ` in ${c.variation}` : ''}.`);
     seen.add(at);
-    // Its file is where the Builder names it, inside captures/, and a plain file: never a link out of the folder.
-    if (c.variation === undefined && c.file !== captureFile(c.kit, c.page, c.viewport)) throw new Error(`${c.file} is not where the capture of ${c.kit}/${c.page} on a ${c.viewport} is kept.`);
-    if (!/^captures\/[A-Za-z0-9._-]+\.webp$/.test(c.file)) throw new Error(`${c.file} is not a capture file.`);
+    // Its file is where the Builder names it, inside the folder, and a plain file: never a link out of the folder.
+    if (c.file !== kind.fileOf(c.kit, c.page, c.viewport, c.variation)) throw new Error(`${c.file} is not where the ${what} of ${c.kit}/${c.page} on a ${c.viewport}${c.variation ? ` in ${c.variation}` : ''} is kept.`);
+    if (!file.test(c.file)) throw new Error(`${c.file} is not a ${what} file.`);
     const path = join(dir, c.file);
     if (!existsSync(path) || !lstatSync(path).isFile()) throw new Error(`${c.file} is missing.`);
     // Weighed before it is read, so an oversized file is never read whole.
     const weight = statSync(path).size;
-    if (weight > CATALOGUE_PICTURE_LIMITS.bytes) throw new Error(`${c.file} weighs ${weight} bytes, more than the ${CATALOGUE_PICTURE_LIMITS.bytes} the catalogue lists.`);
+    const most = kind.maxBytes(c.viewport);
+    if (weight > most) throw new Error(`${c.file} weighs ${weight} bytes, more than the ${most} a ${c.viewport} ${what} may.`);
     const bytes = readFileSync(path);
     const sum = sha256(bytes);
-    if (bytes.length !== c.size || sum !== c.sha256) throw new Error(`${c.file} is not the file ${CAPTURES_INDEX} lists.`);
-    if (bytes.subarray(0, 4).toString('latin1') !== 'RIFF' || bytes.subarray(8, 12).toString('latin1') !== 'WEBP') throw new Error(`${c.file} is not a WebP picture.`);
-    let size: { width: number; height: number };
-    try {
-      size = imageSize(bytes);
-    } catch (e) {
-      throw new Error(`${c.file}: ${(e as Error).message}`);
-    }
-    if (size.width !== c.width || size.height !== c.height) throw new Error(`${c.file} is ${size.width}×${size.height}, and ${CAPTURES_INDEX} lists it as ${c.width}×${c.height}.`);
-    if (c.width !== CATALOGUE_PICTURE_LIMITS.renderWidth[c.viewport] || c.height > CATALOGUE_PICTURE_LIMITS.renderHeight)
-      throw new Error(`${c.file} is ${c.width}×${c.height}; a ${c.viewport} capture is ${CATALOGUE_PICTURE_LIMITS.renderWidth[c.viewport]} pixels wide and at most ${CATALOGUE_PICTURE_LIMITS.renderHeight} tall.`);
+    if (bytes.length !== c.size || sum !== c.sha256) throw new Error(`${c.file} is not the file ${index} lists.`);
+    // A whole WebP picture, as the Builder's loader checks one: its RIFF length is the file's, and its first chunk, which
+    // says its size, is inside the file (webpPixels).
+    const whole = bytes.length >= 12 && bytes.subarray(0, 4).toString('latin1') === 'RIFF' && bytes.subarray(8, 12).toString('latin1') === 'WEBP' && bytes.readUInt32LE(4) + 8 === bytes.length;
+    const size = whole ? webpPixels(bytes) : null;
+    if (!size) throw new Error(`${c.file} is not a WebP picture, whole, that says its size.`);
+    if (size.width !== c.width || size.height !== c.height) throw new Error(`${c.file} is ${size.width}×${size.height}, and ${index} lists it as ${c.width}×${c.height}.`);
+    const wrong = kind.sizeProblem(c);
+    if (wrong) throw new Error(wrong);
     return {
       kit: c.kit,
       page: c.page,
@@ -217,51 +239,56 @@ export function releaseRenders(dir: string, release: { id: string; version: stri
       sha256: sum,
       width: c.width,
       height: c.height,
-      alt: c.alt
+      alt: c.alt,
+      seen: at
     };
   });
-  for (const kit of offers.siteKits)
-    for (const page of kit.pages)
-      for (const viewport of ['desktop', 'phone'] as const)
-        if (!seen.has(`${kit.id}//${page.key}/${viewport}`))
-          throw new Error(`The ${kit.name} site kit (${kit.id}) has no full-length ${viewport} capture of its ${page.title} page (${page.key}): build it with its captures drawn.`);
-  return renders;
 }
 
+/** A listed picture as the release record lists it: without the key it was checked under. */
+const recorded = ({ seen: _seen, ...c }: ListedPicture & { seen: string }): ReleaseCover => c;
+
 /**
- * What the signed release in the `.sopack` at `file` offers (releaseOffers), its `pack.json` being `manifest`, with the
- * covers of its kits' pages copied out of the archive into `<out>/covers/`, each the bytes the archive holds. A theme
- * with no site kit has nothing for the catalogue to show, and a kit lacking a desktop or a phone cover of any of its pages,
- * in its own style or in any other of the theme's style variations, was built without all its covers (the Builder draws a
- * kit's covers all or none, in every style): neither is listed.
+ * The covers of a release's kit pages, as the Builder's pack build writes them beside it into `dir` (`covers.json` and
+ * `covers/…`, writeCovers), checked as listedPictures checks them and listed as the catalogue lists them. A theme with
+ * no site kit has nothing for the catalogue to show, and every kit `offers` lists needs a desktop and a phone cover of
+ * each of its pages in its own style and in each other of the theme's style variations (the Builder draws a kit's
+ * covers all or none, in every style): otherwise this throws, naming what is lacking.
  */
-export async function archiveOffers(file: string, manifest: PackManifest, out: string): Promise<ReleaseOffers> {
-  const kits = manifest.siteKits ?? [];
-  if (!kits.length) throw new Error(`${manifest.id} has no site kit, so the catalogue has nothing of it to show.`);
-  const root = `${manifest.id}/`;
-  const files = new Set(kits.flatMap((k) => (k.covers ?? []).map((c) => c.file)));
-  const entries = (await readZipEntries(file)).filter((e) => !e.directory && e.path.startsWith(root) && files.has(e.path.slice(root.length)));
-  const held = new Set(entries.map((e) => e.path.slice(root.length)));
-  const absent = [...files].filter((f) => !held.has(f));
-  if (absent.length) throw new Error(`the archive does not hold covers its pack.json lists: ${absent.join(', ')}.`);
-  await extractEntries(file, entries, root, out);
-  const offers = releaseOffers(manifest, (rel) => readFileSync(join(out, rel)));
+export function releaseCovers(dir: string, release: { id: string; version: string; digest: string }, offers: Pick<ReleaseOffers, 'siteKits' | 'styleVariations'>): ReleaseCover[] {
+  if (!offers.siteKits.length) throw new Error(`${release.id} has no site kit, so the catalogue has nothing of it to show.`);
+  const covers = listedPictures(COVERS, dir, release, offers);
+  const seen = new Set(covers.map((c) => c.seen));
   for (const kit of offers.siteKits) {
     // The kit's own style (no variation), then each of the theme's other style variations.
     const styles = [undefined, ...offers.styleVariations.filter((v) => v.id !== kit.variation)];
-    for (const style of styles) {
+    for (const style of styles)
       for (const page of kit.pages) {
-        const lacking = (['desktop', 'phone'] as const).filter(
-          (v) => !offers.covers.some((c) => c.kit === kit.id && c.page === page.key && c.viewport === v && c.variation === style?.id)
-        );
+        const lacking = (['desktop', 'phone'] as const).filter((v) => !seen.has(`${kit.id}/${style?.id ?? ''}/${page.key}/${v}`));
         if (lacking.length)
           throw new Error(
             `The ${kit.name} site kit (${kit.id}) has no ${lacking.join(' or ')} cover of its ${page.title} page (${page.key})${style ? ` in the ${style.name} style (${style.id})` : ''}: build it with its covers drawn.`
           );
       }
-    }
   }
-  return offers;
+  return covers.map(recorded);
+}
+
+/**
+ * The full-length captures of a release's kit pages, as the Builder's pack build writes them beside it into `dir`
+ * (`captures.json` and `captures/…`, writeCaptures), checked as listedPictures checks them and listed as the catalogue
+ * lists them: every page of every kit `offers` lists must have a desktop and a phone capture in the kit's own style. A
+ * capture in another style is carried with its `variation`. Throws naming what is wrong.
+ */
+export function releaseRenders(dir: string, release: { id: string; version: string; digest: string }, offers: Pick<ReleaseOffers, 'siteKits' | 'styleVariations'>): ReleaseRender[] {
+  const renders = listedPictures(CAPTURES, dir, release, offers);
+  const seen = new Set(renders.map((c) => c.seen));
+  for (const kit of offers.siteKits)
+    for (const page of kit.pages)
+      for (const viewport of ['desktop', 'phone'] as const)
+        if (!seen.has(`${kit.id}//${page.key}/${viewport}`))
+          throw new Error(`The ${kit.name} site kit (${kit.id}) has no full-length ${viewport} capture of its ${page.title} page (${page.key}): build it with its captures drawn.`);
+  return renders.map(recorded);
 }
 
 /** `offers` as the catalogue index lists them: each cover's and render's `file` given the URL `url` makes of it. */

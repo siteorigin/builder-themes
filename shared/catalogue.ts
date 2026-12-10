@@ -21,9 +21,9 @@
  *
  * A release enters the index from its own archive: the `.sopack` must be the size and SHA-256 its `release.json`
  * records, its `pack.json` the recorded manifest digest, signed with a key the pinned Builder trusts for theme code,
- * and its offers (kits, variations, fonts, covers) are read from that `pack.json` and the cover files in the archive
- * (shared/release-offers.ts). So a release run's output from before `release.json` described its offers is listed
- * exactly as the download holds it too.
+ * and its offers (kits, variations, fonts, counts) are read from that `pack.json`, and its covers and full-length
+ * captures from beside the archive, each checked against the Builder's list of them naming that manifest digest
+ * (shared/release-offers.ts). So the index describes exactly what the download holds, whatever `release.json` says.
  */
 import { createHash, createPrivateKey, createPublicKey, type KeyObject } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -47,7 +47,7 @@ import { PACK_MANIFEST, comparePackVersions, type PackManifest } from '@catalogu
 import { PACK_SIGNATURE, TRUSTED_PACK_KEYS, checkPackSignature } from '@builder/main/packs/signing';
 import { extractEntries, readZipEntries } from '@builder/main/unzip';
 import { CAPTURES_INDEX } from '@builder-scripts/packs/previews';
-import { archiveOffers, releaseRenders } from './release-offers';
+import { releaseCovers, releaseOffers, releaseRenders } from './release-offers';
 import { TEST_KEY_ID, installed, testKey } from './sopack';
 
 /** The key ID SiteOrigin's catalogue key signs under, which the Builder trusts (TRUSTED_CATALOGUE_KEYS). */
@@ -208,29 +208,35 @@ export async function stageRelease(
     fail(e.message)
   );
 
-  const { renders: _recorded, ...offers } = await archiveOffers(archive, manifest, join(work, 'offers'));
+  /** What `check` gives, or the release refused, named, for the reason it throws. */
+  const held = <T>(check: () => T): T => {
+    try {
+      return check();
+    } catch (e) {
+      return fail((e as Error).message);
+    }
+  };
+  const offers = held(() => releaseOffers(manifest));
+  const named = { id: record.id, version: record.version, digest: record.manifestDigest };
   const files: StagedRelease['files'] = [{ key: archiveKey(record.id, record.version, record.archive.sha256), file: archive, sha256: record.archive.sha256, contentType: 'application/zip' }];
-  const covers = offers.covers.map(({ file, ...c }) => {
+  // The covers the release run drew beside the archive, each checked against the list naming this release
+  // (releaseCovers): every page of every kit on both screens, in every style.
+  const covers = held(() => releaseCovers(dir, named, offers)).map(({ file, ...c }) => {
     const key = coverKey(c.sha256);
-    if (!files.some((f) => f.key === key)) files.push({ key, file: join(work, 'offers', file), sha256: c.sha256, contentType: 'image/webp' });
+    if (!files.some((f) => f.key === key)) files.push({ key, file: join(dir, file), sha256: c.sha256, contentType: 'image/webp' });
     return { ...c, url: urlOf(baseUrl, key) };
   });
   // The full-length captures the release run drew beside the archive, each checked against the list naming this
   // release (releaseRenders). A publishable release always has them.
   const hasCaptures = existsSync(join(dir, CAPTURES_INDEX));
   if (requireProduction && !hasCaptures) fail(`it has no full-length captures beside it (${CAPTURES_INDEX}).`);
-  let renders: CatalogueRender[] | undefined;
-  if (hasCaptures) {
-    try {
-      renders = releaseRenders(dir, { id: record.id, version: record.version, digest: record.manifestDigest }, offers).map(({ file, ...r }) => {
+  const renders: CatalogueRender[] | undefined = hasCaptures
+    ? held(() => releaseRenders(dir, named, offers)).map(({ file, ...r }) => {
         const key = renderKey(r.sha256);
         if (!files.some((f) => f.key === key)) files.push({ key, file: join(dir, file), sha256: r.sha256, contentType: 'image/webp' });
         return { ...r, url: urlOf(baseUrl, key) };
-      });
-    } catch (e) {
-      fail((e as Error).message);
-    }
-  }
+      })
+    : undefined;
   return {
     theme: { id: manifest.id, name: manifest.name, description: manifest.description, license: manifest.license },
     release: {
