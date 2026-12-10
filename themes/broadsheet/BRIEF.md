@@ -117,8 +117,9 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   lead, or a framed shot under the copy, with no caption, byline or rail.
 - `intro`: a section front: the kicker (section name), the page title, an italic standfirst and the dateline, centred
   at every width (`REVIEW.md` D29), closed by generous space, no rule. Foundation's is a compact title with a breadcrumb.
-- `logos`: a "Read by" line: a small-caps label at the start, then the marks at one optical size in one row that
-  wraps; names without logos are a list in columns, one name a line, upright in the body face (`REVIEW.md` D14).
+- `logos`: a "Stocked at" list: a small-caps label centred over the marks, at one optical size in one centred row that
+  wraps; names without logos are a list, one name a line, upright in the body face (`REVIEW.md` D14), centred in one
+  column up to six names and in columns after that (`REVIEW.md` D39).
   Foundation's marks float free with no label.
 - `features`: columns of type. `features.grid` is three or four text columns parted by column rules, each a number,
   a title on its own line and a paragraph (`REVIEW.md` D30); the number is the item's one mark, and its icon is not drawn

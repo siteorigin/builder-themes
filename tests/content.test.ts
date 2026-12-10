@@ -630,6 +630,19 @@ describe("Broadsheet's table", () => {
   });
 });
 
+describe("Broadsheet's stockists", () => {
+  const source = readFileSync('themes/broadsheet/components/logos.strip/LogosStrip.svelte', 'utf8');
+  it('centres the label over the names from tablet (REVIEW.md D39)', () => {
+    const tablet = source.slice(source.indexOf('/* From tablet the label and what it heads')).split('@media (min-width: 1024px)')[0]!;
+    expect(tablet).toMatch(/\.logos__inner,\s*\.logos__line \{\s*align-items: center;/);
+    expect(tablet).toMatch(/\.logos__row:where\(\.logos--names \*\) \{\s*text-align: center;/);
+  });
+  it('runs more than six names in columns that start on their own edges (REVIEW.md D39)', () => {
+    expect(source).toContain('const columns = $derived(named && logos.length > 6);');
+    expect(source.slice(source.indexOf('.logos__row:where(.logos--columns *)')).split('}')[0]).toContain('text-align: start;');
+  });
+});
+
 describe("Broadsheet's red links", () => {
   // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
   const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';

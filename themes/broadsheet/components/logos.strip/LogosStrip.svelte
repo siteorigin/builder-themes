@@ -1,14 +1,13 @@
 <script>
 	/**
-	 * Broadsheet's "Stocked at" line: the label in small capitals at the start, then the stockists' marks at
-	 * one optical size in one row that wraps, set like a line of type rather than a wall of logos; a logo keeps its
-	 * proportions at one height, in the ground's ink. A name without a logo is set upright in the reading face, and
-	 * names with no logos among them are a list: one name a line, in columns (one on a phone, two from tablet, three
-	 * from desktop, the site grid's gutter between), so each reads as one place (REVIEW.md D14). On a phone the label
-	 * stands over the marks; from tablet it holds the start of the line and the marks run beside it. No rules and no
-	 * boxes: space parts the marks.
+	 * Broadsheet's "Stocked at" section: a label in small capitals over the stockists, centred on the page from tablet
+	 * and at the start edge on a phone (REVIEW.md D39). Logos stand in one row that wraps, each keeping its proportions
+	 * at one height, in the ground's ink. A name without a logo is set upright in the reading face, and names with no
+	 * logos among them are a list, one name a line, so each reads as one place (REVIEW.md D14): up to six in one centred
+	 * column, more in columns (two from tablet, three from desktop) that start on their own edges and stand together
+	 * under the label. No rules and no boxes: space parts the marks.
 	 *
-	 * Names alone stay a list under every layout: the Ticker never takes them from their columns into a running line.
+	 * Names alone stay a list under every layout: the Ticker never takes them into a running line.
 	 *
 	 * The Ticker layout is the one movement the theme allows, and only because the author chose it: the row moves past
 	 * slowly, looping without a seam, once the page's scripts run and the marks are wider than the line; until then, for
@@ -47,8 +46,10 @@
 	/** The motion the ticker may make: on a screen, for a visitor who has not asked for reduced motion. */
 	const MOTION = 'screen and (prefers-reduced-motion: no-preference)';
 
-	/** Every entry a name without a logo: a list of names in columns, whatever the layout (REVIEW.md D14). */
+	/** Every entry a name without a logo: a list of names, whatever the layout (REVIEW.md D14). */
 	const named = $derived(has(logos) && logos.every((logo) => !has(logo.logo)));
+	/** More names than one short column holds: the list runs in columns (REVIEW.md D39). */
+	const columns = $derived(named && logos.length > 6);
 	/** The Ticker, for a row with a logo in it: a list of names never runs past as a line. */
 	const ticker = $derived(variant_layout === 'ticker' && !named);
 	/** The page runs, the browser can measure the row, and the visitor's screen and settings allow the ticker to move. */
@@ -123,6 +124,7 @@
 		ticker && `logos--direction-${direction}`,
 		ticker && live && 'logos--live',
 		named && 'logos--names',
+		columns && 'logos--columns',
 		moving && 'logos--moving',
 		moving && direction === 'end' && 'logos--toward-end',
 		moving && choice === 'pause' && 'logos--paused',
@@ -183,7 +185,7 @@
 </section>
 
 <style>
-	/* One short line, with a section's whole room above and below it (REVIEW.md D1). */
+	/* A short section, with a section's whole room above and below it (REVIEW.md D1). */
 	.logos {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -198,7 +200,7 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* On a phone the label stands over the marks; from tablet it holds the start of the line. */
+	/* The label stands over the marks: at the start edge on a phone, centred from tablet (below). */
 	.logos__inner {
 		display: flex;
 		flex-direction: column;
@@ -209,8 +211,7 @@
 		margin-inline: auto;
 	}
 
-	/* The label: small capitals in the label face, the ground's muted ink. Over the marks on a phone it takes the full
-	 * width; beside them it keeps to a short rail. */
+	/* The label: small capitals in the label face, the ground's muted ink. */
 	.logos__heading {
 		flex: none;
 		font-family: var(--so-text-eyebrow-family);
@@ -294,44 +295,44 @@
 		display: none;
 	}
 
-	/* From tablet the label holds the start of the line and the marks run beside it, the label's first line on the
-	 * middle of the first row of marks, however many rows they wrap to. */
-	@media (min-width: 768px) {
-		.logos__inner {
-			flex-direction: row;
-			align-items: start;
-			gap: var(--so-space-xl);
-		}
-		.logos__heading {
-			max-width: min(24em, 25%);
-			margin-block-start: calc((var(--so-text-body-size) * var(--so-text-body-line-height) - var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height)) / 2);
-		}
-		.logos__line {
-			flex: 1 1 0;
-		}
-		.logos__row {
-			column-gap: var(--so-space-md);
-		}
-	}
-
-	/* Names alone are a list: one name a line, flowing down one column and then the next, the site grid's gutter between
-	 * them. */
+	/* Names alone are a list, one name a line. */
 	.logos__row:where(.logos--names *) {
 		display: block;
-		column-gap: var(--so-grid-gutter);
 	}
 	.logos__item:where(.logos--names *) {
 		display: block;
 		break-inside: avoid;
 	}
+
+	/* From tablet the label and what it heads are centred on the page (REVIEW.md D39). */
 	@media (min-width: 768px) {
+		.logos__inner,
+		.logos__line {
+			align-items: center;
+		}
+		.logos__heading {
+			max-width: var(--so-container-reading);
+			text-align: center;
+		}
+		.logos__row {
+			justify-content: center;
+			gap: var(--so-space-lg) var(--so-space-2xl);
+		}
 		.logos__row:where(.logos--names *) {
+			text-align: center;
+		}
+		/* A longer list runs down one column and then the next, no wider than its names need, the site grid's gutter
+		 * between the columns. */
+		.logos__row:where(.logos--columns *) {
 			column-count: 2;
 			column-gap: var(--so-grid-gutter);
+			width: fit-content;
+			margin-inline: auto;
+			text-align: start;
 		}
 	}
 	@media (min-width: 1024px) {
-		.logos__row:where(.logos--names *) {
+		.logos__row:where(.logos--columns *) {
 			column-count: 3;
 		}
 	}
@@ -349,6 +350,12 @@
 		:where(.logos--live) .logos__track {
 			display: flex;
 			flex: none;
+		}
+		/* Marks that fit the line stand still, centred as the wrapping row is. */
+		@media (min-width: 768px) {
+			.logos__viewport:where(.logos--live:not(.logos--moving) *) {
+				justify-content: safe center;
+			}
 		}
 		:where(.logos--live) .logos__row {
 			flex: none;

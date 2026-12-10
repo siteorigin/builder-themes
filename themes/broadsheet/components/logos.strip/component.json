@@ -2,7 +2,7 @@
 	"componentId": "logos.strip",
 	"contractVersion": 1,
 	"name": "Logo strip",
-	"description": "The names or logos of clients, partners or stockists under a short label, still or moving past as a slow ticker. A name without a logo is set in the reading face; names with no logos among them are a list in columns, one name a line, under either layout: only a row with a logo in it moves as a ticker.",
+	"description": "The names or logos of clients, partners or stockists under a short label, still or moving past as a slow ticker. A name without a logo is set in the reading face; names with no logos among them are a list, one name a line, in columns from the seventh name, under either layout: only a row with a logo in it moves as a ticker.",
 	"category": "social-proof",
 	"tags": [
 		"logos",
