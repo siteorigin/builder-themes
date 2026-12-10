@@ -407,6 +407,19 @@
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "columns",
+			"options": {
+				"columns": {
+					"label": "Columns"
+				},
+				"single": {
+					"label": "One column"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",

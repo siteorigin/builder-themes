@@ -5,6 +5,9 @@
 	 * was given (the essay it answers) in one small print (REVIEW.md D41). The letters stand in equal columns parted by
 	 * column rules as tall as their row: one on a phone, two from tablet, three from desktop. A letter set large takes
 	 * the standfirst's size, and a wider column when it comes first. No quotation marks, cards or stars.
+	 *
+	 * Layouts: "Columns" (the default) is for a few short letters; "One column" sets them one under another on the reading
+	 * measure, for a full letters page (REVIEW.md D42). A line break typed in a letter is kept, so it can have paragraphs.
 	 * One letter alone stands on the reading measure under the opening, and a letter left alone in the last row takes the
 	 * whole row (its text still on the reading measure), so none is stranded in a narrow column beside empty space.
 	 */
@@ -17,6 +20,7 @@
 		headingLevel = 'h2',
 		lead = 'From the letters pages of the winter issue, answering pieces in the autumn one. Letters may be shortened.',
 		items,
+		variant_layout = 'columns',
 		variant_tone = 'muted',
 		so_text,
 		so_oi,
@@ -29,7 +33,7 @@
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** How many letters stand side by side from desktop. */
-	const across = $derived(Math.min(items?.length ?? 0, 3));
+	const across = $derived(variant_layout === 'single' ? 1 : Math.min(items?.length ?? 0, 3));
 </script>
 
 <section class={['testimonials', 'so-section', `testimonials--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
@@ -173,6 +177,7 @@
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: var(--so-text-body-transform, none);
 		text-wrap: pretty;
+		white-space: pre-line;
 	}
 	/* The letter of the issue: the standfirst's size, roman, in the same column. */
 	.testimonials__quote:where(.testimonials__card--featured *) {
@@ -257,17 +262,21 @@
 			inset-inline-start: calc(var(--so-grid-gutter) / -2);
 			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 		}
-		.testimonials__card:where(:nth-child(2n))::after {
+		.testimonials__card:where(:not(.testimonials__grid--across-1 > *):nth-child(2n))::after {
 			content: '';
 		}
 		/* A letter alone in the last row takes the whole row. */
 		.testimonials__card:where(:nth-child(2n + 1):last-child) {
 			grid-column: 1 / -1;
 		}
-		/* One letter alone stands on the reading measure, under the opening. */
+		/* One column, or one letter alone, stands on the reading measure under the opening, each sign-off close under its
+		 * letter as on a phone. */
 		.testimonials__grid:where(.testimonials__grid--across-1) {
 			grid-template-columns: minmax(0, var(--so-container-reading));
 			justify-content: center;
+		}
+		.testimonials__card:where(.testimonials__grid--across-1 > *) {
+			gap: var(--so-space-md);
 		}
 	}
 

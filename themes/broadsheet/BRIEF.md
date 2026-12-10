@@ -151,7 +151,7 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   below them, and no rules.
 - `testimonials`: letters. Each quote is set as a letter to the editor: the text in serif, the sign-off below it
   (the name in small caps, the town and the essay in small print), letters in equal columns parted by column rules
-  (`REVIEW.md` D41). Foundation sets quotes large with one spanning two
+  (`REVIEW.md` D41), or one under another on the reading measure for a full letters page (D42). Foundation sets quotes large with one spanning two
   columns.
 - `team`: the staff box: names in serif with the role under each in small print (`REVIEW.md` D25), grouped in columns like a masthead's staff list,
   portraits optional and small at 4:5. Foundation's is a portrait grid with names below.

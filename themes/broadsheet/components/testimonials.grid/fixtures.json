@@ -243,5 +243,86 @@
 				}
 			]
 		}
+	},
+	"letters-page": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Your essay on the closing of the Eastside ferry left out the night crossings. For thirty years they carried nurses, bakers, cleaners from the hospital laundry and anyone who had missed the last bus, at a fare that never rose above a dollar.\n\nNobody on the council ever rode one after dark, which may explain the vote. I rode the last one, on a Tuesday in March, and the deckhand gave every passenger a paper cup of tea from his own flask.",
+					"name": "Ruth Okafor-Lindqvist, retired night sister at St Brendan’s Hospital",
+					"role": "Harbor City, Eastside ward",
+					"source": "On “The Last Ferry,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A small correction: the library on Wren Street opened in 1911, not 1913. I know because my grandmother was its first borrower, and she kept the card.",
+					"name": "Elena Marsh",
+					"role": "Port Mallory",
+					"source": "On “Reading Rooms,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "Please print more maps. I read the bridges essay twice with a road atlas open beside it, and my wife now refuses to drive over any of them with me.",
+					"name": "David Achterberg",
+					"role": "Lowther",
+					"source": "On “Nine Bridges,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-4",
+					"quote": "I have lived on Calder Street for forty years and did not know it was named for a tannery. I am not sure I wanted to know, but thank you.",
+					"name": "Tomasz Wilk",
+					"role": "Northfield",
+					"source": "On “Streets Named for Trades,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-5",
+					"quote": "The photograph of the market hall in the autumn issue is printed the wrong way round. The clock tower is on the east side, as anyone who has waited under it in the rain will tell you.",
+					"name": "Margaret Oyelaran-Whitcombe",
+					"role": "Harbor City",
+					"source": "On “Under One Roof,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-6",
+					"quote": "More, please, on the bus depots.",
+					"name": "Sam Petrie",
+					"role": "Calder Vale",
+					"source": "On “Night Routes,” Issue 13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		},
+		"variants": {
+			"layout": "single"
+		}
 	}
 }

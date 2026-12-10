@@ -663,6 +663,12 @@ describe("Broadsheet's letters", () => {
     expect(manifest.properties.items.default.map((item: { featured: boolean }) => item.featured)).toEqual([false, false, false]);
     expect(source).toMatch(/:where\(\.testimonials__grid--across-3\) \{\s*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/);
   });
+  it('can stand in one column on the reading measure (REVIEW.md D42)', () => {
+    const { layout } = JSON.parse(readFileSync(`${folder}/component.json`, 'utf8')).variantAxes;
+    expect([layout.default, Object.keys(layout.options)]).toEqual(['columns', ['columns', 'single']]);
+    expect(source).toContain("variant_layout === 'single' ? 1 :");
+    expect(source).toMatch(/:where\(\.testimonials__grid--across-1\) \{\s*grid-template-columns: minmax\(0, var\(--so-container-reading\)\);/);
+  });
   it('are signed in two styles, the name and the small print (REVIEW.md D41)', () => {
     expect(source).toMatch(/\.testimonials__role,\s*\.testimonials__source \{[^}]*font-size: var\(--so-text-small-size\);/);
   });
