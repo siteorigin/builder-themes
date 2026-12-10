@@ -216,6 +216,55 @@ pins row headings while the other columns scroll, and prints every column on the
   its own. The design binds its whole table to one of its own properties (`"table": { "$prop": "rates" }`), supplies
   the heading, layout and spacing around it, and styles the table's parts through the placement's overrides.
 
+## What the canvas lets an owner drag
+
+The Builder's canvas puts handles on the selected part: padding and margin edges, gap bars, width and height edges, an
+aspect-ratio corner, column spans. On a code component, a part's `styleControls` decide which it gets:
+
+- **The section's `root`** gets a handle for every control it declares that has one.
+- **Every other part** gets one for each size control it declares (`width`, `maxWidth`, `height`, `minHeight`,
+  `aspectRatio`, `columnStart`, `columnSpan`, `rowSpan`). The pinned Builder stops there. The Builder change in flight
+  adds a handle for each spacing control a part declares (`paddingBlock`, `paddingInline`, `marginBlockStart`,
+  `marginBlockEnd`, `gap`, `rowGap`, `columnGap`): `paddingInline` alone gives only the inline padding edges, `rowGap`
+  only the row gap bars, `gap` both. A part that declares none gets none, and the Inspector offers every declared
+  control either way.
+
+A declared control makes a handle possible; the canvas still draws it only where the element's box gives it something
+to hold: a gap bar needs two items side by side or stacked, a span a grid around the item.
+
+So declaring a control is offering a handle. Offer what an owner would plausibly reach for, on the element where it
+means something:
+
+- **Section roots:** `paddingBlock` and `minHeight`. A root lays its content out so that a taller minimum height
+  centres it (`align-content: center` on a block root, the matching alignment on a flex or grid one), and does nothing
+  until there is spare room.
+- **Containers and measures:** `maxWidth` on an inner container that has a maximum width, and on headings, leads and
+  body text with a measure. In a centred layout, a narrower one stays centred (`margin-inline: auto`).
+- **Pictures:** `aspectRatio` on the part whose box is the shape, with the picture inside filling it (`object-fit:
+  cover`, or `aspect-ratio: inherit` from a figure, as the split hero does). `SoImage` puts its class on the `<img>`, or
+  on the frame around it, so a ratio there works only where nothing pins its height. `width` or `height` where the size
+  is the point: a portrait, an avatar, a logo.
+- **Spacing:** `paddingBlock` and `paddingInline` on buttons (with `minHeight`), cards, panels, callouts and padded
+  rows; `gap`, `rowGap` or `columnGap` on stacks, button rows, lists and card grids, which are flex or grid at every size
+  the gap matters. Padding goes on the element that is padded (a card's body when its picture runs to the edges). No
+  gap on cards joined by negative-margin hairlines, which a gap pulls apart, and only `columnGap` on a grid whose items
+  lay their rows on it (`grid-template-rows: subgrid`): its row gap opens inside every item, whatever row gap the item
+  sets.
+- **Spans:** `rowSpan` on the items of a grid where a taller item lands sensibly (a bento's cards). Not
+  `columnSpan` on the items of a component's own grid: the owner's span is capped only at the site grid's column
+  count, so a span of three on a grid of two columns at tablet width adds a column of its own and pulls every track
+  out of line. Never a span on flex items or a one-column stack.
+- **The site grid's gutter:** a container whose columns are the site's grid, a `--so-grid-gutter` apart, keeps that
+  column gap so its edges meet the sections around it. Offer `rowGap` there, never `gap` or `columnGap`.
+
+Add a part where an element worth dragging is not one yet (a button row, a card grid, a card, a picture's frame), and
+put it on an existing element rather than a new wrapper. Every control must show when set: the component's own rule
+for that property weighs one class (Styles, above), so the owner's wins; a gap is on a flex or grid element; a span on
+a grid item; a ratio on a box whose height nothing pins. With nothing set, the component renders as it did. Check it
+with a fixture's `overrides` (the placement's own styles by part, `scripts/capture.ts`) and look at the capture.
+`tests/style-controls.test.ts` (`shared/style-controls-check.ts`) holds every theme's gap controls to the layouts
+above.
+
 ## Portability: the theme contract
 
 A site can place a component from any installed theme, so a component renders on a site whose theme is not its own.

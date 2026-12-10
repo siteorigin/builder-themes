@@ -127,6 +127,10 @@ one class with every context in `:where()`, the runtime helpers for links, image
 - **Surfaces:** hairlines first, at most one elevation, shadow tokens only.
 - **Parts:** expose what an author would reasonably restyle (heading, cards, the featured item), each with a short
   `styleControls` list, and put `so_o?.<part>` on its element. Parts are contract.
+- **Handles:** a part's size and spacing controls are what the canvas lets an owner drag (`docs/SVELTE.md`, "What
+  the canvas lets an owner drag"). Give the root `paddingBlock` and `minHeight` (content centred when it is taller),
+  measures `maxWidth`, picture frames `aspectRatio`, buttons, cards and panels their padding, stacks, rows and grids
+  their gap (only `rowGap` where the column gap is the site grid's gutter), and real grid items their spans.
 - **Variant options** for alternatives an author chooses (tone, layout), as `<block>--<axis>-<option>` classes.
 - **Comments** explain each non-obvious decision and record any owner override.
 
@@ -209,6 +213,11 @@ fixes on its FAQ and pricing grid.
 3. Run the rest of DESIGN §7's measurable checks, the ones that need the captures (squint,
    measure, edge lines, contrast, states, stability), and fix what they find, or write down why
    it stays.
+   Check the handles too: capture a case whose `overrides` set every size and spacing control the
+   parts declare (a tall root, a wide gap, a card's padding, a square picture) and see each one
+   show, the content still centred in a taller section and no column pulled off the site grid.
+   A capture proves the rendering; that the handle appears and writes that style is seen in the
+   Builder's canvas.
 4. Then the design review against DESIGN §7, with §2 House taste as constraints, the captures
    and, for a port, the PageSugar thumbnail as the bar to meet or beat. Re-score the final
    round's fixes before ending. `/recursive-design-improvement <theme> --component <componentId>`

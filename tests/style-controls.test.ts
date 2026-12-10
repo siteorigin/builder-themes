@@ -1,0 +1,142 @@
+/**
+ * The style controls a component's parts declare are what the canvas lets a site owner drag (docs/SVELTE.md, "What the
+ * canvas lets an owner drag"), so each must work on the element it lands on: gaps on flex or grid layouts that a gap
+ * spaces, never the column gap of a container on the site grid, part variables set and read, and a split's two parts
+ * inside the part that holds its variable (shared/style-controls-check.ts).
+ */
+import { describe, expect, it } from 'vitest';
+import { READY_THEMES } from '@themes/index';
+import { partPlaces, styleControlProblems, type StyleControlsSubject } from '../shared/style-controls-check';
+
+const subject = (componentId: string, source: string, parts: StyleControlsSubject['parts'], handles?: StyleControlsSubject['handles']): StyleControlsSubject => ({
+  componentId,
+  source,
+  parts,
+  handles
+});
+
+// A theme in progress starts from the plain templates, which keep Foundation's controls and none of its layout until
+// the theme designs them; it is held to this once it is published.
+describe('every published or bundled theme’s components', () => {
+  it.each(READY_THEMES.map((t) => [t.id, t] as const))('%s: each declared style control can work as the canvas drags it', (_id, theme) => {
+    const problems = theme.components.flatMap((c) => styleControlProblems(c as unknown as StyleControlsSubject).map((p) => `${c.componentId}: ${p}`));
+    expect(problems).toEqual([]);
+  });
+});
+
+describe('the check', () => {
+  const markup = `<script>let { so_o } = $props();</script>
+{#snippet figure()}<figure class={['demo__figure', so_o?.figure]}></figure>{/snippet}
+<section class={['demo', so_o?.root]}>
+	<div class={['demo__inner', so_o?.container]}>
+		{#if true}<div class={['demo__copy', so_o?.content]}><p class="demo__line"></p></div>{/if}
+		{@render figure()}
+	</div>
+	<ul class={['demo__grid', so_o?.grid]}>{#each items as item (item.id)}<li class={['demo__card', so_o?.card]}></li>{/each}</ul>
+	<svelte:element this={tag} class={['demo__note', so_o?.note]}></svelte:element>
+	<SoTable class="demo__scroll" tableClass={['demo__table', so_o?.table]} />
+</section>`;
+
+  it('finds each part, the part around it and the elements inside it, through blocks and snippets', () => {
+    const places = partPlaces(markup);
+    expect(places.map((p) => [p.part, p.parent])).toEqual([
+      ['root', undefined],
+      ['container', 'root'],
+      ['content', 'container'],
+      ['figure', 'container'],
+      ['grid', 'root'],
+      ['card', 'grid'],
+      ['note', 'root'],
+      ['table', 'root']
+    ]);
+    expect(places.find((p) => p.part === 'container')?.children).toEqual([['demo__copy'], ['demo__figure']]);
+    expect(places.find((p) => p.part === 'grid')?.children).toEqual([['demo__card']]);
+    // A helper's part is the element its class prop names, with the classes written beside the hook.
+    expect(places.find((p) => p.part === 'table')).toMatchObject({ classes: ['demo__table'], helper: true });
+  });
+
+  it('wants a gap on flex or grid, never on the site grid’s gutter or hairlines, and only a column gap over subgrid items', () => {
+    const css = (rules: string) => `${markup}\n<style>${rules}</style>`;
+    const parts = { root: {}, container: { styleControls: ['gap'] }, grid: { styleControls: ['gap'] } };
+    expect(styleControlProblems(subject('demo', css('.demo__inner { display: flex; } .demo__grid { display: grid; }'), parts))).toEqual([]);
+    expect(styleControlProblems(subject('demo', css('.demo__grid { display: grid; }'), parts))).toEqual(['container declares gap, and .demo__inner is never laid out as flex or grid.']);
+    expect(styleControlProblems(subject('demo', css('.demo__inner { display: block; } .demo__grid { display: grid; }'), parts))).toEqual(['container declares gap, and .demo__inner is never laid out as flex or grid.']);
+    // Only a rule that selects the element by its own class lays it out: not one that selects something inside it.
+    expect(styleControlProblems(subject('demo', css('.demo__inner :where(.demo__copy) { display: flex; } .demo__grid { display: grid; }'), parts))).toEqual([
+      'container declares gap, and .demo__inner is never laid out as flex or grid.'
+    ]);
+    expect(styleControlProblems(subject('demo', css(':where(.demo) .demo__inner:where(:first-child) { display: flex; } .demo__grid { display: grid; }'), parts))).toEqual([]);
+    for (const gap of ['rowGap', 'columnGap'])
+      expect(styleControlProblems(subject('demo', css('.demo__grid { display: grid; }'), { ...parts, container: { styleControls: [gap] } })), gap).toEqual([
+        `container declares ${gap}, and .demo__inner is never laid out as flex or grid.`
+      ]);
+    expect(
+      styleControlProblems(subject('demo', css('@media (min-width: 768px) { .demo__inner { display: grid; column-gap: var(--so-grid-gutter); } } .demo__grid { display: grid; }'), parts))
+    ).toEqual(["container declares gap on a container whose column gap is the site grid's gutter: offer rowGap there."]);
+    expect(
+      styleControlProblems(subject('demo', css('.demo__inner { display: grid; gap: var(--so-grid-gutter); } .demo__grid { display: grid; }'), { ...parts, container: { styleControls: ['columnGap'] } }))
+    ).toEqual(["container declares columnGap on a container whose column gap is the site grid's gutter: offer rowGap there."]);
+    expect(
+      styleControlProblems(subject('demo', css('.demo__inner { display: grid; column-gap: var(--so-grid-gutter); } .demo__grid { display: grid; }'), { ...parts, container: { styleControls: ['rowGap'] } }))
+    ).toEqual([]);
+    expect(styleControlProblems(subject('demo', css('.demo__inner { display: flex; } .demo__grid { display: grid; } .demo__card { margin: 0 -1px -1px 0; }'), parts))).toEqual([
+      'grid declares gap, and its items (.demo__card) are joined by negative-margin hairlines a gap would pull apart.'
+    ]);
+    // A subgrid item's own row gap does not keep the grid's from opening between the rows it spans.
+    expect(styleControlProblems(subject('demo', css('.demo__inner { display: flex; } .demo__grid { display: grid; } .demo__card { grid-template-rows: subgrid; row-gap: 0; }'), parts))).toEqual([
+      'grid declares gap, and its items (.demo__card) lay their rows on its own, so a row gap would open inside each: offer columnGap there.'
+    ]);
+    expect(
+      styleControlProblems(subject('demo', css('.demo__inner { display: flex; } .demo__grid { display: grid; } .demo__card { grid-template-rows: subgrid; }'), { ...parts, grid: { styleControls: ['columnGap'] } }))
+    ).toEqual([]);
+  });
+
+  it('wants a variable set to its default on its part’s own class, and read', () => {
+    const css = (rules: string) => `${markup}\n<style>${rules}</style>`;
+    const parts = { root: {}, container: { variables: { '--demo-split': { kind: 'number', default: 5, min: 3, max: 9, step: 1 } } } };
+    expect(styleControlProblems(subject('demo', css('.demo__inner { --demo-split: 5; } .demo__copy { grid-column: 1 / calc(var(--demo-split) + 1); }'), parts))).toEqual([]);
+    expect(styleControlProblems(subject('demo', css('.demo__copy { grid-column: 1 / calc(var(--demo-split) + 1); }'), parts))).toEqual(['container declares --demo-split, and .demo__inner does not set its default.']);
+    expect(styleControlProblems(subject('demo', css('.demo__inner { --demo-split: 6; } .demo__copy { grid-column: span var(--demo-split); }'), parts))).toEqual([
+      'container declares --demo-split with the default 5, and .demo__inner sets 6.'
+    ]);
+    expect(styleControlProblems(subject('demo', css('.demo__inner { --demo-split: 5; }'), parts))).toEqual(['container declares --demo-split, and the stylesheet never reads it.']);
+    // A read of another name that starts the same is no read of it.
+    expect(styleControlProblems(subject('demo', css('.demo__inner { --demo-split: 5; } .demo__copy { order: var(--demo-split-line); }'), parts))).toEqual([
+      'container declares --demo-split, and the stylesheet never reads it.'
+    ]);
+    // The default is the base rule's last word, never one set only at a size.
+    expect(styleControlProblems(subject('demo', css('.demo__inner { --demo-split: 5; --demo-split: 6; } .demo__copy { order: var(--demo-split); }'), parts))).toEqual([
+      'container declares --demo-split with the default 5, and .demo__inner sets 6.'
+    ]);
+    expect(styleControlProblems(subject('demo', css('@media (min-width: 1024px) { .demo__inner { --demo-split: 5; } } .demo__copy { order: var(--demo-split); }'), parts))).toEqual([
+      'container declares --demo-split, and .demo__inner does not set its default.'
+    ]);
+    expect(styleControlProblems(subject('demo', css('.demo__copy { order: var(--demo-split); }'), { ...parts, gone: { variables: { '--demo-gone': { kind: 'number', default: 1 } } } }))).toEqual([
+      'container declares --demo-split, and .demo__inner does not set its default.',
+      'gone declares --demo-gone, and has no element of its own with a class to set it on.',
+      'gone declares --demo-gone, and the stylesheet never reads it.'
+    ]);
+  });
+
+  it('wants a split’s parts inside the part with its variable, with no span of their own', () => {
+    const css = `${markup}\n<style>.demo__inner { --demo-split: 5; } .demo__copy { grid-column: 1 / calc(var(--demo-split) + 1); }</style>`;
+    const parts = { root: {}, container: { variables: { '--demo-split': { kind: 'number', default: 5 } } }, content: {}, figure: {}, grid: {} };
+    const split = (between: [string, string], part = 'container') => [{ kind: 'split', label: 'Copy and picture', part, variable: '--demo-split', between, of: 12 }];
+    expect(styleControlProblems(subject('demo', css, parts, split(['content', 'figure'])))).toEqual([]);
+    expect(styleControlProblems(subject('demo', css, parts, split(['content', 'grid'])))).toEqual(['The split "Copy and picture" names grid, whose nearest part around it is root, not container.']);
+    expect(styleControlProblems(subject('demo', css, { ...parts, figure: { styleControls: ['columnSpan'] } }, split(['content', 'figure'])))).toEqual([
+      'The split "Copy and picture" names figure, which declares columnSpan of its own.'
+    ]);
+    expect(styleControlProblems(subject('demo', css, { ...parts, content: { styleControls: ['maxWidth', 'columnStart'] } }, split(['content', 'figure'])))).toEqual([
+      'The split "Copy and picture" names content, which declares columnStart of its own.'
+    ]);
+    expect(styleControlProblems(subject('demo', css, { ...parts, aside: {} }, split(['content', 'aside'])))).toEqual(['The split "Copy and picture" names aside, which the markup never shows.']);
+    // Only a split is held to this.
+    expect(styleControlProblems(subject('demo', css, parts, [{ ...split(['content', 'grid'])[0], kind: 'edge' }]))).toEqual([]);
+    expect(styleControlProblems(subject('demo', css, parts, split(['content', 'figure'], 'root')))).toEqual([
+      'The split "Copy and picture" names content, whose nearest part around it is container, not root.',
+      'The split "Copy and picture" names figure, whose nearest part around it is container, not root.',
+      'The split "Copy and picture" binds --demo-split, which root does not declare.'
+    ]);
+  });
+});
