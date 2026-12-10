@@ -1,10 +1,10 @@
 <script>
 	/**
-	 * Broadsheet's split front page: the kicker and headline span the full measure first, so the headline leads with or
-	 * without a picture; under it, on a 2:1 grid from desktop, the italic standfirst and the actions take the wide
-	 * column and the picture, square-cornered at 4:5, the narrow one. "Image first" puts the picture in the opening
-	 * column instead, by grid placement, so the picture always follows the copy in reading order. A published hero with
-	 * no picture closes to one column of copy; the editor keeps the empty slot so a picture can be added.
+	 * Broadsheet's split front page, from desktop two equal columns (REVIEW.md D27): the kicker, headline, italic
+	 * standfirst and actions as one group, centred on the height of a large square picture beside them. "Image first"
+	 * puts the picture in the opening column instead, by grid placement, so the picture always follows the copy in
+	 * reading order. A published hero with no picture closes to one column of copy, its headline across the page at the
+	 * display size; the editor keeps the empty slot so a picture can be added.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -36,7 +36,7 @@
 </script>
 
 {#snippet picture()}
-	<SoImage {image} eager={so_eager} sizes="100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+	<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
 {/snippet}
 
 <section
@@ -153,7 +153,7 @@
 		width: 100%;
 	}
 
-	/* The picture: square-cornered at 4:5, a faint paper tint showing until it loads. */
+	/* The picture: 4:5 on a phone, no rounded corners, a faint paper tint showing until it loads. */
 	:where(.hero__container) :global(.hero__media) {
 		grid-area: media;
 		width: 100%;
@@ -166,8 +166,9 @@
 		background: color-mix(in srgb, currentColor 6%, transparent);
 	}
 
-	/* On a phone the headline takes the h1 style, so a long one doesn't run to six lines. */
-	@media (max-width: 599.98px) {
+	/* On a phone, and beside the picture from desktop, the headline takes the h1 style, so a long one doesn't run to six
+	 * or more lines. */
+	@media (max-width: 599.98px), (min-width: 1024px) {
 		.hero__heading {
 			font-family: var(--so-text-h1-family);
 			font-size: var(--so-text-h1-size);
@@ -193,41 +194,55 @@
 		}
 	}
 
-	/* From desktop: the headline spans, then two parts of copy to one of picture, the picture's top level with the
-	 * standfirst's. */
+	/* From desktop: the copy and the picture side by side in equal columns, each centred on the taller one's
+	 * height, the copy by the free rows above and below it (REVIEW.md D27). */
 	@media (min-width: 1024px) {
 		.hero__container {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-			grid-template-rows: auto auto auto 1fr;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: 1fr auto auto auto auto 1fr;
 			grid-template-areas:
-				'eyebrow eyebrow'
-				'heading heading'
+				'. media'
+				'eyebrow media'
+				'heading media'
 				'lead media'
-				'actions media';
-			column-gap: var(--so-space-3xl);
+				'actions media'
+				'. media';
+			column-gap: var(--so-grid-gutter);
 		}
 		:where(.hero--layout-media-start) .hero__container {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 			grid-template-areas:
-				'eyebrow eyebrow'
-				'heading heading'
+				'media .'
+				'media eyebrow'
+				'media heading'
 				'media lead'
-				'media actions';
+				'media actions'
+				'media .';
 		}
 		:where(.hero__container) :global(.hero__media) {
-			margin-block-start: var(--so-space-lg);
-			aspect-ratio: 4 / 5;
+			align-self: center;
+			margin-block-start: 0;
+			aspect-ratio: 1;
 		}
 	}
 
-	/* Published, or in Preview, with no picture: the empty slot goes and the copy keeps one column. */
+	/* Published, or in Preview, with no picture: the empty slot goes and the copy keeps one column, its headline at the
+	 * display size from tablet up. */
 	:where(.hero:not(.hero--editing) .hero__container) :global(.so-img--placeholder) {
 		display: none;
 	}
 	@media (min-width: 1024px) {
 		:where(.hero:not(.hero--editing)) .hero__container:where(:has(> :global(.so-img--placeholder))) {
 			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto;
 			grid-template-areas: 'eyebrow' 'heading' 'lead' 'actions';
+		}
+		.hero__heading:where(.hero:not(.hero--editing) *):where(:has(~ :global(.so-img--placeholder))) {
+			font-family: var(--so-text-display-family);
+			font-size: var(--so-text-display-size);
+			line-height: var(--so-text-display-line-height);
+			font-weight: var(--so-text-display-weight);
+			letter-spacing: var(--so-text-display-tracking);
+			text-transform: var(--so-text-display-transform, none);
 		}
 	}
 </style>

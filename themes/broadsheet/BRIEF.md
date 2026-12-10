@@ -108,11 +108,11 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
 - `hero`: the front page. `hero.centered` is a centred lead headline (start-aligned in its `start` layout) at the largest display size, held to a
   balanced block over its standfirst rather than the full measure, an italic standfirst and a small-caps byline and
   dateline close below, no picture; on a front page it carries no kicker (`REVIEW.md` D5, D12).
-  `hero.split` spans the headline across the full width first, then puts the standfirst and byline in the wide column
-  and the captioned picture in the narrow one on a 2:1 grid, so the headline leads whether or not there is a picture.
+  `hero.split` is a lead story beside its picture: the headline, standfirst and action as one group, centred on a large
+  square picture in an equal column (`REVIEW.md` D27). With no picture the headline spans the page at display size.
   `hero.screenshot` is a spread: the title and standfirst in a wide opening column, the product shot as a plate in a
-  narrow end column, its top level with the headline, "Fig. 1" and the caption under it. Foundation's heroes put a soft serif beside a large picture, or
-  a framed shot under the copy, with no caption, byline or rail.
+  narrow end column, its top level with the headline, "Fig. 1" and the caption under it. Foundation's heroes put a soft serif beside a large picture too, with rounded corners and
+  an upright lead, or a framed shot under the copy, with no caption, byline or rail.
 - `intro`: a section front: the kicker (section name), the page title, an italic standfirst and the dateline, centred
   on the masthead's axis from tablet width (one start edge on a phone), closed by generous space, no rule. Foundation's is a compact title with a breadcrumb.
 - `logos`: a "Read by" line: a small-caps label at the start, then the marks at one optical size in one row that

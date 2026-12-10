@@ -68,8 +68,8 @@ Planned. Bundled, MIT-0. Brief: `themes/broadsheet/BRIEF.md`.
 - **Moves by family:**
   - `shell`: a two-tier masthead with the nameplate on its own line; a dark colophon footer with vertically divided
     columns.
-  - `hero`: a full-measure lead headline with standfirst and byline; a headline spanning a 2:1 split; a spread with the
-    shot as a captioned plate in an end column.
+  - `hero`: a full-measure lead headline with standfirst and byline; a lead story in equal columns with
+    a square picture; a spread with the shot as a captioned plate in an end column.
   - `intro`: a section front: kicker, title, italic standfirst, dateline.
   - `features` and `content`: text columns with numbered run-in heads; a full-width lead row over two columns of
     briefs; numbered dispatches in a start rail; an article measure with drop cap and margin notes; hanging numerals.
