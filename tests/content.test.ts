@@ -753,6 +753,14 @@ describe("Broadsheet's rates", () => {
   });
 });
 
+describe("Broadsheet's FAQ", () => {
+  const source = readFileSync('themes/broadsheet/components/faq.list/FaqList.svelte', 'utf8');
+  it('parts its questions with hairlines and marks none of them (REVIEW.md D50)', () => {
+    expect(source).toMatch(/\.faq__item \{\s*border-block-end: 1px solid color-mix\(in srgb, currentColor 20%, transparent\);/);
+    expect(source).not.toContain('::before');
+  });
+});
+
 describe("Broadsheet's red links", () => {
   // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
   const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';

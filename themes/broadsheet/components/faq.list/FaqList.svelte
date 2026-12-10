@@ -1,14 +1,13 @@
 <script>
 	/**
-	 * Broadsheet's FAQ is set as an interview: after the heading and italic standfirst (on the page's axis from tablet
-	 * width, on the start edge on a phone; one opening line, so no kicker over the heading by default, REVIEW.md D11),
-	 * each question stands in the headline face's semibold, opening with a bold capital "Q" in the label face and the
-	 * brand's red, in a centred column. The answer opens beneath in text size, on the question's edge, on the reading
-	 * measure taken whole, as the standfirst is (D4); the heading is no wider than 1.2 times it (D5). The pairs are
-	 * parted by space alone, never a rule or a box.
+	 * Broadsheet's FAQ: after the heading and italic standfirst (on the page's axis from tablet width, on the start edge
+	 * on a phone; one opening line, so no kicker over the heading by default, REVIEW.md D11), each question stands in the
+	 * headline face's semibold in a centred column, with no mark before it. The answer opens beneath in text size, on
+	 * the question's edge, on the reading measure taken whole, as the standfirst is (D4); the heading is no wider than
+	 * 1.2 times it (D5). The rows are parted by hairlines, as every list that opens is (REVIEW.md D34, D50).
 	 *
 	 * Each row is a native disclosure (`details` and `summary`), so it opens with the keyboard and reads correctly
-	 * without any script; the "Q" (a row number when the rows are not offered as questions) is drawn with an empty alternative, so a screen reader hears only the question. A small
+	 * without any script. A small
 	 * plus at the question's end, in the question's own colour (REVIEW.md D34), turns to a cross while it is open. Printed, every answer is on the sheet. Whether the
 	 * rows are offered to search engines as questions and answers (`structuredData`) is the placement's choice, which
 	 * the Builder reads from it: the markup is the same either way.
@@ -37,7 +36,7 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section class={['faq', 'so-section', `faq--tone-${variant_tone}`, structuredData !== false && 'faq--questions', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="faq__inner">
 		{#if hasIntro}
 			<div class="faq__intro">
@@ -68,8 +67,6 @@
 
 <style>
 	.faq {
-		/* The room the hanging "Q" takes at the start of each question and answer. */
-		--faq-hang: 1.75rem;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
@@ -134,51 +131,32 @@
 		text-wrap: pretty;
 	}
 
-	/* The interview: one column on the reading measure, the "Q" hanging before it, each pair a unit parted from the
-	 * next by space. */
+	/* One column on the reading measure, each question and its answer over a hairline (REVIEW.md D50). */
 	.faq__list {
-		counter-reset: faq-row;
 		display: flex;
 		flex-direction: column;
-		row-gap: var(--so-space-xs);
 		/* The plus stands in one end column close to the questions, at the end of a row that is clickable across. */
-		max-width: calc(var(--so-container-reading) + var(--faq-hang));
+		max-width: var(--so-container-reading);
+	}
+	.faq__item {
+		border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 	}
 
-	/* The question: the "Q" in its own start column, the words, then the plus, level with the first line. */
+	/* The question, then the plus, level with its first line. */
 	.faq__summary {
-		counter-increment: faq-row;
 		display: grid;
-		grid-template-columns: var(--faq-hang) minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: baseline;
 		align-content: center;
 		column-gap: 0;
 		/* A question on one line is still a full touch target. */
 		min-block-size: 44px;
-		padding-block: var(--so-space-xs);
+		padding-block: var(--so-space-sm);
 		cursor: pointer;
 		list-style: none;
 	}
 	.faq__summary::-webkit-details-marker {
 		display: none;
-	}
-	/* Questions open with the "Q"; rows that hold something else (a syllabus, an itinerary) are numbered instead. */
-	.faq__summary::before {
-		content: counter(faq-row) / '';
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		font-variant-numeric: lining-nums;
-		color: var(--so-color-brand);
-	}
-	.faq__summary:where(.faq--questions *)::before {
-		content: 'Q' / '';
-	}
-	:where(.faq--tone-inverse) .faq__summary::before {
-		color: var(--so-color-accent);
 	}
 	.faq__question {
 		font-family: var(--so-text-h3-family);
@@ -218,9 +196,8 @@
 	/* The answer in text size on the question's edge, below the focus ring's reach, on the reading measure taken whole
 	 * (REVIEW.md D4). */
 	.faq__answer {
-		max-width: calc(var(--so-container-reading) + var(--faq-hang));
+		max-width: var(--so-container-reading);
 		padding-block: var(--so-space-xs) var(--so-space-lg);
-		padding-inline-start: var(--faq-hang);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -230,11 +207,16 @@
 		text-wrap: pretty;
 	}
 
-	/* On a desktop the rows take the reading width, with room for the hanging marker before it and a space.xl gutter
+	/* On a desktop the rows take the reading width, with a space.xl gutter
 	 * before the plus's end column; the question and the answer each keep their own measure inside it. */
 	/* From tablet width the section opens on the page's axis, as every section front does under the centred masthead,
 	 * and the interview stands centred under it as one bounded column, its rows still reading from their start edge. */
 	@media (min-width: 768px) {
+		/* The opening stands `space.2xl` over the questions, as it does over the plans and the tables on a pricing page
+		 * (REVIEW.md D45, D50). */
+		.faq__inner {
+			row-gap: var(--so-space-2xl);
+		}
 		.faq__intro {
 			display: grid;
 			justify-items: center;
@@ -250,7 +232,7 @@
 	}
 	@media (min-width: 1024px) {
 		.faq__list {
-			max-width: calc(var(--so-container-reading) + var(--faq-hang) + var(--so-space-xl));
+			max-width: calc(var(--so-container-reading) + var(--so-space-xl));
 		}
 		.faq__mark {
 			padding-inline-start: var(--so-space-xl);

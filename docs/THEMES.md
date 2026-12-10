@@ -76,7 +76,7 @@ Planned. Bundled, MIT-0. Brief: `themes/broadsheet/BRIEF.md`.
   - `tabs`, `stats`, `testimonials`, `team`: small-caps section tabs; large serif figures in ruled columns; letters to the editor;
     a staff box.
   - `pricing`, `data`, `faq`: a rates box in ruled columns with red capitals on the recommended plan; plain tables
-    with hairlines between the rows and a full-ink line over the total; an interview with a hanging "Q".
+    with hairlines between the rows and a full-ink line over the total; questions parted by hairlines.
   - `blog`, `media`: an issue opened by its number and the editor's lead; an index of rows with a dateline column;
     numbered, captioned plates.
   - `cta`, `contact`, `site`, `layout`, `block`: a ruleless notice split headline-and-action; a colophon list of

@@ -166,8 +166,8 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
 - `data`: `data.table` is a plain newspaper table: full-ink lines under the head and over the total, hairlines between the
   rows (`REVIEW.md` D38), groups marked by extra space and a label,
   figures in tabular Libre Franklin, the source line under it after a space. Foundation's table uses cell hairlines.
-- `faq`: an interview: questions in Newsreader semibold, each opening with a small-caps "Q" hanging in the start
-  margin, the answer in text size beneath, each pair spaced as a unit. Foundation puts the heading in a rail beside a
+- `faq`: questions in Newsreader semibold with no mark before them, parted by hairlines (`REVIEW.md` D50), the answer in
+  text size beneath. Foundation puts the heading in a rail beside a
   dense hairline list.
 - `blog`: the issue and the index. `blog.featured` opens with the issue number and date in small caps, then the
   editor's lead (large headline, standfirst, byline) with two or three more pieces from the issue in the columns
