@@ -694,12 +694,23 @@ describe("Broadsheet's column rules", () => {
   it.each(['stats.row', 'team.grid', 'testimonials.grid', 'content.steps'])('stand nearer the text before them in %s (REVIEW.md D44)', (id) => {
     expect(read(id)).toContain('inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);');
   });
-  it.each(['blog.issues', 'pricing.menu', 'pricing.plans', 'pricing.toggle'])('move without moving the text in %s (REVIEW.md D44)', (id) => {
+  it.each(['blog.issues', 'pricing.menu'])('move without moving the text in %s (REVIEW.md D44)', (id) => {
     expect(read(id)).toMatch(/margin-inline-start: calc\(var\(--so-grid-gutter\) \/ -7\);\s*padding-inline(-start)?: calc\(var\(--so-grid-gutter\) \/ 2 \+ var\(--so-grid-gutter\) \/ 7\)/);
   });
-  it.each(['features.grid', 'features.bento', 'blog.posts', 'content.pages', 'blog.featured'])('stand in the middle beside a picture in %s (REVIEW.md D44)', (id) => {
+  it.each(['features.grid', 'features.bento', 'blog.posts', 'content.pages', 'blog.featured', 'pricing.plans', 'pricing.toggle'])('stand in the middle beside a picture or a full-width button in %s (REVIEW.md D44)', (id) => {
     expect(read(id)).toMatch(/--[a-z-]+-lean: calc\(var\(--so-grid-gutter\) \/ 7\);/);
     expect(read(id)).toMatch(/--[a-z-]+-lean: 0px;/);
+  });
+});
+
+describe("Broadsheet's plans", () => {
+  it.each([['pricing.plans/PricingPlans', 'pricing'], ['pricing.toggle/PricingToggle', 'billing']])('stand in equal columns with their sentences level in %s (REVIEW.md D45)', (file, block) => {
+    const source = readFileSync(`themes/broadsheet/components/${file}.svelte`, 'utf8');
+    for (const [, tracks] of source.slice(source.indexOf(`.${block}__plans {`)).matchAll(/grid-template-columns: ([^;]+);/g)) {
+      expect(tracks).toMatch(/^(minmax\(0, (1fr|var\(--so-container-reading\))\)|repeat\([234], minmax\(0, 1fr\)\))$/);
+    }
+    expect(source).toMatch(new RegExp(`\\.${block}__body \\{\\s*grid-row: 2 / span 2;\\s*grid-template-rows: subgrid;`));
+    expect(source).toMatch(new RegExp(`\\.${block}__intro \\{\\s*display: grid;\\s*justify-items: center;\\s*text-align: center;`));
   });
 });
 

@@ -2,10 +2,10 @@
 	/**
 	 * Broadsheet's rates box with a billing switch: the Pricing section's columns of type, parted by thin column rules,
 	 * each leading with its rate (the name, then the price for the period chosen in one compact segmented control under
-	 * the introduction, then the sentence, the list and the button). On a desktop the recommended plan takes the wide
-	 * track, a list of four or more in two columns. The option that is on carries a small check beside its quiet fill.
+	 * the introduction, then the sentence, the list and the button). The columns are equal (REVIEW.md
+	 * D45). The option that is on carries a small check beside its quiet fill.
 	 * The recommended plan (the one with a badge) is named in red beside its name; it is not
-	 * lifted, boxed or ruled. From tablet the columns share their rows, so names, prices, lists and buttons line up
+	 * lifted, widened, boxed or ruled. From tablet the columns share their rows, so names, prices, sentences and buttons line up
 	 * across them. One button is filled: the only plan's with a button, else the first recommended plan's.
 	 *
 	 * The switch is a pair of toggle buttons (aria-pressed) in a named group. The prices of the period not chosen stay
@@ -47,14 +47,11 @@
 	]);
 	/** How many columns the plans take: as many as there are up to three on a tablet and four from desktop. */
 	const count = $derived(Array.isArray(plans) ? plans.length : 0);
-	/** With two to four plans and one of them recommended, that plan takes the wide track on a desktop. */
-	const wide = $derived(count >= 2 && count <= 4 && plans.filter((plan) => has(plan.badge)).length === 1);
 	/** One button is filled: the only plan with a button, else the first recommended plan with one. */
 	const primaryId = $derived.by(() => {
 		const actionable = Array.isArray(plans) ? plans.filter((plan) => has(plan.actionLabel)) : [];
 		return (actionable.length === 1 ? actionable[0] : actionable.find((plan) => has(plan.badge)))?.id;
 	});
-	const tracks = $derived(wide ? plans.map((plan) => (has(plan.badge) ? 'minmax(0, 1.75fr)' : 'minmax(0, 1fr)')).join(' ') : undefined);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -99,10 +96,10 @@
 			{/each}
 		</div>
 		{#if has(plans)}
-			<ul class={['billing__plans', `billing__plans--${count > 4 ? 'many' : count}`, wide && 'billing__plans--wide', so_o?.grid]} style:--billing-tracks={tracks}>
+			<ul class={['billing__plans', `billing__plans--${count > 4 ? 'many' : count}`, so_o?.grid]}>
 				{#each plans as plan (plan.id)}
 					{@const featured = has(plan.badge)}
-					<li class={['billing__plan', featured && 'billing__plan--featured', wide && featured && 'billing__plan--wide', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+					<li class={['billing__plan', featured && 'billing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
 						{#if has(plan.name) || featured}
 							<div class="billing__head">
 								{#if has(plan.name)}<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</svelte:element>{/if}
@@ -110,12 +107,14 @@
 							</div>
 						{/if}
 						<div class="billing__body">
-							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="billing__description">{@render prose(plan.description)}</p>{/if}
 							<div class="billing__prices">
 								{@render price('monthly', plan.monthlyPrice, plan.monthlyNote)}
 								{@render price('annual', plan.annualPrice, plan.annualNote)}
 							</div>
-							{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="billing__features" />{/if}
+							<div class="billing__terms">
+								{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="billing__description">{@render prose(plan.description)}</p>{/if}
+								{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="billing__features" />{/if}
+							</div>
 						</div>
 						{#if has(plan.actionLabel)}
 							<div class="billing__actions">
@@ -282,9 +281,7 @@
 
 	/* The plans: one under another on a phone, parted by space; from tablet, columns parted by column rules. */
 	.billing__plans {
-		--billing-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 		display: grid;
-		margin-block-start: var(--so-space-lg);
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
 		margin: 0;
@@ -333,7 +330,6 @@
 	}
 	/* The plan's sentence is read: body text in full ink, taking its column (REVIEW.md D4, D8). */
 	.billing__description {
-		order: 2;
 		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -347,7 +343,6 @@
 	/* The price at heading size in the headline face, with its billing note on its baseline. Without scripts both
 	 * periods' prices show, one under the other. */
 	.billing__prices {
-		order: 1;
 		display: grid;
 		row-gap: var(--so-space-xs);
 	}
@@ -378,17 +373,17 @@
 		word-break: auto-phrase;
 	}
 
-	/* The plan's body flows in one track: the rate xs under the name, then the sentence, then what it includes, so one
-	 * plan's longer terms never open gaps in the others. */
+	/* The rate xs under the name, then the sentence and what it includes. From tablet the rate takes a row the plans
+	 * share, so their sentences start level (REVIEW.md D45); each list follows its own sentence. */
 	.billing__body {
 		grid-row: 2;
-		display: flex;
-		flex-direction: column;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
 		min-width: 0;
 		margin-block-start: var(--so-space-xs);
 	}
 	:where(.billing__body) :global(.billing__features) {
-		order: 3;
 		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -414,41 +409,63 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
-	/* From tablet: two or three columns (two for four or more plans), each plan's name, body and button rows
-	 * shared across its row, so names and buttons line up. Every plan after the first in its row carries the column rule. */
+	/* From tablet the opening stands centred over the plans (REVIEW.md D11), the switch centred under it. Two or three equal
+	 * columns (two for four or more plans), each plan's name, rate, sentence and button rows shared across its row, so
+	 * they line up. Every plan after the first in its row has a column rule in the gutter before it. */
 	@media (min-width: 768px) {
-		.billing__plans {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			row-gap: 0;
+		.billing__switch {
+			justify-self: center;
 		}
-		.billing__plans:where(.billing__plans--1) {
-			grid-template-columns: minmax(0, 1fr);
+		.billing__intro {
+			display: grid;
+			justify-items: center;
+			text-align: center;
+		}
+		.billing__lead {
+			text-wrap: balance;
+		}
+		.billing__plans {
+			/* How far the rule stands from the gutter's middle towards the text before it (REVIEW.md D44): the buttons fill
+			 * their columns here, so it stands in the middle. */
+			--billing-lean: 0px;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			row-gap: 0;
 		}
 		.billing__plans:where(.billing__plans--3) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
+		/* A plan alone stands on the reading measure under the opening. */
+		.billing__plans:where(.billing__plans--1) {
+			grid-template-columns: minmax(0, var(--so-container-reading));
+			justify-content: center;
+		}
 		.billing__plan {
-			grid-row: span 3;
+			position: relative;
+			grid-row: span 4;
 			grid-template-rows: subgrid;
 			row-gap: 0;
-			padding-inline: calc(var(--so-grid-gutter) / 2);
-			border-inline-start: var(--billing-rule);
 		}
-		.billing__plan:where(.billing__plans--1 > *),
-		.billing__plan:where(.billing__plans--2 > *:nth-child(2n + 1), .billing__plans--4 > *:nth-child(2n + 1), .billing__plans--many > *:nth-child(2n + 1)),
-		.billing__plan:where(.billing__plans--3 > *:nth-child(3n + 1)) {
-			padding-inline-start: 0;
-			border-inline-start: 0;
+		.billing__body {
+			grid-row: 2 / span 2;
+			grid-template-rows: subgrid;
+			align-content: normal;
 		}
-		.billing__plan:where(.billing__plans--2 > *:nth-child(2n), .billing__plans--4 > *:nth-child(2n), .billing__plans--many > *:nth-child(2n)),
-		.billing__plan:where(.billing__plans--3 > *:nth-child(3n)) {
-			padding-inline-end: 0;
+		.billing__actions {
+			grid-row: 4;
 		}
-		.billing__plan:where(.billing__plans--1 > *) {
-			max-width: var(--so-container-reading);
+		.billing__plan::after {
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--billing-lean));
+			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		}
+		.billing__plan:where(.billing__plans--2 > :nth-child(2n), .billing__plans--4 > :nth-child(2n), .billing__plans--many > :nth-child(2n))::after,
+		.billing__plan:where(.billing__plans--3 > :not(:nth-child(3n + 1)))::after {
+			content: '';
 		}
 		/* A second row of plans stands apart from the first by space, not a rule. */
-		.billing__plan:where(.billing__plans--4 > *:nth-child(n + 3), .billing__plans--many > *:nth-child(n + 3)) {
+		.billing__plan:where(.billing__plans--4 > :nth-child(n + 3), .billing__plans--many > :nth-child(n + 3)) {
 			margin-block-start: var(--so-space-2xl);
 		}
 	}
@@ -456,17 +473,14 @@
 	/* From desktop: as many columns as plans up to four; five or six take three to a row. The buttons no longer
 	   fill their columns, so the column rules stand a little nearer the text before them (REVIEW.md D44). */
 	@media (min-width: 1024px) {
+		.billing__plans {
+			--billing-lean: calc(var(--so-grid-gutter) / 7);
+		}
 		.billing__plans:where(.billing__plans--4) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 		.billing__plans:where(.billing__plans--many) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-		.billing__plan:where(.billing__plan) {
-			margin-block-start: 0;
-			margin-inline-start: calc(var(--so-grid-gutter) / -7);
-			padding-inline: calc(var(--so-grid-gutter) / 2 + var(--so-grid-gutter) / 7) calc(var(--so-grid-gutter) / 2);
-			border-inline-start: var(--billing-rule);
 		}
 		:where(.billing__actions) :global(.billing__action) {
 			width: auto;
@@ -474,30 +488,14 @@
 		.billing__actions {
 			align-items: start;
 		}
-		.billing__plan:where(.billing__plans--many > *:nth-child(n + 4)) {
-			margin-block-start: var(--so-space-2xl);
+		.billing__plan:where(.billing__plans--4 > :not(:first-child), .billing__plans--many > :not(:nth-child(3n + 1)))::after {
+			content: '';
 		}
-		.billing__plan:where(.billing__plans--1 > *),
-		.billing__plan:where(.billing__plans--2 > *:nth-child(2n + 1)),
-		.billing__plan:where(.billing__plans--3 > *:nth-child(3n + 1), .billing__plans--many > *:nth-child(3n + 1)),
-		.billing__plan:where(.billing__plans--4 > *:nth-child(4n + 1)) {
-			margin-inline-start: 0;
-			padding-inline-start: 0;
-			border-inline-start: 0;
+		.billing__plan:where(.billing__plans--many > :nth-child(3n + 1))::after {
+			content: none;
 		}
-		.billing__plan:where(.billing__plans--2 > *:nth-child(2n)),
-		.billing__plan:where(.billing__plans--3 > *:nth-child(3n), .billing__plans--many > *:nth-child(3n)),
-		.billing__plan:where(.billing__plans--4 > *:nth-child(4n)) {
-			padding-inline-end: 0;
-		}
-		/* The recommended plan takes the wide track, a list of four or more in two columns, so the eye goes to it without a lift;
-		 * a shorter list stays on the price's start edge. */
-		.billing__plans:where(.billing__plans--wide) {
-			grid-template-columns: var(--billing-tracks);
-		}
-		:where(.billing__plan--wide) :global(:where(.billing__features) > :is(.so-rich--check, .so-rich--bullet):where(:has(> li:nth-child(4)))) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			column-gap: var(--so-space-lg);
+		.billing__plan:where(.billing__plans--4 > *, .billing__plans--many > :nth-child(3)) {
+			margin-block-start: 0;
 		}
 	}
 </style>
