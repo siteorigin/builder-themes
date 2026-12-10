@@ -761,6 +761,16 @@ describe("Broadsheet's FAQ", () => {
   });
 });
 
+describe("Broadsheet's gallery", () => {
+  const source = readFileSync('themes/broadsheet/components/media.gallery/MediaGallery.svelte', 'utf8');
+  it('shows every picture whole on a mat of one shape, unnumbered (REVIEW.md D51)', () => {
+    expect(source).toMatch(/\.gallery__mat \{[^}]*aspect-ratio: 4 \/ 3;/);
+    expect(source).toMatch(/:global\(\.gallery__image\) \{[^}]*object-fit: contain;/);
+    expect(source).not.toContain('object-fit: cover');
+    expect(source).not.toMatch(/counter\(|Plate /);
+  });
+});
+
 describe("Broadsheet's red links", () => {
   // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
   const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';

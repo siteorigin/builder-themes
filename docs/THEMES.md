@@ -78,7 +78,7 @@ Planned. Bundled, MIT-0. Brief: `themes/broadsheet/BRIEF.md`.
   - `pricing`, `data`, `faq`: a rates box in ruled columns with red capitals on the recommended plan; plain tables
     with hairlines between the rows and a full-ink line over the total; questions parted by hairlines.
   - `blog`, `media`: an issue opened by its number and the editor's lead; an index of rows with a dateline column;
-    numbered, captioned plates.
+    whole pictures on matching mats with captions under them.
   - `cta`, `contact`, `site`, `layout`, `block`: a ruleless notice split headline-and-action; a colophon list of
     contacts; search results as an index; splits with a title rail; sidebars without boxes.
   - `shop`: a bookshop: covers at 4:5, product details opening with the book's facts.

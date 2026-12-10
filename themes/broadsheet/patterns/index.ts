@@ -86,7 +86,7 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
   pattern({ id: 'closing-notice', name: 'Closing notice', description: 'A subscription notice on the soft ground, to end a page.', category: 'conversion', tags: ['cta', 'subscribe', 'notice', 'closing'] }, (b) => [b.place('cta.banner', subscribe, muted)]),
 
   // Pictures.
-  pattern({ id: 'photo-essay', name: 'Photo essay', description: 'Numbered plates with their captions, then the essay that goes with them.', category: 'media', tags: ['gallery', 'photo essay', 'plates', 'pictures'] }, (b) => [
+  pattern({ id: 'photo-essay', name: 'Photo essay', description: 'Pictures with their captions, then the essay that goes with them.', category: 'media', tags: ['gallery', 'photo essay', 'pictures'] }, (b) => [
     b.place('media.gallery', { eyebrow: '' }),
     b.place('content.text', { eyebrow: '', heading: '' })
   ]),

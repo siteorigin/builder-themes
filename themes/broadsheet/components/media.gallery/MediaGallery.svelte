@@ -1,19 +1,18 @@
 <script>
 	/**
-	 * Broadsheet's gallery, a picture essay in plates: every picture cropped square-cornered at 3:2, numbered in small caps
-	 * ("Plate 3") with its caption in the label face beneath the number. Plate 1 opens the essay on its own row, across
-	 * the measure on a phone and tablet and across two parts of three from desktop, its number and caption in a start rail
-	 * beside it; the plates that follow it make a numbered grid under it, two across on a tablet and three from desktop,
-	 * set in from the start on a phone. The kicker, headline and italic standfirst stand over the plates on their start
-	 * edge. A grid whose columns the author set keeps every plate to one cell of it. The
-	 * number is the plate's place in the gallery, drawn by the stylesheet, so it never reaches the image viewer's caption
-	 * or a screen reader's reading of it. A picture that opens or links turns its number and caption to the red on hover.
+	 * Broadsheet's gallery, shown as a gallery shows works: every picture whole, never cropped, centred on a mat of the
+	 * same shape for every picture, with its caption in the label face under the mat (REVIEW.md D51). The first picture
+	 * takes the row on a wider mat; the rest stand two across on a tablet and three from desktop, so the rows stay level
+	 * and the captions line up whatever shapes the pictures are. A grid whose columns the author set keeps every picture
+	 * to one cell of it. The kicker, headline and italic standfirst stand over the pictures on their start edge. A picture
+	 * that links carries a mark after its caption, across for a page of this site and up and out for an address
+	 * elsewhere, and a picture that opens or links turns its caption to the red on hover.
 	 *
 	 * What a click on a picture does is the runtime Action's: open it full size in the page's image viewer (one viewer
 	 * for the whole gallery, stepping from picture to picture, which loads the full-size file only then, so the list
 	 * shows a smaller copy), follow its link, or nothing. With the Settle in entrance each picture is marked for the
 	 * site's entrances, the ones that come into view together one after another; a visitor who asks for reduced motion
-	 * simply sees them. A plate with no picture keeps its frame: the picture is the plate, not an extra.
+	 * simply sees them. A mat with no picture keeps its place: the picture is the item, not an extra.
 	 */
 	import { has, thumbnail } from '../runtime/util.js';
 	import SoAction from '../runtime/Action.svelte';
@@ -45,27 +44,16 @@
 
 	const uid = $props.id();
 	const settle = $derived(imageEntrance === 'settle');
-	// How wide each plate is drawn. Plate 1 leads: the measure below desktop, two parts of three from it. The plates
-	// after it, counted from plate 2, make rows of three from desktop; four of them make two pairs, two left on the last
-	// row share it as a pair, and one left alone there takes the row with its picture two-thirds wide. On a tablet a last
-	// one left alone on its row takes the row.
-	const count = $derived(Array.isArray(images) ? images.length : 0);
+	// How wide each picture is drawn: inside its mat, the first across the row, the rest a third of it from desktop and
+	// half on a tablet.
 	function sizesFor(index) {
-		// A grid whose columns the author set: its plates' widths are the author's, so the browser is told the most.
+		// A grid whose columns the author set: its pictures' widths are the author's, so the browser is told the most.
 		if (so_o?.grid) return '100vw';
-		if (index === 0) return '(min-width: 1280px) 800px, (min-width: 1024px) 64vw, 100vw';
-		const rest = count - 1;
-		const last = index === count - 1;
-		const pair = rest === 4 || (rest % 3 === 2 && index >= count - 2);
-		const desktop = pair
-			? '(min-width: 1280px) 600px, (min-width: 1024px) 47vw'
-			: last && rest % 3 === 1
-				? '(min-width: 1280px) 800px, (min-width: 1024px) 64vw'
-				: '(min-width: 1280px) 400px, (min-width: 1024px) 31vw';
-		return `${desktop}, ${last && rest % 2 === 1 ? '(min-width: 600px) 100vw' : '(min-width: 600px) 47vw'}, 90vw`;
+		if (index === 0) return '(min-width: 1280px) 1120px, (min-width: 600px) 90vw, 85vw';
+		return '(min-width: 1280px) 340px, (min-width: 1024px) 28vw, (min-width: 600px) 42vw, 85vw';
 	}
 	/**
-	 * Where a plate that follows its link goes, in words, shown where the caption would be on a plate that has none, so
+	 * Where a picture that follows its link goes, in words, shown where the caption would be on a picture that has none, so
 	 * the link says where it leads: the address without its scheme, or the page's path on this site.
 	 */
 	function destination(item) {
@@ -74,7 +62,7 @@
 		if (!/^(https?:|mailto:|tel:|\/)/i.test(href)) return '';
 		return href.replace(/^(https?:\/\/(www\.)?|mailto:|tel:)/i, '').replace(/\/$/, '') || href;
 	}
-	// A plate whose link resolves carries a mark beside its number: across for a page of this site, up and out for an
+	// A picture whose link resolves carries a mark after its caption: across for a page of this site, up and out for an
 	// address elsewhere.
 	function linkMark(item) {
 		if (item.action !== 'link' || !has(item.link)) return '';
@@ -104,13 +92,15 @@
 						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 							<figure class={['gallery__figure', linkMark(item), so_o?.item, so_oi?.[item.id]?.item]}>
 								<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
-								<SoImage
-									image={item.action === 'image' ? thumbnail(item.image) : item.image}
-									sizes={sizesFor(index)}
-									class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
-									data-appear={settle ? 'settle' : undefined}
-									data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
-								/>
+								<div class="gallery__mat">
+									<SoImage
+										image={item.action === 'image' ? thumbnail(item.image) : item.image}
+										sizes={sizesFor(index)}
+										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
+										data-appear={settle ? 'settle' : undefined}
+										data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
+									/>
+								</div>
 								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
 								{#if destination(item)}<span class={['gallery__caption', so_o?.caption]}>{destination(item)}</span>{/if}
 							</figure>
@@ -143,8 +133,8 @@
 		margin-inline: auto;
 	}
 
-	/* The heading group, on the start edge, the plates `space.xl` below, under the item tier (`space.2xl`), so the
-	   heading reads as the plates' own (REVIEW.md D1). */
+	/* The heading group, on the start edge, the pictures `space.xl` below, under the item tier (`space.2xl`), so the
+	   heading reads as the pictures' own (REVIEW.md D1). */
 	.gallery__head {
 		margin-block-end: var(--so-space-xl);
 	}
@@ -187,7 +177,7 @@
 		text-wrap: pretty;
 	}
 
-	/* The plates: one column on a phone, two on a tablet, three from desktop, rows parted by more space than columns. */
+	/* The pictures: one column on a phone, two on a tablet, three from desktop, rows parted by more space than columns. */
 	.gallery__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -195,58 +185,40 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		counter-reset: gallery-plate;
 	}
 	.gallery__item {
 		min-width: 0;
-		counter-increment: gallery-plate;
 	}
-	/* The picture first, then the plate's number, then its caption: the number is drawn after the picture in the
-	   figure's second row, so the caption the viewer reads stays the author's own words. */
 	.gallery__figure {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		min-width: 0;
 		margin: 0;
 	}
-	:where(.gallery__figure) :global(.gallery__image) {
-		width: 100%;
-		aspect-ratio: 3 / 2;
-		min-height: 0;
-		object-fit: cover;
+	/* The mat: one shape for every picture, a tint of the section's ink so it reads on every ground, the picture whole
+	   and centred inside it (REVIEW.md D51). */
+	.gallery__mat {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 4 / 3;
+		padding: var(--so-space-lg);
 		border-radius: var(--so-radius-md);
+		background-color: color-mix(in srgb, currentColor 6%, transparent);
 	}
-	:where(.gallery__figure) :global(.gallery__image:where(:not(.so-img--placeholder))) {
+	:where(.gallery__mat) :global(.gallery__image) {
+		grid-area: 1 / 1;
+		width: 100%;
+		height: 100%;
+		min-width: 0;
+		min-height: 0;
+		object-fit: contain;
+	}
+	:where(.gallery__mat) :global(.gallery__image:where(:not(.so-img--placeholder))) {
 		display: block;
 	}
-	.gallery__figure::after {
-		content: 'Plate ' counter(gallery-plate) / '';
-		grid-row: 2;
-		margin-block-start: var(--so-space-sm);
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
-		font-variant-numeric: tabular-nums;
-	}
-	/* A plate that links says so beside its number, in the same small caps, out of the plate's name. */
-	.gallery__figure:where(.gallery__figure--link)::after {
-		content: 'Plate ' counter(gallery-plate) '\2002\2192' / '';
-	}
-	.gallery__figure:where(.gallery__figure--outbound)::after {
-		content: 'Plate ' counter(gallery-plate) '\2002\2197' / '';
-	}
-	.gallery__figure:where(.gallery__figure--link:dir(rtl))::after {
-		content: 'Plate ' counter(gallery-plate) '\2002\2190' / '';
-	}
-	.gallery__figure:where(.gallery__figure--outbound:dir(rtl))::after {
-		content: 'Plate ' counter(gallery-plate) '\2002\2196' / '';
-	}
 	.gallery__caption {
-		grid-row: 3;
-		margin-block-start: var(--so-space-xs);
+		max-width: var(--so-container-reading);
+		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -259,38 +231,44 @@
 	:where(.gallery--tone-inverse) .gallery__caption {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
+	/* A picture that links says so after its caption: across for a page of this site, up and out for elsewhere. */
+	.gallery__caption:where(.gallery__figure--link *)::after {
+		content: '\2002\2192' / '';
+	}
+	.gallery__caption:where(.gallery__figure--outbound *)::after {
+		content: '\2002\2197' / '';
+	}
+	.gallery__caption:where(.gallery__figure--link:dir(rtl) *)::after {
+		content: '\2002\2190' / '';
+	}
+	.gallery__caption:where(.gallery__figure--outbound:dir(rtl) *)::after {
+		content: '\2002\2196' / '';
+	}
 
-	/* A plate that opens or links: its number and caption turn to the red while the pointer is on it. */
+	/* A picture that opens or links: its caption turns to the red while the pointer is on it. */
 	@media (hover: hover) {
-		.gallery__figure:where(:global(a:hover) > *)::after,
 		.gallery__caption:where(:global(a:hover) *) {
 			color: var(--so-color-brand);
 		}
-		.gallery__figure:where(:global(.gallery--tone-inverse a:hover) > *)::after,
 		.gallery__caption:where(:global(.gallery--tone-inverse a:hover) *) {
 			color: var(--so-color-accent);
 		}
 	}
 
-	/* In Broadsheet's own columns, Plate 1 takes its own row; on a phone the plates after it are set in from the start,
-	   so the opener reads first. */
+	/* In Broadsheet's own columns the first picture takes the row. */
 	.gallery__item:where(.gallery__grid--auto > :first-child) {
 		grid-column: 1 / -1;
-	}
-	.gallery__item:where(.gallery__grid--auto > :not(:first-child)) {
-		margin-inline-start: var(--so-space-xl);
 	}
 
 	@media (min-width: 600px) {
 		.gallery__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		.gallery__item:where(.gallery__grid--auto > :not(:first-child)) {
-			margin-inline-start: 0;
-		}
-		/* The last of the plates after the opener, left alone on its row (an odd number of them), takes the row. */
-		.gallery__item:where(.gallery__grid--auto > :last-child:nth-child(even)) {
-			grid-column: 1 / -1;
+		/* Across the row, the first picture's mat is wider, so a picture of any shape stands large without filling the
+		   screen. */
+		.gallery__mat:where(.gallery__grid--auto > :first-child *) {
+			aspect-ratio: 16 / 9;
+			padding: var(--so-space-xl);
 		}
 	}
 	@media (min-width: 1024px) {
@@ -298,48 +276,6 @@
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			row-gap: var(--so-space-2xl);
 			column-gap: var(--so-space-xl);
-		}
-		/*
-		 * Counted from plate 2, on six tracks so every row fills: the plates after the opener go three to a row, two
-		 * tracks each. Four of them make two pairs; two left on the last row share it, three tracks each; one left alone
-		 * there takes the row with its picture across two-thirds of it, so no plate stands beside an empty slot.
-		 */
-		.gallery__grid:where(.gallery__grid--auto) {
-			grid-template-columns: repeat(6, minmax(0, 1fr));
-		}
-		.gallery__item:where(.gallery__grid--auto > :not(:first-child)) {
-			grid-column: span 2;
-		}
-		.gallery__item:where(.gallery__grid--auto:has(> :nth-child(5):last-child) > :not(:first-child)),
-		.gallery__item:where(.gallery__grid--auto > :last-child:nth-child(3n)),
-		.gallery__item:where(.gallery__grid--auto > :nth-last-child(2):nth-child(3n + 2)) {
-			grid-column: span 3;
-		}
-		.gallery__item:where(.gallery__grid--auto > :last-child:nth-child(3n + 2):not(:nth-child(5))) {
-			grid-column: 1 / -1;
-		}
-		.gallery__figure:where(.gallery__grid--auto > :last-child:nth-child(3n + 2):not(:nth-child(5)) *) {
-			max-inline-size: calc((200% - var(--so-space-xl)) / 3);
-		}
-		/* The opener: the picture across two parts of three at the end, its number and caption in a start rail of one
-		   part beside it, tops level. */
-		.gallery__figure:where(.gallery__grid--auto > :first-child *) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-			grid-template-rows: auto auto 1fr;
-			column-gap: var(--so-space-xl);
-		}
-		:where(.gallery__grid--auto > :first-child .gallery__figure) :global(.gallery__image) {
-			grid-column: 2;
-			grid-row: 1 / -1;
-		}
-		.gallery__figure:where(.gallery__grid--auto > :first-child *)::after {
-			grid-column: 1;
-			grid-row: 1;
-			margin-block-start: 0;
-		}
-		.gallery__caption:where(.gallery__grid--auto > :first-child *) {
-			grid-column: 1;
-			grid-row: 2;
 		}
 	}
 </style>

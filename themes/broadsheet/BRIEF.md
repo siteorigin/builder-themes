@@ -174,7 +174,8 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   beside it, parted by column rules. `blog.posts` is an index: a dateline column, then headline, standfirst and byline,
   rows separated by space (hairlines only in its compact layout without standfirsts). Foundation shows the newest
   entry large over cards.
-- `media`: plates. `media.gallery` numbers each picture ("Plate 3") with its caption under it on one ratio;
+- `media`: captioned figures. `media.gallery` shows every picture whole on a mat of one shape, its caption under it,
+  as a gallery shows works (`REVIEW.md` D51);
   `media.carousel` shows one spread at a time with a caption row and a "3 of 8" counter; `media.video` and
   `media.audio` set the player as a figure with a title, running time and caption; `media.map` and `media.embed` are
   captioned figures. Foundation's galleries and players are frames without captions.
