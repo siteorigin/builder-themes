@@ -74,7 +74,7 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
     b.place('team.grid', { eyebrow: '' }),
     b.place('content.steps', { eyebrow: '' }, muted)
   ]),
-  pattern({ id: 'by-the-numbers', name: 'By the numbers', description: 'A ledger of figures on a soft band, each with the sentence that explains it.', category: 'social-proof', tags: ['stats', 'numbers', 'figures', 'ledger'] }, (b) => [b.place('stats.row', { eyebrow: '' }, muted)]),
+  pattern({ id: 'by-the-numbers', name: 'By the numbers', description: 'Large figures side by side on a soft band, each with the sentence that explains it.', category: 'social-proof', tags: ['stats', 'numbers', 'figures'] }, (b) => [b.place('stats.row', { eyebrow: '' }, muted)]),
 
   // Subscriptions.
   pattern({ id: 'rates-and-questions', name: 'Rates and questions', description: 'The rates box, then the questions readers ask before subscribing.', category: 'conversion', tags: ['pricing', 'subscribe', 'rates', 'faq'] }, (b) => [

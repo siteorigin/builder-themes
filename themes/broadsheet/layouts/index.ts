@@ -100,7 +100,7 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
     b.place('team.grid', { eyebrow: '' }),
     b.place('content.steps', { eyebrow: '' }, muted)
   ]),
-  pageLayout({ id: 'data', name: 'Data', description: 'A section front, a plain table with its source, the figures as a ledger, and a note on method.', category: 'other', tags: ['data', 'tables', 'figures', 'research', 'sources'] }, (b) => [
+  pageLayout({ id: 'data', name: 'Data', description: 'A section front, a plain table with its source, large figures side by side, and a note on method.', category: 'other', tags: ['data', 'tables', 'figures', 'research', 'sources'] }, (b) => [
     intro(b),
     b.place('data.table', { eyebrow: '' }),
     b.place('stats.row', { eyebrow: '' }, muted),

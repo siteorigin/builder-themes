@@ -2,7 +2,7 @@
 	"componentId": "stats.row",
 	"contractVersion": 1,
 	"name": "Statistics",
-	"description": "Large figures, each with what it measures and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from.",
+	"description": "Large figures side by side, each with what it measures and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from.",
 	"category": "social-proof",
 	"tags": [
 		"stats",
@@ -96,29 +96,29 @@
 					"id": "item-1",
 					"value": "14",
 					"unit": "issues",
-					"label": "Four a year since the autumn of 2023, in March, June, September and December",
-					"context": "Issue 15 goes to press in February"
+					"label": "Four a year since the autumn of 2023",
+					"context": ""
 				},
 				{
 					"id": "item-2",
 					"value": "6",
 					"unit": "essays",
 					"label": "In every issue, each between 4,000 and 9,000 words",
-					"context": "Plus eight to ten shorter dispatches"
+					"context": ""
 				},
 				{
 					"id": "item-3",
 					"value": "84",
 					"unit": "essays",
 					"label": "In the archive, every one of them free to read for subscribers",
-					"context": "Six an issue, fourteen issues"
+					"context": ""
 				},
 				{
 					"id": "item-4",
 					"value": "12",
 					"unit": "pages",
-					"label": "Of drawings or photographs in the portfolio at the middle of every issue",
-					"context": "By one artist an issue"
+					"label": "Of drawings or photographs in the middle of every issue",
+					"context": ""
 				}
 			],
 			"max": 8,

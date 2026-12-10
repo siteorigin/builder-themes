@@ -145,8 +145,10 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   is in full ink over a red line, as the masthead marks its current section, the others muted, with a separate focus
   ring. The panel is a large picture beside text, with no caption, since the tab names it (`REVIEW.md` D33).
   Foundation frames a picture in the panel.
-- `stats`: "By the numbers": a ledger of rows, each a figure in Newsreader at heading size in a start column and the
-  sentence that explains it in the wide column. Foundation sets oversized numerals with labels below them.
+- `stats`: "By the numbers": large figures in Newsreader side by side in ruled columns, each over its unit in small
+  caps and a sentence of body text that explains it (`REVIEW.md` D40). Its heading-beside layout is a ledger of rows, the
+  figure in a start column and its sentence in the wide one. Foundation sets oversized numerals with small muted labels
+  below them, and no rules.
 - `testimonials`: letters. Each quote is set as a letter to the editor: the text in serif, the sign-off (name, town)
   in small caps below, letters in columns parted by column rules. Foundation sets quotes large with one spanning two
   columns.

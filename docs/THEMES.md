@@ -73,7 +73,7 @@ Planned. Bundled, MIT-0. Brief: `themes/broadsheet/BRIEF.md`.
   - `intro`: a section front: kicker, title, italic standfirst, dateline.
   - `features` and `content`: numbered text columns parted by rules; a labelled lead story beside its picture over two
     columns of briefs; dispatches with a grey category and a headline beside a large picture; an article on the reading measure with a drop cap, its heading centred over it; steps in ruled columns, each under a small grey "Step 1"; steps that open, parted by hairlines, beside a large picture; a heading, text and checked points beside a large picture.
-  - `tabs`, `stats`, `testimonials`, `team`: small-caps section tabs; a figures ledger of rows; letters to the editor;
+  - `tabs`, `stats`, `testimonials`, `team`: small-caps section tabs; large serif figures in ruled columns; letters to the editor;
     a staff box.
   - `pricing`, `data`, `faq`: a rates box in ruled columns with a red kicker on the recommended plan; plain tables
     with hairlines between the rows and a full-ink line over the total; an interview with a hanging "Q".

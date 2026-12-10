@@ -643,6 +643,18 @@ describe("Broadsheet's stockists", () => {
   });
 });
 
+describe("Broadsheet's figures", () => {
+  const source = readFileSync('themes/broadsheet/components/stats.row/StatsRow.svelte', 'utf8');
+  it('stand side by side, as many across as the layout says (REVIEW.md D40)', () => {
+    expect(source).toContain("Math.min(items?.length ?? 0, variant_layout === 'three-columns' ? 3 : 4)");
+    for (const columns of [3, 4]) expect(source).toMatch(new RegExp(`stats--across-${columns} \\*\\) \\{\\s*grid-template-columns: repeat\\(${columns}, `));
+  });
+  it('are a step larger than the heading over them (REVIEW.md D40)', () => {
+    expect(source.slice(source.indexOf('\t.stats__value,')).split('}')[0]).toContain('font-size: var(--so-text-h1-size);');
+    expect(source.slice(source.indexOf('\t.stats__heading {')).split('}')[0]).toContain('font-size: var(--so-text-h2-size);');
+  });
+});
+
 describe("Broadsheet's red links", () => {
   // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
   const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';
