@@ -382,13 +382,13 @@
 		"layout": {
 			"label": "Layout",
 			"prop": "variant_layout",
-			"default": "default",
+			"default": "centered",
 			"options": {
-				"default": {
-					"label": "Split introduction"
-				},
 				"centered": {
 					"label": "Centered introduction"
+				},
+				"default": {
+					"label": "Split introduction"
 				}
 			}
 		},

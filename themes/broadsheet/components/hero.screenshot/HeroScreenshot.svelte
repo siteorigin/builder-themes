@@ -1,9 +1,10 @@
 <script>
 	/**
-	 * Broadsheet's screenshot hero, a spread: from desktop the kicker, headline, italic standfirst and actions take a wide
-	 * opening column and the product shot sits as a plate in the narrower end column, its top level with the headline,
-	 * with its caption under it in the label face. The window frame is a hairline plate with its title in a strip above
-	 * the picture; the plain frame is the picture alone. Centred, the introduction stands over the plate at full width.
+	 * Broadsheet's screenshot hero: the kicker, headline, italic standfirst and actions centred over the product shot, a
+	 * plate as wide as the page's content so the shot can be read, with its caption under it in the label face
+	 * (REVIEW.md D28). The window frame is a hairline plate with its title in a strip above the picture; the plain frame
+	 * is the picture alone. Split, from desktop, is a spread: the introduction in a wide opening column and the plate in
+	 * the narrower end column, its top level with the headline.
 	 * Either way the standfirst takes the reading measure and the headline is no wider than 1.2 times it, and the
 	 * caption takes its plate's width (REVIEW.md D4, D5). Published with no picture, the plate and its caption go and
 	 * the copy keeps one column; the editor keeps the empty plate so a picture can be added.
@@ -26,7 +27,7 @@
 		frameTitle = 'The Lantern Review archive',
 		caption = 'Fig. 1. The archive, open at the winter issue (sample page).',
 		variant_tone = 'default',
-		variant_layout = 'default',
+		variant_layout = 'centered',
 		variant_frame = 'window',
 		so_text,
 		so_editing,
@@ -305,9 +306,26 @@
 	:where(.hero--frame-window .hero__frame) :global(.hero__media:where(:not(.so-img--placeholder))) {
 		object-fit: contain;
 	}
+	.hero__lead:where(.hero--layout-centered *) {
+		text-wrap: balance;
+	}
+	/* Centred on a phone, two actions share the row where both fit and stack at full width where they don't; one alone
+	 * keeps its own width (REVIEW.md D26). */
 	@media (max-width: 599.98px) {
 		.hero__lead {
 			text-wrap: balance;
+		}
+		.hero__actions:where(.hero--layout-centered *) {
+			flex-direction: row;
+			flex-wrap: wrap;
+			justify-content: center;
+		}
+		:where(.hero--layout-centered .hero__actions) :global(.hero__action) {
+			flex: 1 1 auto;
+			width: auto;
+		}
+		:where(.hero--layout-centered .hero__actions) :global(.hero__action:where(:only-child)) {
+			flex: 0 1 auto;
 		}
 	}
 </style>
