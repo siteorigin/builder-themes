@@ -8,6 +8,9 @@
 	 * lifted, widened, boxed or ruled. From tablet the columns share their rows, so names, prices, sentences and buttons line up
 	 * across them. One button is filled: the only plan's with a button, else the first recommended plan's.
 	 *
+	 * Layouts: "Columns" (the default) parts the plans by column rules; "Boxes" sets each in a thin square frame, the
+	 * recommended plan's in full ink with its label on the top line (REVIEW.md D47).
+	 *
 	 * The switch is a pair of toggle buttons (aria-pressed) in a named group. The prices of the period not chosen stay
 	 * in the page with `so-choice-off`, which the theme hides while scripts run: without them every price shows with
 	 * its own note and the switch is left out, and a printed page shows the period chosen.
@@ -25,6 +28,7 @@
 		annualLabel = 'Annual',
 		switchLabel = 'Billing period',
 		plans,
+		variant_layout = 'columns',
 		variant_tone = 'default',
 		so_text,
 		so_oi,
@@ -69,7 +73,7 @@
 {/snippet}
 
 <section
-	class={['billing', 'so-section', `billing--tone-${variant_tone}`, so_o?.root, className]}
+	class={['billing', 'so-section', `billing--tone-${variant_tone}`, `billing--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class="billing__inner">
@@ -482,10 +486,10 @@
 		.billing__plans:where(.billing__plans--many) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		:where(.billing__actions) :global(.billing__action) {
+		:where(.billing--layout-columns .billing__actions) :global(.billing__action) {
 			width: auto;
 		}
-		.billing__actions {
+		.billing__actions:where(.billing--layout-columns *) {
 			align-items: start;
 		}
 		.billing__plan:where(.billing__plans--4 > :not(:first-child), .billing__plans--many > :not(:nth-child(3n + 1)))::after {
@@ -495,6 +499,76 @@
 			content: none;
 		}
 		.billing__plan:where(.billing__plans--4 > *, .billing__plans--many > :nth-child(3)) {
+			margin-block-start: 0;
+		}
+	}
+
+	/*
+	 * Boxes (REVIEW.md D47): each plan in a thin square frame, `space.lg` apart, its button as wide as the box. The
+	 * recommended plan's frame is the full ink and its label stands on the top line, on the section's own ground, which
+	 * every box between the two hands down.
+	 */
+	.billing__inner:where(.billing--layout-boxes *),
+	.billing__plans:where(.billing--layout-boxes *),
+	.billing__head:where(.billing--layout-boxes *) {
+		background-color: inherit;
+	}
+	.billing__plans:where(.billing--layout-boxes *) {
+		--billing-pad: var(--so-space-lg);
+		gap: var(--so-space-lg);
+	}
+	.billing__plan:where(.billing--layout-boxes *) {
+		position: relative;
+		padding: max(var(--billing-pad), var(--so-space-lg)) var(--billing-pad);
+		border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		border-radius: var(--so-radius-md);
+		background-color: inherit;
+	}
+	.billing__plan:where(.billing--layout-boxes .billing__plan--featured) {
+		border-color: currentColor;
+	}
+	.billing__plan:where(.billing--layout-boxes *)::after {
+		content: none;
+	}
+	.billing__badge:where(.billing--layout-boxes *) {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-start: calc(var(--billing-pad) - var(--so-space-xs));
+		max-width: calc(100% - 2 * var(--billing-pad) + 2 * var(--so-space-xs));
+		padding-inline: var(--so-space-xs);
+		background-color: inherit;
+		translate: 0 -50%;
+	}
+	/* The plans share their rows from tablet, so the space between two rows of boxes is the second row's margin. */
+	@media (min-width: 768px) {
+		.billing__plans:where(.billing--layout-boxes *) {
+			row-gap: 0;
+		}
+		.billing__plans:where(.billing--layout-boxes .billing__plans--3) {
+			--billing-pad: var(--so-space-md);
+		}
+		.billing__plan:where(.billing--layout-boxes .billing__plans--4 > :nth-child(n + 3), .billing--layout-boxes .billing__plans--many > :nth-child(n + 3)) {
+			margin-block-start: var(--so-space-lg);
+		}
+	}
+	/* Four boxes stay two by two until there is room for four. */
+	@media (min-width: 1024px) {
+		.billing__plans:where(.billing--layout-boxes *) {
+			--billing-pad: var(--so-space-xl);
+		}
+		.billing__plans:where(.billing--layout-boxes .billing__plans--4) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.billing__plan:where(.billing--layout-boxes .billing__plans--many > :nth-child(3)) {
+			margin-block-start: 0;
+		}
+	}
+	@media (min-width: 1280px) {
+		.billing__plans:where(.billing--layout-boxes .billing__plans--4) {
+			--billing-pad: var(--so-space-lg);
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		.billing__plan:where(.billing--layout-boxes .billing__plans--4 > *) {
 			margin-block-start: 0;
 		}
 	}

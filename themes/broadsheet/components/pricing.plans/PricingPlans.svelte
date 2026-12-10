@@ -7,6 +7,9 @@
 	 * named in red beside its name; it is not lifted, widened, boxed or ruled. From tablet the columns share their rows, so names, prices, sentences and buttons
 	 * line up across them. One button is filled: the only plan's with a button, else the first
 	 * recommended plan's.
+	 *
+	 * Layouts: "Columns" (the default) parts the plans by column rules; "Boxes" sets each in a thin square frame, the
+	 * recommended plan's in full ink with its label on the top line (REVIEW.md D47).
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -18,6 +21,7 @@
 		headingLevel = 'h2',
 		lead = 'Every subscription includes all fourteen issues online. Prices are in US dollars, with postage in the US included.',
 		plans,
+		variant_layout = 'columns',
 		variant_tone = 'default',
 		so_text,
 		so_oi,
@@ -46,7 +50,7 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, so_o?.root, className]}
+	class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, `pricing--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class="pricing__inner">
@@ -362,10 +366,10 @@
 		.pricing__plans:where(.pricing__plans--many) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		:where(.pricing__actions) :global(.pricing__action) {
+		:where(.pricing--layout-columns .pricing__actions) :global(.pricing__action) {
 			width: auto;
 		}
-		.pricing__actions {
+		.pricing__actions:where(.pricing--layout-columns *) {
 			align-items: start;
 		}
 		.pricing__plan:where(.pricing__plans--4 > :not(:first-child), .pricing__plans--many > :not(:nth-child(3n + 1)))::after {
@@ -375,6 +379,76 @@
 			content: none;
 		}
 		.pricing__plan:where(.pricing__plans--4 > *, .pricing__plans--many > :nth-child(3)) {
+			margin-block-start: 0;
+		}
+	}
+
+	/*
+	 * Boxes (REVIEW.md D47): each plan in a thin square frame, `space.lg` apart, its button as wide as the box. The
+	 * recommended plan's frame is the full ink and its label stands on the top line, on the section's own ground, which
+	 * every box between the two hands down.
+	 */
+	.pricing__inner:where(.pricing--layout-boxes *),
+	.pricing__plans:where(.pricing--layout-boxes *),
+	.pricing__head:where(.pricing--layout-boxes *) {
+		background-color: inherit;
+	}
+	.pricing__plans:where(.pricing--layout-boxes *) {
+		--pricing-pad: var(--so-space-lg);
+		gap: var(--so-space-lg);
+	}
+	.pricing__plan:where(.pricing--layout-boxes *) {
+		position: relative;
+		padding: max(var(--pricing-pad), var(--so-space-lg)) var(--pricing-pad);
+		border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		border-radius: var(--so-radius-md);
+		background-color: inherit;
+	}
+	.pricing__plan:where(.pricing--layout-boxes .pricing__plan--featured) {
+		border-color: currentColor;
+	}
+	.pricing__plan:where(.pricing--layout-boxes *)::after {
+		content: none;
+	}
+	.pricing__badge:where(.pricing--layout-boxes *) {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-start: calc(var(--pricing-pad) - var(--so-space-xs));
+		max-width: calc(100% - 2 * var(--pricing-pad) + 2 * var(--so-space-xs));
+		padding-inline: var(--so-space-xs);
+		background-color: inherit;
+		translate: 0 -50%;
+	}
+	/* The plans share their rows from tablet, so the space between two rows of boxes is the second row's margin. */
+	@media (min-width: 768px) {
+		.pricing__plans:where(.pricing--layout-boxes *) {
+			row-gap: 0;
+		}
+		.pricing__plans:where(.pricing--layout-boxes .pricing__plans--3) {
+			--pricing-pad: var(--so-space-md);
+		}
+		.pricing__plan:where(.pricing--layout-boxes .pricing__plans--4 > :nth-child(n + 3), .pricing--layout-boxes .pricing__plans--many > :nth-child(n + 3)) {
+			margin-block-start: var(--so-space-lg);
+		}
+	}
+	/* Four boxes stay two by two until there is room for four. */
+	@media (min-width: 1024px) {
+		.pricing__plans:where(.pricing--layout-boxes *) {
+			--pricing-pad: var(--so-space-xl);
+		}
+		.pricing__plans:where(.pricing--layout-boxes .pricing__plans--4) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.pricing__plan:where(.pricing--layout-boxes .pricing__plans--many > :nth-child(3)) {
+			margin-block-start: 0;
+		}
+	}
+	@media (min-width: 1280px) {
+		.pricing__plans:where(.pricing--layout-boxes .pricing__plans--4) {
+			--pricing-pad: var(--so-space-lg);
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		.pricing__plan:where(.pricing--layout-boxes .pricing__plans--4 > *) {
 			margin-block-start: 0;
 		}
 	}

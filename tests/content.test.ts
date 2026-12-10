@@ -712,6 +712,16 @@ describe("Broadsheet's plans", () => {
     expect(source).toMatch(new RegExp(`\\.${block}__body \\{\\s*grid-row: 2 / span 2;\\s*grid-template-rows: subgrid;`));
     expect(source).toMatch(new RegExp(`\\.${block}__intro \\{\\s*display: grid;\\s*justify-items: center;\\s*text-align: center;`));
   });
+  it.each([['pricing.plans', 'PricingPlans'], ['pricing.toggle', 'PricingToggle']])('can stand in thin frames with no tint or shadow in %s (REVIEW.md D47)', (id, name) => {
+    const { layout } = JSON.parse(readFileSync(`themes/broadsheet/components/${id}/component.json`, 'utf8')).variantAxes;
+    expect([layout.default, Object.keys(layout.options)]).toEqual(['columns', ['columns', 'boxes']]);
+    const source = readFileSync(`themes/broadsheet/components/${id}/${name}.svelte`, 'utf8');
+    const boxes = source.slice(source.indexOf('* Boxes (REVIEW.md D47)'));
+    expect(boxes).toContain('border: 1px solid color-mix(in srgb, currentColor 20%, transparent);');
+    expect(boxes).toMatch(/__plan--featured\) \{\s*border-color: currentColor;/);
+    expect([...boxes.matchAll(/background(?:-color)?: ([^;]+);/g)].every(([, value]) => value === 'inherit')).toBe(true);
+    expect(boxes).not.toContain('box-shadow');
+  });
 });
 
 describe("Broadsheet's red links", () => {

@@ -53,7 +53,7 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
   columns of running text, 8 px nearer the text before it than the gutter's middle (`REVIEW.md` D44); that is the theme's signature boundary, and it appears only where text sits beside text.
   Horizontal rules are rare and always hairlines: one under the masthead's navigation, one under a table's head, between its rows and over its total (`REVIEW.md` D38), one
   between rows of a compact index that has no standfirsts, one between steps that open (`REVIEW.md` D34). Space separates everything else. No heavy rules, no
-  cards, no tinted boxes. The desktop dropdown is the one floating surface and carries the one faint layered shadow;
+  cards (the plans' Boxes layout apart, D47), no tinted boxes. The desktop dropdown is the one floating surface and carries the one faint layered shadow;
   the phone menu is opaque and in flow.
 - **Alignment and rhythm:** a newspaper front: the masthead, the hero, a section front and each section's one-line
   opening are centred on the page's axis, and a section's entries start on their columns' edges; the footer sits
@@ -156,7 +156,8 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
 - `team`: the staff box: names in serif with the role under each in small print (`REVIEW.md` D25), grouped in columns like a masthead's staff list,
   portraits optional, 4:5 plates beside the words, with two people across instead of three (D43). Foundation's is a portrait grid with names below.
 - `pricing`: the rates box. `pricing.plans` sets plans as equal columns parted by column rules (`REVIEW.md` D45), each price in Newsreader at
-  heading size; the recommended plan is marked in red capitals beside its name (`REVIEW.md` D46), never lifted and never ruled.
+  heading size; the recommended plan is marked in red capitals beside its name (`REVIEW.md` D46), never lifted. `pricing.plans` and `pricing.toggle` can also set the plans in boxes, the theme's one exception to "no
+  cards": thin square frames with no tint and no shadow, the recommended plan's in full ink with its label on the top line (D47).
   `pricing.toggle`'s switch is one compact segmented control in small caps with a quiet selected fill.
   `pricing.compare` is a plain table: a hairline under the plan names, groups marked by extra space and a small-caps
   group label, space at the end. `pricing.menu` is a list of rates grouped by kind, each a start-aligned line with the name and the price

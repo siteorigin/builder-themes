@@ -470,5 +470,280 @@
 			"eyebrow": "Subscribe",
 			"heading": ""
 		}
+	},
+	"boxes-long-copy": {
+		"props": {
+			"heading": "Every way to read the Review, from a month online to a year of printed issues sent to someone you have never met",
+			"lead": "Every subscription includes the archive online, from the first issue to the one in the post. Prices are in US dollars and include postage inside the United States; we post abroad to thirty countries at cost. A print subscription can be paused for up to two issues if you are travelling, and refunded for any issue not yet posted.",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Online, paid monthly",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, every essay before it, and the letters page, which runs to more pages online than we could ever print in the paperback edition.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive, searchable by writer, theme and season"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later, on any device"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $6 a month, cancel any month",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Print and online",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $80 a year",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Gift",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "for one year",
+					"priceNote": "",
+					"description": "A year of the Review for someone else, starting with the issue you choose.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues and the archive"
+									}
+								],
+								[
+									{
+										"text": "A card with your note in the first parcel"
+									}
+								],
+								[
+									{
+										"text": "Ends after a year, with no renewal"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Give a year",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Libraries and schools",
+					"pricePrefix": "",
+					"price": "By quote",
+					"period": "",
+					"priceNote": "",
+					"description": "Print copies for the reading room and online access for everyone on your network.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Two printed copies of each issue"
+									}
+								],
+								[
+									{
+										"text": "Access by network address"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a quote",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Supporter",
+					"pricePrefix": "From",
+					"price": "$200",
+					"period": "a year",
+					"priceNote": "",
+					"description": "Print and online, and a copy of each issue sent to a public library of your choosing.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy each issue"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a supporter",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "boxes"
+		}
+	},
+	"boxes-dark": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Online",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "a month",
+					"priceNote": "",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Cancel any month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $6 a month",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Print and online",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "a year",
+					"priceNote": "Postage abroad is $24 a year more",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe for $80 a year",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "boxes",
+			"tone": "inverse"
+		}
 	}
 }
