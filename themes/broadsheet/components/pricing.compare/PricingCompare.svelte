@@ -271,17 +271,17 @@
 		text-align: start;
 		vertical-align: bottom;
 	}
-	/* The label stands after the name in small print, never over it (REVIEW.md D25): on a phone on the line under the
+	/* The label stands after the name in the kicker's red capitals, never over it (REVIEW.md D46): on a phone on the line under the
 	 * name, from tablet under the price and its terms, so the plans' names and prices stay level. */
 	.compare__flag {
 		grid-column: 1 / -1;
 		order: 1;
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
 	:where(.compare--tone-inverse) .compare__eyebrow,
@@ -525,9 +525,9 @@
 		.compare__plan {
 			padding-block: 0 var(--so-space-md);
 		}
-		/* The other plans keep one line of small print free where the recommended plan has its label, so prices stay level. */
+		/* The other plans keep one line free where the recommended plan has its label, so prices stay level. */
 		.compare__plan:where(.compare__plans:has(.compare__flag) > :not(.compare__plan--highlight)) {
-			padding-block-end: calc(var(--so-space-md) + var(--so-text-small-size) * var(--so-text-small-line-height));
+			padding-block-end: calc(var(--so-space-md) + var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height));
 		}
 		.compare__price-row:where(.compare__plan > *) {
 			display: flex;

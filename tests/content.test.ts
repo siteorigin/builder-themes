@@ -525,17 +525,17 @@ describe("Broadsheet's kickers", () => {
   });
 
   it.each([
-    ['pricing.compare/PricingCompare', 'compare__plan-name', 'compare__flag'],
-    ['pricing.plans/PricingPlans', 'pricing__name', 'pricing__badge'],
-    ['pricing.toggle/PricingToggle', 'billing__name', 'billing__badge'],
-    ['team.grid/TeamGrid', 'team__name', 'team__role'],
-  ])('%s sets .%s before .%s, in small print (REVIEW.md D25)', (file, name, label) => {
+    ['pricing.compare/PricingCompare', 'compare__plan-name', 'compare__flag', 'eyebrow'],
+    ['pricing.plans/PricingPlans', 'pricing__name', 'pricing__badge', 'eyebrow'],
+    ['pricing.toggle/PricingToggle', 'billing__name', 'billing__badge', 'eyebrow'],
+    ['team.grid/TeamGrid', 'team__name', 'team__role', 'small'],
+  ])('%s sets .%s before .%s, in %s type (REVIEW.md D25, D46)', (file, name, label, style) => {
     const [markup, styles] = read(file).split('<style>');
     expect(markup.indexOf(name)).toBeGreaterThan(-1);
     expect(markup.indexOf(label)).toBeGreaterThan(markup.indexOf(name));
     const rule = styles.slice(styles.indexOf(`\n\t.${label} {`)).split('}')[0];
-    expect(rule).toContain('font-weight: var(--so-text-small-weight);');
-    expect(rule).not.toMatch(/eyebrow|grid-row|grid-area|order: (-|0)/);
+    expect([...rule.matchAll(/--so-text-(\w+)-/g)].map(([, used]) => used)).toEqual(Array(6).fill(style));
+    expect(rule).not.toMatch(/grid-row|grid-area|order: (-|0)/);
   });
 });
 

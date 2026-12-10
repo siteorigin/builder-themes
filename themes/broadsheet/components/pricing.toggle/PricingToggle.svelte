@@ -297,22 +297,22 @@
 		align-content: start;
 		min-width: 0;
 	}
-	/* The badge stands after the name on its line, in small print, never over it (REVIEW.md D25). */
+	/* The badge stands after the name on its line, in the kicker's red capitals, never over it (REVIEW.md D46). */
 	.billing__head {
 		grid-row: 1;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		column-gap: var(--so-space-xs);
+		column-gap: var(--so-space-sm);
 		min-width: 0;
 	}
 	.billing__badge {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
 	:where(.billing--tone-inverse) .billing__eyebrow,
