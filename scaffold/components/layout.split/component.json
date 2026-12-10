@@ -39,8 +39,8 @@
 					"kind": "number",
 					"label": "Primary width",
 					"description": "How many of twelve columns Primary takes beside Secondary, from tablet up; Secondary takes the rest.",
-					"min": 2,
-					"max": 10,
+					"min": 3,
+					"max": 9,
 					"step": 1,
 					"default": 6,
 					"presets": [

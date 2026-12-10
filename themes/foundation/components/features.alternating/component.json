@@ -263,43 +263,50 @@
 											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-eyebrow",
-													"tag": "p",
-													"text": {
-														"$item": "eyebrow"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "rowTitle",
-													"tag": "h3",
-													"text": {
-														"$item": "title"
-													},
-													"itemHeading": true
-												},
-												{
-													"kind": "text",
-													"id": "rowText",
-													"tag": "p",
-													"text": {
-														"$item": "text"
-													}
-												},
-												{
-													"kind": "link",
-													"id": "md-link",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "linkLabel"
-													},
-													"appearance": "text",
-													"when": {
-														"$item": "linkLabel"
-													}
+													"kind": "element",
+													"id": "rowCopy",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-eyebrow",
+															"tag": "p",
+															"text": {
+																"$item": "eyebrow"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "rowTitle",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "rowText",
+															"tag": "p",
+															"text": {
+																"$item": "text"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "md-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "linkLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "linkLabel"
+															}
+														}
+													]
 												}
 											]
 										}
@@ -397,6 +404,14 @@
 			"label": "Row",
 			"styleControls": [
 				"rowGap"
+			],
+			"list": "items"
+		},
+		"rowCopy": {
+			"nodeId": "rowCopy",
+			"label": "Row copy",
+			"styleControls": [
+				"maxWidth"
 			],
 			"list": "items"
 		},

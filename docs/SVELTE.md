@@ -306,7 +306,8 @@ them on the canvas:
 - **`between` are two parts the variable's part lays out**: the variable's part is the nearest part above each in the
   markup, neither is `root` or a part repeated for each item of a list, and neither declares `columnSpan` or
   `columnStart`. Each fills the box its share gives it (a reading measure goes on what is inside it), since the
-  canvas places the divider from their edges. A variable with no handle (one share for every row of a list, say) is
+  canvas places the divider from their edges: off the site grid, where the divider reads the share from those edges
+  rather than snapping to grid lines, neither side offers `maxWidth`. A variable with no handle (one share for every row of a list, say) is
   still offered in the Inspector.
 - **On the site grid**, scale the share of twelve to the site's column count and round it once to whole columns,
   never all of them, so the named part keeps its columns on either side, as every Foundation split on the grid does:
@@ -317,11 +318,12 @@ them on the canvas:
     --hero-columns: max(2, var(--so-grid-columns));
     --hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
     --hero-line: calc(var(--hero-span) + 1);
+    display: grid;
     grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
     column-gap: var(--so-grid-gutter);
   }
-  .hero__content { grid-column: 1 / var(--hero-line); }
-  .hero__figure { grid-column: var(--hero-line) / -1; }
+  .hero__content { grid-row: 1; grid-column: 1 / var(--hero-line); }
+  .hero__figure { grid-row: 1; grid-column: var(--hero-line) / -1; }
   /* The picture first: the copy keeps its columns, at the end. */
   :where(.hero--layout-media-start) .hero__inner { --hero-line: calc(var(--hero-columns) - var(--hero-span) + 1); }
   :where(.hero--layout-media-start) .hero__content { grid-column: var(--hero-line) / -1; }

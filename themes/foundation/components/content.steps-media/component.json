@@ -357,9 +357,7 @@
 		"stage": {
 			"nodeId": "stage",
 			"label": "Picture column",
-			"styleControls": [
-				"maxWidth"
-			]
+			"styleControls": []
 		},
 		"picture": {
 			"nodeId": "picture",

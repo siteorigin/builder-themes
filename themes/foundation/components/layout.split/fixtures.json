@@ -2632,7 +2632,7 @@
     "overrides": {
       "container": {
         "base": {
-          "--split-share": 2
+          "--split-share": 3
         }
       }
     }
@@ -2908,7 +2908,7 @@
     "overrides": {
       "container": {
         "base": {
-          "--split-share": 10
+          "--split-share": 9
         }
       }
     }
@@ -3180,7 +3180,7 @@
     "overrides": {
       "container": {
         "base": {
-          "--split-share": 10
+          "--split-share": 9
         }
       }
     }
@@ -3452,7 +3452,7 @@
     "overrides": {
       "container": {
         "base": {
-          "--split-share": 2
+          "--split-share": 3
         }
       }
     },

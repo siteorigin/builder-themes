@@ -386,6 +386,14 @@
 			],
 			"list": "items"
 		},
+		"rowCopy": {
+			"nodeId": "rowCopy",
+			"label": "Row copy",
+			"styleControls": [
+				"maxWidth"
+			],
+			"list": "items"
+		},
 		"rowTitle": {
 			"nodeId": "rowTitle",
 			"label": "Row title",

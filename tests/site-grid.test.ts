@@ -251,6 +251,7 @@ describe("Foundation's splits on the site grid", () => {
     };
     for (const [id, [part, variable, value]] of Object.entries(defaults)) {
       expect(component(id).parts?.[part]?.variables?.[variable]?.default, id).toBe(value);
+      for (const axis of ['proportions', 'ratio']) expect(Object.keys(component(id).variantAxes ?? {}), `${id} ${axis}`).not.toContain(axis);
       expect(style(id), id).toMatch(new RegExp(`\\{ ${variable}: ${value};`));
     }
     for (const part of ['content', 'frame']) expect(controls('content.media', part), part).toContain('maxWidth');

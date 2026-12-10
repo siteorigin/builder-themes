@@ -330,7 +330,6 @@
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -356,7 +355,6 @@
 			"nodeId": "list",
 			"label": "List",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
