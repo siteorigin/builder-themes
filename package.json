@@ -11,6 +11,7 @@
     "build:fast": "tsx --tsconfig tsconfig.json scripts/build.ts --no-previews",
     "sopack": "tsx --tsconfig tsconfig.json scripts/sopack.ts",
     "catalogue": "tsx --tsconfig tsconfig.json scripts/catalogue.ts",
+    "catalogue:sweep": "tsx --tsconfig tsconfig.json scripts/catalogue-sweep.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "capture": "tsx --tsconfig tsconfig.json scripts/capture.ts",

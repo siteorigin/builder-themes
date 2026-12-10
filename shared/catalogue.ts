@@ -6,9 +6,14 @@
  *
  * The rules it keeps, which the Builder's verifier holds every app to as well:
  *
- * - A release already published stays in the index, listed or archived, and is never dropped.
- * - A theme version is published once: a release with the theme and version of a published one and another manifest
- *   digest is refused, and a release that is the published one (the same digest) is left as it is.
+ * - The index lists each theme's current release alone: a new release replaces the ones before it. The Builder lets an
+ *   index stop naming a release; it refuses one that names a version again with another digest, which every app that
+ *   saw it remembers. A daily sweep (`sweepPlan`) then deletes from the bucket every archive and cover the index has
+ *   stopped naming, once that index has been published long enough for every running app to have fetched it, so the
+ *   catalogue holds each theme's current release and nothing else.
+ * - So a theme version is published once, and versions only rise: a release with the theme and version of the listed
+ *   one and another manifest digest is refused, a release that is the listed one (the same digest) is left as it is,
+ *   and a release older than the listed one is refused, since its version may be one an earlier index named.
  * - The sequence always rises, and every index is issued afresh with a new expiry, so a run with nothing new re-signs
  *   the index and it never lapses while nothing ships.
  * - A revocation is never dropped. New ones come only from `catalogue/revoked.json`, a reviewed change; re-signing
@@ -220,11 +225,15 @@ export async function stageRelease(
   };
 }
 
-/** A revocation as `catalogue/revoked.json` makes it: the release by theme and version, and why. */
+/**
+ * A revocation as `catalogue/revoked.json` makes it: the release by theme and version, and why. A release the index no
+ * longer lists (a newer one replaced it) is named by its manifest digest too, which its release record gives.
+ */
 export interface Revocation {
   theme: string;
   version: string;
   reason: string;
+  digest?: string;
 }
 
 /** What `nextIndex` makes: the index, and which of the staged releases it adds (the rest it already listed). */
@@ -233,6 +242,8 @@ export interface NextIndex {
   added: StagedRelease[];
   /** Releases it already listed, as theme@version. */
   unchanged: string[];
+  /** Releases the published index listed that a newer one replaced, as theme@version. */
+  replaced: string[];
 }
 
 /** A theme's tags: the tags of the kits of its newest release, each once, as many as the index takes. */
@@ -257,6 +268,7 @@ export function nextIndex(
   const themes: CatalogueTheme[] = structuredClone(published?.themes ?? []);
   const added: StagedRelease[] = [];
   const unchanged: string[] = [];
+  const replaced: string[] = [];
   for (const s of staged) {
     let theme = themes.find((t) => t.id === s.theme.id);
     const listed = theme?.releases.find((r) => r.version === s.release.version);
@@ -268,6 +280,12 @@ export function nextIndex(
       unchanged.push(`${s.theme.id}@${s.release.version}`);
       continue;
     }
+    const newer = theme?.releases.find((r) => comparePackVersions(r.version, s.release.version) > 0);
+    if (newer)
+      throw new Error(
+        `${s.theme.id} ${s.release.version} is older than ${newer.version}, which the catalogue lists: versions only rise, so give the theme a version after ${newer.version}.`
+      );
+    if (added.some((a) => a.theme.id === s.theme.id)) throw new Error(`${s.theme.id} has more than one new release in this run.`);
     if (!theme) {
       theme = { id: s.theme.id, name: s.theme.name, description: s.theme.description, author: CATALOGUE_AUTHOR, license: s.theme.license, tags: [], releases: [] };
       themes.push(theme);
@@ -283,11 +301,24 @@ export function nextIndex(
     if (own) Object.assign(theme, { name: own.theme.name, description: own.theme.description, license: own.theme.license });
     theme.tags = themeTags(newest);
   }
+  // Revocations are resolved before the replaced releases leave the index, so a release can be revoked in the run that
+  // replaces it. One made before its release was replaced stays, though the release is no longer listed.
   const revoked: RevokedRelease[] = structuredClone(published?.revoked ?? []);
   for (const r of revocations) {
+    if (revoked.some((x) => x.theme === r.theme && x.version === r.version)) continue;
     const release = themes.find((t) => t.id === r.theme)?.releases.find((x) => x.version === r.version);
-    if (!release) throw new Error(`catalogue/revoked.json revokes ${r.theme} ${r.version}, which the catalogue does not list.`);
-    if (!revoked.some((x) => x.digest === release.digest)) revoked.push({ theme: r.theme, version: r.version, digest: release.digest, reason: r.reason });
+    if (release && r.digest !== undefined && r.digest !== release.digest)
+      throw new Error(`catalogue/revoked.json revokes ${r.theme} ${r.version} as manifest ${r.digest}, and the catalogue lists it as ${release.digest}.`);
+    const digest = release?.digest ?? r.digest;
+    if (!digest || !/^[0-9a-f]{64}$/.test(digest))
+      throw new Error(`catalogue/revoked.json revokes ${r.theme} ${r.version}, which the catalogue does not list: give its manifest digest (its release.json's manifestDigest).`);
+    if (!revoked.some((x) => x.digest === digest)) revoked.push({ theme: r.theme, version: r.version, digest, reason: r.reason });
+  }
+  // A theme's new release replaces every one before it.
+  for (const theme of themes.filter((t) => added.some((s) => s.theme.id === t.id))) {
+    const newest = added.find((s) => s.theme.id === theme.id)!.release;
+    for (const r of theme.releases) if (r !== newest) replaced.push(`${theme.id}@${r.version}`);
+    theme.releases = [newest];
   }
   const issuedAt = new Date(Math.floor(now.getTime() / 1000) * 1000);
   return {
@@ -300,8 +331,79 @@ export function nextIndex(
       themes
     },
     added,
-    unchanged
+    unchanged,
+    replaced
   };
+}
+
+/** An object key the sweep may delete: a release archive or a cover, never the index or anything else. */
+export const SWEEPABLE_KEY = /^(releases\/[a-z0-9][a-z0-9-]*\/[0-9A-Za-z.+-]+\/[0-9a-f]{64}\.sopack|covers\/[0-9a-f]{64}\.webp)$/;
+
+/**
+ * How long the index must have been published before the sweep deletes what it stopped naming, and how old an object
+ * must be: a running Builder checks the catalogue every four hours (CATALOGUE_CHECK_INTERVAL_MS) and installs from the
+ * last index it accepted until then, so an app that fetched the index before it changed can still ask for a replaced
+ * release's archive or covers for that long. A day covers that with room for an app that slept through its check.
+ */
+export const SWEEP_GRACE_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * The bucket key a URL the index gives names: its path under `baseUrl`. Throws for a URL outside `baseUrl`, or with a
+ * query or fragment, so a key is never guessed and the sweep fails rather than delete what the index still names.
+ */
+export function objectKeyOf(url: string, baseUrl: string): string {
+  const base = new URL(baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`);
+  const u = new URL(url);
+  if (u.origin !== base.origin || !u.pathname.startsWith(base.pathname) || u.search || u.hash || u.username || u.password)
+    throw new Error(`The index names ${url}, which is not a file under the catalogue's base URL ${base}.`);
+  return decodeURIComponent(u.pathname.slice(base.pathname.length));
+}
+
+/** The bucket key of every file an index points at: archives, covers, renders. */
+export function namedKeys(index: CatalogueIndex, baseUrl: string): Set<string> {
+  const keys = new Set<string>();
+  const walk = (v: unknown): void => {
+    if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object')
+      for (const [k, x] of Object.entries(v)) {
+        if (k === 'url' && typeof x === 'string') keys.add(objectKeyOf(x, baseUrl));
+        else walk(x);
+      }
+  };
+  walk(index.themes);
+  return keys;
+}
+
+/** An object in the catalogue's bucket, as a listing gives it. */
+export interface BucketObject {
+  key: string;
+  lastModified: string;
+}
+
+/** What the sweep deletes now, and what it will once the grace has passed. */
+export interface SweepPlan {
+  remove: string[];
+  waiting: string[];
+}
+
+/**
+ * The archives and covers in the bucket that the published index (`index`, written at `indexWritten`) does not name:
+ * deleted now when the index and the object are both older than SWEEP_GRACE_MS, and otherwise left for a later sweep.
+ * It is worked out afresh from the bucket and the index each time, so a sweep that stopped part-way loses nothing.
+ */
+export function sweepPlan(index: CatalogueIndex, baseUrl: string, objects: BucketObject[], indexWritten: Date, now: Date, grace = SWEEP_GRACE_MS): SweepPlan {
+  const named = namedKeys(index, baseUrl);
+  const plan: SweepPlan = { remove: [], waiting: [] };
+  const old = (at: Date) => now.getTime() - at.getTime() >= grace;
+  for (const o of objects) {
+    if (!SWEEPABLE_KEY.test(o.key) || named.has(o.key)) continue;
+    const at = new Date(o.lastModified);
+    if (Number.isNaN(at.getTime())) throw new Error(`${o.key} has no time it was written (${o.lastModified}).`);
+    (old(indexWritten) && old(at) ? plan.remove : plan.waiting).push(o.key);
+  }
+  plan.remove.sort();
+  plan.waiting.sort();
+  return plan;
 }
 
 /**

@@ -1,6 +1,6 @@
 /**
  * The catalogue index (shared/catalogue.ts): each release entered from its own archive and record, the rules of the
- * index's history (never dropped, published once, revocations kept, a rising sequence), signing with the catalogue key,
+ * index's history (the current release alone, published once, rising versions, revocations kept, a rising sequence), signing with the catalogue key,
  * and the uploads that publish it.
  */
 import { afterAll, describe, expect, it, vi } from 'vitest';
@@ -25,12 +25,18 @@ import {
   catalogueKey,
   catalogueTestKey,
   nextIndex,
+  namedKeys,
+  objectKeyOf,
   readPublished,
   signIndex,
+  SWEEP_GRACE_MS,
+  SWEEPABLE_KEY,
+  sweepPlan,
   stageRelease,
   uploadPlan,
   verifyingKeys,
   writeOutput,
+  type Revocation,
   type StagedRelease
 } from '../shared/catalogue';
 import { webp } from './helpers/sharp-stand-in';
@@ -209,7 +215,7 @@ describe('a release entered in the index', () => {
 describe('the index', () => {
   const key = catalogueTestKey();
   /** The index after `published` with `staged`, signed and read back as an app reads it. */
-  const publish = (published: ReturnType<typeof readPublished> | null, staged: StagedRelease[], revocations: { theme: string; version: string; reason: string }[] = [], now = NOW) => {
+  const publish = (published: ReturnType<typeof readPublished> | null, staged: StagedRelease[], revocations: Revocation[] = [], now = NOW) => {
     const next = nextIndex(published?.index ?? null, staged, revocations, now);
     const file = signIndex(next.index, key, published?.seen ?? null, now);
     return { next, file, read: readPublished(Buffer.from(file), verifyingKeys(key), now) };
@@ -232,21 +238,105 @@ describe('the index', () => {
     expect([...new Set(covers.map((c) => c.variation))]).toEqual([undefined, 'night', 'terracotta', 'mono', 'harbour']);
   });
 
-  it('keeps every release it listed, adds a newer version beside it, and leaves a release it already lists as it is', async () => {
+  /** A later release of the theme, as staging gives one (a real one is built from a theme at that version). */
+  const later = (s: StagedRelease, version: string, mark: string): StagedRelease => ({
+    ...s,
+    release: {
+      ...s.release,
+      version,
+      digest: mark.repeat(64),
+      archive: { ...s.release.archive, url: `${BASE}releases/foundation/${version}/${'d'.repeat(64)}.sopack`, sha256: 'd'.repeat(64) },
+      // Its covers are new pictures, but for the first, which it shares with the release before it.
+      offers: {
+        ...s.release.offers,
+        covers: s.release.offers.covers.map((c, i) => {
+          if (i === 0) return c;
+          const sha = sha256(Buffer.from(`${version}:${c.sha256}`));
+          return { ...c, sha256: sha, url: `${BASE}covers/${sha}.webp` };
+        })
+      }
+    }
+  });
+
+  it('lists a theme\'s current release alone: a newer version replaces the one before, which a release it lists leaves as it is', async () => {
     const old = await stage((await releaseRun()).dir);
     const first = publish(null, [old]);
-    // A later release of the theme, as staging gives one (a real one is built from a theme at that version).
-    const newer: StagedRelease = {
-      ...old,
-      release: { ...old.release, version: '0.2.0', digest: 'e'.repeat(64), archive: { ...old.release.archive, url: `${BASE}releases/foundation/0.2.0/${'d'.repeat(64)}.sopack`, sha256: 'd'.repeat(64) } }
-    };
-    const second = publish(first.read, [newer, old], [], LATER);
+    const newer = later(old, '0.2.0', 'e');
+    const second = publish(first.read, [newer], [], LATER);
     expect(second.next.index.sequence).toBe(2);
     expect(second.next.added).toEqual([newer]);
-    expect(second.next.unchanged).toEqual([`foundation@${theme.version}`]);
-    expect(second.read.index.themes[0].releases.map((r) => r.version)).toEqual([theme.version, '0.2.0']);
-    // The release already listed keeps the date it was first published.
-    expect(second.read.index.themes[0].releases[0].publishedAt).toBe(first.read.index.themes[0].releases[0].publishedAt);
+    expect(second.next.replaced).toEqual([`foundation@${theme.version}`]);
+    expect(second.read.index.themes[0].releases.map((r) => r.version)).toEqual(['0.2.0']);
+    // An app that saw the old release accepts the index that no longer names it.
+    expect(verifyCatalogueIndex(Buffer.from(second.file), { seen: first.read.seen, now: LATER, keys: verifyingKeys(key) }).ok).toBe(true);
+    // The release it lists, staged again, is left as it is and keeps the date it was first published.
+    const third = publish(second.read, [newer], [], new Date('2026-12-20T06:00:00Z'));
+    expect(third.next.added).toEqual([]);
+    expect(third.next.unchanged).toEqual(['foundation@0.2.0']);
+    expect(third.next.replaced).toEqual([]);
+    expect(third.read.index.themes[0].releases[0].publishedAt).toBe(second.read.index.themes[0].releases[0].publishedAt);
+  });
+
+  it('sweeps what the index no longer names once it and the object are a day old: never a file it names, nor one a new release shares', async () => {
+    const old = await stage((await releaseRun()).dir);
+    const first = publish(null, [old]);
+    const newer = later(old, '0.2.0', 'e');
+    const second = publish(first.read, [newer], [], LATER);
+    const key = (url: string) => objectKeyOf(url, BASE);
+    const oldKeys = [old.release.archive.url, ...old.release.offers.covers.map((c) => c.url)].map(key);
+    const newKeys = [newer.release.archive.url, ...newer.release.offers.covers.map((c) => c.url)].map(key);
+    const bucket = (at: string) => [...new Set([...oldKeys, ...newKeys, 'index.json', 'robots.txt'])].map((k) => ({ key: k, lastModified: at }));
+    const replaced = oldKeys.filter((k) => !newKeys.includes(k)).sort();
+    expect(replaced).toHaveLength(oldKeys.length - 1);
+    // A running app installs from the index it last accepted for up to four hours: a day is the grace, no less.
+    expect(SWEEP_GRACE_MS).toBe(24 * 60 * 60 * 1000);
+    // The index was published just now, or 23 hours ago: what it stopped naming waits.
+    expect(sweepPlan(second.read.index, BASE, bucket('2026-12-01T00:00:00Z'), LATER, LATER)).toEqual({ remove: [], waiting: replaced });
+    expect(sweepPlan(second.read.index, BASE, bucket('2026-12-01T00:00:00Z'), LATER, new Date('2026-12-17T05:00:00Z')).remove).toEqual([]);
+    // A day on, it goes, and nothing the index names, nor the index or anything else, ever does.
+    const dayOn = new Date('2026-12-17T06:00:00Z');
+    expect(sweepPlan(second.read.index, BASE, bucket('2026-12-01T00:00:00Z'), LATER, dayOn)).toEqual({ remove: replaced, waiting: [] });
+    expect(replaced.every((k) => SWEEPABLE_KEY.test(k))).toBe(true);
+    // An object written less than a day ago (a publish under way) waits too.
+    expect(sweepPlan(second.read.index, BASE, bucket(dayOn.toISOString()), LATER, dayOn).remove).toEqual([]);
+    // A URL the sweep can't map to exactly one key stops it rather than guess.
+    expect(() => objectKeyOf(`${BASE}covers/${'a'.repeat(64)}.webp?v=1`, BASE)).toThrow(/not a file under/);
+    expect(() => objectKeyOf(`https://elsewhere.example.test/covers/${'a'.repeat(64)}.webp`, BASE)).toThrow(/not a file under/);
+    expect(namedKeys(second.read.index, BASE)).toEqual(new Set(newKeys));
+  });
+
+  it('refuses a version older than the one it lists: versions only rise', async () => {
+    const s = await stage((await releaseRun()).dir);
+    const first = publish(null, [later(s, '0.2.0', 'e')]);
+    expect(() => nextIndex(first.read.index, [s], [], LATER)).toThrow(/older than 0\.2\.0, which the catalogue lists: versions only rise/);
+  });
+
+  it('revokes a release in the run that replaces it', async () => {
+    const s = await stage((await releaseRun()).dir);
+    const first = publish(null, [s]);
+    const second = publish(first.read, [later(s, '0.2.0', 'e')], [{ theme: 'foundation', version: theme.version, reason: 'Withdrawn in a test.' }], LATER);
+    expect(second.read.index.revoked.map((r) => r.digest)).toEqual([s.release.digest]);
+    expect(second.read.index.themes[0].releases.map((r) => r.version)).toEqual(['0.2.0']);
+  });
+
+  it('keeps a revocation of a release a newer one replaced', async () => {
+    const s = await stage((await releaseRun()).dir);
+    const revocation = { theme: 'foundation', version: theme.version, reason: 'Withdrawn in a test.' };
+    const first = publish(null, [s], [revocation]);
+    const second = publish(first.read, [later(s, '0.2.0', 'e')], [revocation], LATER);
+    expect(second.read.index.themes[0].releases.map((r) => r.version)).toEqual(['0.2.0']);
+    expect(second.read.index.revoked).toEqual(first.read.index.revoked);
+  });
+
+  it('revokes a release a newer one replaced by its digest, and refuses one named by neither the index nor a digest', async () => {
+    const s = await stage((await releaseRun()).dir);
+    const first = publish(null, [s]);
+    const second = publish(first.read, [later(s, '0.2.0', 'e')], [], LATER);
+    const withdrawn = { theme: 'foundation', version: theme.version, reason: 'Withdrawn in a test.' };
+    expect(() => nextIndex(second.read.index, [], [withdrawn], LATER)).toThrow(/give its manifest digest/);
+    const third = publish(second.read, [], [{ ...withdrawn, digest: s.release.digest }], new Date('2026-12-20T06:00:00Z'));
+    expect(third.read.index.revoked.map((r) => r.digest)).toEqual([s.release.digest]);
+    expect(() => nextIndex(second.read.index, [], [{ theme: 'foundation', version: '0.2.0', reason: 'x', digest: 'f'.repeat(64) }], LATER)).toThrow(/lists it as/);
   });
 
   it('refuses a version the index lists as another release: a version is published once', async () => {

@@ -84,10 +84,16 @@ else
         ok "catalogue index read from ${base%/}/index.json (not verified here; the app and #95's signer verify it)"
         for row in $(jq -r '.themes[] | .id + "@" + .version' <<<"$published"); do
           digest=$(jq -r --arg k "$row" '.[$k] // empty' "$out/catalogue-digests.json")
+          # The index lists each theme's current release alone, and versions only rise (shared/catalogue.ts).
+          listed=$(jq -r --arg t "${row%@*}" '[keys[] | select(startswith($t + "@")) | ltrimstr($t + "@")] | join(", ")' "$out/catalogue-digests.json")
           if [ -n "$digest" ]; then
             note "${row/@/ } is already published (manifest ${digest:0:12}): this release must build to that digest, or the theme needs a new version"
+          elif ! newer=$(npx --no-install tsx --tsconfig tsconfig.json .claude/skills/release/scripts/listed-newer.ts "$out/catalogue-digests.json" "${row%@*}" "${row#*@}"); then
+            bad "${row/@/ }: could not compare it with the versions the catalogue lists"
+          elif [ -n "$newer" ]; then
+            bad "${row/@/ } is older than ${newer}, which the catalogue lists: versions only rise"
           else
-            ok "${row/@/ } is new to the catalogue"
+            ok "${row/@/ } is new to the catalogue${listed:+, replacing $listed (the daily sweep deletes its files a day after)}"
           fi
         done
       else
