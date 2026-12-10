@@ -357,7 +357,6 @@
 			"nodeId": "figure",
 			"label": "Image container",
 			"styleControls": [
-				"height",
 				"aspectRatio"
 			]
 		},

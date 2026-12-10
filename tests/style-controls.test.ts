@@ -137,6 +137,12 @@ describe('the check', () => {
     );
   });
 
+  it('wants a shape alone on a picture, never a height over it', () => {
+    const parts = { root: {}, figure: { styleControls: ['height', 'aspectRatio'] } };
+    expect(styleControlProblems(subject('demo', markup, parts))).toEqual(['figure declares height and aspectRatio: its bottom edge would set a height over its shape.']);
+    for (const ok of [['aspectRatio'], ['width', 'aspectRatio'], ['height']]) expect(styleControlProblems(subject('demo', markup, { root: {}, figure: { styleControls: ok } })), ok.join()).toEqual([]);
+  });
+
   it('wants a split’s parts inside the part with its variable, with no span of their own', () => {
     const css = `${markup}\n<style>.demo__inner { --demo-split: 5; display: grid; } .demo__copy { grid-column: 1 / calc(var(--demo-split) + 1); }</style>`;
     const parts = { root: {}, container: { variables: { copyShare: { css: '--demo-split', kind: 'number', default: 5 } } }, content: {}, figure: {}, grid: {} };
@@ -171,6 +177,12 @@ describe('the check', () => {
     expect(styleControlProblems(subject('demo', css.replace('display: grid', 'display: block'), parts, split(['content', 'figure'], 'container', 'space')))).toEqual([
       'The split "Copy and picture" shares out the space, and container is never laid out as flex or grid.'
     ]);
+    // The split owns the gap across it.
+    for (const gap of ['gap', 'columnGap'])
+      expect(styleControlProblems(subject('demo', css, { ...parts, container: { ...parts.container, styleControls: [gap] } }, split(['content', 'figure']))), gap).toEqual([
+        `The split "Copy and picture" is on container, which declares ${gap}: the split owns the gap across it, so offer rowGap.`
+      ]);
+    expect(styleControlProblems(subject('demo', css, { ...parts, container: { ...parts.container, styleControls: ['rowGap'] } }, split(['content', 'figure'])))).toEqual([]);
     // Only a split is held to this.
     expect(styleControlProblems(subject('demo', css, parts, [{ ...split(['content', 'grid'])[0], kind: 'edge' }]))).toEqual([]);
     expect(styleControlProblems(subject('demo', css, parts, split(['content', 'figure'], 'root')))).toEqual([

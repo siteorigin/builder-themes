@@ -225,6 +225,11 @@ export function styleControlProblems(def: StyleControlsSubject): string[] {
       }
     }
 
+    // A picture's shape is its aspect ratio: a height of its own would override it, and its bottom edge would write
+    // the height rather than the shape.
+    if (controls.includes('aspectRatio') && controls.includes('height'))
+      problems.push(`${partId} declares height and aspectRatio: its bottom edge would set a height over its shape.`);
+
     for (const [id, variable] of Object.entries(part.variables ?? {})) {
       const name = variable.css;
       if (!VARIABLE_ID.test(id)) problems.push(`${partId} declares the variable ${id}: an ID is a lower-camel-case name for its meaning.`);
@@ -264,6 +269,9 @@ export function styleControlProblems(def: StyleControlsSubject): string[] {
       if (widths.length) problems.push(`The split "${handle.label}" names ${partId}, which declares ${widths.join(' and ')}: a side fills its share, and a width goes on what it holds.`);
     }
     if (!def.parts[handle.part]?.variables?.[handle.variable]) problems.push(`The split "${handle.label}" binds ${handle.variable}, which ${handle.part} does not declare.`);
+    // The split owns the gap across it: a column gap of the part's own would draw a second grip in the same gutter.
+    const across = (def.parts[handle.part]?.styleControls ?? []).filter((c) => c === 'gap' || c === 'columnGap');
+    if (across.length) problems.push(`The split "${handle.label}" is on ${handle.part}, which declares ${across.join(' and ')}: the split owns the gap across it, so offer rowGap.`);
     // How it sizes its parts, which the part's own layout must be able to do.
     const laidOut = own(handle.part).map((place) => declarationsOn(sheet, place.classes).filter((d) => d.property === 'display').map((d) => d.value));
     if (handle.sizing === 'tracks') {

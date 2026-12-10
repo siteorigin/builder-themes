@@ -426,7 +426,6 @@
 			"styleControls": [
 				"width",
 				"maxWidth",
-				"height",
 				"aspectRatio",
 				"columnSpan"
 			]
