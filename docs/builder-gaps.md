@@ -32,6 +32,10 @@ Theme-level needs, open on their own:
   `--so-grid-columns` and `--so-grid-gutter` in their own CSS meanwhile; refresh Foundation's release into the Builder
   together with #4899.
 
+- [siteorigin/builder#5490](https://github.com/siteorigin/builder/issues/5490): the carousel's count calls a slide
+  showing once half of it is in view, so a carousel that lets the next slide show at the end (Broadsheet's, one at a
+  time, `REVIEW.md` D52) can read "Slides 1–2 of 8" before anyone moves it. Nothing to do in a theme meanwhile.
+
 When something new turns up, check the Builder really can't do it, open an issue on `siteorigin/builder` under #1071,
 and add it here.
 
