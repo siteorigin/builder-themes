@@ -154,7 +154,7 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   (`REVIEW.md` D41), or one under another on the reading measure for a full letters page (D42). Foundation sets quotes large with one spanning two
   columns.
 - `team`: the staff box: names in serif with the role under each in small print (`REVIEW.md` D25), grouped in columns like a masthead's staff list,
-  portraits optional and small at 4:5. Foundation's is a portrait grid with names below.
+  portraits optional, 4:5 plates beside the words, with two people across instead of three (D43). Foundation's is a portrait grid with names below.
 - `pricing`: the rates box. `pricing.plans` sets plans as columns parted by column rules, each price in Newsreader at
   heading size; the recommended plan is marked in red beside its name (`REVIEW.md` D25), never lifted and never ruled.
   `pricing.toggle`'s switch is one compact segmented control in small caps with a quiet selected fill.

@@ -1,10 +1,11 @@
 <script>
 	/**
 	 * Broadsheet's staff box: the people behind the publication set like the masthead's staff list, not a wall of
-	 * portraits. After the kicker, heading and italic standfirst on one start edge, the people run in columns of type
-	 * parted by thin column rules: each opens with the name in the headline face, the role under it in small print, then a
-	 * line about them in the reading face (REVIEW.md D8). A linked name carries a small arrow after it. A portrait is optional and small, a 4:5 plate at the start of its entry with
-	 * the words beside it; an entry without one is words alone, so the box reads complete with no pictures at all.
+	 * portraits. Under an opening centred from tablet, the people run in equal columns of type parted by thin column
+	 * rules: each opens with the name in the headline face, the role under it in small print, then a line about them in the
+	 * reading face (REVIEW.md D8). A linked name carries a small arrow after it. Without portraits they stand three across
+	 * on a wide screen. A portrait is optional, a 4:5 plate beside the words, large enough to know a face by; when anyone
+	 * has one the people stand two across, to make room for it (REVIEW.md D43).
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -28,6 +29,7 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const portraits = $derived(Boolean(people?.some((person) => has(person.portrait))));
 	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 </script>
@@ -44,11 +46,11 @@
 			</div>
 		{/if}
 		{#if has(people)}
-			<ul class={['team__grid', so_o?.grid]}>
+			<ul class={['team__grid', portraits && 'team__grid--portraits', so_o?.grid]}>
 				{#each people as person (person.id)}
 					<li class={['team__member', has(person.portrait) && 'team__member--portrait', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if has(person.portrait)}
-							<SoImage image={person.portrait} sizes="auto, 6rem" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
+							<SoImage image={person.portrait} sizes="auto, (min-width: 1024px) 10rem, 6rem" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
 						{/if}
 						{#if has(person.name) || has(person.role)}
 							<div class="team__head">
@@ -87,8 +89,7 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The opening over what it introduces at `space.xl`, under the item tier (`space.2xl`) its entries keep, so the
-	   heading reads as theirs (REVIEW.md D1). */
+	/* On a phone the opening sits closer to the people than they sit to each other (REVIEW.md D1). */
 	.team__inner {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -137,10 +138,8 @@
 		text-wrap: pretty;
 	}
 
-	/* The staff list: one column on a phone, two from 600 px, three from desktop. Every entry after the first in its row
-	 * carries the column rule at its start, with the gutter either side of it. */
+	/* The staff list: one column on a phone. */
 	.team__grid {
-		--team-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
@@ -149,8 +148,8 @@
 		list-style: none;
 	}
 
-	/* An entry: the name with the role under it, never over it (REVIEW.md D25), then the line about them. With a portrait, the plate holds the start column
-	 * and the words run beside it. */
+	/* An entry: the name with the role under it, never over it (REVIEW.md D25), then the line about them. With a portrait,
+	 * the plate stands beside the name and role, and the line runs under both, the full width of a phone. */
 	.team__member {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -159,16 +158,16 @@
 		min-width: 0;
 	}
 	.team__member:where(.team__member--portrait) {
-		grid-template-columns: 4.5rem minmax(0, 1fr);
-		grid-template-rows: auto 1fr;
-		grid-template-areas: 'portrait head' 'portrait bio';
+		grid-template-columns: 6rem minmax(0, 1fr);
+		grid-template-areas: 'portrait head' 'bio bio';
 		column-gap: var(--so-space-md);
 	}
 	:where(.team__member) :global(.team__portrait) {
 		grid-area: portrait;
+		align-self: start;
 		width: 100%;
+		height: auto;
 		aspect-ratio: 4 / 5;
-		min-height: 0;
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
 	}
@@ -247,9 +246,53 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
+	.team__head:where(.team__member--portrait *) {
+		align-self: center;
+	}
+	.team__bio:where(.team__member--portrait *) {
+		margin-block-start: var(--so-space-md);
+	}
+
+	/* From 600 px two columns, with a column rule in the gutter before every entry but the first in its row. The entries
+	 * in a row share its name and line tracks, so the lines about them start level; the rows stand apart by space. */
+	@media (min-width: 600px) {
+		.team__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			row-gap: 0;
+		}
+		.team__member {
+			position: relative;
+			grid-row: span 2;
+			grid-template-rows: subgrid;
+			row-gap: 0;
+		}
+		.team__member:where(:nth-child(n + 3)) {
+			margin-block-start: var(--so-space-2xl);
+		}
+		.team__member::after {
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc(var(--so-grid-gutter) / -2);
+			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		}
+		.team__member:where(:nth-child(2n))::after {
+			content: '';
+		}
+		/* A portrait sets its entry's height, so with portraits each entry keeps its own tracks. */
+		.team__member:where(.team__grid--portraits > *) {
+			grid-row: auto;
+			grid-template-rows: auto 1fr;
+		}
+	}
+
 	/* From tablet width the opening stands on the masthead's axis over the columns, as every section front does; the
-	 * entries keep their start edge in their columns, and a phone keeps one start edge. */
+	 * entries keep their start edge in their columns, and a phone keeps one start edge. The line about a person goes
+	 * beside the portrait, under the role. */
 	@media (min-width: 768px) {
+		.team__inner {
+			row-gap: var(--so-space-2xl);
+		}
 		.team__intro {
 			display: grid;
 			justify-items: center;
@@ -258,54 +301,34 @@
 		.team__lead {
 			text-wrap: balance;
 		}
-	}
-
-	/* From 600 px the entries in a row share its name and line tracks, so the lines about them start level. The
-	 * rows of entries stand apart by space. */
-	@media (min-width: 600px) {
-		.team__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			row-gap: 0;
-		}
-		.team__member {
-			grid-row: span 2;
-			grid-template-rows: subgrid;
-			row-gap: 0;
-		}
 		.team__member:where(.team__member--portrait) {
-			grid-template-rows: subgrid;
+			grid-template-areas: 'portrait head' 'portrait bio';
 		}
-		.team__member:where(:nth-child(n + 3)) {
-			margin-block-start: var(--so-space-2xl);
+		.team__head:where(.team__member--portrait *) {
+			align-self: start;
 		}
-		.team__member:where(:nth-child(2n)) {
-			padding-inline-start: calc(var(--so-grid-gutter) / 2);
-			border-inline-start: var(--team-rule);
-		}
-		.team__member:where(:nth-child(2n + 1)) {
-			padding-inline-end: calc(var(--so-grid-gutter) / 2);
+		.team__bio:where(.team__member--portrait *) {
+			margin-block-start: var(--so-space-xs);
 		}
 	}
 
 	@media (min-width: 1024px) {
-		.team__grid {
+		.team__member:where(.team__member--portrait) {
+			grid-template-columns: 10rem minmax(0, 1fr);
+			column-gap: var(--so-space-lg);
+		}
+		/* Three across without portraits. */
+		.team__grid:where(:not(.team__grid--portraits)) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		.team__member:where(:nth-child(-n + 3)) {
+		.team__member:where(.team__grid:not(.team__grid--portraits) > :nth-child(3)) {
 			margin-block-start: 0;
 		}
-		/* Every entry carries the rule and room either side; the first in each row of three drops them at its start,
-		 * and the last at its end. */
-		.team__member:where(:nth-child(n)) {
-			padding-inline: calc(var(--so-grid-gutter) / 2);
-			border-inline-start: var(--team-rule);
+		.team__member:where(.team__grid:not(.team__grid--portraits) > *)::after {
+			content: '';
 		}
-		.team__member:where(:nth-child(3n + 1)) {
-			padding-inline-start: 0;
-			border-inline-start: 0;
-		}
-		.team__member:where(:nth-child(3n)) {
-			padding-inline-end: 0;
+		.team__member:where(.team__grid:not(.team__grid--portraits) > :nth-child(3n + 1))::after {
+			content: none;
 		}
 	}
 </style>

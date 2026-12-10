@@ -674,6 +674,17 @@ describe("Broadsheet's letters", () => {
   });
 });
 
+describe("Broadsheet's staff box", () => {
+  const source = readFileSync('themes/broadsheet/components/team.grid/TeamGrid.svelte', 'utf8');
+  it('stands two across with portraits and three without, in equal columns (REVIEW.md D43)', () => {
+    expect(source).toMatch(/:where\(:not\(\.team__grid--portraits\)\) \{\s*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/);
+    expect(source).not.toContain('padding-inline-end');
+  });
+  it('shows a portrait at 160 px on a wide screen and 96 below (REVIEW.md D43)', () => {
+    expect(source.match(/grid-template-columns: \d+rem/g)).toEqual(['grid-template-columns: 6rem', 'grid-template-columns: 10rem']);
+  });
+});
+
 describe("Broadsheet's red links", () => {
   // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
   const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';
