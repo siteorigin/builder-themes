@@ -34,7 +34,7 @@ run's releases as they were signed, never rebuilt: it builds the next catalogue 
 those releases (`npm run catalogue`, scripts/catalogue.ts), signs it with the catalogue key, uploads each new archive
 and cover to its content-addressed path, then the index (scripts/catalogue-upload.sh). The index lists each theme's
 current release alone, so a new one replaces the one before, and the workflow's daily sweep (scripts/catalogue-sweep.sh)
-deletes the replaced release's archive and covers a day after. A version is published once and versions only rise: a release the index already lists at the same digest is left as it is, and one
+deletes the replaced release's archive and covers 14 days after. A version is published once and versions only rise: a release the index already lists at the same digest is left as it is, and one
 at another digest, or older than the one listed, stops the publish. Its
 weekly renewal re-signs the index alone, so it never lapses while nothing ships.
 

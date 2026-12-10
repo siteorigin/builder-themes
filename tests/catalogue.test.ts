@@ -25,6 +25,7 @@ import {
   catalogueKey,
   catalogueTestKey,
   nextIndex,
+  lastNamingChange,
   namedKeys,
   objectKeyOf,
   readPublished,
@@ -245,6 +246,7 @@ describe('the index', () => {
       ...s.release,
       version,
       digest: mark.repeat(64),
+      publishedAt: '2026-12-16T06:00:00Z',
       archive: { ...s.release.archive, url: `${BASE}releases/foundation/${version}/${'d'.repeat(64)}.sopack`, sha256: 'd'.repeat(64) },
       // Its covers are new pictures, but for the first, which it shares with the release before it.
       offers: {
@@ -277,7 +279,7 @@ describe('the index', () => {
     expect(third.read.index.themes[0].releases[0].publishedAt).toBe(second.read.index.themes[0].releases[0].publishedAt);
   });
 
-  it('sweeps what the index no longer names once it and the object are a day old: never a file it names, nor one a new release shares', async () => {
+  it('sweeps what the index no longer names 14 days after the release that replaced it: never a file it names, nor one a new release shares', async () => {
     const old = await stage((await releaseRun()).dir);
     const first = publish(null, [old]);
     const newer = later(old, '0.2.0', 'e');
@@ -288,17 +290,22 @@ describe('the index', () => {
     const bucket = (at: string) => [...new Set([...oldKeys, ...newKeys, 'index.json', 'robots.txt'])].map((k) => ({ key: k, lastModified: at }));
     const replaced = oldKeys.filter((k) => !newKeys.includes(k)).sort();
     expect(replaced).toHaveLength(oldKeys.length - 1);
-    // A running app installs from the index it last accepted for up to four hours: a day is the grace, no less.
-    expect(SWEEP_GRACE_MS).toBe(24 * 60 * 60 * 1000);
-    // The index was published just now, or 23 hours ago: what it stopped naming waits.
-    expect(sweepPlan(second.read.index, BASE, bucket('2026-12-01T00:00:00Z'), LATER, LATER)).toEqual({ remove: [], waiting: replaced });
-    expect(sweepPlan(second.read.index, BASE, bucket('2026-12-01T00:00:00Z'), LATER, new Date('2026-12-17T05:00:00Z')).remove).toEqual([]);
-    // A day on, it goes, and nothing the index names, nor the index or anything else, ever does.
-    const dayOn = new Date('2026-12-17T06:00:00Z');
-    expect(sweepPlan(second.read.index, BASE, bucket('2026-12-01T00:00:00Z'), LATER, dayOn)).toEqual({ remove: replaced, waiting: [] });
+    // Two weeks from the release that replaced them, so anyone still looking at the old release keeps its files.
+    expect(SWEEP_GRACE_MS).toBe(14 * 24 * 60 * 60 * 1000);
+    const old2026 = bucket('2026-12-01T00:00:00Z');
+    // Just published, or 13 days and 23 hours on: what the index stopped naming waits.
+    expect(sweepPlan(second.read.index, BASE, old2026, LATER)).toEqual({ remove: [], waiting: replaced });
+    expect(sweepPlan(second.read.index, BASE, old2026, new Date('2026-12-30T05:00:00Z')).remove).toEqual([]);
+    // Fourteen days on, it goes, and nothing the index names, nor the index or anything else, ever does.
+    const due = new Date('2026-12-30T06:00:00Z');
+    expect(sweepPlan(second.read.index, BASE, old2026, due)).toEqual({ remove: replaced, waiting: [] });
     expect(replaced.every((k) => SWEEPABLE_KEY.test(k))).toBe(true);
-    // An object written less than a day ago (a publish under way) waits too.
-    expect(sweepPlan(second.read.index, BASE, bucket(dayOn.toISOString()), LATER, dayOn).remove).toEqual([]);
+    // The weekly renewal rewrites the index but changes nothing it names: the count still runs from the publish.
+    const renewed = publish(second.read, [], [], new Date('2026-12-28T06:00:00Z'));
+    expect(lastNamingChange(renewed.next.index)).toEqual(LATER);
+    expect(sweepPlan(renewed.read.index, BASE, old2026, due).remove).toEqual(replaced);
+    // An object written less than 14 days ago (a publish under way, or one that failed before its index) waits too.
+    expect(sweepPlan(second.read.index, BASE, bucket('2026-12-29T00:00:00Z'), due).remove).toEqual([]);
     // A URL the sweep can't map to exactly one key stops it rather than guess.
     expect(() => objectKeyOf(`${BASE}covers/${'a'.repeat(64)}.webp?v=1`, BASE)).toThrow(/not a file under/);
     expect(() => objectKeyOf(`https://elsewhere.example.test/covers/${'a'.repeat(64)}.webp`, BASE)).toThrow(/not a file under/);

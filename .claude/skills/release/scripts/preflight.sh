@@ -93,7 +93,7 @@ else
           elif [ -n "$newer" ]; then
             bad "${row/@/ } is older than ${newer}, which the catalogue lists: versions only rise"
           else
-            ok "${row/@/ } is new to the catalogue${listed:+, replacing $listed (the daily sweep deletes its files a day after)}"
+            ok "${row/@/ } is new to the catalogue${listed:+, replacing $listed (the daily sweep deletes its files 14 days after)}"
           fi
         done
       else
