@@ -20,13 +20,13 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
   ]),
   pattern({ id: 'lead-essay', name: 'Lead essay', description: 'A long headline across the full width with its standfirst and a captioned picture, then the essay’s opening with a drop cap.', category: 'hero', tags: ['hero', 'essay', 'feature', 'long read', 'opening'] }, (b) => [
     b.place('hero.split'),
-    // The opening of the same piece: the byline in the start rail, a drop cap on the first paragraph.
+    // The opening of the same piece: the byline over the text, a drop cap on the first paragraph.
     b.place('content.text', {
       eyebrow: 'By Ruth Ainsley',
       heading: '',
       body: [
         'The river is lowest in October, and that is when the volunteers come down to the bank with their boots and a trailer of cut willow. They work from the water side, standing in the shallows, driving stakes in a line a foot apart and weaving the green rods between them.',
-        '> The willow is cut the same week it goes in. Left more than a few days, it will not take root.',
+        'The willow is cut the same week it goes in. Left more than a few days, it will not take root.',
         'By spring the stakes have rooted and the weave has filled with silt. By the second summer it is a bank again, and nobody walking the path above would know that it had ever gone.'
       ]
     })

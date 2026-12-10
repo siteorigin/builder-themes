@@ -131,7 +131,7 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   Foundation's are an asymmetric bento with a picture in the large cell, cards with pinned links, and rows alternating
   picture sides in framed, unequal columns.
 - `content`: the article. `content.text` is a long-form column on the reading measure with a drop cap on the first
-  paragraph; a quote in the text stays in the column, and nothing moves into the margin (`REVIEW.md` D15). `content.steps` is a centred
+  paragraph, its heading centred over it or in a wide column beside it (`REVIEW.md` D37); a quote in the text stays in the column, and nothing moves into the margin (`REVIEW.md` D15). `content.steps` is a centred
   opening over columns of type parted by column rules, each step opening with a small grey "Step 1" over its title
   (`REVIEW.md` D35). `content.steps-media` is a list of titles that open, parted
   by hairlines, with no numbers, under its opening in one column beside a large picture (`REVIEW.md` D34). `content.media` is a

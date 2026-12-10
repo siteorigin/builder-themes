@@ -603,6 +603,21 @@ describe("Broadsheet's picture beside its words", () => {
   });
 });
 
+describe("Broadsheet's article", () => {
+  it('opens with its heading over the text, and gives it all the room beside it otherwise (REVIEW.md D37)', () => {
+    const folder = 'themes/broadsheet/components/content.text';
+    const manifest = JSON.parse(readFileSync(`${folder}/component.json`, 'utf8'));
+    expect(manifest.variantAxes.layout.default).toBe('stacked');
+    const source = readFileSync(`${folder}/ContentText.svelte`, 'utf8');
+    expect(source).toContain("variant_layout = 'stacked'");
+    expect(source).toContain('grid-template-columns: minmax(20rem, 1fr) minmax(0, var(--text-measure));');
+    expect(manifest.properties.body.default.map((block: { type: string }) => block.type)).not.toContain('blockquote');
+  });
+  it.each(['kits/review.ts', 'kits/institute.ts', 'kits/newsletter.ts', 'patterns/index.ts', 'layouts/index.ts'])('indents no aside as a quote in %s (REVIEW.md D37)', (file) => {
+    expect(readFileSync(`themes/broadsheet/${file}`, 'utf8')).not.toMatch(/^\s*['"`]> /m);
+  });
+});
+
 describe("Broadsheet's red links", () => {
   // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
   const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';

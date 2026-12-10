@@ -212,7 +212,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
               'In 2016 the streets closest to the container terminal were the cheapest place to rent a one-bedroom apartment in Harbor City. Ten years later they are the most expensive.',
               '### What we did',
               'We collected every one-bedroom listing on three rental sites in the first week of January, each year from 2016 to 2026, and matched each to its street. We then grouped the streets by their distance from the terminal gate and took the median of each group.',
-              '> Listings are asking rents, not what tenants pay. They show the price a new tenant meets, which is where a rise shows first.',
+              'Listings are asking rents, not what tenants pay. They show the price a new tenant meets, which is where a rise shows first.',
               '### What we found',
               markdownTable(RENTS_HEAD, RENTS),
               'Rents in the band closest to the terminal rose by more than three quarters over the decade. In the rest of the city they rose by about a quarter.',
@@ -230,7 +230,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             body: [
               'Night buses are the first thing a transit budget looks at when it needs to save money, because so few people seem to ride them.',
               'We spent October on four night routes and asked every rider who would talk to us why they were traveling. Most were going to work or coming home from it.',
-              '> The full table is on the Data page, with its source and how it was counted.'
+              'The full table is on the Data page, with its source and how it was counted.'
             ].join('\n\n')
           },
           {

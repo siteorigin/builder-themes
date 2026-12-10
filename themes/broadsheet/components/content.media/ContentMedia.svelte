@@ -252,7 +252,7 @@
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 		}
 		.media__content:where(.media--plain > *):where(:has(> .media__head + .media__copy)) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, var(--so-container-reading));
+			grid-template-columns: minmax(20rem, 1fr) minmax(0, var(--so-container-reading));
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}

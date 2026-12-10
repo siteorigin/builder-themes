@@ -119,7 +119,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
           body: [
             'Each issue leads with three essays, then a few shorter dispatches and a book review or two. Each piece starts with a person whose work keeps some part of a city going: a bridge keeper, a librarian, a crew that resurfaces a road between midnight and six.',
             'We ask our writers to spend a season with them before they write a word. Most come back with more than they can use, and the essays are better for what was left out.',
-            '> Every essay is checked against the writer’s notes and recordings before it goes to print.',
+            'Every essay is checked against the writer’s notes and recordings before it goes to print.',
             'We take no advertising inside the issue. Subscriptions pay for the writing, the printing and the post, and nothing else pays for any of it.',
             'If you have a story about the place where you live, the pitch guide below says how to send it.'
           ]
@@ -222,7 +222,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             body: [
               'The river is lowest in October, and that is when the volunteers come down to the bank. They arrive in ones and twos from half past seven, park on the verge by the old pumping station, and carry the tools down the steps in the order they will need them: the stakes first, then the mallets, then the bundles of willow cut the afternoon before.',
               'Nobody is in charge, exactly. A retired surveyor named Alan keeps the tide table and decides which stretch to work on, and a woman who runs the bakery on the high street brings a flask and a tin of something, and between them the morning gets organized. By nine there are usually eleven or twelve people standing in the shallows.',
-              '> The willow has to go in within a few days of cutting. Left longer, it dries and will not root.',
+              'The willow has to go in within a few days of cutting. Left longer, it dries and will not root.',
               '### A wall that grows',
               'The method is older than anyone on the bank. Stakes go in a foot apart along the line of the old edge, and the green rods are woven between them, low and tight, like the side of a basket. The river does the rest: silt settles behind the weave, the stakes root, and by the second summer the bank has a living face again.',
               'It is slow work, and it is never finished. Every winter flood takes a little back. The volunteers keep a notebook, sealed in a plastic bag, in which they record what they rebuilt and what the river took, and the two columns have been close to even for nine years.',
@@ -242,7 +242,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             body: [
               'I started at the rail bridge a little after ten, because the last freight train crosses at a quarter to eleven and I wanted to feel it go over. The bridge shook, and so did I, and then the river was quiet again and I set off upstream.',
               'There are nine bridges between the mouth of the river and the waterworks, and you can walk all of them in a night if you do not stop for long. I stopped for a long time at most of them.',
-              '> The oldest of the nine is the stone bridge on Mill Lane, built in 1841. The newest, the cycle bridge, opened in 2019.',
+              'The oldest of the nine is the stone bridge on Mill Lane, built in 1841. The newest, the cycle bridge, opened in 2019.',
               'Each was fought over. The newspapers of the day are full of letters: the bridge would bring the wrong people across, it would cost too much, it would spoil the view. Reading them now, what is striking is how often the people who lost the argument ended up using the bridge every day.',
               'By three in the morning I was on the swing bridge, talking to the keeper about tides. By five I was at the waterworks, watching the first bus cross the last bridge, and the city had joined itself together again for another day.'
             ].join('\n\n')
@@ -258,7 +258,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             body: [
               'The Wren Street library closes its doors at ten, and at a quarter to the librarian walks the floor saying the same thing to everyone, quietly, by name. Most of them already have their coats on.',
               'Four branches in the city still keep these hours. They were kept on, the story goes, because nobody remembered to cut them, and now that the evening readers are counted, nobody wants to.',
-              '> The evening hours cost the city about the same as one bus route for a year.',
+              'The evening hours cost the city about the same as one bus route for a year.',
               'I spent a season at the desks: students with nowhere quiet at home, night-shift workers waiting for a shift, an old man who reads the same newspaper every night and returns it to its rail.',
               'The staff know all of them. What they do after eight is not quite in any job description, and it is the part of the work they talk about most.'
             ].join('\n\n')

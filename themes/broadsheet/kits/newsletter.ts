@@ -56,7 +56,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           body: [
             'I garden a third of an acre on a hill that faces the sea wind, on clay that is wet for half the year and baked hard for the rest. I have kept a weather notebook here every morning for eleven years.',
             'The letter began as notes to a neighbor who had just moved in and asked what would grow. It turned out that a lot of people wanted to know what would grow, and why it had not.',
-            '> I write about my own garden and nobody else’s. When I am wrong about something, the next letter says so.',
+            'I write about my own garden and nobody else’s. When I am wrong about something, the next letter says so.',
             'There is no shop and no course, and there never will be. The letter is free. Most weeks it carries a short paragraph from a sponsor, marked as theirs, and that pays for the mailing service.'
           ]
         }),
@@ -157,7 +157,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             body: [
               'On Tuesday morning the lawn at the top of the garden was green and the lawn at the bottom was white. Same grass, same night, forty feet apart. If you have ever wondered why one corner of your garden loses its dahlias in October while the rest hold on until November, this is why.',
               'Cold air is heavy. On a still, clear night the ground gives up its heat to the sky, the air just above it chills, and that chilled air slides downhill like water, pooling in every hollow it finds. Gardeners call these hollows frost pockets, and most gardens have one.',
-              '> Mine is the corner by the compost bins, where the fence stops the cold from draining any further.',
+              'Mine is the corner by the compost bins, where the fence stops the cold from draining any further.',
               'You can find yours without a thermometer. Go out early on the next clear, still morning after a cold night and look for the place where the frost lies longest. That is where the cold collects, and that is where the tender plants should not go.',
               '### What to do this weekend',
               'If a frost pocket is where you have put the fuchsias, the lemon verbena or anything else that sulks below freezing, lift them into pots and move them up the slope, or under the eaves of the house, before the next clear night.',
@@ -175,7 +175,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             body: [
               'For years I raked every leaf off the borders by the middle of November and felt good about it. Then I stopped, one wet autumn when I had no time, and the borders did better the next spring than they ever had.',
               'Leaves left on the soil break down over the winter into exactly what the soil needs. The worms pull them under. The blackbirds turn them over looking for what lives beneath, and by March most of them have gone.',
-              '> The one place I still clear them is the lawn: left there, they smother the grass and leave yellow patches.',
+              'The one place I still clear them is the lawn: left there, they smother the grass and leave yellow patches.',
               'This weekend: rake the lawn, and tip the leaves onto the borders instead of into a bag.'
             ].join('\n\n')
           },

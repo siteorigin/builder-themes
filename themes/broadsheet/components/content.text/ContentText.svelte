@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Broadsheet's article: running text on the reading measure, container.reading taken whole (REVIEW.md D4). From
-	 * desktop the section is set on three columns, a start rail, the article and an end margin. Beside text, the kicker
-	 * and headline take the rail; above it, they stand centred over the article's column. Under a headline the first
-	 * paragraph opens with a drop cap; text without one continues an article and opens plainly. A quote block in the text
+	 * Broadsheet's article: running text on the reading measure, container.reading taken whole (REVIEW.md D4). The
+	 * kicker and headline stand centred over the article's column; in the other layout they take a wide column of their
+	 * own beside it from desktop (REVIEW.md D37). Under a headline the first paragraph
+	 * opens with a drop cap; text without one continues an article and opens plainly. A quote block in the text
 	 * is an extract that stays in the article's column: the body's type, stepped in space.lg from its start edge, with a
 	 * body line of room above and below; nothing moves into the margin (D15).
 	 */
@@ -16,7 +16,7 @@
 		headingLevel = 'h2',
 		body = [],
 		variant_tone = 'default',
-		variant_layout = 'default',
+		variant_layout = 'stacked',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -161,40 +161,30 @@
 		font-style: normal;
 	}
 
-	/* On a tablet every layout stands on the axis (the title rail only opens at desktop width): the centred opening over
-	 * the article's column, the column centred and its lines start-aligned. */
-	@media (min-width: 768px) and (max-width: 1023.98px) {
+	/* From tablet the article's column stands on the masthead's axis, its opening centred over it and its lines
+	 * start-aligned. */
+	@media (min-width: 768px) {
 		.text__head {
 			margin-inline: auto;
 			text-align: center;
 		}
 		:where(.text) :global(.text__body) {
-			max-width: var(--text-measure);
 			margin-inline: auto;
 		}
 	}
-	/* From desktop: the start rail, the article and the end margin; the text, its extracts included, keeps to the
-	 * article's column. */
+	/* Heading beside text, from desktop: the opening takes all the room beside the article's column, at least 20rem,
+	 * on its own start edge, so a headline keeps its lines. Text with no opening stays on the axis. */
 	@media (min-width: 1024px) {
-		.text {
+		.text:where(.text--layout-default.text--opening) {
 			display: grid;
-			/* Equal outer tracks keep the article's column on the masthead's axis. */
-			grid-template-columns: minmax(0, 1fr) minmax(0, var(--text-measure)) minmax(0, 1fr);
+			grid-template-columns: minmax(20rem, 1fr) minmax(0, var(--text-measure));
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}
-		.text__head {
-			grid-column: 1;
-			margin-block-end: 0;
-		}
-		/* Heading above text: the dateline and headline centred over the article's column, the lead essay's opening. */
-		:where(.text--layout-stacked) .text__head {
-			grid-column: 2;
-			margin-block-end: var(--so-space-2xl);
-			text-align: center;
-		}
-		:where(.text) :global(.text__body) {
-			grid-column: 2;
+		:where(.text--layout-default) .text__head {
+			max-width: none;
+			margin: 0;
+			text-align: start;
 		}
 	}
 </style>

@@ -73,14 +73,6 @@
 					]
 				},
 				{
-					"type": "blockquote",
-					"spans": [
-						{
-							"text": "Ruth Ainsley’s lead essay began as a short note in our autumn issue. It grew to nine thousand words."
-						}
-					]
-				},
-				{
 					"type": "p",
 					"spans": [
 						{
@@ -190,13 +182,13 @@
 		"layout": {
 			"label": "Layout",
 			"prop": "variant_layout",
-			"default": "default",
+			"default": "stacked",
 			"options": {
-				"default": {
-					"label": "Heading beside text"
-				},
 				"stacked": {
 					"label": "Heading above text"
+				},
+				"default": {
+					"label": "Heading beside text"
 				}
 			}
 		}
