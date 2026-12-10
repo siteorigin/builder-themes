@@ -25,7 +25,7 @@ import { CAPTURES_INDEX } from '@builder-scripts/packs/previews';
 import { kitMedia } from '@engine/theme-content';
 import { parseCatalogueIndex } from '@builder/main/packs/catalogue-index';
 import { extractEntries, readZipEntries } from '@builder/main/unzip';
-import { variationSwatches } from '@builder/renderer/src/lib/site-look';
+import { variationSwatches } from '@catalogue/site-look';
 import { canonicalJson } from '@shared/editorial/bytes';
 import { stackLeadsWith } from '@shared/fonts';
 import { imageSize } from './media';
