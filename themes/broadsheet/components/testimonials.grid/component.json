@@ -106,7 +106,7 @@
 					"type": "boolean",
 					"label": "Set large",
 					"default": false,
-					"description": "Set this quote large across two columns. Use it on the first quote, and on one quote only; it fills its rows best when the number of quotes plus one is a multiple of three."
+					"description": "Set this quote in larger type. Use it on the first quote, whose column widens to hold it, and on one quote only."
 				}
 			},
 			"default": [
@@ -120,7 +120,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": true
+					"featured": false
 				},
 				{
 					"id": "item-2",

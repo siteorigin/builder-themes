@@ -149,8 +149,9 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   caps and a sentence of body text that explains it (`REVIEW.md` D40). Its heading-beside layout is a ledger of rows, the
   figure in a start column and its sentence in the wide one. Foundation sets oversized numerals with small muted labels
   below them, and no rules.
-- `testimonials`: letters. Each quote is set as a letter to the editor: the text in serif, the sign-off (name, town)
-  in small caps below, letters in columns parted by column rules. Foundation sets quotes large with one spanning two
+- `testimonials`: letters. Each quote is set as a letter to the editor: the text in serif, the sign-off below it
+  (the name in small caps, the town and the essay in small print), letters in equal columns parted by column rules
+  (`REVIEW.md` D41). Foundation sets quotes large with one spanning two
   columns.
 - `team`: the staff box: names in serif with the role under each in small print (`REVIEW.md` D25), grouped in columns like a masthead's staff list,
   portraits optional and small at 4:5. Foundation's is a portrait grid with names below.

@@ -655,6 +655,19 @@ describe("Broadsheet's figures", () => {
   });
 });
 
+describe("Broadsheet's letters", () => {
+  const folder = 'themes/broadsheet/components/testimonials.grid';
+  const source = readFileSync(`${folder}/TestimonialsGrid.svelte`, 'utf8');
+  it('stand in equal columns at one size in the sample (REVIEW.md D41)', () => {
+    const manifest = JSON.parse(readFileSync(`${folder}/component.json`, 'utf8'));
+    expect(manifest.properties.items.default.map((item: { featured: boolean }) => item.featured)).toEqual([false, false, false]);
+    expect(source).toMatch(/:where\(\.testimonials__grid--across-3\) \{\s*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/);
+  });
+  it('are signed in two styles, the name and the small print (REVIEW.md D41)', () => {
+    expect(source).toMatch(/\.testimonials__role,\s*\.testimonials__source \{[^}]*font-size: var\(--so-text-small-size\);/);
+  });
+});
+
 describe("Broadsheet's red links", () => {
   // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
   const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';

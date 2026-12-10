@@ -1,11 +1,11 @@
 <script>
 	/**
-	 * Broadsheet's letters page: after the kicker, heading and italic standfirst on one start edge, each quote is set as
-	 * a letter to the editor, the text in the reading face and the sign-off under it in small capitals (the name, then
-	 * the town or role), with where it was given (the essay it answers) in italic small print. The letters stand in
-	 * columns parted by column rules: one on a phone, two from tablet, three from desktop. A letter set large is the
-	 * letter of the issue: it keeps its column and takes the standfirst's size. No quotation marks, cards or stars.
-	 * One letter, or two, keep a column each at the reading measure, and a letter left alone in the last row takes the
+	 * Broadsheet's letters page: under an opening centred from tablet, each quote is set as a letter to the editor, the
+	 * text in the reading face and the sign-off under it: the name in small capitals, then the town or role and where it
+	 * was given (the essay it answers) in one small print (REVIEW.md D41). The letters stand in equal columns parted by
+	 * column rules as tall as their row: one on a phone, two from tablet, three from desktop. A letter set large takes
+	 * the standfirst's size, and a wider column when it comes first. No quotation marks, cards or stars.
+	 * One letter alone stands on the reading measure under the opening, and a letter left alone in the last row takes the
 	 * whole row (its text still on the reading measure), so none is stranded in a narrow column beside empty space.
 	 */
 	import { has } from '../runtime/util.js';
@@ -28,6 +28,8 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** How many letters stand side by side from desktop. */
+	const across = $derived(Math.min(items?.length ?? 0, 3));
 </script>
 
 <section class={['testimonials', 'so-section', `testimonials--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
@@ -42,7 +44,7 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<ul class={['testimonials__grid', so_o?.grid]}>
+			<ul class={['testimonials__grid', `testimonials__grid--across-${across}`, so_o?.grid]}>
 				{#each items as item (item.id)}
 					<li
 						class={[
@@ -92,8 +94,7 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The opening over what it introduces at `space.xl`, under the item tier (`space.2xl`) its entries keep, so the
-	   heading reads as theirs (REVIEW.md D1). */
+	/* On a phone the opening sits closer to the letters than they sit to each other (REVIEW.md D1). */
 	.testimonials__inner {
 		display: flex;
 		flex-direction: column;
@@ -144,7 +145,6 @@
 
 	/* The letters: one column on a phone, parted by space. */
 	.testimonials__grid {
-		--testimonials-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
@@ -184,7 +184,7 @@
 		text-transform: var(--so-text-lead-transform, none);
 	}
 
-	/* The sign-off: a small portrait at 4:5 when there is one, then the name and town in small capitals. */
+	/* The sign-off: a small portrait at 4:5 when there is one, then the name in small capitals over the small print. */
 	.testimonials__person {
 		display: flex;
 		align-items: start;
@@ -204,8 +204,7 @@
 		flex-direction: column;
 		min-width: 0;
 	}
-	.testimonials__name,
-	.testimonials__role {
+	.testimonials__name {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -214,10 +213,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		font-style: normal;
 	}
-	.testimonials__role {
-		margin-block-start: var(--so-space-2xs);
-		color: var(--so-color-muted);
-	}
+	.testimonials__role,
 	.testimonials__source {
 		margin-block-start: var(--so-space-2xs);
 		font-family: var(--so-text-small-family);
@@ -226,7 +222,6 @@
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
-		font-style: italic;
 		color: var(--so-color-muted);
 	}
 	:where(.testimonials--tone-inverse) .testimonials__role,
@@ -234,68 +229,68 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
-	/* From tablet, two columns of letters, the second carrying the column rule at its start. */
+	/* From tablet the opening is centred over two columns of letters. A column rule stands in the gutter before every
+	 * letter but the first in its row, as tall as the row. */
 	@media (min-width: 768px) {
-		/* Each letter keeps its own height, so a column rule ends at its own letter's sign-off. */
+		.testimonials__inner {
+			gap: var(--so-space-2xl);
+		}
+		.testimonials__intro {
+			display: grid;
+			justify-items: center;
+			text-align: center;
+		}
+		.testimonials__lead {
+			text-wrap: balance;
+		}
 		.testimonials__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			align-items: start;
+			column-gap: var(--so-grid-gutter);
 		}
 		.testimonials__card {
+			position: relative;
 			gap: var(--so-space-lg);
 		}
-		.testimonials__card:where(:nth-child(2n)) {
-			padding-inline-start: calc(var(--so-grid-gutter) / 2);
-			border-inline-start: var(--testimonials-rule);
+		.testimonials__card::after {
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc(var(--so-grid-gutter) / -2);
+			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 		}
-		.testimonials__card:where(:nth-child(2n + 1)) {
-			padding-inline-end: calc(var(--so-grid-gutter) / 2);
+		.testimonials__card:where(:nth-child(2n))::after {
+			content: '';
 		}
-		/* A letter alone in the last row takes the whole row, with nothing beside it to rule off. */
+		/* A letter alone in the last row takes the whole row. */
 		.testimonials__card:where(:nth-child(2n + 1):last-child) {
 			grid-column: 1 / -1;
-			padding-inline-end: 0;
 		}
-		/* One letter alone keeps the reading measure at the start: there is nothing beside it to rule off. */
-		.testimonials__grid:where(:has(> :only-child)) {
-			grid-template-columns: minmax(0, 1fr);
+		/* One letter alone stands on the reading measure, under the opening. */
+		.testimonials__grid:where(.testimonials__grid--across-1) {
+			grid-template-columns: minmax(0, var(--so-container-reading));
+			justify-content: center;
 		}
 	}
 
-	/* From desktop, three columns; every letter carries the rule and room either side, and the first in each row drops
-	 * them at its start, the last at its end. Two letters keep two columns. */
+	/* From desktop, three equal columns; two letters keep two. */
 	@media (min-width: 1024px) {
-		.testimonials__grid:where(:not(:has(> :only-child, > :nth-child(2):last-child))) {
+		.testimonials__grid:where(.testimonials__grid--across-3) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		/* A letter of the issue at the head of the page widens the first column to hold its larger type. */
-		.testimonials__grid:where(:not(:has(> :only-child, > :nth-child(2):last-child))):where(:has(> .testimonials__card--featured:first-child)) {
+		/* A letter set large at the head of the page widens the first column to hold its larger type. */
+		.testimonials__grid:where(.testimonials__grid--across-3:has(> .testimonials__card--featured:first-child)) {
 			grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
 		}
-		.testimonials__card:where(:nth-child(n)) {
-			padding-inline: calc(var(--so-grid-gutter) / 2);
-			border-inline-start: var(--testimonials-rule);
+		.testimonials__card:where(.testimonials__grid--across-3 > *)::after {
+			content: '';
 		}
-		.testimonials__card:where(:nth-child(3n + 1)),
-		.testimonials__card:where(.testimonials__grid:has(> :nth-child(2):last-child) > :first-child) {
-			padding-inline-start: 0;
-			border-inline-start: 0;
+		.testimonials__card:where(.testimonials__grid--across-3 > :nth-child(3n + 1))::after {
+			content: none;
 		}
-		.testimonials__card:where(:nth-child(3n)),
-		.testimonials__card:where(:last-child) {
-			padding-inline-end: 0;
-		}
-		/* Three to a row, only a letter left alone in the last row (the first of a new row) takes the whole row. */
-		.testimonials__card:where(:nth-child(2n + 1):last-child) {
+		.testimonials__card:where(.testimonials__grid--across-3 > :last-child) {
 			grid-column: auto;
 		}
-		.testimonials__card:where(:nth-child(3n + 1):last-child) {
+		.testimonials__card:where(.testimonials__grid--across-3 > :nth-child(3n + 1):last-child) {
 			grid-column: 1 / -1;
-		}
-		/* Two letters: the second takes its rule back, whatever its place in a row of three would be. */
-		.testimonials__card:where(.testimonials__grid:has(> :nth-child(2):last-child) > :last-child) {
-			padding-inline-start: calc(var(--so-grid-gutter) / 2);
-			border-inline-start: var(--testimonials-rule);
 		}
 	}
 </style>
