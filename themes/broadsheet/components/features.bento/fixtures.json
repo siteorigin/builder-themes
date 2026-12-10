@@ -160,5 +160,12 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"headed": {
+		"props": {
+			"eyebrow": "",
+			"heading": "From the winter issue",
+			"lead": "A selection from the winter issue, led by its opening essay."
+		}
 	}
 }

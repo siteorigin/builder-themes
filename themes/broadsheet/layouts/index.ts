@@ -79,7 +79,7 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
   ]),
   // The lead story is the first section and carries its section label; more stories follow on the same ground.
   pageLayout({ id: 'home-front', name: 'Home: front page', description: 'A front page: the lead story set large over two columns of briefs, the latest from the index, and a notice.', category: 'home', tags: ['home', 'front page', 'news', 'reports', 'research'] }, (b) => [
-    b.place('features.bento', { eyebrow: 'From the winter issue', heading: '', lead: '' }),
+    b.place('features.bento', { headingLevel: 'h1' }),
     b.place('blog.posts', { count: 6 }, { variant: { layout: 'grid' } }),
     b.place('cta.banner', subscribe)
   ]),

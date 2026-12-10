@@ -1,19 +1,20 @@
 <script>
 	/**
-	 * Broadsheet's front page: the lead story's headline and italic standfirst take a full-width opening row, its
-	 * picture in the narrow end third from desktop; then the other items follow as briefs in two equal columns parted by
-	 * a column rule, each with an optional small picture at its head. "Featured card on the end side" puts the lead's
-	 * picture at the start of its row and the story at the end.
+	 * Broadsheet's front page: the section's label, then the lead story's headline and italic standfirst, from desktop
+	 * beside its picture in equal columns (REVIEW.md D31); then the other items follow as briefs in the same two columns
+	 * parted by a column rule, each with an optional small picture at its head. With no picture the story takes the row.
+	 * "Featured card on the end side" puts the lead's picture at the start of its row and the story at the end. A section
+	 * heading, where there is one, stands over the lead, whose headline is then no larger than it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'From the winter issue',
+		eyebrow = 'From the winter issue',
+		heading = '',
 		headingLevel = 'h2',
-		lead = 'A selection from the winter issue, led by its opening essay.',
+		lead = '',
 		featured = {
 			title: 'The long way back to the library',
 			description: 'Tom Ellery on the branch library that closed, the town that missed it and the volunteers who opened it again, one shelf at a time.',
@@ -37,6 +38,8 @@
 
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** With no section heading the lead story's headline is the section's heading, at its level. */
+	const leadHeading = $derived(has(heading) ? itemHeading : headingLevel);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -56,12 +59,12 @@
 	<ul class={['bento__grid', so_o?.grid]}>
 		{#if so_editing || has(featured?.title) || has(featured?.description) || has(featured?.linkLabel) || has(featured?.image)}
 		<li class={['bento__featured', so_o?.featured]}>
-			{#if has(featured?.title)}<svelte:element this={itemHeading} class="bento__title">{featured.title}</svelte:element>{/if}
+			{#if has(featured?.title)}<svelte:element this={leadHeading} class="bento__title">{featured.title}</svelte:element>{/if}
 			{#if has(featured?.description)}<p class="bento__text">{@render prose(featured.description)}</p>{/if}
 			{#if has(featured?.linkLabel)}
 				<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
 			{/if}
-			<SoImage image={featured?.image} eager={so_eager} sizes="100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+			<SoImage image={featured?.image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
 		</li>
 		{/if}
 		{#each items as item (item.id)}
@@ -136,11 +139,14 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
-		/* `space.xl` under the opening, under the item tier (`space.2xl`) between stories, so the heading reads as theirs
-		 * (REVIEW.md D1). */
-		margin: var(--so-space-xl) 0 0;
+		margin: 0;
 		padding: 0;
 		list-style: none;
+	}
+	/* `space.xl` under a heading or standfirst, under the item tier (`space.2xl`) between stories, so the heading reads as
+	 * theirs (REVIEW.md D1); a label alone keeps its own `space.lg` over the lead's headline (D19). */
+	.bento__grid:where(.bento__heading ~ *, .bento__lead ~ *) {
+		margin-block-start: var(--so-space-xl);
 	}
 	.bento__featured {
 		display: grid;
@@ -174,13 +180,20 @@
 	}
 	/* The lead's headline at a page title's size, its standfirst in italic under it. */
 	.bento__title:where(.bento__featured > *) {
-		max-width: 18em;
 		text-wrap: balance;
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
 		line-height: var(--so-text-h1-line-height);
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
+	}
+	/* Under a section heading, no larger than it (REVIEW.md D11). */
+	.bento__title:where(.bento__heading ~ .bento__grid > .bento__featured > *) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
 	}
 	/* The lead's standfirst `space.md` under its headline (REVIEW.md D19), in the ground's primary ink, which it
 	   inherits: `color.text` on paper and the soft ground, `color.on-inverse` on the dark one, so the reader reads it
@@ -192,6 +205,7 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-style: italic;
+		text-wrap: balance;
 	}
 	:where(.bento__grid) :global(.bento__link) {
 		margin-block-start: var(--so-space-sm);
@@ -238,14 +252,14 @@
 		}
 	}
 
-	/* From desktop the lead's headline and standfirst keep the row; its picture is an inset at the end, a brief's width
-	 * at most, level with the headline. "Featured card on the end side" puts the inset at the start. Published with no
-	 * picture the inset goes and the story takes the row. */
+	/* From desktop the lead's words and its picture share the row in the briefs' two columns, the picture's top level
+	 * with the headline's (REVIEW.md D31). "Featured card on the end side" puts the picture at the start. Published with
+	 * no picture the story takes the row. */
 	@media (min-width: 1024px) {
 		.bento__featured {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 			grid-template-rows: auto auto auto 1fr;
-			column-gap: var(--so-space-3xl);
+			column-gap: var(--so-grid-gutter);
 		}
 		.bento__featured > :where(:not(:global(.bento__featured-image))) {
 			grid-column: 1;
@@ -254,9 +268,6 @@
 			grid-column: 2;
 			grid-row: 1 / -1;
 			margin-block-start: var(--so-space-xs);
-		}
-		.bento__featured:where(.bento--layout-featured-end *) {
-			grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
 		}
 		.bento__featured:where(.bento--layout-featured-end *) > :where(:not(:global(.bento__featured-image))) {
 			grid-column: 2;

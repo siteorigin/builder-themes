@@ -20,15 +20,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "From the winter issue",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "From the winter issue",
-			"group": "Text",
-			"sampleDefault": true
+			"default": "",
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,10 +66,9 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A selection from the winter issue, led by its opening essay.",
+			"default": "",
 			"multiline": true,
-			"group": "Text",
-			"sampleDefault": true
+			"group": "Text"
 		},
 		"featured": {
 			"type": "object",
@@ -221,20 +220,6 @@
 						"type": "none",
 						"target": ""
 					}
-				},
-				{
-					"id": "item-5",
-					"title": "Letters",
-					"description": "Readers answer the autumn issue, and one disagrees at length.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
 				}
 			],
 			"max": 8,
@@ -299,13 +284,30 @@
 							"children": [
 								{
 									"kind": "text",
+									"id": "md-featured-heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "featured",
+										"field": "title"
+									},
+									"unless": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
 									"id": "md-featured-title",
 									"tag": "h3",
 									"text": {
 										"$prop": "featured",
 										"field": "title"
 									},
-									"itemHeading": true
+									"itemHeading": true,
+									"when": {
+										"$prop": "heading"
+									}
 								},
 								{
 									"kind": "text",

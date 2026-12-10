@@ -57,6 +57,7 @@ working notes. Every check below runs at 360, 768 and 1280.
 | D28 | **Composition, a hero with a screenshot.** `hero.screenshot` starts Centred: the headline, standfirst and actions over the shot, its plate the full width of the page's content (1193 px at 1280), so the shot can be read. Split, with the plate in a narrow end column, stays as a choice. On a phone Centred follows D26 | round 6, 6.28 (benchmarked component by component; the author passed the drawn version) | 55 software and reading-service pages at 1280: where the hero shows the product's screen, it stands under the words on about 24 and beside them on 4; under them it is 720 to 1258 px wide on the 14 measured, median 1088. Ours started at 460 | `HeroScreenshot.svelte`, its `component.json`; `BRIEF.md`; `docs/THEMES.md` | at 1280 the plate is as wide as the container; at 360 and 390 every line centred, no overflow |
 | D29 | **Alignment, a page's title band on a phone.** `intro.page` is centred at every width: the trail, kicker, title and standfirst as one stack, the standfirst in balanced lines. What follows it starts on the page's start edge (D11) | round 6, 6.29 (benchmarked component by component; the author passed the drawn version) | 16 section fronts and about pages on 12 live sites whose title is centred at 1280: at 390 it stays centred on 15. At 1280 ours is unchanged: title 60 px, theirs 32 to 80, median 50 | `IntroPage.svelte`; `BRIEF.md` | at 360 and 390 every line centred, no overflow, on every page of the three kits that opens with it |
 | D30 | **Type, an item in a column of type.** In `features.grid` the title stands on its own line in `text.h3` (23 px at 1280), `space.xs` over its text, so the titles can be picked out. The number and the column rules stay (D16, D18) | round 6, 6.30 (benchmarked component by component; the author passed the drawn version) | 14 live sites with three or four columns of short text: the title has its own line on 13 and runs into the text on 1; title to text 0 to 16 px, median 8 | `FeaturesGrid.svelte`; `BRIEF.md`; `docs/THEMES.md` | every title ends above its text's first line at 360, 390, 768, 1024 and 1280, no overflow |
+| D31 | **Composition, a lead story over briefs.** `features.bento` opens with a label, not a heading and standfirst, so the lead story's headline has no rival; from 1024 px the story and its picture share the row in the briefs' two columns, the picture level with the headline; with no picture the story takes the row. A section heading, where someone adds one, stands over a headline no larger than it (D11). With none, the lead's headline is the section's heading in the page outline. The sample has four briefs, so its rows are full | round 6, 6.31 (benchmarked component by component; the author passed the drawn version) | 23 magazine fronts at 1280: the lead story's picture is 464 to 1280 px wide, median 608; ours was 320. On five with a section heading over a lead story, none has a line of text under that heading | `FeaturesBento.svelte`, its `component.json`; `layouts/index.ts` (`home-front`); `BRIEF.md`; `docs/THEMES.md` | at 1024 and 1280 the picture is as wide as a brief's column and starts level with the headline; no overflow at 360, 390 and 768 |
 
 ## Round 1: Gate B, 2026-12-08, 04a6fb3
 
@@ -322,6 +323,7 @@ findings), codex-24 (land).
 - **6.28** The hero with a screenshot: the shot is too small to read. (found by benchmark, showcase heroes)
 - **6.29** The page intro: centred on a desktop, it jumps to the left on a phone. (found by benchmark, review issues)
 - **6.30** The features grid: each title runs into its text, so the titles are hard to pick out. (found by benchmark, showcase features)
+- **6.31** The lead story over briefs: the section's heading competes with the story's, its picture is small, and the last brief stands alone. (found by benchmark, showcase features)
 
 ### Findings
 
@@ -352,6 +354,7 @@ findings), codex-24 (land).
 | 6.28 | D28 (new) | starts Split, the plate 460 px → starts Centred, the plate 1193 px; Split unchanged | applied; reopens A1 (the brief's hero move) |
 | 6.29 | D29 (new) | phone only: every line on the start edge → centred; desktop and tablet unchanged | applied; reopens A1 and A2 (D11's one start edge on a phone) |
 | 6.30 | D30 (new) | title at body size on the text's first line → `text.h3` on its own line, 8 px over the text | applied; reopens A1 (the brief's features move) |
+| 6.31 | D31 (new) | heading and standfirst over a 60 px headline, picture 320 px, five briefs → a label, picture 568 px, four briefs | applied; reopens A1 (the brief's features move) |
 
 ## Step 6: the map applied, 2026-12-08
 
@@ -375,6 +378,5 @@ independent reviewer against D1 to D18 (REVISE, REVISE, LAND). Measured on every
 | D18 ruled columns | 48 to 88 px | the grid gutter, 56 px, the rule in its middle |
 
 Left for the author at Gate B: the Review's Essays section no longer lists the lead essay, because the lead is filed
-under a department of its own (the Builder's post list has no offset); `home-front` puts `features.bento` first with
-no heading, so that layout has no h1.
+under a department of its own (the Builder's post list has no offset). `home-front`, which had no h1, has one since D31: the lead story's headline.
 

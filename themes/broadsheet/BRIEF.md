@@ -121,10 +121,10 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   Foundation's marks float free with no label.
 - `features`: columns of type. `features.grid` is three or four text columns parted by column rules, each a number,
   a title on its own line and a paragraph (`REVIEW.md` D30); the number is the item's one mark, and its icon is not drawn
-  (`REVIEW.md` D16). `features.bento` is a front page: the lead
-  item's headline and standfirst take a full-width opening row at display size, then the other items follow as briefs
-  in two equal columns parted by a column rule; an optional captioned picture sits inside one brief, never in a large
-  cell. `features.alternating` is a series of dispatches: each row has a start rail holding its section number and
+  (`REVIEW.md` D16). `features.bento` is a front page: a
+  red label, then the lead story's headline and standfirst beside its picture in equal columns, or across the page with
+  no picture (`REVIEW.md` D31), then the other items as briefs in two columns parted by a column rule, each with an
+  optional small picture at its head. `features.alternating` is a series of dispatches: each row has a start rail holding its section number and
   title, and the copy with its optional figure in the wide column, the same side every row. Foundation's are an
   asymmetric bento with a picture in the large cell, cards with pinned links, and rows alternating picture sides.
 - `content`: the article. `content.text` is a long-form column on the reading measure with a drop cap on the first
