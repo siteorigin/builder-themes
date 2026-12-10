@@ -771,6 +771,16 @@ describe("Broadsheet's gallery", () => {
   });
 });
 
+describe("Broadsheet's carousel", () => {
+  const source = readFileSync('themes/broadsheet/components/media.carousel/MediaCarousel.svelte', 'utf8');
+  it('one at a time, sets every picture whole at one height, the next one showing (REVIEW.md D52)', () => {
+    expect(source).toMatch(/style=\{own \? `--carousel-ratio: \$\{ratio\(item\.image\)\}`/);
+    expect(source).toMatch(/\.carousel__figure:where\(\.carousel--own \*\) \{[^}]*width: min\(85cqi, calc\(var\(--carousel-height\) \* var\(--carousel-ratio, 1\.5\)\)\);/);
+    expect(source).toMatch(/aspect-ratio: var\(--carousel-ratio, 3 \/ 2\);/);
+    expect(source).not.toContain('carousel--spread');
+  });
+});
+
 describe("Broadsheet's red links", () => {
   // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
   const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';

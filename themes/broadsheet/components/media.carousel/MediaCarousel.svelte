@@ -1,11 +1,12 @@
 <script>
 	/**
-	 * Broadsheet's carousel, plates in a row: each slide a picture cropped square-cornered at 3:2 with its caption under it
-	 * in the label face, one at a time by default (or two or three at a time from tablet), and under the row a caption
-	 * row of its own: the count of the slides showing ("Slide 1 of 6") in small caps at the start and Previous and Next
-	 * at the end. One at a time with a caption on every slide, each slide is a spread from desktop: the picture across
-	 * two parts and its caption in a narrow rail beside it; otherwise the picture takes the track, its words under it.
-	 * The kicker, headline and italic standfirst stand over the row on its start edge.
+	 * Broadsheet's carousel. One at a time (the default, and any carousel of one slide), every picture is whole, never
+	 * cropped: the pictures share one height and each takes its own width, at most 85 parts of the row's hundred, so the
+	 * next picture itself shows at the end of the row and says there is more (REVIEW.md D52). Two or three at a time, each
+	 * slide is a picture cropped square-cornered at 3:2. Every caption stands under its picture in the label face, and
+	 * under the row is a caption row of its own: the count of the slides showing ("Slide 1 of 6") in small caps at the
+	 * start and Previous and Next at the end. The kicker, headline and italic standfirst stand over the row on its start
+	 * edge.
 	 *
 	 * Nothing moves until the reader asks: the site's runtime Carousel draws the list that scrolls sideways, its Previous
 	 * and Next buttons, the count and the keyboard (the arrow keys, Home and End on the list), and steps at once for a
@@ -58,25 +59,27 @@
 		if (!/^(https?:|mailto:|tel:|\/)/i.test(href)) return '';
 		return href.replace(/^(https?:\/\/(www\.)?|mailto:|tel:)/i, '').replace(/\/$/, '') || href;
 	}
+	// One at a time, or a single slide, each picture keeps its own shape at one height; otherwise the slides share the
+	// row's columns and their pictures are cropped to one shape.
+	const own = $derived(variant_layout === 'one-column' || slides?.length === 1);
+	// A picture's shape, width over height, from its file; 3:2 for a slide still waiting for its picture.
+	function ratio(image) {
+		const w = Number(image?.width);
+		const h = Number(image?.height);
+		return w > 0 && h > 0 ? +(w / h).toFixed(4) : 1.5;
+	}
 	// What each picture is drawn at: the slide's width in the layout, within the content's width.
-	// One at a time, the track is a row of spreads (the picture across two parts of three from desktop, its caption
-	// beside it) only when every slide has the author's caption; otherwise every picture takes the whole track, so the
-	// slides keep one shape from one to the next.
-	const single = $derived(variant_layout === 'one-column' || slides?.length === 1);
-	const spread = $derived(single && Array.isArray(slides) && slides.every((item) => has(item.caption)));
 	const sizes = $derived(
-		spread
-			? '(min-width: 1280px) 800px, (min-width: 1024px) 64vw, 100vw'
-			: single
-				? '(min-width: 1280px) 1200px, 100vw'
-				: variant_layout === 'two-columns'
-					? '(min-width: 1280px) 600px, (min-width: 768px) 46vw, 100vw'
-					: '(min-width: 1280px) 390px, (min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw'
+		own
+			? '(min-width: 1280px) 1000px, 85vw'
+			: variant_layout === 'two-columns'
+				? '(min-width: 1280px) 600px, (min-width: 768px) 46vw, 100vw'
+				: '(min-width: 1280px) 390px, (min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw'
 	);
 </script>
 
 <section
-	class={['carousel', 'so-section', `carousel--tone-${variant_tone}`, `carousel--layout-${variant_layout}`, spread && 'carousel--spread', so_o?.root, className]}
+	class={['carousel', 'so-section', `carousel--tone-${variant_tone}`, `carousel--layout-${variant_layout}`, own && 'carousel--own', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class="carousel__inner">
@@ -92,7 +95,7 @@
 		{#if has(slides)}
 			<SoCarousel class="carousel__track" aria-label={has(heading) ? heading : undefined}>
 				{#each slides as item (item.id)}
-					<li class="carousel__slide">
+					<li class="carousel__slide" style={own ? `--carousel-ratio: ${ratio(item.image)}` : undefined}>
 						<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
 							<figure class={['carousel__figure', linkMark(item)]}>
 								<SoImage image={item.image} fallbackAlt="Slide" {sizes} class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
@@ -229,13 +232,29 @@
 	}
 	:where(.carousel__figure) :global(.carousel__image) {
 		width: 100%;
-		aspect-ratio: 3 / 2;
+		aspect-ratio: var(--carousel-ratio, 3 / 2);
 		min-height: 0;
 		object-fit: cover;
 		border-radius: var(--so-radius-md);
 	}
 	:where(.carousel__figure) :global(.carousel__image:where(:not(.so-img--placeholder))) {
 		display: block;
+	}
+	/*
+	 * One at a time: one height for every picture, a share of the row's width (57 parts of a hundred on a phone, 56 on a
+	 * tablet, 47 from desktop: 560 px at 1280), each picture as wide as its shape makes it at that height, but no wider
+	 * than 85 parts of the row, so the next one always shows at the end (REVIEW.md D52). A wider picture is drawn
+	 * smaller, whole.
+	 */
+	.carousel__inner:where(.carousel--own *) {
+		container-type: inline-size;
+	}
+	.carousel__slide:where(.carousel--own *) {
+		width: auto;
+	}
+	.carousel__figure:where(.carousel--own *) {
+		--carousel-height: 57cqi;
+		width: min(85cqi, calc(var(--carousel-height) * var(--carousel-ratio, 1.5)));
 	}
 	/* A caption takes its picture's width, at the small size (REVIEW.md D4). */
 	.carousel__caption {
@@ -322,8 +341,11 @@
 		.carousel__slide {
 			width: calc((100% - var(--so-space-lg)) / 2);
 		}
-		.carousel__slide:where(.carousel--layout-one-column *, :only-child) {
-			width: 100%;
+		.carousel__slide:where(.carousel--own *) {
+			width: auto;
+		}
+		.carousel__figure:where(.carousel--own *) {
+			--carousel-height: 56cqi;
 		}
 	}
 	@media (min-width: 1024px) {
@@ -336,18 +358,11 @@
 		.carousel__slide:where(.carousel--layout-two-columns *) {
 			width: calc((100% - var(--so-space-xl)) / 2);
 		}
-		.carousel__slide:where(.carousel--layout-one-column *, :only-child) {
-			width: 100%;
+		.carousel__slide:where(.carousel--own *) {
+			width: auto;
 		}
-		/* One at a time, or a single slide, with the author's caption on every slide, a spread: the picture across two
-		   parts and the caption in a narrow rail beside it, tops level. Otherwise the picture takes the track, with its
-		   caption, or where it leads, under it. */
-		.carousel__figure:where(.carousel--spread *) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-			column-gap: var(--so-space-xl);
-		}
-		.carousel__caption:where(.carousel--spread *) {
-			margin-block-start: 0;
+		.carousel__figure:where(.carousel--own *) {
+			--carousel-height: 47cqi;
 		}
 	}
 </style>
