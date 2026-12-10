@@ -209,12 +209,14 @@
 		:where(.featured-post--layout-image-left) .featured-post__card:where(:dir(rtl)) {
 			flex-direction: row-reverse;
 		}
+		/* The picture takes exactly its share of what the card's gap leaves, and the text the rest, whatever padding the
+		   text is given. */
 		:where(.featured-post--layout-image-left .featured-post__card) :global(.featured-post__image) {
-			flex: var(--featured-split) 1 0;
+			flex: 0 0 calc((100% - var(--so-space-xl)) * var(--featured-split) / 12);
 			min-width: 0;
 		}
 		:where(.featured-post--layout-image-left) .featured-post__body {
-			flex: calc(12 - var(--featured-split)) 1 0;
+			flex: 1 1 0;
 			min-width: 0;
 		}
 	}

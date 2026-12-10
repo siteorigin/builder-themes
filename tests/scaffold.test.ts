@@ -296,8 +296,10 @@ describe('a new theme', () => {
       const row = (v: string) =>
         sizing.has('tracks')
           ? ['display: grid;', 'grid-template-columns: repeat(12, minmax(0, 1fr));', `grid-column: span var(${v});`, `grid-column: span calc(12 - var(${v}));`]
-          : ['display: flex;', `flex: var(${v}) 1 0;`, `flex: calc(12 - var(${v})) 1 0;`];
+          : ['display: flex;', `flex: var(${v}) 1 0;`, `flex: calc(12 - var(${v})) 1 0;`, `flex: 0 0 calc(100% * var(${v}) / 12);`, 'flex: 1 1 0;'];
       const allowed = new Set(['min-width: 0;', 'order: 1;', ...variables.flatMap(([, v]) => row(v))]);
+      // And the row is laid out as its sizing says.
+      if (variables.length) expect(split.some((r) => r.includes(sizing.has('tracks') ? 'display: grid;' : 'display: flex;')), 'the row').toBe(true);
       for (const rule of split) for (const decl of rule.slice(rule.indexOf('{') + 1, -1).split(/(?<=;)/).map((d) => d.trim()).filter(Boolean)) expect(allowed.has(decl), `${rule}: ${decl}`).toBe(true);
       expect(rules.filter((r) => !defaults.includes(r)), 'a ground for each tone option, and nothing else').toEqual([...Object.keys(c.variantAxes?.tone?.options ?? {}).map(ground), ...empty]);
       for (const rule of split) expect(unspecific(rule.slice(0, rule.indexOf('{'))), `${rule}: at no specificity`).toBe(true);

@@ -5,7 +5,7 @@
  * it, so a token or variation the release loses or the loader refuses fails here.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { ProjectState } from '@shared/types';
@@ -229,35 +229,35 @@ describe("Foundation's splits on the site grid", () => {
     const controls = (id: string, part: string) => component(id).parts?.[part]?.styleControls ?? [];
     // The split is the share of twelve the container's variable sets; a span of a column's own would fight it, so each
     // column takes a width cap inside its share instead.
-    const splits: Record<string, [string, string, [string, string], number]> = {
-      'hero.split': ['container', '--hero-split', ['content', 'figure'], 5],
-      'hero.screenshot': ['content', '--hero-split', ['title', 'copy'], 7],
-      'content.media': ['container', '--media-split', ['frame', 'content'], 7],
-      'layout.split': ['container', '--split-share', ['primary', 'secondary'], 6]
+    // Each split's variable ID is what a site stores (`var:<id>`), so it is pinned here, not read back from the manifest.
+    const splits: Record<string, [string, string, string, [string, string], number]> = {
+      'hero.split': ['container', 'copyShare', '--hero-split', ['content', 'figure'], 5],
+      'hero.screenshot': ['content', 'headingShare', '--hero-split', ['title', 'copy'], 7],
+      'content.media': ['container', 'pictureShare', '--media-split', ['frame', 'content'], 7],
+      'layout.split': ['container', 'primaryShare', '--split-share', ['primary', 'secondary'], 6]
     };
-    for (const [id, [part, variable, between, value]] of Object.entries(splits)) {
+    for (const [id, [part, key, variable, between, value]] of Object.entries(splits)) {
       const def = component(id);
-      expect(cssVariable(def, part, variable)?.default, id).toBe(value);
-      expect(def.handles, id).toEqual([
-        expect.objectContaining({ kind: 'split', part, variable: cssVariable(def, part, variable)?.id, between, of: 12, sizing: 'tracks' })
-      ]);
+      expect(cssVariable(def, part, variable), id).toMatchObject({ id: key, default: value });
+      expect(def.handles, id).toEqual([expect.objectContaining({ kind: 'split', part, variable: key, between, of: 12, sizing: 'tracks' })]);
       for (const side of between) expect(controls(id, side), `${id} ${side}`).not.toContain('columnSpan');
       for (const axis of ['proportions', 'ratio']) expect(Object.keys(def.variantAxes ?? {}), `${id} ${axis}`).not.toContain(axis);
     }
     // Every split's default is the proportion the component had before it could be dragged.
-    const defaults: Record<string, [string, string, number]> = {
-      'features.alternating': ['rows', '--alternating-split', 5],
-      'tabs.showcase': ['panels', '--tabs-split', 5],
-      'features.grid': ['container', '--features-split', 5],
-      'faq.list': ['container', '--faq-split', 4],
-      'content.text': ['container', '--text-split', 4],
-      'stats.row': ['container', '--stats-split', 4],
-      'blog.featured': ['card', '--featured-split', 6],
-      'shop.product-details': ['columns', '--product-split', 6],
-      'content.steps-media': ['layout', '--tour-split', 6]
+    const defaults: Record<string, [string, string, string, number, string?]> = {
+      'features.alternating': ['rows', 'copyShare', '--alternating-split', 5],
+      'tabs.showcase': ['panels', 'copyShare', '--tabs-split', 5],
+      'features.grid': ['container', 'headingShare', '--features-split', 5, 'tracks'],
+      'faq.list': ['container', 'headingShare', '--faq-split', 4, 'space'],
+      'content.text': ['container', 'headingShare', '--text-split', 4, 'space'],
+      'stats.row': ['container', 'headingShare', '--stats-split', 4, 'space'],
+      'blog.featured': ['card', 'pictureShare', '--featured-split', 6, 'space'],
+      'shop.product-details': ['columns', 'galleryShare', '--product-split', 6, 'space'],
+      'content.steps-media': ['layout', 'stepsShare', '--tour-split', 6, 'space']
     };
-    for (const [id, [part, variable, value]] of Object.entries(defaults)) {
-      expect(cssVariable(component(id), part, variable)?.default, id).toBe(value);
+    for (const [id, [part, key, variable, value, sizing]] of Object.entries(defaults)) {
+      expect(cssVariable(component(id), part, variable), id).toMatchObject({ id: key, default: value });
+      expect((component(id).handles ?? []).map((h) => [h.variable, (h as { sizing?: string }).sizing]), id).toEqual(sizing ? [[key, sizing]] : []);
       for (const axis of ['proportions', 'ratio']) expect(Object.keys(component(id).variantAxes ?? {}), `${id} ${axis}`).not.toContain(axis);
       expect(style(id), id).toMatch(new RegExp(`\\{ ${variable}: ${value};`));
     }
@@ -270,5 +270,27 @@ describe("Foundation's splits on the site grid", () => {
     expect(controls('content.media', 'media')).toContain('aspectRatio');
     expect(component('content.media').source).toContain("class={['media__content', so_o?.content]}");
     expect(component('content.media').source).toContain("class={['media__frame', so_o?.frame]}");
+  });
+
+  it('stores every review case’s variable by the ID its part declares, at a value it takes', () => {
+    const problems: string[] = [];
+    for (const dir of ['themes/foundation/components', 'scaffold/components'])
+      for (const id of readdirSync(dir)) {
+        const file = join(dir, id, 'fixtures.json');
+        if (!existsSync(file)) continue;
+        const parts = (JSON.parse(readFileSync(join(dir, id, 'component.json'), 'utf8')) as { parts: Record<string, { variables?: Record<string, { min: number; max: number }> }> }).parts;
+        for (const [name, fixture] of Object.entries(JSON.parse(readFileSync(file, 'utf8')) as Record<string, { overrides?: Record<string, Record<string, Record<string, unknown>>> }>))
+          for (const [part, scopes] of Object.entries(fixture.overrides ?? {}))
+            for (const [scope, styles] of Object.entries(scopes))
+              for (const [key, value] of Object.entries(styles)) {
+                const at = `${dir}/${id} ${name} ${part}.${scope}.${key}`;
+                if (key.startsWith('--')) problems.push(`${at}: stored by its CSS name, which is never applied`);
+                if (!key.startsWith('var:')) continue;
+                const v = parts[part]?.variables?.[key.slice(4)];
+                if (!v) problems.push(`${at}: ${part} declares no such variable`);
+                else if (!Number.isInteger(value) || (value as number) < v.min || (value as number) > v.max) problems.push(`${at}: ${JSON.stringify(value)} is not a value it takes`);
+              }
+      }
+    expect(problems).toEqual([]);
   });
 });

@@ -119,6 +119,10 @@ describe('the check', () => {
     expect(styleControlProblems(subject('demo', css('@media (min-width: 1024px) { .demo__inner { --demo-split: 5; } } .demo__copy { order: var(--demo-split); }'), parts))).toEqual([
       'container declares copyShare, and .demo__inner does not set --demo-split to its default.'
     ]);
+    // A default CSS can use as a number, never one JavaScript alone reads as one.
+    expect(styleControlProblems(subject('demo', css('.demo__inner { --demo-split: 0x5; } .demo__copy { order: var(--demo-split); }'), parts))).toEqual([
+      'container declares copyShare with the default 5, and .demo__inner sets --demo-split to 0x5.'
+    ]);
     const ok = '.demo__inner { --demo-split: 5; } .demo__copy { order: var(--demo-split); }';
     expect(styleControlProblems(subject('demo', css(ok), { ...parts, gone: { variables: { goneShare: { css: '--demo-gone', kind: 'number', default: 1 } } } }))).toEqual([
       'gone declares goneShare, and has no element of its own with a class to set --demo-gone on.',
@@ -168,6 +172,11 @@ describe('the check', () => {
     expect(styleControlProblems(subject('demo', css, parts, split(['content', 'figure'], 'container', 'space')))).toEqual([]);
     expect(styleControlProblems(subject('demo', css, parts, split(['content', 'figure'], 'container', null)))).toEqual([
       'The split "Copy and picture" says nothing of how it sizes its parts: sizing is "tracks" or "space".'
+    ]);
+    // Only the screen counts: a grid laid out for print alone is none.
+    const printed = css.replace('display: grid;', '').replace('</style>', '@media print { .demo__inner { display: grid; } }</style>');
+    expect(styleControlProblems(subject('demo', printed, parts, split(['content', 'figure'])))).toEqual([
+      'The split "Copy and picture" sizes its parts on tracks, and container is never laid out as a grid.'
     ]);
     const flex = css.replace('display: grid', 'display: flex');
     expect(styleControlProblems(subject('demo', flex, parts, split(['content', 'figure'])))).toEqual([

@@ -11,8 +11,8 @@
 	},
 	"hero.screenshot": {
 		"check": "static",
-		"shipped": "6181e05d160739744665985d3b776f731221d4ccdc435fbe393b9f0d63063cf4",
-		"unmarked": "ff39baae280c6120c3f12645797bcad7632e206d5f531eefc111e18a4358c858"
+		"shipped": "890c41405c4b3c34f7be7a63ac1e28f127f9dbbc32bada8aef577ccc39e67593",
+		"unmarked": "f05b00c80969202212ddc7b706193fb54e180bb8ae2c20a989e71ed069e254ab"
 	},
 	"intro.page": {
 		"check": "static",
@@ -21,8 +21,8 @@
 	},
 	"content.text": {
 		"check": "static",
-		"shipped": "53391ce0e2b552d87bed0f6f378a625963a7a8e66854e1b774e5e0fa24848996",
-		"unmarked": "6db1df9f60945d94f990c04cf770c4f69b3b34ec6e7e2434f5c06c83be188163"
+		"shipped": "e121b4865da35ae2c2d67a40063abe5c77520793b66beb4f4d561871ad33aab4",
+		"unmarked": "d44737e38031e291266df1ab5a8680a65b9773c19447b0858813ffd6c52a3f89"
 	},
 	"content.media": {
 		"check": "static",
@@ -41,8 +41,8 @@
 	},
 	"features.grid": {
 		"check": "static",
-		"shipped": "69173caf29c7cd62f2c5ec5b844a71453ea2b996bbed34be52d59224a168ad08",
-		"unmarked": "96d5f0890c79c6c455c3ee9ffb18ae1a33f0459102cd477f3abb6ace963fd19e"
+		"shipped": "7247eee4e5b5227462af47b883e9653d90d5814d09d50f6ac14a11630c95c431",
+		"unmarked": "2361c1bfd64669a1f28d7b506581a6d7890269bb3186fec38e8fd8edbaaaecfd"
 	},
 	"features.bento": {
 		"check": "static",
@@ -56,8 +56,8 @@
 	},
 	"stats.row": {
 		"check": "static",
-		"shipped": "320048f0ce77307d4a9b82baa98a983ff0c402ec6a680805cec6f13f761fec2e",
-		"unmarked": "3abd290104e6e92216a05b773be0dd7ee146c0d507b68e5b29cd0e44bea42214"
+		"shipped": "80278d2931b9509ae9f8e788d221baee98c2a424907557f57e69bd5b4f375e2a",
+		"unmarked": "848abc756ff30bc5dc007e602b8208511a15f8c2f06d269dcda0c748c1a7bad4"
 	},
 	"testimonials.grid": {
 		"check": "static",
@@ -101,13 +101,13 @@
 	},
 	"faq.list": {
 		"check": "static",
-		"shipped": "6017e0a1bf94018caf89961585e974bed9fd852144af91f0f0d5e016230a9995",
-		"unmarked": "73ec9d9a94b8a5d902fa6482b058e43b3e4b755de93659441760434b499f288c"
+		"shipped": "9712f71bdb58bab8e3d3fb49d311b1f20a18c30959d626256f623142073e420a",
+		"unmarked": "269c86c6b81771aebeadaefe23cce60631e7783c64e2d6ff08296f4ebaec672f"
 	},
 	"blog.featured": {
 		"check": "static",
-		"shipped": "b28bf1d372dff16115323e6e241c7dc85ce65129e50c4c02a5e2343f742c5ba3",
-		"unmarked": "671635e1eb6abe60741947b40d50ac975bf0596db453f1eb288e4b0869e84196"
+		"shipped": "ed50afe6de922891f5cdba4923bdf5d97fc834d28fb130dcff250906c7f63422",
+		"unmarked": "cae400f50234a284eafa9a69c15d9a156a87715b68d3a7963bc13799d9c0877a"
 	},
 	"blog.posts": {
 		"check": "static",

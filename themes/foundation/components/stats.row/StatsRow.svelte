@@ -250,5 +250,12 @@
 		:where(.stats--layout-split) .stats__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+		/* Beside the figures the heading fills its share; with no heading, the figures take the whole row. */
+		:where(.stats--layout-split) .stats__intro {
+			max-width: none;
+		}
+		:where(.stats--layout-split) .stats__body:where(:only-child) {
+			grid-column: 1 / -1;
+		}
 	}
 </style>

@@ -218,6 +218,11 @@
 			flex: var(--faq-split) 1 0;
 			min-width: 0;
 		}
+		/* Beside the questions the heading fills its share, the reading measure its lead's own; alone, it keeps its
+		   measure. */
+		.faq__intro:where(:not(:only-child)) {
+			max-width: none;
+		}
 		.faq__lead {
 			margin-block-start: var(--so-space-md);
 		}

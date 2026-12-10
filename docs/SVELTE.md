@@ -309,9 +309,11 @@ top-level `handles` entry draws a divider between them on the canvas:
   Builder refuses a variable it never reads.
 - **`sizing` says how the split sizes its parts**, and the CSS does exactly that, since the canvas draws the divider
   and reads a drag by the same rule. `tracks`: the part is a grid and `between[0]` covers its first
-  `k = clamp(round(cols * value / 12), 1, cols - 1)` tracks from its outer side (CSS `round()`, ties up), `cols` being
+  `k = clamp(round(cols * value / of), 1, cols - 1)` tracks from its outer side (CSS `round()`, ties up), `cols` being
   the grid's track count, the divider on the gutter at track line `k`. `space`: the two share the part's width after
-  the gap between them, `between[0]` taking `value / 12` of it exactly.
+  the gap between them, `between[0]` taking `value / of` of it exactly, so neither side's padding or content may push
+  it off its share (`min-width: 0` on both, and a fixed basis for a side with padding beside one without).
+  Foundation's splits are all `of: 12`.
 - **The share is `between[0]`'s**, counted from its outer edge, so the divider reads the same in a mirrored layout and
   right to left. A layout that puts the other part first moves `between[0]`'s columns in CSS, never the declaration.
 - **`between` are two parts the variable's part lays out**: the variable's part is the nearest part above each in the
@@ -344,11 +346,15 @@ top-level `handles` entry draws a divider between them on the canvas:
 ```
 
 A split that is not on the site grid (a heading rail beside its text, a picture beside a card's text) is `space`: it
-divides what its gap leaves, as a flex row of two, `flex: var(--faq-split) 1 0` and `flex: calc(12 - var(--faq-split)) 1 0`, which
-mirrors by reordering, each part keeping its share; or, where a grid must keep a column for a missing first part, a
-first track of `calc((100% - <gap>) * var(--text-split) / 12)` beside `minmax(0, 1fr)`. Either way the gap across the
-split is the layout's own: the part offers `rowGap` (the space between the two stacked), never `gap` or `columnGap`. A
-default that is a whole number of twelfths renders exactly as the fractions it replaces.
+divides what its gap leaves, as a flex row of two, `flex: var(--faq-split) 1 0` and `flex: calc(12 - var(--faq-split)) 1 0`
+with `min-width: 0` on each, which mirrors by reordering, each part keeping its share. Where a side takes padding (a
+card's text), its share is no longer exact that way: give the other side a fixed basis,
+`flex: 0 0 calc((100% - <gap>) * var(--featured-split) / 12)`, and the padded side `flex: 1 1 0`, as blog.featured does.
+Where a grid must keep a column for a missing first part, a first track of
+`calc((100% - <gap>) * var(--text-split) / 12)` beside `minmax(0, 1fr)`. Either way the gap across the split is the
+layout's own: the part offers `rowGap` (the space between the two stacked), never `gap` or `columnGap`, and each side
+drops any reading cap of its own where they sit side by side. A default that is a whole number of twelfths renders
+exactly as the fractions it replaces.
 
 The divider shows only where the two sit side by side; stacked, the value waits for the next width that sets them
 beside each other. Review fixtures set it through `overrides` (`{ "container": { "base": { "var:copyShare": 8 } } }`),

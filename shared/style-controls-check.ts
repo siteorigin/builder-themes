@@ -184,6 +184,8 @@ const hasClass = (compound: string, cls: string) => new RegExp(`\\.${cls.replace
 function declarationsOn(sheet: Stylesheet, classes: string[]): CssDeclaration[] {
   return sheet.declarations.filter((d) => {
     if (!d.block || d.block.prelude.startsWith('@')) return false;
+    // A printed page is no screen a handle is drawn on.
+    if (d.block.parents.some((p) => /^@media\s+print\b/.test(p.prelude))) return false;
     return splitSelectors(d.block.prelude).some((sel) => classes.some((c) => hasClass(subjectOf(sel), c)));
   });
 }
@@ -242,7 +244,7 @@ export function styleControlProblems(def: StyleControlsSubject): string[] {
       for (const place of places) {
         const set = baseDeclarationsOn(sheet, place.classes).findLast((d) => d.property === name);
         if (!set) problems.push(`${partId} declares ${id}, and .${place.classes[0]} does not set ${name} to its default.`);
-        else if (Number(set.value) !== variable.default) problems.push(`${partId} declares ${id} with the default ${variable.default}, and .${place.classes[0]} sets ${name} to ${set.value}.`);
+        else if (!/^-?(\d+\.?\d*|\.\d+)$/.test(set.value.trim()) || Number(set.value) !== variable.default) problems.push(`${partId} declares ${id} with the default ${variable.default}, and .${place.classes[0]} sets ${name} to ${set.value}.`);
       }
       if (!sheet.declarations.some((d) => new RegExp(`var\\(\\s*${name}\\s*[,)]`).test(d.value))) problems.push(`${partId} declares ${id}, and the stylesheet never reads ${name}.`);
     }

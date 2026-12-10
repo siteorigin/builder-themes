@@ -97,11 +97,11 @@
 			display: flex;
 		}
 		:where(.featured-post--layout-image-left .featured-post__card) :global(:where(.featured-post__image)) {
-			flex: var(--featured-split) 1 0;
+			flex: 0 0 calc(100% * var(--featured-split) / 12);
 			min-width: 0;
 		}
 		:where(.featured-post--layout-image-left .featured-post__card > .featured-post__body) {
-			flex: calc(12 - var(--featured-split)) 1 0;
+			flex: 1 1 0;
 			min-width: 0;
 		}
 	}

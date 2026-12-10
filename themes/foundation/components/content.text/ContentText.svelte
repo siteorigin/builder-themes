@@ -130,5 +130,9 @@
 		.text__content {
 			grid-column: 2;
 		}
+		/* Beside the text the heading fills its share. */
+		.text__intro {
+			max-width: none;
+		}
 	}
 </style>
