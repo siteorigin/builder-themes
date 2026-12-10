@@ -44,7 +44,8 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
   desktop on a 1.6 line height, about 76 characters a line (`REVIEW.md` D4, D8; decided at Gate A2 by the pool's median, was 18 px). Both are new to the Builder: they go into `fonts.ts` as pack
   font sources with their packages in `package.json`.
 - **Colour:** a cool off-white paper ground (`#f4f4f1`, never pure white, and cooler than Foundation's warm paper), ink
-  text (`#17181a`, slightly cool), one brand red (`#b4231a`, a masthead red) for kickers, the active section, links
+  text (`#17181a`, slightly cool), one brand red (`#b4231a`, a masthead red) for the label that opens a section (a category
+  that repeats down its rows is grey, `REVIEW.md` D32), the active section, links
   in prose and the primary button's pressed and focus states, nothing else. No accent hue: the accent token is a
   darker ink. The soft tone is a neutral grey paper (`#e8e8e4`); the dark ground is ink (`#141518`) with paper text,
   used for the footer and one band per page at most. A page is at least 95 per cent ink and paper.
@@ -124,9 +125,11 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   (`REVIEW.md` D16). `features.bento` is a front page: a
   red label, then the lead story's headline and standfirst beside its picture in equal columns, or across the page with
   no picture (`REVIEW.md` D31), then the other items as briefs in two columns parted by a column rule, each with an
-  optional small picture at its head. `features.alternating` is a series of dispatches: each row has a start rail holding its section number and
-  title, and the copy with its optional figure in the wide column, the same side every row. Foundation's are an
-  asymmetric bento with a picture in the large cell, cards with pinned links, and rows alternating picture sides.
+  optional small picture at its head. `features.alternating` is a series of dispatches under a
+  centred opening: each row a grey category, a section-sized headline and its text beside a large picture in equal
+  columns, the picture's side changing from row to row; with no picture, the headline beside its text (`REVIEW.md` D32).
+  Foundation's are an asymmetric bento with a picture in the large cell, cards with pinned links, and rows alternating
+  picture sides in framed, unequal columns.
 - `content`: the article. `content.text` is a long-form column on the reading measure with a drop cap on the first
   paragraph; a quote in the text stays in the column, and nothing moves into the margin (`REVIEW.md` D15). `content.steps` and `content.steps-media` hang large numerals in a start
   margin beside each step's paragraph, like numbered notes. `content.media` gives the figure a wide row with its

@@ -2,7 +2,7 @@
 	"componentId": "features.alternating",
 	"contractVersion": 1,
 	"name": "Alternating features",
-	"description": "A series of dispatches under one heading: each row a numbered title in a start rail, then its label, text, link and an optional picture in the wide column, the picture after the text in every row.",
+	"description": "Rows of words beside a large picture under one centred heading: each row a small category, a title, text and an optional link, its picture on the side you choose. A row with no picture sets its title beside its text.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -79,7 +79,7 @@
 			"fields": {
 				"eyebrow": {
 					"type": "string",
-					"label": "Eyebrow",
+					"label": "Category",
 					"default": ""
 				},
 				"title": {

@@ -539,6 +539,18 @@ describe("Broadsheet's kickers", () => {
   });
 });
 
+describe("Broadsheet's repeated labels", () => {
+  it('a category on each dispatch is grey on every ground, never the red (REVIEW.md D32)', () => {
+    const styles = readFileSync('themes/broadsheet/components/features.alternating/FeaturesAlternating.svelte', 'utf8').split('<style>')[1]!;
+    const rules = [...styles.matchAll(/([^{}]*)\{([^{}]*)\}/g)].filter(([, selector]) => selector!.includes('.alternating__row-eyebrow'));
+    const colours = rules.flatMap(([, selector, body]) => [...body!.matchAll(/(?<![\w-])color: ([^;]+);/g)].map(([, value]) => [selector!.split('*/').pop()!.trim(), value]));
+    expect(colours.filter(([selector]) => !selector!.includes('.alternating__eyebrow,'))).toEqual([
+      ['.alternating__row-eyebrow', 'var(--so-color-muted)'],
+      [':where(.alternating--tone-inverse) .alternating__row-eyebrow', 'color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse))'],
+    ]);
+  });
+});
+
 describe("Broadsheet's red links", () => {
   // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
   const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';

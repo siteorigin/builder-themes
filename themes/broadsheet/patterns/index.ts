@@ -46,7 +46,7 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
       ]
     })
   ]),
-  pattern({ id: 'dispatches', name: 'Dispatches', description: 'Shorter pieces from the field, each with its number and title in a start rail and the copy beside it.', category: 'content', tags: ['dispatches', 'features', 'briefs', 'series'] }, (b) => [b.place('features.alternating')]),
+  pattern({ id: 'dispatches', name: 'Dispatches', description: 'Shorter pieces from the field, each with its category, title and text beside a large picture.', category: 'content', tags: ['dispatches', 'features', 'briefs', 'series'] }, (b) => [b.place('features.alternating')]),
   pattern({ id: 'contents-and-notice', name: 'Contents and a notice', description: 'The latest entries as an index, then a subscription notice.', category: 'content', tags: ['blog', 'index', 'latest', 'contents', 'subscribe'] }, (b) => [
     b.place('blog.posts', {}, { variant: { layout: 'standard' } }),
     b.place('cta.banner', subscribe, muted)
