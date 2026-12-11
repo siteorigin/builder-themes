@@ -402,6 +402,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"opening": {
+			"label": "Opening",
+			"prop": "variant_opening",
+			"default": "stepped",
+			"options": {
+				"stepped": {
+					"label": "Standfirst stepped in"
+				},
+				"inset": {
+					"label": "Stepped in from half-way"
+				}
+			}
 		}
 	}
 }

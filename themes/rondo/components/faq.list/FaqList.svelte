@@ -15,6 +15,7 @@
 		items,
 		structuredData = true,
 		variant_tone = 'default',
+		variant_opening = 'rail',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -27,7 +28,7 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--opening-${variant_opening}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['faq__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['faq__intro', so_o?.intro]}>
@@ -76,7 +77,7 @@
 	/* The Container part. Its split is how many of twelve columns the heading rail takes beside the questions from
 	   desktop up. */
 	.faq__inner {
-		--faq-split: 4;
+		--faq-split: 6;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -291,17 +292,19 @@
 		}
 	}
 
-	/* From desktop the heading rail takes its share of twelve (a third by default) at the start, pinned as the rows
-	   scroll past, and the questions take the rest. */
+	/* From desktop the heading rail takes its share of twelve (half by default, so the questions start on the half-way
+	   column Rondo's stepped openings share) at the start, pinned as the rows scroll past, and the questions take the
+	   rest. */
 	@media (min-width: 1024px) {
 		.faq__inner {
-			flex-direction: row;
+			display: grid;
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--faq-split) / 12)) minmax(0, 1fr);
 			align-items: start;
-			gap: var(--so-space-3xl);
+			gap: var(--so-grid-gutter);
 		}
 		.faq__intro {
-			flex: var(--faq-split) 1 0;
 			min-width: 0;
+			padding-inline-end: var(--so-space-2xl);
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 		}
@@ -311,13 +314,70 @@
 			max-width: 760px;
 		}
 		.faq__list {
-			flex: calc(12 - var(--faq-split)) 1 0;
+			grid-column: 2;
 			min-width: 0;
+		}
+		.faq__list:where(:only-child) {
+			grid-column: 1 / -1;
 		}
 	}
 	@media print {
 		.faq__intro {
 			position: static;
+		}
+	}
+	/* Stepped or inset, the heading opens above the questions instead of beside them (BRIEF.md, stepping). From a
+	   tablet the eyebrow, heading and standfirst sit on the site's columns and share two lines with every other Rondo
+	   section: the start edge, and a step line (column 5 of twelve on a tablet, the half-way column 7 from a desktop).
+	   Stepped, the heading runs across the top and the standfirst drops below it from the step line; inset, the whole
+	   opening starts on the step line. */
+	@media (min-width: 768px) {
+		.faq__intro:where(.faq--opening-stepped *, .faq--opening-inset *) {
+			--faq-tracks: max(2, var(--so-grid-columns));
+			--faq-step: calc(round(down, var(--faq-tracks) / 3, 1) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--faq-tracks), minmax(0, 1fr));
+			align-items: end;
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-xs);
+			max-width: none;
+		}
+		.faq__eyebrow:where(.faq__intro:where(.faq--opening-stepped *, .faq--opening-inset *) > *),
+		.faq__heading:where(.faq__intro:where(.faq--opening-stepped *, .faq--opening-inset *) > *) {
+			grid-column: 1 / -1;
+			min-width: 0;
+		}
+		.faq__lead:where(.faq__intro:where(.faq--opening-stepped *, .faq--opening-inset *) > *) {
+			grid-column: var(--faq-step) / -1;
+			max-width: 36rem;
+			margin-block-start: var(--so-space-xs);
+		}
+		/* Inset: the whole opening from the step line, the questions beneath back at the start edge. */
+		:where(.faq--opening-inset) .faq__intro > * {
+			grid-column: var(--faq-step) / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.faq__intro:where(.faq--opening-stepped *, .faq--opening-inset *) {
+			--faq-step: calc(round(down, var(--faq-tracks) / 2, 1) + 1);
+		}
+		.faq__heading:where(.faq__intro:where(.faq--opening-stepped *, .faq--opening-inset *) > *) {
+			grid-column: 1 / min(calc(var(--faq-step) + 2), calc(var(--faq-tracks) + 1));
+		}
+		.faq__heading:where(.faq--opening-inset .faq__intro > *) {
+			grid-column: var(--faq-step) / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.faq--opening-stepped, .faq--opening-inset) .faq__inner {
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
+			gap: var(--so-space-2xl);
+		}
+		:where(.faq--opening-stepped, .faq--opening-inset) .faq__intro {
+			position: static;
+			padding-inline-end: 0;
 		}
 	}
 </style>

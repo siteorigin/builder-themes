@@ -64,7 +64,7 @@
 	}
 
 	.text__inner {
-		--text-split: 4;
+		--text-split: 6;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -131,15 +131,16 @@
 		text-transform: var(--so-text-body-transform, none);
 	}
 
-	/* From desktop the heading takes its share of twelve (a third by default) and the text the rest, in its own column
-	   whether or not the heading is there, the text held to a reading measure. The heading stays in view beside a long
-	   text. Stacked, the two stay one above the other. */
+	/* From desktop the heading takes its share of twelve (half by default, so the text starts on the half-way column
+	   that Rondo's stepped openings share) and the text the rest, in its own column whether or not the heading is there,
+	   held to a reading measure. The heading keeps clear of the text and stays in view beside a long one. Stacked, the
+	   two stay one above the other. */
 	@media (min-width: 1024px) {
 		.text__inner {
 			display: grid;
-			grid-template-columns: minmax(0, calc((100% - var(--so-space-3xl)) * var(--text-split) / 12)) minmax(0, 1fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--text-split) / 12)) minmax(0, 1fr);
 			align-items: start;
-			column-gap: var(--so-space-3xl);
+			column-gap: var(--so-grid-gutter);
 		}
 		:where(.text--layout-stacked) .text__inner {
 			display: flex;
@@ -147,9 +148,10 @@
 		.text__content {
 			grid-column: 2;
 		}
-		/* Beside the text the heading fills its share. */
+		/* Beside the text the heading fills its share, short of the text by a column's breath. */
 		.text__intro {
 			max-width: none;
+			padding-inline-end: var(--so-space-2xl);
 		}
 		.text__heading {
 			max-width: none;

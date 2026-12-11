@@ -20,6 +20,7 @@
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
+		variant_opening = 'split',
 		variant_layout = 'default',
 		so_text,
 		so_oi,
@@ -41,7 +42,7 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
+	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--opening-${variant_opening}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['steps__inner', so_o?.container]}>
@@ -231,6 +232,17 @@
 			width: 100%;
 		}
 	}
+	/* On a tablet the steps in a row run two across, the second of each pair stepped down a little. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.steps--layout-default) .steps__list {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--so-space-2xl) var(--so-grid-gutter);
+		}
+		:where(.steps--layout-default) .steps__step:where(:nth-child(even)) {
+			margin-block-start: var(--so-space-lg);
+		}
+	}
 
 	@media (min-width: 1024px) {
 		.steps__lead {
@@ -263,25 +275,29 @@
 			margin-block-start: var(--so-space-xl);
 		}
 
-		/* Split: the heading takes two fifths and holds still under the header while the stages scroll past it; the
-		   stages run down the rest, the button under the last. */
+		/* Split: the heading rail takes the columns before the half-way line, kept clear of it, and holds still
+		   under the header while the stages scroll past; the stages run down from the half-way column Rondo's stepped
+		   openings share, the button under the last. */
 		:where(.steps--layout-split) .steps__inner {
+			--steps-rail-tracks: max(2, var(--so-grid-columns));
+			--steps-rail-line: calc(round(down, var(--steps-rail-tracks) / 2, 1) + 1);
 			display: grid;
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-columns: repeat(var(--steps-rail-tracks), minmax(0, 1fr));
 			align-items: start;
-			gap: 0 var(--so-space-3xl);
+			gap: 0 var(--so-grid-gutter);
 		}
 		:where(.steps--layout-split) .steps__intro {
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
-			grid-column: 1;
+			grid-column: 1 / var(--steps-rail-line);
 			grid-row: 1 / span 2;
+			padding-inline-end: var(--so-space-2xl);
 		}
 		:where(.steps--layout-split) .steps__list {
-			grid-column: 2;
+			grid-column: var(--steps-rail-line) / -1;
 		}
 		:where(.steps--layout-split .steps__inner) :global(.steps__action) {
-			grid-column: 2;
+			grid-column: var(--steps-rail-line) / -1;
 			margin-block-start: var(--so-space-xl);
 		}
 	}
@@ -320,6 +336,80 @@
 	@media print {
 		:where(.steps--layout-split) .steps__intro {
 			position: static;
+		}
+	}
+	/* The opening (BRIEF.md, stepping). From a tablet the eyebrow, heading and standfirst sit on the site's columns and
+	   share two lines with every other Rondo section: the start edge, and a step line (column 5 of twelve on a tablet,
+	   the half-way column 7 from a desktop). The heading runs across the top and the standfirst drops below it from
+	   the step line. Split sets the heading up to the step line and the standfirst beside it, level with the heading's
+	   last line; inset starts the whole opening on the step line, the content beneath back at the start edge. */
+	@media (min-width: 768px) {
+		.steps__intro:where(.steps:not(.steps--layout-split) *) {
+			--steps-tracks: max(2, var(--so-grid-columns));
+			--steps-step: calc(round(down, var(--steps-tracks) / 3, 1) + 1);
+			--steps-half: calc(round(down, var(--steps-tracks) / 2, 1) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--steps-tracks), minmax(0, 1fr));
+			align-items: end;
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-xs);
+			max-width: none;
+		}
+		.steps__eyebrow:where(.steps__intro:where(.steps:not(.steps--layout-split) *) > *),
+		.steps__heading:where(.steps__intro:where(.steps:not(.steps--layout-split) *) > *) {
+			grid-column: 1 / -1;
+			min-width: 0;
+		}
+		.steps__lead:where(.steps__intro:where(.steps:not(.steps--layout-split) *) > *) {
+			grid-column: var(--steps-step) / -1;
+			max-width: 36rem;
+			margin-block-start: var(--so-space-xs);
+		}
+		/* Without a heading the standfirst stays under its eyebrow at the start edge, unless the whole opening is inset. */
+		.steps__lead:where(.steps:not(.steps--opening-inset) .steps__intro:where(.steps:not(.steps--layout-split) *):not(:has(> .steps__heading)) > *) {
+			grid-column: 1 / -1;
+		}
+		/* Split, from a tablet: the eyebrow and heading up to the half-way line, kept clear of it, and the standfirst
+		   beside them from that line, level with the heading's first line, however long either runs. With no heading,
+		   or no standfirst, the opening keeps its stepped shape. */
+		.steps__eyebrow:where(.steps--opening-split .steps__intro:where(.steps:not(.steps--layout-split) *):has(> .steps__heading + .steps__lead) > *) {
+			grid-row: 1;
+			grid-column: 1 / var(--steps-half);
+		}
+		.steps__heading:where(.steps--opening-split .steps__intro:where(.steps:not(.steps--layout-split) *):has(> .steps__heading + .steps__lead) > *) {
+			grid-row: 2;
+			grid-column: 1 / var(--steps-half);
+			align-self: start;
+			padding-inline-end: var(--so-space-xl);
+		}
+		.steps__lead:where(.steps--opening-split .steps__intro:where(.steps:not(.steps--layout-split) *):has(> .steps__heading + .steps__lead) > *) {
+			grid-row: 2;
+			grid-column: var(--steps-half) / -1;
+			align-self: start;
+			margin-block-start: 0;
+			padding-block-start: 0.35em;
+		}
+		/* With no eyebrow the pair takes the first row. */
+		.steps__heading:where(.steps--opening-split .steps__intro:where(.steps:not(.steps--layout-split) *):has(> .steps__heading + .steps__lead):not(:has(> .steps__eyebrow)) > *),
+		.steps__lead:where(.steps--opening-split .steps__intro:where(.steps:not(.steps--layout-split) *):has(> .steps__heading + .steps__lead):not(:has(> .steps__eyebrow)) > *) {
+			grid-row: 1;
+		}
+		:where(.steps--opening-inset) .steps__intro:where(.steps:not(.steps--layout-split) *) > * {
+			grid-column: var(--steps-step) / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.steps__intro:where(.steps:not(.steps--layout-split) *) {
+			--steps-step: calc(round(down, var(--steps-tracks) / 2, 1) + 1);
+		}
+		.steps__heading:where(.steps__intro:where(.steps:not(.steps--layout-split) *) > *) {
+			grid-column: 1 / min(calc(var(--steps-step) + 2), calc(var(--steps-tracks) + 1));
+		}
+		.steps__heading:where(.steps--opening-inset .steps__intro:where(.steps:not(.steps--layout-split) *) > *) {
+			grid-column: var(--steps-step) / -1;
+		}
+		.steps__heading:where(.steps--opening-split .steps__intro:where(.steps:not(.steps--layout-split) *):has(> .steps__heading + .steps__lead) > *) {
+			grid-column: 1 / var(--steps-half);
 		}
 	}
 </style>

@@ -203,12 +203,15 @@
 		}
 	}
 
-	/* From tablet up the copy lies on the site's twelve columns: the title across the first eight (the whole width on a
-	   tablet), the lead stepped in under it to the far columns. */
+	/* From tablet up the copy lies on the site's twelve columns: the title across the first nine (the whole width on a
+	   tablet), the lead stepped in under it from the line every Rondo opening shares (column 5 on a tablet, 7 from a
+	   desktop). */
 	@media (min-width: 768px) {
 		.intro__content {
+			--intro-tracks: max(2, var(--so-grid-columns));
+			--intro-step: calc(round(down, var(--intro-tracks) / 3, 1) + 1);
 			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			grid-template-columns: repeat(var(--intro-tracks), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-xs);
 		}
@@ -218,17 +221,18 @@
 			grid-column: 1 / -1;
 		}
 		.intro__lead {
-			grid-column: 4 / -1;
+			grid-column: var(--intro-step) / -1;
 			margin-block-start: var(--so-space-md);
 		}
 	}
 
+	/* The lines come from the site's own column count: on twelve, the title across nine and the lead from column 7. */
 	@media (min-width: 1024px) {
-		.intro__heading {
-			grid-column: 1 / 10;
+		.intro__content {
+			--intro-step: calc(round(down, var(--intro-tracks) / 2, 1) + 1);
 		}
-		.intro__lead {
-			grid-column: 7 / -1;
+		.intro__heading {
+			grid-column: 1 / calc(round(down, var(--intro-tracks) * 3 / 4, 1) + 1);
 		}
 	}
 </style>

@@ -245,19 +245,6 @@
 	}
 
 	@media (min-width: 768px) {
-		/* The standfirst steps in from the heading's edge. */
-		.testimonials__intro {
-			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
-		}
-		.testimonials__eyebrow,
-		.testimonials__heading {
-			grid-column: 1 / -1;
-		}
-		.testimonials__lead {
-			grid-column: 6 / -1;
-		}
 		/* Two across, each quote six columns of twelve, the second column stepped down. A featured quote takes the whole row. */
 		.testimonials__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -280,6 +267,40 @@
 	@media (min-width: 1024px) {
 		.testimonials__lead {
 			margin-block-start: var(--so-space-md);
+		}
+	}
+	/* The opening (BRIEF.md, stepping). From a tablet the eyebrow, heading and standfirst sit on the site's columns and
+	   share two lines with every other Rondo section: the start edge, and a step line (column 5 of twelve on a tablet,
+	   the half-way column 7 from a desktop). The heading runs across the top and the standfirst drops below it from
+	   the step line. */
+	@media (min-width: 768px) {
+		.testimonials__intro {
+			--testimonials-tracks: max(2, var(--so-grid-columns));
+			--testimonials-step: calc(round(down, var(--testimonials-tracks) / 3, 1) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--testimonials-tracks), minmax(0, 1fr));
+			align-items: end;
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-xs);
+			max-width: none;
+		}
+		.testimonials__eyebrow:where(.testimonials__intro > *),
+		.testimonials__heading:where(.testimonials__intro > *) {
+			grid-column: 1 / -1;
+			min-width: 0;
+		}
+		.testimonials__lead:where(.testimonials__intro > *) {
+			grid-column: var(--testimonials-step) / -1;
+			max-width: 36rem;
+			margin-block-start: var(--so-space-xs);
+		}
+	}
+	@media (min-width: 1024px) {
+		.testimonials__intro {
+			--testimonials-step: calc(round(down, var(--testimonials-tracks) / 2, 1) + 1);
+		}
+		.testimonials__heading:where(.testimonials__intro > *) {
+			grid-column: 1 / min(calc(var(--testimonials-step) + 2), calc(var(--testimonials-tracks) + 1));
 		}
 	}
 </style>

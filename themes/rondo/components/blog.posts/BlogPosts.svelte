@@ -32,6 +32,7 @@
 		readMoreLabel = 'Read more',
 		items = [],
 		variant_tone = 'default',
+		variant_opening = 'stepped',
 		variant_layout = 'grid',
 		so_text,
 		so_o = undefined,
@@ -80,7 +81,7 @@
 </script>
 
 <section
-	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, so_o?.root, className]}
+	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--opening-${variant_opening}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -289,7 +290,7 @@
 		aspect-ratio: auto;
 	}
 
-	/* Grid and Featured first: tiles in even columns, one on phones, two from 704px, three (or two, or four) from 944px. */
+	/* Grid and Featured first: tiles in even columns, one on phones, two from 640px, three (or two, or four) from 944px. */
 	:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -534,11 +535,11 @@
 	}
 
 	/*
-	 * Measured against the section's own width, at the widths a section across the page has on a 768, 1024 and 1280 px
-	 * screen. Below the first, every layout is one column, each picture above its text. In pixels, as the index's
+	 * Measured against the section's own width, at the widths a section across the page has on a 768 (whatever the
+	 * page's side gutter), 1024 and 1280 px screen. Below the first, every layout is one column, each picture above its text. In pixels, as the index's
 	 * breakpoints are: the widest is the content width itself, which a larger default text size never reaches in rem.
 	 */
-	@container posts (min-width: 704px) {
+	@container posts (min-width: 640px) {
 		:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
@@ -693,5 +694,79 @@
 	}
 	:where(.posts--tone-inverse .posts__card) :global(a.posts__title:where(:focus-visible))::after {
 		outline-color: var(--so-color-on-inverse);
+	}
+	/* The opening (BRIEF.md, stepping). From a tablet the eyebrow, heading and standfirst sit on the site's columns and
+	   share two lines with every other Rondo section: the start edge, and a step line (column 5 of twelve on a tablet,
+	   the half-way column 7 from a desktop). The heading runs across the top and the standfirst drops below it from
+	   the step line. Split sets the heading up to the step line and the standfirst beside it, level with the heading's
+	   last line; inset starts the whole opening on the step line, the content beneath back at the start edge. */
+	@media (min-width: 768px) {
+		.posts__intro {
+			--posts-tracks: max(2, var(--so-grid-columns));
+			--posts-step: calc(round(down, var(--posts-tracks) / 3, 1) + 1);
+			--posts-half: calc(round(down, var(--posts-tracks) / 2, 1) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--posts-tracks), minmax(0, 1fr));
+			align-items: end;
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-xs);
+			max-width: none;
+		}
+		.posts__eyebrow:where(.posts__intro > *),
+		.posts__heading:where(.posts__intro > *) {
+			grid-column: 1 / -1;
+			min-width: 0;
+		}
+		.posts__lead:where(.posts__intro > *) {
+			grid-column: var(--posts-step) / -1;
+			max-width: 36rem;
+			margin-block-start: var(--so-space-xs);
+		}
+		/* Without a heading the standfirst stays under its eyebrow at the start edge, unless the whole opening is inset. */
+		.posts__lead:where(.posts:not(.posts--opening-inset) .posts__intro:not(:has(> .posts__heading)) > *) {
+			grid-column: 1 / -1;
+		}
+		/* Split, from a tablet: the eyebrow and heading up to the half-way line, kept clear of it, and the standfirst
+		   beside them from that line, level with the heading's first line, however long either runs. With no heading,
+		   or no standfirst, the opening keeps its stepped shape. */
+		.posts__eyebrow:where(.posts--opening-split .posts__intro:has(> .posts__heading + .posts__lead) > *) {
+			grid-row: 1;
+			grid-column: 1 / var(--posts-half);
+		}
+		.posts__heading:where(.posts--opening-split .posts__intro:has(> .posts__heading + .posts__lead) > *) {
+			grid-row: 2;
+			grid-column: 1 / var(--posts-half);
+			align-self: start;
+			padding-inline-end: var(--so-space-xl);
+		}
+		.posts__lead:where(.posts--opening-split .posts__intro:has(> .posts__heading + .posts__lead) > *) {
+			grid-row: 2;
+			grid-column: var(--posts-half) / -1;
+			align-self: start;
+			margin-block-start: 0;
+			padding-block-start: 0.35em;
+		}
+		/* With no eyebrow the pair takes the first row. */
+		.posts__heading:where(.posts--opening-split .posts__intro:has(> .posts__heading + .posts__lead):not(:has(> .posts__eyebrow)) > *),
+		.posts__lead:where(.posts--opening-split .posts__intro:has(> .posts__heading + .posts__lead):not(:has(> .posts__eyebrow)) > *) {
+			grid-row: 1;
+		}
+		:where(.posts--opening-inset) .posts__intro > * {
+			grid-column: var(--posts-step) / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.posts__intro {
+			--posts-step: calc(round(down, var(--posts-tracks) / 2, 1) + 1);
+		}
+		.posts__heading:where(.posts__intro > *) {
+			grid-column: 1 / min(calc(var(--posts-step) + 2), calc(var(--posts-tracks) + 1));
+		}
+		.posts__heading:where(.posts--opening-inset .posts__intro > *) {
+			grid-column: var(--posts-step) / -1;
+		}
+		.posts__heading:where(.posts--opening-split .posts__intro:has(> .posts__heading + .posts__lead) > *) {
+			grid-column: 1 / var(--posts-half);
+		}
 	}
 </style>

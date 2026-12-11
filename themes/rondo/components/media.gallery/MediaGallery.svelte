@@ -150,22 +150,6 @@
 		opacity: 0.8;
 	}
 
-	/* From desktop the statement runs across nine columns and the standfirst steps in beneath it, to the far side. */
-	@media (min-width: 1024px) {
-		.gallery__intro {
-			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
-			row-gap: var(--so-space-sm);
-		}
-		.gallery__eyebrow,
-		.gallery__heading {
-			grid-column: 1 / span 9;
-		}
-		.gallery__lead {
-			grid-column: 7 / -1;
-		}
-	}
 
 	/* A masonry-like run of mixed shapes: pictures of different widths and ratios, a mono caption under each, every
 	   second one stepped down. One column on phones (the even ones set in from the edge), two on tablets, and from
@@ -256,6 +240,40 @@
 		}
 		.gallery__item:where(:nth-child(4n + 4)) {
 			grid-column: 6 / -1;
+		}
+	}
+	/* The opening (BRIEF.md, stepping). From a tablet the eyebrow, heading and standfirst sit on the site's columns and
+	   share two lines with every other Rondo section: the start edge, and a step line (column 5 of twelve on a tablet,
+	   the half-way column 7 from a desktop). The heading runs across the top and the standfirst drops below it from
+	   the step line. */
+	@media (min-width: 768px) {
+		.gallery__intro {
+			--gallery-tracks: max(2, var(--so-grid-columns));
+			--gallery-step: calc(round(down, var(--gallery-tracks) / 3, 1) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--gallery-tracks), minmax(0, 1fr));
+			align-items: end;
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-xs);
+			max-width: none;
+		}
+		.gallery__eyebrow:where(.gallery__intro > *),
+		.gallery__heading:where(.gallery__intro > *) {
+			grid-column: 1 / -1;
+			min-width: 0;
+		}
+		.gallery__lead:where(.gallery__intro > *) {
+			grid-column: var(--gallery-step) / -1;
+			max-width: 36rem;
+			margin-block-start: var(--so-space-xs);
+		}
+	}
+	@media (min-width: 1024px) {
+		.gallery__intro {
+			--gallery-step: calc(round(down, var(--gallery-tracks) / 2, 1) + 1);
+		}
+		.gallery__heading:where(.gallery__intro > *) {
+			grid-column: 1 / min(calc(var(--gallery-step) + 2), calc(var(--gallery-tracks) + 1));
 		}
 	}
 </style>

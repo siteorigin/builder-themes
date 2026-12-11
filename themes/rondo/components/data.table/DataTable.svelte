@@ -153,22 +153,6 @@
 		opacity: 0.8;
 	}
 
-	/* From desktop the statement runs across nine columns and the standfirst steps in beneath it, to the far side. */
-	@media (min-width: 1024px) {
-		.so-table__intro {
-			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
-			row-gap: var(--so-space-sm);
-		}
-		.so-table__eyebrow,
-		.so-table__heading {
-			grid-column: 1 / span 9;
-		}
-		.so-table__lead {
-			grid-column: 7 / -1;
-		}
-	}
 
 	/* The table under a heavy rule: mono column headings over a hairline, hairline rows, the first column in display type
 	   and every figure on tabular numerals. These rules outweigh the runtime Table's own scoped ones. */
@@ -209,5 +193,39 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: color-mix(in srgb, currentColor 72%, transparent);
+	}
+	/* The opening (BRIEF.md, stepping). From a tablet the eyebrow, heading and standfirst sit on the site's columns and
+	   share two lines with every other Rondo section: the start edge, and a step line (column 5 of twelve on a tablet,
+	   the half-way column 7 from a desktop). The heading runs across the top and the standfirst drops below it from
+	   the step line. */
+	@media (min-width: 768px) {
+		.so-table__intro {
+			--so-table-tracks: max(2, var(--so-grid-columns));
+			--so-table-step: calc(round(down, var(--so-table-tracks) / 3, 1) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--so-table-tracks), minmax(0, 1fr));
+			align-items: end;
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-xs);
+			max-width: none;
+		}
+		.so-table__eyebrow:where(.so-table__intro > *),
+		.so-table__heading:where(.so-table__intro > *) {
+			grid-column: 1 / -1;
+			min-width: 0;
+		}
+		.so-table__lead:where(.so-table__intro > *) {
+			grid-column: var(--so-table-step) / -1;
+			max-width: 36rem;
+			margin-block-start: var(--so-space-xs);
+		}
+	}
+	@media (min-width: 1024px) {
+		.so-table__intro {
+			--so-table-step: calc(round(down, var(--so-table-tracks) / 2, 1) + 1);
+		}
+		.so-table__heading:where(.so-table__intro > *) {
+			grid-column: 1 / min(calc(var(--so-table-step) + 2), calc(var(--so-table-tracks) + 1));
+		}
 	}
 </style>

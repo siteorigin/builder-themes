@@ -16,6 +16,7 @@
 		lead = 'Sample prices: replace them with your own. Every fee is agreed in writing before work begins, and nothing is added without your say-so.',
 		plans = [],
 		variant_tone = 'default',
+		variant_opening = 'stepped',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -35,7 +36,7 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<section class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, `pricing--opening-${variant_opening}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['pricing__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['pricing__intro', so_o?.intro]}>
@@ -353,25 +354,8 @@
 		}
 	}
 
-	/* From desktop each plan is four rows of the grid (head, price, features, button), shared across the row, and the
-	   intro steps: the heading across the first columns, the standfirst in from the far side. */
+	/* From desktop each plan is four rows of the grid (head, price, features, button), shared across the row. */
 	@media (min-width: 1024px) {
-		.pricing__intro {
-			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
-		}
-		.pricing__eyebrow {
-			grid-column: 1 / -1;
-			justify-self: start;
-		}
-		.pricing__heading {
-			grid-column: 1 / 9;
-		}
-		.pricing__lead {
-			grid-column: 6 / -1;
-			margin-block-start: var(--so-space-xs);
-		}
 		.pricing__grid {
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
 		}
@@ -381,6 +365,47 @@
 		}
 		.pricing__actions {
 			grid-row: 4;
+		}
+	}
+	/* The opening (BRIEF.md, stepping). From a tablet the eyebrow, heading and standfirst sit on the site's columns and
+	   share two lines with every other Rondo section: the start edge, and a step line (column 5 of twelve on a tablet,
+	   the half-way column 7 from a desktop). The heading runs across the top and the standfirst drops below it from
+	   the step line. Split sets the heading up to the step line and the standfirst beside it, level with the heading's
+	   last line; inset starts the whole opening on the step line, the content beneath back at the start edge. */
+	@media (min-width: 768px) {
+		.pricing__intro {
+			--pricing-tracks: max(2, var(--so-grid-columns));
+			--pricing-step: calc(round(down, var(--pricing-tracks) / 3, 1) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--pricing-tracks), minmax(0, 1fr));
+			align-items: end;
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-xs);
+			max-width: none;
+		}
+		.pricing__eyebrow:where(.pricing__intro > *),
+		.pricing__heading:where(.pricing__intro > *) {
+			grid-column: 1 / -1;
+			min-width: 0;
+		}
+		.pricing__lead:where(.pricing__intro > *) {
+			grid-column: var(--pricing-step) / -1;
+			max-width: 36rem;
+			margin-block-start: var(--so-space-xs);
+		}
+		:where(.pricing--opening-inset) .pricing__intro > * {
+			grid-column: var(--pricing-step) / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.pricing__intro {
+			--pricing-step: calc(round(down, var(--pricing-tracks) / 2, 1) + 1);
+		}
+		.pricing__heading:where(.pricing__intro > *) {
+			grid-column: 1 / min(calc(var(--pricing-step) + 2), calc(var(--pricing-tracks) + 1));
+		}
+		.pricing__heading:where(.pricing--opening-inset .pricing__intro > *) {
+			grid-column: var(--pricing-step) / -1;
 		}
 	}
 </style>

@@ -15,6 +15,7 @@
 		items,
 		note = 'Sample figures: replace each one with a number you can stand behind, and say where it comes from.',
 		variant_tone = 'default',
+		variant_opening = 'stepped',
 		variant_layout = 'default',
 		so_text,
 		so_oi,
@@ -29,7 +30,7 @@
 </script>
 
 <section
-	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, so_o?.root, className]}
+	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--opening-${variant_opening}`, `stats--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['stats__inner', so_o?.container]}>
@@ -151,27 +152,6 @@
 		opacity: 0.78;
 	}
 
-	/* From desktop the statement runs across nine columns and the standfirst steps in from the far edge; in the split layout
-	   the heading keeps its rail instead. */
-	@media (min-width: 1024px) {
-		:where(.stats--layout-default, .stats--layout-three-columns) .stats__intro {
-			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
-			row-gap: var(--so-space-xs);
-		}
-		:where(.stats--layout-default, .stats--layout-three-columns) .stats__eyebrow,
-		:where(.stats--layout-default, .stats--layout-three-columns) .stats__heading {
-			grid-column: 1 / 10;
-		}
-		:where(.stats--layout-default, .stats--layout-three-columns) .stats__heading {
-			max-width: none;
-		}
-		:where(.stats--layout-default, .stats--layout-three-columns) .stats__lead {
-			grid-column: 6 / -1;
-			margin-block-start: var(--so-space-sm);
-		}
-	}
 	.stats__body {
 		display: flex;
 		flex-direction: column;
@@ -325,6 +305,47 @@
 		}
 		:where(.stats--layout-split) .stats__body:where(:only-child) {
 			grid-column: 1 / -1;
+		}
+	}
+	/* The opening (BRIEF.md, stepping). From a tablet the eyebrow, heading and standfirst sit on the site's columns and
+	   share two lines with every other Rondo section: the start edge, and a step line (column 5 of twelve on a tablet,
+	   the half-way column 7 from a desktop). The heading runs across the top and the standfirst drops below it from
+	   the step line. Split sets the heading up to the step line and the standfirst beside it, level with the heading's
+	   last line; inset starts the whole opening on the step line, the content beneath back at the start edge. */
+	@media (min-width: 768px) {
+		.stats__intro:where(.stats:not(.stats--layout-split) *) {
+			--stats-tracks: max(2, var(--so-grid-columns));
+			--stats-step: calc(round(down, var(--stats-tracks) / 3, 1) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--stats-tracks), minmax(0, 1fr));
+			align-items: end;
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-xs);
+			max-width: none;
+		}
+		.stats__eyebrow:where(.stats__intro:where(.stats:not(.stats--layout-split) *) > *),
+		.stats__heading:where(.stats__intro:where(.stats:not(.stats--layout-split) *) > *) {
+			grid-column: 1 / -1;
+			min-width: 0;
+		}
+		.stats__lead:where(.stats__intro:where(.stats:not(.stats--layout-split) *) > *) {
+			grid-column: var(--stats-step) / -1;
+			max-width: 36rem;
+			margin-block-start: var(--so-space-xs);
+		}
+		:where(.stats--opening-inset) .stats__intro:where(.stats:not(.stats--layout-split) *) > * {
+			grid-column: var(--stats-step) / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.stats__intro:where(.stats:not(.stats--layout-split) *) {
+			--stats-step: calc(round(down, var(--stats-tracks) / 2, 1) + 1);
+		}
+		.stats__heading:where(.stats__intro:where(.stats:not(.stats--layout-split) *) > *) {
+			grid-column: 1 / min(calc(var(--stats-step) + 2), calc(var(--stats-tracks) + 1));
+		}
+		.stats__heading:where(.stats--opening-inset .stats__intro:where(.stats:not(.stats--layout-split) *) > *) {
+			grid-column: var(--stats-step) / -1;
 		}
 	}
 </style>

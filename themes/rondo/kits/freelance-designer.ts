@@ -133,7 +133,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           actionLink: NO_LINK,
           linkLabel: 'Read the full biography',
           link: pageLink('about')
-        }, { variant: { tone: 'muted', layout: 'media-end' } }),
+        }, { variant: { tone: 'muted', layout: 'default' } }),
         // Availability is an ordinary sentence the owner rewrites when the diary changes, not a live indicator.
         b.place('content.text', {
           eyebrow: 'Availability',
@@ -194,7 +194,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
               link: pageLink('contact')
             }
           ]
-        }),
+        }, { variant: { opening: 'inset' } }),
         // What each one suits, delivers and what moves its fee, as three ruled lists that stay readable on a phone.
         b.place('layout.section', {}, {
           variant: { tone: 'muted' },

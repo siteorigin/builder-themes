@@ -250,10 +250,10 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           actionLink: pageLink('about'),
           linkLabel: '',
           link: { type: 'none', target: '' }
-        }, { variant: { layout: 'media-end' }, overrides: { media: { base: { objectPosition: '50% 15%' } } } }),
+        }, { variant: { layout: 'default' }, overrides: { media: { base: { objectPosition: '50% 15%' } } } }),
         b.place('content.steps', {
           eyebrow: 'The process',
-          heading: 'Four stages, and what happens in each',
+          heading: 'What happens at each stage',
           lead: 'The same four stages for a supper for ten and a wedding for a hundred, in a different order of fuss.',
           steps: [
             { icon: 'phone', title: 'First call', description: 'Thirty minutes about the date, the place and the guests. Not sure of any of them? Come anyway.' },
@@ -269,7 +269,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           heading: 'What couples ask before they write',
           lead: 'Something missing? Put it in your enquiry and we will answer it on the first call.',
           items: FAQ
-        }),
+        }, { variant: { opening: 'inset' } }),
         b.place('contact.form', {
           eyebrow: 'Your date',
           heading: 'Tell us the date and the place. Or that you do not have either yet.',
@@ -300,7 +300,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           heading: 'Choose how much of the day we hold',
           lead: 'Every package includes the same promise: a written fee, one planner, and no commercial arrangements with suppliers.',
           plans: PLANS
-        }, { anchor: 'packages' }),
+        }, { anchor: 'packages', variant: { opening: 'inset' } }),
         b.place('content.text', {
           eyebrow: 'How pricing works',
           heading: 'A fee for our work, and nothing hidden behind it',

@@ -124,7 +124,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             ],
             note: ''
           },
-          { variant: { layout: 'three-columns', tone: 'muted' }, overrides: SECONDARY_SECTION }
+          { variant: { layout: 'three-columns', tone: 'muted', opening: 'inset' }, overrides: SECONDARY_SECTION }
         ),
         // 5. Industries.
         b.place(
@@ -140,7 +140,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             showAuthor: false,
             showCategories: false
           },
-          { variant: { layout: 'text' }, overrides: SECONDARY_SECTION }
+          { variant: { layout: 'text', opening: 'split' }, overrides: SECONDARY_SECTION }
         ),
         // 6. Working process.
         b.place(

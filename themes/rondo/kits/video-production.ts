@@ -141,7 +141,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
                 }
               ]
             },
-            { variant: { tone: 'muted' } }
+            { variant: { tone: 'muted', opening: 'inset' } }
           ),
           // The five gates, each saying what the client provides there. Revision rules sit in Post.
           b.place(
@@ -223,7 +223,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             actionLink: collectionLink('projects'),
             linkLabel: 'Send a production brief',
             link: pageLink('contact')
-          }, { variant: { layout: 'media-end' } }),
+          }, { variant: { layout: 'default' } }),
           b.place('blog.posts', {
             eyebrow: 'Films the reel draws from',
             heading: 'Four projects, in order',
@@ -360,7 +360,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
                 }
               ]
             },
-            { variant: { tone: 'muted' } }
+            { variant: { tone: 'muted', opening: 'stepped' } }
           ),
           b.place('cta.banner', {
             eyebrow: 'Production brief',
@@ -385,7 +385,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             heading: 'Director, producer, director of photography',
             lead: 'Each role is named on every project page, with the name beside it.',
             people: PEOPLE
-          }),
+          }, { variant: { opening: 'inset' } }),
           b.place(
             'content.text',
             {

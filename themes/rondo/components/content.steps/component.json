@@ -373,6 +373,22 @@
 					"label": "Heading beside steps"
 				}
 			}
+		},
+		"opening": {
+			"label": "Opening, with the heading above the steps",
+			"prop": "variant_opening",
+			"default": "split",
+			"options": {
+				"split": {
+					"label": "Standfirst beside the heading"
+				},
+				"stepped": {
+					"label": "Standfirst stepped in"
+				},
+				"inset": {
+					"label": "Stepped in from half-way"
+				}
+			}
 		}
 	},
 	"examples": [

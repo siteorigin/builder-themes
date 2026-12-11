@@ -586,6 +586,22 @@
 					"label": "Text only"
 				}
 			}
+		},
+		"opening": {
+			"label": "Opening",
+			"prop": "variant_opening",
+			"default": "stepped",
+			"options": {
+				"stepped": {
+					"label": "Standfirst stepped in"
+				},
+				"split": {
+					"label": "Standfirst beside the heading"
+				},
+				"inset": {
+					"label": "Stepped in from half-way"
+				}
+			}
 		}
 	}
 }

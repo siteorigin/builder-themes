@@ -19,6 +19,7 @@
 		lead = 'A small team that does the work itself, from the first sketch to the last proof.',
 		people = [],
 		variant_tone = 'default',
+		variant_opening = 'stepped',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -41,7 +42,7 @@
 	};
 </script>
 
-<section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['team', 'so-section', `team--tone-${variant_tone}`, `team--opening-${variant_opening}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['team__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['team__intro', so_o?.intro]}>
@@ -327,20 +328,16 @@
 		}
 	}
 
-	@media (min-width: 768px) {
-		/* The standfirst steps in from the heading's edge. */
-		.team__intro {
-			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+	/* On a tablet two across, the second stepped down a shorter way; three from desktop. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.team__grid:where(:not(.team__grid--pair)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		.team__eyebrow,
-		.team__heading {
-			grid-column: 1 / -1;
+		.team__member:where(:nth-child(even)) {
+			margin-block-start: var(--so-space-xl);
 		}
-		.team__lead {
-			grid-column: 6 / -1;
-		}
+	}
+	@media (min-width: 1024px) {
 		.team__member:where(:nth-child(even)) {
 			margin-block-start: var(--so-space-3xl);
 		}
@@ -396,6 +393,47 @@
 		}
 		.team__bio:where(.team__grid--pair *) {
 			grid-row: 4;
+		}
+	}
+	/* The opening (BRIEF.md, stepping). From a tablet the eyebrow, heading and standfirst sit on the site's columns and
+	   share two lines with every other Rondo section: the start edge, and a step line (column 5 of twelve on a tablet,
+	   the half-way column 7 from a desktop). The heading runs across the top and the standfirst drops below it from
+	   the step line. */
+	@media (min-width: 768px) {
+		.team__intro {
+			--team-tracks: max(2, var(--so-grid-columns));
+			--team-step: calc(round(down, var(--team-tracks) / 3, 1) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--team-tracks), minmax(0, 1fr));
+			align-items: end;
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-xs);
+			max-width: none;
+		}
+		.team__eyebrow:where(.team__intro > *),
+		.team__heading:where(.team__intro > *) {
+			grid-column: 1 / -1;
+			min-width: 0;
+		}
+		.team__lead:where(.team__intro > *) {
+			grid-column: var(--team-step) / -1;
+			max-width: 36rem;
+			margin-block-start: var(--so-space-xs);
+		}
+		/* Inset: the whole opening from the step line, the people beneath back at the start edge. */
+		:where(.team--opening-inset) .team__intro > * {
+			grid-column: var(--team-step) / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.team__intro {
+			--team-step: calc(round(down, var(--team-tracks) / 2, 1) + 1);
+		}
+		.team__heading:where(.team__intro > *) {
+			grid-column: 1 / min(calc(var(--team-step) + 2), calc(var(--team-tracks) + 1));
+		}
+		.team__heading:where(.team--opening-inset .team__intro > *) {
+			grid-column: var(--team-step) / -1;
 		}
 	}
 </style>

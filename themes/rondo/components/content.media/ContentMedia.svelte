@@ -351,20 +351,35 @@
 		:where(.media--layout-media-end) .media__actions {
 			grid-column: 1 / var(--media-line);
 		}
-		/* The copy keeps a gutter clear of the picture's side: always where the picture comes last, as its board steps
-		   out towards the copy, and on the even split the points bring, where a long heading otherwise runs up to it. */
+		/* The copy keeps a gutter clear of the picture's side where the picture comes last, as its board steps out
+		   towards the copy, and on the even split the points bring, where a long heading otherwise runs up to it. With
+		   the picture first the copy starts on the grid line itself, the line Rondo's openings share. */
 		:where(.media--layout-media-end) .media__content,
 		:where(.media__inner:has(> .media__points)) .media__content {
 			padding-inline-end: var(--so-grid-gutter);
 		}
 		:where(.media--layout-default .media__inner:has(> .media__points)) .media__content {
 			padding-inline-end: 0;
-			padding-inline-start: var(--so-grid-gutter);
 		}
-		/* With no picture the copy and its actions run from the start edge, held to the copy's own measure. */
-		:where(.media--no-picture) .media__content,
-		:where(.media--no-picture) .media__actions {
+		/* With no picture the copy steps like Rondo's other openings: the eyebrow and heading from the start edge, the
+		   text and its actions dropped below from the half-way column, held to the text's own measure. */
+		:where(.media--no-picture) .media__content {
+			--media-step: calc(round(down, var(--media-columns) / 2, 1) + 1);
+			display: grid;
+			grid-template-columns: subgrid;
 			grid-column: 1 / -1;
+			padding-inline: 0;
+		}
+		.media__eyebrow:where(.media--no-picture *),
+		.media__heading:where(.media--no-picture *) {
+			grid-column: 1 / min(calc(var(--media-step) + 2), calc(var(--media-columns) + 1));
+			justify-self: start;
+		}
+		:where(.media--no-picture .media__content) :global(.media__body) {
+			grid-column: var(--media-step) / -1;
+		}
+		:where(.media--no-picture) .media__actions {
+			grid-column: calc(round(down, var(--media-columns) / 2, 1) + 1) / -1;
 			padding-inline: 0;
 		}
 		/* After the points, the actions run from the start of the row. */

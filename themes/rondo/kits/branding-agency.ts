@@ -122,7 +122,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             showReadMore: false,
             readMoreLabel: 'See what is included'
           },
-          { variant: { layout: 'text' } }
+          { variant: { layout: 'text', opening: 'inset' } }
         ),
         // 5. The process, on the muted ground (the page's one solid field is its call to action).
         b.place(
@@ -147,7 +147,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             eyebrow: 'What you receive',
             heading: 'The working shown, not only the result.',
             body: [
-              'Along the way you see sketches, colour chips and tracing paper layered on a desk, much as in this picture. At the end you get the files and a short document. A finished identity usually holds these.'
+              'You see sketches, colour chips and tracing-paper studies as the identity takes shape, with the reasoning written beside them. At the end you get the files and a short document. A finished identity usually holds these.'
             ],
             points: [
               { text: 'A positioning page: who you are for, what you offer, how you sound' },

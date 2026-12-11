@@ -184,7 +184,7 @@
 					"min": 3,
 					"max": 6,
 					"step": 1,
-					"default": 4,
+					"default": 6,
 					"presets": [
 						{
 							"value": 3,
@@ -197,6 +197,10 @@
 						{
 							"value": 5,
 							"label": "Text a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Half and half"
 						}
 					]
 				}

@@ -690,15 +690,19 @@
 		max-width: var(--so-container-reading);
 		margin-inline: auto;
 	}
-	/* The heading in a rail at the start and the form in the wide column beside it, as a contact page reads. */
+	/* The heading in a rail at the start and the form beside it, as a contact page reads: from desktop the form starts
+	   on the half-way column, the line Rondo's section openings and rails share, and the heading keeps clear of it. */
 	.so-form__inner:where(.so-form__inner--split) {
 		max-width: var(--so-container-content);
 	}
 	@media (min-width: 1024px) {
 		.so-form__inner:where(.so-form__inner--split) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
+		}
+		.so-form__intro:where(.so-form__inner--split > *) {
+			padding-inline-end: var(--so-space-2xl);
 		}
 	}
 
