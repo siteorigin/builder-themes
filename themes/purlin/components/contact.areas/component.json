@@ -89,8 +89,7 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "",
-					"sampleDefault": true
+					"default": ""
 				},
 				"link": {
 					"type": "link",
@@ -171,8 +170,7 @@
 					"type": "string",
 					"label": "What we cover there",
 					"default": "",
-					"multiline": true,
-					"sampleDefault": true
+					"multiline": true
 				},
 				"link": {
 					"type": "link",
