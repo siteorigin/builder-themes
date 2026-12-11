@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Team, as a ruled roll of names: a masthead-ruled introduction over a list of people, each under a dotted rule with
+	 * Team, as a ruled roll of names: an introduction over a list of people, each under a dotted rule with
 	 * a small portrait on a paper mat (or, with no picture, a monogram of their initials in the same mat), their name
 	 * in the display face, their role and a short bio. A name links to a profile when there is one. Everything
 	 * optional collapses.
@@ -19,6 +19,7 @@
 		so_text,
 		so_oi,
 		so_o = undefined,
+		so_editing = false,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -33,12 +34,16 @@
 		const first = [...words[0]][0];
 		return (words.length > 1 ? first + [...words[words.length - 1]][0] : first).toUpperCase();
 	};
+	/** A visitor sees the people with a name; the editor keeps every row to fill in. */
+	const shown = $derived((Array.isArray(people) ? people : []).filter((person) => so_editing || has(person?.name)));
 	const itemHeading = $derived.by(() => {
 		const level = Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2);
 		return `h${has(heading) ? Math.min(level + 1, 6) : level}`;
 	});
 </script>
 
+<!-- With no one named, a visitor sees no band at all; the editor keeps it to fill in. -->
+{#if shown.length || so_editing}
 <section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['team__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
@@ -50,9 +55,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['team__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(people)}
+		{#if shown.length}
 			<ul class={['team__grid', so_o?.grid]}>
-				{#each people as person (person.id)}
+				{#each shown as person (person.id)}
 					<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if has(person.portrait)}
 							<SoImage image={person.portrait} sizes="auto, 6rem" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
@@ -74,6 +79,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone paints its ground from the core tokens, at no specificity. */
@@ -100,19 +106,11 @@
 		padding-inline: var(--so-container-gutter);
 	}
 
-	/* The introduction: the masthead rule (a heavy line over a hairline), then the heading. */
+	/* The introduction, unruled: the masthead rule is kept for a page's key heads. */
 	.team__intro {
 		display: grid;
 		gap: var(--so-space-xs);
 		margin-block-end: var(--so-space-2xl);
-	}
-	.team__intro::before {
-		content: '';
-		display: block;
-		block-size: 6px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.team__eyebrow {
 		font-family: var(--so-text-eyebrow-family);

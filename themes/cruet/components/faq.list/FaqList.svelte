@@ -22,6 +22,7 @@
 		so_text,
 		so_oi,
 		so_o = undefined,
+		so_editing = false,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -29,8 +30,12 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** A visitor sees only the questions that have both a question and an answer; the editor keeps every row to fill in. */
+	const shown = $derived((Array.isArray(items) ? items : []).filter((item) => so_editing || (has(item?.question) && has(item?.answer))));
 </script>
 
+<!-- With no question left a visitor sees no section at all; the editor keeps it, so it can be filled in. -->
+{#if shown.length || so_editing}
 <section
 	class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -45,9 +50,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
+		{#if shown.length}
 			<div class={['faq__list', so_o?.list]}>
-				{#each items as item (item.id)}
+				{#each shown as item (item.id)}
 					<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
 						<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
 							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
@@ -61,6 +66,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.faq {
@@ -124,9 +130,10 @@
 	.faq__lead {
 		margin: var(--so-space-sm) 0 0;
 		max-inline-size: 26em;
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
 		color: var(--faq-quiet);
 	}
 
@@ -201,22 +208,24 @@
 
 	/*
 	 * The Container's split: how many of twelve columns the heading takes beside the questions. Side by side from
-	 * tablet up, each its share of what the gap leaves; stacked below.
+	 * tablet up, the heading exactly that many columns of the site grid (and the gutters between them), so the
+	 * questions start on the same line as a form's or a contact list's beside it; stacked below.
 	 */
 	:where(.faq__inner) {
 		--faq-split: 4;
+		--faq-gutter: var(--so-grid-gutter, var(--so-space-lg));
 	}
 	@media (min-width: 768px) {
 		.faq__inner {
 			display: flex;
-			column-gap: var(--so-space-2xl);
+			column-gap: var(--faq-gutter);
 		}
 		:where(.faq__inner > .faq__intro) {
-			flex: var(--faq-split) 1 0;
+			flex: 0 0 calc((100% - 11 * var(--faq-gutter)) * var(--faq-split) / 12 + (var(--faq-split) - 1) * var(--faq-gutter));
 			min-width: 0;
 		}
 		:where(.faq__inner > .faq__list) {
-			flex: calc(12 - var(--faq-split)) 1 0;
+			flex: 1 1 0;
 			min-width: 0;
 		}
 	}

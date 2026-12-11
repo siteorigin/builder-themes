@@ -176,8 +176,9 @@
 		.gallery__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		/* Two pictures share the row in halves rather than leaving a third of it empty. */
-		.gallery__grid:where(:has(> :nth-child(2):last-child)) {
+		/* Two pictures share the row in halves rather than leaving a third of it empty, and four stand in two pairs
+		   rather than three and one alone. */
+		.gallery__grid:where(:has(> :nth-child(2):last-child), :has(> :nth-child(4):last-child)) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}

@@ -126,19 +126,11 @@
 		padding-block: var(--so-space-section);
 	}
 
-	/* The section head: a masthead rule (heavy over fine), then eyebrow, heading and lead. */
+	/* The section head: eyebrow, heading and lead, unruled (the masthead rule is kept for a page's key heads). */
 	.tabs__intro {
 		display: grid;
 		gap: var(--so-space-xs);
 		margin-block-end: var(--so-space-2xl);
-	}
-	.tabs__intro::before {
-		content: '';
-		display: block;
-		block-size: 6px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.tabs__eyebrow {
 		margin: 0;

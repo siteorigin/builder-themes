@@ -52,7 +52,7 @@ const VARIATIONS: StyleVariation[] = [
       // so the page's last action sits in a panel rather than a hole.
       'color.inverse': '#452F24',
       'color.on-inverse': '#F3E6D3',
-      'color.border': '#4A362B',
+      'color.border': '#5A4437',
       'color.focus': '#8FB4FF',
       'color.error': '#FF9C8F',
       'color.olive': '#B8C48E',

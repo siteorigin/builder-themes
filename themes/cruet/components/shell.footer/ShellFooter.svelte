@@ -74,7 +74,7 @@
 	const count = $derived(Math.max(1, columns.length + (contactShown ? 1 : 0)));
 </script>
 
-<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore style:--footer-count={count}>
+<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore style:--footer-count={count} style:--footer-tablet-count={Math.min(count, 3)}>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__columns', so_o?.columns]}>
 			<div class="footer__about">
@@ -239,7 +239,8 @@
 		justify-content: center;
 		inline-size: 44px;
 		block-size: 44px;
-		border: 1px solid var(--footer-edge);
+		/* A control's edge, so it clears 3:1 on the footer's ground where the dividers stay quiet. */
+		border: 1px solid color-mix(in srgb, currentColor 62%, transparent);
 		border-radius: var(--so-radius-sm);
 		color: inherit;
 		text-decoration: none;
@@ -272,6 +273,8 @@
 		align-items: center;
 		min-width: 44px;
 		min-height: 44px;
+		/* Room above and below a title long enough to wrap; a one-line link is still centred in its 44 px. */
+		padding-block: var(--so-space-2xs);
 		color: inherit;
 	}
 	:where(.footer__contact) :global(.footer__link) {
@@ -280,7 +283,6 @@
 	}
 	:where(.footer__contact) :global(a.footer__link) {
 		min-height: 44px;
-		padding-block: 0;
 	}
 
 	/* The small print: the copyright and the policy links on one row, under a dotted hairline. */
@@ -355,9 +357,10 @@
 		}
 	}
 
+	/* Tablet: the about block across the top, then one track per column (three at most), so none stands empty. */
 	@media (min-width: 768px) {
 		.footer__columns {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(var(--footer-tablet-count, 3), minmax(0, 1fr));
 		}
 		.footer__column--contact {
 			grid-column: auto;

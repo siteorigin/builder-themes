@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Testimonials, as Cruet's guest book: a masthead-ruled introduction over one paper panel of notes. The notes are
+	 * Testimonials, as Cruet's guest book: an introduction over one paper panel of notes. The notes are
 	 * set at an ordinary reading size (never a pull-quote), each under a short olive tick, and are divided from one
 	 * another by dotted hairlines, so the whole reads as one ruled page rather than a row of cards. A note set large
 	 * takes two columns and the next size of type. Name, role and where the note was given follow it, with a small
@@ -32,7 +32,7 @@
 </script>
 
 <!-- With no quote filled in, a visitor sees no band at all; the editor keeps it to fill in. -->
-{#if hasIntro || shown.length || so_editing}
+{#if shown.length || so_editing}
 <section class={['testimonials', 'so-section', `testimonials--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['testimonials__inner', so_o?.container]}>
 		{#if hasIntro}
@@ -106,19 +106,11 @@
 		padding-inline: var(--so-container-gutter);
 	}
 
-	/* The introduction: the masthead rule (a heavy line over a hairline), then the heading. */
+	/* The introduction, unruled: the masthead rule is kept for a page's key heads. */
 	.testimonials__intro {
 		display: grid;
 		gap: var(--so-space-xs);
 		margin-block-end: var(--so-space-2xl);
-	}
-	.testimonials__intro::before {
-		content: '';
-		display: block;
-		block-size: 6px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.testimonials__eyebrow {
 		font-family: var(--so-text-eyebrow-family);

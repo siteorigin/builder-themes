@@ -54,8 +54,8 @@
 	const count = $derived([showWhere, showWhen, showNext].filter(Boolean).length);
 </script>
 
-<!-- With nothing filled in, a visitor sees no band at all; the editor keeps it to fill in. -->
-{#if has(eyebrow) || has(heading) || count || so_editing}
+<!-- With no column filled in, a visitor sees no band at all; the editor keeps it to fill in. -->
+{#if count || so_editing}
 <section class={['visit', 'so-section', `visit--tone-${variant_tone}`, `visit--layout-${variant_layout}`, `visit--cols-${count}`, so_o?.root, className]} id={so_id}>
 	<div class={['visit__container', so_o?.container]}>
 		{#if has(eyebrow) || has(heading)}
@@ -305,6 +305,11 @@
 		:where(.visit--cols-3) .visit__when {
 			grid-column: 2;
 			grid-row: 1 / span 2;
+		}
+		/* The start column keeps the same gutter from the dotted rule as the hours take after it. */
+		:where(.visit--cols-3) :is(.visit__where, .visit__next),
+		:where(.visit--cols-2) .visit__col:where(:first-child) {
+			padding-inline-end: var(--so-space-lg);
 		}
 		:where(.visit--cols-3) .visit__when,
 		:where(.visit--cols-2) .visit__col:where(:last-child) {

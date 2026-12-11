@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Embed, a booking card on a paper mat: a masthead-ruled introduction, then content from another site (a reservation
+	 * Embed, a booking card on a paper mat: an introduction, then content from another site (a reservation
 	 * calendar, an audio player, a newsletter form) in the site's runtime frame, set in the same 1px-edged margin as
 	 * Cruet's pictures. The frame's own text-first Show button and "Open on the site" link are kept as the runtime draws them.
 	 *
@@ -80,19 +80,11 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	/* The masthead rule: a 2px ink line over a hairline, like the head of a printed menu. */
+	/* The introduction, unruled: the masthead rule is kept for a page's key heads. */
 	.embed-section__intro {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
-	}
-	.embed-section__intro::before {
-		content: '';
-		display: block;
-		block-size: 6px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.embed-section__eyebrow {
 		color: var(--so-surface-ink, var(--so-color-brand));

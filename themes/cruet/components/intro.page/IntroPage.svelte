@@ -85,22 +85,23 @@
 </section>
 
 <style>
-	/* Each tone paints its ground and the ink of the title rule: the text's own colour, or the ground's text on dark. */
+	/* Each tone paints its ground and the ink of the title rule: the text's own colour, or the ground's text on dark, its
+	   hairline the same ink at 40% (the share the other masthead rules take), so it holds on the tan band too. */
 	:where(.intro--tone-default) {
 		--intro-ink: var(--so-color-text);
-		--intro-edge: var(--so-color-border);
+		--intro-edge: color-mix(in srgb, var(--so-color-text) 40%, transparent);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.intro--tone-muted) {
 		--intro-ink: var(--so-color-text);
-		--intro-edge: var(--so-color-border);
+		--intro-edge: color-mix(in srgb, var(--so-color-text) 40%, transparent);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
 	:where(.intro--tone-inverse) {
 		--intro-ink: var(--so-color-on-inverse);
-		--intro-edge: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+		--intro-edge: color-mix(in srgb, var(--so-color-on-inverse) 40%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}

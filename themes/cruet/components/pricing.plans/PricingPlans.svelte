@@ -20,6 +20,7 @@
 		so_text,
 		so_oi,
 		so_o = undefined,
+		so_editing = false,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -34,11 +35,15 @@
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+	/** A visitor sees the plans with a name or a price; the editor keeps every one to fill in. */
+	const shown = $derived((Array.isArray(plans) ? plans : []).filter((plan) => so_editing || has(plan?.name) || has(plan?.price)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+<!-- With no plan filled in, a visitor sees no band at all; the editor keeps it to fill in. -->
+{#if shown.length || so_editing}
 <section
 	class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -53,12 +58,12 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['pricing__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(plans)}
+		{#if shown.length}
 			<ul class={['pricing__plans', so_o?.grid]}>
-				{#each plans as plan (plan.id)}
+				{#each shown as plan (plan.id)}
 					{@const featured = has(plan.badge)}
 					<li class={['pricing__plan', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
+						{#if has(plan.name) || so_editing}<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>{/if}
 						{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
 						{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{@render prose(plan.description)}</p>{/if}
 						<p class="pricing__price-row">
@@ -77,6 +82,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.pricing {

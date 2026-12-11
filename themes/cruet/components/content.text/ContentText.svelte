@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Text section, Cruet's way: a printed column. The head (eyebrow and heading) sits in a rail under a masthead rule, the
+	 * Text section, Cruet's way: a printed column. The head (eyebrow and heading) sits in a rail, the
 	 * text beside it in a reading column on a dotted rule, its first paragraph set as a standfirst. The stacked layout
 	 * puts the head above a single column. The move: the ruled rail and the standfirst.
 	 */
@@ -62,19 +62,11 @@
 		padding-block: var(--so-space-section);
 	}
 
-	/* The head: a masthead rule (heavy over fine), then eyebrow and heading. */
+	/* The head: eyebrow and heading, unruled (the masthead rule is kept for a page's key heads). */
 	.text__intro {
 		display: grid;
 		gap: var(--so-space-xs);
 		align-content: start;
-	}
-	.text__intro::before {
-		content: '';
-		display: block;
-		block-size: 6px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.text__eyebrow {
 		margin: 0;

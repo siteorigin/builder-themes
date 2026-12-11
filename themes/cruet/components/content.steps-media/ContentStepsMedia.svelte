@@ -7,6 +7,9 @@
 	 * One step is open at a time, the first until the visitor chooses another: its title is a button that opens its
 	 * description and shows its picture. The closed ones take so-state-off rather than leaving the page, so they still
 	 * print and still show without scripts.
+	 *
+	 * A step without a picture keeps the mat's shape as plain paper with a printer's ornament; with no picture in any
+	 * step the mat is left out and the steps read alone at a reading measure.
 	 */
 	import { activeItem, has, itemKey } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -23,6 +26,7 @@
 		so_text,
 		so_oi,
 		so_o = undefined,
+		so_editing = false,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -38,8 +42,13 @@
 
 	const detailsId = (step) => `${uid}-details-${itemKey(step.id)}`;
 	const pictureId = (step) => `${uid}-picture-${itemKey(step.id)}`;
+	/**
+	 * With no picture in any step a visitor sees the steps alone, at a reading measure, and no empty mat; the editor
+	 * keeps the mat to fill in.
+	 */
+	const stage = $derived(so_editing || (Array.isArray(steps) && steps.some((step) => has(step?.image))));
 	/** What a step's button opens: its description, when it has one, and its picture. */
-	const controls = (step) => [has(step.description) && detailsId(step), pictureId(step)].filter(Boolean).join(' ');
+	const controls = (step) => [has(step.description) && detailsId(step), stage && pictureId(step)].filter(Boolean).join(' ');
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -51,7 +60,12 @@
 	<div class={['tour__stage', so_o?.stage]}>
 		{#each steps as step (step.id)}
 			<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
-				<SoImage image={step.image} sizes="auto, 100vw" class={['tour__picture', so_o?.picture]} />
+				{#if has(step.image) || so_editing}
+					<SoImage image={step.image} sizes="auto, 100vw" class={['tour__picture', so_o?.picture]} />
+				{:else}
+					<!-- A step without a picture among pictured ones keeps the mat's shape: plain paper with a printer's ornament. -->
+					<span class="tour__blank" aria-hidden="true"><span class="tour__ornament"></span></span>
+				{/if}
 			</figure>
 		{/each}
 	</div>
@@ -72,8 +86,8 @@
 			</div>
 		{/if}
 		{#if has(steps)}
-			<div class={['tour__layout', so_o?.layout]}>
-				{#if variant_layout === 'media-first'}{@render pictures()}{/if}
+			<div class={['tour__layout', !stage && 'tour__layout--bare', so_o?.layout]}>
+				{#if stage && variant_layout === 'media-first'}{@render pictures()}{/if}
 				<ol class={['tour__steps', so_o?.list]}>
 					{#each steps as step (step.id)}
 						<li class={['tour__step', so_o?.step, so_oi?.[step.id]?.step]}>
@@ -96,7 +110,7 @@
 						</li>
 					{/each}
 				</ol>
-				{#if variant_layout !== 'media-first'}{@render pictures()}{/if}
+				{#if stage && variant_layout !== 'media-first'}{@render pictures()}{/if}
 			</div>
 		{/if}
 	</div>
@@ -120,19 +134,11 @@
 		padding-block: var(--so-space-section);
 	}
 
-	/* The section head: a masthead rule (heavy over fine), then eyebrow, heading and lead. */
+	/* The section head: eyebrow, heading and lead, unruled (the masthead rule is kept for a page's key heads). */
 	.tour__intro {
 		display: grid;
 		gap: var(--so-space-xs);
 		margin-block-end: var(--so-space-2xl);
-	}
-	.tour__intro::before {
-		content: '';
-		display: block;
-		block-size: 6px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.tour__eyebrow {
 		margin: 0;
@@ -300,5 +306,38 @@
 	}
 	:where(.tour__figure) :global(.tour__picture:where(.so-img--placeholder) svg) {
 		opacity: 0.55;
+	}
+	.tour__blank {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 4 / 3;
+		background: var(--so-color-background);
+	}
+	:where(.tour--tone-inverse) .tour__blank {
+		background: none;
+	}
+	.tour__ornament {
+		position: relative;
+		inline-size: min(6rem, 50%);
+		block-size: var(--so-space-sm);
+		border-block: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+	}
+	.tour__ornament::before {
+		content: '';
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline: 0;
+		inline-size: 7px;
+		block-size: 7px;
+		margin-inline: auto;
+		transform: translateY(-50%) rotate(45deg);
+		background: var(--so-color-olive, var(--so-color-muted));
+	}
+	:where(.tour--tone-inverse) .tour__ornament::before {
+		background: var(--so-color-accent);
+	}
+	/* No pictures at all: the steps alone, at a reading measure. */
+	.tour__layout--bare > :where(.tour__steps) {
+		max-inline-size: 44rem;
 	}
 </style>

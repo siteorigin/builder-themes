@@ -19,6 +19,7 @@
 		so_text,
 		so_oi,
 		so_o = undefined,
+		so_editing = false,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -62,7 +63,7 @@
 									<span class="steps__numeral">{i + 1}</span>
 								</span>
 								<span class="steps__rail" aria-hidden="true"></span>
-								<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
+								{#if has(step.title) || so_editing}<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>{/if}
 								{#if has(step.description)}
 									<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
 								{/if}
@@ -218,6 +219,10 @@
 			grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
 			column-gap: var(--so-space-xl);
 			row-gap: var(--so-space-2xl);
+		}
+		/* Three steps, the commonest count, keep one row rather than leaving the third alone under the first. */
+		.steps__list:where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 		.steps__step {
 			grid-template-columns: auto minmax(0, 1fr);

@@ -663,9 +663,8 @@
 		gap: var(--so-space-lg);
 		margin-block-start: var(--so-space-2xl);
 		padding-block-start: var(--so-space-sm);
-		/* The masthead rule: a heavy line over a light one, over the first field. */
-		border-block-start: 2px solid currentColor;
-		background: linear-gradient(var(--form-rule), var(--form-rule)) 0 3px / 100% 1px no-repeat;
+		/* One ink hairline over the first field (the masthead rule is kept for a page's key heads). */
+		border-block-start: 1px solid currentColor;
 	}
 	.so-form__form:where(.so-form__inner--bare > *) {
 		margin-block-start: 0;
@@ -677,18 +676,19 @@
 			column-gap: var(--so-grid-gutter, var(--so-space-lg));
 			align-items: start;
 		}
+		/* The rail every Cruet section shares beside a list: a third for the words, the rest for the form. */
 		.so-form__eyebrow,
 		.so-form__heading,
 		.so-form__lead {
-			grid-column: 1 / span 5;
+			grid-column: 1 / span 4;
 		}
 		.so-form__form {
-			grid-column: 6 / -1;
+			grid-column: 5 / -1;
 			grid-row: 1 / span 4;
 			margin-block-start: 0;
 		}
 		.so-form__messages {
-			grid-column: 6 / -1;
+			grid-column: 5 / -1;
 		}
 		.so-form__form:where(.so-form__inner--bare > *),
 		.so-form__messages:where(.so-form__inner--bare > *) {
@@ -838,17 +838,22 @@
 	.so-form__label:where(.so-form__choices > *) {
 		margin-block-end: var(--so-space-xs);
 	}
+	/*
+	 * A one-line choice centres in its 44 px row; a choice long enough to wrap keeps its box on its first line, with
+	 * the same space above and below it, so two wrapped choices never touch.
+	 */
 	.so-form__option {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: var(--so-space-sm);
 		min-block-size: 44px;
+		padding-block: max(0px, calc((44px - 1lh) / 2));
 	}
 	.so-form__toggle {
 		flex: none;
 		inline-size: 1.25rem;
 		block-size: 1.25rem;
-		margin: 0;
+		margin: max(0px, calc((1lh - 1.25rem) / 2)) 0 0;
 		accent-color: var(--so-color-brand);
 	}
 	:where(.so-form--tone-inverse) .so-form__toggle {
@@ -903,7 +908,7 @@
 	/* From desktop it closes the rail, under the introduction, beside the first questions. */
 	@media (min-width: 1024px) {
 		:where(.so-form__inner:not(.so-form__inner--bare):has(.so-form__status--setup:not(:empty))) > .so-form__messages {
-			grid-column: 1 / span 5;
+			grid-column: 1 / span 4;
 		}
 	}
 	.so-form__status {

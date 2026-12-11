@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Hours and facts as a printed list: a heading over a short masthead rule, then a description list whose rows sit on
+	 * Hours and facts as a printed list: a heading, then a description list hung from one ink hairline whose rows sit on
 	 * dotted hairlines, each a small label and its value in tabular figures. A value links somewhere when it has a link and
 	 * shows a dash when it is empty; "Closed" is simply a value. Labels sit beside the values, above them, or the pairs
 	 * run in a grid. By default it is set straight on the page, as the menu and the visiting facts are; the soft and dark
@@ -93,18 +93,10 @@
 		letter-spacing: var(--so-text-menu-category-tracking, var(--so-text-h3-tracking));
 		text-wrap: balance;
 	}
-	/* The short masthead rule under the heading, like the one under a menu category. */
-	.facts__heading::after {
-		content: '';
-		display: block;
-		inline-size: var(--so-space-2xl);
-		block-size: 6px;
-		margin-block-start: var(--so-space-sm);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid currentColor;
-	}
+	/* The list hangs from one ink hairline, as a FAQ's questions, a form and a contact list do. */
 	.facts__list {
 		margin: 0;
+		border-block-start: 1px solid currentColor;
 	}
 	.facts__row {
 		display: grid;
@@ -149,19 +141,25 @@
 			align-items: baseline;
 		}
 	}
-	/* A wide column: the heading in a rail of a third, the list beside it, both hung from the same top line. */
+	/* A wide column: the heading in a rail of four of the site grid's twelve columns, the list in the other eight, as
+	   a FAQ, a form and a contact list beside it. */
 	@container (min-width: 48rem) {
 		.facts__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-			column-gap: var(--so-grid-gutter, var(--so-space-xl));
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter, var(--so-space-lg));
 			align-items: start;
 		}
 		:where(.facts__inner) .facts__heading {
+			grid-column: 1 / span 4;
 			margin-block-end: 0;
 		}
-		:where(.facts__inner) .facts__row:where(:first-child) {
-			padding-block-start: 0;
+		:where(.facts__inner) .facts__list {
+			grid-column: 5 / -1;
+		}
+		/* With no heading the list takes the whole width. */
+		:where(.facts__inner:not(:has(> .facts__heading))) .facts__list {
+			grid-column: 1 / -1;
 		}
 	}
 	/* A grid of pairs: each fact its own small cell, label over value. */

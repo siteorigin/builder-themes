@@ -65,6 +65,8 @@
 	/** A value's words, a number a collection's field gives among them. */
 	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
 	/** An item's badges, each of the words between its commas (Arabic, Chinese and Japanese ones too). */
+	/** A price in words rather than figures ("Market price"), or a long one, goes under the name on a phone. */
+	const worded = (price) => has(price) && (String(price).trim().length > 12 || !/\p{N}/u.test(String(price)));
 	const badges = (tags) => words(tags).split(/[,،，、]/).map(words).filter(Boolean);
 	/**
 	 * The items by category, each category once, in the order the items first name it and spelt as it is there ("Mains"
@@ -157,7 +159,7 @@
 								{#each group.items as item (item.id)}
 									<li class={['menu__item', so_o?.item]}>
 										<!-- The name and its price, read as one pair before anything else about the dish; its badges under the name. -->
-										<div class={['menu__line', has(item.price) && 'menu__line--priced', has(item.price) && String(item.price).trim().length > 12 && 'menu__line--worded']}>
+										<div class={['menu__line', has(item.price) && 'menu__line--priced', worded(item.price) && 'menu__line--worded']}>
 											{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
 											<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
 											{#if has(item.price)}<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>{/if}

@@ -125,19 +125,11 @@
 		padding-inline: var(--so-container-gutter);
 	}
 
-	/* The masthead: two rules over the heading, then the heading and its note. */
+	/* The head: the heading and its note, unruled (the masthead rule is kept for a page's key heads). */
 	.page-list__intro {
 		display: grid;
 		row-gap: var(--so-space-xs);
 		margin-block-end: var(--so-space-2xl);
-	}
-	.page-list__intro::before {
-		content: '';
-		display: block;
-		block-size: 6px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.page-list__eyebrow {
 		margin: 0;
@@ -173,12 +165,9 @@
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-grid-gutter);
 		}
-		.page-list__intro::before {
-			grid-column: 1 / -1;
-		}
 		.page-list__lead {
 			grid-column: 2;
-			grid-row: 2 / span 2;
+			grid-row: 1 / span 2;
 			align-self: end;
 			margin-block-start: 0;
 		}

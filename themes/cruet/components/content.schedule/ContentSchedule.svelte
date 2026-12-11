@@ -92,7 +92,8 @@
 				{#if has(lead) || linked}
 					<div class="schedule__aside">
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['schedule__lead', so_o?.lead]}>{lead}</p>{/if}
-						{#if linked}<SoLink data-so-text={so_text?.('linkLabel')} link={link} appearance="text" class="schedule__link">{linkLabel}</SoLink>{/if}
+						<!-- In the masthead the week is the page's opening, so its link is the page's one filled action; elsewhere a text link. -->
+						{#if linked}<SoLink data-so-text={so_text?.('linkLabel')} link={link} appearance={variant_layout === 'masthead' ? 'primary' : 'text'} class="schedule__link">{linkLabel}</SoLink>{/if}
 					</div>
 				{/if}
 			</div>
@@ -224,7 +225,12 @@
 	:where(.schedule__aside) :global(.schedule__link) {
 		min-block-size: 44px;
 		margin-block-start: var(--so-space-xs);
+	}
+	:where(.schedule--layout-default .schedule__aside) :global(.schedule__link) {
 		padding-inline: 0;
+	}
+	:where(.schedule--layout-masthead .schedule__aside) :global(.schedule__link) {
+		margin-block-start: var(--so-space-md);
 	}
 
 	.schedule__body {
@@ -272,16 +278,6 @@
 		font-weight: var(--so-text-menu-category-weight, var(--so-text-h3-weight));
 		letter-spacing: var(--so-text-menu-category-tracking, var(--so-text-h3-tracking));
 		text-wrap: balance;
-	}
-	/* The short masthead rule under a date, like the one under a menu category. */
-	:where(.schedule--layout-default) .schedule__day-heading::after {
-		content: '';
-		display: block;
-		inline-size: var(--so-space-2xl);
-		block-size: 6px;
-		margin-block-start: var(--so-space-sm);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid currentColor;
 	}
 	.schedule__items {
 		display: grid;
@@ -448,6 +444,10 @@
 		:where(.schedule--layout-default) .schedule__what {
 			grid-column: 2;
 		}
+		/* A row with no time (a closed day, an all-day note) starts at the row's edge, not after an empty time track. */
+		:where(.schedule--layout-default .schedule__item:not(:has(> .schedule__time))) .schedule__what {
+			grid-column: 1 / span 2;
+		}
 		:where(.schedule--layout-default) .schedule__where {
 			grid-column: 3;
 			margin-block-start: 0;
@@ -570,6 +570,17 @@
 		margin-block-start: var(--so-space-lg);
 	}
 
+	/* On a phone the week's one filled action spans the column, as Cruet's heroes set their actions. */
+	@container (max-width: 39.99rem) {
+		:where(.schedule--layout-masthead) .schedule__aside {
+			justify-items: stretch;
+		}
+		:where(.schedule--layout-masthead .schedule__aside) :global(.schedule__link) {
+			inline-size: 100%;
+			justify-content: center;
+		}
+	}
+
 	/* Wide: the heading at the start and its supporting text beside it, over one line of the timetable per day. */
 	@container (min-width: 48rem) {
 		:where(.schedule--layout-masthead) .schedule__intro {
@@ -592,6 +603,10 @@
 			font-size: var(--so-text-body-size);
 			line-height: var(--so-text-body-line-height);
 		}
+	}
+	/* From a tablet's box (the section's padding leaves a 768 px screen about 44rem) each stop takes one line: its time,
+	   its name and its street, so the week reads across rather than as a phone's stacked rows. */
+	@container (min-width: 40rem) {
 		/* The day's track holds the longest weekday whole at the display size, with room for a wider fallback face or
 		   larger text, so Wednesday never breaks mid-word. */
 		:where(.schedule--layout-masthead) .schedule__day {
@@ -615,6 +630,9 @@
 			display: grid;
 			grid-column: 2;
 			grid-row: 1;
+		}
+		:where(.schedule--layout-masthead .schedule__item:not(:has(> .schedule__time))) .schedule__what {
+			grid-column: 1 / span 2;
 		}
 		:where(.schedule--layout-masthead) .schedule__details {
 			margin-block-start: 0;

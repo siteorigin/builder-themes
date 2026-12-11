@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Featured post, as the front-page note of a menu: the masthead rule over the section, then one entry of a collection
+	 * Featured post, as the front-page note of a menu: one entry of a collection
 	 * shown on its own, its picture on a paper mat (3:2) beside or above the text, and the text set as a short article
 	 * (category in small capitals, the title as the link in the display face, a date in tabular figures with the author,
 	 * the excerpt). With no featured picture the text stands alone on the same ruled ground.
@@ -84,20 +84,12 @@
 	.featured-post {
 		padding-block: var(--so-space-section);
 	}
-	/* The masthead rule over the section: a heavy line over a hairline. */
+	/* The section's column, unruled: the masthead rule is kept for a page's key heads. */
 	.featured-post__inner {
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
-	}
-	.featured-post__inner::before {
-		content: '';
-		display: block;
-		block-size: 6px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.featured-post__eyebrow {
 		font-family: var(--so-text-eyebrow-family);

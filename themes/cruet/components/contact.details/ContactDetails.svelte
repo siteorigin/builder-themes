@@ -1,9 +1,9 @@
 <script>
 	/**
 	 * Ways to reach us, set as a plain list. The heading, a line of copy and the one action sit in a rail at the start;
-	 * beside it the list hangs from a masthead rule, each way (address, hours, phone, email) a row on a dotted hairline
+	 * beside it the list hangs from one ink hairline, each way (address, hours, phone, email) a row on a dotted hairline
 	 * with a small label over the value, set in the menu's display face so it scans like a line of the menu. A value
-	 * that is a link (a phone number, an email address, a map) takes the brand colour; one that is not stays ink.
+	 * that is a link (a phone number, an email address, a map) takes the brand colour and an underline; one that is not stays ink.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -108,11 +108,12 @@
 			column-gap: var(--so-grid-gutter, var(--so-space-lg));
 			align-items: start;
 		}
+		/* The rail every Cruet section shares beside a list: a third for the words, the rest for the list. */
 		.contact__content {
-			grid-column: 1 / span 5;
+			grid-column: 1 / span 4;
 		}
 		.contact__list {
-			grid-column: 6 / -1;
+			grid-column: 5 / -1;
 		}
 	}
 	.contact__content {
@@ -154,16 +155,15 @@
 		color: var(--contact-quiet);
 	}
 
-	/* The list: hung from a masthead rule, a row for each way to reach us. */
+	/* The list: hung from one ink hairline (the masthead rule is kept for a page's key heads), a row for each way to reach us. */
 	.contact__list {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
 		list-style: none;
 		margin: 0;
-		padding: var(--so-space-sm) 0 0;
-		border-block-start: 2px solid currentColor;
-		background: linear-gradient(var(--contact-rule), var(--contact-rule)) 0 3px / 100% 1px no-repeat;
+		padding: 0;
+		border-block-start: 1px solid currentColor;
 	}
 	.contact__method {
 		display: grid;
@@ -196,18 +196,35 @@
 	:where(.contact__method) :global(.contact__value) {
 		grid-column: 2;
 		display: block;
-		min-block-size: 44px;
-		/* The value starts right under its label whatever its length: the 44 px target's spare height falls below. */
-		align-content: start;
 		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
 		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
 		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
 		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
 		font-variant-numeric: lining-nums;
 	}
-	/* A value that goes somewhere is a link in the brand colour; one that does not stays ink. */
+	/*
+	 * A value that goes somewhere is a link: the brand colour and the family's resting underline, so a phone or an
+	 * email reads as one to tap beside a value that stays ink, by more than its colour.
+	 */
 	:where(.contact__method) :global(:where(a).contact__value) {
 		color: var(--contact-link);
+		text-decoration: underline;
+		text-decoration-thickness: max(1px, 0.0625em);
+		text-underline-offset: 0.2em;
+		text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+		transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	@media (hover: hover) {
+		:where(.contact__method) :global(:where(a).contact__value:where(:hover)) {
+			text-decoration-color: currentColor;
+		}
+	}
+	/* On a phone a linked value's 44 px target reaches into the row's padding above and below it, so a one-line row
+	   keeps even space over its label and under its value. */
+	:where(.contact__method) :global(:where(a).contact__value) {
+		--contact-target-pad: max(0px, calc((44px - 1lh) / 2));
+		padding-block: var(--contact-target-pad);
+		margin-block: calc(-1 * var(--contact-target-pad));
 	}
 	@media (min-width: 768px) {
 		.contact__method {
@@ -220,8 +237,15 @@
 		.contact__label {
 			grid-column: 2;
 		}
+		/* Beside its label the value centres in its 44 px target, on the label's line. */
 		:where(.contact__method) :global(.contact__value) {
 			grid-column: 3;
+			min-block-size: 44px;
+			align-content: center;
+		}
+		:where(.contact__method) :global(:where(a).contact__value) {
+			padding-block: 0;
+			margin-block: 0;
 		}
 	}
 </style>

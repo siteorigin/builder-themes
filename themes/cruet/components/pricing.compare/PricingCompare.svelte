@@ -32,6 +32,7 @@
 		so_text,
 		so_oi,
 		so_o = undefined,
+		so_editing = false,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -41,8 +42,8 @@
 	/** The plans compared, each with the key its features' values go by (`one`, and `oneNote` for its note). */
 	const plans = $derived(
 		[
-			{ ...planOne, key: 'one' },
-			{ ...planTwo, key: 'two' },
+			(so_editing || has(planOne?.name)) && { ...planOne, key: 'one' },
+			(so_editing || has(planTwo?.name)) && { ...planTwo, key: 'two' },
 			has(planThree?.name) && { ...planThree, key: 'three' },
 			has(planFour?.name) && { ...planFour, key: 'four' }
 		].filter(Boolean)
@@ -52,6 +53,8 @@
 	const uid = $props.id();
 </script>
 
+<!-- With no package named, a visitor sees no band at all; the editor keeps it to fill in. -->
+{#if plans.length || so_editing}
 <section
 	class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--highlight-${variant_highlight}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -159,6 +162,7 @@
 		{#if has(note)}<p data-so-text={so_text?.('note')} class={['compare__note', so_o?.note]}>{note}</p>{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.compare {
@@ -291,11 +295,13 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--compare-label);
-		white-space: nowrap;
 	}
+	/* The mark sits on the label's first line, so a label that wraps in a narrow column keeps it there. */
 	.compare__flag::before {
 		content: '';
 		flex: none;
+		align-self: flex-start;
+		margin-block-start: calc(0.5lh - 2.5px);
 		inline-size: 5px;
 		block-size: 5px;
 		background-color: var(--compare-mark);

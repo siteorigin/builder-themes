@@ -25,6 +25,7 @@
 		so_text,
 		so_oi,
 		so_o = undefined,
+		so_editing = false,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -43,6 +44,8 @@
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** A visitor sees the plans with a name or a price; the editor keeps every one to fill in. */
+	const shown = $derived((Array.isArray(plans) ? plans : []).filter((plan) => so_editing || has(plan?.name) || has(plan?.monthlyPrice) || has(plan?.annualPrice)));
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -56,6 +59,8 @@
 	{/if}
 {/snippet}
 
+<!-- With no plan filled in, a visitor sees no band at all; the editor keeps it to fill in. -->
+{#if shown.length || so_editing}
 <section
 	class={['billing', 'so-section', `billing--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -70,7 +75,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['billing__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class={['billing__switch', 'so-choice-group', so_o?.switch]} hidden={!has(plans)} role="group" aria-label={has(switchLabel) ? switchLabel : 'Billing period'}>
+		<div class={['billing__switch', 'so-choice-group', so_o?.switch]} hidden={!shown.length} role="group" aria-label={has(switchLabel) ? switchLabel : 'Billing period'}>
 			<SoLink
 				data-so-text={so_text?.('monthlyLabel')}
 				link={null}
@@ -90,12 +95,12 @@
 				class={['billing__option', so_o?.option]}>{has(annualLabel) ? annualLabel : 'Annual'}</SoLink
 			>
 		</div>
-		{#if has(plans)}
+		{#if shown.length}
 			<ul class={['billing__plans', so_o?.grid]}>
-				{#each plans as plan (plan.id)}
+				{#each shown as plan (plan.id)}
 					{@const featured = has(plan.badge)}
 					<li class={['billing__plan', featured && 'billing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</svelte:element>
+						{#if has(plan.name) || so_editing}<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</svelte:element>{/if}
 						{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="billing__badge">{plan.badge}</p>{/if}
 						{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="billing__description">{@render prose(plan.description)}</p>{/if}
 						{@render price('monthly', plan.monthlyPrice, plan.monthlyNote)}
@@ -110,6 +115,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.billing {

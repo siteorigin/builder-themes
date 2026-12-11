@@ -19,13 +19,18 @@
 		so_text,
 		so_oi,
 		so_o = undefined,
+		so_editing = false,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	/** A visitor sees the figures that have a value or a label; the editor keeps every row to fill in. */
+	const shown = $derived((Array.isArray(items) ? items : []).filter((item) => so_editing || has(item?.value) || has(item?.label)));
 </script>
 
+<!-- With no figure filled in, a visitor sees no band at all; the editor keeps it to fill in. -->
+{#if shown.length || so_editing}
 <section
 	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -40,11 +45,11 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['stats__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items) || has(note)}
+		{#if shown.length || has(note)}
 			<div class={['stats__body', so_o?.body]}>
-				{#if has(items)}
+				{#if shown.length}
 					<dl class={['stats__grid', so_o?.grid]}>
-						{#each items as item (item.id)}
+						{#each shown as item (item.id)}
 							<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
 								<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
 								<dd class="stats__amount">
@@ -61,6 +66,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	:where(.stats--tone-default) {
@@ -80,20 +86,12 @@
 		padding-block: var(--so-space-section);
 	}
 
-	/* The section head: a masthead rule (heavy over fine), then eyebrow, heading and lead. */
+	/* The section head: eyebrow, heading and lead, unruled (the masthead rule is kept for a page's key heads). */
 	.stats__intro {
 		display: grid;
 		gap: var(--so-space-xs);
 		align-content: start;
 		margin-block-end: var(--so-space-2xl);
-	}
-	.stats__intro::before {
-		content: '';
-		display: block;
-		block-size: 6px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.stats__eyebrow {
 		margin: 0;

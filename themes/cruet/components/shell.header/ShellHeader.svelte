@@ -5,7 +5,8 @@
 	 * the one above in the submenu of the nearest top-level link, and one rust action), an optional link to the site's
 	 * search page and, below desktop, the menu button that opens the navigation as a list of menu rows. The button is
 	 * three rules with its name for screen readers (the site's Menu wording): on a food site the word Menu is the food's
-	 * page, so a worded button would read as a way to the dishes. The masthead rule
+	 * page, so a worded button would read as a way to the dishes. Between a phone's width and desktop the action also
+	 * stands in the bar beside the button, so the sticky header keeps it one tap away. The masthead rule
 	 * (a heavy ink line over a hairline) runs beneath the whole header.
 	 *
 	 * It keeps the behaviour the Builder and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
@@ -438,7 +439,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', !groups.length && 'so-header--action-only', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<p class={['so-header__notice', noticeLinked && 'so-header__notice--linked']}>
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
@@ -462,6 +463,21 @@
 			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
 				<span lang={textLang('searchLink')}>{text().searchLink}</span>
 			</a>
+		{/if}
+		{#if ctaShown}
+			<!--
+				The action again, in the bar itself, for a tablet's width: the sticky header keeps it one tap away while the
+				links fold into the menu. It shows only between a phone's width and desktop, where the menu's own copy hides,
+				so a visitor never meets it twice; the words are edited on the menu's copy.
+			-->
+			<SoLink
+				link={ctaLink}
+				appearance={ctaStyle === 'secondary' || ctaCurrent ? 'secondary' : 'primary'}
+				aria-current={ctaCurrent ? 'page' : undefined}
+				data-siteorigin-event={ctaLink.event}
+				onclick={chose}
+				class={['so-header__cta', 'so-header__cta--bar', so_o?.action]}>{ctaLabel}</SoLink
+			>
 		{/if}
 		{#if hasMenu}
 			<!-- The browser says whether the menu is expanded, so the button's name stays the same either way. -->
@@ -791,7 +807,8 @@
 	}
 	/* The action on its own page: outlined, as the secondary style draws it, and tinted, so an action drawn outlined on
 	   every page still shows the visitor where they are. */
-	:where(.so-header__nav) :global(.so-header__cta:where([aria-current='page'])) {
+	:where(.so-header__nav) :global(.so-header__cta:where([aria-current='page'])),
+	:where(.so-header__inner) > :global(.so-header__cta--bar:where([aria-current='page'])) {
 		border-color: currentColor;
 		background-color: color-mix(in srgb, currentColor 8%, transparent);
 	}
@@ -914,6 +931,27 @@
 		}
 	}
 
+	/* The bar's copy of the action: hidden on a phone and from desktop, where the menu or the row carries it. */
+	:where(.so-header__inner) > :global(.so-header__cta--bar) {
+		display: none;
+	}
+	@media (min-width: 35rem) and (max-width: 1023.98px) {
+		:where(.so-header__inner) > :global(.so-header__cta--bar) {
+			display: inline-flex;
+			flex: 0 1 auto;
+			min-width: 0;
+			max-inline-size: 45%;
+			text-align: center;
+		}
+		:where(.so-header__nav) :global(.so-header__cta) {
+			display: none;
+		}
+		/* With no links the action is the whole menu, so the button that opens it goes too. */
+		:where(.so-header--action-only) .so-header__menu {
+			display: none;
+		}
+	}
+
 	/* The compact header: from desktop width, a row that cannot hold the brand, the links and the action on one line
 	   folds them into the menu button, as below desktop (the same rules again). */
 
@@ -958,6 +996,19 @@
 	:where(.so-header--compact .so-header__nav) :global(.so-header__cta) {
 		width: 100%;
 		margin-block-start: var(--so-space-lg);
+	}
+	/* A desktop header folded for a long brand or many links keeps its action in the bar too, as a tablet's does. */
+	@media (min-width: 1024px) {
+		:where(.so-header--compact .so-header__inner) > :global(.so-header__cta--bar) {
+			display: inline-flex;
+			flex: 0 1 auto;
+			min-width: 0;
+			max-inline-size: 45%;
+			text-align: center;
+		}
+		:where(.so-header--compact .so-header__nav) :global(.so-header__cta) {
+			display: none;
+		}
 	}
 
 	/* Desktop: the navigation sits in the row, the links in the eyebrow's small capitals, one action at the end. */

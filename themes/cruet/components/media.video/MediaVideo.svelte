@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Video, a widescreen table card: a masthead-ruled introduction, then the site's runtime player set in a paper mat
+	 * Video, a widescreen table card: an introduction, then the site's runtime player set in a paper mat
 	 * (the same 1px-edged margin as Cruet's pictures).
 	 *
 	 * The player shows a YouTube or Vimeo video's Play button, naming the video and its host over the poster, and loads
@@ -79,19 +79,11 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	/* The masthead rule: a 2px ink line over a hairline, like the head of a printed menu. */
+	/* The introduction, unruled: the masthead rule is kept for a page's key heads. */
 	.video__intro {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
-	}
-	.video__intro::before {
-		content: '';
-		display: block;
-		block-size: 6px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.video__eyebrow {
 		color: var(--so-surface-ink, var(--so-color-brand));

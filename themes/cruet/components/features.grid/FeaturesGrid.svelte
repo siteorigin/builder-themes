@@ -53,8 +53,8 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<!-- With nothing filled in, a visitor sees no band at all; the editor keeps it to fill in. -->
-{#if hasIntro || shown.length || so_editing}
+<!-- With no entry filled in, a visitor sees no band at all; the editor keeps it to fill in. -->
+{#if shown.length || so_editing}
 <section
 	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -183,6 +183,12 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
+	/* Three entries keep one row from a tablet's width rather than leaving the third alone under two. */
+	@media (min-width: 720px) and (max-width: 1023.98px) {
+		:where(.features--layout-default, .features--layout-four-columns) .features__grid:where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
 	@media (min-width: 1024px) {
 		.features__grid {
 			--features-gap: var(--so-space-2xl);
@@ -205,6 +211,10 @@
 		}
 		:where(.features--layout-four-columns) .features__grid:where(:has(> :nth-child(3):last-child)) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		/* Four entries in the three-column layout stand in two pairs rather than three and one alone. */
+		:where(.features--layout-default) .features__grid:where(:has(> :nth-child(4):last-child)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 	/* One entry alone reads at a measure from the start edge, not in the first of several empty columns. */

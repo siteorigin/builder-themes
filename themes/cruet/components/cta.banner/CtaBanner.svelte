@@ -21,6 +21,7 @@
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
+		so_editing = false,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -31,6 +32,8 @@
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 </script>
 
+<!-- With nothing filled in, a visitor sees no band at all; the editor keeps it to fill in. -->
+{#if hasCopy || hasActions || so_editing}
 <section
 	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -60,6 +63,7 @@
 		</div>
 	</div>
 </section>
+{/if}
 
 <style>
 	/*

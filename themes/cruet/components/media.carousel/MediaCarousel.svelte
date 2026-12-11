@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Carousel, a strip of mounted prints: a masthead-ruled introduction, then slides side by side, each a 3:2 picture
+	 * Carousel, a strip of mounted prints: an introduction, then slides side by side, each a 3:2 picture
 	 * on a paper mat with its caption beneath, the next one peeking in at the edge so the strip reads as scrollable.
 	 * Nothing moves by itself: the runtime Carousel draws the sideways list, its visible Previous and Next buttons (also
 	 * on the keyboard) and the count of the slides showing; the list is named by the heading. Each slide's width, and
@@ -86,19 +86,11 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	/* The masthead rule: a 2px ink line over a hairline, like the head of a printed menu. */
+	/* The introduction, unruled: the masthead rule is kept for a page's key heads. */
 	.carousel__intro {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
-	}
-	.carousel__intro::before {
-		content: '';
-		display: block;
-		block-size: 6px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.carousel__eyebrow {
 		color: var(--so-surface-ink, var(--so-color-brand));

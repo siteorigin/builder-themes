@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Audio player, a listing on a paper panel: a masthead-ruled introduction, then the recording set like a menu entry
+	 * Audio player, a listing on a paper panel: an introduction, then the recording set like a menu entry
 	 * (its title in the menu-item face, its artist or subtitle as an italic note) over the browser's own player, with the
 	 * transcript to open and the download link on a dotted rule beneath.
 	 *
@@ -107,19 +107,11 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	/* The masthead rule: a 2px ink line over a hairline, like the head of a printed menu. */
+	/* The introduction, unruled: the masthead rule is kept for a page's key heads. */
 	.audio__intro {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
-	}
-	.audio__intro::before {
-		content: '';
-		display: block;
-		block-size: 6px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.audio__eyebrow {
 		color: var(--so-surface-ink, var(--so-color-brand));
