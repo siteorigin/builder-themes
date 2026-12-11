@@ -303,7 +303,9 @@
 		}
 	}
 
-	/* Beside a story set all in type the rule stands a little nearer the text before it (REVIEW.md D44). */
+	/* Beside a story set all in type the rule stands a little nearer the text before it (REVIEW.md D44), and the story's
+	   column is no wider than its words (its headline's cap, else its standfirst's measure), so the rule stands in the
+	   gap between the words and the note rather than out past the words' end, by the note (D61). */
 	.featured__inner:where(.featured--type *) {
 		--featured-lean: calc(var(--so-grid-gutter) / 7);
 	}
@@ -312,7 +314,7 @@
 	   as a lead with its companion; a pictured story keeps the note under it until desktop. */
 	@container featured (min-width: 680px) and (max-width: 899.98px) {
 		.featured__inner:where(.featured--type *) {
-			grid-template-columns: minmax(0, 1fr) minmax(14rem, 32%);
+			grid-template-columns: fit-content(calc(100% - 14rem - var(--so-grid-gutter))) minmax(14rem, 1fr);
 			grid-template-areas: 'issue issue' 'story note';
 			column-gap: var(--so-grid-gutter);
 		}
@@ -336,6 +338,9 @@
 			grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
 			grid-template-areas: 'issue issue' 'story note';
 			column-gap: var(--so-grid-gutter);
+		}
+		.featured__inner:where(.featured--type *) {
+			grid-template-columns: fit-content(calc(var(--so-container-reading) * 1.2)) minmax(16rem, 1fr);
 		}
 		.featured__note:where(.featured--noted *) {
 			margin-block-start: 0;

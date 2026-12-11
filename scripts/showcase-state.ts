@@ -130,6 +130,7 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
   // The kit's front page, for a theme whose default kit has writing or a shop: the showcase's Home is that page, as a
   // reader would first see the theme (REVIEW.md D60), and the shared order below is for a theme with none.
   let kitHome: { page: PageDoc; routes: Map<string, string> } | undefined;
+  let kitFooter: Record<string, unknown> | undefined;
   if (kitId && (kit?.collections?.length || kit?.shopSamples)) {
     // With its sample pictures, so the shop's products keep theirs: the site above already has every one of them.
     const made = createStarterState(kitId as StarterId, state.site.name, true, site);
@@ -141,6 +142,8 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     state.collections = made.collections;
     if (made.site.shopSamples !== undefined) state.site.shopSamples = made.site.shopSamples;
     kitHome = { page: made.pages[made.site.homePageId], routes: new Map(Object.values(made.pages).map((p) => [p.id, p.route])) };
+    const footer = Object.values(made.site.shell.footer?.nodes ?? {}).find((n) => n.kind === 'instance');
+    if (footer?.kind === 'instance') kitFooter = footer.props;
   }
   const place = (componentId: string, packId = site, given?: Fixture) => {
     const def = state.components[installComponent(state, componentId, packId)];
@@ -206,9 +209,24 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     };
     state.pages[home.id] = { ...state.pages[home.id], rootIds: [...kitHome.page.rootIds], nodes: relink(structuredClone(kitHome.page.nodes)) as PageDoc['nodes'] };
   }
-  // The header and footer link every page.
-  for (const shell of [state.site.shell.header, state.site.shell.footer]) {
-    for (const n of Object.values(shell?.nodes ?? {})) if (n.kind === 'instance' && 'links' in (n.props ?? {})) n.props.links = links;
+  // The header links every page in a row. The footer is the theme's whole footer, as a site has it: its pages in two
+  // headed columns (the site's own pages, then the sections by kind and the rest) beside its contact column, as the
+  // kit's footer has it, and the default kit's tagline,
+  // contact column and copyright, else the footer's own (REVIEW.md D61).
+  for (const n of Object.values(state.site.shell.header?.nodes ?? {})) if (n.kind === 'instance' && 'links' in (n.props ?? {})) n.props.links = links;
+  for (const n of Object.values(state.site.shell.footer?.nodes ?? {})) {
+    if (n.kind !== 'instance' || !('links' in (n.props ?? {}))) continue;
+    const schema = state.components[n.definitionId].properties;
+    const route = (l: (typeof links)[number]) => state.pages[l.link.target]?.route ?? '';
+    const column = (l: (typeof links)[number]) => (['/', '/pricing/', '/contact/', '/blog/', '/shop/'].includes(route(l)) ? '1' : '2');
+    const grouped = 'column' in ((schema.links as { fields?: Record<string, unknown> })?.fields ?? {});
+    n.props.links = links.map((l) => (grouped ? { ...l, column: column(l) } : l)).sort((a, b) => Number((a as { column?: string }).column ?? 0) - Number((b as { column?: string }).column ?? 0));
+    if (grouped && 'links2Heading' in schema) Object.assign(n.props, { linksHeading: 'Pages', links2Heading: 'Sections' });
+    for (const key of ['tagline', 'contactHeading', 'contact', 'copyright']) {
+      if (!(key in schema)) continue;
+      const value = kitFooter?.[key] ?? (key === 'copyright' ? undefined : schema[key].default);
+      if (value !== undefined) n.props[key] = structuredClone(value);
+    }
   }
   // Two themes' components whose IDs differ only in punctuation would be written to one file, the later one winning
   // (siteorigin/builder#3799): refuse that rather than show the wrong component.

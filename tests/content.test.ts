@@ -852,6 +852,14 @@ describe("Broadsheet's front page", () => {
   });
 });
 
+describe("Broadsheet's lead story", () => {
+  it('fits a story set in type to its words, so its column rule stands between the words and the note (REVIEW.md D44, D61)', () => {
+    const style = readFileSync('themes/broadsheet/components/blog.featured/BlogFeatured.svelte', 'utf8').split('<style>')[1];
+    expect(style).toMatch(/\.featured__inner:where\(\.featured--type \*\) \{\s*grid-template-columns: fit-content\(calc\(var\(--so-container-reading\) \* 1\.2\)\) minmax\(16rem, 1fr\);/);
+    expect(style).toMatch(/\.featured__inner:where\(\.featured--type \*\) \{\s*grid-template-columns: fit-content\(/);
+  });
+});
+
 describe("Broadsheet's shop lists", () => {
   const read = (id: string, file: string) => readFileSync(`themes/broadsheet/components/${id}/${file}`, 'utf8').split('<style>') as [string, string];
   it('set their heading above the entries at every width, never in a column beside them (REVIEW.md D59)', () => {

@@ -87,7 +87,9 @@ describe('the showcase', () => {
       expect(section.slots!.content.map((c) => named(blocks.nodes[c] as InstanceNode))).toEqual([expect.stringMatching(/^foundation\/block\./)]);
     }
     // The header and footer link every page, in order.
-    for (const shell of [state.site.shell.header!, state.site.shell.footer!]) expect(menuTargets(shell)).toEqual(state.site.pageOrder);
+    // The header links every page in order; the footer every page once, in its columns (REVIEW.md D61).
+    expect(menuTargets(state.site.shell.header!)).toEqual(state.site.pageOrder);
+    expect([...menuTargets(state.site.shell.footer!)].sort()).toEqual([...state.site.pageOrder].sort());
     const packsUsed = new Set(Object.values(state.components).map((d) => d.provenance?.pack));
     expect([...packsUsed]).toEqual(['foundation']);
   });
@@ -121,6 +123,14 @@ describe('the showcase', () => {
     expect(pages.length).toBeGreaterThan(0);
     for (const link of pages) expect(own.pages[JSON.parse(`{${link}}`).target], link).toBeDefined();
     expect(JSON.stringify(home.nodes)).toContain(`"target":"${pageAt(own, '/pricing/')!.id}"`);
+    // The footer is the theme's whole footer: the kit's tagline and contact, the pages in two headed columns.
+    const footer = Object.values(own.site.shell.footer!.nodes).find((n) => n.kind === 'instance') as InstanceNode;
+    expect(footer.props).toMatchObject({ linksHeading: 'Pages', links2Heading: 'Sections' });
+    expect(footer.props.tagline).toMatch(/quarterly/);
+    expect((footer.props.contact as unknown[]).length).toBeGreaterThan(0);
+    const routeOf = (l: { link: { target: string } }) => own.pages[l.link.target].route;
+    const columns = (footer.props.links as Array<{ column: string; link: { target: string } }>).map((l) => `${l.column} ${routeOf(l)}`);
+    expect(columns.filter((c) => c.startsWith('1 ')).map((c) => c.slice(2))).toEqual(['/', '/pricing/', '/contact/', '/blog/', '/shop/']);
     // A theme whose default kit has no writing or shop keeps the shared Home.
     expect(sections(showcaseState({ site: 'foundation', packs, fixture }), '/')).toEqual(HOME.map((id) => `foundation/${id}`));
   });
@@ -143,7 +153,9 @@ describe('the showcase', () => {
     for (const id of state.site.pageOrder.slice(0, -1)) expect(sections(state, state.pages[id].route).every((s) => s.startsWith('foundation/'))).toBe(true);
     const mixedId = state.site.pageOrder.at(-1)!;
     expect(state.pages[mixedId].route).toBe(MIXED_PAGE.route);
-    for (const shell of [state.site.shell.header!, state.site.shell.footer!]) expect(menuTargets(shell)).toEqual(state.site.pageOrder);
+    // The header links every page in order; the footer every page once, in its columns (REVIEW.md D61).
+    expect(menuTargets(state.site.shell.header!)).toEqual(state.site.pageOrder);
+    expect([...menuTargets(state.site.shell.footer!)].sort()).toEqual([...state.site.pageOrder].sort());
     // Each theme's sample pictures are recorded for its own sections.
     const media = (id: string) => packs.find((p) => p.id === id)!.media ?? [];
     for (const id of ['foundation', 'foundation-alt']) for (const m of media(id)) expect(state.assets.assets[sampleAssetId(id, m.id)]).toBeTruthy();
