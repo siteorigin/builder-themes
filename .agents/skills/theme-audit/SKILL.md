@@ -31,7 +31,13 @@ implementation choices. Judge what actually renders in the browser:
 
 ### 1. Preflight & Contract Checks
 
-Confirm the theme compiles cleanly and passes mechanical Builder and design contracts:
+Confirm Playwright Chromium is installed once per machine so browser tests and audits run:
+
+```sh
+npx playwright install chromium
+```
+
+Then confirm the theme compiles cleanly and passes mechanical Builder and design contracts:
 
 ```sh
 npm run typecheck
@@ -39,11 +45,10 @@ npm test
 npm run lint:design -- --theme <id>
 ```
 
-Confirm Playwright Chromium is installed (once per machine: `npx playwright install chromium`).
-
 ### 2. Automated Interactive Click-Audit
 
-Run the Playwright auditor against every site kit and the full component showcase:
+Run the Playwright auditor against every site kit (including generated collection archive,
+post, and taxonomy routes) and the full component showcase:
 
 ```sh
 npm run audit -- --theme <id>
@@ -56,22 +61,29 @@ npm run audit -- --theme <id> --starter <kitId> --all-variations
 ```
 
 Useful flags:
-- `--starter <kitId|showcase>` — audit a single target.
-- `--variation <variationId>` / `--no-variation` — audit a specific style variation.
+- `--starter <kitId|blank|showcase>` — audit a single target.
+- `--variation <variationId>` / `--no-variation` — audit a specific style variation
+  (requires `--starter <kitId>`; not supported for `showcase`).
 - `--widths 360,768,1280` — override default `360,1280` viewports.
 - `--no-screenshots` — fast functional-only check.
 - `--json` — print the full JSON report to stdout.
 
-What `npm run audit` checks automatically on every page and viewport:
-- Real SvelteKit client-side navigation clicks from `<header> <nav>`.
-- Mobile nav drawer open/close (including `Escape` handling) at phone width.
-- Interactive controls: `<details>`/`<summary>` accordions, `[role="tablist"]` tabs,
-  `button[aria-pressed]` toggles, enabled `button[aria-expanded]` disclosures, carousel
-  controls, and keyboard `Tab` focus progression.
-- Internal route links and `#anchor` targets, broken images (after scrolling to settle
-  lazy-loaded images), console errors, uncaught page errors, failed network requests,
-  horizontal overflow, `<44px` non-prose touch targets, and core accessibility checks
-  (`<main>`, visible `<h1>` on kits, `img[alt]`, accessible names).
+What `npm run audit` checks automatically (and what still needs manual/visual attention):
+- **Header nav clicks (desktop)**: clicks up to 8 same-origin links in `<header> <nav>` from
+  Home and confirms each lands on its target pathname (does not distinguish SPA navigation
+  from a full reload).
+- **Mobile nav drawer (phone)**: clicks the header menu trigger, verifies nav links appear,
+  and asserts `Escape` closes the drawer.
+- **Interactive widgets**: `<details>`/`<summary>` accordions (open + restore),
+  `[role="tablist"]` tabs (`aria-selected` + controlled panel visible), `button[aria-pressed]`
+  toggles, enabled `button[aria-expanded]` disclosures, carousel step/next clicks, image
+  viewer dialogs (`<dialog open>` + `Escape` dismiss), and initial `Tab` focus progression.
+- **Links, assets, layout & a11y**: same-origin routes and `#fragment` targets, broken
+  images (after scrolling to settle lazy-loaded images), console/page/network errors,
+  horizontal overflow, `<44px` non-prose touch targets on phone, `<main>`, visible `<h1>`
+  on kits, `img[alt]`, and accessible names.
+- **Manual/visual review still matters for**: visual craft, contrast nuance, form submission
+  UX, hover/focus styling, and keyboard arrow-key navigation inside complex widgets.
 
 Inspect `.tmp/audit/<id>/summary.json` and per-target `report.json` for any failures or
 warnings.
@@ -88,7 +100,8 @@ critically:
    - Band rhythm, surface transitions, and visual balance across sections.
    - Footer alignment, link density, and mobile stacking.
 2. **Interactive open-state shots** (`*--mobile-nav-open.png`, `*--accordion-open.png`,
-   `*--tab-switched.png`, `*--toggle-switched.png`, `*--disclosure-open.png`):
+   `*--tab-switched.png`, `*--toggle-switched.png`, `*--disclosure-open.png`,
+   `*--dialog-open.png`):
    - Active states are unmistakable and high-contrast.
    - Open menus/drawers don't clip, overlap awkwardly, or trap scroll unexpectedly.
    - Switched content (prices, tab panels, step-tour photos) updates cleanly.
@@ -111,9 +124,10 @@ mixing, or exact token spacing diagnostics):
   ```sh
   npm run showcase -- --theme <id> --starter <kitId> --variation <variationId>
   ```
-- Test cross-theme composition on a mixed page:
+- Test cross-theme composition on a mixed page (pass two distinct theme IDs, e.g.
+  `foundation,foundation-alt` or `foundation,<otherTheme>`):
   ```sh
-  npm run showcase -- --theme <id> --mix foundation,<id>
+  npm run showcase -- --theme foundation --mix foundation,foundation-alt
   ```
 - Measure computed vertical gaps, font sizes, and line widths against theme tokens:
   ```sh
@@ -131,9 +145,11 @@ Structure audit findings clearly from a third-party perspective:
 
 When applying fixes, put each fix at the right layer per `docs/DESIGN.md` (tokens/base
 CSS for theme-wide issues, component `.svelte` for component issues, kit/layout files
-for content issues), then re-run:
+for content issues), then re-verify with the **same** `--starter` and `--variation` flags
+where the issue was found (plus the full baseline):
 
 ```sh
+npm run audit -- --theme <id> [--starter <kitId> --variation <variationId>]
 npm run audit -- --theme <id>
 npm run lint:design -- --theme <id>
 npm run typecheck

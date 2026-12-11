@@ -45,8 +45,19 @@ const THEME = args.includes('--theme') ? args[args.indexOf('--theme') + 1] : 'fo
 const theme = THEMES.find((t) => t.id === THEME);
 if (!theme) throw new Error(`No theme has the ID "${THEME}".`);
 const MIX = args.includes('--mix') ? (args[args.indexOf('--mix') + 1] ?? '').split(',').map((id) => id.trim()).filter(Boolean) : undefined;
-const STARTER = args.includes('--starter') ? (args[args.indexOf('--starter') + 1] as StarterId) : undefined;
-const VARIATION = args.includes('--no-variation') ? null : args.includes('--variation') ? args[args.indexOf('--variation') + 1] : undefined;
+const opt = (name: string) => {
+  const i = args.indexOf(`--${name}`);
+  if (i < 0) return undefined;
+  const val = args[i + 1];
+  if (val === undefined || val === '' || val.startsWith('--')) throw new Error(`--${name} requires a value.`);
+  return val;
+};
+const STARTER = opt('starter') as StarterId | undefined;
+const hasVariation = args.includes('--variation');
+const hasNoVariation = args.includes('--no-variation');
+const VARIATION = hasNoVariation ? null : opt('variation');
+if (hasVariation && hasNoVariation) throw new Error('Pass --variation <id> or --no-variation, not both.');
+if ((hasVariation || hasNoVariation) && !STARTER) throw new Error('--variation and --no-variation require --starter <id>.');
 // --sync: regenerate in place for a running dev server, writing only the files that changed (the --watch loop's child).
 const SYNC = args.includes('--sync');
 const varSuffix = VARIATION ? `-${VARIATION}` : VARIATION === null ? '-unvaried' : '';

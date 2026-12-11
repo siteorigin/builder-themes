@@ -14,7 +14,8 @@
  *   npm run audit -- --json                             also print the full JSON report to stdout
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import type { ProjectState } from '@shared/types';
 import { registerPacks } from '@catalogue/index';
@@ -26,7 +27,7 @@ import { renderSiteIcons } from '@builder/main/project/image-variants';
 import { THEMES } from '../themes/index';
 import { releaseOf } from '../shared/release';
 import { firstFixture, showcasePages, showcaseState } from './showcase-state';
-import { auditBuiltSite, type TargetAuditReport } from './audit-runner';
+import { auditBuiltSite, type AuditPage, type TargetAuditReport } from './audit-runner';
 
 const root = process.cwd();
 const args = process.argv.slice(2);
@@ -43,8 +44,18 @@ const theme = THEMES.find((t) => t.id === themeId);
 if (!theme) throw new Error(`No theme has the ID "${themeId}".`);
 
 const starterArg = opt('starter');
-const variationArg = args.includes('--no-variation') ? null : opt('variation');
+const hasVariation = args.includes('--variation');
+const hasNoVariation = args.includes('--no-variation');
 const allVariations = args.includes('--all-variations');
+const variationArg = hasNoVariation ? null : opt('variation');
+
+if (hasVariation && hasNoVariation) throw new Error('Pass --variation <id> or --no-variation, not both.');
+if (allVariations && (hasVariation || hasNoVariation)) throw new Error('Pass --all-variations without --variation or --no-variation.');
+if ((hasVariation || hasNoVariation) && !starterArg) throw new Error('--variation and --no-variation require --starter <kitId>.');
+if ((hasVariation || hasNoVariation || allVariations) && starterArg === 'showcase') {
+  throw new Error('The showcase has no style variations: omit --variation, --no-variation, and --all-variations.');
+}
+
 const widths = (opt('widths') ?? '360,1280').split(',').map(Number);
 if (!widths.length || widths.some((w) => !Number.isInteger(w) || w < 240 || w > 3840)) {
   throw new Error('--widths must be comma-separated integers between 240 and 3840.');
@@ -63,14 +74,60 @@ function put(path: string, data: string | Uint8Array): void {
   writeFileSync(path, data);
 }
 
+/** Ensures template node_modules is installed once per lockfile hash so concurrent audit runs share deps safely. */
+function ensureTemplateDeps(): string {
+  const lockPath = join(templateDir, 'package-lock.json');
+  const pkgPath = join(templateDir, 'package.json');
+  const hash = createHash('sha256')
+    .update(existsSync(lockPath) ? readFileSync(lockPath) : readFileSync(pkgPath))
+    .digest('hex')
+    .slice(0, 12);
+  const cacheDir = join(root, '.tmp', `audit-deps-${hash}`);
+  const readyMarker = join(cacheDir, '.ready');
+  const modulesDir = join(cacheDir, 'node_modules');
+  if (!existsSync(readyMarker) || !existsSync(modulesDir)) {
+    rmSync(cacheDir, { recursive: true, force: true });
+    mkdirSync(cacheDir, { recursive: true });
+    put(join(cacheDir, 'package.json'), readFileSync(pkgPath));
+    if (existsSync(lockPath)) put(join(cacheDir, 'package-lock.json'), readFileSync(lockPath));
+    execFileSync('npm', ['ci', '--no-audit', '--no-fund'], { cwd: cacheDir, stdio: 'pipe' });
+    writeFileSync(readyMarker, `${hash}\n`);
+  }
+  return modulesDir;
+}
+
+/** Discovers prerendered HTML routes in buildDir (including collection archives, posts, and taxonomy pages). */
+function discoverRoutes(buildDir: string, basePages: AuditPage[]): AuditPage[] {
+  const seen = new Set(basePages.map((p) => (p.route.endsWith('/') ? p.route : `${p.route}/`)));
+  const out = [...basePages];
+  const walk = (dir: string, prefix: string) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name.startsWith('_app') || entry.name === '404.html') continue;
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full, `${prefix}${entry.name}/`);
+      } else if (entry.name === 'index.html' && prefix !== '/') {
+        if (!seen.has(prefix)) {
+          seen.add(prefix);
+          out.push({ title: prefix.replace(/^\/|\/$/g, ''), route: prefix });
+        }
+      }
+    }
+  };
+  walk(buildDir, '/');
+  return out;
+}
+
 async function buildSite(
   outDir: string,
+  sharedModulesDir: string,
   state: ProjectState,
   files: Map<string, string>,
   releases: Awaited<ReturnType<typeof releaseOf>>[]
 ): Promise<string> {
   mkdirSync(outDir, { recursive: true });
   for (const f of readdirSync(outDir)) if (f !== 'node_modules') rmSync(join(outDir, f), { recursive: true, force: true });
+  if (!existsSync(join(outDir, 'node_modules'))) symlinkSync(sharedModulesDir, join(outDir, 'node_modules'), 'dir');
   for (const f of readdirSync(templateDir)) put(join(outDir, f), readFileSync(join(templateDir, f)));
   for (const [rel, content] of generateProject(state)) put(join(outDir, rel), content);
   for (const copy of packFileCopies(state)) {
@@ -88,9 +145,6 @@ async function buildSite(
   const made = await new SiteIconMaker().make(outDir, state, 60_000);
   for (const [rel, bytes] of made.files ?? []) put(join(outDir, rel.startsWith('static/') ? rel : `static/${rel}`), bytes);
 
-  if (!existsSync(join(outDir, 'node_modules'))) {
-    execFileSync('npm', ['ci', '--no-audit', '--no-fund'], { cwd: outDir, stdio: 'pipe' });
-  }
   execFileSync('npm', ['run', 'build'], { cwd: outDir, stdio: 'pipe' });
   return join(outDir, 'build');
 }
@@ -107,21 +161,26 @@ registerPacks(registered);
 const currentRelease = releases.find((r) => r.pack.id === themeId)!;
 const pack = currentRelease.pack;
 
-const targets: AuditTarget[] = [];
 const kitIds = (pack.siteKits ?? []).map((k) => k.id as StarterId);
 const variationIds = (pack.styleVariations ?? []).map((v) => v.id);
 
+if (starterArg && starterArg !== 'showcase' && starterArg !== 'blank' && !kitIds.includes(starterArg as StarterId)) {
+  throw new Error(`${theme.name} has no starter "${starterArg}" (available: ${[...kitIds, 'blank', 'showcase'].join(', ')}).`);
+}
+if (typeof variationArg === 'string' && !variationIds.includes(variationArg)) {
+  throw new Error(`${theme.name} has no style variation "${variationArg}" (available: ${variationIds.join(', ') || 'none'}).`);
+}
+
+const targets: AuditTarget[] = [];
 if (starterArg) {
   if (starterArg === 'showcase') {
     targets.push({ name: 'showcase', starter: 'showcase' });
+  } else if (allVariations) {
+    targets.push({ name: starterArg, starter: starterArg as StarterId });
+    for (const v of variationIds) targets.push({ name: `${starterArg}+${v}`, starter: starterArg as StarterId, variation: v });
   } else {
-    if (allVariations) {
-      targets.push({ name: starterArg, starter: starterArg as StarterId });
-      for (const v of variationIds) targets.push({ name: `${starterArg}+${v}`, starter: starterArg as StarterId, variation: v });
-    } else {
-      const suffix = variationArg ? `+${variationArg}` : variationArg === null ? '+unvaried' : '';
-      targets.push({ name: `${starterArg}${suffix}`, starter: starterArg as StarterId, variation: variationArg });
-    }
+    const suffix = variationArg ? `+${variationArg}` : variationArg === null ? '+unvaried' : '';
+    targets.push({ name: `${starterArg}${suffix}`, starter: starterArg as StarterId, variation: variationArg });
   }
 } else {
   for (const kitId of kitIds) {
@@ -135,9 +194,11 @@ if (starterArg) {
 
 const auditRoot = join(root, '.tmp', 'audit', themeId);
 mkdirSync(auditRoot, { recursive: true });
+mkdirSync(join(root, '.tmp'), { recursive: true });
 
-// Share a single build workspace so node_modules is installed once across all targets.
-const workDir = join(root, '.tmp', 'audit-build');
+// Isolate mutable SvelteKit build files per invocation while sharing lockfile-keyed node_modules.
+const sharedModulesDir = ensureTemplateDeps();
+const workDir = mkdtempSync(join(root, '.tmp', 'audit-build-'));
 
 const { chromium } = await import('playwright');
 const browser = await chromium.launch();
@@ -146,12 +207,6 @@ const reports: TargetAuditReport[] = [];
 try {
   for (const t of targets) {
     console.log(`\n==> Auditing ${themeId} / ${t.name} ...`);
-    const state =
-      t.starter === 'showcase'
-        ? showcaseState({ site: themeId, packs: registered, fixture: (p, id) => firstFixture(root, p, id) })
-        : createStarterState(t.starter, 'Studio', true, themeId, t.variation);
-    const pages = showcasePages(state);
-    const buildDir = await buildSite(workDir, state, currentRelease.files, releases);
     const targetOut = join(auditRoot, t.name);
     rmSync(targetOut, { recursive: true, force: true });
     mkdirSync(targetOut, { recursive: true });
@@ -163,47 +218,71 @@ try {
           ? null
           : (t.variation ?? pack.siteKits?.find((k) => k.id === t.starter)?.variation ?? null);
 
-    const report = await auditBuiltSite({
-      buildDir,
-      pages,
-      theme: themeId,
-      target: t.name,
-      variation: look,
-      widths,
-      screenshotsDir: saveScreenshots ? join(targetOut, 'shots') : undefined,
-      isShowcase: t.starter === 'showcase',
-      browser
-    });
-    writeFileSync(join(targetOut, 'report.json'), JSON.stringify(report, null, 2) + '\n');
-    reports.push(report);
+    try {
+      const state =
+        t.starter === 'showcase'
+          ? showcaseState({ site: themeId, packs: registered, fixture: (p, id) => firstFixture(root, p, id) })
+          : createStarterState(t.starter, 'Studio', true, themeId, t.variation);
+      const buildDir = await buildSite(workDir, sharedModulesDir, state, currentRelease.files, releases);
+      const pages = discoverRoutes(buildDir, showcasePages(state));
 
-    const s = report.summary;
-    console.log(
-      `    ${s.pagesChecked} page-widths | interactions: ${s.interactionsPassed} passed, ${s.interactionsFailed} failed | errors: ${s.errors} | warnings: ${s.warnings}`
-    );
-    for (const p of report.pages) {
-      const issues: string[] = [];
-      if (p.status < 200 || p.status >= 400) issues.push(`HTTP ${p.status}`);
-      if (p.overflowPx > 0) issues.push(`overflow ${p.overflowPx}px (${p.overflowOffenders.join(', ')})`);
-      if (p.brokenImages.length) issues.push(`broken images: ${p.brokenImages.join(', ')}`);
-      if (p.brokenLinks.length) issues.push(`broken links: ${p.brokenLinks.join(', ')}`);
-      if (p.consoleErrors.length) issues.push(`console errors: ${p.consoleErrors.join(' | ')}`);
-      if (p.pageErrors.length) issues.push(`page errors: ${p.pageErrors.join(' | ')}`);
-      if (p.failedRequests.length) issues.push(`failed requests: ${p.failedRequests.join(', ')}`);
-      for (const a of p.a11yIssues) issues.push(`a11y[${a.rule}]: ${a.detail}`);
-      for (const inter of p.interactions.filter((x) => !x.ok)) issues.push(`interaction[${inter.kind}] ${inter.label}: ${inter.detail ?? 'failed'}`);
-      const nonProseSmall = p.smallTouchTargets.filter((x) => !x.prose);
-      if (issues.length) {
-        console.log(`    [FAIL] ${p.route} @ ${p.width}px:`);
-        for (const msg of issues) console.log(`      - ${msg}`);
+      const report = await auditBuiltSite({
+        buildDir,
+        pages,
+        theme: themeId,
+        target: t.name,
+        variation: look,
+        widths,
+        screenshotsDir: saveScreenshots ? join(targetOut, 'shots') : undefined,
+        isShowcase: t.starter === 'showcase',
+        browser
+      });
+      writeFileSync(join(targetOut, 'report.json'), JSON.stringify(report, null, 2) + '\n');
+      reports.push(report);
+
+      const s = report.summary;
+      console.log(
+        `    ${s.pagesChecked} page-widths | interactions: ${s.interactionsPassed} passed, ${s.interactionsFailed} failed | errors: ${s.errors} | warnings: ${s.warnings}`
+      );
+      for (const p of report.pages) {
+        const issues: string[] = [];
+        if (p.status < 200 || p.status >= 400) issues.push(`HTTP ${p.status}`);
+        if (p.overflowPx > 0) issues.push(`overflow ${p.overflowPx}px (${p.overflowOffenders.join(', ')})`);
+        if (p.brokenImages.length) issues.push(`broken images: ${p.brokenImages.join(', ')}`);
+        if (p.brokenLinks.length) issues.push(`broken links: ${p.brokenLinks.join(', ')}`);
+        if (p.consoleErrors.length) issues.push(`console errors: ${p.consoleErrors.join(' | ')}`);
+        if (p.pageErrors.length) issues.push(`page errors: ${p.pageErrors.join(' | ')}`);
+        if (p.failedRequests.length) issues.push(`failed requests: ${p.failedRequests.join(', ')}`);
+        for (const a of p.a11yIssues) issues.push(`a11y[${a.rule}]: ${a.detail}`);
+        for (const inter of p.interactions.filter((x) => !x.ok)) issues.push(`interaction[${inter.kind}] ${inter.label}: ${inter.detail ?? 'failed'}`);
+        const nonProseSmall = p.smallTouchTargets.filter((x) => !x.prose);
+        if (issues.length) {
+          console.log(`    [FAIL] ${p.route} @ ${p.width}px:`);
+          for (const msg of issues) console.log(`      - ${msg}`);
+        }
+        if (nonProseSmall.length) {
+          console.log(`    [WARN] ${p.route} @ ${p.width}px: ${nonProseSmall.length} touch targets < 44px (${nonProseSmall.slice(0, 4).map((x) => `"${x.text}" ${x.width}x${x.height}`).join(', ')})`);
+        }
       }
-      if (nonProseSmall.length) {
-        console.log(`    [WARN] ${p.route} @ ${p.width}px: ${nonProseSmall.length} touch targets < 44px (${nonProseSmall.slice(0, 4).map((x) => `"${x.text}" ${x.width}x${x.height}`).join(', ')})`);
-      }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      const failedReport: TargetAuditReport = {
+        theme: themeId,
+        target: t.name,
+        variation: look,
+        widths,
+        pages: [],
+        error: message,
+        summary: { pagesChecked: 0, interactionsPassed: 0, interactionsFailed: 0, errors: 1, warnings: 0 }
+      };
+      writeFileSync(join(targetOut, 'report.json'), JSON.stringify(failedReport, null, 2) + '\n');
+      reports.push(failedReport);
+      console.error(`    [ERROR] Failed to audit ${t.name}: ${message}`);
     }
   }
 } finally {
   await browser.close();
+  rmSync(workDir, { recursive: true, force: true });
 }
 
 writeFileSync(join(auditRoot, 'summary.json'), JSON.stringify(reports, null, 2) + '\n');

@@ -4,12 +4,12 @@
  *
  * Unlike static screenshots, this clicks through header navigation links, opens and closes the mobile menu drawer,
  * toggles FAQ accordions, switches tabs, toggles pressed/expanded buttons, advances carousels, opens and dismisses
- * dialogs/lightboxes, verifies internal links and hash targets, checks console/page/network errors, broken images,
+ * image-viewer dialogs, verifies internal links and hash targets, checks console/page/network errors, broken images,
  * horizontal overflow, touch target sizes, and basic accessibility hygiene.
  */
 import { createServer, type Server } from 'node:http';
-import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
-import { extname, join, normalize } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
+import { extname, join, normalize, sep } from 'node:path';
 import type { Browser, Page } from 'playwright';
 
 export interface AuditPage {
@@ -61,6 +61,7 @@ export interface TargetAuditReport {
   variation: string | null;
   widths: number[];
   pages: PageAuditResult[];
+  error?: string;
   summary: {
     pagesChecked: number;
     interactionsPassed: number;
@@ -90,6 +91,7 @@ const MIME: Record<string, string> = {
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.wasm': 'application/wasm',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -99,36 +101,67 @@ const MIME: Record<string, string> = {
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
+  '.mp3': 'audio/mpeg',
+  '.ogg': 'audio/ogg',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+  '.pdf': 'application/pdf',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8'
 };
 
 /** Starts a local static HTTP server for a built SvelteKit static site on an ephemeral port. */
 export async function serveStaticDir(buildDir: string): Promise<{ server: Server; baseUrl: string; close: () => Promise<void> }> {
+  const realRoot = realpathSync(buildDir);
+  const isWithinRoot = (candidate: string): string | null => {
+    try {
+      if (!existsSync(candidate) || !statSync(candidate).isFile()) return null;
+      const real = realpathSync(candidate);
+      return real === realRoot || real.startsWith(`${realRoot}${sep}`) ? real : null;
+    } catch {
+      return null;
+    }
+  };
+
   const resolveFile = (pathname: string): string | null => {
-    const clean = normalize(decodeURIComponent(pathname)).replace(/^(\.\.[/\\])+/, '');
+    const clean = normalize(pathname).replace(/^(\.\.[/\\])+/, '');
     const stripped = clean.replace(/^\/+/, '');
     const candidates = stripped
-      ? [join(buildDir, stripped), join(buildDir, stripped, 'index.html'), join(buildDir, `${stripped.replace(/\/$/, '')}.html`)]
-      : [join(buildDir, 'index.html')];
+      ? [join(realRoot, stripped), join(realRoot, stripped, 'index.html'), join(realRoot, `${stripped.replace(/\/$/, '')}.html`)]
+      : [join(realRoot, 'index.html')];
     for (const file of candidates) {
-      if (file.startsWith(buildDir) && existsSync(file) && statSync(file).isFile()) return file;
+      const safe = isWithinRoot(file);
+      if (safe) return safe;
     }
     return null;
   };
 
   const server = createServer((req, res) => {
-    const url = new URL(req.url ?? '/', 'http://127.0.0.1');
-    const file = resolveFile(url.pathname);
-    if (!file) {
-      const notFound = join(buildDir, '404.html');
-      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end(existsSync(notFound) ? readFileSync(notFound) : 'Not Found');
+    let decodedPath: string;
+    try {
+      const url = new URL(req.url ?? '/', 'http://127.0.0.1');
+      decodedPath = decodeURIComponent(url.pathname);
+    } catch {
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Bad Request');
       return;
     }
-    const mime = MIME[extname(file).toLowerCase()] ?? 'application/octet-stream';
-    res.writeHead(200, { 'Content-Type': mime });
-    res.end(readFileSync(file));
+
+    try {
+      const file = resolveFile(decodedPath);
+      if (!file) {
+        const notFound = isWithinRoot(join(realRoot, '404.html'));
+        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+        res.end(notFound ? readFileSync(notFound) : 'Not Found');
+        return;
+      }
+      const mime = MIME[extname(file).toLowerCase()] ?? 'application/octet-stream';
+      res.writeHead(200, { 'Content-Type': mime });
+      res.end(readFileSync(file));
+    } catch {
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Internal Server Error');
+    }
   });
 
   await new Promise<void>((resolve, reject) => {
@@ -145,11 +178,11 @@ export async function serveStaticDir(buildDir: string): Promise<{ server: Server
 }
 
 const routeSlug = (route: string) => route.replace(/^\/|\/$/g, '').replace(/\//g, '--') || 'home';
+const normPath = (p: string) => (p.endsWith('/') ? p : `${p}/`);
 
 /** Waits for images (including below-the-fold lazy images) and web fonts on the current page to finish loading. */
 async function settleMedia(page: Page): Promise<void> {
   await page.evaluate(async () => {
-    // Flip lazy images to eager and scroll through the document so intersection-based lazy loaders trigger.
     for (const img of document.images) {
       if (img.loading === 'lazy') img.loading = 'eager';
     }
@@ -162,7 +195,7 @@ async function settleMedia(page: Page): Promise<void> {
 
     await Promise.all(
       [...document.images].map((img) => {
-        if (img.complete && img.naturalWidth > 0) return;
+        if (img.complete) return;
         return new Promise<void>((resolve) => {
           const timer = setTimeout(resolve, 4000);
           const done = () => {
@@ -171,7 +204,6 @@ async function settleMedia(page: Page): Promise<void> {
           };
           img.addEventListener('load', done, { once: true });
           img.addEventListener('error', done, { once: true });
-          // Re-assign src only if the browser never started loading a lazy image.
           if (!img.currentSrc && img.getAttribute('src')) {
             img.src = img.getAttribute('src')!;
           }
@@ -189,7 +221,7 @@ async function inspectPageDom(page: Page, isPhone: boolean, checkH1: boolean): P
   brokenImages: string[];
   smallTouchTargets: TouchTargetIssue[];
   a11yIssues: A11yIssue[];
-  internalLinks: string[];
+  sameOriginLinks: string[];
 }> {
   return page.evaluate(({ phone, h1Check }) => {
     const vw = document.documentElement.clientWidth;
@@ -203,10 +235,11 @@ async function inspectPageDom(page: Page, isPhone: boolean, checkH1: boolean): P
 
     const brokenImages = [...document.images]
       .filter((img) => {
+        if (img.getClientRects().length === 0) return false;
         const cs = getComputedStyle(img);
         if (cs.display === 'none' || cs.visibility === 'hidden') return false;
         const src = img.currentSrc || img.getAttribute('src') || '';
-        return Boolean(src) && img.complete && img.naturalWidth === 0;
+        return Boolean(src) && (!img.complete || img.naturalWidth === 0);
       })
       .map((img) => (img.currentSrc || img.getAttribute('src') || '').replace(location.origin, ''))
       .slice(0, 15);
@@ -227,6 +260,7 @@ async function inspectPageDom(page: Page, isPhone: boolean, checkH1: boolean): P
     if (!document.querySelector('main')) a11yIssues.push({ rule: 'landmark-main', detail: 'Missing <main> landmark' });
     if (h1Check) {
       const h1s = [...document.querySelectorAll('h1')].filter((el) => {
+        if (el.getClientRects().length === 0) return false;
         const cs = getComputedStyle(el);
         return cs.display !== 'none' && cs.visibility !== 'hidden';
       });
@@ -252,33 +286,75 @@ async function inspectPageDom(page: Page, isPhone: boolean, checkH1: boolean): P
       }
     }
 
-    const internalLinks = [...new Set(
-      [...document.querySelectorAll('a[href]')]
-        .map((a) => a.getAttribute('href') ?? '')
-        .filter((href) => href && !href.startsWith('http://') && !href.startsWith('https://') && !href.startsWith('mailto:') && !href.startsWith('tel:') && !href.startsWith('javascript:'))
-    )];
+    const sameOriginLinks = [
+      ...new Set(
+        [...document.querySelectorAll('a[href]')]
+          .map((a) => a.getAttribute('href') ?? '')
+          .filter((href) => href && !href.startsWith('mailto:') && !href.startsWith('tel:') && !href.startsWith('javascript:'))
+      )
+    ];
 
-    return { overflowPx, overflowOffenders, brokenImages, smallTouchTargets, a11yIssues, internalLinks };
+    return { overflowPx, overflowOffenders, brokenImages, smallTouchTargets, a11yIssues, sameOriginLinks };
   }, { phone: isPhone, h1Check: checkH1 });
 }
 
-/** Verifies every internal link (route or hash anchor) found on the page. */
+/** Verifies every same-origin link (route and optional #fragment target) found on the page. */
 async function checkInternalLinks(page: Page, baseUrl: string, links: string[]): Promise<string[]> {
   const broken: string[] = [];
+  const baseOrigin = new URL(baseUrl).origin;
   const currentUrl = new URL(page.url());
+  const htmlCache = new Map<string, string | null>();
+
   for (const href of links) {
     if (href === '#') continue;
-    if (href.startsWith('#')) {
-      const id = decodeURIComponent(href.slice(1));
-      const exists = await page.evaluate((targetId) => Boolean(document.getElementById(targetId)), id);
+    let resolved: URL;
+    try {
+      resolved = new URL(href, currentUrl);
+    } catch {
+      broken.push(`${href} -> invalid URL`);
+      continue;
+    }
+    if (resolved.origin !== baseOrigin) continue;
+
+    let fragment: string | null = null;
+    if (resolved.hash && resolved.hash.length > 1) {
+      try {
+        fragment = decodeURIComponent(resolved.hash.slice(1));
+      } catch {
+        broken.push(`${href} -> malformed fragment`);
+        continue;
+      }
+    }
+
+    const isSameDoc = normPath(resolved.pathname) === normPath(currentUrl.pathname) && resolved.search === currentUrl.search;
+    if (isSameDoc && fragment) {
+      const exists = await page.evaluate((targetId) => Boolean(document.getElementById(targetId)), fragment);
       if (!exists) broken.push(`Missing in-page anchor ${href}`);
       continue;
     }
+
+    const fetchUrl = `${resolved.origin}${resolved.pathname}${resolved.search}`;
     try {
-      const resolved = new URL(href, currentUrl);
-      if (resolved.origin !== new URL(baseUrl).origin) continue;
-      const res = await fetch(resolved.href);
-      if (!res.ok) broken.push(`${href} -> HTTP ${res.status}`);
+      let body = htmlCache.get(fetchUrl);
+      if (body === undefined) {
+        const res = await fetch(fetchUrl);
+        if (!res.ok) {
+          broken.push(`${href} -> HTTP ${res.status}`);
+          htmlCache.set(fetchUrl, null);
+          continue;
+        }
+        const ct = res.headers.get('content-type') ?? '';
+        body = ct.includes('text/html') ? await res.text() : '';
+        htmlCache.set(fetchUrl, body);
+      } else if (body === null) {
+        broken.push(`${href} -> HTTP 404`);
+        continue;
+      }
+      if (fragment && body) {
+        const escaped = fragment.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const hasId = new RegExp(`\\bid=(?:"${escaped}"|'${escaped}')`).test(body);
+        if (!hasId) broken.push(`Missing target anchor ${href}`);
+      }
     } catch {
       broken.push(`${href} -> request failed`);
     }
@@ -319,26 +395,37 @@ async function runInteractiveChecks(
 
   // 2. Mobile navigation drawer (at phone width)
   if (opts.isPhone) {
-    const menuSummary = page.locator('header details > summary, header [aria-controls="so-site-nav"]').first();
-    if (await menuSummary.isVisible().catch(() => false)) {
+    const menuTrigger = page.locator('header details > summary, header [aria-controls="so-site-nav"]').first();
+    if (await menuTrigger.isVisible().catch(() => false)) {
       try {
-        await menuSummary.click();
+        await menuTrigger.click();
         await page.waitForTimeout(150);
         const navVisible = await page.locator('header nav a').first().isVisible().catch(() => false);
         await snap('mobile-nav-open');
         await page.keyboard.press('Escape');
         await page.waitForTimeout(150);
-        const stillOpen = await page.locator('header details[open]').count();
-        if (stillOpen > 0) {
-          await menuSummary.click();
+        const isClosedAfterEscape = await menuTrigger.evaluate((el) => {
+          const details = el.closest('details');
+          if (details) return !details.open;
+          const expanded = el.getAttribute('aria-expanded');
+          if (expanded !== null) return expanded === 'false';
+          const nav = document.querySelector('header nav');
+          return !nav || nav.getBoundingClientRect().height === 0;
+        });
+        // Cleanup if Escape failed so subsequent page checks aren't obscured.
+        if (!isClosedAfterEscape) {
+          await menuTrigger.click().catch(() => {});
           await page.waitForTimeout(100);
         }
-        const closed = (await page.locator('header details[open]').count()) === 0;
         interactions.push({
           kind: 'mobile-menu',
           label: 'Mobile nav drawer open/close',
-          ok: navVisible && closed,
-          detail: navVisible ? (closed ? 'opened and closed cleanly' : 'opened, did not close') : 'nav links not visible when opened'
+          ok: navVisible && isClosedAfterEscape,
+          detail: navVisible
+            ? isClosedAfterEscape
+              ? 'opened and closed with Escape'
+              : 'opened, did not close on Escape'
+            : 'nav links not visible when opened'
         });
       } catch (err) {
         interactions.push({ kind: 'mobile-menu', label: 'Mobile nav drawer open/close', ok: false, detail: String(err) });
@@ -346,7 +433,7 @@ async function runInteractiveChecks(
     }
   }
 
-  // 2. Accordions / FAQs (<details> outside header)
+  // 3. Accordions / FAQs (<details> outside header)
   const summaries = page.locator('main details > summary');
   const summaryCount = Math.min(await summaries.count(), 3);
   for (let i = 0; i < summaryCount; i++) {
@@ -373,7 +460,7 @@ async function runInteractiveChecks(
     }
   }
 
-  // 3. Tabs ([role="tablist"])
+  // 4. Tabs ([role="tablist"])
   const tablists = page.locator('[role="tablist"]');
   const tablistCount = await tablists.count();
   for (let i = 0; i < tablistCount; i++) {
@@ -383,7 +470,7 @@ async function runInteractiveChecks(
     const count = await tabs.count();
     if (count < 2) continue;
     const targetTab = tabs.nth(1);
-    const label = ((await targetTab.textContent()) ?? `Tab #2`).trim().slice(0, 40);
+    const label = ((await targetTab.textContent()) ?? 'Tab #2').trim().slice(0, 40);
     try {
       await targetTab.click();
       await page.waitForTimeout(120);
@@ -402,7 +489,7 @@ async function runInteractiveChecks(
     }
   }
 
-  // 4. Toggle / Filter / Variant buttons (button[aria-pressed])
+  // 5. Toggle / Filter / Variant buttons (button[aria-pressed])
   const allToggles = page.locator('main button[aria-pressed]');
   const allToggleCount = await allToggles.count();
   let testedToggles = 0;
@@ -429,7 +516,7 @@ async function runInteractiveChecks(
     }
   }
 
-  // 5. Disclosures / Step tours (enabled button[aria-expanded], skipping locked active items with aria-disabled="true")
+  // 6. Disclosures / Step tours (enabled button[aria-expanded], skipping locked active items with aria-disabled="true")
   const allDisclosures = page.locator('main button[aria-expanded]');
   const allDisclosureCount = await allDisclosures.count();
   let testedDisclosures = 0;
@@ -456,18 +543,49 @@ async function runInteractiveChecks(
     }
   }
 
-  // 6. Carousels (.so-carousel next button)
-  const carouselNexts = page.locator('.so-carousel button[aria-label*="Next" i], .so-carousel .so-carousel__next');
+  // 7. Carousels (.so-carousel step/next button)
+  const carouselNexts = page.locator('.so-carousel button.so-carousel__step:last-of-type, .so-carousel button[aria-label*="Next" i], .so-carousel .so-carousel__next');
   const carouselCount = Math.min(await carouselNexts.count(), 2);
   for (let i = 0; i < carouselCount; i++) {
     const btn = carouselNexts.nth(i);
     if (!(await btn.isVisible().catch(() => false)) || !(await btn.isEnabled().catch(() => false))) continue;
     try {
+      const beforeScroll = await btn.evaluate((el) => el.closest('.so-carousel')?.querySelector('[class*="track"], ul, ol')?.scrollLeft ?? 0);
       await btn.click();
-      await page.waitForTimeout(150);
-      interactions.push({ kind: 'carousel', label: `Carousel #${i + 1} next`, ok: true, detail: 'clicked next' });
+      await page.waitForTimeout(200);
+      const afterScroll = await btn.evaluate((el) => el.closest('.so-carousel')?.querySelector('[class*="track"], ul, ol')?.scrollLeft ?? 0);
+      interactions.push({
+        kind: 'carousel',
+        label: `Carousel #${i + 1} next`,
+        ok: true,
+        detail: beforeScroll !== afterScroll ? `scrolled ${beforeScroll} -> ${afterScroll}` : 'clicked next'
+      });
     } catch (err) {
       interactions.push({ kind: 'carousel', label: `Carousel #${i + 1} next`, ok: false, detail: String(err) });
+    }
+  }
+
+  // 8. Image viewer / lightbox dialog trigger (if present)
+  const lightboxBtn = page.locator('main button.so-lightbox-trigger, main [data-so-lightbox] button, main button[aria-haspopup="dialog"]').first();
+  if (await lightboxBtn.isVisible().catch(() => false)) {
+    try {
+      await lightboxBtn.click();
+      await page.waitForTimeout(150);
+      const opened = (await page.locator('dialog[open]').count()) > 0;
+      if (opened) {
+        await snap('dialog-open');
+        await page.keyboard.press('Escape');
+        await page.waitForTimeout(150);
+      }
+      const closed = (await page.locator('dialog[open]').count()) === 0;
+      interactions.push({
+        kind: 'dialog',
+        label: 'Dialog / lightbox open and Escape close',
+        ok: opened && closed,
+        detail: opened ? (closed ? 'opened and closed with Escape' : 'opened, did not close on Escape') : 'dialog did not open'
+      });
+    } catch (err) {
+      interactions.push({ kind: 'dialog', label: 'Dialog / lightbox open and Escape close', ok: false, detail: String(err) });
     }
   }
 
@@ -503,7 +621,6 @@ export async function auditBuiltSite(opts: AuditOptions): Promise<TargetAuditRep
       });
       page.on('requestfailed', (req) => {
         const errText = req.failure()?.errorText ?? 'failed';
-        // Ignore SvelteKit link-prefetch requests cancelled when navigating away.
         if (errText === 'net::ERR_ABORTED') return;
         failedRequests.push(`${req.url().replace(baseUrl, '')} (${errText})`);
       });
@@ -513,40 +630,55 @@ export async function auditBuiltSite(opts: AuditOptions): Promise<TargetAuditRep
         }
       });
 
-      // Click-through test of header nav links on desktop from Home
-      const navClickResults = new Map<string, InteractionResult>();
+      // Click-through test of header nav links on desktop from Home (returns to Home between clicks and keeps every result).
+      const navClickResults = new Map<string, InteractionResult[]>();
       if (!isPhone && opts.pages.length > 1) {
-        const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`);
-        await page.goto(`${baseUrl}${opts.pages[0].route}`, { waitUntil: 'networkidle' });
-        const navLinks = page.locator('header nav a[href]');
-        const navCount = await navLinks.count();
-        for (let i = 0; i < Math.min(navCount, 6); i++) {
-          const link = navLinks.nth(i);
+        const homeUrl = `${baseUrl}${opts.pages[0].route}`;
+        await page.goto(homeUrl, { waitUntil: 'networkidle' });
+        const linksMeta = await page.evaluate(() => {
+          const origin = location.origin;
+          return [...document.querySelectorAll('header nav a[href]')].slice(0, 8).map((a, index) => {
+            const href = a.getAttribute('href') ?? '';
+            const label = (a.textContent ?? href).trim();
+            let targetPath: string | null = null;
+            try {
+              const u = new URL(href, document.baseURI);
+              if (u.origin === origin && !href.startsWith('#')) targetPath = u.pathname;
+            } catch {
+              targetPath = null;
+            }
+            return { index, href, label, targetPath };
+          });
+        });
+
+        for (const item of linksMeta) {
+          if (!item.targetPath) continue;
+          const targetPath = normPath(item.targetPath);
+          await page.goto(homeUrl, { waitUntil: 'networkidle' });
+          const link = page.locator('header nav a[href]').nth(item.index);
           if (!(await link.isVisible().catch(() => false))) continue;
-          const href = await link.getAttribute('href');
-          const label = ((await link.textContent()) ?? href ?? '').trim();
-          if (!href || href.startsWith('http') || href.startsWith('#')) continue;
-          const targetPath = norm(href);
+          const list = navClickResults.get(targetPath) ?? [];
           try {
             await link.click();
-            await page.waitForURL((u) => norm(u.pathname) === targetPath, { timeout: 5000 });
+            await page.waitForURL((u) => normPath(u.pathname) === targetPath, { timeout: 5000 });
             await page.waitForLoadState('networkidle');
             const landed = new URL(page.url()).pathname;
-            navClickResults.set(targetPath, {
+            list.push({
               kind: 'nav',
-              label: `Header nav click "${label}" -> ${href}`,
-              ok: norm(landed) === targetPath,
+              label: `Header nav click "${item.label}" -> ${targetPath}`,
+              ok: normPath(landed) === targetPath,
               detail: `landed on ${landed}`
             });
           } catch (err) {
             const landed = new URL(page.url()).pathname;
-            navClickResults.set(targetPath, {
+            list.push({
               kind: 'nav',
-              label: `Header nav click "${label}" -> ${href}`,
+              label: `Header nav click "${item.label}" -> ${targetPath}`,
               ok: false,
-              detail: `expected ${href}, landed on ${landed} (${err instanceof Error ? err.message.split('\n')[0] : String(err)})`
+              detail: `expected ${targetPath}, landed on ${landed} (${err instanceof Error ? err.message.split('\n')[0] : String(err)})`
             });
           }
+          navClickResults.set(targetPath, list);
         }
       }
 
@@ -562,7 +694,7 @@ export async function auditBuiltSite(opts: AuditOptions): Promise<TargetAuditRep
         const status = res?.status() ?? 0;
 
         const dom = await inspectPageDom(page, isPhone, !opts.isShowcase);
-        const brokenLinks = await checkInternalLinks(page, baseUrl, dom.internalLinks);
+        const brokenLinks = await checkInternalLinks(page, baseUrl, dom.sameOriginLinks);
 
         const screenshots: string[] = [];
         if (opts.screenshotsDir) {
@@ -580,9 +712,8 @@ export async function auditBuiltSite(opts: AuditOptions): Promise<TargetAuditRep
         });
         screenshots.push(...interactive.screenshots);
 
-        const normRoute = p.route.endsWith('/') ? p.route : `${p.route}/`;
-        const navRes = navClickResults.get(normRoute);
-        const interactions = [...(navRes ? [navRes] : []), ...interactive.interactions];
+        const navRes = navClickResults.get(normPath(p.route)) ?? [];
+        const interactions = [...navRes, ...interactive.interactions];
 
         results.push({
           route: p.route,
