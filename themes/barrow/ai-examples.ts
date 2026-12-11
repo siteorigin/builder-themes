@@ -21,9 +21,8 @@ export const BARROW_EXAMPLES: AiExample[] = [
     id: 'collections-by-category',
     componentId: 'shop.collection-grid',
     keywords: ['categories', 'collections', 'shop by', 'browse', 'departments', 'shop'],
-    description: 'The categories of a shop as pictures with names, three across',
-    variant: 'three-columns',
-    props: { heading: 'Shop by category', lead: '', count: 3 }
+    description: 'The categories of a shop as a directory: a small picture, the name and what is in each',
+    props: { heading: 'Shop by category', lead: '' }
   },
   {
     id: 'products-new-in',

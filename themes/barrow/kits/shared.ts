@@ -147,7 +147,7 @@ export function productBody(
       },
       muted
     ),
-    b.place('shop.collection-grid', { heading: what.moreHeading, lead: '', count: 3 }, { variant: { layout: 'three-columns' } })
+    b.place('shop.collection-grid', { heading: what.moreHeading, lead: '' })
   ];
 }
 
@@ -171,5 +171,5 @@ export function collectionKitPage(handle: string, title: string, lead: string, d
 export const searchKitPage = (description: string): KitPage =>
   kitPage({ key: 'search', title: 'Search', route: '/search/', description, inMenu: false }, (b) => [
     b.place('shop.search', { heading: 'Search the shop', headingLevel: 'h1', lead: 'Search by a product’s name, or by what you need it for.', pageSize: 12, showBadge: true }),
-    b.place('shop.collection-grid', { heading: 'Or browse by category', lead: '', count: 3 }, { variant: { tone: 'muted', layout: 'three-columns' } })
+    b.place('shop.collection-grid', { heading: 'Or browse by category', lead: '' }, { variant: { tone: 'muted' } })
   ]);

@@ -39,8 +39,8 @@ const GUIDES = '@collection:guides';
 
 export const KINDRED_FORM_SHOP = {
   collections: [
-    { handle: 'cleanse-and-tone', title: 'Cleanse and tone', description: 'The first two steps of a simple routine.', image: img('kindred-cleanser', 'A pump bottle of gel cleanser in pale green frosted glass'), products: ['gel-cleanser', 'balancing-toner', 'clay-mask'] },
-    { handle: 'treat-and-moisturise', title: 'Treat and moisturise', description: 'Serum, cream and a weekly clay mask.', image: img('kindred-serum', 'An amber glass dropper bottle'), products: ['daily-serum', 'daily-moisturiser', 'clay-mask'] },
+    { handle: 'cleanse-and-tone', title: 'Cleanse and tone', description: 'A gel cleanser, a water-based toner and a weekly clay mask.', image: img('kindred-cleanser', 'A pump bottle of gel cleanser in pale green frosted glass'), products: ['gel-cleanser', 'balancing-toner', 'clay-mask'] },
+    { handle: 'treat-and-moisturise', title: 'Treat and moisturise', description: 'A daily serum and a daily moisturiser.', image: img('kindred-serum', 'An amber glass dropper bottle'), products: ['daily-serum', 'daily-moisturiser'] },
     { handle: 'body-and-lips', title: 'Body and lips', description: 'Oil, balm and a lip balm for the rest.', image: img('kindred-oil', 'A body oil in an amber glass bottle with a pump'), products: ['body-oil', 'hand-balm', 'lip-balm'] }
   ],
   products: [
@@ -77,7 +77,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           secondaryLink: pageLink('ingredients'),
           image: sampleImage('kindred-hero', 'Amber glass dropper bottle, a pale ceramic jar and a tube on a travertine shelf with a dried sage stem')
         }, { variant: { tone: 'muted' } }),
-        b.place('shop.collection-grid', { heading: 'Shop by step', lead: '', count: 3 }, { variant: { layout: 'three-columns' } }),
+        b.place('shop.collection-grid', { heading: 'Shop by step', lead: '' }),
         b.place('shop.product-grid', { heading: 'Cleanse and tone', lead: '', pageSize: 3, showBadge: true }, { variant: { tone: 'muted', layout: 'three-columns' } }),
         b.place('content.steps', {
           eyebrow: 'A simple routine',
@@ -107,11 +107,11 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every product at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Shop', lead: 'Skin care, body care and lips.' }),
-        b.place('shop.collection-grid', { heading: '', lead: '', count: 3 }, { variant: { layout: 'three-columns' } }),
+        b.place('shop.collection-grid', { heading: '', lead: '' }),
         b.place('shop.product-grid', { heading: 'All products', lead: '', pageSize: 12, showBadge: true }, { slots: { filters: [b.place('shop.collection-filters')] } })
       ]),
-      collectionKitPage('cleanse-and-tone', 'Cleanse and tone', 'The first two steps: a gel cleanser and a water-based toner.', 'Cleansers and toners from {siteName}.'),
-      collectionKitPage('treat-and-moisturise', 'Treat and moisturise', 'A daily serum, a daily cream and a weekly clay mask.', 'Serums, moisturisers and masks from {siteName}.'),
+      collectionKitPage('cleanse-and-tone', 'Cleanse and tone', 'A gel cleanser and a water-based toner for every day, and a clay mask for once a week.', 'Cleansers, toners and masks from {siteName}.'),
+      collectionKitPage('treat-and-moisturise', 'Treat and moisturise', 'A daily serum and a daily cream, after cleansing, morning and evening.', 'Serums and moisturisers from {siteName}.'),
       collectionKitPage('body-and-lips', 'Body and lips', 'A body oil, a hand balm and a lip balm.', 'Body care from {siteName}.'),
       kitPage({ key: 'product-daily-serum', title: 'Daily serum', route: '/products/daily-serum/', description: 'The daily serum from {siteName}.', inMenu: false }, (b) =>
         productBody(b, {
@@ -123,7 +123,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
             { label: 'Ingredient glossary', value: 'What each one is for', link: pageLink('ingredients') }
           ],
           care: 'Keep the cap on and store it away from direct sunlight. Patch test a new product on a small area first.',
-          moreHeading: 'The rest of the routine'
+          moreHeading: 'Browse skin and body care'
         })
       ),
       kitPage({ key: 'routine', title: 'Routine', route: '/routine/', description: 'A simple skin care routine from {siteName}.' }, (b) => [

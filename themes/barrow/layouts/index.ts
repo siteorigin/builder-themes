@@ -51,14 +51,14 @@ export const BARROW_LAYOUTS: PageLayout[] = [
   // Shop pages.
   pageLayout({ id: 'shop-home', name: 'Home: shop', description: 'A merchandising opening, the categories, the products, a short story and a newsletter.', category: 'home', tags: ['home', 'shop', 'store', 'retail', 'ecommerce'] }, (b) => [
     b.place('hero.split', { primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', secondaryLink: { type: 'none', target: '' }, image: sampleImage('alder-hero') }, muted),
-    b.place('shop.collection-grid', { heading: 'Shop by category', count: 3 }, { variant: { layout: 'three-columns' } }),
+    b.place('shop.collection-grid', { heading: 'Shop by category' }),
     b.place('shop.product-grid', { heading: 'New in', pageSize: 4 }, muted),
     b.place('content.media', { image: sampleImage('alder-fabric'), actionLabel: 'About us', actionLink: pageLink('about'), linkLabel: '' }, { variant: { layout: 'media-end' } }),
     b.place('layout.section', {}, { variant: { tone: 'muted', width: 'reading' }, slots: { content: [b.place('block.signup', { endpoint: '', accessKey: '' })] } })
   ]),
   pageLayout({ id: 'shop-all', name: 'Shop: all products', description: 'The categories, then every product with sorting and filters.', category: 'other', tags: ['shop', 'catalogue', 'products', 'all products'] }, (b) => [
     intro(b, { heading: 'Shop' }),
-    b.place('shop.collection-grid', { heading: '', count: 3 }, { variant: { layout: 'three-columns' } }),
+    b.place('shop.collection-grid', { heading: '' }),
     b.place('shop.product-grid', { heading: 'All products', pageSize: 12 }, { slots: { filters: [b.place('shop.collection-filters')] } })
   ]),
   pageLayout({ id: 'shop-collection', name: 'Shop: category', description: 'A category page: the title, with filters and sorting beside the products. Place it at /collections/<handle>/ to show that collection.', category: 'other', tags: ['collection', 'category', 'products', 'filters'] }, (b) => [

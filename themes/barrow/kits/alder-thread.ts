@@ -76,7 +76,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           secondaryLink: collectionRoute('knitwear'),
           image: sampleImage('alder-hero', 'A folded olive field overshirt on oat and olive knitwear, stacked on a pale oak bench by a window')
         }, { variant: { tone: 'muted' } }),
-        b.place('shop.collection-grid', { heading: 'Shop by category', lead: '', count: 3 }, { variant: { layout: 'three-columns' } }),
+        b.place('shop.collection-grid', { heading: 'Shop by category', lead: '' }),
         b.place('shop.product-grid', { heading: 'New this season', lead: '', pageSize: 4, showBadge: true }, { variant: { tone: 'muted' } }),
         b.place('content.media', {
           eyebrow: 'The cloth',
@@ -106,7 +106,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every category at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Shop', lead: 'Workwear, knitwear and accessories.' }),
-        b.place('shop.collection-grid', { heading: '', lead: '', count: 3 }, { variant: { layout: 'three-columns' } }),
+        b.place('shop.collection-grid', { heading: '', lead: '' }),
         b.place('shop.product-grid', { heading: 'All products', lead: '', pageSize: 12, showBadge: true }, { slots: { filters: [b.place('shop.collection-filters')] } })
       ]),
       collectionKitPage('workwear', 'Workwear', 'Shirts, trousers and tees for working in. Cotton and linen, cut with room to move.', 'Workwear from {siteName}.'),

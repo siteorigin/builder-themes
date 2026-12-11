@@ -12,7 +12,7 @@ export const BARROW_PATTERNS: Pattern[] = [
   // Openings.
   pattern({ id: 'campaign-opening', name: 'Campaign opening', description: 'A picture-led opening with one headline and a route into the shop, then the categories.', category: 'hero', tags: ['hero', 'campaign', 'shop', 'categories'] }, (b) => [
     b.place('hero.split', { primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', image: sampleImage('alder-hero') }, muted),
-    b.place('shop.collection-grid', { heading: 'Shop by category', count: 3 }, { variant: { layout: 'three-columns' } })
+    b.place('shop.collection-grid', { heading: 'Shop by category' })
   ]),
   pattern({ id: 'opening-with-new-in', name: 'Opening with new products', description: 'A split opening, then the newest products in a four-column grid.', category: 'hero', tags: ['hero', 'products', 'new in'] }, (b) => [
     b.place('hero.split', { primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', image: sampleImage('form-hero') }, { variant: { tone: 'muted', layout: 'media-start' } }),

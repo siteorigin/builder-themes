@@ -1,6 +1,7 @@
 <script>
 	/**
-	 * Collection grid: the collections chosen, or the store’s own list, each linked to its page.
+	 * Collection grid: Barrow's category directory. The collections chosen, or the store’s own list, as a ruled index of
+	 * routes into the shop: a small picture, the collection’s name and what the merchant says is in it, each one link.
 	 */
 	import { has } from '../runtime/util.js';
 	import ShopNote from '../runtime/ShopNote.svelte';
@@ -16,8 +17,8 @@
 		loadingMessage = '',
 		errorMessage = '',
 		retryLabel = '',
+		navLabel = 'Shop categories',
 		variant_tone = 'default',
-		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -26,36 +27,52 @@
 		class: className = ''
 	} = $props();
 
+	const uid = $props.id();
 	const list = collectionList(() => ({ collections, count }));
 	const collections_ = $derived(list.value ?? []);
+	// One row for up to four routes; five or six make two rows of three, more make rows of four.
+	const columns = $derived(collections_.length <= 4 ? collections_.length : collections_.length <= 6 ? 3 : 4);
+	// When any route says what is in it, every name starts level with the top of its picture, so names in a row line up.
+	const described = $derived(collections_.some((item) => typeof item.description === 'string' && item.description.trim()));
+	// When some routes have a picture, one without keeps their measure with a quiet square holding its initial.
+	const pictured = $derived(collections_.some((item) => picture(item.image, '64px')));
 </script>
 
-<section class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['collection-grid__inner', so_o?.container]}>
 		{#if has(heading) || has(lead)}
 			<div class="collection-grid__intro">
-				{#if has(heading)}<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['collection-grid__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
+				{#if has(heading)}<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} id={`${uid}-heading`} class={['collection-grid__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['collection-grid__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		<ShopNote status={list.status} empty={!collections_.length} sampled={list.unreached} retry={list.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 		{#if collections_.length}
-			<ul class={['collection-grid__grid', so_o?.grid]}>
-				{#each collections_ as item (item.id)}
-					{@const image = picture(item.image, '(min-width: 1024px) 33vw, 50vw')}
-					<li class={['collection-grid__card', so_o?.card]}>
-						{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{:else}<div class={['collection-grid__image', so_o?.cardImage]}></div>{/if}
-						<a class={['collection-grid__title', so_o?.cardTitle]} href={collectionHref(item.handle)}>{item.title}<span class="collection-grid__arrow" aria-hidden="true">→</span></a>
-					</li>
-				{/each}
-			</ul>
+			<!-- A named landmark, so a screen reader can jump to the categories: the heading names it, or navLabel without
+			     one. role="list" keeps list semantics in Safari, which drops them from a list drawn without bullets. -->
+			<nav aria-labelledby={has(heading) ? `${uid}-heading` : undefined} aria-label={has(heading) ? undefined : has(navLabel) ? navLabel : 'Shop categories'}>
+				<ul role="list" class={['collection-grid__grid', `collection-grid__grid--columns-${columns}`, described && 'collection-grid__grid--described', so_o?.grid]}>
+					{#each collections_ as item, i (item.id)}
+						{@const image = picture(item.image, '64px')}
+						{@const about = typeof item.description === 'string' ? item.description.trim() : ''}
+						<li class={['collection-grid__card', !image && !pictured && 'collection-grid__card--plain', so_o?.card]}>
+							{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{:else if pictured}<span class={['collection-grid__image', 'collection-grid__initial', so_o?.cardImage]} aria-hidden="true">{Array.from(item.title.trim())[0]?.toUpperCase()}</span>{/if}
+							<div class="collection-grid__text">
+								<a class={['collection-grid__title', so_o?.cardTitle]} href={collectionHref(item.handle)} aria-describedby={about ? `${uid}-${i}` : undefined}><span class="collection-grid__name">{item.title}</span><span class="collection-grid__arrow" aria-hidden="true"></span></a>
+								{#if about}<p class={['collection-grid__about', so_o?.cardDescription]} id={`${uid}-${i}`}>{about}</p>{/if}
+							</div>
+						</li>
+					{/each}
+				</ul>
+			</nav>
 		{/if}
 	</div>
 </section>
-
 <style>
+	/* A directory is a handoff between sections, so it takes less room than a section of its own: 32 px above and
+	   below on a phone, 48 px from 768 px, and its heading close to the list it names. */
 	.collection-grid {
-		padding-block: var(--so-space-section);
+		padding-block: var(--so-space-xl);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
@@ -69,10 +86,15 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	@media (min-width: 768px) {
+		.collection-grid {
+			padding-block: var(--so-space-2xl);
+		}
+	}
 	.collection-grid__inner {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-xl);
+		gap: var(--so-space-md);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -99,54 +121,87 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
+		max-width: 560px;
 	}
 	:where(.collection-grid--tone-inverse) .collection-grid__lead {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
 	}
+	/* The directory: a ruled index of routes, framed by two hairlines, each a small square picture beside the
+	   collection's name and what is in it. It is navigation, not merchandise: no picture here is larger than a thumbnail,
+	   so the priced grid that usually follows stays the only display of products. One column on a phone, two on a
+	   tablet, and one row of up to four from 1100 px (two rows of three for five or six). */
 	.collection-grid__grid {
+		--collection-grid-rule: var(--so-color-border);
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--so-space-md) var(--so-space-sm);
+		grid-template-columns: minmax(0, 1fr);
 		margin: 0;
 		padding: 0;
 		list-style: none;
+		border-block: 1px solid var(--collection-grid-rule);
 	}
-	@media (min-width: 768px) {
-		.collection-grid__grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: var(--so-space-lg) var(--so-space-md);
-		}
-		:where(.collection-grid--layout-two-columns) .collection-grid__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-	@media (min-width: 1100px) {
-		.collection-grid__grid {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
-		:where(.collection-grid--layout-three-columns) .collection-grid__grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-		:where(.collection-grid--layout-two-columns) .collection-grid__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
+	:where(.collection-grid--tone-inverse) .collection-grid__grid {
+		--collection-grid-rule: color-mix(in srgb, currentColor 24%, transparent);
 	}
 	.collection-grid__card {
+		position: relative;
 		display: flex;
-		flex-direction: column;
-		gap: var(--so-space-sm);
+		align-items: flex-start;
+		gap: var(--so-space-md);
+		padding-block: var(--so-space-md);
+	}
+	.collection-grid__card:where(.collection-grid__card + .collection-grid__card) {
+		border-block-start: 1px solid var(--collection-grid-rule);
 	}
 	.collection-grid__image {
 		display: block;
-		width: 100%;
-		height: auto;
-		aspect-ratio: 1 / 1;
+		flex: none;
+		width: 64px;
+		height: 64px;
 		object-fit: cover;
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-sm);
 		background: var(--so-color-surface-alt);
 	}
+	.collection-grid__initial {
+		display: grid;
+		place-items: center;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1;
+		color: var(--so-color-muted);
+	}
+	:where(.collection-grid--tone-muted) .collection-grid__initial {
+		background: var(--so-color-background);
+	}
+	:where(.collection-grid--tone-inverse) .collection-grid__initial {
+		background: color-mix(in srgb, currentColor 12%, transparent);
+		color: inherit;
+	}
+	.collection-grid__text {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		min-width: 0;
+		/* Names alone sit in their picture's middle; with descriptions, each name starts level with its picture's top. */
+		min-height: 64px;
+		justify-content: center;
+	}
+	:where(.collection-grid__grid--described) .collection-grid__text {
+		justify-content: flex-start;
+	}
+	:where(.collection-grid__card--plain) .collection-grid__text {
+		min-height: 44px;
+	}
+	/* Below 1100 px the arrow holds the row's end, a slot of its own beside the name. From 1100 px it follows the name,
+	   joined by a no-break space, so it travels with the last word however the name wraps. It is drawn by CSS as
+	   inline text (a box beside the space would give the line a place to break), and points the other way on a
+	   right-to-left page. A long unspaced name breaks where it must, hyphenated where the page's language allows. */
 	.collection-grid__title {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--so-space-xs);
 		color: inherit;
 		text-decoration: none;
 		font-family: var(--so-text-h3-family);
@@ -155,32 +210,56 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
+		overflow-wrap: anywhere;
+		hyphens: auto;
 	}
-	@media (hover: hover) {
-		.collection-grid__title:where(:hover) {
-			text-decoration: underline;
-		}
-	}
-
-	/* Barrow's category routes: the whole tile is the way in. The title's link covers the picture too (one link per
-	   category, its focus ringed on the picture), and a trailing arrow says the tile goes somewhere, which a product's
-	   card, with its price, does not need. On a phone the routes become a compact list, a small square picture beside
-	   each name, so the products below them start on the first screen instead of after a second grid. */
-	.collection-grid__card {
-		position: relative;
-	}
-	.collection-grid__title {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--so-space-xs);
-		font-weight: 500;
-	}
+	/* The name's link covers the whole route: picture, name and description are one target. */
 	.collection-grid__title::after {
 		content: '';
 		position: absolute;
 		inset: 0;
 	}
+	.collection-grid__arrow {
+		flex: none;
+		position: relative;
+		inset-inline-start: 0;
+		color: var(--so-color-muted);
+	}
+	.collection-grid__arrow::before {
+		content: '→';
+	}
+	.collection-grid__arrow:where(:dir(rtl))::before {
+		content: '←';
+	}
+	@media (min-width: 1100px) {
+		.collection-grid__title {
+			display: inline;
+		}
+		.collection-grid__arrow::before {
+			content: '\00a0→';
+		}
+		.collection-grid__arrow:where(:dir(rtl))::before {
+			content: '\00a0←';
+		}
+	}
+	:where(.collection-grid--tone-inverse) .collection-grid__arrow {
+		color: inherit;
+	}
+	.collection-grid__about {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-color-muted);
+		max-width: 44ch;
+	}
+	:where(.collection-grid--tone-inverse) .collection-grid__about {
+		color: var(--so-color-on-inverse);
+	}
+
+	/* Hover and focus answer on the whole route. Focus rings the picture (or the route, when there is none) in the
+	   focus colour, or in the text colour on a dark section, where the focus blue falls under 3:1. */
 	.collection-grid__title:where(:focus-visible) {
 		outline: none;
 	}
@@ -188,56 +267,87 @@
 		outline: 2px solid var(--so-color-focus);
 		outline-offset: 2px;
 	}
-	.collection-grid__arrow {
-		flex: none;
-		color: var(--so-color-muted);
+	.collection-grid__card:where(.collection-grid__card--plain:has(.collection-grid__title:focus-visible)) {
+		outline: 2px solid var(--so-color-focus);
+		outline-offset: 2px;
+		border-radius: var(--so-radius-sm);
+	}
+	:where(.collection-grid--tone-inverse .collection-grid__card:has(.collection-grid__title:focus-visible)) .collection-grid__image,
+	.collection-grid__card:where(.collection-grid--tone-inverse .collection-grid__card--plain:has(.collection-grid__title:focus-visible)) {
+		outline-color: var(--so-color-on-inverse);
+	}
+	/* A press answers on touch too: the name underlines while the route is held. */
+	:where(.collection-grid__title:active) .collection-grid__name {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
 	}
 	@media (hover: hover) {
-		.collection-grid__title:where(:hover) {
-			text-decoration: none;
+		:where(.collection-grid__card:hover) .collection-grid__name {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.2em;
 		}
 		:where(.collection-grid__card:hover) .collection-grid__arrow {
 			color: inherit;
-			translate: 3px 0;
 		}
 	}
 	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
 		.collection-grid__arrow {
-			transition: translate 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1);
+			transition: color 150ms cubic-bezier(0.2, 0, 0, 1), inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		:where(.collection-grid__card:hover) .collection-grid__arrow {
+			inset-inline-start: 3px;
 		}
 	}
-	/* From tablet a route's picture is a little landscape, a band of three shorter than the products below rather
-	   than matching them in size (categories are a directory, not merchandise), and not so wide that a tall product
-	   loses its top. */
-	@media (min-width: 768px) {
-		.collection-grid__image {
-			aspect-ratio: 4 / 3;
-		}
-	}
+
+	/* On a phone each route is a centred row. */
 	@media (max-width: 767.98px) {
-		.collection-grid__inner {
-			gap: var(--so-space-md);
-		}
-		.collection-grid__grid {
-			grid-template-columns: minmax(0, 1fr);
-			gap: 0;
-			border-block-start: 1px solid var(--so-color-border);
-		}
 		.collection-grid__card {
-			flex-direction: row;
 			align-items: center;
-			gap: var(--so-space-md);
 			padding-block: var(--so-space-sm);
-			border-block-end: 1px solid var(--so-color-border);
 		}
-		.collection-grid__image {
-			flex: none;
-			width: 64px;
-			border-radius: var(--so-radius-sm);
-		}
-		.collection-grid__title {
-			flex: 1 1 auto;
+		.collection-grid__text {
 			min-height: 44px;
+		}
+	}
+
+	/* Two columns from 768 px, the last of an odd number across both; rules between rows, a gutter between columns. */
+	@media (min-width: 768px) {
+		.collection-grid__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-xl);
+		}
+		.collection-grid__grid:where(.collection-grid__grid--columns-1) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.collection-grid__card:where(.collection-grid__card + .collection-grid__card) {
+			border-block-start: 0;
+		}
+		.collection-grid__card:where(:nth-child(n + 3)) {
+			border-block-start: 1px solid var(--collection-grid-rule);
+		}
+		.collection-grid__card:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (min-width: 1100px) {
+		.collection-grid__grid:where(.collection-grid__grid--columns-3) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.collection-grid__grid:where(.collection-grid__grid--columns-4) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		.collection-grid__card:where(:nth-child(n + 3)) {
+			border-block-start: 0;
+		}
+		.collection-grid__card:where(:last-child:nth-child(odd)) {
+			grid-column: auto;
+		}
+		:where(.collection-grid__grid--columns-2) .collection-grid__card:where(:nth-child(n + 3)),
+		:where(.collection-grid__grid--columns-3) .collection-grid__card:where(:nth-child(n + 4)),
+		:where(.collection-grid__grid--columns-4) .collection-grid__card:where(:nth-child(n + 5)) {
+			border-block-start: 1px solid var(--collection-grid-rule);
 		}
 	}
 </style>

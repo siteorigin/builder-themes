@@ -44,7 +44,7 @@ export const EMBER_PARCEL_SHOP = {
   collections: [
     { handle: 'single-origin', title: 'Single origin', description: 'One farm or region, roasted to show it.', image: img('ember-ridge', 'A kraft coffee bag with a plain label, standing upright'), products: ['ridge-washed', 'lantern-honey', 'harbour-natural'] },
     { handle: 'blends-and-decaf', title: 'Blends and decaf', description: 'Everyday coffees for the espresso machine and the filter.', image: img('ember-espresso', 'A cream coffee bag with a thin caramel band'), products: ['house-espresso', 'house-filter', 'night-decaf'] },
-    { handle: 'brewing-gear', title: 'Brewing gear', description: 'The few tools worth having.', image: img('ember-dripper', 'A white ceramic pour-over dripper on a glass server'), products: ['ceramic-dripper', 'stoneware-mug', 'hand-grinder'] }
+    { handle: 'brewing-gear', title: 'Brewing gear', description: 'A pour-over dripper, a hand grinder and a stoneware mug.', image: img('ember-dripper', 'A white ceramic pour-over dripper on a glass server'), products: ['ceramic-dripper', 'stoneware-mug', 'hand-grinder'] }
   ],
   products: [
     { handle: 'ridge-washed', title: 'Ridge, washed', vendor: 'Ember Parcel', price: '16.00', description: 'A light-roasted washed coffee from Ethiopia, bright and tea-like.\n\nRoast date is printed on every bag. Best brewed as a filter coffee.', images: [img('ember-ridge', 'A kraft coffee bag with a plain label, standing upright'), img('ember-hero', 'A ceramic dripper brewing into a glass server beside a kraft coffee bag')], options: [SIZE, GRIND] },
@@ -81,7 +81,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           secondaryLink: pageLink('brewing'),
           image: sampleImage('ember-hero', 'A ceramic dripper brewing into a glass server on a wooden counter beside a kraft coffee bag')
         }, { variant: { tone: 'muted', layout: 'media-start' } }),
-        b.place('shop.collection-grid', { heading: 'Shop by kind', lead: '', count: 3 }, { variant: { layout: 'three-columns' } }),
+        b.place('shop.collection-grid', { heading: 'Shop by kind', lead: '' }),
         b.place('shop.product-grid', { heading: 'Current single origins', lead: '', pageSize: 3, showBadge: true }, { variant: { tone: 'muted', layout: 'three-columns' } }),
         b.place('content.media', {
           eyebrow: 'Producers',
@@ -109,7 +109,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every coffee and tool at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Shop', lead: 'Single origins, blends and brewing gear.' }),
-        b.place('shop.collection-grid', { heading: '', lead: '', count: 3 }, { variant: { layout: 'three-columns' } }),
+        b.place('shop.collection-grid', { heading: '', lead: '' }),
         b.place('shop.product-grid', { heading: 'All products', lead: '', pageSize: 12, showBadge: true }, { slots: { filters: [b.place('shop.collection-filters')] } })
       ]),
       collectionKitPage('single-origin', 'Single origin', 'One farm or region, roasted to show it. Origin, process and notes are on every page.', 'Single-origin coffee from {siteName}.'),

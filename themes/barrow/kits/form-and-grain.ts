@@ -80,7 +80,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           secondaryLink: pageLink('rooms'),
           image: sampleImage('form-hero', 'A calm living room corner with an oak coffee table, a ceramic vase and a tall floor lamp')
         }, { variant: { tone: 'muted', layout: 'media-start' } }),
-        b.place('shop.collection-grid', { heading: 'Shop by room and material', lead: '', count: 3 }, { variant: { layout: 'three-columns' } }),
+        b.place('shop.collection-grid', { heading: 'Shop by category', lead: '' }),
         b.place('shop.product-grid', { heading: 'Selected pieces', lead: '', pageSize: 4, showBadge: true }, { variant: { tone: 'muted' } }),
         b.place('content.media', {
           eyebrow: 'Materials',
@@ -98,7 +98,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every category at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Shop', lead: 'Furniture, decor and textiles.' }),
-        b.place('shop.collection-grid', { heading: '', lead: '', count: 3 }, { variant: { layout: 'three-columns' } }),
+        b.place('shop.collection-grid', { heading: '', lead: '' }),
         b.place('shop.product-grid', { heading: 'All pieces', lead: '', pageSize: 12, showBadge: true }, { slots: { filters: [b.place('shop.collection-filters')] } })
       ]),
       collectionKitPage('furniture', 'Furniture', 'Tables, stools, shelving and lamps in solid oak, with the dimensions on every page.', 'Furniture from {siteName}.'),
