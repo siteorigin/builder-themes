@@ -443,9 +443,9 @@ body .so-rich.so-article-body > blockquote { margin-block: 1.6em; padding-inline
 body .so-rich.so-article-body > blockquote + * { margin-top: 0; }
 body .so-rich.so-article-body > :is(p, blockquote):last-child::after,
 body .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child::after { content: ''; display: inline-block; inline-size: 0.5em; block-size: 0.5em; margin-inline-start: 0.4em; background: currentColor; vertical-align: 0.02em; }
-body .so-rich.so-article-body .so-rich__table th { font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); font-weight: 650; line-height: 1.35; vertical-align: bottom; }
-body .so-rich.so-article-body .so-rich__table :is(th, td):first-child { padding-inline-start: 0; }
-@media (min-width: 48rem) { body .so-rich.so-article-body .so-rich__table td:first-child { white-space: nowrap; } }
+body .so-rich.so-article-body table th { font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); font-weight: 650; line-height: 1.35; vertical-align: bottom; }
+body .so-rich.so-article-body table :is(th, td):first-child { padding-inline-start: 0; }
+@media (min-width: 48rem) { body .so-rich.so-article-body table td:first-child { white-space: nowrap; } }
 /* The entry's people and topics, in the header's credit and the colophon under the text, are links on their own
    rather than words in a sentence: each takes a full fingertip, its words centred in it. */
 body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; }
