@@ -1,0 +1,289 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "",
+					"label": "First figure",
+					"context": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"wide": true
+				},
+				{
+					"id": "item-2",
+					"value": "2",
+					"unit": "",
+					"label": "Second figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "3",
+					"unit": "",
+					"label": "Third figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "4",
+					"unit": "",
+					"label": "Fourth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-5",
+					"value": "5",
+					"unit": "",
+					"label": "Fifth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-6",
+					"value": "6",
+					"unit": "",
+					"label": "Sixth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-7",
+					"value": "7",
+					"unit": "",
+					"label": "Seventh figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-8",
+					"value": "8",
+					"unit": "",
+					"label": "Eighth figure",
+					"context": "When or how it was measured"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "",
+					"label": "First figure",
+					"context": "When or how it was measured"
+				}
+			]
+		}
+	},
+	"units-and-context": {
+		"props": {
+			"lead": "Owner-supplied figures that describe the service rather than its results.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "90",
+					"unit": "minutes",
+					"label": "for the first conversation, at our office or yours",
+					"context": "There is no charge for it",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "2",
+					"unit": "",
+					"label": "meetings before we recommend anything",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "[Year]",
+					"unit": "",
+					"label": "the year the practice was founded",
+					"context": "Replace with your own",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "How the practice works",
+			"heading": "What working with us looks like"
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"linked": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "planner",
+					"label": "by name, from the first meeting to every review",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					},
+					"linkLabel": "Meet the planners"
+				},
+				{
+					"id": "item-2",
+					"value": "2",
+					"unit": "meetings",
+					"label": "before we recommend anything at all",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					},
+					"linkLabel": "How we work"
+				},
+				{
+					"id": "item-3",
+					"value": "12",
+					"unit": "months",
+					"label": "at most between full reviews of your plan",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/reviews"
+					},
+					"linkLabel": "The yearly review"
+				}
+			],
+			"note": ""
+		}
+	},
+	"deep": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "planner",
+					"label": "by name, from the first meeting to every review",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					},
+					"linkLabel": "Meet the planners"
+				},
+				{
+					"id": "item-2",
+					"value": "2",
+					"unit": "meetings",
+					"label": "before we recommend anything at all",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					},
+					"linkLabel": "How we work"
+				},
+				{
+					"id": "item-3",
+					"value": "12",
+					"unit": "months",
+					"label": "at most between full reviews of your plan",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/reviews"
+					},
+					"linkLabel": "The yearly review"
+				}
+			],
+			"note": ""
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"mixed": {
+		"props": {
+			"note": "",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "2",
+					"unit": "meetings",
+					"label": "before we recommend anything",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					},
+					"linkLabel": "How we work"
+				},
+				{
+					"id": "item-2",
+					"value": "1",
+					"unit": "planner",
+					"label": "by name, from the first conversation onwards",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "item-3",
+					"value": "12",
+					"unit": "months",
+					"label": "at most between full reviews of your plan",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/reviews"
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "item-4",
+					"value": "1",
+					"unit": "hour",
+					"label": "for the first conversation, at no charge",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"linkLabel": "How we are paid"
+				}
+			]
+		}
+	},
+	"split-with-heading": {
+		"props": {
+			"eyebrow": "At a glance",
+			"heading": "How working with us is arranged",
+			"lead": "",
+			"note": "How we work with every client. Your own plan and fee agreement set out the details."
+		},
+		"variants": {
+			"layout": "split"
+		}
+	}
+}

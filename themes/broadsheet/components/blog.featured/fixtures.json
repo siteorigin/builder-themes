@@ -1,0 +1,58 @@
+{
+	"lead": {
+		"props": {
+			"eyebrow": "Issue 14, Winter 2026",
+			"heading": "Crossings",
+			"headingLevel": "h2",
+			"titleLevel": "h3",
+			"lead": "A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten: essays on the places where a city meets itself.",
+			"collection": "essays",
+			"category": "lead",
+			"tag": "issue-14"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Issue 14, the winter issue, published 4 December and on sale until the end of February",
+			"heading": "Inside this issue, and what we left out of it for the spring",
+			"lead": "Six essays on the crossings that hold a city together, from the night crew on the Orchard Street bridge to the last ferry on the estuary and the librarians who keep a branch open until midnight. Two of them run past 9,000 words. We also print a correction to Issue 13, three letters about bus fares and a reading list for the long evenings."
+		}
+	},
+	"filtered": {
+		"props": {
+			"eyebrow": "The latest dispatch",
+			"heading": "",
+			"lead": "",
+			"collection": "posts",
+			"category": "dispatches",
+			"tag": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"newsletter": {
+		"props": {
+			"eyebrow": "Fieldnotes No. 212, Sunday 6 December",
+			"heading": "Also this week",
+			"lead": "The first hard frost, what to do with the dahlias now, and a reader’s question about leaf mold."
+		},
+		"variants": {
+			"layout": "standard",
+			"tone": "muted"
+		}
+	},
+	"page-lead": {
+		"props": {
+			"eyebrow": "Issue 14, Winter 2026",
+			"heading": "Crossings",
+			"headingLevel": "h2",
+			"titleLevel": "h1",
+			"lead": "A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten."
+		}
+	}
+}

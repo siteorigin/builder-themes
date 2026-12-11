@@ -1,0 +1,80 @@
+{
+  "with-button": {
+    "props": {
+      "actionLabel": "Start a project",
+      "actionLink": { "type": "url", "target": "https://example.com/contact" }
+    }
+  },
+  "eyebrow": {
+    "props": {
+      "eyebrow": "Before you write",
+      "heading": "Send the brief you have, not the one you wish you had",
+      "text": "Two paragraphs and a link to what exists today is plenty. It lets us spend the first call on ideas rather than on gathering files.",
+      "actionLabel": "",
+      "icon": "pencil"
+    }
+  },
+  "note": {
+    "props": {
+      "icon": "info",
+      "heading": "Note: we are booking from February",
+      "text": "Update this line whenever your availability changes. A date is more useful to a visitor than the word soon.",
+      "actionLabel": "See how we work",
+      "actionLink": { "type": "url", "target": "https://example.com/process" }
+    }
+  },
+  "long-copy": {
+    "props": {
+      "icon": "calendar",
+      "eyebrow": "A long eyebrow that says what the note is about, in a line or two",
+      "heading": "Book your identity project before the end of the quarter to choose a start week that suits your launch",
+      "text": "Tell us roughly what exists today and what has to change, and we will send a fixed quote within two working days. No deposit is taken until we agree a start date, and the first workshop is always on a call, never in a document.",
+      "actionLabel": "Ask for a fixed quote for your identity project",
+      "actionLink": { "type": "url", "target": "https://example.com/quote" }
+    }
+  },
+  "sparse": {
+    "props": {
+      "icon": "",
+      "eyebrow": "",
+      "heading": "",
+      "text": "Prices exclude VAT and include one round of revisions.",
+      "actionLabel": ""
+    }
+  },
+  "dark": {
+    "props": {
+      "eyebrow": "This month",
+      "actionLabel": "Start a project",
+      "actionLink": { "type": "url", "target": "https://example.com/contact" }
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "muted": {
+    "props": {
+      "eyebrow": "Good to know",
+      "actionLabel": "Start a project",
+      "actionLink": { "type": "url", "target": "https://example.com/contact" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "heading": "المكالمة الأولى مجانية",
+      "text": "أخبرنا ماذا تصنع ومتى يجب أن يصدر، وسنقول لك إن كنا الاستوديو المناسب.",
+      "actionLabel": "ابدأ مشروعًا",
+      "actionLink": { "type": "url", "target": "https://example.com/contact" }
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "ご相談の前に",
+      "heading": "最初のご相談は無料です",
+      "text": "何をつくるのか、いつまでに必要かを教えてください。私たちが適任かどうか、率直にお答えします。",
+      "actionLabel": "プロジェクトを始める",
+      "actionLink": { "type": "url", "target": "https://example.com/contact" }
+    }
+  }
+}

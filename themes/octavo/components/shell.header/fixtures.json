@@ -1,0 +1,701 @@
+{
+	"menu": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Topics",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Objects",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/objects"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Streets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/streets"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Interiors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/interiors"
+					},
+					"sub": true
+				},
+				{
+					"id": "n6",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
+		}
+	},
+	"submenu-without-a-page": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "Topics",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Objects",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/objects"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Streets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/streets"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			]
+		}
+	},
+	"current-page": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Topics",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Objects (this page)",
+					"link": {
+						"type": "page",
+						"target": "pg_capture3"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Streets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/streets"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
+		}
+	},
+	"notice": {
+		"props": {
+			"notice": "Issue 14 is out now: ten stories about doors, kerbs and the things between them.",
+			"noticeLabel": "Read it",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/issue-14"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Topics",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					}
+				}
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
+		}
+	},
+	"notice-long": {
+		"props": {
+			"notice": "A longer notice that runs to the most the field allows, to show how the masthead holds two or three lines of it on a phone with its link after.",
+			"noticeLabel": "A longer link label",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/notice"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Topics",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics"
+					}
+				}
+			]
+		}
+	},
+	"notice-without-a-link": {
+		"props": {
+			"notice": "A notice with no link of its own.",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					}
+				}
+			]
+		}
+	},
+	"search": {
+		"props": {
+			"showSearch": true,
+			"links": [
+				{
+					"id": "n1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Topics",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/archive"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
+		}
+	},
+	"outlined-action": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Topics",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					}
+				}
+			],
+			"ctaStyle": "secondary",
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
+		}
+	},
+	"action-only": {
+		"props": {
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
+		}
+	},
+	"one-link": {
+		"props": {
+			"links": [
+				{
+					"id": "n5",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"siteName": "A much longer publication name that runs over two lines on a phone",
+			"showSearch": true,
+			"links": [
+				{
+					"id": "n1",
+					"label": "A longer link label",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a-longer-link-label"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Another longer link label",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/another-longer-link-label"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "A link label long enough to wrap inside its submenu on a phone",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a-link-label-long-enough-to-wrap-inside-its-submenu-on-a-phone"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Third link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/third-link"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "Fourth link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fourth-link"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Fifth link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fifth-link"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Sixth link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/sixth-link"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "Seventh link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/seventh-link"
+					}
+				},
+				{
+					"id": "n9",
+					"label": "Eighth link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/eighth-link"
+					}
+				},
+				{
+					"id": "n10",
+					"label": "Ninth link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ninth-link"
+					}
+				},
+				{
+					"id": "n11",
+					"label": "Tenth link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tenth-link"
+					}
+				}
+			],
+			"ctaLabel": "A longer subscribe label",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"tagline": "A much longer strapline, to show how the masthead holds two or three lines of it beside the routes and on a phone."
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"siteName": "دفاتر الميدان",
+			"links": [
+				{
+					"id": "n1",
+					"label": "الأحدث",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "المواضيع",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "الكتّاب",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "الأرشيف",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "عن المنشور",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					}
+				}
+			],
+			"ctaLabel": "اشترك",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			}
+		}
+	},
+	"soft": {
+		"props": {
+			"surface": "subtle",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Topics",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/archive"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
+		}
+	},
+	"white": {
+		"props": {
+			"surface": "surface",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Topics",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					}
+				}
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
+		}
+	},
+	"inverse": {
+		"props": {
+			"surface": "inverse",
+			"notice": "A short notice on a dark masthead.",
+			"showSearch": true,
+			"links": [
+				{
+					"id": "n1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Topics",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Objects",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/objects"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
+		}
+	},
+	"sticky": {
+		"props": {
+			"sticky": true,
+			"links": [
+				{
+					"id": "n1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Topics",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					}
+				}
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
+		}
+	},
+	"brand-only": {
+		"props": {
+			"links": []
+		}
+	}
+}

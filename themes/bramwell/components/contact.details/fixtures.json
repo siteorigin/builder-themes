@@ -1,0 +1,377 @@
+{
+	"long-values": {
+		"props": {
+			"eyebrow": "A short label that runs longer than most",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"note": "A longer note under the list, to show how a second paragraph of small print wraps beside a long list of methods, and that it never outgrows the column it hangs in.",
+			"actionLabel": "An action with a longer label",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email for general questions and anything else",
+					"value": "a.long.mailbox.name@a-much-longer-domain-name.example.com",
+					"link": {
+						"type": "email",
+						"target": "a.long.mailbox.name@a-much-longer-domain-name.example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134 extension 2025",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "Second floor, a building with a long name, a street with a long name, a town, a region and a postcode",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Weekdays, 9am to 5pm, and the first weekend of each month by arrangement",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"with-action": {
+		"props": {
+			"actionLabel": "Request a call back",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/call-back"
+			},
+			"note": "For anything urgent on a live engagement, phone and ask for the partner by name."
+		}
+	},
+	"full-list": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@northline.example",
+					"link": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Office",
+					"value": "14 Quay Street, Suite 3, Harlow Bridge",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Monday to Friday, 8:30am to 5:30pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "calendar",
+					"label": "Book a call",
+					"value": "northline.example/book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "mail",
+					"label": "Press",
+					"value": "press@northline.example",
+					"link": {
+						"type": "email",
+						"target": "press@northline.example"
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "phone",
+					"label": "Accounts",
+					"value": "+1 555 0188",
+					"link": {
+						"type": "tel",
+						"target": "+15550188"
+					}
+				},
+				{
+					"id": "item-8",
+					"icon": "map-pin",
+					"label": "Post",
+					"value": "PO Box 41, Harlow Bridge",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@northline.example",
+					"link": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				}
+			]
+		}
+	},
+	"list-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"no-methods": {
+		"props": {
+			"items": [],
+			"actionLabel": "Email us",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@northline.example"
+			}
+		}
+	},
+	"no-icons": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"label": "Email",
+					"value": "hello@northline.example",
+					"link": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"label": "Office",
+					"value": "14 Quay Street, Suite 3, Harlow Bridge",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"law-firm": {
+		"props": {
+			"eyebrow": "Contact the firm",
+			"heading": "Speak to a solicitor",
+			"lead": "Call or write, and say briefly what the matter concerns. We reply within one working day.",
+			"note": "Please do not send confidential detail by email. Contacting the firm does not create a client relationship.",
+			"actionLabel": "Contact the firm",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Telephone",
+					"value": "+1 555 0172",
+					"link": {
+						"type": "tel",
+						"target": "+15550172"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "enquiries@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "enquiries@alderpractice.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "2 Chancery Row, Second floor",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Office hours",
+					"value": "Monday to Friday, 9am to 5:30pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "お問い合わせ",
+			"heading": "まずはご相談ください",
+			"lead": "事業の状況を簡単にお知らせください。担当者が1営業日以内にご連絡いたします。",
+			"note": "機密情報はメールに記載しないでください。",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "メール",
+					"value": "hello@northline.example",
+					"link": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "電話",
+					"value": "03-5555-0134",
+					"link": {
+						"type": "tel",
+						"target": "0355550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "所在地",
+					"value": "東京都千代田区丸の内1-2-3 ノースラインビル3階",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "受付時間",
+					"value": "平日 9:00〜17:30",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "اتصل بنا",
+			"heading": "تحدث إلى فريقنا",
+			"lead": "أخبرنا باختصار عن عملك وما تحتاج إليه، وسيرد عليك أحد الشركاء خلال يوم عمل واحد.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "البريد الإلكتروني",
+					"value": "hello@northline.example",
+					"link": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "+971 4 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+97145550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "العنوان",
+					"value": "14 شارع الميناء، مكتب 3",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "ساعات العمل",
+					"value": "من الأحد إلى الخميس، 8:30 صباحًا إلى 5:30 مساءً",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

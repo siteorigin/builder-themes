@@ -1,0 +1,308 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A first point in a list"
+							}
+						],
+						[
+							{
+								"text": "A second point, a little longer than the first"
+							}
+						],
+						[
+							{
+								"text": "A third point with "
+							},
+							{
+								"text": "a link",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							}
+						]
+					]
+				}
+			],
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"linkLabel": "A text link",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"text": "Second point worth checking off"
+				},
+				{
+					"id": "item-3",
+					"text": "Third point worth checking off"
+				},
+				{
+					"id": "item-4",
+					"text": "Fourth point worth checking off"
+				},
+				{
+					"id": "item-5",
+					"text": "Fifth point worth checking off"
+				},
+				{
+					"id": "item-6",
+					"text": "Sixth point worth checking off"
+				}
+			],
+			"image": {
+				"assetId": "@media:charity-hall",
+				"alt": "A community hall with folding tables, chairs and a tea urn, set up for a session"
+			}
+		}
+	},
+	"one-item": {
+		"props": {
+			"points": [
+				{
+					"id": "item-1",
+					"text": "First point worth checking off"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"points": []
+		}
+	},
+	"actions": {
+		"props": {
+			"eyebrow": "Visit us",
+			"heading": "Come and see the hall",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall is open to everyone in the neighbourhood. Come for a cup of tea first, look around and ask anything you like before you decide to join in."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Step-free entrance and accessible toilets"
+				},
+				{
+					"id": "item-2",
+					"text": "Free tea and coffee at every session"
+				},
+				{
+					"id": "item-3",
+					"text": "A named person to welcome you"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"linkLabel": "Read the access guide",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"image": {
+				"assetId": "@media:charity-hall",
+				"alt": "A community hall with folding tables, chairs and a tea urn, set up for a session"
+			}
+		}
+	},
+	"image-last-muted": {
+		"props": {
+			"heading": "Image last",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall is open to everyone in the neighbourhood. Come for a cup of tea first, look around and ask anything you like before you decide to join in."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Step-free entrance and accessible toilets"
+				},
+				{
+					"id": "item-2",
+					"text": "Free tea and coffee at every session"
+				},
+				{
+					"id": "item-3",
+					"text": "A named person to welcome you"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"image": {
+				"assetId": "@media:charity-garden",
+				"alt": "A raised bed of young lettuces and kale with a watering can and a trowel"
+			}
+		},
+		"variants": {
+			"layout": "media-end",
+			"tone": "muted"
+		}
+	},
+	"inverse": {
+		"props": {
+			"eyebrow": "Visit us",
+			"heading": "On the dark band",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall is open to everyone in the neighbourhood. Come for a cup of tea first, look around and ask anything you like before you decide to join in."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Step-free entrance and accessible toilets"
+				},
+				{
+					"id": "item-2",
+					"text": "Free tea and coffee at every session"
+				},
+				{
+					"id": "item-3",
+					"text": "A named person to welcome you"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"linkLabel": "Read the access guide",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"image": {
+				"assetId": "@media:charity-meal",
+				"alt": "A long table in a community hall set with soup, bread and jugs of water"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"widest-picture": {
+		"props": {
+			"heading": "Copy and points beside the widest picture",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall is open to everyone in the neighbourhood. Come for a cup of tea first, look around and ask anything you like before you decide to join in."
+						}
+					]
+				}
+			],
+			"points": [],
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a wooden crate of vegetables across a folding table"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"actionLabel": "",
+			"linkLabel": ""
+		}
+	},
+	"picture-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"actionLabel": "",
+			"linkLabel": "",
+			"image": {
+				"assetId": "@media:charity-garden",
+				"alt": "A raised bed of young lettuces and kale with a watering can and a trowel"
+			}
+		}
+	},
+	"picture-only-image-last": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"actionLabel": "",
+			"linkLabel": "",
+			"image": {
+				"assetId": "@media:charity-garden",
+				"alt": "A raised bed of young lettuces and kale with a watering can and a trowel"
+			}
+		},
+		"variants": {
+			"layout": "media-end"
+		}
+	}
+}

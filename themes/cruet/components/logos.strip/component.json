@@ -1,0 +1,220 @@
+{
+	"componentId": "logos.strip",
+	"contractVersion": 1,
+	"name": "Logo strip",
+	"description": "A ruled strip of the suppliers, makers or places the kitchen works with, under a short label between two dotted hairlines. Names without a picture are set as wordmarks; with none at all the strip is not drawn.",
+	"category": "social-proof",
+	"tags": [
+		"logos",
+		"suppliers",
+		"partners",
+		"stockists",
+		"farms",
+		"as seen with",
+		"names",
+		"ruled"
+	],
+	"icon": "gallery-horizontal",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Suppliers we cook with",
+			"sampleDefault": true,
+			"description": "A short label in small capitals, such as \"Suppliers we cook with\" or \"As seen with\". Leave it empty to show the names alone."
+		},
+		"logos": {
+			"type": "list",
+			"label": "Names",
+			"itemLabel": "Name",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Supplier",
+					"sampleDefault": true
+				},
+				"logo": {
+					"type": "image",
+					"label": "Logo image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "An optional logo picture. Without one the name is set as a wordmark."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"name": "Hollis Farm",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "North Fork Dairy",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Tern Bakery",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Marlow Orchard",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Quay Street Fish",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"max": 12,
+			"titleField": "name",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"logos.logo"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": "p",
+					"text": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "row",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-logos",
+							"list": "logos",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-logo",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "wordmark",
+											"tag": "span",
+											"text": {
+												"$item": "name"
+											},
+											"unless": {
+												"$item": "logo"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"textAlign",
+				"maxWidth"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Names",
+			"styleControls": [
+				"justify"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo picture",
+			"styleControls": [
+				"height",
+				"maxWidth"
+			],
+			"list": "logos"
+		},
+		"wordmark": {
+			"nodeId": "wordmark",
+			"label": "Wordmark",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"fontFamily"
+			],
+			"list": "logos"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Tan background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

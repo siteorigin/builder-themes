@@ -1,0 +1,815 @@
+/**
+ * The Open Hands Initiative kit: a small community charity that explains its programmes and invites people to
+ * volunteer or give. Everything about the organisation is fictional sample content to replace.
+ *
+ * Route plan (a static page and a collection never claim the same path):
+ *
+ *   /                          Home                       hero.split, routes.audience (programmes, with their times),
+ *                                                         blog.featured (compact), routes.audience (rows: volunteer,
+ *                                                         donate), info.panel, cta.banner (closing band)
+ *   /mission/                  Mission                    intro.page, content.media, info.panel (organisation profile),
+ *                                                         team.grid, faq.list, cta.banner
+ *   /programmes/               Programmes (archive)       collection `programmes`, layout charity-programmes-index
+ *   /programmes/<slug>/        Programme                  layout charity-programme (3 seeded)
+ *   /stories/                  Stories (archive)          collection `stories`, layout charity-stories-index
+ *   /stories/<slug>/           Story                      layout charity-story (3 seeded)
+ *   /get-involved/             Get involved               intro.page, routes.audience, blog.posts (roles), content.steps,
+ *                                                         contact.form (volunteer enquiry), cta.banner
+ *   /get-involved/roles/       Volunteer roles (archive)  collection `roles`, layout charity-roles-index
+ *   /get-involved/roles/<slug>/ Volunteer role            layout charity-role (2 seeded)
+ *   /donate/                   Donate                     intro.page, content.media, info.panel, faq.list, cta.banner
+ *   /contact/                  Contact                    intro.page, contact.details, contact.form, info.panel
+ *
+ * Setup the owner still has to do (authoring notes, not public copy): the donation provider link (the Donate page
+ * says where it goes), the two enquiry forms' endpoints, the real address, hours, fees and registration details, and
+ * the sample times of the programmes.
+ *
+ * The collections are declared programmes first because a story names its programme. Entries have fixed IDs
+ * (`entryId`, which a kit's batch uses to link to an entry made in it) so the story's reference, the programme links
+ * and the Home page's routes can point at the entries. There is no organisation collection: the profile is the
+ * Mission page's information panel, with one person on the team grid. No impact numbers, donation amounts, ratings
+ * or testimonials appear anywhere, so removing proof leaves nothing to take out.
+ */
+import type { KitCollection, SiteKit } from '@catalogue/content';
+import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { demoDate } from './dates';
+
+type KitEntry = KitCollection['entries'][number];
+
+const NO_LINK = { type: 'none', target: '' };
+/** A kit entry with a fixed ID. `entryId` is how one batch makes an entry and links to it; the kit type leaves it out. */
+const entry = (entryId: string, e: KitEntry): KitEntry => ({ ...e, entryId }) as KitEntry;
+const entryLink = (entryId: string) => ({ type: 'entry', target: entryId });
+
+const PROGRAMME = { garden: 'en_charitygarden', meal: 'en_charitymeal', repair: 'en_charityrepair' } as const;
+const STORY = { seeds: 'en_charityseeds', crates: 'en_charitycrates', repairs: 'en_charityrepairs' } as const;
+
+const HALL = 'Millbrook Community Hall\n12 Cedar Lane';
+const EMAIL = 'hello@openhands.example';
+const PHONE = '+1 555 0134';
+/**
+ * A fact only the organisation can give (costs, access, office hours, checks). It is left empty, so the panel hides its
+ * row and the page reads complete; the kit's description lists what to add at setup.
+ */
+const NOT_SET = '';
+
+/** The practical rows a programme's information panel shows, each row hidden when its value is empty. */
+const rows = (...pairs: Array<[string, string]>) => pairs.filter(([, value]) => value).map(([label, value]) => ({ label, value }));
+const texts = (...values: string[]) => values.map((text) => ({ text }));
+
+const PROGRAMMES: KitCollection = {
+  key: 'programmes',
+  settings: {
+    name: 'Programmes',
+    singularName: 'Programme',
+    route: '/programmes/',
+    kind: 'structured',
+    pages: { detail: true, archive: true },
+    description: 'The community programmes of {siteName}: what each is for, who it is for, where and when it runs and how to take part.',
+    pageSize: 12,
+    // Alphabetical, so a new programme takes its place without anyone reordering.
+    archiveSort: { field: 'title', direction: 'asc' },
+    taxonomies: {
+      categories: { label: 'Categories', terms: { growing: { label: 'Growing' }, eating: { label: 'Eating together' }, repairing: { label: 'Making and mending' } } }
+    },
+    fields: {
+      purpose: { type: 'string', label: 'Purpose', default: '', description: 'One sentence: what the programme is for.' },
+      audience: { type: 'string', label: 'Who it is for', default: '' },
+      location: { type: 'string', label: 'Location', default: '' },
+      participation: {
+        type: 'enum',
+        label: 'How to take part',
+        default: 'drop-in',
+        options: [
+          { value: 'drop-in', label: 'Drop in' },
+          { value: 'register', label: 'Tell us first' },
+          { value: 'volunteer', label: 'Volunteer' }
+        ]
+      },
+      participationLabel: { type: 'string', label: 'Action label', default: '', description: 'The words on the panel’s button. Leave empty for no button.' },
+      participationLink: { type: 'link', label: 'Action link', default: NO_LINK },
+      activities: { type: 'list', label: 'Activities', itemLabel: 'Activity', titleField: 'text', fields: { text: { type: 'string', label: 'Activity', default: '' } }, default: [] },
+      practical: {
+        type: 'list',
+        label: 'Practical information',
+        itemLabel: 'Detail',
+        titleField: 'label',
+        fields: { label: { type: 'string', label: 'Label', default: '' }, value: { type: 'string', label: 'Value', default: '' } },
+        default: []
+      }
+    }
+  },
+  entryLayout: 'charity-programme',
+  archiveLayout: 'charity-programmes-index',
+  inMenu: true,
+  entries: [
+    entry(PROGRAMME.garden, {
+      title: 'Community garden days',
+      slug: 'garden-days',
+      terms: { categories: ['growing'] },
+      publishedAt: demoDate(-60),
+      draft: false,
+      excerpt: 'Saturday mornings in the community garden: planting, weeding, composting and a shared break. Drop in for as long as you like.',
+      featuredImage: sampleRef('charity-garden'),
+      body: [
+        'Garden days are open sessions in the garden behind the hall. There is always a job that suits the time and energy you have, from sowing seed trays to turning the compost.',
+        '**What a session looks like**',
+        'Someone from the garden team gives a short welcome and shows where the tools are. People choose a job, work at their own pace and stop for a shared break halfway through.',
+        '**Who comes**',
+        'Neighbours of every age and experience. Nobody needs to know anything about growing first. Children come with an adult who stays with them.'
+      ].join('\n\n'),
+      values: {
+        purpose: 'A shared garden that neighbours look after together and take food from.',
+        audience: 'Neighbours of every age and experience',
+        location: 'The community garden behind Millbrook Community Hall',
+        participation: 'drop-in',
+        participationLabel: 'Ask us a question',
+        participationLink: pageLink('contact'),
+        activities: texts('Sowing and planting', 'Weeding and watering', 'Composting', 'Sharing out the harvest'),
+        practical: rows(
+          ['Who it is for', 'Neighbours of every age and experience'],
+          ['Where', 'The community garden behind Millbrook Community Hall'],
+          ['When', 'Saturdays, 10:00 to 13:00'],
+          ['How to take part', 'Drop in. No booking is needed.'],
+          ['What to bring', 'Outdoor clothes and shoes. Tools are provided.'],
+          ['Cost', NOT_SET],
+          ['Access', NOT_SET]
+        )
+      }
+    }),
+    entry(PROGRAMME.meal, {
+      title: 'Shared table',
+      slug: 'shared-table',
+      terms: { categories: ['eating'] },
+      publishedAt: demoDate(-61),
+      draft: false,
+      excerpt: 'A midweek meal cooked and eaten together in the hall. Tell us you are coming so we can plan the cooking.',
+      featuredImage: sampleRef('charity-meal'),
+      body: [
+        'The shared table is a weekly meal at one long table. A small team cooks in the morning, the hall is set up, and everyone eats together.',
+        '**What a session looks like**',
+        'Doors open half an hour before the meal. People sit wherever there is a space, serve themselves from shared dishes and help clear up afterwards if they would like to.',
+        '**Who comes**',
+        'Anyone who would like a meal and some company. Some people also come early to cook or set the tables, and are welcome to.'
+      ].join('\n\n'),
+      values: {
+        purpose: 'A regular meal where anyone in the neighbourhood can sit down with others.',
+        audience: 'Anyone who would like a meal and company',
+        location: 'Millbrook Community Hall',
+        participation: 'register',
+        participationLabel: 'Tell us you are coming',
+        participationLink: pageLink('contact'),
+        activities: texts('Cooking together in the morning', 'Setting the tables', 'Eating together', 'Clearing up as a team'),
+        practical: rows(
+          ['Who it is for', 'Anyone who would like a meal and company'],
+          ['Where', 'Millbrook Community Hall, 12 Cedar Lane'],
+          ['When', 'Wednesdays, 12:00 to 14:00'],
+          ['How to take part', 'Tell us you are coming so we can plan the cooking.'],
+          ['Cost', NOT_SET],
+          ['Food information', NOT_SET],
+          ['Access', NOT_SET]
+        )
+      }
+    }),
+    entry(PROGRAMME.repair, {
+      title: 'Repair workshop',
+      slug: 'repair-workshop',
+      terms: { categories: ['repairing'] },
+      publishedAt: demoDate(-62),
+      draft: false,
+      excerpt: 'Thursday evenings at the hall: bring a broken household item and mend it beside a volunteer who can show you how.',
+      featuredImage: sampleRef('charity-repair'),
+      body: [
+        'At the repair workshop people bring things that have stopped working and try to mend them with help from volunteers who like fixing things.',
+        '**What a session looks like**',
+        'A volunteer looks at what you have brought and says honestly whether it is likely to be mendable. You then work on it together, or they guide you while you do it.',
+        '**Who comes**',
+        'Anyone with something worth mending, and anyone who enjoys fixing things and would like to share the skill.'
+      ].join('\n\n'),
+      values: {
+        purpose: 'Keeping household things in use, and passing on the skills to mend them.',
+        audience: 'Anyone with something to mend, and anyone who likes fixing things',
+        location: 'The workshop room at Millbrook Community Hall',
+        participation: 'drop-in',
+        participationLabel: 'Offer to help as a fixer',
+        participationLink: { ...pageLink('get-involved'), anchor: 'volunteer-form' },
+        activities: texts('Looking over what people bring', 'Mending small electrical and household items', 'Mending bicycles and furniture', 'Sharing repair skills'),
+        practical: rows(
+          ['Who it is for', 'Anyone with something to mend, and anyone who likes fixing things'],
+          ['Where', 'The workshop room, Millbrook Community Hall, 12 Cedar Lane'],
+          ['When', 'Thursdays, 18:00 to 20:30'],
+          ['How to take part', 'Drop in with the item. Some things cannot be mended safely, and we will say so.'],
+          ['Cost', NOT_SET],
+          ['Access', NOT_SET]
+        )
+      }
+    })
+  ]
+};
+
+const STORIES: KitCollection = {
+  key: 'stories',
+  settings: {
+    name: 'Stories',
+    singularName: 'Story',
+    route: '/stories/',
+    kind: 'editorial',
+    pages: { detail: true, archive: true },
+    description: 'How the programmes of {siteName} work, explained by the people who run them.',
+    pageSize: 12,
+    archiveSort: { field: 'publishedAt', direction: 'desc' },
+    taxonomies: { categories: { label: 'Categories', terms: { behind: { label: 'Behind the scenes' }, process: { label: 'How it works' } } } },
+    fields: {
+      programme: { type: 'reference', label: 'Programme', collection: 'programmes', default: '' },
+      programmeLink: { type: 'link', label: 'Programme page', default: NO_LINK, description: 'Where the “View the programme” button goes.' }
+    }
+  },
+  entryLayout: 'charity-story',
+  archiveLayout: 'charity-stories-index',
+  inMenu: true,
+  entries: [
+    entry(STORY.seeds, {
+      title: 'Where the garden’s seeds come from',
+      slug: 'where-the-seeds-come-from',
+      terms: { categories: ['process'] },
+      publishedAt: demoDate(-14),
+      draft: false,
+      authors: [{ credit: 'The garden team' }],
+      excerpt: 'Each spring the hall hosts a seed swap. This is how it works and how it feeds the garden days.',
+      featuredImage: sampleRef('charity-seeds'),
+      body: [
+        'Most of the seeds we sow at the garden days are not bought. They arrive in small envelopes at the spring seed swap, which the garden team runs in the hall.',
+        '## How the swap works',
+        'People bring spare seeds, in envelopes with the plant’s name and the year written on them. Others take what they would like to grow. Nobody keeps score of who brought what.',
+        '## What happens to what is left',
+        'The garden team sorts the envelopes that are left over, checks what is still good to sow and keeps it for the garden days. Anything that is not good is composted.',
+        '## Take part',
+        'You can bring seeds to any garden day, or come to the swap. The garden days page says when the next sessions run.'
+      ].join('\n\n'),
+      values: { programme: PROGRAMME.garden, programmeLink: entryLink(PROGRAMME.garden) }
+    }),
+    entry(STORY.crates, {
+      title: 'From garden bed to table: how the crates move',
+      slug: 'from-garden-bed-to-table',
+      terms: { categories: ['behind'] },
+      publishedAt: demoDate(-47),
+      draft: false,
+      authors: [{ credit: 'The shared table team' }],
+      excerpt: 'Vegetables picked at garden days can end up in the cooking pot at the shared table.',
+      featuredImage: sampleRef('charity-hands'),
+      body: [
+        'On a garden day, whatever is ready to pick is picked, washed and put into wooden crates. That is where the route to the shared table begins.',
+        '## From the garden to the hall',
+        'The crates are carried across to the hall and set out on a folding table. The kitchen team looks through what has arrived and plans the next meal around it, adding what else is needed.',
+        '## What this means for the meal',
+        'The menu is decided by what there is. That can change from week to week, so the shared table does not publish menus in advance.',
+        '## Take part',
+        'If you would like to help carry, wash or cook, tell us. The shared table page has the details.'
+      ].join('\n\n'),
+      values: { programme: PROGRAMME.meal, programmeLink: entryLink(PROGRAMME.meal) }
+    }),
+    entry(STORY.repairs, {
+      title: 'How the repair workshop decides what to fix',
+      slug: 'how-we-decide-what-to-fix',
+      terms: { categories: ['process'] },
+      publishedAt: demoDate(-90),
+      draft: false,
+      authors: [{ credit: 'The repair workshop volunteers' }],
+      excerpt: 'Not everything can be mended, and some things should not be. How a volunteer decides, and what they say when the answer is no.',
+      featuredImage: sampleRef('charity-bench'),
+      body: [
+        'Every session starts the same way. A volunteer looks at what you have brought, asks what it did before it stopped, and decides whether to try.',
+        '## Three questions',
+        'Is it safe to open? Can the part that failed be reached and replaced? Would the mend last? If the answer to any of them is no, the volunteer says so and explains why.',
+        '## When the answer is no',
+        'We would rather tell you plainly than send you home with something half-mended. Where we can, we say what the next step might be, such as a manufacturer’s repair service or a safe way to dispose of it.',
+        '## Take part',
+        'Come along with something to mend, or offer to help as a fixer. The repair workshop page has the details.'
+      ].join('\n\n'),
+      values: { programme: PROGRAMME.repair, programmeLink: entryLink(PROGRAMME.repair) }
+    })
+  ]
+};
+
+const ROLES: KitCollection = {
+  key: 'roles',
+  settings: {
+    name: 'Volunteer roles',
+    singularName: 'Role',
+    route: '/get-involved/roles/',
+    kind: 'structured',
+    pages: { detail: true, archive: true },
+    description: 'Volunteer roles at {siteName}: what each involves, how much time it asks and how to offer.',
+    pageSize: 12,
+    archiveSort: { field: 'title', direction: 'asc' },
+    taxonomies: { categories: { label: 'Categories', terms: { outdoors: { label: 'Outdoors' }, workshop: { label: 'Workshop' } } } },
+    fields: {
+      commitment: { type: 'string', label: 'Time asked', default: '' },
+      tasks: { type: 'list', label: 'What the role involves', itemLabel: 'Task', titleField: 'text', fields: { text: { type: 'string', label: 'Task', default: '' } }, default: [] },
+      practical: {
+        type: 'list',
+        label: 'Practical information',
+        itemLabel: 'Detail',
+        titleField: 'label',
+        fields: { label: { type: 'string', label: 'Label', default: '' }, value: { type: 'string', label: 'Value', default: '' } },
+        default: []
+      }
+    }
+  },
+  entryLayout: 'charity-role',
+  archiveLayout: 'charity-roles-index',
+  entries: [
+    entry('en_charityrolehost', {
+      title: 'Garden day host',
+      slug: 'garden-day-host',
+      terms: { categories: ['outdoors'] },
+      publishedAt: demoDate(-30),
+      draft: false,
+      excerpt: 'Welcome people to Saturday garden days, hand out tools and keep the break table going. About one Saturday morning a month.',
+      featuredImage: sampleRef('charity-hero'),
+      body: 'A host is the first person someone meets at a garden day. You do not need to know about gardening. You do need to be happy to say hello, explain how the day works and point people to a job.',
+      values: {
+        commitment: 'One Saturday morning a month, 09:30 to 13:30',
+        tasks: texts('Greet people and explain how the day works', 'Hand out the tools and put them away again', 'Keep the break table going', 'Pass on anything that needs the coordinator’s attention'),
+        practical: rows(
+          ['Time asked', 'One Saturday morning a month, 09:30 to 13:30'],
+          ['Where', 'The community garden behind Millbrook Community Hall'],
+          ['What helps', 'Being friendly and organised. Gardening knowledge is not needed.'],
+          ['Support', 'A welcome conversation, then your first session alongside an experienced host.'],
+          ['Checks and references', NOT_SET]
+        )
+      }
+    }),
+    entry('en_charityrolefixer', {
+      title: 'Repair workshop fixer',
+      slug: 'repair-workshop-fixer',
+      terms: { categories: ['workshop'] },
+      publishedAt: demoDate(-31),
+      draft: false,
+      excerpt: 'Mend small household items beside the people who bring them, and show them how. About one Thursday evening a month.',
+      featuredImage: sampleRef('charity-bench'),
+      body: 'Fixers look at what people bring, say honestly whether it can be mended and then mend it or guide the owner through doing it. You can be good at one kind of repair. You do not need to cover everything.',
+      values: {
+        commitment: 'One Thursday evening a month, 17:30 to 21:00',
+        tasks: texts('Look over what people bring and say what is likely to be mendable', 'Mend it, or guide the owner while they do it', 'Say plainly when something cannot be mended safely', 'Keep the tools and spare parts tidy'),
+        practical: rows(
+          ['Time asked', 'One Thursday evening a month, 17:30 to 21:00'],
+          ['Where', 'The workshop room, Millbrook Community Hall, 12 Cedar Lane'],
+          ['What helps', 'Skill in at least one kind of repair, and patience in explaining it.'],
+          ['Support', 'A welcome conversation, then your first session alongside an experienced fixer.'],
+          ['Checks and references', NOT_SET]
+        )
+      }
+    })
+  ]
+};
+
+/** Questions the volunteer and contact forms share: a name and a way to reach the person. */
+const WHO = [
+  { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
+  { label: 'Email address', name: 'email', type: 'email', required: true, placeholder: '' }
+];
+
+export const CHARITY_KIT: SiteKit = siteKit(
+  {
+    id: 'charity',
+    name: 'Open Hands Initiative',
+    description:
+      'A small community charity that leads with its weekly programmes (garden days, a shared table, a repair workshop), with stories, volunteer roles with a sign-up form, a Donate page and a contact form. Setup incomplete: add the donation provider link, connect the forms and replace the sample address and times.',
+    siteTypes: ['community'],
+    tags: ['charity', 'nonprofit', 'volunteering', 'donations', 'community garden', 'food sharing', 'repair cafe', 'stories'],
+    siteDescription: '{siteName} runs community garden days, a shared table and a repair workshop, and welcomes volunteers and donations.',
+    pages: [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: community garden days, a shared table and a repair workshop, run by neighbours.' }, (b) => [
+        b.place('hero.split', {
+          eyebrow: 'Community charity',
+          heading: 'Practical help, shared between neighbours',
+          lead: '{siteName} runs a garden, a weekly meal and a repair workshop from the community hall. Come along to one, or give a few hours to help it run.',
+          primaryLabel: 'See the programmes',
+          primaryLink: collectionLink('programmes'),
+          secondaryLabel: 'Get involved',
+          secondaryLink: pageLink('get-involved'),
+          facts: [
+            { label: 'Next garden day', value: 'Saturday, 10:00 to 13:00' },
+            { label: 'Where', value: 'Millbrook Community Hall' },
+            { label: 'Booking', value: 'Not needed: drop in' }
+          ],
+          note: '',
+          image: sampleImage('charity-hero')
+        }),
+        b.place(
+          'routes.audience',
+          {
+            eyebrow: 'Programmes',
+            heading: 'Three places to start',
+            lead: 'Each programme runs every week at Millbrook Community Hall, 12 Cedar Lane. Pick the one that sounds like you.',
+            items: [
+              {
+                audience: 'For people who like being outside',
+                title: 'Community garden days',
+                schedule: 'Saturdays, 10:00 to 13:00',
+                joining: 'Drop in, no booking',
+                description: 'Plant, weed and compost in the shared garden behind the hall. Tools are provided.',
+                linkLabel: 'View the programme',
+                link: entryLink(PROGRAMME.garden)
+              },
+              {
+                audience: 'For anyone who wants a meal',
+                title: 'Shared table',
+                schedule: 'Wednesdays, 12:00 to 14:00',
+                joining: 'Email or call to say you are coming',
+                description: 'A midweek meal at one long table in the hall. Telling us first means there is enough to go round.',
+                linkLabel: 'View the programme',
+                link: entryLink(PROGRAMME.meal)
+              },
+              {
+                audience: 'For people with something to mend',
+                title: 'Repair workshop',
+                schedule: 'Thursdays, 18:00 to 20:30',
+                joining: 'Drop in with your item',
+                description: 'Mend a broken household item in the workshop room, beside a volunteer who can show you how.',
+                linkLabel: 'View the programme',
+                link: entryLink(PROGRAMME.repair)
+              }
+            ]
+          },
+          { variant: { tone: 'muted', layout: 'panel' } }
+        ),
+        b.place(
+          'blog.featured',
+          { eyebrow: 'From the programmes', heading: 'How the work gets done', collection: '@collection:stories', entry: STORY.crates, moreLabel: 'Read the story' },
+          { variant: { layout: 'compact' } }
+        ),
+        b.place(
+          'routes.audience',
+          {
+            eyebrow: 'Ways to take part',
+            heading: 'Help run it, or help pay for it',
+            lead: 'Volunteers run every programme. Nobody needs to be an expert first.',
+            items: [
+              {
+                audience: 'Give some time',
+                title: 'Volunteer',
+                schedule: 'One session a month, 3½ to 4 hours',
+                joining: 'A short conversation first',
+                description: 'Host a Saturday garden day or help fix things at the Thursday workshop, beside someone who has done it before.',
+                linkLabel: 'See the roles',
+                link: collectionLink('roles')
+              },
+              {
+                audience: 'Give money',
+                title: 'Donate',
+                description: 'Gifts pay for tools, seeds, ingredients and repair parts. The Donate page says how to give and where the money goes.',
+                linkLabel: 'How to give',
+                link: pageLink('donate')
+              }
+            ]
+          },
+          { variant: { tone: 'muted', layout: 'rows' } }
+        ),
+        b.place(
+          'info.panel',
+          {
+            eyebrow: 'Visit us',
+            heading: 'Getting to the hall',
+            lead: 'Every programme runs in the hall or in the garden behind it. Write or call before you come to ask about access or how to find the right door.',
+            items: [
+              { label: 'Where', value: HALL, link: NO_LINK },
+              { label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
+              { label: 'Phone', value: PHONE, link: { type: 'tel', target: '+15550134' } },
+              { label: 'Getting in', value: NOT_SET, link: NO_LINK }
+            ],
+            actionLabel: '',
+            actionLink: NO_LINK
+          },
+          { variant: { layout: 'beside' } }
+        ),
+        b.place(
+          'cta.banner',
+          {
+            eyebrow: 'Get involved',
+            heading: 'Try a volunteer session',
+            lead: 'Say which programme you would like to help with. Your first session is always beside someone who has done it before.',
+            primaryLabel: 'Offer to volunteer',
+            primaryLink: { ...pageLink('get-involved'), anchor: 'volunteer-form' },
+            secondaryLabel: '',
+            secondaryLink: NO_LINK
+          },
+          { variant: { layout: 'band' } }
+        )
+      ]),
+      kitPage({ key: 'mission', title: 'Mission', route: '/mission/', description: 'What {siteName} is for, how it works and who is behind it.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Mission',
+          heading: 'Neighbours helping neighbours',
+          lead: 'We run three open programmes in one hall. This is what they are for, and how we decide what to do.'
+        }),
+        b.place(
+          'content.media',
+          {
+            eyebrow: 'What we do',
+            heading: 'Useful things, done together',
+            body: [
+              'Our programmes share one idea: small, regular, practical things done together make a neighbourhood easier to live in.',
+              'A garden gives people somewhere to grow food and spend time outside. A shared meal gives people a reason to sit down together. A repair workshop keeps things working and passes on a skill.',
+              'All three are run by volunteers, open to anyone, and held at the hall.'
+            ],
+            points: [{ text: 'Open to anyone who lives or works nearby' }, { text: 'Run by volunteers, supported by a small coordinating group' }, { text: 'Held in one place, at regular times' }],
+            image: sampleImage('charity-hands'),
+            actionLabel: 'See the programmes',
+            actionLink: collectionLink('programmes'),
+            linkLabel: ''
+          },
+          { variant: { layout: 'media-end' } }
+        ),
+        b.place(
+          'info.panel',
+          {
+            eyebrow: 'Organisation profile',
+            heading: 'Who we are',
+            lead: 'The facts a donor or a new volunteer might want to check.',
+            items: [
+              { label: 'Name', value: '{siteName}', link: NO_LINK },
+              { label: 'What we do', value: 'Community garden days, a shared table and a repair workshop', link: NO_LINK },
+              { label: 'Where we work', value: HALL, link: NO_LINK },
+              { label: 'Run by', value: 'Volunteers and a small coordinating group', link: NO_LINK },
+              { label: 'Registration', value: NOT_SET, link: NO_LINK },
+              { label: 'Reports', value: NOT_SET, link: NO_LINK },
+              { label: 'Contact', value: EMAIL, link: { type: 'email', target: EMAIL } }
+            ],
+            actionLabel: 'Contact the team',
+            actionLink: pageLink('contact')
+          },
+          { variant: { tone: 'muted', layout: 'beside' } }
+        ),
+        b.place('team.grid', {
+          eyebrow: 'The team',
+          heading: 'Who to talk to first',
+          lead: '',
+          people: [
+            {
+              portrait: sampleImage('charity-portrait'),
+              name: 'Mara Ellison',
+              role: 'Volunteer coordinator',
+              bio: 'Welcomes new volunteers, keeps the rota and is the first person to talk to about getting involved.',
+              link: NO_LINK
+            }
+          ]
+        }),
+        b.place(
+          'faq.list',
+          {
+            eyebrow: 'Questions',
+            heading: 'How we work',
+            lead: '',
+            items: [
+              { question: 'Do I need to sign up before I come?', answer: 'It depends on the programme. Each programme page says whether to drop in or tell us first.' },
+              { question: 'Can children come?', answer: 'Children are welcome at garden days with an adult who stays with them. The other programmes’ pages say who they are for.' },
+              { question: 'How is the work paid for?', answer: 'By donations and by the time volunteers give. The Donate page explains how to give, and funding details are published here once the organisation adds them.' },
+              { question: 'Can a school or group help?', answer: 'Yes. Write to us with what your group could offer and a coordinator will reply.' }
+            ]
+          },
+          { variant: { tone: 'muted' } }
+        ),
+        b.place(
+          'cta.banner',
+          { eyebrow: '', heading: 'See how it runs', lead: 'Come to a programme, or read how each one works.', primaryLabel: 'Read the stories', primaryLink: collectionLink('stories'), secondaryLabel: '' },
+          { variant: { layout: 'band' } }
+        )
+      ]),
+      kitPage({ key: 'get-involved', title: 'Get involved', route: '/get-involved/', description: 'Volunteer with {siteName}, come to a programme or give.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Get involved',
+          heading: 'Take part in the way that suits you',
+          lead: 'Come to a programme, give some time or help pay for what we use. You do not have to choose just one.'
+        }),
+        b.place(
+          'routes.audience',
+          {
+            heading: 'Three ways in',
+            lead: '',
+            items: [
+              { audience: 'Volunteer', title: 'Give some of your time', description: 'Host a garden day or fix things at the repair workshop. We start with a short conversation.', linkLabel: 'See the roles', link: collectionLink('roles') },
+              { audience: 'Visit', title: 'Come to a programme', description: 'Every programme welcomes first-time visitors. The programme pages say when and where.', linkLabel: 'View the programmes', link: collectionLink('programmes') },
+              { audience: 'Give', title: 'Help pay for the work', description: 'Donations buy tools, seeds, ingredients and repair parts.', linkLabel: 'How to give', link: pageLink('donate') }
+            ]
+          },
+          { variant: { layout: 'rows' } }
+        ),
+        b.place(
+          'blog.posts',
+          { eyebrow: 'Volunteer roles', heading: 'Roles you could take on', lead: 'Each role says what it involves and how much time it asks.', collection: '@collection:roles', count: 4, showDate: false, showAuthor: false, showExcerpt: true, showCategories: true },
+          { variant: { tone: 'muted', layout: 'text' } }
+        ),
+        b.place('content.steps', {
+          eyebrow: 'How volunteering starts',
+          heading: 'Three steps, no pressure',
+          lead: 'The first step is a conversation, not a commitment.',
+          steps: [
+            { icon: 'mail', title: 'Tell us what you could offer', description: 'Write to us by email or with the form below. A line or two is plenty.' },
+            { icon: 'message-circle', title: 'Have a short conversation', description: 'The volunteer coordinator gets in touch to talk about the roles and answer questions.' },
+            { icon: 'users', title: 'Try a session beside someone', description: 'Your first session is alongside an experienced volunteer, so you can see if it suits you.' }
+          ],
+          actionLabel: '',
+          actionLink: NO_LINK
+        }),
+        b.place(
+          'contact.form',
+          {
+            eyebrow: 'Volunteer enquiry',
+            heading: 'Offer to volunteer',
+            lead: 'Tell us which role interests you and when you are usually free.',
+            fields: [
+              ...WHO,
+              {
+                label: 'Role you are interested in',
+                name: 'role',
+                type: 'select',
+                required: true,
+                options: ['Garden day host', 'Repair workshop fixer', 'Something else or not sure yet'].map((label, i) => ({ id: `role-${i + 1}`, label, value: label }))
+              },
+              { label: 'When are you usually free?', name: 'availability', type: 'textarea', required: false, placeholder: '', hint: 'For example, weekday evenings or Saturday mornings.' }
+            ],
+            endpoint: '',
+            accessKey: '',
+            formName: 'volunteer',
+            submitLabel: 'Send my offer'
+          },
+          { anchor: 'volunteer-form', variant: { tone: 'muted' } }
+        ),
+        b.place(
+          'cta.banner',
+          {
+            eyebrow: '',
+            heading: 'Prefer to give money than time?',
+            lead: 'The Donate page explains how giving works.',
+            primaryLabel: 'How to give',
+            primaryLink: pageLink('donate'),
+            secondaryLabel: ''
+          },
+          { variant: { layout: 'band' } }
+        )
+      ]),
+      kitPage({ key: 'donate', title: 'Donate', route: '/donate/', description: 'How to give to {siteName}, and what donations pay for.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Donate',
+          heading: 'Help pay for what the programmes use',
+          lead: 'Volunteers give their time. Donations cover what that time needs.'
+        }),
+        b.place(
+          'content.media',
+          {
+            eyebrow: 'What donations pay for',
+            heading: 'Tools, ingredients and parts',
+            body: ['Giving does not buy a result for any one person. It keeps the three programmes running at the hall: the garden days, the shared table and the repair workshop.'],
+            points: [{ text: 'Seeds, compost and garden tools' }, { text: 'Ingredients and kitchen supplies for the shared table' }, { text: 'Tools and spare parts for the repair workshop' }, { text: 'Hire of the hall where the programmes meet' }],
+            image: sampleImage('charity-hall'),
+            actionLabel: '',
+            linkLabel: ''
+          },
+          { variant: { layout: 'media-end' } }
+        ),
+        b.place(
+          'info.panel',
+          {
+            eyebrow: 'Ways to give',
+            heading: 'How giving works here',
+            lead: 'Every gift pays for tools, seeds, ingredients and repair parts.',
+            items: [
+              { label: 'How to give', value: 'Write or call, and we will tell you how to give and what your gift will pay for.', link: NO_LINK },
+              { label: 'Other ways', value: NOT_SET, link: NO_LINK },
+              { label: 'Receipts and tax', value: 'Ask us for a receipt, and we will explain the tax rules that apply where you live.', link: NO_LINK },
+              { label: 'Questions', value: EMAIL, link: { type: 'email', target: EMAIL } }
+            ],
+            actionLabel: 'Ask about giving',
+            actionLink: pageLink('contact')
+          },
+          { variant: { tone: 'muted', layout: 'beside' } }
+        ),
+        b.place('faq.list', {
+          eyebrow: 'Questions',
+          heading: 'Before you give',
+          lead: '',
+          items: [
+            { question: 'Can I choose what my donation pays for?', answer: 'Ask us when you give, and we will tell you whether a gift can be set aside for one programme.' },
+            { question: 'Is there a minimum?', answer: 'Write or call, and we will explain the ways to give and any amounts that apply.' },
+            { question: 'Can I give time instead?', answer: 'Yes. The Get involved page lists the volunteer roles and how volunteering starts.' }
+          ]
+        }),
+        b.place(
+          'cta.banner',
+          { eyebrow: '', heading: 'Give some time instead', lead: 'The volunteer roles page says what each role involves and how much time it asks.', primaryLabel: 'See the roles', primaryLink: collectionLink('roles'), secondaryLabel: '' },
+          { variant: { layout: 'band' } }
+        )
+      ]),
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}: email, phone, address and a message form.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Contact',
+          heading: 'Write, call or come by',
+          lead: 'A question about a programme, an offer to help or a message for the team: any of these reaches the right person.'
+        }),
+        b.place(
+          'contact.details',
+          {
+            eyebrow: '',
+            heading: 'How to reach us',
+            lead: '',
+            items: [
+              { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
+              { icon: 'phone', label: 'Phone', value: PHONE, link: { type: 'tel', target: '+15550134' } },
+              { icon: 'map-pin', label: 'Address', value: 'Millbrook Community Hall, 12 Cedar Lane', link: NO_LINK },
+              { icon: 'clock', label: 'Office hours', value: NOT_SET, link: NO_LINK }
+            ],
+            actionLabel: '',
+            actionLink: NO_LINK
+          }
+        ),
+        b.place('contact.form', {
+          eyebrow: 'Message',
+          heading: 'Send us a message',
+          lead: 'We reply by email. Please leave out anything private.',
+          fields: [
+            ...WHO,
+            {
+              label: 'What is it about?',
+              name: 'topic',
+              type: 'select',
+              required: true,
+              options: ['Visiting a programme', 'Volunteering', 'Giving', 'Something else'].map((label, i) => ({ id: `topic-${i + 1}`, label, value: label }))
+            },
+            { label: 'Message', name: 'message', type: 'textarea', required: true, placeholder: '' }
+          ],
+          endpoint: '',
+          accessKey: '',
+          formName: 'contact',
+          submitLabel: 'Send message'
+        }, { variant: { tone: 'muted' } }),
+        b.place(
+          'info.panel',
+          {
+            eyebrow: 'Find the hall',
+            heading: 'Visiting',
+            lead: 'All programmes take place at the hall.',
+            items: [
+              { label: 'Address', value: HALL, link: NO_LINK },
+              { label: 'Garden days', value: 'Saturdays, 10:00 to 13:00', link: NO_LINK },
+              { label: 'Shared table', value: 'Wednesdays, 12:00 to 14:00', link: NO_LINK },
+              { label: 'Repair workshop', value: 'Thursdays, 18:00 to 20:30', link: NO_LINK },
+              { label: 'Access', value: NOT_SET, link: NO_LINK }
+            ],
+            actionLabel: '',
+            actionLink: NO_LINK
+          },
+          { variant: { layout: 'beside' } }
+        )
+      ])
+    ],
+    collections: [PROGRAMMES, STORIES, ROLES]
+  },
+  {
+    header: (b) => [
+      b.place('shell.header', {
+        siteName: '{siteName}',
+        links: [
+          { label: 'Mission', link: pageLink('mission'), sub: false },
+          { label: 'Programmes', link: collectionLink('programmes'), sub: false },
+          { label: 'Stories', link: collectionLink('stories'), sub: false },
+          { label: 'Donate', link: pageLink('donate'), sub: false },
+          { label: 'Contact', link: pageLink('contact'), sub: false }
+        ],
+        ctaLabel: 'Get involved',
+        ctaLink: pageLink('get-involved'),
+        // The hero carries the garden day; the notice names the rest of the week, so the two never repeat each other.
+        noticeTag: 'Midweek',
+        notice: 'Shared table, Wednesdays at 12:00. Repair workshop, Thursdays at 18:00.',
+        noticeLabel: 'All times',
+        noticeLink: collectionLink('programmes')
+      })
+    ],
+    footer: (b) => [
+      b.place('shell.footer', {
+        siteName: '{siteName}',
+        tagline: 'Practical help, shared between neighbours.',
+        contactHeading: 'Contact and location',
+        contact: [
+          { term: 'Where', label: 'Millbrook Community Hall, 12 Cedar Lane', link: NO_LINK },
+          { term: 'Sessions', label: 'Wednesdays, Thursdays and Saturdays', link: collectionLink('programmes') },
+          { term: 'Phone', label: PHONE, link: { type: 'tel', target: '+15550134' } },
+          { term: 'Email', label: EMAIL, link: { type: 'email', target: EMAIL } }
+        ],
+        linksHeading: 'Explore',
+        links2Heading: 'Take part',
+        links: [
+          { label: 'Mission', link: pageLink('mission'), column: '1' },
+          { label: 'Programmes', link: collectionLink('programmes'), column: '1' },
+          { label: 'Stories', link: collectionLink('stories'), column: '1' },
+          { label: 'Get involved', link: pageLink('get-involved'), column: '2' },
+          { label: 'Volunteer roles', link: collectionLink('roles'), column: '2' },
+          { label: 'Donate', link: pageLink('donate'), column: '2' },
+          { label: 'Contact', link: pageLink('contact'), column: '2' }
+        ],
+        copyright: '© {year} {siteName}.'
+      })
+    ]
+  }
+);

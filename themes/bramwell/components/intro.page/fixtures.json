@@ -1,0 +1,106 @@
+{
+	"breadcrumbs": {
+		"props": {
+			"showBreadcrumbs": true
+		}
+	},
+	"meta": {
+		"props": {
+			"eyebrow": "Insights",
+			"heading": "What to do when an employee raises a grievance",
+			"lead": "The first seven days matter most. This note sets out what to record, who to involve and when to take advice.",
+			"meta": "Updated 14 March 2027 · 6 minute read"
+		}
+	},
+	"meta-inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Insights",
+			"heading": "What to do when an employee raises a grievance",
+			"lead": "The first seven days matter most.",
+			"meta": "Updated 14 March 2027 · 6 minute read"
+		}
+	},
+	"no-eyebrow": {
+		"props": {
+			"eyebrow": ""
+		}
+	},
+	"no-lead": {
+		"props": {
+			"lead": ""
+		}
+	},
+	"title-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"heading-and-meta": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"meta": "Reference NL-2027-014"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Our approach to taxation for owner-managed businesses",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"meta": "Updated 14 March 2027 · Prepared by the tax team · Applies to the 2027–28 tax year · Reference NL-2027-014"
+		}
+	},
+	"heading-2": {
+		"props": {
+			"headingLevel": "h2"
+		}
+	},
+	"another-business-law": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "Practice areas",
+			"heading": "Employment law for owner-managed businesses",
+			"lead": "We advise employers on contracts, restructures and disputes, and tell you early whether a matter is worth contesting.",
+			"meta": "Partner: James Whitlow"
+		}
+	},
+	"another-business-engineering": {
+		"props": {
+			"eyebrow": "Capabilities",
+			"heading": "CNC machining in aluminium, steel and engineering plastics",
+			"lead": "Parts to drawing from 25 to 5,000, with tolerances down to ±0.02 mm on turned and milled features.",
+			"meta": "Materials: 6082, 316L, 4140, PEEK, acetal"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "خدماتنا",
+			"heading": "طريقة عملنا مع الشركات المملوكة لأصحابها",
+			"lead": "أربع خطوات من أول محادثة إلى عقد موقع، بأجر ثابت متفق عليه قبل بدء أي عمل.",
+			"meta": "آخر تحديث 14 مارس 2027"
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "私たちの進め方",
+			"heading": "同族経営の会社とどう向き合うか",
+			"lead": "最初の相談から契約までの4つのステップ。作業開始前に固定料金を書面で合意します。",
+			"meta": "2027年3月14日更新"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	}
+}

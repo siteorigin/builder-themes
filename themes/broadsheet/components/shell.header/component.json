@@ -1,0 +1,287 @@
+{
+	"componentId": "shell.header",
+	"contractVersion": 1,
+	"name": "Header",
+	"description": "The site’s header on every page: the site name or logo, the navigation links (a link can hold a submenu), an optional action, an optional utility link on each side of the name, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice shown with it (a closure, holiday hours or an announcement) and a menu that opens on a phone.",
+	"category": "shell",
+	"tags": [
+		"header",
+		"navigation",
+		"menu",
+		"nav",
+		"logo",
+		"notice",
+		"announcement",
+		"search"
+	],
+	"icon": "panel-top",
+	"properties": {
+		"siteName": {
+			"type": "string",
+			"label": "Site name",
+			"default": "The Lantern Review",
+			"sampleDefault": true
+		},
+		"logo": {
+			"type": "image",
+			"label": "Logo",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"showSiteName": {
+			"type": "boolean",
+			"label": "Show site name",
+			"default": true,
+			"description": "With a logo, turn this off to show the logo alone."
+		},
+		"logoSize": {
+			"type": "enum",
+			"label": "Logo size",
+			"default": "medium",
+			"options": [
+				{
+					"value": "small",
+					"label": "Small"
+				},
+				{
+					"value": "medium",
+					"label": "Medium"
+				},
+				{
+					"value": "large",
+					"label": "Large"
+				}
+			],
+			"description": "How tall the logo shows: small for a wide wordmark, large for a compact mark."
+		},
+		"links": {
+			"type": "list",
+			"label": "Navigation",
+			"itemLabel": "Link",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Page",
+					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"sub": {
+					"type": "boolean",
+					"label": "Show under the link above",
+					"default": false,
+					"description": "In the submenu of the nearest top-level link above."
+				}
+			},
+			"default": [],
+			"max": 40,
+			"maxTopLevel": 10,
+			"titleField": "label"
+		},
+		"ctaLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"ctaLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
+		"ctaStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "secondary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Filled button"
+				},
+				{
+					"value": "secondary",
+					"label": "Outlined button"
+				}
+			],
+			"group": "Action"
+		},
+		"startLabel": {
+			"type": "string",
+			"label": "Start link label",
+			"default": "",
+			"maxLength": 40,
+			"group": "Beside the name",
+			"description": "A utility link at the start of the name's row, after search: a task the navigation does not offer (the current issue, the newsletter, support), never a second link to one of its pages. On a phone it moves into the menu."
+		},
+		"startLink": {
+			"type": "link",
+			"label": "Start link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Beside the name"
+		},
+		"endLabel": {
+			"type": "string",
+			"label": "End link label",
+			"default": "",
+			"maxLength": 40,
+			"group": "Beside the name",
+			"description": "A utility link at the end of the name's row, before the action: a task the navigation does not offer (sign in, the newsletter, support), never a second link to one of its pages. On a phone it moves into the menu."
+		},
+		"endLink": {
+			"type": "link",
+			"label": "End link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Beside the name"
+		},
+		"showSearch": {
+			"type": "boolean",
+			"label": "Show search",
+			"default": false,
+			"description": "A link in the header to the site's search page, also opened with Cmd+K or Ctrl+K. It shows once a page of the site has a Site search section."
+		},
+		"notice": {
+			"type": "string",
+			"label": "Notice text",
+			"default": "",
+			"maxLength": 160,
+			"description": "A sentence or two, shown in a bar above the header on every page that shows the header. Clear it to remove the notice and its link.",
+			"group": "Notice"
+		},
+		"noticeLabel": {
+			"type": "string",
+			"label": "Notice link label",
+			"default": "",
+			"maxLength": 40,
+			"group": "Notice"
+		},
+		"noticeLink": {
+			"type": "link",
+			"label": "Notice link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Notice"
+		},
+		"noticeEndDate": {
+			"type": "string",
+			"label": "End date",
+			"default": "",
+			"format": "date",
+			"description": "The notice's last day, as a reminder: once it has passed, Project health and the export say so, so you can update or clear the notice. The website keeps showing it until you do. Leave it empty for a notice that stays.",
+			"group": "Notice"
+		},
+		"surface": {
+			"type": "enum",
+			"label": "Background",
+			"default": "background",
+			"options": [
+				{
+					"value": "background",
+					"label": "Page background"
+				},
+				{
+					"value": "surface",
+					"label": "Cards and panels"
+				},
+				{
+					"value": "subtle",
+					"label": "Alternate background"
+				},
+				{
+					"value": "inverse",
+					"label": "Dark"
+				}
+			]
+		},
+		"sticky": {
+			"type": "boolean",
+			"label": "Stick to top while scrolling",
+			"default": true
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Header",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"border",
+				"shadow",
+				"backdropBlur",
+				"hidden"
+			]
+		},
+		"brand": {
+			"nodeId": "brand",
+			"label": "Site name",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Menu links",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color",
+				"background"
+			]
+		},
+		"linkCurrent": {
+			"nodeId": "linkCurrent",
+			"label": "Current page link",
+			"styleControls": [
+				"fontWeight",
+				"color",
+				"background"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action button",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color",
+				"background"
+			]
+		}
+	}
+}

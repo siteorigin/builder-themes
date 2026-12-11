@@ -1,0 +1,246 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"primaryLabel": "An action",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"with-actions": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "See the dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/dates"
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		}
+	},
+	"with-actions-stacked": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "See the dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/dates"
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"layout": "start"
+		}
+	},
+	"with-actions-inverse": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "See the dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/dates"
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"with-actions-muted": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "See the dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/dates"
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"actions-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "See the dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/dates"
+			},
+			"secondaryLabel": "Read the visitor guide before your first visit to the hall, with directions and access details",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		}
+	},
+	"long-actions": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "A longer action label that runs to several words",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action whose label is longer than most",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			}
+		}
+	},
+	"band-short": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Come and meet us",
+			"lead": "The easiest way to find out what we are like is to visit.",
+			"primaryLabel": "Get in touch",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": ""
+		},
+		"variants": {
+			"layout": "band",
+			"tone": "muted"
+		}
+	},
+	"band-long": {
+		"props": {
+			"eyebrow": "Not sure yet?",
+			"heading": "Send us your question first, before you decide anything at all",
+			"lead": "Ask about access, children, parking or anything else on your mind. A volunteer reads every message and replies within two working days, usually sooner.",
+			"primaryLabel": "Contact us",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"layout": "band"
+		}
+	},
+	"band-inverse": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Ready to help?",
+			"lead": "Tell us a little about yourself and when you are free.",
+			"primaryLabel": "Get in touch",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": ""
+		},
+		"variants": {
+			"layout": "band",
+			"tone": "inverse"
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": ""
+		}
+	},
+	"link-cleared": {
+		"props": {
+			"primaryLabel": "See the dates",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			}
+		}
+	},
+	"band-link-only": {
+		"props": {
+			"eyebrow": "Take part",
+			"heading": "Lend a hand at the hall",
+			"lead": "Setting out chairs, making the tea or welcoming newcomers: tell us what you would like to try.",
+			"primaryLabel": "",
+			"secondaryLabel": "See ways to help",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		},
+		"variants": {
+			"layout": "band",
+			"tone": "default"
+		}
+	},
+	"link-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Questions before you visit?",
+			"lead": "Most answers are on the visiting page.",
+			"primaryLabel": "",
+			"secondaryLabel": "Read about visiting",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "muted"
+		}
+	}
+}

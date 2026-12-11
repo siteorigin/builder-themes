@@ -1,0 +1,24 @@
+{
+  "studio": {
+    "props": {
+      "eyebrow": "Find us",
+      "heading": "Visit the studio",
+      "lead": "Ground floor, round the back. Ring the bell and we will let you in.",
+      "provider": "openstreetmap",
+      "address": "12 Example Street, Sampletown",
+      "latitude": "51.5007",
+      "longitude": "-0.1246",
+      "title": "The studio"
+    }
+  },
+  "long": {
+    "props": {
+      "heading": "A long heading for a map section that wraps in its rail",
+      "provider": "openstreetmap",
+      "address": "Unit 4, The Old Print Works, an Extremely Long Example Road, Sampletown, Exampleshire, AB1 2CD",
+      "latitude": "51.5007",
+      "longitude": "-0.1246",
+      "title": "The old print works, our studio"
+    }
+  }
+}

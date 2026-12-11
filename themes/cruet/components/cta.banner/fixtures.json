@@ -1,0 +1,78 @@
+{
+	"with-action": {
+		"props": {
+			"primaryLabel": "Ask about the long table",
+			"primaryLink": { "type": "url", "target": "https://example.com/private-dining" }
+		}
+	},
+	"with-both-actions": {
+		"props": {
+			"primaryLabel": "Ask about the long table",
+			"primaryLink": { "type": "url", "target": "https://example.com/private-dining" },
+			"secondaryLabel": "See the sample menu",
+			"secondaryLink": { "type": "url", "target": "https://example.com/menus" }
+		}
+	},
+	"paper-with-actions": {
+		"props": {
+			"primaryLabel": "Ask about the long table",
+			"primaryLink": { "type": "url", "target": "https://example.com/private-dining" },
+			"secondaryLabel": "See the sample menu",
+			"secondaryLink": { "type": "url", "target": "https://example.com/menus" }
+		},
+		"variants": { "tone": "muted" }
+	},
+	"dark-centred-with-actions": {
+		"props": {
+			"primaryLabel": "Ask about the long table",
+			"primaryLink": { "type": "url", "target": "https://example.com/private-dining" },
+			"secondaryLabel": "See the sample menu",
+			"secondaryLink": { "type": "url", "target": "https://example.com/menus" }
+		},
+		"variants": { "tone": "inverse", "layout": "centered" }
+	},
+	"centred-with-actions": {
+		"props": {
+			"primaryLabel": "Ask about the long table",
+			"primaryLink": { "type": "url", "target": "https://example.com/private-dining" },
+			"secondaryLabel": "See the sample menu",
+			"secondaryLink": { "type": "url", "target": "https://example.com/menus" }
+		},
+		"variants": { "layout": "centered" }
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Come and eat with us",
+			"lead": "",
+			"primaryLabel": "See the menu",
+			"primaryLink": { "type": "url", "target": "https://example.com/menu" }
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Weddings, rehearsal dinners, birthdays and office suppers of every size",
+			"heading": "Slow-braised short rib with horseradish gremolata, charred leeks and the last of the autumn squash, for forty",
+			"lead": "We cook one long menu from what the farms bring in that week and serve it family style at shared tables, so the dishes change, the plates go round and nobody leaves hungry. Dietary needs are easy to meet when you tell us the day before.",
+			"primaryLabel": "Ask about the long table for a party of forty or more guests",
+			"primaryLink": { "type": "url", "target": "https://example.com/private-dining" },
+			"secondaryLabel": "Read how a private supper works from first call to last course",
+			"secondaryLink": { "type": "url", "target": "https://example.com/process" }
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "貸切のご予約",
+			"heading": "次の食事会は、長いテーブルで",
+			"lead": "お誕生日や歓送迎会、会社の食事会に。日にちとご人数をお知らせください。メニューをご案内します。",
+			"primaryLabel": "長いテーブルについて問い合わせる",
+			"primaryLink": { "type": "url", "target": "https://example.com/private-dining" }
+		}
+	}
+}

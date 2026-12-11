@@ -1,0 +1,687 @@
+{
+	"componentId": "edition.preview",
+	"contractVersion": 1,
+	"name": "Edition preview",
+	"description": "A sample edition of a newsletter: its folio (kicker, issue and date), the headline, a deck and an excerpt set in the reading serif, then a link to the full edition. Open sets it as a page of the site, the folio in the start rail and the text from the column seam; Sheet frames it as a paper specimen. Use it on a newsletter's home or subscribe page to show what a subscriber gets before asking for an address.",
+	"category": "content",
+	"tags": [
+		"newsletter",
+		"edition",
+		"sample",
+		"preview",
+		"issue",
+		"excerpt",
+		"archive",
+		"subscribe",
+		"email",
+		"specimen",
+		"show before you ask"
+	],
+	"icon": "mail",
+	"insertAs": "element",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Kicker",
+			"default": "Sample edition"
+		},
+		"issue": {
+			"type": "string",
+			"label": "Issue",
+			"default": "No. 14",
+			"sampleDefault": true,
+			"description": "The issue's number or name, as it should read in the masthead line, such as “No. 14”."
+		},
+		"date": {
+			"type": "string",
+			"label": "Date",
+			"default": "4 December 2026",
+			"sampleDefault": true,
+			"description": "The edition's date, shown just as written."
+		},
+		"heading": {
+			"type": "string",
+			"label": "Headline",
+			"default": "How to read a lease in ten minutes",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Deck",
+			"default": "Five clauses carry most of the risk. Find them first, read them twice, and leave the rest for the weekend.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"body": {
+			"type": "richtext",
+			"label": "Excerpt",
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Most leases run to thirty pages, and most of those pages say the same thing. The five clauses that decide whether it is a good tenancy are short, and they are rarely where you expect them to be."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Start with the money"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Find the rent, the deposit and the notice period, and read the sentence around each one twice. Then look for the words “at the landlord’s discretion”: every one is a place where the answer could change after you sign."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The rest can wait until the weekend. Here is the order I read them in, and the question I ask of each."
+						}
+					]
+				}
+			],
+			"codeForm": "blocks",
+			"sampleDefault": true,
+			"description": "The start of the edition, ending on a whole sentence; the link to the full edition follows it."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"group": "Link to the full edition"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Link to the full edition",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Link to the full edition"
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"description": "A small line under the link, such as how often the edition comes out or where the rest of it is."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"issue",
+		"date",
+		"heading",
+		"lead",
+		"body",
+		"actionLabel",
+		"note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "sheet",
+					"tag": "article",
+					"children": [
+						{
+							"kind": "element",
+							"id": "masthead",
+							"tag": "header",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "issueLine",
+									"tag": "p",
+									"children": [
+										{
+											"kind": "text",
+											"id": "issue",
+											"tag": "span",
+											"text": {
+												"$prop": "issue"
+											},
+											"when": {
+												"$prop": "issue"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "date",
+											"tag": "span",
+											"text": {
+												"$prop": "date"
+											},
+											"when": {
+												"$prop": "date"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "rich",
+							"id": "body",
+							"text": {
+								"$prop": "body"
+							},
+							"when": {
+								"$prop": "body"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "secondary",
+							"when": {
+								"$prop": "actionLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"edition",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"edition__inner"
+				],
+				"children": [
+					{
+						"tag": "article",
+						"classes": [
+							"edition__sheet"
+						],
+						"part": "sheet",
+						"rules": {
+							"layout-sheet": {
+								"background": {
+									"token": "color.surface"
+								},
+								"color": {
+									"token": "color.text"
+								}
+							}
+						},
+						"children": [
+							{
+								"tag": "header",
+								"classes": [
+									"edition__masthead"
+								],
+								"part": "masthead",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"edition__eyebrow"
+										],
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"edition__issue"
+										],
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											}
+										},
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"edition__number"
+												],
+												"rules": {
+													"base": {
+														"color": {
+															"token": "color.text"
+														}
+													}
+												},
+												"text": {
+													"prop": "issue"
+												}
+											},
+											{
+												"tag": "span",
+												"classes": [
+													"edition__date"
+												],
+												"text": {
+													"prop": "date"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"edition__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"edition__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.text"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"edition__excerpt"
+								],
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"edition__body"
+										],
+										"part": "body",
+										"rules": {
+											"base": {
+												"textStyle": "text.body",
+												"color": {
+													"token": "color.text"
+												}
+											}
+										},
+										"text": {
+											"prop": "body",
+											"rich": true
+										}
+									}
+								]
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"edition__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"sheet": {
+			"nodeId": "sheet",
+			"label": "Sheet",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"masthead": {
+			"nodeId": "masthead",
+			"label": "Masthead line",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Headline",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Deck",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Excerpt",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Link button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "open",
+			"options": {
+				"open": {
+					"label": "Open page"
+				},
+				"sheet": {
+					"label": "Framed sheet"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A sample edition for a weekly note of small, useful findings",
+			"props": {
+				"eyebrow": "Sample edition",
+				"issue": "No. 14",
+				"date": "4 December 2026",
+				"heading": "How to read a lease in ten minutes",
+				"lead": "Five clauses carry most of the risk. Find them first, read them twice, and leave the rest for the weekend.",
+				"body": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "Most leases run to thirty pages, and most of those pages say the same thing. The five clauses that decide whether it is a good tenancy are short, and they are rarely where you expect them to be."
+							}
+						]
+					},
+					{
+						"type": "h3",
+						"spans": [
+							{
+								"text": "Start with the money"
+							}
+						]
+					},
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "Find the rent, the deposit and the notice period, and read the sentence around each one twice. Then look for the words “at the landlord’s discretion”: every one is a place where the answer could change after you sign."
+							}
+						]
+					},
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "The rest can wait until the weekend. Here is the order I read them in, and the question I ask of each."
+							}
+						]
+					}
+				],
+				"actionLabel": "Read the full edition",
+				"note": "Useful on Fridays arrives once a week and takes about five minutes to read."
+			}
+		},
+		{
+			"description": "A short specimen for a monthly letter from a book-keeper to small shops, with no excerpt",
+			"props": {
+				"eyebrow": "From the archive",
+				"issue": "Spring letter",
+				"date": "March",
+				"heading": "Three receipts you can stop keeping",
+				"lead": "A short list of paper that no longer needs a drawer, and the one kind that still does.",
+				"body": [],
+				"actionLabel": "Read the letter",
+				"note": ""
+			}
+		},
+		{
+			"description": "An edition of a gardening newsletter, shown on a soft ground",
+			"props": {
+				"eyebrow": "Recent edition",
+				"issue": "Issue 22",
+				"date": "Late June",
+				"heading": "What to do about slugs before they find the lettuce",
+				"lead": "Four ordinary habits that work better than pellets, in the order they pay off.",
+				"body": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "Slugs do their damage in the first two weeks after planting, which is also when most people are looking elsewhere. The cheapest protection is a change in when and how you water."
+							}
+						]
+					}
+				],
+				"actionLabel": "Read the whole edition",
+				"note": ""
+			}
+		}
+	]
+}

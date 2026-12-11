@@ -1,0 +1,54 @@
+{
+	"shop": {
+		"props": {
+			"heading": "Search the shop",
+			"lead": "Find a back issue by its number or a word from its title."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Search every issue we still have in print, and the prints and totes we make between them",
+			"lead": "Type an issue’s number, a word from its title or the name of anyone who wrote for it. The search reads the whole shop, including what has sold out, so you can see what we had and ask us to tell you when it comes back."
+		}
+	},
+	"own-labels": {
+		"props": {
+			"label": "Search back issues",
+			"placeholder": "Bridges or Issue 12"
+		}
+	},
+	"cards-in-full": {
+		"props": {
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to order",
+			"pageSize": 4
+		}
+	},
+	"florist-on-dark": {
+		"props": {
+			"heading": "Find a bunch",
+			"lead": "Search by flower, color or the occasion. Orders before noon go out the same afternoon.",
+			"placeholder": "Tulips or a birthday"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "suggestions"
+		}
+	},
+	"own-messages": {
+		"props": {
+			"loadingMessage": "Looking through the shelves",
+			"emptyMessage": "Nothing in the shop matches that. Try an issue number.",
+			"errorMessage": "The shop is not answering just now. Try again in a minute.",
+			"retryLabel": "Try again"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"lead": ""
+		}
+	}
+}

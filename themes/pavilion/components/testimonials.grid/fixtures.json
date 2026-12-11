@@ -1,0 +1,215 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"role": "Their role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Second client",
+					"role": "Their role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Third client",
+					"role": "Their role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-4",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Fourth client",
+					"role": "Their role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-5",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Fifth client",
+					"role": "Their role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-6",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Sixth client",
+					"role": "Their role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-7",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Seventh client",
+					"role": "Their role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-8",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Eighth client",
+					"role": "Their role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "First client",
+					"role": "Their role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				}
+			]
+		}
+	},
+	"none-featured": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "First client",
+					"role": "Their role, organisation",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Second client",
+					"role": "",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Third client",
+					"role": "Their role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"featured-and-two": {
+		"props": {
+			"heading": "What people say",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote, in the person's own words, used with their permission.",
+					"name": "Person 1",
+					"role": "Their connection",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote, in the person's own words, used with their permission.",
+					"name": "Person 2",
+					"role": "Their connection",
+					"source": "Where it was said",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote, in the person's own words, used with their permission.",
+					"name": "Person 3",
+					"role": "Their connection",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,229 @@
+{
+	"componentId": "media.video",
+	"contractVersion": 1,
+	"name": "Video",
+	"description": "One video in a widescreen frame that fits every screen, hung from a rail heading and one strong rule, with an optional caption line: a YouTube or Vimeo video, whose player loads only when a visitor presses Play, or an MP4 or WebM file from Assets or the web. Use for a firm introduction, a demo or a talk.",
+	"category": "media",
+	"tags": [
+		"video",
+		"youtube",
+		"vimeo",
+		"embed",
+		"film",
+		"movie",
+		"clip",
+		"player",
+		"watch",
+		"tour",
+		"studio tour",
+		"demo",
+		"media",
+		"mp4",
+		"webm"
+	],
+	"icon": "video",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Meet the firm",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "How Northline works with a client",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"title": {
+			"type": "string",
+			"label": "Video title",
+			"default": "",
+			"maxLength": 200,
+			"description": "What the video is, in a few words. Screen readers announce it, and the Play button shows it."
+		},
+		"url": {
+			"type": "video",
+			"label": "Video",
+			"default": {
+				"url": ""
+			},
+			"description": "A video from Assets (an MP4 or WebM file), or the address of one YouTube or Vimeo video or of an MP4 or WebM file on the web, such as https://www.youtube.com/watch?v=… or https://media.example.com/tour.mp4. A YouTube or Vimeo player loads from that site only when a visitor presses Play."
+		},
+		"poster": {
+			"type": "image",
+			"label": "Poster",
+			"default": {
+				"assetId": null,
+				"alt": "",
+				"decorative": true
+			},
+			"description": "An optional picture shown before the video plays: behind the Play button of a YouTube or Vimeo video, and in a video file’s frame until it starts. The video’s title names it for screen readers, so the poster needs no description of its own."
+		},
+		"playback": {
+			"type": "enum",
+			"label": "File playback",
+			"default": "controls",
+			"options": [
+				{
+					"value": "controls",
+					"label": "With controls"
+				},
+				{
+					"value": "loop",
+					"label": "Muted loop"
+				}
+			],
+			"description": "How a video file plays. With controls, visitors start it and use the browser’s own controls. A muted loop plays silently on repeat by itself, for a short product or interface clip, with a button to pause it; it waits to be played for visitors who ask their device for reduced motion. A YouTube or Vimeo video always plays in its host’s player."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"description": "A short line under the video, such as its length or where it was recorded. Leave it empty to show none."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"caption"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Video section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"hidden",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Lead",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"player": {
+			"nodeId": "player",
+			"label": "Player",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "An engineering firm's shop tour",
+			"props": {
+				"eyebrow": "The works",
+				"heading": "A walk through the machine shop",
+				"lead": "Four minutes from goods-in to final inspection.",
+				"caption": "Filmed on the shopfloor; no commentary."
+			}
+		},
+		{
+			"description": "A law firm explaining what happens at a first meeting",
+			"props": {
+				"eyebrow": "Before you call",
+				"heading": "What to expect from a first meeting",
+				"caption": "A short film; a written summary is on this page."
+			}
+		}
+	]
+}

@@ -1,0 +1,691 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "A much longer name that runs over two lines in a narrow column",
+					"role": "A longer role that also needs to wrap onto a second line",
+					"bio": "A longer bio that runs to three or four sentences, to show how the roster holds more text than its defaults give. Long words and short ones all wrap as they should.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Short",
+					"role": "Role",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Name",
+					"role": "",
+					"bio": "Only a bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "First person",
+					"role": "Their role",
+					"bio": "A sentence or two about the first person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"profile-links": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "First person",
+					"role": "Their role",
+					"bio": "A sentence or two about the first person.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/first-person"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Second person",
+					"role": "",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/second-person"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Third person",
+					"role": "Their role",
+					"bio": "A sentence or two about the third person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"people": []
+		}
+	},
+	"one-person": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name",
+					"role": "Product",
+					"bio": "A sentence or two about what they work on and how they like to work.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"two-people": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name",
+					"role": "Product",
+					"bio": "A sentence or two about what they work on and how they like to work.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name",
+					"role": "Engineering",
+					"bio": "A sentence or two about what they work on and how they like to work.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"eight-people": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 1",
+					"role": "Role 1",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 2",
+					"role": "Role 2",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 3",
+					"role": "Role 3",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 4",
+					"role": "Role 4",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 5",
+					"role": "Role 5",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 6",
+					"role": "Role 6",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 7",
+					"role": "Role 7",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 8",
+					"role": "Role 8",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"sixteen-people": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 1",
+					"role": "Role 1",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 2",
+					"role": "Role 2",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 3",
+					"role": "Role 3",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 4",
+					"role": "Role 4",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 5",
+					"role": "Role 5",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 6",
+					"role": "Role 6",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 7",
+					"role": "Role 7",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 8",
+					"role": "Role 8",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 9",
+					"role": "Role 9",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 10",
+					"role": "Role 10",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 11",
+					"role": "Role 11",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 12",
+					"role": "Role 12",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 13",
+					"role": "Role 13",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 14",
+					"role": "Role 14",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-15",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 15",
+					"role": "Role 15",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-16",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 16",
+					"role": "Role 16",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"links": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name",
+					"role": "Product",
+					"bio": "A sentence or two about what they work on and how they like to work.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name",
+					"role": "Engineering",
+					"bio": "A sentence or two about what they work on and how they like to work.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name",
+					"role": "Design",
+					"bio": "A sentence or two about what they work on and how they like to work.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name",
+					"role": "Customer support",
+					"bio": "A sentence or two about what they work on and how they like to work.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/3"
+					}
+				}
+			]
+		}
+	},
+	"no-bio": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name",
+					"role": "Product",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name",
+					"role": "Engineering",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name",
+					"role": "Design",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name",
+					"role": "Customer support",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الفريق",
+			"heading": "الأشخاص الذين يبنون التطبيق",
+			"lead": "فريق تجريبي: استبدل هذه الإدخالات.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "اسم تجريبي",
+					"role": "المنتج",
+					"bio": "جملة أو جملتان عمّا يعمل عليه.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "اسم تجريبي",
+					"role": "الهندسة",
+					"bio": "جملة أو جملتان عمّا يعمل عليه.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,650 @@
+{
+	"one-marked": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Drop-in",
+					"badge": "",
+					"description": "Try a class.",
+					"pricePrefix": "",
+					"price": "$18",
+					"period": "per class",
+					"priceNote": "Cancel up to 12 hours before.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Ten-class pass",
+					"badge": "Most chosen",
+					"description": "For regular visits.",
+					"pricePrefix": "",
+					"price": "$150",
+					"period": "for ten classes",
+					"priceNote": "Use within six months.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								],
+								[
+									{
+										"text": "Use in six months"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Monthly membership",
+					"badge": "",
+					"description": "Come as often as you like.",
+					"pricePrefix": "",
+					"price": "$89",
+					"period": "per month",
+					"priceNote": "Pause or cancel with 14 days’ notice.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book two weeks ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"plans": [
+				{
+					"id": "a",
+					"name": "A plan with a really rather long name that wraps",
+					"badge": "",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones all wrap.",
+					"pricePrefix": "",
+					"price": "$1,250",
+					"period": "per person, per year, paid in two instalments",
+					"priceNote": "A longer note on what the price includes and what it leaves out, kept beside the price.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A feature with a long description that wraps over lines"
+									}
+								],
+								[
+									{
+										"text": "Another one"
+									}
+								],
+								[
+									{
+										"text": "A third"
+									}
+								],
+								[
+									{
+										"text": "And a fourth"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Short",
+					"badge": "",
+					"description": "Short.",
+					"pricePrefix": "",
+					"price": "$9",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "One"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		}
+	},
+	"two-plans": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Drop-in",
+					"badge": "",
+					"description": "Try a class.",
+					"pricePrefix": "",
+					"price": "$18",
+					"period": "per class",
+					"priceNote": "Cancel up to 12 hours before.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Ten-class pass",
+					"badge": "Most chosen",
+					"description": "For regular visits.",
+					"pricePrefix": "",
+					"price": "$150",
+					"period": "for ten classes",
+					"priceNote": "Use within six months.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								],
+								[
+									{
+										"text": "Use in six months"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		}
+	},
+	"four-plans": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Drop-in",
+					"badge": "",
+					"description": "Try a class.",
+					"pricePrefix": "",
+					"price": "$18",
+					"period": "per class",
+					"priceNote": "Cancel up to 12 hours before.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Ten-class pass",
+					"badge": "Most chosen",
+					"description": "For regular visits.",
+					"pricePrefix": "",
+					"price": "$150",
+					"period": "for ten classes",
+					"priceNote": "Use within six months.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								],
+								[
+									{
+										"text": "Use in six months"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Monthly membership",
+					"badge": "",
+					"description": "Come as often as you like.",
+					"pricePrefix": "",
+					"price": "$89",
+					"period": "per month",
+					"priceNote": "Pause or cancel with 14 days’ notice.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book two weeks ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "d",
+					"name": "Concession",
+					"badge": "",
+					"description": "For students and seniors.",
+					"pricePrefix": "",
+					"price": "$59",
+					"period": "per month",
+					"priceNote": "Ask us for details.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		}
+	},
+	"one-plan": {
+		"props": {
+			"plans": [
+				{
+					"id": "b",
+					"name": "Ten-class pass",
+					"badge": "Most chosen",
+					"description": "For regular visits.",
+					"pricePrefix": "",
+					"price": "$150",
+					"period": "for ten classes",
+					"priceNote": "Use within six months.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								],
+								[
+									{
+										"text": "Use in six months"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		}
+	},
+	"no-actions": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Drop-in",
+					"badge": "",
+					"description": "Try a class.",
+					"pricePrefix": "",
+					"price": "$18",
+					"period": "per class",
+					"priceNote": "Cancel up to 12 hours before.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"name": "Ten-class pass",
+					"badge": "",
+					"description": "For regular visits.",
+					"pricePrefix": "",
+					"price": "$150",
+					"period": "for ten classes",
+					"priceNote": "Use within six months.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								],
+								[
+									{
+										"text": "Use in six months"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"name": "Monthly membership",
+					"badge": "",
+					"description": "Come as often as you like.",
+					"pricePrefix": "",
+					"price": "$89",
+					"period": "per month",
+					"priceNote": "Pause or cancel with 14 days’ notice.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book two weeks ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Drop-in",
+					"badge": "",
+					"description": "Try a class.",
+					"pricePrefix": "",
+					"price": "$18",
+					"period": "per class",
+					"priceNote": "Cancel up to 12 hours before.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Ten-class pass",
+					"badge": "Most chosen",
+					"description": "For regular visits.",
+					"pricePrefix": "",
+					"price": "$150",
+					"period": "for ten classes",
+					"priceNote": "Use within six months.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Any class"
+									}
+								],
+								[
+									{
+										"text": "Use in six months"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Monthly membership",
+					"badge": "",
+					"description": "Come as often as you like.",
+					"pricePrefix": "",
+					"price": "$89",
+					"period": "per month",
+					"priceNote": "Pause or cancel with 14 days’ notice.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book two weeks ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {}
+	},
+	"empty": {
+		"props": {
+			"plans": []
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "Passes and memberships",
+			"lead": "Every plan below has been cleared.",
+			"plans": [
+				{
+					"id": "c1",
+					"name": "",
+					"badge": "",
+					"description": "",
+					"pricePrefix": "",
+					"price": "",
+					"period": "",
+					"priceNote": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"name": "",
+					"badge": "Most chosen",
+					"description": "",
+					"pricePrefix": "from",
+					"price": "",
+					"period": "per month",
+					"priceNote": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		}
+	}
+}

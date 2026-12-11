@@ -1,0 +1,213 @@
+<script>
+	/**
+	 * Logo strip, in Pavilion's language, and quiet: a short label beside a hairline-ruled row of names or logos, every
+	 * logo one height and one grey, a logo without a picture shown as its name in plain type. It is optional by design:
+	 * a site places it only with names its owner has leave to show, and with no logos it draws nothing at all (the
+	 * editor still shows its label, so there is something to select and fill).
+	 *
+	 * Pavilion never moves a strip of its own accord, so Ticker is a held-still layout: the same row on a white panel.
+	 * Its Speed and Direction have nothing to move, and are kept for the contract.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
+
+	let {
+		heading = 'Names we work with',
+		logos,
+		speed = 'standard',
+		direction = 'start',
+		variant_tone = 'default',
+		variant_layout = 'wrap',
+		so_text,
+		so_oi,
+		so_editing,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	/** A logo shows its picture, else its name; one with neither is left out of the published row. */
+	const filled = (logo) => has(logo.logo) || has(logo.name);
+	const shown = $derived((logos ?? []).some(filled) || !!so_editing);
+	/** A label longer than two lines of its narrow column would read as a column of small bold text beside the row, so it
+	 * goes above the row instead. */
+	const longLabel = $derived(has(heading) && String(heading).trim().length > 36);
+</script>
+
+{#if shown}
+	<section
+		class={['logos', 'so-section', `logos--tone-${variant_tone}`, `logos--layout-${variant_layout}`, longLabel && 'logos--long-label', so_o?.root, className]}
+		id={so_id}
+		data-appear={so_appear}
+		data-appear-stagger={so_stagger}
+	>
+		<div class={['logos__inner', so_o?.container]}>
+			{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
+			{#if has(logos)}
+				<ul class={['logos__row', so_o?.row]}>
+					{#each logos as logo (logo.id)}
+						{#if filled(logo) || so_editing}
+							<li class="logos__item">
+								{#if has(logo.logo)}
+									<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 160px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
+								{:else}
+									<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+								{/if}
+							</li>
+						{/if}
+					{/each}
+				</ul>
+			{/if}
+		</div>
+	</section>
+{/if}
+
+<style>
+	.logos {
+		padding-block: var(--so-space-2xl);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
+	}
+	.logos:where(.logos--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.logos:where(.logos--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	/* The label, then the row, between two hairlines; the label beside the row from tablets up. */
+	.logos__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+		padding-block: var(--so-space-lg);
+		border-block: 1px solid var(--so-color-border);
+	}
+	:where(.logos--tone-inverse) .logos__inner {
+		border-color: color-mix(in srgb, var(--so-color-on-inverse) 28%, transparent);
+	}
+	.logos__heading {
+		max-width: 20em;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.logos--tone-inverse) .logos__heading {
+		color: var(--so-color-on-inverse);
+		opacity: 0.82;
+	}
+
+	.logos__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-md) var(--so-space-xl);
+		min-width: 0;
+	}
+	.logos__item {
+		display: flex;
+		align-items: center;
+		min-width: 0;
+		min-height: 44px;
+	}
+
+	/* One height and one grey for every logo, whatever its proportions or colours. */
+	:where(.logos__item) :global(.logos__image) {
+		width: auto;
+		height: 32px;
+		min-height: 0;
+		max-width: 120px;
+		object-fit: contain;
+		filter: grayscale(1) contrast(1.15) opacity(0.7);
+	}
+	:where(.logos--tone-inverse .logos__item) :global(.logos__image) {
+		filter: brightness(0) invert(1) opacity(0.72);
+	}
+	/* A name with no picture, in plain heading type. */
+	.logos__wordmark {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: 1.2;
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		/* The muted ink, quieter than the text and still readable on every ground (4.5:1 and over). */
+		color: var(--so-color-muted);
+		overflow-wrap: break-word;
+	}
+	:where(.logos--tone-inverse) .logos__wordmark {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+
+	/* Ticker, held still: the row on a white panel, its logos spread across it. */
+	:where(.logos--layout-ticker) .logos__row {
+		justify-content: space-between;
+		padding: var(--so-space-md) var(--so-space-lg);
+		background: var(--so-color-surface);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+	}
+	:where(.logos--layout-ticker) .logos__inner {
+		border-block: 0;
+		padding-block: 0;
+	}
+	:where(.logos--layout-ticker) .logos__item {
+		color: var(--so-color-text);
+	}
+	:where(.logos--layout-ticker) .logos__wordmark {
+		color: var(--so-color-muted);
+		opacity: 1;
+	}
+	:where(.logos--layout-ticker) :global(.logos__image) {
+		filter: grayscale(1) contrast(1.15) opacity(0.7);
+	}
+
+	@media (min-width: 768px) {
+		.logos__inner {
+			flex-direction: row;
+			align-items: center;
+			gap: var(--so-space-xl);
+		}
+		.logos__heading {
+			flex: 0 0 12em;
+		}
+		.logos__row {
+			flex: 1 1 0;
+		}
+		:where(.logos--layout-ticker) .logos__inner {
+			flex-direction: column;
+			align-items: stretch;
+			gap: var(--so-space-md);
+		}
+		:where(.logos--layout-ticker) .logos__heading {
+			flex: none;
+		}
+		/* A long label sits above the row, on the row's start edge, at a reading measure. */
+		:where(.logos--long-label) .logos__inner {
+			flex-direction: column;
+			align-items: stretch;
+			gap: var(--so-space-md);
+		}
+		:where(.logos--long-label) .logos__heading {
+			flex: none;
+			max-width: 36em;
+		}
+	}
+	@media (min-width: 1024px) {
+		.logos {
+			padding-block: var(--so-space-3xl);
+		}
+	}
+</style>

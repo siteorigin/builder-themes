@@ -1,0 +1,327 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/first-page"
+					},
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/second-page"
+					},
+					"title": "Second page",
+					"description": "A sentence or two about the second page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/third-page"
+					},
+					"title": "Third page",
+					"description": "A sentence or two about the third page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fourth-page"
+					},
+					"title": "Fourth page",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fifth-page"
+					},
+					"title": "Fifth page",
+					"description": "A sentence or two about the fifth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/sixth-page"
+					},
+					"title": "Sixth page",
+					"description": "A sentence or two about the sixth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"categories": {
+		"props": {
+			"heading": "A heading for this section",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/first-page"
+					},
+					"title": "First page",
+					"description": "A sentence or two about the first page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "First category"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/second-page"
+					},
+					"title": "Second page",
+					"description": "A sentence or two about the second page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Second category"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/third-page"
+					},
+					"title": "Third page",
+					"description": "A sentence or two about the third page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "A third, longer category"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fourth-page"
+					},
+					"title": "Fourth page",
+					"description": "A sentence or two about the fourth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "First category"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fifth-page"
+					},
+					"title": "Fifth page",
+					"description": "A sentence or two about the fifth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Second category"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/sixth-page"
+					},
+					"title": "Sixth page",
+					"description": "A sentence or two about the sixth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "A third, longer category"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"heading": "A heading for this section",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/first-page"
+					},
+					"title": "First page",
+					"description": "A sentence or two about the first page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "A heading for this section",
+			"items": []
+		}
+	},
+	"with-pictures": {
+		"props": {
+			"eyebrow": "Explore",
+			"heading": "Find your way around",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Services",
+					"description": "What we do, job by job.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"title": "Bathrooms",
+					"description": "Renovations from start to finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/bathrooms"
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"title": "Contact",
+					"description": "How to reach us.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"rows-only": {
+		"props": {
+			"eyebrow": "Explore",
+			"heading": "Find your way around",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Services",
+					"description": "What we do, job by job.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"title": "Bathrooms",
+					"description": "Renovations from start to finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/bathrooms"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"title": "Hot water",
+					"description": "Repair or replace.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/hot-water"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"title": "Contact",
+					"description": "How to reach us.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	}
+}

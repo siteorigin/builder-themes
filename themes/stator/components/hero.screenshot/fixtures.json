@@ -1,0 +1,133 @@
+{
+	"with-actions": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "See how it works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/tour"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"frameTitle": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"primaryLabel": "An action",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"caption": ""
+		}
+	},
+	"no-title-no-caption": {
+		"props": {
+			"frameTitle": "",
+			"caption": "",
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "See how it works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/tour"
+			}
+		}
+	},
+	"centered-actions": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "See how it works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/tour"
+			}
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"centered-plain-dark": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "See how it works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/tour"
+			}
+		},
+		"variants": {
+			"layout": "centered",
+			"frame": "plain",
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "تنسيق المشاريع",
+			"heading": "خطط للعمل وسلّمه وراجعه مع فريقك",
+			"lead": "يجمع Taskline خطط الفريق الصغير والمسؤوليات والمراجعات على لوحة واحدة.",
+			"frameTitle": "خطة الإطلاق / اللوحة",
+			"caption": "عرض اللوحة لخطة إطلاق تجريبية. أسماء المهام توضيحية.",
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "See how it works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/tour"
+			}
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "プロジェクト管理",
+			"heading": "計画し、引き継ぎ、チームでレビューする",
+			"lead": "Tasklineは、小さなチームの計画、担当、レビューを一つのボードにまとめます。",
+			"frameTitle": "ローンチ計画 / ボード",
+			"caption": "サンプルのボード表示です。タスク名は例示です。",
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "See how it works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/tour"
+			}
+		}
+	}
+}

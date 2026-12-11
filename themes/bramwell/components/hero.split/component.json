@@ -1,0 +1,679 @@
+{
+	"componentId": "hero.split",
+	"contractVersion": 1,
+	"name": "Split hero",
+	"description": "The expertise opening for a page, set as a masthead: an eyebrow and a wide heading closed by a rule, then the supporting copy and up to two actions in the start rail beside a ledger of facts the owner fills in (label and value cells, or routes for different visitors) and/or a framed picture. Works with neither.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"banner",
+		"image",
+		"media",
+		"split",
+		"intro",
+		"photo",
+		"facts",
+		"panel",
+		"expertise",
+		"masthead",
+		"ledger"
+	],
+	"icon": "panel-right",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Northline Advisory",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Practical advice for growing independent businesses",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"headingEntrance": {
+			"type": "enum",
+			"label": "Heading entrance",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "words",
+					"label": "Words"
+				}
+			],
+			"description": "Words brings the heading's words in one after another the first time the hero scrolls into view. Without scripts, in print and for visitors who ask for less motion, the heading simply shows.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "We help owners of established firms make the decisions growth puts in front of them: pricing, hiring, cash and what to stop doing. A small team, a fixed scope and plain answers.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Secondary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Secondary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "An optional picture in a hairline frame, in the columns beside the copy: cropped 3:2 next to the facts when there are facts, and wide (about 21:9) across those columns when there are none. Leave it empty for the facts or the copy alone."
+		},
+		"factsHeading": {
+			"type": "string",
+			"label": "Panel heading",
+			"default": "At a glance",
+			"description": "A short label above the facts. Leave it empty for none.",
+			"group": "Facts panel"
+		},
+		"facts": {
+			"type": "list",
+			"label": "Facts",
+			"itemLabel": "Fact",
+			"description": "Label and value cells set in a ledger beside the copy, each under a hairline: who you work with, how a first conversation goes, what you quote from. Or, each with a link, the routes in for different visitors. Add only facts you can stand behind: with no rows the ledger is left out.",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Label",
+					"sampleDefault": true
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "Value",
+					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "When set, the whole cell is a link to this page, with an arrow after its label (or after its value when it has no label): a route for one kind of visitor, such as employers or candidates."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Works with",
+					"value": "Owner-managed firms and their leadership teams"
+				},
+				{
+					"id": "item-2",
+					"label": "Based in",
+					"value": "Leeds, working across the UK"
+				},
+				{
+					"id": "item-3",
+					"label": "First step",
+					"value": "A short conversation about what you need"
+				},
+				{
+					"id": "item-4",
+					"label": "Before work starts",
+					"value": "A written scope and fee you agree to"
+				}
+			],
+			"max": 6,
+			"titleField": "label",
+			"sampleDefault": true,
+			"group": "Facts panel"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"primaryLabel",
+		"secondaryLabel",
+		"factsHeading",
+		"facts.label",
+		"facts.value",
+		"image"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "masthead",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "content",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "primaryLink"
+											},
+											"label": {
+												"$prop": "primaryLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "primaryLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "secondaryAction",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"appearance": "secondary",
+											"when": {
+												"$prop": "secondaryLabel"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "aside",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "panel",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "panelTitle",
+											"tag": "p",
+											"text": {
+												"$prop": "factsHeading"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-facts-list",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "md-facts",
+													"list": "facts",
+													"children": [
+														{
+															"kind": "element",
+															"id": "fact",
+															"tag": "dl",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "factLabel",
+																	"tag": "dt",
+																	"text": {
+																		"$item": "label"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "factValue",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "value"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									],
+									"when": {
+										"$prop": "facts"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap",
+				"align"
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--hero-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the copy under the heading takes beside the facts and picture, from desktop up; they take the rest. Four matches the heading rail of the sections below.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Rail"
+						},
+						{
+							"value": 5,
+							"label": "Wide copy"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"masthead": {
+			"nodeId": "masthead",
+			"label": "Heading block",
+			"styleControls": [
+				"gap",
+				"align"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy beside the facts",
+			"styleControls": [
+				"gap",
+				"align"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth",
+				"textAlign"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Actions",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Secondary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"aside": {
+			"nodeId": "aside",
+			"label": "Facts and picture column",
+			"styleControls": []
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Image container",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"parallax",
+				"radius",
+				"shadow"
+			]
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Facts panel",
+			"styleControls": [
+				"background",
+				"border",
+				"radius"
+			]
+		},
+		"panelTitle": {
+			"nodeId": "panelTitle",
+			"label": "Panel heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Fact row",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "facts"
+		},
+		"factLabel": {
+			"nodeId": "factLabel",
+			"label": "Fact label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
+		},
+		"factValue": {
+			"nodeId": "factValue",
+			"label": "Fact value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Copy and facts",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"content",
+				"aside"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Facts before the picture"
+				},
+				"media-start": {
+					"label": "Picture before the facts"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A small law firm's opening, with a ledger of what to expect",
+			"props": {
+				"eyebrow": "Alder Practice",
+				"heading": "Wills, property and family law, explained in plain English",
+				"lead": "A small firm of solicitors in Bristol. We tell you what the process involves, how long it usually takes and what it will cost before you decide to instruct us.",
+				"factsHeading": "Before you instruct us",
+				"facts": [
+					{
+						"label": "Areas",
+						"value": "Wills and probate, conveyancing, family"
+					},
+					{
+						"label": "First call",
+						"value": "A short conversation about your matter"
+					},
+					{
+						"label": "Fees",
+						"value": "A quote in writing before work starts"
+					},
+					{
+						"label": "Office",
+						"value": "Clifton, Bristol, and by video"
+					}
+				]
+			}
+		},
+		{
+			"description": "A precision engineering firm's opening, with what it works with in the ledger",
+			"props": {
+				"eyebrow": "Stonebridge Engineering",
+				"heading": "CNC machined parts, made to your drawing",
+				"lead": "Short and medium production runs in aluminium, stainless steel and engineering plastics, machined and inspected to your drawing.",
+				"factsHeading": "What we work with",
+				"facts": [
+					{
+						"label": "Materials",
+						"value": "Aluminium, stainless steel, brass, acetal"
+					},
+					{
+						"label": "Processes",
+						"value": "CNC milling and turning"
+					},
+					{
+						"label": "Runs",
+						"value": "Prototypes through to repeat orders"
+					},
+					{
+						"label": "We quote from",
+						"value": "A PDF drawing, with a STEP model where you have one"
+					}
+				]
+			}
+		},
+		{
+			"description": "A recruitment agency's opening with no facts",
+			"props": {
+				"eyebrow": "Bridgefield Talent",
+				"heading": "Finance and operations hires for businesses that are still growing",
+				"lead": "We recruit controllers, bookkeepers and operations managers for owner-led firms, and we tell candidates what the job is really like.",
+				"factsHeading": "",
+				"facts": []
+			}
+		}
+	]
+}

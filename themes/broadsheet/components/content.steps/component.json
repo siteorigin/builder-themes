@@ -1,0 +1,331 @@
+{
+	"componentId": "content.steps",
+	"contractVersion": 1,
+	"name": "Process steps",
+	"description": "A process in order: numbered steps, each with a title and a short description (and an icon, if chosen), with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
+	"category": "content",
+	"tags": [
+		"steps",
+		"process",
+		"how it works",
+		"timeline",
+		"sequence",
+		"onboarding",
+		"what happens next",
+		"stages"
+	],
+	"icon": "list-ordered",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "From pitch to print",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "We read every pitch we are sent. This is what happens after you send yours.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"stepLabel": {
+			"type": "string",
+			"label": "Step wording",
+			"default": "Step",
+			"maxLength": 30,
+			"description": "The word before each step’s number, such as “Step 1”. Leave it empty to show the number alone.",
+			"group": "Text"
+		},
+		"steps": {
+			"type": "list",
+			"label": "Steps",
+			"itemLabel": "Step",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": ""
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Next step",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "Say what happens at this step, who does it and how long it takes.",
+					"multiline": true,
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "Send a pitch",
+					"description": "Three hundred words on the piece and why you are the one to write it. We answer within three weeks, yes or no."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "Agree the shape",
+					"description": "An editor calls to settle the length, the deadline and the fee before you write a word."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Write and revise",
+					"description": "Two rounds of edits, then a fact-checker reads the final draft line by line against your notes."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"title": "Go to print",
+					"description": "The essay runs in the next issue. You are paid on publication and sent ten copies."
+				}
+			],
+			"max": 6,
+			"titleField": "title",
+			"min": 2,
+			"sampleDefault": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"steps.title",
+		"steps.description",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "md-steps",
+					"tag": "ol",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-step",
+							"list": "steps",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-step-item",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "stepTitle",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "stepText",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "primary",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"marker": {
+			"nodeId": "marker",
+			"label": "Marker",
+			"styleControls": [
+				"color",
+				"background",
+				"border"
+			],
+			"list": "steps"
+		},
+		"stepTitle": {
+			"nodeId": "stepTitle",
+			"label": "Step title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"stepText": {
+			"nodeId": "stepText",
+			"label": "Step description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Steps in a row"
+				},
+				"split": {
+					"label": "Heading beside steps"
+				}
+			}
+		}
+	}
+}

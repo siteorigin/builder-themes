@@ -1,0 +1,442 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Short label",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Short label",
+					"title": "Second row",
+					"text": "A sentence or two about the second row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Short label",
+					"title": "Third row",
+					"text": "A sentence or two about the third row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"eyebrow": "Short label",
+					"title": "Fourth row",
+					"text": "A sentence or two about the fourth row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"eyebrow": "Short label",
+					"title": "Fifth row",
+					"text": "A sentence or two about the fifth row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-6",
+					"eyebrow": "Short label",
+					"title": "Sixth row",
+					"text": "A sentence or two about the sixth row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Short label",
+					"title": "First row",
+					"text": "A sentence or two about the first row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"linked-four": {
+		"props": {
+			"eyebrow": "The week",
+			"heading": "Four rows, both sides",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Mornings",
+					"title": "Drop-in cafe",
+					"text": "Weekday mornings are for sitting down. Hot drinks, a quiet table and a volunteer at the counter.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Afternoons",
+					"title": "Learning together",
+					"text": "Short classes and drop-in help with reading, computers and forms.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Evenings",
+					"title": "Groups that meet weekly",
+					"text": "Choir, youth club and a walking group, each with a named contact.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"eyebrow": "Weekends",
+					"title": "Hire the hall",
+					"text": "Rooms for celebrations, classes and meetings, at a fair rate for local groups.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"square-inverse": {
+		"props": {
+			"heading": "Square pictures on the dark band",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Mornings",
+					"title": "Drop-in cafe",
+					"text": "Weekday mornings are for sitting down. Hot drinks, a quiet table and a volunteer at the counter.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Afternoons",
+					"title": "Learning together",
+					"text": "Short classes and drop-in help with reading, computers and forms.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "square",
+			"tone": "inverse"
+		}
+	},
+	"wide-muted": {
+		"props": {
+			"heading": "Wide pictures",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Mornings",
+					"title": "Drop-in cafe",
+					"text": "Weekday mornings are for sitting down. Hot drinks, a quiet table and a volunteer at the counter.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Afternoons",
+					"title": "Learning together",
+					"text": "Short classes and drop-in help with reading, computers and forms.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "wide",
+			"tone": "muted"
+		}
+	},
+	"no-label-long": {
+		"props": {
+			"heading": "Long copy, no labels",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "",
+					"title": "A much longer row title that runs over two or three lines on a phone, to show how the row holds it",
+					"text": "A longer passage that runs to three or four sentences, to show how the row holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"no-pictures-mixed": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Rows with no pictures",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Weekday mornings",
+					"title": "A much longer row title that runs over two or three lines in its column",
+					"text": "Short text.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "",
+					"title": "Short title",
+					"text": "A longer passage that runs to three or four sentences, to show how a ruled row holds more text than its title. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "A longer text link that wraps",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Label only",
+					"title": "Title with no text",
+					"text": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"eyebrow": "",
+					"title": "Last row",
+					"text": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A link with no text above it",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"some-pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "With a picture",
+					"title": "A row with its picture",
+					"text": "A sentence or two about the row beside its picture.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Without one",
+					"title": "A row with no picture",
+					"text": "A sentence or two about this row, which has no picture and is laid out as a ruled row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "With a picture",
+					"title": "Another pictured row",
+					"text": "A sentence or two about the third row.",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

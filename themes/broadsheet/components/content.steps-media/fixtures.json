@@ -1,0 +1,384 @@
+{
+	"filled": {
+		"props": {}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Second step",
+					"description": "A sentence or two about the second step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Third step",
+					"description": "A sentence or two about the third step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Fourth step",
+					"description": "A sentence or two about the fourth step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Fifth step",
+					"description": "A sentence or two about the fifth step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Sixth step",
+					"description": "A sentence or two about the sixth step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Seventh step",
+					"description": "A sentence or two about the seventh step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "Eighth step",
+					"description": "A sentence or two about the eighth step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "First step",
+					"description": "A sentence or two about the first step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"steps": []
+		}
+	},
+	"untitled-step": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Commission",
+					"description": "In late summer the editors settle on a theme and ask twelve writers for the pieces only they could write.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "",
+					"description": "Each essay goes through two rounds of edits, then a fact check.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Print and mail",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"title-first": {
+		"props": {
+			"heading": "How a letter reaches print",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Write to us",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "We read every one",
+					"description": "An editor reads each letter within the week and picks a dozen for the issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "We check with you",
+					"description": "Before anything runs we send you the edited version and ask you to approve it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Behind the issue",
+			"heading": ""
+		}
+	},
+	"split-least": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Commission",
+					"description": "In late summer the editors settle on a theme and ask twelve writers for the pieces only they could write.",
+					"image": {
+						"assetId": "@media:issue-14",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Edit and check",
+					"description": "Each essay goes through two rounds of edits, then a fact-checker reads it line by line against the writer’s notes and recordings.",
+					"image": {
+						"assetId": "@media:issue-13",
+						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Set and proof",
+					"description": "The pages are set, then proofed twice on paper by readers who have not seen the essays before.",
+					"image": {
+						"assetId": "@media:issue-12",
+						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Print and mail",
+					"description": "A family press upstate prints the issue on uncoated paper, and it reaches subscribers in the first week of the season.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four issues fanned out, the newest, Thresholds, on top"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 4
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Commission",
+					"description": "In late summer the editors settle on a theme and ask twelve writers for the pieces only they could write.",
+					"image": {
+						"assetId": "@media:issue-14",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Edit and check",
+					"description": "Each essay goes through two rounds of edits, then a fact-checker reads it line by line against the writer’s notes and recordings.",
+					"image": {
+						"assetId": "@media:issue-13",
+						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Set and proof",
+					"description": "The pages are set, then proofed twice on paper by readers who have not seen the essays before.",
+					"image": {
+						"assetId": "@media:issue-12",
+						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Print and mail",
+					"description": "A family press upstate prints the issue on uncoated paper, and it reaches subscribers in the first week of the season.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four issues fanned out, the newest, Thresholds, on top"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 7
+				}
+			}
+		}
+	},
+	"split-least-media-first": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Commission",
+					"description": "In late summer the editors settle on a theme and ask twelve writers for the pieces only they could write.",
+					"image": {
+						"assetId": "@media:issue-14",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Edit and check",
+					"description": "Each essay goes through two rounds of edits, then a fact-checker reads it line by line against the writer’s notes and recordings.",
+					"image": {
+						"assetId": "@media:issue-13",
+						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Set and proof",
+					"description": "The pages are set, then proofed twice on paper by readers who have not seen the essays before.",
+					"image": {
+						"assetId": "@media:issue-12",
+						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Print and mail",
+					"description": "A family press upstate prints the issue on uncoated paper, and it reaches subscribers in the first week of the season.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four issues fanned out, the newest, Thresholds, on top"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 4
+				}
+			}
+		}
+	},
+	"split-most-media-first": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Commission",
+					"description": "In late summer the editors settle on a theme and ask twelve writers for the pieces only they could write.",
+					"image": {
+						"assetId": "@media:issue-14",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Edit and check",
+					"description": "Each essay goes through two rounds of edits, then a fact-checker reads it line by line against the writer’s notes and recordings.",
+					"image": {
+						"assetId": "@media:issue-13",
+						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Set and proof",
+					"description": "The pages are set, then proofed twice on paper by readers who have not seen the essays before.",
+					"image": {
+						"assetId": "@media:issue-12",
+						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Print and mail",
+					"description": "A family press upstate prints the issue on uncoated paper, and it reaches subscribers in the first week of the season.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four issues fanned out, the newest, Thresholds, on top"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 7
+				}
+			}
+		}
+	}
+}

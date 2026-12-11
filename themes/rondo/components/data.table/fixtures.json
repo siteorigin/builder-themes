@@ -1,0 +1,282 @@
+{
+  "timetable": {
+    "props": {
+      "eyebrow": "Rhythm",
+      "heading": "Our working week",
+      "lead": "When we take calls, when the desk is open and when we review work.",
+      "caption": "Sample timetable, replace with your own",
+      "table": {
+        "columns": [
+          {
+            "id": "col_day",
+            "label": "Day"
+          },
+          {
+            "id": "col_session",
+            "label": "Session"
+          },
+          {
+            "id": "col_time",
+            "label": "Time"
+          }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_day": [
+                {
+                  "text": "Monday"
+                }
+              ],
+              "col_session": [
+                {
+                  "text": "Briefing calls"
+                }
+              ],
+              "col_time": [
+                {
+                  "text": "10:00"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_day": [
+                {
+                  "text": "Wednesday"
+                }
+              ],
+              "col_session": [
+                {
+                  "text": "Open desk: bring a work in progress"
+                }
+              ],
+              "col_time": [
+                {
+                  "text": "14:00"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_3",
+            "cells": {
+              "col_day": [
+                {
+                  "text": "Friday"
+                }
+              ],
+              "col_session": [
+                {
+                  "text": "Review and wrap-up"
+                }
+              ],
+              "col_time": [
+                {
+                  "text": "11:00"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rates-wide": {
+    "props": {
+      "heading": "Sample rates",
+      "caption": "Sample figures, replace with your own",
+      "rowHeaders": true,
+      "table": {
+        "columns": [
+          {
+            "id": "col_item",
+            "label": "Service"
+          },
+          {
+            "id": "col_scope",
+            "label": "What is in it"
+          },
+          {
+            "id": "col_time",
+            "label": "Typical length"
+          },
+          {
+            "id": "col_fee",
+            "label": "From",
+            "align": "end"
+          }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_item": [
+                {
+                  "text": "Identity"
+                }
+              ],
+              "col_scope": [
+                {
+                  "text": "Name check, logo, type and colour, a one-page guide"
+                }
+              ],
+              "col_time": [
+                {
+                  "text": "4 to 6 weeks"
+                }
+              ],
+              "col_fee": [
+                {
+                  "text": "0,000"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_item": [
+                {
+                  "text": "Website"
+                }
+              ],
+              "col_scope": [
+                {
+                  "text": "Up to eight pages, built and handed over with training"
+                }
+              ],
+              "col_time": [
+                {
+                  "text": "6 to 10 weeks"
+                }
+              ],
+              "col_fee": [
+                {
+                  "text": "0,000"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_3",
+            "cells": {
+              "col_item": [
+                {
+                  "text": "Retainer"
+                }
+              ],
+              "col_scope": [
+                {
+                  "text": "A fixed number of hours a month, used as you like"
+                }
+              ],
+              "col_time": [
+                {
+                  "text": "Monthly"
+                }
+              ],
+              "col_fee": [
+                {
+                  "text": "0,000"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_4",
+            "cells": {
+              "col_item": [
+                {
+                  "text": "A long service name that has to wrap inside its own column of the table"
+                }
+              ],
+              "col_scope": [
+                {
+                  "text": "A long description that runs for a while so the row grows taller than its neighbours do, and the table scrolls rather than the page"
+                }
+              ],
+              "col_time": [
+                {
+                  "text": "Open-ended"
+                }
+              ],
+              "col_fee": [
+                {
+                  "text": "0,000"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "cjk": {
+    "props": {
+      "heading": "週のスケジュール",
+      "caption": "サンプルのスケジュール",
+      "table": {
+        "columns": [
+          {
+            "id": "col_day",
+            "label": "曜日"
+          },
+          {
+            "id": "col_session",
+            "label": "内容"
+          },
+          {
+            "id": "col_time",
+            "label": "時間"
+          }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_day": [
+                {
+                  "text": "月曜日"
+                }
+              ],
+              "col_session": [
+                {
+                  "text": "打ち合わせ"
+                }
+              ],
+              "col_time": [
+                {
+                  "text": "10:00"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_day": [
+                {
+                  "text": "水曜日"
+                }
+              ],
+              "col_session": [
+                {
+                  "text": "オープンデスク"
+                }
+              ],
+              "col_time": [
+                {
+                  "text": "14:00"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

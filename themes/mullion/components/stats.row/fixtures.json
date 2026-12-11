@@ -1,0 +1,440 @@
+{
+	"default-split": {
+		"variants": {
+			"layout": "split"
+		},
+		"props": {
+			"eyebrow": "Terms",
+			"heading": "What to expect",
+			"lead": "The same terms apply to every single-project commission.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "2",
+					"unit": "weeks",
+					"label": "From first visit to a written proposal",
+					"context": "For a single project"
+				},
+				{
+					"id": "item-2",
+					"value": "50",
+					"unit": "%",
+					"label": "Deposit to reserve a start date",
+					"context": "Refunded if we cannot begin"
+				},
+				{
+					"id": "item-3",
+					"value": "5",
+					"unit": "days",
+					"label": "To reply to an enquiry",
+					"context": "Working days, Monday to Friday"
+				},
+				{
+					"id": "item-4",
+					"value": "12",
+					"unit": "months",
+					"label": "Aftercare after handover",
+					"context": "Questions and small fixes included"
+				}
+			],
+			"note": "Terms for a single project; larger commissions are quoted individually."
+		}
+	},
+	"three-across": {
+		"variants": {
+			"layout": "three-columns",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "How a visit works",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "2",
+					"unit": "weeks",
+					"label": "From first visit to a written proposal",
+					"context": "For a single project"
+				},
+				{
+					"id": "item-2",
+					"value": "50",
+					"unit": "%",
+					"label": "Deposit to reserve a start date",
+					"context": "Refunded if we cannot begin"
+				},
+				{
+					"id": "item-3",
+					"value": "5",
+					"unit": "days",
+					"label": "To reply to an enquiry",
+					"context": "Working days, Monday to Friday"
+				}
+			],
+			"note": ""
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "What to expect",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "2",
+					"unit": "weeks",
+					"label": "From first visit to a written proposal",
+					"context": "For a single project"
+				},
+				{
+					"id": "item-2",
+					"value": "50",
+					"unit": "%",
+					"label": "Deposit to reserve a start date",
+					"context": "Refunded if we cannot begin"
+				},
+				{
+					"id": "item-3",
+					"value": "5",
+					"unit": "days",
+					"label": "To reply to an enquiry",
+					"context": "Working days, Monday to Friday"
+				},
+				{
+					"id": "item-4",
+					"value": "12",
+					"unit": "months",
+					"label": "Aftercare after handover",
+					"context": "Questions and small fixes included"
+				}
+			],
+			"note": "Terms for a single project."
+		}
+	},
+	"single": {
+		"props": {
+			"heading": "One thing to know",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "2",
+					"unit": "weeks",
+					"label": "From first visit to a written proposal",
+					"context": "For a single project"
+				}
+			],
+			"note": ""
+		}
+	},
+	"eight": {
+		"props": {
+			"heading": "The small print, plainly",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "2",
+					"unit": "hours",
+					"label": "First visit on site",
+					"context": "Measuring, notes and photographs"
+				},
+				{
+					"id": "item-2",
+					"value": "3",
+					"unit": "rounds",
+					"label": "Of changes to the design",
+					"context": "Included in the fee"
+				},
+				{
+					"id": "item-3",
+					"value": "5",
+					"unit": "days",
+					"label": "To reply to an enquiry",
+					"context": "Working days"
+				},
+				{
+					"id": "item-4",
+					"value": "2",
+					"unit": "weeks",
+					"label": "To a written proposal",
+					"context": "For a single project"
+				},
+				{
+					"id": "item-5",
+					"value": "50",
+					"unit": "%",
+					"label": "Deposit",
+					"context": "To reserve a start date"
+				},
+				{
+					"id": "item-6",
+					"value": "12",
+					"unit": "months",
+					"label": "Aftercare",
+					"context": "After handover"
+				},
+				{
+					"id": "item-7",
+					"value": "1",
+					"unit": "person",
+					"label": "Who you deal with",
+					"context": "From visit to handover"
+				},
+				{
+					"id": "item-8",
+					"value": "30",
+					"unit": "days",
+					"label": "Proposal stays open",
+					"context": "Then we release the date"
+				}
+			],
+			"note": "Terms for a single project."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "14–22",
+					"unit": "weeks",
+					"label": "From the first visit to the builders starting on site, for a whole house, including the planning application and the tender",
+					"context": "Typical for whole-house projects; smaller jobs are quicker"
+				},
+				{
+					"id": "item-2",
+					"value": "9",
+					"unit": "trades",
+					"label": "That we coordinate on a typical project: joiners, plasterers, electricians and more",
+					"context": "Listed in the proposal"
+				},
+				{
+					"id": "item-3",
+					"value": "2",
+					"unit": "years",
+					"label": "Workmanship guarantee on every build we manage, starting from the day we hand over",
+					"context": "In writing"
+				}
+			],
+			"note": "A longer note on where the figures come from and what they leave out, to show how it wraps beside the figures and under them on a phone."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الشروط",
+			"heading": "ما يمكنك توقعه",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "2",
+					"unit": "أسبوعان",
+					"label": "من الزيارة الأولى إلى عرض مكتوب",
+					"context": "لمشروع واحد"
+				},
+				{
+					"id": "item-2",
+					"value": "50",
+					"unit": "%",
+					"label": "دفعة مقدمة لحجز موعد البدء",
+					"context": "تُرد إذا لم نتمكن من البدء"
+				},
+				{
+					"id": "item-3",
+					"value": "5",
+					"unit": "أيام",
+					"label": "للرد على الاستفسار",
+					"context": "أيام عمل"
+				},
+				{
+					"id": "item-4",
+					"value": "12",
+					"unit": "شهرًا",
+					"label": "رعاية بعد التسليم",
+					"context": "الأسئلة والإصلاحات الصغيرة مشمولة"
+				}
+			],
+			"note": "شروط لمشروع واحد؛ المشاريع الأكبر يُتفق عليها كتابيًا."
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "条件",
+			"heading": "ご依頼の目安",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "2",
+					"unit": "週間",
+					"label": "初回訪問から書面の提案まで",
+					"context": "単独のプロジェクトの場合"
+				},
+				{
+					"id": "item-2",
+					"value": "50",
+					"unit": "%",
+					"label": "着工日を確保する手付金",
+					"context": "着工できない場合は返金"
+				},
+				{
+					"id": "item-3",
+					"value": "5",
+					"unit": "日",
+					"label": "お問い合わせへの返信",
+					"context": "平日"
+				},
+				{
+					"id": "item-4",
+					"value": "12",
+					"unit": "か月",
+					"label": "引き渡し後のアフターケア",
+					"context": "ご質問と小さな補修を含みます"
+				}
+			],
+			"note": "単独のプロジェクトの場合の条件です。大きな案件は個別にお見積りします。"
+		}
+	},
+	"split-least": {
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		},
+		"props": {
+			"heading": "What to expect",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "2",
+					"unit": "weeks",
+					"label": "From first visit to a written proposal",
+					"context": "For a single project"
+				},
+				{
+					"id": "item-2",
+					"value": "50",
+					"unit": "%",
+					"label": "Deposit to reserve a start date",
+					"context": "Refunded if we cannot begin"
+				},
+				{
+					"id": "item-3",
+					"value": "5",
+					"unit": "days",
+					"label": "To reply to an enquiry",
+					"context": "Working days, Monday to Friday"
+				},
+				{
+					"id": "item-4",
+					"value": "12",
+					"unit": "months",
+					"label": "Aftercare after handover",
+					"context": "Questions and small fixes included"
+				}
+			],
+			"note": "Terms for a single project."
+		}
+	},
+	"split-most": {
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		},
+		"props": {
+			"heading": "What to expect",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "2",
+					"unit": "weeks",
+					"label": "From first visit to a written proposal",
+					"context": "For a single project"
+				},
+				{
+					"id": "item-2",
+					"value": "50",
+					"unit": "%",
+					"label": "Deposit to reserve a start date",
+					"context": "Refunded if we cannot begin"
+				},
+				{
+					"id": "item-3",
+					"value": "5",
+					"unit": "days",
+					"label": "To reply to an enquiry",
+					"context": "Working days, Monday to Friday"
+				},
+				{
+					"id": "item-4",
+					"value": "12",
+					"unit": "months",
+					"label": "Aftercare after handover",
+					"context": "Questions and small fixes included"
+				}
+			],
+			"note": "Terms for a single project."
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "2",
+					"unit": "weeks",
+					"label": "From first visit to a written proposal",
+					"context": "For a single project"
+				}
+			]
+		}
+	},
+	"units-and-context": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1,250",
+					"unit": "units",
+					"label": "A figure with a unit after it",
+					"context": "A line on how it was reckoned"
+				},
+				{
+					"id": "item-2",
+					"value": "48",
+					"unit": "hours",
+					"label": "A figure in hours",
+					"context": ""
+				},
+				{
+					"id": "item-3",
+					"value": "4.5",
+					"unit": "%",
+					"label": "A figure in per cent",
+					"context": ""
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"items": [],
+			"note": ""
+		}
+	}
+}

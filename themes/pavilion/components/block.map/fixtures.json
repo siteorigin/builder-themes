@@ -1,0 +1,55 @@
+{
+	"idle-plain": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "Cedar Hall, 14 Market Lane, Example Town",
+			"title": "Cedar Hall",
+			"caption": "Step-free entrance on the side street; parking behind the library.",
+			"latitude": "51.5007",
+			"longitude": "-0.1246"
+		}
+	},
+	"card": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"provider": "openstreetmap",
+			"address": "Cedar Hall, 14 Market Lane, Example Town",
+			"title": "Cedar Hall",
+			"caption": "Step-free entrance on the side street; parking behind the library.",
+			"latitude": "51.5007",
+			"longitude": "-0.1246"
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"provider": "google",
+			"address": "Cedar Hall, 14 Market Lane, Example Town",
+			"title": "Cedar Hall",
+			"caption": "Open for visits Tuesday to Saturday."
+		}
+	},
+	"long-copy": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"provider": "google",
+			"address": "The Old Schoolhouse Community and Learning Centre, 1 Extraordinarily Long Example Street, Example Town, EX1 2MP",
+			"title": "A much longer title that runs over two or three lines on a phone, to show how the frame holds it without cutting a word",
+			"caption": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+		}
+	},
+	"coordinates": {
+		"props": {
+			"provider": "openstreetmap",
+			"latitude": "51.5007",
+			"longitude": "-0.1246",
+			"title": "Meeting point"
+		}
+	}
+}

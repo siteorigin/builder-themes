@@ -1,0 +1,578 @@
+{
+	"componentId": "content.steps",
+	"contractVersion": 1,
+	"name": "First-visit steps",
+	"description": "The first visit set out like an itinerary: three or four numbered stages on a timeline, each with an optional “when” (“Before you come”, “On the day”), a title, a short description and, when a stage needs one, a “Good to know” note such as “Bring a list of medicines” or “Allow an hour”, in a small tinted cell. Where there is room the notes stand in a column beside the stages, so that column reads as the list of what to prepare. Rows, Beside the heading, or Across (three or four short stages side by side from desktop). A closing action follows. Use to tell a new client what happens before they come.",
+	"category": "content",
+	"tags": [
+		"steps",
+		"first visit",
+		"what to expect",
+		"process",
+		"how it works",
+		"timeline",
+		"preparation",
+		"stages",
+		"appointment",
+		"itinerary",
+		"good to know"
+	],
+	"icon": "list-ordered",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What to expect at your first appointment",
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Knowing what happens can make the first visit easier. Here is how it goes.",
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show icons",
+			"default": false,
+			"description": "Turn on to show each step’s icon in place of its number. Each step keeps the icon it was given."
+		},
+		"steps": {
+			"type": "list",
+			"label": "Steps",
+			"itemLabel": "Step",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "",
+					"description": "Optional. Without one the step shows its number."
+				},
+				"when": {
+					"type": "string",
+					"label": "When",
+					"default": "",
+					"description": "Optional. A few words on when this stage happens, such as “Before you come”, “On the day” or “Afterwards”: in a column of times before the line when the rows have the page’s width, otherwise over the title."
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Step",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "Say what happens at this step, in a sentence or two.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"note": {
+					"type": "string",
+					"label": "Good to know",
+					"default": "",
+					"description": "Optional. A short practical line: what to bring, how long to allow, what the visitor can ask for or say no to. Shown in a small tinted cell, beside the step where there is room."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"when": "Before you come",
+					"title": "Ask for an appointment",
+					"description": "Send a short request or call. We reply to agree a time and tell you who you will see.",
+					"note": "Bring any referral letters, scan reports and a list of your medicines."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"when": "On the day",
+					"title": "Arrive and settle in",
+					"description": "Come a few minutes early. There is a quiet place to wait and somewhere private to change.",
+					"note": "Wear clothes you can move in."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"when": "In the room",
+					"title": "Talk, then a gentle look",
+					"description": "We ask what has been happening and what you would like to be able to do, then look at the area that is troubling you, explaining each step first.",
+					"note": "You can stop or ask a question at any point."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"when": "Before you leave",
+					"title": "Agree a plan together",
+					"description": "We explain what we found in plain words and suggest what to do next. You leave with a short written plan.",
+					"note": ""
+				}
+			],
+			"max": 6,
+			"min": 2,
+			"titleField": "title",
+			"sampleDefault": true
+		},
+		"noteLabel": {
+			"type": "string",
+			"label": "Label for notes",
+			"default": "Good to know",
+			"description": "The small label over each step’s note, such as “Good to know” or “Before you come”. Reword it for the site’s own voice, or in another language; clear it to show the notes alone.",
+			"group": "Text"
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
+		"actionStyle": {
+			"type": "enum",
+			"label": "Button style",
+			"default": "secondary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Filled button"
+				},
+				{
+					"value": "secondary",
+					"label": "Outlined button"
+				}
+			],
+			"description": "Filled for the page's appointment or enquiry action; outlined for a way to read more, so the filled button always means the next step.",
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"steps.when",
+		"steps.title",
+		"steps.description",
+		"noteLabel",
+		"steps.note",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					},
+					"when": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "body",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "md-steps",
+							"tag": "ol",
+							"when": {
+								"$prop": "steps"
+							},
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-step",
+									"list": "steps",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-step-item",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "stepWhen",
+													"tag": "p",
+													"text": {
+														"$item": "when"
+													},
+													"when": {
+														"$item": "when"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "stepTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "stepText",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													},
+													"when": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "stepNote",
+													"tag": "p",
+													"when": {
+														"$item": "note"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-note-label",
+															"tag": "span",
+															"text": {
+																"$prop": "noteLabel"
+															},
+															"when": {
+																"$prop": "noteLabel"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-note-text",
+															"tag": "span",
+															"text": {
+																"$item": "note"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--steps-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the steps in the Beside the heading layout, from desktop up; the steps take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide steps"
+						},
+						{
+							"value": 4,
+							"label": "Balanced"
+						},
+						{
+							"value": 5,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Steps and action",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"marker": {
+			"nodeId": "marker",
+			"label": "Number",
+			"styleControls": [
+				"color",
+				"background",
+				"border"
+			],
+			"list": "steps"
+		},
+		"stepWhen": {
+			"nodeId": "stepWhen",
+			"label": "When",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"stepTitle": {
+			"nodeId": "stepTitle",
+			"label": "Step title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"stepText": {
+			"nodeId": "stepText",
+			"label": "Step description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"stepNote": {
+			"nodeId": "stepNote",
+			"label": "Good to know note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"radius"
+			],
+			"list": "steps"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and steps",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Rows, notes beside"
+				},
+				"split": {
+					"label": "Beside the heading"
+				},
+				"row": {
+					"label": "Across"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "What to expect at a first dental check-up",
+			"props": {
+				"heading": "Your first check-up",
+				"steps": [
+					{
+						"when": "Before you come",
+						"title": "Ask for a check-up",
+						"description": "Send a short request or call. We agree a time and answer any questions about your last visit.",
+						"note": "Allow about 30 minutes, and bring a list of any medicines you take."
+					},
+					{
+						"when": "In the chair",
+						"title": "A careful examination",
+						"description": "We look at your teeth and gums and explain what we see as we go.",
+						"note": "Raise a hand if you would like a pause."
+					},
+					{
+						"when": "Before you leave",
+						"title": "Your plan",
+						"description": "We talk through what, if anything, needs doing and write it down for you.",
+						"note": ""
+					}
+				]
+			}
+		}
+	]
+}

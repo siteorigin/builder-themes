@@ -1,0 +1,269 @@
+{
+	"componentId": "data.table",
+	"contractVersion": 1,
+	"name": "Data table",
+	"description": "A table with named columns: timetables, schedules, opening hours, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
+	"category": "content",
+	"tags": [
+		"table",
+		"data table",
+		"timetable",
+		"schedule",
+		"comparison",
+		"compare",
+		"side by side",
+		"rows",
+		"columns",
+		"opening hours",
+		"price list",
+		"specifications"
+	],
+	"icon": "list",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Programmes and fees",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"description": "A short title for the table, read out before it. It also names the table’s scrolling area."
+		},
+		"table": {
+			"type": "table",
+			"label": "Table",
+			"published": true,
+			"default": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Programme"
+					},
+					{
+						"id": "col_when",
+						"label": "When"
+					},
+					{
+						"id": "col_price",
+						"label": "Fee",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "First programme"
+								}
+							],
+							"col_when": [
+								{
+									"text": "Day and time"
+								}
+							],
+							"col_price": [
+								{
+									"text": "Set a fee"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Second programme"
+								}
+							],
+							"col_when": [
+								{
+									"text": "Day and time"
+								}
+							],
+							"col_price": [
+								{
+									"text": "Set a fee"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Third programme"
+								}
+							],
+							"col_when": [
+								{
+									"text": "Day and time"
+								}
+							],
+							"col_price": [
+								{
+									"text": "Set a fee"
+								}
+							]
+						}
+					}
+				]
+			},
+			"sampleDefault": true
+		},
+		"rowHeaders": {
+			"type": "boolean",
+			"label": "Use the first column as row headings",
+			"default": false
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Table section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"hidden",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Lead",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Table panel",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"columnHead": {
+			"nodeId": "columnHead",
+			"label": "Column heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"rowHead": {
+			"nodeId": "rowHead",
+			"label": "Row heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"cell": {
+			"nodeId": "cell",
+			"label": "Cell",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,87 @@
+{
+	"titled-empty": {
+		"props": {
+			"title": "A short title for the video",
+			"caption": "A caption that says what the video shows."
+		}
+	},
+	"long-caption": {
+		"props": {
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"hosted-poster": {
+		"props": {
+			"title": "Estuary, a short film",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:ph-estuary-pano",
+				"alt": "A wide estuary at dusk"
+			},
+			"caption": "Estuary, six minutes at low tide, 2024."
+		}
+	},
+	"card-tone": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"title": "Estuary, a short film",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:ph-estuary-pano",
+				"alt": "A wide estuary at dusk"
+			},
+			"caption": "Estuary, 2024."
+		}
+	},
+	"inverse-tone": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"title": "Estuary, a short film",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:ph-estuary-pano",
+				"alt": "A wide estuary at dusk"
+			},
+			"caption": "Estuary, 2024."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"title": "مصب النهر",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:ph-estuary-pano",
+				"alt": "A wide estuary at dusk"
+			},
+			"caption": "مصب النهر، ست دقائق عند الجزر."
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"title": "河口",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:ph-estuary-pano",
+				"alt": "A wide estuary at dusk"
+			},
+			"caption": "河口、干潮の六分間、2024年。"
+		}
+	}
+}

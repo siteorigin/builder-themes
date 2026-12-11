@@ -1,0 +1,143 @@
+<script>
+	/**
+	 * Split layout, plain: two content areas, Primary then Secondary, for an author's own headings, text, pictures and
+	 * components, Primary taking the share of twelve columns its split sets beside Secondary. Its options (tone, a
+	 * divider between them, a Secondary that stays in view, and which side Primary takes on wider screens while phones
+	 * keep it on top) are modifier classes on the section for the theme to design. It keeps the contract and carries no
+	 * design: redesign it in the theme's own language.
+	 */
+	let {
+		variant_tone = 'default',
+		variant_divider = 'none',
+		variant_sticky = 'flow',
+		variant_side = 'start',
+		slot_primary = undefined,
+		slot_secondary = undefined,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+</script>
+
+<section
+	class={[
+		'split',
+		'so-section',
+		`split--tone-${variant_tone}`,
+		`split--divider-${variant_divider}`,
+		`split--sticky-${variant_sticky}`,
+		`split--side-${variant_side}`,
+		so_o?.root,
+		className
+	]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['split__container', so_o?.container]}>
+		<div class={['split__primary', so_o?.primary]}>
+			{@render slot_primary?.()}
+		</div>
+		<div class={['split__secondary', so_o?.secondary]}>
+			{@render slot_secondary?.()}
+		</div>
+	</div>
+</section>
+
+<style>
+	/*
+	 * Two areas on the site's twelve-column grid: Primary takes its share (the Primary width variable), Secondary the
+	 * rest, whichever side Primary is on. Stacked below tablet, Primary first. The root's side padding is the page's
+	 * shared start edge. A hairline divider runs down the middle of the gutter; Secondary can pin under the header.
+	 */
+	:where(.split--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	:where(.split--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+	:where(.split--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	:where(.split) {
+		padding-block: var(--so-space-section);
+		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
+	}
+	.split__container {
+		--split-share: 6;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+		gap: var(--so-space-xl) var(--so-grid-gutter);
+	}
+	.split__primary,
+	.split__secondary {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		min-width: 0;
+	}
+	/* Headings an author places take the theme's scale until their own styles say otherwise. */
+	.split__container :global(:where(h2)) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.split__container :global(:where(h3)) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	@media (min-width: 768px) {
+		.split__container {
+			--split-columns: max(2, var(--so-grid-columns));
+			--split-span: round(max(1, min(var(--split-columns) - 1, var(--split-columns) * var(--split-share) / 12)), 1);
+			--split-line: calc(var(--split-span) + 1);
+			grid-template-columns: repeat(var(--split-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		.split__primary {
+			grid-row: 1;
+			grid-column: 1 / var(--split-line);
+		}
+		.split__secondary {
+			grid-row: 1;
+			grid-column: var(--split-line) / -1;
+		}
+		/* Primary on the end side: it keeps its columns, at the end. */
+		:where(.split--side-end) .split__container {
+			--split-line: calc(var(--split-columns) - var(--split-span) + 1);
+		}
+		:where(.split--side-end) .split__primary {
+			grid-column: var(--split-line) / -1;
+		}
+		:where(.split--side-end) .split__secondary {
+			grid-column: 1 / var(--split-line);
+		}
+		/* The hairline sits in the middle of the gutter, at the line where the second column starts. */
+		:where(.split--divider-line) .split__container::before {
+			content: '';
+			grid-row: 1;
+			grid-column: var(--split-line) / span 1;
+			justify-self: start;
+			align-self: stretch;
+			width: 1px;
+			margin-inline-start: calc(var(--so-grid-gutter) / -2);
+			background: color-mix(in srgb, currentColor 18%, transparent);
+		}
+		:where(.split--sticky-pin-secondary) .split__container {
+			align-items: start;
+		}
+		:where(.split--sticky-pin-secondary) .split__secondary {
+			position: sticky;
+			top: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
+		}
+	}
+</style>

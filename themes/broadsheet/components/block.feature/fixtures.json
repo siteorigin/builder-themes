@@ -1,0 +1,39 @@
+{
+	"long-copy": {
+		"props": {
+			"title": "Every essay in the archive, with the notes and corrections we have added since it was first printed",
+			"description": "The archive holds all fourteen issues as they were printed and as they stand now. Where a reader has written in with a correction, the essay carries it in a note at the foot, dated, so you can see what changed and why. Searching it finds a street name, a person or a year across 84 essays.",
+			"linkLabel": "Search the archive",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			}
+		}
+	},
+	"linked": {
+		"props": {
+			"linkLabel": "See the print edition",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/print"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"description": ""
+		}
+	},
+	"other-business": {
+		"props": {
+			"icon": "wrench",
+			"title": "Boiler repairs across Harbor City",
+			"description": "When you book, send us your boiler’s make and model, so we can check we have the part before we visit.",
+			"linkLabel": "Book a visit",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		}
+	}
+}

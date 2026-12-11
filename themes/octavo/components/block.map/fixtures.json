@@ -1,0 +1,38 @@
+{
+	"titled-empty": {
+		"props": {
+			"title": "A short title for the map",
+			"caption": "A caption that says what the map shows."
+		}
+	},
+	"address": {
+		"props": {
+			"provider": "google",
+			"address": "1 Example Street, Example Town",
+			"title": "A short title for the map",
+			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"coordinates": {
+		"props": {
+			"latitude": "51.5007",
+			"longitude": "-0.1246",
+			"title": "Where the office is",
+			"caption": "The office is open by appointment."
+		}
+	},
+	"no-caption": {
+		"props": {
+			"address": "1 Example Street, Example Town",
+			"title": "Where the office is"
+		}
+	},
+	"rtl": {
+		"props": {
+			"address": "1 شارع المثال، مدينة المثال",
+			"title": "موقع المكتب",
+			"caption": "المكتب مفتوح بموعد."
+		},
+		"lang": "ar"
+	}
+}

@@ -1,0 +1,112 @@
+{
+	"hosted-poster": {
+		"props": {
+			"eyebrow": "Walkthrough",
+			"heading": "Taskline in two minutes",
+			"lead": "A short tour of the board, the timeline and the review queue.",
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			}
+		}
+	},
+	"no-intro": {
+		"props": {
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			}
+		}
+	},
+	"on-muted": {
+		"props": {
+			"eyebrow": "Walkthrough",
+			"heading": "Taskline in two minutes",
+			"lead": "A short tour of the board, the timeline and the review queue.",
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"eyebrow": "Walkthrough",
+			"heading": "Taskline in two minutes",
+			"lead": "A short tour of the board, the timeline and the review queue.",
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"video-file": {
+		"props": {
+			"heading": "A short clip",
+			"title": "A short video",
+			"url": {
+				"url": "https://example.com/video.mp4"
+			}
+		}
+	},
+	"muted-loop": {
+		"props": {
+			"heading": "A looping clip",
+			"title": "A short video",
+			"url": {
+				"url": "https://example.com/video.mp4"
+			},
+			"playback": "loop"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"title": "A much longer title for the video that runs over two lines in the play button, to show how it holds",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			}
+		}
+	},
+	"no-video": {
+		"props": {
+			"heading": "No video yet",
+			"url": {
+				"url": ""
+			}
+		}
+	}
+}

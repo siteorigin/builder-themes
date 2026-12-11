@@ -1,0 +1,54 @@
+{
+	"long-copy": {
+		"props": {
+			"quote": "I have taken the Review since its first issue and never once written in, but Samuel Petrakis's essay on the Eastside ferry made me.\n\nFor thirty years the night crossings carried nurses, bakers and anyone who had missed the last bus, and I was one of the nurses. Nobody on the council ever rode one after dark, and the essay is the first thing I have read that knows it.",
+			"name": "Margaret Oyelaran-Whitfield",
+			"role": "Retired night sister at Harbor City General, writing from the east side of the river",
+			"sourceLabel": "Printed in the letters pages of Issue 14",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/issues/14/letters"
+			},
+			"disclosure": "Letters may be shortened, and we never print one without asking its writer first."
+		}
+	},
+	"no-initials": {
+		"props": {
+			"initials": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"quote": "Each issue prints a selection of the letters we receive. We shorten some for space, and we print none without asking its writer first.",
+			"name": "The editors",
+			"role": "",
+			"disclosure": ""
+		}
+	},
+	"initials": {
+		"props": {
+			"initials": "NW"
+		}
+	},
+	"featured": {
+		"props": {
+			"sourceLabel": "From the letters pages, Issue 14",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/issues/14/letters"
+			}
+		},
+		"variants": {
+			"size": "featured"
+		}
+	},
+	"other-business": {
+		"props": {
+			"quote": "They replaced the boiler in a day and left the cellar cleaner than they found it. The quote was the bill, to the dollar.",
+			"name": "Tom Akerlund",
+			"role": "Homeowner, Wren Street",
+			"initials": "TA",
+			"disclosure": "A sample review: replace it with a customer’s own words, used with their permission."
+		}
+	}
+}

@@ -1,0 +1,412 @@
+{
+	"componentId": "shell.header",
+	"contractVersion": 1,
+	"name": "Header",
+	"description": "The site's header on every page, calm and opaque: the site name or logo, concise navigation links (a link can hold a compact dropdown) on one row, folded into the menu wherever they would not fit on one line, one appointment action that stays in the bar on a phone beside the menu button, an optional telephone link, an optional link to the site's search page (also opened with Cmd+K or Ctrl+K), and an optional notice (holiday hours, a closure) as a quiet band above.",
+	"category": "shell",
+	"tags": [
+		"header",
+		"navigation",
+		"menu",
+		"nav",
+		"logo",
+		"notice",
+		"announcement",
+		"search",
+		"appointment",
+		"telephone",
+		"phone"
+	],
+	"icon": "panel-top",
+	"properties": {
+		"siteName": {
+			"type": "string",
+			"label": "Site name",
+			"default": "Willow Counselling",
+			"sampleDefault": true
+		},
+		"logo": {
+			"type": "image",
+			"label": "Logo",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"showSiteName": {
+			"type": "boolean",
+			"label": "Show site name",
+			"default": true,
+			"description": "With a logo, turn this off to show the logo alone."
+		},
+		"logoSize": {
+			"type": "enum",
+			"label": "Logo size",
+			"default": "medium",
+			"options": [
+				{
+					"value": "small",
+					"label": "Small"
+				},
+				{
+					"value": "medium",
+					"label": "Medium"
+				},
+				{
+					"value": "large",
+					"label": "Large"
+				}
+			],
+			"description": "How tall the logo shows: small for a wide wordmark, large for a compact mark."
+		},
+		"links": {
+			"type": "list",
+			"label": "Navigation",
+			"itemLabel": "Link",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Page",
+					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"sub": {
+					"type": "boolean",
+					"label": "Show under the link above",
+					"default": false,
+					"description": "In the submenu of the nearest top-level link above."
+				}
+			},
+			"default": [],
+			"max": 40,
+			"maxTopLevel": 10,
+			"titleField": "label"
+		},
+		"ctaLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"ctaShortLabel": {
+			"type": "string",
+			"label": "Action label on a phone",
+			"default": "",
+			"group": "Action",
+			"description": "A shorter label for the action in a phone's header bar, such as Request or Book. Without one, a label too long for the bar (more than 18 characters, or 8 beside the telephone or search icon) shows its first word there; the full label stays the link's name."
+		},
+		"ctaLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
+		"ctaStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "secondary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Filled button"
+				},
+				{
+					"value": "secondary",
+					"label": "Outlined button"
+				}
+			],
+			"group": "Action"
+		},
+		"phoneLabel": {
+			"type": "string",
+			"label": "Telephone number",
+			"default": "",
+			"group": "Action",
+			"description": "The practice number as it should read, shown beside the action on a tablet or wider screen with room for it, and as a telephone icon otherwise, so the call link is in the header at every width. It shows only when it also has a link."
+		},
+		"phoneLink": {
+			"type": "link",
+			"label": "Telephone link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action",
+			"description": "Choose Telephone and give the number."
+		},
+		"showSearch": {
+			"type": "boolean",
+			"label": "Show search",
+			"default": false,
+			"description": "A link in the header to the site's search page, also opened with Cmd+K or Ctrl+K. It shows once a page of the site has a Site search section."
+		},
+		"notice": {
+			"type": "string",
+			"label": "Notice text",
+			"default": "",
+			"maxLength": 160,
+			"description": "A sentence or two, shown in a bar above the header on every page that shows the header. Clear it to remove the notice and its link.",
+			"group": "Notice"
+		},
+		"noticeLabel": {
+			"type": "string",
+			"label": "Notice link label",
+			"default": "",
+			"maxLength": 40,
+			"group": "Notice"
+		},
+		"noticeLink": {
+			"type": "link",
+			"label": "Notice link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Notice"
+		},
+		"noticeEndDate": {
+			"type": "string",
+			"label": "End date",
+			"default": "",
+			"format": "date",
+			"description": "The notice's last day, as a reminder: once it has passed, Project health and the export say so, so you can update or clear the notice. The website keeps showing it until you do. Leave it empty for a notice that stays.",
+			"group": "Notice"
+		},
+		"surface": {
+			"type": "enum",
+			"label": "Background",
+			"default": "background",
+			"options": [
+				{
+					"value": "background",
+					"label": "Page background"
+				},
+				{
+					"value": "surface",
+					"label": "Cards and panels"
+				},
+				{
+					"value": "subtle",
+					"label": "Alternate background"
+				},
+				{
+					"value": "inverse",
+					"label": "Dark"
+				}
+			]
+		},
+		"sticky": {
+			"type": "boolean",
+			"label": "Stick to top while scrolling",
+			"default": true
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Header",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"border",
+				"shadow",
+				"backdropBlur",
+				"hidden"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Header row",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Notice",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background"
+			]
+		},
+		"brand": {
+			"nodeId": "brand",
+			"label": "Site name",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Menu links",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"linkCurrent": {
+			"nodeId": "linkCurrent",
+			"label": "Current page link",
+			"styleControls": [
+				"fontWeight",
+				"color",
+				"background"
+			]
+		},
+		"phone": {
+			"nodeId": "phone",
+			"label": "Telephone link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action button",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"copyFields": [
+		"siteName",
+		"links.label",
+		"ctaLabel",
+		"ctaShortLabel",
+		"notice",
+		"noticeLabel",
+		"phoneLabel"
+	],
+	"examples": [
+		{
+			"description": "A dental practice: four links and a booking action",
+			"props": {
+				"siteName": "Parkside Dental",
+				"links": [
+					{
+						"id": "n1",
+						"label": "Treatments",
+						"link": {
+							"type": "page",
+							"target": "/treatments"
+						}
+					},
+					{
+						"id": "n2",
+						"label": "Fees",
+						"link": {
+							"type": "page",
+							"target": "/fees"
+						}
+					},
+					{
+						"id": "n3",
+						"label": "The practice",
+						"link": {
+							"type": "page",
+							"target": "/practice"
+						}
+					},
+					{
+						"id": "n4",
+						"label": "Contact",
+						"link": {
+							"type": "page",
+							"target": "/contact"
+						}
+					}
+				],
+				"ctaLabel": "Book an appointment",
+				"ctaLink": {
+					"type": "page",
+					"target": "/contact"
+				},
+				"phoneLabel": "0113 496 0123",
+				"phoneLink": {
+					"type": "tel",
+					"target": "0113 496 0123"
+				}
+			}
+		},
+		{
+			"description": "A yoga studio with a notice for the bank holiday",
+			"props": {
+				"siteName": "Open Form Yoga",
+				"links": [
+					{
+						"id": "n1",
+						"label": "Timetable",
+						"link": {
+							"type": "page",
+							"target": "/timetable"
+						}
+					},
+					{
+						"id": "n2",
+						"label": "Prices",
+						"link": {
+							"type": "page",
+							"target": "/prices"
+						}
+					},
+					{
+						"id": "n3",
+						"label": "Teachers",
+						"link": {
+							"type": "page",
+							"target": "/teachers"
+						}
+					}
+				],
+				"ctaLabel": "Book a class",
+				"ctaLink": {
+					"type": "page",
+					"target": "/timetable"
+				},
+				"notice": "Closed on Monday for the bank holiday. Classes resume on Tuesday."
+			}
+		}
+	]
+}

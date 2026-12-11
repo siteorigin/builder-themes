@@ -1,0 +1,452 @@
+{
+	"componentId": "team.directory",
+	"contractVersion": 1,
+	"name": "Adviser directory",
+	"description": "Everyone at the firm with a portrait, role, what they work on and their areas of focus, filtered by area; the chosen area stays in the address so a profile can link back to it. Connect it to a People collection.",
+	"category": "social-proof",
+	"tags": [
+		"team",
+		"people",
+		"advisers",
+		"directory",
+		"filter",
+		"profiles"
+	],
+	"icon": "users",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Our people",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Find the right adviser",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Every client works with a named planner from the first meeting onwards. Choose an area to see who advises on it.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"filterLabel": {
+			"type": "string",
+			"label": "Filter label",
+			"default": "Area of focus",
+			"group": "Filter"
+		},
+		"allLabel": {
+			"type": "string",
+			"label": "Show everyone label",
+			"default": "Everyone",
+			"group": "Filter"
+		},
+		"countLabel": {
+			"type": "string",
+			"label": "Count",
+			"default": "Showing {count} of {total}",
+			"description": "{count} is how many are shown, {total} how many there are. Leave empty to hide it.",
+			"group": "Filter"
+		},
+		"people": {
+			"type": "list",
+			"label": "People",
+			"itemLabel": "Person",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Name",
+					"sampleDefault": true
+				},
+				"role": {
+					"type": "string",
+					"label": "Role",
+					"default": "Role"
+				},
+				"focus": {
+					"type": "string",
+					"label": "Works on",
+					"default": "",
+					"description": "One line on the clients and questions they work with."
+				},
+				"areas": {
+					"type": "string",
+					"label": "Areas of focus",
+					"default": "",
+					"description": "Separated by commas, such as Retirement, Pensions. Each area becomes a filter."
+				},
+				"portrait": {
+					"type": "image",
+					"label": "Portrait",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Upright (4:5), face in the upper third."
+				},
+				"link": {
+					"type": "link",
+					"label": "Profile link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"focus": "Retirement income and later-life planning",
+					"areas": "Retirement, Later life",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"focus": "Business owners, succession and exit",
+					"areas": "Business owners, Retirement",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Mira Desai",
+					"role": "Senior planner",
+					"focus": "Families, education and protection",
+					"areas": "Families, Protection",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Owen Price",
+					"role": "Planner",
+					"focus": "First plans and pensions for people in their thirties and forties",
+					"areas": "Families, Retirement",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 60,
+			"titleField": "name",
+			"description": "In the order shown: principals first. Connect the list to a People collection to show every entry.",
+			"sampleDefault": true
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"paddingInline"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"filter": {
+			"nodeId": "filter",
+			"label": "Filter",
+			"styleControls": [
+				"border"
+			]
+		},
+		"people": {
+			"nodeId": "people",
+			"label": "People",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"person": {
+			"nodeId": "person",
+			"label": "Person",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"portrait": {
+			"nodeId": "portrait",
+			"label": "Portrait",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"background",
+				"objectPosition"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"focus": {
+			"nodeId": "focus",
+			"label": "Works on",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"muted": {
+					"label": "Sand"
+				},
+				"inverse": {
+					"label": "Deep"
+				}
+			}
+		}
+	},
+	"examples": [],
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"filterLabel",
+		"allLabel",
+		"countLabel",
+		"people.name",
+		"people.role",
+		"people.focus",
+		"people.areas"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"when": {
+				"$prop": "people"
+			},
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "people",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "person-repeat",
+							"list": "people",
+							"children": [
+								{
+									"kind": "element",
+									"id": "person",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "name",
+											"tag": "h3",
+											"text": {
+												"$item": "name"
+											},
+											"itemHeading": true,
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "name-alone",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$item": "name"
+											},
+											"unless": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "role",
+											"tag": "p",
+											"text": {
+												"$item": "role"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "focus",
+											"tag": "p",
+											"text": {
+												"$item": "focus"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	}
+}

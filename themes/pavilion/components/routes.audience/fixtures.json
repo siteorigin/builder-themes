@@ -1,0 +1,654 @@
+{
+	"linked-routes": {
+		"props": {
+			"eyebrow": "Open Hands",
+			"heading": "Where would you like to start?",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event. A named person looks after you from day one.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Help us keep going",
+					"description": "Find out how gifts are used, and the other ways to take part that cost nothing.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"four-routes": {
+		"props": {
+			"heading": "Four ways in",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event. A named person looks after you from day one.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Help us keep going",
+					"description": "Find out how gifts are used, and the other ways to take part that cost nothing.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"audience": "For schools and groups",
+					"title": "Book a group visit",
+					"description": "Bring a class or club for a morning. We plan the session with you.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"two-routes-rows": {
+		"props": {
+			"heading": "Two ways in",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event. A named person looks after you from day one.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"four-rows-inverse": {
+		"props": {
+			"heading": "Choose a route",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event. A named person looks after you from day one.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Help us keep going",
+					"description": "Find out how gifts are used, and the other ways to take part that cost nothing.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"audience": "For schools and groups",
+					"title": "Book a group visit",
+					"description": "Bring a class or club for a morning. We plan the session with you.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For people who are new to the area and looking for somewhere to start",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Second route",
+					"description": "One short sentence.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Third route",
+					"description": "One short sentence.",
+					"linkLabel": "A very long action label that wraps on a phone",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"text-only-no-links": {
+		"props": {
+			"heading": "Who we help",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Early help",
+					"description": "We offer a first conversation and point you to the right team.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"audience": "For carers",
+					"title": "A break",
+					"description": "Short sessions with someone who stays with the person you care for.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-intro": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event. A named person looks after you from day one.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Help us keep going",
+					"description": "Find out how gifts are used, and the other ways to take part that cost nothing.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"week": {
+		"variants": {
+			"layout": "week"
+		},
+		"props": {
+			"eyebrow": "Every week",
+			"heading": "What happens each week",
+			"lead": "Come to any of these. Each says who it is for and whether to tell us first.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Sundays",
+					"schedule": "10:30 to 11:45 am",
+					"audience": "For everyone",
+					"title": "Weekly gathering",
+					"description": "A welcome at the door, a shared time together, then tea.",
+					"joining": "Just come along",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "First and third Mondays",
+					"schedule": "7:30 to 9:00 pm",
+					"audience": "For adults",
+					"title": "Conversation circle",
+					"description": "An evening of talking things through, around a theme the group chooses.",
+					"joining": "Just come along",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Thursdays",
+					"schedule": "12:00 to 1:30 pm",
+					"audience": "For older neighbours",
+					"title": "Friendship lunch",
+					"description": "A cooked lunch and company, for anyone who would like a table to join.",
+					"joining": "Ask first, so we can plan the meal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "Saturdays",
+					"schedule": "Mornings, by arrangement",
+					"audience": "For anyone",
+					"title": "A route with no link and a long title that runs onto a second line",
+					"description": "A row without a link still shows, as text.",
+					"joining": ""
+				}
+			]
+		}
+	},
+	"five-routes": {
+		"props": {
+			"heading": "Five ways in",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event. A named person looks after you from day one.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Help us keep going",
+					"description": "Find out how gifts are used, and the other ways to take part that cost nothing.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"audience": "For schools and groups",
+					"title": "Book a group visit",
+					"description": "Bring a class or club for a morning. We plan the session with you.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"audience": "For anyone not sure yet",
+					"title": "Ask us first",
+					"description": "Tell us what you are looking for and we will point you to the right place.",
+					"linkLabel": "Send us a question before you choose",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"rows-long-action": {
+		"props": {
+			"heading": "Choose a route",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit to the centre with a member of the team",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event.",
+					"linkLabel": "Volunteer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"audience": "For schools, youth groups and community organisations",
+					"title": "Book a group visit for a class or club",
+					"description": "Bring a class or club for a morning. We plan the session with you.",
+					"linkLabel": "Plan a group session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"label-without-link": {
+		"props": {
+			"heading": "Three ways in",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event. A named person looks after you from day one.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Help us keep going",
+					"description": "Find out how gifts are used, and the other ways to take part that cost nothing.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"seven-routes": {
+		"props": {
+			"heading": "Seven ways in",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event. A named person looks after you from day one.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Help us keep going",
+					"description": "Find out how gifts are used, and the other ways to take part that cost nothing.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"audience": "For schools and groups",
+					"title": "Book a group visit",
+					"description": "Bring a class or club for a morning. We plan the session with you.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"audience": "For anyone not sure yet",
+					"title": "Ask us first",
+					"description": "Tell us what you are looking for and we will point you to the right place.",
+					"linkLabel": "Send us a question before you choose",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-6",
+					"audience": "For businesses",
+					"title": "Partner with us",
+					"description": "Staff volunteering days and practical gifts.",
+					"linkLabel": "Talk to us",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-7",
+					"audience": "For the press",
+					"title": "Ask for comment",
+					"description": "Who to call, and what we can speak about.",
+					"linkLabel": "Press contacts",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"week-labelled": {
+		"variants": {
+			"layout": "week"
+		},
+		"props": {
+			"eyebrow": "Every week",
+			"heading": "Each week, with actions",
+			"lead": "Come to any of these. Each says who it is for and whether to tell us first.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Sundays",
+					"schedule": "10:30 to 11:45 am",
+					"audience": "For everyone",
+					"title": "A weekly gathering whose title runs long enough to wrap on a narrower screen",
+					"description": "A welcome at the door, a shared time together, then tea.",
+					"joining": "Just come along",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"linkLabel": "See the details"
+				},
+				{
+					"id": "item-2",
+					"day": "First and third Mondays",
+					"schedule": "7:30 to 9:00 pm",
+					"audience": "For adults",
+					"title": "Conversation circle",
+					"description": "An evening of talking things through, around a theme the group chooses.",
+					"joining": "Just come along",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"linkLabel": "See the details"
+				},
+				{
+					"id": "item-3",
+					"day": "Thursdays",
+					"schedule": "12:00 to 1:30 pm",
+					"audience": "For older neighbours",
+					"title": "Friendship lunch",
+					"description": "A cooked lunch and company, for anyone who would like a table to join.",
+					"joining": "Ask first, so we can plan the meal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "Saturdays",
+					"schedule": "Mornings, by arrangement",
+					"audience": "For anyone",
+					"title": "A route with no link and a long title that runs onto a second line",
+					"description": "A row without a link still shows, as text.",
+					"joining": ""
+				}
+			]
+		}
+	}
+}

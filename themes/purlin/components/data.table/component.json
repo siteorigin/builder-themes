@@ -1,0 +1,259 @@
+{
+	"componentId": "data.table",
+	"contractVersion": 1,
+	"name": "Data table",
+	"description": "A table with named columns: timetables, schedules, opening hours, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
+	"category": "content",
+	"tags": [
+		"table",
+		"data table",
+		"timetable",
+		"schedule",
+		"comparison",
+		"compare",
+		"side by side",
+		"rows",
+		"columns",
+		"opening hours",
+		"price list",
+		"specifications"
+	],
+	"icon": "list",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Service areas",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Where and when we visit",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "Service areas and visiting days",
+			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
+			"sampleDefault": true
+		},
+		"table": {
+			"type": "table",
+			"label": "Table",
+			"published": true,
+			"default": {
+				"columns": [
+					{
+						"id": "col_area",
+						"label": "Area"
+					},
+					{
+						"id": "col_days",
+						"label": "Visiting days"
+					},
+					{
+						"id": "col_notes",
+						"label": "Notes"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_area": [
+								{
+									"text": "Harbour Bay town"
+								}
+							],
+							"col_days": [
+								{
+									"text": "Monday to Saturday"
+								}
+							],
+							"col_notes": [
+								{
+									"text": "Most jobs can be booked within the week."
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_area": [
+								{
+									"text": "Northside"
+								}
+							],
+							"col_days": [
+								{
+									"text": "Monday to Friday"
+								}
+							],
+							"col_notes": [
+								{
+									"text": "Book a day ahead where you can."
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_area": [
+								{
+									"text": "Hill Road and the coast"
+								}
+							],
+							"col_days": [
+								{
+									"text": "Tuesday and Thursday"
+								}
+							],
+							"col_notes": [
+								{
+									"text": "Call to check we can reach you."
+								}
+							]
+						}
+					}
+				]
+			},
+			"sampleDefault": true
+		},
+		"rowHeaders": {
+			"type": "boolean",
+			"label": "Use the first column as row headings",
+			"default": true
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Table section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"hidden",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Lead",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"columnHead": {
+			"nodeId": "columnHead",
+			"label": "Column heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"rowHead": {
+			"nodeId": "rowHead",
+			"label": "Row heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"cell": {
+			"nodeId": "cell",
+			"label": "Cell",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

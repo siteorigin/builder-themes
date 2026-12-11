@@ -1,0 +1,126 @@
+{
+	"with-actions": {
+		"props": {
+			"primaryLabel": "Read the story",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			},
+			"secondaryLabel": "More from this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			}
+		}
+	},
+	"with-cover": {
+		"props": {
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "A red-framed bus shelter on a quiet street at dusk"
+			},
+			"caption": "The shelter on Marsh Road, photographed in February.",
+			"primaryLabel": "Read the story",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer headline that runs over four or five lines on a phone to show how the opening statement holds it",
+			"lead": "A longer deck that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"primaryLabel": "Read the story",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			},
+			"secondaryLabel": "More from this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			}
+		}
+	},
+	"no-picture-no-deck": {
+		"props": {
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"copy-share-widest": {
+		"props": {
+			"primaryLabel": "Read the story",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"copy-share-narrowest": {
+		"props": {
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "A red-framed bus shelter on a quiet street at dusk"
+			},
+			"caption": "The shelter on Marsh Road, photographed in February."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "القصة الرئيسية",
+			"heading": "ما علّمته محطة الحافلات للمدينة",
+			"lead": "أربعة مقاعد وسقف واحد وجدول مواعيد لا يثق به أحد. شتاء من مراقبة محطة واحدة.",
+			"primaryLabel": "اقرأ القصة",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			},
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "محطة حافلات حمراء عند الغروب"
+			},
+			"caption": "المحطة في شارع المستنقع."
+		}
+	},
+	"media-start": {
+		"props": {
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "A red-framed bus shelter on a quiet street at dusk"
+			},
+			"caption": "The shelter on Marsh Road, photographed in February."
+		},
+		"variants": {
+			"layout": "media-start"
+		}
+	},
+	"inverse-cover": {
+		"props": {
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "A red-framed bus shelter on a quiet street at dusk"
+			},
+			"caption": "The shelter on Marsh Road."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

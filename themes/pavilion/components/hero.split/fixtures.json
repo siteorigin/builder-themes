@@ -1,0 +1,256 @@
+{
+	"with-actions": {
+		"props": {
+			"primaryLabel": "Find help near you",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "Volunteer with us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Open Hands Initiative, a registered charity run by volunteers",
+			"heading": "Practical help for the people who live, work and study around our community centre",
+			"lead": "Food, advice and company for neighbours of every age, run by local volunteers from the community centre on the high street. Come in, ask a question, or stay for a cup of tea and a chat; nothing here needs a referral.",
+			"primaryLabel": "Find out what is on and how to get here",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "Read about volunteering and how we are funded",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			},
+			"note": "Open Tuesday to Saturday, 9:00 to 16:00, with a quieter hour from 9:00 to 10:00 on Wednesdays. Step-free access at the side door; ask at the desk for the portable ramp."
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"note": ""
+		}
+	},
+	"pictured": {
+		"props": {
+			"primaryLabel": "Find help near you",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "Volunteer with us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			},
+			"image": {
+				"assetId": "@media:charity-hero",
+				"alt": "Volunteers planting seedlings beside a community hall"
+			}
+		}
+	},
+	"pictured-long-picture-first": {
+		"props": {
+			"heading": "Practical help for the people who live, work and study around our community centre",
+			"lead": "Food, advice and company for neighbours of every age, run by local volunteers. Nothing here needs a referral.",
+			"primaryLabel": "Find help near you",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "Volunteer with us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			},
+			"image": {
+				"assetId": "@media:charity-hero",
+				"alt": "Volunteers planting seedlings beside a community hall"
+			},
+			"note": "Open Tuesday to Saturday, 9:00 to 16:00."
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "inverse"
+		}
+	},
+	"facts-type": {
+		"props": {
+			"heading": "A day of practical help",
+			"lead": "A sentence or two that says what happens and who it is for.",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "When",
+					"value": "Saturday 14 March\n9:30 to 16:00"
+				},
+				{
+					"id": "item-2",
+					"label": "Where",
+					"value": "The community hall, 12 Mill Lane"
+				},
+				{
+					"id": "item-3",
+					"label": "Who it is for",
+					"value": "Everyone, children with an adult"
+				}
+			],
+			"primaryLabel": "Book a place",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"facts-type-muted": {
+		"props": {
+			"heading": "A day of practical help",
+			"lead": "A sentence or two that says what happens and who it is for.",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "When",
+					"value": "Saturday 14 March\n9:30 to 16:00"
+				},
+				{
+					"id": "item-2",
+					"label": "Where",
+					"value": "The community hall, 12 Mill Lane"
+				},
+				{
+					"id": "item-3",
+					"label": "Who it is for",
+					"value": "Everyone, children with an adult"
+				}
+			],
+			"primaryLabel": "Book a place",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"facts-type-inverse": {
+		"props": {
+			"heading": "A day of practical help",
+			"lead": "A sentence or two that says what happens and who it is for.",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "When",
+					"value": "Saturday 14 March\n9:30 to 16:00"
+				},
+				{
+					"id": "item-2",
+					"label": "Where",
+					"value": "The community hall, 12 Mill Lane"
+				},
+				{
+					"id": "item-3",
+					"label": "Who it is for",
+					"value": "Everyone, children with an adult"
+				}
+			],
+			"primaryLabel": "Book a place",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"facts-route-only": {
+		"props": {
+			"heading": "A day of practical help",
+			"lead": "A sentence or two that says what happens and who it is for.",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "When",
+					"value": "Saturday 14 March\n9:30 to 16:00"
+				},
+				{
+					"id": "item-2",
+					"label": "Where",
+					"value": "The community hall, 12 Mill Lane"
+				},
+				{
+					"id": "item-3",
+					"label": "Who it is for",
+					"value": "Everyone, children with an adult"
+				}
+			],
+			"image": {
+				"assetId": "@media:charity-hero",
+				"alt": "Volunteers planting seedlings beside a community hall"
+			},
+			"secondaryLabel": "See the day's programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"facts": [],
+			"image": {
+				"src": null,
+				"alt": ""
+			}
+		}
+	},
+	"link-cleared": {
+		"props": {
+			"primaryLabel": "Find help near you",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Volunteer with us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			}
+		}
+	},
+	"type-long-heading": {
+		"props": {
+			"heading": "Practical help for the people who live, work and study around our community centre",
+			"lead": "Food, advice and company for neighbours of every age, run by local volunteers from the community centre on the high street.",
+			"primaryLabel": "Find help near you",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			}
+		}
+	}
+}

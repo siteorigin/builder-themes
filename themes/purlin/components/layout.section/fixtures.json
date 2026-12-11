@@ -1,0 +1,100 @@
+{
+	"section-content": {
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Before we visit",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "What to have ready when we arrive",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Clear the space around the job, tell us where the stopcock or the fuse board is, and keep pets in another room while we work.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"color": {
+								"token": "color.muted"
+							},
+							"maxWidth": "34em"
+						}
+					}
+				},
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "row",
+							"gap": {
+								"token": "space.sm"
+							},
+							"wrap": true,
+							"align": "center"
+						}
+					},
+					"children": [
+						{
+							"kind": "link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/visit"
+							},
+							"label": "Request a quote",
+							"appearance": "primary"
+						},
+						{
+							"kind": "link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/directions"
+							},
+							"label": "See the service areas",
+							"appearance": "secondary"
+						}
+					]
+				}
+			]
+		}
+	}
+}

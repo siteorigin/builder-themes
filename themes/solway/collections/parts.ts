@@ -1,0 +1,83 @@
+/**
+ * What Solway's collection layouts share. Every block of an entry layout reads the entry through `{ $entry: field }`
+ * and carries a `when`, so a field an entry leaves empty leaves nothing behind, not a label with no value; a wrapper
+ * that holds only such blocks collapses with them. The fields they read are listed in README.md.
+ */
+import { tok } from '@catalogue/dsl';
+import type { ContentBuilder } from '@catalogue/content-dsl';
+import type { LinkValue } from '@shared/types';
+
+/** An entry's field, as a binding or a condition. */
+export const entry = (field: string) => ({ $entry: field });
+/** A field of one entry of a list on an archive page. */
+export const item = (field: string) => ({ $item: field });
+
+/** The page's content width, centred, inside the page's gutter. */
+export const WIDTH = { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } as const;
+/** The reading column. */
+export const READING = { width: 'fill', maxWidth: tok('container.reading') } as const;
+
+/** A link that fills a 44px tap target (WCAG 2.5.5), its words centred in it, however short an author's link text is. */
+export const TAP_TARGET = 'display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px';
+
+/**
+ * A list's linked title (an entry's name or title, its row's one link): the link inside the heading is stretched to at
+ * least 44px tall (the heading is a flex box, so its one item fills it; a single line is centred in that height and the
+ * extra height given back above and below, so the title sits as close to its role or summary as an unlinked one), and the words carry a soft underline at rest,
+ * as team.grid's linked names do, since no other link in the row says it leads on. The base stylesheet's pointer
+ * underline lands on the same line, darker.
+ */
+export const LINKED_TITLE = 'display: flex; align-items: center; min-height: 44px; margin-block: min(0px, calc((1lh - 44px) / 2)); text-decoration-line: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent)';
+
+/** The small label above a value in a list of facts. */
+const LABEL = { textStyle: tok('text.small'), color: tok('color.muted') };
+
+/**
+ * One line of a panel of facts: a line icon, a visible label and the entry's value, shown only while the entry has it.
+ * `field` is the binding read; `rich` for a field that is rich text (a reference's linked titles).
+ */
+export function factRow(b: ContentBuilder, id: string, label: string, icon: string, field: string, opts: { rich?: boolean; gate?: string; prose?: boolean } = {}): string {
+  const value = opts.rich
+    ? b.rich(`${id}-value`, entry(field), { name: label })
+    : b.text(`${id}-value`, 'span', entry(field), { name: label });
+  return b.el(id, 'li', { name: label, when: entry(opts.gate ?? field), styles: { base: { layout: 'row', align: 'start', gap: tok('space.sm') } } }, [
+    // On the accent-washed tile the hero's visit card and the facts panels use: one mark for practical facts.
+    b.icon(`${id}-icon`, icon, { name: `${label} icon`, styles: { base: { color: tok('color.brand-strong'), flexShrink: 0, radius: tok('radius.sm'), customCss: 'width: 1.9em; height: 1.9em; padding: 0.45em; background-color: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent)' } } }),
+    // On a phone and a tablet a short fact's label and value share a line (the value wraps under itself), so a panel of
+    // six facts is six lines, not twelve; a sentence-long fact (`prose`) and every fact in the narrow desktop panel keep
+    // the label above, so the value has the whole width.
+    b.el(`${id}-text`, 'div', { name: label, styles: opts.prose
+      ? { base: { layout: 'stack', gap: '0', minWidth: '0', flexGrow: 1 } }
+      : { base: { layout: 'row', align: 'baseline', gap: tok('space.sm'), minWidth: '0', flexGrow: 1 }, desktop: { layout: 'stack', gap: '0' } } }, [
+      b.text(`${id}-label`, 'span', label, { name: `${label} label`, styles: opts.prose ? { base: LABEL } : { base: { ...LABEL, width: '5.25rem', flexShrink: 0 }, desktop: { width: 'auto' } } }),
+      value
+    ])
+  ]);
+}
+
+/**
+ * The one next step of a page: the entry's own booking link and its words when it has them, else a link to the kit's
+ * Contact page worded as an enquiry (a site without that page gets neither the link nor its words).
+ */
+export function nextStep(b: ContentBuilder, id: string, enquiry: LinkValue, fallbackLabel: string, appearance: 'primary' | 'secondary' = 'primary'): string[] {
+  return [
+    b.link(`${id}-own`, entry('field.bookingLink'), entry('field.bookingLabel'), appearance, { name: 'Booking link', when: entry('field.bookingLink') }),
+    b.link(`${id}-enquiry`, enquiry, fallbackLabel, appearance, { name: 'Enquiry link', unless: entry('field.bookingLink') })
+  ];
+}
+
+/** Makes a text node's words a link: the DSL's text helper has no link option, as a page's headings link nowhere. */
+export function linkText(b: ContentBuilder, id: string, link: Record<string, unknown>): string {
+  (b.nodes[id] as unknown as { link?: unknown }).link = link;
+  return id;
+}
+
+/**
+ * A loop over the entries the archive page lists: the DSL's repeat names a component's list property, so the node is
+ * made with a placeholder property and then given the archive as its source.
+ */
+export function archiveLoop(b: ContentBuilder, id: string, children: string[], name: string): string {
+  b.repeat(id, 'entries', children, { name });
+  (b.nodes[id] as unknown as { list: unknown }).list = { $archive: true };
+  return id;
+}

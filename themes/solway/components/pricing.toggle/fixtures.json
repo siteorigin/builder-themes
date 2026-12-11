@@ -1,0 +1,323 @@
+{
+	"one-marked": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$790",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Any class.",
+					"monthlyPrice": "$99",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$990",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Concession",
+					"badge": "",
+					"description": "With a valid card.",
+					"monthlyPrice": "$59",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$590",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		}
+	},
+	"two-plans-inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$790",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Any class.",
+					"monthlyPrice": "$99",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$990",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"plans": [
+				{
+					"id": "a",
+					"name": "A membership with a really rather long name that wraps",
+					"badge": "",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give.",
+					"monthlyPrice": "$1,250",
+					"monthlyNote": "A longer billing note that explains how this is paid and what happens when you cancel.",
+					"annualPrice": "$12,500",
+					"annualNote": "Another long note.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		}
+	},
+	"monthly-only": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month.",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Any class.",
+					"monthlyPrice": "$99",
+					"monthlyNote": "Per month.",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Concession",
+					"badge": "",
+					"description": "With a valid card.",
+					"monthlyPrice": "$59",
+					"monthlyNote": "Per month.",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"plans": []
+		}
+	}
+}

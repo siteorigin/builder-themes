@@ -1,0 +1,372 @@
+{
+  "photos": {
+    "props": {
+      "eyebrow": "Along the way",
+      "heading": "What you will review at each stage",
+      "lead": "Three stages, each ending with something on paper or on screen for you to check.",
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We sit down with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and abstract type specimens pinned to a studio wall"
+          }
+        },
+        {
+          "title": "Design the details",
+          "description": "Identity, type and page layouts take shape through a few focused reviews, so nothing surprises you later.",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper layered on a desk"
+          }
+        },
+        {
+          "title": "Build and launch",
+          "description": "We build and test it while we keep you informed, then walk you through every finished detail.",
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report, newsletter and door plate on a pale timber table"
+          }
+        }
+      ]
+    }
+  },
+  "two-steps-media-first-inverse": {
+    "props": {
+      "eyebrow": "Along the way",
+      "heading": "What you will review at each stage",
+      "lead": "",
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We sit down with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and abstract type specimens pinned to a studio wall"
+          }
+        },
+        {
+          "title": "Design the details",
+          "description": "Identity, type and page layouts take shape through a few focused reviews, so nothing surprises you later.",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper layered on a desk"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "media-first",
+      "tone": "inverse"
+    }
+  },
+  "five-steps": {
+    "props": {
+      "eyebrow": "A whole rebrand",
+      "heading": "One piece at a time, in this order",
+      "lead": "So the business keeps running while the work moves through it.",
+      "steps": [
+        {
+          "title": "The name first",
+          "description": "The part with the most opinions in it, settled while everyone is still fresh.",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper layered on a desk"
+          }
+        },
+        {
+          "title": "Then the mark",
+          "description": "Drawn against the name, so the two can sit side by side.",
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report, newsletter and door plate on a pale timber table"
+          }
+        },
+        {
+          "title": "The print",
+          "description": "New cards and stationery, proofed on the real stock.",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Packaging and stationery with a bold geometric mark"
+          }
+        },
+        {
+          "title": "The website",
+          "description": "Quiet work: layouts, type and a clean build.",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers for a bicycle repair collective"
+          }
+        },
+        {
+          "title": "A launch note to finish",
+          "description": "A short announcement and a signature to go out with it.",
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Folded leaflet, appointment card and entrance sign"
+          }
+        }
+      ]
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Commissioning a poster from the print room",
+      "heading": "How a made-to-measure poster goes from a conversation in the studio to your wall",
+      "lead": "Every poster is made to order in our own print room, so the process takes a few weeks and you can change your mind about the stock, the finish and the size until the sheet is cut.",
+      "steps": [
+        {
+          "title": "Choose the stock, the size and the typeface with a designer in the studio",
+          "description": "Bring the dimensions of the wall and a photograph if you can. We draw the poster to scale while you are there and agree a price before you leave, with nothing to pay until you approve the proof.",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and abstract type specimens pinned to a studio wall"
+          }
+        },
+        {
+          "title": "Approve the proof",
+          "description": "A finished proof by email within the week, with the stock and finish named.",
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report, newsletter and door plate on a pale timber table"
+          }
+        }
+      ]
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "على طول الطريق",
+      "heading": "ما الذي تراجعه في كل مرحلة",
+      "lead": "ثلاث مراحل، تنتهي كل منها بشيء على الورق أو على الشاشة لتتحقق منه.",
+      "steps": [
+        {
+          "title": "نخطط معًا",
+          "description": "نجلس معك، ونتفق على الأولويات والميزانية، ونضع جدولًا زمنيًا يفهمه الجميع.",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "ملصقات وعينات خطوط على جدار الاستوديو"
+          }
+        },
+        {
+          "title": "نصمم التفاصيل",
+          "description": "تتشكل الهوية والخطوط وتخطيطات الصفحات عبر مراجعات قليلة مركزة.",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "رسومات أولية وعينات ألوان على مكتب"
+          }
+        },
+        {
+          "title": "نبني ونطلق",
+          "description": "نبني ونختبر بينما نبقيك على اطلاع، ثم نطلعك على كل تفصيل مكتمل.",
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "تقرير سنوي ولوحة باب على طاولة خشبية"
+          }
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "進め方",
+      "heading": "各段階でご確認いただくもの",
+      "lead": "三つの段階のそれぞれで、紙や画面で実物を見てご確認いただけます。",
+      "steps": [
+        {
+          "title": "一緒に計画する",
+          "description": "お客様と席を囲み、優先順位とご予算を決め、誰にでもわかる工程表をつくります。",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "スタジオの壁に貼られたポスターと書体見本"
+          }
+        },
+        {
+          "title": "細部を設計する",
+          "description": "アイデンティティ、書体、ページのレイアウトを、数回の打ち合わせで形にしていきます。",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "机に重ねたスケッチと色見本"
+          }
+        },
+        {
+          "title": "制作と公開",
+          "description": "制作とテストを進める間も状況をお知らせし、完成したら細部まで一緒に確認します。",
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "木のテーブルに置かれた年次報告書とドアプレート"
+          }
+        }
+      ]
+    }
+  },
+  "split-least": {
+    "props": {
+      "eyebrow": "Along the way",
+      "heading": "What you will review at each stage",
+      "lead": "Three stages, each ending with something on paper or on screen for you to check.",
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We sit down with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and abstract type specimens pinned to a studio wall"
+          }
+        },
+        {
+          "title": "Design the details",
+          "description": "Identity, type and page layouts take shape through a few focused reviews, so nothing surprises you later.",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper layered on a desk"
+          }
+        },
+        {
+          "title": "Build and launch",
+          "description": "We build and test it while we keep you informed, then walk you through every finished detail.",
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report, newsletter and door plate on a pale timber table"
+          }
+        }
+      ]
+    },
+    "overrides": {
+      "layout": {
+        "base": {
+          "var:stepsShare": 4
+        }
+      }
+    }
+  },
+  "split-most-media-first": {
+    "props": {
+      "eyebrow": "Along the way",
+      "heading": "What you will review at each stage",
+      "lead": "Three stages, each ending with something on paper or on screen for you to check.",
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We sit down with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and abstract type specimens pinned to a studio wall"
+          }
+        },
+        {
+          "title": "Design the details",
+          "description": "Identity, type and page layouts take shape through a few focused reviews, so nothing surprises you later.",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper layered on a desk"
+          }
+        },
+        {
+          "title": "Build and launch",
+          "description": "We build and test it while we keep you informed, then walk you through every finished detail.",
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report, newsletter and door plate on a pale timber table"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "media-first"
+    },
+    "overrides": {
+      "layout": {
+        "base": {
+          "var:stepsShare": 8
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "eyebrow": "Along the way",
+      "heading": "What you will review at each stage",
+      "lead": "Three stages, each ending with something on paper or on screen for you to check.",
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We sit down with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and abstract type specimens pinned to a studio wall"
+          }
+        },
+        {
+          "title": "Design the details",
+          "description": "Identity, type and page layouts take shape through a few focused reviews, so nothing surprises you later.",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper layered on a desk"
+          }
+        },
+        {
+          "title": "Build and launch",
+          "description": "We build and test it while we keep you informed, then walk you through every finished detail.",
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report, newsletter and door plate on a pale timber table"
+          }
+        }
+      ]
+    },
+    "overrides": {
+      "layout": {
+        "base": {
+          "var:stepsShare": 8
+        }
+      }
+    }
+  },
+  "split-least-media-first": {
+    "props": {
+      "eyebrow": "Along the way",
+      "heading": "What you will review at each stage",
+      "lead": "Three stages, each ending with something on paper or on screen for you to check.",
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We sit down with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and abstract type specimens pinned to a studio wall"
+          }
+        },
+        {
+          "title": "Design the details",
+          "description": "Identity, type and page layouts take shape through a few focused reviews, so nothing surprises you later.",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper layered on a desk"
+          }
+        },
+        {
+          "title": "Build and launch",
+          "description": "We build and test it while we keep you informed, then walk you through every finished detail.",
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report, newsletter and door plate on a pale timber table"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "media-first"
+    },
+    "overrides": {
+      "layout": {
+        "base": {
+          "var:stepsShare": 4
+        }
+      }
+    }
+  }
+}

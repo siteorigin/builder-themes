@@ -1,0 +1,581 @@
+{
+	"componentId": "blog.issues",
+	"contractVersion": 1,
+	"name": "Issues",
+	"description": "A journal’s or newsletter’s issue archive: each issue’s number and date in a start column, its title, and its contents as a short list of the pieces inside. Unlike Posts, which lists single entries, it groups pieces by the issue they appeared in.",
+	"category": "content",
+	"tags": [
+		"issues",
+		"archive",
+		"back issues",
+		"journal",
+		"magazine",
+		"newsletter",
+		"quarterly",
+		"contents",
+		"table of contents",
+		"editions",
+		"volumes",
+		"publication"
+	],
+	"icon": "library",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Every issue, back to the first",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Four issues a year since the autumn of 2023, each one built around a single subject. Subscribers read every back issue in full.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Issues",
+			"itemLabel": "Issue",
+			"titleField": "title",
+			"fields": {
+				"number": {
+					"type": "string",
+					"label": "Number",
+					"default": "",
+					"description": "The issue’s number on its own, such as 14. It is set large at the start of the row."
+				},
+				"date": {
+					"type": "string",
+					"label": "Date",
+					"default": "",
+					"description": "When it came out, as readers would say it, such as Winter 2026 or 6 December."
+				},
+				"cover": {
+					"type": "image",
+					"label": "Cover",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "The issue’s cover, shown whole at 4:5. Empty: the issue is shown without one."
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Untitled issue",
+					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Issue page",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Where the issue’s title leads: its own page or its contents. Empty: the title is shown without a link."
+				},
+				"contents": {
+					"type": "richtext",
+					"label": "Contents",
+					"default": [],
+					"plainAs": "ul",
+					"codeForm": "blocks",
+					"description": "The pieces inside, one a line: each title, then a comma and who wrote it. Link a title to the piece’s page."
+				}
+			},
+			"default": [
+				{
+					"id": "issue-14",
+					"number": "14",
+					"date": "Winter 2026",
+					"title": "Crossings",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "What the river keeps, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Eleven nights on the Orchard Street bridge, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Nine Bridges, "
+									},
+									{
+										"text": "Tomas Lindqvist",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Reading Rooms, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "issue-13",
+					"number": "13",
+					"date": "Autumn 2026",
+					"title": "Departures",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The Last Ferry, "
+									},
+									{
+										"text": "Hannah Okafor",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "A signal box at the end of the line, "
+									},
+									{
+										"text": "Tomas Lindqvist",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Night buses, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "issue-12",
+					"number": "12",
+					"date": "Summer 2026",
+					"title": "Common ground",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The allotment waiting list, "
+									},
+									{
+										"text": "Mara Quinn",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Spring on Market Street, "
+									},
+									{
+										"text": "Hannah Okafor",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Who keeps the bandstand, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					]
+				}
+			],
+			"min": 0,
+			"max": 40,
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.number",
+		"items.date",
+		"items.title",
+		"items.contents"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ol",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "issue",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-rail",
+											"tag": "p",
+											"children": [
+												{
+													"kind": "text",
+													"id": "issueNumber",
+													"tag": "span",
+													"text": {
+														"$item": "number"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "issueDate",
+													"tag": "span",
+													"text": {
+														"$item": "date"
+													}
+												}
+											]
+										},
+										{
+											"kind": "link",
+											"id": "issueTitle",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "title"
+											},
+											"appearance": "plain",
+											"when": {
+												"$item": "link"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "md-title-text",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"unless": {
+												"$item": "link"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "rich",
+											"id": "issueContents",
+											"text": {
+												"$item": "contents"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Issue list",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"issue": {
+			"nodeId": "issue",
+			"label": "Issue",
+			"styleControls": [
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "items"
+		},
+		"issueCover": {
+			"nodeId": "issueCover",
+			"label": "Cover",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			],
+			"list": "items"
+		},
+		"issueNumber": {
+			"nodeId": "issueNumber",
+			"label": "Number",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"issueDate": {
+			"nodeId": "issueDate",
+			"label": "Date",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"issueTitle": {
+			"nodeId": "issueTitle",
+			"label": "Title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"issueContents": {
+			"nodeId": "issueContents",
+			"label": "Contents",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rows",
+			"options": {
+				"rows": {
+					"label": "Rows"
+				},
+				"columns": {
+					"label": "Columns"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A weekly gardening newsletter’s archive, grouped by issue",
+			"props": {
+				"eyebrow": "Fieldnotes",
+				"heading": "Past letters",
+				"lead": "A letter every Sunday on gardening and the weather. The newest are first.",
+				"items": [
+					{
+						"number": "212",
+						"date": "6 December",
+						"title": "The first hard frost",
+						"contents": [
+							{
+								"type": "ul",
+								"items": [
+									[
+										{
+											"text": "What to do with the dahlias now, "
+										},
+										{
+											"text": "Ines Marlow",
+											"em": true
+										}
+									],
+									[
+										{
+											"text": "A reader asks about leaf mold, "
+										},
+										{
+											"text": "Ines Marlow",
+											"em": true
+										}
+									]
+								]
+							}
+						]
+					},
+					{
+						"number": "211",
+						"date": "29 November",
+						"title": "Bare-root season",
+						"contents": [
+							{
+								"type": "ul",
+								"items": [
+									[
+										{
+											"text": "Planting a hedge in a weekend, "
+										},
+										{
+											"text": "Ines Marlow",
+											"em": true
+										}
+									],
+									[
+										{
+											"text": "Rain gauge, November, "
+										},
+										{
+											"text": "Ines Marlow",
+											"em": true
+										}
+									]
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	]
+}

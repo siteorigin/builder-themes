@@ -1,0 +1,155 @@
+<script>
+	/**
+	 * Collection grid, plain: a heading and supporting copy, then the collections chosen (else the store's own list, up
+	 * to the number set), each with its picture and its title linked to its page. While the store is read, or when
+	 * nothing is found or it cannot be reached, it says so, with a button to try again. Its options (tone, and two,
+	 * three or four columns) are modifier classes for the theme to design. It keeps the contract and carries no design:
+	 * redesign it in the theme's own language.
+	 */
+	import { has } from '../runtime/util.js';
+	import ShopNote from '../runtime/ShopNote.svelte';
+	import { collectionHref, collectionList, picture } from '../runtime/shop.svelte.js';
+
+	let {
+		heading = 'Collections',
+		headingLevel = 'h2',
+		lead = '',
+		collections = [],
+		count = 6,
+		emptyMessage = '',
+		loadingMessage = '',
+		errorMessage = '',
+		retryLabel = '',
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const list = collectionList(() => ({ collections, count }));
+	const found = $derived(list.value ?? []);
+</script>
+
+<section
+	class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['collection-grid__inner', so_o?.container]}>
+		{#if has(heading)}
+			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['collection-grid__heading', so_o?.heading]}>{heading}</svelte:element>
+		{/if}
+		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['collection-grid__lead', so_o?.lead]}>{lead}</p>{/if}
+		<ShopNote status={list.status} empty={!found.length} sampled={list.unreached} retry={list.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+		{#if found.length}
+			<ul class={['collection-grid__grid', so_o?.grid]}>
+				{#each found as item (item.id)}
+					{@const image = picture(item.image, '(min-width: 1024px) 33vw, 50vw')}
+					<li class={['collection-grid__card', so_o?.card]}>
+						<!-- The title names the link, so the picture beside it is decorative. -->
+						{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{:else}<div class={['collection-grid__image', so_o?.cardImage]}></div>{/if}
+						<a class={['collection-grid__title', so_o?.cardTitle]} href={collectionHref(item.handle)}>{item.title}</a>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
+</section>
+
+<style>
+	/*
+	 * Purlin's collection grid: a heading and a line of copy at the start, then each collection as a squared 3:2
+	 * picture with its name under a hairline, the whole card one link. Two columns on a phone, three from tablet (two or
+	 * four by option). Without a picture the frame is the soft ground with the base stylesheet's hatch.
+	 */
+	:where(.collection-grid--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.collection-grid--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.collection-grid--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+	}
+
+	.collection-grid { padding-block: var(--so-space-section); }
+	.collection-grid__inner {
+		display: grid;
+		gap: var(--so-space-sm);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.collection-grid__heading {
+		max-width: 22em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.collection-grid__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); color: var(--so-color-muted); }
+	:where(.collection-grid--tone-inverse) .collection-grid__lead { color: color-mix(in srgb, currentColor 82%, transparent); }
+	.collection-grid__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-lg) var(--so-space-md);
+		margin: var(--so-space-md) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.collection-grid__grid:where(:first-child) { margin-block-start: 0; }
+	.collection-grid__card {
+		position: relative;
+		display: grid;
+		align-content: start;
+		gap: var(--so-space-xs);
+		min-width: 0;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid var(--so-color-border);
+	}
+	:where(.collection-grid--tone-inverse) .collection-grid__card { border-block-start-color: color-mix(in srgb, currentColor 22%, transparent); }
+	.collection-grid__image {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+		border-radius: var(--so-radius-lg);
+		background-color: var(--so-color-surface-alt);
+		background-image: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, currentColor 5%, transparent) 14px 15px);
+	}
+	:where(.collection-grid--tone-muted) .collection-grid__image { background-color: var(--so-color-surface); }
+	.collection-grid__title {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1.25;
+		letter-spacing: var(--so-text-h3-tracking);
+		color: inherit;
+		text-decoration: none;
+		text-wrap: balance;
+	}
+	/* The whole card is the link's target; the focus ring stays on the title. */
+	.collection-grid__title::after { content: ''; position: absolute; inset: 0; }
+	@media (hover: hover) {
+		.collection-grid__title:where(:hover) { text-decoration: underline; text-underline-offset: 0.2em; }
+	}
+	@media (min-width: 768px) {
+		.collection-grid__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--so-space-lg); }
+		:where(.collection-grid--layout-two-columns) .collection-grid__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (min-width: 1024px) {
+		:where(.collection-grid--layout-four-columns) .collection-grid__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	}
+</style>

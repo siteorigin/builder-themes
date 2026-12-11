@@ -1,0 +1,75 @@
+{
+	"portrait": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-nadia-okafor",
+				"alt": "Portrait of a client"
+			},
+			"name": "Sample name",
+			"initials": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"quote": "A much longer quote that runs to several lines, to show how the block holds more text than its defaults give: long words and short ones, a figure such as 1,250 and a second clause all wrap as they should, and the attribution stays pinned beneath it.",
+			"name": "A name that is quite long indeed, Dr Alexandra Featherstonehaugh-Smythe",
+			"role": "A long role that runs over a second line, at a company with a long name",
+			"sourceLabel": "Read the full review",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/review"
+			},
+			"disclosure": "A longer disclosure that says the words are shown with permission and were shortened for length."
+		}
+	},
+	"featured-long": {
+		"variants": {
+			"size": "featured"
+		},
+		"props": {
+			"quote": "A much longer quote that runs to several lines, to show how the block holds more text than its defaults give: long words and short ones, a figure such as 1,250 and a second clause all wrap as they should, and the attribution stays pinned beneath it.",
+			"portrait": {
+				"assetId": "@media:p-tom-ashby",
+				"alt": "Portrait of a client"
+			}
+		}
+	},
+	"quote-only": {
+		"props": {
+			"name": "",
+			"role": "",
+			"initials": "",
+			"disclosure": "",
+			"sourceLabel": ""
+		}
+	},
+	"no-quote": {
+		"props": {
+			"quote": "",
+			"disclosure": ""
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"quote": "事業の実態を丁寧に把握してから提案してくださり、翌週にはすぐ実行できる具体的な助言をいただきました。",
+			"name": "お客様の氏名",
+			"role": "小売業 取締役",
+			"initials": "客"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"quote": "استغرقوا وقتاً لفهم كيف تعمل الشركة فعلاً قبل أن يقترحوا أي شيء، وكانت النصيحة محددة بما يكفي لتنفيذها في الأسبوع التالي.",
+			"name": "اسم العميل",
+			"role": "مدير، متجر مستقل",
+			"initials": "ع",
+			"sourceLabel": "اقرأ المراجعة كاملة",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/review"
+			}
+		}
+	}
+}

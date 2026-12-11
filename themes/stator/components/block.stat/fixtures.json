@@ -1,0 +1,74 @@
+{
+	"long-copy": {
+		"props": {
+			"value": "1,250",
+			"unit": "units",
+			"label": "A longer label for what this figure measures, running onto a second line",
+			"footnote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"range": {
+		"props": {
+			"value": "10–20",
+			"unit": "units"
+		}
+	},
+	"empty": {
+		"props": {
+			"label": "",
+			"footnote": ""
+		}
+	},
+	"with-unit": {
+		"props": {
+			"value": "48",
+			"unit": "hours",
+			"label": "Review window",
+			"footnote": "The default time a review request stays open."
+		}
+	},
+	"dark": {
+		"props": {
+			"value": "48",
+			"unit": "hours",
+			"label": "Review window",
+			"footnote": "The default time a review request stays open."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"soft": {
+		"props": {
+			"value": "48",
+			"unit": "hours",
+			"label": "Review window",
+			"footnote": "The default time a review request stays open."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-label": {
+		"props": {
+			"label": "",
+			"footnote": ""
+		}
+	},
+	"big-value": {
+		"props": {
+			"value": "1,250,000",
+			"unit": "tasks",
+			"label": "A very long figure that has to wrap inside a narrow column",
+			"footnote": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"value": "٤",
+			"label": "مناظير لخطة واحدة",
+			"footnote": "اللوحة والقائمة."
+		}
+	}
+}

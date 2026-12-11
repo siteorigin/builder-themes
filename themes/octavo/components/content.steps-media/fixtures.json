@@ -1,0 +1,278 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A much longer step title that runs over two or three lines on a phone, to show how it holds",
+					"description": "A longer passage that runs to three or four sentences, to show how a step holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Step 2",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Step 3",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Step 4",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Step 5",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Step 6",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Step 7",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "Step 8",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"with-pictures": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "The long read",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Field notes",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "The reading list",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"picture-first": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "The long read",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Field notes",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first"
+		}
+	},
+	"steps-wide": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "The long read",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Field notes",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 8
+				}
+			}
+		}
+	},
+	"picture-wide": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "The long read",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Field notes",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 4
+				}
+			}
+		}
+	},
+	"one-step": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "The long read",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"inverse": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "The long read",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Field notes",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"steps": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "من أين تبدأ وأين تتوقف",
+			"lead": "كل عدد مبني بالترتيب نفسه.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "المقالة الطويلة",
+					"description": "كل عدد يبدأ بقطعة واحدة مكتوبة بعد تقصٍّ.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "ملاحظات ميدانية",
+					"description": "قطع قصيرة من المساهمين.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					}
+				}
+			]
+		}
+	}
+}

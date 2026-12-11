@@ -1,0 +1,137 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A first point in a list"
+							}
+						],
+						[
+							{
+								"text": "A second point, a little longer than the first"
+							}
+						],
+						[
+							{
+								"text": "A third point with "
+							},
+							{
+								"text": "a link",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							}
+						]
+					]
+				}
+			],
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"linkLabel": "A text link",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"text": "Second point worth checking off"
+				},
+				{
+					"id": "item-3",
+					"text": "Third point worth checking off"
+				},
+				{
+					"id": "item-4",
+					"text": "Fourth point worth checking off"
+				},
+				{
+					"id": "item-5",
+					"text": "Fifth point worth checking off"
+				},
+				{
+					"id": "item-6",
+					"text": "Sixth point worth checking off"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"points": [
+				{
+					"id": "item-1",
+					"text": "First point worth checking off"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"points": []
+		}
+	},
+	"with-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "Tools laid out beside a copper pipe joint"
+			},
+			"actionLabel": "Book a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			},
+			"linkLabel": "See our work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
+		}
+	},
+	"with-picture-media-end": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-kitchen",
+				"alt": "A kitchen sink with a mixer tap"
+			},
+			"actionLabel": "Book a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
+		},
+		"variants": {
+			"layout": "media-end"
+		}
+	}
+}

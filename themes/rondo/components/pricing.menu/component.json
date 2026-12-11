@@ -1,0 +1,365 @@
+{
+	"componentId": "pricing.menu",
+	"contractVersion": 1,
+	"name": "Menu / price list",
+	"description": "An itemized menu or list of services, grouped by course or category: each item with its price lined up at the end of the row, a short description and badges such as GF, Vegan or 45 min.",
+	"category": "conversion",
+	"tags": [
+		"menu",
+		"price list",
+		"dishes",
+		"services",
+		"food",
+		"drinks",
+		"restaurant",
+		"cafe",
+		"bakery",
+		"salon",
+		"spa",
+		"clinic",
+		"treatments",
+		"rates"
+	],
+	"icon": "list",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Price list"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What each piece of work costs",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Sample prices: replace them with your own. Book one piece of work or the whole project, and every price is agreed in writing before work begins.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Items",
+			"itemLabel": "Item",
+			"fields": {
+				"category": {
+					"type": "string",
+					"label": "Course or category",
+					"default": "",
+					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first."
+				},
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Item name",
+					"required": true,
+					"sampleDefault": true
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "",
+					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"tags": {
+					"type": "string",
+					"label": "Badges",
+					"default": "",
+					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"category": "Start here",
+					"name": "Brand workshop",
+					"price": "$900",
+					"description": "Half a day to pin down what you do, who for and how it should feel, with a written summary after.",
+					"tags": "Half a day"
+				},
+				{
+					"id": "item-2",
+					"category": "Start here",
+					"name": "Video workshop",
+					"price": "$500",
+					"description": "The same conversation on a call, working from your notes and examples.",
+					"tags": "2 hours, Online"
+				},
+				{
+					"id": "item-3",
+					"category": "Start here",
+					"name": "Site audit",
+					"price": "$350",
+					"description": "A short written review of your current site: what to keep and what to change.",
+					"tags": "1 week"
+				},
+				{
+					"id": "item-4",
+					"category": "Identity",
+					"name": "Logo and palette",
+					"price": "From $2,800",
+					"description": "A mark, a palette and two typefaces, tested on real signage.",
+					"tags": "3 weeks"
+				},
+				{
+					"id": "item-5",
+					"category": "Identity",
+					"name": "Brand system",
+					"price": "$9,500",
+					"description": "Guidelines, templates and files, ready for a printer or a new hire.",
+					"tags": "6 to 10 weeks"
+				},
+				{
+					"id": "item-6",
+					"category": "Identity",
+					"name": "Brand and site",
+					"price": "By quote",
+					"description": "The identity, then a website built on it, through to launch.",
+					"tags": ""
+				}
+			],
+			"max": 100,
+			"titleField": "name",
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note under the list",
+			"default": "",
+			"multiline": true,
+			"description": "A short line under the items, such as what the badges mean or how to ask about allergies."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"note",
+		"items.name",
+		"items.price",
+		"items.description"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"category": {
+			"nodeId": "category",
+			"label": "Category headings",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Items",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Item names",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Prices",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Item descriptions",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "One column, categories beside"
+				},
+				"columns": {
+					"label": "Two columns"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A neighbourhood café’s menu in two columns, by course",
+			"props": {
+				"eyebrow": "Menu",
+				"heading": "Breakfast until three",
+				"lead": "Everything is made here each morning.",
+				"items": [
+					{
+						"category": "Breakfast",
+						"name": "Porridge with stewed pears",
+						"price": "$9",
+						"description": "Oats, cinnamon and toasted hazelnuts",
+						"tags": "Vegan"
+					},
+					{
+						"category": "Breakfast",
+						"name": "Eggs on sourdough",
+						"price": "$12",
+						"description": "Two free-range eggs, poached or scrambled",
+						"tags": "V"
+					},
+					{
+						"category": "Lunch",
+						"name": "Soup of the day",
+						"price": "$11",
+						"description": "With seeded bread",
+						"tags": "GF on request"
+					},
+					{
+						"category": "Lunch",
+						"name": "Roast chicken salad",
+						"price": "$16",
+						"description": "Fennel, orange and almonds",
+						"tags": "GF"
+					},
+					{
+						"category": "Drinks",
+						"name": "Flat white",
+						"price": "$5",
+						"description": "",
+						"tags": ""
+					},
+					{
+						"category": "Drinks",
+						"name": "Pot of tea",
+						"price": "$4.50",
+						"description": "For one or two",
+						"tags": ""
+					}
+				],
+				"note": "V vegetarian, GF made without gluten. Please tell us about any allergies before you order."
+			},
+			"variants": {
+				"layout": "columns"
+			}
+		}
+	]
+}

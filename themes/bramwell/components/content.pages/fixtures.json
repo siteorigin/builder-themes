@@ -1,0 +1,953 @@
+{
+	"rows": {
+		"props": {
+			"eyebrow": "Resources",
+			"heading": "Notes for owners of growing businesses",
+			"lead": "Short guides we send to clients before a first meeting. Each can be read in a few minutes.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					},
+					"title": "Business planning for owner-managed firms",
+					"description": "How a year of decisions looks when it is written down in one place.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "Guide"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					},
+					"title": "Reading your management accounts",
+					"description": "The six lines to look at first, and what to ask if they surprise you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Finance",
+					"meta": "Guide"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p3"
+					},
+					"title": "Preparing for a first advisory conversation",
+					"description": "What to bring, what we will ask and what you will have afterwards.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "Checklist"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p4"
+					},
+					"title": "Hiring your first manager",
+					"description": "The questions that come up between the first and the second hire.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "People",
+					"meta": "Guide"
+				}
+			]
+		}
+	},
+	"rows-pictures": {
+		"props": {
+			"eyebrow": "Selected work",
+			"heading": "Recent engagements",
+			"lead": "Written with each client's agreement.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					},
+					"title": "Rebuilding a reporting routine for a family wholesaler",
+					"description": "From a monthly scramble to a one-page summary the owners read.",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": ""
+					},
+					"group": "Operations",
+					"meta": "2025"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					},
+					"title": "Setting up a hiring process for a growing practice",
+					"description": "",
+					"image": {
+						"assetId": "@media:interview-room",
+						"alt": ""
+					},
+					"group": "People",
+					"meta": "2025"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p3"
+					},
+					"title": "A cash-flow view for a seasonal retailer",
+					"description": "Twelve months forward, updated weekly.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": ""
+					},
+					"group": "Finance",
+					"meta": "2024"
+				}
+			]
+		}
+	},
+	"two-columns": {
+		"variants": {
+			"layout": "two-columns"
+		},
+		"props": {
+			"eyebrow": "Services",
+			"heading": "What we do",
+			"lead": "Six service pages, each with scope and fees.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					},
+					"title": "Business planning",
+					"description": "A written plan for the next twelve months.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					},
+					"title": "Management reporting",
+					"description": "A monthly view of the numbers that matter.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Finance",
+					"meta": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p3"
+					},
+					"title": "Hiring support",
+					"description": "Role definition, shortlisting and interviews.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "People",
+					"meta": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p4"
+					},
+					"title": "Cash-flow forecasting",
+					"description": "A rolling forecast you can read in minutes.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Finance",
+					"meta": ""
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p5"
+					},
+					"title": "Pricing review",
+					"description": "What you charge, and whether it still fits.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": ""
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p6"
+					},
+					"title": "Succession planning",
+					"description": "Preparing a business to change hands.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": ""
+				}
+			]
+		}
+	},
+	"two-columns-pictures": {
+		"variants": {
+			"layout": "two-columns",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Case studies",
+			"heading": "Work we can talk about",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					},
+					"title": "Inspection records for a precision machinist",
+					"description": "Traceable batches, filed with each order.",
+					"image": {
+						"assetId": "@media:inspection-bench",
+						"alt": ""
+					},
+					"group": "Quality",
+					"meta": "2025"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					},
+					"title": "A tidier quotation process",
+					"description": "Drawing, material and quantity in one request.",
+					"image": {
+						"assetId": "@media:technical-drawings",
+						"alt": ""
+					},
+					"group": "Sales",
+					"meta": "2024"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p3"
+					},
+					"title": "Shopfloor handover notes",
+					"description": "Short notes at shift change.",
+					"image": {
+						"assetId": "@media:shopfloor-team",
+						"alt": ""
+					},
+					"group": "Operations",
+					"meta": "2024"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p4"
+					},
+					"title": "A new fabrication layout",
+					"description": "",
+					"image": {
+						"assetId": "@media:fabrication-bay",
+						"alt": ""
+					},
+					"group": "Operations",
+					"meta": "2023"
+				}
+			]
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Resources",
+			"heading": "Notes for owners of growing businesses",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					},
+					"title": "Business planning for owner-managed firms",
+					"description": "How a year of decisions looks when it is written down in one place.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "Guide"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					},
+					"title": "Reading your management accounts",
+					"description": "The six lines to look at first, and what to ask if they surprise you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Finance",
+					"meta": "Guide"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p3"
+					},
+					"title": "Preparing for a first advisory conversation",
+					"description": "What to bring, what we will ask and what you will have afterwards.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "Checklist"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p4"
+					},
+					"title": "Hiring your first manager",
+					"description": "The questions that come up between the first and the second hire.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "People",
+					"meta": "Guide"
+				}
+			]
+		}
+	},
+	"no-meta": {
+		"props": {
+			"eyebrow": "Practice areas",
+			"heading": "Where we can help",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					},
+					"title": "Employment",
+					"description": "Contracts, disputes and exits for small employers.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "",
+					"meta": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					},
+					"title": "Property",
+					"description": "Leases and purchases for owner-managed businesses.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "",
+					"meta": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p3"
+					},
+					"title": "Disputes",
+					"description": "Resolving disagreements before they reach a court.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "",
+					"meta": ""
+				}
+			]
+		}
+	},
+	"no-description": {
+		"props": {
+			"heading": "Pages",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					},
+					"title": "Terms of engagement",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "",
+					"meta": "2 min"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					},
+					"title": "Privacy",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "",
+					"meta": "3 min"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p3"
+					},
+					"title": "Complaints procedure",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "",
+					"meta": "1 min"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"eyebrow": "Resources",
+			"heading": "One guide",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					},
+					"title": "Business planning for owner-managed firms",
+					"description": "How a year of decisions looks when it is written down in one place.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "Guide"
+				}
+			]
+		}
+	},
+	"max-items": {
+		"props": {
+			"eyebrow": "Library",
+			"heading": "Everything we have published",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					},
+					"title": "Guide number 1",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Finance",
+					"meta": "3 min"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					},
+					"title": "Guide number 2",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "People",
+					"meta": "4 min"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p3"
+					},
+					"title": "Guide number 3",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "5 min"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p4"
+					},
+					"title": "Guide number 4",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Finance",
+					"meta": "6 min"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p5"
+					},
+					"title": "Guide number 5",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "People",
+					"meta": "2 min"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p6"
+					},
+					"title": "Guide number 6",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "3 min"
+				},
+				{
+					"id": "item-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p7"
+					},
+					"title": "Guide number 7",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Finance",
+					"meta": "4 min"
+				},
+				{
+					"id": "item-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p8"
+					},
+					"title": "Guide number 8",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "People",
+					"meta": "5 min"
+				},
+				{
+					"id": "item-9",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p9"
+					},
+					"title": "Guide number 9",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "6 min"
+				},
+				{
+					"id": "item-10",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p10"
+					},
+					"title": "Guide number 10",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Finance",
+					"meta": "2 min"
+				},
+				{
+					"id": "item-11",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p11"
+					},
+					"title": "Guide number 11",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "People",
+					"meta": "3 min"
+				},
+				{
+					"id": "item-12",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p12"
+					},
+					"title": "Guide number 12",
+					"description": "A sentence on what this guide covers and who it is for.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "4 min"
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A longer eyebrow that wraps",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the rail holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					},
+					"title": "A much longer page title that runs over two or three lines on a phone, to show how the row holds it",
+					"description": "A longer description that runs to three or four sentences, to show how the row holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": ""
+					},
+					"group": "A long category name",
+					"meta": "A long meta line that wraps"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					},
+					"title": "Short title",
+					"description": "Short.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "",
+					"meta": ""
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					},
+					"title": "Business planning for owner-managed firms",
+					"description": "How a year of decisions looks when it is written down in one place.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "Guide"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					},
+					"title": "Reading your management accounts",
+					"description": "The six lines to look at first, and what to ask if they surprise you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Finance",
+					"meta": "Guide"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p3"
+					},
+					"title": "Preparing for a first advisory conversation",
+					"description": "What to bring, what we will ask and what you will have afterwards.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "Checklist"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p4"
+					},
+					"title": "Hiring your first manager",
+					"description": "The questions that come up between the first and the second hire.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "People",
+					"meta": "Guide"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "Resources",
+			"heading": "Notes for owners",
+			"items": []
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "資料",
+			"heading": "成長する事業のための手引き",
+			"lead": "最初の打ち合わせの前に、お客様へお送りしている短い手引きです。",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					},
+					"title": "家族経営の卸売業のための報告の見直し",
+					"description": "毎月の慌ただしい集計から、経営者が読む一枚の要約へ。",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "運営",
+					"meta": "2025"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					},
+					"title": "小さな事務所の採用の進め方",
+					"description": "最初の面接までに決めておくこと。",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "人事",
+					"meta": "2025"
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "موارد",
+			"heading": "ملاحظات لأصحاب الأعمال النامية",
+			"lead": "أدلة قصيرة نرسلها إلى العملاء قبل الاجتماع الأول.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					},
+					"title": "قراءة الحسابات الإدارية",
+					"description": "الأسطر الستة التي تنظر إليها أولاً.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "مالية",
+					"meta": "دليل"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					},
+					"title": "الاستعداد لأول محادثة استشارية",
+					"description": "ما تحضره وما نسأل عنه.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "استشارات",
+					"meta": "قائمة"
+				}
+			]
+		}
+	},
+	"rail-wide": {
+		"props": {
+			"eyebrow": "Resources",
+			"heading": "Notes for owners of growing businesses",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					},
+					"title": "Business planning for owner-managed firms",
+					"description": "How a year of decisions looks when it is written down in one place.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "Guide"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					},
+					"title": "Reading your management accounts",
+					"description": "The six lines to look at first, and what to ask if they surprise you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Finance",
+					"meta": "Guide"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p3"
+					},
+					"title": "Preparing for a first advisory conversation",
+					"description": "What to bring, what we will ask and what you will have afterwards.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Advisory",
+					"meta": "Checklist"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p4"
+					},
+					"title": "Hiring your first manager",
+					"description": "The questions that come up between the first and the second hire.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "People",
+					"meta": "Guide"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:railShare": 6
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,196 @@
+{
+	"componentId": "block.table",
+	"contractVersion": 1,
+	"name": "Table",
+	"description": "A table with named columns and an optional caption, such as a price list, a timetable or a comparison, with no heading or section of its own. Every cell keeps its column header, and a wide table scrolls sideways on a phone. A block: it goes inside a column, a grid cell or a component’s slot, or into a design that supplies the heading and spacing around it.",
+	"category": "content",
+	"tags": [
+		"table",
+		"data table",
+		"rows",
+		"columns",
+		"price list",
+		"timetable",
+		"schedule",
+		"comparison",
+		"specifications",
+		"block"
+	],
+	"icon": "table",
+	"properties": {
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "Add-ons",
+			"description": "A short title for the table, shown above it and read out before it. It also names the table’s scrolling area. Leave it empty when a heading beside the table already says what it is."
+		},
+		"table": {
+			"type": "table",
+			"label": "Table",
+			"published": true,
+			"default": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Add-on"
+					},
+					{
+						"id": "c1",
+						"label": "Billed"
+					},
+					{
+						"id": "c2",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Extra storage"
+								}
+							],
+							"c1": [
+								{
+									"text": "Per 100 GB, monthly"
+								}
+							],
+							"c2": [
+								{
+									"text": "$4"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Advanced reports"
+								}
+							],
+							"c1": [
+								{
+									"text": "Per member, monthly"
+								}
+							],
+							"c2": [
+								{
+									"text": "$6"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"c0": [
+								{
+									"text": "Priority support"
+								}
+							],
+							"c1": [
+								{
+									"text": "Per workspace, monthly"
+								}
+							],
+							"c2": [
+								{
+									"text": "$25"
+								}
+							]
+						}
+					}
+				]
+			},
+			"sampleDefault": true
+		},
+		"rowHeaders": {
+			"type": "boolean",
+			"label": "Use the first column as row headings",
+			"default": true
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Table block",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"maxWidth"
+			]
+		},
+		"table": {
+			"nodeId": "table",
+			"label": "Table",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border"
+			]
+		},
+		"columnHead": {
+			"nodeId": "columnHead",
+			"label": "Column heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"rowHead": {
+			"nodeId": "rowHead",
+			"label": "Row heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"cell": {
+			"nodeId": "cell",
+			"label": "Cell",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		}
+	},
+	"variantAxes": {
+		"density": {
+			"label": "Density",
+			"prop": "variant_density",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
+				}
+			}
+		}
+	},
+	"insertAs": "element"
+}

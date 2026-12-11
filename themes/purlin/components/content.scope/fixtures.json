@@ -1,0 +1,94 @@
+{
+	"with-picture": {
+		"props": {
+			"heading": "What the repair covers",
+			"included": [
+				{ "id": "in-1", "text": "Finding where the water is coming from" },
+				{ "id": "in-2", "text": "Repairing the joint or fitting, or replacing it where that is the better fix" },
+				{ "id": "in-3", "text": "Checking the joints around it while the pipe is open" },
+				{ "id": "in-4", "text": "Testing for leaks before we leave" }
+			],
+			"excluded": [
+				{ "id": "out-1", "text": "Making good plaster or tiles after we open a wall" },
+				{ "id": "out-2", "text": "Work we find on the way, until you have agreed it" }
+			],
+			"note": "We quote each job after we have seen it, before any work starts.",
+			"image": { "assetId": "@media:harbour-pipework", "alt": "Copper pipework under a basin" }
+		}
+	},
+	"no-picture": {
+		"props": {
+			"eyebrow": "Scope",
+			"heading": "What a service includes",
+			"lead": "The same checks every time, written up so you know what was done.",
+			"included": [
+				{ "id": "in-1", "text": "Oil and filter change" },
+				{ "id": "in-2", "text": "Brakes, tyres, lights and wipers checked" },
+				{ "id": "in-3", "text": "Fluid levels topped up" },
+				{ "id": "in-4", "text": "A written list of what we found" }
+			],
+			"excluded": [
+				{ "id": "out-1", "text": "Repairs the checks turn up: we call you with a price first" },
+				{ "id": "out-2", "text": "Bodywork and glass" }
+			],
+			"note": ""
+		}
+	},
+	"included-only": {
+		"variants": { "tone": "muted" },
+		"props": {
+			"heading": "What we check before we quote",
+			"included": [
+				{ "id": "in-1", "text": "How much heat each room needs" },
+				{ "id": "in-2", "text": "Where the outdoor unit can stand and how close the neighbours are" },
+				{ "id": "in-3", "text": "The existing radiators, pipework and electrical supply" }
+			],
+			"excluded": [],
+			"note": "The survey is part of the estimate."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Nothing here is about any one business.",
+			"included": [
+				{ "id": "in-1", "text": "A much longer line that runs over two or three lines on a phone, to show how the tick stays with the first line of its words" },
+				{ "id": "in-2", "text": "Short" },
+				{ "id": "in-3", "text": "Averyveryverylongwordwithnobreakinittoshowhowthelinewraps" }
+			],
+			"excluded": [
+				{ "id": "out-1", "text": "A much longer line that runs over two or three lines on a phone, to show how the dash stays with the first line of its words" }
+			],
+			"note": "A longer note that runs over two lines, to show how the dashed row holds it under the lists without crowding them."
+		}
+	},
+	"cleared-rows": {
+		"props": {
+			"heading": "What the job covers",
+			"included": [
+				{ "id": "in-1", "text": "One line kept" },
+				{ "id": "in-2", "text": "" },
+				{ "id": "in-3", "text": "Another line kept" }
+			],
+			"excluded": [
+				{ "id": "out-1", "text": "" }
+			]
+		}
+	},
+	"inverse": {
+		"variants": { "tone": "inverse" },
+		"props": {
+			"heading": "What the clean covers",
+			"included": [
+				{ "id": "in-1", "text": "Kitchen surfaces, sink and the outside of appliances" },
+				{ "id": "in-2", "text": "Bathrooms and toilets" },
+				{ "id": "in-3", "text": "Floors vacuumed and mopped" }
+			],
+			"excluded": [
+				{ "id": "out-1", "text": "Inside the oven and fridge, unless you ask" }
+			],
+			"note": "We price by the size of the home and how often we come.",
+			"image": { "assetId": "@media:clearday-kitchen", "alt": "A clean kitchen worktop" }
+		}
+	}
+}

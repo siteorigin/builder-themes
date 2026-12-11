@@ -1,0 +1,396 @@
+{
+	"with-action": {
+		"props": {
+			"eyebrow": "Service areas",
+			"heading": "Four areas, one team",
+			"actionLabel": "Request a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"edgeLinkLabel": "Call (555) 010-0142",
+			"edgeLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		}
+	},
+	"long-list": {
+		"props": {
+			"eyebrow": "Where we work",
+			"heading": "Six areas around Northfield",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Northfield",
+					"note": "Our home town: installations, repairs and servicing.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"base": true
+				},
+				{
+					"id": "area-2",
+					"name": "Elm Park",
+					"note": "Houses and flats on the Elm Park side of town.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"base": false
+				},
+				{
+					"id": "area-3",
+					"name": "Lakeside",
+					"note": "Homes around the lake, including older properties with their own heating quirks.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"base": false
+				},
+				{
+					"id": "area-4",
+					"name": "Hartley",
+					"note": "Hartley village and the farms and cottages around it.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"base": false
+				},
+				{
+					"id": "area-5",
+					"name": "Upper Stonebridge and the Westmere Road",
+					"note": "A long name, to show how a name wraps in the index.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"base": false
+				},
+				{
+					"id": "area-6",
+					"name": "Kingsford",
+					"note": "The estates on the far side of the bypass.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"base": false
+				}
+			],
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "(555) 010-0171",
+					"link": {
+						"type": "tel",
+						"target": "+15550100171"
+					}
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Mon to Fri, 8:00 to 17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-3",
+					"icon": "wrench",
+					"label": "We work on",
+					"value": "Heat pumps, boilers, air conditioning and ventilation",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"lead": "Homes in six areas around Northfield. Find yours below, or ask if you are close to one."
+		}
+	},
+	"one-area": {
+		"props": {
+			"heading": "Where we work",
+			"lead": "One town, and the streets around it.",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Brightwater",
+					"note": "The town centre and the streets around it.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"base": false
+				}
+			],
+			"baseLabel": "",
+			"edgeText": "Tell us where you are. If it is a short way out of town we will usually say yes, and if not we will say so."
+		}
+	},
+	"strip": {
+		"variants": {
+			"layout": "strip",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Where we work",
+			"heading": "Local to Harbour Bay",
+			"lead": "",
+			"facts": [],
+			"edgeHeading": "Just outside?",
+			"edgeText": "Ask: we will say yes or no straight away.",
+			"edgeLinkLabel": "See the service areas",
+			"edgeLink": {
+				"type": "url",
+				"target": "https://example.com/areas"
+			}
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Where we work",
+			"actionLabel": "Request a site visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		}
+	},
+	"twelve-areas": {
+		"props": {
+			"eyebrow": "Where we work",
+			"heading": "Twelve places, one team",
+			"lead": "Find your town or village below. If you are close to one of them, ask.",
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Northfield",
+					"base": true,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-2",
+					"name": "Elm Park",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-3",
+					"name": "Lakeside",
+					"base": false,
+					"note": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-4",
+					"name": "Hartley",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-5",
+					"name": "Kingsford",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-6",
+					"name": "Westmere",
+					"base": false,
+					"note": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-7",
+					"name": "Old Quarry",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-8",
+					"name": "Stonebridge",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-9",
+					"name": "Ashby Cross",
+					"base": false,
+					"note": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-10",
+					"name": "Fenwick",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-11",
+					"name": "Long Lane",
+					"base": false,
+					"note": "Homes and small businesses here.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-12",
+					"name": "Marsh End",
+					"base": false,
+					"note": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"facts": []
+		}
+	},
+	"edge-link-only": {
+		"variants": {
+			"layout": "strip"
+		},
+		"props": {
+			"heading": "Where we work",
+			"lead": "",
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			],
+			"areas": [],
+			"edgeHeading": "",
+			"edgeText": "",
+			"edgeLinkLabel": "See the service areas",
+			"edgeLink": {
+				"type": "url",
+				"target": "https://example.com/areas"
+			},
+			"actionLabel": "Request a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"cleared-rows": {
+		"props": {
+			"eyebrow": "Where we work",
+			"heading": "Where we work",
+			"lead": "Two rows here were cleared in the editor and one area links to its own page.",
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"areas": [
+				{
+					"id": "area-1",
+					"name": "Harbour Bay",
+					"base": true,
+					"note": "The town centre and the harbour front.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/harbour-bay"
+					}
+				},
+				{
+					"id": "area-2",
+					"name": "",
+					"base": false,
+					"note": "A row whose name was cleared.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/x"
+					}
+				},
+				{
+					"id": "area-3",
+					"name": "Millbrook",
+					"base": false,
+					"note": "The older houses along the brook.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

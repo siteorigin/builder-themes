@@ -1,0 +1,598 @@
+{
+	"componentId": "team.grid",
+	"contractVersion": 1,
+	"name": "Practitioners",
+	"description": "The people a client will meet, each a small visit card: a 4:5 portrait, the name and role, a short bio and any credentials the owner supplies, then a tinted foot with what the person sees people for, the days they are in and a named link to them. Up to four to a row (then three, two and one; in a narrow place a small square portrait beside the name), or a profile with the portrait beside the name, the same practical details as a framed panel, then the full biography, for a solo practice or a lead practitioner. Use for the team page or a practitioner's introduction.",
+	"category": "social-proof",
+	"tags": [
+		"team",
+		"practitioners",
+		"people",
+		"staff",
+		"portraits",
+		"about",
+		"profile",
+		"clinicians",
+		"meet the team"
+	],
+	"icon": "users",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "The people you will see",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"focusLabel": {
+			"type": "string",
+			"label": "Focus label",
+			"default": "Sees people for",
+			"description": "The small label over each person's focus, such as Sees people for, Teaches or Ask for them for."
+		},
+		"daysLabel": {
+			"type": "string",
+			"label": "Days label",
+			"default": "Days",
+			"description": "The small label over the days each person is in, such as Days or In the studio."
+		},
+		"people": {
+			"type": "list",
+			"label": "People",
+			"itemLabel": "Person",
+			"fields": {
+				"portrait": {
+					"type": "image",
+					"label": "Portrait",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "A head-and-shoulders photograph, in portrait. Its description names the person (\"Helen Marsh in the treatment room\"), since it is how a screen reader meets them. Without one the card starts with the name, with no empty frame."
+				},
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Name",
+					"sampleDefault": true
+				},
+				"role": {
+					"type": "string",
+					"label": "Role",
+					"default": "Role",
+					"sampleDefault": true
+				},
+				"bio": {
+					"type": "string",
+					"label": "Bio",
+					"default": "A few sentences: how this person works with clients, and what they like about it.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"credentials": {
+					"type": "string",
+					"label": "Credentials",
+					"default": "",
+					"multiline": true,
+					"description": "Optional. Training, registrations or memberships the person actually holds, in the owner’s own words. Left empty it is not shown."
+				},
+				"focus": {
+					"type": "string",
+					"label": "Sees people for",
+					"default": "",
+					"multiline": true,
+					"description": "Optional. What this person sees people for, in plain words: \"Back, neck and long-standing pain\". Left empty it is not shown."
+				},
+				"days": {
+					"type": "string",
+					"label": "Days",
+					"default": "",
+					"description": "Optional. The days this person is usually in, as the owner states them: \"Monday to Thursday, in the clinic\". Left empty it is not shown."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Optional. Where the person's link goes, for example their longer profile or their booking page. With a link label it is shown in the card's foot; without one the person's name is the link."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"description": "Optional. The words of the link, naming where it goes: \"About Helen\" or \"Ask for Helen\". Left empty, the name is the link. With no name, no link is drawn, so a link always says whose it is."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "Alex works one to one, and is happiest when a plan is simple enough to fit into a normal week.",
+					"credentials": "",
+					"focus": "Back, neck and long-standing pain",
+					"days": "Monday to Thursday",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "Sam works with people returning to activity, and likes to explain things with a drawing.",
+					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "Jo looks after bookings and answers the phone, and is the first person you will speak to.",
+					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 16,
+			"min": 1,
+			"titleField": "name",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"people.name",
+		"people.role",
+		"people.bio",
+		"people.focus",
+		"people.days",
+		"people.portrait"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					},
+					"when": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "grid",
+					"tag": "ul",
+					"when": {
+						"$prop": "people"
+					},
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-people",
+							"list": "people",
+							"children": [
+								{
+									"kind": "element",
+									"id": "card",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "name",
+											"tag": "h3",
+											"text": {
+												"$item": "name"
+											},
+											"itemHeading": true,
+											"when": {
+												"$item": "name"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "role",
+											"tag": "p",
+											"text": {
+												"$item": "role"
+											},
+											"when": {
+												"$item": "role"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "bio",
+											"tag": "p",
+											"text": {
+												"$item": "bio"
+											},
+											"when": {
+												"$item": "bio"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "credentials",
+											"tag": "p",
+											"text": {
+												"$item": "credentials"
+											},
+											"when": {
+												"$item": "credentials"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "visit",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-focus",
+													"tag": "div",
+													"when": {
+														"$item": "focus"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-focus-label",
+															"tag": "dt",
+															"text": {
+																"$prop": "focusLabel"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-focus-text",
+															"tag": "dd",
+															"text": {
+																"$item": "focus"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-days",
+													"tag": "div",
+													"when": {
+														"$item": "days"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-days-label",
+															"tag": "dt",
+															"text": {
+																"$prop": "daysLabel"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-days-text",
+															"tag": "dd",
+															"text": {
+																"$item": "days"
+															}
+														}
+													]
+												},
+												{
+													"kind": "link",
+													"id": "md-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "People",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Person",
+			"styleControls": [
+				"gap"
+			],
+			"list": "people"
+		},
+		"portrait": {
+			"nodeId": "portrait",
+			"label": "Portrait",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"objectPosition"
+			],
+			"list": "people"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		},
+		"bio": {
+			"nodeId": "bio",
+			"label": "Bio",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "people"
+		},
+		"credentials": {
+			"nodeId": "credentials",
+			"label": "Credentials",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "people"
+		},
+		"visit": {
+			"nodeId": "visit",
+			"label": "Visit details",
+			"styleControls": [
+				"gap"
+			],
+			"list": "people"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Grid"
+				},
+				"profile": {
+					"label": "Profile: portrait beside the biography"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "The dentists at a family practice",
+			"props": {
+				"heading": "Meet your dentists",
+				"people": [
+					{
+						"name": "Dr Priya Nair",
+						"role": "Dentist",
+						"bio": "Priya enjoys looking after families and is patient with nervous children.",
+						"focus": "Families, and children's first visits",
+						"days": "Monday, Wednesday and Friday"
+					},
+					{
+						"name": "Tom Ellery",
+						"role": "Dental hygienist",
+						"bio": "Tom helps people keep their teeth healthy between check-ups.",
+						"focus": "Cleans, gum care and advice for home",
+						"days": "Tuesday to Saturday"
+					}
+				]
+			}
+		},
+		{
+			"description": "A solo hairdresser introducing herself",
+			"props": {
+				"heading": "Hello, I’m Lena",
+				"people": [
+					{
+						"name": "Lena Vos",
+						"role": "Owner and stylist",
+						"bio": "I have run this small salon for years. Appointments are unhurried, and I only book one client at a time.",
+						"focus": "Curly and textured hair, cuts and colour",
+						"days": "Tuesday to Saturday"
+					}
+				]
+			},
+			"variants": {
+				"layout": "profile"
+			}
+		}
+	]
+}

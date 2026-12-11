@@ -10,7 +10,19 @@
  */
 import type { AuthoredPack } from '@catalogue/pack';
 import { BUNDLED_THEMES } from './bundled';
+import { BARROW_PACK } from './barrow';
+import { BRAMWELL_PACK } from './bramwell';
+import { BROADSHEET_PACK } from './broadsheet';
+import { CRUET_PACK } from './cruet';
 import { FOUNDATION_PACK } from './foundation';
+import { MULLION_PACK } from './mullion';
+import { OCTAVO_PACK } from './octavo';
+import { PAVILION_PACK } from './pavilion';
+import { PURLIN_PACK } from './purlin';
+import { RONDO_PACK } from './rondo';
+import { SOLWAY_PACK } from './solway';
+import { STATOR_PACK } from './stator';
+import { TENURE_PACK } from './tenure';
 import { WAYPOST_PACK } from './waypost';
 
 export { BUNDLED_THEMES, FOUNDATION_PACK };
@@ -23,10 +35,22 @@ export { FOUNDATION_ALT_PACK } from './foundation-alt';
  */
 export const PUBLISHED_THEMES: AuthoredPack[] = [
   FOUNDATION_PACK,
+  BROADSHEET_PACK,
 ];
 
 /** The themes in progress, never published. `npm run new-theme` adds each new one on a line of its own. */
 export const IN_PROGRESS_THEMES: AuthoredPack[] = [
+  OCTAVO_PACK,
+  CRUET_PACK,
+  TENURE_PACK,
+  BRAMWELL_PACK,
+  RONDO_PACK,
+  BARROW_PACK,
+  STATOR_PACK,
+  MULLION_PACK,
+  SOLWAY_PACK,
+  PAVILION_PACK,
+  PURLIN_PACK,
   WAYPOST_PACK,
 ];
 

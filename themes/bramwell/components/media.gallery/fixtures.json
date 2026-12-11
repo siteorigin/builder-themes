@@ -1,0 +1,1022 @@
+{
+	"six": {
+		"props": {
+			"images": [
+				{
+					"id": "img-1",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"caption": "Scoping session at a client's office",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-2",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "A meeting room with a long oak table"
+					},
+					"caption": "The meeting room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-3",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports"
+					},
+					"caption": "A working desk during a review",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-4",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk"
+					},
+					"caption": "The ledger desk",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-5",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A planning table by a window"
+					},
+					"caption": "Planning table",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-6",
+					"image": {
+						"assetId": "@media:consultation-room",
+						"alt": "A small consultation room"
+					},
+					"caption": "Consultation room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"three": {
+		"props": {
+			"eyebrow": "Our offices",
+			"heading": "Where we meet clients",
+			"lead": "",
+			"images": [
+				{
+					"id": "img-1",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"caption": "Scoping session at a client's office",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-2",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "A meeting room with a long oak table"
+					},
+					"caption": "The meeting room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-3",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports"
+					},
+					"caption": "A working desk during a review",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-captions": {
+		"props": {
+			"images": [
+				{
+					"id": "img-1",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-2",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "A meeting room with a long oak table"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-3",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-4",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-5",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A planning table by a window"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-6",
+					"image": {
+						"assetId": "@media:consultation-room",
+						"alt": "A small consultation room"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"links": {
+		"props": {
+			"images": [
+				{
+					"id": "img-1",
+					"image": {
+						"assetId": "@media:inspection-bench",
+						"alt": "A measuring machine"
+					},
+					"caption": "First-off inspection",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/case-1"
+					}
+				},
+				{
+					"id": "img-2",
+					"image": {
+						"assetId": "@media:technical-drawings",
+						"alt": "Technical drawings"
+					},
+					"caption": "Drawings reviewed before quoting",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/case-2"
+					}
+				},
+				{
+					"id": "img-3",
+					"image": {
+						"assetId": "@media:fabrication-bay",
+						"alt": "A fabrication bay"
+					},
+					"caption": "The fabrication bay",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"images": [
+				{
+					"id": "img-1",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"caption": "Scoping session at a client's office",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-2",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "A meeting room with a long oak table"
+					},
+					"caption": "The meeting room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-3",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports"
+					},
+					"caption": "A working desk during a review",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-4",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk"
+					},
+					"caption": "The ledger desk",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-5",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A planning table by a window"
+					},
+					"caption": "Planning table",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-6",
+					"image": {
+						"assetId": "@media:consultation-room",
+						"alt": "A small consultation room"
+					},
+					"caption": "Consultation room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"images": [
+				{
+					"id": "img-1",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"caption": "Scoping session at a client's office",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-2",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "A meeting room with a long oak table"
+					},
+					"caption": "The meeting room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-3",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports"
+					},
+					"caption": "A working desk during a review",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-image": {
+		"props": {
+			"images": [
+				{
+					"id": "img-1",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"caption": "Scoping session at a client's office",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"max-images": {
+		"props": {
+			"eyebrow": "Library",
+			"heading": "Everything in one place",
+			"lead": "Twenty-four pictures, the most this gallery holds.",
+			"images": [
+				{
+					"id": "img-1",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 1",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-2",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 2",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-3",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 3",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-4",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 4",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-5",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 5",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-6",
+					"image": {
+						"assetId": "@media:consultation-room",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 6",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-7",
+					"image": {
+						"assetId": "@media:open-office",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 7",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-8",
+					"image": {
+						"assetId": "@media:home-study",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 8",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-9",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 9",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-10",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 10",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-11",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 11",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-12",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 12",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-13",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 13",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-14",
+					"image": {
+						"assetId": "@media:consultation-room",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 14",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-15",
+					"image": {
+						"assetId": "@media:open-office",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 15",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-16",
+					"image": {
+						"assetId": "@media:home-study",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 16",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-17",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 17",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-18",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 18",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-19",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 19",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-20",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 20",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-21",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 21",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-22",
+					"image": {
+						"assetId": "@media:consultation-room",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 22",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-23",
+					"image": {
+						"assetId": "@media:open-office",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 23",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-24",
+					"image": {
+						"assetId": "@media:home-study",
+						"alt": "A picture"
+					},
+					"caption": "Picture number 24",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-captions": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the intro holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"images": [
+				{
+					"id": "img-1",
+					"image": {
+						"assetId": "@media:open-office",
+						"alt": "Colleagues at desks"
+					},
+					"caption": "A caption that runs to a second and a third line, to show how the plate number holds its column and the words wrap beside it, not under it",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-2",
+					"image": {
+						"assetId": "@media:home-study",
+						"alt": "A study"
+					},
+					"caption": "Short",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-3",
+					"image": {
+						"assetId": "@media:interview-room",
+						"alt": "An interview room"
+					},
+					"caption": "Interview room, ground floor, with seating for four",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"missing-images": {
+		"props": {
+			"images": [
+				{
+					"id": "img-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "No picture chosen yet",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-2",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "A meeting room"
+					},
+					"caption": "A picture",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"images": [
+				{
+					"id": "img-1",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"caption": "Scoping session at a client's office",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-2",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "A meeting room with a long oak table"
+					},
+					"caption": "The meeting room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-3",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports"
+					},
+					"caption": "A working desk during a review",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"settle": {
+		"props": {
+			"imageEntrance": "settle",
+			"images": [
+				{
+					"id": "img-1",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"caption": "Scoping session at a client's office",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-2",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "A meeting room with a long oak table"
+					},
+					"caption": "The meeting room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-3",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports"
+					},
+					"caption": "A working desk during a review",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "事例",
+			"heading": "最近の取り組み",
+			"lead": "お客様の了承を得て、最近の仕事の場面をご紹介します。",
+			"images": [
+				{
+					"id": "img-1",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "打ち合わせ"
+					},
+					"caption": "お客様の事務所での打ち合わせ",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-2",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "会議室"
+					},
+					"caption": "会議室",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-3",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "机"
+					},
+					"caption": "見直しの作業机",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "أعمال مختارة",
+			"heading": "مشاركات حديثة",
+			"lead": "لقطات من أعمال حديثة بموافقة العملاء.",
+			"images": [
+				{
+					"id": "img-1",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "اجتماع"
+					},
+					"caption": "جلسة تحديد النطاق",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-2",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "قاعة"
+					},
+					"caption": "قاعة الاجتماعات",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-3",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "مكتب"
+					},
+					"caption": "مكتب العمل",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

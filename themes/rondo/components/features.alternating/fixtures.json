@@ -1,0 +1,507 @@
+{
+  "photos": {
+    "props": {
+      "items": [
+        {
+          "eyebrow": "Workshop",
+          "title": "Half a day to find the point of view",
+          "text": "We sit down with you and the people who know the business, look at what is already out there and agree what the work has to say. Within the week you get a one-page brief and honest budget guidance.",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and abstract type specimens pinned to a studio wall"
+          },
+          "side": "end",
+          "linkLabel": "What the workshop covers",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/visit"
+          }
+        },
+        {
+          "eyebrow": "Design",
+          "title": "Drafts you can hold and click",
+          "text": "Identity routes on paper, page layouts in the browser, revised with you until they are right. Everything stays yours, whether or not we build the site.",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper layered on a desk"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "Launch",
+          "title": "A site you can run yourself, and a note every Friday",
+          "text": "We build it so you can edit it, then train whoever will look after it. Once work starts, a short note each Friday says what was done and what comes next.",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers for a bicycle repair collective"
+          },
+          "side": "end",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "studio-muted": {
+    "props": {
+      "eyebrow": "Open studio",
+      "heading": "What we make, and when it is ready",
+      "lead": "Everything is drawn and proofed on Market Street, by four designers.",
+      "items": [
+        {
+          "eyebrow": "From 9am",
+          "title": "Drafts pinned to the wall",
+          "text": "Identity sketches and layout drafts go up every morning, so the whole studio sees the work by the time the first coffee is gone.",
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report, newsletter and door plate on a pale timber table"
+          },
+          "side": "end",
+          "linkLabel": "Ask to visit",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/order"
+          }
+        },
+        {
+          "eyebrow": "From 11am",
+          "title": "Reviews and a short lunch break",
+          "text": "Fifteen-minute reviews until they run out, then a walk, a sandwich and a second look at the drafts.",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper on a desk"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "Two weeks’ notice",
+          "title": "Printed launch kits",
+          "text": "Cards, posters and a first press release: tell us the numbers and the paper stock and we will draw it up with you.",
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Folded leaflet, appointment card and entrance sign"
+          },
+          "side": "end",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "After 3pm",
+          "title": "Spare proofs at half price",
+          "text": "Whatever is left from the week, on the shelf by the door.",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Packaging and stationery with a bold geometric mark"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "muted"
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "The studio, Eastgate",
+      "heading": "Everything that happens at the studio between nine in the morning and six at night, every working day of the year",
+      "lead": "Workshops, drafts for every kind of project, client reviews, the print room and the build desk, run by a small team that puts every hour back into the work and the people who commission it.",
+      "items": [
+        {
+          "eyebrow": "Identity projects from a single logo to a full system",
+          "title": "Identity work in small steps with the same designer all project long",
+          "text": "One designer at most, sorted by project rather than size, with a short written note at the end of each phase on what you have now and what comes next.\n\nBook a free thirty-minute intro call first so we can agree who needs to be in the room and what the work has to do.",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Packaging and stationery with a bold geometric mark"
+          },
+          "side": "end",
+          "linkLabel": "See the project timeline and book an intro call",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/lessons"
+          }
+        },
+        {
+          "eyebrow": "Websites",
+          "title": "Design, build and a quiet launch week for anyone who wants the site to run itself",
+          "text": "Page layouts in the browser from week two, a build you can edit yourself from week six, and a launch call on a Thursday with the phones off and nothing else booked. A check-in a month later, and a standing offer to look at anything that breaks.",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and abstract type specimens pinned to a studio wall"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "max": {
+    "props": {
+      "items": [
+        {
+          "eyebrow": "Naming",
+          "title": "Names that are easy to say",
+          "text": "A short list drawn up with the makers of the product, checked for spelling and available domains.",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper layered on a desk"
+          },
+          "side": "end",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "Identity",
+          "title": "A mark that holds at any size",
+          "text": "Drawn at stamp size and at billboard size before anyone is shown it.",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "Packaging",
+          "title": "Boxes that earn their shelf",
+          "text": "Layouts proofed on the real stock, with the printer, before anything is ordered.",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Packaging and stationery with a bold geometric mark"
+          },
+          "side": "end",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "Print",
+          "title": "Reports people open",
+          "text": "Type, grids and paper chosen for the reader, not the catalogue.",
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report, newsletter and door plate on a pale timber table"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "Signs",
+          "title": "A sign, a leaflet and a card",
+          "text": "Small things planned as carefully as whole campaigns.",
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Folded leaflet, appointment card and entrance sign"
+          },
+          "side": "end",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "Websites",
+          "title": "Pages you can edit",
+          "text": "Built in the browser with real words and left in your hands.",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and abstract type specimens pinned to a studio wall"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "sparse": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "items": [
+        {
+          "eyebrow": "",
+          "title": "Free intro call",
+          "text": "",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "side": "end",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "dark": {
+    "props": {
+      "items": [
+        {
+          "eyebrow": "Workshop",
+          "title": "Half a day to find the point of view",
+          "text": "We sit down with you and the people who know the business, look at what is already out there and agree what the work has to say.",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and type specimens on the studio wall"
+          },
+          "side": "end",
+          "linkLabel": "What the workshop covers",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/visit"
+          }
+        },
+        {
+          "eyebrow": "Design",
+          "title": "Drafts you can hold and click",
+          "text": "Identity routes on paper, page layouts in the browser, revised with you until they are right.",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches and colour chips on a desk"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "طريقة عملنا",
+      "heading": "من الورشة الأولى حتى يوم الإطلاق",
+      "lead": "تستغرق معظم المشاريع من ستة إلى عشرة أسابيع من البداية حتى التسليم.",
+      "items": [
+        {
+          "eyebrow": "الورشة",
+          "title": "نصف يوم للعثور على وجهة النظر",
+          "text": "نجلس معك ومع من يعرفون النشاط جيدًا، ونطّلع على ما هو موجود ونتفق على ما يجب أن يقوله العمل. وخلال أسبوع يصلك موجز من صفحة واحدة وتوجيه صريح بشأن الميزانية.",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "ملصقات وعينات خطوط على جدار الاستوديو"
+          },
+          "side": "end",
+          "linkLabel": "ما تشمله الورشة",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/visit"
+          }
+        },
+        {
+          "eyebrow": "التصميم",
+          "title": "مسودات تمسكها بيدك وتنقر عليها",
+          "text": "مسارات الهوية على الورق وتخطيطات الصفحات في المتصفح، نعدّلها معك حتى تصبح كما تريد، وتبقى لك سواء بنينا الموقع أم لا.",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "رسومات أولية وعينات ألوان على مكتب"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "進め方",
+      "heading": "最初のワークショップから、公開の日まで",
+      "lead": "多くのプロジェクトは、キックオフから納品まで六〜十週間です。",
+      "items": [
+        {
+          "eyebrow": "ワークショップ",
+          "title": "半日で、視点を見つける",
+          "text": "お客様と事業をよく知る方々とテーブルを囲み、すでにあるものを見て、仕事が何を語るべきかを決めます。一週間以内に、予算の目安を添えた一枚のブリーフをお送りします。",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "スタジオの壁に貼られたポスターと書体見本"
+          },
+          "side": "end",
+          "linkLabel": "ワークショップの内容",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/visit"
+          }
+        },
+        {
+          "eyebrow": "デザイン",
+          "title": "手に取れて、クリックできる下書き",
+          "text": "ロゴの案は紙で、ページのレイアウトはブラウザで、納得いただけるまで一緒に修正します。サイトの制作を当社が行わなくても、成果物はお客様のものです。",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "机に重ねたスケッチと色見本"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "split-least": {
+    "props": {
+      "items": [
+        {
+          "eyebrow": "Workshop",
+          "title": "Half a day to find the point of view",
+          "text": "We sit down with you and the people who know the business, look at what is already out there and agree what the work has to say. Within the week you get a one-page brief and honest budget guidance.",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and abstract type specimens pinned to a studio wall"
+          },
+          "side": "end",
+          "linkLabel": "What the workshop covers",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/visit"
+          }
+        },
+        {
+          "eyebrow": "Design",
+          "title": "Drafts you can hold and click",
+          "text": "Identity routes on paper, page layouts in the browser, revised with you until they are right. Everything stays yours, whether or not we build the site.",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper layered on a desk"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "Launch",
+          "title": "A site you can run yourself, and a note every Friday",
+          "text": "We build it so you can edit it, then train whoever will look after it. Once work starts, a short note each Friday says what was done and what comes next.",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers for a bicycle repair collective"
+          },
+          "side": "end",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "overrides": {
+      "rows": {
+        "base": {
+          "var:copyShare": 4
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "eyebrow": "The studio, Eastgate",
+      "heading": "Everything that happens at the studio between nine in the morning and six at night, every working day of the year",
+      "lead": "Workshops, drafts for every kind of project, client reviews, the print room and the build desk, run by a small team that puts every hour back into the work and the people who commission it.",
+      "items": [
+        {
+          "eyebrow": "Identity projects from a single logo to a full system",
+          "title": "Identity work in small steps with the same designer all project long",
+          "text": "One designer at most, sorted by project rather than size, with a short written note at the end of each phase on what you have now and what comes next.\n\nBook a free thirty-minute intro call first so we can agree who needs to be in the room and what the work has to do.",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Packaging and stationery with a bold geometric mark"
+          },
+          "side": "end",
+          "linkLabel": "See the project timeline and book an intro call",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/lessons"
+          }
+        },
+        {
+          "eyebrow": "Websites",
+          "title": "Design, build and a quiet launch week for anyone who wants the site to run itself",
+          "text": "Page layouts in the browser from week two, a build you can edit yourself from week six, and a launch call on a Thursday with the phones off and nothing else booked. A check-in a month later, and a standing offer to look at anything that breaks.",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and abstract type specimens pinned to a studio wall"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "overrides": {
+      "rows": {
+        "base": {
+          "var:copyShare": 8
+        }
+      }
+    }
+  }
+}

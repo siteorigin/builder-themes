@@ -1,0 +1,286 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Second card",
+					"description": "A sentence or two about the second card.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Third card",
+					"description": "A sentence or two about the third card.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Fourth card",
+					"description": "A sentence or two about the fourth card.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Fifth card",
+					"description": "A sentence or two about the fifth card.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Sixth card",
+					"description": "A sentence or two about the sixth card.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Seventh card",
+					"description": "A sentence or two about the seventh card.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "Eighth card",
+					"description": "A sentence or two about the eighth card.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			],
+			"featured": {
+				"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+				"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "A text link",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/link"
+				}
+			}
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "First card",
+					"description": "A sentence or two about the first card.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"with-pictures": {
+		"props": {
+			"featured": {
+				"title": "Bathroom renovations",
+				"description": "Plan, strip out, plumb and finish with one tradesperson responsible from first visit to last.",
+				"image": {
+					"assetId": "@media:harbour-bathroom",
+					"alt": "A freshly fitted bathroom"
+				},
+				"linkLabel": "See bathrooms",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/service"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Blocked drains",
+					"description": "Cleared and checked.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Hot water",
+					"description": "Repair or replacement.",
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Leak repair",
+					"description": "Found and fixed at the source.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Kitchens",
+					"description": "Sinks, taps and waste.",
+					"image": {
+						"assetId": "@media:harbour-kitchen",
+						"alt": "A kitchen sink with a mixer tap"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"with-pictures-featured-end": {
+		"props": {
+			"featured": {
+				"title": "Bathroom renovations",
+				"description": "Plan, strip out, plumb and finish.",
+				"image": {
+					"assetId": "@media:harbour-bathroom",
+					"alt": "A freshly fitted bathroom"
+				},
+				"linkLabel": "See bathrooms",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/service"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Blocked drains",
+					"description": "Cleared and checked.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Hot water",
+					"description": "Repair or replacement.",
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured-end"
+		}
+	}
+}

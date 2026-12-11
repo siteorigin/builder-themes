@@ -1,0 +1,128 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"price": "Set a fee",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"tags": "First badge, Second badge, A longer third badge, 45 min"
+				},
+				{
+					"id": "item-2",
+					"category": "Sessions",
+					"name": "Full term",
+					"price": "From a set fee",
+					"description": "What it covers and who it is for.",
+					"tags": "Online"
+				},
+				{
+					"id": "item-3",
+					"category": "Sessions",
+					"name": "Taster visit",
+					"price": "Set a fee",
+					"description": "What it covers and who it is for.",
+					"tags": ""
+				},
+				{
+					"id": "item-4",
+					"category": "A category with a much longer name than the others",
+					"name": "Group booking",
+					"price": "Ask us",
+					"description": "What it covers and who it is for.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-5",
+					"category": "A category with a much longer name than the others",
+					"name": "Family morning",
+					"price": "",
+					"description": "What it covers and who it is for.",
+					"tags": ""
+				},
+				{
+					"id": "item-6",
+					"category": "first group ",
+					"name": "Hall hire",
+					"price": "Set a fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-7",
+					"category": "Third group",
+					"name": "Seventh item",
+					"price": "Set a fee",
+					"description": "A sentence or two about the seventh item.",
+					"tags": ""
+				},
+				{
+					"id": "item-8",
+					"category": "Third group",
+					"name": "Eighth item",
+					"price": "Set a fee",
+					"description": "A sentence or two about the eighth item.",
+					"tags": "Online, 45 min"
+				}
+			]
+		}
+	},
+	"without-categories": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "Single session",
+					"price": "Set a fee",
+					"description": "What it covers and who it is for.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-2",
+					"category": "",
+					"name": "Full term",
+					"price": "Set a fee",
+					"description": "What it covers and who it is for.",
+					"tags": ""
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "Taster visit",
+					"price": "Ask us",
+					"description": "What it covers and who it is for.",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Sessions",
+					"name": "Single session",
+					"price": "Set a fee",
+					"description": "What it covers and who it is for.",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	}
+}

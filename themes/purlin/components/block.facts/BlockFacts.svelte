@@ -1,0 +1,148 @@
+<script>
+	/**
+	 * Key facts: a heading, then a description list of labels and their values, a value linking somewhere when it
+	 * has a link and showing a dash when it is empty. Its layout puts the labels beside the values, above them, or sets
+	 * the pairs in a grid, and it has nothing around it for the column, slot or design it is placed in.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		heading = 'Key facts',
+		headingLevel = 'h3',
+		items,
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	/** A published sheet shows only rows with a value: a value cleared in the editor leaves no label over nothing. */
+	const shown = $derived(so_text ? (items ?? []) : (items ?? []).filter((item) => has(item.value)));
+</script>
+
+<!-- A published sheet with no row to show is left out: no heading or frame over nothing. -->
+{#if has(shown) || so_text}
+<div class={['facts', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	{#if has(heading)}
+		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
+	{/if}
+	{#if has(shown)}
+		<dl class="facts__list">
+			{#each shown as item (item.id)}
+				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
+					<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+					<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
+					     reads as written, while an Arabic date still reads right to left. -->
+					<dd class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
+						{#if !has(item.value)}
+							—
+						{:else if has(item.link)}
+							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto">{item.value}</SoLink>
+						{:else}
+							<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{item.value}</span>
+						{/if}
+					</dd>
+				</div>
+			{/each}
+		</dl>
+	{/if}
+</div>
+{/if}
+
+<style>
+	/*
+	 * Purlin's facts: labelled rows, the way a job sheet reads. A hairline over each row, the label small and muted at
+	 * the start, the value plain and a little heavier beside it (or under it, or in a grid of pairs). The card tone is
+	 * white with a hairline edge; nothing here claims a licence or a number the owner did not write.
+	 */
+	:where(.facts--tone-default) { background-color: var(--so-color-surface); color: var(--so-color-text); }
+	:where(.facts--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.facts--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+
+	.facts { --facts-rule: var(--so-color-border); display: grid; align-content: start; gap: var(--so-space-sm); min-width: 0; padding: var(--so-space-lg); border-radius: var(--so-radius-md); }
+	.facts--tone-default { border: 1px solid var(--so-color-border); }
+	/*
+	 * Placed straight on a page, the facts are a full-width strip: the ground runs edge to edge and the rows line up with
+	 * the page's container. Inside a column or a section's content they are the plain boxed list above.
+	 */
+	.facts {
+		padding-block: var(--so-space-xl);
+		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
+		border-radius: 0;
+		border-inline: 0;
+	}
+	.facts:where(:global(.split__primary > *, .split__secondary > *, .section__container > *)) {
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		border-inline: 1px solid var(--so-color-border);
+	}
+	.facts--tone-muted:where(:global(.split__primary > *, .split__secondary > *, .section__container > *)), .facts--tone-inverse:where(:global(.split__primary > *, .split__secondary > *, .section__container > *)) { border-inline-color: transparent; }
+	.facts--tone-inverse { --facts-rule: color-mix(in srgb, currentColor 24%, transparent); }
+	/* The heading is set as Purlin's eyebrow (an amber square, then small capitals), the one marker grammar the
+	 * theme uses for a label over content, so a facts strip under a hero does not read as a second kind of heading. */
+	.facts__heading {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:where(.facts--tone-inverse) .facts__heading { color: var(--so-color-accent); }
+	.facts__heading::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-color-accent); }
+	.facts__list { display: grid; margin: 0; min-width: 0; }
+	.facts__row {
+		display: grid;
+		grid-template-columns: minmax(5.5rem, 12rem) minmax(0, 1fr);
+		align-items: baseline;
+		gap: var(--so-space-2xs) var(--so-space-md);
+		padding-block: var(--so-space-sm);
+		border-block-start: 1px solid var(--facts-rule);
+	}
+	.facts__label {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-color-muted);
+		overflow-wrap: anywhere;
+	}
+	:where(.facts--tone-inverse) .facts__label { color: color-mix(in srgb, currentColor 78%, transparent); }
+	.facts__value { margin: 0; min-width: 0; font-weight: var(--so-text-h3-weight); line-height: var(--so-text-body-line-height); overflow-wrap: anywhere; }
+
+	/* A linked value is a full-height tap target without adding to the row. */
+	:where(.facts__value) :global(a) { display: inline-block; padding-block: var(--so-space-sm); margin-block: calc(-1 * var(--so-space-sm)); }
+
+	/* Labels above values: each row is a short stack. */
+	:where(.facts--layout-stacked) .facts__row { grid-template-columns: minmax(0, 1fr); }
+	/* A grid of pairs: ruled cells of label over value, as many across as the width holds. */
+	:where(.facts--layout-grid) .facts__list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); column-gap: var(--so-space-lg); }
+	:where(.facts--layout-grid) .facts__row { grid-template-columns: minmax(0, 1fr); align-content: start; }
+	/* Four pairs go two by two until all four fit on one line, never three over one. */
+	.facts:where(.facts--layout-grid) { container-type: inline-size; }
+	:where(.facts--layout-grid) .facts__list:where(:has(> :nth-child(4):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	@container (max-width: 27.5rem) {
+		:where(.facts--layout-grid) .facts__list:where(:has(> :nth-child(4):last-child)) { grid-template-columns: minmax(0, 1fr); }
+	}
+	@container (min-width: 56rem) {
+		:where(.facts--layout-grid) .facts__list:where(:has(> :nth-child(4):last-child)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	}
+	@media (max-width: 479.98px) {
+		/* A strip keeps the page's gutter; a boxed list tightens its own padding. */
+		.facts { padding-block: var(--so-space-lg); }
+		.facts:where(:global(.split__primary > *, .split__secondary > *, .section__container > *)) { padding: var(--so-space-md); }
+		.facts__row { grid-template-columns: minmax(0, 1fr); }
+	}
+</style>

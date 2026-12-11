@@ -1,0 +1,306 @@
+{
+	"three-figures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "60",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": "Time to talk, assess and plan."
+				},
+				{
+					"id": "item-2",
+					"value": "45",
+					"unit": "minutes",
+					"label": "Follow-up sessions",
+					"context": ""
+				},
+				{
+					"id": "item-3",
+					"value": "24",
+					"unit": "hours",
+					"label": "Notice to change a booking",
+					"context": "So someone else can have the time."
+				}
+			]
+		}
+	},
+	"four-figures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "60",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": ""
+				},
+				{
+					"id": "item-2",
+					"value": "45",
+					"unit": "minutes",
+					"label": "Follow-up",
+					"context": ""
+				},
+				{
+					"id": "item-3",
+					"value": "24",
+					"unit": "hours",
+					"label": "Notice to change",
+					"context": ""
+				},
+				{
+					"id": "item-4",
+					"value": "7",
+					"unit": "days",
+					"label": "A week we are open",
+					"context": ""
+				}
+			]
+		}
+	},
+	"three-columns": {
+		"variants": {
+			"layout": "three-columns"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "60",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": ""
+				},
+				{
+					"id": "item-2",
+					"value": "45",
+					"unit": "minutes",
+					"label": "Follow-up",
+					"context": ""
+				},
+				{
+					"id": "item-3",
+					"value": "24",
+					"unit": "hours",
+					"label": "Notice to change",
+					"context": ""
+				},
+				{
+					"id": "item-4",
+					"value": "2",
+					"unit": "rooms",
+					"label": "Treatment rooms",
+					"context": ""
+				},
+				{
+					"id": "item-5",
+					"value": "1",
+					"unit": "step",
+					"label": "To the door, with no stairs",
+					"context": ""
+				}
+			]
+		}
+	},
+	"beside-heading": {
+		"variants": {
+			"layout": "split"
+		},
+		"props": {
+			"lead": "Things people ask us before they book.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "60",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": "Time to talk, assess and plan."
+				},
+				{
+					"id": "item-2",
+					"value": "45",
+					"unit": "minutes",
+					"label": "Follow-up sessions",
+					"context": ""
+				},
+				{
+					"id": "item-3",
+					"value": "24",
+					"unit": "hours",
+					"label": "Notice to change a booking",
+					"context": ""
+				},
+				{
+					"id": "item-4",
+					"value": "3",
+					"unit": "rooms",
+					"label": "Treatment rooms",
+					"context": ""
+				}
+			]
+		}
+	},
+	"no-units-no-context": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "60",
+					"unit": "",
+					"label": "Minutes for a first appointment",
+					"context": ""
+				},
+				{
+					"id": "item-2",
+					"value": "45",
+					"unit": "",
+					"label": "Minutes for a follow-up",
+					"context": ""
+				}
+			]
+		}
+	},
+	"one-figure": {
+		"props": {
+			"note": "",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "60",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": ""
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A long heading that introduces the figures and says what they are for, to see how it wraps",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1,250",
+					"unit": "square metres of garden",
+					"label": "A label that runs to a long phrase for the figure beside it",
+					"context": "A longer line of context that runs to several sentences, to see how it wraps under the figure in a narrow column on a phone."
+				},
+				{
+					"id": "item-2",
+					"value": "60",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": ""
+				},
+				{
+					"id": "item-3",
+					"value": "24",
+					"unit": "hours",
+					"label": "Notice",
+					"context": ""
+				}
+			]
+		}
+	},
+	"on-soft-ground": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "60",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": ""
+				},
+				{
+					"id": "item-2",
+					"value": "45",
+					"unit": "minutes",
+					"label": "Follow-up",
+					"context": ""
+				},
+				{
+					"id": "item-3",
+					"value": "24",
+					"unit": "hours",
+					"label": "Notice",
+					"context": ""
+				}
+			]
+		}
+	},
+	"on-dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "60",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": "Time to talk."
+				},
+				{
+					"id": "item-2",
+					"value": "45",
+					"unit": "minutes",
+					"label": "Follow-up",
+					"context": ""
+				},
+				{
+					"id": "item-3",
+					"value": "24",
+					"unit": "hours",
+					"label": "Notice",
+					"context": ""
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "التفاصيل العملية",
+			"note": "أرقام توضيحية: استبدلها بأرقامك.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "٦٠",
+					"unit": "دقيقة",
+					"label": "الموعد الأول",
+					"context": "وقت للحديث والتقييم."
+				},
+				{
+					"id": "item-2",
+					"value": "٤٥",
+					"unit": "دقيقة",
+					"label": "جلسات المتابعة",
+					"context": ""
+				},
+				{
+					"id": "item-3",
+					"value": "٢٤",
+					"unit": "ساعة",
+					"label": "إشعار التغيير",
+					"context": ""
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"items": []
+		}
+	}
+}

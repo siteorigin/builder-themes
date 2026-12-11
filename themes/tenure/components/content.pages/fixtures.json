@@ -1,0 +1,425 @@
+{
+	"services": {
+		"props": {
+			"eyebrow": "What we advise on",
+			"heading": "Services",
+			"lead": "Each service begins with a conversation about your family and what you want the money to do.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					},
+					"title": "Retirement planning",
+					"description": "When you can stop work, what income you will have, and how to make it last.",
+					"image": {
+						"assetId": "@media:garden-bench",
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/investments"
+					},
+					"title": "Investment management",
+					"description": "A portfolio built around your plan, reviewed with you once a year.",
+					"image": {
+						"assetId": "@media:harbour-dawn",
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/estate"
+					},
+					"title": "Estate and inheritance planning",
+					"description": "Wills, trusts and gifts arranged so what you have built passes on as you intend.",
+					"image": {
+						"assetId": "@media:family-porch",
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/protection"
+					},
+					"title": "Protection",
+					"description": "Life, income and illness cover sized to what your family would actually need.",
+					"image": {
+						"assetId": "@media:morning-street",
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/business-owners"
+					},
+					"title": "Business owners",
+					"description": "Extracting profit, planning a sale, and keeping the business and the family plan in step.",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"two-columns": {
+		"props": {
+			"heading": "About the firm",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					},
+					"title": "How we work",
+					"description": "What happens at a first conversation, and what we do before the second.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"title": "How we are paid",
+					"description": "A fixed fee for the plan, then a yearly fee you agree before we start.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/people"
+					},
+					"title": "Our advisers",
+					"description": "The planners and support team you would meet.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					},
+					"title": "Retirement planning",
+					"description": "When you can stop work, and how to make your income last.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/estate"
+					},
+					"title": "Estate planning",
+					"description": "Wills, trusts and gifts, arranged with your solicitor.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/disclosures"
+					},
+					"title": "Important information",
+					"description": "Our registration, complaints procedure and privacy notice.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns",
+			"tone": "muted"
+		}
+	},
+	"categories": {
+		"props": {
+			"heading": "Find your way around",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					},
+					"title": "How we work",
+					"description": "What happens at a first conversation, and what we do before the second.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "About us"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"title": "How we are paid",
+					"description": "A fixed fee for the plan, then a yearly fee you agree before we start.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "About us"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/people"
+					},
+					"title": "Our advisers",
+					"description": "The planners and support team you would meet.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "About us"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					},
+					"title": "Retirement planning",
+					"description": "When you can stop work, and how to make your income last.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Services"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/estate"
+					},
+					"title": "Estate planning",
+					"description": "Wills, trusts and gifts, arranged with your solicitor.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Services"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/disclosures"
+					},
+					"title": "Important information",
+					"description": "Our registration, complaints procedure and privacy notice.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Regulatory"
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/first-page"
+					},
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/second-page"
+					},
+					"title": "Second page",
+					"description": "A sentence or two about the second page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/third-page"
+					},
+					"title": "Third page",
+					"description": "A sentence or two about the third page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fourth-page"
+					},
+					"title": "Fourth page",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fifth-page"
+					},
+					"title": "Fifth page",
+					"description": "A sentence or two about the fifth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/sixth-page"
+					},
+					"title": "Sixth page",
+					"description": "A sentence or two about the sixth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"heading": "Start here",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					},
+					"title": "How we work",
+					"description": "What happens at a first conversation, and what we do before the second.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "A heading for this section",
+			"items": []
+		}
+	},
+	"doors": {
+		"props": {
+			"heading": "What brings you here?",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"title": "I want to plan ahead",
+					"description": "Wills, lasting powers of attorney and trusts, written so the people you leave know what you wanted.",
+					"image": {
+						"assetId": "@media:family-porch",
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/after-a-death"
+					},
+					"title": "Someone has died",
+					"description": "What needs doing in the first days, what can wait, and how we can help the executors.",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns"
+		}
+	}
+}

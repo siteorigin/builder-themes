@@ -1,0 +1,49 @@
+{
+  "work-index": {
+    "props": {
+      "eyebrow": "Selected work",
+      "heading": "Identities and sites we would sign again",
+      "lead": "Each project has a short write-up: the problem, what we tried, what shipped."
+    },
+    "variants": {
+      "tone": "default"
+    }
+  },
+  "heading-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Contact",
+      "lead": ""
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Frequently asked questions about working with a small brand and web studio on a fixed fee",
+      "heading": "Everything you need to know before you send us a brief, a budget and a rough deadline for the whole project",
+      "lead": "Most of what people ask us before they commission a brand or a website is answered below: how long it takes, what it costs, who does the work, what you need to supply and what happens after launch. If your question is not here, write to us."
+    }
+  },
+  "unbroken": {
+    "props": {
+      "eyebrow": "studio.example/journal/2026/brand-guidelines-that-people-actually-open",
+      "heading": "Pneumonoultramicroscopicsilicovolcanoconiosis-style-guidelines",
+      "lead": "Read brand-guidelines-that-people-actually-open-and-use-every-day-2026.pdf before the kickoff call."
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "عن الاستوديو",
+      "heading": "ثلاثة مصممين وطاولة واحدة وبلا تسليمات بين الأيدي",
+      "lead": "من نحن، وكيف يسير المشروع، وما نحتاجه منك، بكلمات واضحة."
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "スタジオについて",
+      "heading": "3人のデザイナー、1つのテーブル、引き継ぎなし",
+      "lead": "私たちについて、プロジェクトの進め方、お願いしたいことを、平易な言葉でお伝えします。"
+    }
+  }
+}

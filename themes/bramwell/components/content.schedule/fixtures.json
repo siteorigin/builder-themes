@@ -1,0 +1,534 @@
+{
+	"two-days": {
+		"props": {
+			"eyebrow": "Programme",
+			"heading": "Two days in March",
+			"lead": "Both days run from half past nine.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Friday",
+					"time": "9:30",
+					"title": "Registration and coffee",
+					"details": "",
+					"place": "Foyer"
+				},
+				{
+					"id": "item-2",
+					"day": "Friday",
+					"time": "10:00–10:30",
+					"title": "Welcome",
+					"details": "Housekeeping and the day ahead.",
+					"place": "Main hall"
+				},
+				{
+					"id": "item-3",
+					"day": "Friday",
+					"time": "10:30–12:00",
+					"title": "Workshops",
+					"details": "Choose one when you register. Each runs for ninety minutes.",
+					"place": "Rooms 1 to 3"
+				},
+				{
+					"id": "item-4",
+					"day": "Friday",
+					"time": "12:00–13:00",
+					"title": "Lunch",
+					"details": "",
+					"place": "Courtyard"
+				},
+				{
+					"id": "item-5",
+					"day": "Saturday",
+					"time": "9:30",
+					"title": "Open sessions",
+					"details": "Short talks from members.",
+					"place": "Main hall"
+				},
+				{
+					"id": "item-6",
+					"day": "Saturday",
+					"time": "11:00",
+					"title": "Panel: running events on a small budget",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "item-7",
+					"day": "Saturday",
+					"time": "15:00",
+					"title": "Close",
+					"details": "",
+					"place": ""
+				}
+			],
+			"actionLabel": "Register",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/register"
+			}
+		}
+	},
+	"no-places": {
+		"props": {
+			"eyebrow": "Interview day",
+			"heading": "Thursday at Bridgefield",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"time": "10:00",
+					"title": "Welcome and introductions",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-2",
+					"day": "",
+					"time": "10:30–11:30",
+					"title": "Panel interview",
+					"details": "Three people from the hiring team.",
+					"place": ""
+				},
+				{
+					"id": "item-3",
+					"day": "",
+					"time": "12:00",
+					"title": "Lunch with the team",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-4",
+					"day": "",
+					"time": "13:00–13:45",
+					"title": "Feedback conversation",
+					"details": "",
+					"place": ""
+				}
+			]
+		}
+	},
+	"no-days": {
+		"props": {
+			"day": "",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"time": "9:00",
+					"title": "Site visit",
+					"details": "Meet at the main gate.",
+					"place": "Gate 2"
+				},
+				{
+					"id": "item-2",
+					"day": "",
+					"time": "11:00",
+					"title": "Review of drawings",
+					"details": "",
+					"place": "Meeting room"
+				},
+				{
+					"id": "item-3",
+					"day": "",
+					"time": "12:30",
+					"title": "Summary and next steps",
+					"details": "",
+					"place": ""
+				}
+			]
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"actionLabel": "Book a place",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		}
+	},
+	"one-item": {
+		"props": {
+			"heading": "Opening hours",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"time": "Mon to Fri 8:00–17:30",
+					"title": "Front desk and phone lines",
+					"details": "",
+					"place": ""
+				}
+			]
+		}
+	},
+	"max-items": {
+		"props": {
+			"eyebrow": "Programme",
+			"heading": "A full day",
+			"lead": "Sixteen sessions between half past eight and half past five.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Morning",
+					"time": "9:00",
+					"title": "Session number 1",
+					"details": "A sentence on what this session covers.",
+					"place": "Room 2"
+				},
+				{
+					"id": "item-2",
+					"day": "Morning",
+					"time": "9:30",
+					"title": "Session number 2",
+					"details": "",
+					"place": "Room 3"
+				},
+				{
+					"id": "item-3",
+					"day": "Morning",
+					"time": "10:00",
+					"title": "Session number 3",
+					"details": "A sentence on what this session covers.",
+					"place": "Room 4"
+				},
+				{
+					"id": "item-4",
+					"day": "Morning",
+					"time": "10:30",
+					"title": "Session number 4",
+					"details": "",
+					"place": "Room 1"
+				},
+				{
+					"id": "item-5",
+					"day": "Morning",
+					"time": "11:00",
+					"title": "Session number 5",
+					"details": "A sentence on what this session covers.",
+					"place": "Room 2"
+				},
+				{
+					"id": "item-6",
+					"day": "Morning",
+					"time": "11:30",
+					"title": "Session number 6",
+					"details": "",
+					"place": "Room 3"
+				},
+				{
+					"id": "item-7",
+					"day": "Morning",
+					"time": "12:00",
+					"title": "Session number 7",
+					"details": "A sentence on what this session covers.",
+					"place": "Room 4"
+				},
+				{
+					"id": "item-8",
+					"day": "Afternoon",
+					"time": "12:30",
+					"title": "Session number 8",
+					"details": "",
+					"place": "Room 1"
+				},
+				{
+					"id": "item-9",
+					"day": "Afternoon",
+					"time": "13:00",
+					"title": "Session number 9",
+					"details": "A sentence on what this session covers.",
+					"place": "Room 2"
+				},
+				{
+					"id": "item-10",
+					"day": "Afternoon",
+					"time": "13:30",
+					"title": "Session number 10",
+					"details": "",
+					"place": "Room 3"
+				},
+				{
+					"id": "item-11",
+					"day": "Afternoon",
+					"time": "14:00",
+					"title": "Session number 11",
+					"details": "A sentence on what this session covers.",
+					"place": "Room 4"
+				},
+				{
+					"id": "item-12",
+					"day": "Afternoon",
+					"time": "14:30",
+					"title": "Session number 12",
+					"details": "",
+					"place": "Room 1"
+				},
+				{
+					"id": "item-13",
+					"day": "Afternoon",
+					"time": "15:00",
+					"title": "Session number 13",
+					"details": "A sentence on what this session covers.",
+					"place": "Room 2"
+				},
+				{
+					"id": "item-14",
+					"day": "Afternoon",
+					"time": "15:30",
+					"title": "Session number 14",
+					"details": "",
+					"place": "Room 3"
+				},
+				{
+					"id": "item-15",
+					"day": "Afternoon",
+					"time": "16:00",
+					"title": "Session number 15",
+					"details": "A sentence on what this session covers.",
+					"place": "Room 4"
+				},
+				{
+					"id": "item-16",
+					"day": "Afternoon",
+					"time": "16:30",
+					"title": "Session number 16",
+					"details": "",
+					"place": "Room 1"
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A longer eyebrow that wraps",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the rail holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "A long day name that wraps",
+					"time": "10:30–11:15",
+					"title": "A much longer session title that runs over two or three lines on a phone, to show how the row holds it",
+					"details": "A longer description that runs to three or four sentences, to show how the row holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"place": "The Alexandra Room, second floor, east wing"
+				},
+				{
+					"id": "item-2",
+					"day": "",
+					"time": "Evening",
+					"title": "Short",
+					"details": "",
+					"place": ""
+				}
+			]
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Friday",
+					"time": "9:30",
+					"title": "Registration and coffee",
+					"details": "",
+					"place": "Foyer"
+				},
+				{
+					"id": "item-2",
+					"day": "Friday",
+					"time": "10:00–10:30",
+					"title": "Welcome",
+					"details": "Housekeeping and the day ahead.",
+					"place": "Main hall"
+				},
+				{
+					"id": "item-3",
+					"day": "Friday",
+					"time": "10:30–12:00",
+					"title": "Workshops",
+					"details": "Choose one when you register. Each runs for ninety minutes.",
+					"place": "Rooms 1 to 3"
+				},
+				{
+					"id": "item-4",
+					"day": "Friday",
+					"time": "12:00–13:00",
+					"title": "Lunch",
+					"details": "",
+					"place": "Courtyard"
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Friday",
+					"time": "9:30",
+					"title": "Registration and coffee",
+					"details": "",
+					"place": "Foyer"
+				},
+				{
+					"id": "item-2",
+					"day": "Friday",
+					"time": "10:00–10:30",
+					"title": "Welcome",
+					"details": "Housekeeping and the day ahead.",
+					"place": "Main hall"
+				},
+				{
+					"id": "item-3",
+					"day": "Friday",
+					"time": "10:30–12:00",
+					"title": "Workshops",
+					"details": "Choose one when you register. Each runs for ninety minutes.",
+					"place": "Rooms 1 to 3"
+				},
+				{
+					"id": "item-4",
+					"day": "Friday",
+					"time": "12:00–13:00",
+					"title": "Lunch",
+					"details": "",
+					"place": "Courtyard"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"items": []
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "ワークショップ",
+			"heading": "計画の一日",
+			"lead": "経営者とマネージャーのための一日です。",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "午前",
+					"time": "9:30",
+					"title": "受付",
+					"details": "",
+					"place": "会議室"
+				},
+				{
+					"id": "item-2",
+					"day": "午前",
+					"time": "10:00–11:15",
+					"title": "事業の現状",
+					"details": "それぞれが、うまくいっていることと課題を話します。",
+					"place": ""
+				},
+				{
+					"id": "item-3",
+					"day": "午後",
+					"time": "13:30–15:00",
+					"title": "担当者と次の一歩",
+					"details": "各優先事項に担当者と期日を決めます。",
+					"place": ""
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "ورشة عمل",
+			"heading": "يوم للتخطيط",
+			"lead": "يوم واحد لأصحاب الأعمال ومديريهم.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "الصباح",
+					"time": "9:30",
+					"title": "الوصول والقهوة",
+					"details": "",
+					"place": "قاعة الاجتماعات"
+				},
+				{
+					"id": "item-2",
+					"day": "الصباح",
+					"time": "10:00–11:15",
+					"title": "أين يقف العمل الآن",
+					"details": "يصف كل شخص ما ينجح وما لا ينجح.",
+					"place": ""
+				},
+				{
+					"id": "item-3",
+					"day": "بعد الظهر",
+					"time": "13:30–15:00",
+					"title": "المسؤولون والخطوات التالية",
+					"details": "",
+					"place": ""
+				}
+			]
+		}
+	},
+	"rail-wide": {
+		"overrides": {
+			"container": {
+				"base": {
+					"var:railShare": 6
+				}
+			}
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Friday",
+					"time": "9:30",
+					"title": "Registration and coffee",
+					"details": "",
+					"place": "Foyer"
+				},
+				{
+					"id": "item-2",
+					"day": "Friday",
+					"time": "10:00–10:30",
+					"title": "Welcome",
+					"details": "Housekeeping and the day ahead.",
+					"place": "Main hall"
+				},
+				{
+					"id": "item-3",
+					"day": "Friday",
+					"time": "10:30–12:00",
+					"title": "Workshops",
+					"details": "Choose one when you register. Each runs for ninety minutes.",
+					"place": "Rooms 1 to 3"
+				},
+				{
+					"id": "item-4",
+					"day": "Friday",
+					"time": "12:00–13:00",
+					"title": "Lunch",
+					"details": "",
+					"place": "Courtyard"
+				}
+			]
+		}
+	}
+}
