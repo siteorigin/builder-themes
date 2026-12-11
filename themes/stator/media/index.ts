@@ -1,7 +1,8 @@
 /**
  * Stator's sample pictures: original, fictional interface screens in the public domain (see NOTICE.md), shown by its site
  * kits, layouts and patterns through `sampleImage('<id>')`. They show invented products only. Taskline's thirteen screens
- * are drawn from one set of sample data by `screens/render.ts`; the others are AI-generated. The build makes each into
+ * are drawn from one set of sample data by `screens/render.ts`, and Draftwise's nine by `screens/draftwise.ts` from the
+ * documents its kit prints as text; the others are AI-generated. The build makes each into
  * `media/<id>.webp`.
  */
 import { fileURLToPath } from 'node:url';
@@ -26,9 +27,15 @@ export const STATOR_MEDIA: PackMediaSource[] = [
   picture('taskline-timeline-tab', 'taskline-timeline-tab.jpg', 'Taskline timeline, compact', 'A sample timeline across two weeks: Homepage hero design moved two days later, its old dates outlined, and Build pricing page, which waits on it, moved with it; Set up analytics waits on Draft homepage copy'),
   picture('taskline-review-tab', 'taskline-review-tab.jpg', 'Taskline review, compact', 'A sample review queue: Homepage hero design from Lena Ortiz, needing review, with a note and Approve and Request changes buttons, then Pricing page copy from Priya Nair'),
   picture('taskline-weekly-tab', 'taskline-weekly-tab.jpg', 'Taskline weekly summary, compact', 'A sample weekly summary: 8 tasks finished, 6 under way and 1 blocked, each project with its finished, under way and blocked tasks, and the two tasks carried over'),
-  picture('draftwise-hero', 'draftwise-hero.jpg', 'Draftwise brief and draft', 'A fictional drafting app with a brief on the left and a structured first draft on the right'),
-  picture('draftwise-templates', 'draftwise-templates.jpg', 'Draftwise templates', 'A grid of six document templates, such as project update and meeting follow-up'),
-  picture('draftwise-review', 'draftwise-review.jpg', 'Draftwise review', 'A draft being edited, with a suggestion on one sentence and a review checklist at the side'),
+  picture('draftwise-hero', 'draftwise-hero.jpg', 'Draftwise brief and first draft', 'A sample drafting app: a brief for the website relaunch team with three key points, the first draft written from it, and a review checklist saying the dates and names match the brief and one line, reply to this email by Wednesday, is not in it and waits for a decision'),
+  picture('draftwise-brief', 'draftwise-brief.jpg', 'Draftwise brief', 'A sample brief for a meeting follow-up, with its audience, goal, tone and three key points, beside the three sections the draft will have: What was decided, Who owns what and What to do next'),
+  picture('draftwise-draft', 'draftwise-draft.jpg', 'Draftwise first draft', 'A sample first draft, Follow-up: website relaunch planning, each paragraph under the section it fills, with the brief it came from beside it'),
+  picture('draftwise-review', 'draftwise-review.jpg', 'Draftwise review', 'A sample draft under review: the line reply to this email by Wednesday is marked as not in the brief, with Keep and Take out under it; beside it the checklist, dates and names confirmed, one item waiting, and Mark as reviewed not yet available'),
+  picture('draftwise-templates', 'draftwise-templates.jpg', 'Draftwise templates', 'A sample template picker with four templates and the sections each draft has: Meeting follow-up (chosen), Project update, Policy summary and Customer email, and a button to write the brief next'),
+  picture('draftwise-followup', 'draftwise-followup.jpg', 'Draftwise meeting follow-up', 'A sample first draft, Follow-up: website relaunch planning, with the checklist noting one line that is not in the brief'),
+  picture('draftwise-update', 'draftwise-update.jpg', 'Draftwise project update', 'A sample first draft, Website relaunch: week of 3 March, in three sections, Summary, Done and Next, with a check still to make'),
+  picture('draftwise-policy', 'draftwise-policy.jpg', 'Draftwise policy summary', 'A sample first draft, Remote work: what is changing, in two short paragraphs, with a check that nothing in the policy was left out'),
+  picture('draftwise-email', 'draftwise-email.jpg', 'Draftwise customer email', 'A sample first draft, About your order, saying the warehouse expects it by Friday, with the line we will arrange another day flagged as not in the brief'),
   picture('trailnote-screens', 'trailnote-screens.jpg', 'Trailnote screens', 'Three screens of a fictional outdoor notes app side by side: a walk on the map, a note being written and the offline maps list'),
   picture('trailnote-map', 'trailnote-map.jpg', 'Trailnote map', 'A fictional outdoor notes app showing a walking route on a map, with three notes listed below'),
   picture('trailnote-note', 'trailnote-note.jpg', 'Trailnote note', 'A note being written in the app, with a photo, tags and a location'),

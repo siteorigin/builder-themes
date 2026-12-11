@@ -609,9 +609,13 @@
 			color: inherit;
 		}
 	}
+	/* The current page: the link in full ink, underlined in the brand colour (a selected state), so it does not rely on
+	   the faint fill alone. */
 	:where(.so-header__nav) :global(.so-header__link:where([aria-current='page'])) {
 		background: color-mix(in srgb, currentColor 8%, transparent);
-		color: inherit;
+		color: var(--so-color-text);
+		text-decoration: underline 2px var(--so-color-brand);
+		text-underline-offset: 0.45em;
 	}
 	/* A parent link whose current page is inside its submenu is marked too, a little quieter. */
 	:where(.so-header__item--current) > :global(.so-header__link:where(:not([aria-current]))) {
@@ -849,6 +853,7 @@
 		:where(.so-header__nav) :global(.so-header__link:where([aria-current='page'])) {
 			background: none;
 			font-weight: var(--so-text-h3-weight);
+			text-decoration: none;
 		}
 		.so-header__group {
 			display: grid;

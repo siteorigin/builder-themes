@@ -244,10 +244,10 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--so-color-brand);
+		color: var(--so-color-muted);
 	}
 	:where(.posts--tone-inverse) .posts__category {
-		color: var(--so-color-accent);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
 	}
 	:where(.posts__card) :global(.posts__title) {
 		font-family: var(--so-text-h3-family);

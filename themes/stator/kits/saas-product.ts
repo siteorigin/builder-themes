@@ -257,7 +257,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
             publishedAt: '2026-01-12',
             draft: false,
             excerpt: 'A written example: a four-week relaunch planned on the timeline and delivered from the board.',
-            featuredImage: sampleRef('taskline-timeline'),
+            featuredImage: sampleRef('taskline-timeline-focus'),
             body: ['This is a written example of one way to set up the product, not a report on a real team.', '## Week 0: the plan', 'List the pages and tasks, give each one owner, and set dates on the timeline.', '## Weeks 1 to 3: the work', 'Work from the board. Anything that waits on something else gets a dependency.', '## Week 4: review and launch', 'Send each page for review, and use the weekly summary to see what is still open.'].join('\n\n')
           },
           {
@@ -266,7 +266,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
             publishedAt: '2026-01-13',
             draft: false,
             excerpt: 'A written example: planning on Monday, reviewing on Friday and carrying over what slipped.',
-            featuredImage: sampleRef('taskline-hero'),
+            featuredImage: sampleRef('taskline-board-focus'),
             body: ['This is a written example of one way to set up the product, not a report on a real team.', '## Monday', 'Pull the sprint’s tasks onto the board with an owner and a date each.', '## Each day', 'Move cards as they change. When a task is blocked, name who it waits on, and it lands on their list.', '## Friday', 'Read the weekly summary together and move unfinished tasks to next week.'].join('\n\n')
           }
         ]
