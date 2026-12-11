@@ -92,6 +92,15 @@
 					"default": "",
 					"description": "When it came out, as readers would say it, such as Winter 2026 or 6 December."
 				},
+				"cover": {
+					"type": "image",
+					"label": "Cover",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "The issue’s cover, shown whole at 4:5. Empty: the issue is shown without one."
+				},
 				"title": {
 					"type": "string",
 					"label": "Title",
@@ -421,6 +430,15 @@
 				"border",
 				"paddingBlock",
 				"paddingInline"
+			],
+			"list": "items"
+		},
+		"issueCover": {
+			"nodeId": "issueCover",
+			"label": "Cover",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
 			],
 			"list": "items"
 		},

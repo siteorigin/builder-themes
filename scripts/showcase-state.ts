@@ -3,7 +3,7 @@
  * and the optional Mixed page that puts several themes' sections on one page between the site theme's own. Kept apart
  * from the script, which builds and serves the site, so the tests can make the same state.
  */
-import type { GraphNode, ProjectState } from '@shared/types';
+import type { GraphNode, PageDoc, ProjectState } from '@shared/types';
 import type { ThemePack } from '@catalogue/pack';
 import { catalogueEntries, findTheme } from '@catalogue/index';
 import { createStarterState, type StarterId } from '@catalogue/starters';
@@ -127,6 +127,9 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
   // neither (or a theme with no kit) leaves the site with none, as before.
   const kitId = sitePack.defaults?.siteKit ?? sitePack.siteKits?.[0]?.id;
   const kit = sitePack.siteKits?.find((k) => k.id === kitId);
+  // The kit's front page, for a theme whose default kit has writing or a shop: the showcase's Home is that page, as a
+  // reader would first see the theme (REVIEW.md D60), and the shared order below is for a theme with none.
+  let kitHome: { page: PageDoc; routes: Map<string, string> } | undefined;
   if (kitId && (kit?.collections?.length || kit?.shopSamples)) {
     // With its sample pictures, so the shop's products keep theirs: the site above already has every one of them.
     const made = createStarterState(kitId as StarterId, state.site.name, true, site);
@@ -137,6 +140,7 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     }
     state.collections = made.collections;
     if (made.site.shopSamples !== undefined) state.site.shopSamples = made.site.shopSamples;
+    kitHome = { page: made.pages[made.site.homePageId], routes: new Map(Object.values(made.pages).map((p) => [p.id, p.route])) };
   }
   const place = (componentId: string, packId = site, given?: Fixture) => {
     const def = state.components[installComponent(state, componentId, packId)];
@@ -168,7 +172,7 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     const given = p.opening && sitePack.components.some((c) => c.componentId === 'intro.page') ? opening?.(site, p.opening) : undefined;
     if (given) byPage.get(p.route)!.unshift(place('intro.page', site, given));
   }
-  for (const id of HOME.filter((id) => sitePack.components.some((c) => c.componentId === id))) byPage.get('/')!.push(place(id));
+  if (!kitHome) for (const id of HOME.filter((id) => sitePack.components.some((c) => c.componentId === id))) byPage.get('/')!.push(place(id));
   const pages: Array<{ title: string; route: string }> = [...PAGES];
   if (mix) {
     pages.push(MIXED_PAGE);
@@ -184,6 +188,23 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     state.pages[id] = { ...structuredClone(home), id, title: p.title, route: p.route, rootIds: nodes.map((n) => n.id), nodes: Object.fromEntries(nodes.flatMap((n) => (inside.has(n.id) ? [n, inside.get(n.id)!] : [n])).map((n) => [n.id, n])) };
     state.site.pageOrder.push(id);
     links.push({ id: `i${i + 1}`, label: p.title, link: { type: 'page', target: id } });
+  }
+  if (kitHome) {
+    // A link to one of the kit's other pages goes to the showcase's page at that route, else to Pricing, where the
+    // showcase sells (the kit's Subscribe page is not one of the showcase's).
+    const byRoute = new Map(state.site.pageOrder.map((id) => [state.pages[id].route, id]));
+    const pricing = byRoute.get('/pricing/');
+    const relink = (v: unknown): unknown => {
+      if (Array.isArray(v)) return v.map(relink);
+      if (!v || typeof v !== 'object') return v;
+      const o = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, relink(x)]));
+      if (o.type === 'page' && typeof o.target === 'string' && kitHome!.routes.has(o.target) && !state.pages[o.target]) {
+        const to = byRoute.get(kitHome!.routes.get(o.target)!) ?? pricing;
+        return to ? { ...o, target: to } : { type: 'none', target: '' };
+      }
+      return o;
+    };
+    state.pages[home.id] = { ...state.pages[home.id], rootIds: [...kitHome.page.rootIds], nodes: relink(structuredClone(kitHome.page.nodes)) as PageDoc['nodes'] };
   }
   // The header and footer link every page.
   for (const shell of [state.site.shell.header, state.site.shell.footer]) {

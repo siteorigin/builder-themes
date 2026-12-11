@@ -283,16 +283,19 @@ describe("Broadsheet's content", () => {
     institute: { routes: ['/', '/people/', '/data/', '/contact/', '/search/'], collection: 'reports', route: '/reports/', entries: 4, menu: ['Reports', 'People', 'Contact'] }
   } as const;
 
-  it('starts new projects from the Review kit and new blogs on the article layout, with no motion, and sample pictures only for its sample shop', () => {
+  it('starts new projects from the Review kit and new blogs on the article layout, with no motion, and sample pictures only for its shop and its current issue', () => {
     expect(BROADSHEET_PACK.defaults).toEqual({ siteKit: 'review', entryLayout: 'article', motion: { entrance: 'none', speed: 'standard' } });
     expect(pack(THEME).switchFamily).toBe('broadsheet');
     expect(BROADSHEET_PACK.siteKits!.map((k) => k.id)).toEqual(['review', 'newsletter', 'institute']);
-    // The only pictures it ships are the sample shop's drawn products (REVIEW.md D59), and nothing else names them.
-    const shop = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'review')!.shopSamples!;
-    const named = (shop.products ?? []).flatMap((p) => (p.images ?? []).map((i) => ('assetId' in i ? i.assetId : '')));
-    expect((BROADSHEET_PACK.media ?? []).map((m) => `@media:${m.id}`).sort()).toEqual([...new Set(named)].sort());
-    const { shopSamples: _shop, ...rest } = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'review')!;
-    const elsewhere = JSON.stringify([rest, BROADSHEET_PACK.siteKits!.filter((k) => k.id !== 'review'), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
+    // The only pictures it ships are the sample shop's drawn products (REVIEW.md D59) and the current issue's cover on
+    // the Review kit's Home (D60), and nothing else names them.
+    const review = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'review')!;
+    const shop = (review.shopSamples!.products ?? []).flatMap((p) => (p.images ?? []).map((i) => ('assetId' in i ? i.assetId : '')));
+    const home = JSON.stringify(review.pages.find((p) => p.key === 'home')).match(/@media:[\w-]+/g) ?? [];
+    expect(home).toEqual(['@media:issue-14-cover']);
+    expect((BROADSHEET_PACK.media ?? []).map((m) => `@media:${m.id}`).sort()).toEqual([...new Set([...shop, ...home])].sort());
+    const { shopSamples: _shop, pages, ...rest } = review;
+    const elsewhere = JSON.stringify([rest, pages.filter((p) => p.key !== 'home'), BROADSHEET_PACK.siteKits!.filter((k) => k.id !== 'review'), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
     expect(elsewhere).not.toContain('@media:');
     expect(startersFor(THEME)[0]).toMatchObject({ id: 'review', kit: true });
     expect(BROADSHEET_PACK.collectionLayouts!.map((l) => [l.id, l.target])).toEqual([['article', 'entry'], ['essay', 'entry'], ['index', 'archive']]);
@@ -829,6 +832,23 @@ describe("Broadsheet's post cards", () => {
   it('keep the repeated department in the muted ink, never the red (REVIEW.md D32, D58)', () => {
     expect(style).toMatch(/\.posts__kicker \{[^}]*color: var\(--so-color-muted\);/);
     expect(style).not.toMatch(/\.posts__category[^{]*\{[^}]*--so-color-brand\)/);
+  });
+});
+
+describe("Broadsheet's front page", () => {
+  const review = THEMES.find((t) => t.id === 'broadsheet')!.siteKits!.find((k) => k.id === 'review')!;
+  it('reads lead, essays, the issue with its cover, the newsletter, dispatches, reviews, subscribe (REVIEW.md D60)', () => {
+    const json = JSON.stringify(review.pages.find((p) => p.key === 'home'));
+    const at = (needle: string) => json.indexOf(needle);
+    const order = ['"blog.featured"', '"Essays"', '"blog.issues"', '"The newsletter"', '"Dispatches"', '"Reviews"', '"cta.banner"'].map(at);
+    expect(order.every((i) => i > -1), order.join()).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+  it("shows an issue's cover whole, with no plate behind it (REVIEW.md D60)", () => {
+    const [markup, style] = readFileSync('themes/broadsheet/components/blog.issues/BlogIssues.svelte', 'utf8').split('<style>') as [string, string];
+    expect(markup).toMatch(/has\(item\.cover\)/);
+    expect(style).toMatch(/:global\(\.issues__cover\) \{[^}]*aspect-ratio: 4 \/ 5;/);
+    expect(style).not.toMatch(/issues__cover[^{]*\{[^}]*background/);
   });
 });
 

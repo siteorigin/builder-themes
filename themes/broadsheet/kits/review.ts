@@ -1,7 +1,8 @@
 /**
  * The Review kit: a quarterly of long essays about cities (The Lantern Review in the theme's brief). Home is the
- * current issue: its lead essay as the page's lead, under the issue line and beside the editor's note, then the issue's
- * contents by department on the same ground, then a subscription notice on the soft ground (REVIEW.md D11). The essays
+ * current issue: its lead essay as the page's lead, under the issue line and beside the editor's note, then its essays,
+ * the issue itself (its cover beside its contents) and the free newsletter, then its dispatches and reviews, then a
+ * subscription notice on the soft ground (REVIEW.md D11, D60). The essays
  * are a collection on the Essay layout (a drop cap and a pull quote), filed by department and by issue; each issue's
  * lead essay is filed under a department of its own, so it leads Home once and the Essays below it are the others,
  * with no filter to change when the next issue comes out (the lead is the newest of its department); Issues lists
@@ -10,8 +11,9 @@
  */
 import type { LinkValue } from '@shared/types';
 import type { SiteKit } from '@catalogue/content';
-import { collectionLink, kitPage, pageLink, siteKit } from '@catalogue/content-dsl';
+import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
+import { signupSection } from '../layouts';
 
 const ESSAYS = '@collection:essays';
 /** The current issue's tag: its pieces on Home and Issues, and the archive the cover links to. */
@@ -62,6 +64,41 @@ export const REVIEW_KIT: SiteKit = siteKit(
         // The issue's contents by department, newest first, on the same ground. Each section opens with one line, the
         // department's name, so its entries do not repeat it.
         b.place('blog.posts', { collection: ESSAYS, category: 'essays', tag: CURRENT_ISSUE, showCategories: false, heading: 'Essays', lead: '', count: 2, columns: '2' }, { variant: { layout: 'grid' } }),
+        // The issue as a reader holds it, as a magazine's front page shows the current number: its cover, with its number,
+        // season, title and the pieces inside beside it, the title leading to the issue's pieces (REVIEW.md D60).
+        b.place('blog.issues', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          items: defaultItems('blog.issues', 'items', (issue, i) => ({
+            ...issue,
+            number: '14',
+            date: 'Winter 2026',
+            title: 'Crossings',
+            link: ISSUE_14,
+            cover: sampleImage('issue-14-cover', 'The cover of Issue 14, Crossings: a white bridge drawn on red'),
+            contents: [
+              {
+                type: 'ul',
+                items: [
+                  piece('What the river keeps', 'Ruth Ainsley'),
+                  piece('Nine Bridges', 'Tomas Lindqvist'),
+                  piece('Reading Rooms', 'Priya Natarajan'),
+                  piece('Eleven nights on the Orchard Street bridge', 'Daniel Reyes')
+                ]
+              }
+            ]
+          })).slice(0, 1)
+        }),
+        // The free letter, between the issue and the shorter pieces: a reader who is not ready to subscribe can still
+        // hear from the editors.
+        signupSection(b, {
+          heading: 'The newsletter',
+          headingLevel: 'h2',
+          lead: 'A letter from the editors each Friday: what we published that week, and what we are reading. Free.',
+          submitLabel: 'Sign up',
+          align: 'center'
+        }, { tone: 'muted' }),
         b.place('blog.posts', { collection: ESSAYS, category: 'dispatches', tag: CURRENT_ISSUE, showCategories: false, heading: 'Dispatches', lead: '', count: 2 }, { variant: { layout: 'standard' } }),
         b.place('blog.posts', { collection: ESSAYS, category: 'reviews', tag: CURRENT_ISSUE, showCategories: false, heading: 'Reviews', lead: '', count: 2 }, { variant: { layout: 'standard' } }),
         b.place('cta.banner', {

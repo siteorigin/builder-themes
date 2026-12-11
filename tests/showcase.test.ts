@@ -112,6 +112,19 @@ describe('the showcase', () => {
     expect(sections(own, '/heroes/')).toContain('broadsheet/intro.page');
   });
 
+  it('opens on the default kit\'s front page for a theme whose kit has writing, its links kept to the showcase\'s pages (REVIEW.md D60)', () => {
+    const own = showcaseState({ site: 'broadsheet', packs, fixture });
+    expect(sections(own, '/')).toEqual(['blog.featured', 'blog.posts', 'blog.issues', 'layout.section', 'blog.posts', 'blog.posts', 'cta.banner'].map((id) => `broadsheet/${id}`));
+    // The kit's Subscribe page is not one of the showcase's: its button goes to Pricing, and no link points off the site.
+    const home = pageAt(own, '/')!;
+    const pages = JSON.stringify(home.nodes).match(/"type":"page","target":"[^"]+"/g) ?? [];
+    expect(pages.length).toBeGreaterThan(0);
+    for (const link of pages) expect(own.pages[JSON.parse(`{${link}}`).target], link).toBeDefined();
+    expect(JSON.stringify(home.nodes)).toContain(`"target":"${pageAt(own, '/pricing/')!.id}"`);
+    // A theme whose default kit has no writing or shop keeps the shared Home.
+    expect(sections(showcaseState({ site: 'foundation', packs, fixture }), '/')).toEqual(HOME.map((id) => `foundation/${id}`));
+  });
+
   it('adds a Mixed page of both themes between the site theme’s hero and call to action, linked from the header and footer', () => {
     const state = showcaseState({ site: 'foundation', packs, fixture, mix: ['foundation', 'foundation-alt'] });
     const pages = showcasePages(state);
