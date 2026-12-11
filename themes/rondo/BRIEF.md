@@ -94,6 +94,8 @@ Space Grotesk, Inter, JetBrains Mono (and DM Sans and Plus Jakarta Sans offered 
 ## Progress
 
 - Gate A1 (brief): approved by the supplied specification, 2026-12-11.
-- Gate A2 (foundations): approved by the supplied specification, 2026-12-11; tokens, base stylesheet, fonts, contrast pairs and the three variations are in place.
-- Gate B (showcase and kits): pre-authorised by the supplied specification; see `.tmp/handoff/s1-report.md` for what was checked.
-- Families: see the report.
+- Gate A2 (foundations): approved by the supplied specification, 2026-12-11. Tokens, base stylesheet, fonts, contrast pairs (all 40 pass in every variation) and the Signal, Mono and Warm variations are in place; `npm run foundations -- --theme rondo` read at 360 and 1280.
+- Gate B (showcase and kits): pre-authorised by the supplied specification. Five kits written, captured at 390 and 1280 (and Mono and Warm), the showcase and the mixed `foundation,rondo` showcase built and photographed.
+- Components: all 62 of Foundation's component IDs redesigned in Rondo's language (families `shell`, `hero`, `intro`, `features`, `content`, `stats`, `testimonials`, `team`, `logos`, `pricing`, `faq`, `data`, `cta`, `contact`, `blog`, `media`, `tabs`, `site`, `layout`, `block`, `shop`), default copy rewritten to a fictional brand-and-web studio, `lint:design` 0 errors (31 spacing-budget and literal-weight warnings, mostly the marker's `0.75em` gap), portability and sample-default tests passing.
+- Content: ten page layouts, seventeen patterns, three variations, nine entry and archive collection layouts, five kits, 55 sample pictures (CC0, original, fictional; `media/NOTICE.md`).
+- Not done here: `npm run builder:check` (no Builder checkout), editing exercises with a model, and the Builder's own redesign round trip; see `.tmp/handoff/s1-report.md`.
