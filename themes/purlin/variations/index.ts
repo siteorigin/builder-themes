@@ -42,7 +42,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'neighbourhood',
     name: 'Neighbourhood',
-    description: 'Light, warm ivory cream grounds with a muted terracotta brand colour and deep ochre highlights, same sans-serif headings: a friendlier look for groomers, builders and services at the front door.',
+    description: 'Light, warm ivory cream grounds with a muted terracotta brand colour and warm ochre highlights, same sans-serif headings: a friendlier look for groomers, builders and services at the front door.',
     tags: ['warm', 'terracotta', 'friendly', 'ivory'],
     tokens: {
       'color.background': '#f9f5ee',
@@ -52,7 +52,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.muted': '#5a4b42',
       'color.brand': '#9c4128',
       'color.brand-strong': '#7a301c',
-      'color.accent': '#c98818',
+      'color.accent': '#e0a332',
       'color.inverse': '#2b1d17',
       'color.on-inverse': '#f8f1e6',
       'color.border': '#dccfbb'

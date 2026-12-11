@@ -2,7 +2,7 @@
 	"componentId": "content.routes",
 	"contractVersion": 1,
 	"name": "Route choice",
-	"description": "The fork after a page's opening: two or three ways in, each a panel with a short tag, a title, what it covers, the signs it is yours as a ticked list, what happens first and one action. Lead first draws the first route as the one to reach for, a contrasting panel with a filled action; Equal weight draws them alike.",
+	"description": "The fork after a page's opening: two or three ways in, each a panel with a short tag, a title, what it covers, the signs it is yours as a ticked list, what happens first and one action. Lead first draws the first route as the one to reach for, a contrasting panel with a filled action; Equal weight draws them alike. Ruled rows draws the routes as hairline rows instead of panels (title at the start, signs in the middle, action at the end edge), for a choice a visitor makes at a glance.",
 	"category": "content",
 	"tags": [
 		"routes",
@@ -85,7 +85,7 @@
 			"label": "Route links when stacked",
 			"default": false,
 			"group": "Routes",
-			"description": "While the routes stack one under the other (on a phone, or a tablet with three routes), list their titles under the intro, each a link to its route. Turn it on when the route most visitors need is not the first one."
+			"description": "While the routes stack one under the other (on a phone, a tablet with three routes, or ruled rows below a wide screen), list their titles under the intro, each a link to its route. Turn it on when the route most visitors need is not the first one."
 		},
 		"routes": {
 			"type": "list",
@@ -582,6 +582,19 @@
 				},
 				"equal": {
 					"label": "Equal weight"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "panels",
+			"options": {
+				"panels": {
+					"label": "Panels"
+				},
+				"rows": {
+					"label": "Ruled rows"
 				}
 			}
 		}

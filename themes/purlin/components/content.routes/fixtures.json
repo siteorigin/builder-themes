@@ -425,5 +425,160 @@
 				}
 			]
 		}
+	},
+	"ruled-rows": {
+		"variants": {
+			"emphasis": "equal",
+			"layout": "rows"
+		},
+		"props": {
+			"eyebrow": "Start here",
+			"heading": "Home or workplace?",
+			"lead": "",
+			"routes": [
+				{
+					"id": "route-1",
+					"tag": "Homes",
+					"icon": "house",
+					"title": "For your home",
+					"summary": "Consumer units, lighting, sockets and fault finding.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A house or a flat you live in"
+									}
+								],
+								[
+									{
+										"text": "One room, or the whole place"
+									}
+								]
+							]
+						}
+					],
+					"start": "We come and look at the job, then quote it.",
+					"linkLabel": "Residential services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/residential"
+					},
+					"note": ""
+				},
+				{
+					"id": "route-2",
+					"tag": "Businesses",
+					"icon": "building-2",
+					"title": "For your business",
+					"summary": "Fit-out wiring, lighting and boards for shops and offices.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A shop, office or studio"
+									}
+								],
+								[
+									{
+										"text": "Work around your opening hours"
+									}
+								]
+							]
+						}
+					],
+					"start": "We walk the space with you before we price it.",
+					"linkLabel": "Commercial services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/commercial"
+					},
+					"note": ""
+				}
+			]
+		}
+	},
+	"ruled-rows-lead": {
+		"variants": {
+			"tone": "muted",
+			"layout": "rows"
+		},
+		"props": {
+			"eyebrow": "Get started",
+			"heading": "Which job is yours?",
+			"lead": "Something broken and something planned start differently.",
+			"routes": [
+				{
+					"id": "route-1",
+					"tag": "Can't wait",
+					"icon": "phone",
+					"title": "Something has stopped working",
+					"summary": "A leak, a blockage or no hot water.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Water where it should not be"
+									}
+								],
+								[
+									{
+										"text": "A drain or toilet that will not clear"
+									}
+								],
+								[
+									{
+										"text": "No hot water today"
+									}
+								]
+							]
+						}
+					],
+					"start": "You call and tell us what you can see and where.",
+					"linkLabel": "Call (555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"note": "Mon to Fri, 7:30 to 17:00"
+				},
+				{
+					"id": "route-2",
+					"tag": "Planned",
+					"icon": "clipboard-list",
+					"title": "Work you want done",
+					"summary": "A new tap, a moved basin, a cylinder that is near its end.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "You can pick the day"
+									}
+								],
+								[
+									{
+										"text": "You want it priced first"
+									}
+								]
+							]
+						}
+					],
+					"start": "You send the job and the suburb; we look, then quote it.",
+					"linkLabel": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"note": ""
+				}
+			]
+		}
 	}
 }

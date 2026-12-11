@@ -7,7 +7,8 @@
 	 * redesign it in the theme's own language.
 	 *
 	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
-	 * nothing when there are none. The title is each entry's one link, stretched over the whole card; the Read more cue
+	 * nothing when there are none: on a published page a list with no entries leaves no section behind (no heading over an
+	 * empty band), while the editor still shows it so it can be filled. The title is each entry's one link, stretched over the whole card; the Read more cue
 	 * is a label inside that target, not a second link, so the keyboard and screen readers meet each entry once.
 	 */
 	import { has, isDate } from '../runtime/util.js';
@@ -45,11 +46,12 @@
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 	const pictured = $derived(variant_layout !== 'text');
 	/** Each entry's title is a heading one rank under the list's own (the list's rank when it has no heading). */
-	const itemLevel = $derived(has(heading) ? `h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}` : headingLevel);
+	const itemLevel = $derived(has(heading) ? `h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}` : headingLevel === 'h1' ? 'h2' : headingLevel);
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
 </script>
 
+{#if entries.length > 0 || so_text}
 <section
 	class={[
 		'posts',
@@ -98,6 +100,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/*
@@ -235,11 +238,24 @@
 		:where(.posts--layout-alternating) .posts__item:where(:nth-child(even)) { --posts-cols: minmax(0, 1fr) minmax(0, 15rem); --posts-image-order: 2; }
 		:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-xl); border-block-end: 0; }
 		:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__item { border-block-end: 0; }
+		/* One entry takes the row rather than half of it, so a site with a single example does not look half filled. */
+		:where(.posts--layout-grid, .posts--layout-masonry) .posts__item:where(:only-child) { grid-column: 1 / -1; --posts-cols: minmax(0, 7fr) minmax(0, 5fr); }
+		/* Featured leads from tablet width: the newest entry across the row, its picture beside it. */
+		:where(.posts--layout-featured) .posts__item:where(:first-child) { grid-column: 1 / -1; --posts-cols: minmax(0, 7fr) minmax(0, 5fr); }
+		:where(.posts--layout-featured .posts__item:first-child) .posts__card { align-items: center; }
 		/* In a grid each card fills its row and its cue sits at the foot, so a row's cues line up however titles wrap. */
 		:where(.posts--layout-grid) .posts__card { display: flex; flex-direction: column; align-items: stretch; height: 100%; }
 		:where(.posts--layout-grid) .posts__body { display: flex; flex-direction: column; flex-grow: 1; }
 		:where(.posts--layout-grid) .posts__more { align-self: flex-start; margin-block-start: auto; }
 		:where(.posts--layout-grid .posts__body) > .posts__name { align-self: flex-start; }
+		/* The one entry's card is a row, its picture beside its words (after the grid's card rule, which it overrides). */
+		:where(.posts--layout-grid, .posts--layout-masonry) :where(.posts__item:only-child) .posts__card:where(.posts__card--pictured) { display: grid; align-items: center; }
+	}
+	/* Three columns from 720px when three are asked for, so three cards never leave one orphaned on a row of its own. */
+	@media (min-width: 720px) {
+		:where(.posts--columns-3:is(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured)) .posts__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		/* Two entries in a grid of three or four share the row as halves rather than leaving an empty slot at the end. */
+		:where(.posts--layout-grid, .posts--layout-masonry) .posts__list:where(:has(> .posts__item:nth-child(2):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
 	@media (min-width: 1024px) {
 		.posts__card:where(.posts__card--pictured) { column-gap: var(--so-space-xl); }
@@ -248,20 +264,21 @@
 		:where(.posts--layout-image-right) { --posts-cols: minmax(0, 1fr) minmax(0, 11rem); }
 		:where(.posts--layout-alternating) .posts__item:where(:nth-child(even)) { --posts-cols: minmax(0, 1fr) minmax(0, 18rem); }
 		:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__list { grid-template-columns: repeat(var(--posts-n), minmax(0, 1fr)); }
-		/* Featured: the newest entry runs across the whole width, its picture beside it, the rest below in columns. */
-		:where(.posts--layout-featured) .posts__item:where(:first-child) { grid-column: 1 / -1; --posts-cols: minmax(0, 7fr) minmax(0, 5fr); }
-		/* The lead project's text sits level with the middle of its picture, not stranded at the top of a tall row. */
-		:where(.posts--layout-featured .posts__item:first-child) .posts__card { align-items: center; }
+		/* Two entries in a grid of three or four share the row as halves rather than leaving an empty slot at the end. */
+		:where(.posts--layout-grid, .posts--layout-masonry) .posts__list:where(:has(> .posts__item:nth-child(2):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		/* Featured: the newest entry runs across the whole width, its picture beside it, the rest below in columns; its
+		   text sits level with the middle of its picture, not stranded at the top of a tall row (set from 640px above). */
 		/* A row with its picture at the end edge uses the middle too: title and details at the start, the excerpt beside them. */
 		:where(.posts--layout-image-right) .posts__card { padding-block: var(--so-space-md); }
 		:where(.posts--layout-image-right) .posts__body { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: repeat(3, auto) 1fr; column-gap: var(--so-space-xl); }
 		:where(.posts--layout-image-right .posts__body) > :global(*) { grid-column: 1; }
 		:where(.posts--layout-image-right .posts__body) > .posts__text { grid-column: 2; grid-row: 1 / -1; align-self: center; }
 		/* Text rows use the width: the title and its details at the start, the excerpt beside them, the cue at the end edge. */
-		:where(.posts--layout-text) .posts__body { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; grid-template-rows: repeat(3, auto) 1fr; column-gap: var(--so-space-xl); align-items: baseline; }
-		:where(.posts--layout-text .posts__body) > :global(*) { grid-column: 1; }
-		:where(.posts--layout-text .posts__body) > .posts__text { grid-column: 2; grid-row: 1 / -1; align-self: center; }
-		:where(.posts--layout-text .posts__body) > .posts__more { grid-column: 3; grid-row: 1 / -1; align-self: center; margin: 0; }
+		/* On the site's twelve columns, so the excerpts start on the line the theme's split sections use (column six). */
+		:where(.posts--layout-text) .posts__body { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(3, auto) 1fr; column-gap: var(--so-grid-gutter); align-items: baseline; }
+		:where(.posts--layout-text .posts__body) > :global(*) { grid-column: 1 / span 4; }
+		:where(.posts--layout-text .posts__body) > .posts__text { grid-column: 6 / span 5; grid-row: 1 / -1; align-self: center; }
+		:where(.posts--layout-text .posts__body) > .posts__more { grid-column: 11 / -1; grid-row: 1 / -1; align-self: center; justify-self: end; margin: 0; text-align: end; }
 	}
 	@media (forced-colors: active) { .posts__eyebrow::before { background: Highlight; } }
 </style>

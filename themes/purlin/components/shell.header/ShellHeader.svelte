@@ -524,7 +524,11 @@
 	}
 	@media (min-width: 768px) {
 		:global(.so-header__notice-link) { margin-inline-start: auto; }
+		/* With the phone link on its row, the link's own 44px target is the strip's height: a taut line, not a second bar. */
+		.so-header__notice:where(:has(:global(.so-header__notice-link))) { padding-block: 0; }
 	}
+	/* On a dark header the utility line keeps its own band: a faint rule parts it from the bar under it. */
+	:where(.so-header--surface-inverse) .so-header__notice { border-block-end: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent); }
 
 	.so-header__inner {
 		position: relative;
@@ -560,7 +564,14 @@
 	:where(.so-header__brand--small) :global(.so-header__logo) { height: 1.75rem; }
 	:where(.so-header__brand--large) :global(.so-header__logo) { height: 3rem; }
 
+	/* A touch screen's finger gets the full 44px chevron, wherever the links sit inline. */
+	@media (pointer: coarse) {
+		.so-header { --so-header-sub-toggle: 44px; }
+	}
 	.so-header__search {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
 		margin-inline-start: auto;
 		padding: var(--so-space-xs) var(--so-space-sm);
 		color: inherit;
@@ -644,9 +655,12 @@
 	@media (hover: hover) {
 		:global(.so-header__link):where(:hover)::after { background: color-mix(in srgb, currentColor 28%, transparent); }
 		:where(.so-header__item--current) > :global(.so-header__link):where(:hover)::after { background: var(--so-color-brand); }
+		:where(.so-header--surface-inverse .so-header__item--current) > :global(.so-header__link):where(:hover)::after { background: var(--so-color-accent); }
 	}
-	:where(.so-header__group) > :global(.so-header__link) { padding-inline-end: 2px; }
-	:where(.so-header__group) > :global(.so-header__link)::after { inset-inline-end: 2px; }
+	/* The chevron button follows the link closely; before the script starts (the button hidden) the link keeps its own
+	   padding, so it never runs into the next one. */
+	:where(.so-header__group:not(:has(> .so-header__sub-toggle[hidden]))) > :global(.so-header__link) { padding-inline-end: 2px; }
+	:where(.so-header__group:not(:has(> .so-header__sub-toggle[hidden]))) > :global(.so-header__link)::after { inset-inline-end: 2px; }
 
 	/* The submenu button: its words stay for screen readers, a chevron shows. */
 	.so-header__sub-toggle {
@@ -699,6 +713,12 @@
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 		box-shadow: var(--so-shadow-md);
+		/* A light panel even on a dark bar: the theme's own focus ring and inks, not the bar's light ones. */
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
 	}
 	:where(.so-header__group:last-child) > .so-header__sub { inset-inline-start: auto; inset-inline-end: 0; }
 	.so-header__sub:where([hidden]) { display: none; }
@@ -719,6 +739,14 @@
 	:where(.so-header__sub .so-header__item--current) > :global(.so-header__link) { background: var(--so-color-surface-alt); font-weight: 600; }
 
 	:global(.so-header__cta) { min-height: 46px; padding-inline: 1.25em; }
+	/* A long menu wraps its own links, never the action: the action keeps its place at the end of the brand's row, and a
+	   bar that has to take two rows of links gets room above and below them. */
+	@media (min-width: 1024px) {
+		.so-header__inner { padding-block: var(--so-space-2xs); }
+		.so-header__nav { flex-wrap: nowrap; }
+		.so-header__list { flex: 0 1 auto; justify-content: flex-end; min-width: 0; }
+		:global(.so-header__cta) { flex: none; }
+	}
 
 	/* Below 1024 px the links fold into an opaque panel hanging from the bar. */
 	@media (max-width: 1023.98px) {
@@ -740,13 +768,14 @@
 			padding-block: var(--so-space-sm) var(--so-space-lg);
 			padding-inline: var(--so-container-gutter);
 			border-block-start: 1px solid var(--so-color-border);
-			border-block-end: 1px solid var(--so-color-border);
+			/* A firm brand rule closes the panel, so it reads as a layer over the page rather than the page itself. */
+			border-block-end: 3px solid var(--so-color-brand);
 			/* The header's own ground, whatever its surface or an owner's own background: the row passes it down. */
 			background: inherit;
-			box-shadow: var(--so-shadow-md);
+			box-shadow: var(--so-shadow-lg);
 		}
 		.so-header__inner { background: inherit; }
-		:where(.so-header--surface-inverse) .so-header__nav { border-color: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent); }
+		:where(.so-header--surface-inverse) .so-header__nav { border-block-start-color: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent); border-block-end-color: var(--so-color-accent); }
 		/* Folded, a submenu's rows sit on the header's own ground, so their tint follows its text, light or dark. */
 		:where(.so-header__sub .so-header__item--current) > :global(.so-header__link) { background: color-mix(in srgb, currentColor 10%, transparent); }
 		@media (hover: hover) {
@@ -758,6 +787,7 @@
 		:global(.so-header__link) { flex: 1; min-height: 52px; padding-inline: 0; font-size: var(--so-text-body-size); }
 		:global(.so-header__link)::after { display: none; }
 		:where(.so-header__item--current) > :global(.so-header__link) { box-shadow: inset 3px 0 0 var(--so-color-brand); padding-inline-start: var(--so-space-sm); }
+		:where(.so-header--surface-inverse .so-header__item--current) > :global(.so-header__link) { box-shadow: inset 3px 0 0 var(--so-color-accent); }
 		.so-header__sub-toggle { width: 44px; height: 44px; }
 		.so-header__sub {
 			position: static;
@@ -778,6 +808,14 @@
 		:where(.so-header__sub) .so-header__item { border-block-end: 0; }
 		:where(.so-header__sub) :global(.so-header__link) { min-height: 44px; padding-inline: 0; font-size: var(--so-text-body-size); }
 		:global(.so-header__cta) { align-self: stretch; justify-content: center; min-height: 52px; }
+		/* In the folded menu the action is always the filled one: it closes the panel, and an outlined action there
+		   would echo the outlined button of the hero the panel hangs over. */
+		:where(.so-header__nav) :global(.so-header__cta:where(.so-btn--secondary)) {
+			--so-btn-bg: var(--so-surface-ink, var(--so-color-brand));
+			--so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
+			--so-surface-ink-secondary-edge: transparent;
+			background: var(--so-btn-bg);
+		}
 	}
 	@media (forced-colors: active) {
 		:where(.so-header__item--current) > :global(.so-header__link)::after { background: Highlight; }

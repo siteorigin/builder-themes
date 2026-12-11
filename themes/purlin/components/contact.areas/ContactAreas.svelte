@@ -39,7 +39,7 @@
 	} = $props();
 
 	/** Each area's name sits one level under the section's heading. */
-	const nameLevel = $derived(`h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}`);
+	const nameLevel = $derived(has(heading) ? `h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}` : headingLevel === 'h1' ? 'h2' : headingLevel);
 	/** Only areas with a name and facts with a value show: a row cleared in the editor leaves no empty row or nameless link. */
 	const places = $derived((areas ?? []).filter((area) => has(area.name)));
 	const details = $derived((facts ?? []).filter((fact) => has(fact.value)));
@@ -257,7 +257,9 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
-		overflow-wrap: anywhere;
+		/* A long place name breaks between syllables in a narrow track, never at an arbitrary letter. */
+		overflow-wrap: break-word;
+		hyphens: auto;
 		text-wrap: balance;
 	}
 	/* Where the board opens its page, the places take the second heading's size: the page is about them. */
@@ -337,7 +339,7 @@
 	}
 
 	/* A strip: the areas side by side, names at a third heading's size, the edge as one line under them. */
-	:where(.areas--layout-strip) .areas__inner { gap: var(--so-space-xl); }
+	:where(.areas--layout-strip) .areas__inner { row-gap: var(--so-space-xl); }
 	:where(.areas--layout-strip) .areas__area { padding-block: var(--so-space-md); }
 	:where(.areas--layout-strip) .areas__name {
 		font-family: var(--so-text-h3-family);
@@ -346,18 +348,20 @@
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
-	:where(.areas--layout-strip) .areas__note { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
+	:where(.areas--layout-strip) .areas__note { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); text-wrap: pretty; }
 	:where(.areas--layout-strip) .areas__edge:where(:not(.areas__edge--bare)) { padding-block: var(--so-space-md) 0; }
 	:where(.areas--layout-strip) .areas__edge-heading { font-family: var(--so-text-body-family); font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); letter-spacing: var(--so-text-body-tracking); }
-	/* Two to a row, then as many as fit once the index itself holds four 10rem tracks and their three gutters (four towns never split three and one). */
+	/* Two to a row, then as many as fit once the index itself holds four 8.5rem tracks and their three gutters (four towns never split three and one), as it does beside the introduction on a desktop. */
 	@container areas-index (min-width: 30rem) {
 		:where(.areas--layout-strip) .areas__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
 	}
-	@container areas-index (min-width: 48rem) {
-		:where(.areas--layout-strip) .areas__list { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+	@container areas-index (min-width: 40rem) {
+		:where(.areas--layout-strip) .areas__list { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+		/* Five or six places go three to a row (3 + 2, 3 + 3), never four over a lone fifth. */
+		:where(.areas--layout-strip) .areas__list:where(:has(> :nth-child(5)):not(:has(> :nth-child(7)))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	}
 	@container areas (min-width: 60rem) {
-		:where(.areas--layout-strip) .areas__index:where(:not(.areas__index--bare)) { grid-column: 5 / -1; }
+		:where(.areas--layout-strip) .areas__index:where(:not(.areas__index--bare)) { grid-column: 6 / -1; }
 		:where(.areas--layout-strip) .areas__edge { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--so-space-md); align-items: baseline; }
 	}
 

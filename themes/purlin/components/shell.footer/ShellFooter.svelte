@@ -199,15 +199,26 @@
 		color: inherit;
 		text-decoration: none;
 	}
-	:where(.footer__contact) :global(.footer__link) { min-height: 44px; }
+	/* A contact row holds its own 44px whether it is a link or plain text (an address, the hours), so the rows keep
+	   one rhythm; a short link (a two-letter state, a short email) is never a target narrower than 44px. */
+	:where(.footer__contact) > li { display: flex; align-items: center; min-height: 44px; }
+	/* A link that wraps to two lines keeps air above and below it, so it never runs into the next row. */
+	:where(.footer__contact, .footer__list, .footer__legal) :global(.footer__link) { min-height: 44px; min-width: 44px; padding-block: var(--so-space-2xs); }
 	@media (hover: hover) { :global(.footer__link):where(:hover) { text-decoration: underline; text-underline-offset: 3px; } }
 	.footer__copyright { font-size: var(--so-text-small-size); color: color-mix(in srgb, currentColor 72%, transparent); padding-block-start: var(--so-space-lg); border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
 	:where(.footer--tone-light) .footer__copyright { color: var(--so-color-muted); }
 	.footer__legal { display: flex; flex-wrap: wrap; gap: 0 var(--so-space-lg); font-size: var(--so-text-small-size); }
-	:where(.footer__legal) :global(.footer__link) { min-height: 44px; }
 
 	.footer__brand { display: grid; gap: var(--so-space-md); align-content: start; max-width: 26em; }
 	.footer__brand > * { margin-block: 0; }
+	/* On a phone the link groups pair up two to a row (their labels are short); the brand and the contact rows, whose
+	   lines are long, keep the full width. */
+	@media (min-width: 360px) and (max-width: 639.98px) {
+		.footer__columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.footer__brand, .footer__contact-col { grid-column: 1 / -1; }
+		/* A single group of links has no partner: it takes the row. */
+		.footer__column:where(:only-of-type) { grid-column: 1 / -1; }
+	}
 	@media (min-width: 640px) {
 		.footer__columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		.footer__brand { grid-column: 1 / -1; }

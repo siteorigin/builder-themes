@@ -37,7 +37,8 @@ const SURFACES = `:where(
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
   --so-table-pin-fill: var(--so-color-brand);
   --so-surface-ink-secondary: currentColor;
-  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+  /* Firmer than a dark section's edge: a mid-tone brand colour (a terracotta, say) needs more of its text to hold 3:1. */
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
 }`;
 
 
@@ -484,15 +485,17 @@ const PURLIN_RULES = `
 /* Links in running text: a firmer underline than the quiet default. */
 .so-rich a { text-decoration-thickness: max(1.5px, 0.0625em); text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); }
 .so-rich blockquote { padding-inline-start: 1.1em; border-inline-start: 3px solid var(--so-surface-ink, var(--so-color-brand)); }
-.so-rich--check li::before { border-radius: var(--so-radius-sm); background: color-mix(in srgb, var(--so-surface-ink, var(--so-color-brand)) 16%, transparent); }
-.so-rich--check li::after { inset-inline-start: 0.34em; }
+/* Check marks: the one tick the theme draws for "included" and "this is you", a solid squared key with the tick cut out
+   of it in the ground's colour (the same mark content.scope draws), so a ticked row reads at a glance on any ground. */
+.so-rich--check li::before { border-radius: var(--so-radius-sm); background: var(--so-surface-ink, var(--so-color-brand)); }
+.so-rich--check li::after { inset-inline-start: 0.36em; border-color: var(--so-surface-ink-text, var(--so-color-on-brand)); }
 .so-rich--bullet li::before { border-radius: 0; width: 7px; height: 7px; top: 0.68em; opacity: 1; background: var(--so-surface-ink, var(--so-color-brand)); }
 
 /* Where a component draws an eyebrow it may borrow this marker: a small amber square, the highlight's one habitual use. */
 :root { --so-eyebrow-mark: var(--so-color-accent); }
-/* On the brand colour the square is lifted towards that ground's text colour, so it shows in every palette (a deep ochre
-   on terracotta would all but vanish). */
-:where(${ends('--tone-brand')}) { --so-eyebrow-mark: color-mix(in srgb, var(--so-color-accent), var(--so-color-on-brand) 45%); }
+/* On the brand colour the square is lifted a little towards that ground's text colour, so it holds 3:1 on every palette's
+   brand (an ochre on terracotta would sink) and still reads as the same amber as everywhere else. */
+:where(${ends('--tone-brand')}) { --so-eyebrow-mark: color-mix(in srgb, var(--so-color-accent), var(--so-color-on-brand) 20%); }
 
 /* The shared primitives drawn round elsewhere (the zoom badge on a gallery photo, a carousel's steps, a filter's pills)
    take Purlin's squared corners, so no circle or pill sits among 2-4px rectangles. */

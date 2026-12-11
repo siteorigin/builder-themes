@@ -61,6 +61,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
           eyebrow: 'Who we work for',
           heading: 'Homes and businesses',
           lead: 'Both start with a look at the job.',
+          jumpLinks: true,
           routes: [
             {
               tag: 'Homes', icon: 'house', title: 'For your home',

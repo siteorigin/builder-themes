@@ -29,8 +29,12 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** A published list shows only questions that have words; the editor keeps every row, so a cleared one can be filled. */
+	const shown = $derived(so_text ? (items ?? []) : (items ?? []).filter((item) => has(item.question)));
 </script>
 
+<!-- With no question to show, a published page leaves the section out rather than a heading over nothing. -->
+{#if has(shown) || so_text}
 <section
 	class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -45,9 +49,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
+		{#if has(shown)}
 			<div class={['faq__list', so_o?.list]}>
-				{#each items as item (item.id)}
+				{#each shown as item (item.id)}
 					<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
 						<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
 							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
@@ -61,6 +65,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/*
@@ -164,11 +169,12 @@
 		:where(.faq__summary:hover) .faq__question { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 	}
 	@container (min-width: 60rem) {
-		/* The heading's share of the twelve columns, the questions the rest, after the gap between them. */
-		.faq__inner { display: flex; align-items: flex-start; column-gap: var(--so-space-2xl); }
-		.faq__intro { flex: var(--faq-split) 1 0; min-width: 0; }
-		.faq__list { flex: calc(12 - var(--faq-split)) 1 0; min-width: 0; }
-		.faq__list:where(:only-child) { flex: 1 1 0; max-width: 52rem; }
+		/* On the site's twelve columns, as the other sections' two-part rows are: the heading takes its share, one column
+		   is left empty, and the questions take the rest. */
+		.faq__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: start; }
+		.faq__intro { grid-column: 1 / span var(--faq-split); grid-row: 1; }
+		.faq__list { grid-column: min(var(--faq-split) + 2, 12) / -1; grid-row: 1; }
+		.faq__list:where(:only-child) { grid-column: 1 / span 8; }
 	}
 	@media (forced-colors: active) { .faq__eyebrow::before { background: Highlight; } }
 </style>

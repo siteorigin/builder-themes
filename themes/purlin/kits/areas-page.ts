@@ -3,7 +3,9 @@
  * opens on the area board itself (contact.areas), so the places are the first thing under the header: the page title,
  * the phone number and hours, and the one action at the start edge, the areas as a ruled index beside them, the base
  * marked, and a dashed last row saying what happens if your place is not listed. Where the kit has finished work in a
- * collection, the work follows, captioned by place, as the local proof. Each kit supplies its own words and places.
+ * collection, the work follows, captioned by place, as the local proof. The page closes on the theme's call to action
+ * (the page's action and the phone number), so a visitor at the foot of it never has to scroll back for the button.
+ * Each kit supplies its own words and places.
  */
 import type { ContentBuilder } from '@catalogue/content-dsl';
 
@@ -34,8 +36,10 @@ export function areasPage(b: ContentBuilder, page: AreasPage): string[] {
         ...page.intro,
         headingLevel: 'h1',
         facts: page.facts,
-        actionLabel: page.action.label,
-        actionLink: page.action.link,
+        // With no work between the board and the close, the close carries the action alone, so the page never shows
+        // the same button twice in one screen; the board keeps the phone number and hours.
+        actionLabel: page.work ? page.action.label : '',
+        actionLink: page.work ? page.action.link : NO_LINK,
         areas: page.areas.map((area, i) => ({ id: `area-${i + 1}`, base: false, ...area, link: NO_LINK })),
         edgeHeading: page.edge.heading,
         edgeText: page.edge.text,
@@ -52,8 +56,23 @@ export function areasPage(b: ContentBuilder, page: AreasPage): string[] {
             { variant: { layout: 'grid' } }
           )
         ]
-      : [])
+      : []),
+    closing(b, page)
   ];
+}
+
+/** The page's close: its one action again, and the phone number when the facts carry it. */
+function closing(b: ContentBuilder, page: AreasPage): string {
+  const phone = page.facts.find((fact) => fact.icon === 'phone') as { value?: string; link?: unknown } | undefined;
+  return b.place('cta.banner', {
+    eyebrow: 'Next step',
+    heading: 'In one of these areas?',
+    lead: 'Tell us what you need and where, and we will come back to you with the next step.',
+    primaryLabel: page.action.label,
+    primaryLink: page.action.link,
+    secondaryLabel: phone?.value ? `Call ${phone.value}` : '',
+    secondaryLink: phone?.link ?? NO_LINK
+  });
 }
 
 export interface AreasStrip {

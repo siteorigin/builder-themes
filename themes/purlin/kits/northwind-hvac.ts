@@ -118,7 +118,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           ],
           actionLabel: 'Installation in detail',
           actionLink: page('installation')
-        }, { variant: { tone: 'muted', layout: 'split' } }),
+        }, { variant: { tone: 'muted' } }),
         areasStrip(b, {
           intro: { eyebrow: 'Where we work', heading: 'Four areas around Northfield', lead: 'Heat pumps, boilers, air conditioning and ventilation, in homes in each of them.' },
           areas: PLACES,

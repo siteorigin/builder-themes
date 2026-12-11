@@ -44,6 +44,8 @@ export const PURLIN_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-text', use: 'Text in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-text' },
   { id: 'dark-button', use: 'Button text in dark sections', fg: 'color.inverse', bg: 'color.on-inverse', state: 'rest', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-button-hover', use: 'Button text in dark sections on hover', fg: 'color.inverse', bg: { mix: ['color.on-inverse', 88, 'color.inverse'] }, state: 'hover', group: 'dark-button', fixable: false, varyingGround: true },
+  // An outlined button on a brand section: its edge is its text (Text on brand) at 72% over the brand colour.
+  { id: 'brand-secondary-button-edge', use: 'Secondary button edges on brand sections', fg: 'color.on-brand', opacity: 0.72, bg: 'color.brand', state: 'rest', group: 'brand-secondary-button-edge', fixable: false, min: 3 },
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
   // The highlight's one light-ground use: a small label in the text colour on the accent (an urgent-service or
   // availability tag the owner supplies).

@@ -115,7 +115,6 @@
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(.hero--tone-inverse) .hero__eyebrow { color: var(--so-color-accent); }
 	.hero__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
 	.hero__heading {
 		font-family: var(--so-text-display-family);
@@ -143,6 +142,11 @@
 	@media (max-width: 1023.98px) {
 		.hero__figure:where(.hero--layout-stacked *) { aspect-ratio: 16 / 9; }
 	}
+	/* On a tablet the stacked picture is a band too: 3:2 across the whole width would push everything after the hero
+	   below the first screen. */
+	@media (min-width: 600px) and (max-width: 1023.98px) {
+		.hero__figure { aspect-ratio: 16 / 9; }
+	}
 	@media (max-width: 599.98px) {
 		.hero__actions { flex-direction: column; align-items: stretch; }
 		:where(.hero__actions) :global(.so-btn) { width: 100%; }
@@ -158,6 +162,10 @@
 			align-items: center;
 		}
 		.hero__content { grid-row: 1; grid-column: 1 / var(--hero-line); }
+		/* Air between the copy and the picture beyond the gutter, so a balanced display heading that fills its columns
+		   never runs up to the picture's edge. */
+		:where(.hero--layout-default) .hero__content:where(:not(:only-child)) { padding-inline-end: var(--so-space-xl); }
+		:where(.hero--layout-media-start) .hero__content:where(:not(:only-child)) { padding-inline-start: var(--so-space-xl); }
 		.hero__figure { grid-row: 1; grid-column: var(--hero-line) / -1; aspect-ratio: 5 / 4; max-height: 34rem; }
 		/* The picture first: the copy keeps its columns, at the end. */
 		:where(.hero--layout-media-start) .hero__container { --hero-line: calc(var(--hero-columns) - var(--hero-span) + 1); }

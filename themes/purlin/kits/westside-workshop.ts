@@ -166,7 +166,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             primaryLink: pageLink('contact'),
             secondaryLabel: 'Call ' + PHONE,
             secondaryLink: PHONE_LINK
-          }, { variant: { layout: 'start' } })
+          })
         ]
       ),
 

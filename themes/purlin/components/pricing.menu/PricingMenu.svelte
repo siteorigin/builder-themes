@@ -28,7 +28,7 @@
 	} = $props();
 
 	/** Each category's heading sits one level below the section's (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel === 'h1' ? 'h2' : headingLevel);
 	/** A value's words, a number a collection's field gives among them. */
 	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
 	/** An item's badges, each of the words between its commas (Arabic, Chinese and Japanese ones too). */
@@ -160,7 +160,8 @@
 	}
 	.menu__name::after {
 		content: '';
-		flex: 1 0 1.5rem;
+		/* No minimum: a name that wraps to the row's width leaves no stub of dots under the price. */
+		flex: 1 0 0;
 		margin-inline: var(--so-space-xs) 0;
 		margin-block-end: 0.35em;
 		border-block-end: 2px dotted color-mix(in srgb, currentColor 38%, transparent);
@@ -210,6 +211,9 @@
 		:where(.menu:not(.menu--layout-columns)) .menu__category { grid-column: 1 / span 4; }
 		:where(.menu:not(.menu--layout-columns)) .menu__items { grid-column: 5 / -1; }
 		:where(.menu:not(.menu--layout-columns)) .menu__items:where(:only-child) { grid-column: 1 / span 9; }
+		/* Beside named groups, the items with no group of their own start on the same line as the others, so the list
+		   keeps one start edge. */
+		:where(.menu:not(.menu--layout-columns) .menu__inner:has(.menu__category)) .menu__items:where(:only-child) { grid-column: 5 / -1; }
 	}
 	@media (forced-colors: active) { .menu__eyebrow::before, .menu__category::before { background: Highlight; } }
 </style>

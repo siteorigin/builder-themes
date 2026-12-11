@@ -25,9 +25,11 @@
 	} = $props();
 
 	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel === 'h1' ? 'h2' : headingLevel);
 </script>
 
+<!-- With nothing to show, a published page leaves the section out rather than a heading over nothing; the editor keeps it. -->
+{#if has(people) || so_text}
 <section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['team__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
@@ -61,6 +63,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/*

@@ -87,9 +87,12 @@
 		--so-surface-ink-text: var(--so-color-brand-strong);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		/* As on the theme's brand sections: an edge that holds 3:1, and the amber square lifted just enough to show. */
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-eyebrow-mark: color-mix(in srgb, var(--so-color-accent), var(--so-color-on-brand) 20%);
 	}
 	:where(.cta--tone-inverse) .cta__panel {
+		--so-eyebrow-mark: var(--so-color-accent);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		--so-surface-ink: var(--so-color-on-inverse);
@@ -99,6 +102,7 @@
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 	}
 	:where(.cta--tone-muted) .cta__panel {
+		--so-eyebrow-mark: var(--so-color-accent);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 		border: 1px solid var(--so-color-border);

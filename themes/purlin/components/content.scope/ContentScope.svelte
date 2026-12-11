@@ -34,7 +34,7 @@
 	} = $props();
 
 	/** Each list's heading sits one level under the section's heading. */
-	const listLevel = $derived(`h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}`);
+	const listLevel = $derived(has(heading) ? `h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}` : headingLevel === 'h1' ? 'h2' : headingLevel);
 	/** Only rows with words show: a row cleared in the editor leaves no empty tick. */
 	const ins = $derived((included ?? []).filter((row) => has(row.text)));
 	const outs = $derived((excluded ?? []).filter((row) => has(row.text)));

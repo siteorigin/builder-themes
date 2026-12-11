@@ -91,6 +91,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
           eyebrow: 'Get started',
           heading: 'Broken, or planned?',
           lead: '',
+          jumpLinks: true,
           routes: [
             {
               tag: 'Can\u2019t wait', icon: 'phone', title: 'Something has stopped working',
@@ -137,7 +138,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             { icon: 'wrench', title: 'We do the work', description: 'We keep the work tidy and tell you what we find as we go.' },
             { icon: 'circle-check', title: 'We check and tidy up', description: 'We test what we have fitted, clean up and show you before we leave.' }
           ]
-        }, { variant: { layout: 'split' } }),
+        }, { variant: { tone: 'inverse' } }),
         b.place(
           'faq.list',
           {

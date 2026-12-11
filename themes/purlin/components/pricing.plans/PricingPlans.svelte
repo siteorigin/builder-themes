@@ -25,7 +25,7 @@
 	} = $props();
 
 	/** Each plan's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel === 'h1' ? 'h2' : headingLevel);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -34,6 +34,8 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+<!-- With nothing to show, a published page leaves the section out rather than a heading over nothing; the editor keeps it. -->
+{#if has(plans) || so_text}
 <section
 	class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -72,6 +74,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/*
@@ -120,7 +123,8 @@
 	.pricing__plans {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--so-space-lg);
+		/* Room above every plan for a recommended plan's badge, which sits half over its top edge. */
+		gap: var(--so-space-xl) var(--so-space-lg);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -155,6 +159,7 @@
 		inset-block-start: 0;
 		inset-inline-start: var(--so-space-lg);
 		translate: 0 -50%;
+		max-width: calc(100% - 2 * var(--so-space-lg));
 		display: flex;
 		align-items: center;
 		gap: var(--so-space-xs);
@@ -201,9 +206,23 @@
 
 	@media (min-width: 768px) {
 		.pricing__plans { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+		/* One package is a card of its own width, not a band across the container. */
+		.pricing__plans:where(:has(> .pricing__plan:only-child)) { grid-template-columns: minmax(0, 32rem); }
+		/* Packages side by side share their rows, so names, prices, inclusions and actions line up across a row however
+		   long one package's description runs: the comparison a visitor makes reads straight across. */
+		@supports (grid-template-rows: subgrid) {
+			.pricing__plan { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--so-space-sm); align-content: start; }
+			.pricing__name { grid-row: 1; align-self: end; }
+			.pricing__description { grid-row: 2; }
+			.pricing__price-row { grid-row: 3; align-self: start; }
+			:where(.pricing__plan) :global(.pricing__features) { grid-row: 4; align-self: start; }
+			:where(.pricing__plan) :global(.pricing__action) { grid-row: 5; align-self: end; }
+		}
 	}
 	@media (min-width: 1024px) {
 		.pricing__plans { column-gap: var(--so-grid-gutter); }
+		/* Five or six packages go three to a row (3 + 2, 3 + 3), never four narrow ones over a short second row. */
+		.pricing__plans:where(:has(> .pricing__plan:nth-child(5)):not(:has(> .pricing__plan:nth-child(7)))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	}
 	@media (forced-colors: active) {
 		.pricing__eyebrow::before, .pricing__badge::before { background: Highlight; }

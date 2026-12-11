@@ -45,8 +45,9 @@
 	);
 </script>
 
-<!-- With nothing to show (every picture missing and no heading), the section is left out rather than left as a gap. -->
-{#if hasIntro || has(shown)}
+<!-- With no picture to show, a published page leaves the section out rather than show a heading over nothing; the
+     editor keeps it, so its heading and the pictures to fill stay in reach. -->
+{#if has(shown) || (so_editing && hasIntro)}
 <section
 	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}

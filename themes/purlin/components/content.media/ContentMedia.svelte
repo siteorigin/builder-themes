@@ -136,10 +136,11 @@
 		width: 1.375rem;
 		height: 1.375rem;
 		margin-block-start: calc((1lh - 1.375rem) / 2);
-		/* The tinted square every Purlin tick list uses (rich text's check lists too): a mark, not an empty box to tick. */
+		/* The solid square every Purlin "included" tick uses (rich text's check lists and the scope's lists too): a mark,
+		   not an empty box to tick. */
 		border-radius: var(--so-radius-sm);
-		background: color-mix(in srgb, var(--so-surface-ink, var(--so-color-brand)) 16%, transparent);
-		color: var(--so-surface-ink, var(--so-color-brand));
+		background: var(--so-surface-ink, var(--so-color-brand));
+		color: var(--so-surface-ink-text, var(--so-color-on-brand));
 	}
 	@media (forced-colors: active) { .media__mark { border: 1px solid CanvasText; } }
 	:where(.media__mark) :global(.so-icon) { width: 0.95rem; height: 0.95rem; }
@@ -149,6 +150,10 @@
 	@media (max-width: 599.98px) {
 		.media__actions { flex-direction: column; align-items: stretch; }
 		:where(.media__actions) :global(.so-btn--primary) { width: 100%; }
+	}
+	/* Stacked on a tablet the picture is a band, not a screenful: 4:3 across the whole width would fill the screen. */
+	@media (min-width: 600px) and (max-width: 1023.98px) {
+		:where(.media__frame) :global(.media__image) { aspect-ratio: 16 / 9; }
 	}
 	@media (min-width: 1024px) {
 		.media__inner {

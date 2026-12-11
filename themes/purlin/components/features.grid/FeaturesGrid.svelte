@@ -27,9 +27,10 @@
 		class: className = ''
 	} = $props();
 
-	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none; with
+	 *  the heading cleared the titles take the heading's own level, so nothing is skipped either. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel === 'h1' ? 'h2' : headingLevel);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -37,6 +38,8 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+<!-- With no item to show, a published page leaves the section out rather than a heading over nothing; the editor keeps it. -->
+{#if has(items) || so_text}
 <section
 	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -71,6 +74,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/*
@@ -169,6 +173,12 @@
 	}
 	@media (min-width: 768px) {
 		.features__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		/* One card is one ruled row on a reading measure, not a narrow column beside empty ones. */
+		.features__grid:where(:has(> .features__card:only-child)) { grid-template-columns: minmax(0, 40rem); }
+	}
+	/* The sticky split from a laptop's width, as the theme's other heading-beside-list sections: on a tablet the intro
+	   would be squeezed beside the rows, so the rows stack under it there. */
+	@media (min-width: 1024px) {
 		:where(.features--layout-sticky-split) .features__inner {
 			--features-columns: 12;
 			--features-span: round(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)), 1);
@@ -179,6 +189,8 @@
 		}
 		:where(.features--layout-sticky-split) .features__intro { grid-row: 1; grid-column: 1 / var(--features-line); position: sticky; inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg)); }
 		:where(.features--layout-sticky-split) .features__grid { grid-row: 1; grid-column: var(--features-line) / -1; grid-template-columns: minmax(0, 1fr); }
+		/* With the introduction cleared there is no rail to keep: the rows start at the start edge, at a reading width. */
+		:where(.features--layout-sticky-split .features__inner:not(:has(> .features__intro))) > .features__grid { grid-column: 1 / span 8; }
 		:where(.features--layout-sticky-split) .features__card {
 			padding-block: var(--so-space-md) var(--so-space-lg);
 			display: grid;
@@ -197,6 +209,9 @@
 	@media (min-width: 1024px) {
 		:where(.features--layout-default) .features__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 		:where(.features--layout-four-columns) .features__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+		/* Two cards share the row as halves rather than leaving an empty third (or two empty quarters). */
+		:where(.features--layout-default, .features--layout-four-columns) .features__grid:where(:has(> .features__card:nth-child(2):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		:where(.features--layout-default, .features--layout-four-columns) .features__grid:where(:has(> .features__card:only-child)) { grid-template-columns: minmax(0, 40rem); }
 		:where(.features--layout-sticky-split) .features__inner { --features-columns: max(2, var(--so-grid-columns)); }
 	}
 	@media (forced-colors: active) { .features__eyebrow::before, .features__card::before { background: Highlight; } }

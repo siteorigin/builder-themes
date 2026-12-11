@@ -82,9 +82,17 @@
 	.intro__content { display: grid; gap: var(--so-space-sm); max-width: 48rem; }
 	.intro__breadcrumb { font-size: var(--so-text-small-size); color: var(--so-color-muted); }
 	:where(.intro--tone-inverse) .intro__breadcrumb { color: color-mix(in srgb, currentColor 78%, transparent); }
-	.intro__crumbs { display: flex; flex-wrap: wrap; gap: 0 var(--so-space-xs); }
+	.intro__crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--so-space-xs); margin-block: calc((1lh - 2.75rem) / 2); }
+	/* Every crumb, the current page's too, holds the links' 2.75rem row, so a trail that wraps keeps even rows and the
+	   trimmed margin above and below never pulls the eyebrow into the last one. */
+	.intro__crumb { display: flex; align-items: center; min-height: 2.75rem; }
 	.intro__crumb:where(:not(:first-child))::before { content: '/'; margin-inline-end: var(--so-space-xs); opacity: 0.6; }
-	.intro__crumb-link { display: inline-flex; align-items: center; min-height: 28px; color: inherit; }
+	/* On a phone the trail stops at the page above: the current page is the heading right under it, so its crumb is
+	   kept for screen readers alone and the trail stays one row. */
+	@media (max-width: 599.98px) {
+		.intro__crumb:where(:last-child:not(:first-child)) { position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	}
+	.intro__crumb-link { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; }
 	.intro__eyebrow {
 		display: flex;
 		align-items: center;

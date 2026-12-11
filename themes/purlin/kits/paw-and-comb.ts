@@ -104,7 +104,8 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
             secondaryLabel: 'See prices and packages',
             secondaryLink: pageLink('prices'),
             image: sampleImage('paw-hero')
-          }, { variant: { layout: 'media-start' } }),
+            // The dog's head sits high in the picture, so a wide crop (a tablet's 16:9) keeps the top of the frame.
+          }, { variant: { layout: 'media-start' }, overrides: { media: { base: { objectPosition: '50% 20%' } } } }),
           b.place(
             'block.facts',
             {
@@ -119,18 +120,10 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
             },
             { variant: { tone: 'muted', layout: 'grid' } }
           ),
-          b.place('block.callout', {
-            icon: 'paw-print',
-            eyebrow: 'Size and coat',
-            heading: 'Size and coat set the time and price',
-            text: 'Small dogs are up to about 10 kg, medium about 10 to 25 kg and large over about 25 kg. A long, curly coat takes longer than a short, smooth one. We use both to suggest a groom and agree a price with you.',
-            actionLabel: '',
-            actionLink: NO_LINK
-          }),
           b.place('features.grid', {
             eyebrow: 'Grooming',
             heading: 'Choose the groom your dog needs',
-            lead: 'Not sure which one? Choose “Not sure” on the form and describe the coat.',
+            lead: 'Your dog’s size and coat set the time and the price. Not sure which groom? Choose “Not sure” on the form and describe the coat.',
             items: [
               card('droplet', 'Bath and brush', 'A bath, blow-dry and brush-out for any coat.', 'About a bath and brush', pageLink('services')),
               card('scissors', 'Full groom, long coat', 'Bath, dry, trim and finish for long, curly and double coats.', 'About long-coat grooms', pageLink('services')),
@@ -138,12 +131,12 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
               card('wind', 'De-shedding treatment', 'Extra brushing and a de-shedding bath for dogs that shed heavily.', 'About de-shedding', pageLink('services')),
               card('paw-print', 'Nails and tidy-up', 'Nail trim, ear clean and a tidy around the eyes and paws, between full grooms.', 'About tidy-ups', pageLink('services'))
             ]
-          }, { variant: { tone: 'muted', layout: 'sticky-split' } }),
+          }, { variant: { layout: 'sticky-split' } }),
           b.place('media.gallery', {
             eyebrow: 'The salon',
             heading: 'Freshly groomed',
             images: [photo('paw-large', 'A large dog, brushed out'), photo('paw-small', 'A small dog after a groom'), photo('paw-table', 'Tools laid out for a groom'), photo('paw-tub', 'Bath time')]
-          }),
+          }, { variant: { tone: 'muted' } }),
           b.place(
             'content.steps',
             {
@@ -159,7 +152,7 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
               actionLabel: 'Request an appointment',
               actionLink: pageLink('contact')
             },
-            { variant: { tone: 'muted' } }
+            { variant: { tone: 'inverse' } }
           ),
           b.place('faq.list', {
             eyebrow: 'Questions',
@@ -169,6 +162,7 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
               question('Is the form a confirmed appointment?', 'No. It is a request. We reply to agree a time, and the appointment is confirmed when we have agreed it with you.'),
               question('What if I am not sure which groom to choose?', 'Choose “Not sure” on the form and tell us about the coat. We suggest a groom when we reply.'),
               question('How is the price set?', 'By your dog’s size and coat, and what the groom involves. We agree it with you before we start.'),
+              question('What counts as a small, medium or large dog?', 'Small dogs are up to about 10 kg, medium about 10 to 25 kg and large over about 25 kg. A long, curly coat takes longer than a short, smooth one, whatever the size.'),
               question('Do I need to share health details?', 'No. The form does not ask for them. Tell us only what we need to know to handle your dog.')
             ]
           }),

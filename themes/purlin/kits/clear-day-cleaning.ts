@@ -57,13 +57,15 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           lead: 'One-off, regular or deep cleans, with a written list of what each one covers.',
           primaryLabel: 'Get a cleaning quote',
           primaryLink: pageLink('contact'),
-          secondaryLabel: '',
+          secondaryLabel: 'Compare cleaning options',
+          secondaryLink: pageLink('service-options'),
           image: sampleImage('clearday-hero')
         }),
         b.place('content.routes', {
-          eyebrow: '',
+          eyebrow: 'Who we clean for',
           heading: 'Home or workplace?',
           lead: '',
+          jumpLinks: true,
           routes: [
             {
               tag: 'Homes', icon: 'house', title: 'Home cleaning',
@@ -80,7 +82,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
               linkLabel: 'See commercial cleaning', link: pageLink('commercial-cleaning'), note: ''
             }
           ]
-        }, { variant: { tone: 'muted', emphasis: 'equal' } }),
+        }, { variant: { tone: 'muted', emphasis: 'equal', layout: 'rows' } }),
         b.place('content.media', {
           eyebrow: 'What is included',
           heading: 'A clean you can check',

@@ -21,15 +21,20 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	/** A published sheet shows only rows with a value: a value cleared in the editor leaves no label over nothing. */
+	const shown = $derived(so_text ? (items ?? []) : (items ?? []).filter((item) => has(item.value)));
 </script>
 
+<!-- A published sheet with no row to show is left out: no heading or frame over nothing. -->
+{#if has(shown) || so_text}
 <div class={['facts', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(heading)}
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
-	{#if has(items)}
+	{#if has(shown)}
 		<dl class="facts__list">
-			{#each items as item (item.id)}
+			{#each shown as item (item.id)}
 				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
 					<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
 					<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
@@ -48,6 +53,7 @@
 		</dl>
 	{/if}
 </div>
+{/if}
 
 <style>
 	/*

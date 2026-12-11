@@ -16,25 +16,17 @@ const wide = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width:
 const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), ...extra });
 
 const MORE = (b: any) =>
-  b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
-    b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: wide({ layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.lg'), paddingBlock: tok('space.lg'), borderBlockStart: tok('border.default') }) } }, [
-      b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous entry', when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } }),
-      b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next entry', when: { $entry: 'nextEntry' }, styles: { customCss: TAP_TARGET } })
+  // Straight under the closing call, which ends on its own room: the rule and links, then the room before the footer.
+  b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') }, phone: { paddingBlockEnd: tok('space.md') } } }, [
+    b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: wide({ layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.lg'), paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') }), phone: { gap: tok('space.xs') } } }, [
+      b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous entry', when: { $entry: 'prevEntry' }, styles: { textStyle: tok('text.h4'), customCss: TAP_TARGET } }),
+      b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next entry', when: { $entry: 'nextEntry' }, styles: { textStyle: tok('text.h4'), customCss: TAP_TARGET } })
     ])
   ]);
 
 /** The closing call on a job's page, in the kit's words: every Purlin kit's quote or booking page has the key `contact`. */
 const CALL = (b: any) =>
   b.place('cta.banner', { eyebrow: 'Next step', heading: { $entry: 'field.askHeading' }, lead: 'Tell us what you need and where. We will come back to you with the next step.', primaryLabel: 'Get in touch', primaryLink: pageLink('contact') });
-
-const header = (b: any, background: unknown) =>
-  b.el('header', 'header', { name: 'Header band', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), background, color: tok('color.text') } } }, [
-    b.el('header-column', 'div', { name: 'Header column', styles: { base: wide({ gap: tok('space.md') }) } }, [
-      b.text('category', 'p', { $entry: 'categories' }, { name: 'Category', when: { $entry: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-      b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1'), maxWidth: '20ch' } }),
-      b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading') } })
-    ])
-  ]);
 
 /** Places a component with a condition on the entry it is shown for, which a placement's options do not carry. */
 const placeWhen = (b: ContentBuilder, componentId: string, props: Record<string, unknown>, opts: Parameters<ContentBuilder['place']>[2], cond: { when?: unknown; unless?: unknown }) => {
@@ -53,7 +45,7 @@ const placeWhen = (b: ContentBuilder, componentId: string, props: Record<string,
 function serviceOpening(b: ContentBuilder): string[] {
   const intro = b.place(
     'intro.page',
-    { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, showBreadcrumbs: false },
+    { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, showBreadcrumbs: true },
     { variant: { tone: 'muted' }, overrides: { root: { base: { paddingBlock: '0px' } } } }
   );
   const card = b.place(
@@ -87,8 +79,14 @@ function serviceOpening(b: ContentBuilder): string[] {
     },
     { when: { $entry: 'field.card' } }
   );
-  const plain = header(b, tok('color.surface-alt'));
-  (b.nodes[plain] as { unless?: unknown }).unless = { $entry: 'field.card' };
+  // With no card the opening is the theme's page introduction, breadcrumb and all, on the soft band.
+  const plain = placeWhen(
+    b,
+    'intro.page',
+    { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, showBreadcrumbs: true },
+    { name: 'Title', variant: { tone: 'muted' } },
+    { unless: { $entry: 'field.card' } }
+  );
   // With no card, the note still shows: under the plain title band, in the page's container.
   const plainUrgent = b.el('urgent', 'div', { name: 'If it is happening now (no card)', unless: { $entry: 'field.card' }, collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.lg') } } }, [
     placeWhen(
@@ -129,7 +127,8 @@ function serviceScope(b: ContentBuilder): string[] {
     b.el('frame', 'div', { name: 'Frame', unless: { $entry: 'field.excluded' }, collapseEmpty: true, styles: { base: wide({ gap: tok('space.md') }) } }, [
       // The price note still shows when both lists are empty.
       b.text('price-note', 'p', { $entry: 'field.note' }, { name: 'Price note', when: { $entry: 'field.note' }, styles: { textStyle: tok('text.body'), color: tok('color.muted'), maxWidth: tok('container.reading') } }),
-      b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', maxWidth: '40rem', radius: tok('radius.sm'), aspectRatio: '4 / 3', objectFit: 'cover' } })
+      // Across the container as a wide band, so it reads as the service's picture rather than a stray thumbnail.
+      b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { width: 'fill', radius: tok('radius.sm'), aspectRatio: '21 / 9', objectFit: 'cover' }, phone: { aspectRatio: '4 / 3' } } })
     ])
   ]);
   return [scoped, excludedOnly, picture];
@@ -181,7 +180,7 @@ export const SERVICE_LAYOUT = collectionLayout(
     b.el('service', 'article', { name: 'Service' }, [
       ...serviceOpening(b),
       ...serviceScope(b),
-      b.place('content.text', { eyebrow: '', heading: '', body: { $entry: 'body' } }, { name: 'About the service', variant: { layout: 'record' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl') } } } }),
+      placeWhen(b, 'content.text', { eyebrow: '', heading: '', body: { $entry: 'body' } }, { name: 'About the service', variant: { layout: 'record' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl') } } } }, { when: { $entry: 'body' } }),
       serviceSteps(b),
       serviceCall(b),
       otherServices(b)
@@ -197,11 +196,12 @@ export const SERVICE_LAYOUT = collectionLayout(
 function jobOpening(b: ContentBuilder): string[] {
   const intro = b.place(
     'intro.page',
-    { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, showBreadcrumbs: false },
+    { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, showBreadcrumbs: true },
     { variant: { tone: 'muted' }, overrides: { root: { base: { paddingBlock: '0px' } } } }
   );
-  // On a phone the rows sit closer, so the first picture shows in the first screen under the sheet.
-  const sheet = b.place('block.facts', { heading: { $entry: 'field.sheetHeading' }, headingLevel: 'h2', items: { $entry: 'field.facts' } }, { name: 'The job', overrides: { row: { base: { gridTemplate: '8rem 1fr' }, phone: { paddingBlock: tok('space.xs'), gridTemplate: '1fr' } } } });
+  // On a phone the rows sit closer, label and value still side by side, so the sheet stays short and the first
+  // picture shows in the first screen under it.
+  const sheet = b.place('block.facts', { heading: { $entry: 'field.sheetHeading' }, headingLevel: 'h2', items: { $entry: 'field.facts' } }, { name: 'The job', overrides: { row: { base: { gridTemplate: '8rem minmax(0, 1fr)' }, phone: { paddingBlock: tok('space.xs'), gridTemplate: '6rem minmax(0, 1fr)' } } } });
   const withSheet = placeWhen(
     b,
     'layout.split',
@@ -213,13 +213,19 @@ function jobOpening(b: ContentBuilder): string[] {
       overrides: {
         root: { base: { paddingBlock: tok('space.2xl') }, phone: { paddingBlock: tok('space.lg') } },
         // On a phone the sheet follows the title closely, so the pictures come sooner.
-        container: { base: { 'var:primaryShare': 7, alignItems: 'end' }, phone: { rowGap: tok('space.md') } }
+        container: { base: { 'var:primaryShare': 7, align: 'center' }, phone: { rowGap: tok('space.md') } }
       }
     },
     { when: { $entry: 'field.facts' } }
   );
-  const plain = header(b, tok('color.surface-alt'));
-  (b.nodes[plain] as { unless?: unknown }).unless = { $entry: 'field.facts' };
+  // With no facts the opening is the theme's page introduction, breadcrumb and all, on the soft band.
+  const plain = placeWhen(
+    b,
+    'intro.page',
+    { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, showBreadcrumbs: true },
+    { name: 'Title', variant: { tone: 'muted' } },
+    { unless: { $entry: 'field.facts' } }
+  );
   return [withSheet, plain];
 }
 
@@ -236,10 +242,10 @@ function jobPictures(b: ContentBuilder): string[] {
     { name: 'Pictures', overrides: { root: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: '0px' } }, image: { base: { aspectRatio: '4 / 3' } } } },
     { when: { $entry: 'field.pictures' } }
   );
-  // One picture is sized to be looked at, not to fill the screen: 4:3, at most 52rem, at the start edge with the story.
+  // One picture across the container as a wide band (4:3 on a phone), where the gallery's pictures would have been.
   const featured = b.el('figure', 'div', { name: 'Picture', unless: { $entry: 'field.pictures' }, collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
     b.el('frame', 'div', { name: 'Frame', collapseEmpty: true, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
-      b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', maxWidth: '52rem', radius: tok('radius.sm'), aspectRatio: '4 / 3', objectFit: 'cover' } })
+      b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { width: 'fill', radius: tok('radius.sm'), aspectRatio: '16 / 9', objectFit: 'cover' }, phone: { aspectRatio: '4 / 3' } } })
     ])
   ]);
   return [pictures, featured];
@@ -273,7 +279,7 @@ export const PROJECT_LAYOUT = collectionLayout(
     b.el('project', 'article', { name: 'Project' }, [
       ...jobOpening(b),
       ...jobPictures(b),
-      b.place('content.text', { eyebrow: '', heading: '', body: { $entry: 'body' } }, { name: 'Account of the work', variant: { layout: 'record' }, overrides: { root: { base: { paddingBlock: tok('space.2xl') } } } }),
+      placeWhen(b, 'content.text', { eyebrow: '', heading: '', body: { $entry: 'body' } }, { name: 'Account of the work', variant: { layout: 'record' }, overrides: { root: { base: { paddingBlock: tok('space.2xl') } } } }, { when: { $entry: 'body' } }),
       CALL(b),
       moreJobs(b)
     ])
@@ -347,7 +353,7 @@ export const WORK_ARCHIVE_LAYOUT = collectionLayout(
       [loop]
     );
     return [
-      b.el('section', 'section', { name: 'Jobs', styles: { base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.md'), paddingInline: tok('container.gutter') } } }, [list]),
+      b.el('section', 'section', { name: 'Jobs', styles: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.md'), paddingInline: tok('container.gutter') } } }, [list]),
       b.place('cta.banner', { eyebrow: 'Next step', heading: 'Want work like this done?', lead: 'Tell us what you need and where. We will come back to you with the next step.', primaryLabel: 'Get in touch', primaryLink: pageLink('contact') })
     ];
   }
@@ -373,14 +379,14 @@ function noteCall(b: ContentBuilder): string {
     lead: 'Tell us what needs doing and where. We will come back to you with the next step.',
     primaryLabel: 'Get in touch',
     primaryLink: pageLink('contact')
-  }, { name: 'Ask about the work', variant: { tone: 'muted' } });
+  }, { name: 'Ask about the work' });
 }
 
 export const NOTE_LAYOUT = collectionLayout(
   {
     id: 'note',
     name: 'Note',
-    description: 'A short written note: a breadcrumb back to the notes, the category, title and summary on a soft band, the date, picture and text in one reading column, a call to ask about the work, and the previous and next notes.',
+    description: 'A short written note: a breadcrumb back to the notes, the category, title and summary on a soft band, a wide picture, then the date and the text in a reading column, a call to ask about the work, and the previous and next notes.',
     tags: ['note', 'news', 'blog', 'seasonal', 'article'],
     target: 'entry',
     kind: 'editorial'
@@ -390,9 +396,14 @@ export const NOTE_LAYOUT = collectionLayout(
       noteOpening(b),
       b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
         b.el('column', 'div', { name: 'Reading column', styles: { base: wide({ gap: tok('space.lg') }) } }, [
-          b.text('date', 'p', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
-          b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', maxWidth: tok('container.reading'), radius: tok('radius.sm'), aspectRatio: '3 / 2', objectFit: 'cover' } }),
-          b.el('text', 'div', { name: 'Text', styles: { base: column() } }, [b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } })])
+          // The picture across the container as a band, as on a job's page, so the reading column under it is not
+          // stranded at the start edge of an empty row; the text keeps its reading measure.
+          b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { width: 'fill', radius: tok('radius.sm'), aspectRatio: '16 / 9', objectFit: 'cover' }, phone: { aspectRatio: '4 / 3' } } }),
+          // The date is the text's first line, set close above it, not a stray line between the picture and the text.
+          b.el('text', 'div', { name: 'Text', styles: { base: column({ gap: tok('space.xs') }) } }, [
+            b.text('date', 'p', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
+            b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } })
+          ])
         ])
       ]),
       noteCall(b),

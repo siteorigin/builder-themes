@@ -9,7 +9,12 @@
 	 * Lead first (the default) draws the first route as the one to reach for: a dark panel with the primary action,
 	 * the others as light panels with an outlined one. Equal weight draws every route the same, for a choice with no
 	 * favourite (homes or businesses). On a phone the routes stack in order, the first one first; from a tablet's width
-	 * they sit side by side (three only once all three have room), each panel's words running on and the actions level.
+	 * they sit side by side (three only once all three have room), each panel's parts on shared rows so the signs, the
+	 * first step and the actions start level across them.
+	 *
+	 * Ruled rows (the layout option) draws the same routes as hairline rows instead of panels, for a choice a visitor
+	 * makes at a glance (homes or workplaces): the tag, title and summary at the start, the signs and first step in the
+	 * middle, the action at the end edge. Its lead route is marked by its filled action alone.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -27,6 +32,7 @@
 		routes,
 		variant_tone = 'default',
 		variant_emphasis = 'lead',
+		variant_layout = 'panels',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -37,7 +43,7 @@
 	} = $props();
 
 	/** Each route's title sits one level under the section's heading, or at its level when the section shows none. */
-	const routeLevel = $derived(has(heading) ? `h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}` : headingLevel);
+	const routeLevel = $derived(has(heading) ? `h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}` : headingLevel === 'h1' ? 'h2' : headingLevel);
 	const uid = $props.id();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Only routes with a title show: a route cleared in the editor leaves no empty panel. */
@@ -47,10 +53,15 @@
 	 * section), and its tone class lets the theme draw its button, ticks and focus ring in that ground's colours.
 	 */
 	const isLead = (index) => variant_emphasis === 'lead' && index === 0 && shown.length > 1;
+	/** In ruled rows no route is a panel, so the lead's dark ground is the panels' alone. */
+	const rows = $derived(variant_layout === 'rows');
+	const isLeadPanel = (index) => !rows && isLead(index);
 </script>
 
+<!-- With nothing to show, a published page leaves the section out rather than a heading over nothing; the editor keeps it. -->
+{#if has(shown) || so_text}
 <section
-	class={['routes', 'so-section', `routes--tone-${variant_tone}`, `routes--emphasis-${variant_emphasis}`, so_o?.root, className]}
+	class={['routes', 'so-section', `routes--tone-${variant_tone}`, `routes--emphasis-${variant_emphasis}`, `routes--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['routes__inner', so_o?.container]}>
@@ -77,7 +88,7 @@
 		{#if has(shown)}
 			<ul role="list" class={['routes__list', shown.length > 2 && 'routes__list--three', so_o?.list]}>
 				{#each shown as route, index (route.id)}
-					<li id={`${uid}-${route.id}`} class={['routes__route', isLead(index) && 'routes__route--lead', isLead(index) && (variant_tone === 'inverse' ? 'so-surface' : 'routes__route--tone-inverse'), so_o?.route, so_oi?.[route.id]?.route]}>
+					<li id={`${uid}-${route.id}`} class={['routes__route', isLeadPanel(index) && 'routes__route--lead', isLeadPanel(index) && (variant_tone === 'inverse' ? 'so-surface' : 'routes__route--tone-inverse'), so_o?.route, so_oi?.[route.id]?.route]}>
 						<div class="routes__body">
 						{#if has(route.tag)}
 							<p class="routes__tag">
@@ -114,6 +125,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/*
@@ -193,8 +205,9 @@
 		:where(.routes__jump-row) :global(.routes__jump-link:where(:hover)) { text-decoration: underline; text-underline-offset: 0.2em; }
 	}
 
-	/* The panels: one under the other on a phone, the first one first. */
+	/* The panels: one under the other on a phone, the first one first. A single route keeps a reading width. */
 	.routes__list { display: grid; gap: var(--so-space-md); margin: 0; padding: 0; list-style: none; }
+	:where(.routes--layout-panels) .routes__list:where(:has(> .routes__route:only-child)) { max-inline-size: 40rem; }
 	.routes__route {
 		--route-rule: var(--so-color-border);
 		--route-quiet: var(--so-color-muted);
@@ -326,17 +339,78 @@
 	 * Three routes stay stacked until all three have room for a readable line.
 	 */
 	@container routes (min-inline-size: 44rem) {
-		.routes__jump:where(:not(.routes__jump--three)) { display: none; }
-		.routes__list:where(:not(.routes__list--three)) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
-		.routes__route { grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+		:where(.routes--layout-panels) .routes__jump:where(:not(.routes__jump--three)) { display: none; }
+		:where(.routes--layout-panels) .routes__list:where(:not(.routes__list--three)) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
+		/* A single route takes the one track of its reading-width list. */
+		:where(.routes--layout-panels) .routes__list:where(:has(> .routes__route:only-child)) { grid-template-columns: minmax(0, 1fr); }
+		/* Each part on a row the panels share, so a longer summary in one panel never pushes its signs, its first step or
+		   its action out of line with its neighbour's. A part a route leaves out keeps its row empty. */
+		:where(.routes--layout-panels) .routes__route { grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
+		:where(.routes--layout-panels) .routes__body { display: contents; }
+		:where(.routes--layout-panels) .routes__tag { grid-row: 1; }
+		:where(.routes--layout-panels) .routes__title { grid-row: 2; }
+		:where(.routes--layout-panels) .routes__summary { grid-row: 3; }
+		:where(.routes--layout-panels) .routes__signs { grid-row: 4; }
+		:where(.routes--layout-panels) .routes__start { grid-row: 5; }
+		:where(.routes--layout-panels) .routes__action { grid-row: 6; }
 	}
 	@container routes (min-inline-size: 66rem) {
-		.routes__jump { display: none; }
+		:where(.routes--layout-panels) .routes__jump { display: none; }
 		.routes__list--three { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
+	}
+
+	/*
+	 * Ruled rows: the routes as hairline rows with a short brand tick at the start of each rule, like the theme's steps
+	 * and service lists. On a phone each row reads top to bottom; from a tablet's width the tag, title and summary take
+	 * the start, the signs and first step the middle and the action the end edge.
+	 */
+	:where(.routes--layout-rows) .routes__list { gap: 0; border-block-end: 1px solid var(--so-color-border); }
+	:where(.routes--layout-rows.routes--tone-inverse) .routes__list { border-color: color-mix(in srgb, currentColor 26%, transparent); }
+	:where(.routes--layout-rows) .routes__route {
+		position: relative;
+		padding: var(--so-space-lg) 0;
+		border: 0;
+		border-block-start: 1px solid var(--route-rule);
+		border-radius: 0;
+		background: transparent;
+		color: inherit;
+	}
+	:where(.routes--layout-rows) .routes__route::after { content: ''; position: absolute; inset-block-start: -1px; inset-inline-start: 0; inline-size: 2.5rem; block-size: 3px; background: var(--routes-ink); }
+	:where(.routes--layout-rows.routes--tone-inverse) .routes__route { background: transparent; }
+	:where(.routes--layout-rows) .routes__signs { margin-block-start: var(--so-space-md); }
+	/* Stacked, a row is actionable at once: its tag, title and summary, then its action, then the signs and the first
+	   step for a visitor still deciding. */
+	@container routes (max-inline-size: 55.99rem) {
+		:where(.routes--layout-rows) .routes__body { display: contents; }
+		:where(.routes--layout-rows) .routes__tag { order: 1; }
+		:where(.routes--layout-rows) .routes__title { order: 2; }
+		:where(.routes--layout-rows) .routes__summary { order: 3; }
+		:where(.routes--layout-rows) .routes__action { order: 4; padding-block-start: var(--so-space-md); }
+		:where(.routes--layout-rows) .routes__signs { order: 5; }
+		:where(.routes--layout-rows) .routes__start { order: 6; }
+	}
+	/* From a tablet's width, the rows share their columns, so every route's signs and action start on the same lines
+	   whatever its words. Below that each row reads top to bottom, as on a phone. */
+	@container routes (min-inline-size: 56rem) {
+		:where(.routes--layout-rows) .routes__jump { display: none; }
+		:where(.routes--layout-rows) .routes__list { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; column-gap: var(--so-space-xl); }
+		:where(.routes--layout-rows) .routes__route { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start; }
+		/* Tag, title and summary down the start; a longer list of signs stretches the row under the summary, never the
+		   space between the title and its summary. */
+		:where(.routes--layout-rows) .routes__body { grid-column: 1 / 3; grid-template-columns: subgrid; grid-template-rows: auto auto auto 1fr; }
+		:where(.routes--layout-rows) .routes__body > * { grid-column: 1; }
+		/* A two-line summary runs on beside the first step rather than pushing it down. */
+		:where(.routes--layout-rows .routes__body) > .routes__tag { grid-row: 1; }
+		:where(.routes--layout-rows .routes__body) > .routes__title { grid-row: 2; }
+		:where(.routes--layout-rows .routes__body) > .routes__summary { grid-row: 3 / span 2; }
+		:where(.routes--layout-rows .routes__body) > .routes__signs { grid-column: 2; grid-row: 1 / span 3; margin-block-start: 0; }
+		:where(.routes--layout-rows .routes__body) > .routes__start { grid-column: 2; grid-row: 4; }
+		:where(.routes--layout-rows) .routes__action { padding-block-start: 0; justify-items: end; text-align: end; }
 	}
 
 	@media (forced-colors: active) {
 		.routes__eyebrow::before { background: Highlight; }
+		:where(.routes--layout-rows) .routes__route::after { background: CanvasText; }
 		.routes__route { border: 1px solid CanvasText; }
 		.routes__key { border: 1px solid CanvasText; }
 	}
