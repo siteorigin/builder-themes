@@ -1,0 +1,467 @@
+{
+	"componentId": "team.grid",
+	"contractVersion": 1,
+	"name": "Team",
+	"description": "The people behind a place: hosts, guides, agents or staff. Portraits share one 4:5 shape with the name below a hairline, then the role and a short line. From desktop the intro takes a start rail beside them; on a phone each person is a row. A person without a portrait keeps their place as quiet contour artwork.",
+	"category": "social-proof",
+	"tags": [
+		"team",
+		"people",
+		"hosts",
+		"guides",
+		"staff",
+		"agents",
+		"portraits"
+	],
+	"icon": "users",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "The people who look after the house",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A few words about the people you will meet when you arrive.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"people": {
+			"type": "list",
+			"label": "People",
+			"itemLabel": "Person",
+			"fields": {
+				"portrait": {
+					"type": "image",
+					"label": "Portrait",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Name",
+					"required": true,
+					"sampleDefault": true
+				},
+				"role": {
+					"type": "string",
+					"label": "Role",
+					"default": ""
+				},
+				"bio": {
+					"type": "string",
+					"label": "Bio",
+					"default": "",
+					"multiline": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Profile link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Where the name goes when it is clicked: a profile page, a mailto: address or a professional profile. Leave it empty for a name that is not a link."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Elin Marsh",
+					"role": "Owner and host",
+					"bio": "Elin welcomes guests most afternoons and knows the valley walks well.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomas Reed",
+					"role": "Head chef",
+					"bio": "Tomas cooks from the garden and the village market, and changes the menu with the week.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Priya Nair",
+					"role": "Front of house",
+					"bio": "Priya looks after arrivals, bookings and any question about the area.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 16,
+			"titleField": "name",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"people.name",
+		"people.role",
+		"people.bio",
+		"people.portrait"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "grid",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-people",
+							"list": "people",
+							"children": [
+								{
+									"kind": "element",
+									"id": "card",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "element",
+											"id": "name",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-name",
+													"tag": "h3",
+													"text": {
+														"$item": "name"
+													},
+													"unless": {
+														"$item": "link"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "link",
+													"id": "md-name-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "name"
+													},
+													"appearance": "plain",
+													"when": {
+														"$item": "link"
+													},
+													"itemHeading": true
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "md-role",
+											"tag": "p",
+											"text": {
+												"$item": "role"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-bio",
+											"tag": "p",
+											"text": {
+												"$item": "bio"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Grid",
+			"styleControls": [
+				"columns",
+				"gridTemplateRows",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gridAutoColumns",
+				"gap"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"gap",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "people"
+		},
+		"portrait": {
+			"nodeId": "portrait",
+			"label": "Portrait",
+			"styleControls": [
+				"aspectRatio",
+				"width",
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "people"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "The hosts of a country-house hotel",
+			"props": {
+				"eyebrow": "Alder House",
+				"heading": "The people who look after the house",
+				"people": [
+					{
+						"id": "item-1",
+						"portrait": {
+							"assetId": null,
+							"alt": ""
+						},
+						"name": "Elin Marsh",
+						"role": "Owner and host",
+						"bio": "Elin welcomes guests most afternoons and knows the valley walks well.",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "item-2",
+						"portrait": {
+							"assetId": null,
+							"alt": ""
+						},
+						"name": "Tomas Reed",
+						"role": "Head chef",
+						"bio": "Tomas cooks from the garden and the village market, and changes the menu with the week.",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "item-3",
+						"portrait": {
+							"assetId": null,
+							"alt": ""
+						},
+						"name": "Priya Nair",
+						"role": "Front of house",
+						"bio": "Priya looks after arrivals, bookings and any question about the area.",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		},
+		{
+			"description": "The guides of a walking and paddling tour operator",
+			"props": {
+				"eyebrow": "Open Trail Experiences",
+				"heading": "Your guides",
+				"lead": "Every walk and paddle is led by someone who works these paths all year.",
+				"people": [
+					{
+						"name": "Maren Holt",
+						"role": "Lead guide, coast and headland",
+						"bio": "Maren has walked the coast path in every season and leads the headland days."
+					},
+					{
+						"name": "Idris Vane",
+						"role": "Estuary paddle guide",
+						"bio": "Idris runs the estuary paddles and knows the tides."
+					}
+				]
+			}
+		}
+	]
+}

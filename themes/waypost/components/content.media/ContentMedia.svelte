@@ -1,0 +1,368 @@
+<script>
+	/**
+	 * Content with image, drawn as a place story: a 4:3 picture with a small caption set in from its inner edge,
+	 * beside copy that stands on the picture's lower edge under a hairline, rather than centred against it. The copy
+	 * is a heading, reading-width text, a ruled list of points and up to two actions; the picture sits first or last.
+	 * With no picture the copy stands alone at reading width, and from desktop a list of points takes the picture's
+	 * place beside it, in two ruled columns. The Programme layout draws no picture: its points are a short programme,
+	 * each hung from a square node, running across one ruled row under the heading and its text from desktop. From
+	 * desktop the picture and copy share the site's grid; below it they stack, the picture first (or last with Image
+	 * last).
+	 */
+	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
+	import SoRichText from '../runtime/RichText.svelte';
+
+	let {
+		eyebrow = '',
+		heading = 'A quiet base beside the river',
+		headingLevel = 'h2',
+		body = [],
+		points,
+		image = { src: null, alt: '' },
+		caption = '',
+		actionLabel = '',
+		actionLink = null,
+		linkLabel = '',
+		link = null,
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		so_eager = false,
+		class: className = ''
+	} = $props();
+
+	// The Programme layout is words only, so it draws no picture even when one is set.
+	const pictured = $derived(has(image) && variant_layout !== 'programme');
+</script>
+
+{#snippet picture()}
+	<figure class={['media__frame', so_o?.frame]}>
+		<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" class={['media__image', so_o?.media]} />
+		{#if has(caption)}<figcaption class="media__caption">{caption}</figcaption>{/if}
+	</figure>
+{/snippet}
+
+<section
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, !pictured && 'media--plain', so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['media__inner', so_o?.container]}>
+		{#if pictured && variant_layout !== 'media-end'}{@render picture()}{/if}
+		<div class={['media__content', so_o?.content]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+			{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+			{#if has(points)}
+				<ul class={['media__points', so_o?.points]}>
+					{#each points as point (point.id)}
+						<li class="media__point">
+							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
+							<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+			{#if has(actionLabel) || has(linkLabel)}
+				<div class={['media__actions', so_o?.actions]}>
+					{#if has(actionLabel)}
+						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+					{/if}
+					{#if has(linkLabel)}
+						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+					{/if}
+				</div>
+			{/if}
+		</div>
+		{#if pictured && variant_layout === 'media-end'}{@render picture()}{/if}
+	</div>
+</section>
+
+<style>
+	.media {
+		--media-muted: var(--so-color-muted);
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+		align-content: center;
+	}
+	.media:where(.media--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	.media:where(.media--tone-inverse) {
+		--media-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	/* The Container's split: how many of twelve columns the picture takes beside the copy, from desktop up. */
+	.media__inner {
+		--media-split: 7;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.media__frame {
+		margin: 0;
+		min-width: 0;
+	}
+	/* 4:3, and never taller than it is wide: the picture is the place, shown whole. */
+	:where(.media__frame) :global(.media__image) {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	/* The caption sits in from the picture's inner edge, under a hairline of its own. */
+	.media__caption {
+		width: min(100%, 24rem);
+		margin-block-start: var(--so-space-xs);
+		margin-inline-start: auto;
+		padding-block-start: var(--so-space-xs);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--media-muted);
+	}
+	:where(.media--layout-media-end) .media__caption {
+		margin-inline: 0 auto;
+	}
+
+	.media__content {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		min-width: 0;
+	}
+	/* With no picture the copy stands alone at reading width. */
+	:where(.media--plain) .media__content {
+		max-width: var(--so-container-reading);
+	}
+	.media__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.media--tone-inverse) .media__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.media__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		text-wrap: balance;
+	}
+	/* The text is SoRichText's element, so it is reached through :global() from the copy column. */
+	:where(.media__content) :global(.media__body) {
+		max-width: 36rem;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+
+	/* The points: a ruled list, a check hung from the first line of each. */
+	.media__points {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		max-width: 36rem;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.media__point {
+		display: flex;
+		gap: var(--so-space-sm);
+		padding-block: var(--so-space-xs);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+	}
+	.media__point:where(:last-child) {
+		border-block-end: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+	}
+	/* One line tall, so the check stays level with the first line of a point that wraps. */
+	.media__mark {
+		display: grid;
+		place-items: center;
+		flex: none;
+		height: 1lh;
+		color: var(--so-color-brand);
+	}
+	:where(.media--tone-inverse) .media__mark {
+		color: var(--so-color-accent);
+	}
+	:where(.media__mark) :global(.so-icon) {
+		width: 1.1em;
+		height: 1.1em;
+	}
+	/* A programme's points are things to do, not inclusions: each hangs from a square node instead of a check. */
+	:where(.media--layout-programme .media__mark) :global(.so-icon) {
+		display: none;
+	}
+	:where(.media--layout-programme) .media__mark::before {
+		content: '';
+		width: 9px;
+		height: 9px;
+		background: currentColor;
+	}
+
+	.media__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-sm) var(--so-space-lg);
+		margin-block-start: var(--so-space-xs);
+	}
+
+	/* A text link is as tall as a fingertip, as the button beside it is. */
+	:where(.media__actions) :global(.media__link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+
+	/* Stacked, the copy runs the picture's width: the text to a reading measure, the points and their rules across. */
+	@media (max-width: 1023px) {
+		:where(.media__content) :global(.media__body) {
+			max-width: 40em;
+		}
+		.media__points {
+			max-width: none;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.media__inner {
+			--media-columns: max(2, var(--so-grid-columns));
+			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-split) / 12)), 1);
+			--media-line: calc(var(--media-span) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
+			column-gap: var(--so-space-2xl);
+			align-items: end;
+		}
+		.media__frame {
+			grid-row: 1;
+			grid-column: 1 / var(--media-line);
+			align-self: start;
+		}
+		.media__content {
+			grid-row: 1;
+			grid-column: var(--media-line) / -1;
+			padding-block-start: var(--so-space-md);
+			border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+		}
+		/* The picture last: the copy keeps its columns, at the start. */
+		:where(.media--layout-media-end) .media__inner {
+			--media-line: calc(var(--media-columns) - var(--media-span) + 1);
+		}
+		:where(.media--layout-media-end) .media__content {
+			grid-column: 1 / var(--media-line);
+		}
+		:where(.media--layout-media-end) .media__frame {
+			grid-column: var(--media-line) / -1;
+		}
+		/* With no picture the copy takes the start columns at reading width. */
+		:where(.media--plain) .media__content {
+			grid-column: 1 / -1;
+			padding-block-start: 0;
+			border-block-start: 0;
+		}
+		/* With no picture but a list of points, the points take the picture's place beside the copy, in two ruled columns. */
+		:where(.media--plain) .media__content:where(:has(> .media__points)) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-rows: auto auto auto 1fr;
+			column-gap: var(--so-space-3xl);
+			row-gap: var(--so-space-md);
+			max-width: none;
+		}
+		:where(.media--plain .media__content) > * {
+			grid-column: 1;
+		}
+		:where(.media--plain .media__content) > .media__points {
+			grid-column: 2;
+			grid-row: 1 / span 4;
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-xl);
+			align-self: start;
+			max-width: none;
+		}
+		:where(.media--plain .media__points) .media__point {
+			padding-block: var(--so-space-sm);
+		}
+		:where(.media--plain .media__points) .media__point:where(:last-child) {
+			border-block-end: 0;
+		}
+		:where(.media--plain .media__content) > .media__actions {
+			align-self: start;
+		}
+		/* A programme: the heading at the start and the text beside it, then the points across one ruled row, each hung
+		   from a square node, and the actions under them. */
+		:where(.media--layout-programme) .media__content:where(:has(> .media__points)) {
+			grid-template-rows: none;
+			align-items: end;
+		}
+		:where(.media--layout-programme .media__content:has(> .media__points)) > :global(.media__body) {
+			grid-column: 2;
+			grid-row: 2;
+		}
+		:where(.media--layout-programme .media__content) > .media__points {
+			grid-column: 1 / -1;
+			grid-row: auto;
+			grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+			margin-block-start: var(--so-space-lg);
+		}
+		:where(.media--layout-programme .media__points) .media__point {
+			position: relative;
+			flex-direction: column;
+			padding-block: var(--so-space-lg) 0;
+			border-block-start: 1px solid currentColor;
+			font-family: var(--so-text-h3-family);
+			font-size: var(--so-text-h3-size);
+			line-height: var(--so-text-h3-line-height);
+			font-weight: var(--so-text-h3-weight);
+			letter-spacing: var(--so-text-h3-tracking);
+			text-wrap: pretty;
+		}
+		:where(.media--layout-programme .media__point) .media__mark {
+			position: absolute;
+			inset-block-start: -5px;
+			inset-inline-start: 0;
+			height: auto;
+		}
+		:where(.media--layout-programme .media__content) > .media__actions {
+			margin-block-start: var(--so-space-md);
+		}
+	}
+</style>

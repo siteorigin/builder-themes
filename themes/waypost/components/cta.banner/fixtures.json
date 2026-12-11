@@ -1,0 +1,106 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"primaryLabel": "An action",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"default-with-action": {
+		"props": {
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		}
+	},
+	"both-actions": {
+		"props": {
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"secondaryLabel": "Call reception",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441632960018"
+			}
+		}
+	},
+	"dark-both": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"secondaryLabel": "Call reception",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441632960018"
+			}
+		}
+	},
+	"soft-stacked": {
+		"variants": {
+			"tone": "muted",
+			"layout": "start"
+		},
+		"props": {
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"secondaryLabel": "Call reception",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441632960018"
+			}
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "أقم معنا",
+			"heading": "خطط لإقامتك في ألدر هاوس",
+			"lead": "أخبرنا بتواريخك وسنتحقق من الغرف. الطلب ليس حجزا.",
+			"primaryLabel": "اطلب التوفر",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		}
+	}
+}

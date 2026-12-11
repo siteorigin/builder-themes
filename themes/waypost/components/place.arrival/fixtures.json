@@ -1,0 +1,244 @@
+{
+	"with-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": ""
+			},
+			"caption": "The house from the river bridge.",
+			"directionsLabel": "Open directions",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"mapNote": "The map opens in your maps app. This page does not need it."
+		}
+	},
+	"stacked": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-exp-river",
+				"alt": ""
+			},
+			"caption": "The river path below the house.",
+			"directionsLabel": "Open directions",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			}
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"stacked-no-image": {
+		"props": {
+			"directionsLabel": "Open directions",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			}
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"cottage": {
+		"props": {
+			"eyebrow": "Seaward Cottage",
+			"heading": "Getting to the cottage",
+			"lead": "The cottage is at the end of a single-track lane above the bay.",
+			"address": "Seaward Cottage\nHeadland Lane\nPortreath Bay\nCV1 8PL",
+			"directionsLabel": "Open directions",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"items": [
+				{
+					"label": "By car",
+					"text": "Take the coast road to the bay and turn up Headland Lane. There is space for two cars beside the cottage."
+				},
+				{
+					"label": "By bus",
+					"text": "The coastal bus stops at the bay car park, a ten minute walk up the lane."
+				},
+				{
+					"label": "Arriving late",
+					"text": "A key safe by the front door holds the key. We send the code on the day before you arrive."
+				}
+			],
+			"image": {
+				"assetId": "@media:sw-hero",
+				"alt": ""
+			},
+			"caption": "The cottage from the lane."
+		}
+	},
+	"development": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Visit the sales suite",
+			"lead": "",
+			"address": "Stonewater Sales Suite\nQuay Road\nHarbourside\nHB2 5QT",
+			"items": [
+				{
+					"label": "By road",
+					"text": "The sales suite is on Quay Road, with visitor parking at the front of the site."
+				},
+				{
+					"label": "By train",
+					"text": "The harbour station is a short walk along the promenade."
+				}
+			],
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": ""
+			},
+			"caption": "Illustrative rendering"
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"one-way": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "By road",
+					"text": "Follow the valley road to the river bridge and turn in at the gate on River Lane. Parking is in the walled courtyard."
+				}
+			]
+		}
+	},
+	"no-items": {
+		"props": {
+			"items": [],
+			"directionsLabel": "Open directions",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			}
+		}
+	},
+	"address-only": {
+		"props": {
+			"lead": "",
+			"items": [],
+			"address": "Alder House\nRiver Lane\nAldermoor\nAX1 4RV"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Alder House in the river valley beyond Aldermoor",
+			"heading": "Finding Alder House when you arrive by road, by rail or on foot",
+			"lead": "The house stands beside the river bridge, with parking in the walled courtyard, but the last mile of the lane is narrow and the signs from the main road are easy to miss.",
+			"address": "The Reception Lodge, Alder House Country Hotel\nRiver Lane, Aldermoor-on-the-Water\nLower Aldermoor Valley\nAX1 4RV",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "By road, from the north and the coast, if you are travelling in the summer months",
+					"text": "Follow the valley road for about twenty minutes beyond the market town, ignore the first signs for the camp site and turn in at the second gate on River Lane. Parking is in the walled courtyard, and there is space for two further cars on the verge when the courtyard is full. Please do not follow a satnav down the farm track."
+				},
+				{
+					"id": "item-2",
+					"label": "By rail",
+					"text": "The nearest station is in the market town. We can suggest local taxi firms when you ask for directions."
+				},
+				{
+					"id": "item-3",
+					"label": "Arriving after the front desk has closed at ten in the evening",
+					"text": "A key safe beside the gatehouse door holds your key. We send the code the day before you arrive."
+				}
+			],
+			"directionsLabel": "Open directions in your maps app",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"mapNote": "The map opens in your maps app. This page does not need it, and none of the directions above depend on it.",
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": ""
+			},
+			"caption": "The walled garden, which you can see from the courtyard on arrival, with the house behind it."
+		}
+	},
+	"inverse": {
+		"props": {
+			"directionsLabel": "Open directions",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"muted": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الموقع",
+			"heading": "كيف تصل إلى البيت",
+			"lead": "يقع البيت بجانب جسر النهر مع موقف للسيارات في الفناء المسوّر.",
+			"address": "بيت الدردار\nشارع النهر\nألدرمور\nAX1 4RV",
+			"directionsLabel": "افتح الاتجاهات",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"label": "بالسيارة",
+					"text": "اتبع طريق الوادي حتى جسر النهر ثم انعطف عند البوابة في شارع النهر. موقف السيارات في الفناء."
+				},
+				{
+					"id": "item-2",
+					"label": "بالقطار",
+					"text": "أقرب محطة في بلدة السوق، ويمكننا اقتراح شركات سيارات الأجرة المحلية."
+				},
+				{
+					"id": "item-3",
+					"label": "سيرًا على الأقدام",
+					"text": "يصل مسار مُعلَّم من القرية إلى البيت على طول النهر."
+				}
+			],
+			"mapNote": "تفتح الخريطة في تطبيق الخرائط ولا يحتاجها هذا الموضع."
+		}
+	},
+	"no-image-note": {
+		"props": {
+			"directionsLabel": "Full directions",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/location"
+			},
+			"mapNote": "The address and directions are written out above: no map is needed to read them.",
+			"caption": "The house from the river bridge."
+		}
+	},
+	"nothing": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"address": "",
+			"items": [],
+			"mapNote": ""
+		}
+	}
+}

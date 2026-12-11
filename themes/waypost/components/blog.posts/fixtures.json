@@ -1,0 +1,1056 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"options": {
+		"props": {
+			"count": 6,
+			"columns": "2",
+			"imageShape": "1/1",
+			"showExcerpt": false,
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false,
+			"showReadMore": true,
+			"readMoreLabel": "Continue reading"
+		}
+	},
+	"four-columns": {
+		"props": {
+			"count": 8,
+			"columns": "4",
+			"imageShape": "3/4",
+			"showReadMore": true
+		}
+	},
+	"filtered": {
+		"props": {
+			"collection": "posts",
+			"category": "a-category",
+			"tag": "a-tag",
+			"count": 1
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"feed": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Roof structure complete on Block A",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Brickwork reaches the third floor",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Show apartment: the kitchen layout",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": ""
+					},
+					"category": "Design"
+				},
+				{
+					"id": "e4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Planning condition discharged",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				}
+			],
+			"count": 4
+		}
+	},
+	"feed-image-left": {
+		"variants": {
+			"layout": "image-left"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Roof structure complete on Block A",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Brickwork reaches the third floor",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Show apartment: the kitchen layout",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": ""
+					},
+					"category": "Design"
+				},
+				{
+					"id": "e4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Planning condition discharged",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				}
+			],
+			"count": 4,
+			"showReadMore": false
+		}
+	},
+	"feed-image-right": {
+		"variants": {
+			"layout": "image-right"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Roof structure complete on Block A",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Brickwork reaches the third floor",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Show apartment: the kitchen layout",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": ""
+					},
+					"category": "Design"
+				},
+				{
+					"id": "e4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Planning condition discharged",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				}
+			],
+			"count": 4,
+			"showReadMore": false
+		}
+	},
+	"feed-alternating": {
+		"variants": {
+			"layout": "alternating"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Roof structure complete on Block A",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Brickwork reaches the third floor",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Show apartment: the kitchen layout",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": ""
+					},
+					"category": "Design"
+				},
+				{
+					"id": "e4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Planning condition discharged",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				}
+			],
+			"count": 4,
+			"showReadMore": false
+		}
+	},
+	"feed-grid": {
+		"variants": {
+			"layout": "grid"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Roof structure complete on Block A",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Brickwork reaches the third floor",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Show apartment: the kitchen layout",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": ""
+					},
+					"category": "Design"
+				},
+				{
+					"id": "e4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Planning condition discharged",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				}
+			],
+			"count": 4,
+			"showReadMore": true
+		}
+	},
+	"feed-masonry": {
+		"variants": {
+			"layout": "masonry"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Roof structure complete on Block A",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Brickwork reaches the third floor",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Show apartment: the kitchen layout",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": ""
+					},
+					"category": "Design"
+				},
+				{
+					"id": "e4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Planning condition discharged",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				}
+			],
+			"count": 4,
+			"showReadMore": false
+		}
+	},
+	"feed-featured": {
+		"variants": {
+			"layout": "featured"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Roof structure complete on Block A",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Brickwork reaches the third floor",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Show apartment: the kitchen layout",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": ""
+					},
+					"category": "Design"
+				},
+				{
+					"id": "e4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Planning condition discharged",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				}
+			],
+			"count": 4,
+			"showReadMore": false
+		}
+	},
+	"feed-latest": {
+		"variants": {
+			"layout": "latest"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Roof structure complete on Block A",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Brickwork reaches the third floor",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Show apartment: the kitchen layout",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": ""
+					},
+					"category": "Design"
+				},
+				{
+					"id": "e4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Planning condition discharged",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				}
+			],
+			"count": 4,
+			"showReadMore": false,
+			"eyebrow": "Progress",
+			"heading": "How building is going",
+			"showCategories": false,
+			"showAuthor": false
+		}
+	},
+	"feed-text": {
+		"variants": {
+			"layout": "text"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Roof structure complete on Block A",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Brickwork reaches the third floor",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Show apartment: the kitchen layout",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": ""
+					},
+					"category": "Design"
+				},
+				{
+					"id": "e4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Planning condition discharged",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				}
+			],
+			"count": 4,
+			"showReadMore": false
+		}
+	},
+	"feed-standard-inverse": {
+		"variants": {
+			"layout": "standard",
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Roof structure complete on Block A",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Brickwork reaches the third floor",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Show apartment: the kitchen layout",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": ""
+					},
+					"category": "Design"
+				},
+				{
+					"id": "e4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Planning condition discharged",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				}
+			],
+			"eyebrow": "Stonewater Residences",
+			"heading": "Progress on site"
+		}
+	},
+	"feed-one": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Roof structure complete on Block A",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": ""
+					},
+					"category": "Progress"
+				}
+			],
+			"eyebrow": "Stonewater Residences",
+			"heading": "Progress on site"
+		}
+	},
+	"feed-long": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "A much longer entry title that runs over two or three lines to show how the row and its picture hold",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "A contributor with a rather long name",
+					"excerpt": "A longer excerpt that runs to three or four sentences, to show how the row holds more text than its defaults give. Long words and short ones all wrap as they should.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Brickwork reaches the third floor",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Show apartment: the kitchen layout",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": ""
+					},
+					"category": "Design"
+				}
+			]
+		}
+	},
+	"feed-no-meta": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Roof structure complete on Block A",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Brickwork reaches the third floor",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Show apartment: the kitchen layout",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": ""
+					},
+					"category": "Design"
+				},
+				{
+					"id": "e4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Planning condition discharged",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				}
+			],
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false,
+			"showExcerpt": false
+		}
+	},
+	"feed-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "ستونووتر",
+			"heading": "سير العمل في الموقع",
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "اكتمل هيكل السقف في المبنى أ",
+					"date": "2026-11-24",
+					"dateLabel": "24 نوفمبر 2026",
+					"byline": "فريق الموقع",
+					"excerpt": "وضعت آخر عوارض السقف هذا الشهر.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": ""
+					},
+					"category": "التقدم"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Brickwork reaches the third floor",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Show apartment: the kitchen layout",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": ""
+					},
+					"category": "Design"
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,27 @@
+{
+	"titled-empty": {
+		"props": {
+			"title": "A short title for the video",
+			"caption": "A caption that says what the video shows."
+		}
+	},
+	"long-caption": {
+		"props": {
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"with-video": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "A walk through Alder House",
+			"caption": "A short walk through the house and garden.",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			}
+		}
+	}
+}

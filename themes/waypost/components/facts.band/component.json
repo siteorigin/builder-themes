@@ -1,0 +1,336 @@
+{
+	"componentId": "facts.band",
+	"contractVersion": 1,
+	"name": "Facts band",
+	"description": "A ruled band of three to five labelled facts about a place or an offer, such as rooms, check-in, setting and arrival, label over value with hairlines between. It can rise onto the lower edge of the section above it. For hotels, rentals, tours and property.",
+	"category": "content",
+	"tags": [
+		"facts",
+		"at a glance",
+		"details",
+		"summary",
+		"hotel",
+		"rental",
+		"tour",
+		"property",
+		"specification"
+	],
+	"icon": "list",
+	"properties": {
+		"label": {
+			"type": "string",
+			"label": "Accessible name",
+			"default": "At a glance",
+			"description": "What screen readers call this band. It is not shown."
+		},
+		"items": {
+			"type": "list",
+			"label": "Facts",
+			"itemLabel": "Fact",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Label",
+					"required": true,
+					"sampleDefault": true
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "Value",
+					"required": true,
+					"sampleDefault": true,
+					"description": "Plain words, as supplied by the owner. A fact with no label or no value is left out."
+				},
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "",
+					"description": "Optional. A small icon above the label, decorative only."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Rooms",
+					"value": "14",
+					"icon": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": ""
+				},
+				{
+					"id": "item-4",
+					"label": "Arrival",
+					"value": "By road or rail",
+					"icon": ""
+				}
+			],
+			"min": 0,
+			"max": 6,
+			"titleField": "label",
+			"sampleDefault": true,
+			"description": "Three to five facts read best. With none, the band is not drawn."
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"description": "One small line under the facts, such as: Details are supplied by the owner."
+		}
+	},
+	"copyFields": [
+		"items.label",
+		"items.value",
+		"note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "inner",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "dl",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "item",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "label",
+													"tag": "dt",
+													"text": {
+														"$item": "label"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "value",
+													"tag": "dd",
+													"text": {
+														"$item": "value"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Band",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color"
+			]
+		},
+		"inner": {
+			"nodeId": "inner",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"shadow"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Facts",
+			"styleControls": [
+				"border"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Fact",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"border",
+				"gap",
+				"background"
+			],
+			"list": "items"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"textTransform",
+				"letterSpacing",
+				"color"
+			],
+			"list": "items"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Value",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"color"
+			],
+			"list": "items"
+		},
+		"icon": {
+			"nodeId": "icon",
+			"label": "Icon",
+			"styleControls": [
+				"color",
+				"width"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Stone"
+				},
+				"sand": {
+					"label": "Sand"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "ruled",
+			"options": {
+				"ruled": {
+					"label": "Ruled band"
+				},
+				"overlap": {
+					"label": "Rising onto the section above"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A holiday cottage's key facts",
+			"props": {
+				"label": "The cottage at a glance",
+				"items": [
+					{
+						"id": "e1",
+						"label": "Sleeps",
+						"value": "6",
+						"icon": ""
+					},
+					{
+						"id": "e2",
+						"label": "Bedrooms",
+						"value": "3",
+						"icon": ""
+					},
+					{
+						"id": "e3",
+						"label": "Dogs",
+						"value": "Welcome, by arrangement",
+						"icon": ""
+					},
+					{
+						"id": "e4",
+						"label": "Coast path",
+						"value": "At the gate",
+						"icon": ""
+					}
+				],
+				"note": "Details are supplied by the owner."
+			}
+		},
+		{
+			"description": "A day tour's practical facts",
+			"props": {
+				"label": "The walk at a glance",
+				"items": [
+					{
+						"id": "e1",
+						"label": "Duration",
+						"value": "5 hours",
+						"icon": ""
+					},
+					{
+						"id": "e2",
+						"label": "Distance",
+						"value": "9 miles",
+						"icon": ""
+					},
+					{
+						"id": "e3",
+						"label": "Group size",
+						"value": "Up to 8",
+						"icon": ""
+					}
+				]
+			}
+		}
+	]
+}

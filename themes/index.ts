@@ -23,6 +23,7 @@ import { RONDO_PACK } from './rondo';
 import { SOLWAY_PACK } from './solway';
 import { STATOR_PACK } from './stator';
 import { TENURE_PACK } from './tenure';
+import { WAYPOST_PACK } from './waypost';
 
 export { BUNDLED_THEMES, FOUNDATION_PACK };
 export { FOUNDATION_ALT_PACK } from './foundation-alt';
@@ -50,6 +51,7 @@ export const IN_PROGRESS_THEMES: AuthoredPack[] = [
   SOLWAY_PACK,
   PAVILION_PACK,
   PURLIN_PACK,
+  WAYPOST_PACK,
 ];
 
 /** Themes whose components are another theme's, adopted unchanged: their sources and fixtures are that theme's. */

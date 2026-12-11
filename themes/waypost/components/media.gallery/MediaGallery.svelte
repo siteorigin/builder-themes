@@ -1,0 +1,310 @@
+<script>
+	/**
+	 * Gallery, drawn as a detail sequence: the first picture is the large one (3:2) and the rest follow as a ruled
+	 * mosaic of 4:3 pictures, each under a hairline with its caption beneath. The mosaic adapts to how many pictures
+	 * there are: one is a panorama, two sit side by side as an even pair at one 3:2 shape (stacked on a phone), and from
+	 * three the rest share rows of two, three or four. From desktop, with three or more pictures, the intro takes the
+	 * rail beside the large one. Pictures without an image are left out, and no empty frame is ever drawn: with none,
+	 * the section shows its intro alone, and with no intro either it draws nothing.
+	 *
+	 * What a click on a picture does is the runtime Action's: open it full size in the page's image viewer (one viewer
+	 * for the whole gallery, stepping from picture to picture, which loads the full-size file only then, so the list
+	 * shows a smaller copy), follow its link, or nothing. With the Settle in entrance each picture is marked for the
+	 * site's entrances, the ones that come into view together one after another.
+	 */
+	import { has, thumbnail } from '../runtime/util.js';
+	import SoAction from '../runtime/Action.svelte';
+	import SoImage from '../runtime/Image.svelte';
+
+	let {
+		eyebrow = '',
+		heading = '',
+		headingLevel = 'h2',
+		lead = '',
+		images = [],
+		imageEntrance = 'none',
+		variant_tone = 'default',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		so_editing = false,
+		class: className = ''
+	} = $props();
+
+	const uid = $props.id();
+	const settle = $derived(imageEntrance === 'settle');
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+
+	/** Only pictures that have an image: an empty frame is never drawn. */
+	const shown = $derived((images ?? []).filter((item) => has(item.image)));
+
+	/**
+	 * The mosaic's shape from the picture count: `solo` (one panorama), `pair` (two at one shape, side by side) or
+	 * `many` (the large picture, then the others in rows of two to four, shared out as evenly as they go).
+	 */
+	const shape = $derived(shown.length <= 1 ? 'solo' : shown.length === 2 ? 'pair' : 'many');
+
+	/** The twelfths each picture after the first spans on desktop: rows of four at most, the rows as even as they can be. */
+	const spans = $derived.by(() => {
+		const rest = shown.length - 1;
+		if (rest < 2) return [];
+		const rows = Math.ceil(rest / 4);
+		const small = Math.floor(rest / rows);
+		const extra = rest % rows;
+		return Array.from({ length: rows }, (_, i) => small + (i < extra ? 1 : 0)).flatMap((count) => Array(count).fill(12 / count));
+	});
+	/** The list's rows on desktop: the large picture's, then the rows of the rest (the intro shares the first). */
+	const listRows = $derived(1 + Math.ceil((shown.length - 1) / 4));
+	const oddEnd = $derived((shown.length - 1) % 2 === 1);
+
+	const itemClass = (i) => [
+		'gallery__item',
+		i === 0 ? 'gallery__item--lead' : shape === 'pair' ? 'gallery__item--side' : `gallery__item--span-${spans[i - 1]}`,
+		shape === 'many' && i === shown.length - 1 && oddEnd && 'gallery__item--odd-end'
+	];
+</script>
+
+{#if has(shown) || hasIntro || so_editing}
+	<section
+		class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--shape-${shape}`, hasIntro && 'gallery--intro', so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['gallery__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class={['gallery__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="gallery__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['gallery__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if has(shown)}
+				<ul class={['gallery__grid', so_o?.grid]} style:--gallery-rows={shape === 'many' ? listRows : undefined}>
+					{#each shown as item, i (item.id)}
+						<li class={itemClass(i)}>
+							<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
+								<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
+									<SoImage
+										image={item.action === 'image' ? thumbnail(item.image) : item.image}
+										sizes="auto, 100vw"
+										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
+										data-appear={settle ? 'settle' : undefined}
+										data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
+									/>
+									{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+								</figure>
+							</SoAction>
+						</li>
+					{/each}
+				</ul>
+			{:else if so_editing}
+				<!-- In Edit only: a gallery with no pictures yet keeps a place to click, so pictures can be added. -->
+				<p class="gallery__empty">Add pictures to show the gallery.</p>
+			{/if}
+		</div>
+	</section>
+{/if}
+
+<style>
+	.gallery__empty {
+		margin: 0;
+		padding: var(--so-space-xl);
+		border: 1px dashed var(--so-color-border);
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-align: center;
+	}
+	/* Each tone paints its ground from the core tokens, and the muted words of the section follow it. */
+	.gallery {
+		--gallery-muted: var(--so-color-muted);
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+		align-content: center;
+	}
+	.gallery:where(.gallery--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	.gallery:where(.gallery--tone-inverse) {
+		--gallery-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.gallery__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.gallery__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		max-width: 44rem;
+	}
+	.gallery__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.gallery--tone-inverse) .gallery__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.gallery__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		text-wrap: balance;
+	}
+	.gallery__lead {
+		max-width: 36rem;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--gallery-muted);
+	}
+
+	/* On a phone the large picture runs the width and the rest follow two by two (a last odd one takes the row). */
+	.gallery__grid {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: var(--so-grid-gutter);
+		row-gap: var(--so-space-lg);
+	}
+	.gallery__item {
+		grid-column: span 6;
+		min-width: 0;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+	}
+	.gallery__item:where(.gallery__item--lead, .gallery__item--side, .gallery__item--odd-end) {
+		grid-column: 1 / -1;
+	}
+	@media (min-width: 768px) {
+		.gallery__item:where(.gallery__item--odd-end) {
+			grid-column: span 6;
+		}
+	}
+	.gallery__item:where(.gallery__item--lead) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	.gallery__figure {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		margin: 0;
+	}
+	/* The picture keeps its shape: 3:2 for the large one, 4:3 for the others, wider for one that stands alone. */
+	:where(.gallery__figure) :global(.gallery__image) {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	/* A pair is two pictures at one shape, the large picture's, so neither leaves a gap beside the other. */
+	:where(.gallery__item--lead, .gallery__item--side) :global(.gallery__image) {
+		aspect-ratio: 3 / 2;
+	}
+	/* On a phone a last odd picture takes the whole row, so it takes the large picture's shape too. */
+	@media (max-width: 767px) {
+		:where(.gallery__item--odd-end) :global(.gallery__image) {
+			aspect-ratio: 3 / 2;
+		}
+	}
+	.gallery__caption {
+		max-width: 46ch;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--gallery-muted);
+	}
+
+	@media (min-width: 768px) {
+		.gallery__item:where(.gallery__item--span-4) {
+			grid-column: span 4;
+		}
+		.gallery__item:where(.gallery__item--span-3, .gallery__item--span-6) {
+			grid-column: span 6;
+		}
+		:where(.gallery--shape-solo) :global(.gallery__image) {
+			aspect-ratio: 2 / 1;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.gallery__grid {
+			row-gap: var(--so-space-xl);
+		}
+		.gallery__item:where(.gallery__item--span-3) {
+			grid-column: span 3;
+		}
+		/* Two pictures side by side as an even pair, the same shape and height: with nothing above it to rule off, the
+		   second drops its rule. */
+		:where(.gallery--shape-pair) .gallery__item--lead {
+			grid-column: span 6;
+		}
+		:where(.gallery--shape-pair) .gallery__item--side {
+			grid-column: span 6;
+			padding-block-start: 0;
+			border-block-start: 0;
+		}
+	}
+	/* Three or more with an intro: the intro takes the rail beside the large picture, level with the list's first row.
+	   The list spans the section and lays its rows on the section's own (a subgrid, as many as the list has rows), so
+	   the intro and the large picture share the first row and a tall intro makes that row taller rather than running
+	   into the next. The large picture starts after the rail; the intro sits over the list's empty first columns (above
+	   it in the stack, so it stays selectable). Without subgrid the intro stays above the list. */
+	@media (min-width: 1024px) {
+		@supports (grid-template-rows: subgrid) {
+			:where(.gallery--shape-many.gallery--intro) .gallery__inner {
+				grid-template-columns: repeat(12, minmax(0, 1fr));
+				column-gap: var(--so-grid-gutter);
+			}
+			:where(.gallery--shape-many.gallery--intro) .gallery__intro {
+				grid-column: 1 / span 4;
+				grid-row: 1;
+				position: relative;
+				z-index: 1;
+				align-self: start;
+				padding-inline-end: var(--so-space-lg);
+			}
+			:where(.gallery--shape-many.gallery--intro) .gallery__grid {
+				grid-column: 1 / -1;
+				grid-row: 1 / span var(--gallery-rows);
+				grid-template-rows: subgrid;
+			}
+			:where(.gallery--shape-many.gallery--intro) .gallery__item--lead {
+				grid-column: 5 / -1;
+			}
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.gallery--shape-many:not(.gallery--intro) .gallery__item--lead) :global(.gallery__image) {
+			aspect-ratio: 2 / 1;
+		}
+	}
+</style>

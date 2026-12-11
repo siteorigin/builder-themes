@@ -1,0 +1,648 @@
+{
+	"componentId": "contact.form",
+	"contractVersion": 1,
+	"name": "Contact form",
+	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page. Worded as an enquiry: it never says a booking has been made.",
+	"category": "conversion",
+	"tags": [
+		"contact",
+		"form",
+		"enquiry",
+		"inquiry",
+		"message",
+		"email",
+		"get in touch",
+		"formspree",
+		"netlify",
+		"web3forms"
+	],
+	"icon": "mail",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Alder House",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Send us an enquiry",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks, except that in the enquiry desk layout a Heading 1 is drawn at the theme's page-title size.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Tell us when you would like to stay and who is travelling. This sends an enquiry, not a booking: we reply to say what is available and agree the details with you.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"routesHeading": {
+			"type": "string",
+			"label": "Routes label",
+			"default": "",
+			"description": "The small label over the direct ways to reach the place. Desk layout only.",
+			"group": "Reach us"
+		},
+		"routes": {
+			"type": "list",
+			"label": "Ways to reach us",
+			"itemLabel": "Way to reach",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "phone",
+					"description": "Optional. A small icon at the start of the row."
+				},
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Phone"
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 4,
+			"titleField": "label",
+			"group": "Reach us",
+			"description": "A call, an email or an address that works whether or not the form is connected. Desk layout only."
+		},
+		"nextHeading": {
+			"type": "string",
+			"label": "Next steps label",
+			"default": "",
+			"description": "The small label over what happens after the form is sent. Desk layout only.",
+			"group": "Reach us"
+		},
+		"next": {
+			"type": "list",
+			"label": "What happens next",
+			"itemLabel": "Step",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Step",
+					"default": "We reply"
+				},
+				"text": {
+					"type": "string",
+					"label": "Detail",
+					"default": "",
+					"multiline": true
+				}
+			},
+			"default": [],
+			"max": 4,
+			"titleField": "title",
+			"group": "Reach us",
+			"description": "A few numbered lines on what follows the enquiry. Desk layout only."
+		},
+		"optionalLabel": {
+			"type": "string",
+			"label": "Optional word",
+			"default": "",
+			"description": "The word shown after the label of a question that need not be answered, as (optional), on every question except a checkbox, a group of choices and a hidden value. Empty: nothing is added.",
+			"group": "Messages"
+		},
+		"setupNote": {
+			"type": "string",
+			"label": "Not connected note",
+			"default": "",
+			"description": "A short line added after the 'not connected' notice at the top of the form panel, such as pointing to the phone and email beside it. Desk layout only.",
+			"group": "Messages"
+		},
+		"formLabel": {
+			"type": "string",
+			"label": "Form name for screen readers",
+			"default": "",
+			"description": "Names the form for assistive technology when its heading is left out, such as Enquiry.",
+			"group": "Messages"
+		},
+		"fields": {
+			"type": "list",
+			"label": "Fields",
+			"itemLabel": "Field",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Field",
+					"sampleDefault": true
+				},
+				"name": {
+					"type": "string",
+					"label": "Field name",
+					"default": "",
+					"description": "The name this answer is sent under. Changing the label keeps it; clear it to make a new one from the label."
+				},
+				"type": {
+					"type": "enum",
+					"label": "Type",
+					"default": "text",
+					"options": [
+						{
+							"value": "text",
+							"label": "Short text"
+						},
+						{
+							"value": "email",
+							"label": "Email address"
+						},
+						{
+							"value": "tel",
+							"label": "Telephone"
+						},
+						{
+							"value": "url",
+							"label": "Web address"
+						},
+						{
+							"value": "number",
+							"label": "Number"
+						},
+						{
+							"value": "textarea",
+							"label": "Long text"
+						},
+						{
+							"value": "date",
+							"label": "Date"
+						},
+						{
+							"value": "time",
+							"label": "Time"
+						},
+						{
+							"value": "choice",
+							"label": "Single choice"
+						},
+						{
+							"value": "checkboxes",
+							"label": "Multiple choice"
+						},
+						{
+							"value": "select",
+							"label": "Dropdown"
+						},
+						{
+							"value": "checkbox",
+							"label": "Checkbox"
+						},
+						{
+							"value": "file",
+							"label": "File upload"
+						},
+						{
+							"value": "hidden",
+							"label": "Hidden value"
+						}
+					]
+				},
+				"options": {
+					"type": "choices",
+					"label": "Choices",
+					"default": [],
+					"description": "The answers a visitor picks from. Each is sent as the label it was first given, so renaming it keeps its answers together."
+				},
+				"required": {
+					"type": "boolean",
+					"label": "Required",
+					"default": false
+				},
+				"placeholder": {
+					"type": "string",
+					"label": "Placeholder",
+					"default": ""
+				},
+				"minDate": {
+					"type": "string",
+					"label": "Earliest date",
+					"default": "",
+					"description": "The first date a visitor can choose, written like 2026-03-14, or today for the day they fill in the form. Today needs JavaScript in the visitor’s browser. Empty: no earliest date."
+				},
+				"maxDate": {
+					"type": "string",
+					"label": "Latest date",
+					"default": "",
+					"format": "date",
+					"description": "The last date a visitor can choose. Empty: no latest date."
+				},
+				"minNumber": {
+					"type": "string",
+					"label": "Minimum",
+					"default": "",
+					"description": "The smallest number a visitor can enter, such as 1 or 0.5. Empty: no minimum."
+				},
+				"maxNumber": {
+					"type": "string",
+					"label": "Maximum",
+					"default": "",
+					"description": "The largest number a visitor can enter, such as 12. Empty: no maximum."
+				},
+				"accept": {
+					"type": "string",
+					"label": "Accepted files",
+					"default": "",
+					"description": "The kinds of file the chooser offers, such as .pdf, .docx or image/*. Empty: any file. Files need a form service that takes them, such as Netlify Forms, or a Formspree, Basin, Getform or Web3Forms plan with uploads."
+				},
+				"hint": {
+					"type": "string",
+					"label": "Hint",
+					"default": "",
+					"description": "Shown under the field and read with it, such as “Weekdays only” or “We’ll text to confirm”. For a file, what it takes, such as “PDF or Word, up to 5 MB”: the form service sets the real limit."
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "",
+					"description": "Sent with every message and never shown. Leave it empty to send the path of the page the form was sent from, such as /properties/oak-house/."
+				},
+				"wholeNumbers": {
+					"type": "boolean",
+					"label": "Whole numbers only",
+					"default": false,
+					"description": "A number field takes whole numbers (a head count) rather than any number."
+				},
+				"after": {
+					"type": "string",
+					"label": "Later than",
+					"default": "",
+					"description": "On a date field: the field name of another date it must come after, such as an arrival for a departure. Its picker starts the day after that answer, and the form checks it when it is sent (with JavaScript)."
+				},
+				"afterMessage": {
+					"type": "string",
+					"label": "Later than message",
+					"default": "",
+					"description": "What the visitor reads when the date is the same as the other or comes before it, in your words. The rule needs JavaScript in the visitor's browser. Empty: Choose a later date."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "item-4",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": "Your dates, who is travelling and anything we should know."
+				}
+			],
+			"max": 12,
+			"titleField": "label"
+		},
+		"provider": {
+			"type": "enum",
+			"label": "Form service",
+			"default": "endpoint",
+			"options": [
+				{
+					"value": "endpoint",
+					"label": "Form endpoint (Formspree, Basin, Getform…)"
+				},
+				{
+					"value": "web3forms",
+					"label": "Web3Forms"
+				},
+				{
+					"value": "netlify",
+					"label": "Netlify Forms (Netlify hosting only)"
+				}
+			],
+			"group": "Sending"
+		},
+		"endpoint": {
+			"type": "string",
+			"label": "Form endpoint URL",
+			"default": "",
+			"description": "The HTTPS address your form service gives you, such as https://formspree.io/f/abc123, or one of the site’s own API endpoints, such as /api/contact, on a Node.js server.",
+			"group": "Sending"
+		},
+		"accessKey": {
+			"type": "string",
+			"label": "Web3Forms access key",
+			"default": "",
+			"description": "Only used with Web3Forms.",
+			"group": "Sending"
+		},
+		"formName": {
+			"type": "string",
+			"label": "Form name",
+			"default": "contact",
+			"description": "Names the form: the site’s analytics count its submissions by it, and Netlify Forms lists its messages under it. Give each form on the site its own.",
+			"group": "Sending"
+		},
+		"turnstileSiteKey": {
+			"type": "string",
+			"label": "Cloudflare Turnstile site key",
+			"maxLength": 32,
+			"default": "",
+			"description": "The public site key of a Cloudflare Turnstile widget, for a form that sends to a form service’s HTTPS endpoint or Web3Forms. Its secret key goes in the form service’s settings, never here. Empty: no check.",
+			"group": "Sending"
+		},
+		"submitLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "Send enquiry",
+			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
+			"group": "Messages"
+		},
+		"successMessage": {
+			"type": "string",
+			"label": "Sent message",
+			"default": "Your enquiry has been sent. It is not a booking: we will reply to say what is available and agree the details with you.",
+			"multiline": true,
+			"description": "Empty: the sent message of the site’s visitor text, in the page’s language.",
+			"group": "Messages",
+			"sampleDefault": true
+		},
+		"errorMessage": {
+			"type": "string",
+			"label": "Error message",
+			"default": "Your enquiry was not sent, so nothing has been requested. Please try again, or telephone reception.",
+			"multiline": true,
+			"description": "Empty: the not-sent message of the site’s visitor text, in the page’s language.",
+			"group": "Messages",
+			"sampleDefault": true
+		},
+		"privacyNotice": {
+			"type": "richtext",
+			"label": "Privacy notice",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
+			"group": "Messages"
+		},
+		"redirect": {
+			"type": "link",
+			"label": "After sending, go to",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "A page of the site or a web address visitors go to once their message is sent, such as a thank-you page. It opens in the same tab. None: they stay and read the sent message.",
+			"group": "Messages"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"routesHeading",
+		"routes.label",
+		"routes.value",
+		"nextHeading",
+		"next.title",
+		"next.text"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Form section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"form": {
+			"nodeId": "form",
+			"label": "Form",
+			"styleControls": [
+				"columnGap"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Field labels",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"field": {
+			"nodeId": "field",
+			"label": "Fields",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"submit": {
+			"nodeId": "submit",
+			"label": "Send button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"routes": {
+			"nodeId": "routes",
+			"label": "Routes",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"route": {
+			"nodeId": "route",
+			"label": "Route row",
+			"styleControls": [
+				"paddingBlock",
+				"border"
+			],
+			"list": "routes"
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Form panel",
+			"styleControls": [
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"steps": {
+			"nodeId": "steps",
+			"label": "Next steps",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"step": {
+			"nodeId": "step",
+			"label": "Step",
+			"styleControls": [
+				"color"
+			],
+			"list": "next"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "ledger",
+			"options": {
+				"ledger": {
+					"label": "Heading beside the form"
+				},
+				"desk": {
+					"label": "Enquiry desk: routes, form panel, next steps"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A holiday cottage asking for dates",
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "Ask about your dates",
+				"lead": "Tell us the nights you would like. We reply to confirm they are free. Nothing is held until we have agreed the details.",
+				"successMessage": "Thank you. Your dates have been sent to the owners, who will reply to confirm or suggest others."
+			}
+		},
+		{
+			"description": "An estate agent asking for a viewing",
+			"props": {
+				"eyebrow": "Harbour & Hill Property",
+				"heading": "Ask to view Quay Cottage",
+				"lead": "Give us a time that suits you and a way to reach you. We will confirm the viewing by phone.",
+				"submitLabel": "Request a viewing"
+			}
+		}
+	]
+}

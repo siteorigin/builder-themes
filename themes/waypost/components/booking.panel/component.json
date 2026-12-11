@@ -1,0 +1,558 @@
+{
+	"componentId": "booking.panel",
+	"contractVersion": 1,
+	"name": "Booking panel",
+	"description": "The deliberate end of a journey, on a dark band a step lighter than the footer: a heading, a lead and one primary action with an honest note under them and the direct telephone and email right below, and a ruled list of practical details beside them. The contact links stay when the booking link is missing. For hotels, rentals, tours and agents.",
+	"category": "conversion",
+	"tags": [
+		"booking",
+		"enquiry",
+		"availability",
+		"request",
+		"contact",
+		"call to action",
+		"hotel",
+		"rental",
+		"tour",
+		"property"
+	],
+	"icon": "calendar",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"description": "A short line above the heading, such as Direct bookings."
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Ask about your dates",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Tell us when you would like to stay and we will reply within one working day.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": ""
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Secondary button label",
+			"default": ""
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Secondary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"details": {
+			"type": "list",
+			"label": "Practical details",
+			"itemLabel": "Detail",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Label",
+					"required": true,
+					"sampleDefault": true
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "Value",
+					"required": true,
+					"sampleDefault": true,
+					"description": "As supplied by the owner. A detail with no label or no value is left out."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Check-in",
+					"value": "From 3pm"
+				},
+				{
+					"id": "item-2",
+					"label": "Check-out",
+					"value": "By 11am"
+				}
+			],
+			"min": 0,
+			"max": 6,
+			"titleField": "label",
+			"sampleDefault": true
+		},
+		"phone": {
+			"type": "string",
+			"label": "Telephone",
+			"default": "",
+			"description": "Shown as a link people can tap to call, and kept when the booking button has no destination."
+		},
+		"email": {
+			"type": "string",
+			"label": "Email",
+			"default": "",
+			"description": "Shown as a link that opens a message, and kept when the booking button has no destination."
+		},
+		"note": {
+			"type": "string",
+			"label": "Honest note",
+			"default": "",
+			"description": "What the button does and does not do, such as: A request is not a confirmed booking. Bookings are made on our booking provider's site."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"primaryLabel",
+		"secondaryLabel",
+		"details.label",
+		"details.value",
+		"phone",
+		"email",
+		"note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "inner",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "copy",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "primary",
+											"link": {
+												"$prop": "primaryLink"
+											},
+											"label": {
+												"$prop": "primaryLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "primaryLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "secondary",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"appearance": "secondary",
+											"when": {
+												"$prop": "secondaryLabel"
+											}
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "contact",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-phone",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "phone",
+													"tag": "span",
+													"text": {
+														"$prop": "phone"
+													}
+												}
+											],
+											"when": {
+												"$prop": "phone"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-email",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "email",
+													"tag": "span",
+													"text": {
+														"$prop": "email"
+													}
+												}
+											],
+											"when": {
+												"$prop": "email"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "aside",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "details",
+									"tag": "dl",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-details",
+											"list": "details",
+											"children": [
+												{
+													"kind": "element",
+													"id": "detail",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "label",
+															"tag": "dt",
+															"text": {
+																"$item": "label"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "value",
+															"tag": "dd",
+															"text": {
+																"$item": "value"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Band",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color"
+			]
+		},
+		"inner": {
+			"nodeId": "inner",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Copy",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Actions",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"primary": {
+			"nodeId": "primary",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"secondary": {
+			"nodeId": "secondary",
+			"label": "Secondary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Details",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Detail",
+			"styleControls": [
+				"paddingBlock",
+				"border"
+			],
+			"list": "details"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Detail label",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"textTransform",
+				"letterSpacing",
+				"color"
+			],
+			"list": "details"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Detail value",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"color"
+			],
+			"list": "details"
+		},
+		"contact": {
+			"nodeId": "contact",
+			"label": "Contact",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "inverse",
+			"options": {
+				"inverse": {
+					"label": "Dark"
+				},
+				"default": {
+					"label": "Stone"
+				},
+				"sand": {
+					"label": "Sand"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "split",
+			"options": {
+				"split": {
+					"label": "Copy beside the details"
+				},
+				"stacked": {
+					"label": "Details under the copy"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A hotel that takes requests, not bookings",
+			"props": {
+				"heading": "Ask about your dates",
+				"lead": "Tell us when you would like to stay and we will reply within one working day.",
+				"primaryLabel": "Request availability",
+				"note": "A request is not a confirmed booking.",
+				"phone": "+44 1632 960 014",
+				"email": "stay@alderhouse.example"
+			}
+		},
+		{
+			"description": "A cottage that books through a provider",
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "Check dates and book",
+				"lead": "Dates and prices are live on our booking provider's site.",
+				"primaryLabel": "Check dates",
+				"note": "Bookings are made on our booking provider's site."
+			}
+		}
+	]
+}

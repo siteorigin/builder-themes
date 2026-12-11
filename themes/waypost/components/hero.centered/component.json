@@ -1,0 +1,428 @@
+{
+	"componentId": "hero.centered",
+	"contractVersion": 1,
+	"name": "Type-led hero",
+	"description": "A page opening that is all type, no picture: a rule across the top, a label and a display-size title, then a second ruled row with the lead at the start and the actions and a short practical note at the end. Everything is start-aligned, on a stone, soft, dark or brand ground. Use it for a page whose words do the work: an about page, a policy, a development's introduction or a short announcement.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"opening",
+		"type",
+		"headline",
+		"statement",
+		"text",
+		"title",
+		"intro",
+		"no image",
+		"start-aligned",
+		"header"
+	],
+	"icon": "text-align-center",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Alder House",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "A quiet base beside the river",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"headingEntrance": {
+			"type": "enum",
+			"label": "Heading entrance",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "words",
+					"label": "Words"
+				}
+			],
+			"description": "Words brings the heading's words in one after another the first time the hero scrolls into view. Without scripts, in print and for visitors who ask for less motion, the heading simply shows.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A country house hotel with fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Secondary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Secondary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "A request is not a confirmed booking.",
+			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
+			"group": "Actions",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"primaryLabel",
+		"secondaryLabel",
+		"note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "actions",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "primaryLink"
+									},
+									"label": {
+										"$prop": "primaryLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "primaryLabel"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "secondaryAction",
+									"link": {
+										"$prop": "secondaryLink"
+									},
+									"label": {
+										"$prop": "secondaryLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "secondaryLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"backgroundImage",
+				"parallax",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"align"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth",
+				"textAlign"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Actions",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Secondary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Title across, lead and actions in a ruled row"
+				},
+				"start": {
+					"label": "One column"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A holiday cottage opening, on a soft ground",
+			"variants": {
+				"tone": "muted"
+			},
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "A cottage with the sea at the end of the lane",
+				"lead": "Sleeps six, with a wood stove, a sheltered terrace and the coast path from the gate.",
+				"primaryLabel": "Check dates",
+				"primaryLink": {
+					"type": "url",
+					"target": "https://example.com/dates"
+				},
+				"note": "Changeover is on Saturdays. Dates are confirmed by the owner."
+			}
+		},
+		{
+			"description": "A tour operator's opening in one column",
+			"variants": {
+				"layout": "start"
+			},
+			"props": {
+				"eyebrow": "Open Trail Experiences",
+				"heading": "Small-group walks on the coast path",
+				"lead": "Guided days for up to eight people, led by people who live here.",
+				"primaryLabel": "See the walks",
+				"primaryLink": {
+					"type": "url",
+					"target": "https://example.com/walks"
+				},
+				"note": ""
+			}
+		},
+		{
+			"description": "A development, dark",
+			"variants": {
+				"tone": "inverse"
+			},
+			"props": {
+				"eyebrow": "Stonewater Residences",
+				"heading": "Homes on the quay, due for completion in phases",
+				"lead": "Images and layouts on this site are illustrative and may change.",
+				"primaryLabel": "Register interest",
+				"primaryLink": {
+					"type": "url",
+					"target": "https://example.com/register"
+				},
+				"note": ""
+			}
+		}
+	]
+}

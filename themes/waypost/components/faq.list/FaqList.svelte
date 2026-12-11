@@ -1,0 +1,285 @@
+<script>
+	/**
+	 * FAQ: the heading in a rail at the start, hung from a rule, beside a wide ruled list of questions; each row opens
+	 * to its formatted text (questions and answers, a syllabus, an itinerary), and a plus that turns to a minus marks it
+	 * at the end of the row.
+	 *
+	 * Each row is a native disclosure (`details` and `summary`), so it opens with the keyboard and reads correctly
+	 * without any script. Whether the rows are offered to search engines as questions and answers (`structuredData`) is
+	 * the placement's choice, which the Builder reads from it: the markup is the same either way.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoRichText from '../runtime/RichText.svelte';
+
+	let {
+		eyebrow = 'Before you arrive',
+		heading = 'Practical questions, answered plainly',
+		headingLevel = 'h2',
+		lead = 'Arrival, rooms, meals and the small things guests ask us before a stay.',
+		items,
+		structuredData = true,
+		variant_tone = 'default',
+		so_text,
+		so_editing,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const hasItems = $derived(has(items));
+</script>
+
+{#if hasIntro || hasItems || so_editing}
+	<section
+		class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['faq__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class={['faq__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="faq__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if hasItems}
+				<div class={['faq__list', so_o?.list]}>
+					{#each items as item (item.id)}
+						<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+							<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
+								<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
+								<span class="faq__mark" aria-hidden="true"></span>
+							</summary>
+							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+							</div>
+						</details>
+					{/each}
+				</div>
+			{:else if !hasIntro}
+				<!-- In Edit only: a section with nothing in it yet keeps a place to click, so questions can be added. -->
+				<p class="faq__empty">Add a heading or questions to show this section.</p>
+			{/if}
+		</div>
+	</section>
+{/if}
+
+<style>
+	/* In Edit only, a section with nothing in it yet: a quiet place to click. */
+	.faq__empty {
+		margin: 0;
+		flex: 1 1 auto;
+		padding: var(--so-space-xl);
+		border: 1px dashed var(--faq-rule);
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-align: center;
+	}
+	:where(.faq--tone-inverse) .faq__empty {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+	}
+	.faq {
+		--faq-rule: var(--so-color-border);
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
+	}
+	.faq:where(.faq--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+		--faq-rule: color-mix(in srgb, var(--so-color-text) 22%, transparent);
+	}
+	.faq:where(.faq--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		--faq-rule: color-mix(in srgb, var(--so-color-on-inverse) 26%, transparent);
+	}
+
+	/*
+	 * The Container's split: how many of twelve columns the heading rail takes beside the questions, from desktop up;
+	 * each side its share of what the gap leaves. Stacked below.
+	 */
+	.faq__inner {
+		--faq-split: 4;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	/* The rail hangs from a rule of its own, level with the one over the list. */
+	.faq__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid var(--so-color-text);
+	}
+	:where(.faq--tone-inverse) .faq__intro {
+		border-block-start-color: var(--so-color-on-inverse);
+	}
+	.faq__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.faq--tone-inverse) .faq__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.faq__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.faq__lead {
+		max-width: 26em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.faq--tone-inverse) .faq__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
+	}
+
+	/* Rows under one strong rule, each ruled off below: rows, not boxes. */
+	.faq__list {
+		display: flex;
+		flex-direction: column;
+		border-block-start: 1px solid var(--so-color-text);
+	}
+	:where(.faq--tone-inverse) .faq__list {
+		border-block-start-color: var(--so-color-on-inverse);
+	}
+	.faq__item {
+		border-block-end: 1px solid var(--faq-rule);
+	}
+	.faq__summary {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--so-space-lg);
+		min-height: 44px;
+		padding-block: var(--so-space-md);
+		cursor: pointer;
+		list-style: none;
+	}
+	.faq__summary::-webkit-details-marker {
+		display: none;
+	}
+	/* Questions are read in the body face, a step up and a weight heavier, so they stay distinct from the display titles. */
+	.faq__question {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+
+	/* A plus drawn from two bars, one line of the question tall so it stays level with the first line; open, the upright
+	   bar turns flat and the plus is a minus. */
+	.faq__mark {
+		position: relative;
+		flex: none;
+		width: 1rem;
+		height: 1lh;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.faq--tone-inverse) .faq__mark {
+		color: var(--so-color-on-inverse);
+	}
+	.faq__mark::before,
+	.faq__mark::after {
+		content: '';
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline: 0;
+		height: 1.5px;
+		margin-block-start: -0.75px;
+		background: currentColor;
+	}
+	.faq__mark::after {
+		rotate: 90deg;
+	}
+	:where(.faq__item[open]) .faq__mark::after {
+		rotate: 0deg;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.faq__mark::after {
+			transition: rotate 200ms cubic-bezier(0.2, 0, 0, 1);
+		}
+	}
+	@media (hover: hover) {
+		:where(.faq__summary:hover) .faq__mark {
+			color: var(--so-color-text);
+		}
+		:where(.faq--tone-inverse .faq__summary:hover) .faq__mark {
+			color: var(--so-color-accent);
+		}
+	}
+
+	/* An open row's answer follows the question without a second gap, and keeps to a reading measure. */
+	:where(.faq__item[open]) > .faq__summary {
+		padding-block-end: var(--so-space-md);
+	}
+	.faq__answer {
+		max-width: 60ch;
+		padding-block-end: var(--so-space-lg);
+		padding-inline-end: var(--so-space-lg);
+		color: var(--so-color-muted);
+	}
+	:where(.faq--tone-inverse) .faq__answer {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+	}
+
+	/* A phone keeps the questions close: a shorter gap under the heading and a tighter row, still a fingertip tall. */
+	@media (min-width: 768px) {
+		.faq__inner {
+			gap: var(--so-space-2xl);
+		}
+		.faq__summary {
+			padding-block: var(--so-space-lg);
+		}
+	}
+	@media (min-width: 1024px) {
+		.faq__inner {
+			flex-direction: row;
+			align-items: flex-start;
+			gap: var(--so-space-3xl);
+		}
+		/* The rail stays beside the answers as a long list is read. */
+		.faq__intro {
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+			flex: var(--faq-split) 1 0;
+			min-width: 0;
+		}
+		.faq__list {
+			flex: calc(12 - var(--faq-split)) 1 0;
+			min-width: 0;
+		}
+	}
+</style>

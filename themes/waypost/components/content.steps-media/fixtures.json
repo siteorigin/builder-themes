@@ -1,0 +1,372 @@
+{
+	"alder-journey": {
+		"props": {
+			"eyebrow": "Alder House",
+			"heading": "From first look to the front door",
+			"lead": "Four short steps, in the order they happen. Nothing is booked until the owner confirms.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Look at the rooms",
+					"description": "Read the room details and look at every picture before you choose.",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "Valley Room bed"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Send your dates",
+					"description": "Tell us when you would like to stay. A request is not a confirmed booking.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "The owner replies",
+					"description": "You hear from a person at the house, usually within a day, with what is free.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Arrive",
+					"description": "Check-in is from mid-afternoon. A fire is lit in the lounge when the evenings turn cool.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "Alder House at dusk"
+					}
+				}
+			]
+		}
+	},
+	"picture-first": {
+		"props": {
+			"eyebrow": "Alder House",
+			"heading": "From first look to the front door",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Look at the rooms",
+					"description": "Read the room details and look at every picture before you choose.",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "Valley Room bed"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Send your dates",
+					"description": "Tell us when you would like to stay. A request is not a confirmed booking.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "The owner replies",
+					"description": "You hear from a person at the house, usually within a day, with what is free.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Arrive",
+					"description": "Check-in is from mid-afternoon. A fire is lit in the lounge when the evenings turn cool.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "Alder House at dusk"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first"
+		}
+	},
+	"no-pictures": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Reserving a home",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Register your interest",
+					"description": "Tell the sales team which plan interests you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Visit the show home",
+					"description": "Book a time and walk through a finished apartment.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Reserve",
+					"description": "A reservation holds the plan while the paperwork is prepared.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Complete",
+					"description": "Your solicitor handles the exchange of contracts.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"one-step": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One step",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Look at the rooms",
+					"description": "Read the room details and look at every picture before you choose.",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "Valley Room bed"
+					}
+				}
+			]
+		}
+	},
+	"max-steps": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Eight steps",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Step 1",
+					"description": "A sentence about step 1.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "Step 1"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Step 2",
+					"description": "A sentence about step 2.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "Step 2"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Step 3",
+					"description": "A sentence about step 3.",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Step 3"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Step 4",
+					"description": "A sentence about step 4.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "Step 4"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Step 5",
+					"description": "A sentence about step 5.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "Step 5"
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Step 6",
+					"description": "A sentence about step 6.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "Step 6"
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Step 7",
+					"description": "A sentence about step 7.",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Step 7"
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "Step 8",
+					"description": "A sentence about step 8.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "Step 8"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A much longer step title that runs over two or three lines in a narrow column to show how it holds",
+					"description": "A longer passage that runs to three or four sentences, to show how a step holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "Garden"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Second step",
+					"description": "A sentence or two about the second step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Third step",
+					"description": "",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "Lounge"
+					}
+				}
+			]
+		}
+	},
+	"wide-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A wide picture",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Look at the rooms",
+					"description": "Read the room details and look at every picture before you choose.",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "Valley Room bed"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Send your dates",
+					"description": "Tell us when you would like to stay. A request is not a confirmed booking.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "The owner replies",
+					"description": "You hear from a person at the house, usually within a day, with what is free.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Arrive",
+					"description": "Check-in is from mid-afternoon. A fire is lit in the lounge when the evenings turn cool.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "Alder House at dusk"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 5
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "بيت الدردار",
+			"heading": "من النظرة الأولى إلى الباب الأمامي",
+			"lead": "أربع خطوات قصيرة بالترتيب الذي تحدث به.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "تأمل الغرف",
+					"description": "اقرأ تفاصيل الغرف وانظر إلى كل الصور.",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "غرفة"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "أرسل تواريخك",
+					"description": "أخبرنا متى تودّ الإقامة.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "الصالة"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "يردّ المالك",
+					"description": "تسمع من شخص في البيت.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": []
+		}
+	}
+}

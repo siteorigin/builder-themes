@@ -1,0 +1,249 @@
+{
+	"rooms-row-headings": {
+		"props": {
+			"caption": "Rooms at Alder House",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_room",
+						"label": "Room"
+					},
+					{
+						"id": "col_sleeps",
+						"label": "Sleeps",
+						"align": "end"
+					},
+					{
+						"id": "col_size",
+						"label": "Size",
+						"align": "end"
+					},
+					{
+						"id": "col_note",
+						"label": "Note"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_0",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Garden room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_size": [
+								{
+									"text": "28 m\u00b2"
+								}
+							],
+							"col_note": [
+								{
+									"text": "Ground floor, step-free"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_1",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Loft room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_size": [
+								{
+									"text": "34 m\u00b2"
+								}
+							],
+							"col_note": [
+								{
+									"text": "Under the roof, 28 steps"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Gatehouse"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "4"
+								}
+							],
+							"col_size": [
+								{
+									"text": "62 m\u00b2"
+								}
+							],
+							"col_note": [
+								{
+									"text": "Own entrance and kitchen"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"compact": {
+		"props": {
+			"caption": "Rooms at Alder House",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_room",
+						"label": "Room"
+					},
+					{
+						"id": "col_sleeps",
+						"label": "Sleeps",
+						"align": "end"
+					},
+					{
+						"id": "col_size",
+						"label": "Size",
+						"align": "end"
+					},
+					{
+						"id": "col_note",
+						"label": "Note"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_0",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Garden room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_size": [
+								{
+									"text": "28 m\u00b2"
+								}
+							],
+							"col_note": [
+								{
+									"text": "Ground floor, step-free"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_1",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Loft room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_size": [
+								{
+									"text": "34 m\u00b2"
+								}
+							],
+							"col_note": [
+								{
+									"text": "Under the roof, 28 steps"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Gatehouse"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "4"
+								}
+							],
+							"col_size": [
+								{
+									"text": "62 m\u00b2"
+								}
+							],
+							"col_note": [
+								{
+									"text": "Own entrance and kitchen"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"density": "compact"
+		}
+	},
+	"one-column": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c",
+						"label": "Included"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c": [
+								{
+									"text": "Breakfast each morning"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c": [
+								{
+									"text": "Parking on site"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	}
+}

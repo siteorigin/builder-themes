@@ -1,0 +1,744 @@
+{
+	"one-step": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"time": "09:30",
+					"title": "Meet at the gatehouse",
+					"place": "Alder House, River Lane",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Coffee and a short briefing on the day, with time to ask about the route."
+								}
+							]
+						}
+					],
+					"included": ""
+				}
+			]
+		}
+	},
+	"two-steps-compact": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"time": "09:30",
+					"title": "Meet at the gatehouse",
+					"place": "Alder House, River Lane",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Coffee and a short briefing on the day, with time to ask about the route."
+								}
+							]
+						}
+					],
+					"included": ""
+				},
+				{
+					"id": "item-2",
+					"time": "10:00",
+					"title": "Riverside walk",
+					"place": "The river path",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An easy walk of about two hours along the water, with a guide who knows the valley."
+								}
+							]
+						}
+					],
+					"included": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "compact"
+		}
+	},
+	"day-by-day": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Three days on the coast path",
+			"lead": "Luggage moves between guesthouses, so you carry only a day pack.",
+			"items": [
+				{
+					"time": "Day 1",
+					"title": "Harbour to the headland",
+					"place": "Start at the harbour car park",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Nine miles of open cliff path, with a lunch stop above the bay."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch"
+				},
+				{
+					"time": "Day 2",
+					"title": "The estuary and the marsh",
+					"place": "Marsh Lane trailhead",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A flatter day beside the reed beds, finishing at the old ferry stage."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch"
+				},
+				{
+					"time": "Day 3",
+					"title": "Ridge and ruins",
+					"place": "Ferry stage",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The climb of the trip, rewarded with the long view back along the coast."
+								}
+							]
+						}
+					]
+				}
+			],
+			"note": "Distances are approximate and the route may change with the weather."
+		}
+	},
+	"viewing": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Your visit to the show home",
+			"lead": "",
+			"items": [
+				{
+					"time": "10:00",
+					"title": "Meet at the sales suite",
+					"place": "Stonewater Residences, Quay Road",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short introduction to the scheme and the homes still available."
+								}
+							]
+						}
+					]
+				},
+				{
+					"time": "10:30",
+					"title": "Walk the show apartment",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "See the finished kitchen, living room and balcony at your own pace."
+								}
+							]
+						}
+					]
+				},
+				{
+					"time": "11:15",
+					"title": "Talk through the plans",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Floorplans, specification and the next steps, with no obligation."
+								}
+							]
+						}
+					]
+				}
+			],
+			"note": ""
+		}
+	},
+	"sixteen-steps": {
+		"props": {
+			"heading": "A full day, hour by hour",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "09:00",
+					"title": "Meet at the harbour",
+					"place": "Along the path",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short step with a line or two about what happens."
+								}
+							]
+						}
+					],
+					"included": ""
+				},
+				{
+					"id": "item-2",
+					"time": "09:35",
+					"title": "Safety briefing",
+					"place": "",
+					"text": [],
+					"included": ""
+				},
+				{
+					"id": "item-3",
+					"time": "10:10",
+					"title": "Walk to the headland",
+					"place": "",
+					"text": [],
+					"included": ""
+				},
+				{
+					"id": "item-4",
+					"time": "10:45",
+					"title": "Coffee stop",
+					"place": "Along the path",
+					"text": [],
+					"included": ""
+				},
+				{
+					"id": "item-5",
+					"time": "11:20",
+					"title": "Across the open cliff",
+					"place": "",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short step with a line or two about what happens."
+								}
+							]
+						}
+					],
+					"included": ""
+				},
+				{
+					"id": "item-6",
+					"time": "11:55",
+					"title": "Viewpoint",
+					"place": "",
+					"text": [],
+					"included": ""
+				},
+				{
+					"id": "item-7",
+					"time": "12:30",
+					"title": "Lunch above the bay",
+					"place": "Along the path",
+					"text": [],
+					"included": "Lunch included"
+				},
+				{
+					"id": "item-8",
+					"time": "13:05",
+					"title": "Down to the cove",
+					"place": "",
+					"text": [],
+					"included": ""
+				},
+				{
+					"id": "item-9",
+					"time": "13:40",
+					"title": "Rest and paddle",
+					"place": "",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short step with a line or two about what happens."
+								}
+							]
+						}
+					],
+					"included": ""
+				},
+				{
+					"id": "item-10",
+					"time": "14:15",
+					"title": "Climb to the ridge",
+					"place": "Along the path",
+					"text": [],
+					"included": ""
+				},
+				{
+					"id": "item-11",
+					"time": "14:50",
+					"title": "The ruin",
+					"place": "",
+					"text": [],
+					"included": ""
+				},
+				{
+					"id": "item-12",
+					"time": "15:25",
+					"title": "Descent through the heather",
+					"place": "",
+					"text": [],
+					"included": ""
+				},
+				{
+					"id": "item-13",
+					"time": "16:00",
+					"title": "Tea at the farm",
+					"place": "Along the path",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short step with a line or two about what happens."
+								}
+							]
+						}
+					],
+					"included": ""
+				},
+				{
+					"id": "item-14",
+					"time": "16:35",
+					"title": "The lane back",
+					"place": "",
+					"text": [],
+					"included": ""
+				},
+				{
+					"id": "item-15",
+					"time": "17:10",
+					"title": "Return to the harbour",
+					"place": "",
+					"text": [],
+					"included": ""
+				},
+				{
+					"id": "item-16",
+					"time": "17:45",
+					"title": "Farewell and photographs",
+					"place": "Along the path",
+					"text": [],
+					"included": ""
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Open Trail Experiences, Estuary and Marsh Walk",
+			"heading": "Everything that happens across the first long weekend of the season",
+			"lead": "Each day is led by a local guide and the route is checked against the tide tables the evening before. We will tell you if anything changes.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "Day 1 to 2, arriving by the early evening ferry",
+					"title": "The long first step with a title that runs to two or three lines on a phone and a wide screen alike",
+					"place": "The old ferry landing, past the lifeboat station and the harbour car park, Marsh Lane",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A long paragraph of detail that goes on for several sentences so the measure is tested. Bring a waterproof jacket and boots with a firm sole. We meet beside the noticeboard, and the guide will check each pair of boots before the group sets out along the shore. If the tide is high we use the upper path through the dunes, which adds a mile."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch, tea and a hot drink at the turning point"
+				},
+				{
+					"id": "item-2",
+					"time": "17:30",
+					"title": "Supper at the farm",
+					"place": "Marsh Farm",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Local lamb, vegetables from the garden and a pudding."
+								}
+							]
+						}
+					],
+					"included": "Supper included"
+				}
+			],
+			"note": "The route can change with the tide, the weather and the state of the paths. Your guide will confirm each morning."
+		}
+	},
+	"no-details": {
+		"props": {
+			"heading": "Programme",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "10:00",
+					"title": "Arrival and coffee",
+					"place": "",
+					"text": [],
+					"included": ""
+				},
+				{
+					"id": "item-2",
+					"time": "11:00",
+					"title": "Guided session",
+					"place": "",
+					"text": [],
+					"included": ""
+				},
+				{
+					"id": "item-3",
+					"time": "13:00",
+					"title": "Lunch",
+					"place": "",
+					"text": [],
+					"included": ""
+				},
+				{
+					"id": "item-4",
+					"time": "14:00",
+					"title": "Free time",
+					"place": "",
+					"text": [],
+					"included": ""
+				},
+				{
+					"id": "item-5",
+					"time": "",
+					"title": "Departure",
+					"place": "",
+					"text": [],
+					"included": ""
+				}
+			],
+			"note": ""
+		}
+	},
+	"inverse": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"time": "09:30",
+					"title": "Meet at the gatehouse",
+					"place": "Alder House, River Lane",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Coffee and a short briefing on the day, with time to ask about the route."
+								}
+							]
+						}
+					],
+					"included": ""
+				},
+				{
+					"id": "item-2",
+					"time": "10:00",
+					"title": "Riverside walk",
+					"place": "The river path",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An easy walk of about two hours along the water, with a guide who knows the valley."
+								}
+							]
+						}
+					],
+					"included": ""
+				},
+				{
+					"id": "item-3",
+					"time": "12:30",
+					"title": "Lunch at the village market",
+					"place": "Aldermoor market",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bread, cheese and whatever is in season, eaten at the long tables beside the stalls."
+								}
+							]
+						}
+					],
+					"included": "Lunch included"
+				},
+				{
+					"id": "item-4",
+					"time": "15:00",
+					"title": "Pottery workshop",
+					"place": "The old schoolhouse",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Throw a bowl on the wheel with a local potter. Pieces are fired and can be collected or posted."
+								}
+							]
+						}
+					],
+					"included": "Materials included"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"muted-compact": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"time": "09:30",
+					"title": "Meet at the gatehouse",
+					"place": "Alder House, River Lane",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Coffee and a short briefing on the day, with time to ask about the route."
+								}
+							]
+						}
+					],
+					"included": ""
+				},
+				{
+					"id": "item-2",
+					"time": "10:00",
+					"title": "Riverside walk",
+					"place": "The river path",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An easy walk of about two hours along the water, with a guide who knows the valley."
+								}
+							]
+						}
+					],
+					"included": ""
+				},
+				{
+					"id": "item-3",
+					"time": "12:30",
+					"title": "Lunch at the village market",
+					"place": "Aldermoor market",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bread, cheese and whatever is in season, eaten at the long tables beside the stalls."
+								}
+							]
+						}
+					],
+					"included": "Lunch included"
+				},
+				{
+					"id": "item-4",
+					"time": "15:00",
+					"title": "Pottery workshop",
+					"place": "The old schoolhouse",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Throw a bowl on the wheel with a local potter. Pieces are fired and can be collected or posted."
+								}
+							]
+						}
+					],
+					"included": "Materials included"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "compact"
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "A day in the valley",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "يوم في الوادي",
+			"heading": "يوم في الوادي",
+			"lead": "يوم بصحبة مرشد محلي بين المسارات والسوق والورش حول البيت.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "٠٩:٣٠",
+					"title": "اللقاء عند بيت البوابة",
+					"place": "البيت، شارع النهر",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "قهوة وإحاطة قصيرة عن اليوم مع وقت للأسئلة."
+								}
+							]
+						}
+					],
+					"included": ""
+				},
+				{
+					"id": "item-2",
+					"time": "١٠:٠٠",
+					"title": "المشي على ضفة النهر",
+					"place": "مسار النهر",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "مشي هادئ لمدة ساعتين تقريبًا مع مرشد يعرف الوادي."
+								}
+							]
+						}
+					],
+					"included": ""
+				},
+				{
+					"id": "item-3",
+					"time": "١٢:٣٠",
+					"title": "الغداء في سوق القرية",
+					"place": "سوق القرية",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "خبز وجبن وما يتوفر من الموسم على الطاولات الطويلة."
+								}
+							]
+						}
+					],
+					"included": "الغداء مشمول"
+				},
+				{
+					"id": "item-4",
+					"time": "١٥:٠٠",
+					"title": "ورشة الفخار",
+					"place": "المدرسة القديمة",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "اصنع وعاءً على العجلة مع فخّاري محلي."
+								}
+							]
+						}
+					],
+					"included": "المواد مشمولة"
+				}
+			],
+			"note": "المواعيد تقريبية وقد تتغير بحسب الطقس."
+		}
+	},
+	"long-time-compact": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"time": "Morning, weather permitting",
+					"title": "Meet at the gatehouse",
+					"place": "Alder House, River Lane",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Coffee and a short briefing on the day, with time to ask about the route."
+								}
+							]
+						}
+					],
+					"included": ""
+				},
+				{
+					"id": "item-2",
+					"time": "10:00",
+					"title": "Riverside walk",
+					"place": "The river path",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An easy walk of about two hours along the water, with a guide who knows the valley."
+								}
+							]
+						}
+					],
+					"included": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "compact"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"nothing": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	}
+}

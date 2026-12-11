@@ -1,0 +1,335 @@
+{
+	"componentId": "notice.status",
+	"contractVersion": 1,
+	"name": "Status note",
+	"description": "A slim, honest note between hairlines about availability, prices or a change, with where the information comes from said in words: maintained by the owner, from the booking provider, or illustrative. Never an alert box. The updated line and the link show only when supplied. The Decision emphasis is the line a detail page decides on: the status with a mark that says what it means (can be had, pending, closed or a stage), the price with its basis, and the one action with its honest note.",
+	"category": "content",
+	"tags": [
+		"notice",
+		"status",
+		"availability",
+		"note",
+		"disclaimer",
+		"illustrative",
+		"update",
+		"booking"
+	],
+	"icon": "info",
+	"properties": {
+		"kind": {
+			"type": "enum",
+			"label": "Source",
+			"default": "owner",
+			"options": [
+				{
+					"value": "owner",
+					"label": "Set by us"
+				},
+				{
+					"value": "provider",
+					"label": "From the booking provider"
+				},
+				{
+					"value": "illustrative",
+					"label": "Illustrative"
+				}
+			],
+			"description": "Says in words where the information comes from. The mark beside it is solid, hollow or dashed to match."
+		},
+		"label": {
+			"type": "string",
+			"label": "Label",
+			"default": "Availability",
+			"description": "What the note is about, such as Availability, Prices or Opening times.",
+			"sampleDefault": true
+		},
+		"text": {
+			"type": "string",
+			"label": "Note",
+			"default": "Rooms for the autumn are open for requests. We reply within one working day.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"updated": {
+			"type": "string",
+			"label": "Updated line",
+			"default": "",
+			"description": "Shown only when you write one, such as: Updated 4 December. Leave it empty rather than guess."
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"description": "Shown only when it has a label."
+		},
+		"link": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"note": {
+			"type": "string",
+			"label": "Note under the action",
+			"default": "",
+			"description": "Decision emphasis only. One honest line under the action, such as: A request is not a confirmed booking."
+		},
+		"statusKind": {
+			"type": "enum",
+			"label": "Status means",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Read it from the words (no mark unless they say)"
+				},
+				{
+					"value": "open",
+					"label": "Can be had (a solid mark)"
+				},
+				{
+					"value": "pending",
+					"label": "Pending, such as under offer (a half mark)"
+				},
+				{
+					"value": "closed",
+					"label": "Closed, such as sold or let (an outline, the line muted)"
+				},
+				{
+					"value": "stage",
+					"label": "A stage, such as under construction (no mark)"
+				}
+			],
+			"description": "Decision emphasis only. What the status (the label) says about whether the place can be had, marked as Listing cards marks it. The words are always shown too."
+		}
+	},
+	"copyFields": [
+		"label",
+		"text",
+		"updated",
+		"linkLabel",
+		"note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "inner",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "label",
+							"tag": "p",
+							"text": {
+								"$prop": "label"
+							},
+							"when": {
+								"$prop": "label"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "text",
+							"tag": "p",
+							"text": {
+								"$prop": "text"
+							},
+							"when": {
+								"$prop": "text"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "meta",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "updated",
+									"tag": "p",
+									"text": {
+										"$prop": "updated"
+									},
+									"when": {
+										"$prop": "updated"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "link",
+									"link": {
+										"$prop": "link"
+									},
+									"label": {
+										"$prop": "linkLabel"
+									},
+									"appearance": "plain",
+									"when": {
+										"$prop": "linkLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Band",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color"
+			]
+		},
+		"inner": {
+			"nodeId": "inner",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"paddingBlock",
+				"border",
+				"gap"
+			]
+		},
+		"mark": {
+			"nodeId": "mark",
+			"label": "Mark",
+			"styleControls": [
+				"background",
+				"border",
+				"width",
+				"height"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"textTransform",
+				"letterSpacing",
+				"color"
+			]
+		},
+		"text": {
+			"nodeId": "text",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"updated": {
+			"nodeId": "updated",
+			"label": "Updated line",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Link",
+			"styleControls": [
+				"textStyle",
+				"fontWeight",
+				"color"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note under the action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Stone"
+				},
+				"sand": {
+					"label": "Sand"
+				},
+				"muted": {
+					"label": "Soft"
+				}
+			}
+		},
+		"emphasis": {
+			"label": "Emphasis",
+			"prop": "variant_emphasis",
+			"default": "statement",
+			"options": {
+				"statement": {
+					"label": "Statement"
+				},
+				"figure": {
+					"label": "Figure"
+				},
+				"decision": {
+					"label": "Decision: status, price and the action"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "Availability kept by a small hotel",
+			"props": {
+				"kind": "owner",
+				"label": "Availability",
+				"text": "The Garden Room is open for requests from March. Weekends fill first.",
+				"updated": "Updated 4 December"
+			}
+		},
+		{
+			"description": "Prices that come from a booking provider",
+			"props": {
+				"kind": "provider",
+				"label": "Prices",
+				"text": "Rates and dates are shown live on the provider's own site and may differ from what you see here.",
+				"linkLabel": "See live rates"
+			}
+		},
+		{
+			"description": "A development's images, marked as illustration",
+			"props": {
+				"kind": "illustrative",
+				"label": "Images",
+				"text": "The pictures of the homes are artists' impressions and may differ from the finished buildings."
+			}
+		}
+	]
+}

@@ -1,0 +1,676 @@
+{
+	"componentId": "data.table",
+	"contractVersion": 1,
+	"name": "Data table",
+	"description": "A ruled specification table for comparing rooms, units, tours or times: the first column names each row in the display face, figures line up in tabular numerals, and a wide table scrolls sideways inside its own region with the row names held in view. The intro sits in a rail beside it from desktop up.",
+	"category": "content",
+	"tags": [
+		"table",
+		"compare",
+		"rooms",
+		"rates",
+		"units",
+		"specification",
+		"timetable",
+		"price list"
+	],
+	"icon": "list",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Compare the rooms",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "Rooms at Alder House. Rates are illustrative.",
+			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
+			"sampleDefault": true
+		},
+		"table": {
+			"type": "table",
+			"label": "Table",
+			"published": true,
+			"default": {
+				"columns": [
+					{
+						"id": "col_room",
+						"label": "Room"
+					},
+					{
+						"id": "col_sleeps",
+						"label": "Sleeps",
+						"align": "end"
+					},
+					{
+						"id": "col_bed",
+						"label": "Bed"
+					},
+					{
+						"id": "col_size",
+						"label": "Size",
+						"align": "end"
+					},
+					{
+						"id": "col_rate",
+						"label": "From, per night",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Valley Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "King"
+								}
+							],
+							"col_size": [
+								{
+									"text": "38 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "165"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Loft Suite"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "3"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "King and a sofa bed"
+								}
+							],
+							"col_size": [
+								{
+									"text": "52 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "210"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Garden Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "Double"
+								}
+							],
+							"col_size": [
+								{
+									"text": "30 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "140"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Gatehouse Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "Double"
+								}
+							],
+							"col_size": [
+								{
+									"text": "26 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "125"
+								}
+							]
+						}
+					}
+				]
+			},
+			"sampleDefault": true,
+			"description": "Rooms, units, tours or times down the side and their facts across. Mark a column as figures to align it at the end."
+		},
+		"rowHeaders": {
+			"type": "boolean",
+			"label": "Use the first column as row headings",
+			"default": true,
+			"description": "Reads the first column as the name of each row, which keeps it in view while a wide table scrolls. Leave it on when the first column names the row."
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Table section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"hidden",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Lead",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"columnHead": {
+			"nodeId": "columnHead",
+			"label": "Column heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"rowHead": {
+			"nodeId": "rowHead",
+			"label": "Row heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"cell": {
+			"nodeId": "cell",
+			"label": "Cell",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "Rooms at a country-house hotel",
+			"props": {
+				"eyebrow": "Rooms and rates",
+				"heading": "Compare the rooms",
+				"caption": "Rooms at Alder House. Rates are illustrative.",
+				"table": {
+					"columns": [
+						{
+							"id": "col_room",
+							"label": "Room"
+						},
+						{
+							"id": "col_sleeps",
+							"label": "Sleeps",
+							"align": "end"
+						},
+						{
+							"id": "col_bed",
+							"label": "Bed"
+						},
+						{
+							"id": "col_size",
+							"label": "Size",
+							"align": "end"
+						},
+						{
+							"id": "col_rate",
+							"label": "From, per night",
+							"align": "end"
+						}
+					],
+					"rows": [
+						{
+							"id": "row_1",
+							"cells": {
+								"col_room": [
+									{
+										"text": "Valley Room"
+									}
+								],
+								"col_sleeps": [
+									{
+										"text": "2"
+									}
+								],
+								"col_bed": [
+									{
+										"text": "King"
+									}
+								],
+								"col_size": [
+									{
+										"text": "38 m²"
+									}
+								],
+								"col_rate": [
+									{
+										"text": "165"
+									}
+								]
+							}
+						},
+						{
+							"id": "row_2",
+							"cells": {
+								"col_room": [
+									{
+										"text": "Loft Suite"
+									}
+								],
+								"col_sleeps": [
+									{
+										"text": "3"
+									}
+								],
+								"col_bed": [
+									{
+										"text": "King and a sofa bed"
+									}
+								],
+								"col_size": [
+									{
+										"text": "52 m²"
+									}
+								],
+								"col_rate": [
+									{
+										"text": "210"
+									}
+								]
+							}
+						},
+						{
+							"id": "row_3",
+							"cells": {
+								"col_room": [
+									{
+										"text": "Garden Room"
+									}
+								],
+								"col_sleeps": [
+									{
+										"text": "2"
+									}
+								],
+								"col_bed": [
+									{
+										"text": "Double"
+									}
+								],
+								"col_size": [
+									{
+										"text": "30 m²"
+									}
+								],
+								"col_rate": [
+									{
+										"text": "140"
+									}
+								]
+							}
+						},
+						{
+							"id": "row_4",
+							"cells": {
+								"col_room": [
+									{
+										"text": "Gatehouse Room"
+									}
+								],
+								"col_sleeps": [
+									{
+										"text": "2"
+									}
+								],
+								"col_bed": [
+									{
+										"text": "Double"
+									}
+								],
+								"col_size": [
+									{
+										"text": "26 m²"
+									}
+								],
+								"col_rate": [
+									{
+										"text": "125"
+									}
+								]
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"description": "The homes in a new development, by size and floor",
+			"props": {
+				"eyebrow": "Stonewater Residences",
+				"heading": "The homes at a glance",
+				"lead": "Sizes are taken from the architect's drawings and may change.",
+				"caption": "Homes at Stonewater Residences",
+				"table": {
+					"columns": [
+						{
+							"id": "c1",
+							"label": "Home"
+						},
+						{
+							"id": "c2",
+							"label": "Bedrooms",
+							"align": "end"
+						},
+						{
+							"id": "c3",
+							"label": "Floor"
+						},
+						{
+							"id": "c4",
+							"label": "Size",
+							"align": "end"
+						}
+					],
+					"rows": [
+						{
+							"id": "row_1",
+							"cells": {
+								"c1": [
+									{
+										"text": "Quay One"
+									}
+								],
+								"c2": [
+									{
+										"text": "1"
+									}
+								],
+								"c3": [
+									{
+										"text": "First"
+									}
+								],
+								"c4": [
+									{
+										"text": "54 m²"
+									}
+								]
+							}
+						},
+						{
+							"id": "row_2",
+							"cells": {
+								"c1": [
+									{
+										"text": "Quay Two"
+									}
+								],
+								"c2": [
+									{
+										"text": "2"
+									}
+								],
+								"c3": [
+									{
+										"text": "Second"
+									}
+								],
+								"c4": [
+									{
+										"text": "71 m²"
+									}
+								]
+							}
+						},
+						{
+							"id": "row_3",
+							"cells": {
+								"c1": [
+									{
+										"text": "Roof Four"
+									}
+								],
+								"c2": [
+									{
+										"text": "3"
+									}
+								],
+								"c3": [
+									{
+										"text": "Roof"
+									}
+								],
+								"c4": [
+									{
+										"text": "104 m²"
+									}
+								]
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"description": "The day walks of a tour operator, with distance and time",
+			"props": {
+				"eyebrow": "Day walks",
+				"heading": "Choose a walk",
+				"caption": "Day walks",
+				"table": {
+					"columns": [
+						{
+							"id": "c1",
+							"label": "Walk"
+						},
+						{
+							"id": "c2",
+							"label": "Distance",
+							"align": "end"
+						},
+						{
+							"id": "c3",
+							"label": "Time",
+							"align": "end"
+						},
+						{
+							"id": "c4",
+							"label": "Meeting point"
+						}
+					],
+					"rows": [
+						{
+							"id": "row_1",
+							"cells": {
+								"c1": [
+									{
+										"text": "Headland Path"
+									}
+								],
+								"c2": [
+									{
+										"text": "12 km"
+									}
+								],
+								"c3": [
+									{
+										"text": "5 hours"
+									}
+								],
+								"c4": [
+									{
+										"text": "Harbour car park"
+									}
+								]
+							}
+						},
+						{
+							"id": "row_2",
+							"cells": {
+								"c1": [
+									{
+										"text": "Marsh Dawn Walk"
+									}
+								],
+								"c2": [
+									{
+										"text": "6 km"
+									}
+								],
+								"c3": [
+									{
+										"text": "3 hours"
+									}
+								],
+								"c4": [
+									{
+										"text": "Reserve gate"
+									}
+								]
+							}
+						}
+					]
+				}
+			}
+		}
+	]
+}

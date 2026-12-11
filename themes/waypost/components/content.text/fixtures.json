@@ -1,0 +1,194 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A first point in a list"
+							}
+						],
+						[
+							{
+								"text": "A second point, a little longer than the first"
+							}
+						],
+						[
+							{
+								"text": "A third point with "
+							},
+							{
+								"text": "a link",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							}
+						]
+					]
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": ""
+		}
+	},
+	"nothing": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": []
+		}
+	},
+	"rich": {
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph with a link inside it, such as the [arrival notes]."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Directions are on the "
+						},
+						{
+							"text": "arrival page",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/arrival"
+							}
+						},
+						{
+							"text": ", and the nearest station is a short taxi ride away."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "A subheading in the text"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A first point in a list"
+							}
+						],
+						[
+							{
+								"text": "A second, rather longer point that wraps onto a second line when the column is narrow"
+							}
+						]
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "First"
+							}
+						],
+						[
+							{
+								"text": "Second"
+							}
+						],
+						[
+							{
+								"text": "Third"
+							}
+						]
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "The quietest night's sleep we have had in a long while. A sample quotation, not a review."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A closing paragraph after the quotation, so the spacing under it can be seen."
+						}
+					]
+				}
+			]
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": ""
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "البيت",
+			"heading": "ملاذ هادئ بجانب النهر",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "كان البيت منزلا للعائلة ومدرسة ومكتبا للمزرعة قبل أن يصبح نزلا. ما زالت الغرف تتبع شكل البيت."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "اسأل عن بطاقات مسارات المشي."
+							}
+						],
+						[
+							{
+								"text": "يقدم العشاء في معظم الأمسيات."
+							}
+						]
+					]
+				}
+			]
+		}
+	}
+}

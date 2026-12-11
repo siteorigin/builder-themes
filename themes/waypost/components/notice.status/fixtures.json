@@ -1,0 +1,238 @@
+{
+	"owner-updated": {
+		"props": {
+			"updated": "Updated 4 December"
+		}
+	},
+	"provider-link": {
+		"props": {
+			"kind": "provider",
+			"label": "Prices",
+			"text": "Rates and dates are shown live on the booking provider's site and may differ from what you see here.",
+			"linkLabel": "See live rates",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/rates"
+			},
+			"updated": "Confirm rates and dates with the provider"
+		}
+	},
+	"illustrative": {
+		"props": {
+			"kind": "illustrative",
+			"label": "Images",
+			"text": "The pictures of the homes are artists' impressions and may differ from the finished buildings."
+		}
+	},
+	"sand-updated": {
+		"props": {
+			"updated": "Updated 4 December"
+		},
+		"variants": {
+			"tone": "sand"
+		}
+	},
+	"muted-provider": {
+		"props": {
+			"kind": "provider",
+			"updated": "Updated 4 December",
+			"linkLabel": "See live rates",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/rates"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"text-only": {
+		"props": {
+			"label": "",
+			"text": "Closed on Mondays through the winter."
+		}
+	},
+	"label-only": {
+		"props": {
+			"label": "Closed for refurbishment until 1 March",
+			"text": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"label": "Availability and changes to your stay",
+			"text": "We keep this page current ourselves, by hand, so a room that has just been taken may still show here for a few hours. If you are travelling a long way for a particular weekend, send a request first and wait for our reply before you book transport, because a request is not a confirmed booking and a reply is the only confirmation we give.",
+			"updated": "Updated 4 December, after the weekend's departures",
+			"linkLabel": "Read how requests work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/rates"
+			}
+		}
+	},
+	"link-without-label": {
+		"props": {
+			"link": {
+				"type": "url",
+				"target": "https://example.com/rates"
+			},
+			"linkLabel": ""
+		}
+	},
+	"after-content": {
+		"props": {
+			"updated": "Updated 4 December"
+		},
+		"after": [
+			{
+				"component": "content.text",
+				"props": {}
+			}
+		]
+	},
+	"empty": {
+		"props": {
+			"label": "",
+			"text": "",
+			"updated": "",
+			"linkLabel": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"label": "التوفر",
+			"text": "الغرف متاحة لطلبات الخريف. نرد خلال يوم عمل واحد.",
+			"updated": "آخر تحديث 4 ديسمبر",
+			"linkLabel": "كيف تعمل الطلبات",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/rates"
+			}
+		}
+	},
+	"figure-price": {
+		"props": {
+			"label": "Rate",
+			"text": "From £165 a night",
+			"updated": "Breakfast included"
+		},
+		"variants": {
+			"emphasis": "figure"
+		}
+	},
+	"figure-no-label": {
+		"props": {
+			"label": "",
+			"text": "From £165 a night",
+			"updated": "Breakfast included"
+		},
+		"variants": {
+			"emphasis": "figure"
+		}
+	},
+	"decision": {
+		"props": {
+			"kind": "owner",
+			"label": "Available",
+			"text": "From £145 a night",
+			"updated": "Illustrative rate",
+			"linkLabel": "Request availability",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"note": "A request is not a confirmed booking."
+		},
+		"variants": {
+			"emphasis": "decision"
+		}
+	},
+	"decision-no-price": {
+		"props": {
+			"kind": "owner",
+			"label": "Under construction",
+			"text": "",
+			"updated": "",
+			"linkLabel": "Enquire about this home",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"note": "An enquiry is not a reservation."
+		},
+		"variants": {
+			"emphasis": "decision"
+		}
+	},
+	"decision-sold": {
+		"props": {
+			"kind": "owner",
+			"label": "Sold",
+			"text": "",
+			"updated": "",
+			"linkLabel": "Ask about similar homes",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"note": "A request is not an offer. We reply by phone or email."
+		},
+		"variants": {
+			"emphasis": "decision",
+			"tone": "sand"
+		}
+	},
+	"decision-under-offer": {
+		"props": {
+			"kind": "owner",
+			"label": "Under offer",
+			"text": "£385,000",
+			"updated": "Illustrative guide price",
+			"linkLabel": "Book a viewing",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"note": "A viewing request is not an offer."
+		},
+		"variants": {
+			"emphasis": "decision"
+		}
+	},
+	"decision-sold-price": {
+		"props": {
+			"kind": "owner",
+			"label": "Sold",
+			"text": "£610,000",
+			"updated": "Illustrative guide price",
+			"linkLabel": "Ask about similar homes",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"note": "A request is not an offer. We reply by phone or email."
+		},
+		"variants": {
+			"emphasis": "decision"
+		}
+	},
+	"decision-kind-set": {
+		"props": {
+			"kind": "owner",
+			"label": "Ready to move in",
+			"statusKind": "open",
+			"text": "From £435,000",
+			"updated": "Illustrative, subject to contract",
+			"linkLabel": "Enquire about this home",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"note": "An enquiry is not a reservation."
+		},
+		"variants": {
+			"emphasis": "decision"
+		}
+	}
+}

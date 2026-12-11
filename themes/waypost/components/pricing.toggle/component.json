@@ -1,0 +1,639 @@
+{
+	"componentId": "pricing.toggle",
+	"contractVersion": 1,
+	"name": "Rate sheet with switch",
+	"description": "A ruled rate sheet with a two-way switch (by the night or by the week, low or high season, per person or per group) that changes every plan's price and note. Each plan is one row: name and description at the start, what it includes in the middle, price and action at the end. Mark one plan with a badge to give it the heavier rule and the primary button. Without scripts every price shows with its own note. Nothing is taken: an action is a link to your booking page or an enquiry.",
+	"category": "conversion",
+	"tags": [
+		"pricing",
+		"rates",
+		"prices",
+		"seasons",
+		"low season",
+		"high season",
+		"per night",
+		"per week",
+		"switch",
+		"toggle",
+		"packages",
+		"rooms"
+	],
+	"icon": "toggle-left",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Rates by the night or the week",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Illustrative rates for Alder House. Choose how you want to see them.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"monthlyLabel": {
+			"type": "string",
+			"label": "First option",
+			"default": "By the night",
+			"group": "Switch"
+		},
+		"annualLabel": {
+			"type": "string",
+			"label": "Second option",
+			"default": "By the week",
+			"group": "Switch"
+		},
+		"switchLabel": {
+			"type": "string",
+			"label": "Switch name",
+			"default": "Show rates",
+			"description": "What screen readers call the pair of buttons.",
+			"group": "Switch"
+		},
+		"plans": {
+			"type": "list",
+			"label": "Rates",
+			"itemLabel": "Rate",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Plan",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"badge": {
+					"type": "string",
+					"label": "Badge",
+					"default": "",
+					"description": "A short label such as Recommended. The plan with one is marked and gets the primary button: give it to one plan, and only where it is true."
+				},
+				"monthlyPrice": {
+					"type": "string",
+					"label": "First option price",
+					"default": ""
+				},
+				"monthlyNote": {
+					"type": "string",
+					"label": "First option note",
+					"default": "a night, illustrative"
+				},
+				"annualPrice": {
+					"type": "string",
+					"label": "Second option price",
+					"default": ""
+				},
+				"annualNote": {
+					"type": "string",
+					"label": "Second option note",
+					"default": "a week, illustrative"
+				},
+				"features": {
+					"type": "richtext",
+					"label": "Features",
+					"default": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A feature"
+									}
+								]
+							]
+						}
+					],
+					"plainAs": "check",
+					"codeForm": "blocks",
+					"sampleDefault": true
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": "",
+					"description": "A button for this rate, such as Request availability. Shown only with its label; choose where it goes in the link."
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"name": "Garden room",
+					"description": "A quiet room on the ground floor, opening onto the walled garden.",
+					"badge": "",
+					"monthlyPrice": "£165",
+					"monthlyNote": "a night, illustrative",
+					"annualPrice": "£1,050",
+					"annualNote": "a week, illustrative",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 2"
+									}
+								],
+								[
+									{
+										"text": "King bed"
+									}
+								],
+								[
+									{
+										"text": "Breakfast included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "River suite",
+					"description": "A first-floor suite with a sitting room and a view along the valley.",
+					"badge": "",
+					"monthlyPrice": "£240",
+					"monthlyNote": "a night, illustrative",
+					"annualPrice": "£1,540",
+					"annualNote": "a week, illustrative",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 3"
+									}
+								],
+								[
+									{
+										"text": "King bed and a day bed"
+									}
+								],
+								[
+									{
+										"text": "Breakfast included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "The gatehouse",
+					"description": "The whole of the gatehouse, with its own kitchen and a private terrace.",
+					"badge": "",
+					"monthlyPrice": "£390",
+					"monthlyNote": "a night, illustrative",
+					"annualPrice": "£2,520",
+					"annualNote": "a week, illustrative",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 4"
+									}
+								],
+								[
+									{
+										"text": "Two bedrooms"
+									}
+								],
+								[
+									{
+										"text": "Self-catering or with breakfast"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 6,
+			"titleField": "name",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"plans.name",
+		"plans.description",
+		"plans.features",
+		"plans.actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "grid",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-plans",
+							"list": "plans",
+							"children": [
+								{
+									"kind": "element",
+									"id": "plan",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-name",
+											"tag": "h3",
+											"text": {
+												"$item": "name"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "md-badge",
+											"tag": "span",
+											"text": {
+												"$item": "badge"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-description",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-monthly",
+											"tag": "p",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-monthly-price",
+													"tag": "span",
+													"text": {
+														"$item": "monthlyPrice"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-monthly-note",
+													"tag": "span",
+													"text": {
+														"$item": "monthlyNote"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "md-annual",
+											"tag": "p",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-annual-price",
+													"tag": "span",
+													"text": {
+														"$item": "annualPrice"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-annual-note",
+													"tag": "span",
+													"text": {
+														"$item": "annualNote"
+													}
+												}
+											]
+										},
+										{
+											"kind": "link",
+											"id": "md-action",
+											"link": {
+												"$item": "actionLink"
+											},
+											"label": {
+												"$item": "actionLabel"
+											},
+											"appearance": "secondary",
+											"when": {
+												"$item": "actionLabel"
+											}
+										},
+										{
+											"kind": "rich",
+											"id": "md-features",
+											"text": {
+												"$item": "features"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"switch": {
+			"nodeId": "switch",
+			"label": "Switch",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"radius"
+			]
+		},
+		"option": {
+			"nodeId": "option",
+			"label": "Switch options",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Rate list",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"plan": {
+			"nodeId": "plan",
+			"label": "Rate row",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "plans"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Plan button",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			],
+			"list": "plans"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"fullListingOnly": true,
+	"examples": [
+		{
+			"description": "A holiday cottage priced by the week or by the short break",
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "Weeks and short breaks",
+				"lead": "Illustrative rates for the whole cottage, which sleeps six.",
+				"monthlyLabel": "Short break",
+				"annualLabel": "Full week",
+				"switchLabel": "Stay length",
+				"plans": [
+					{
+						"name": "Spring and autumn",
+						"description": "Quieter weeks on the coast path.",
+						"badge": "",
+						"monthlyPrice": "£430",
+						"monthlyNote": "for three nights, illustrative",
+						"annualPrice": "£780",
+						"annualNote": "for seven nights, illustrative",
+						"features": [
+							{
+								"type": "check",
+								"items": [
+									[
+										{
+											"text": "Sleeps 6"
+										}
+									],
+									[
+										{
+											"text": "Linen and towels included"
+										}
+									]
+								]
+							}
+						],
+						"actionLabel": "",
+						"actionLink": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"name": "Summer",
+						"description": "Saturday to Saturday in the school holidays.",
+						"badge": "",
+						"monthlyPrice": "",
+						"monthlyNote": "Weeks only",
+						"annualPrice": "£1,150",
+						"annualNote": "for seven nights, illustrative",
+						"features": [
+							{
+								"type": "check",
+								"items": [
+									[
+										{
+											"text": "Sleeps 6"
+										}
+									],
+									[
+										{
+											"text": "Linen and towels included"
+										}
+									]
+								]
+							}
+						],
+						"actionLabel": "",
+						"actionLink": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		}
+	]
+}

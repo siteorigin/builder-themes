@@ -1,0 +1,537 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Alder House",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"monthlyLabel": "A longer label for the first option",
+			"annualLabel": "A longer label for the second",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "The long-stay garden suite with its own courtyard, kitchen and a workroom overlooking the orchard",
+					"description": "A longer passage that runs to three or four sentences, to show how a rate holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"badge": "Recommended",
+					"monthlyPrice": "£1,250",
+					"monthlyNote": "a night, for stays of four weeks or more, illustrative",
+					"annualPrice": "£7,900",
+					"annualNote": "a week, for stays of four weeks or more, illustrative",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 2 to 4, with a sofa bed in the workroom"
+									}
+								],
+								[
+									{
+										"text": "Weekly cleaning and fresh linen included in the rate"
+									}
+								],
+								[
+									{
+										"text": "Walled garden, courtyard and secure bike store"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Garden room",
+					"description": "A quiet room onto the garden.",
+					"badge": "",
+					"monthlyPrice": "£165",
+					"monthlyNote": "a night, illustrative",
+					"annualPrice": "£1,050",
+					"annualNote": "a week, illustrative",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 2"
+									}
+								],
+								[
+									{
+										"text": "Breakfast included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "River suite",
+					"description": "A quiet room onto the garden.",
+					"badge": "",
+					"monthlyPrice": "£240",
+					"monthlyNote": "a night, illustrative",
+					"annualPrice": "£1,540",
+					"annualNote": "a week, illustrative",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 3"
+									}
+								],
+								[
+									{
+										"text": "Breakfast included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				}
+			]
+		}
+	},
+	"recommended": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Garden room",
+					"description": "A quiet room onto the garden.",
+					"badge": "",
+					"monthlyPrice": "£165",
+					"monthlyNote": "a night, illustrative",
+					"annualPrice": "£1,050",
+					"annualNote": "a week, illustrative",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 2"
+									}
+								],
+								[
+									{
+										"text": "Breakfast included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "River suite",
+					"description": "A quiet room onto the garden.",
+					"badge": "Our pick",
+					"monthlyPrice": "£240",
+					"monthlyNote": "a night, illustrative",
+					"annualPrice": "£1,540",
+					"annualNote": "a week, illustrative",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 3"
+									}
+								],
+								[
+									{
+										"text": "Breakfast included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "The gatehouse",
+					"description": "A quiet room onto the garden.",
+					"badge": "",
+					"monthlyPrice": "£390",
+					"monthlyNote": "a night, illustrative",
+					"annualPrice": "£2,520",
+					"annualNote": "a week, illustrative",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 4"
+									}
+								],
+								[
+									{
+										"text": "Breakfast included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				}
+			]
+		}
+	},
+	"no-features": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Day walk",
+					"description": "Half a day on the cliff path with a local guide.",
+					"badge": "",
+					"monthlyPrice": "£38",
+					"monthlyNote": "a person, illustrative",
+					"annualPrice": "£190",
+					"annualNote": "five days, illustrative",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Paddle and picnic",
+					"description": "A calm estuary paddle with a picnic on the sand.",
+					"badge": "",
+					"monthlyPrice": "£56",
+					"monthlyNote": "a person, illustrative",
+					"annualPrice": "£280",
+					"annualNote": "five days, illustrative",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"six-plans": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Garden room",
+					"description": "A quiet room onto the garden.",
+					"badge": "",
+					"monthlyPrice": "£165",
+					"monthlyNote": "a night, illustrative",
+					"annualPrice": "£1,050",
+					"annualNote": "a week, illustrative",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 2"
+									}
+								],
+								[
+									{
+										"text": "Breakfast included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Garden twin",
+					"description": "A quiet room onto the garden.",
+					"badge": "",
+					"monthlyPrice": "£165",
+					"monthlyNote": "a night, illustrative",
+					"annualPrice": "£1,050",
+					"annualNote": "a week, illustrative",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 2"
+									}
+								],
+								[
+									{
+										"text": "Breakfast included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "River room",
+					"description": "A quiet room onto the garden.",
+					"badge": "",
+					"monthlyPrice": "£190",
+					"monthlyNote": "a night, illustrative",
+					"annualPrice": "£1,200",
+					"annualNote": "a week, illustrative",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 2"
+									}
+								],
+								[
+									{
+										"text": "Breakfast included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "River suite",
+					"description": "A quiet room onto the garden.",
+					"badge": "",
+					"monthlyPrice": "£240",
+					"monthlyNote": "a night, illustrative",
+					"annualPrice": "£1,540",
+					"annualNote": "a week, illustrative",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 3"
+									}
+								],
+								[
+									{
+										"text": "Breakfast included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/4"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Loft room",
+					"description": "A quiet room onto the garden.",
+					"badge": "",
+					"monthlyPrice": "£210",
+					"monthlyNote": "a night, illustrative",
+					"annualPrice": "£1,350",
+					"annualNote": "a week, illustrative",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 2"
+									}
+								],
+								[
+									{
+										"text": "Breakfast included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/5"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "The gatehouse",
+					"description": "A quiet room onto the garden.",
+					"badge": "",
+					"monthlyPrice": "£390",
+					"monthlyNote": "a night, illustrative",
+					"annualPrice": "£2,520",
+					"annualNote": "a week, illustrative",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 4"
+									}
+								],
+								[
+									{
+										"text": "Breakfast included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/6"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"plans": [],
+			"lead": "",
+			"eyebrow": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "بيت الدردار",
+			"heading": "الأسعار لليلة أو للأسبوع",
+			"lead": "أسعار توضيحية. اختر طريقة العرض.",
+			"monthlyLabel": "لليلة",
+			"annualLabel": "للأسبوع",
+			"switchLabel": "عرض الأسعار",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "غرفة الحديقة",
+					"description": "غرفة هادئة في الطابق الأرضي.",
+					"badge": "",
+					"monthlyPrice": "١٦٥ £",
+					"monthlyNote": "لليلة، توضيحي",
+					"annualPrice": "١٬٠٥٠ £",
+					"annualNote": "للأسبوع، توضيحي",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "تتسع لشخصين"
+									}
+								],
+								[
+									{
+										"text": "الإفطار مشمول"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "اطلب التوفر",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "جناح النهر",
+					"description": "جناح مع غرفة جلوس.",
+					"badge": "موصى به",
+					"monthlyPrice": "٢٤٠ £",
+					"monthlyNote": "لليلة، توضيحي",
+					"annualPrice": "١٬٥٤٠ £",
+					"annualNote": "للأسبوع، توضيحي",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "يتسع لثلاثة"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "اطلب التوفر",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				}
+			]
+		}
+	}
+}

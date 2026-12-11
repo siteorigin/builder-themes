@@ -1,0 +1,163 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "circle-check",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"icon": "circle-check",
+					"title": "Second step",
+					"description": "A sentence or two about the second step."
+				},
+				{
+					"id": "item-3",
+					"icon": "circle-check",
+					"title": "Third step",
+					"description": "A sentence or two about the third step."
+				},
+				{
+					"id": "item-4",
+					"icon": "circle-check",
+					"title": "Fourth step",
+					"description": "A sentence or two about the fourth step."
+				},
+				{
+					"id": "item-5",
+					"icon": "circle-check",
+					"title": "Fifth step",
+					"description": "A sentence or two about the fifth step."
+				},
+				{
+					"id": "item-6",
+					"icon": "circle-check",
+					"title": "Sixth step",
+					"description": "A sentence or two about the sixth step."
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "circle-check",
+					"title": "First step",
+					"description": "A sentence or two about the first step."
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"steps": []
+		}
+	},
+	"four": {
+		"props": {}
+	},
+	"six": {
+		"props": {
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "key",
+					"title": "Step number 1",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s1",
+					"icon": "calendar",
+					"title": "Step number 2",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s2",
+					"icon": "door-open",
+					"title": "Step number 3",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s3",
+					"icon": "coffee",
+					"title": "Step number 4",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s4",
+					"icon": "utensils",
+					"title": "Step number 5",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s5",
+					"icon": "footprints",
+					"title": "Step number 6",
+					"description": "What happens at this step, in a sentence or two."
+				}
+			]
+		}
+	},
+	"with-action": {
+		"props": {
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "التخطيط للإقامة",
+			"heading": "من طلبك إلى غرفتك",
+			"lead": "أربع خطوات بالترتيب الذي تحدث به.",
+			"steps": [
+				{
+					"id": "a",
+					"icon": "",
+					"title": "أرسل طلبا",
+					"description": "أخبرنا بتواريخك وعدد المسافرين. الطلب ليس حجزا."
+				},
+				{
+					"id": "b",
+					"icon": "",
+					"title": "نرد عليك",
+					"description": "نتحقق من الغرف ونجيب خلال يومي عمل."
+				},
+				{
+					"id": "c",
+					"icon": "",
+					"title": "نتفق على التفاصيل",
+					"description": "عندما تناسبنا التواريخ نرسل التفاصيل."
+				}
+			]
+		}
+	},
+	"heading-less": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	}
+}

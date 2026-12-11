@@ -1,0 +1,280 @@
+{
+	"componentId": "logos.strip",
+	"contractVersion": 1,
+	"name": "Logo strip",
+	"description": "A ruled strip of logos for an owner who really has them: local partners, memberships, stockists or the places guests are sent to. A short label hangs from a rule at the start and the logos sit in hairline-divided cells in one grey at one height; a name without a logo shows as a wordmark. Choose a wrapping row or one row that scrolls. It never moves. Leave it out if there is nothing true to show.",
+	"category": "social-proof",
+	"tags": [
+		"logos",
+		"partners",
+		"memberships",
+		"stockists",
+		"affiliations",
+		"local partners",
+		"brands",
+		"wordmarks",
+		"supporters",
+		"accreditations"
+	],
+	"icon": "gallery-horizontal",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Local partners we send guests to",
+			"sampleDefault": true,
+			"description": "A short label for who these are and why they are here. State only what is true."
+		},
+		"logos": {
+			"type": "list",
+			"label": "Logos",
+			"itemLabel": "Logo",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Partner name",
+					"sampleDefault": true
+				},
+				"logo": {
+					"type": "image",
+					"label": "Logo image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"name": "Valley Walks",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Heron Cycles",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Millstream Bakery",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Aldermoor Taxis",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Stonebridge Kitchen",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"max": 12,
+			"titleField": "name",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"logos.logo"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": "p",
+					"text": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "row",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-logos",
+							"list": "logos",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-logo",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "wordmark",
+											"tag": "span",
+											"text": {
+												"$item": "name"
+											},
+											"unless": {
+												"$item": "logo"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"textAlign",
+				"maxWidth"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Logo row",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
+			],
+			"list": "logos"
+		},
+		"wordmark": {
+			"nodeId": "wordmark",
+			"label": "Wordmark",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"fontFamily"
+			],
+			"list": "logos"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "wrap",
+			"options": {
+				"wrap": {
+					"label": "Wrapping rows of cells"
+				},
+				"row": {
+					"label": "One row, scrolls on narrow screens"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "Memberships a holiday cottage holds, in one row: placeholders the owner replaces with the schemes it really belongs to",
+			"variants": {
+				"layout": "row"
+			},
+			"props": {
+				"heading": "Member of",
+				"logos": [
+					{
+						"name": "A tourism association"
+					},
+					{
+						"name": "A local walking network"
+					},
+					{
+						"name": "A sustainability scheme"
+					}
+				]
+			}
+		},
+		{
+			"description": "Stockists for a development’s showroom, on a soft ground (fictional sample names)",
+			"variants": {
+				"tone": "muted"
+			},
+			"props": {
+				"heading": "Our showroom partners",
+				"logos": [
+					{
+						"name": "Quay Kitchens"
+					},
+					{
+						"name": "Harbour Flooring"
+					},
+					{
+						"name": "Stonewater Lighting"
+					},
+					{
+						"name": "Tideline Bathrooms"
+					}
+				]
+			}
+		}
+	]
+}

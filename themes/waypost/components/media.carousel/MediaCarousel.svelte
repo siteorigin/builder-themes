@@ -1,0 +1,274 @@
+<script>
+	/**
+	 * Carousel, drawn as a numbered filmstrip: each slide is a picture of one fixed shape (3:2, or a 2:1 panorama when
+	 * one shows at a time) over a hairline and a numbered caption, so the strip keeps its height as slides change.
+	 * A slide with no picture keeps its place as quiet contour artwork. The intro sets its heading at the start
+	 * and its supporting text at the end from desktop up.
+	 *
+	 * The site's runtime Carousel draws the list that scrolls sideways, its Previous and Next buttons, the count of the
+	 * slides showing and the keyboard; the list is named by the heading. Each slide's width (and so how many show at
+	 * once) is set here: most of one on phones with the next peeking in, two on tablets, and the layout's three, two
+	 * or one from desktop.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoCarousel from '../runtime/Carousel.svelte';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		eyebrow = '',
+		heading = '',
+		headingLevel = 'h2',
+		lead = '',
+		slides = [],
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** A slide with neither a picture nor a caption has nothing to show. */
+	const shown = $derived((slides ?? []).filter((item) => has(item.image) || has(item.caption)));
+</script>
+
+{#snippet contour()}
+	<svg class="carousel__contour" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+		<g fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke">
+			<path vector-effect="non-scaling-stroke" d="M-10 150 C 30 120, 60 160, 110 130 S 190 80, 230 110 S 290 90, 310 70" />
+			<path vector-effect="non-scaling-stroke" d="M-10 150 C 30 120, 60 160, 110 130 S 190 80, 230 110 S 290 90, 310 70" transform="translate(0 -18)" />
+			<path vector-effect="non-scaling-stroke" d="M-10 150 C 30 120, 60 160, 110 130 S 190 80, 230 110 S 290 90, 310 70" transform="translate(0 -36)" />
+			<path vector-effect="non-scaling-stroke" d="M-10 150 C 30 120, 60 160, 110 130 S 190 80, 230 110 S 290 90, 310 70" transform="translate(0 -54)" />
+			<path vector-effect="non-scaling-stroke" d="M-10 150 C 30 120, 60 160, 110 130 S 190 80, 230 110 S 290 90, 310 70" transform="translate(0 18)" />
+			<path vector-effect="non-scaling-stroke" d="M-10 150 C 30 120, 60 160, 110 130 S 190 80, 230 110 S 290 90, 310 70" transform="translate(0 36)" />
+			<path vector-effect="non-scaling-stroke" d="M-10 150 C 30 120, 60 160, 110 130 S 190 80, 230 110 S 290 90, 310 70" transform="translate(0 54)" />
+			<ellipse vector-effect="non-scaling-stroke" cx="215" cy="70" rx="22" ry="12" />
+			<ellipse vector-effect="non-scaling-stroke" cx="215" cy="70" rx="44" ry="24" />
+			<ellipse vector-effect="non-scaling-stroke" cx="215" cy="70" rx="66" ry="36" />
+		</g>
+	</svg>
+{/snippet}
+
+{#if has(shown) || hasIntro}
+	<section
+		class={['carousel', 'so-section', `carousel--tone-${variant_tone}`, `carousel--layout-${variant_layout}`, so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['carousel__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class={['carousel__intro', has(heading) && has(lead) && 'carousel__intro--split', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="carousel__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['carousel__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['carousel__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if has(shown)}
+				<SoCarousel class="carousel__track" aria-label={has(heading) ? heading : undefined}>
+					{#each shown as item (item.id)}
+						<li class="carousel__slide">
+							<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
+								<figure class="carousel__figure">
+									{#if has(item.image)}
+										<SoImage image={item.image} fallbackAlt="Slide" sizes="auto, 100vw" class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
+									{:else}
+										<div class={['carousel__plate', so_o?.image, so_oi?.[item.id]?.image]}>{@render contour()}</div>
+									{/if}
+									{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+								</figure>
+							</SoLink>
+						</li>
+					{/each}
+				</SoCarousel>
+			{/if}
+		</div>
+	</section>
+{/if}
+
+<style>
+	.carousel {
+		--carousel-muted: var(--so-color-muted);
+		--carousel-gap: var(--so-space-md);
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+		align-content: center;
+	}
+	.carousel:where(.carousel--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	.carousel:where(.carousel--tone-inverse) {
+		--carousel-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.carousel__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.carousel__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		max-width: 44rem;
+	}
+	.carousel__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.carousel--tone-inverse) .carousel__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.carousel__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		text-wrap: balance;
+	}
+	.carousel__lead {
+		max-width: 36rem;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--carousel-muted);
+	}
+
+	/* The strip: most of a slide on phones with the next peeking in, two on tablets, three from desktop. */
+	:where(.carousel__inner) :global(.carousel__track) {
+		display: flex;
+		gap: var(--carousel-gap);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		counter-reset: slide;
+	}
+	/* The controls sit under the strip, ruled off from it, with the count at the start and the steps at the end. */
+	:where(.carousel__inner) :global(.so-carousel__controls) {
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+	}
+	.carousel__slide {
+		width: 82%;
+	}
+	:where(.carousel__slide) :global(.carousel__card) {
+		display: block;
+	}
+	.carousel__figure {
+		margin: 0;
+		counter-increment: slide;
+	}
+	:where(.carousel__figure) :global(.carousel__image),
+	.carousel__plate {
+		display: block;
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	/* A slide with no picture: the plate keeps the shape, with faint contour lines in the text's own ink. */
+	.carousel__plate {
+		position: relative;
+		overflow: hidden;
+		background-color: color-mix(in srgb, currentColor 7%, transparent);
+		color: color-mix(in srgb, currentColor 24%, transparent);
+	}
+	:where(.carousel__plate) :global(.carousel__contour) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+	.carousel__caption {
+		display: flex;
+		gap: var(--so-space-sm);
+		margin-block-start: var(--so-space-xs);
+		padding-block-start: var(--so-space-xs);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--carousel-muted);
+	}
+	/* The slide's number, in tabular figures; it is a mark for the eye, so it is read as nothing. */
+	.carousel__caption::before {
+		content: counter(slide, decimal-leading-zero) / '';
+		flex: none;
+		font-variant-numeric: tabular-nums;
+		font-weight: var(--so-text-button-weight);
+		color: var(--so-color-text);
+	}
+	:where(.carousel--tone-inverse) .carousel__caption::before {
+		color: var(--so-color-on-inverse);
+	}
+
+	@media (min-width: 768px) {
+		.carousel__slide {
+			width: calc((100% - var(--carousel-gap)) / 2);
+		}
+		:where(.carousel--layout-one-column) .carousel__slide {
+			width: 100%;
+		}
+		:where(.carousel--layout-one-column) :global(.carousel__image),
+		:where(.carousel--layout-one-column) .carousel__plate {
+			aspect-ratio: 2 / 1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.carousel {
+			--carousel-gap: var(--so-grid-gutter);
+		}
+		.carousel__slide {
+			width: calc((100% - 2 * var(--carousel-gap)) / 3);
+		}
+		:where(.carousel--layout-two-columns) .carousel__slide {
+			width: calc((100% - var(--carousel-gap)) / 2);
+		}
+		:where(.carousel--layout-one-column) .carousel__slide {
+			width: 100%;
+		}
+		/* Heading at the start, supporting text at the end, level with the heading's last line. */
+		.carousel__intro:where(.carousel__intro--split) {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-grid-gutter);
+			row-gap: 0;
+			max-width: none;
+		}
+		:where(.carousel__intro--split) > :where(.carousel__eyebrow, .carousel__heading) {
+			grid-column: 1;
+		}
+		.carousel__lead:where(.carousel__intro--split > *) {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			align-self: end;
+		}
+		:where(.carousel__intro--split) .carousel__eyebrow {
+			margin-block-end: var(--so-space-sm);
+		}
+	}
+</style>

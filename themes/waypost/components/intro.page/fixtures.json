@@ -1,0 +1,42 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Harbour & Hill Property, the old town and the working harbour",
+			"heading": "A much longer page title that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"title-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"no-eyebrow": {
+		"props": {
+			"eyebrow": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"cottage": {
+		"props": {
+			"eyebrow": "Seaward Cottage, Northumberland",
+			"heading": "The cottage and its grounds",
+			"lead": "A two-bedroom stone cottage a short walk from the beach, with a terrace and a wood-burning stove."
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "نزل ألدر هاوس",
+			"heading": "غرف النزل وأجنحته",
+			"lead": "أربع عشرة غرفة في بيت ريفي يطل على النهر، لكل منها إطلالة على الحديقة أو الوادي."
+		}
+	}
+}

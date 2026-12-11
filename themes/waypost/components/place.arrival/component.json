@@ -1,0 +1,533 @@
+{
+	"componentId": "place.arrival",
+	"contractVersion": 1,
+	"name": "Arrival and location",
+	"description": "How to get there, in text first: an address and a ruled list of ways to arrive (by road, by rail, on foot, parking, step-free access) on a sand panel, with an optional directions button, beside a picture when there is one. Without a picture the panel spans the band, with nothing standing in for a map. The arrival information never depends on a map or a script. Use for a hotel, rental, tour meeting point, sales suite or property viewing.",
+	"category": "content",
+	"tags": [
+		"location",
+		"directions",
+		"how to find us",
+		"address",
+		"arrival",
+		"getting here",
+		"by road",
+		"by rail",
+		"parking",
+		"travel",
+		"meeting point",
+		"map",
+		"contact",
+		"visit"
+	],
+	"icon": "map-pin",
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"address",
+		"caption",
+		"mapNote",
+		"image",
+		"items.label",
+		"items.text"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "panel",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "address",
+							"tag": "p",
+							"text": {
+								"$prop": "address"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "dl",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "item",
+											"tag": "div",
+											"when": {
+												"$item": "text"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "label",
+													"tag": "dt",
+													"text": {
+														"$item": "label"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "text",
+													"tag": "dd",
+													"text": {
+														"$item": "text"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "directions",
+							"link": {
+								"$prop": "directionsLink"
+							},
+							"label": {
+								"$prop": "directionsLabel"
+							},
+							"appearance": "secondary",
+							"when": {
+								"$prop": "directionsLink"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "figure",
+					"tag": "figure",
+					"when": {
+						"$prop": "image"
+					},
+					"children": [
+						{
+							"kind": "text",
+							"id": "caption",
+							"tag": "figcaption",
+							"text": {
+								"$prop": "caption"
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "mapNote",
+					"tag": "p",
+					"text": {
+						"$prop": "mapNote"
+					}
+				}
+			]
+		}
+	},
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Finding Alder House",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "The house stands beside the river bridge, with parking in the walled courtyard.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"address": {
+			"type": "string",
+			"label": "Address",
+			"default": "Alder House\nRiver Lane\nAldermoor\nAX1 4RV",
+			"multiline": true,
+			"sampleDefault": true,
+			"description": "One line for each line of the address. Shown as typed."
+		},
+		"items": {
+			"type": "list",
+			"label": "Ways to arrive",
+			"itemLabel": "Way to arrive",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "How to arrive",
+					"sampleDefault": true,
+					"description": "Short, such as “By road”, “By rail” or “Parking”."
+				},
+				"text": {
+					"type": "string",
+					"label": "Text",
+					"default": "Say how to get here in a sentence or two.",
+					"multiline": true,
+					"required": true,
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "By road",
+					"text": "Follow the valley road to the river bridge and turn in at the gate on River Lane. Parking is in the walled courtyard."
+				},
+				{
+					"id": "item-2",
+					"label": "By rail",
+					"text": "The nearest station is in the market town. We can suggest local taxi firms when you ask for directions."
+				},
+				{
+					"id": "item-3",
+					"label": "On foot",
+					"text": "A signed footpath follows the river to the house from the village."
+				},
+				{
+					"id": "item-4",
+					"label": "Step-free access",
+					"text": "The ground floor and the dining room can be reached without steps from the courtyard."
+				}
+			],
+			"max": 8,
+			"titleField": "label",
+			"sampleDefault": true
+		},
+		"directionsLabel": {
+			"type": "string",
+			"label": "Directions label",
+			"default": "",
+			"description": "The words on the directions button. It shows once it has a link as well."
+		},
+		"directionsLink": {
+			"type": "link",
+			"label": "Directions link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Where directions open, such as a map link. The arrival text above never depends on it."
+		},
+		"mapNote": {
+			"type": "string",
+			"label": "Note under the picture",
+			"default": "",
+			"description": "A small line, for example about where the map is or what it shows. It follows the picture, or the panel when there is no picture."
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "A picture of the entrance, the approach or the area. Without one, the panel spans the band and nothing stands in for the picture."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Picture caption",
+			"default": "",
+			"description": "Shown under the picture, and only when there is one."
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Sand panel",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			]
+		},
+		"address": {
+			"nodeId": "address",
+			"label": "Address",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Ways to arrive",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Way to arrive",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "items"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"text": {
+			"nodeId": "text",
+			"label": "Text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"directions": {
+			"nodeId": "directions",
+			"label": "Directions button",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Picture",
+			"styleControls": [
+				"radius"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"mapNote": {
+			"nodeId": "mapNote",
+			"label": "Map note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "split",
+			"options": {
+				"split": {
+					"label": "Panel beside picture"
+				},
+				"stacked": {
+					"label": "Stacked"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A holiday cottage's arrival notes, with a directions button",
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "Getting to the cottage",
+				"lead": "The cottage is at the end of a single-track lane above the bay.",
+				"address": "Seaward Cottage\nHeadland Lane\nPortreath Bay\nCV1 8PL",
+				"directionsLabel": "Open directions",
+				"directionsLink": {
+					"type": "url",
+					"target": "https://example.com/directions"
+				},
+				"items": [
+					{
+						"label": "By car",
+						"text": "Take the coast road to the bay and turn up Headland Lane. There is space for two cars beside the cottage."
+					},
+					{
+						"label": "By bus",
+						"text": "The coastal bus stops at the bay car park, a ten minute walk up the lane."
+					},
+					{
+						"label": "Arriving late",
+						"text": "A key safe by the front door holds the key. We send the code on the day before you arrive."
+					}
+				]
+			}
+		},
+		{
+			"description": "A development's sales suite, with a stacked layout",
+			"props": {
+				"eyebrow": "Stonewater Residences",
+				"heading": "Visit the sales suite",
+				"lead": "",
+				"address": "Stonewater Sales Suite\nQuay Road\nHarbourside\nHB2 5QT",
+				"items": [
+					{
+						"label": "By road",
+						"text": "The sales suite is on Quay Road, with visitor parking at the front of the site."
+					},
+					{
+						"label": "By train",
+						"text": "The harbour station is a short walk along the promenade."
+					}
+				]
+			}
+		}
+	]
+}

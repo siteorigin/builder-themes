@@ -1,0 +1,750 @@
+{
+	"four-people": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Your guides",
+			"lead": "Every walk and paddle is led by someone who works these paths all year.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": "Portrait of Sam Okafor"
+					},
+					"name": "Sam Okafor",
+					"role": "Sales negotiator",
+					"bio": "Sam shows the harbour and village homes and can arrange a second viewing.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": "Portrait of Lena Fischer"
+					},
+					"name": "Lena Fischer",
+					"role": "Lettings manager",
+					"bio": "Lena looks after lettings and long-term rentals across the hill and the harbour.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"three-people": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Your guides",
+			"lead": "Every walk and paddle is led by someone who works these paths all year.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Rhys Pryce",
+					"role": "Boat handler",
+					"bio": "Rhys sets up the boats and the safety briefing at each paddle.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"six-people-inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Your guides",
+			"lead": "Every walk and paddle is led by someone who works these paths all year.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": "Portrait of Sam Okafor"
+					},
+					"name": "Sam Okafor",
+					"role": "Sales negotiator",
+					"bio": "Sam shows the harbour and village homes and can arrange a second viewing.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": "Portrait of Lena Fischer"
+					},
+					"name": "Lena Fischer",
+					"role": "Lettings manager",
+					"bio": "Lena looks after lettings and long-term rentals across the hill and the harbour.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Rhys Pryce",
+					"role": "Boat handler",
+					"bio": "Rhys sets up the boats and the safety briefing at each paddle.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Nadia Khalil",
+					"role": "Walk leader",
+					"bio": "Nadia leads the marsh dawn walks.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"seven-people-muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Your guides",
+			"lead": "Every walk and paddle is led by someone who works these paths all year.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": "Portrait of Sam Okafor"
+					},
+					"name": "Sam Okafor",
+					"role": "Sales negotiator",
+					"bio": "Sam shows the harbour and village homes and can arrange a second viewing.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": "Portrait of Lena Fischer"
+					},
+					"name": "Lena Fischer",
+					"role": "Lettings manager",
+					"bio": "Lena looks after lettings and long-term rentals across the hill and the harbour.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Rhys Pryce",
+					"role": "Boat handler",
+					"bio": "Rhys sets up the boats and the safety briefing at each paddle.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Nadia Khalil",
+					"role": "Walk leader",
+					"bio": "Nadia leads the marsh dawn walks.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joss Wren",
+					"role": "Cycle guide",
+					"bio": "Joss leads the lanes and hills rides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-person": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Your guides",
+			"lead": "Every walk and paddle is led by someone who works these paths all year.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"profile-links": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Your guides",
+			"lead": "Every walk and paddle is led by someone who works these paths all year.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guides"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guides"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": "Portrait of Sam Okafor"
+					},
+					"name": "Sam Okafor",
+					"role": "Sales negotiator",
+					"bio": "Sam shows the harbour and village homes and can arrange a second viewing.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guides"
+					}
+				}
+			]
+		}
+	},
+	"no-portraits": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Your guides",
+			"lead": "Every walk and paddle is led by someone who works these paths all year.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Idris Vane",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sam Okafor",
+					"role": "Sales negotiator",
+					"bio": "Sam shows the harbour and village homes and can arrange a second viewing.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Lena Fischer",
+					"role": "Lettings manager",
+					"bio": "Lena looks after lettings and long-term rentals across the hill and the harbour.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": "Portrait of Sam Okafor"
+					},
+					"name": "Sam Okafor",
+					"role": "Sales negotiator",
+					"bio": "Sam shows the harbour and village homes and can arrange a second viewing.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": "Portrait of Lena Fischer"
+					},
+					"name": "Lena Fischer",
+					"role": "Lettings manager",
+					"bio": "Lena looks after lettings and long-term rentals across the hill and the harbour.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "A much longer name that runs over two or three lines, for a person with a double-barrelled surname",
+					"role": "Lead guide, coast and headland",
+					"bio": "A longer passage that runs to three or four sentences, to show how the roster holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": "Portrait of Sam Okafor"
+					},
+					"name": "Sam Okafor",
+					"role": "Sales negotiator",
+					"bio": "Sam shows the harbour and village homes and can arrange a second viewing.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"role-only": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Your guides",
+			"lead": "Every walk and paddle is led by someone who works these paths all year.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane",
+					"role": "Estuary paddle guide",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": "Portrait of Sam Okafor"
+					},
+					"name": "Sam Okafor",
+					"role": "Sales negotiator",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Your guides",
+			"lead": "Every walk and paddle is led by someone who works these paths all year.",
+			"people": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "ألدر هاوس",
+			"heading": "من يعتني بالبيت",
+			"lead": "بضع كلمات عن الأشخاص الذين ستقابلهم.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "إيلين مارش",
+					"role": "المالكة والمضيفة",
+					"bio": "ترحب إيلين بالضيوف في معظم فترات بعد الظهر.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "توماس ريد",
+					"role": "كبير الطهاة",
+					"bio": "يطهو توماس من الحديقة ومن سوق القرية.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"two-people": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Your guides",
+			"lead": "Every walk and paddle is led by someone who works these paths all year.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"two-people-no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

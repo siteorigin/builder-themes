@@ -1,0 +1,373 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Alder House",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"planOne": {
+				"name": "The long-stay garden suite with its own courtyard",
+				"price": "From £1,250",
+				"period": "a week, for stays of four weeks or more, illustrative",
+				"actionLabel": "Request availability",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/1"
+				}
+			},
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "A much longer feature name that wraps over two or three lines in a narrow first column",
+					"detail": "A longer line of detail under the feature that runs over a couple of lines to show how the row holds it.",
+					"one": "included",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "A longer note that wraps in its cell, with a figure such as 1,250 in it",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "Breakfast",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-3",
+					"feature": "Dogs welcome",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "By arrangement",
+					"four": "text",
+					"fourNote": ""
+				}
+			],
+			"note": "A longer note on what the prices leave out, which runs to a couple of sentences to show how it wraps under the table."
+		},
+		"variants": {
+			"highlight": "one"
+		}
+	},
+	"recommended": {
+		"props": {
+			"planOne": {
+				"name": "Garden room",
+				"price": "From £165",
+				"period": "a night, illustrative",
+				"actionLabel": "Request availability",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/1"
+				}
+			},
+			"planTwo": {
+				"name": "River suite",
+				"price": "From £240",
+				"period": "a night, illustrative",
+				"actionLabel": "Request availability",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/2"
+				}
+			},
+			"planThree": {
+				"name": "The gatehouse",
+				"price": "From £390",
+				"period": "a night, illustrative",
+				"actionLabel": "Request availability",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/3"
+				}
+			},
+			"highlightLabel": "Our pick"
+		},
+		"variants": {
+			"highlight": "two"
+		}
+	},
+	"two-plans": {
+		"props": {
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "Sleeps",
+					"detail": "",
+					"one": "text",
+					"oneNote": "2 guests",
+					"two": "text",
+					"twoNote": "3 guests",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "Breakfast",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-3",
+					"feature": "Terrace",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				}
+			]
+		}
+	},
+	"four-plans": {
+		"props": {
+			"planFour": {
+				"name": "Loft room",
+				"price": "From £210",
+				"period": "a night, illustrative",
+				"actionLabel": "Request availability",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/4"
+				}
+			},
+			"planOne": {
+				"name": "Garden room",
+				"price": "From £165",
+				"period": "a night, illustrative",
+				"actionLabel": "Request availability",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/1"
+				}
+			},
+			"planTwo": {
+				"name": "River suite",
+				"price": "From £240",
+				"period": "a night, illustrative",
+				"actionLabel": "Request availability",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/2"
+				}
+			},
+			"planThree": {
+				"name": "The gatehouse",
+				"price": "From £390",
+				"period": "a night, illustrative",
+				"actionLabel": "Request availability",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/3"
+				}
+			},
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "Sleeps",
+					"detail": "",
+					"one": "text",
+					"oneNote": "2 guests",
+					"two": "text",
+					"twoNote": "3 guests",
+					"three": "text",
+					"threeNote": "4 guests",
+					"four": "text",
+					"fourNote": "2 guests"
+				},
+				{
+					"id": "item-2",
+					"feature": "Breakfast",
+					"detail": "Served in the dining room",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "Optional",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "item-3",
+					"feature": "Terrace",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "excluded",
+					"fourNote": ""
+				}
+			]
+		},
+		"variants": {
+			"highlight": "four"
+		}
+	},
+	"one-item": {
+		"props": {
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "Sleeps",
+					"detail": "",
+					"one": "text",
+					"oneNote": "2 guests",
+					"two": "text",
+					"twoNote": "3 guests",
+					"three": "text",
+					"threeNote": "4 guests",
+					"four": "text",
+					"fourNote": ""
+				}
+			]
+		}
+	},
+	"no-features": {
+		"props": {
+			"features": [],
+			"planOne": {
+				"name": "Garden room",
+				"price": "From £165",
+				"period": "a night, illustrative",
+				"actionLabel": "Request availability",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/1"
+				}
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"features": [],
+			"lead": "",
+			"note": "",
+			"eyebrow": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "بيت الدردار",
+			"heading": "قارن الغرف",
+			"lead": "ما تتضمنه كل غرفة. أسعار توضيحية.",
+			"planOne": {
+				"name": "غرفة الحديقة",
+				"price": "ابتداءً من ١٦٥ £",
+				"period": "لليلة، توضيحي",
+				"actionLabel": "اطلب التوفر",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/1"
+				}
+			},
+			"planTwo": {
+				"name": "جناح النهر",
+				"price": "ابتداءً من ٢٤٠ £",
+				"period": "لليلة، توضيحي",
+				"actionLabel": "اطلب التوفر",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/2"
+				}
+			},
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"includedLabel": "مشمول",
+			"excludedLabel": "غير مشمول",
+			"note": "الأسعار توضيحية.",
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "تتسع لـ",
+					"detail": "",
+					"one": "text",
+					"oneNote": "شخصان",
+					"two": "text",
+					"twoNote": "ثلاثة أشخاص",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "الإفطار",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-3",
+					"feature": "شرفة خاصة",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				}
+			],
+			"highlightLabel": "موصى به"
+		},
+		"variants": {
+			"highlight": "two"
+		}
+	}
+}

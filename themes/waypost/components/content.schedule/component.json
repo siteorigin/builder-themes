@@ -1,0 +1,391 @@
+{
+	"componentId": "content.schedule",
+	"contractVersion": 1,
+	"name": "Schedule",
+	"description": "A schedule on a time rail: each day is a heading in a start rail beside its rows, and each row has its time in tabular numerals, a title, optional details and the place at the end of the row. Use it for a weekend at a hotel, a tour day, an open viewing day, an event programme or opening hours.",
+	"category": "content",
+	"tags": [
+		"schedule",
+		"agenda",
+		"itinerary",
+		"timeline",
+		"programme",
+		"program",
+		"running order",
+		"order of the day",
+		"event",
+		"conference",
+		"wedding",
+		"festival",
+		"workshop",
+		"times",
+		"open day",
+		"viewing day",
+		"tour day",
+		"a day at",
+		"hotel",
+		"hours"
+	],
+	"icon": "calendar-clock",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "A weekend at Alder House",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "The shape of a typical Saturday and Sunday: guided, optional and unhurried. Times are illustrative.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Items",
+			"itemLabel": "Item",
+			"fields": {
+				"day": {
+					"type": "string",
+					"label": "Day",
+					"default": "",
+					"description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading."
+				},
+				"time": {
+					"type": "string",
+					"label": "Time or time range",
+					"default": "09:00",
+					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening.",
+					"sampleDefault": true,
+					"required": true
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Item title",
+					"required": true,
+					"sampleDefault": true
+				},
+				"details": {
+					"type": "string",
+					"label": "Details",
+					"default": "",
+					"multiline": true
+				},
+				"place": {
+					"type": "string",
+					"label": "Place",
+					"default": "",
+					"description": "Where it happens, such as a room or a stage. Leave it empty to show none."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"time": "08:00–10:30",
+					"title": "Breakfast",
+					"details": "Served at the long oak table. Come down when you are ready.",
+					"place": "Breakfast room"
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"time": "11:00",
+					"title": "A walk beside the river",
+					"details": "A flat route to the old stone bridge and back, about an hour.",
+					"place": "Front door"
+				},
+				{
+					"id": "item-3",
+					"day": "Saturday",
+					"time": "16:00",
+					"title": "Tea and cake",
+					"details": "",
+					"place": "Lounge"
+				},
+				{
+					"id": "item-4",
+					"day": "Sunday",
+					"time": "09:00–11:00",
+					"title": "Pottery for beginners",
+					"details": "A short wheel-throwing session at the old schoolhouse.",
+					"place": "Aldermoor"
+				},
+				{
+					"id": "item-5",
+					"day": "Sunday",
+					"time": "12:00",
+					"title": "Check-out",
+					"details": "Luggage can wait for you in the hall.",
+					"place": ""
+				}
+			],
+			"max": 80,
+			"titleField": "title",
+			"sampleDefault": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.time",
+		"items.title",
+		"items.details",
+		"items.place",
+		"actionLabel"
+	],
+	"outline": {
+		"buttonsOnly": true,
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "md-body",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"day": {
+			"nodeId": "day",
+			"label": "Day headings",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Items",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"time": {
+			"nodeId": "time",
+			"label": "Times",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Item titles",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A guided tour day with times and meeting places",
+			"props": {
+				"eyebrow": "Open Trail Experiences",
+				"heading": "A day on the headland",
+				"lead": "",
+				"items": [
+					{
+						"id": "item-1",
+						"day": "",
+						"time": "09:30",
+						"title": "Meet at the car park",
+						"details": "Boots and a waterproof, please.",
+						"place": "Harbour car park"
+					},
+					{
+						"id": "item-2",
+						"day": "",
+						"time": "10:00–12:30",
+						"title": "Coast path to the cove",
+						"details": "",
+						"place": "Headland"
+					},
+					{
+						"id": "item-3",
+						"day": "",
+						"time": "13:00",
+						"title": "Lunch included",
+						"details": "Soup and bread at the boathouse.",
+						"place": "Boathouse"
+					},
+					{
+						"id": "item-4",
+						"day": "",
+						"time": "15:30",
+						"title": "Back at the car park",
+						"details": "",
+						"place": ""
+					}
+				]
+			}
+		}
+	]
+}

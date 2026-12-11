@@ -1,0 +1,489 @@
+{
+	"alder-rooms": {
+		"props": {
+			"eyebrow": "Alder House",
+			"heading": "Rooms and spaces worth a closer look",
+			"lead": "A few of the places guests spend most of their time at Alder House.",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "The rooms",
+					"title": "The Valley Room",
+					"text": "A wide bed, linen curtains and a window seat looking over the river valley.",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "Valley Room bed"
+					},
+					"side": "end",
+					"linkLabel": "See the room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/valley"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "The garden",
+					"title": "The walled garden",
+					"text": "Clipped hedges, a gravel path and a bench that catches the afternoon sun.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Breakfast",
+					"title": "The breakfast room",
+					"text": "One long oak table, window seats over the garden and breakfast until late morning.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"square-pictures": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Rooms and spaces worth a closer look",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "The rooms",
+					"title": "The Valley Room",
+					"text": "A wide bed, linen curtains and a window seat looking over the river valley.",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "Valley Room bed"
+					},
+					"side": "end",
+					"linkLabel": "See the room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/valley"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "The garden",
+					"title": "The walled garden",
+					"text": "Clipped hedges, a gravel path and a bench that catches the afternoon sun.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "square"
+		}
+	},
+	"panorama": {
+		"props": {
+			"eyebrow": "",
+			"heading": "The valley",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Outside",
+					"title": "The river valley",
+					"text": "Walks start at the gate and follow the water.",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Window over the valley"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Evenings",
+					"title": "The dark sky",
+					"text": "A field above the house for watching the stars.",
+					"image": {
+						"assetId": "@media:alder-exp-stars",
+						"alt": "Stars"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "wide"
+		}
+	},
+	"no-pictures": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "What each plan includes",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Plan A",
+					"title": "One bedroom",
+					"text": "A compact plan with a south-facing living room.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Plan B",
+					"title": "Two bedrooms",
+					"text": "Two doubles and a study alcove.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Plan C",
+					"title": "Three bedrooms",
+					"text": "A corner plan with a balcony.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-row": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One row",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "The rooms",
+					"title": "The Valley Room",
+					"text": "A wide bed, linen curtains and a window seat looking over the river valley.",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "Valley Room bed"
+					},
+					"side": "end",
+					"linkLabel": "See the room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/valley"
+					}
+				}
+			]
+		}
+	},
+	"six-rows": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Six rows",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Label 1",
+					"title": "Row 1",
+					"text": "A sentence or two about row 1, to show six rows in a column.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "Row 1"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Label 2",
+					"title": "Row 2",
+					"text": "A sentence or two about row 2, to show six rows in a column.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "Row 2"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Label 3",
+					"title": "Row 3",
+					"text": "A sentence or two about row 3, to show six rows in a column.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "Row 3"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"eyebrow": "Label 4",
+					"title": "Row 4",
+					"text": "A sentence or two about row 4, to show six rows in a column.",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Row 4"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"eyebrow": "Label 5",
+					"title": "Row 5",
+					"text": "A sentence or two about row 5, to show six rows in a column.",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "Row 5"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"eyebrow": "Label 6",
+					"title": "Row 6",
+					"text": "A sentence or two about row 6, to show six rows in a column.",
+					"image": {
+						"assetId": "@media:alder-gatehouse-1",
+						"alt": "Row 6"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "A longer label",
+					"title": "A much longer row title that runs over two or three lines in a narrow column to show how it holds",
+					"text": "A longer passage that runs to three or four sentences, to show how a row holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. It carries on for a little while.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "Lounge"
+					},
+					"side": "end",
+					"linkLabel": "A link with a longer label",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/x"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "",
+					"title": "Second row",
+					"text": "A sentence or two about the second row.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "Garden"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"wide-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Wide pictures",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "The rooms",
+					"title": "The Valley Room",
+					"text": "A wide bed, linen curtains and a window seat looking over the river valley.",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "Valley Room bed"
+					},
+					"side": "end",
+					"linkLabel": "See the room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/valley"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "The garden",
+					"title": "The walled garden",
+					"text": "Clipped hedges, a gravel path and a bench that catches the afternoon sun.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "بيت الدردار",
+			"heading": "غرف وأماكن تستحق نظرة أقرب",
+			"lead": "بعض الأماكن التي يقضي فيها الضيوف معظم وقتهم.",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "الغرف",
+					"title": "غرفة الوادي",
+					"text": "سرير واسع وستائر من الكتان ومقعد عند النافذة.",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "غرفة"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "الحديقة",
+					"title": "الحديقة المسوّرة",
+					"text": "ممر من الحصى ومقعد تصله شمس العصر.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "حديقة"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "الإفطار",
+					"title": "غرفة الإفطار",
+					"text": "طاولة طويلة من البلوط.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		}
+	}
+}
