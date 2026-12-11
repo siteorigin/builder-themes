@@ -266,28 +266,36 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'book', title: 'Book', route: '/book/', description: 'Ask {siteName} about your dates.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Book', heading: 'Ask about your dates', headingLevel: 'h1', lead: 'This is a request, not a booking. We reply within a day with what is available and the rate, and confirm once we have agreed the details.', showBreadcrumbs: false }),
-        b.place('contact.details', {
-          eyebrow: '', heading: 'Prefer to call or write?', headingLevel: 'h2', lead: 'We answer by email within a day, and by phone from 8am to 8pm.',
-          items: [
-            { id: 'c1', icon: 'mail', label: 'Email', value: 'stay@alderhouse.example', link: { type: 'email', target: 'stay@alderhouse.example' } },
-            { id: 'c2', icon: 'phone', label: 'Phone', value: '+44 1632 960120', link: { type: 'tel', target: '+441632960120' } },
-            { id: 'c3', icon: 'map-pin', label: 'Address', value: 'Alder House, River Lane, The Valley', link: { type: 'none', target: '' } }
-          ],
-          actionLabel: '', actionLink: { type: 'none', target: '' }
-        }, { variant: { tone: 'muted' } }),
         b.place('contact.form', {
-          eyebrow: '', heading: 'Request availability', lead: 'The more you tell us, the better we can answer.',
+          eyebrow: 'Book',
+          heading: 'Ask about your dates',
+          headingLevel: 'h1',
+          lead: 'This is a request, not a booking. We reply within a day with what is available and the rate, and confirm once we have agreed the details.',
+          routesHeading: 'Or reach us directly',
+          routes: [
+            { id: 'r1', icon: 'phone', label: 'Phone, 8am to 8pm', value: '+44 1632 960120', link: { type: 'tel', target: '+441632960120' } },
+            { id: 'r2', icon: 'mail', label: 'Email, answered within a day', value: 'stay@alderhouse.example', link: { type: 'email', target: 'stay@alderhouse.example' } },
+            { id: 'r3', icon: 'map-pin', label: 'Address', value: 'Alder House, River Lane, The Valley', link: { type: 'none', target: '' } }
+          ],
+          nextHeading: 'What happens next',
+          next: [
+            { id: 'n1', title: 'We reply', text: 'Within a day, with what is free for your dates and the rate.' },
+            { id: 'n2', title: 'You decide', text: 'Nothing is held until we have agreed the details.' },
+            { id: 'n3', title: 'We confirm', text: 'In writing, with arrival times and how to find us.' }
+          ],
+          optionalLabel: 'optional',
+          setupNote: 'Until it is, please call or email instead.',
           fields: [
             { id: 'f1', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f2', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
-            { id: 'f3', label: 'Arrival', name: 'arrival', type: 'date', required: true, placeholder: '', hint: '' },
-            { id: 'f4', label: 'Departure', name: 'departure', type: 'date', required: true, placeholder: '', hint: '' },
-            { id: 'f5', label: 'Guests', name: 'guests', type: 'number', required: true, placeholder: '', hint: 'Adults and children together', minNumber: '1', maxNumber: '6' },
-            { id: 'f6', label: 'Anything we should know', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'A room you prefer, access needs or dogs' }
+            { id: 'f3', label: 'Arrival', name: 'arrival', type: 'date', required: true, placeholder: '', hint: '', minDate: 'today' },
+            { id: 'f4', label: 'Departure', name: 'departure', type: 'date', required: true, placeholder: '', hint: '', minDate: 'today', after: 'arrival', afterMessage: 'Choose a departure after your arrival.' },
+            { id: 'f7', label: 'Room', name: 'room', type: 'select', required: false, placeholder: 'No preference', hint: 'Or leave it and we will suggest one', options: [{ id: 'o1', label: 'Valley Room' }, { id: 'o2', label: 'Loft Suite' }, { id: 'o3', label: 'Garden Room' }, { id: 'o4', label: 'Gatehouse Room' }] },
+            { id: 'f5', label: 'Guests', name: 'guests', type: 'number', required: true, placeholder: '', hint: 'Adults and children together, up to 6', minNumber: '1', maxNumber: '6', wholeNumbers: true },
+            { id: 'f6', label: 'Anything we should know', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Access needs, dogs or dietary needs' }
           ],
           endpoint: '', accessKey: '', submitLabel: 'Send request', successMessage: 'Thank you. We will reply within a day. Your request is not yet a booking.', errorMessage: 'Sorry, your request was not sent. Please try again.'
-        }),
+        }, { variant: { tone: 'muted', layout: 'desk' } }),
         b.place('faq.list', {
           eyebrow: 'Practical', heading: 'Before you ask', headingLevel: 'h2', lead: '',
           items: [

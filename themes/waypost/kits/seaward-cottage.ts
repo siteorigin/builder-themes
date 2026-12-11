@@ -212,27 +212,35 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'book', title: 'Book', route: '/book/', description: 'Ask the owner of {siteName} about dates.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Book', heading: 'Ask about dates', headingLevel: 'h1', lead: 'Send the dates you have in mind. This is an enquiry, not a reservation: the owner replies with what is free and the price, and confirms once you agree.', showBreadcrumbs: false }),
-        b.place('contact.details', {
-          eyebrow: '', heading: 'Prefer to call or write?', headingLevel: 'h2', lead: 'I answer enquiries myself, usually the same day.',
-          items: [
-            { id: 'c1', icon: 'mail', label: 'Email', value: 'owner@seawardcottage.example', link: { type: 'email', target: 'owner@seawardcottage.example' } },
-            { id: 'c2', icon: 'phone', label: 'Phone', value: '+44 1632 960245', link: { type: 'tel', target: '+441632960245' } }
-          ],
-          actionLabel: '', actionLink: NONE
-        }, { variant: { tone: 'muted' } }),
         b.place('contact.form', {
-          eyebrow: '', heading: 'Your enquiry', lead: '',
+          eyebrow: 'Book',
+          heading: 'Ask about dates',
+          headingLevel: 'h1',
+          lead: 'Send the dates you have in mind. This is an enquiry, not a reservation: I reply with what is free and the price, and confirm once we agree.',
+          routesHeading: 'Or reach the owner directly',
+          routes: [
+            { id: 'r1', icon: 'phone', label: 'Phone', value: '+44 1632 960245', link: { type: 'tel', target: '+441632960245' } },
+            { id: 'r2', icon: 'mail', label: 'Email, usually same day', value: 'owner@seawardcottage.example', link: { type: 'email', target: 'owner@seawardcottage.example' } }
+          ],
+          nextHeading: 'What happens next',
+          next: [
+            { id: 'n1', title: 'I reply', text: 'Usually the same day, with whether your nights are free and what they cost.' },
+            { id: 'n2', title: 'You decide', text: 'Nothing is held until we have agreed the dates.' },
+            { id: 'n3', title: 'We confirm', text: 'In writing, with how to collect the key.' }
+          ],
+          optionalLabel: 'optional',
+          setupNote: 'Until it is, please call or email instead.',
           fields: [
             { id: 'f1', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f2', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
-            { id: 'f3', label: 'Arrival', name: 'arrival', type: 'date', required: true, placeholder: '', hint: '' },
-            { id: 'f4', label: 'Departure', name: 'departure', type: 'date', required: true, placeholder: '', hint: '' },
-            { id: 'f5', label: 'Guests', name: 'guests', type: 'number', required: true, placeholder: '', hint: 'Up to 5', minNumber: '1', maxNumber: '5' },
+            { id: 'f3', label: 'Arrival', name: 'arrival', type: 'date', required: true, placeholder: '', hint: '', minDate: 'today' },
+            { id: 'f4', label: 'Departure', name: 'departure', type: 'date', required: true, placeholder: '', hint: '', minDate: 'today', after: 'arrival', afterMessage: 'Choose a departure after your arrival.' },
+            { id: 'f5', label: 'Guests', name: 'guests', type: 'number', required: true, placeholder: '', hint: 'Up to 5', minNumber: '1', maxNumber: '5', wholeNumbers: true },
+            { id: 'f7', label: 'Telephone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'If you would like a call back' },
             { id: 'f6', label: 'Message', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Dogs, a cot, or anything else' }
           ],
           endpoint: '', accessKey: '', submitLabel: 'Send enquiry', successMessage: 'Thank you. The owner will reply with dates and the price. This is not yet a reservation.', errorMessage: 'Sorry, your enquiry was not sent. Please try again.'
-        })
+        }, { variant: { tone: 'muted', layout: 'desk' } })
       ])
     ],
     collections: [

@@ -61,7 +61,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks, except that in the enquiry desk layout a Heading 1 is drawn at the theme's page-title size.",
 			"group": "Text"
 		},
 		"lead": {
@@ -71,6 +71,100 @@
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
+		},
+		"routesHeading": {
+			"type": "string",
+			"label": "Routes label",
+			"default": "",
+			"description": "The small label over the direct ways to reach the place. Desk layout only.",
+			"group": "Reach us"
+		},
+		"routes": {
+			"type": "list",
+			"label": "Ways to reach us",
+			"itemLabel": "Way to reach",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "phone",
+					"description": "Optional. A small icon at the start of the row."
+				},
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Phone"
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 4,
+			"titleField": "label",
+			"group": "Reach us",
+			"description": "A call, an email or an address that works whether or not the form is connected. Desk layout only."
+		},
+		"nextHeading": {
+			"type": "string",
+			"label": "Next steps label",
+			"default": "",
+			"description": "The small label over what happens after the form is sent. Desk layout only.",
+			"group": "Reach us"
+		},
+		"next": {
+			"type": "list",
+			"label": "What happens next",
+			"itemLabel": "Step",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Step",
+					"default": "We reply"
+				},
+				"text": {
+					"type": "string",
+					"label": "Detail",
+					"default": "",
+					"multiline": true
+				}
+			},
+			"default": [],
+			"max": 4,
+			"titleField": "title",
+			"group": "Reach us",
+			"description": "A few numbered lines on what follows the enquiry. Desk layout only."
+		},
+		"optionalLabel": {
+			"type": "string",
+			"label": "Optional word",
+			"default": "",
+			"description": "The word shown after the label of a question that need not be answered, as (optional), on every question except a checkbox, a group of choices and a hidden value. Empty: nothing is added.",
+			"group": "Messages"
+		},
+		"setupNote": {
+			"type": "string",
+			"label": "Not connected note",
+			"default": "",
+			"description": "A short line added after the 'not connected' notice at the top of the form panel, such as pointing to the phone and email beside it. Desk layout only.",
+			"group": "Messages"
+		},
+		"formLabel": {
+			"type": "string",
+			"label": "Form name for screen readers",
+			"default": "",
+			"description": "Names the form for assistive technology when its heading is left out, such as Enquiry.",
+			"group": "Messages"
 		},
 		"fields": {
 			"type": "list",
@@ -210,6 +304,24 @@
 					"label": "Value",
 					"default": "",
 					"description": "Sent with every message and never shown. Leave it empty to send the path of the page the form was sent from, such as /properties/oak-house/."
+				},
+				"wholeNumbers": {
+					"type": "boolean",
+					"label": "Whole numbers only",
+					"default": false,
+					"description": "A number field takes whole numbers (a head count) rather than any number."
+				},
+				"after": {
+					"type": "string",
+					"label": "Later than",
+					"default": "",
+					"description": "On a date field: the field name of another date it must come after, such as an arrival for a departure. Its picker starts the day after that answer, and the form checks it when it is sent (with JavaScript)."
+				},
+				"afterMessage": {
+					"type": "string",
+					"label": "Later than message",
+					"default": "",
+					"description": "What the visitor reads when the date is the same as the other or comes before it, in your words. The rule needs JavaScript in the visitor's browser. Empty: Choose a later date."
 				}
 			},
 			"default": [
@@ -345,7 +457,13 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"routesHeading",
+		"routes.label",
+		"routes.value",
+		"nextHeading",
+		"next.title",
+		"next.text"
 	],
 	"parts": {
 		"root": {
@@ -433,6 +551,47 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"routes": {
+			"nodeId": "routes",
+			"label": "Routes",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"route": {
+			"nodeId": "route",
+			"label": "Route row",
+			"styleControls": [
+				"paddingBlock",
+				"border"
+			],
+			"list": "routes"
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Form panel",
+			"styleControls": [
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"steps": {
+			"nodeId": "steps",
+			"label": "Next steps",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"step": {
+			"nodeId": "step",
+			"label": "Step",
+			"styleControls": [
+				"color"
+			],
+			"list": "next"
 		}
 	},
 	"variantAxes": {
@@ -449,6 +608,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "ledger",
+			"options": {
+				"ledger": {
+					"label": "Heading beside the form"
+				},
+				"desk": {
+					"label": "Enquiry desk: routes, form panel, next steps"
 				}
 			}
 		}

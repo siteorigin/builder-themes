@@ -3,6 +3,11 @@
 	 * Contact form that sends messages to an external form service: an HTTPS form endpoint (Formspree, Basin,
 	 * Getform and similar), Web3Forms or Netlify Forms.
 	 *
+	 * Two layouts. Ledger is the heading in a rail beside the form. Desk is the whole enquiry page: the heading and
+	 * a line on when to expect a reply, then the direct ways to reach the place (each a tappable call or email, which
+	 * is how an enquiry gets made before the form is connected), the form in a raised panel, and a numbered "what
+	 * happens next" under the routes on a wide screen and under the form on a phone.
+	 *
 	 * Without JavaScript it is an ordinary form post, checked by the browser. With JavaScript it checks the fields
 	 * itself, shows what is wrong under each one and moves to the first, then sends in the background and reports
 	 * the result in place. A hidden honeypot field catches most spam bots. Until the form is connected to a
@@ -47,6 +52,8 @@
 	import { visitorText } from '../runtime/visitor-text.js';
 	import { siteAddress } from '../runtime/site-address.js';
 	import SoRichText from '../runtime/RichText.svelte';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoLink from '../runtime/Link.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
 
 	let {
@@ -54,6 +61,13 @@
 		heading = 'Send us an enquiry',
 		headingLevel = 'h2',
 		lead = 'Tell us when you would like to stay and who is travelling. This sends an enquiry, not a booking: we reply to say what is available and agree the details with you.',
+		routesHeading = '',
+		routes = [],
+		nextHeading = '',
+		next = [],
+		optionalLabel = '',
+		setupNote = '',
+		formLabel = '',
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',
@@ -66,7 +80,9 @@
 		privacyNotice = [],
 		redirect = null,
 		variant_tone = 'default',
+		variant_layout = 'ledger',
 		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -82,6 +98,8 @@
 	// The visitor moved on: a send's wait for the page after sending no longer holds this form back.
 	afterNavigate(() => (visits++, (leaving = null)));
 	let status = $state('idle');
+	// The first wrong field's label and problem, said in a live region: a field that already has focus gets no announcement from moving focus to it.
+	let announce = $state('');
 	// What is wrong with each field, by its position, from the last attempt to send.
 	let problems = $state({});
 	// The browser checks the fields until the page is live; from then on the form does, so it can say what is wrong.
@@ -123,6 +141,13 @@
 	const unchoosable = $derived((fields ?? []).some((field) => ['choice', 'select', 'checkboxes'].includes(field?.type) && !choicesOf(field).length));
 	const ready = $derived(connected && !ambiguous && !unchoosable);
 	const intro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// The desk layout: the page's one enquiry, as the heading, the direct ways to reach the place (a call or an email
+	// that works whether or not this form is connected), the form in a panel, and what happens once it is sent.
+	const desk = $derived(variant_layout === 'desk');
+	const hasRoutes = $derived(desk && Array.isArray(routes) && routes.length > 0);
+	// A link that goes somewhere: the editor holds its type and target, the built site its address.
+	const linked = (link) => !!link && (typeof link.href === 'string' ? link.href.trim() !== '' : !!link.type && link.type !== 'none' && String(link.target ?? '').trim() !== '');
+	const hasNext = $derived(desk && Array.isArray(next) && next.length > 0);
 
 	// Short answers (a name, an email address, a phone number) pair up side by side on a wide form. In a run of an odd
 	// number of them the first takes the whole row, so no field is left alone in half of one.
@@ -245,12 +270,22 @@
 			});
 	}
 
+	// The key a field named like this is sent under (the same slug its own control gets).
+	const fieldNameOf = (name) => fieldName({ name }, 0);
+
 	// The field's own control: its input, or the first radio button of its group, whose validity is the group's.
 	const controlOf = (form, i) => form.querySelector('[data-field="' + i + '"]');
 	// What the browser says is wrong with a field's answer, or '' when nothing is. Its words are in the browser's
 	// language, which the page cannot read, so where they show they claim none and take their own direction.
 	function problemOf(form, i) {
 		const control = controlOf(form, i);
+		// A date that must come after another (a departure after its arrival): the browser's own custom validity,
+		// worded by the author, so it is checked, shown and focused like any other problem.
+		if (fields?.[i]?.type === 'date' && has(fields[i].after) && control) {
+			const other = form.elements[fieldNameOf(fields[i].after)];
+			const early = !!control.value && !!other?.value && control.value <= other.value;
+			control.setCustomValidity(early ? String(fields[i].afterMessage || '').trim() || 'Choose a later date.' : '');
+		}
 		// A group of checkboxes is answered by any one of them. The browser would require every box, so none is marked
 		// required and the form checks the group, in the page's own words.
 		if (fields?.[i]?.type === 'checkboxes') return fields[i].required && control && !control.closest('fieldset').querySelector(':checked') ? text().formChooseSome : '';
@@ -263,18 +298,34 @@
 	// is a fixed pair the wrong way round. An earliest date of "today" past the latest date leaves no date to choose,
 	// which the visitor is told when they choose one.
 	const limits = $derived((fields ?? []).map(limitsOf));
-	function limitsOf(field) {
+	// The day after another date field's answer, by position: what a date that must come after it starts from.
+	let afterMin = $state({});
+	const dayAfter = (value) => {
+		const next = new Date(value + 'T00:00:00Z');
+		next.setUTCDate(next.getUTCDate() + 1);
+		return next.toISOString().slice(0, 10);
+	};
+	function limitsOf(field, i) {
 		const clean = (value) => String(value ?? '').trim();
 		if (field?.type === 'date') {
 			const earliest = clean(field.minDate);
 			const latest = isDate(clean(field.maxDate)) ? clean(field.maxDate) : undefined;
-			if (earliest.toLowerCase() === 'today') return { min: today, max: latest };
-			const min = isDate(earliest) ? earliest : undefined;
-			return min && latest && min > latest ? {} : { min, max: latest };
+			const later = (a, b) => (a && b ? (a > b ? a : b) : a || b);
+			const first = earliest.toLowerCase() === 'today' ? today : isDate(earliest) ? earliest : undefined;
+			const min = later(first, isDate(afterMin[i] ?? '') ? afterMin[i] : undefined);
+			// A start that comes from today or from another answer, and passes the latest date, leaves no date to choose: both limits stay, so the browser says so.
+			return min && latest && min > latest ? (min === first && first !== today ? {} : { min, max: latest }) : { min, max: latest };
 		}
 		if (field?.type === 'number') {
 			const number = (value) => (/^-?(?:\d+(?:\.\d+)?|\.\d+)(?:e[-+]?\d+)?$/i.test(clean(value)) && Number.isFinite(Number(clean(value))) ? clean(value) : undefined);
-			const [min, max] = [number(field.minNumber), number(field.maxNumber)];
+			let [min, max] = [number(field.minNumber), number(field.maxNumber)];
+			// Whole numbers count from a whole number: the least rounds up and the greatest down.
+			if (field.wholeNumbers) {
+				if (min !== undefined) min = String(Math.ceil(Number(min)));
+				if (max !== undefined) max = String(Math.floor(Number(max)));
+				// No whole number between the two: keep them as written, so the browser says so.
+				if (min !== undefined && max !== undefined && Number(min) > Number(max)) [min, max] = [number(field.minNumber), number(field.maxNumber)];
+			}
 			return min !== undefined && max !== undefined && Number(min) > Number(max) ? {} : { min, max };
 		}
 		return {};
@@ -292,6 +343,22 @@
 	// that was wrong keeps saying what is wrong with it now, and loses its message as soon as its answer is right.
 	function edited(i, event) {
 		if (status === 'sent' || status === 'error') status = 'idle';
+		// A field another date must come after: those that already show a problem are checked again.
+		(fields ?? []).forEach((other, j) => {
+			if (j === i || other?.type !== 'date' || !has(other.after) || fieldNameOf(other.after) !== names[i]) return;
+			// Its picker starts the day after this answer.
+			const answer = event.currentTarget.value;
+			if (isDate(answer)) afterMin[j] = dayAfter(answer);
+			else delete afterMin[j];
+		});
+		// The pickers' new limits reach the inputs before any problem is read from them.
+		flushSync();
+		(fields ?? []).forEach((other, j) => {
+			if (j === i || !problems[j] || other?.type !== 'date' || !has(other.after) || fieldNameOf(other.after) !== names[i]) return;
+			const problem = problemOf(event.currentTarget.form, j);
+			if (problem) problems[j] = problem;
+			else delete problems[j];
+		});
 		if (!problems[i]) return;
 		const problem = problemOf(event.currentTarget.form, i);
 		if (problem) problems[i] = problem;
@@ -324,10 +391,14 @@
 		});
 		problems = found;
 		const first = Object.keys(found)[0];
+		announce = '';
 		if (first !== undefined) {
-			if (status === 'sent' || status === 'error') status = 'idle';
 			await tick();
-			controlOf(form, first)?.focus();
+			const control = controlOf(form, first);
+			// Moving focus reads the field and its problem; the status line is for a field that already has focus.
+			if (control && document.activeElement === control) announce = String(fields[first]?.label ?? '') + ': ' + found[first];
+			if (status === 'sent' || status === 'error') status = 'idle';
+			control?.focus();
 			return;
 		}
 		// With Turnstile's check, nothing goes without a token of its own: the check says what is missing, and has focus.
@@ -400,7 +471,7 @@
 
 {#snippet mark(kind)}<svg class="so-form__mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{#if kind === 'sent'}<path d="M13.25 4.75 6.5 11.5 2.75 7.75" />{:else if kind === 'setup'}<circle cx="8" cy="8" r="6.25" /><path d="M8 7.5v3.75" /><circle cx="8" cy="4.9" r="0.9" fill="currentColor" stroke="none" />{:else}<circle cx="8" cy="8" r="6.25" /><path d="M8 4.75v3.75" /><circle cx="8" cy="11.1" r="0.9" fill="currentColor" stroke="none" />{/if}</svg>{/snippet}
 
-{#snippet required(field)}{#if field.required}<span class="so-form__required" aria-hidden="true">*</span>{/if}{/snippet}
+{#snippet required(field)}{#if field.required}<span class="so-form__required" aria-hidden="true">*</span>{:else if has(optionalLabel) && !['checkbox', 'checkboxes', 'choice', 'hidden'].includes(field.type)}<span class="so-form__optional">({optionalLabel})</span>{/if}{/snippet}
 
 <!-- Under the control, and read with it: the visitor hears it when the form moves them back to the field. The browser's
      words claim no language; a group of checkboxes says what is missing in the page's own. -->
@@ -479,8 +550,8 @@
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={describedBy(field, i)}
 			autocomplete={AUTOCOMPLETE[field.type] ?? (names[i] === 'name' ? 'name' : undefined)}
-			inputmode={field.type === 'number' ? 'decimal' : undefined}
-			step={field.type === 'number' ? 'any' : undefined}
+			inputmode={field.type === 'number' ? (field.wholeNumbers ? 'numeric' : 'decimal') : undefined}
+			step={field.type === 'number' ? (field.wholeNumbers ? '1' : 'any') : undefined}
 			min={limits[i]?.min}
 			max={limits[i]?.max}
 			onfocus={field.type === 'date' ? () => (today = localDay()) : undefined}
@@ -501,8 +572,8 @@
 	</button>
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['so-form__inner', intro && 'so-form__inner--split', so_o?.container]}>
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${desk ? 'desk' : 'ledger'}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class={['so-form__inner', intro && !desk && 'so-form__inner--split', desk && 'so-form__inner--desk', so_o?.container]}>
 		{#if intro}
 			<div class="so-form__intro">
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -519,7 +590,36 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="so-form__body">
+		{#if hasRoutes}
+			<div class="so-form__routes">
+				{#if has(routesHeading)}<p data-so-text={so_text?.('routesHeading')} class="so-form__aside-label">{routesHeading}</p>{/if}
+				<ul class={['so-form__route-list', so_o?.routes]} role="list">
+					{#each routes as route (route.id)}
+						<li class={['so-form__route', so_o?.route, so_oi?.[route.id]?.route]}>
+							{#if linked(route.link)}
+								<SoLink link={route.link} appearance="plain" class={['so-form__route-row', has(route.icon) && 'so-form__route-row--icon']}>
+									{#if has(route.icon)}<span class="so-form__route-icon"><SoIcon name={route.icon} /></span>{/if}
+									<span data-so-text={so_text?.('routes.label', route.id)} class="so-form__route-label">{route.label}</span>
+									<span data-so-text={so_text?.('routes.value', route.id)} class="so-form__route-value so-form__route-value--link">{#each String(route.value).split(/(?=@)/) as part, k}{#if k}<wbr />{/if}{part}{/each}</span>
+									<svg class="so-form__route-go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg>
+								</SoLink>
+							{:else}
+								<div class={['so-form__route-row', has(route.icon) && 'so-form__route-row--icon']}>
+									{#if has(route.icon)}<span class="so-form__route-icon"><SoIcon name={route.icon} /></span>{/if}
+									<span data-so-text={so_text?.('routes.label', route.id)} class="so-form__route-label">{route.label}</span>
+									<span data-so-text={so_text?.('routes.value', route.id)} class="so-form__route-value">{route.value}</span>
+								</div>
+							{/if}
+						</li>
+					{/each}
+				</ul>
+			</div>
+		{/if}
+		<div class={['so-form__body', desk && so_o?.panel]}>
+			<!-- Not connected: said first, where the visitor starts, with the way in that does work. A static line, so it is not announced twice. -->
+			{#if desk && !ready}
+				<p class="so-form__setup" id={uid + '-setup'}>{@render mark('setup')}<span>{notice}{#if !connected && has(setupNote)}{' '}{setupNote}{/if}</span></p>
+			{/if}
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"
@@ -530,11 +630,14 @@
 				data-netlify={provider === 'netlify' ? 'true' : undefined}
 				netlify-honeypot={provider === 'netlify' ? honeypot : undefined}
 				aria-labelledby={has(heading) ? uid + '-heading' : undefined}
+				aria-label={has(heading) ? undefined : formLabel || undefined}
+				aria-describedby={desk && !ready ? uid + '-setup' : undefined}
 				aria-busy={status === 'sending'}
 				novalidate={live || undefined}
 				data-keep-draft
 				ondraftsendstate={(event) => (status = event.detail === 'sending' ? 'sending' : 'idle')}
 				onsubmit={submit}
+				onreset={() => (afterMin = {})}
 			>
 				{#if provider === 'netlify'}<input type="hidden" name="form-name" value={netlifyName} />{/if}
 				{#if provider === 'web3forms'}<input type="hidden" name="access_key" value={key} />{/if}
@@ -628,10 +731,24 @@
 			</form>
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced. Empty, they take no room. -->
 			<div class="so-form__messages">
-				<p class={['so-form__status', 'so-form__status--' + noticeKind]} role="status">{#if notice}{#if noticeKind === 'setup' || noticeKind === 'sent'}{@render mark(noticeKind)}{/if}<span>{notice}</span>{/if}</p>
+				<p class={['so-form__status', 'so-form__status--' + noticeKind]} role="status">{#if notice && !(desk && noticeKind === 'setup')}{#if noticeKind === 'setup' || noticeKind === 'sent'}{@render mark(noticeKind)}{/if}<span>{notice}</span>{/if}</p>
+				<p class="so-visually-hidden" role="status">{announce}</p>
 				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{@render mark('error')}<span>{errorMessage || text().formFailed}</span>{/if}</p>
 			</div>
 		</div>
+		{#if hasNext}
+			<div class="so-form__next">
+				{#if has(nextHeading)}<p data-so-text={so_text?.('nextHeading')} class="so-form__aside-label">{nextHeading}</p>{/if}
+				<ol class={['so-form__steps', so_o?.steps]} role="list">
+					{#each next as step (step.id)}
+						<li class={['so-form__step', so_o?.step, so_oi?.[step.id]?.step]}>
+							<span class="so-form__step-title" data-so-text={so_text?.('next.title', step.id)}>{step.title}</span>
+							{#if has(step.text)}<span class="so-form__step-text" data-so-text={so_text?.('next.text', step.id)}>{step.text}</span>{/if}
+						</li>
+					{/each}
+				</ol>
+			</div>
+		{/if}
 	</div>
 </section>
 
@@ -1210,6 +1327,245 @@
 	}
 	.so-form__status:where(.so-form__status--error) {
 		color: var(--so-form-error);
+	}
+
+	/*
+	 * Desk: the page's one enquiry. On a phone: heading and lead, the direct routes (a call and an email, each a
+	 * full-width row), the form in its panel, then what happens next. From 1024px the heading, routes and next steps
+	 * stack in the rail and the panel takes the wide column beside them, level with the heading, so the form is on the
+	 * first screen.
+	 */
+	/* Stacked (a phone, a tablet): the source order is the reading order, so there is nothing to place. */
+	.so-form__inner:where(.so-form__inner--desk) {
+		max-width: var(--so-container-content);
+		gap: var(--so-space-xl);
+	}
+	/* The heading of a page, not of a band: the theme's page-title size. */
+	:where(.so-form--layout-desk) .so-form__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	:where(.so-form--layout-desk) .so-form__lead {
+		margin-block-start: var(--so-space-sm);
+	}
+
+	/* The small label over the routes and over the steps. */
+	.so-form__aside-label {
+		margin: 0 0 var(--so-space-sm);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-form-muted);
+	}
+
+	.so-form__route-list,
+	.so-form__steps {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	/* A route is a row, and the whole row is the link (or, with no link, plain text): the icon, then the label over the
+	   value. Touch-sized, and its focus ring is the row's. */
+	.so-form__route {
+		border-block-start: 1px solid color-mix(in srgb, var(--so-form-ink) 22%, transparent);
+	}
+	.so-form__route:where(:last-child) {
+		border-block-end: 1px solid color-mix(in srgb, var(--so-form-ink) 22%, transparent);
+	}
+	:where(.so-form__route) :global(.so-form__route-row),
+	.so-form__route-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 2px;
+		align-items: start;
+		padding-block: var(--so-space-xs);
+		color: var(--so-form-ink);
+		text-decoration: none;
+	}
+	:where(.so-form__route) :global(.so-form__route-row--icon),
+	.so-form__route-row:where(.so-form__route-row--icon) {
+		grid-template-columns: 1.5rem minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+	}
+	/* A way in is a touch target and says so with a trailing arrow; an address or hours are facts, set tighter. */
+	:where(.so-form__route) :global(.so-form__route-row:where(a)) {
+		min-height: 44px;
+		padding-block: var(--so-space-sm);
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: var(--so-space-sm);
+		align-items: center;
+	}
+	:where(.so-form__route) :global(.so-form__route-row--icon:where(a)) {
+		grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+	}
+	.so-form__route-go {
+		grid-row: 1 / span 2;
+		grid-column: -2 / -1;
+		inline-size: 1rem;
+		block-size: 1rem;
+		color: var(--so-form-muted);
+	}
+	.so-form__route-icon {
+		grid-row: 1 / span 2;
+		display: grid;
+		place-items: center;
+		inline-size: 1.5rem;
+		block-size: 1.5rem;
+		margin-block-start: 2px;
+		color: var(--so-color-brand);
+	}
+	:where(.so-form--tone-inverse) .so-form__route-icon {
+		color: var(--so-color-accent);
+	}
+	:where(.so-form__route-icon) :global(svg) {
+		inline-size: 100%;
+		block-size: 100%;
+	}
+	.so-form__route-label {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-form-muted);
+	}
+	.so-form__route-value {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		overflow-wrap: anywhere;
+	}
+	/* The ways in read at the lead size, the facts at body size. */
+	.so-form__route-value:where(.so-form__route-value--link) {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+	}
+	/* In the narrow rail beside the panel (1024 to 1279px) a way in reads at body size, so an address keeps one line. */
+	@media (min-width: 1024px) and (max-width: 1279.98px) {
+		.so-form__route-value:where(.so-form__route-value--link) {
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+		}
+	}
+	.so-form__route-label,
+	.so-form__route-value {
+		grid-column: 1;
+	}
+	:global(:where(.so-form__route-row--icon)) > .so-form__route-label,
+	:global(:where(.so-form__route-row--icon)) > .so-form__route-value {
+		grid-column: 2;
+	}
+	@media (hover: hover) {
+		:where(.so-form__route) :global(:where(a.so-form__route-row:hover) .so-form__route-value) {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+	}
+	:where(.so-form__route) :global(.so-form__route-row:where(a:focus-visible)) {
+		outline: 2px solid var(--so-form-strong);
+		outline-offset: 2px;
+	}
+
+	/* The form's panel: a raised sheet on the section's ground, with a strong rule at its head, as the rest of the
+	   theme's panels. */
+	:where(.so-form--layout-desk > .so-form__inner) > .so-form__body {
+		padding: var(--so-space-lg);
+		background: var(--so-form-field);
+		border: 1px solid color-mix(in srgb, var(--so-form-ink) 18%, transparent);
+		border-block-start: 2px solid var(--so-form-strong);
+	}
+
+	/* What happens next: numbered, a line each. */
+	.so-form__steps {
+		counter-reset: so-form-step;
+		gap: var(--so-space-md);
+	}
+	.so-form__step {
+		display: grid;
+		grid-template-columns: 2rem minmax(0, 1fr);
+		column-gap: var(--so-space-sm);
+		counter-increment: so-form-step;
+	}
+	.so-form__step::before {
+		content: counter(so-form-step);
+		grid-row: 1 / span 2;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: 1;
+		color: var(--so-color-brand);
+	}
+	:where(.so-form--tone-inverse) .so-form__step::before {
+		color: var(--so-color-accent);
+	}
+	.so-form__step-title {
+		font-weight: var(--so-text-button-weight);
+		line-height: var(--so-text-body-line-height);
+	}
+	.so-form__step-text {
+		color: var(--so-form-muted);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+
+	/* Not connected: the first thing in the panel, quiet, over the fields it explains. */
+	.so-form__setup {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--so-space-xs);
+		margin: 0 0 var(--so-space-lg);
+		padding-block-end: var(--so-space-md);
+		border-block-end: 1px solid color-mix(in srgb, var(--so-form-ink) 18%, transparent);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-form-muted);
+	}
+	.so-form__optional {
+		margin-inline-start: 0.35em;
+		font-weight: var(--so-text-body-weight);
+		color: var(--so-form-muted);
+	}
+
+	/* A tablet's panel stays a form's width, not the page's. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.so-form--layout-desk > .so-form__inner) > .so-form__body {
+			max-inline-size: 44rem;
+		}
+	}
+	@media (min-width: 1024px) {
+		.so-form__inner:where(.so-form__inner--desk) {
+			grid-template-columns: minmax(0, 9fr) minmax(0, 15fr);
+			grid-template-rows: auto auto 1fr;
+			column-gap: var(--so-space-2xl);
+			row-gap: var(--so-space-xl);
+			align-items: start;
+		}
+		/* The rail's parts take the first column in turn; the panel spans the rows beside them. */
+		:where(.so-form__inner--desk) > .so-form__intro,
+		:where(.so-form__inner--desk) > .so-form__routes,
+		:where(.so-form__inner--desk) > .so-form__next {
+			grid-column: 1;
+		}
+		:where(.so-form__inner--desk) > .so-form__body {
+			grid-column: 2;
+			grid-row: 1 / span 3;
+		}
+		:where(.so-form--layout-desk > .so-form__inner) > .so-form__body {
+			padding: var(--so-space-lg);
+		}
+	}
+	@media (min-width: 1280px) {
+		:where(.so-form--layout-desk > .so-form__inner) > .so-form__body {
+			padding: var(--so-space-xl);
+		}
 	}
 
 	/* Forced colours: a ticked box in the system's highlight, its focus ring and a wrong box's thicker edge in a system

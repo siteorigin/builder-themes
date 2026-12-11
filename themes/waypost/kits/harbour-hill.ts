@@ -305,23 +305,27 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'book', title: 'Contact', route: '/contact/', description: 'Book a viewing or talk to {siteName} about selling.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Book a viewing, or talk about selling', headingLevel: 'h1', lead: 'Send us a note about a viewing, about homes like one that has sold, or about selling. An agent replies by phone or email. A request is not an offer.', showBreadcrumbs: false }),
-        b.place('contact.details', {
-          eyebrow: '', heading: 'Prefer to call or write?', headingLevel: 'h2', lead: 'Call or call in, or use the form below.',
-          items: [
-            { id: 'c1', icon: 'mail', label: 'Email', value: 'office@harbourandhill.example', link: { type: 'email', target: 'office@harbourandhill.example' } },
-            { id: 'c2', icon: 'phone', label: 'Phone', value: '+44 1632 960482', link: { type: 'tel', target: '+441632960482' } },
-            { id: 'c3', icon: 'map-pin', label: 'Office', value: '4 Quay Street, The Harbour', link: { type: 'none', target: '' } },
-            { id: 'c4', icon: 'clock', label: 'Office hours', value: 'Monday to Friday 9am to 5:30pm, Saturday 9am to 1pm', link: { type: 'none', target: '' } }
-          ],
-          actionLabel: '', actionLink: { type: 'none', target: '' }
-        }, { variant: { tone: 'muted' } }),
         b.place('contact.form', {
-          eyebrow: '',
-          heading: 'Your request',
-          lead: '',
+          eyebrow: 'Contact',
+          heading: 'Request a viewing, or talk about selling',
+          headingLevel: 'h1',
+          lead: 'Ask to view a home, hear about homes like one that has sold, or talk about selling. An agent replies by phone or email, usually the same working day. A request is not an offer.',
+          routesHeading: 'Or phone or call in',
+          routes: [
+            { id: 'r1', icon: 'phone', label: 'Phone', value: '+44 1632 960482', link: { type: 'tel', target: '+441632960482' } },
+            { id: 'r2', icon: 'mail', label: 'Email', value: 'office@harbourandhill.example', link: { type: 'email', target: 'office@harbourandhill.example' } },
+            { id: 'r3', icon: 'map-pin', label: 'Office', value: '4 Quay Street, The Harbour', link: NONE },
+            { id: 'r4', icon: 'clock', label: 'Office hours', value: 'Mon to Fri 9am to 5:30pm, Sat 9am to 1pm', link: NONE }
+          ],
+          nextHeading: 'What happens next',
+          next: [
+            { id: 'n1', title: 'An agent replies', text: 'By phone or email, usually the same working day.' },
+            { id: 'n2', title: 'We agree a time', text: 'To view the home, or for a valuation visit.' }
+          ],
+          optionalLabel: 'optional',
+          setupNote: 'Until it is, please call or email instead.',
           fields: [
-            { id: 'f1', label: 'I would like to', name: 'purpose', type: 'select', required: true, placeholder: '', hint: '', options: [{ id: 'o1', label: 'Book a viewing' }, { id: 'o2', label: 'Hear about similar homes' }, { id: 'o4', label: 'Talk about selling' }, { id: 'o3', label: 'Ask something else' }] },
+            { id: 'f1', label: 'I would like to', name: 'purpose', type: 'select', required: true, placeholder: 'Choose one', hint: '', options: [{ id: 'o1', label: 'Request a viewing' }, { id: 'o2', label: 'Hear about similar homes' }, { id: 'o4', label: 'Talk about selling' }, { id: 'o3', label: 'Ask something else' }] },
             { id: 'f2', label: 'Property', name: 'property', type: 'text', required: false, placeholder: '', hint: 'The property you are asking about, if any' },
             { id: 'f3', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f4', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
@@ -333,7 +337,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           submitLabel: 'Send request',
           successMessage: 'Thank you. An agent will reply by phone or email: with a time to view, details of homes like it, or a time to talk about selling.',
           errorMessage: 'Sorry, your request was not sent. Please try again.'
-        })
+        }, { variant: { tone: 'muted', layout: 'desk' } })
       ])
     ],
     collections: [

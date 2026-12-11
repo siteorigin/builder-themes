@@ -246,24 +246,28 @@ export const STONEWATER_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'book', title: 'Enquire', route: '/enquire/', description: 'Ask {siteName} about a home or request the brochure.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Enquire', heading: 'Ask about a home', headingLevel: 'h1', lead: 'Tell us which home interests you. This is an enquiry, not a reservation: we reply with the current details.', showBreadcrumbs: false }),
-        b.place('contact.details', {
-          eyebrow: '', heading: 'Prefer to call or write?', headingLevel: 'h2', lead: 'Visit the sales suite, call, or use the form below.',
-          items: [
-            { id: 'c1', icon: 'mail', label: 'Email', value: 'sales@stonewater.example', link: { type: 'email', target: 'sales@stonewater.example' } },
-            { id: 'c2', icon: 'phone', label: 'Phone', value: '+44 1632 960518', link: { type: 'tel', target: '+441632960518' } },
-            { id: 'c3', icon: 'map-pin', label: 'Sales suite', value: 'The Promenade, beside Block A', link: { type: 'none', target: '' } },
-            { id: 'c4', icon: 'clock', label: 'Opening', value: 'Thursday to Sunday, 10am to 4pm', link: { type: 'none', target: '' } }
-          ],
-          actionLabel: '', actionLink: { type: 'none', target: '' }
-        }, { variant: { tone: 'muted' } }),
         b.place('contact.form', {
-          eyebrow: '',
-          heading: 'Your enquiry',
-          lead: '',
+          eyebrow: 'Enquire',
+          heading: 'Ask about a home',
+          headingLevel: 'h1',
+          lead: 'Ask about a home, request the brochure or talk to someone. This is an enquiry, not a reservation: we usually reply within a working day with the current details.',
+          routesHeading: 'Or visit, call or write',
+          routes: [
+            { id: 'r1', icon: 'phone', label: 'Phone', value: '+44 1632 960518', link: { type: 'tel', target: '+441632960518' } },
+            { id: 'r2', icon: 'mail', label: 'Email', value: 'sales@stonewater.example', link: { type: 'email', target: 'sales@stonewater.example' } },
+            { id: 'r3', icon: 'map-pin', label: 'Sales suite', value: 'The Promenade, beside Block A', link: NONE },
+            { id: 'r4', icon: 'clock', label: 'Opening', value: 'Thursday to Sunday, 10am to 4pm', link: NONE }
+          ],
+          nextHeading: 'What happens next',
+          next: [
+            { id: 'n1', title: 'We reply', text: 'Usually within a working day, with the current details, the brochure or a time to talk.' },
+            { id: 'n2', title: 'Visit when you like', text: 'The sales suite is open Thursday to Sunday. An enquiry does not hold a home.' }
+          ],
+          optionalLabel: 'optional',
+          setupNote: 'Until it is, please call or email instead.',
           fields: [
-            { id: 'f1', label: 'Home', name: 'home', type: 'select', required: false, placeholder: '', hint: '', options: [{ id: 'o1', label: 'Quay One' }, { id: 'o2', label: 'Quay Two' }, { id: 'o3', label: 'Terrace Three' }, { id: 'o4', label: 'Roof Four' }, { id: 'o5', label: 'Not sure yet' }] },
-            { id: 'f4', label: 'I would like', name: 'request', type: 'select', required: false, placeholder: '', hint: '', options: [{ id: 'r1', label: 'Current details' }, { id: 'r2', label: 'The brochure' }, { id: 'r3', label: 'To talk to someone' }] },
+            { id: 'f4', label: 'I would like', name: 'request', type: 'select', required: true, placeholder: 'Choose one', hint: '', options: [{ id: 'r1', label: 'Current details of a home' }, { id: 'r2', label: 'The brochure' }, { id: 'r3', label: 'To talk to someone' }, { id: 'r4', label: 'Something else' }] },
+            { id: 'f1', label: 'Home', name: 'home', type: 'select', required: false, placeholder: 'No home in mind yet', hint: '', options: [{ id: 'o1', label: 'Quay One' }, { id: 'o2', label: 'Quay Two' }, { id: 'o3', label: 'Terrace Three' }, { id: 'o4', label: 'Roof Four' }] },
             { id: 'f2', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f3', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
             { id: 'f5', label: 'Message', name: 'message', type: 'textarea', required: false, placeholder: '', hint: '' }
@@ -271,9 +275,9 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send enquiry',
-          successMessage: 'Thank you. We will reply with the current details. This is not a reservation.',
+          successMessage: 'Thank you. We will reply with the current details, the brochure or a time to talk. This is not a reservation.',
           errorMessage: 'Sorry, your enquiry was not sent. Please try again.'
-        })
+        }, { variant: { tone: 'muted', layout: 'desk' } })
       ])
     ],
     collections: [

@@ -311,5 +311,41 @@ export const WAYPOST_EXAMPLES: AiExample[] = [
       successMessage: 'Thank you. We will reply within a day. This is not yet a booking.',
       errorMessage: 'Sorry, your request was not sent. Please try again.'
     }
+  },
+  {
+    id: 'contact-enquiry-desk',
+    componentId: 'contact.form',
+    keywords: ['enquiry page', 'contact page', 'book page', 'phone', 'email', 'call', 'enquire', 'what happens next'],
+    description: 'The whole enquiry page as one section: a page title, phone and email routes that work before the form is connected, the form in a panel, and what happens next',
+    variants: { layout: 'desk', tone: 'muted' },
+    props: {
+      eyebrow: 'Book',
+      heading: 'Ask about your dates',
+      headingLevel: 'h1',
+      lead: 'This is a request, not a booking. We reply within a day.',
+      routesHeading: 'Or reach us directly',
+      routes: [
+        { id: 'route-1', icon: 'phone', label: 'Phone', value: '+44 1632 960120', link: { type: 'tel', target: '+441632960120' } },
+        { id: 'route-2', icon: 'mail', label: 'Email', value: 'stay@alderhouse.example', link: { type: 'email', target: 'stay@alderhouse.example' } }
+      ],
+      nextHeading: 'What happens next',
+      next: [
+        { id: 'step-1', title: 'We reply', text: 'Within a day, with what is free and the rate.' },
+        { id: 'step-2', title: 'You decide', text: 'Nothing is held until we have agreed the details.' }
+      ],
+      fields: [
+        { id: 'field-1', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
+        { id: 'field-2', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
+        { id: 'field-3', label: 'Arrival', name: 'arrival', type: 'date', required: true, placeholder: '', hint: '', minDate: 'today' },
+        { id: 'field-4', label: 'Departure', name: 'departure', type: 'date', required: true, placeholder: '', hint: '', minDate: 'today', after: 'arrival', afterMessage: 'Choose a departure after your arrival.' }
+      ],
+      optionalLabel: 'optional',
+      setupNote: 'Until it is, please call or email instead.',
+      endpoint: '',
+      accessKey: '',
+      submitLabel: 'Send request',
+      successMessage: 'Thank you. We will reply within a day. This is not yet a booking.',
+      errorMessage: 'Sorry, your request was not sent. Please try again.'
+    }
   }
 ];

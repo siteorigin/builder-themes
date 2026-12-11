@@ -530,5 +530,489 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"desk": {
+		"props": {
+			"eyebrow": "Book",
+			"heading": "Ask about your dates",
+			"headingLevel": "h1",
+			"lead": "This is a request, not a booking. We reply within a day.",
+			"routesHeading": "Or reach us directly",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "Phone, 8am to 8pm",
+					"value": "+44 1632 960120",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				},
+				{
+					"id": "r2",
+					"icon": "mail",
+					"label": "Email, answered within a day",
+					"value": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				},
+				{
+					"id": "r3",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "Alder House, River Lane, The Valley",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"nextHeading": "What happens next",
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				},
+				{
+					"id": "n2",
+					"title": "You decide",
+					"text": "Nothing is held until we agree the details."
+				},
+				{
+					"id": "n3",
+					"title": "We confirm",
+					"text": "In writing, with arrival times."
+				}
+			],
+			"fields": [
+				{
+					"id": "f1",
+					"label": "Your name",
+					"name": "name",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "f2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true
+				},
+				{
+					"id": "f3",
+					"label": "Arrival",
+					"name": "arrival",
+					"type": "date",
+					"required": true
+				},
+				{
+					"id": "f4",
+					"label": "Departure",
+					"name": "departure",
+					"type": "date",
+					"required": true,
+					"after": "arrival",
+					"afterMessage": "Choose a departure after your arrival."
+				},
+				{
+					"id": "f5",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"hint": "Anything we should know"
+				}
+			],
+			"setupNote": "Until it is, please call or email instead.",
+			"optionalLabel": "optional"
+		},
+		"variants": {
+			"layout": "desk",
+			"tone": "muted"
+		}
+	},
+	"desk-connected": {
+		"props": {
+			"eyebrow": "Book",
+			"heading": "Ask about your dates",
+			"headingLevel": "h1",
+			"lead": "This is a request, not a booking. We reply within a day.",
+			"routesHeading": "Or reach us directly",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "Phone, 8am to 8pm",
+					"value": "+44 1632 960120",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				},
+				{
+					"id": "r2",
+					"icon": "mail",
+					"label": "Email, answered within a day",
+					"value": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				},
+				{
+					"id": "r3",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "Alder House, River Lane, The Valley",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"nextHeading": "What happens next",
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				},
+				{
+					"id": "n2",
+					"title": "You decide",
+					"text": "Nothing is held until we agree the details."
+				},
+				{
+					"id": "n3",
+					"title": "We confirm",
+					"text": "In writing, with arrival times."
+				}
+			],
+			"fields": [
+				{
+					"id": "f1",
+					"label": "Your name",
+					"name": "name",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "f2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true
+				},
+				{
+					"id": "f3",
+					"label": "Arrival",
+					"name": "arrival",
+					"type": "date",
+					"required": true,
+					"minDate": "today"
+				},
+				{
+					"id": "f4",
+					"label": "Departure",
+					"name": "departure",
+					"type": "date",
+					"required": true,
+					"after": "arrival",
+					"afterMessage": "Choose a departure after your arrival.",
+					"minDate": "today"
+				},
+				{
+					"id": "f5",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"hint": "Anything we should know"
+				},
+				{
+					"id": "f6",
+					"label": "Guests",
+					"name": "guests",
+					"type": "number",
+					"required": true,
+					"hint": "Up to 6",
+					"minNumber": "1",
+					"maxNumber": "6",
+					"wholeNumbers": true
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "desk",
+			"tone": "default"
+		}
+	},
+	"desk-long-values": {
+		"props": {
+			"eyebrow": "Book",
+			"heading": "Ask about your dates",
+			"headingLevel": "h1",
+			"lead": "This is a request, not a booking. We reply within a day.",
+			"routesHeading": "Or reach us directly",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "Phone, 8am to 8pm",
+					"value": "+44 (0)1632 960120, main office switchboard",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				},
+				{
+					"id": "r2",
+					"icon": "mail",
+					"label": "Email, answered within a day",
+					"value": "reservations.and.enquiries@alder-house-hotel.example",
+					"link": {
+						"type": "email",
+						"target": "reservations.and.enquiries@alder-house-hotel.example"
+					}
+				},
+				{
+					"id": "r3",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "The Old Rectory, Alder House Lane, Upper Alder, near Little Valley Bridge",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"nextHeading": "What happens next",
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				}
+			],
+			"fields": [
+				{
+					"id": "f1",
+					"label": "Your name",
+					"name": "name",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "f2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true
+				},
+				{
+					"id": "f3",
+					"label": "Arrival",
+					"name": "arrival",
+					"type": "date",
+					"required": true
+				},
+				{
+					"id": "f4",
+					"label": "Departure",
+					"name": "departure",
+					"type": "date",
+					"required": true,
+					"after": "arrival",
+					"afterMessage": "Choose a departure after your arrival."
+				},
+				{
+					"id": "f5",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"hint": "Anything we should know"
+				}
+			]
+		},
+		"variants": {
+			"layout": "desk",
+			"tone": "muted"
+		}
+	},
+	"desk-dark": {
+		"props": {
+			"eyebrow": "Book",
+			"heading": "Ask about your dates",
+			"headingLevel": "h1",
+			"lead": "This is a request, not a booking. We reply within a day.",
+			"routesHeading": "Or reach us directly",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "Phone, 8am to 8pm",
+					"value": "+44 1632 960120",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				},
+				{
+					"id": "r2",
+					"icon": "mail",
+					"label": "Email, answered within a day",
+					"value": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				},
+				{
+					"id": "r3",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "Alder House, River Lane, The Valley",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"nextHeading": "What happens next",
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				},
+				{
+					"id": "n2",
+					"title": "You decide",
+					"text": "Nothing is held until we agree the details."
+				},
+				{
+					"id": "n3",
+					"title": "We confirm",
+					"text": "In writing, with arrival times."
+				}
+			],
+			"fields": [
+				{
+					"id": "f1",
+					"label": "Your name",
+					"name": "name",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "f2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true
+				},
+				{
+					"id": "f3",
+					"label": "Arrival",
+					"name": "arrival",
+					"type": "date",
+					"required": true
+				},
+				{
+					"id": "f4",
+					"label": "Departure",
+					"name": "departure",
+					"type": "date",
+					"required": true,
+					"after": "arrival",
+					"afterMessage": "Choose a departure after your arrival."
+				},
+				{
+					"id": "f5",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"hint": "Anything we should know"
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "desk",
+			"tone": "inverse"
+		}
+	},
+	"desk-no-routes": {
+		"props": {
+			"eyebrow": "Book",
+			"heading": "Ask about your dates",
+			"headingLevel": "h1",
+			"lead": "This is a request, not a booking. We reply within a day.",
+			"nextHeading": "What happens next",
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				},
+				{
+					"id": "n2",
+					"title": "You decide",
+					"text": "Nothing is held until we agree the details."
+				},
+				{
+					"id": "n3",
+					"title": "We confirm",
+					"text": "In writing, with arrival times."
+				}
+			],
+			"fields": [
+				{
+					"id": "f1",
+					"label": "Your name",
+					"name": "name",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "f2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true
+				},
+				{
+					"id": "f3",
+					"label": "Arrival",
+					"name": "arrival",
+					"type": "date",
+					"required": true
+				},
+				{
+					"id": "f4",
+					"label": "Departure",
+					"name": "departure",
+					"type": "date",
+					"required": true,
+					"after": "arrival",
+					"afterMessage": "Choose a departure after your arrival."
+				},
+				{
+					"id": "f5",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"hint": "Anything we should know"
+				}
+			]
+		},
+		"variants": {
+			"layout": "desk",
+			"tone": "default"
+		}
 	}
 }

@@ -305,36 +305,34 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'book', title: 'Contact and booking', route: '/contact/', description: 'Ask {siteName} about a tour.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact and booking', heading: 'Ask about a tour', headingLevel: 'h1', lead: 'Choose a tour and tell us who is coming. This is an enquiry, not a booking: we reply with dates and the price, and confirm once we agree.', showBreadcrumbs: false }),
-        b.place('contact.details', {
-          eyebrow: '', heading: 'Prefer to call or write?', headingLevel: 'h2', lead: 'A guide answers, usually the same day.',
-          items: [
-            { id: 'c1', icon: 'mail', label: 'Email', value: 'hello@opentrail.example', link: { type: 'email', target: 'hello@opentrail.example' } },
-            { id: 'c2', icon: 'phone', label: 'Phone', value: '+44 1632 960371', link: { type: 'tel', target: '+441632960371' } }
-          ],
-          actionLabel: '', actionLink: { type: 'none', target: '' }
-        }, { variant: { tone: 'muted' } }),
         b.place('contact.form', {
-          eyebrow: '', heading: 'Your enquiry', lead: 'Choose the tour you are asking about, so we answer the right one.',
+          eyebrow: 'Contact and booking',
+          heading: 'Ask about a tour',
+          headingLevel: 'h1',
+          lead: 'Choose a tour and tell us who is coming. This is an enquiry, not a booking: we reply with dates and the price, and confirm once we agree.',
+          routesHeading: 'Or reach a guide directly',
+          routes: [
+            { id: 'r1', icon: 'phone', label: 'Phone', value: '+44 1632 960371', link: { type: 'tel', target: '+441632960371' } },
+            { id: 'r2', icon: 'mail', label: 'Email, usually same day', value: 'hello@opentrail.example', link: { type: 'email', target: 'hello@opentrail.example' } }
+          ],
+          nextHeading: 'What happens next',
+          next: [
+            { id: 'n1', title: 'We reply', text: 'Usually the same day, with the dates we run the tour and the price for your group.' },
+            { id: 'n2', title: 'You decide', text: 'Take your time. Nothing is booked until you say so.' },
+            { id: 'n3', title: 'We confirm', text: 'In writing, with the meeting point and what to bring.' }
+          ],
+          optionalLabel: 'optional',
+          setupNote: 'Until it is, please call or email instead.',
           fields: [
-            { id: 'f1', label: 'Tour', name: 'tour', type: 'select', required: true, placeholder: '', hint: '', options: [{ id: 'o1', label: 'Headland Walk' }, { id: 'o2', label: 'Estuary Paddle' }, { id: 'o3', label: 'Ridge Day' }, { id: 'o4', label: 'Marsh Birds' }, { id: 'o5', label: 'Valley Cycle' }, { id: 'o6', label: 'A private tour' }] },
+            { id: 'f1', label: 'Tour', name: 'tour', type: 'select', required: true, placeholder: 'Choose a tour', hint: '', options: [{ id: 'o1', label: 'Headland Walk' }, { id: 'o2', label: 'Estuary Paddle' }, { id: 'o3', label: 'Ridge Day' }, { id: 'o4', label: 'Marsh Birds' }, { id: 'o5', label: 'Valley Cycle' }, { id: 'o6', label: 'A private tour' }] },
             { id: 'f2', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f3', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
-            { id: 'f4', label: 'Preferred date', name: 'date', type: 'date', required: false, placeholder: '', hint: '' },
-            { id: 'f5', label: 'Number of people', name: 'people', type: 'number', required: true, placeholder: '', hint: 'Including children', minNumber: '1', maxNumber: '10' },
+            { id: 'f4', label: 'Preferred date', name: 'date', type: 'date', required: false, placeholder: '', hint: '', minDate: 'today' },
+            { id: 'f5', label: 'Number of people', name: 'people', type: 'number', required: true, placeholder: '', hint: 'Including children, up to 10', minNumber: '1', maxNumber: '10', wholeNumbers: true },
             { id: 'f6', label: 'Anything we should know', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Fitness, access needs or a dog' }
           ],
           endpoint: '', accessKey: '', submitLabel: 'Send enquiry', successMessage: 'Thank you. We will reply with dates and the price. This is not yet a booking.', errorMessage: 'Sorry, your enquiry was not sent. Please try again.'
-        }),
-        b.place('stats.row', {
-          eyebrow: 'What happens next', heading: '', headingLevel: 'h2', lead: '',
-          items: [
-            { id: 's1', value: '1', unit: '', label: 'We reply', context: 'With the dates we run the tour and the price for your group.' },
-            { id: 's2', value: '2', unit: '', label: 'You decide', context: 'Take your time. Nothing is booked until you say so.' },
-            { id: 's3', value: '3', unit: '', label: 'We confirm', context: 'In writing, with the meeting point and what to bring.' }
-          ],
-          note: ''
-        }, { variant: { tone: 'muted' } })
+        }, { variant: { tone: 'muted', layout: 'desk' } })
       ])
     ],
     collections: [

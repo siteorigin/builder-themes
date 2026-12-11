@@ -80,7 +80,9 @@ fake ratings, a full-screen film before the rooms, hover-only information, and F
 - `team`, `testimonials`, `logos`, `stats`: portraits at one 4:5 ratio, passages in a rail, hairline-divided marks that
   never move, figures hung from their own rule.
 - `faq`, `blog`, `contact`, `cta`: a heading rail beside a ruled list; dated ruled rows; a ruled list of methods and an
-  enquiry form that says what happens next; a full-bleed band.
+  enquiry form that says what happens next; a full-bleed band. A kit's enquiry page is one `contact.form` in its `desk`
+  layout: the page title, phone and email routes that work before the form is connected, the form in a raised panel
+  with its not-connected notice first, and numbered next steps.
 - `notice`, `booking`: an honest status line (owner, provider or illustrative), and on every detail page a decision line
   under the facts (status, price with its basis, the one action and its note); a dark closing band with one action,
   real `tel:` and `mailto:` links and a note that a request is not a booking.
