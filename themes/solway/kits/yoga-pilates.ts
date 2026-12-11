@@ -149,7 +149,10 @@ const teacherRows = () =>
     name: i.name,
     role: i.role,
     bio: i.excerpt,
+    focus: i.teaches,
+    days: i.days,
     credentials: '',
+    linkLabel: `About ${i.name.split(' ')[0]}`,
     link: { type: 'entry', target: i.id }
   }));
 
@@ -290,12 +293,14 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
               eyebrow: 'Your teachers',
               heading: 'Who you will meet',
               lead: 'Three teachers share the classes. Each one explains as they go and is happy to be asked.',
+              focusLabel: 'Teaches',
+              daysLabel: 'On the timetable',
               people: teacherRows()
             }),
             'people',
             {
               query: { collectionId: INSTRUCTORS, sort: [{ field: 'entryOrder' }] },
-              fields: { name: 'title', role: 'field.role', bio: 'excerpt', portrait: 'featuredImage', link: 'entryLink' }
+              fields: { name: 'title', role: 'field.role', bio: 'excerpt', focus: 'field.specialisms', days: 'field.days', linkLabel: 'field.linkText', portrait: 'featuredImage', link: 'entryLink' }
             }
           );
           const passes = connect(
@@ -606,6 +611,8 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           fields: {
             role: { type: 'string', label: 'Role', default: '' },
             specialisms: { type: 'string', label: 'Classes taught', default: '' },
+            days: { type: 'string', label: 'Days on the timetable', default: '' },
+            linkText: { type: 'string', label: 'Link words', description: 'The words of the link to this instructor, such as About Freya.', default: '' },
             credentials: { type: 'string', label: 'Qualifications', description: 'Owner-supplied. Shown only when filled in.', default: '' },
             bookingLink: { type: 'link', label: 'Next step', default: { type: 'page', target: '@page:book' } },
             bookingLabel: { type: 'string', label: 'Next step words', default: 'Enquire about classes' }
@@ -620,7 +627,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           publishedAt: `2026-01-${String(20 - n).padStart(2, '0')}`,
           excerpt: i.excerpt,
           featuredImage: sampleRef(i.picture),
-          values: { role: i.role, specialisms: i.teaches },
+          values: { role: i.role, specialisms: i.teaches, days: i.days, linkText: `About ${i.name.split(' ')[0]}` },
           body: i.body.join('\n\n')
         })))
       },

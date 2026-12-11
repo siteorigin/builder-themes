@@ -185,15 +185,15 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
     id: 'team-grid-add-practitioner',
     componentId: 'team.grid',
     keywords: ['team', 'practitioner', 'practitioners', 'staff', 'add', 'new', 'colleague', 'therapist', 'physiotherapist', 'dentist', 'clinic', 'people'],
-    description: 'Add a practitioner to a clinic team: a portrait, role, a sentence on how they work and credentials only when stated',
+    description: 'Add a practitioner to a clinic team: a portrait, role, a sentence on how they work, what they see people for and their days, and credentials only when stated',
     props: {
       eyebrow: '',
       heading: 'The people you will see',
       lead: '',
       people: [
-        { portrait: NO_IMAGE, name: 'Sam Reid', role: 'Physiotherapist', bio: 'Sam works with people returning to activity, and likes to explain things with a drawing.', credentials: '', link: '' },
-        { portrait: NO_IMAGE, name: 'Jo Hartley', role: 'Senior physiotherapist', bio: 'Jo has been part of the practice the longest and is glad to see anyone who wants a second opinion.', credentials: '', link: '' },
-        { portrait: NO_IMAGE, name: 'Alex Morgan', role: 'Physiotherapist', bio: 'Alex works one to one, and is happiest when a plan is simple enough to fit into a normal week.', credentials: '', link: '/team/alex-morgan/' }
+        { portrait: NO_IMAGE, name: 'Sam Reid', role: 'Physiotherapist', bio: 'Sam likes to explain things with a drawing, and writes your exercises down.', focus: 'Getting back to sport and activity', days: 'Tuesday to Saturday', credentials: '', linkLabel: '', link: '' },
+        { portrait: NO_IMAGE, name: 'Jo Hartley', role: 'Senior physiotherapist', bio: 'Jo has been part of the practice the longest and is glad to see anyone who wants a second opinion.', focus: 'Long-standing pain and second opinions', days: 'Monday, Wednesday and Friday', credentials: '', linkLabel: '', link: '' },
+        { portrait: NO_IMAGE, name: 'Alex Morgan', role: 'Physiotherapist', bio: 'Alex works one to one, and is happiest when a plan is simple enough to fit into a normal week.', focus: 'Back and neck pain', days: 'Monday to Thursday', credentials: '', linkLabel: 'About Alex', link: '/team/alex-morgan/' }
       ]
     }
   },
@@ -209,7 +209,7 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       heading: 'Hello, I am Alex',
       lead: '',
       people: [
-        { portrait: NO_IMAGE, name: 'Alex Morgan', role: 'Counsellor', bio: 'I work with adults one to one, at a pace that suits them. I will explain how sessions work before you book, and you are free to ask anything first.', credentials: '', link: { type: 'page', target: '/contact/' } }
+        { portrait: NO_IMAGE, name: 'Alex Morgan', role: 'Counsellor', bio: 'I work with adults one to one, at a pace that suits them. I will explain how sessions work before you book, and you are free to ask anything first.', focus: 'Adults with anxiety, low mood or a life change', days: 'Weekdays, in person or online', credentials: '', linkLabel: 'Ask about a first session', link: { type: 'page', target: '/contact/' } }
       ]
     }
   },

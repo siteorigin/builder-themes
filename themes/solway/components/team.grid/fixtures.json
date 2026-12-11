@@ -8,12 +8,15 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:physio-1",
-						"alt": "Alex, a physiotherapist, in a bright treatment room"
+						"alt": "Alex Morgan in a bright treatment room"
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -23,12 +26,15 @@
 					"id": "item-2",
 					"portrait": {
 						"assetId": "@media:physio-2",
-						"alt": "Sam, a physiotherapist, beside a clinic window"
+						"alt": "Sam Reid beside a clinic window"
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -38,12 +44,15 @@
 					"id": "item-3",
 					"portrait": {
 						"assetId": "@media:physio-3",
-						"alt": "Jo, the practice manager, in a bright corridor"
+						"alt": "Jo Hartley in a bright corridor"
 					},
 					"name": "Jo Hartley",
 					"role": "Practice manager",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -53,12 +62,15 @@
 					"id": "item-4",
 					"portrait": {
 						"assetId": "@media:dental-2",
-						"alt": "A smiling dentist with a short grey beard"
+						"alt": "Dr Kiran Shah, smiling, in a green tunic"
 					},
 					"name": "Dr Kiran Shah",
 					"role": "Visiting dentist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Check-ups and nervous patients",
+					"days": "Alternate Saturdays",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -74,12 +86,15 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:physio-1",
-						"alt": "Alex, a physiotherapist, in a bright treatment room"
+						"alt": "Alex Morgan in a bright treatment room"
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -89,12 +104,15 @@
 					"id": "item-2",
 					"portrait": {
 						"assetId": "@media:physio-2",
-						"alt": "Sam, a physiotherapist, beside a clinic window"
+						"alt": "Sam Reid beside a clinic window"
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -104,12 +122,15 @@
 					"id": "item-3",
 					"portrait": {
 						"assetId": "@media:physio-3",
-						"alt": "Jo, the practice manager, in a bright corridor"
+						"alt": "Jo Hartley in a bright corridor"
 					},
 					"name": "Jo Hartley",
 					"role": "Practice manager",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -125,12 +146,15 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:physio-1",
-						"alt": "Alex, a physiotherapist, in a bright treatment room"
+						"alt": "Alex Morgan in a bright treatment room"
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -140,12 +164,15 @@
 					"id": "item-2",
 					"portrait": {
 						"assetId": "@media:physio-2",
-						"alt": "Sam, a physiotherapist, beside a clinic window"
+						"alt": "Sam Reid beside a clinic window"
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -161,12 +188,15 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:physio-1",
-						"alt": "Alex, a physiotherapist, in a bright treatment room"
+						"alt": "Alex Morgan in a bright treatment room"
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "Credentials the owner supplies, such as a degree or a professional membership.",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -176,12 +206,15 @@
 					"id": "item-2",
 					"portrait": {
 						"assetId": "@media:physio-2",
-						"alt": "Sam, a physiotherapist, beside a clinic window"
+						"alt": "Sam Reid beside a clinic window"
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -191,12 +224,15 @@
 					"id": "item-3",
 					"portrait": {
 						"assetId": "@media:physio-3",
-						"alt": "Jo, the practice manager, in a bright corridor"
+						"alt": "Jo Hartley in a bright corridor"
 					},
 					"name": "Jo Hartley",
 					"role": "Practice manager",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "Credentials the owner supplies, such as a degree or a professional membership.",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -212,12 +248,15 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:physio-1",
-						"alt": "Alex, a physiotherapist, in a bright treatment room"
+						"alt": "Alex Morgan in a bright treatment room"
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "About Alex",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/team/alex"
@@ -227,12 +266,15 @@
 					"id": "item-2",
 					"portrait": {
 						"assetId": "@media:physio-2",
-						"alt": "Sam, a physiotherapist, beside a clinic window"
+						"alt": "Sam Reid beside a clinic window"
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "About Sam",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/team/alex"
@@ -242,12 +284,15 @@
 					"id": "item-3",
 					"portrait": {
 						"assetId": "@media:physio-3",
-						"alt": "Jo, the practice manager, in a bright corridor"
+						"alt": "Jo Hartley in a bright corridor"
 					},
 					"name": "Jo Hartley",
 					"role": "Practice manager",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/team/alex"
@@ -269,6 +314,9 @@
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -284,6 +332,9 @@
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -299,6 +350,9 @@
 					"role": "Practice manager",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -314,12 +368,15 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:physio-1",
-						"alt": "Alex, a physiotherapist, in a bright treatment room"
+						"alt": "Alex Morgan in a bright treatment room"
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -335,6 +392,9 @@
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -344,12 +404,15 @@
 					"id": "item-3",
 					"portrait": {
 						"assetId": "@media:physio-3",
-						"alt": "Jo, the practice manager, in a bright corridor"
+						"alt": "Jo Hartley in a bright corridor"
 					},
 					"name": "Jo Hartley",
 					"role": "Practice manager",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "",
+					"days": "Monday to Friday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -365,6 +428,9 @@
 					"role": "Visiting dentist",
 					"bio": "",
 					"credentials": "",
+					"focus": "Check-ups and nervous patients",
+					"days": "",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -380,12 +446,15 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:physio-1",
-						"alt": "Alex, a physiotherapist, in a bright treatment room"
+						"alt": "Alex Morgan in a bright treatment room"
 					},
 					"name": "Alex Morgan",
 					"role": "",
 					"bio": "",
 					"credentials": "",
+					"focus": "",
+					"days": "",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -395,12 +464,15 @@
 					"id": "item-2",
 					"portrait": {
 						"assetId": "@media:physio-2",
-						"alt": "Sam, a physiotherapist, beside a clinic window"
+						"alt": "Sam Reid beside a clinic window"
 					},
 					"name": "Sam Reid",
 					"role": "",
 					"bio": "",
 					"credentials": "",
+					"focus": "",
+					"days": "",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -410,12 +482,15 @@
 					"id": "item-3",
 					"portrait": {
 						"assetId": "@media:physio-3",
-						"alt": "Jo, the practice manager, in a bright corridor"
+						"alt": "Jo Hartley in a bright corridor"
 					},
 					"name": "Jo Hartley",
 					"role": "",
 					"bio": "",
 					"credentials": "",
+					"focus": "",
+					"days": "",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -432,12 +507,15 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:physio-1",
-						"alt": "Alex, a physiotherapist, in a bright treatment room"
+						"alt": "Dr Alexandra Fotheringham-Morgan in a bright treatment room"
 					},
 					"name": "Dr Alexandra Wilhelmina Fotheringham-Morgan",
 					"role": "Consultant musculoskeletal physiotherapist and clinic lead",
 					"bio": "A longer biography that runs to several sentences, to show how the card holds more text than its defaults give. Long words such as physiotherapeutic and figures such as 1,250 all wrap as they should.\nA second paragraph follows it.",
 					"credentials": "A long line of credentials the owner supplies, which runs on to a second line in a narrow column.",
+					"focus": "Persistent and long-standing musculoskeletal pain, including back, neck, shoulder and hip problems that have not settled",
+					"days": "Monday and Tuesday mornings, Thursday afternoons and every other Saturday",
+					"linkLabel": "Read about Alexandra and how her appointments work",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/team/alex"
@@ -447,12 +525,15 @@
 					"id": "item-2",
 					"portrait": {
 						"assetId": "@media:physio-2",
-						"alt": "Sam, a physiotherapist, beside a clinic window"
+						"alt": "Sam Reid beside a clinic window"
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -462,12 +543,15 @@
 					"id": "item-3",
 					"portrait": {
 						"assetId": "@media:physio-3",
-						"alt": "Jo, the practice manager, in a bright corridor"
+						"alt": "Jo Hartley in a bright corridor"
 					},
 					"name": "Jo Hartley",
 					"role": "Practice manager",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -483,12 +567,15 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:physio-1",
-						"alt": "Alex, a physiotherapist, in a bright treatment room"
+						"alt": "Alex Morgan in a bright treatment room"
 					},
 					"name": "Alex Morgan 1",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -498,12 +585,15 @@
 					"id": "item-2",
 					"portrait": {
 						"assetId": "@media:physio-2",
-						"alt": "Sam, a physiotherapist, beside a clinic window"
+						"alt": "Sam Reid beside a clinic window"
 					},
 					"name": "Sam Reid 2",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -513,12 +603,15 @@
 					"id": "item-3",
 					"portrait": {
 						"assetId": "@media:physio-3",
-						"alt": "Jo, the practice manager, in a bright corridor"
+						"alt": "Jo Hartley in a bright corridor"
 					},
 					"name": "Jo Hartley 3",
 					"role": "Practice manager",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -528,12 +621,15 @@
 					"id": "item-4",
 					"portrait": {
 						"assetId": "@media:dental-2",
-						"alt": "A smiling dentist with a short grey beard"
+						"alt": "Dr Kiran Shah, smiling, in a green tunic"
 					},
 					"name": "Dr Kiran Shah 4",
 					"role": "Visiting dentist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Check-ups and nervous patients",
+					"days": "Alternate Saturdays",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -543,12 +639,15 @@
 					"id": "item-5",
 					"portrait": {
 						"assetId": "@media:physio-1",
-						"alt": "Alex, a physiotherapist, in a bright treatment room"
+						"alt": "Alex Morgan in a bright treatment room"
 					},
 					"name": "Alex Morgan 5",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -558,12 +657,15 @@
 					"id": "item-6",
 					"portrait": {
 						"assetId": "@media:physio-2",
-						"alt": "Sam, a physiotherapist, beside a clinic window"
+						"alt": "Sam Reid beside a clinic window"
 					},
 					"name": "Sam Reid 6",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -573,12 +675,15 @@
 					"id": "item-7",
 					"portrait": {
 						"assetId": "@media:physio-3",
-						"alt": "Jo, the practice manager, in a bright corridor"
+						"alt": "Jo Hartley in a bright corridor"
 					},
 					"name": "Jo Hartley 7",
 					"role": "Practice manager",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -588,12 +693,15 @@
 					"id": "item-8",
 					"portrait": {
 						"assetId": "@media:dental-2",
-						"alt": "A smiling dentist with a short grey beard"
+						"alt": "Dr Kiran Shah, smiling, in a green tunic"
 					},
 					"name": "Dr Kiran Shah 8",
 					"role": "Visiting dentist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Check-ups and nervous patients",
+					"days": "Alternate Saturdays",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -603,12 +711,15 @@
 					"id": "item-9",
 					"portrait": {
 						"assetId": "@media:physio-1",
-						"alt": "Alex, a physiotherapist, in a bright treatment room"
+						"alt": "Alex Morgan in a bright treatment room"
 					},
 					"name": "Alex Morgan 9",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -618,12 +729,15 @@
 					"id": "item-10",
 					"portrait": {
 						"assetId": "@media:physio-2",
-						"alt": "Sam, a physiotherapist, beside a clinic window"
+						"alt": "Sam Reid beside a clinic window"
 					},
 					"name": "Sam Reid 10",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -633,12 +747,15 @@
 					"id": "item-11",
 					"portrait": {
 						"assetId": "@media:physio-3",
-						"alt": "Jo, the practice manager, in a bright corridor"
+						"alt": "Jo Hartley in a bright corridor"
 					},
 					"name": "Jo Hartley 11",
 					"role": "Practice manager",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -648,12 +765,15 @@
 					"id": "item-12",
 					"portrait": {
 						"assetId": "@media:dental-2",
-						"alt": "A smiling dentist with a short grey beard"
+						"alt": "Dr Kiran Shah, smiling, in a green tunic"
 					},
 					"name": "Dr Kiran Shah 12",
 					"role": "Visiting dentist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Check-ups and nervous patients",
+					"days": "Alternate Saturdays",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -673,12 +793,15 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:physio-1",
-						"alt": "Alex, a physiotherapist, in a bright treatment room"
+						"alt": "Alex Morgan in a bright treatment room"
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
 					"bio": "Alex has worked with people of all ages for many years, and is happiest when a plan is simple enough to fit into a normal week.\nAppointments are unhurried: the first is an hour, and there is always time to ask questions.",
 					"credentials": "Credentials the owner supplies, such as a degree or a professional membership.",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday, in the clinic; follow-ups online",
+					"linkLabel": "Ask for an appointment with Alex",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/team/alex"
@@ -704,6 +827,9 @@
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "Credentials the owner supplies.",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -722,12 +848,15 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:physio-1",
-						"alt": "Alex, a physiotherapist, in a bright treatment room"
+						"alt": "Alex Morgan in a bright treatment room"
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -737,12 +866,15 @@
 					"id": "item-2",
 					"portrait": {
 						"assetId": "@media:physio-2",
-						"alt": "Sam, a physiotherapist, beside a clinic window"
+						"alt": "Sam Reid beside a clinic window"
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -761,12 +893,15 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:physio-1",
-						"alt": "Alex, a physiotherapist, in a bright treatment room"
+						"alt": "Alex Morgan in a bright treatment room"
 					},
 					"name": "Alex Morgan",
 					"role": "",
 					"bio": "",
 					"credentials": "",
+					"focus": "",
+					"days": "",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -785,12 +920,15 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:physio-1",
-						"alt": "Alex, a physiotherapist, in a bright treatment room"
+						"alt": "Alex Morgan in a bright treatment room"
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -800,12 +938,15 @@
 					"id": "item-2",
 					"portrait": {
 						"assetId": "@media:physio-2",
-						"alt": "Sam, a physiotherapist, beside a clinic window"
+						"alt": "Sam Reid beside a clinic window"
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -821,6 +962,9 @@
 					"role": "Practice manager",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -839,12 +983,15 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:physio-1",
-						"alt": "Alex, a physiotherapist, in a bright treatment room"
+						"alt": "Alex Morgan in a bright treatment room"
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -854,12 +1001,15 @@
 					"id": "item-2",
 					"portrait": {
 						"assetId": "@media:physio-2",
-						"alt": "Sam, a physiotherapist, beside a clinic window"
+						"alt": "Sam Reid beside a clinic window"
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -875,6 +1025,9 @@
 					"role": "Practice manager",
 					"bio": "A few sentences about this person and how they work.",
 					"credentials": "Credentials the owner supplies.",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -892,12 +1045,15 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:physio-1",
-						"alt": "Alex, a physiotherapist, in a bright treatment room"
+						"alt": "أليكس مورغان في غرفة علاج مشرقة"
 					},
 					"name": "أليكس مورغان",
 					"role": "أخصائي علاج طبيعي",
 					"bio": "يعمل أليكس مع كل شخص على حدة.",
 					"credentials": "",
+					"focus": "آلام الظهر والرقبة",
+					"days": "من الاثنين إلى الخميس",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -913,12 +1069,17 @@
 					"role": "أخصائي علاج طبيعي",
 					"bio": "يشرح سام الأمور بالرسم.",
 					"credentials": "",
+					"focus": "العودة إلى الرياضة والنشاط",
+					"days": "من الثلاثاء إلى السبت",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
 					}
 				}
-			]
+			],
+			"focusLabel": "يستقبل المراجعين من أجل",
+			"daysLabel": "الأيام"
 		}
 	},
 	"empty": {

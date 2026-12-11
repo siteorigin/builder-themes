@@ -93,6 +93,7 @@ const PEOPLE = [
   {
     id: ID.helen,
     slug: 'helen-marsh',
+    days: 'Monday to Thursday, in the clinic',
     name: 'Helen Marsh',
     role: 'Principal physiotherapist',
     specialisms: 'Back, neck and persistent pain',
@@ -109,6 +110,7 @@ const PEOPLE = [
   {
     id: ID.tomas,
     slug: 'tomas-varga',
+    days: 'Tuesday to Saturday, and online after a first visit',
     name: 'Tomas Varga',
     role: 'Physiotherapist',
     specialisms: 'Joint and muscle injuries',
@@ -125,11 +127,12 @@ const PEOPLE = [
   {
     id: ID.meera,
     slug: 'meera-joshi',
+    days: 'Monday and Wednesday to Friday, and online after a first visit',
     name: 'Meera Joshi',
     role: 'Physiotherapist',
     specialisms: 'Rehabilitation, strength and balance',
     portrait: 'physio-2',
-    bio: 'Meera works with people getting moving again after surgery or illness, and with people who want to feel steadier on their feet.',
+    bio: 'Meera builds each plan around what you do in a normal day, from the stairs at home to the walk to the shops, and changes the exercises as you go.',
     body: [
       'Meera works with people who are getting moving again after surgery or a spell of illness, and with people who want to feel stronger and steadier in everyday life.',
       '## How Meera works',
@@ -514,11 +517,14 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           heading: 'The people you will see',
           lead: 'Three physiotherapists share the week. Whoever you start with is who you will usually see.',
           people: PEOPLE.map((p) => ({
-            portrait: sampleImage(p.portrait),
+            portrait: sampleImage(p.portrait, `${p.name}, ${p.role.toLowerCase()}, at the practice`),
             name: p.name,
-            role: `${p.role}. ${p.specialisms}`,
+            role: p.role,
             bio: p.bio,
+            focus: p.specialisms,
+            days: p.days,
             credentials: '',
+            linkLabel: `About ${p.name.split(' ')[0]}`,
             link: entryLink(p.id)
           }))
         }),

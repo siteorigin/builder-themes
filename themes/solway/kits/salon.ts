@@ -119,32 +119,43 @@ export const SALON_KIT: SiteKit = siteKit(
           eyebrow: 'Your stylists',
           heading: 'The people you will see',
           lead: 'Three of us share the salon. You can ask for one of us by name, or tell us what you want and we will suggest who suits it best.',
+          focusLabel: 'Ask for them for',
+          daysLabel: 'In the salon',
           people: [
             {
               id: 'person-1',
-              portrait: sampleImage('salon-3'),
+              portrait: sampleImage('salon-3', 'Marisol Reyes, owner and senior stylist, in the salon'),
               name: 'Marisol Reyes',
               role: 'Owner and senior stylist',
-              bio: 'Marisol opened Kindred Salon and still cuts most weeks. She loves curls, layers and long conversations about what you actually do with your hair in the morning.',
+              bio: 'Marisol opened Kindred Salon and still cuts most weeks. She starts with a long conversation about what you actually do with your hair in the morning.',
+              focus: 'Curls and natural texture, layered cuts, restyles',
+              days: 'Tuesday, Thursday and Saturday',
               credentials: '',
+              linkLabel: 'About Marisol',
               link: { type: 'entry', target: 'en_stylistmarisolreyes' }
             },
             {
               id: 'person-2',
-              portrait: sampleImage('salon-2'),
+              portrait: sampleImage('salon-2', 'Tom Ashby, colourist, in the salon'),
               name: 'Tom Ashby',
               role: 'Colourist',
-              bio: 'Tom does most of our colour: balayage, root work and glosses. He mixes shades with you in daylight and explains what each step is for.',
+              bio: 'Tom mixes shades with you in daylight and explains what each step is for, so you know how the colour will grow out.',
+              focus: 'Balayage and highlights, root colour, glosses',
+              days: 'Wednesday, Thursday and Friday',
               credentials: '',
+              linkLabel: 'About Tom',
               link: { type: 'entry', target: 'en_stylisttomashby' }
             },
             {
               id: 'person-3',
-              portrait: sampleImage('salon-1'),
+              portrait: sampleImage('salon-1', 'Nia Okafor, stylist, in the salon'),
               name: 'Nia Okafor',
               role: 'Stylist',
-              bio: 'Nia cuts short hair, bobs and children’s hair, and does the occasion styling. She is calm in a rush and good at the small details.',
+              bio: 'Nia is calm in a rush and good at the small details, and happy to talk a look through before the day.',
+              focus: 'Short cuts and bobs, blow-dries, occasion hair',
+              days: 'Tuesday, Friday and Saturday',
               credentials: '',
+              linkLabel: 'About Nia',
               link: { type: 'entry', target: 'en_stylistniaokafor' }
             }
           ]

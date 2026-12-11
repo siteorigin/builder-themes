@@ -36,6 +36,8 @@ export interface Instructor {
   name: string;
   role: string;
   teaches: string;
+  /** The days this instructor is on the timetable (SESSION_LIST), in words. */
+  days: string;
   excerpt: string;
   body: string[];
   picture: string;
@@ -47,7 +49,8 @@ export const INSTRUCTOR_LIST: Instructor[] = [
     name: 'Freya Marsh',
     role: 'Yoga teacher',
     teaches: 'Foundations yoga',
-    excerpt: 'Freya teaches the beginners’ yoga classes. She says what each shape is for in plain words, shows an easier and a harder way in, and leaves time to ask.',
+    days: 'Tuesday and Saturday mornings',
+    excerpt: 'Freya says what each shape is for in plain words, shows an easier and a harder way in, and leaves time to ask.',
     body: [
       'Freya started in a church hall class and still teaches the way she was taught: slowly, with the instructions said out loud and no expectation that anyone looks like a picture.',
       'Her Foundations yoga class is where most people at Open Form begin. She keeps the numbers small enough that she can see everyone, and she will always show a version that asks less of you.',
@@ -60,6 +63,7 @@ export const INSTRUCTOR_LIST: Instructor[] = [
     name: 'Daniel Okoro',
     role: 'Pilates instructor',
     teaches: 'Pilates foundations, Reformer foundations, Strength Pilates',
+    days: 'Monday, Wednesday and Friday',
     excerpt: 'Daniel leads the Pilates classes, on the mat and on the reformers. He teaches the basics in order and builds up only when you are ready.',
     body: [
       'Daniel teaches every Pilates class at the studio, from the first mat session to the reformer and the stronger mat class. He likes a class where people can hear themselves breathe and ask a question without it being a fuss.',
@@ -72,8 +76,9 @@ export const INSTRUCTOR_LIST: Instructor[] = [
     id: 'en_ofinstructormarisol',
     name: 'Marisol Dean',
     role: 'Yoga and mobility teacher',
-    teaches: 'Slow flow, Foundations yoga',
-    excerpt: 'Marisol teaches the slow flow class and some of the foundations classes. Her sessions are unhurried and full of options, with time to rest between the shapes.',
+    teaches: 'Slow flow, and some Foundations yoga',
+    days: 'Slow flow on Monday morning and Thursday evening',
+    excerpt: 'Marisol’s classes are slow on purpose. She holds each shape for a while, offers a block or a bolster wherever one would help, and leaves time to rest.',
     body: [
       'Marisol’s classes are slow on purpose. She holds shapes for a while, offers a block, a bolster or a chair wherever one would help, and says that resting is part of the class.',
       'She teaches students of every age and enjoys the mix. Slow flow is open to everyone, whatever you have or have not tried before.',

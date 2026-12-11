@@ -22,34 +22,34 @@ export function defaultItems(componentId: string, prop: string, change: (item: I
   });
 }
 
-type Person = { id: string; name: string; role: string; bio: string };
+type Person = { id: string; name: string; role: string; bio: string; focus: string; days: string };
 
 /** People for the sample teams, each with a sample portrait (media/people.ts) and no qualifications: those are the owner's to supply. */
 const people = (list: Person[]): Item[] =>
-  list.map(({ id, name, role, bio }) => ({ portrait: sampleImage(id, `Portrait of ${name}`), name, role, bio, credentials: '', link: { type: 'none', target: '' } }));
+  list.map(({ id, name, role, bio, focus, days }) => ({ portrait: sampleImage(id, name), name, role, bio, focus, days, credentials: '', linkLabel: '', link: { type: 'none', target: '' } }));
 
 /** A clinic's team: three people, one of them senior. */
 export const clinicTeam = (): Item[] =>
   people([
-    { id: 'physio-1', name: 'Alex Morgan', role: 'Physiotherapist', bio: 'Alex works one to one, and is happiest when a plan is simple enough to fit into a normal week.' },
-    { id: 'physio-2', name: 'Sam Reid', role: 'Physiotherapist', bio: 'Sam works with people returning to activity, and likes to explain things with a drawing.' },
-    { id: 'physio-3', name: 'Jo Hartley', role: 'Senior physiotherapist', bio: 'Jo has been part of the practice the longest and is glad to see anyone who wants a second opinion.' }
+    { id: 'physio-1', name: 'Alex Morgan', role: 'Physiotherapist', bio: 'Alex works one to one, and is happiest when a plan is simple enough to fit into a normal week.', focus: 'Back and neck pain, and stiffness from sitting', days: 'Monday to Thursday' },
+    { id: 'physio-2', name: 'Sam Reid', role: 'Physiotherapist', bio: 'Sam works with people returning to activity, and likes to explain things with a drawing.', focus: 'Getting back to sport and activity', days: 'Tuesday to Saturday' },
+    { id: 'physio-3', name: 'Jo Hartley', role: 'Senior physiotherapist', bio: 'Jo has been part of the practice the longest and is glad to see anyone who wants a second opinion.', focus: 'Long-standing pain and second opinions', days: 'Monday, Wednesday and Friday' }
   ]);
 
 /** A studio's teachers. */
 export const studioTeam = (): Item[] =>
   people([
-    { id: 'studio-1', name: 'Mara Ellis', role: 'Yoga teacher', bio: 'Mara teaches slow, steady classes and is glad to see people who have never tried yoga.' },
-    { id: 'studio-2', name: 'Theo Marsh', role: 'Pilates instructor', bio: 'Theo teaches mat and reformer classes, and keeps the groups small enough to give everyone a cue.' },
-    { id: 'studio-3', name: 'Lena Okafor', role: 'Yoga and mobility teacher', bio: 'Lena teaches gentle mobility and yoga, with plenty of options for every body in the room.' }
+    { id: 'studio-1', name: 'Mara Ellis', role: 'Yoga teacher', bio: 'Mara teaches slow, steady classes and is glad to see people who have never tried yoga.', focus: 'Beginners’ yoga', days: 'Monday and Thursday' },
+    { id: 'studio-2', name: 'Theo Marsh', role: 'Pilates instructor', bio: 'Theo teaches mat and reformer classes, and keeps the groups small enough to give everyone a cue.', focus: 'Mat and reformer Pilates', days: 'Tuesday, Wednesday and Saturday' },
+    { id: 'studio-3', name: 'Lena Okafor', role: 'Yoga and mobility teacher', bio: 'Lena teaches gentle mobility and yoga, with plenty of options for every body in the room.', focus: 'Gentle mobility and slow flow', days: 'Friday and Saturday' }
   ]);
 
 /** A salon's stylists. */
 export const salonTeam = (): Item[] =>
   people([
-    { id: 'salon-1', name: 'Priya Nair', role: 'Stylist', bio: 'Priya cuts and styles, and starts every appointment by asking how you wear your hair day to day.' },
-    { id: 'salon-2', name: 'Ben Carter', role: 'Colourist', bio: 'Ben specialises in colour and will always talk through the maintenance before he starts.' },
-    { id: 'salon-3', name: 'Marcia Bell', role: 'Senior stylist', bio: 'Marcia works with every texture of hair, curls and coils included, and loves a good consultation.' }
+    { id: 'salon-1', name: 'Priya Nair', role: 'Stylist', bio: 'Priya cuts and styles, and starts every appointment by asking how you wear your hair day to day.', focus: 'Cuts, restyles and blow-dries', days: 'Tuesday to Friday' },
+    { id: 'salon-2', name: 'Ben Carter', role: 'Colourist', bio: 'Ben specialises in colour and will always talk through the maintenance before he starts.', focus: 'Colour, balayage and glosses', days: 'Wednesday to Saturday' },
+    { id: 'salon-3', name: 'Marcia Bell', role: 'Senior stylist', bio: 'Marcia works with every texture of hair, curls and coils included, and loves a good consultation.', focus: 'Curls, coils and textured hair', days: 'Tuesday, Thursday and Saturday' }
   ]);
 
 /** A salon's service menu: duration kept beside the price, "from" as a qualifier. The prices are examples. */
@@ -65,11 +65,14 @@ export const salonMenu = (): Item[] => [
 /** One person alone, for a solo practice's team.grid in its profile layout: a portrait, a role and a biography to rewrite. */
 export const soloPractitioner = (): Item[] => [
   {
-    portrait: sampleImage('therapist-practitioner', 'Portrait of Alex Morgan in a daylit consulting room'),
+    portrait: sampleImage('therapist-practitioner', 'Alex Morgan in a daylit consulting room'),
     name: 'Alex Morgan',
     role: 'Counsellor',
     bio: 'Alex sees people one to one, in a quiet room or online. Sessions are unhurried, and you set the pace: nothing is expected of you before you arrive.',
+    focus: 'Adults with anxiety, low mood, stress or a life change',
+    days: 'Weekdays, in person or online',
     credentials: '',
+    linkLabel: '',
     link: { type: 'none', target: '' }
   }
 ];

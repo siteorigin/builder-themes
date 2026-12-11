@@ -2,7 +2,7 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Practitioners",
-	"description": "The people a client will meet: a portrait in a rounded 4:5 frame with the name and role below, a short bio and, when the owner supplies them, credentials. A grid up to four to a row (then three, two and one), or a profile with the portrait beside the full biography for a solo practice or a lead practitioner. A person with a link has their name as the link. Use for the team page or a single practitioner’s introduction.",
+	"description": "The people a client will meet, each a small visit card: a 4:5 portrait, the name and role, a short bio and any credentials the owner supplies, then a tinted foot with what the person sees people for, the days they are in and a named link to them. Up to four to a row (then three, two and one; in a narrow place a small square portrait beside the name), or a profile with the portrait beside the name, the same practical details as a framed panel, then the full biography, for a solo practice or a lead practitioner. Use for the team page or a practitioner's introduction.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -66,6 +66,18 @@
 			"default": "",
 			"multiline": true
 		},
+		"focusLabel": {
+			"type": "string",
+			"label": "Focus label",
+			"default": "Sees people for",
+			"description": "The small label over each person's focus, such as Sees people for, Teaches or Ask for them for."
+		},
+		"daysLabel": {
+			"type": "string",
+			"label": "Days label",
+			"default": "Days",
+			"description": "The small label over the days each person is in, such as Days or In the studio."
+		},
 		"people": {
 			"type": "list",
 			"label": "People",
@@ -78,7 +90,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A head-and-shoulders photograph, in portrait. Without one the person keeps a quiet tinted frame of the same shape."
+					"description": "A head-and-shoulders photograph, in portrait. Its description names the person (\"Helen Marsh in the treatment room\"), since it is how a screen reader meets them. Without one the card starts with the name, with no empty frame."
 				},
 				"name": {
 					"type": "string",
@@ -106,6 +118,19 @@
 					"multiline": true,
 					"description": "Optional. Training, registrations or memberships the person actually holds, in the owner’s own words. Left empty it is not shown."
 				},
+				"focus": {
+					"type": "string",
+					"label": "Sees people for",
+					"default": "",
+					"multiline": true,
+					"description": "Optional. What this person sees people for, in plain words: \"Back, neck and long-standing pain\". Left empty it is not shown."
+				},
+				"days": {
+					"type": "string",
+					"label": "Days",
+					"default": "",
+					"description": "Optional. The days this person is usually in, as the owner states them: \"Monday to Thursday, in the clinic\". Left empty it is not shown."
+				},
 				"link": {
 					"type": "link",
 					"label": "Link",
@@ -113,7 +138,13 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Optional. Makes the person’s name a link, for example to a longer profile or their booking page."
+					"description": "Optional. Where the person's link goes, for example their longer profile or their booking page. With a link label it is shown in the card's foot; without one the person's name is the link."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"description": "Optional. The words of the link, naming where it goes: \"About Helen\" or \"Ask for Helen\". Left empty, the name is the link. With no name, no link is drawn, so a link always says whose it is."
 				}
 			},
 			"default": [
@@ -127,6 +158,9 @@
 					"role": "Physiotherapist",
 					"bio": "Alex works one to one, and is happiest when a plan is simple enough to fit into a normal week.",
 					"credentials": "",
+					"focus": "Back, neck and long-standing pain",
+					"days": "Monday to Thursday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -142,6 +176,9 @@
 					"role": "Physiotherapist",
 					"bio": "Sam works with people returning to activity, and likes to explain things with a drawing.",
 					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -157,6 +194,9 @@
 					"role": "Practice manager",
 					"bio": "Jo looks after bookings and answers the phone, and is the first person you will speak to.",
 					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -176,6 +216,8 @@
 		"people.name",
 		"people.role",
 		"people.bio",
+		"people.focus",
+		"people.days",
 		"people.portrait"
 	],
 	"outline": {
@@ -281,6 +323,79 @@
 											"when": {
 												"$item": "credentials"
 											}
+										},
+										{
+											"kind": "element",
+											"id": "visit",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-focus",
+													"tag": "div",
+													"when": {
+														"$item": "focus"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-focus-label",
+															"tag": "dt",
+															"text": {
+																"$prop": "focusLabel"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-focus-text",
+															"tag": "dd",
+															"text": {
+																"$item": "focus"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-days",
+													"tag": "div",
+													"when": {
+														"$item": "days"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-days-label",
+															"tag": "dt",
+															"text": {
+																"$prop": "daysLabel"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-days-text",
+															"tag": "dd",
+															"text": {
+																"$item": "days"
+															}
+														}
+													]
+												},
+												{
+													"kind": "link",
+													"id": "md-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -397,6 +512,14 @@
 				"maxWidth"
 			],
 			"list": "people"
+		},
+		"visit": {
+			"nodeId": "visit",
+			"label": "Visit details",
+			"styleControls": [
+				"gap"
+			],
+			"list": "people"
 		}
 	},
 	"variantAxes": {
@@ -439,12 +562,16 @@
 					{
 						"name": "Dr Priya Nair",
 						"role": "Dentist",
-						"bio": "Priya enjoys looking after families and is patient with nervous children."
+						"bio": "Priya enjoys looking after families and is patient with nervous children.",
+						"focus": "Families, and children's first visits",
+						"days": "Monday, Wednesday and Friday"
 					},
 					{
 						"name": "Tom Ellery",
 						"role": "Dental hygienist",
-						"bio": "Tom helps people keep their teeth healthy between check-ups."
+						"bio": "Tom helps people keep their teeth healthy between check-ups.",
+						"focus": "Cleans, gum care and advice for home",
+						"days": "Tuesday to Saturday"
 					}
 				]
 			}
@@ -457,7 +584,9 @@
 					{
 						"name": "Lena Vos",
 						"role": "Owner and stylist",
-						"bio": "I have run this small salon for years. Appointments are unhurried, and I only book one client at a time."
+						"bio": "I have run this small salon for years. Appointments are unhurried, and I only book one client at a time.",
+						"focus": "Curly and textured hair, cuts and colour",
+						"days": "Tuesday to Saturday"
 					}
 				]
 			},

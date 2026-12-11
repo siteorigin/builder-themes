@@ -311,12 +311,15 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             heading: 'Your counsellor',
             people: [
               {
-                portrait: sampleImage('therapist-practitioner'),
+                portrait: sampleImage('therapist-practitioner', `${PRACTITIONER} in the counselling room`),
                 name: PRACTITIONER,
                 role: 'Counsellor',
                 bio: `${PRACTITIONER.split(' ')[0]} came to counselling after a first career in adult education, where she learned how much people find their own answers when nobody is hurrying them. She works with adults one to one, in person in Redland and online, and keeps her practice small so that each session has her full attention. Away from work she walks a lot, reads slowly and is still learning to keep a garden alive.`,
+                focus: 'Adults with anxiety and worry, low mood, stress and burnout, or a life change or loss',
+                days: 'Monday to Thursday, in Redland or online',
                 credentials: '',
-                link: NONE
+                linkLabel: 'Ask about an introductory call',
+                link: pageLink('contact')
               }
             ]
           },

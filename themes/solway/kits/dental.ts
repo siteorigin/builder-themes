@@ -66,6 +66,8 @@ const PEOPLE = [
   {
     id: ID.helen,
     slug: 'helen-park',
+    days: 'Monday to Thursday',
+    how: 'She explains what she sees as she goes and keeps you in charge of the decisions about your own teeth.',
     name: 'Dr Helen Park',
     role: 'Principal dentist',
     specialisms: 'Adults: check-ups, fillings and longer treatment plans',
@@ -82,6 +84,8 @@ const PEOPLE = [
   {
     id: ID.samuel,
     slug: 'samuel-adeyemi',
+    days: 'Tuesday to Friday',
+    how: 'He talks to children as well as to their parents, and lets nervous patients set the pace.',
     name: 'Dr Samuel Adeyemi',
     role: 'Dentist',
     specialisms: 'Children, families and anyone taking a first visit slowly',
@@ -98,6 +102,8 @@ const PEOPLE = [
   {
     id: ID.chloe,
     slug: 'chloe-bennett',
+    days: 'Monday, Wednesday and Friday',
+    how: 'She explains what she is doing and why, and ends with advice that fits your own routine.',
     name: 'Chloe Bennett',
     role: 'Dental hygienist',
     specialisms: 'Hygiene appointments and advice for home',
@@ -423,7 +429,9 @@ export const DENTAL_KIT: SiteKit = siteKit(
           eyebrow: 'The team',
           heading: 'The people you will see',
           lead: 'Three people look after most visits. You will usually see the same faces each time.',
-          people: PEOPLE.map((p) => ({ id: `person-${p.slug}`, portrait: sampleImage(p.image), name: p.name, role: p.role, bio: p.excerpt, credentials: '', link: entryLink(p.id) }))
+          focusLabel: 'Sees people for',
+          daysLabel: 'In the practice',
+          people: PEOPLE.map((p) => ({ id: `person-${p.slug}`, portrait: sampleImage(p.image, `${p.name}, ${p.role.toLowerCase()}, at the practice`), name: p.name, role: p.role, bio: p.how, focus: p.specialisms, days: p.days, credentials: '', linkLabel: `About ${p.name.replace(/^Dr /, '').split(' ')[0]}`, link: entryLink(p.id) }))
         }, { variant: { tone: 'muted' } }),
         // 4. The new-patient route, as steps, with the facts that go with it.
         b.place(
