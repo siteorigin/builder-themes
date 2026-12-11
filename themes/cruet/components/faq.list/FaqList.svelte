@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Questions in a rail. The heading and a line of copy sit at the start; beside them the questions hang from a masthead
-	 * rule, each a native disclosure on a dotted hairline with the question set in the display face and a plus that turns
+	 * Questions in a rail. The heading and a line of copy sit at the start; beside them the questions hang from one ink
+	 * hairline (the masthead rule is kept for a page's key heads: its title, its menu, its visiting facts), each a native disclosure on a dotted hairline with the question set in the display face and a plus that turns
 	 * to a cross when it opens. Rows grow only by their own answer.
 	 *
 	 * Each row is a native disclosure (`details` and `summary`), so it opens with the keyboard and reads correctly
@@ -130,11 +130,9 @@
 		color: var(--faq-quiet);
 	}
 
-	/* The questions: hung from a masthead rule, each row on a dotted hairline. */
+	/* The questions: hung from one ink hairline, each row on a dotted hairline. */
 	.faq__list {
-		padding-block-start: var(--so-space-sm);
-		border-block-start: 2px solid currentColor;
-		background: linear-gradient(var(--faq-rule), var(--faq-rule)) 0 5px / 100% 1px no-repeat;
+		border-block-start: 1px solid currentColor;
 	}
 	.faq__item {
 		border-block-end: 1px dotted var(--faq-rule);
@@ -171,6 +169,20 @@
 	}
 	.faq__summary:where(.faq__item[open] > *)::after {
 		background: linear-gradient(var(--faq-mark), var(--faq-mark)) center / 100% 2px no-repeat;
+	}
+	/* In forced colours the strokes are drawn as text in the system's text colour, so the cue never drops out. */
+	@media (forced-colors: active) {
+		.faq__summary::after {
+			content: '+' / '';
+			background: none;
+			color: CanvasText;
+			font-size: 1.25rem;
+			line-height: 1;
+			text-align: center;
+		}
+		.faq__summary:where(.faq__item[open] > *)::after {
+			content: '\2212' / '';
+		}
 	}
 	@media (hover: hover) {
 		.faq__question:where(.faq__summary:hover *) {

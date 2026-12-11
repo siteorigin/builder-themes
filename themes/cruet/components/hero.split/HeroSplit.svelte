@@ -9,6 +9,11 @@
 	 * the picture follows. With no picture there is no picture side at all: the masthead takes the whole width, the
 	 * heading set larger across it over the double rule, then the supporting text at the start and the actions and service
 	 * note at the end, so the opening is a finished printed masthead rather than copy beside a gap.
+	 *
+	 * The `masthead` layout keeps that full-width masthead with a picture as well: the heading at display size across
+	 * the page over the double rule, then the supporting text, actions and service note at the start and the picture,
+	 * smaller, beside them at the end (after them on a phone). Under the service note an optional line of practical
+	 * links (the hours on this page, a phone number) gives the visit facts a way in from the first screen.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -25,6 +30,7 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		note = '',
+		links = [],
 		image = { src: null, alt: '' },
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -39,6 +45,15 @@
 	} = $props();
 
 	const pictured = $derived(has(image));
+	/** The practical links, each shown only with both its words and its destination. */
+	const serviceLinks = $derived((Array.isArray(links) ? links : []).filter((item) => has(item?.label) && has(item?.link)));
+	const masthead = $derived(variant_layout === 'masthead');
+	const headed = $derived(has(eyebrow) || has(heading));
+	/** The pictured masthead sets its head across the page above the copy and the picture, which sit side by side under it. */
+	const ownHead = $derived(masthead && pictured);
+	/** The copy beside the masthead's picture: the lead, actions and service lines. */
+	const bodied = $derived(has(lead) || has(primaryLabel) || has(secondaryLabel) || has(note) || has(serviceLinks));
+	const worded = $derived(has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel) || has(note) || has(serviceLinks));
 </script>
 
 {#snippet picture()}
@@ -49,6 +64,21 @@
 	{/if}
 {/snippet}
 
+{#snippet head(own)}
+	<!-- The head and body groups only lay out the pictured masthead; elsewhere their children are the content's own. -->
+	<div class={['hero__head', own && 'hero__head--own']}>
+		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+		{#if has(heading)}
+			<svelte:element
+				this={headingLevel}
+				data-so-text={so_text?.('heading')}
+				data-appear={headingEntrance === 'words' ? 'words' : undefined}
+				class={['hero__heading', so_o?.heading]}
+			>{heading}</svelte:element>
+		{/if}
+	</div>
+{/snippet}
+
 <section
 	class={[
 		'hero',
@@ -57,6 +87,8 @@
 		`hero--layout-${variant_layout}`,
 		pictured ? 'hero--picture' : 'hero--bare',
 		!pictured && !has(lead) && 'hero--bare-unled',
+		!worded && 'hero--unworded',
+		ownHead && !bodied && 'hero--copyless',
 		so_o?.root,
 		className
 	]}
@@ -64,29 +96,35 @@
 >
 	<div class={['hero__container', so_o?.container]}>
 		{#if variant_layout === 'media-start'}{@render picture()}{/if}
-		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel) || has(note)}
+		{#if ownHead && headed}{@render head(true)}{/if}
+		{#if ownHead ? bodied : worded}
 			<div class={['hero__content', so_o?.content]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element
-						this={headingLevel}
-						data-so-text={so_text?.('heading')}
-						data-appear={headingEntrance === 'words' ? 'words' : undefined}
-						class={['hero__heading', so_o?.heading]}
-					>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if has(primaryLabel) || has(secondaryLabel)}
-					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
-							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
-						{/if}
-						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-						{/if}
-					</div>
-				{/if}
-				{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
+				{#if !ownHead}{@render head(false)}{/if}
+				<div class="hero__body">
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+					{#if has(primaryLabel) || has(secondaryLabel)}
+						<div class={['hero__actions', so_o?.actions]}>
+							{#if has(primaryLabel)}
+								<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+							{/if}
+							{#if has(secondaryLabel)}
+								<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+							{/if}
+						</div>
+					{/if}
+					{#if has(note) || has(serviceLinks)}
+						<div class="hero__service">
+							{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
+							{#if has(serviceLinks)}
+								<ul class={['hero__links', so_o?.links]} role="list">
+									{#each serviceLinks as item (item.id)}
+										<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="text" class="hero__link">{item.label}</SoLink></li>
+									{/each}
+								</ul>
+							{/if}
+						</div>
+					{/if}
+				</div>
 			</div>
 		{/if}
 		{#if variant_layout !== 'media-start'}{@render picture()}{/if}
@@ -179,13 +217,41 @@
 		border-block-end: 1px solid var(--hero-edge);
 	}
 
-	/* The service note: one practical line (hours, address) under the actions, on a dotted hairline, in small type. */
-	.hero__note {
+	/* The head and body only group the masthead layout's parts; in the other layouts they lay out nothing. */
+	.hero__head,
+	.hero__body {
+		display: contents;
+	}
+	/* The pictured masthead's head, across the page above the copy and the picture. */
+	.hero__head--own {
+		display: block;
+		min-width: 0;
+	}
+
+	/* The service note: one practical line (hours, address) under the actions, on a dotted hairline, in small type,
+	   and under it an optional line of practical links, each a 44 px target. */
+	.hero__service {
 		align-self: stretch;
 		max-width: 34em;
 		margin: var(--so-space-lg) 0 0;
 		padding-block-start: var(--so-space-sm);
 		border-block-start: 1px dotted color-mix(in srgb, currentColor 38%, transparent);
+	}
+	.hero__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 var(--so-space-lg);
+		margin: var(--so-space-2xs) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	:where(.hero__links) :global(.hero__link) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+	}
+	.hero__note {
+		margin: 0;
 		color: var(--so-color-muted);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -249,6 +315,12 @@
 	:where(.hero--picture) .hero__figure {
 		margin-block-start: var(--so-space-md);
 	}
+	/* Under the pictured masthead's head the container's row gap alone parts the rows: the lead and the picture add no
+	   margin of their own on top of it, and from desktop up the two start level. */
+	.hero__lead:where(.hero__head--own ~ .hero__content > .hero__body > :first-child),
+	.hero__figure:where(.hero__head--own ~ *) {
+		margin-block-start: 0;
+	}
 
 	@media (min-width: 1024px) {
 		.hero__container {
@@ -301,7 +373,7 @@
 		:where(.hero--bare) :is(.hero__eyebrow, .hero__heading) {
 			grid-column: 1 / -1;
 		}
-		:where(.hero--bare) .hero__heading {
+		:where(.hero--bare, .hero--layout-masthead) .hero__heading {
 			max-width: none;
 			font-family: var(--so-text-display-family);
 			font-size: var(--so-text-display-size);
@@ -310,7 +382,7 @@
 			letter-spacing: var(--so-text-display-tracking);
 			text-wrap: balance;
 		}
-		:where(.hero--bare) .hero__heading::after {
+		:where(.hero--bare, .hero--layout-masthead) .hero__heading::after {
 			margin-block-start: var(--so-space-lg);
 		}
 		:where(.hero--bare) .hero__lead {
@@ -318,15 +390,44 @@
 			grid-row: span 2;
 			margin-block-start: var(--so-space-lg);
 		}
-		:where(.hero--bare) :is(.hero__actions, .hero__note) {
+		:where(.hero--bare) :is(.hero__actions, .hero__service) {
 			grid-column: var(--hero-bare-line) / -1;
 		}
 		/* With no supporting text, the actions and note stay at the start rather than across an empty column. */
-		:where(.hero--bare-unled) :is(.hero__actions, .hero__note) {
+		:where(.hero--bare-unled) :is(.hero__actions, .hero__service) {
 			grid-column: 1 / var(--hero-bare-line);
 		}
 		:where(.hero--bare) .hero__actions {
 			margin-block-start: var(--so-space-lg);
+		}
+
+		/*
+		 * The masthead layout with a picture: the head across the whole width at display size over the double rule, then
+		 * the copy (lead, actions, service lines) in the Copy width's columns and the picture, inset, in the rest: the two
+		 * parts side by side under the head, as the canvas divider between them says.
+		 */
+		:where(.hero--layout-masthead.hero--picture) .hero__head {
+			grid-row: 1;
+			grid-column: 1 / -1;
+		}
+		:where(.hero--layout-masthead.hero--picture) .hero__content {
+			align-self: start;
+			padding-inline-end: var(--so-space-xl);
+		}
+		:where(.hero--layout-masthead.hero--picture) .hero__figure {
+			align-self: start;
+		}
+		/* Under the head when there is one. */
+		.hero__content:where(.hero__head--own ~ *),
+		.hero__figure:where(.hero__head--own ~ *) {
+			grid-row: 2;
+		}
+		/* A masthead with nothing but its picture, or only its head over it: the picture takes the masthead's width. */
+		:where(.hero--layout-masthead:is(.hero--unworded, .hero--copyless)) .hero__figure {
+			grid-column: 1 / -1;
+		}
+		:where(.hero--layout-masthead.hero--unworded) .hero__figure {
+			margin-block-start: 0;
 		}
 	}
 

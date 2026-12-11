@@ -1,7 +1,8 @@
 /**
- * The Juniper Table kit: an independent restaurant. Home runs masthead (its eyebrow names the street and the days, so
- * where and when are on the first screen), menu routes, signature plates, the story, hours and location, private
- * dining, questions and a way to reserve; the menus are text, in categories, and a reservation is
+ * The Juniper Table kit: an independent restaurant. Home runs a masthead across the page (what the kitchen cooks, the
+ * way to reserve, the service times and a way in to the hours and the phone, the pass inset beside it), then a few
+ * dishes from each menu with their prices and the way into each full menu (the menu routes and signature plates in
+ * one), the story, hours and location, private dining, questions and a way to reserve; the menus are text, in categories, and a reservation is
  * a request the restaurant answers. Pages: Home `/`, Menus `/menus/`, About `/about/`, Private dining
  * `/private-dining/`, Location and hours `/visit/`, Reservations `/reservations/`. Every address is a kit page.
  */
@@ -38,6 +39,16 @@ const LUNCH = [
   { category: 'Weekend lunch', name: 'Fish sandwich', price: '$15', description: 'Pan-fried white fish, pickled onion and tartare on a soft roll.', tags: '' },
   { category: 'Weekend lunch', name: 'Pappardelle, small', price: '$16', description: 'The dinner pasta in a lunch-sized bowl.', tags: '' }
 ];
+/**
+ * Dishes from a menu by name, as the menu has them, so an excerpt starts out word for word as its menu. They are two
+ * placements: a price changed on the menus page is changed on the home page's excerpt too, by hand.
+ */
+const pick = (menu: typeof DINNER, ...names: string[]) =>
+  names.map((name) => {
+    const dish = menu.find((item) => item.name === name);
+    if (!dish) throw new Error(`No dish called ${name} on this menu.`);
+    return dish;
+  });
 const MENU_NOTE = 'Please tell your server about any allergy before you order. Prices are in dollars; the dishes marked Seasonal change with the market.';
 
 export const RESTAURANT_KIT: SiteKit = siteKit(
@@ -51,57 +62,54 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
     variation: 'terracotta-kitchen',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: seasonal plates, a long table by the window and a table for you.' }, (b) => [
-        // 1. The masthead: what it is, where, when and the way to reserve.
+        // 1. The masthead across the page: what the kitchen cooks, the way to reserve, the service times, and a way in
+        //    to the hours and the phone from the first screen; the pass beside it, inset.
         b.place('hero.split', {
           eyebrow: 'Juniper Lane · dinner Tuesday to Sunday',
           heading: 'Seasonal plates from an open kitchen',
-          lead: 'A short menu that follows the market, a long table by the window and a kitchen you can see into.',
+          lead: 'Pasta rolled by hand each morning, fish from the harbour market and small plates that change with the season, cooked at a pass you can see from your table.',
           primaryLabel: 'Request a table',
           primaryLink: pageLink('reservations'),
-          note: 'Dinner from 5 pm, Tuesday to Sunday · lunch at weekends · 14 Juniper Lane',
           secondaryLabel: 'See the menus',
           secondaryLink: pageLink('menus'),
-          image: sampleImage('dining-room', 'Wooden tables laid with linen and olive branches beside a tall window')
-        }),
-        // 2. The menu routes: each menu is its own way in.
-        b.place('features.grid', {
-          eyebrow: 'The menus',
-          heading: 'Two ways to eat with us',
-          lead: 'Both are written out in full on the menus page, with prices.',
+          note: 'Dinner Tuesday to Sunday from 5 pm, lunch on Saturday and Sunday from noon. 14\u00a0Juniper Lane, Harbour Quarter.',
+          links: [
+            { label: 'Hours and directions', link: { ...pageLink('home'), anchor: 'hours' } },
+            { label: `Call ${PHONE.phone}`, link: PHONE.phoneLink }
+          ],
+          image: sampleImage('kitchen-pass', 'Plated dishes on the kitchen pass under a warm lamp as a cook adds herbs')
+        }, { variant: { layout: 'masthead' }, overrides: { container: { base: { 'var:copyShare': 7 } } } }),
+        // 2. The menus and the plates we are known for, in one: a few dishes from each menu as the menu sets them, with
+        //    their prices, the way into each full menu and a plate beside them.
+        b.place('pricing.menu', {
+          eyebrow: '',
+          heading: 'What the kitchen is cooking',
+          lead: '',
+          linkLabel: 'Dinner menu',
+          link: { ...pageLink('menus'), anchor: 'dinner' },
+          secondaryLinkLabel: 'Weekend lunch menu',
+          secondaryLink: { ...pageLink('menus'), anchor: 'lunch' },
           items: [
-            { icon: 'utensils', title: 'Dinner', description: 'Tuesday to Sunday from 5 pm. Small plates from $6, mains from $22: hand-rolled pappardelle, pan-roasted hake, a slow pork shoulder.', linkLabel: 'Read the dinner menu', link: { ...pageLink('menus'), anchor: 'dinner' } },
-            { icon: 'sun', title: 'Weekend lunch', description: 'Saturday and Sunday from noon. Four dishes, $9 to $16: soup with bread, a grilled flatbread, a fish sandwich and a small pasta.', linkLabel: 'Read the lunch menu', link: { ...pageLink('menus'), anchor: 'lunch' } }
-          ]
-        }, { variant: { layout: 'two-columns', tone: 'muted' } }),
-        // 3. Signature plates, one without a picture to show the empty state is designed.
-        b.place('features.grid', {
-          eyebrow: 'Signature plates',
-          heading: 'From the kitchen this week',
-          lead: 'A few plates we cook most weeks, from whatever the market has that morning.',
-          items: [
-            { image: sampleImage('dish-pasta', 'Ribbons of hand-rolled pasta in a slow tomato and fennel sauce'), title: 'Handmade pappardelle', description: 'Slow-cooked fennel and tomato ragù, parmesan and torn basil.', linkLabel: '', link: { type: 'none', target: '' } },
-            { image: sampleImage('dish-squash', 'Roasted honeynut squash with browned butter and sage'), title: 'Roasted honeynut squash', description: 'Browned butter, toasted seeds and sage.', linkLabel: '', link: { type: 'none', target: '' } },
-            { image: sampleImage('dish-fish', 'A crisp-skinned white fish fillet on braised greens'), title: 'Pan-roasted hake', description: 'Crisp skin, braised greens and lemon.', linkLabel: '', link: { type: 'none', target: '' } },
-            { image: { assetId: null, alt: '' }, title: 'Catch of the day', description: 'Whatever came in this morning, grilled with lemon and capers.', linkLabel: '', link: { type: 'none', target: '' } }
-          ]
-        }, { variant: { layout: 'four-columns' } }),
-        // 4. The story, short.
+            ...pick(DINNER, 'Handmade pappardelle', 'Pan-roasted hake', 'Catch of the day').map((dish) => ({ ...dish, category: 'Dinner, from 5 pm' })),
+            ...pick(LUNCH, 'Grilled flatbread with greens', 'Fish sandwich').map((dish) => ({ ...dish, category: 'Weekend lunch, from noon' }))
+          ],
+          note: 'Prices are in dollars. Please tell your server about any allergy before you order.',
+          image: sampleImage('dish-pasta', 'Ribbons of hand-rolled pasta in a slow tomato and fennel sauce')
+        }, { variant: { layout: 'excerpt', tone: 'muted' } }),
+        // 3. The story, short: the heading in a rail, the text and the way to the rest of it beside it.
         b.place('content.media', {
           eyebrow: 'Our kitchen',
           heading: 'A small kitchen with a short list',
-          note: 'Fewer things, cooked properly.',
-          body: [
-            'We cook what the market has and change the menu when it changes. Most dishes are made from scratch in the room you are sitting in, and the pass is open so you can see it.',
-            'We are a small team, and the list is short on purpose.'
-          ],
-          points: [{ text: 'Pasta rolled by hand each day' }, { text: 'A menu that changes with the market' }, { text: 'Water and bread on the table' }],
-          image: sampleImage('kitchen-pass', 'Plated dishes on the kitchen pass under a warm lamp'),
+          note: '',
+          body: ['We cook what the market has and change the menu when it changes. The pasta is rolled here each morning, the pass is open so you can watch, and when something is not good that week it comes off the list.'],
+          points: [],
+          image: { assetId: null, alt: '' },
           actionLabel: '',
           actionLink: { type: 'none', target: '' },
-          linkLabel: 'More about us',
+          linkLabel: 'Read about the kitchen',
           link: pageLink('about')
-        }, { variant: { layout: 'media-end', tone: 'muted' } }),
-        // 5. Hours and location.
+        }, { variant: { layout: 'rail' } }),
+        // 4. Hours and location, which the masthead's "Hours and directions" jumps to.
         b.place('visit.strip', {
           eyebrow: 'Hours and location',
           heading: 'Find us on Juniper Lane',
@@ -116,21 +124,22 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           ...PHONE,
           primaryLabel: 'Request a table',
           primaryLink: pageLink('reservations')
-        }),
-        // 6. Private dining.
+        }, { anchor: 'hours' }),
+        // 5. Private dining: who it is for and how to ask first, the room beside it (after it on a phone); without the
+        //    picture, the heading in a rail and the text beside it.
         b.place('content.media', {
           eyebrow: 'Private dining',
-          heading: 'The room at the back, for your table',
-          note: 'Up to twelve at one table.',
-          body: ['A long table for up to twelve seated, set with the same plates and cooked by the same kitchen. We plan the menu with you in advance.'],
-          points: [{ text: 'Seated dinners and lunches for small groups' }, { text: 'Menu set with you beforehand' }, { text: 'Tell us about any allergies at the start' }],
+          heading: 'The room at the back, for up to twelve',
+          note: '',
+          body: ['One long table in its own room, with a door from the side street. We plan the menu with you beforehand, around anyone with an allergy, and cook it in the same kitchen.'],
+          points: [],
           image: sampleImage('private-room', 'A long wooden table laid for ten in a small private room'),
           actionLabel: '',
           actionLink: { type: 'none', target: '' },
-          linkLabel: 'Ask about the room',
+          linkLabel: 'Ask about the private room',
           link: pageLink('private-dining')
-        }, { variant: { layout: 'default', tone: 'muted' } }),
-        // 7. Questions.
+        }, { variant: { layout: 'rail', tone: 'muted' } }),
+        // 6. Questions.
         b.place('faq.list', {
           eyebrow: 'Before you come',
           heading: 'Questions guests ask',
@@ -143,16 +152,16 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
             ['Do you do takeaway?', 'Not at the moment. Please ask us in the restaurant if that changes.']
           )
         }),
-        // 8. The way to book.
+        // 7. The way to book, on paper with the one rust action, and the phone beside it.
         b.place('cta.banner', {
-          eyebrow: 'Dinner Tuesday to Sunday',
-          heading: 'A table by the window is waiting for a request',
-          lead: 'Tell us the day, the time and how many. We reply to confirm.',
+          eyebrow: 'Dinner Tuesday to Sunday, lunch at weekends',
+          heading: 'Ask for a table',
+          lead: 'Tell us the day, the time and how many, and we reply to confirm. Or ring us during opening hours.',
           primaryLabel: 'Request a table',
           primaryLink: pageLink('reservations'),
-          secondaryLabel: 'Read the menus',
-          secondaryLink: pageLink('menus')
-        }, dark)
+          secondaryLabel: `Call ${PHONE.phone}`,
+          secondaryLink: PHONE.phoneLink
+        }, muted)
       ]),
       kitPage({ key: 'menus', title: 'Menus', route: '/menus/', description: 'The dinner and weekend lunch menus at {siteName}, with prices.' }, (b) => [
         intro(b, { eyebrow: 'The menus', lead: 'Written out in full, and changed when the market changes. Dishes marked Seasonal come and go.' }),

@@ -137,5 +137,29 @@
 			"actionLabel": "",
 			"linkLabel": ""
 		}
+	},
+	"rail": {
+		"props": {
+			"eyebrow": "Our kitchen",
+			"heading": "A small kitchen with a short list",
+			"body": [
+				"We cook what the market has and change the menu when it changes. The pasta is rolled here each morning, the pass is open so you can watch, and when something is not good that week it comes off the list."
+			],
+			"note": "",
+			"points": [],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"actionLabel": "",
+			"linkLabel": "Read about the kitchen",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/about"
+			}
+		},
+		"variants": {
+			"layout": "rail"
+		}
 	}
 }

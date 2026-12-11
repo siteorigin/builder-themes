@@ -80,25 +80,34 @@ owner has not supplied.
   re-imagined as a wide table picture under a centred masthead (no window chrome). Without a picture there is no
   picture side and no empty mat: `hero.split`'s masthead takes the whole width (the heading larger over a full-width
   double rule, the lead at the start, the actions and service note at the end), and `hero.screenshot`'s masthead
-  stands alone and closes on a double rule, its plate line and caption left out with the picture.
+  stands alone and closes on a double rule, its plate line and caption left out with the picture. `hero.split`'s
+  `masthead` layout is a restaurant's front page: the display heading across the whole width over the double rule, then
+  the lead, actions, service note and practical links (hours, a call) at the start and the picture inset at the end, in
+  the Copy width's columns; copy first on a phone.
 - **visit** (new, `visit.strip`): address, hours and the next action in three columns divided by dotted rules, directly
   under the hero; a `stop` layout makes the date and place the headline for a truck.
 - **intro**: a printed title: eyebrow, display title, double rule beneath, breadcrumb above.
 - **features / content**: dishes and products as open columns on dotted verticals, no cards (in a pictured set, an
   entry without a picture keeps its place with a paper panel and an olive diamond); alternating rows with 4:3
   pictures on mats, which without a picture become a spread (heading and text at the start, the note, points and
-  actions beside them across a dotted vertical) or one reading column; numbered process steps joined by a dotted line.
+  actions beside them across a dotted vertical) or one reading column; `content.media`'s `rail` layout sets a short
+  passage without a picture with its heading in a rail and the text and link beside it; numbered process steps joined
+  by a dotted line.
 - **gallery**: pictures on paper mats with italic captions; with no pictures at all, a list of captions on dotted rules
   with olive diamonds, and in a pictured set, an entry without a picture is a paper panel with its caption over a
   printer's ornament. An entry without a picture opens nothing; a gallery with nothing in it draws nothing.
 - **pricing**: `pricing.menu` is the menu: anchored category chips, category headings with a rule, item name, badges and
   price on one reading line, description beneath, two columns on wide screens; plans become set menus and packages.
+  Its `excerpt` layout is the menu on a home page: a few dishes from each menu as the menu prices them, the links into
+  each full menu between dotted hairlines under the head, the dishes at the reading measure and an optional 4:3 plate
+  beside them (after them on a phone); without a plate, one centred card-width column.
 - **content.schedule**: dated rows (day, time, place) that turn into date and place cards on a phone; hours as a list.
   Its `masthead` layout is a truck's opening: a display heading with its supporting text beside it, the masthead
   rule, then one line of the timetable per day (day, time, stop, street), tight enough that a usual week reads in one
   screen at 390 and 1280; on a phone each day keeps its stop and time on one line, the street under them. Both layouts
   follow the component's own width.
-- **faq**: question list on dotted hairlines in a heading rail.
+- **faq**: question list on dotted hairlines in a heading rail, under one ink hairline (the double rule is for key
+  heads only).
 - **contact**: a plain list of ways to reach us (address, phone, hours) and a one-column grouped form.
 - **cta**: a rust or paper panel with one action, left aligned.
 - **media**: galleries on one ratio with captions beneath; carousels without autoplay; players in a widescreen mat.
@@ -160,8 +169,11 @@ one-way overlap contract still win where they conflict.
   column heads on a wide box, labelled lines on a phone; each name links to its own page when it has one, a link to the
   list of them all closes the head, and the small print and an outlined action close it. Gather Catering's home
   qualifies an event with it (guests, service, notice), its rows and the event entries made from one list.
-- `pricing.menu`: a `showNav` property and `nav` part; layouts `default`, `columns`, `single`; an optional closing
-  `linkLabel` and `link` (a set menu on a home page leading to every menu).
+- `pricing.menu`: a `showNav` property and `nav` part; layouts `default`, `columns`, `single`, `excerpt`; closing
+  links `linkLabel`/`link` and `secondaryLinkLabel`/`secondaryLink` (under the head in the excerpt); an `image` shown
+  in the excerpt.
+- `hero.split`: a `links` list (practical links under the service note) and a `masthead` layout.
+- `content.media`: a `rail` layout.
 - `content.schedule`: per-stop `actionLabel` and `actionLink`; `emptyText` with its own `emptyActionLabel` and
   `emptyActionLink`; layouts `default` and `masthead` (the week as a page's opening).
 - `contact.form`: a per-field `group` heading.
@@ -182,3 +194,7 @@ one-way overlap contract still win where they conflict.
   (`services.compare`, the 64th component) and a sample set menu in full in place of a blurb.
 - Rolling Ember's home rebuilt schedule-first, 2026-12-11: the week as the masthead (`content.schedule`'s `masthead`
   layout) in place of a single next stop, a short proposition beside a dish, the week typed once on Home.
+- Juniper Table's home rebuilt around the menu, 2026-12-11: a masthead front page (`hero.split`'s `masthead` layout) with
+  hours, address and a call link, then a priced excerpt of both menus (`pricing.menu`'s `excerpt` layout) in place of
+  route cards and photo cards, the story in a rail, the visiting facts, the private room, questions and a paper
+  closing panel. Morning Crumb's home menu uses the same excerpt.

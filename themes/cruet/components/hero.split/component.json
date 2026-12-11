@@ -124,6 +124,32 @@
 			"description": "One short practical line under the actions, such as the hours and the address. Leave it empty to leave it out.",
 			"group": "Text"
 		},
+		"links": {
+			"type": "list",
+			"label": "Practical links",
+			"itemLabel": "Link",
+			"description": "Up to three short links under the service note, such as Hours and directions (to the visiting facts on this page) or a phone number to call.",
+			"group": "Text",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Hours and directions",
+					"required": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 3,
+			"titleField": "label"
+		},
 		"image": {
 			"type": "image",
 			"label": "Image",
@@ -142,7 +168,8 @@
 		"primaryLabel",
 		"secondaryLabel",
 		"note",
-		"image"
+		"image",
+		"links.label"
 	],
 	"outline": {
 		"root": {
@@ -234,6 +261,44 @@
 									"when": {
 										"$prop": "note"
 									}
+								},
+								{
+									"kind": "element",
+									"id": "links",
+									"tag": "ul",
+									"when": {
+										"$prop": "links"
+									},
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-link",
+											"list": "links",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-link-item",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-link-label",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "label"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "link"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
 								}
 							]
 						}
@@ -266,7 +331,7 @@
 					"css": "--hero-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest.",
+					"description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest. In the masthead layout, the columns under the heading.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -404,6 +469,13 @@
 				"radius",
 				"shadow"
 			]
+		},
+		"links": {
+			"nodeId": "links",
+			"label": "Practical links",
+			"styleControls": [
+				"gap"
+			]
 		}
 	},
 	"handles": [
@@ -447,6 +519,9 @@
 				},
 				"media-start": {
 					"label": "Picture first on wide screens"
+				},
+				"masthead": {
+					"label": "Masthead across the page, picture inset"
 				}
 			}
 		}

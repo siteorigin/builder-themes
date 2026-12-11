@@ -8,6 +8,10 @@
 	 * With no picture there is no mat. From desktop up the copy is set as a spread instead: the eyebrow, heading and
 	 * text in a reading column at the start, and the italic note, the points and the actions beside it, across a dotted
 	 * vertical rule; with no note or points to go beside the text (actions alone included), the copy keeps one reading column. Below desktop it is one column.
+	 *
+	 * The `rail` layout is for a short passage set without a picture: the eyebrow and heading in a rail at the start, and
+	 * the text with its note, points and actions beside them across the dotted vertical, like a ruled section of a
+	 * printed menu. With a picture it is the `media-end` layout: the text, then the picture.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -44,7 +48,16 @@
 	/** What goes beside the text in a spread: a note or points. Actions alone follow the text in its column. */
 	const beside = $derived(has(note) || has(points));
 	const headed = $derived(has(eyebrow) || has(heading) || has(body));
+	/** The rail: the head alone at the start, the text going with the detail beside it (only without a picture). */
+	const rail = $derived(variant_layout === 'rail' && !pictured && (has(eyebrow) || has(heading)) && (has(body) || detailed));
+	const spread = $derived(rail || (beside && headed));
+	/** The picture after the copy: the media-end layout, and the rail's when it has one. */
+	const pictureLast = $derived(variant_layout === 'media-end' || variant_layout === 'rail');
 </script>
+
+{#snippet text()}
+	{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+{/snippet}
 
 {#snippet picture()}
 	{#if pictured}
@@ -60,24 +73,26 @@
 		'so-section',
 		`media--tone-${variant_tone}`,
 		`media--layout-${variant_layout}`,
-		!pictured && (beside && headed ? 'media--spread' : 'media--column'),
+		!pictured && (spread ? 'media--spread' : 'media--column'),
+		rail && 'media--rail',
 		so_o?.root,
 		className
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
-		{#if variant_layout !== 'media-end'}{@render picture()}{/if}
+		{#if !pictureLast}{@render picture()}{/if}
 		<div class={['media__content', so_o?.content]}>
 			<div class="media__head">
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+				{#if !rail}{@render text()}{/if}
 			</div>
-			{#if detailed}
+			{#if detailed || rail}
 				<div class="media__detail">
+					{#if rail}{@render text()}{/if}
 					{#if has(note)}<p data-so-text={so_text?.('note')} class={['media__note', so_o?.note]}>{note}</p>{/if}
 					{#if has(points)}
 						<ul class={['media__points', so_o?.points]} role="list">
@@ -102,7 +117,7 @@
 				</div>
 			{/if}
 		</div>
-		{#if variant_layout === 'media-end'}{@render picture()}{/if}
+		{#if pictureLast}{@render picture()}{/if}
 	</div>
 </section>
 
@@ -150,13 +165,13 @@
 			grid-row: 1;
 			grid-column: var(--media-line) / -1;
 		}
-		:where(.media--layout-media-end) .media__inner {
+		:where(.media--layout-media-end, .media--layout-rail) .media__inner {
 			--media-line: calc(var(--media-columns) - var(--media-span) + 1);
 		}
-		:where(.media--layout-media-end) .media__frame {
+		:where(.media--layout-media-end, .media--layout-rail) .media__frame {
 			grid-column: var(--media-line) / -1;
 		}
-		:where(.media--layout-media-end) .media__content {
+		:where(.media--layout-media-end, .media--layout-rail) .media__content {
 			grid-column: 1 / var(--media-line);
 		}
 	}
@@ -221,7 +236,7 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
-	:where(.media__head) > :global(.media__body) {
+	:where(.media__head, .media__detail) > :global(.media__body) {
 		max-inline-size: 32em;
 		margin-block-start: var(--so-space-md);
 		font-size: var(--so-text-body-size);
@@ -315,6 +330,10 @@
 			align-self: stretch;
 			padding-inline-start: var(--so-grid-gutter);
 			border-inline-start: 1px dotted var(--media-rule);
+		}
+		/* In the rail the text opens the column beside the head, level with the eyebrow. */
+		:where(.media--rail .media__detail) > :global(.media__body:first-child) {
+			margin-block-start: 0;
 		}
 		:where(.media--spread) .media__note:where(:first-child) {
 			margin-block-start: 0;

@@ -2,7 +2,7 @@
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
 	"name": "Menu / price list",
-	"description": "A menu set like a printed one: a line of course links, courses under a ruled name, each dish with its price on the same line, its badges as words and a short description. Two columns, one, or a centred set menu.",
+	"description": "A menu set like a printed one: a line of course links, courses under a ruled name, each dish with its price on the same line, its badges as words and a short description. Two columns, one, a centred set menu, or an excerpt of a few dishes with links to the full menus and a plate picture beside them.",
 	"category": "conversion",
 	"tags": [
 		"menu",
@@ -195,7 +195,8 @@
 			],
 			"max": 100,
 			"titleField": "name",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "An excerpt on a home page repeats dishes from the full menu on another page: when a dish or its price changes, change it in both."
 		},
 		"note": {
 			"type": "string",
@@ -209,7 +210,7 @@
 			"type": "string",
 			"label": "Link label",
 			"default": "",
-			"description": "A link under the menu, such as to the full menus page. A label needs a link."
+			"description": "A link to the full menu, such as the menus page or one menu on it. Under the note, or under the heading in the Excerpt layout. A label needs a link."
 		},
 		"link": {
 			"type": "link",
@@ -218,7 +219,31 @@
 				"type": "none",
 				"target": ""
 			},
-			"description": "Where the link under the menu goes."
+			"description": "Where the first link goes."
+		},
+		"secondaryLinkLabel": {
+			"type": "string",
+			"label": "Second link label",
+			"default": "",
+			"description": "A second link beside the first, such as to another menu (Read the weekend lunch menu). A label needs a link."
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Second link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Where the second link goes."
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "A plate from this menu, about 4:3, on a paper mat. Shown in the Excerpt layout only: beside the dishes on wide screens, after them on a phone. Left empty, the excerpt is one centred column."
 		}
 	},
 	"copyFields": [
@@ -227,9 +252,11 @@
 		"lead",
 		"note",
 		"linkLabel",
+		"secondaryLinkLabel",
 		"items.name",
 		"items.price",
-		"items.description"
+		"items.description",
+		"image"
 	],
 	"parts": {
 		"root": {
@@ -330,6 +357,32 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"links": {
+			"nodeId": "links",
+			"label": "Links",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture mat",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			]
 		}
 	},
 	"variantAxes": {
@@ -365,6 +418,9 @@
 				},
 				"set": {
 					"label": "Set menu, centred"
+				},
+				"excerpt": {
+					"label": "Excerpt, with a picture"
 				}
 			}
 		}

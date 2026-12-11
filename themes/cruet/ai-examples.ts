@@ -19,6 +19,14 @@ export const CRUET_EXAMPLES: AiExample[] = [
     props: { eyebrow: 'Dinner Tuesday to Sunday', heading: 'Seasonal plates from an open kitchen', lead: 'A short menu that follows the market and a long table by the window.', primaryLabel: 'Reserve a table', primaryLink: '/reservations/', secondaryLabel: 'See the menu', secondaryLink: '/menu/', image: NO_IMAGE }
   },
   {
+    id: 'hero-split-masthead',
+    componentId: 'hero.split',
+    keywords: ['home', 'homepage', 'masthead', 'restaurant', 'open kitchen', 'hours', 'call', 'phone', 'directions', 'opening'],
+    description: 'A restaurant home that opens like a printed masthead: the heading across the page, service hours, address and a call link under the actions, the picture inset',
+    variant: 'masthead',
+    props: { eyebrow: 'Juniper Lane · dinner Tuesday to Sunday', heading: 'Seasonal plates from an open kitchen', lead: 'Pasta rolled by hand each morning and small plates that change with the season.', primaryLabel: 'Request a table', primaryLink: '/reservations/', secondaryLabel: 'See the menus', secondaryLink: '/menus/', note: 'Dinner Tuesday to Sunday from 5 pm. 14 Juniper Lane, Harbour Quarter.', links: [{ label: 'Hours and directions', link: '/location/' }, { label: 'Call +1 555 0142', link: 'tel:+15550142' }], image: NO_IMAGE }
+  },
+  {
     id: 'hero-split-bakery',
     componentId: 'hero.split',
     keywords: ['hero', 'bakery', 'cafe', 'coffee', 'bread', 'pastry', 'breakfast', 'home'],
@@ -78,6 +86,37 @@ export const CRUET_EXAMPLES: AiExample[] = [
       ],
       note: 'Please tell your server about any allergy before you order.'
     }
+  },
+  {
+    id: 'pricing-menu-excerpt',
+    componentId: 'pricing.menu',
+    keywords: ['home', 'homepage', 'menu', 'excerpt', 'highlights', 'from the menu', 'prices', 'dishes', 'teaser'],
+    description: 'A few dishes from each menu on the home page, priced as the menu prices them, with a link to each full menu and an optional plate beside them',
+    variant: 'excerpt',
+    props: {
+      eyebrow: 'From the menus',
+      heading: 'What the kitchen is cooking',
+      lead: 'A few plates from each menu, with their prices.',
+      linkLabel: 'Dinner menu',
+      link: '/menus/#dinner',
+      secondaryLinkLabel: 'Weekend lunch menu',
+      secondaryLink: '/menus/#lunch',
+      items: [
+        { category: 'Dinner, from 5 pm', name: 'Handmade pappardelle', price: '$22', description: 'Slow-cooked tomato and fennel ragù.', tags: '' },
+        { category: 'Dinner, from 5 pm', name: 'Catch of the day', price: 'Market price', description: 'Grilled with lemon and capers.', tags: '' },
+        { category: 'Weekend lunch, from noon', name: 'Fish sandwich', price: '$15', description: 'Pickled onion and tartare on a soft roll.', tags: '' }
+      ],
+      note: 'Please tell your server about any allergy before you order.',
+      image: NO_IMAGE
+    }
+  },
+  {
+    id: 'content-media-rail',
+    componentId: 'content.media',
+    keywords: ['story', 'about', 'our kitchen', 'kitchen', 'short story', 'who we are', 'philosophy', 'no picture'],
+    description: 'A short story about the kitchen set without a picture: the heading in a rail, a paragraph and a link to the rest beside it',
+    variant: 'rail',
+    props: { eyebrow: 'Our kitchen', heading: 'A small kitchen with a short list', body: ['We cook what the market has and change the menu when it changes. When something is not good that week, it comes off the list.'], note: '', points: [], image: NO_IMAGE, actionLabel: '', linkLabel: 'Read about the kitchen', link: '/about/' }
   },
   {
     id: 'pricing-menu-bakery',

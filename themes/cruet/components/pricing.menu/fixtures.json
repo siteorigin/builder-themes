@@ -489,5 +489,180 @@
 		"variants": {
 			"layout": "set"
 		}
+	},
+	"excerpt": {
+		"props": {
+			"eyebrow": "From the menus",
+			"heading": "What the kitchen is cooking",
+			"lead": "A few plates from each menu, with their prices.",
+			"note": "Please tell your server about any allergy before you order.",
+			"linkLabel": "Read the dinner menu",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/menus#dinner"
+			},
+			"secondaryLinkLabel": "Read the weekend lunch menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menus#lunch"
+			},
+			"items": [
+				{
+					"id": "x1",
+					"category": "Dinner, from 5 pm",
+					"name": "Roasted honeynut squash",
+					"price": "$13",
+					"description": "Browned butter, toasted seeds and sage.",
+					"tags": "Seasonal, Vegetarian"
+				},
+				{
+					"id": "x2",
+					"category": "Dinner, from 5 pm",
+					"name": "Handmade pappardelle",
+					"price": "$22",
+					"description": "Slow-cooked fennel and tomato ragù, parmesan and torn basil.",
+					"tags": ""
+				},
+				{
+					"id": "x3",
+					"category": "Dinner, from 5 pm",
+					"name": "Catch of the day",
+					"price": "Market price",
+					"description": "Whatever came in this morning, grilled with lemon and capers.",
+					"tags": ""
+				},
+				{
+					"id": "x4",
+					"category": "Weekend lunch, from noon",
+					"name": "Fish sandwich",
+					"price": "$15",
+					"description": "Pan-fried white fish, pickled onion and tartare on a soft roll.",
+					"tags": ""
+				}
+			],
+			"image": {
+				"assetId": "@media:dish-pasta",
+				"alt": "Ribbons of hand-rolled pasta in a tomato and fennel sauce"
+			}
+		},
+		"variants": {
+			"layout": "excerpt",
+			"tone": "muted"
+		}
+	},
+	"excerpt-no-picture": {
+		"props": {
+			"eyebrow": "From the menus",
+			"heading": "What the kitchen is cooking",
+			"lead": "A few plates from each menu, with their prices.",
+			"note": "Please tell your server about any allergy before you order.",
+			"linkLabel": "Read the dinner menu",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/menus#dinner"
+			},
+			"secondaryLinkLabel": "Read the weekend lunch menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menus#lunch"
+			},
+			"items": [
+				{
+					"id": "x1",
+					"category": "Dinner, from 5 pm",
+					"name": "Roasted honeynut squash",
+					"price": "$13",
+					"description": "Browned butter, toasted seeds and sage.",
+					"tags": "Seasonal, Vegetarian"
+				},
+				{
+					"id": "x2",
+					"category": "Dinner, from 5 pm",
+					"name": "Handmade pappardelle",
+					"price": "$22",
+					"description": "Slow-cooked fennel and tomato ragù, parmesan and torn basil.",
+					"tags": ""
+				},
+				{
+					"id": "x3",
+					"category": "Dinner, from 5 pm",
+					"name": "Catch of the day",
+					"price": "Market price",
+					"description": "Whatever came in this morning, grilled with lemon and capers.",
+					"tags": ""
+				},
+				{
+					"id": "x4",
+					"category": "Weekend lunch, from noon",
+					"name": "Fish sandwich",
+					"price": "$15",
+					"description": "Pan-fried white fish, pickled onion and tartare on a soft roll.",
+					"tags": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "excerpt"
+		}
+	},
+	"excerpt-long": {
+		"props": {
+			"eyebrow": "From the menus",
+			"heading": "What the kitchen is cooking",
+			"lead": "A few plates from each menu, with their prices.",
+			"note": "Please tell your server about any allergy before you order.",
+			"linkLabel": "Read the dinner menu",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/menus#dinner"
+			},
+			"secondaryLinkLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menus#lunch"
+			},
+			"items": [
+				{
+					"id": "x1",
+					"category": "Dinner, from 5 pm",
+					"name": "Roasted honeynut squash",
+					"price": "$13",
+					"description": "Browned butter, toasted seeds and sage.",
+					"tags": "Seasonal, Vegetarian"
+				},
+				{
+					"id": "x2",
+					"category": "Dinner, from 5 pm",
+					"name": "Slow-roasted heritage pork shoulder with fennel pollen, pickled quince and burnt-honey jus",
+					"price": "$32 for one, $58 for two to share",
+					"description": "Served for two to share when the kitchen has it, with the cooking juices in a jug.",
+					"tags": ""
+				},
+				{
+					"id": "x3",
+					"category": "Dinner, from 5 pm",
+					"name": "Catch of the day",
+					"price": "Market price",
+					"description": "Whatever came in this morning, grilled with lemon and capers.",
+					"tags": ""
+				},
+				{
+					"id": "x4",
+					"category": "Weekend lunch, from noon",
+					"name": "Fish sandwich",
+					"price": "$15",
+					"description": "Pan-fried white fish, pickled onion and tartare on a soft roll.",
+					"tags": ""
+				}
+			],
+			"image": {
+				"assetId": "@media:dish-fish",
+				"alt": "A crisp-skinned white fish fillet on braised greens"
+			}
+		},
+		"variants": {
+			"layout": "excerpt",
+			"tone": "inverse"
+		}
 	}
 }

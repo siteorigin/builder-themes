@@ -484,6 +484,9 @@
 				},
 				"media-end": {
 					"label": "Picture last"
+				},
+				"rail": {
+					"label": "Heading in a rail, picture last"
 				}
 			}
 		}

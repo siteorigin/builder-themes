@@ -198,6 +198,13 @@
 	.footer__column--contact {
 		grid-column: 1 / -1;
 	}
+	/* On a phone link columns go two to a row; the last of an odd number takes the whole row, so its heading's rule runs
+	   the full width like the contact column's beneath it. */
+	@media (max-width: 767.98px) {
+		nav.footer__column:where(:last-of-type:nth-of-type(odd)) {
+			grid-column: 1 / -1;
+		}
+	}
 	/* The runtime image is its own element, reached from the about column at one class of weight. */
 	:where(.footer__about) :global(.footer__logo) {
 		width: auto;

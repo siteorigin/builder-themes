@@ -90,10 +90,17 @@ export const CAFE_KIT: SiteKit = siteKit(
         b.place('pricing.menu', {
           eyebrow: 'The short menu',
           heading: 'Coffee, bakes and a little lunch',
-          lead: 'The full list, in categories, with prices.',
-          items: MENU.slice(0, 11),
-          note: 'Please tell us about any allergy before you order. Seasonal items change through the year.'
-        }, muted),
+          lead: 'A few things from each part of the menu, with their prices.',
+          linkLabel: 'See the whole menu',
+          link: pageLink('menu'),
+          items: ['Flat white', 'Cardamom latte', 'Butter croissant', 'Sourdough loaf', 'Toast with ricotta and honey', 'Ham and gruyère toastie'].map((name) => {
+            const item = MENU.find((entry) => entry.name === name);
+            if (!item) throw new Error(`No item called ${name} on the menu.`);
+            return item;
+          }),
+          note: 'Please tell us about any allergy before you order. Seasonal items change through the year.',
+          image: sampleImage('cafe-interior', 'A small café with window seating, round tables and a long counter')
+        }, { variant: { layout: 'excerpt', tone: 'muted' } }),
         // 5. The story.
         b.place('content.media', {
           eyebrow: 'Our story',
