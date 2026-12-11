@@ -1,0 +1,217 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Catering for every kind of day",
+			"heading": "Set menus for offices, birthdays, weddings and everything between, priced two ways",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give: the menu is built around what is in season, and a tasting is always offered first.",
+			"monthlyLabel": "Per guest, before tax",
+			"annualLabel": "For the whole party of twenty",
+			"plans": [
+				{
+					"id": "a",
+					"name": "Buffet for a very large office party with a longer name than the others",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give: the menu is built around what is in season, and a tasting is always offered first.",
+					"badge": "",
+					"monthlyPrice": "$1,250",
+					"monthlyNote": "per event, plus delivery within the city, quoted on the day",
+					"annualPrice": "$25,000",
+					"annualNote": "for 20 events",
+					"features": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give: the menu is built around what is in season, and a tasting is always offered first."
+								}
+							]
+						},
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A longer inclusion that runs over two or three lines on a phone"
+									}
+								],
+								[
+									{
+										"text": "A short one"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Seated dinner",
+					"description": "",
+					"badge": "Recommended for parties of twenty or more",
+					"monthlyPrice": "$48",
+					"monthlyNote": "per guest",
+					"annualPrice": "$960",
+					"annualNote": "for 20 guests",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "One thing"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Canapés",
+					"description": "",
+					"badge": "",
+					"monthlyPrice": "By quote",
+					"monthlyNote": "",
+					"annualPrice": "By quote",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "One thing"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Seated dinner",
+					"description": "Three courses from the seasonal menu.",
+					"badge": "",
+					"monthlyPrice": "$48",
+					"monthlyNote": "per guest",
+					"annualPrice": "$960",
+					"annualNote": "for 20 guests",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A starter, a main and a sweet"
+									}
+								],
+								[
+									{
+										"text": "Servers included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"no-badge-two-packages": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Lunch boxes",
+					"description": "A sandwich or salad, a side and something sweet.",
+					"badge": "",
+					"monthlyPrice": "$16",
+					"monthlyNote": "per guest",
+					"annualPrice": "$320",
+					"annualNote": "for 20 guests",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Choice of two mains"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Buffet",
+					"description": "Two mains and three sides.",
+					"badge": "",
+					"monthlyPrice": "$32",
+					"monthlyNote": "per guest",
+					"annualPrice": "$640",
+					"annualNote": "for 20 guests",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Two mains, three sides"
+									}
+								],
+								[
+									{
+										"text": "Clean-up included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"plans": []
+		}
+	}
+}

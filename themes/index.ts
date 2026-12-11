@@ -11,6 +11,7 @@
 import type { AuthoredPack } from '@catalogue/pack';
 import { BUNDLED_THEMES } from './bundled';
 import { BROADSHEET_PACK } from './broadsheet';
+import { CRUET_PACK } from './cruet';
 import { FOUNDATION_PACK } from './foundation';
 import { OCTAVO_PACK } from './octavo';
 
@@ -30,6 +31,7 @@ export const PUBLISHED_THEMES: AuthoredPack[] = [
 /** The themes in progress, never published. `npm run new-theme` adds each new one on a line of its own. */
 export const IN_PROGRESS_THEMES: AuthoredPack[] = [
   OCTAVO_PACK,
+  CRUET_PACK,
 ];
 
 /** Themes whose components are another theme's, adopted unchanged: their sources and fixtures are that theme's. */
