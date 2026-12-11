@@ -163,7 +163,7 @@
 		margin: 0;
 		padding: var(--so-space-sm) 0 0;
 		border-block-start: 2px solid currentColor;
-		background: linear-gradient(var(--contact-rule), var(--contact-rule)) 0 5px / 100% 1px no-repeat;
+		background: linear-gradient(var(--contact-rule), var(--contact-rule)) 0 3px / 100% 1px no-repeat;
 	}
 	.contact__method {
 		display: grid;
@@ -197,7 +197,8 @@
 		grid-column: 2;
 		display: block;
 		min-block-size: 44px;
-		align-content: center;
+		/* The value starts right under its label whatever its length: the 44 px target's spare height falls below. */
+		align-content: start;
 		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
 		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
 		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));

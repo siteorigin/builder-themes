@@ -98,7 +98,7 @@
 		content: '';
 		display: block;
 		inline-size: var(--so-space-2xl);
-		block-size: 5px;
+		block-size: 6px;
 		margin-block-start: var(--so-space-sm);
 		border-block-start: 2px solid currentColor;
 		border-block-end: 1px solid currentColor;

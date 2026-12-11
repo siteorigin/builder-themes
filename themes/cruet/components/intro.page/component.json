@@ -66,6 +66,31 @@
 			"multiline": true,
 			"sampleDefault": true
 		},
+		"links": {
+			"type": "list",
+			"label": "Links on this page",
+			"itemLabel": "Link",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Section",
+					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 8,
+			"titleField": "label",
+			"description": "A row of links under the description, each to a section further down the page (Dinner, Weekend lunch), for a long page with several parts. Each shows once it has a label and a destination."
+		},
 		"showBreadcrumbs": {
 			"type": "boolean",
 			"label": "Show breadcrumb",

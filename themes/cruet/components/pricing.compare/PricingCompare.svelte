@@ -3,8 +3,8 @@
 	 * What each package includes, as a ruled table: a column for each package hung from a masthead rule (its name and
 	 * price, the recommended one's label above them) and a row for each inclusion on a dotted hairline, each cell a
 	 * check, a dash or a short note, the actions under the columns and a note after the table. The recommended column
-	 * is a paper panel. On a phone the table keeps its columns and scrolls sideways inside its own region, the
-	 * inclusions pinned at the start, so a row never loses the column it belongs to.
+	 * is a paper panel. On a phone each package is set one after another instead, under its own masthead rule, with
+	 * every inclusion listed beside its mark or note and its action at its foot, so no package is ever off the screen.
 	 *
 	 * The third and fourth plans each show only while they have a name. A check or a dash is an icon named for screen readers with the
 	 * Included and Not included labels.
@@ -121,6 +121,41 @@
 			{/if}
 		</table>
 		</div>
+		<!-- On a phone: the same packages one after another, each with every inclusion, so none sits off the screen. -->
+		<ol class="compare__stack" role="list">
+			{#each plans as plan (plan.key)}
+				<li class={['compare__card', plan.key === variant_highlight && 'compare__card--lit']}>
+					{#if plan.key === variant_highlight && has(highlightLabel)}<p class="compare__flag">{highlightLabel}</p>{/if}
+					{#if has(plan.name)}<p class="compare__plan-name">{plan.name}</p>{/if}
+					{#if has(plan.price)}<p class="compare__price"><span>{plan.price}</span>{#if has(plan.period)}<span class="compare__period">{plan.period}</span>{/if}</p>{/if}
+					{#if has(features)}
+						<ul class="compare__card-rows" role="list">
+							{#each features as row (row.id)}
+								{@const value = row[plan.key]}
+								{@const valueNote = row[`${plan.key}Note`]}
+								<li class={['compare__card-row', value === 'excluded' && 'compare__card-row--off']}>
+									<span class="compare__card-mark">
+										{#if value === 'included'}
+											<SoIcon name="check" label={has(includedLabel) ? includedLabel : 'Included'} class="compare__yes" />
+										{:else if value === 'excluded'}
+											<SoIcon name="minus" label={has(excludedLabel) ? excludedLabel : 'Not included'} class="compare__no" />
+										{/if}
+									</span>
+									<span class="compare__card-text">
+										<span class="compare__card-feature">{row.feature}</span>
+										{#if has(row.detail)}<span class="compare__detail">{row.detail}</span>{/if}
+										{#if has(valueNote)}<span class="compare__value-note">{valueNote}</span>{/if}
+									</span>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+					{#if has(plan.actionLabel)}
+						<SoLink link={plan.actionLink} appearance="secondary" class="compare__card-action">{plan.actionLabel}</SoLink>
+					{/if}
+				</li>
+			{/each}
+		</ol>
 		{#if has(note)}<p data-so-text={so_text?.('note')} class={['compare__note', so_o?.note]}>{note}</p>{/if}
 	</div>
 </section>
@@ -361,6 +396,74 @@
 		.compare__action-cell {
 			padding-inline: var(--so-space-md);
 		}
+	}
+
+	/* The phone's packages: hidden on a wide screen, where the table holds them. */
+	.compare__stack {
+		display: none;
+	}
+	@media (max-width: 767.98px) {
+		.compare__scroll {
+			display: none;
+		}
+		.compare__stack {
+			display: grid;
+			gap: var(--so-space-lg);
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+	}
+	.compare__card {
+		padding-block: var(--so-space-md) 0;
+		border-block-start: 2px solid currentColor;
+	}
+	/* The recommended package: the same paper panel the table gives its column. */
+	.compare__card:where(.compare__card--lit) {
+		padding: var(--so-space-md) var(--so-space-md) var(--so-space-md);
+		background-color: var(--compare-panel);
+		border: 1px solid var(--compare-rule);
+		border-block-start: 2px solid currentColor;
+		border-end-start-radius: var(--so-radius-md);
+		border-end-end-radius: var(--so-radius-md);
+	}
+	.compare__card-rows {
+		margin: var(--so-space-sm) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.compare__card-row {
+		display: grid;
+		grid-template-columns: 1.25rem minmax(0, 1fr);
+		column-gap: var(--so-space-xs);
+		padding-block: var(--so-space-xs);
+		border-block-start: 1px dotted var(--compare-rule);
+	}
+	.compare__card-mark {
+		padding-block-start: 0.15em;
+	}
+	:where(.compare__card-mark) :global(.compare__yes) {
+		color: var(--compare-yes);
+	}
+	:where(.compare__card-mark) :global(.compare__no) {
+		color: var(--compare-quiet);
+	}
+	.compare__card-text {
+		display: grid;
+		min-inline-size: 0;
+	}
+	/* The package's own value ("Set menu", "On request") reads in ink, apart from the quieter detail every package shares. */
+	:where(.compare__card-text) .compare__value-note {
+		color: inherit;
+	}
+	/* An inclusion the package leaves out reads quieter than the ones it has. */
+	:where(.compare__card-row--off) .compare__card-feature {
+		color: var(--compare-quiet);
+	}
+	:where(.compare__card) :global(.compare__card-action) {
+		inline-size: 100%;
+		margin-block-start: var(--so-space-sm);
+		text-align: center;
 	}
 
 	.compare__note {

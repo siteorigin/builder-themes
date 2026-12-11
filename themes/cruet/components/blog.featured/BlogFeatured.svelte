@@ -94,7 +94,7 @@
 	.featured-post__inner::before {
 		content: '';
 		display: block;
-		block-size: 5px;
+		block-size: 6px;
 		margin-block-end: var(--so-space-lg);
 		border-block-start: 2px solid currentColor;
 		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
@@ -183,6 +183,7 @@
 	}
 	:where(.featured-post) :global(.featured-post__title) {
 		display: block;
+		min-block-size: 44px;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);

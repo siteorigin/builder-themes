@@ -124,7 +124,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           ...PHONE,
           primaryLabel: 'Request a table',
           primaryLink: pageLink('reservations')
-        }, { anchor: 'hours' }),
+        }, { variant: { tone: 'muted' }, anchor: 'hours' }),
         // 5. Private dining: who it is for and how to ask first, the room beside it (after it on a phone); without the
         //    picture, the heading in a rail and the text beside it.
         b.place('content.media', {
@@ -138,7 +138,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           actionLink: { type: 'none', target: '' },
           linkLabel: 'Ask about the private room',
           link: pageLink('private-dining')
-        }, { variant: { layout: 'rail', tone: 'muted' } }),
+        }, { variant: { layout: 'rail' } }),
         // 6. Questions.
         b.place('faq.list', {
           eyebrow: 'Before you come',
@@ -152,7 +152,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
             ['Can children come?', 'Yes. We have two high chairs, and the kitchen will make a small plate of pasta on request.'],
             ['Do you do takeaway?', 'Not at the moment. Please ask us in the restaurant if that changes.']
           )
-        }),
+        }, muted),
         // 7. The way to book, on paper with the one rust action, and the phone beside it.
         b.place('cta.banner', {
           eyebrow: 'Dinner Tuesday to Sunday, lunch at weekends',
@@ -165,7 +165,14 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'menus', title: 'Menus', route: '/menus/', description: 'The dinner and weekend lunch menus at {siteName}, with prices.' }, (b) => [
-        intro(b, { eyebrow: 'The menus', lead: 'Written out in full, and changed when the market changes. Dishes marked Seasonal come and go.' }),
+        intro(b, {
+          eyebrow: 'The menus',
+          lead: 'Written out in full, and changed when the market changes. Dishes marked Seasonal come and go.',
+          links: [
+            { label: 'Dinner', link: { ...pageLink('menus'), anchor: 'dinner' } },
+            { label: 'Weekend lunch', link: { ...pageLink('menus'), anchor: 'lunch' } }
+          ]
+        }),
         b.place('pricing.menu', { eyebrow: 'Dinner', heading: 'Dinner menu', lead: 'Tuesday to Sunday from 5 pm.', items: DINNER, note: MENU_NOTE }, { anchor: 'dinner' }),
         b.place('pricing.menu', { eyebrow: 'Saturday and Sunday', heading: 'Weekend lunch', lead: 'From 12 noon, until 3 pm on Saturday and 8 pm on Sunday.', items: LUNCH, note: 'Please tell your server about any allergy before you order.' }, { ...muted, anchor: 'lunch' }),
         b.place('cta.banner', { eyebrow: '', heading: 'Hungry already?', lead: 'Ask for a table and we will find you one.', primaryLabel: 'Request a table', primaryLink: pageLink('reservations'), secondaryLabel: 'Find us', secondaryLink: pageLink('visit') }, dark)
@@ -208,6 +215,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'media-end' } }),
         // What a host needs to know before asking, beside the form.
         inSection(b, b.place('block.facts', {
+          headingLevel: 'h2',
           heading: 'The room at a glance',
           items: [
             { label: 'Seats', value: 'Up to 12 at one table' },
@@ -255,7 +263,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         // The map finds the place from its written address (Google Maps, loaded only when asked for), so the one
         // address an owner edits moves the map and the directions with it; no sample coordinates to forget.
         b.place('media.map', { eyebrow: '', heading: 'On the map', provider: 'google', address: '14 Juniper Lane, Harbour Quarter', latitude: '', longitude: '', title: 'Map showing 14 Juniper Lane, Harbour Quarter', lead: 'Walking from the harbour, take the second lane on the left.' }, muted),
-        inSection(b, b.place('block.facts', { heading: 'Getting here', items: [{ label: 'On foot', value: 'Five minutes from the harbour front' }, { label: 'By bike', value: 'Rails on the lane outside' }, { label: 'By car', value: 'Street parking after 6 pm; no car park of our own' }] }))
+        inSection(b, b.place('block.facts', { headingLevel: 'h2', heading: 'Getting here', items: [{ label: 'On foot', value: 'Five minutes from the harbour front' }, { label: 'By bike', value: 'Rails on the lane outside' }, { label: 'By car', value: 'Street parking after 6 pm; no car park of our own' }] }))
       ]),
       // The header's action leads here on every page, so the page stays out of the menus (as Gather's quote page does).
       kitPage({ key: 'reservations', title: 'Reservations', route: '/reservations/', description: 'Ask for a table at {siteName}.', inMenu: false }, (b) => [

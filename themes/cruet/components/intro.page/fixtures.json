@@ -30,5 +30,46 @@
 			"heading": "今週のお料理",
 			"lead": "市場の食材に合わせて毎週変わる、小さなメニューです。食べられないものがあれば、事前にお知らせください。"
 		}
+	},
+	"with-links": {
+		"props": {
+			"eyebrow": "The menus",
+			"heading": "Menus",
+			"lead": "Written out in full, and changed when the market changes.",
+			"links": [
+				{
+					"id": "j1",
+					"label": "Dinner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#dinner"
+					}
+				},
+				{
+					"id": "j2",
+					"label": "Weekend lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#lunch"
+					}
+				},
+				{
+					"id": "j3",
+					"label": "Sunday roast for the table",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#sunday"
+					}
+				},
+				{
+					"id": "j4",
+					"label": "Drinks and the wine list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus#drinks"
+					}
+				}
+			]
+		}
 	}
 }

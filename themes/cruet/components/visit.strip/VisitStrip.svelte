@@ -34,13 +34,29 @@
 		variant_layout = 'default',
 		so_text,
 		so_oi,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
 	} = $props();
+
+	// A column shows only with something under its title: an owner who fills in the address alone gets the address,
+	// not an hours title over nothing. In the editor every column keeps its place, so each can be filled in.
+	const hasWhere = $derived(has(address) || has(addressNote) || (has(addressLink) && has(addressLabel)));
+	// The hours a visitor sees: a row with neither days nor time is left out, and a note alone (about times that are
+	// not there) does not make a column.
+	const rows = $derived((Array.isArray(hours) ? hours : []).filter((item) => so_editing || has(item?.days) || has(item?.time)));
+	const hasWhen = $derived(rows.length > 0);
+	const hasNext = $derived(has(contactText) || (has(phoneLink) && has(phone)) || (has(primaryLink) && has(primaryLabel)));
+	const showWhere = $derived(hasWhere || !!so_editing);
+	const showWhen = $derived(hasWhen || !!so_editing);
+	const showNext = $derived(hasNext || !!so_editing);
+	const count = $derived([showWhere, showWhen, showNext].filter(Boolean).length);
 </script>
 
-<section class={['visit', 'so-section', `visit--tone-${variant_tone}`, `visit--layout-${variant_layout}`, so_o?.root, className]} id={so_id}>
+<!-- With nothing filled in, a visitor sees no band at all; the editor keeps it to fill in. -->
+{#if has(eyebrow) || has(heading) || count || so_editing}
+<section class={['visit', 'so-section', `visit--tone-${variant_tone}`, `visit--layout-${variant_layout}`, `visit--cols-${count}`, so_o?.root, className]} id={so_id}>
 	<div class={['visit__container', so_o?.container]}>
 		{#if has(eyebrow) || has(heading)}
 			<div class={['visit__head', so_o?.head]}>
@@ -50,7 +66,9 @@
 				{/if}
 			</div>
 		{/if}
+		{#if count}
 		<div class={['visit__grid', so_o?.grid]}>
+			{#if showWhere}
 			<div class={['visit__col', 'visit__where', so_o?.where]}>
 				{#if has(addressHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('addressHeading')} class="visit__label">{addressHeading}</svelte:element>{/if}
 				{#if has(address)}<address data-so-text={so_text?.('address')} class={['visit__address', so_o?.address]}>{address}</address>{/if}
@@ -59,11 +77,13 @@
 					<SoLink data-so-text={so_text?.('addressLabel')} link={addressLink} appearance="link" class="visit__link">{addressLabel}</SoLink>
 				{/if}
 			</div>
+			{/if}
+			{#if showWhen}
 			<div class={['visit__col', 'visit__when', so_o?.when]}>
 				{#if has(hoursHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('hoursHeading')} class="visit__label">{hoursHeading}</svelte:element>{/if}
-				{#if has(hours)}
+				{#if rows.length}
 					<dl class="visit__hours">
-						{#each hours as item (item.id)}
+						{#each rows as item (item.id)}
 							<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
 								<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
 								<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
@@ -73,6 +93,8 @@
 				{/if}
 				{#if has(hoursNote)}<p data-so-text={so_text?.('hoursNote')} class="visit__note">{hoursNote}</p>{/if}
 			</div>
+			{/if}
+			{#if showNext}
 			<div class={['visit__col', 'visit__next', so_o?.next]}>
 				{#if has(contactHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('contactHeading')} class="visit__label">{contactHeading}</svelte:element>{/if}
 				{#if has(contactText)}<p data-so-text={so_text?.('contactText')} class="visit__text">{contactText}</p>{/if}
@@ -83,9 +105,12 @@
 					<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="secondary" class={['visit__action', so_o?.action]}>{primaryLabel}</SoLink>
 				{/if}
 			</div>
+			{/if}
 		</div>
+		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.visit {
@@ -151,7 +176,7 @@
 		content: '';
 		position: absolute;
 		inset-inline: 0;
-		inset-block-start: 4px;
+		inset-block-start: 3px;
 		border-block-start: 1px solid var(--so-color-border);
 	}
 	.visit__col {
@@ -162,7 +187,7 @@
 		padding-block: var(--so-space-lg);
 		border-block-start: 1px dotted var(--so-color-border);
 	}
-	.visit__where {
+	.visit__col:where(:first-child) {
 		border-block-start: 0;
 		padding-block-start: var(--so-space-xl);
 	}
@@ -239,8 +264,10 @@
 	.visit__hours dt {
 		font-weight: 600;
 	}
+	/* A time keeps to the end edge, on its days' line or, under a long label, on the line below. */
 	.visit__hours dd {
 		margin: 0;
+		margin-inline-start: auto;
 		text-align: end;
 	}
 
@@ -265,8 +292,37 @@
 		max-width: 20ch;
 	}
 
+	/* One column alone (only the address, say) keeps to a reading measure, its rule no longer than its words need. */
+	:where(.visit--cols-1) .visit__grid {
+		max-inline-size: var(--so-container-reading);
+	}
+
+	/* A tablet: two columns, the address and the next step down the start, the hours beside them. */
+	@media (min-width: 36rem) and (max-width: 51.99rem) {
+		:where(.visit--cols-2, .visit--cols-3) .visit__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.visit--cols-3) .visit__when {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+		}
+		:where(.visit--cols-3) .visit__when,
+		:where(.visit--cols-2) .visit__col:where(:last-child) {
+			border-block-start: 0;
+			padding-block-start: var(--so-space-xl);
+			padding-inline-start: var(--so-space-lg);
+			border-inline-start: 1px dotted var(--so-color-border);
+		}
+		:where(.visit--tone-inverse) .visit__col {
+			border-color: color-mix(in srgb, var(--so-color-on-inverse) 28%, transparent);
+		}
+	}
+
 	@media (min-width: 52rem) {
-		.visit__grid {
+		:where(.visit--cols-2) .visit__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.visit--cols-3) .visit__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 		.visit__col {
@@ -275,7 +331,7 @@
 			padding-inline: var(--so-space-lg);
 			border-inline-start: 1px dotted var(--so-color-border);
 		}
-		.visit__where {
+		.visit__col:where(:first-child) {
 			padding-block-start: var(--so-space-xl);
 			padding-inline-start: 0;
 			border-inline-start: 0;
@@ -283,7 +339,7 @@
 		:where(.visit--tone-inverse) .visit__col {
 			border-color: color-mix(in srgb, var(--so-color-on-inverse) 28%, transparent);
 		}
-		:where(.visit--layout-stop) .visit__grid {
+		:where(.visit--layout-stop.visit--cols-3) .visit__grid {
 			grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
 		}
 	}

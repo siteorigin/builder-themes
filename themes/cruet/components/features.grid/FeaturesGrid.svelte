@@ -25,6 +25,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing = false,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -33,11 +34,18 @@
 		class: className = ''
 	} = $props();
 
-	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	/** Each card's title sits one level below the section's heading (Heading 6 at most), or at its level when the heading is cleared, so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Whether any entry has a picture: then the others keep its place with a panel rather than a numeral. */
-	const pictured = $derived(Array.isArray(items) && items.some((item) => has(item?.image)));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** The entries a visitor sees: one with nothing filled in is left out (the editor keeps every one, to fill in). */
+	const shown = $derived(
+		(Array.isArray(items) ? items : []).filter((item) => so_editing || has(item?.title) || has(item?.description) || has(item?.image) || has(item?.linkLabel))
+	);
+	const pictured = $derived(shown.some((item) => has(item?.image)));
+	const itemHeading = $derived.by(() => {
+		const level = Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2);
+		return `h${has(heading) ? Math.min(level + 1, 6) : level}`;
+	});
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -45,6 +53,8 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+<!-- With nothing filled in, a visitor sees no band at all; the editor keeps it to fill in. -->
+{#if hasIntro || shown.length || so_editing}
 <section
 	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -59,9 +69,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
+		{#if shown.length}
 			<ul class={['features__grid', so_o?.grid]}>
-				{#each items as item (item.id)}
+				{#each shown as item (item.id)}
 					<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
 						{#if has(item.image)}
 							<div class="features__figure">
@@ -76,7 +86,9 @@
 								<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 							</div>
 						{/if}
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+						{#if has(item.title) || so_editing}
+							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+						{/if}
 						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
 						{#if has(item.linkLabel)}
 							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
@@ -87,6 +99,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone paints its ground; hairlines are mixed from the text colour so they read on every one. */
@@ -130,6 +143,10 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
+	}
+	/* On a dark band the eyebrow takes the accent, as every Cruet section's does. */
+	:where(.features--tone-inverse) .features__eyebrow {
+		color: var(--so-color-accent);
 	}
 	.features__heading {
 		max-inline-size: 18em;
@@ -181,6 +198,19 @@
 		:where(.features--layout-sticky-split) .features__grid {
 			--features-gap: var(--so-space-xl);
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		/* Two entries share the row in halves, whatever the column count, rather than leaving its end empty. */
+		:where(.features--layout-default, .features--layout-four-columns) .features__grid:where(:has(> :nth-child(2):last-child)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.features--layout-four-columns) .features__grid:where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+	/* One entry alone reads at a measure from the start edge, not in the first of several empty columns. */
+	@media (min-width: 640px) {
+		.features__grid:where(:has(> :only-child)) {
+			grid-template-columns: minmax(0, min(100%, 38rem));
 		}
 	}
 	.features__card {

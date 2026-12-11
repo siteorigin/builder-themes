@@ -153,7 +153,7 @@ export const CATERER_KIT: SiteKit = siteKit(
         // 5. Process.
         b.place('content.steps', { eyebrow: 'How it works', heading: 'From first message to the last plate', lead: 'Four steps, with the same person from the first call to the clear-down.', actionLabel: 'See the whole process', actionLink: pageLink('process') }, muted),
         // 6. Service area.
-        inSection(b, b.place('block.facts', { heading: 'Where we cater', items: [{ label: 'Based in', value: 'The Foundry kitchen, Harbour Quarter' }, { label: 'We travel', value: 'Up to 60 miles from the kitchen, with a delivery fee beyond 25 miles' }, { label: 'Venues', value: 'Your venue, a hired hall, an office or a garden: we need access to power and water, or we bring our own' }] })),
+        inSection(b, b.place('block.facts', { headingLevel: 'h2', heading: 'Where we cater', items: [{ label: 'Based in', value: 'The Foundry kitchen, Harbour Quarter' }, { label: 'We travel', value: 'Up to 60 miles from the kitchen, with a delivery fee beyond 25 miles' }, { label: 'Venues', value: 'Your venue, a hired hall, an office or a garden: we need access to power and water, or we bring our own' }] })),
         // 7. Questions.
         b.place('faq.list', {
           eyebrow: 'Good to know',
@@ -172,7 +172,15 @@ export const CATERER_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: 'Tell us about your day', heading: 'Send the event brief', lead: 'Date, guest numbers and where. We reply with questions and a first quote within two working days.', primaryLabel: 'Request a quote', primaryLink: pageLink('quote'), secondaryLabel: '' }, dark)
       ]),
       kitPage({ key: 'menus', title: 'Menus', route: '/menus/', description: 'Sample menus and service formats from {siteName}.' }, (b) => [
-        intro(b, { eyebrow: 'Sample menus', lead: 'Three ways to put a meal together. Each one is rewritten around your date, numbers and guests.' }),
+        intro(b, {
+          eyebrow: 'Sample menus',
+          lead: 'Three ways to put a meal together. Each one is rewritten around your date, numbers and guests.',
+          links: [
+            { label: 'A summer garden table', link: { ...pageLink('menus'), anchor: 'garden-table' } },
+            { label: 'A working lunch', link: { ...pageLink('menus'), anchor: 'working-lunch' } },
+            { label: 'A reception', link: { ...pageLink('menus'), anchor: 'reception' } }
+          ]
+        }),
         b.place('pricing.menu', {
           eyebrow: 'Sample menu one',
           heading: 'A summer garden table',
@@ -180,7 +188,7 @@ export const CATERER_KIT: SiteKit = siteKit(
           showNav: false,
           items: GARDEN_TABLE,
           note: 'This is a sample. Menus change with the season and with your guests; we label every dish at the table.'
-        }, setMenu),
+        }, { ...setMenu, anchor: 'garden-table' }),
         b.place('pricing.menu', {
           eyebrow: 'Sample menu two',
           heading: 'A working lunch',
@@ -193,7 +201,7 @@ export const CATERER_KIT: SiteKit = siteKit(
             { category: 'To finish', name: 'Seasonal fruit and a small sweet', price: '', description: '', tags: '' }
           ],
           note: 'A sample. Ask for your office’s own dietary needs to be written into the quote.'
-        }, setMenuMuted),
+        }, { ...setMenuMuted, anchor: 'working-lunch' }),
         b.place('pricing.menu', {
           eyebrow: 'Sample menu three',
           heading: 'A reception to stand and eat',
@@ -207,7 +215,7 @@ export const CATERER_KIT: SiteKit = siteKit(
             { category: 'To finish', name: 'Small tarts and macarons', price: '', description: '', tags: '' }
           ],
           note: 'A sample reception menu. Quantities are planned from your guest numbers and the length of the party.'
-        }, setMenu),
+        }, { ...setMenu, anchor: 'reception' }),
         b.place('pricing.plans', {
           eyebrow: 'Service formats',
           heading: 'How it is served',

@@ -45,7 +45,7 @@
 	const pictured = $derived(shown.some((item) => has(item.image)));
 </script>
 
-{#if hasIntro || shown.length > 0 || so_editing}
+{#if shown.length > 0 || so_editing}
 	<section
 		class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, shown.length > 0 && !pictured && 'gallery--text', so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -131,6 +131,10 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
 	}
+	/* On a dark band the eyebrow takes the accent, as every Cruet section's does. */
+	:where(.gallery--tone-inverse) .gallery__eyebrow {
+		color: var(--so-color-accent);
+	}
 	.gallery__heading {
 		max-inline-size: 22em;
 		font-family: var(--so-text-h2-family);
@@ -172,13 +176,24 @@
 		.gallery__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
+		/* Two pictures share the row in halves rather than leaving a third of it empty. */
+		.gallery__grid:where(:has(> :nth-child(2):last-child)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	/* One picture alone is shown at a reading width from the start edge, under the heading, not in a third of a row. */
+	@media (min-width: 560px) {
+		.gallery__grid:where(:has(> :only-child)) {
+			grid-template-columns: minmax(0, min(100%, 46rem));
+		}
 	}
 	.gallery__item {
 		display: grid;
 		min-inline-size: 0;
 	}
+	/* The link or button around a picture fills its cell, so every mat in a row ends level whatever its caption. */
 	:where(.gallery__item) :global(.so-action) {
-		display: block;
+		display: grid;
 		min-inline-size: 0;
 	}
 	/* The mat: a paper margin with a hairline edge, deeper beneath the picture, where the caption sits. */

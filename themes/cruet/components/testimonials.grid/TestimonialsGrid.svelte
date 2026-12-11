@@ -17,6 +17,7 @@
 		items,
 		variant_tone = 'muted',
 		so_text,
+		so_editing = false,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -24,11 +25,17 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	/** The notes a visitor sees: one is a quote only with words of the guest's own (the editor keeps every one). */
+	const shown = $derived((Array.isArray(items) ? items : []).filter((item) => so_editing || has(item?.quote)));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
+<!-- With no quote filled in, a visitor sees no band at all; the editor keeps it to fill in. -->
+{#if hasIntro || shown.length || so_editing}
 <section class={['testimonials', 'so-section', `testimonials--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['testimonials__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
+		{#if hasIntro}
 			<div class={['testimonials__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="testimonials__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
@@ -37,9 +44,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['testimonials__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
+		{#if shown.length}
 			<ul class={['testimonials__grid', so_o?.grid]}>
-				{#each items as item (item.id)}
+				{#each shown as item (item.id)}
 					<li
 						class={[
 							'testimonials__card',
@@ -72,6 +79,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone paints its ground from the core tokens, at no specificity. */
@@ -107,7 +115,7 @@
 	.testimonials__intro::before {
 		content: '';
 		display: block;
-		block-size: 5px;
+		block-size: 6px;
 		margin-block-end: var(--so-space-lg);
 		border-block-start: 2px solid currentColor;
 		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);

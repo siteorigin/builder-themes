@@ -111,7 +111,10 @@
 			return starts;
 		});
 	});
-	const groupHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const groupHeading = $derived.by(() => {
+		const level = Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2);
+		return `h${has(heading) ? Math.min(level + 1, 6) : level}`;
+	});
 	const bare = $derived(!has(eyebrow) && !has(heading) && !has(lead));
 
 	// The line under the form: why it cannot send yet, or how sending went.
@@ -662,7 +665,7 @@
 		padding-block-start: var(--so-space-sm);
 		/* The masthead rule: a heavy line over a light one, over the first field. */
 		border-block-start: 2px solid currentColor;
-		background: linear-gradient(var(--form-rule), var(--form-rule)) 0 5px / 100% 1px no-repeat;
+		background: linear-gradient(var(--form-rule), var(--form-rule)) 0 3px / 100% 1px no-repeat;
 	}
 	.so-form__form:where(.so-form__inner--bare > *) {
 		margin-block-start: 0;
@@ -706,7 +709,8 @@
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--form-label);
 	}
-	.so-form__form > :where(.so-form__group:first-child) {
+	/* The first group, with no field before it (a connected form's hidden inputs may come first), needs no rule. */
+	.so-form__form > :where(.so-form__group:not(.so-form__field ~ .so-form__group)) {
 		margin-block-start: 0;
 		padding-block-start: 0;
 		border-block-start: 0;
@@ -747,6 +751,24 @@
 		min-block-size: 9rem;
 		resize: vertical;
 	}
+	/* A choice list draws its own chevron in the field's ink, inset as far from the edge as the date fields' icons. */
+	select.so-form__control {
+		appearance: none;
+		padding-inline-end: calc(var(--so-space-md) + 1.5rem);
+		background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+		background-position: calc(100% - var(--so-space-md) - 0.6rem) 50%, calc(100% - var(--so-space-md) - 0.25rem) 50%;
+		background-size: 0.35rem 0.35rem;
+		background-repeat: no-repeat;
+	}
+	select.so-form__control:where(:dir(rtl)) {
+		background-position: calc(var(--so-space-md) + 0.25rem) 50%, calc(var(--so-space-md) + 0.6rem) 50%;
+	}
+	@media (forced-colors: active) {
+		select.so-form__control {
+			appearance: auto;
+			background-image: none;
+		}
+	}
 	.so-form__control::file-selector-button {
 		margin-inline-end: var(--so-space-sm);
 		padding: var(--so-space-2xs) var(--so-space-sm);
@@ -781,7 +803,8 @@
 		box-shadow: inset 0 0 0 1px var(--form-error);
 	}
 	.so-form__choices:where([aria-invalid='true']) {
-		padding-inline-start: var(--so-space-sm);
+		padding-inline: var(--so-space-sm);
+		padding-block-end: var(--so-space-sm);
 		border-radius: var(--so-radius-md);
 		border-style: solid;
 		border-width: 1px;
@@ -883,16 +906,17 @@
 			grid-column: 1 / span 5;
 		}
 	}
-	.so-form__status--setup {
-		padding-inline-start: var(--so-space-sm);
-		border-inline-start: 2px solid var(--so-color-olive, currentColor);
-		color: inherit;
-	}
 	.so-form__status {
 		margin: 0;
 		padding-block: var(--so-space-sm);
 		border-block: 1px dotted var(--form-rule);
 		color: var(--form-quiet);
+	}
+	/* The note that the form is not connected yet is the owner's to act on: full ink, marked on the form's own mark. */
+	.so-form__status--setup {
+		padding-inline-start: var(--so-space-sm);
+		border-inline-start: 2px solid var(--form-mark);
+		color: inherit;
 	}
 	.so-form__status:where(:empty) {
 		display: none;

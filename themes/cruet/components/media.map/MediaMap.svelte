@@ -153,11 +153,14 @@
 	.map-section__inner :global(.map-section__map) {
 		gap: var(--so-space-sm);
 	}
-	/* The frame: its own thin edge inside the paper mat, a street plan until the map is asked for. */
+	/* The frame: its own thin edge inside the paper mat, and until the map is asked for a quiet dotted paper rather
+	   than a drawn street plan, so the pin and its button are the only things on it. */
 	.map-section__inner :global(.so-map__frame) {
 		border: 1px solid var(--map-rule);
 		border-radius: var(--so-radius-sm);
 		background-color: color-mix(in srgb, currentColor 4%, transparent);
+		background-image: radial-gradient(color-mix(in srgb, currentColor 16%, transparent) 1px, transparent 1.5px);
+		background-size: 18px 18px;
 	}
 	.map-section__inner :global(.so-map__frame)::before {
 		aspect-ratio: 3 / 2;

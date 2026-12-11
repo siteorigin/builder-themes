@@ -55,7 +55,11 @@ const VARIATIONS: StyleVariation[] = [
       'color.border': '#4A362B',
       'color.focus': '#8FB4FF',
       'color.error': '#FF9C8F',
-      'color.olive': '#B8C48E'
+      'color.olive': '#B8C48E',
+      // The light shadows' warm brown is paler than this page, so on it a shadow would lighten; these are black.
+      'shadow.sm': '0 1px 2px rgb(0 0 0 / 0.35), 0 1px 1px rgb(0 0 0 / 0.2)',
+      'shadow.md': '0 8px 22px -10px rgb(0 0 0 / 0.65), 0 2px 6px rgb(0 0 0 / 0.35)',
+      'shadow.lg': '0 24px 48px -18px rgb(0 0 0 / 0.7), 0 6px 14px -6px rgb(0 0 0 / 0.4)'
     }
   }),
   styleVariation({

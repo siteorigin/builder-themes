@@ -32,8 +32,11 @@
 	} = $props();
 
 	const uid = $props.id();
-	/** Each panel's heading sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** Each panel's heading sits one level below the section's heading (Heading 6 at most), or at its level when the heading is cleared, so the outline skips none. */
+	const itemHeading = $derived.by(() => {
+		const level = Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2);
+		return `h${has(heading) ? Math.min(level + 1, 6) : level}`;
+	});
 
 	/** The tab the visitor chose; until then (or once it is removed) the first is open. */
 	let chosen = $state(null);
@@ -132,7 +135,7 @@
 	.tabs__intro::before {
 		content: '';
 		display: block;
-		block-size: 5px;
+		block-size: 6px;
 		margin-block-end: var(--so-space-lg);
 		border-block-start: 2px solid currentColor;
 		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);

@@ -176,7 +176,7 @@
 	.footer__inner::before {
 		content: '';
 		display: block;
-		block-size: 4px;
+		block-size: 6px;
 		margin-block-end: var(--so-space-xl);
 		border-block-start: 2px solid var(--footer-ink);
 		border-block-end: 1px solid var(--footer-edge);

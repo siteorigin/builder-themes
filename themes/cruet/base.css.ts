@@ -244,7 +244,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-carousel__status { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 .so-carousel__step {
   display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: 50%;
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: none; color: var(--so-surface-ink, currentColor);
+  border: 1px solid color-mix(in srgb, currentColor 62%, transparent); background: none; color: var(--so-surface-ink, currentColor);
   transition: border-color 160ms ease, background-color 160ms ease;
 }
 .so-carousel__step:not([aria-disabled='true']):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); }
@@ -314,7 +314,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge. The arrow holds still (Cruet's motion is colour and fade only); the pointer over the
    link underlines its words. */
-.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; }
+.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; align-content: center; text-align: start; }
 .so-btn--text::after { content: '→'; content: '→' / ''; margin-inline-start: 0.4em; }
 :is(a, button).so-btn--text:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 /* Right to left, the arrow points the way the text runs and moves that way. */

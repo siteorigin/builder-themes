@@ -66,6 +66,8 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           heading: 'Find the truck',
           headingLevel: 'h1',
           lead: 'Our usual week. If a stop changes, it goes on the Find us page first.',
+          linkLabel: 'See the menu',
+          link: { ...pageLink('home'), anchor: 'menu' },
           items: HOME_STOPS,
           emptyText: 'Schedule to be announced. The next stops are not set yet.',
           emptyActionLabel: 'Ask us where we will be',
@@ -85,7 +87,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           actionLink: { type: 'none', target: '' },
           linkLabel: 'See the menu',
           link: { ...pageLink('home'), anchor: 'menu' }
-        }, { variant: { layout: 'media-end', tone: 'muted' } }),
+        }, { variant: { layout: 'rail', tone: 'muted' } }),
         // 3. The menu, in full: ten things.
         b.place('pricing.menu', { eyebrow: 'The menu', heading: 'Ten things, all cooked to order', lead: 'The same menu at every stop.', items: MENU, note: MENU_NOTE }, { anchor: 'menu' }),
         // 4. The truck, in pictures: the truck itself, the flat-top and the hand-off. Each caption reads on its own.
@@ -112,8 +114,8 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           linkLabel: 'Ask about an event',
           link: pageLink('event-catering')
         }, { variant: { layout: 'default', tone: 'muted' } }),
-        // 6. Contact, as a text link: the header keeps the page's one filled action.
-        b.place('cta.banner', { eyebrow: 'Say hello', heading: 'Questions before you come?', lead: 'Message us the morning of; we answer as soon as the truck is parked.', primaryLabel: '', secondaryLabel: 'Contact us', secondaryLink: pageLink('contact') }, dark)
+        // 6. Contact: the page's one filled action, the header's being outlined as on the other kits.
+        b.place('cta.banner', { eyebrow: 'Say hello', heading: 'Questions before you come?', lead: 'Message us the morning of; we answer as soon as the truck is parked.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, dark)
       ]),
       kitPage({ key: 'menu', title: 'Menu', route: '/menu/', description: 'The menu from the {siteName} truck, with prices.' }, (b) => [
         intro(b, { eyebrow: 'The menu', lead: 'Ten things, the same at every stop, each cooked to order.' }),
@@ -129,6 +131,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
         b.place('content.schedule', { eyebrow: '', heading: 'Our week at the hatch', lead: 'Stops, times and the street to look for. We serve in light rain; in strong wind or a storm we may cancel a stop. If a stop moves or is cancelled, we change it here first, in its own row.', items: STOPS }, { anchor: 'this-week' }),
         // Weather, cancellations and last orders, under the week.
         b.place('layout.section', {}, { variant: { tone: 'muted' }, anchor: 'before-you-set-out', slots: { content: [b.place('block.facts', {
+          headingLevel: 'h2',
           heading: 'Before you set out',
           items: [
             { label: 'Weather', value: 'We serve in light rain. In strong wind or storms we may cancel a stop, and say so here before we leave the kitchen.' },
@@ -154,6 +157,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
         intro(b, { eyebrow: 'Event catering', lead: 'The truck, at your place, serving your guests from the hatch.' }),
         b.place('features.grid', { eyebrow: 'What we do', heading: 'Three ways to book the truck', lead: 'Tell us the day and the numbers; we reply with what is possible.', items: EVENT_SERVICES }, { variant: { layout: 'default' } }),
         inSection(b, b.place('block.facts', {
+          headingLevel: 'h2',
           heading: 'What we need from the venue',
           items: [
             { label: 'Parking', value: 'A level space for the truck, about 7 metres long, with a clear way in and out' },
@@ -242,7 +246,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
     ]
   },
   {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'The week’s stops', ctaLink: pageLink('find-us') })],
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'The week’s stops', ctaLink: pageLink('find-us'), ctaStyle: 'secondary' })],
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',

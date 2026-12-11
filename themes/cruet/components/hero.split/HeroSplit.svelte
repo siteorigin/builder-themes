@@ -207,11 +207,18 @@
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform);
 	}
+	/* In one column (below desktop) a masthead's heading runs the column, so its rule meets the picture's edge. */
+	@media (max-width: 1023.98px) {
+		:where(.hero--bare, .hero--layout-masthead) .hero__heading {
+			max-width: none;
+			text-wrap: balance;
+		}
+	}
 	/* The masthead rule under the heading: a heavy ink line over a hairline, the heading's width. */
 	.hero__heading::after {
 		content: '';
 		display: block;
-		block-size: 4px;
+		block-size: 6px;
 		margin-block-start: var(--so-space-md);
 		border-block-start: 2px solid var(--hero-ink);
 		border-block-end: 1px solid var(--hero-edge);
@@ -284,6 +291,16 @@
 		gap: var(--so-space-sm);
 		margin-block-start: var(--so-space-lg);
 		align-self: stretch;
+	}
+	/* On a phone the actions stack full width, as Cruet's other heroes set them, so a long label never leaves a
+	   ragged pair. */
+	@media (max-width: 767.98px) {
+		.hero__actions {
+			flex-direction: column;
+		}
+		:where(.hero__actions) :global(.hero__action) {
+			width: 100%;
+		}
 	}
 
 	/* The picture on its mat: a paper margin, a hairline, and a second hairline inside the picture's own edge. */

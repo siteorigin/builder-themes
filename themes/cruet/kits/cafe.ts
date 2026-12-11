@@ -102,8 +102,9 @@ export const CAFE_KIT: SiteKit = siteKit(
             if (!item) throw new Error(`No item called ${name} on the menu.`);
             return item;
           }),
-          note: 'Please tell us about any allergy before you order. Seasonal items change through the year.',
-          image: sampleImage('cafe-interior', 'A small café with window seating, round tables and a long counter')
+          note: 'Please tell us about any allergy before you order. Seasonal items change through the year.'
+          // No picture: the counter's bakes are pictured just above, and the seasonal notes below use the room, so
+          // the short menu stands as a printed card.
         }, { variant: { layout: 'excerpt', tone: 'muted' } }),
         // 5. The story.
         b.place('content.media', {

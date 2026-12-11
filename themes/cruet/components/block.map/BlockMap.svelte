@@ -101,10 +101,13 @@
 		border-radius: var(--so-radius-md);
 		background-color: var(--map-mat);
 	}
+	/* Until the map is asked for, a quiet dotted paper rather than a drawn street plan. */
 	.map-block :global(.so-map__frame) {
 		border: 1px solid var(--map-rule);
 		border-radius: var(--so-radius-sm);
 		background-color: color-mix(in srgb, currentColor 4%, transparent);
+		background-image: radial-gradient(color-mix(in srgb, currentColor 16%, transparent) 1px, transparent 1.5px);
+		background-size: 18px 18px;
 	}
 	.map-block :global(.so-map__frame)::before {
 		aspect-ratio: 3 / 2;

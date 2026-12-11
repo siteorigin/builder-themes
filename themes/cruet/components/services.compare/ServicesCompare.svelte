@@ -29,6 +29,7 @@
 		actionLink = { type: 'none', target: '' },
 		variant_tone = 'default',
 		so_text,
+		so_editing = false,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -36,7 +37,7 @@
 	} = $props();
 
 	const NEXT = { h1: 'h2', h2: 'h3', h3: 'h4', h4: 'h5', h5: 'h6', h6: 'h6' };
-	const itemLevel = $derived(has(heading) ? (NEXT[headingLevel] ?? 'h3') : 'h3');
+	const itemLevel = $derived(has(heading) ? (NEXT[headingLevel] ?? 'h3') : /^h[1-6]$/.test(headingLevel) ? headingLevel : 'h2');
 	/** The facts that have a label, in order: each is a column. */
 	const facts = $derived(
 		[
@@ -49,71 +50,84 @@
 	const hasLink = $derived(has(link) && has(linkLabel));
 	const hasAction = $derived(has(actionLink) && has(actionLabel));
 	const hasFoot = $derived(has(note) || hasAction);
+	/**
+	 * The entries a visitor sees: one with nothing a visitor would read is left out (a value under a column with no
+	 * label is not shown). The editor keeps every one, to fill in.
+	 */
+	const shown = $derived(
+		(Array.isArray(items) ? items : []).filter((item) => so_editing || has(item?.title) || has(item?.summary) || facts.some((fact) => has(item?.[fact.key])))
+	);
+	const rows = $derived(shown.length > 0);
 </script>
 
-<section class={['compare', 'so-section', `compare--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
-	<div class={['compare__container', so_o?.container]}>
-		{#if hasIntro || hasLink}
-			<div class={['compare__head', so_o?.head]}>
-				{#if hasIntro}
-					<div class="compare__intro">
-						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['compare__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-						{#if has(heading)}
-							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['compare__heading', so_o?.heading]}>{heading}</svelte:element>
-						{/if}
-						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['compare__lead', so_o?.lead]}>{lead}</p>{/if}
-					</div>
-				{/if}
-				{#if hasLink}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['compare__more', so_o?.link]}>{linkLabel}</SoLink>{/if}
-			</div>
-		{/if}
-		{#if has(items)}
-			<div class={['compare__table', `compare__table--facts-${facts.length}`, so_o?.table]}>
-				<!-- The column heads, shown once on a wide box. Each value's own label carries the words to a screen reader. -->
-				<div class="compare__columns" aria-hidden="true">
-					<span data-so-text={so_text?.('nameLabel')} class="compare__column">{nameLabel}</span>
-					{#each facts as fact (fact.key)}
-						<span data-so-text={so_text?.(fact.field)} class="compare__column">{fact.label}</span>
-					{/each}
-				</div>
-				<ul class="compare__rows" role="list">
-					{#each items as item (item.id)}
-						<li class={['compare__row', so_o?.row, so_oi?.[item.id]?.row]}>
-							<div class="compare__name">
-								<svelte:element this={itemLevel} class={['compare__title', so_o?.title, so_oi?.[item.id]?.title]}>
-									{#if has(item.link)}
-										<SoLink link={item.link} appearance="plain" class="compare__link"><span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span></SoLink>
-									{:else}
-										<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
-									{/if}
-								</svelte:element>
-								{#if has(item.summary)}<p data-so-text={so_text?.('items.summary', item.id)} class="compare__summary">{item.summary}</p>{/if}
-							</div>
-							{#if facts.length}
-								<dl class="compare__facts">
-									{#each facts as fact (fact.key)}
-										<div class="compare__fact">
-											<dt class="compare__label">{fact.label}</dt>
-											<dd class="compare__value">
-												{#if has(item[fact.key])}<span data-so-text={so_text?.(`items.${fact.key}`, item.id)} dir="auto">{item[fact.key]}</span>{:else}—{/if}
-											</dd>
-										</div>
-									{/each}
-								</dl>
+<!-- With no entries there is nothing to compare, so the section is left out (kept in the editor). -->
+{#if rows || so_editing}
+	<section class={['compare', 'so-section', `compare--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+		<div class={['compare__container', so_o?.container]}>
+			{#if hasIntro || hasLink}
+				<div class={['compare__head', so_o?.head]}>
+					{#if hasIntro}
+						<div class="compare__intro">
+							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['compare__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+							{#if has(heading)}
+								<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['compare__heading', so_o?.heading]}>{heading}</svelte:element>
 							{/if}
-						</li>
-					{/each}
-				</ul>
-			</div>
-		{/if}
-		{#if hasFoot}
-			<div class={['compare__foot', so_o?.foot]}>
-				{#if has(note)}<p data-so-text={so_text?.('note')} class="compare__note">{note}</p>{/if}
-				{#if hasAction}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={['compare__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
-			</div>
-		{/if}
-	</div>
-</section>
+							{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['compare__lead', so_o?.lead]}>{lead}</p>{/if}
+						</div>
+					{/if}
+					{#if hasLink}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['compare__more', so_o?.link]}>{linkLabel}</SoLink>{/if}
+				</div>
+			{/if}
+			{#if has(items)}
+				<div class={['compare__table', `compare__table--facts-${facts.length}`, so_o?.table]}>
+					<!-- The column heads, shown once on a wide box. Each value's own label carries the words to a screen reader. -->
+					<div class="compare__columns" aria-hidden="true">
+						<span data-so-text={so_text?.('nameLabel')} class="compare__column">{nameLabel}</span>
+						{#each facts as fact (fact.key)}
+							<span data-so-text={so_text?.(fact.field)} class="compare__column">{fact.label}</span>
+						{/each}
+					</div>
+					<ul class="compare__rows" role="list">
+						{#each shown as item (item.id)}
+							<li class={['compare__row', so_o?.row, so_oi?.[item.id]?.row]}>
+								<div class="compare__name">
+									{#if has(item.title) || so_editing}
+									<svelte:element this={itemLevel} class={['compare__title', so_o?.title, so_oi?.[item.id]?.title]}>
+										{#if has(item.link) && has(item.title)}
+											<SoLink link={item.link} appearance="plain" class="compare__link"><span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span></SoLink>
+										{:else}
+											<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
+										{/if}
+									</svelte:element>
+									{/if}
+									{#if has(item.summary)}<p data-so-text={so_text?.('items.summary', item.id)} class="compare__summary">{item.summary}</p>{/if}
+								</div>
+								{#if facts.length}
+									<dl class="compare__facts">
+										{#each facts as fact (fact.key)}
+											<div class="compare__fact">
+												<dt class="compare__label">{fact.label}</dt>
+												<dd class="compare__value">
+													{#if has(item[fact.key])}<span data-so-text={so_text?.(`items.${fact.key}`, item.id)} dir="auto">{item[fact.key]}</span>{:else}—{/if}
+												</dd>
+											</div>
+										{/each}
+									</dl>
+								{/if}
+							</li>
+						{/each}
+					</ul>
+				</div>
+			{/if}
+			{#if hasFoot}
+				<div class={['compare__foot', so_o?.foot]}>
+					{#if has(note)}<p data-so-text={so_text?.('note')} class="compare__note">{note}</p>{/if}
+					{#if hasAction}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={['compare__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
+				</div>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	.compare {

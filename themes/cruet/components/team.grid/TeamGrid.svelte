@@ -25,7 +25,7 @@
 		class: className = ''
 	} = $props();
 
-	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	/** Each person's name sits one level below the section's heading (Heading 6 at most), or at its level when the heading is cleared, so the outline skips none. */
 	/** Up to two initials from a name, for the monogram that stands in for a missing portrait. */
 	const initialsOf = (name) => {
 		const words = String(name ?? '').split(/\s+/).filter(Boolean);
@@ -33,7 +33,10 @@
 		const first = [...words[0]][0];
 		return (words.length > 1 ? first + [...words[words.length - 1]][0] : first).toUpperCase();
 	};
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const itemHeading = $derived.by(() => {
+		const level = Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2);
+		return `h${has(heading) ? Math.min(level + 1, 6) : level}`;
+	});
 </script>
 
 <section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
@@ -106,7 +109,7 @@
 	.team__intro::before {
 		content: '';
 		display: block;
-		block-size: 5px;
+		block-size: 6px;
 		margin-block-end: var(--so-space-lg);
 		border-block-start: 2px solid currentColor;
 		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);

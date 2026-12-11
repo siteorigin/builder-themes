@@ -255,7 +255,7 @@
 		content: '';
 		display: block;
 		inline-size: 4.5rem;
-		block-size: 4px;
+		block-size: 6px;
 		margin: var(--so-space-md) auto 0;
 		border-block-start: 2px solid var(--hero-ink);
 		border-block-end: 1px solid var(--hero-edge);
@@ -263,7 +263,7 @@
 	:where(.hero--bare.hero--layout-split) .hero__intro::after {
 		content: '';
 		display: block;
-		block-size: 4px;
+		block-size: 6px;
 		margin-block-start: var(--so-space-lg);
 		border-block-start: 2px solid var(--hero-ink);
 		border-block-end: 1px solid var(--hero-edge);

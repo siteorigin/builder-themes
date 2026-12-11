@@ -47,6 +47,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -128,6 +129,8 @@
 	const excerpt = $derived(variant_layout === 'excerpt');
 	/** The plate picture belongs to an excerpt; the full menu layouts are the dishes alone. */
 	const pictured = $derived(excerpt && has(image));
+	/** A full menu that comes out as one column of dishes is set as a card, centred at the dishes' measure (cardShape). */
+	const card = $derived(!excerpt && variant_layout !== 'set' && columns.length === 1 && !flows);
 </script>
 
 {#snippet routeLinks()}
@@ -154,7 +157,7 @@
 								{#each group.items as item (item.id)}
 									<li class={['menu__item', so_o?.item]}>
 										<!-- The name and its price, read as one pair before anything else about the dish; its badges under the name. -->
-										<div class={['menu__line', has(item.price) && 'menu__line--priced']}>
+										<div class={['menu__line', has(item.price) && 'menu__line--priced', has(item.price) && String(item.price).trim().length > 12 && 'menu__line--worded']}>
 											{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
 											<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
 											{#if has(item.price)}<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>{/if}
@@ -177,44 +180,47 @@
 	{#if has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
 {/snippet}
 
-<section
-	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, excerpt && (pictured ? 'menu--pictured' : 'menu--bare'), so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['menu__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['menu__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="menu__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} id={`${uid}-h`} data-so-text={so_text?.('heading')} class={['menu__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['menu__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if excerpt}{@render routeLinks()}{/if}
-		{#if showNav && !excerpt && navGroups.length > 1}
-			<!-- The links are named by the menu's own heading, in its language; a menu with none falls back to plain words. -->
-			<nav class={['menu__nav', so_o?.nav]} aria-labelledby={has(heading) ? `${uid}-h` : undefined} aria-label={has(heading) ? undefined : 'Menu categories'}>
-				<ul class="menu__index" role="list">
-					{#each navGroups as group (group.anchor)}
-						<li class="menu__entry"><a class="menu__jump" href={`#${group.anchor}`}>{group.label}</a></li>
-					{/each}
-				</ul>
-			</nav>
-		{/if}
-		{#if pictured}
-			<div class="menu__body">{@render dishes()}</div>
-		{:else}
-			{@render dishes()}
-		{/if}
-		{#if !excerpt}{@render routeLinks()}{/if}
-		{#if pictured}
-			<figure class={['menu__figure', so_o?.figure]}>
-				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 40vw, 100vw" class={['menu__image', so_o?.media]} />
-			</figure>
-		{/if}
-	</div>
-</section>
+<!-- A menu with no dishes, note or links has nothing to show a visitor, so it is left out (kept in the editor). -->
+{#if count > 0 || has(note) || routes.length > 0 || so_editing}
+	<section
+		class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, excerpt && (pictured ? 'menu--pictured' : 'menu--bare'), card && 'menu--card', so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['menu__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class={['menu__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="menu__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} id={`${uid}-h`} data-so-text={so_text?.('heading')} class={['menu__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['menu__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if excerpt}{@render routeLinks()}{/if}
+			{#if showNav && !excerpt && navGroups.length > 1}
+				<!-- The links are named by the menu's own heading, in its language; a menu with none falls back to plain words. -->
+				<nav class={['menu__nav', so_o?.nav]} aria-labelledby={has(heading) ? `${uid}-h` : undefined} aria-label={has(heading) ? undefined : 'Menu categories'}>
+					<ul class="menu__index" role="list">
+						{#each navGroups as group (group.anchor)}
+							<li class="menu__entry"><a class="menu__jump" href={`#${group.anchor}`}>{group.label}</a></li>
+						{/each}
+					</ul>
+				</nav>
+			{/if}
+			{#if pictured}
+				<div class="menu__body">{@render dishes()}</div>
+			{:else}
+				{@render dishes()}
+			{/if}
+			{#if !excerpt}{@render routeLinks()}{/if}
+			{#if pictured}
+				<figure class={['menu__figure', so_o?.figure]}>
+					<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 40vw, 100vw" class={['menu__image', so_o?.media]} />
+				</figure>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	.menu {
@@ -273,7 +279,7 @@
 		padding-block-start: var(--so-space-lg);
 		/* The masthead rule: a heavy line over a light one, like the head of a printed menu. */
 		border-block-start: 2px solid currentColor;
-		background: linear-gradient(var(--menu-rule), var(--menu-rule)) 0 5px / 100% 1px no-repeat;
+		background: linear-gradient(var(--menu-rule), var(--menu-rule)) 0 3px / 100% 1px no-repeat;
 	}
 	.menu__eyebrow {
 		margin: 0 0 var(--so-space-xs);
@@ -331,6 +337,8 @@
 		gap: var(--so-space-xs);
 		min-block-size: 44px;
 		min-inline-size: 44px;
+		/* A course name that wraps keeps clear of the dotted rules above and below the links. */
+		padding-block: var(--so-space-2xs);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: 1.3;
@@ -380,6 +388,12 @@
 		align-content: start;
 		gap: var(--menu-gap);
 	}
+	/* On a tablet two columns' worth of dishes stack, as wide as the masthead rule over them. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.menu--layout-default) .menu__columns:where(.menu__columns--two, .menu__columns--flow) {
+			max-inline-size: none;
+		}
+	}
 	@media (min-width: 1024px) {
 		:where(.menu--layout-default) .menu__columns:where(.menu__columns--two, .menu__columns--flow) {
 			max-inline-size: none;
@@ -424,7 +438,13 @@
 	}
 	/* A long name wraps within a measure, and the hairline beside it keeps a length that reads as a rule, never a dash. */
 	.menu__course {
-		max-inline-size: 16em;
+		max-inline-size: 24em;
+	}
+	/* Where the name and a rule's least length do not share the line (a long name in a phone's column), the name keeps
+	   the line and its rule runs under it, the column's width. A set menu keeps its rules either side. */
+	:where(.menu:not(.menu--layout-set)) .menu__category {
+		flex-wrap: wrap;
+		row-gap: var(--so-space-2xs);
 	}
 	.menu__category::before,
 	.menu__category::after {
@@ -503,6 +523,22 @@
 		font-variant-numeric: tabular-nums lining-nums;
 		text-wrap: balance;
 	}
+	/* On a phone a price in words ("Market price, ask your server") goes under the dish's name rather than beside it,
+	   so the name keeps the row; a price in figures keeps its place at the end. */
+	@media (max-width: 30rem) {
+		.menu__line--priced:where(.menu:not(.menu--layout-set) .menu__line--worded) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.menu:not(.menu--layout-set) .menu__line--worded) .menu__price {
+			grid-row: auto;
+			grid-column: 1;
+			margin-block-start: 2px;
+			text-align: start;
+			font-family: var(--so-text-body-family);
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+		}
+	}
 	.menu__description {
 		margin: var(--so-space-2xs) 0 0;
 		max-inline-size: 30em;
@@ -548,8 +584,8 @@
 		max-inline-size: var(--menu-note, 34em);
 		text-wrap: pretty;
 		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
 		color: var(--menu-quiet);
 	}
 
@@ -600,6 +636,17 @@
 	}
 	:where(.menu--layout-set) .menu__category::before {
 		display: block;
+	}
+	/* On a phone a set menu's rules either side shorten to a mark, so a course name of a few words keeps its line. */
+	@media (max-width: 30rem) {
+		:where(.menu--layout-set) .menu__category {
+			gap: var(--so-space-sm);
+		}
+		:where(.menu--layout-set) .menu__category::before,
+		:where(.menu--layout-set) .menu__category::after {
+			flex-basis: 1.25em;
+			min-inline-size: 1.25em;
+		}
 	}
 	:where(.menu--layout-set) .menu__item {
 		padding-block: var(--so-space-sm);
@@ -653,6 +700,18 @@
 	:where(.menu--bare) .menu__inner {
 		max-inline-size: calc(var(--menu-measure) + 2 * var(--so-container-gutter));
 	}
+	/* A full menu of one column (a short menu, one course, or the Single layout) is set the same way, as a card: the
+	   masthead rule ends where the dishes do, rather than running on over an empty half of the band. */
+	:where(.menu--card) .menu__inner {
+		max-inline-size: calc(var(--menu-measure) + 2 * var(--so-container-gutter));
+	}
+	/* Below desktop a pictured excerpt stacks its plate under the dishes, so it is the same card: rule, links, dishes
+	   and plate on one measure. */
+	@media (max-width: 1023.98px) {
+		:where(.menu--pictured) .menu__inner {
+			max-inline-size: calc(var(--menu-measure) + 2 * var(--so-container-gutter));
+		}
+	}
 	/* The plate: a 4:3 picture on a paper mat, after the dishes below desktop and as wide as they are, so a tablet's
 	   band has no empty half beside it. */
 	.menu__figure {
@@ -676,6 +735,16 @@
 		border-radius: var(--so-radius-sm);
 		outline: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 		outline-offset: -1px;
+	}
+	/* Where a centred card would stand only a step in from the page's edge (a small tablet), it runs the container
+	   instead, its dishes and plate as wide as its rule, so its start lines up with the sections around it. */
+	@media (max-width: 51.99rem) {
+		:where(.menu--bare, .menu--card, .menu--pictured) .menu__inner {
+			max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		}
+		:where(.menu--bare, .menu--card, .menu--pictured) :is(.menu__columns, .menu__figure) {
+			max-inline-size: none;
+		}
 	}
 	/* From desktop up the plate sits beside the dishes, from the links down, level with the first course. */
 	@media (min-width: 1024px) {

@@ -2,11 +2,14 @@
 	/**
 	 * Page introduction, Cruet's printed title: an inner page's title set like the head of a printed menu (an eyebrow, the
 	 * title, then a double rule: a heavy ink line over a hairline) with the page's one-line description under the rule as
-	 * its standfirst, and with Breadcrumbs on, the trail from Home to the page above them.
+	 * its standfirst, and with Breadcrumbs on, the trail from Home to the page above them. Under the standfirst an
+	 * optional row of links leads to the page's own parts further down (a Menus page's Dinner and Weekend lunch), set as
+	 * a menu's course links are: a dotted hairline above and below, an olive diamond before each.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
@@ -15,6 +18,7 @@
 		headingLevel = 'h1',
 		lead = 'A short menu that changes with the market, written out the way we write it in the kitchen. Tell us about anything you cannot eat and we will plan around it.',
 		showBreadcrumbs = false,
+		links = [],
 		variant_tone = 'muted',
 		so_text,
 		so_o = undefined,
@@ -28,12 +32,15 @@
 	// search engines. Nothing on Home, or where no page hands one down.
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
-	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead));
+	// The links to the page's parts that have both a label and somewhere to go.
+	const jumps = $derived(Array.isArray(links) ? links.filter((item) => has(item?.label) && has(item?.link)) : []);
+	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || jumps.length > 0);
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
 	const textLang = visitorTextLang();
 	const uid = $props.id();
 	const nameId = `so-crumbs:${uid}`;
+	const headingId = `so-intro:${uid}`;
 </script>
 
 <section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
@@ -59,9 +66,19 @@
 				{/if}
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element this={headingLevel} id={headingId} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if jumps.length}
+					<!-- Named by the page's title, in its own language. -->
+					<nav class={['intro__contents', so_o?.links]} aria-labelledby={has(heading) ? headingId : undefined}>
+						<ul class="intro__jumps" role="list">
+							{#each jumps as item (item.id)}
+								<li class="intro__jump-item"><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" class="intro__jump">{item.label}</SoLink></li>
+							{/each}
+						</ul>
+					</nav>
+				{/if}
 			</div>
 		{/if}
 	</div>
@@ -169,7 +186,7 @@
 	.intro__heading::after {
 		content: '';
 		display: block;
-		block-size: 4px;
+		block-size: 6px;
 		margin-block-start: var(--so-space-lg);
 		border-block-start: 2px solid var(--intro-ink);
 		border-block-end: 1px solid var(--intro-edge);
@@ -189,7 +206,53 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
+	/* The links to the page's parts: a row between dotted hairlines, an olive diamond before each, as a menu sets its
+	   course links. */
+	.intro__contents {
+		align-self: stretch;
+		margin-block-start: var(--so-space-lg);
+		border-block: 1px dotted var(--intro-edge);
+	}
+	.intro__jumps {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: var(--so-space-lg);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	:where(.intro__jump-item) :global(.intro__jump) {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		min-block-size: 44px;
+		padding-block: var(--so-space-2xs);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: 1.3;
+		font-weight: var(--so-text-button-weight);
+		color: inherit;
+		text-decoration-line: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+		text-underline-offset: 0.3em;
+	}
+	:where(.intro__jump-item) :global(.intro__jump)::before {
+		content: '';
+		flex: none;
+		inline-size: 5px;
+		block-size: 5px;
+		rotate: 45deg;
+		background-color: var(--so-color-olive, var(--so-color-muted));
+	}
+	:where(.intro--tone-inverse .intro__jump-item) :global(.intro__jump)::before {
+		background-color: var(--so-color-accent);
+	}
+
 	@media (hover: hover) {
+		:where(.intro__jump-item) :global(.intro__jump:where(:hover)) {
+			text-decoration-color: currentColor;
+		}
 		.intro__crumb-link:where(:hover) {
 			color: var(--so-color-text);
 			text-decoration: underline;

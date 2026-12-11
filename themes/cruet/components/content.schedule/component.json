@@ -76,6 +76,22 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"group": "Text",
+			"description": "A text link under the supporting text, to the page a visitor wants next (the menu, say). Shows once it has a label and a destination."
+		},
+		"link": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Text"
+		},
 		"items": {
 			"type": "list",
 			"label": "Items",
@@ -231,6 +247,7 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"linkLabel",
 		"items.time",
 		"items.title",
 		"items.details",

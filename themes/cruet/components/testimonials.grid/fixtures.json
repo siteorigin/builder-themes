@@ -176,10 +176,10 @@
 			"items": [
 				{
 					"id": "item-1",
-					"quote": "Sample note: the soup was exactly what a cold Tuesday needed.",
-					"name": "Sample guest",
-					"role": "Regular, weekday lunch",
-					"source": "Guest book, sample",
+					"quote": "A guest's note goes here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "Where and when it was given",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -188,9 +188,9 @@
 				},
 				{
 					"id": "item-2",
-					"quote": "Sample note: the table by the window, and a very patient host.",
-					"name": "Sample guest",
-					"role": "Birthday dinner",
+					"quote": "A shorter note goes here.",
+					"name": "Guest name",
+					"role": "Their occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -200,9 +200,9 @@
 				},
 				{
 					"id": "item-3",
-					"quote": "Sample note: pastries still warm at the counter.",
-					"name": "Sample guest",
-					"role": "Counter",
+					"quote": "A longer note from a guest goes here, as they wrote it in the guest book or a message, with their name below it.",
+					"name": "Guest name",
+					"role": "Their role, or the occasion they came for",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -212,9 +212,9 @@
 				},
 				{
 					"id": "item-4",
-					"quote": "Sample note: catering for forty arrived on time and neatly labelled.",
-					"name": "Sample guest",
-					"role": "Office lunch",
+					"quote": "A note of a line or two goes here, in the guest's words.",
+					"name": "Guest name",
+					"role": "Their occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -224,9 +224,9 @@
 				},
 				{
 					"id": "item-5",
-					"quote": "Sample note: we found the truck by following the smell of woodsmoke.",
-					"name": "Sample guest",
-					"role": "Street stop",
+					"quote": "A short note goes here.",
+					"name": "Guest name",
+					"role": "Their role",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -236,9 +236,9 @@
 				},
 				{
 					"id": "item-6",
-					"quote": "Sample note: a quiet corner for a long conversation.",
-					"name": "Sample guest",
-					"role": "Dinner for two",
+					"quote": "A note goes here, quoted exactly as it was written.",
+					"name": "Guest name",
+					"role": "Their occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -248,9 +248,9 @@
 				},
 				{
 					"id": "item-7",
-					"quote": "Sample note: they remembered how I take my coffee.",
-					"name": "Sample guest",
-					"role": "Morning regular",
+					"quote": "A note of middling length goes here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -260,9 +260,9 @@
 				},
 				{
 					"id": "item-8",
-					"quote": "Sample note: the menu was easy to read on my phone in the queue.",
-					"name": "Sample guest",
-					"role": "First visit",
+					"quote": "A last note goes here.",
+					"name": "Guest name",
+					"role": "",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -278,8 +278,8 @@
 			"items": [
 				{
 					"id": "item-1",
-					"quote": "Sample note with a name and nothing else.",
-					"name": "Sample guest",
+					"quote": "A note with a name and nothing else goes here.",
+					"name": "Guest name",
 					"role": "",
 					"source": "",
 					"portrait": {
@@ -290,7 +290,7 @@
 				},
 				{
 					"id": "item-2",
-					"quote": "Sample note with no name at all.",
+					"quote": "A note with no name at all goes here.",
 					"name": "",
 					"role": "",
 					"source": "",
