@@ -1,12 +1,11 @@
 <script>
 	/**
-	 * Broadsheet's product grid, the bookshop's shelf: from desktop, the heading and an italic standfirst stand in a
-	 * narrow start rail, with the Collection filters block in its slot under them (shown only while the grid shows a
-	 * collection), and beside the rail the products of a collection or the ones chosen, a page at a time, as covers at
-	 * 4:5 with the title in the serif under each and the price in small caps beneath, then a button to show more. With
-	 * nothing for the rail the shelf takes the whole measure; on smaller screens the rail stands above it, and so it does on
-	 * a desktop when its heading would run past four lines beside the covers. In cards with
-	 * a button, the buttons of a row line up at its foot. The runtime reads the store and keeps a visitor's sort, filters
+	 * Broadsheet's product grid, the bookshop's shelf, read top to bottom on one start edge at every width: the heading and
+	 * an italic standfirst, then, grouped with the products they sort, the shelves (the store's collections as a row of
+	 * links, the one shown marked) and the Collection filters block in its slot (shown only while the grid shows a
+	 * collection), then the products of a collection or the ones chosen, a page at a time, as covers at 4:5 with the title
+	 * in the serif under each and the price in small caps beneath, then a button to show more (REVIEW.md D59). In cards
+	 * with a button, the buttons of a row line up at its foot. The runtime reads the store and keeps a visitor's sort, filters
 	 * and place in the page's address. While the store is read, or when nothing is found or it cannot be reached, it
 	 * says so, with a button to try again.
 	 *
@@ -22,7 +21,7 @@
 	import { has } from '../runtime/util.js';
 	import ShopCard from '../runtime/ShopCard.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
-	import { productGrid } from '../runtime/shop.svelte.js';
+	import { collectionHref, collectionList, productGrid } from '../runtime/shop.svelte.js';
 	import { fill, visitorText } from '../runtime/visitor-text.js';
 
 	let {
@@ -34,6 +33,7 @@
 		products = [],
 		pageSize = 12,
 		sort = 'featured',
+		showCollections = false,
 		moreLabel = '',
 		showVendor = false,
 		showBadge = true,
@@ -60,49 +60,10 @@
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), or at its level without one. */
 	const cardLevel = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 	const filtered = $derived(!!slot_filters && grid.canSort);
-	const railed = $derived(has(heading) || has(lead) || filtered);
-
-	/**
-	 * A heading that would take more than four lines in the rail stands above the shelf instead, with the filters under
-	 * it, as on a smaller screen; a short one keeps the rail. Measured on the heading itself, beside the covers, when the
-	 * width, the fonts, the heading, the layout or what the rail holds change: a layout that brings the rail back leaves
-	 * the width as it was, so it is measured again once the new tracks are drawn.
-	 */
-	let section = $state();
-	function fitRail() {
-		const body = section?.querySelector('.product-grid__body');
-		const rail = body?.querySelector(':scope > .product-grid__rail');
-		const main = body?.querySelector(':scope > .product-grid__main');
-		const title = rail?.querySelector('.product-grid__heading');
-		if (!body) return;
-		body.removeAttribute('data-stacked');
-		if (!rail || !main || !title) return;
-		const beside = Math.abs(rail.getBoundingClientRect().top - main.getBoundingClientRect().top) < 1;
-		const line = parseFloat(getComputedStyle(title).lineHeight);
-		if (beside && line > 0 && title.getBoundingClientRect().height > 4 * line + 1) body.setAttribute('data-stacked', '');
-	}
-	$effect(() => {
-		if (!section || typeof ResizeObserver === 'undefined') return;
-		let width = -1;
-		const watch = new ResizeObserver(([entry]) => {
-			if (entry.contentRect.width === width) return;
-			width = entry.contentRect.width;
-			fitRail();
-		});
-		watch.observe(section);
-		document.fonts?.ready.then(fitRail);
-		return () => watch.disconnect();
-	});
-	$effect(() => {
-		void heading;
-		void headingLevel;
-		void lead;
-		void so_o?.heading;
-		void variant_layout;
-		void railed;
-		void filtered;
-		tick().then(fitRail);
-	});
+	/** The store's collections, as the shelves over the products: read only when they are shown. */
+	const shelves = collectionList(() => ({ collections: [], count: showCollections ? 12 : 0 }));
+	const shelved = $derived(showCollections && shelves.status === 'ready' && (shelves.value?.length ?? 0) > 0);
+	const controlled = $derived(shelved || filtered);
 
 	let shelf = $state();
 	let moreButton = $state();
@@ -143,25 +104,30 @@
 </script>
 
 <section
-	bind:this={section}
 	class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['product-grid__body', railed && 'product-grid__body--railed']}>
-		{#if railed}
-			<div class="product-grid__rail">
-				{#if has(heading) || has(lead)}
-					<div class="product-grid__intro">
-						{#if has(heading)}
-							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>
-						{/if}
-						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
-					</div>
+	<div class="product-grid__body">
+		{#if has(heading) || has(lead)}
+			<div class="product-grid__intro">
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if filtered}<div class="product-grid__filters">{@render slot_filters()}</div>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="product-grid__main">
+		<div class={['product-grid__main', controlled && 'product-grid__main--controlled']}>
+			{#if shelved}
+				<nav class={['product-grid__shelves', so_o?.shelves]} aria-label={has(heading) ? `${heading}: shelves` : 'Shelves'}>
+					<ul class="product-grid__shelf-list">
+						{#each shelves.value as item (item.id)}
+							{@const current = item.title === grid.title}
+							<li><a class={['so-plain-link', 'product-grid__shelf', current && 'product-grid__shelf--current']} href={collectionHref(item.handle)} aria-current={current ? 'page' : undefined}>{item.title}</a></li>
+						{/each}
+					</ul>
+				</nav>
+			{/if}
+			{#if filtered}<div class="product-grid__filters">{@render slot_filters()}</div>{/if}
 			<ShopNote status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} retryLabel={has(retryLabel) ? retryLabel : ''} />
 			{#if grid.products.length}
 				<ul bind:this={shelf} class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading'}>
@@ -214,58 +180,17 @@
 	}
 
 	/*
-	 * The rail: the heading, the italic standfirst close under it, and the filters, above the shelf on smaller screens
-	 * and in a narrow start column beside it from desktop. With nothing in it, the shelf takes the whole measure.
+	 * One column at every width, on one start edge: the heading and standfirst, then the products `space.2xl` under
+	 * them. The shelves and filters belong to the products they sort, so they stand `space.2xl` under the standfirst and
+	 * the covers `space.lg` under them, nearer than the covers' own rows (REVIEW.md D23, D59).
 	 */
 	.product-grid__body {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl);
 	}
-	.product-grid__rail {
-		display: flex;
-		flex-direction: column;
-		gap: var(--so-space-xl);
+	.product-grid__intro {
 		min-width: 0;
-	}
-	@media (min-width: 1024px) {
-		.product-grid__body:where(.product-grid__body--railed) {
-			grid-template-columns: minmax(0, clamp(18rem, 28%, 22rem)) minmax(0, 1fr);
-			align-items: start;
-		}
-		/*
-		 * Three and four columns need the room: the rail stands beside the shelf only once the measure also fits its covers
-		 * at their least (three of 12rem beside a 20rem rail, four of 10rem beside another) and their gaps; until then
-		 * it stays above it, as on smaller screens, and the shelf takes the measure.
-		 */
-		.product-grid__body:where(.product-grid--layout-default .product-grid__body--railed),
-		.product-grid__body:where(.product-grid--layout-four-columns .product-grid__body--railed) {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: start;
-		}
-		.product-grid__rail:where(.product-grid--layout-default *) {
-			flex: 1 1 20rem;
-		}
-		.product-grid__main:where(.product-grid--layout-default *) {
-			flex: 999 1 calc(3 * 12rem + 2 * var(--so-space-xl));
-			min-width: 0;
-		}
-		.product-grid__rail:where(.product-grid--layout-four-columns *) {
-			flex: 1 1 20rem;
-		}
-		.product-grid__main:where(.product-grid--layout-four-columns *) {
-			flex: 999 1 calc(4 * 10rem + 3 * var(--so-space-xl));
-			min-width: 0;
-		}
-		/*
-		 * A heading that would run past four lines in the rail (marked by the script) sets the heading, the standfirst and
-		 * the filters above the shelf together, space.2xl between them and the covers as on smaller screens.
-		 */
-		.product-grid__body:where(:global([data-stacked])) {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr);
-		}
 	}
 	.product-grid__heading {
 		max-width: calc(var(--so-container-reading) * 1.2);
@@ -277,7 +202,7 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
-	/* The standfirst on the reading measure, or its rail, and no narrower cap of its own (REVIEW.md D4); `space.md` under
+	/* The standfirst on the reading measure, and no narrower cap of its own (REVIEW.md D4); `space.md` under
 	   its heading, so the opening's gaps open up going down (D19); in the ground's primary ink, which it inherits
 	   (`color.text` on paper and the soft ground, `color.on-inverse` on the dark one), since the reader reads it as a
 	   sentence, not small print (D8). */
@@ -300,6 +225,47 @@
 		align-items: start;
 		gap: var(--so-space-xl);
 		min-width: 0;
+	}
+	.product-grid__main:where(.product-grid__main--controlled) {
+		gap: var(--so-space-lg);
+	}
+	.product-grid__filters {
+		align-self: stretch;
+	}
+
+	/* The shelves: the store's collections as one row of tracked capitals in the label face, the one shown in the
+	   masthead red and marked as the current page, as a section's index names its parts (REVIEW.md D59). */
+	.product-grid__shelf-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-xs) var(--so-space-xl);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.product-grid__shelf {
+		display: inline-block;
+		padding-block: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: inherit;
+	}
+	.product-grid__shelf:where(.product-grid__shelf--current) {
+		color: var(--so-color-brand);
+	}
+	:where(.product-grid--tone-inverse) .product-grid__shelf--current {
+		color: var(--so-color-accent);
+	}
+	@media (hover: hover) {
+		.product-grid__shelf:where(:hover) {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.3em;
+		}
 	}
 
 	/* The shelf: two covers across on a phone, three from tablet, the layout's count from desktop. Space parts them. */

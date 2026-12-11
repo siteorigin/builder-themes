@@ -283,11 +283,17 @@ describe("Broadsheet's content", () => {
     institute: { routes: ['/', '/people/', '/data/', '/contact/', '/search/'], collection: 'reports', route: '/reports/', entries: 4, menu: ['Reports', 'People', 'Contact'] }
   } as const;
 
-  it('starts new projects from the Review kit and new blogs on the article layout, with no motion and no sample pictures', () => {
+  it('starts new projects from the Review kit and new blogs on the article layout, with no motion, and sample pictures only for its sample shop', () => {
     expect(BROADSHEET_PACK.defaults).toEqual({ siteKit: 'review', entryLayout: 'article', motion: { entrance: 'none', speed: 'standard' } });
     expect(pack(THEME).switchFamily).toBe('broadsheet');
     expect(BROADSHEET_PACK.siteKits!.map((k) => k.id)).toEqual(['review', 'newsletter', 'institute']);
-    expect(BROADSHEET_PACK.media ?? []).toEqual([]);
+    // The only pictures it ships are the sample shop's drawn products (REVIEW.md D59), and nothing else names them.
+    const shop = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'review')!.shopSamples!;
+    const named = (shop.products ?? []).flatMap((p) => (p.images ?? []).map((i) => ('assetId' in i ? i.assetId : '')));
+    expect((BROADSHEET_PACK.media ?? []).map((m) => `@media:${m.id}`).sort()).toEqual([...new Set(named)].sort());
+    const { shopSamples: _shop, ...rest } = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'review')!;
+    const elsewhere = JSON.stringify([rest, BROADSHEET_PACK.siteKits!.filter((k) => k.id !== 'review'), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
+    expect(elsewhere).not.toContain('@media:');
     expect(startersFor(THEME)[0]).toMatchObject({ id: 'review', kit: true });
     expect(BROADSHEET_PACK.collectionLayouts!.map((l) => [l.id, l.target])).toEqual([['article', 'entry'], ['essay', 'entry'], ['index', 'archive']]);
   });
@@ -823,6 +829,28 @@ describe("Broadsheet's post cards", () => {
   it('keep the repeated department in the muted ink, never the red (REVIEW.md D32, D58)', () => {
     expect(style).toMatch(/\.posts__kicker \{[^}]*color: var\(--so-color-muted\);/);
     expect(style).not.toMatch(/\.posts__category[^{]*\{[^}]*--so-color-brand\)/);
+  });
+});
+
+describe("Broadsheet's shop lists", () => {
+  const read = (id: string, file: string) => readFileSync(`themes/broadsheet/components/${id}/${file}`, 'utf8').split('<style>') as [string, string];
+  it('set their heading above the entries at every width, never in a column beside them (REVIEW.md D59)', () => {
+    for (const [id, file, block] of [['shop.product-grid', 'ShopProductGrid.svelte', 'product-grid'], ['shop.collection-grid', 'ShopCollectionGrid.svelte', 'collection-grid']] as const) {
+      const [markup, style] = read(id, file);
+      expect(markup, id).not.toMatch(/railed|fitRail|data-stacked/);
+      expect(style, id).not.toMatch(new RegExp(`\\.${block}__(rail|intro)[^{]*\\{[^}]*flex: 1 1`));
+    }
+  });
+  it('group the shelves with the products they sort: further from the standfirst than from the covers (REVIEW.md D59)', () => {
+    const [markup, style] = read('shop.product-grid', 'ShopProductGrid.svelte');
+    const at = (needle: string) => markup.indexOf(needle);
+    // The shelves open the products' own block, after the heading's.
+    expect(at('"product-grid__intro"')).toBeGreaterThan(-1);
+    expect(at('"product-grid__intro"')).toBeLessThan(at("'product-grid__main'"));
+    expect(at("'product-grid__main'")).toBeLessThan(at("'product-grid__shelves'"));
+    expect(at("'product-grid__shelves'")).toBeLessThan(at("'product-grid__grid'"));
+    expect(style).toMatch(/\.product-grid__body \{[^}]*gap: var\(--so-space-2xl\);/);
+    expect(style).toMatch(/\.product-grid__main:where\(\.product-grid__main--controlled\) \{[^}]*gap: var\(--so-space-lg\);/);
   });
 });
 

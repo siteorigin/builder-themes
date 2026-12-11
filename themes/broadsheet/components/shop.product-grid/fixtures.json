@@ -1,4 +1,12 @@
 {
+	"shop": {
+		"props": {
+			"heading": "Shop",
+			"headingLevel": "h1",
+			"lead": "Back issues, a year in print, and the tote.",
+			"showCollections": true
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "Every back issue we still have, from the first winter number to the one that came out last month",

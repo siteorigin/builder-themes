@@ -21,6 +21,20 @@ const SUBSCRIBE = { label: 'Subscribe from $6 a month', link: pageLink('subscrib
 /** Where a subscription is taken: the address the footer gives for subscriptions. */
 const SUBSCRIPTIONS_DESK: LinkValue = { type: 'email', target: 'subscriptions@example.com' };
 
+/** A back issue in the sample shop: a paperback at the cover price, posted with the country's postage included. */
+/** One of the theme's drawn product pictures (media/index.ts), for a product in the sample shop. */
+const cover = (id: string, alt: string) => [{ assetId: `@media:${id}`, alt }];
+
+const backIssue = (handle: string, title: string, description: string, picture: string, alt: string) => ({
+  handle,
+  title,
+  description,
+  images: cover(picture, alt),
+  vendor: '{siteName}',
+  price: '22.00',
+  currencyCode: 'USD'
+});
+
 /** A line of an issue's contents: the piece's title, a comma, and its writer in italics. */
 const piece = (title: string, writer: string) => [{ text: `${title}, ` }, { text: writer, em: true }];
 
@@ -301,7 +315,52 @@ export const REVIEW_KIT: SiteKit = siteKit(
           }
         ]
       }
-    ]
+    ],
+    // The shop the editor shows until the author connects a store (REVIEW.md D59): the back issues, the two ways to
+    // take a year in print, and the tote, at the Subscribe page's rates, each with its drawn picture (media/index.ts).
+    shopSamples: {
+      products: [
+        backIssue('issue-14-crossings', 'Issue 14: Crossings', 'Winter 2026. The people who keep a city’s meeting places working: the night crew on the Orchard Street bridge, the keeper of the Mill Cut, and four branch libraries that stay open until ten.', 'issue-14', 'The cover of Issue 14, Crossings'),
+        backIssue('issue-13-departures', 'Issue 13: Departures', 'Autumn 2026. Stations, ferry piers and the last bus out: what a city looks like from the places people leave it.', 'issue-13', 'The cover of Issue 13, Departures'),
+        backIssue('issue-12-common-ground', 'Issue 12: Common ground', 'Summer 2026. Allotments, parks and the squares no one owns, and the people who argue over them.', 'issue-12', 'The cover of Issue 12, Common ground'),
+        {
+          handle: 'a-year-in-print',
+          title: 'A year in print',
+          description: 'Four sewn paperbacks, posted in the first week of each season, with every issue online. Postage abroad is $24 a year more.',
+          images: cover('year-in-print', 'Four issues of the quarterly fanned out'),
+          vendor: '{siteName}',
+          price: '80.00',
+          currencyCode: 'USD',
+          options: [{ name: 'First issue', values: ['Issue 15, Spring 2027', 'Issue 14, Winter 2026'] }]
+        },
+        {
+          handle: 'a-year-as-a-gift',
+          title: 'A year as a gift',
+          description: 'A year of the quarterly for someone else, starting with the issue you choose, and a card with your name in the first parcel.',
+          images: cover('gift', 'An issue with a gift card tucked against it'),
+          vendor: '{siteName}',
+          price: '80.00',
+          currencyCode: 'USD',
+          options: [{ name: 'First issue', values: ['Issue 15, Spring 2027', 'Issue 14, Winter 2026'] }]
+        },
+        {
+          handle: 'the-review-tote',
+          title: 'The Review tote',
+          description: 'Heavy canvas, sewn two streets from the office, wide enough for an issue and a week’s shopping.',
+          images: cover('tote', 'A natural canvas tote printed with the magazine’s name'),
+          vendor: '{siteName}',
+          price: '18.00',
+          currencyCode: 'USD',
+          options: [{ name: 'Colour', values: ['Natural', 'Black'] }]
+        }
+      ],
+      collections: [
+        { handle: 'all', title: 'All', description: 'Everything in the shop.', products: ['issue-14-crossings', 'issue-13-departures', 'issue-12-common-ground', 'a-year-in-print', 'a-year-as-a-gift', 'the-review-tote'] },
+        { handle: 'back-issues', title: 'Back issues', description: 'Every issue we still have in print, the newest first.', products: ['issue-14-crossings', 'issue-13-departures', 'issue-12-common-ground'] },
+        { handle: 'subscriptions', title: 'Subscriptions', description: 'A year of the quarterly in print, for you or for someone else.', products: ['a-year-in-print', 'a-year-as-a-gift'] },
+        { handle: 'things-we-make', title: 'Things we make', description: 'What we make besides the magazine.', products: ['the-review-tote'] }
+      ]
+    }
   },
   {
     header: (b) => [

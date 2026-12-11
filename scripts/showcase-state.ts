@@ -52,7 +52,10 @@ export const PAGES: Array<{ title: string; route: string; match: (id: string) =>
   // The writing, newest first: the page's name and one list of pieces, as an editorial index has it. The lead story,
   // the issue archive and the search are other jobs: they go to More, so the menu stays on one line.
   { title: 'Blog', route: '/blog/', match: (id) => id === 'blog.posts', opening: 'blog' },
-  { title: 'Shop', route: '/shop/', match: (id) => id.startsWith('shop.') },
+  // The shop: one product grid, its first fixture naming the page, its shelves as links and everything in it, as an
+  // editorial shop has it. The departments as plates, a product's own section and its blocks, a featured card and the
+  // search are other jobs: they go to More.
+  { title: 'Shop', route: '/shop/', match: (id) => id === 'shop.product-grid' },
   { title: 'Blocks', route: '/blocks/', match: (id) => id.startsWith('block.') },
   { title: 'More', route: '/more/', match: () => true }
 ];
@@ -119,17 +122,21 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     const pack = packOf(id);
     provisionalSamples(state, pack, (pack.media ?? []).map((m) => m.id));
   }
-  // The theme's writing: its default site kit's collections and their entries, so a list of posts lists real ones and
-  // links to their pages. A kit with none (or a theme with no kit) leaves the site with none, as before.
+  // The theme's writing and its shop: its default site kit's collections and their entries, so a list of posts lists
+  // real ones and links to their pages, and the kit's sample shop, which the showcase is generated to show. A kit with
+  // neither (or a theme with no kit) leaves the site with none, as before.
   const kitId = sitePack.defaults?.siteKit ?? sitePack.siteKits?.[0]?.id;
-  if (kitId && sitePack.siteKits?.find((k) => k.id === kitId)?.collections?.length) {
-    const made = createStarterState(kitId as StarterId, state.site.name, false, site);
+  const kit = sitePack.siteKits?.find((k) => k.id === kitId);
+  if (kitId && (kit?.collections?.length || kit?.shopSamples)) {
+    // With its sample pictures, so the shop's products keep theirs: the site above already has every one of them.
+    const made = createStarterState(kitId as StarterId, state.site.name, true, site);
     for (const [id, def] of Object.entries(made.components)) {
       if (state.components[id]) continue;
       state.components[id] = def;
       state.themeLock.components[id] = made.themeLock.components[id];
     }
     state.collections = made.collections;
+    if (made.site.shopSamples !== undefined) state.site.shopSamples = made.site.shopSamples;
   }
   const place = (componentId: string, packId = site, given?: Fixture) => {
     const def = state.components[installComponent(state, componentId, packId)];

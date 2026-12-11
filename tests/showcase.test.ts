@@ -70,6 +70,8 @@ describe('the showcase', () => {
       'Pricing /pricing/', 'Contact /contact/', 'Blog /blog/', 'Shop /shop/', 'Blocks /blocks/', 'More /more/'
     ]);
     expect(sections(state, '/blog/')).toEqual(['foundation/blog.posts']);
+    // Shop: one product grid, which names the page and sorts its shelves; the departments as plates go to More.
+    expect(sections(state, '/shop/')).toEqual(['foundation/shop.product-grid']);
     expect(sections(state, '/')).toEqual(HOME.map((id) => `foundation/${id}`));
     expect(sections(state, '/heroes/')).toEqual(['hero.centered', 'hero.split', 'hero.screenshot', 'intro.page'].map((id) => `foundation/${id}`));
     // Every section the theme ships is on one of its pages.

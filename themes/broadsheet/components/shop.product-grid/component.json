@@ -2,7 +2,7 @@
 	"componentId": "shop.product-grid",
 	"contractVersion": 1,
 	"name": "Product grid",
-	"description": "Products from your Shopify store as cards: a collection, or ones you choose. Visitors can show more, and sort and filter a collection with the Collection filters block. On a collection’s own page it shows that collection.",
+	"description": "Products from your Shopify store as cards: a collection, or ones you choose, with a row of links to the store's collections over them if you like. Visitors can show more, and sort and filter a collection with the Collection filters block. On a collection’s own page it shows that collection.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -147,6 +147,13 @@
 			"group": "Products",
 			"description": "The order visitors see first, for a collection."
 		},
+		"showCollections": {
+			"type": "boolean",
+			"label": "Show the shop's collections",
+			"default": false,
+			"group": "Products",
+			"description": "A row of links to your store's collections over the products, the one shown marked."
+		},
 		"moreLabel": {
 			"type": "string",
 			"label": "Show more label",
@@ -233,6 +240,14 @@
 		"lead": {
 			"nodeId": "lead",
 			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"shelves": {
+			"nodeId": "shelves",
+			"label": "Collections",
 			"styleControls": [
 				"textStyle",
 				"color"

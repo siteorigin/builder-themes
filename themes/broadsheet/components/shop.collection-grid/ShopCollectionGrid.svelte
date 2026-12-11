@@ -5,12 +5,11 @@
 	 * square-cornered plate at 3:2, its number in small caps in the masthead red, and its title in the serif, the whole
 	 * entry one link to its page, named by its title. When none of them has a picture, each initial stands in a small
 	 * square beside its number and title instead of an empty plate. On a phone the entries read as a contents list, the plate small at
-	 * the start of each row; from tablet they stand as plates in columns, parted by space. On a desktop the heading and
-	 * standfirst keep to a narrow rail at the start, as a section's front page does, and the plates fill the wide track
-	 * beside it once the measure fits them (four columns keep the head above, for room); with no heading or standfirst the plates take the measure. While the store is read, or when nothing is found or it cannot be
+	 * the start of each row; from tablet they stand as plates in columns, parted by space. The heading and standfirst
+	 * stand above the entries at every width, on their start edge, never in a column of their own beside them (REVIEW.md
+	 * D59). While the store is read, or when nothing is found or it cannot be
 	 * reached, it says so, with a button to try again.
 	 */
-	import { tick } from 'svelte';
 	import { has } from '../runtime/util.js';
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { collectionHref, collectionList, picture } from '../runtime/shop.svelte.js';
@@ -42,49 +41,10 @@
 	/** No entry has a picture: the plates give way to a small square for each initial. */
 	const bare = $derived(found.length > 0 && found.every((item) => !picture(item.image, SIZES)));
 
-	/**
-	 * A heading that would take more than four lines in the rail stands above the plates instead, as on a smaller
-	 * screen; a short one keeps the rail. Measured on the head itself, beside the plates, when the width, the fonts, the
-	 * heading or the layout change: a layout that brings the rail back leaves the width as it was, so it is measured
-	 * again once the new tracks are drawn.
-	 */
-	let section = $state();
-	function fitRail() {
-		const intro = section?.querySelector('.collection-grid__intro');
-		const body = section?.querySelector('.collection-grid__body');
-		const title = intro?.querySelector('.collection-grid__heading');
-		if (!intro || !body) return;
-		intro.removeAttribute('data-stacked');
-		if (!title || !section.classList.contains('collection-grid--railed')) return;
-		const beside = Math.abs(intro.getBoundingClientRect().top - body.getBoundingClientRect().top) < 1;
-		const line = parseFloat(getComputedStyle(title).lineHeight);
-		if (beside && line > 0 && title.getBoundingClientRect().height > 4 * line + 1) intro.setAttribute('data-stacked', '');
-	}
-	$effect(() => {
-		if (!section || typeof ResizeObserver === 'undefined') return;
-		let width = -1;
-		const watch = new ResizeObserver(([entry]) => {
-			if (entry.contentRect.width === width) return;
-			width = entry.contentRect.width;
-			fitRail();
-		});
-		watch.observe(section);
-		document.fonts?.ready.then(fitRail);
-		return () => watch.disconnect();
-	});
-	$effect(() => {
-		void heading;
-		void headingLevel;
-		void lead;
-		void so_o?.heading;
-		void variant_layout;
-		tick().then(fitRail);
-	});
 </script>
 
 <section
-	bind:this={section}
-	class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, bare && 'collection-grid--bare', (has(heading) || has(lead)) && variant_layout !== 'four-columns' && 'collection-grid--railed', so_o?.root, className]}
+	class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, bare && 'collection-grid--bare', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if has(heading) || has(lead)}
@@ -209,30 +169,6 @@
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 	}
-	/*
-	 * The head in a start rail beside the plates, the most space of the section between, only once the measure fits the
-	 * rail, that gutter and three plates of at least 14rem with a large space between; until then the head stays above
-	 * them, the same space under it.
-	 */
-	.collection-grid--railed {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: start;
-		gap: var(--so-space-2xl);
-	}
-	.collection-grid__intro:where(.collection-grid--railed *) {
-		flex: 1 1 18rem;
-		margin-block-end: 0;
-	}
-	.collection-grid__body:where(.collection-grid--railed *) {
-		flex: 999 1 calc(3 * 14rem + 2 * var(--so-space-lg));
-		min-width: 0;
-	}
-	/* A heading that would run past four lines in the rail (marked by the script) keeps the head above the plates. */
-	.collection-grid__intro:where([data-stacked]) {
-		flex-basis: 100%;
-	}
-
 	/*
 	 * When no entry has a picture, no row keeps an empty plate: each initial stands in a small square beside its number
 	 * and title, at every width and in every column, the row still one link at least 44px tall.

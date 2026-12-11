@@ -1,4 +1,21 @@
-/** Broadsheet's sample media: none yet (docs/CONTENT.md). */
+/**
+ * Broadsheet's sample pictures: drawn product pictures for its sample shop (covers of a made-up quarterly, a gift card
+ * and a tote, set in the theme's own faces), in the public domain (see NOTICE.md). The review kit's shop names them as
+ * `@media:<id>`; the build makes each into `media/<id>.webp`. No other picture ships (BRIEF.md, Imagery).
+ */
+import { fileURLToPath } from 'node:url';
 import type { PackMediaSource } from '@catalogue/pack';
 
-export const BROADSHEET_MEDIA: PackMediaSource[] = [];
+/** Public domain (NOTICE.md): the only licence the Builder accepts for a first-party theme's sample picture. */
+const LICENSE = 'CC0-1.0';
+
+const picture = (id: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.jpg`, import.meta.url)), name, alt, license: LICENSE });
+
+export const BROADSHEET_MEDIA: PackMediaSource[] = [
+  picture('issue-14', 'Issue 14 cover', 'The cover of Issue 14, Crossings: a white bridge drawn on red'),
+  picture('issue-13', 'Issue 13 cover', 'The cover of Issue 13, Departures: railway sleepers drawn on dark green'),
+  picture('issue-12', 'Issue 12 cover', 'The cover of Issue 12, Common ground: a grid of garden plots on ochre'),
+  picture('year-in-print', 'A year in print', 'Four issues fanned out, the newest, Thresholds, on top'),
+  picture('gift', 'A year as a gift', 'The Crossings issue with a gift card tucked against it'),
+  picture('tote', 'The tote', 'A natural canvas tote printed with the words The Review')
+];
