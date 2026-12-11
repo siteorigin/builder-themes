@@ -1,0 +1,985 @@
+{
+	"with-pictures": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "In person",
+					"icon": "",
+					"heading": "What tab 1 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "Book in person",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					},
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "By video",
+					"icon": "",
+					"heading": "What tab 2 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "Book by video",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					},
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "In a group",
+					"icon": "",
+					"heading": "What tab 3 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					}
+				}
+			]
+		}
+	},
+	"no-pictures": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "In person",
+					"icon": "",
+					"heading": "What tab 1 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "By video",
+					"icon": "",
+					"heading": "What tab 2 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "In a group",
+					"icon": "",
+					"heading": "What tab 3 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"mixed": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Tab 1",
+					"icon": "",
+					"heading": "What tab 1 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Tab 2",
+					"icon": "",
+					"heading": "What tab 2 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tab 3",
+					"icon": "",
+					"heading": "What tab 3 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				}
+			]
+		}
+	},
+	"with-icons": {
+		"props": {
+			"tabIcons": true,
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "In person",
+					"icon": "users",
+					"heading": "What tab 1 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "By video",
+					"icon": "video",
+					"heading": "What tab 2 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "In a group",
+					"icon": "calendar",
+					"heading": "What tab 3 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"two-tabs": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Tab 1",
+					"icon": "",
+					"heading": "What tab 1 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Tab 2",
+					"icon": "",
+					"heading": "What tab 2 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				}
+			]
+		}
+	},
+	"six-tabs": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "A tab with a longer label 1",
+					"icon": "",
+					"heading": "What tab 1 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "A tab with a longer label 2",
+					"icon": "",
+					"heading": "What tab 2 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "A tab with a longer label 3",
+					"icon": "",
+					"heading": "What tab 3 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "A tab with a longer label 4",
+					"icon": "",
+					"heading": "What tab 4 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "A tab with a longer label 5",
+					"icon": "",
+					"heading": "What tab 5 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "A tab with a longer label 6",
+					"icon": "",
+					"heading": "What tab 6 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "A very long label for the first tab",
+					"icon": "",
+					"heading": "A comprehensive first assessment with a full history, movement testing and a written plan",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer passage that runs to several sentences, to show how a panel holds more text than its defaults give. Long words such as physiotherapeutic wrap."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph follows it."
+								}
+							]
+						}
+					],
+					"actionLabel": "Book an assessment with the practice",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					},
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Tab 2",
+					"icon": "",
+					"heading": "What tab 2 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"on-soft-ground": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Tab 1",
+					"icon": "",
+					"heading": "What tab 1 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Tab 2",
+					"icon": "",
+					"heading": "What tab 2 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				}
+			]
+		}
+	},
+	"on-dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Tab 1",
+					"icon": "",
+					"heading": "What tab 1 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Tab 2",
+					"icon": "",
+					"heading": "What tab 2 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "طرق العمل معنا",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "حضوريًا",
+					"icon": "",
+					"heading": "في العيادة",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "جلسات فردية في غرفة هادئة."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "عبر الفيديو",
+					"icon": "",
+					"heading": "من منزلك",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "جلسات متابعة بالفيديو."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"tabs": []
+		}
+	}
+}

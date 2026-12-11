@@ -1,0 +1,277 @@
+{
+	"with-picture": {
+		"props": {
+			"eyebrow": "About the practice",
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Appointments are one-to-one, never rushed"
+				},
+				{
+					"id": "item-2",
+					"text": "Step-free access and a quiet waiting area"
+				},
+				{
+					"id": "item-3",
+					"text": "Plain-spoken explanations, in writing if you like"
+				}
+			],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"linkLabel": "Meet the team",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/team"
+			}
+		}
+	},
+	"picture-after": {
+		"variants": {
+			"layout": "media-end"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:physio-treatment",
+				"alt": "A physiotherapist gently supporting a patient’s elbow"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Appointments are one-to-one, never rushed"
+				},
+				{
+					"id": "item-2",
+					"text": "Step-free access and a quiet waiting area"
+				},
+				{
+					"id": "item-3",
+					"text": "Plain-spoken explanations, in writing if you like"
+				}
+			],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		}
+	},
+	"no-picture": {
+		"props": {
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Appointments are one-to-one, never rushed"
+				},
+				{
+					"id": "item-2",
+					"text": "Step-free access and a quiet waiting area"
+				},
+				{
+					"id": "item-3",
+					"text": "Plain-spoken explanations, in writing if you like"
+				}
+			],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		}
+	},
+	"text-only-no-points": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"points": []
+		}
+	},
+	"picture-no-points": {
+		"props": {
+			"image": {
+				"assetId": "@media:physio-reception",
+				"alt": "A bright, quiet reception area"
+			},
+			"points": [],
+			"linkLabel": "Meet the team",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/team"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient"
+			},
+			"heading": "A practice that takes its time, listens carefully and explains everything in plain words before it begins",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to several sentences, to show how the section holds more text than its defaults give. Long words such as physiotherapeutic and figures such as 1,250 all wrap as they should."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A second paragraph follows, a little shorter than the first, so that the rhythm of the column can be seen."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "And a third, to see how three paragraphs sit beside a 3:2 picture on a wide screen."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "A very long point that runs on for a good while to show how a check mark stays level with the first line when the text wraps over two or even three lines on a phone"
+				},
+				{
+					"id": "item-2",
+					"text": "Short point"
+				}
+			],
+			"actionLabel": "Book an appointment with the practice",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"linkLabel": "Read more about how we work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/about"
+			}
+		}
+	},
+	"on-soft-ground": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Appointments are one-to-one, never rushed"
+				},
+				{
+					"id": "item-2",
+					"text": "Step-free access and a quiet waiting area"
+				},
+				{
+					"id": "item-3",
+					"text": "Plain-spoken explanations, in writing if you like"
+				}
+			],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		}
+	},
+	"on-dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Appointments are one-to-one, never rushed"
+				},
+				{
+					"id": "item-2",
+					"text": "Step-free access and a quiet waiting area"
+				},
+				{
+					"id": "item-3",
+					"text": "Plain-spoken explanations, in writing if you like"
+				}
+			],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"linkLabel": "Meet the team",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/team"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "عيادة تأخذ وقتها",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نحن عيادة صغيرة ونبقي المواعيد غير مستعجلة ليكون هناك مجال للاستماع."
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "مواعيد فردية دون استعجال"
+				},
+				{
+					"id": "item-2",
+					"text": "مدخل دون درج"
+				}
+			],
+			"actionLabel": "احجز موعدًا",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"body": [],
+			"points": [],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	}
+}

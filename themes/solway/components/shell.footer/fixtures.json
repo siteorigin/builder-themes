@@ -1,0 +1,836 @@
+{
+	"full": {
+		"props": {
+			"links": [
+				{
+					"id": "l0",
+					"label": "Counselling",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/counselling"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l1",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "What to expect",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/expect"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l4",
+					"label": "Frequently asked questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/faq"
+					},
+					"column": "2"
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			],
+			"hours": [
+				{
+					"id": "h1",
+					"days": "Monday to Friday",
+					"times": "9am to 6pm"
+				},
+				{
+					"id": "h2",
+					"days": "Saturday",
+					"times": "By appointment"
+				},
+				{
+					"id": "h3",
+					"days": "Sunday",
+					"times": "Closed"
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Willow Counselling on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ig"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Willow Counselling on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fb"
+					}
+				}
+			],
+			"linksHeading": "The practice",
+			"links2Heading": "Good to know"
+		}
+	},
+	"light": {
+		"props": {
+			"links": [
+				{
+					"id": "l0",
+					"label": "Counselling",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/counselling"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l1",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "What to expect",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/expect"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l4",
+					"label": "Frequently asked questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/faq"
+					},
+					"column": "2"
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			],
+			"hours": [
+				{
+					"id": "h1",
+					"days": "Monday to Friday",
+					"times": "9am to 6pm"
+				},
+				{
+					"id": "h2",
+					"days": "Saturday",
+					"times": "By appointment"
+				},
+				{
+					"id": "h3",
+					"days": "Sunday",
+					"times": "Closed"
+				}
+			],
+			"linksHeading": "The practice",
+			"links2Heading": "Good to know"
+		},
+		"variants": {
+			"tone": "light"
+		}
+	},
+	"dark": {
+		"props": {
+			"links": [
+				{
+					"id": "l0",
+					"label": "Counselling",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/counselling"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l1",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "What to expect",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/expect"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l4",
+					"label": "Frequently asked questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/faq"
+					},
+					"column": "2"
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			],
+			"hours": [
+				{
+					"id": "h1",
+					"days": "Monday to Friday",
+					"times": "9am to 6pm"
+				},
+				{
+					"id": "h2",
+					"days": "Saturday",
+					"times": "By appointment"
+				},
+				{
+					"id": "h3",
+					"days": "Sunday",
+					"times": "Closed"
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Willow Counselling on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ig"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Willow Counselling on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fb"
+					}
+				}
+			],
+			"linksHeading": "The practice",
+			"links2Heading": "Good to know"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"one-row": {
+		"props": {
+			"links": [
+				{
+					"id": "l0",
+					"label": "Counselling",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/counselling"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l1",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "What to expect",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/expect"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l4",
+					"label": "Frequently asked questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/faq"
+					},
+					"column": "2"
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "minimal"
+		}
+	},
+	"current-page": {
+		"props": {
+			"links": [
+				{
+					"id": "l0",
+					"label": "Counselling",
+					"link": {
+						"type": "page",
+						"target": "/counselling"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l1",
+					"label": "Fees",
+					"link": {
+						"type": "page",
+						"target": "/fees"
+					},
+					"column": "1"
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			]
+		}
+	},
+	"no-hours": {
+		"props": {
+			"links": [
+				{
+					"id": "l0",
+					"label": "Counselling",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/counselling"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l1",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "What to expect",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/expect"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l4",
+					"label": "Frequently asked questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/faq"
+					},
+					"column": "2"
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			],
+			"hours": []
+		}
+	},
+	"sparse": {
+		"props": {
+			"links": [],
+			"hours": [],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "0117 496 0123",
+					"link": {
+						"type": "tel",
+						"target": "0117 496 0123"
+					}
+				}
+			],
+			"tagline": ""
+		}
+	},
+	"name-only": {
+		"props": {
+			"links": [],
+			"hours": [],
+			"contact": [],
+			"tagline": "",
+			"legal": []
+		}
+	},
+	"unlinked-policy": {
+		"props": {
+			"links": [
+				{
+					"id": "l0",
+					"label": "Counselling",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/counselling"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l1",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "What to expect",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/expect"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l4",
+					"label": "Frequently asked questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/faq"
+					},
+					"column": "2"
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"hours": [
+				{
+					"id": "h1",
+					"days": "Monday to Friday",
+					"times": "9am to 6pm"
+				},
+				{
+					"id": "h2",
+					"days": "Saturday",
+					"times": "By appointment"
+				},
+				{
+					"id": "h3",
+					"days": "Sunday",
+					"times": "Closed"
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"siteName": "Redland Counselling and Psychotherapy Practice",
+			"tagline": "A longer line that runs to a couple of sentences, to show how the footer holds more text than its defaults give. Counselling for adults, couples and young people, in person and online.",
+			"links": [
+				{
+					"id": "l0",
+					"label": "Counselling",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/counselling"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l1",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "What to expect",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/expect"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l4",
+					"label": "Frequently asked questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/faq"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l0",
+					"label": "Safeguarding and complaints procedure",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/safeguarding-and-complaints-procedure"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l1",
+					"label": "Accessibility statement and how to get in touch about it",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility-statement-and-how-to-get-in-touch-about-it"
+					},
+					"column": "1"
+				}
+			],
+			"linksHeading": "The practice and how it works",
+			"contact": [
+				{
+					"id": "c1",
+					"label": "Flat 2, The Old Schoolhouse, 14 Redland Green Road, Redland\nBristol BS6 7HE",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"label": "0117 496 0123",
+					"link": {
+						"type": "tel",
+						"target": "0117 496 0123"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "enquiries@redlandcounsellingandpsychotherapy.example",
+					"link": {
+						"type": "email",
+						"target": "enquiries@redlandcounsellingandpsychotherapy.example"
+					}
+				}
+			],
+			"hours": [
+				{
+					"id": "h1",
+					"days": "Monday to Friday",
+					"times": "9am to 6pm"
+				},
+				{
+					"id": "h2",
+					"days": "Saturday",
+					"times": "By appointment"
+				},
+				{
+					"id": "h3",
+					"days": "Sunday",
+					"times": "Closed"
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			],
+			"copyright": "© 2026 Redland Counselling and Psychotherapy Practice Ltd. Registered in England and Wales."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"siteName": "عيادة ويلو",
+			"tagline": "استشارات نفسية للبالغين في بريستول.",
+			"links": [
+				{
+					"id": "l0",
+					"label": "الخدمات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/الخدمات"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l1",
+					"label": "الرسوم",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/الرسوم"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "من نحن",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/من-نحن"
+					},
+					"column": "1"
+				}
+			],
+			"linksHeading": "العيادة",
+			"legal": [
+				{
+					"id": "p1",
+					"label": "الخصوصية",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "14 شارع ريدلاند",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"label": "0117 496 0123",
+					"link": {
+						"type": "tel",
+						"target": "0117 496 0123"
+					}
+				}
+			],
+			"hoursHeading": "ساعات العمل",
+			"hours": [
+				{
+					"id": "h1",
+					"days": "من الاثنين إلى الجمعة",
+					"times": "9 ص - 6 م"
+				}
+			],
+			"copyright": "© 2026 عيادة ويلو"
+		}
+	},
+	"empty": {
+		"props": {
+			"siteName": "",
+			"tagline": "",
+			"links": [],
+			"contact": [],
+			"hours": [],
+			"legal": [],
+			"social": [],
+			"copyright": ""
+		}
+	}
+}

@@ -1,0 +1,652 @@
+{
+	"with-pictures": {
+		"props": {
+			"eyebrow": "Services",
+			"featured": {
+				"title": "A first appointment, unhurried",
+				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+				"image": {
+					"assetId": "@media:physio-hero",
+					"alt": "A physiotherapist talking with a patient"
+				},
+				"linkLabel": "What to expect",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/service"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Service 1",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist with a patient"
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Service 2",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient exercising"
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Service 3",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Service 4",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"featured-last": {
+		"variants": {
+			"layout": "featured-end"
+		},
+		"props": {
+			"featured": {
+				"title": "A first appointment, unhurried",
+				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+				"image": {
+					"assetId": "@media:physio-hero",
+					"alt": "A physiotherapist talking with a patient"
+				},
+				"linkLabel": "What to expect",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/service"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Service 1",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Service 2",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Service 3",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Service 4",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"no-featured-picture": {
+		"props": {
+			"featured": {
+				"title": "A first appointment, unhurried",
+				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "What to expect",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/service"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Service 1",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Service 2",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Service 3",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"rows-only": {
+		"props": {
+			"featured": {
+				"title": "",
+				"description": "",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Service 1",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Service 2",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Service 3",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"featured": {
+				"title": "A first appointment, unhurried",
+				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+				"image": {
+					"assetId": "@media:physio-hero",
+					"alt": "A physiotherapist talking with a patient"
+				},
+				"linkLabel": "What to expect",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/service"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Service 1",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Service 2",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Service 3",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Service 4",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Service 5",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Service 6",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Service 7",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "Service 8",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"featured": {
+				"title": "A comprehensive first appointment with assessment and personalised planning for adults at every stage of life",
+				"description": "A longer passage that runs to several sentences, to show how the featured panel holds more text than its defaults give. Long words such as physiotherapeutic and figures such as 1,250 all wrap.",
+				"image": {
+					"assetId": "@media:physio-hero",
+					"alt": "A physiotherapist talking with a patient"
+				},
+				"linkLabel": "What to expect",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/service"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A comprehensive musculoskeletal assessment and rehabilitation planning appointment",
+					"description": "A longer passage that runs to three or four sentences, to show how a row holds more text than its defaults give, and that nothing is clipped.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist with a patient"
+					},
+					"linkLabel": "Read the full description of this appointment",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Service 2",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"on-soft-ground": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"featured": {
+				"title": "A first appointment, unhurried",
+				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+				"image": {
+					"assetId": "@media:physio-hero",
+					"alt": "A physiotherapist talking with a patient"
+				},
+				"linkLabel": "What to expect",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/service"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Service 1",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Service 2",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Service 3",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"on-dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"featured": {
+				"title": "A first appointment, unhurried",
+				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+				"image": {
+					"assetId": "@media:physio-hero",
+					"alt": "A physiotherapist talking with a patient"
+				},
+				"linkLabel": "What to expect",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/service"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Service 1",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Service 2",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Service 3",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "ما تتضمنه الزيارة",
+			"featured": {
+				"title": "موعد أول دون استعجال",
+				"description": "نمنحك الوقت لتشرح ما يحدث ثم نتفق على الخطوة التالية.",
+				"image": {
+					"assetId": "@media:physio-hero",
+					"alt": "A physiotherapist talking with a patient"
+				},
+				"linkLabel": "ماذا تتوقع",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/service"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "علاج يدوي",
+					"description": "عمل لطيف على المنطقة التي تزعجك.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "تمارين للمنزل",
+					"description": "مجموعة قصيرة وواقعية.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"featured": {
+				"title": "",
+				"description": "",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"items": []
+		}
+	}
+}

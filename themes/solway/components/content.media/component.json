@@ -1,0 +1,507 @@
+{
+	"componentId": "content.media",
+	"contractVersion": 1,
+	"name": "Text and picture",
+	"description": "A heading, a few paragraphs, an optional list of checked points and up to two actions beside a framed 3:2 picture, before or after the text. Without a picture the text keeps its own reading column. Use for the story of the practice, how a service is delivered or an introduction to the person who leads it.",
+	"category": "content",
+	"tags": [
+		"text and picture",
+		"about",
+		"story",
+		"photograph",
+		"split",
+		"media",
+		"introduction",
+		"content"
+	],
+	"icon": "panel-left",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "A practice that takes its time",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"body": {
+			"type": "richtext",
+			"label": "Text",
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We are a small practice, and we keep appointments unhurried so that there is room to listen. You will see the same person each time."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We explain what we find in plain words, and you decide with us what comes next."
+						}
+					]
+				}
+			],
+			"group": "Text",
+			"codeForm": "blocks",
+			"sampleDefault": true
+		},
+		"points": {
+			"type": "list",
+			"label": "Points",
+			"itemLabel": "Point",
+			"fields": {
+				"text": {
+					"type": "string",
+					"label": "Point",
+					"default": "A short detail worth checking off",
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"text": "Appointments are one-to-one, never rushed"
+				},
+				{
+					"id": "item-2",
+					"text": "Step-free access and a quiet waiting area"
+				},
+				{
+					"id": "item-3",
+					"text": "Plain-spoken explanations, in writing if you like"
+				}
+			],
+			"max": 6,
+			"titleField": "text",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media"
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"actionStyle": {
+			"type": "enum",
+			"label": "Button style",
+			"default": "secondary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Filled button"
+				},
+				{
+					"value": "secondary",
+					"label": "Outlined button"
+				}
+			],
+			"description": "Filled for the page's appointment or enquiry action; outlined for a way to read more, so the filled button always means the next step.",
+			"group": "Actions"
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Text link label",
+			"default": "",
+			"group": "Actions"
+		},
+		"link": {
+			"type": "link",
+			"label": "Text link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"body",
+		"image",
+		"points.text",
+		"actionLabel",
+		"linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "content",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "rich",
+							"id": "body",
+							"text": {
+								"$prop": "body"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "points",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-points",
+									"list": "points",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-point",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-point-text",
+													"tag": "span",
+													"text": {
+														"$item": "text"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "link",
+							"link": {
+								"$prop": "link"
+							},
+							"label": {
+								"$prop": "linkLabel"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "linkLabel"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--media-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the picture takes beside the copy, from desktop up; the copy takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide copy"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide picture"
+						},
+						{
+							"value": 8,
+							"label": "Widest picture"
+						}
+					]
+				}
+			}
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy column",
+			"styleControls": []
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"points": {
+			"nodeId": "points",
+			"label": "Points",
+			"styleControls": [
+				"gap",
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"mark": {
+			"nodeId": "mark",
+			"label": "Check mark",
+			"styleControls": [
+				"color"
+			],
+			"list": "points"
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Buttons",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"objectPosition"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Picture and copy",
+			"part": "container",
+			"variable": "pictureShare",
+			"between": [
+				"frame",
+				"content"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Picture before the text"
+				},
+				"media-end": {
+					"label": "Picture after the text"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "An introduction to a personal trainer",
+			"props": {
+				"heading": "Training that fits your week",
+				"body": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "I coach small groups and individuals at a quiet studio. Sessions start from where you are, not from where a programme says you should be."
+							}
+						]
+					}
+				],
+				"points": [
+					{
+						"text": "Sessions of 30 or 60 minutes"
+					},
+					{
+						"text": "A written plan after every session"
+					}
+				]
+			}
+		}
+	]
+}

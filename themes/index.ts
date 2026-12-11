@@ -18,6 +18,7 @@ import { FOUNDATION_PACK } from './foundation';
 import { MULLION_PACK } from './mullion';
 import { OCTAVO_PACK } from './octavo';
 import { RONDO_PACK } from './rondo';
+import { SOLWAY_PACK } from './solway';
 import { STATOR_PACK } from './stator';
 import { TENURE_PACK } from './tenure';
 
@@ -44,6 +45,7 @@ export const IN_PROGRESS_THEMES: AuthoredPack[] = [
   BARROW_PACK,
   STATOR_PACK,
   MULLION_PACK,
+  SOLWAY_PACK,
 ];
 
 /** Themes whose components are another theme's, adopted unchanged: their sources and fixtures are that theme's. */

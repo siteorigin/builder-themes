@@ -1,0 +1,618 @@
+{
+	"timetable": {
+		"props": {
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_0",
+						"label": "Session"
+					},
+					{
+						"id": "col_1",
+						"label": "Length",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Format"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Initial assessment"
+								}
+							],
+							"col_1": [
+								{
+									"text": "60 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Follow-up session"
+								}
+							],
+							"col_1": [
+								{
+									"text": "45 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person or online"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Exercise class"
+								}
+							],
+							"col_1": [
+								{
+									"text": "30 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Small group"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"compact": {
+		"variants": {
+			"density": "compact"
+		},
+		"props": {
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_0",
+						"label": "Session"
+					},
+					{
+						"id": "col_1",
+						"label": "Length",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Format"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Initial assessment"
+								}
+							],
+							"col_1": [
+								{
+									"text": "60 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Follow-up session"
+								}
+							],
+							"col_1": [
+								{
+									"text": "45 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person or online"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Exercise class"
+								}
+							],
+							"col_1": [
+								{
+									"text": "30 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Small group"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"with-caption": {
+		"props": {
+			"caption": "Appointment lengths",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_0",
+						"label": "Session"
+					},
+					{
+						"id": "col_1",
+						"label": "Length",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Format"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Initial assessment"
+								}
+							],
+							"col_1": [
+								{
+									"text": "60 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Follow-up session"
+								}
+							],
+							"col_1": [
+								{
+									"text": "45 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person or online"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Exercise class"
+								}
+							],
+							"col_1": [
+								{
+									"text": "30 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Small group"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"wide": {
+		"props": {
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_0",
+						"label": "Class"
+					},
+					{
+						"id": "col_1",
+						"label": "Monday"
+					},
+					{
+						"id": "col_2",
+						"label": "Tuesday"
+					},
+					{
+						"id": "col_3",
+						"label": "Wednesday"
+					},
+					{
+						"id": "col_4",
+						"label": "Thursday"
+					},
+					{
+						"id": "col_5",
+						"label": "Friday"
+					},
+					{
+						"id": "col_6",
+						"label": "Saturday"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Beginners"
+								}
+							],
+							"col_1": [
+								{
+									"text": "9:30"
+								}
+							],
+							"col_2": [
+								{
+									"text": ""
+								}
+							],
+							"col_3": [
+								{
+									"text": "9:30"
+								}
+							],
+							"col_4": [
+								{
+									"text": ""
+								}
+							],
+							"col_5": [
+								{
+									"text": "9:30"
+								}
+							],
+							"col_6": [
+								{
+									"text": ""
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Mixed level"
+								}
+							],
+							"col_1": [
+								{
+									"text": ""
+								}
+							],
+							"col_2": [
+								{
+									"text": "18:00"
+								}
+							],
+							"col_3": [
+								{
+									"text": ""
+								}
+							],
+							"col_4": [
+								{
+									"text": "18:00"
+								}
+							],
+							"col_5": [
+								{
+									"text": ""
+								}
+							],
+							"col_6": [
+								{
+									"text": "10:00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Gentle"
+								}
+							],
+							"col_1": [
+								{
+									"text": "11:00"
+								}
+							],
+							"col_2": [
+								{
+									"text": ""
+								}
+							],
+							"col_3": [
+								{
+									"text": ""
+								}
+							],
+							"col_4": [
+								{
+									"text": "11:00"
+								}
+							],
+							"col_5": [
+								{
+									"text": ""
+								}
+							],
+							"col_6": [
+								{
+									"text": ""
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"rich-cells": {
+		"props": {
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_0",
+						"label": "Session"
+					},
+					{
+						"id": "col_1",
+						"label": "Notes"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Initial assessment"
+								}
+							],
+							"col_1": [
+								{
+									"text": "Please read the "
+								},
+								{
+									"text": "first-visit guide",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/book"
+									}
+								},
+								{
+									"text": " before you come."
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Follow-up"
+								}
+							],
+							"col_1": [
+								{
+									"text": "Bold ",
+									"strong": true
+								},
+								{
+									"text": "and "
+								},
+								{
+									"text": "italic",
+									"em": true
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"no-row-headers": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "col_0",
+						"label": "Session"
+					},
+					{
+						"id": "col_1",
+						"label": "Length",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Format"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Initial assessment"
+								}
+							],
+							"col_1": [
+								{
+									"text": "60 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Follow-up session"
+								}
+							],
+							"col_1": [
+								{
+									"text": "45 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person or online"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Exercise class"
+								}
+							],
+							"col_1": [
+								{
+									"text": "30 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Small group"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_0",
+						"label": "الجلسة"
+					},
+					{
+						"id": "col_1",
+						"label": "المدة",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_0": [
+								{
+									"text": "التقييم الأول"
+								}
+							],
+							"col_1": [
+								{
+									"text": "60 دقيقة"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_0": [
+								{
+									"text": "جلسة متابعة"
+								}
+							],
+							"col_1": [
+								{
+									"text": "45 دقيقة"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	}
+}

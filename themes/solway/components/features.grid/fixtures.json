@@ -1,0 +1,1335 @@
+{
+	"with-pictures": {
+		"props": {
+			"eyebrow": "Services",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "About assessments",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise with a resistance band"
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "About exercise guidance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"title": "First conversation",
+					"description": "A short call to see whether we are the right fit.",
+					"suits": "Anyone unsure where to start.",
+					"duration": "15 minutes",
+					"format": "By phone",
+					"linkLabel": "Arrange a call",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"mixed-pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist with a patient"
+					},
+					"title": "With a picture",
+					"description": "This panel has a picture and the next two do not, so side by side its picture sits small beside its name and every name starts on one line.",
+					"suits": "Shows how a row copes with a mix.",
+					"duration": "30 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Without a picture",
+					"description": "A short description.",
+					"suits": "Anyone.",
+					"duration": "30 minutes",
+					"format": "Online",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Only a name and a sentence",
+					"description": "No details, no link: still a whole panel.",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Physiotherapy, rehabilitation and long-term condition support for adults at every stage of life",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A comprehensive musculoskeletal assessment and personalised rehabilitation planning appointment",
+					"description": "A longer passage that runs to several sentences, to show how a panel holds more text than its defaults give. Long words such as physiotherapeutic and 1,250 figures all wrap as they should, and nothing is clipped.",
+					"suits": "Adults recovering from surgery, people with persistent pain, athletes returning to sport after a long break from training.",
+					"duration": "60 to 90 minutes depending on need",
+					"format": "In person at the clinic, or online by secure video",
+					"linkLabel": "Read the full description of this assessment",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 2",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 3",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 4",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 5",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 6",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 7",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-8",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 8",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A single service",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"list-layout": {
+		"variants": {
+			"layout": "list"
+		},
+		"props": {
+			"heading": "Every treatment we offer",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "About assessments",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Follow-up sessions",
+					"description": "Hands-on treatment and guided exercise, adjusted at each visit.",
+					"suits": "People who have had an assessment.",
+					"duration": "30 minutes",
+					"format": "In person",
+					"linkLabel": "About follow-ups",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home.",
+					"suits": "Anyone returning to activity.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "About exercise guidance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Online follow-up",
+					"description": "Practise your exercises on a video call.",
+					"suits": "",
+					"duration": "30 minutes",
+					"format": "Online",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A name only",
+					"description": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"two-columns": {
+		"variants": {
+			"layout": "two-columns"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 1",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 2",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 3",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 4",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"with-people": {
+		"variants": {
+			"layout": "two-columns",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Services",
+			"heading": "Find the kind of help you need",
+			"lead": "Every service starts with a 45-minute first appointment. These are the main reasons people come.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Back, neck and posture",
+					"description": "Pain or stiffness in the back or neck, including pain that comes with long hours at a desk.",
+					"suits": "Adults with back or neck pain, whether it came on suddenly or has been there a while.",
+					"person": "Helen Marsh",
+					"personImage": {
+						"assetId": "@media:physio-3",
+						"alt": "Helen Marsh, smiling, in the clinic"
+					},
+					"duration": "",
+					"format": "",
+					"linkLabel": "About this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Joint and muscle injuries",
+					"description": "A shoulder, knee, hip or ankle that has become painful or stopped moving as freely as it should.",
+					"suits": "Adults with a sore joint after a strain, a fall or day-to-day wear.",
+					"person": "Tomas Varga",
+					"personImage": {
+						"assetId": "@media:physio-1",
+						"alt": "Tomas Varga in the clinic"
+					},
+					"duration": "",
+					"format": "",
+					"linkLabel": "About this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Strength, balance and mobility",
+					"description": "Supported, practical exercise for people who want to feel stronger and steadier.",
+					"suits": "Adults of any age, including older adults.",
+					"person": "Meera Joshi",
+					"personImage": {
+						"assetId": "@media:physio-2",
+						"alt": "Meera Joshi in the clinic"
+					},
+					"duration": "45 minutes",
+					"format": "In the clinic",
+					"linkLabel": "About this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Rehabilitation after surgery",
+					"description": "Steady exercise after an operation, built around what you need to do at home.",
+					"suits": "Adults getting moving again after an operation or a hospital stay.",
+					"person": "Meera Joshi",
+					"personImage": {
+						"assetId": "@media:physio-2",
+						"alt": "Meera Joshi in the clinic"
+					},
+					"duration": "",
+					"format": "",
+					"linkLabel": "About this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Persistent pain",
+					"description": "Time to talk through pain that has lasted, and to find gentle ways of moving that you can keep up.",
+					"suits": "Adults living with pain that has lasted for months.",
+					"person": "Helen Marsh",
+					"personImage": {
+						"assetId": null,
+						"alt": ""
+					},
+					"duration": "45 minutes",
+					"format": "In the clinic or online",
+					"linkLabel": "About this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"sticky-split": {
+		"variants": {
+			"layout": "sticky-split"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 1",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 2",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 3",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 4",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"on-soft-ground": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 1",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 2",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 3",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"on-dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 1",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 2",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 3",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"list-on-dark": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "list"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 1",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 2",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service 3",
+					"description": "Say plainly what this involves, in a sentence or two.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "كيف يمكننا مساعدتك",
+			"lead": "تبدأ كل خدمة بمحادثة. إليك ما نقدمه ولمن يناسب.",
+			"suitsLabel": "لمن تناسب",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "التقييم الأول",
+					"description": "نتحدث عما يزعجك وننظر إلى طريقة حركتك ونتفق على خطة معًا.",
+					"suits": "كل من يعاني من ألم جديد أو قديم.",
+					"duration": "60 دقيقة",
+					"format": "حضوريًا",
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "جلسات المتابعة",
+					"description": "علاج يدوي وتمارين موجهة.",
+					"suits": "من أجروا التقييم.",
+					"duration": "30 دقيقة",
+					"format": "حضوريًا",
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"blank-entries": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you and agree a plan together.",
+					"suits": "",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"description": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A name only, still a panel",
+					"description": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"description": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"nothing-to-show": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"description": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"description": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"link-only": {
+		"props": {
+			"eyebrow": "Services",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "About assessments",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"linkLabel": "About exercise guidance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "First conversation",
+					"description": "A short call to see whether we are the right fit.",
+					"suits": "Anyone unsure where to start.",
+					"duration": "",
+					"format": "",
+					"linkLabel": "Arrange a call",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"mixed-pictures-last": {
+		"props": {
+			"eyebrow": "Services",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "About assessments",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise with a resistance band"
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "About exercise guidance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"title": "First conversation",
+					"description": "A short call to see whether we are the right fit.",
+					"suits": "Anyone unsure where to start.",
+					"duration": "15 minutes",
+					"format": "By phone",
+					"linkLabel": "Arrange a call",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"sticky-split-three": {
+		"props": {
+			"eyebrow": "Services",
+			"heading": "Ways we can help you feel more like yourself",
+			"lead": "Every service starts with a conversation about what is bothering you and what you would like to get back to.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "About assessments",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise with a resistance band"
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "About exercise guidance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"title": "First conversation",
+					"description": "A short call to see whether we are the right fit.",
+					"suits": "Anyone unsure where to start.",
+					"duration": "15 minutes",
+					"format": "By phone",
+					"linkLabel": "Arrange a call",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sticky-split"
+		}
+	},
+	"five-pictured": {
+		"props": {
+			"eyebrow": "Services",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "About assessments",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise with a resistance band"
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "About exercise guidance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"title": "First conversation",
+					"description": "A short call to see whether we are the right fit.",
+					"suits": "Anyone unsure where to start.",
+					"duration": "15 minutes",
+					"format": "By phone",
+					"linkLabel": "Arrange a call",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "Follow-up session",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "About assessments",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise with a resistance band"
+					},
+					"title": "Home visit",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "About exercise guidance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	}
+}

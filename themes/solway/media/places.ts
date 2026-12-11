@@ -1,0 +1,26 @@
+/** Solway's sample pictures: rooms, studios, clinics, and sessions in them. Each is an original, fictional, AI-generated image declared CC0-1.0 (NOTICE.md). */
+import { fileURLToPath } from 'node:url';
+import type { PackMediaSource } from '@catalogue/pack';
+
+/** Public domain (NOTICE.md): the only licence the Builder accepts for a first-party theme's sample picture. */
+const LICENSE = 'CC0-1.0';
+
+const photo = (id: string, file: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${file}`, import.meta.url)), name, alt, license: LICENSE });
+
+export const SOLWAY_PLACES_MEDIA: PackMediaSource[] = [
+  photo('therapist-room', 'therapist-room.jpg', 'Counselling room', 'A quiet counselling room with a sage armchair and a boucle armchair angled towards each other, a small wooden side table with a glass of water and tissues, a large plant and linen curtains at a tall window.'),
+  photo('therapist-room-detail', 'therapist-room-detail.jpg', 'Notebook and mug by the window', 'A blank notebook and a speckled stoneware mug on a round wooden side table beside a window, with a sprig of eucalyptus in a small glass vase.'),
+  photo('therapist-online', 'therapist-online.jpg', 'Online appointment at home', 'A person wearing headphones, seen from behind, sitting at a tidy wooden desk with a laptop for a video appointment, with a trailing plant and a window beside them.'),
+  photo('physio-hero', 'physio-hero.jpg', 'Physiotherapist talking with a patient', 'A physiotherapist on a stool talking with an adult patient seated on a treatment plinth, in a bright room with a rolled towel, a plant and a tall window.'),
+  photo('physio-treatment', 'physio-treatment.jpg', 'Guided shoulder mobility', 'A physiotherapist gently supporting the elbow of an adult patient who slowly raises one arm overhead, beside a window in a plain, bright room.'),
+  photo('physio-exercise', 'physio-exercise.jpg', 'Supported exercise with a resistance band', 'An older woman holding a wall rail while doing a leg exercise with a resistance band, as a smiling physiotherapist stands beside her in a daylit clinic gym corner.'),
+  photo('physio-reception', 'physio-reception.jpg', 'Clinic entrance and reception', 'A small clinic entrance with a light oak reception desk, a large plant, a wooden bench with cushions and a receptionist working in the background.'),
+  photo('dental-hero', 'dental-hero.jpg', 'Dental practice reception', 'A bright dental practice reception with a curved light wood desk, pendant lamps, plants, sage armchairs and a receptionist seated softly in the background.'),
+  photo('dental-surgery', 'dental-surgery.jpg', 'Treatment room from the doorway', 'A calm, empty dental treatment room seen from the doorway, with a pale sage and white chair, cream cabinets and a large window with a plant on the sill.'),
+  photo('dental-reception', 'dental-reception.jpg', 'Waiting area by the window', 'A waiting area with a long oak bench and linen cushion, a floating shelf with a vase and a trailing plant, and a large window onto a tree-lined street.'),
+  photo('trainer-hero', 'trainer-hero.jpg', 'Coaching a goblet squat', 'A personal trainer giving a quiet cue to a client holding a kettlebell in a goblet squat, in a small daylit studio with a window and a wooden floor.'),
+  photo('trainer-strength', 'trainer-strength.jpg', 'Kettlebell work', 'A client in profile swinging a kettlebell to chest height in a small strength studio, with a barbell rack softly out of focus behind.'),
+  photo('trainer-online', 'trainer-online.jpg', 'Coaching online', 'A trainer seen from behind at a wooden desk coaching a client on a laptop video call, with a resistance band on a hook, a rolled mat and a plant.'),
+  photo('trainer-outdoor', 'trainer-outdoor.jpg', 'Training outdoors', 'A trainer and a client chatting and stretching together on a grass path in a park in the early morning, under tall trees.'),
+  photo('trainer-space', 'trainer-space.jpg', 'The training studio', 'An empty small training studio in daylight with a wooden floor, a rack of dumbbells, a rolled mat, a window and plants.'),
+];

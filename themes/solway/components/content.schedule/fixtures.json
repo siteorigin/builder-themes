@@ -1,0 +1,778 @@
+{
+	"full-week": {
+		"props": {
+			"eyebrow": "Weekly classes",
+			"heading": "This week at the studio",
+			"items": [
+				{
+					"id": "m1",
+					"day": "Monday",
+					"time": "7:30–8:30 am",
+					"title": "Morning flow",
+					"details": "A steady, full-body yoga class.",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "m2",
+					"day": "Monday",
+					"time": "12:15–1:00 pm",
+					"title": "Lunchtime stretch",
+					"details": "",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "m3",
+					"day": "Monday",
+					"time": "6:00–7:00 pm",
+					"title": "Pilates foundations",
+					"details": "The basics, taught slowly.",
+					"place": "Studio 2",
+					"level": "Beginner",
+					"format": "Mat",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "t1",
+					"day": "Tuesday",
+					"time": "9:30–10:30 am",
+					"title": "Gentle yoga",
+					"details": "Slow and supportive. Props provided.",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"day": "Tuesday",
+					"time": "6:30–7:30 pm",
+					"title": "Strength pilates",
+					"details": "Light weights and resistance bands.",
+					"place": "Studio 2",
+					"level": "Some experience",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w1",
+					"day": "Wednesday",
+					"time": "12:15–1:00 pm",
+					"title": "Lunchtime stretch",
+					"details": "",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w2",
+					"day": "Wednesday",
+					"time": "6:30–7:30 pm",
+					"title": "Reformer introduction",
+					"details": "A first session on the reformer. Small group.",
+					"place": "Studio 2",
+					"level": "Beginner",
+					"format": "Reformer",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "th1",
+					"day": "Thursday",
+					"time": "9:30–10:30 am",
+					"title": "Mat pilates",
+					"details": "Core, hips and back.",
+					"place": "Studio 2",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "th2",
+					"day": "Thursday",
+					"time": "7:00–8:00 pm",
+					"title": "Evening yoga",
+					"details": "Unwind at the end of the day.",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f1",
+					"day": "Friday",
+					"time": "",
+					"title": "",
+					"details": "",
+					"place": "",
+					"level": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"day": "Saturday",
+					"time": "9:00–10:15 am",
+					"title": "Weekend flow",
+					"details": "A longer class with time to unwind.",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"day": "Saturday",
+					"time": "10:45–11:45 am",
+					"title": "Beginner reformer",
+					"details": "",
+					"place": "Studio 2",
+					"level": "Beginner",
+					"format": "Reformer",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "su1",
+					"day": "Sunday",
+					"time": "10:00–11:00 am",
+					"title": "Gentle stretch and breath",
+					"details": "A quiet class to close the week.",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Timetable shown for information; book through the studio. Classes may change at short notice, so please check before you travel.",
+			"actionLabel": "Enquire about classes",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			}
+		}
+	},
+	"full-week-list": {
+		"variants": {
+			"layout": "list",
+			"tone": "muted"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "m1",
+					"day": "Monday",
+					"time": "7:30–8:30 am",
+					"title": "Morning flow",
+					"details": "A steady, full-body yoga class.",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "m2",
+					"day": "Monday",
+					"time": "12:15–1:00 pm",
+					"title": "Lunchtime stretch",
+					"details": "",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "m3",
+					"day": "Monday",
+					"time": "6:00–7:00 pm",
+					"title": "Pilates foundations",
+					"details": "The basics, taught slowly.",
+					"place": "Studio 2",
+					"level": "Beginner",
+					"format": "Mat",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "t1",
+					"day": "Tuesday",
+					"time": "9:30–10:30 am",
+					"title": "Gentle yoga",
+					"details": "Slow and supportive. Props provided.",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"day": "Tuesday",
+					"time": "6:30–7:30 pm",
+					"title": "Strength pilates",
+					"details": "Light weights and resistance bands.",
+					"place": "Studio 2",
+					"level": "Some experience",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w1",
+					"day": "Wednesday",
+					"time": "12:15–1:00 pm",
+					"title": "Lunchtime stretch",
+					"details": "",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w2",
+					"day": "Wednesday",
+					"time": "6:30–7:30 pm",
+					"title": "Reformer introduction",
+					"details": "A first session on the reformer. Small group.",
+					"place": "Studio 2",
+					"level": "Beginner",
+					"format": "Reformer",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "th1",
+					"day": "Thursday",
+					"time": "9:30–10:30 am",
+					"title": "Mat pilates",
+					"details": "Core, hips and back.",
+					"place": "Studio 2",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "th2",
+					"day": "Thursday",
+					"time": "7:00–8:00 pm",
+					"title": "Evening yoga",
+					"details": "Unwind at the end of the day.",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f1",
+					"day": "Friday",
+					"time": "",
+					"title": "",
+					"details": "",
+					"place": "",
+					"level": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"day": "Saturday",
+					"time": "9:00–10:15 am",
+					"title": "Weekend flow",
+					"details": "A longer class with time to unwind.",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"day": "Saturday",
+					"time": "10:45–11:45 am",
+					"title": "Beginner reformer",
+					"details": "",
+					"place": "Studio 2",
+					"level": "Beginner",
+					"format": "Reformer",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "su1",
+					"day": "Sunday",
+					"time": "10:00–11:00 am",
+					"title": "Gentle stretch and breath",
+					"details": "A quiet class to close the week.",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Timetable shown for information; book through the studio."
+		}
+	},
+	"one-day": {
+		"props": {
+			"heading": "Saturday drop-in",
+			"items": [
+				{
+					"id": "a",
+					"day": "Saturday",
+					"time": "9:00–10:15 am",
+					"title": "Weekend flow",
+					"details": "A longer class with time to unwind.",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"day": "Saturday",
+					"time": "10:45–11:45 am",
+					"title": "Beginner reformer",
+					"details": "",
+					"place": "Studio 2",
+					"level": "Beginner",
+					"format": "Reformer",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-day-list": {
+		"variants": {
+			"layout": "list"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"day": "Saturday",
+					"time": "9:00–10:15 am",
+					"title": "Weekend flow",
+					"details": "",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-session": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"day": "Monday",
+					"time": "6:00 pm",
+					"title": "Open practice",
+					"details": "",
+					"place": "",
+					"level": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-days": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"day": "",
+					"time": "10:00–11:00 am",
+					"title": "Introductory call",
+					"details": "By appointment.",
+					"place": "",
+					"level": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"day": "",
+					"time": "2:00–3:00 pm",
+					"title": "Open surgery",
+					"details": "",
+					"place": "",
+					"level": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"items": [
+				{
+					"id": "l1",
+					"day": "A day with a rather long name",
+					"time": "10:00 am – 12:30 pm",
+					"title": "A much longer class title that runs over two or three lines on a phone",
+					"details": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones all wrap as they should.",
+					"place": "A much longer place name, room two",
+					"level": "A level with a long name",
+					"format": "In person and online",
+					"linkLabel": "Ask about this class",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "l2",
+					"day": "Second day",
+					"time": "9:00",
+					"title": "Second item",
+					"details": "",
+					"place": "",
+					"level": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-times": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"day": "Weekdays",
+					"time": "Mornings",
+					"title": "Drop-in physio clinic",
+					"details": "Come as you are.",
+					"place": "",
+					"level": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"day": "Weekdays",
+					"time": "Evenings",
+					"title": "Appointments only",
+					"details": "",
+					"place": "",
+					"level": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "list"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "m1",
+					"day": "Monday",
+					"time": "7:30–8:30 am",
+					"title": "Morning flow",
+					"details": "A steady, full-body yoga class.",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "m2",
+					"day": "Monday",
+					"time": "12:15–1:00 pm",
+					"title": "Lunchtime stretch",
+					"details": "",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "m3",
+					"day": "Monday",
+					"time": "6:00–7:00 pm",
+					"title": "Pilates foundations",
+					"details": "The basics, taught slowly.",
+					"place": "Studio 2",
+					"level": "Beginner",
+					"format": "Mat",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "t1",
+					"day": "Tuesday",
+					"time": "9:30–10:30 am",
+					"title": "Gentle yoga",
+					"details": "Slow and supportive. Props provided.",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"day": "Tuesday",
+					"time": "6:30–7:30 pm",
+					"title": "Strength pilates",
+					"details": "Light weights and resistance bands.",
+					"place": "Studio 2",
+					"level": "Some experience",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "جدول الحصص",
+			"lead": "تتكرر الحصص كل أسبوع.",
+			"items": [
+				{
+					"id": "a",
+					"day": "الاثنين",
+					"time": "7:30–8:30",
+					"title": "يوغا الصباح",
+					"details": "حصة هادئة لكل الأعمار.",
+					"place": "القاعة 1",
+					"level": "كل المستويات",
+					"format": "على السجادة",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"day": "الثلاثاء",
+					"time": "6:30–7:30",
+					"title": "بيلاتس القوة",
+					"details": "",
+					"place": "القاعة 2",
+					"level": "مبتدئ",
+					"format": "على السجادة",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "Class timetable",
+			"lead": "Every session below has been cleared.",
+			"note": "Book through the studio.",
+			"items": [
+				{
+					"id": "c1",
+					"day": "",
+					"time": "",
+					"title": "",
+					"details": "",
+					"place": "",
+					"level": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"day": "",
+					"time": "",
+					"title": "",
+					"details": "",
+					"place": "",
+					"level": "",
+					"format": "",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class"
+					}
+				}
+			]
+		}
+	}
+}

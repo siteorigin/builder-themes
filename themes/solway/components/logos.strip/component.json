@@ -1,0 +1,241 @@
+{
+	"componentId": "logos.strip",
+	"contractVersion": 1,
+	"name": "Memberships and affiliations",
+	"description": "The marks of the professional bodies and associations a practice belongs to, as the owner supplies them: a short label and a still row of logos, or each name as a quiet wordmark where there is no picture. The label sits above the row or, on a wide screen, beside it. With nothing to show the section renders nothing at all. Only for marks the owner is entitled to show.",
+	"category": "social-proof",
+	"tags": [
+		"memberships",
+		"affiliations",
+		"logos",
+		"associations",
+		"professional bodies",
+		"accreditation",
+		"strip",
+		"marks"
+	],
+	"icon": "gallery-horizontal",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Label",
+			"default": "Memberships and affiliations",
+			"sampleDefault": true
+		},
+		"logos": {
+			"type": "list",
+			"label": "Marks",
+			"itemLabel": "Mark",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Membership name",
+					"sampleDefault": true,
+					"description": "Shown as a wordmark when there is no logo, and read out as the logo’s description."
+				},
+				"logo": {
+					"type": "image",
+					"label": "Logo",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "The body’s own logo, used only where the owner is entitled to show it."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"name": "Membership name",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Membership name",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Membership name",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"max": 12,
+			"min": 0,
+			"titleField": "name",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"logos.name",
+		"logos.logo"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": "p",
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "row",
+					"tag": "ul",
+					"when": {
+						"$prop": "logos"
+					},
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-logos",
+							"list": "logos",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-logo",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "wordmark",
+											"tag": "span",
+											"text": {
+												"$item": "name"
+											},
+											"when": {
+												"$item": "name"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Row",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
+			],
+			"list": "logos"
+		},
+		"wordmark": {
+			"nodeId": "wordmark",
+			"label": "Wordmark",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"fontFamily"
+			],
+			"list": "logos"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "wrap",
+			"options": {
+				"wrap": {
+					"label": "Label above the row"
+				},
+				"inline": {
+					"label": "Label beside the row"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "The associations of a dental practice",
+			"props": {
+				"heading": "We belong to",
+				"logos": [
+					{
+						"name": "A national dental association"
+					},
+					{
+						"name": "A local practice network"
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,318 @@
+{
+	"with-pictures": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Stage 1",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Stage 2",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Stage 3",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Stage 4",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				}
+			]
+		}
+	},
+	"picture-first": {
+		"variants": {
+			"layout": "media-first"
+		},
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Stage 1",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Stage 2",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Stage 3",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				}
+			]
+		}
+	},
+	"no-pictures": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Stage 1",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Stage 2",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Stage 3",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"mixed": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Stage 1",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Stage 2",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Stage 3",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A comprehensive first assessment with a full history, movement testing and a written plan",
+					"description": "A longer passage that runs to several sentences, to show how a stage holds more text than its defaults give. Long words such as physiotherapeutic wrap as they should.",
+					"note": "Bring any referral letters, scan results or reports, and wear loose clothing.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Stage 2",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Stage 3",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				}
+			]
+		}
+	},
+	"on-soft-ground": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Stage 1",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Stage 2",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Stage 3",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				}
+			]
+		}
+	},
+	"on-dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Stage 1",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Stage 2",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Stage 3",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "جولة في زيارتك الأولى",
+			"lead": "اختر مرحلة لترى ما يحدث.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "الوصول",
+					"description": "تفضل بالدخول وخذ مقعدًا.",
+					"note": "خصص بضع دقائق.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "نتحدث",
+					"description": "نجلس معًا.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "نبدأ الخطة",
+					"description": "نتفق على ما نجربه أولًا.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"steps": []
+		}
+	}
+}
