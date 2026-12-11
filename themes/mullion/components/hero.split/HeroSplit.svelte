@@ -77,7 +77,7 @@
 		<figure class="hero__plate">
 			<div class={['hero__figure', so_o?.figure]}>
 				<!-- Eight of twelve columns from desktop up (the default split), capped by the container; the whole width below. -->
-				<SoImage {image} eager={so_eager} sizes="(min-width: 1320px) 880px, (min-width: 1024px) 66vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes="(min-width: 1320px) 880px, (min-width: 768px) 66vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
 			</div>
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>
@@ -105,7 +105,7 @@
 	}
 
 	/* The Container part, a column on a phone: the picture first, then the copy. Its row gap spaces them stacked; from
-	   desktop up it is the site grid, a gutter between the columns. Its split is how many of twelve columns the copy
+	   tablet up it is the site grid, a gutter between the columns. Its split is how many of twelve columns the copy
 	   takes beside the picture. */
 	.hero__container {
 		--hero-split: 4;
@@ -136,15 +136,15 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--hero-muted);
 	}
-	/* The title is compact: the picture is what the eye lands on. */
+	/* The title is the page's first heading, a step above every section title, yet still smaller than the picture. */
 	.hero__heading {
 		max-width: 20em;
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform, none);
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
 	.hero__lead {
 		max-width: 30em;
@@ -207,7 +207,9 @@
 		color: var(--hero-muted);
 	}
 
-	@media (min-width: 1024px) {
+	/* From a tablet up the picture and the copy share the first screen. On a tablet the copy takes at least five of the
+	   twelve columns, so a long heading still has room; from desktop it takes the split the author set. */
+	@media (min-width: 768px) {
 		.hero__container {
 			--hero-columns: max(2, var(--so-grid-columns));
 			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
@@ -239,6 +241,11 @@
 		/* A picture with no copy beside it takes the whole width. */
 		:where(.hero__container:not(:has(.hero__content))) .hero__plate {
 			grid-column: 1 / -1;
+		}
+	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.hero__container {
+			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * max(5, var(--hero-split)) / 12)), 1);
 		}
 	}
 </style>

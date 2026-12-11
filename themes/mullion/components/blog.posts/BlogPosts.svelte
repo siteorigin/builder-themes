@@ -119,6 +119,8 @@
 		color: var(--so-color-text);
 	}
 	:where(.posts--tone-inverse) {
+		/* The quiet ink on the dark ground: mixed from the inverse ink, so captions and labels keep their contrast. */
+		--posts-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -189,7 +191,7 @@
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
-		color: var(--so-color-muted);
+		color: var(--posts-quiet, var(--so-color-muted));
 	}
 	.posts__heading {
 		max-width: 22ch;
@@ -206,15 +208,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
-		color: var(--so-color-muted);
-	}
-	:where(.posts--tone-inverse) .posts__eyebrow,
-	:where(.posts--tone-inverse) .posts__lead,
-	:where(.posts--tone-inverse) .posts__category,
-	:where(.posts--tone-inverse) .posts__meta,
-	:where(.posts--tone-inverse) .posts__text {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		color: var(--posts-quiet, var(--so-color-muted));
 	}
 
 	/* The entries: one column on a phone. */
@@ -274,7 +268,7 @@
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
-		color: var(--so-color-muted);
+		color: var(--posts-quiet, var(--so-color-muted));
 	}
 	/* A comma joins the category to the date that follows it. */
 	.posts__category:where(:has(+ .posts__meta))::after {
@@ -285,7 +279,7 @@
 		margin-block-start: var(--so-space-xs);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-body-line-height);
-		color: var(--so-color-muted);
+		color: var(--posts-quiet, var(--so-color-muted));
 	}
 	:where(.posts__body) :global(.posts__more) {
 		padding-block: var(--so-space-sm);
@@ -335,12 +329,23 @@
 			break-inside: avoid;
 			margin-block-end: var(--so-space-2xl);
 		}
-		/* Rows: a picture and its details, the details hung from a hairline at the foot of the picture. */
+		/* Rows: a picture and its details, the details hung from a hairline level with the picture's top edge, as the
+		   content-with-image section hangs its copy. A row is a case in brief: its title at the third heading size and
+		   its one line at reading size. */
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
-			align-items: end;
+			align-items: start;
+		}
+		:where(.posts--layout-image-left .posts__body, .posts--layout-image-right .posts__body, .posts--layout-alternating .posts__body) :global(.posts__title) {
+			font-family: var(--so-text-h3-family);
+			font-size: var(--so-text-h3-size);
+			line-height: var(--so-text-h3-line-height);
+			font-weight: var(--so-text-h3-weight);
+		}
+		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__text {
+			font-size: var(--so-text-body-size);
 		}
 		:where(.posts--layout-image-left .posts__card, .posts--layout-image-right .posts__card, .posts--layout-alternating .posts__card) :global(.posts__image) {
 			grid-column: 1 / span 7;

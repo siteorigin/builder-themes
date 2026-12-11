@@ -2,10 +2,10 @@
 	/**
 	 * Gallery: the pictures of one body of work, each followed by its caption (never shown on hover alone).
 	 *
-	 * Layout is the way they are hung: a plain grid, a sequence (one large picture a row, its caption in the margin
-	 * beside it) or staggered (large and small pictures placed asymmetrically on twelve columns). Fit is how a
+	 * Layout is the way they are hung: a plain grid, a sequence (the first picture on a row of its own at its own
+	 * proportions, the rest in pairs, each caption directly under its picture) or staggered (large and small pictures placed asymmetrically on twelve columns). Fit is how a
 	 * picture sits in its slot: cropped to a fixed ratio, or contained so artwork and plans show whole on a quiet
-	 * ground. Every picture has a fixed slot, so nothing moves as the files load.
+	 * ground (in a sequence, at their own proportions). Every picture keeps its ratio, so nothing moves as files load.
 	 *
 	 * What a click does is the runtime Action's: open the picture in the page's image viewer (a native dialog with a
 	 * labelled Close button, arrow keys through the gallery, focus back on the picture that opened it), follow the
@@ -37,13 +37,18 @@
 
 	const uid = $props.id();
 	const settle = $derived(imageEntrance === 'settle');
+	// Whether a picture is upright, from the dimensions the runtime gives it; unknown counts as not.
+	const tall = (image) => Number(image?.height) > Number(image?.width) && Number(image?.width) > 0;
+	// Its width over its height, so a picture held to the screen's height is sized from the full file, not from the
+	// smaller copy a lightbox picture shows in the page.
+	const ratio = (image) => (Number(image?.width) > 0 && Number(image?.height) > 0 ? Number(image.width) / Number(image.height) : undefined);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	// With a title and a lead, the lead takes the second half of the row; alone it starts the row.
 	const split = $derived((has(eyebrow) || has(heading)) && has(lead));
 	// What the picture needs to know about the width it is drawn at, by layout.
 	const sizes = $derived(
 		variant_layout === 'sequence'
-			? '(min-width: 1024px) 66vw, 100vw'
+			? '100vw'
 			: variant_layout === 'grid'
 				? '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw'
 				: '(min-width: 1024px) 58vw, (min-width: 768px) 60vw, 100vw'
@@ -75,7 +80,8 @@
 		{#if has(images)}
 			<ul class={['gallery__grid', so_o?.grid]}>
 				{#each images as item (item.id)}
-					<li class="gallery__item">
+					<!-- A picture taller than it is wide is marked, so a sequence can pair it rather than give it a row alone. -->
+					<li class={['gallery__item', tall(item.image) && 'gallery__item--tall']} style:--gallery-own={ratio(item.image)}>
 						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
 								<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
@@ -107,13 +113,16 @@
 		color: var(--so-color-text);
 	}
 	:where(.gallery--tone-inverse) {
+		/* The quiet ink on the dark ground: mixed from the inverse ink, so captions and labels keep their contrast. */
+		--gallery-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
 
+	/* In a column of Mullion's split the split owns the band, and sets --nested-band to 0 so this section adds none. */
 	.gallery {
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A placement's min height leaves room above and below: the content sits in the middle of it. */
 		align-content: center;
 	}
@@ -143,7 +152,7 @@
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
-		color: var(--so-color-muted);
+		color: var(--gallery-quiet, var(--so-color-muted));
 	}
 	.gallery__heading {
 		max-width: 22ch;
@@ -160,13 +169,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
-		color: var(--so-color-muted);
-	}
-	:where(.gallery--tone-inverse) .gallery__eyebrow,
-	:where(.gallery--tone-inverse) .gallery__lead,
-	:where(.gallery--tone-inverse) .gallery__caption {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		color: var(--gallery-quiet, var(--so-color-muted));
 	}
 
 	/* The pictures: a list, one column on a phone. */
@@ -201,6 +204,31 @@
 		object-fit: contain;
 		background: var(--so-color-surface-alt);
 	}
+	/* In a sequence a picture on a row of its own (the opening one, or a last one left without a partner), and every
+	   whole work, shows at its own proportions with no painted slot around it. A landscape fills its row edge to edge,
+	   on the grid; an upright picture or a whole work is held to the screen's height and as wide as that makes it, so
+	   a tall print is not pillarboxed into a landscape frame. Only pictures in pairs after a cropped opening share
+	   one ratio. */
+	:where(.gallery--layout-sequence .gallery__item:first-child, .gallery--layout-sequence:not(:has(.gallery__item--tall:first-child:not(:last-child))) .gallery__item:nth-child(even):last-child, .gallery--layout-sequence:has(.gallery__item--tall:first-child:not(:last-child)) .gallery__item:nth-child(odd):last-child:not(:first-child), .gallery--layout-sequence.gallery--fit-contain .gallery__item) :global(.gallery__image) {
+		aspect-ratio: auto;
+		width: 100%;
+		height: auto;
+		background: none;
+	}
+	:where(.gallery--layout-sequence .gallery__item--tall:first-child, .gallery--layout-sequence:not(:has(.gallery__item--tall:first-child:not(:last-child))) .gallery__item--tall:nth-child(even):last-child, .gallery--layout-sequence:has(.gallery__item--tall:first-child:not(:last-child)) .gallery__item--tall:nth-child(odd):last-child:not(:first-child), .gallery--layout-sequence.gallery--fit-contain .gallery__item--tall) :global(.gallery__image) {
+		aspect-ratio: var(--gallery-own, auto);
+		width: min(100%, calc(min(80vh, 52rem) * var(--gallery-own, 1)));
+		max-height: min(80vh, 52rem);
+	}
+	:where(.gallery--layout-sequence .gallery__item--tall:first-child, .gallery--layout-sequence:not(:has(.gallery__item--tall:first-child:not(:last-child))) .gallery__item--tall:nth-child(even):last-child, .gallery--layout-sequence:has(.gallery__item--tall:first-child:not(:last-child)) .gallery__item--tall:nth-child(odd):last-child:not(:first-child), .gallery--layout-sequence.gallery--fit-contain .gallery__item--tall) .gallery__figure {
+		align-items: start;
+	}
+	/* The link or button around such a picture is as wide as the picture, so its badge sits on the picture's corner. */
+	:where(.gallery--layout-sequence .gallery__item--tall:first-child, .gallery--layout-sequence:not(:has(.gallery__item--tall:first-child:not(:last-child))) .gallery__item--tall:nth-child(even):last-child, .gallery--layout-sequence:has(.gallery__item--tall:first-child:not(:last-child)) .gallery__item--tall:nth-child(odd):last-child:not(:first-child), .gallery--layout-sequence.gallery--fit-contain .gallery__item--tall) > :global(.so-action--image) {
+		display: block;
+		width: fit-content;
+		max-width: 100%;
+	}
 	:where(.gallery--fit-contain.gallery--tone-muted .gallery__figure) :global(.gallery__image) {
 		background: var(--so-color-background);
 	}
@@ -215,7 +243,7 @@
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
-		color: var(--so-color-muted);
+		color: var(--gallery-quiet, var(--so-color-muted));
 	}
 
 	/* Staggered on a phone: the pictures alternate in width, every other one set in from the start. */
@@ -308,32 +336,35 @@
 			grid-column: 7 / span 6;
 		}
 
-		/* Sequence: one large picture a row with its caption in the margin beside it, alternating sides. */
-		:where(.gallery--layout-sequence) .gallery__figure {
-			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
-			row-gap: 0;
-			align-items: end;
+		/* Sequence: the first picture on a row of its own, then the rest in pairs, each caption directly under its
+		   picture. A last picture left without a partner takes the whole row too, so no row ends half empty. */
+		:where(.gallery--layout-sequence) .gallery__grid {
+			align-items: start;
 		}
-		:where(.gallery--layout-sequence .gallery__figure) :global(.gallery__image) {
-			grid-column: 1 / span 8;
-			grid-row: 1;
+		:where(.gallery--layout-sequence) .gallery__item {
+			grid-column: span 6;
 		}
-		:where(.gallery--layout-sequence) .gallery__caption {
-			grid-column: 10 / -1;
-			grid-row: 1;
-			padding-block-start: var(--so-space-xs);
-			border-block-start: 1px solid var(--so-color-border);
+		:where(.gallery--layout-sequence) .gallery__item:where(:first-child, :nth-child(even):last-child) {
+			grid-column: 1 / -1;
 		}
-		:where(.gallery--layout-sequence.gallery--tone-inverse) .gallery__caption {
-			border-color: color-mix(in srgb, currentColor 24%, transparent);
+		/* An upright opening picture takes five columns and the next picture the other seven, at the top, so a
+		   portrait never leaves half a row empty beside it; the pairs after it shift by one. */
+		:where(.gallery--layout-sequence) .gallery__item:where(.gallery__item--tall:first-child:not(:last-child)) {
+			grid-column: span 5;
 		}
-		:where(.gallery--layout-sequence .gallery__item:nth-child(even) .gallery__figure) :global(.gallery__image) {
-			grid-column: 5 / -1;
+		/* Paired, the upright opener fills its five columns: the pair reads as one spread, a gutter apart. */
+		:where(.gallery--layout-sequence .gallery__item--tall:first-child:not(:last-child)) :global(.gallery__image) {
+			width: 100%;
+			max-height: none;
 		}
-		:where(.gallery--layout-sequence .gallery__item:nth-child(even)) .gallery__caption {
-			grid-column: 1 / span 3;
+		:where(.gallery--layout-sequence:has(.gallery__item--tall:first-child:not(:last-child))) .gallery__item:where(:nth-child(even):last-child) {
+			grid-column: span 6;
+		}
+		:where(.gallery--layout-sequence:has(.gallery__item--tall:first-child:not(:last-child))) .gallery__item:where(:nth-child(2)) {
+			grid-column: span 7;
+		}
+		:where(.gallery--layout-sequence:has(.gallery__item--tall:first-child:not(:last-child))) .gallery__item:where(:nth-child(odd):last-child:not(:first-child)) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

@@ -2,7 +2,8 @@
 	/**
 	 * Team: portraits on one 4:5 ratio, each with a plain caption under it: the name (a link when the person has a
 	 * profile), the role in the quiet ink, a line of bio. No cards, no frames. Two across on a phone, three on a tablet,
-	 * four from desktop, starting on the section's start edge so a small team does not centre itself.
+	 * four from desktop, starting on the section's start edge so a small team does not centre itself; a team of two or
+	 * three sits beside its heading from desktop up.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -202,6 +203,24 @@
 	@media (min-width: 1024px) {
 		.team__grid {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		/* A team of two or three would fill half a row of four: its heading takes the margin rail instead, and the
+		   people the columns beside it, so the row is full and each portrait is larger. */
+		.team__inner:where(:has(.team__intro):has(.team__member:last-child:nth-child(-n + 3))) {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		:where(.team__inner:has(.team__member:last-child:nth-child(-n + 3))) .team__intro {
+			grid-column: 1 / span 4;
+		}
+		:where(.team__inner:has(.team__intro):has(.team__member:last-child:nth-child(-n + 3))) .team__grid {
+			grid-column: 5 / -1;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.team__inner:has(.team__intro):has(.team__member:last-child:nth-child(2))) .team__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 </style>

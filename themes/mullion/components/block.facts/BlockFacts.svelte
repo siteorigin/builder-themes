@@ -24,6 +24,8 @@
 	} = $props();
 </script>
 
+<!-- With no rows there is nothing to title: the block draws nothing rather than a heading over an empty rule. -->
+{#if has(items)}
 <div class={['facts', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(heading)}
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -49,6 +51,7 @@
 		</dl>
 	{/if}
 </div>
+{/if}
 <style>
 	.facts {
 		container: facts / inline-size;
@@ -148,14 +151,16 @@
 			align-items: baseline;
 		}
 	}
-	@container facts (min-width: 30rem) {
+	/* Two pairs a row as soon as a phone's column allows: short facts read faster side by side. */
+	@container facts (min-width: 20rem) {
 		:where(.facts--layout-grid) .facts__list {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
+	/* Across a page-wide column the pairs run in one row, like the title block of a drawing. */
 	@container facts (min-width: 48rem) {
 		:where(.facts--layout-grid) .facts__list {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
 		}
 	}
 </style>

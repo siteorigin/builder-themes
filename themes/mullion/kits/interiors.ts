@@ -32,32 +32,33 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See projects',
           secondaryLink: collectionLink('projects'),
-          image: sampleImage('in-flat-1', 'A garden-flat living room with a linen sofa, limewashed walls and tall doors to a small garden'),
-          caption: 'Garden Flat, concept interior. The living room, looking to the garden doors.'
+          image: sampleImage('in-flat-2', 'A corner of a living room with a low oak table, a ceramic lamp and a linen-covered sofa against a limewashed wall'),
+          caption: 'Garden Flat, concept interior. A corner of the living room in oak, linen and limewash.'
         }),
-        b.place('blog.posts', {
-          eyebrow: '',
-          heading: 'Concept interiors',
-          lead: 'Rooms we have designed on paper, each with the materials it is made from.',
-          collection: '@collection:projects',
-          count: 5,
-          columns: '3',
-          imageShape: '4/3',
-          showExcerpt: false,
-          showCategories: true,
-          showDate: false,
-          showAuthor: false
-        }, { variant: { layout: 'grid' } }),
         b.place('content.media', {
           points: [],
           eyebrow: 'Materials first',
           heading: 'We choose what you will touch before we draw what you will see',
           body: ['Every project starts on a table of samples: timber, plaster, fabric, stone. The room follows from what feels right in the hand.', 'It keeps choices honest, and it keeps the finished room calm.'],
           image: sampleImage('in-materials', 'Material samples laid flat on plaster: oak veneer, limewash, linen, stone tile and a brass offcut'),
-          actionLabel: 'Our approach',
-          actionLink: pageLink('approach'),
-          linkLabel: ''
-        }, { variant: { layout: 'media-end' } })
+          actionLabel: '',
+          actionLink: NO_LINK,
+          linkLabel: 'Our approach',
+          link: pageLink('approach')
+        }, { variant: { layout: 'default' } }),
+        b.place('blog.posts', {
+          eyebrow: '',
+          heading: 'Concept interiors',
+          lead: 'Rooms we have designed on paper, each with the materials it is made from.',
+          collection: '@collection:projects',
+          count: 4,
+          columns: '2',
+          imageShape: '3/2',
+          showExcerpt: false,
+          showCategories: true,
+          showDate: false,
+          showAuthor: false
+        }, { variant: { layout: 'grid' } })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Full interior design, single-room design and consultations.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Services', lead: 'Three ways of working, from a single conversation to a whole home.' }),
@@ -72,8 +73,10 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           showExcerpt: true,
           showCategories: false,
           showDate: false,
-          showAuthor: false
-        }, { variant: { layout: 'grid' } })
+          showAuthor: false,
+          showReadMore: true,
+          readMoreLabel: 'What it includes'
+        }, { variant: { layout: 'alternating' } })
       ]),
       kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How a Stillform project runs, step by step.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Approach', lead: 'Four steps, each ending with something to look at and decide.' }),
@@ -89,7 +92,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           ],
           actionLabel: '',
           actionLink: NO_LINK
-        }),
+        }, { variant: { layout: 'default' } }),
         b.place('media.gallery', {
           eyebrow: '',
           heading: 'On the sample table',
@@ -112,6 +115,17 @@ export const INTERIORS_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange a consultation with Stillform Interiors.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Arrange a consultation', lead: 'Tell us about the room and what you would like to change. We reply within three working days.' }),
+        b.place('contact.details', {
+          eyebrow: '',
+          heading: 'Write directly',
+          lead: '',
+          items: [
+            { id: 'c-mail', icon: 'mail', label: 'Email', value: 'hello@stillform.example', link: { type: 'email', target: 'hello@stillform.example' } },
+            { id: 'c-place', icon: 'map-pin', label: 'Studio', value: 'Consultations at your home or by video', link: NO_LINK }
+          ],
+          actionLabel: '',
+          actionLink: NO_LINK
+        }, { variant: { tone: 'muted' } }),
         b.place('contact.form', {
           eyebrow: '',
           heading: '',
@@ -128,18 +142,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send enquiry'
-        }),
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Or write directly',
-          lead: '',
-          items: [
-            { id: 'c-mail', icon: 'mail', label: 'Email', value: 'hello@stillform.example', link: { type: 'email', target: 'hello@stillform.example' } },
-            { id: 'c-place', icon: 'map-pin', label: 'Studio', value: 'Consultations at your home or by video', link: NO_LINK }
-          ],
-          actionLabel: '',
-          actionLink: NO_LINK
-        }, { variant: { tone: 'muted' } })
+        })
       ])
     ],
     collections: [
@@ -280,7 +283,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             title: 'Full interior design',
             publishedAt: '2026-03-03',
             draft: false,
-            excerpt: 'A whole home, from first sketch to final styling.',
+            excerpt: 'Every room designed together: brief, concept, materials, plans, sourcing and site visits, decided a stage at a time.',
             featuredImage: sampleRef('in-flat-1'),
             values: {
               status: statusValue('Whole home'),
@@ -293,7 +296,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             title: 'Single-room design',
             publishedAt: '2026-03-02',
             draft: false,
-            excerpt: 'One room, done carefully.',
+            excerpt: 'One living room, kitchen or study: a plan, a palette and a schedule of what to buy, to carry out yourself or with us.',
             featuredImage: sampleRef('in-reading-1'),
             values: {
               status: statusValue('One room'),
@@ -306,7 +309,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             title: 'Consultation and sourcing',
             publishedAt: '2026-03-01',
             draft: false,
-            excerpt: 'A morning at your home, and a short written note.',
+            excerpt: 'A morning at your home with a table of samples, and a short written note on what to do first.',
             featuredImage: sampleRef('in-materials'),
             values: {
               status: statusValue('Advice'),

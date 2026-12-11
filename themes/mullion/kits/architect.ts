@@ -28,28 +28,30 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Houses, extensions and small public buildings in brick, timber and lime.' }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Architecture',
-          heading: 'Houses and small buildings, drawn for the people who will use them',
-          lead: 'Fieldline designs homes, extensions and community buildings in honest materials. The projects below are concept studies that show how we think.',
+          heading: 'Houses drawn for the people who will live in them',
+          lead: 'Homes, extensions and community buildings in brick, timber and lime.',
           primaryLabel: 'Discuss your project',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See projects',
           secondaryLink: collectionLink('projects'),
-          image: sampleImage('ar-long-1', 'A long low timber-clad house in a meadow at dusk, with warm light in the windows'),
-          caption: 'Meadow House, concept study (unbuilt). The house from the meadow at dusk.'
-        }),
+          image: sampleImage('ar-long-2', 'A long living room with a timber ceiling and a full-height window onto a meadow'),
+          caption: 'Meadow House, concept study (unbuilt). The long room, looking out to the meadow.'
+        }, { variant: { layout: 'media-start' } }),
         b.place('blog.posts', {
           eyebrow: '',
           heading: 'Concept projects',
           lead: 'Unbuilt studies. Each says what it is for, where it would stand, and what we would need to know to build it.',
           collection: '@collection:projects',
-          count: 6,
+          count: 3,
           columns: '3',
           imageShape: '3/2',
-          showExcerpt: false,
-          showCategories: true,
+          showExcerpt: true,
+          showReadMore: true,
+          readMoreLabel: 'See the study',
+          showCategories: false,
           showDate: false,
           showAuthor: false
-        }, { variant: { layout: 'grid' } }),
+        }, { variant: { layout: 'alternating' } }),
         b.place('content.media', {
           points: [],
           eyebrow: 'How we work',
@@ -59,9 +61,10 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             'Every project here began that way, as a study of a real kind of site and a real kind of client.'
           ],
           image: sampleImage('ar-model', 'A wood and card study model of a house on a desk beside pencils and tracing paper'),
-          actionLabel: 'Our process',
-          actionLink: pageLink('process'),
-          linkLabel: ''
+          actionLabel: '',
+          actionLink: NO_LINK,
+          linkLabel: 'Our process',
+          link: pageLink('process')
         }, { variant: { layout: 'media-end' } })
       ]),
       kitPage({ key: 'practice', title: 'Practice', route: '/practice/', description: 'Who is behind Fieldline Architecture and how the practice works.' }, (b) => [
@@ -120,7 +123,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           ],
           actionLabel: '',
           actionLink: NO_LINK
-        }),
+        }, { variant: { layout: 'default' } }),
         b.place('content.media', {
           points: [],
           eyebrow: '',
@@ -134,6 +137,17 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Discuss a project with Fieldline Architecture.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Discuss your project', lead: 'A few lines about the site and what you would like to change are enough. We reply within three working days.' }),
+        b.place('contact.details', {
+          eyebrow: '',
+          heading: 'Write directly',
+          lead: '',
+          items: [
+            { id: 'c-mail', icon: 'mail', label: 'Email', value: 'studio@fieldline.example', link: { type: 'email', target: 'studio@fieldline.example' } },
+            { id: 'c-place', icon: 'map-pin', label: 'Studio', value: 'Visits by appointment', link: NO_LINK }
+          ],
+          actionLabel: '',
+          actionLink: NO_LINK
+        }, { variant: { tone: 'muted' } }),
         b.place('contact.form', {
           eyebrow: '',
           heading: '',
@@ -151,18 +165,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send enquiry'
-        }),
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Or write directly',
-          lead: '',
-          items: [
-            { id: 'c-mail', icon: 'mail', label: 'Email', value: 'studio@fieldline.example', link: { type: 'email', target: 'studio@fieldline.example' } },
-            { id: 'c-place', icon: 'map-pin', label: 'Studio', value: 'Visits by appointment', link: NO_LINK }
-          ],
-          actionLabel: '',
-          actionLink: NO_LINK
-        }, { variant: { tone: 'muted' } })
+        })
       ])
     ],
     collections: [
@@ -219,7 +222,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
               pictures: shots([
                 ['ar-court-1', 'The extension from the garden.'],
                 ['ar-court-2', 'Inside the courtyard room.'],
-                ['ar-plan', 'Ground floor plan of the house with the extension.']
+                ['ar-plan', 'Concept drawing: an illustrative ground floor plan, not a measured survey.']
               ])
             },
             body: 'A study for a family who needed a kitchen and a place to eat without losing their small garden. A glazed room and a tree make a courtyard at the back of the house, and the plan hangs on it.'

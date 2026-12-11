@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Content with image: one large picture with its caption under it, and narrow text in the margin beside it (from
-	 * desktop up; stacked below): an eyebrow, a heading, rich text, a ruled list of points and up to two actions. With
+	 * tablet up; stacked below): an eyebrow, a heading, rich text, a ruled list of points and up to two actions. With
 	 * Image last the picture sits at the end and the text at the start. How many of the twelve columns the picture
 	 * takes is the Container's split.
 	 */
@@ -38,7 +38,7 @@
 
 {#snippet picture()}
 	<figure class={['media__frame', so_o?.frame]}>
-		<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 70vw, 100vw" class={['media__image', so_o?.media]} />
+		<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 70vw, 100vw" class={['media__image', so_o?.media]} />
 		{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['media__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 	</figure>
 {/snippet}
@@ -171,8 +171,9 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
+	/* The body is reading prose, in the page's ink; the quiet ink is for captions and labels. */
 	:where(.media__content) :global(.media__body) {
-		color: var(--so-color-muted);
+		color: var(--so-color-text);
 	}
 	:where(.media--tone-inverse) :global(.media__body) {
 		color: var(--so-color-on-inverse);
@@ -217,27 +218,35 @@
 		min-height: 2.75rem;
 	}
 
-	@media (min-width: 1024px) {
+	/* From a tablet up the picture and the text sit side by side, as the hero does. On a tablet the text keeps at least
+	   five of the twelve columns; from desktop the picture takes the Container's split. */
+	@media (min-width: 768px) {
 		.media__inner {
+			--media-span: min(var(--media-split), 7);
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
-			align-items: end;
+			align-items: start;
 		}
 		:where(.media__inner > .media__frame) {
 			grid-row: 1;
-			grid-column: span var(--media-split);
+			grid-column: span var(--media-span);
 		}
 		:where(.media__inner > .media__content) {
 			grid-row: 1;
-			grid-column: span calc(12 - var(--media-split));
+			grid-column: span calc(12 - var(--media-span));
 		}
 		/* Image last: the text at the start, the picture at the end. */
 		:where(.media--layout-media-end .media__inner > .media__content) {
-			grid-column: 1 / span calc(12 - var(--media-split));
+			grid-column: 1 / span calc(12 - var(--media-span));
 		}
 		:where(.media--layout-media-end .media__inner > .media__frame) {
-			grid-column: calc(13 - var(--media-split)) / -1;
+			grid-column: calc(13 - var(--media-span)) / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.media__inner {
+			--media-span: var(--media-split);
 		}
 	}
 </style>

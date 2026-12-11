@@ -2,7 +2,7 @@
 	"componentId": "media.gallery",
 	"contractVersion": 1,
 	"name": "Gallery",
-	"description": "The pictures of one body of work, each with its caption beneath or beside it. Hang them as a grid, a sequence (one large picture a row) or staggered large and small, cropped to a fixed ratio or shown whole on a quiet ground. Each picture can do nothing when clicked, open full size in a lightbox, or link to a page such as a case study.",
+	"description": "The pictures of one body of work, each with its caption beneath or beside it. Hang them as a grid, a sequence (one picture on its own row at its own proportions, then pairs) or staggered large and small, cropped to a fixed ratio or shown whole on a quiet ground. Each picture can do nothing when clicked, open full size in a lightbox, or link to a page such as a case study.",
 	"category": "media",
 	"tags": [
 		"gallery",
@@ -395,7 +395,7 @@
 					"label": "Grid"
 				},
 				"sequence": {
-					"label": "Sequence, caption beside"
+					"label": "Sequence, one then pairs"
 				}
 			}
 		},

@@ -43,12 +43,12 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           collection: '@collection:work',
           count: 6,
           columns: '3',
-          imageShape: '4/3',
+          imageShape: 'auto',
           showExcerpt: false,
           showCategories: true,
           showDate: false,
           showAuthor: false
-        }, { variant: { layout: 'grid' } }),
+        }, { variant: { layout: 'masonry' } }),
         b.place('content.media', {
           points: [],
           eyebrow: 'About',
@@ -58,10 +58,15 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             'Sessions run in the client’s own space, in the light that is already there.'
           ],
           image: sampleImage('ph-mira', 'Mira Field in her studio doorway, holding a camera low'),
-          actionLabel: 'More about Mira',
-          actionLink: pageLink('about'),
-          linkLabel: ''
-        }, { variant: { layout: 'media-end' } })
+          actionLabel: '',
+          actionLink: NO_LINK,
+          linkLabel: 'More about Mira',
+          link: pageLink('about')
+        }, {
+          // A portrait of a person is shown upright and uncut, the picture and the copy in equal halves.
+          variant: { layout: 'default' },
+          overrides: { container: { base: { 'var:pictureShare': 6 } }, media: { base: { aspectRatio: '4/5' } } }
+        })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Portrait sessions, commercial days and photographs for places, with the questions people ask.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Services', lead: 'Three ways of working, each priced so you know where you stand before the first email.' }),
@@ -157,6 +162,17 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Enquire about a session with Mira Field Photography.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Enquire about a session', lead: 'A few details are enough. Mira replies within two working days.' }),
+        b.place('contact.details', {
+          eyebrow: '',
+          heading: 'Write directly',
+          lead: '',
+          items: [
+            { id: 'c-mail', icon: 'mail', label: 'Email', value: 'hello@mirafield.example', link: { type: 'email', target: 'hello@mirafield.example' } },
+            { id: 'c-place', icon: 'map-pin', label: 'Studio', value: 'By appointment, on the north coast', link: NO_LINK }
+          ],
+          actionLabel: '',
+          actionLink: NO_LINK
+        }, { variant: { tone: 'muted' } }),
         b.place('contact.form', {
           eyebrow: '',
           heading: '',
@@ -173,18 +189,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send enquiry'
-        }),
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Or write directly',
-          lead: '',
-          items: [
-            { id: 'c-mail', icon: 'mail', label: 'Email', value: 'hello@mirafield.example', link: { type: 'email', target: 'hello@mirafield.example' } },
-            { id: 'c-place', icon: 'map-pin', label: 'Studio', value: 'By appointment, on the north coast', link: NO_LINK }
-          ],
-          actionLabel: '',
-          actionLink: NO_LINK
-        }, { variant: { tone: 'muted' } })
+        })
       ])
     ],
     collections: [
@@ -202,7 +207,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           },
           fields: projectFields('Status', ['Complete', 'Ongoing']),
           cardFields: ['place', 'year'],
-          archivePreset: { layout: 'grid', columns: 3, imageShape: '4/3', show: { categories: true } },
+          archivePreset: { layout: 'masonry', columns: 3, show: { categories: true } },
           browse: { search: false, filters: ['terms.categories'] },
           pageSize: 12
         },
@@ -220,23 +225,23 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               place: 'North coast',
               year: '2026',
               status: statusValue('Complete'),
-              facts: facts([['Place', 'A bakery on the north coast'], ['Type', 'Portrait, working environment'], ['Year', '2026'], ['Delivered', 'Twenty-four pictures'], ['Credits', 'Photography and editing: Mira Field']]),
+              facts: facts([['Place', 'A bakery on the north coast'], ['Type', 'Portrait, working environment'], ['Year', '2026'], ['Credits', 'Photography and editing: Mira Field']]),
               pictures: shots([
                 ['ph-salt-1', 'The baker at the shop window, before opening.'],
                 ['ph-salt-2', 'Dough on the bench, shaped by hand.']
               ])
             },
-            body: ['Photographed over two early mornings, before the shop opened, in the light that comes through one east-facing window.', 'The brief was a portrait of the owner and the work she does before anyone arrives. Nothing was staged: the flour is real, and so is the quiet.'].join('\n\n')
+            body: ['An illustrative portrait study: the owner of a small bakery and the work she does before anyone arrives.', 'The pictures keep to the light from one east-facing window, as a real session would.'].join('\n\n')
           },
           {
             title: 'Chapter Two',
             terms: { categories: ['portrait'] },
-            publishedAt: '2026-07-04',
+            publishedAt: '2026-02-10',
             draft: false,
             excerpt: 'Two portraits of people who moved house late in life, in the rooms they chose.',
             featuredImage: sampleRef('ph-chapter-1'),
             values: {
-              place: 'A terraced house, inland',
+              place: 'The sitters’ own homes',
               year: '2026',
               status: statusValue('Complete'),
               facts: facts([['Place', 'The sitters’ own homes'], ['Type', 'Portrait, at home'], ['Year', '2026'], ['Credits', 'Photography and editing: Mira Field']]),
@@ -264,7 +269,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
                 ['ph-ceramics-2', 'A single vase against plaster, raking light.']
               ])
             },
-            body: 'One day, one window, a plaster board and a shot list agreed in advance. The pictures show the glazes as they look in the hand rather than under studio lights.'
+            body: 'An illustrative product study: one window, a plaster board and a shot list agreed in advance, so the glazes look as they do in the hand rather than under studio lights.'
           },
           {
             title: 'Open Early',
@@ -283,7 +288,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
                 ['ph-coffee-2', 'A pour-over, step three.']
               ])
             },
-            body: 'Pictures for a menu, a website and the window. Shot in the hour before opening, with the pendant lights off and the daylight doing the work.'
+            body: 'An illustrative interior study of the kind a café uses on its menu, website and window: the hour before opening, pendant lights off, daylight doing the work.'
           },
           {
             title: 'Low Water',

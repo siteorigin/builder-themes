@@ -53,11 +53,14 @@
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	/* A section placed in a column fills the column from its top edge: its own band padding would offset it from its neighbour. */
+	/* A section placed in a column fills the column from its top edge: its own band padding would offset it from its
+	   neighbour. A section's scoped root outweighs this rule, so Mullion's sections also read --nested-band, which a
+	   column sets to nothing. */
 	:where(.split__primary, .split__secondary) > :global(.so-section) {
 		padding: 0;
 		align-content: start;
 	}
+
 	.split:where(.split--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}
@@ -82,6 +85,7 @@
 	}
 	.split__primary,
 	.split__secondary {
+		--nested-band: 0px;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);

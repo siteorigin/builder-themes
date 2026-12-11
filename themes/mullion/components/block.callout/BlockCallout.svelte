@@ -41,7 +41,7 @@
 			{/if}
 			{#if has(text)}<p data-so-text={so_text?.('text')} class={['callout__text', so_o?.text]}>{@render prose(text)}</p>{/if}
 			{#if has(actionLabel)}
-				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['callout__action', so_o?.action]}>{actionLabel}</SoLink>
+				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={['callout__action', so_o?.action]}>{actionLabel}</SoLink>
 			{/if}
 		</div>
 	{/if}

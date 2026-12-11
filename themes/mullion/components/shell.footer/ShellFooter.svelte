@@ -158,6 +158,11 @@
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	/* On the page's own ground the section above already ends in its own space: the footer adds none above its first
+	   rule, so the closing prompt is not stranded after a double gap. A footer on a ground of its own keeps it. */
+	.footer:where(:not(.footer--tone-light, .footer--tone-inverse)) {
+		padding-block-start: 0;
+	}
 	.footer:where(.footer--tone-light) {
 		background: var(--so-color-surface-alt);
 	}
@@ -192,12 +197,12 @@
 	}
 	.footer__prompt-text {
 		max-width: 20em;
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform, none);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
 	}
 
 	/* The Columns part: one row, stacked on a phone. */
