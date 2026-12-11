@@ -204,6 +204,21 @@
 			"multiline": true,
 			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
 			"sampleDefault": true
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"description": "A link under the menu, such as to the full menus page. A label needs a link."
+		},
+		"link": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Where the link under the menu goes."
 		}
 	},
 	"copyFields": [
@@ -211,6 +226,7 @@
 		"heading",
 		"lead",
 		"note",
+		"linkLabel",
 		"items.name",
 		"items.price",
 		"items.description"

@@ -151,7 +151,12 @@ one-way overlap contract still win where they conflict.
 ## Components Cruet adds or changes in contract
 
 - New: `visit.strip` (address, hours, one next step; `default` and `stop` layouts).
-- `pricing.menu`: a `showNav` property and `nav` part; layouts `default`, `columns`, `single`.
+- New: `services.compare` (Comparison list): offers as rows, up to three facts as aligned columns under one set of
+  column heads on a wide box, labelled lines on a phone; each name links to its own page when it has one, a link to the
+  list of them all closes the head, and the small print and an outlined action close it. Gather Catering's home
+  qualifies an event with it (guests, service, notice), its rows and the event entries made from one list.
+- `pricing.menu`: a `showNav` property and `nav` part; layouts `default`, `columns`, `single`; an optional closing
+  `linkLabel` and `link` (a set menu on a home page leading to every menu).
 - `content.schedule`: per-stop `actionLabel` and `actionLink`; `emptyText`.
 - `contact.form`: a per-field `group` heading.
 - `content.media`: a `note` property. `content.steps`: no icon. `logos.strip`: no ticker.
@@ -167,3 +172,5 @@ one-way overlap contract still win where they conflict.
 - Components, content, media and kits built 2026-12-11: 63 components, 20 page layouts, 17 patterns, 4 kits, 3 variations
   (Evening Service ships: all contrast pairs pass and the kit pages read in it), 27 original sample pictures
   (`media/NOTICE.md`).
+- Gather Catering's home rebuilt around qualifying an event, 2026-12-11: the event types as a comparison
+  (`services.compare`, the 64th component) and a sample set menu in full in place of a blurb.

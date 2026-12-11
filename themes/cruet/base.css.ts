@@ -312,10 +312,11 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 :is(a, button).so-btn--secondary:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
-   leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */
+   leaving it at the far edge. The arrow holds still (Cruet's motion is colour and fade only); the pointer over the
+   link underlines its words. */
 .so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; }
-.so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
-:is(a, button).so-btn--text:hover::after { inset-inline-start: 3px; }
+.so-btn--text::after { content: '→'; content: '→' / ''; margin-inline-start: 0.4em; }
+:is(a, button).so-btn--text:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 /* Right to left, the arrow points the way the text runs and moves that way. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
 .so-btn--light { --so-btn-bg: var(--so-color-on-brand); --so-btn-fg: var(--so-color-brand-strong); --so-btn-bg-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand)); }

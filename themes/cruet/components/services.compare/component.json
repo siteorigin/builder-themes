@@ -1,0 +1,649 @@
+{
+	"componentId": "services.compare",
+	"contractVersion": 1,
+	"name": "Comparison list",
+	"description": "A few offers compared on the same few facts, like a printed price list: kinds of event, services or packages as rows, up to three facts (such as guests, service and notice) as aligned columns under one set of column heads, each name linking to its own page when it has one. A link to the page that lists them all sits beside the introduction, and the small print and an outlined button close it. On a phone each row becomes a short entry with its facts as labelled lines. Use it for three to six choices a visitor weighs side by side.",
+	"category": "content",
+	"tags": [
+		"compare",
+		"comparison",
+		"services",
+		"event types",
+		"packages",
+		"catering",
+		"options",
+		"side by side",
+		"facts",
+		"table",
+		"list"
+	],
+	"icon": "table",
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"nameLabel",
+		"labelOne",
+		"labelTwo",
+		"labelThree",
+		"items.title",
+		"items.summary",
+		"items.one",
+		"items.two",
+		"items.three",
+		"note",
+		"linkLabel",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "head",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "intro",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											},
+											"when": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											},
+											"when": {
+												"$prop": "lead"
+											}
+										}
+									]
+								},
+								{
+									"kind": "link",
+									"id": "link",
+									"link": {
+										"$prop": "link"
+									},
+									"label": {
+										"$prop": "linkLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "link"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "table",
+							"tag": "div",
+							"when": {
+								"$prop": "items"
+							},
+							"children": [
+								{
+									"kind": "element",
+									"id": "rows",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "rows-items",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "row",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "element",
+															"id": "title",
+															"tag": "h3",
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "title-link",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "title"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$item": "link"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "title-text",
+																	"tag": "span",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$item": "link"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "summary",
+															"tag": "p",
+															"text": {
+																"$item": "summary"
+															},
+															"when": {
+																"$item": "summary"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "facts",
+															"tag": "dl",
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "fact-one",
+																	"tag": "div",
+																	"when": {
+																		"$prop": "labelOne"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "fact-one-label",
+																			"tag": "dt",
+																			"text": {
+																				"$prop": "labelOne"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "fact-one-value",
+																			"tag": "dd",
+																			"text": {
+																				"$item": "one"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "element",
+																	"id": "fact-two",
+																	"tag": "div",
+																	"when": {
+																		"$prop": "labelTwo"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "fact-two-label",
+																			"tag": "dt",
+																			"text": {
+																				"$prop": "labelTwo"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "fact-two-value",
+																			"tag": "dd",
+																			"text": {
+																				"$item": "two"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "element",
+																	"id": "fact-three",
+																	"tag": "div",
+																	"when": {
+																		"$prop": "labelThree"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "fact-three-label",
+																			"tag": "dt",
+																			"text": {
+																				"$prop": "labelThree"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "fact-three-value",
+																			"tag": "dd",
+																			"text": {
+																				"$item": "three"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "foot",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "actionLink"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Events we cater",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Four kinds of event, side by side",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks. Each row's name is the next level down.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "How many guests, how the food is served and how much notice we need. Each kind of event has its own page.",
+			"group": "Text",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"nameLabel": {
+			"type": "string",
+			"label": "First column heading",
+			"default": "Event",
+			"group": "Columns",
+			"description": "Heads the column of names on a wide screen, such as Event, Service or Package."
+		},
+		"labelOne": {
+			"type": "string",
+			"label": "First fact",
+			"default": "Usual size",
+			"group": "Columns",
+			"sampleDefault": true,
+			"description": "Each fact with a label is a column on a wide screen and a labelled line on a phone. Leave a label empty to drop that fact."
+		},
+		"labelTwo": {
+			"type": "string",
+			"label": "Second fact",
+			"default": "How it is served",
+			"group": "Columns",
+			"sampleDefault": true
+		},
+		"labelThree": {
+			"type": "string",
+			"label": "Third fact",
+			"default": "Notice we need",
+			"group": "Columns",
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Rows",
+			"itemLabel": "Row",
+			"titleField": "title",
+			"min": 0,
+			"max": 8,
+			"sampleDefault": true,
+			"group": "Rows",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Name",
+					"default": "Another kind of event",
+					"required": true,
+					"sampleDefault": true
+				},
+				"summary": {
+					"type": "string",
+					"label": "Short description",
+					"default": "",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Its own page. The name becomes the link."
+				},
+				"one": {
+					"type": "string",
+					"label": "First fact",
+					"default": "",
+					"sampleDefault": true
+				},
+				"two": {
+					"type": "string",
+					"label": "Second fact",
+					"default": "",
+					"sampleDefault": true
+				},
+				"three": {
+					"type": "string",
+					"label": "Third fact",
+					"default": "",
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "Weddings and celebrations",
+					"summary": "Long tables and family-style food.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"one": "40 to 200 guests",
+					"two": "Family-style, buffet or plated",
+					"three": "About three months"
+				},
+				{
+					"id": "item-2",
+					"title": "Office lunches and meetings",
+					"summary": "Boxes or platters, every dish labelled.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"one": "15 to 150 guests",
+					"two": "Drop-off or buffet",
+					"three": "Two weeks"
+				},
+				{
+					"id": "item-3",
+					"title": "Receptions and parties",
+					"summary": "Canapés passed by staff, and a table to share.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"one": "30 to 300 guests",
+					"two": "Passed canapés and stations",
+					"three": "Six weeks"
+				},
+				{
+					"id": "item-4",
+					"title": "Private dinners at home",
+					"summary": "A seated meal in your own dining room.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"one": "8 to 24 guests",
+					"two": "Plated, in courses",
+					"three": "Four weeks"
+				}
+			]
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"group": "Foot",
+			"multiline": true,
+			"description": "Small print under the rows, such as what the numbers mean."
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Text link label",
+			"default": "",
+			"group": "Foot",
+			"description": "A quiet link at the top, beside the introduction, such as to the page that lists every offer."
+		},
+		"link": {
+			"type": "link",
+			"label": "Text link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Foot",
+			"description": "Where the text link goes. A label needs a link."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Foot"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Where the outlined button under the rows goes, such as the quote form. A label needs a link.",
+			"group": "Foot"
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"paddingInline"
+			]
+		},
+		"head": {
+			"nodeId": "head",
+			"label": "Heading block",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"table": {
+			"nodeId": "table",
+			"label": "Comparison",
+			"styleControls": [
+				"border"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Row",
+			"styleControls": [
+				"paddingBlock",
+				"border"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Row name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"foot": {
+			"nodeId": "foot",
+			"label": "Foot",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"color"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link",
+			"styleControls": [
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				}
+			}
+		}
+	},
+	"examples": []
+}

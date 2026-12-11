@@ -1,7 +1,7 @@
 /**
  * The layout for one type of event in a caterer's collection of them: a header band with the title and what the
- * service is, a short row of its practical facts (usual size, how it is served, notice needed), the picture and the
- * description in one reading column, and a link to ask for a quote. The facts read the entry's own fields
+ * service is, a short row of its practical facts (usual size, how it is served, notice needed) and the link to ask
+ * for a quote right under them, then the picture and the description in one reading column. The facts read the entry's own fields
  * (`field.<name>`), and a row with none collapses.
  */
 import { tok } from '@catalogue/dsl';
@@ -13,7 +13,7 @@ export const EVENT_TYPE_LAYOUT = collectionLayout(
   {
     id: 'event-type',
     name: 'Event type',
-    description: 'A header band with the event type, a short line on it and its practical facts; the picture and the description in one reading column; and a link to ask for a quote.',
+    description: 'A header band with the event type, a short line on it, its practical facts and a link to ask for a quote; then the picture and the description in one reading column.',
     tags: ['event', 'catering', 'service', 'offer'],
     target: 'entry',
     kind: 'structured'
@@ -41,15 +41,15 @@ export const EVENT_TYPE_LAYOUT = collectionLayout(
             fact('guests', 'Usual size', 'field.guests'),
             fact('service', 'How it is served', 'field.service'),
             fact('notice', 'Notice we need', 'field.notice')
-          ])
+          ]),
+          b.link('quote', pageLink('quote'), 'Request a quote for this event', 'primary', { name: 'Request a quote' })
         ])
       ]
     );
     const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
       b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, [
         b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', radius: tok('radius.sm') } }),
-        b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } }),
-        b.link('quote', pageLink('quote'), 'Request a quote for this event', 'primary', { name: 'Request a quote' })
+        b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } })
       ])
     ]);
     const nav = b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [

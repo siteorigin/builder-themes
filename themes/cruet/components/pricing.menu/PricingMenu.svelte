@@ -20,9 +20,11 @@
 	 * Items that name the same category are listed together under it, in the order each is first named; items that name
 	 * none come first, under the section's own heading. An item's badges are the words between the commas of its
 	 * Badges field. A menu with no heading of its own gives its course names the heading level it was set to, so the
-	 * outline skips no level under the page's title.
+	 * outline skips no level under the page's title. An optional link closes the menu under its note, such as to the
+	 * full menus page when one sample is set on another page.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		eyebrow = 'Served from 5 pm',
@@ -31,6 +33,8 @@
 		lead = 'Cooked in small batches and changed with the market.',
 		items,
 		note = '',
+		linkLabel = '',
+		link = { type: 'none', target: '' },
 		showNav = true,
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -165,6 +169,9 @@
 			</div>
 		{/if}
 		{#if has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
+		{#if has(link) && has(linkLabel)}
+			<p class="menu__more"><SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class="menu__link">{linkLabel}</SoLink></p>
+		{/if}
 	</div>
 </section>
 
@@ -505,6 +512,16 @@
 		color: var(--menu-quiet);
 	}
 
+	/* The link out closes the menu, a step under the note, at the menu's start edge (centred in a set menu). */
+	.menu__more {
+		margin: var(--so-space-md) 0 0;
+	}
+	:where(.menu__more) :global(.menu__link) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+	}
+
 	/* The set menu: one centred column, as a set or sample menu is printed. The masthead centres over it, each course
 	   name sits between two hairlines, a dish's price (if it has one) follows its name on the same line, and the
 	   dishes of a course are parted by a short dotted rule. */
@@ -572,6 +589,9 @@
 	:where(.menu--layout-set) .menu__note {
 		margin-inline: auto;
 		margin-block-start: var(--menu-gap);
+		text-align: center;
+	}
+	:where(.menu--layout-set) .menu__more {
 		text-align: center;
 	}
 </style>

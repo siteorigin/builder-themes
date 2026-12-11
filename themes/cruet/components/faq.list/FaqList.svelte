@@ -158,7 +158,8 @@
 		letter-spacing: var(--so-text-menu-item-tracking, var(--so-text-h3-tracking));
 		text-wrap: balance;
 	}
-	/* The plus: two strokes in the brand colour, turning to a cross when the row is open. */
+	/* The plus: two strokes in the brand colour; an open row keeps the bar alone, a minus. The mark changes shape in
+	   place, with no turn: Cruet's motion is colour and fade only. */
 	.faq__summary::after {
 		content: '';
 		flex: none;
@@ -169,7 +170,7 @@
 			linear-gradient(var(--faq-mark), var(--faq-mark)) center / 2px 100% no-repeat;
 	}
 	.faq__summary:where(.faq__item[open] > *)::after {
-		rotate: 45deg;
+		background: linear-gradient(var(--faq-mark), var(--faq-mark)) center / 100% 2px no-repeat;
 	}
 	@media (hover: hover) {
 		.faq__question:where(.faq__summary:hover *) {
@@ -177,11 +178,6 @@
 			text-decoration-thickness: 1px;
 			text-decoration-color: var(--faq-rule);
 			text-underline-offset: 0.25em;
-		}
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		.faq__summary::after {
-			transition: rotate 180ms cubic-bezier(0.2, 0, 0, 1);
 		}
 	}
 	.faq__answer {

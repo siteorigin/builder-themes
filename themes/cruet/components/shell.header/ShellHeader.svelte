@@ -695,8 +695,8 @@
 	}
 
 	@media (hover: hover) {
-		:where(.so-header__item) > :global(.so-header__link):where(:hover),
-		:where(.so-header__sub) :global(.so-header__link):where(:hover),
+		:where(.so-header__item) > :global(.so-header__link:where(:hover)),
+		:where(.so-header__sub) :global(.so-header__link:where(:hover)),
 		.so-header__search:where(:hover),
 		.so-header__sub-toggle:where(:hover) {
 			color: var(--header-hover);
@@ -704,7 +704,7 @@
 		.so-header__toggle:where(:hover) {
 			border-color: currentColor;
 		}
-		:where(.so-header__notice) :global(.so-header__notice-link):where(:hover) {
+		:where(.so-header__notice) :global(.so-header__notice-link:where(:hover)) {
 			text-decoration-thickness: 2px;
 		}
 	}
@@ -715,10 +715,6 @@
 		.so-header__sub-toggle,
 		.so-header__toggle {
 			transition: color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1);
-		}
-		.so-header__toggle::after,
-		.so-header__sub-toggle::before {
-			transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), margin 180ms cubic-bezier(0.2, 0, 0, 1);
 		}
 	}
 

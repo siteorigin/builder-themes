@@ -331,13 +331,13 @@
 	}
 
 	@media (hover: hover) {
-		:where(.footer__column, .footer__legal) :global(a.footer__link):where(:hover) {
+		:where(.footer__column, .footer__legal) :global(a.footer__link:where(:hover)) {
 			color: var(--so-color-accent);
 		}
-		:where(.footer--tone-light .footer__column, .footer--tone-light .footer__legal) :global(a.footer__link):where(:hover) {
+		:where(.footer--tone-light .footer__column, .footer--tone-light .footer__legal) :global(a.footer__link:where(:hover)) {
 			color: var(--so-color-brand);
 		}
-		:where(.footer__social) :global(.footer__social-link):where(:hover) {
+		:where(.footer__social) :global(.footer__social-link:where(:hover)) {
 			border-color: currentColor;
 		}
 	}
