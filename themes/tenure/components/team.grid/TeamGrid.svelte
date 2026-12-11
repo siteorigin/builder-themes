@@ -1,11 +1,16 @@
 <script>
 	/**
-	 * People as the proposition: the principals large, three across, each a 4:5 portrait with its focal point high, a
-	 * serif name, the role, an optional line in the person's own voice (set in italic: a person speaking) and a
-	 * sentence; everyone else as a ruled roster in two columns, each row a small round face beside the name and role.
-	 * A person with no portrait shows their initials on a quiet mat, so the section reads finished with no pictures.
+	 * People as the proposition: the principals first, each with a 4:5 portrait (focal point high), a serif name, the
+	 * role, what they work on and an optional line in their own voice (set in italic: a person speaking); everyone else
+	 * as a ruled roster under a small label, each row a round face beside the name and role.
 	 *
-	 * Who is a principal is each person's own switch. With nobody marked, everyone is shown large, as a plain team.
+	 * The principals stand large, three across, from 1024px when every one of them has a portrait. Below that width,
+	 * and at any width when a principal has no portrait, each principal is a ruled entry: a small 4:5 plate (the
+	 * portrait, or the person's initials on a quiet mat) beside the name and role, with the rest beneath. So a phone
+	 * reads every name within a screen or two, and a firm with no photographs yet reads as finished, never as a row of
+	 * empty frames.
+	 *
+	 * Who is a principal is each person's own switch. With nobody marked, everyone is a principal, as a plain team.
 	 * The roster layout shows everyone as a row, for a short list of colleagues beside a page that is about one person.
 	 */
 	import { has } from '../runtime/util.js';
@@ -18,9 +23,11 @@
 		headingLevel = 'h2',
 		lead = 'Every household works with one partner from the first conversation onwards. Our planners and paraplanners prepare the detail, and you will meet them too.',
 		people,
+		rosterLabel = 'Also on the team',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -33,11 +40,22 @@
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const list = $derived(Array.isArray(people) ? people : []);
 	const anyPrincipal = $derived(list.some((person) => person?.principal === true));
-	/** The roster layout lists everyone as a row (colleagues under a profile); otherwise the principals stand large. */
+	/** The roster layout lists everyone as a row (colleagues under a profile); otherwise the principals come first. */
 	const large = (person) => variant_layout !== 'roster' && (!anyPrincipal || person?.principal === true);
-	const hasLarge = $derived(list.some(large));
-	const rosterCount = $derived(list.filter((person) => !large(person)).length);
+	const principals = $derived(list.filter(large));
+	const hasLarge = $derived(principals.length > 0);
+	/** Large portraits only when every principal has one: one missing picture never leaves an empty frame in the row. */
+	const pictured = $derived(hasLarge && principals.every((person) => has(person?.portrait)));
+	/** With no portrait among the principals, the plates hold only initials, so on a phone they step down a size. */
+	const bare = $derived(hasLarge && !principals.some((person) => has(person?.portrait)));
+	const rosterCount = $derived(list.length - principals.length);
 	const hasRoster = $derived(rosterCount > 0);
+	const uid = $props.id();
+	const rosterLabelId = `${uid}-roster-label`;
+	/** With nobody to show, the section keeps its heading in the editor's Edit, where it is the owner's handle, and
+	   stays out of the published page, so it never promises people it does not list. Hidden, it gives up its section
+	   and tone hooks too, so the sections either side of it keep their own spacing. */
+	const unseen = $derived(!list.length && !so_editing);
 
 	/** The first letters of a name's first and last words, for a person with no portrait. */
 	function initials(name) {
@@ -50,6 +68,8 @@
 		const last = words.length > 1 ? (Array.from(words[words.length - 1])[0] ?? '') : '';
 		return (first + last).toLocaleUpperCase();
 	}
+	/** A portrait sits beside the person's name, so it is decorative: its words would only repeat the name. */
+	const decorative = (image) => ({ ...image, alt: '' });
 </script>
 
 {#snippet personName(person, cls)}
@@ -60,7 +80,7 @@
 	{/if}
 {/snippet}
 
-<section class={['team', 'so-section', `team--tone-${variant_tone}`, `team--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['team', !unseen && 'so-section', !unseen && `team--tone-${variant_tone}`, `team--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger} hidden={unseen}>
 	<div class={['team__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['team__intro', so_o?.intro]}>
@@ -72,50 +92,75 @@
 			</div>
 		{/if}
 		{#if hasLarge}
-			<ul class={['team__grid', so_o?.grid]}>
-				{#each people as person (person.id)}
-					{#if large(person)}
-						<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
-							{#if has(person.portrait)}
-								<SoImage image={person.portrait} sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
-							{:else}
-								<div class={['team__portrait', 'team__initials', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initials(person.name)}</div>
-							{/if}
-							<div class="team__text">
-								<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
-									{@render personName(person, 'team__link')}
-								</svelte:element>
-								{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
-								{#if has(person.motto)}<p data-so-text={so_text?.('people.motto', person.id)} class="team__motto">{person.motto}</p>{/if}
+			<ul
+				role="list"
+				class={[
+					'team__grid',
+					pictured ? 'team__grid--pictured' : 'team__grid--plates',
+					bare && 'team__grid--bare',
+					principals.length === 1 && 'team__grid--one',
+					principals.length === 4 && 'team__grid--four',
+					so_o?.grid
+				]}
+			>
+				{#each principals as person (person.id)}
+					<li class={['team__member', has(person.link) && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
+						{#if has(person.portrait)}
+							<SoImage
+								image={decorative(person.portrait)}
+								sizes={pictured ? '(min-width: 1024px) 400px, (min-width: 768px) 120px, 88px' : '(min-width: 768px) 120px, 88px'}
+								class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]}
+							/>
+						{:else}
+							<div class={['team__portrait', 'team__initials', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initials(person.name)}</div>
+						{/if}
+						<div class="team__head">
+							<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
+								{@render personName(person, 'team__link')}
+							</svelte:element>
+							{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
+						</div>
+						{#if has(person.bio) || has(person.motto)}
+							<div class="team__more">
 								{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
+								{#if has(person.motto)}<p data-so-text={so_text?.('people.motto', person.id)} class="team__motto">{person.motto}</p>{/if}
 							</div>
-						</li>
-					{/if}
+						{/if}
+					</li>
 				{/each}
 			</ul>
 		{/if}
 		{#if hasRoster}
-			<ul class={['team__roster', rosterCount === 1 && 'team__roster--one', rosterCount === 3 && 'team__roster--three', so_o?.roster]}>
-				{#each people as person (person.id)}
-					{#if !large(person)}
-						<li class={['team__row', so_o?.card, so_oi?.[person.id]?.card]}>
-							{#if has(person.portrait)}
-								<SoImage image={person.portrait} sizes="64px" class={['team__face', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
-							{:else}
-								<div class={['team__face', 'team__face--initials', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initials(person.name)}</div>
-							{/if}
-							<div class="team__row-text">
-								<svelte:element this={itemHeading} class={['team__row-name', so_o?.name, so_oi?.[person.id]?.name]}>
-									{@render personName(person, 'team__link')}
-								</svelte:element>
-								{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__row-role">{person.role}</p>{/if}
-								{#if has(person.motto)}<p data-so-text={so_text?.('people.motto', person.id)} class="team__row-motto">{person.motto}</p>{/if}
-								{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__row-bio">{person.bio}</p>{/if}
-							</div>
-						</li>
-					{/if}
-				{/each}
-			</ul>
+			<div class="team__team">
+				{#if hasLarge && has(rosterLabel)}
+					<p id={rosterLabelId} data-so-text={so_text?.('rosterLabel')} class="team__roster-label">{rosterLabel}</p>
+				{/if}
+				<ul
+					role="list"
+					class={['team__roster', rosterCount === 1 && 'team__roster--one', so_o?.roster]}
+					aria-labelledby={hasLarge && has(rosterLabel) ? rosterLabelId : undefined}
+				>
+					{#each list as person (person.id)}
+						{#if !large(person)}
+							<li class={['team__row', has(person.link) && 'team__row--linked', so_o?.card, so_oi?.[person.id]?.card]}>
+								{#if has(person.portrait)}
+									<SoImage image={decorative(person.portrait)} sizes="64px" class={['team__face', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
+								{:else}
+									<div class={['team__face', 'team__face--initials', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initials(person.name)}</div>
+								{/if}
+								<div class="team__row-text">
+									<svelte:element this={itemHeading} class={['team__row-name', so_o?.name, so_oi?.[person.id]?.name]}>
+										{@render personName(person, 'team__link')}
+									</svelte:element>
+									{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__row-role">{person.role}</p>{/if}
+									{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__row-bio">{person.bio}</p>{/if}
+									{#if has(person.motto)}<p data-so-text={so_text?.('people.motto', person.id)} class="team__row-motto">{person.motto}</p>{/if}
+								</div>
+							</li>
+						{/if}
+					{/each}
+				</ul>
+			</div>
 		{/if}
 	</div>
 </section>
@@ -126,12 +171,16 @@
 		align-content: center;
 		padding-block: var(--so-space-section);
 	}
+	.team:where([hidden]) {
+		display: none;
+	}
 	/* The colours the parts draw with, at no specificity, so each tone below sets its own. */
 	:where(.team) {
 		--team-rule: var(--so-color-border);
 		--team-mark: var(--so-color-brand);
 		--team-mat: var(--so-color-surface-alt);
 		--team-mat-ink: var(--so-color-muted);
+		--team-focus: var(--so-surface-ink, var(--so-color-focus));
 	}
 	:where(.team--tone-default) {
 		background-color: var(--so-color-background);
@@ -149,11 +198,12 @@
 		--team-mark: var(--so-color-accent);
 		--team-mat: color-mix(in srgb, currentColor 10%, transparent);
 		--team-mat-ink: var(--so-color-on-inverse);
+		--team-focus: var(--so-color-on-inverse);
 	}
 
 	.team__inner {
 		display: grid;
-		gap: var(--so-space-2xl);
+		gap: var(--so-space-xl);
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -192,19 +242,32 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 
-	/* The principals: portraits of one shape, the words flush beneath. */
+	/* The principals. Every principal is a ruled entry by default: an ink rule over the list, a hairline under each,
+	   and in each a small 4:5 plate beside the name and role, with what they work on and their own line beneath. */
 	.team__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--so-space-2xl) var(--so-grid-gutter);
+		column-gap: var(--so-grid-gutter);
+		border-block-start: 1px solid currentColor;
 	}
 	.team__member {
 		position: relative;
 		display: grid;
+		grid-template-columns: 5rem minmax(0, 1fr);
+		grid-template-areas:
+			'plate head'
+			'more more';
 		align-content: start;
-		gap: var(--so-space-lg);
+		column-gap: var(--so-space-md);
+		row-gap: var(--so-space-sm);
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--team-rule);
+	}
+	:where(.team__grid--bare) .team__member {
+		grid-template-columns: 4rem minmax(0, 1fr);
 	}
 	:where(.team__member) :global(.team__portrait) {
+		grid-area: plate;
 		display: block;
 		width: 100%;
 		aspect-ratio: 4 / 5;
@@ -213,18 +276,29 @@
 		object-position: 50% 20%;
 		border-radius: var(--so-radius-sm);
 	}
+	/* No portrait: the initials, in the serif, on the quiet mat, edged with a hairline so the plate holds its shape on
+	   a ground the mat is close to. */
 	.team__initials {
 		display: grid;
 		place-items: center;
 		background-color: var(--team-mat);
+		outline: 1px solid var(--team-rule);
+		outline-offset: -1px;
 		color: var(--team-mat-ink);
-		font-family: var(--so-text-display-family);
-		font-size: var(--so-text-display-size);
-		font-weight: var(--so-text-display-weight);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
 		line-height: 1;
-		letter-spacing: var(--so-text-display-tracking);
+		letter-spacing: 0.02em;
 	}
-	.team__text {
+	.team__head {
+		grid-area: head;
+		align-self: center;
+		display: grid;
+		gap: var(--so-space-2xs);
+	}
+	.team__more {
+		grid-area: more;
 		display: grid;
 		gap: var(--so-space-xs);
 	}
@@ -234,6 +308,7 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
 	}
 	.team__role {
 		color: var(--team-mark);
@@ -243,15 +318,6 @@
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
 	}
-	/* A person speaking: the serif's italic, never emphasis. */
-	.team__motto {
-		max-width: 26em;
-		font-family: var(--so-text-display-family);
-		font-style: italic;
-		font-size: var(--so-text-lead-size);
-		font-weight: var(--so-text-h3-weight);
-		line-height: var(--so-text-lead-line-height);
-	}
 	.team__bio {
 		max-width: 30em;
 		font-family: var(--so-text-body-family);
@@ -260,8 +326,31 @@
 		line-height: var(--so-text-body-line-height);
 		letter-spacing: var(--so-text-body-tracking);
 	}
+	/* A person speaking: the serif's italic, never emphasis. */
+	.team__motto {
+		max-width: 26em;
+		font-family: var(--so-text-display-family);
+		font-style: italic;
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-body-weight);
+		line-height: var(--so-text-lead-line-height);
+	}
 
-	/* The roster: a ledger of colleagues, an ink rule at its head and hairlines between rows. */
+	/* The roster: a ledger of colleagues under a small label, an ink rule at its head and hairlines between rows. */
+	.team__team {
+		display: grid;
+		gap: var(--so-space-md);
+	}
+	.team__roster-label {
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-small-line-height);
+	}
+	:where(.team--tone-inverse) .team__roster-label {
+		color: inherit;
+	}
 	.team__roster {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -272,6 +361,7 @@
 		position: relative;
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
+		align-content: start;
 		align-items: start;
 		gap: var(--so-space-md);
 		padding-block: var(--so-space-lg);
@@ -290,17 +380,22 @@
 	}
 	.team__face--initials {
 		background-color: var(--team-mat);
+		outline: 1px solid var(--team-rule);
+		outline-offset: -1px;
 		color: var(--team-mat-ink);
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		font-weight: var(--so-text-eyebrow-weight);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-h3-weight);
 		line-height: 1;
-		letter-spacing: var(--so-text-eyebrow-tracking);
+		letter-spacing: 0.02em;
 	}
 	.team__row-text {
 		display: grid;
-		gap: var(--so-space-xs);
+		gap: var(--so-space-2xs);
 		align-self: center;
+	}
+	:where(.team__row-role) + :is(.team__row-bio, .team__row-motto) {
+		margin-block-start: var(--so-space-2xs);
 	}
 	.team__row-name {
 		font-family: var(--so-text-h3-family);
@@ -330,14 +425,14 @@
 		max-width: 34em;
 	}
 
-	/* A name that links makes the whole person one target: its link stretches over the portrait and the words, and
-	   under the pointer the name turns to the brand colour and underlines. Nothing else moves. */
-	/* A linked name carries a faint underline at rest, so a phone visitor sees it leads to the person's page. */
+	/* A name that links makes the whole person one target: its link stretches over the portrait and the words. At rest
+	   it closes on an arrow in the action colour, so a phone visitor sees it leads to the person's page, with no
+	   resting underline; under the pointer, or pressed, the name turns to that colour and underlines. Focus rings the
+	   whole person. */
 	:where(.team__name, .team__row-name) :global(.team__link) {
 		color: inherit;
-		text-decoration: underline;
+		text-decoration: none;
 		text-decoration-thickness: 1px;
-		text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
 		text-underline-offset: 0.18em;
 		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
@@ -346,34 +441,173 @@
 		position: absolute;
 		inset: 0;
 	}
+	:where(.team__name, .team__row-name) :global(.team__link::after) {
+		content: '\00a0\2192';
+		display: inline-block;
+		color: var(--team-mark);
+		font-family: var(--so-text-small-family);
+		font-size: 0.8em;
+		font-style: normal;
+		text-decoration: none;
+	}
+	:where(.team__name:dir(rtl), .team__row-name:dir(rtl)) :global(.team__link::after) {
+		content: '\00a0\2190';
+	}
+	:where(.team__name, .team__row-name) :global(.team__link:where(:focus-visible)) {
+		outline: none;
+	}
+	.team__member:where(:has(:focus-visible)),
+	.team__row:where(:has(:focus-visible)) {
+		outline: 2px solid var(--team-focus);
+		outline-offset: var(--so-space-2xs);
+		border-radius: var(--so-radius-sm);
+	}
 	@media (hover: hover) {
 		:where(.team__member:hover, .team__row:hover) :global(.team__link) {
 			color: var(--team-mark);
-			text-decoration: underline;
-			text-decoration-thickness: 1px;
-			text-underline-offset: 0.18em;
+			text-decoration-line: underline;
 		}
+	}
+	:where(.team__member:active, .team__row:active, .team__member:focus-within, .team__row:focus-within) :global(.team__link) {
+		color: var(--team-mark);
+		text-decoration-line: underline;
 	}
 
 	@media (min-width: 768px) {
-		.team__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+		.team__inner {
+			gap: var(--so-space-2xl);
+		}
+		.team__member {
+			padding-block: var(--so-space-lg);
+			row-gap: var(--so-space-md);
+		}
+		/* A tablet keeps the ruled entries, with a larger plate and the person's own line in a column of its own. */
+		.team__member {
+			grid-template-columns: 7.5rem minmax(0, 1fr);
+			grid-template-areas:
+				'plate head'
+				'plate more';
+			align-content: start;
+		}
+		:where(.team__grid--bare) .team__member {
+			grid-template-columns: 5.5rem minmax(0, 1fr);
+		}
+		.team__head {
+			align-self: end;
+		}
+		.team__more {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+			align-self: start;
+		}
+		/* An area with no line of their own, or a line with no area, takes the full width beside the plate. */
+		.team__bio:where(:only-child),
+		.team__motto:where(:only-child) {
+			grid-column: 1 / -1;
 		}
 		.team__roster {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		/* One colleague keeps a column's width, so the row does not stretch to an empty line. */
+		/* One colleague keeps a column's width, rule and all, so nothing stretches to an empty line. */
 		.team__roster:where(.team__roster--one) {
-			grid-template-columns: minmax(0, 28rem);
+			grid-template-columns: minmax(0, 1fr);
+			max-width: 28rem;
 		}
 	}
 	@media (min-width: 1024px) {
-		.team__grid {
+		/* Without a portrait for every principal, the ruled entries stand three across, the plate beside the name. */
+		.team__grid:where(.team__grid--plates) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		/* Three colleagues stand three across, under the three principals, so no half row is left empty. */
-		.team__roster:where(.team__roster--three) {
+		.team__grid:where(.team__grid--plates.team__grid--four) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.team__grid--plates) .team__member {
+			grid-template-columns: 5.5rem minmax(0, 1fr);
+			grid-template-areas:
+				'plate head'
+				'more more';
+		}
+		/* Names share a line across the row, however their roles wrap. */
+		:where(.team__grid--plates) .team__head {
+			align-self: start;
+		}
+		/* One principal without a portrait keeps a measured column, rule and all. */
+		.team__grid:where(.team__grid--plates.team__grid--one) {
+			grid-template-columns: minmax(0, 1fr);
+			max-width: 36rem;
+		}
+		:where(.team__grid--plates) .team__more {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		/* With a portrait for every principal: the brief's signature, three across, each 4:5 portrait over the words. */
+		.team__grid:where(.team__grid--pictured) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+			row-gap: var(--so-space-2xl);
+			border-block-start: 0;
+		}
+		.team__grid:where(.team__grid--pictured.team__grid--four) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		/* Each person takes four rows of the list (portrait, name and role, area, own line), shared across the row of
+		   principals, so their own lines start level however long the area above them runs. */
+		:where(.team__grid--pictured) .team__member {
+			grid-row: span 4;
+			grid-template-rows: subgrid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas:
+				'plate'
+				'head'
+				'bio'
+				'motto';
+			row-gap: var(--so-space-xs);
+			padding-block: 0;
+			border-block-end: 0;
+		}
+		:where(.team__grid--pictured) .team__more {
+			display: contents;
+		}
+		:where(.team__grid--pictured) .team__bio {
+			grid-area: bio;
+		}
+		:where(.team__grid--pictured) .team__motto {
+			grid-area: motto;
+		}
+		:where(.team__grid--pictured) .team__head {
+			align-self: start;
+			margin-block-start: var(--so-space-md);
+		}
+		/* One principal: the portrait a third of the width, the words beside it. */
+		.team__grid:where(.team__grid--pictured.team__grid--one) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.team__grid--pictured.team__grid--one) .team__member {
+			grid-row: auto;
+			grid-template-rows: none;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-areas:
+				'plate head'
+				'plate more';
+			column-gap: var(--so-grid-gutter);
+			align-content: end;
+		}
+		:where(.team__grid--pictured.team__grid--one) .team__head {
+			align-self: end;
+		}
+		:where(.team__grid--pictured.team__grid--one) .team__more {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.team__grid--pictured.team__grid--one) :is(.team__bio, .team__motto) {
+			grid-area: auto;
+		}
+		/* The roster keeps the principals' three columns, so the two lists share one grid. */
+		.team__roster {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.team__roster:where(.team__roster--one) {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 </style>

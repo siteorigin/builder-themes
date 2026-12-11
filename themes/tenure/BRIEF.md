@@ -66,9 +66,12 @@ Not a bank, not fintech, not navy, not a law-firm gavel. Editorial mood at regul
    its caption on its own hairline. A figure is a term of the service with its unit beside it ("2 meetings"), and
    closes on a line naming the page that explains it ("How we work →"), so the strip is the opening's hand-off to
    the people, the process and the fees. Every figure is owner-supplied; the strip disappears when empty.
-3. **People as the proposition.** Principals large (three across, 4:5), colleagues as a ruled roster with
-   face-cropped thumbnails. Services name the people who advise on them ("Advised by …"). The directory filters
-   people by area of focus, kept in the address.
+3. **People as the proposition.** Principals large (three across, 4:5) from 1024px when every principal has a
+   portrait; on phones and tablets, and whenever one is missing, each principal is a ruled entry with a small 4:5
+   plate (portrait or serif initials) beside the name, so every name reads within a screen or two and a firm with no
+   photographs never shows empty frames. Each reads name, role, area of work, then their own line in italic.
+   Colleagues follow as a ruled roster with round faces under a small label. Services name the people who advise on
+   them ("Advised by …"). The directory filters people by area of focus, kept in the address.
 4. **Italic is a voice** (above).
 5. **Paper and sand, no boxes**, ending on sand before a deep footer whose **first line is the firm's regulatory
    disclosure**, set as a serif standfirst rather than small print.
@@ -90,7 +93,7 @@ The rail and numbered rows (Bramwell's move) may appear inside sections; they ar
 | `features.alternating`, `content.media` | A sticky rail heading beside numbered ledger rows; a standfirst beside an evidence column; pictures framed by a sand mat, never rounded. |
 | `content.steps` | A numbered ledger of stages: serif numeral, serif title, a sentence; no icons. |
 | `content.cycle` (new) | **The cycle**: an ordered list drawn from tablet up as a rounded track with stations, left to right, turning down and back, returning to the start; a numbered vertical sequence with a return line on phones. For plan, implement, review loops. |
-| `team.grid` | Principals large (three across, 4:5 portraits, serif name, role, an italic motto, one line), others as a ruled two-column roster with round face thumbnails. |
+| `team.grid` | Principals large (three across, 4:5 portraits, serif name, role, area of work, an italic motto) when all are pictured from 1024; otherwise, and below 1024, ruled entries with a small 4:5 plate beside the name. Others as a ruled roster with round faces under "Also on the team". An empty list is not published. |
 | `team.directory` (new) | **Adviser directory**: segmented focus filter (a select on phones), the chosen focus in the address (`?focus=`), principals first, each person's areas shown; without scripts every adviser is listed. Reads a People collection. |
 | `testimonials.grid` | One quotation large in serif italic, two smaller beside, each with name and context, and a **required disclosure line** under the set. Kits ship it unused. |
 | `faq.list` | A rail heading beside ruled questions, each a disclosure with a thin plus. |

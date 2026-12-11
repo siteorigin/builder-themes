@@ -2,7 +2,7 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Team",
-	"description": "The people a client would sit with: principals large with 4:5 portraits, a role, a line in their own words and a sentence, and colleagues as a ruled roster with small round faces. Initials stand in for a missing portrait.",
+	"description": "The people a client would sit with: principals first, each with a 4:5 portrait, a role, what they work on and a line in their own words, and colleagues as a ruled roster with small round faces under a label. Principals stand large from 1024px when every one has a portrait; otherwise, and on phones and tablets, each is a ruled entry with a small portrait or initials plate beside the name.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -236,12 +236,20 @@
 			"max": 16,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"rosterLabel": {
+			"type": "string",
+			"label": "Roster label",
+			"default": "Also on the team",
+			"sampleDefault": true,
+			"description": "A short label over the roster, shown when there are principals above it. Leave it empty for none."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"rosterLabel",
 		"people.name",
 		"people.role",
 		"people.motto",
@@ -366,17 +374,6 @@
 												},
 												{
 													"kind": "text",
-													"id": "md-motto",
-													"tag": "p",
-													"text": {
-														"$item": "motto"
-													},
-													"when": {
-														"$item": "motto"
-													}
-												},
-												{
-													"kind": "text",
 													"id": "md-bio",
 													"tag": "p",
 													"text": {
@@ -385,12 +382,34 @@
 													"when": {
 														"$item": "bio"
 													}
+												},
+												{
+													"kind": "text",
+													"id": "md-motto",
+													"tag": "p",
+													"text": {
+														"$item": "motto"
+													},
+													"when": {
+														"$item": "motto"
+													}
 												}
 											]
 										}
 									]
 								}
 							]
+						},
+						{
+							"kind": "text",
+							"id": "roster-label",
+							"tag": "p",
+							"text": {
+								"$prop": "rosterLabel"
+							},
+							"when": {
+								"$prop": "rosterLabel"
+							}
 						},
 						{
 							"kind": "element",
@@ -457,17 +476,6 @@
 												},
 												{
 													"kind": "text",
-													"id": "md-roster-motto",
-													"tag": "p",
-													"text": {
-														"$item": "motto"
-													},
-													"when": {
-														"$item": "motto"
-													}
-												},
-												{
-													"kind": "text",
 													"id": "md-roster-bio",
 													"tag": "p",
 													"text": {
@@ -475,6 +483,17 @@
 													},
 													"when": {
 														"$item": "bio"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-roster-motto",
+													"tag": "p",
+													"text": {
+														"$item": "motto"
+													},
+													"when": {
+														"$item": "motto"
 													}
 												}
 											]
