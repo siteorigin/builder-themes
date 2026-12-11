@@ -23,5 +23,12 @@
 			"heading": "Write to the Review",
 			"lead": "Agree, disagree or tell us what we missed. Letters, tips and questions about a subscription each go to a desk of their own."
 		}
+	},
+	"blog": {
+		"props": {
+			"eyebrow": "Blog",
+			"heading": "Essays and dispatches",
+			"lead": "Everything the Review publishes, the newest first."
+		}
 	}
 }

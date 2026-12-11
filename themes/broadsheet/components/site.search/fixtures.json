@@ -1,4 +1,13 @@
 {
+	"site": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Search the Review",
+			"headingLevel": "h2",
+			"lead": "Every essay, dispatch and letter the Review has published. Search by title, by a writer or by a line you remember.",
+			"placeholder": "A title, a writer or a line"
+		}
+	},
 	"own-words": {
 		"props": {
 			"heading": "Find a letter",

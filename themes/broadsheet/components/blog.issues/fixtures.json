@@ -1,4 +1,12 @@
 {
+	"archive": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Recent issues",
+			"headingLevel": "h2",
+			"lead": ""
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "Every issue we have published since the autumn of 2023, with every essay, dispatch and letter inside it",

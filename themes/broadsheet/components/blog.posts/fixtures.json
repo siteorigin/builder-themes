@@ -1,4 +1,23 @@
 {
+	"index": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"collection": "essays",
+			"category": "",
+			"tag": "",
+			"count": 12,
+			"columns": "3",
+			"showExcerpt": true,
+			"showDate": true,
+			"showAuthor": true,
+			"showCategories": true
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "From the archive, essays and dispatches",
