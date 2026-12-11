@@ -10,6 +10,7 @@ import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { areasPage, areasStrip } from './areas-page';
 import { requestPage } from './request-page';
+import { scope, serviceFields, serviceSheet } from './services';
 
 const SYSTEMS = '@collection:system-types';
 const PHONE = '(555) 010-0171';
@@ -30,6 +31,23 @@ const PLACES = [
   { name: 'Lakeside', note: 'Homes around the lake, including older properties with their own heating quirks.' },
   { name: 'Hartley', note: 'Hartley village and the farms and cottages around it.' }
 ];
+
+
+/** Every service page's call card and steps: this business's phone, price basis, place and hours, and how a job runs. */
+const SHEET = serviceSheet(
+  [
+    { icon: 'phone', label: 'Call', value: PHONE, link: PHONE_LINK },
+    { icon: 'map-pin', label: 'Where', value: AREAS, link: page('areas') },
+    { icon: 'receipt', label: 'Price', value: 'A written estimate after a survey' },
+    { icon: 'clock', label: 'Hours', value: HOURS }
+  ],
+  [
+    { icon: 'phone', title: 'Ask for an estimate', description: 'Tell us the house, what you have now and what you would like.' },
+    { icon: 'search', title: 'We survey the house', description: 'We look at the rooms, the space and the supply before we recommend anything.' },
+    { icon: 'file-text', title: 'You get a written estimate', description: 'What we recommend and what it costs, before any work starts.' },
+    { icon: 'wrench', title: 'We install and hand over', description: 'We set it up, show you the controls and leave the paperwork with you.' }
+  ]
+);
 
 export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
   {
@@ -73,7 +91,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           showCategories: true,
           showReadMore: true,
           readMoreLabel: 'What we check'
-        }, { variant: { layout: 'grid' } }),
+        }, { variant: { layout: 'image-right' } }),
         b.place('content.steps', {
           eyebrow: 'Installation',
           heading: 'From survey to handover',
@@ -243,19 +261,11 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           showCategories: true,
           showReadMore: true,
           readMoreLabel: 'What we check'
-        }, { variant: { layout: 'grid' } }),
-        b.place('block.callout', {
-          icon: 'info',
+        }, { variant: { layout: 'image-right' } }),
+        b.place('cta.banner', {
           eyebrow: 'Not sure what you have?',
           heading: 'We can identify it on the visit',
-          text: 'Put what you can see in the request: the make on the label, where the unit sits, how old the house is. We work out the rest when we arrive.',
-          actionLabel: 'Request an estimate',
-          actionLink: page('contact')
-        }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', {
-          eyebrow: 'Choosing a system',
-          heading: 'Talk it through with us',
-          lead: 'We recommend a system after we have seen the property.',
+          lead: 'Put what you can see in the request: the make on the label, where the unit sits, how old the house is. We recommend a system after we have seen the property.',
           primaryLabel: 'Request an estimate',
           primaryLink: page('contact'),
           secondaryLabel: 'Installation',
@@ -371,6 +381,8 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           singularName: 'System',
           route: '/system/',
           kind: 'editorial',
+          pages: { detail: true, archive: false },
+          fields: serviceFields({ action: 'Request an estimate', note: '', ask: { heading: 'Not sure which system suits the house?', text: 'Tell us what you have now and what you would like. We recommend one after the survey.' } }),
           taxonomies: {
             categories: {
               label: 'Categories',
@@ -386,6 +398,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
             terms: { categories: ['heating-and-cooling'] },
             publishedAt: '2026-04-04',
             draft: false,
+            values: { ...SHEET, note: 'Service visits afterwards are booked and priced on their own, if you want them.', ...scope(['A survey, with a room-by-room heat check', 'The outdoor unit, cylinder and controls fitted', 'Setting it up and showing you how to run it'], ['Building work, such as a new base or a wall opening', 'An upgrade to the electricity supply, if one is needed']) },
             excerpt: 'Moves heat from the outside air into the house, and can run backwards to cool it in summer.',
             featuredImage: sampleRef('northwind-heatpump'),
             body: [
@@ -404,6 +417,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
             terms: { categories: ['heating'] },
             publishedAt: '2026-03-21',
             draft: false,
+            values: { ...SHEET, note: 'Repairs and service visits for a boiler you already have are booked on their own.', ...scope(['Taking out the old boiler', 'The new boiler, flue and controls fitted', 'Flushing and refilling the system'], ['A new gas supply to the house', 'Redecorating after pipework changes']) },
             excerpt: 'The familiar central heating system: a boiler heating water that runs round radiators.',
             featuredImage: sampleRef('northwind-living'),
             body: [
@@ -422,6 +436,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
             terms: { categories: ['cooling'] },
             publishedAt: '2026-03-07',
             draft: false,
+            values: { ...SHEET, note: 'Service visits afterwards are booked and priced on their own, if you want them.', ...scope(['The indoor and outdoor units fitted and joined', 'The condensate drain', 'Setting it up and showing you the controls'], ['A new electrical circuit, if the room needs one: we price it in the estimate', 'Ducted cooling for the whole house']) },
             excerpt: 'A slim indoor unit on the wall joined to an outdoor unit by pipework, with no ducts.',
             featuredImage: sampleRef('northwind-indoor'),
             body: [
@@ -440,6 +455,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
             terms: { categories: ['ventilation'] },
             publishedAt: '2026-02-21',
             draft: false,
+            values: { ...SHEET, note: 'Filter changes and service visits for a unit you already have are booked on their own.', ...scope(['The unit, ducts and room vents fitted', 'Balancing the air flow room by room', 'Showing you how to change the filters'], ['Boxing in the ducts and decorating afterwards', 'Kitchen cooker hoods']) },
             excerpt: 'Fans and ducting that bring fresh air in and take stale air out, keeping most of the heat.',
             featuredImage: sampleRef('northwind-duct'),
             body: [

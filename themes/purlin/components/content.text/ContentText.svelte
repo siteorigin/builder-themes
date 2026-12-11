@@ -93,7 +93,7 @@
 			align-items: start;
 		}
 		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__intro { grid-column: 1 / span var(--text-split); }
-		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__content { grid-column: calc(var(--text-split) + 1) / -1; max-width: none; }
+		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__content { grid-column: calc(var(--text-split) + 1) / -1; max-width: var(--so-container-reading); }
 		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__intro:where(:only-child) { grid-column: 1 / -1; }
 		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__content:where(:only-child) { grid-column: 1 / span 9; }
 	}

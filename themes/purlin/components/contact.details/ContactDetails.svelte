@@ -27,8 +27,12 @@
 		class: className = ''
 	} = $props();
 
+	/** On the call card the button sits in the list, straight after the phone, so the number is reached first and the request next. */
+	const actionLast = $derived(variant_layout === 'desk');
 	/** The first phone number leads the list. */
 	const primary = $derived(items?.find((item) => /^tel:/i.test(item.link?.href ?? ''))?.id);
+	/** The row the card's button follows: the phone, or the first row when there is none. */
+	const leadId = $derived(primary ?? items?.[0]?.id);
 </script>
 
 <section
@@ -36,7 +40,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['contact__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead) || has(actionLabel)}
+		{#if has(eyebrow) || has(heading) || has(lead) || (has(actionLabel) && !actionLast)}
 			<div class={['contact__content', so_o?.content]}>
 				{#if has(eyebrow) || has(heading) || has(lead)}
 					<div class={['contact__intro', so_o?.intro]}>
@@ -47,7 +51,7 @@
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['contact__lead', so_o?.lead]}>{lead}</p>{/if}
 					</div>
 				{/if}
-				{#if has(actionLabel)}
+				{#if has(actionLabel) && !actionLast}
 					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['contact__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
 			</div>
@@ -60,8 +64,16 @@
 						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
 						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
 					</li>
+					{#if actionLast && has(actionLabel) && item.id === leadId}
+						<li class="contact__method contact__method--action">
+							<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['contact__action', 'contact__action--card', so_o?.action]}>{actionLabel}</SoLink>
+						</li>
+					{/if}
 				{/each}
 			</ul>
+		{/if}
+		{#if has(actionLabel) && actionLast && !has(items)}
+			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['contact__action', 'contact__action--card', so_o?.action]}>{actionLabel}</SoLink>
 		{/if}
 	</div>
 </section>
@@ -231,6 +243,9 @@
 		:where(.contact--layout-desk) .contact__method--primary { padding-block: var(--so-space-xs) var(--so-space-sm); }
 		:where(.contact--layout-desk .contact__method) :global(.contact__value) { min-height: 1.5rem; }
 	}
+	/* The card's button follows the phone, the width of the card, with no rule of its own. */
+	:where(.contact--layout-desk) .contact__method--action { display: block; padding-block: 0 var(--so-space-sm); border-block-start: 0; }
+	:where(.contact--layout-desk) :global(.contact__action--card) { display: flex; width: 100%; min-height: 2.75rem; justify-content: center; }
 	@media (forced-colors: active) { :where(.contact--layout-desk) { border: 1px solid CanvasText; } }
 
 	@container (min-width: 60rem) {

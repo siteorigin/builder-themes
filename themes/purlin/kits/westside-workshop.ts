@@ -7,8 +7,9 @@
  * nothing here says a time is confirmed, a price is fixed or a result is guaranteed.
  */
 import type { SiteKit } from '@catalogue/content';
-import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { requestPage } from './request-page';
+import { scope, serviceFields, serviceSheet } from './services';
 
 const NO_LINK = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
@@ -35,6 +36,23 @@ const detail = (icon: string, label: string, value: string, link: unknown = NO_L
 const choices = (...labels: string[]) => labels.map((label) => ({ label, value: label }));
 
 const serviceBody = (...paragraphs: string[]) => paragraphs.join('\n\n');
+
+
+/** Every service page's call card and steps: this business's phone, price basis, place and hours, and how a job runs. */
+const SHEET = serviceSheet(
+  [
+    { icon: 'phone', label: 'Call', value: PHONE, link: PHONE_LINK },
+    { icon: 'map-pin', label: 'Where', value: '14 Foundry Lane, Westside', link: pageLink('location') },
+    { icon: 'receipt', label: 'Price', value: 'Quoted after we have seen the car' },
+    { icon: 'clock', label: 'Hours', value: 'Mon to Fri 7:30 to 17:30, Sat 8:00 to 12:00' }
+  ],
+  [
+    { icon: 'phone', title: 'Ask for a booking', description: 'Tell us the car and what you notice. You do not need a diagnosis.' },
+    { icon: 'calendar-check', title: 'We agree a day', description: 'We call you. The booking is confirmed then, not by the form.' },
+    { icon: 'search', title: 'We look first', description: 'You hear what we found and the price before we start.' },
+    { icon: 'key', title: 'You collect the car', description: 'With a written list of what we did.' }
+  ]
+);
 
 export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
   {
@@ -164,67 +182,24 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             heading: 'Servicing and repairs',
             lead: 'Plain descriptions of each job, so you can tell whether we can help before you ask.'
           }),
-          b.place('features.alternating', {
-            eyebrow: '',
-            heading: 'Jobs we do',
-            lead: 'Each one has a page that says what we do and what to tell us.',
-            items: [
-              {
-                eyebrow: 'Servicing',
-                title: 'Car servicing',
-                text: 'Oil, filters and the routine checks, written up so you know what was done.',
-                image: sampleImage('westside-engine'),
-                side: 'end',
-                linkLabel: 'Read more',
-                link: collectionLink('services')
-              },
-              {
-                eyebrow: 'Repairs',
-                title: 'Brake repairs',
-                text: 'Pads, discs and brake fluid, looked at first and replaced only if they need it.',
-                image: sampleImage('westside-brakes'),
-                side: 'start',
-                linkLabel: 'Read more',
-                link: collectionLink('services')
-              },
-              {
-                eyebrow: 'Repairs',
-                title: 'Suspension and steering',
-                text: 'Knocks, pulling and uneven tyre wear, traced to the part that is causing them.',
-                image: sampleImage('westside-lift'),
-                side: 'end',
-                linkLabel: 'Read more',
-                link: collectionLink('services')
-              },
-              {
-                eyebrow: 'Faults and electrics',
-                title: 'Warning lights and faults',
-                text: 'We read what the car reports, then check it by hand before we suggest a repair.',
-                image: sampleImage('westside-tech'),
-                side: 'start',
-                linkLabel: 'Read more',
-                link: collectionLink('services')
-              },
-              {
-                eyebrow: 'Repairs',
-                title: 'Tyres and wheels',
-                text: 'Fitting, balancing and puncture repairs, and a look at wear while the wheel is off.',
-                image: sampleImage('westside-bay'),
-                side: 'end',
-                linkLabel: 'Read more',
-                link: collectionLink('services')
-              },
-              {
-                eyebrow: 'Faults and electrics',
-                title: 'Batteries and electrics',
-                text: 'Battery tests and replacements, bulbs, and faults that come and go.',
-                image: sampleImage('westside-tools'),
-                side: 'start',
-                linkLabel: 'Read more',
-                link: collectionLink('services')
-              }
-            ]
-          }),
+          // The services themselves, so each row opens that service's own page and a new service joins the list.
+          b.place(
+            'blog.posts',
+            {
+              eyebrow: '',
+              heading: 'Jobs we do',
+              lead: '',
+              collection: '@collection:services',
+              count: 12,
+              showDate: false,
+              showAuthor: false,
+              showCategories: true,
+              showExcerpt: true,
+              showReadMore: true,
+              readMoreLabel: 'See what is covered'
+            },
+            { variant: { layout: 'image-right' } }
+          ),
           b.place(
             'content.text',
             {
@@ -532,6 +507,8 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
           singularName: 'Service',
           route: '/service/',
           kind: 'editorial',
+          pages: { detail: true, archive: false },
+          fields: serviceFields({ action: 'Request a booking', note: '', ask: { heading: 'Not sure what the car needs?', text: 'Tell us what you notice. You do not need a diagnosis to ask for a booking.' } }),
           taxonomies: {
             categories: {
               label: 'Categories',
@@ -550,12 +527,11 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             terms: { categories: ['servicing'] },
             publishedAt: '2026-01-06',
             draft: false,
+            values: { ...SHEET, ...scope(['Oil and filter change', 'Fluid levels checked and topped up', 'Brakes, tyres, lights and wipers checked', 'A written list of what we found'], ['Repairs the checks turn up: you hear the price first and decide', 'Bodywork and glass']) },
             excerpt: 'Oil, filters and the routine checks, written up so you know what was done.',
             featuredImage: sampleRef('westside-engine'),
             body: serviceBody(
               'A service is a set of routine jobs and checks done on a schedule, so small wear is dealt with before it becomes a repair.',
-              '## What we do',
-              'We change the oil and filter, check the fluids, lights, tyres and brakes, and tell you what we found. If something needs attention we say what it is and what it would cost, and wait for your answer.',
               '## What to tell us',
               'The make, model and year, how many miles it has done, and the last time it was serviced if you know. If you have the service book, bring it.'
             )
@@ -565,14 +541,13 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             terms: { categories: ['repairs'] },
             publishedAt: '2026-01-07',
             draft: false,
+            values: { ...SHEET, urgentHeading: 'If the pedal feels soft', urgent: 'Do not drive on it. Call us and we will tell you what to do next.', ...scope(['Wheels off, pads and discs measured', 'Brake fluid and calipers checked', 'What is worn replaced, and you are shown it', 'A road test when the work is done'], ['Replacing parts that still have wear left in them']) },
             excerpt: 'Pads, discs and brake fluid, looked at first and replaced only if they need it.',
             featuredImage: sampleRef('westside-brakes'),
             body: serviceBody(
               'Brakes wear gradually, so the first sign is often a noise or a longer stop than you remember.',
-              '## What we do',
-              'We take the wheels off and measure the pads and discs, check the fluid and the calipers, and show you what we find. We replace what is worn and leave what is not.',
               '## What to tell us',
-              'Any grinding, squealing or pulling when you brake, and whether the brake pedal feels different. Do not wait on a pedal that feels soft: call us.'
+              'Any grinding, squealing or pulling when you brake, and whether the brake pedal feels different.'
             )
           },
           {
@@ -580,12 +555,11 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             terms: { categories: ['repairs'] },
             publishedAt: '2026-01-08',
             draft: false,
+            values: { ...SHEET, ...scope(['Joints, bushes, springs and shock absorbers checked on the lift', 'The loose or worn part named and shown to you', 'Replacing it once you have agreed the price'], ['Bodywork damage from a knock']) },
             excerpt: 'Knocks, pulling and uneven tyre wear, traced to the part that is causing them.',
             featuredImage: sampleRef('westside-lift'),
             body: serviceBody(
               'Suspension and steering parts wear slowly, and the car drifts away from how it used to feel.',
-              '## What we do',
-              'With the car on the lift we check the joints, bushes, springs and shock absorbers by hand and by eye, and tell you which part is loose or worn.',
               '## What to tell us',
               'When you notice it: over bumps, when turning or at speed. Mention any uneven wear on the tyres.'
             )
@@ -595,12 +569,11 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             terms: { categories: ['faults-and-electrics'] },
             publishedAt: '2026-01-09',
             draft: false,
+            values: { ...SHEET, ...scope(['Reading the stored fault codes', 'Checking the part or circuit they point to', 'What we found, and what we recommend, before we change anything'], ['Changing parts on a fault code alone, without checking them']) },
             excerpt: 'We read what the car reports, then check it by hand before we suggest a repair.',
             featuredImage: sampleRef('westside-tech'),
             body: serviceBody(
               'A warning light tells you something is wrong, not what. The fault is in the car, not on the screen.',
-              '## What we do',
-              'We read the stored fault codes, then check the part or circuit they point to. We tell you what we found and what we recommend before we change anything.',
               '## What to tell us',
               'Which light is on, whether it comes and goes, and whether the car drives differently.'
             )
@@ -610,12 +583,11 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             terms: { categories: ['repairs'] },
             publishedAt: '2026-01-10',
             draft: false,
+            values: { ...SHEET, ...scope(['Fitting and balancing', 'Puncture repairs, where the tyre can safely be repaired', 'A look at the tread and sidewalls while the wheel is off'], ['Repairing a tyre damaged in its sidewall: it needs replacing']) },
             excerpt: 'Fitting, balancing and puncture repairs, and a look at wear while the wheel is off.',
             featuredImage: sampleRef('westside-bay'),
             body: serviceBody(
               'Tyres are the only part of the car that touches the road, so their condition matters.',
-              '## What we do',
-              'We fit and balance tyres, repair punctures where they can safely be repaired, and check the tread and sidewalls while the wheel is off the car.',
               '## What to tell us',
               'The tyre size, printed on the sidewall, if you can read it. If not, give us the make, model and year and we will look it up.'
             )
@@ -625,12 +597,11 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             terms: { categories: ['faults-and-electrics'] },
             publishedAt: '2026-01-11',
             draft: false,
+            values: { ...SHEET, ...scope(['Testing the battery and the charging system', 'Replacing the battery when it has failed', 'Bulbs and fuses checked and replaced'], ['Fitting accessories such as dash cameras or towbar wiring']) },
             excerpt: 'Battery tests and replacements, bulbs, and faults that come and go.',
             featuredImage: sampleRef('westside-tools'),
             body: serviceBody(
               'A car that is slow to start or has lights that flicker usually has a tired battery or a poor connection.',
-              '## What we do',
-              'We test the battery and the charging system, replace what has failed, and check the bulbs and fuses.',
               '## What to tell us',
               'How the car behaves when it is cold, whether it has stood unused for a while, and any dashboard lights.'
             )

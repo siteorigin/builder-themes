@@ -12,6 +12,7 @@ import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } fr
 import { areasPage, areasStrip } from './areas-page';
 import { requestPage } from './request-page';
 import { WORK_FIELDS, jobFacts } from './work';
+import { scope, serviceFields, serviceSheet } from './services';
 
 const SERVICES = '@collection:services';
 const JOBS = '@collection:jobs';
@@ -30,6 +31,40 @@ const PLACES = [
   { name: 'Eastside', note: 'The newer estates and the shops along the east road.' },
   { name: 'North Quay', note: 'The quayside flats and the lanes above the water.' }
 ];
+
+
+/** Every service page's call card and steps: this business's phone, price basis, place and hours, and how a job runs. */
+const SHEET = serviceSheet(
+  [
+    { icon: 'phone', label: 'Call', value: PHONE, link: TEL },
+    { icon: 'map-pin', label: 'Where', value: AREAS, link: pageLink('areas') },
+    { icon: 'receipt', label: 'Price', value: 'Quoted after we have seen the job' },
+    { icon: 'clock', label: 'Hours', value: HOURS }
+  ],
+  [
+    { icon: 'phone', title: 'Tell us the problem', description: 'Call or send the form with what you can see and where.' },
+    { icon: 'search', title: 'We look and quote', description: 'We see the job and quote the work before we start.' },
+    { icon: 'wrench', title: 'We do the work', description: 'Tidy work, and we tell you what we find.' },
+    { icon: 'circle-check', title: 'We check and tidy up', description: 'We test it and clean up before we leave.' }
+  ]
+);
+
+/** A maintenance check runs its own way: the check is priced when it is booked, and any repair is a separate decision. */
+const CHECK_CARD = serviceSheet(
+  [
+    { icon: 'phone', label: 'Call', value: PHONE, link: TEL },
+    { icon: 'map-pin', label: 'Where', value: AREAS, link: pageLink('areas') },
+    { icon: 'receipt', label: 'Price', value: 'The check is priced when you book it. Repairs are quoted separately.' },
+    { icon: 'clock', label: 'Hours', value: HOURS }
+  ],
+  []
+).card;
+const CHECK_STEPS = serviceSheet([], [
+  { icon: 'calendar-check', title: 'Book the check', description: 'We agree a day and how we get in.' },
+  { icon: 'search', title: 'We look round', description: 'Taps, valves, pipework and drains, room by room.' },
+  { icon: 'clipboard-list', title: 'You get the list', description: 'What needs attention now and what can wait, in plain words.' },
+  { icon: 'wrench', title: 'You decide on repairs', description: 'We price anything on the list. Nothing is done until you say so.' }
+]).steps;
 
 export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
   {
@@ -257,6 +292,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
           kind: 'editorial',
           // Each service has its own page, linked from the Services list; the list itself is the Services page.
           pages: { detail: true, archive: false },
+          fields: serviceFields({ action: 'Request a quote', note: '', ask: { heading: 'Not sure this is the job?', text: 'Tell us what you can see and where. We will say what it needs.' } }),
           taxonomies: {
             categories: { label: 'Type of job', terms: { repairs: { label: 'Repairs' }, installations: { label: 'Installations' }, maintenance: { label: 'Maintenance' } } }
           }
@@ -268,11 +304,10 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             terms: { categories: ['repairs'] },
             publishedAt: '2026-01-12',
             draft: false,
+            values: { ...SHEET, urgentHeading: 'If water is coming back up', urgent: 'Stop using the sinks, baths and toilets that drain into it, then call us.', ...scope(['Finding where the blockage is', 'Clearing it, with rods or a jetter', 'Checking the pipe, so we can say whether it is likely to come back', 'Running the water to test the flow before we leave'], ['Digging up or relining a broken pipe: we explain it and quote it first', 'Septic tanks and soakaways']) },
             excerpt: 'We clear the blockage, work out why it happened and tell you what to do next.',
             body: [
               'A slow drain, a toilet that will not flush or a smell from the gully: we start by finding where the blockage is.',
-              '## What we do',
-              'We clear the blockage, then check the pipe so we can tell you whether it is likely to come back. If the pipe is damaged, we explain the repair before we do it.',
               '## What helps us',
               'Tell us which fixtures are affected and whether anything has gone down them that should not have. We quote each job after we have seen it.'
             ].join('\n\n')
@@ -282,14 +317,13 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             terms: { categories: ['repairs'] },
             publishedAt: '2026-01-12',
             draft: false,
+            values: { ...SHEET, urgentHeading: 'If water is running now', urgent: 'Turn off the water where it enters the house, then call us.', ...scope(['Tracing where the water is coming from', 'Repairing the joint or fitting, or replacing it where that is the better fix', 'Checking the joints around it while the pipe is open', 'Testing for leaks before we leave'], ['Making good plaster, tiles or flooring after we open them up', 'Damp from rain or the ground rather than the pipes']) },
             excerpt: 'Dripping taps, damp patches and joints that weep, repaired or replaced.',
             featuredImage: sampleRef('harbour-pipework'),
             body: [
               'A small drip is worth fixing before it becomes a damp wall. We trace where the water is coming from first.',
-              '## What we do',
-              'We repair the joint or fitting where we can and replace it where that is the better fix. We tell you which it is and why.',
-              '## If water is running now',
-              'Turn off the water where it enters the house if you can, then call us and tell us what you see.'
+              '## What helps us',
+              'Where you see the water or the damp, how long it has been there, and whether it gets worse when a tap or appliance is running.'
             ].join('\n\n')
           },
           {
@@ -297,12 +331,11 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             terms: { categories: ['repairs', 'installations'] },
             publishedAt: '2026-01-12',
             draft: false,
+            values: { ...SHEET, ...scope(['Finding out why the water is cold, lukewarm or leaking', 'Repairs to valves, thermostats and the pipework around the cylinder', 'Replacing a cylinder or heater, when that is the better choice'], ['Work on gas appliances', 'Electrical work beyond the heater\'s own connection']) },
             excerpt: 'Cylinders, tanks and heaters: repairs, replacement and the pipework around them.',
             featuredImage: sampleRef('harbour-heater'),
             body: [
               'No hot water, water that never gets hot enough or a cylinder that leaks: we look at the system before we suggest anything.',
-              '## What we do',
-              'We repair what can be repaired, and when a replacement is the sensible choice we say so and explain the options.',
               '## What helps us',
               'The make and age of the system if you know them, and a photo of the label on it if you can read it out over the phone.'
             ].join('\n\n')
@@ -312,12 +345,11 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             terms: { categories: ['installations'] },
             publishedAt: '2026-01-12',
             draft: false,
+            values: { ...SHEET, ...scope(['Fitting and connecting basins, baths, showers and toilets', 'Running or moving the pipework behind them', 'Testing every joint before the walls are closed'], ['Tiling, plastering and building work: we work alongside your tiler and builder', 'Buying the fittings, unless we agree it first']) },
             excerpt: 'Basins, baths, showers and toilets fitted, moved or reconnected.',
             featuredImage: sampleRef('harbour-bathroom'),
             body: [
               'New bathroom, new basin or a shower that needs moving: we do the plumbing side and work alongside the tiler and builder.',
-              '## What we do',
-              'We fit and connect basins, baths, showers and toilets, and run the pipework behind them.',
               '## What helps us',
               'A drawing or a few photos of the room as it is, and what you want where. We quote each job after we have seen it.'
             ].join('\n\n')
@@ -327,12 +359,11 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             terms: { categories: ['installations'] },
             publishedAt: '2026-01-12',
             draft: false,
+            values: { ...SHEET, ...scope(['Taking out the old sink, tap or appliance connection', 'Fitting the new one, with a valve to turn it off', 'Testing for leaks and tidying up'], ['Cutting worktops and fitting units', 'Wiring an appliance in']) },
             excerpt: 'Sinks, taps, dishwasher and washing machine connections.',
             featuredImage: sampleRef('harbour-kitchen'),
             body: [
               'Replacing a sink or tap, or fitting a new dishwasher or washing machine: we do the connections and check them for leaks.',
-              '## What we do',
-              'We remove the old fitting, connect the new one and test it, then tidy up.',
               '## What helps us',
               'The model of the appliance or tap, if you have already bought it.'
             ].join('\n\n')
@@ -342,11 +373,10 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             terms: { categories: ['maintenance'] },
             publishedAt: '2026-01-12',
             draft: false,
+            values: { ...SHEET, card: CHECK_CARD, steps: CHECK_STEPS, ...scope(['Taps, washers and valves', 'Pipework and joints we can see', 'Drains and traps', 'A plain list of what needs attention now and what can wait'], ['Repairs the check turns up: we price them and you decide']) },
             excerpt: 'A look over taps, valves, pipework and drains before something fails.',
             body: [
-              'A walk through the house to look at what is likely to cause trouble: old valves, tired washers, pipework out of sight.',
-              '## What we do',
-              'We check taps, valves, visible pipework and drains, and give you a plain list of what needs attention now and what can wait.',
+              'A walk through the house to look at what is likely to cause trouble: old valves, tired washers, the fittings under sinks and behind panels you can open.',
               '## What helps us',
               'Tell us about any problems you have already noticed.'
             ].join('\n\n')

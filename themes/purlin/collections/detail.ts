@@ -36,36 +36,158 @@ const header = (b: any, background: unknown) =>
     ])
   ]);
 
-export const SERVICE_LAYOUT = collectionLayout(
-  {
-    id: 'service',
-    name: 'Service',
-    description: 'A service page: the category and title, a plain summary, the picture, and the details in one reading column.',
-    tags: ['service', 'trade', 'repair', 'installation', 'detail'],
-    target: 'entry',
-    kind: 'editorial'
-  },
-  (b) => [
-    b.el('service', 'article', { name: 'Service' }, [
-      header(b, tok('color.surface-alt')),
-      b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-        b.el('columns', 'div', { name: 'Details and picture', styles: { base: wide({ layout: 'row', wrap: true, gap: tok('space.xl'), align: 'start' }) } }, [
-          b.el('text', 'div', { name: 'Details', styles: { base: column({ customCss: 'flex: 1 1 22rem; min-width: 0' }) } }, [b.rich('body', { $entry: 'body' }, { name: 'Details', when: { $entry: 'body' } })]),
-          b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { radius: tok('radius.lg'), aspectRatio: '4 / 3', customCss: 'flex: 1 1 18rem; min-width: 0; max-width: 28rem; object-fit: cover' } })
-        ])
-      ]),
-      CALL(b),
-      MORE(b)
-    ])
-  ]
-);
-
 /** Places a component with a condition on the entry it is shown for, which a placement's options do not carry. */
 const placeWhen = (b: ContentBuilder, componentId: string, props: Record<string, unknown>, opts: Parameters<ContentBuilder['place']>[2], cond: { when?: unknown; unless?: unknown }) => {
   const id = b.place(componentId, props, opts);
   Object.assign(b.nodes[id], cond);
   return id;
 };
+
+/**
+ * A service's opening, set like the front of a service sheet: the type of job, the title and one line on the start
+ * side of a soft band, and the call card beside it (the phone number first, then how the work is priced and where,
+ * and the button to the request page), so the first screen says what the service is and how to ask for it. A service
+ * with something to do at once (water running, a soft brake pedal) says it under the title. On a phone the card
+ * follows. An entry whose collection gives it no card opens with the title alone.
+ */
+function serviceOpening(b: ContentBuilder): string[] {
+  const intro = b.place(
+    'intro.page',
+    { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, showBreadcrumbs: false },
+    { variant: { tone: 'muted' }, overrides: { root: { base: { paddingBlock: '0px' } } } }
+  );
+  const card = b.place(
+    'contact.details',
+    { eyebrow: '', heading: '', headingLevel: 'h2', lead: '', items: { $entry: 'field.card' }, actionLabel: { $entry: 'field.action' }, actionLink: pageLink('contact') },
+    { name: 'Call card', variant: { tone: 'inverse', layout: 'desk' } }
+  );
+  // What to do first when the problem is happening now, under the title and before the card on a phone.
+  const urgent = placeWhen(
+    b,
+    'block.callout',
+    { icon: 'info', eyebrow: '', heading: { $entry: 'field.urgentHeading' }, headingLevel: 'h2', text: { $entry: 'field.urgent' }, actionLabel: '' },
+    // Closer on a phone, so the card's phone, button and area still come into the first screen under it.
+    { name: 'If it is happening now', overrides: { root: { phone: { paddingBlock: tok('space.sm'), paddingInline: tok('space.sm') } } } },
+    { when: { $entry: 'field.urgent' } }
+  );
+  const withCard = placeWhen(
+    b,
+    'layout.split',
+    {},
+    {
+      name: 'Title and call card',
+      slots: { primary: [intro, urgent], secondary: [card] },
+      variant: { tone: 'muted', divider: 'none', side: 'start' },
+      overrides: {
+        root: { base: { paddingBlock: tok('space.xl') }, phone: { paddingBlock: tok('space.md') } },
+        // The title stands level with the middle of the card on a desktop; on a phone the card follows closely.
+        container: { base: { 'var:primaryShare': 7, align: 'center' }, phone: { rowGap: tok('space.sm') } },
+        primary: { phone: { gap: tok('space.sm') } }
+      }
+    },
+    { when: { $entry: 'field.card' } }
+  );
+  const plain = header(b, tok('color.surface-alt'));
+  (b.nodes[plain] as { unless?: unknown }).unless = { $entry: 'field.card' };
+  // With no card, the note still shows: under the plain title band, in the page's container.
+  const plainUrgent = b.el('urgent', 'div', { name: 'If it is happening now (no card)', unless: { $entry: 'field.card' }, collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.lg') } } }, [
+    placeWhen(
+      b,
+      'block.callout',
+      { icon: 'info', eyebrow: '', heading: { $entry: 'field.urgentHeading' }, headingLevel: 'h2', text: { $entry: 'field.urgent' }, actionLabel: '' },
+      { name: 'If it is happening now' },
+      { when: { $entry: 'field.urgent' } }
+    )
+  ]);
+  return [withCard, plain, plainUrgent];
+}
+
+/**
+ * What the service covers and leaves out, the price note under the lists and the service's picture beside them. Shown
+ * when either list has a line (two placements, so a scope of exclusions alone still shows); a service with neither
+ * shows its price note and picture alone, bounded at the start edge above the account.
+ */
+function serviceScope(b: ContentBuilder): string[] {
+  const props = {
+    eyebrow: '',
+    heading: 'What it covers',
+    headingLevel: 'h2',
+    lead: '',
+    includedHeading: 'Included',
+    included: { $entry: 'field.included' },
+    excludedHeading: 'Not included',
+    excluded: { $entry: 'field.excluded' },
+    note: { $entry: 'field.note' },
+    image: { $entry: 'featuredImage' }
+  };
+  const opts = { name: 'Scope', overrides: { root: { base: { paddingBlockEnd: '0px' } } } };
+  const scoped = placeWhen(b, 'content.scope', props, opts, { when: { $entry: 'field.included' } });
+  const excludedOnly = b.el('scope-excluded', 'div', { name: 'Scope (exclusions only)', unless: { $entry: 'field.included' }, collapseEmpty: true }, [
+    placeWhen(b, 'content.scope', props, opts, { when: { $entry: 'field.excluded' } })
+  ]);
+  const picture = b.el('figure', 'div', { name: 'Picture', unless: { $entry: 'field.included' }, collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+    b.el('frame', 'div', { name: 'Frame', unless: { $entry: 'field.excluded' }, collapseEmpty: true, styles: { base: wide({ gap: tok('space.md') }) } }, [
+      // The price note still shows when both lists are empty.
+      b.text('price-note', 'p', { $entry: 'field.note' }, { name: 'Price note', when: { $entry: 'field.note' }, styles: { textStyle: tok('text.body'), color: tok('color.muted'), maxWidth: tok('container.reading') } }),
+      b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', maxWidth: '40rem', radius: tok('radius.sm'), aspectRatio: '4 / 3', objectFit: 'cover' } })
+    ])
+  ]);
+  return [scoped, excludedOnly, picture];
+}
+
+/** How a job runs, from the collection's steps: numbered, in a row on a desktop, on a soft band. */
+function serviceSteps(b: ContentBuilder): string {
+  return placeWhen(
+    b,
+    'content.steps',
+    { eyebrow: '', heading: 'How a job runs', headingLevel: 'h2', lead: '', steps: { $entry: 'field.steps' }, actionLabel: '' },
+    { name: 'How a job runs', variant: { tone: 'muted' } },
+    { when: { $entry: 'field.steps' } }
+  );
+}
+
+/** The closing call: for a visitor who has read this far and is not sure the service is the one they need. */
+function serviceCall(b: ContentBuilder): string {
+  return b.place('cta.banner', {
+    eyebrow: '',
+    heading: { $entry: 'field.askHeading' },
+    lead: { $entry: 'field.askText' },
+    primaryLabel: { $entry: 'field.action' },
+    primaryLink: pageLink('contact')
+  });
+}
+
+/** The rest of the way: the collection's other services as ruled rows (the list leaves out the one it is on). */
+function otherServices(b: ContentBuilder): string {
+  return placeWhen(
+    b,
+    'blog.posts',
+    { eyebrow: '', heading: 'Other services', headingLevel: 'h2', lead: '', collection: '', count: 8, showExcerpt: true, showDate: false, showAuthor: false, showCategories: true, showReadMore: true, readMoreLabel: 'See what is covered' },
+    { name: 'Other services', variant: { layout: 'text' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } },
+    { when: { $entry: 'entryNavLabel' } }
+  );
+}
+
+export const SERVICE_LAYOUT = collectionLayout(
+  {
+    id: 'service',
+    name: 'Service',
+    description: 'A service as a service sheet: the title beside a call card (phone, how it is priced, where), what it includes and leaves out with its picture, the account in labelled sections, how a job runs, a closing call and the other services.',
+    tags: ['service', 'trade', 'repair', 'installation', 'detail', 'scope', 'what is included'],
+    target: 'entry',
+    kind: 'editorial'
+  },
+  (b) => [
+    b.el('service', 'article', { name: 'Service' }, [
+      ...serviceOpening(b),
+      ...serviceScope(b),
+      b.place('content.text', { eyebrow: '', heading: '', body: { $entry: 'body' } }, { name: 'About the service', variant: { layout: 'record' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl') } } } }),
+      serviceSteps(b),
+      serviceCall(b),
+      otherServices(b)
+    ])
+  ]
+);
 
 /**
  * A finished job's opening, set like a job sheet: the job type, title and one line on the start side of a soft band,

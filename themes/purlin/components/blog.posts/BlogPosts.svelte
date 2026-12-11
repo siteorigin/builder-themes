@@ -44,6 +44,8 @@
 
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 	const pictured = $derived(variant_layout !== 'text');
+	/** Each entry's title is a heading one rank under the list's own (the list's rank when it has no heading). */
+	const itemLevel = $derived(has(heading) ? `h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}` : headingLevel);
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
 </script>
@@ -75,7 +77,7 @@
 							{#if pictured && has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/if}
 							<div class={['posts__body', so_o?.cardBody]}>
 								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
+								<svelte:element this={itemLevel} class="posts__name"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink></svelte:element>
 								{#if dated(item) || authored(item)}
 									<p class={['posts__meta', so_o?.cardMeta]}>
 										{#if dated(item)}
@@ -100,7 +102,7 @@
 <style>
 	/*
 	 * Purlin's latest notes: entries as ruled rows, a hairline above each, a 3:2 thumbnail at the start edge (or the end, or
-	 * alternating) beside the category, the title as the link, the date and byline, and the excerpt. Grid, Masonry and Featured
+	 * alternating) beside the category, the title (a heading) as the link, the date and byline, and the excerpt. Grid, Masonry and Featured
 	 * first set the same entries in columns, each under its own rule; Text only drops the pictures. The whole row is the
 	 * title link's target. No cards, no shadows.
 	 */
@@ -124,7 +126,7 @@
 	:where(.posts) { --posts-cols: minmax(0, 15rem) minmax(0, 1fr); --posts-n: 3; --posts-ratio: 3 / 2; --posts-image-order: 0; }
 	:where(.posts--columns-2) { --posts-n: 2; }
 	:where(.posts--columns-4) { --posts-n: 4; }
-	:where(.posts--layout-image-right) { --posts-cols: minmax(0, 1fr) minmax(0, 15rem); --posts-image-order: 2; }
+	:where(.posts--layout-image-right) { --posts-cols: minmax(0, 1fr) minmax(0, 11rem); --posts-image-order: 2; }
 	:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) { --posts-cols: minmax(0, 1fr); }
 	:where(.posts--shape-16-9) { --posts-ratio: 16 / 9; }
 	:where(.posts--shape-3-2) { --posts-ratio: 3 / 2; }
@@ -183,6 +185,16 @@
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	.posts__category::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.posts__name {
+		justify-self: start;
+		margin: 0;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
+	}
 	:where(.posts__body) :global(.posts__title) {
 		justify-self: start;
 		font-family: var(--so-text-h3-family);
@@ -198,7 +210,6 @@
 	:where(.posts__card) :global(.posts__title)::after { content: ''; position: absolute; inset: 0; }
 	@media (hover: hover) {
 		:where(.posts__card:hover) :global(.posts__title) { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-		:where(.posts__card:hover) .posts__more::after { inset-inline-start: 3px; }
 	}
 	/* Focus rings the whole card, the link's real target, rather than the title's words alone. */
 	:where(.posts__card) :global(.posts__title:where(:focus-visible)) { outline: none; }
@@ -208,6 +219,17 @@
 
 	.posts__text { max-width: 40em; margin: 0; color: var(--posts-quiet); text-wrap: pretty; }
 	:where(.posts__body) .posts__more { pointer-events: none; justify-self: start; margin-block-start: var(--so-space-2xs); padding-inline: 0; font-weight: var(--so-text-h3-weight); }
+
+	/* Text only is an index: closed-up ruled rows, so a visitor can run down the titles at one edge and compare them. */
+	:where(.posts--layout-text) .posts__card { padding-block: var(--so-space-md); }
+	:where(.posts--layout-text) .posts__body { row-gap: var(--so-space-2xs); }
+	/* The cue is a picture of the row's link, not a target of its own, so it takes no tap-target height. */
+	:where(.posts__body) .posts__more { min-height: 0; padding-block: 0; }
+	/* Picture at the end on a phone: a small thumbnail beside the words rather than a full-width picture above them. */
+	@media (max-width: 639.98px) {
+		:where(.posts--layout-image-right) .posts__card:where(.posts__card--pictured) { grid-template-columns: minmax(0, 1fr) 6.5rem; column-gap: var(--so-space-md); padding-block: var(--so-space-md); }
+		:where(.posts--layout-image-right .posts__card--pictured) :global(.posts__image) { aspect-ratio: 1 / 1; }
+	}
 	@media (min-width: 640px) {
 		.posts__card:where(.posts__card--pictured) { grid-template-columns: var(--posts-cols); column-gap: var(--so-space-lg); align-items: start; }
 		:where(.posts--layout-alternating) .posts__item:where(:nth-child(even)) { --posts-cols: minmax(0, 1fr) minmax(0, 15rem); --posts-image-order: 2; }
@@ -217,22 +239,29 @@
 		:where(.posts--layout-grid) .posts__card { display: flex; flex-direction: column; align-items: stretch; height: 100%; }
 		:where(.posts--layout-grid) .posts__body { display: flex; flex-direction: column; flex-grow: 1; }
 		:where(.posts--layout-grid) .posts__more { align-self: flex-start; margin-block-start: auto; }
-		:where(.posts--layout-grid .posts__body) > :global(.posts__title) { align-self: flex-start; }
+		:where(.posts--layout-grid .posts__body) > .posts__name { align-self: flex-start; }
 	}
 	@media (min-width: 1024px) {
 		.posts__card:where(.posts__card--pictured) { column-gap: var(--so-space-xl); }
 		:where(.posts--layout-standard, .posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) { --posts-cols: minmax(0, 18rem) minmax(0, 1fr); }
-		:where(.posts--layout-image-right) { --posts-cols: minmax(0, 1fr) minmax(0, 18rem); }
+		/* A picture at the end edge is a thumbnail: the titles down the start edge are what a visitor scans. */
+		:where(.posts--layout-image-right) { --posts-cols: minmax(0, 1fr) minmax(0, 11rem); }
 		:where(.posts--layout-alternating) .posts__item:where(:nth-child(even)) { --posts-cols: minmax(0, 1fr) minmax(0, 18rem); }
 		:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__list { grid-template-columns: repeat(var(--posts-n), minmax(0, 1fr)); }
 		/* Featured: the newest entry runs across the whole width, its picture beside it, the rest below in columns. */
 		:where(.posts--layout-featured) .posts__item:where(:first-child) { grid-column: 1 / -1; --posts-cols: minmax(0, 7fr) minmax(0, 5fr); }
 		/* The lead project's text sits level with the middle of its picture, not stranded at the top of a tall row. */
 		:where(.posts--layout-featured .posts__item:first-child) .posts__card { align-items: center; }
-		/* Text rows use the width: the title and its details at the start, the excerpt beside them. */
-		:where(.posts--layout-text) .posts__body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(3, auto) 1fr; column-gap: var(--so-space-xl); }
+		/* A row with its picture at the end edge uses the middle too: title and details at the start, the excerpt beside them. */
+		:where(.posts--layout-image-right) .posts__card { padding-block: var(--so-space-md); }
+		:where(.posts--layout-image-right) .posts__body { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: repeat(3, auto) 1fr; column-gap: var(--so-space-xl); }
+		:where(.posts--layout-image-right .posts__body) > :global(*) { grid-column: 1; }
+		:where(.posts--layout-image-right .posts__body) > .posts__text { grid-column: 2; grid-row: 1 / -1; align-self: center; }
+		/* Text rows use the width: the title and its details at the start, the excerpt beside them, the cue at the end edge. */
+		:where(.posts--layout-text) .posts__body { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; grid-template-rows: repeat(3, auto) 1fr; column-gap: var(--so-space-xl); align-items: baseline; }
 		:where(.posts--layout-text .posts__body) > :global(*) { grid-column: 1; }
-		:where(.posts--layout-text .posts__body) > .posts__text { grid-column: 2; grid-row: 1 / -1; }
+		:where(.posts--layout-text .posts__body) > .posts__text { grid-column: 2; grid-row: 1 / -1; align-self: center; }
+		:where(.posts--layout-text .posts__body) > .posts__more { grid-column: 3; grid-row: 1 / -1; align-self: center; margin: 0; }
 	}
 	@media (forced-colors: active) { .posts__eyebrow::before { background: Highlight; } }
 </style>
