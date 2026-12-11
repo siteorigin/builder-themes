@@ -786,6 +786,12 @@
 	:where(.so-form__field) > .so-form__label {
 		align-self: end;
 	}
+	/* A control keeps its own height when the field beside it has a hint under its control (which makes the shared row
+	   taller), so paired controls stay level along their top edge. */
+	:where(.so-form__field) > .so-form__control,
+	:where(.so-form__field) > .so-form__hinted {
+		align-self: start;
+	}
 	.so-form__required {
 		margin-inline-start: 0.2em;
 		font-weight: var(--so-text-body-weight);

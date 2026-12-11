@@ -127,6 +127,11 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
           ],
           note: ''
         }, { variant: { layout: 'overlap' } }),
+        listFrom(
+          b,
+          b.place('listing.cards', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h2', lead: 'Every room has its own page with its facts and pictures. Rates shown are illustrative.', columns: '2', cardCue: 'View the room' }, { variant: { tone: 'muted' } }),
+          'rooms'
+        ),
         b.place('content.media', {
           eyebrow: 'The house',
           heading: 'Slow mornings, long evenings, and a garden to walk in',
@@ -138,11 +143,6 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
           linkLabel: '',
           link: { type: 'none', target: '' }
         }, { variant: { layout: 'media-end' } }),
-        listFrom(
-          b,
-          b.place('listing.cards', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h2', lead: 'Every room has its own page with its facts and pictures. Rates shown are illustrative.', columns: '2', cardCue: 'View the room' }, { variant: { tone: 'muted' } }),
-          'rooms'
-        ),
         b.place('content.media', {
           eyebrow: 'Experiences',
           heading: 'Things to do from the front door',
@@ -153,7 +153,28 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
           actionLink: pageLink('experiences'),
           linkLabel: '',
           link: { type: 'none', target: '' }
-        }),
+        }, { variant: { tone: 'muted' } }),
+        b.place('place.arrival', {
+          eyebrow: 'Arrival',
+          heading: 'Finding the house',
+          headingLevel: 'h2',
+          lead: 'At the end of River Lane, past the church. Parking is free and beside the house.',
+          address: 'Alder House\nRiver Lane\nThe Valley',
+          items: [
+            { id: 'p1', label: 'By road', text: 'Follow the signs for the village, then the lane beside the church to the end.' },
+            { id: 'p2', label: 'By train', text: 'The nearest station is in the market town. We can arrange a taxi from there.' }
+          ],
+          directionsLabel: 'Full directions', directionsLink: pageLink('location'), mapNote: '', caption: ''
+        }, { variant: { layout: 'stacked' } }),
+        b.place('faq.list', {
+          eyebrow: 'Practical', heading: 'Dogs, access and parking', headingLevel: 'h2', lead: '',
+          items: [
+            { id: 'q1', question: 'Do you take dogs?', answer: ['Dogs are welcome in the Garden Room and the Gatehouse Room, by arrangement. Please tell us when you ask.'] },
+            { id: 'q2', question: 'Is the house accessible?', answer: ['The Garden Room is on the ground floor with step-free access from the car park. The Loft Suite is up a steep stair. Tell us what you need and we will say which room suits.'] },
+            { id: 'q3', question: 'Is there parking?', answer: ['Yes, free and beside the house.'] }
+          ],
+          structuredData: false
+        }, { variant: { tone: 'muted' } }),
         b.place('booking.panel', {
           eyebrow: 'Stay with us',
           heading: 'Tell us when you would like to come',
@@ -171,7 +192,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
         b.place('intro.page', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h1', lead: 'The rate shown is illustrative and includes breakfast. The page for each room has its pictures and what it has.', showBreadcrumbs: false }),
         listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h2', lead: '', columns: '2', cardCue: 'View the room' }, { variant: { layout: 'rows' } }), 'rooms'),
         b.place('notice.status', { kind: 'illustrative', label: 'Rates', text: 'Rates are illustrative. We confirm the rate for your dates when you ask.', updated: '', linkLabel: 'Request availability', link: pageLink('book') }),
-        b.place('booking.panel', { eyebrow: '', heading: 'Ask about your dates', lead: 'Choose the room you would like, or ask us which suits.', primaryLabel: 'Request availability', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'A request is not a confirmed booking.' })
+        b.place('booking.panel', { eyebrow: '', heading: 'Ask about your dates', lead: 'Choose the room you would like, or ask us which suits.', primaryLabel: 'Request availability', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'Check-in', value: 'From 3pm' }, { id: 'd2', label: 'Check-out', value: 'By 11am' }, { id: 'd3', label: 'Breakfast', value: 'Included in the rate' }], phone: '', email: '', note: 'A request is not a confirmed booking.' })
       ]),
       kitPage({ key: 'experiences', title: 'Experiences', route: '/experiences/', description: 'What guests of {siteName} can arrange: the river, the market, the night sky and the pottery.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Experiences', heading: 'Four ways to spend a day', headingLevel: 'h1', lead: 'Each is arranged for the guests of the house. Ask when you request your dates and we will tell you what runs when.', showBreadcrumbs: false }),
@@ -221,6 +242,15 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'book', title: 'Book', route: '/book/', description: 'Ask {siteName} about your dates.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Book', heading: 'Ask about your dates', headingLevel: 'h1', lead: 'This is a request, not a booking. We reply within a day with what is available and the rate, and confirm once we have agreed the details.', showBreadcrumbs: false }),
+        b.place('contact.details', {
+          eyebrow: '', heading: 'Prefer to call or write?', headingLevel: 'h2', lead: 'We answer by email within a day, and by phone from 8am to 8pm.',
+          items: [
+            { id: 'c1', icon: 'mail', label: 'Email', value: 'stay@alderhouse.example', link: { type: 'email', target: 'stay@alderhouse.example' } },
+            { id: 'c2', icon: 'phone', label: 'Phone', value: '01632 960120', link: { type: 'tel', target: '+441632960120' } },
+            { id: 'c3', icon: 'map-pin', label: 'Address', value: 'Alder House, River Lane, The Valley', link: { type: 'none', target: '' } }
+          ],
+          actionLabel: '', actionLink: { type: 'none', target: '' }
+        }, { variant: { tone: 'muted' } }),
         b.place('contact.form', {
           eyebrow: '', heading: 'Request availability', lead: 'The more you tell us, the better we can answer.',
           fields: [
@@ -288,6 +318,12 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
           { id: 'f3', label: 'Gallery', link: pageLink('gallery'), column: '1' },
           { id: 'f4', label: 'Location', link: pageLink('location'), column: '1' },
           { id: 'f5', label: 'Book', link: pageLink('book'), column: '1' }
+        ],
+        contactHeading: 'Contact',
+        contact: [
+          { id: 'c1', label: 'stay@alderhouse.example', link: { type: 'email', target: 'stay@alderhouse.example' } },
+          { id: 'c2', label: '01632 960120', link: { type: 'tel', target: '+441632960120' } },
+          { id: 'c3', label: 'River Lane, The Valley', link: { type: 'none', target: '' } }
         ],
         copyright: '© {year} {siteName}.'
       })

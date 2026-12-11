@@ -26,7 +26,7 @@ export const pictureList = (label: string) => ({
   label,
   itemLabel: 'Picture',
   titleField: 'caption',
-  fields: { image: { type: 'image', label: 'Picture', default: { assetId: null, alt: '' } }, caption: text('Caption') },
+  fields: { image: { type: 'image', label: 'Picture', default: { assetId: null, alt: '' } }, caption: text('Caption'), description: text('Description', { description: 'Optional. What the picture shows, in words, for a plan or a drawing.' }) },
   default: [],
   max: 24
 });
@@ -85,10 +85,10 @@ let rowCounter = 0;
 export const rows = (items: Row[]): Array<Row & { id: string }> => items.map((r) => ({ id: `r${++rowCounter}`, ...r }));
 
 /** A picture list's value: pictures by sample ID, with their captions. */
-export const pictures = (items: Array<string | [string, string]>) =>
+export const pictures = (items: Array<string | [string, string] | [string, string, string]>) =>
   items.map((it, i) => {
-    const [id, caption] = Array.isArray(it) ? it : [it, ''];
-    return { id: `p${i + 1}`, image: { assetId: sampleRef(id), alt: '' }, ...(caption ? { caption } : {}) };
+    const [id, caption, description] = Array.isArray(it) ? [it[0], it[1], it[2] ?? ''] : [it, '', ''];
+    return { id: `p${i + 1}`, image: { assetId: sampleRef(id), alt: '' }, ...(caption ? { caption } : {}), ...(description ? { description } : {}) };
   });
 
 export interface ListingEntry {
@@ -101,7 +101,7 @@ export interface ListingEntry {
   price?: string;
   priceNote?: string;
   status?: string;
-  gallery?: Array<string | [string, string]>;
+  gallery?: Array<string | [string, string] | [string, string, string]>;
   body: string[];
   extra?: Record<string, unknown>;
   slug?: string;
@@ -127,7 +127,8 @@ export function listing(entry: ListingEntry, n: number): Entry {
       priceNote,
       status,
       facts: rows(facts.map(([label, value]) => ({ label, value }))),
-      gallery: pictures(gallery),
+      // The entry page opens on the featured picture, so its gallery leaves that one out rather than show it twice.
+      gallery: pictures(gallery.filter((it) => (Array.isArray(it) ? it[0] : it) !== image)),
       ...extra
     }
   };

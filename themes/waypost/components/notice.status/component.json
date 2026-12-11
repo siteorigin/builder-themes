@@ -23,7 +23,7 @@
 			"options": [
 				{
 					"value": "owner",
-					"label": "Maintained by the owner"
+					"label": "Set by us"
 				},
 				{
 					"value": "provider",
@@ -230,6 +230,19 @@
 				},
 				"muted": {
 					"label": "Soft"
+				}
+			}
+		},
+		"emphasis": {
+			"label": "Emphasis",
+			"prop": "variant_emphasis",
+			"default": "statement",
+			"options": {
+				"statement": {
+					"label": "Statement"
+				},
+				"figure": {
+					"label": "Figure"
 				}
 			}
 		}

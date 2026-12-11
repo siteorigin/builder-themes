@@ -158,6 +158,9 @@
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		/* A page often closes on a dark band of its own (the booking panel): one hairline across the window keeps that
+		   close and the footer two things. */
+		border-block-start: 1px solid var(--footer-line);
 	}
 	.footer:where(.footer--tone-light) {
 		--footer-line: var(--so-color-border);
@@ -227,7 +230,7 @@
 	/* One rule runs across the footer, and every column hangs from it. */
 	.footer__links {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
 		gap: var(--so-space-xl) var(--so-space-lg);
 		padding-block-start: var(--so-space-xl);
 		border-block-start: 1px solid var(--footer-line);

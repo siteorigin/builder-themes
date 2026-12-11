@@ -242,13 +242,16 @@
 		.gallery__item:where(.gallery__item--span-3) {
 			grid-column: span 3;
 		}
-		/* Two pictures: the large one, and a smaller one standing on its lower edge. */
+		/* Two pictures side by side, the large one and a smaller one, level along their top edge: with nothing above it
+		   to rule off, the smaller one drops its rule. */
 		:where(.gallery--shape-pair) .gallery__item--lead {
 			grid-column: span 7;
 		}
 		:where(.gallery--shape-pair) .gallery__item--side {
 			grid-column: span 5;
-			align-self: end;
+			align-self: start;
+			padding-block-start: 0;
+			border-block-start: 0;
 		}
 		/* Three or more with an intro: the intro takes the rail beside the large picture, level with the list's first
 		   row. The list spans the section and the large picture starts after the rail, so the intro sits over the

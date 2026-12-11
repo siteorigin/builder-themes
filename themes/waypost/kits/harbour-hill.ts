@@ -30,6 +30,7 @@ const PROPERTIES = [
       status: 'Available',
       facts: [['Type', 'Terraced cottage'], ['Bedrooms', '2'], ['Bathrooms', '1'], ['Floor area', '82 m²'], ['Tenure', 'Freehold']],
       gallery: ['hh-p1-1', 'hh-p1-2', 'hh-p1-3'],
+      extra: { action: 'Book a viewing' },
       body: ['Quay Cottage is one of a short terrace of fishermen’s houses facing the harbour. The ground floor has a sitting room with a fireplace and a small kitchen. Two bedrooms and a bathroom are upstairs.', 'There is no parking at the house; there is a public car park a two-minute walk away.']
     },
     0
@@ -48,7 +49,7 @@ const PROPERTIES = [
       facts: [['Type', 'Detached house'], ['Bedrooms', '4'], ['Bathrooms', '3'], ['Floor area', '188 m²'], ['Tenure', 'Freehold']],
       gallery: ['hh-p2-1', 'hh-p2-2', 'hh-p2-3'],
       body: ['Hillside Villa stands in a mature garden at the top of the hill, with a gravel drive and space for two cars. The ground floor is built around a long kitchen and dining room that opens through garden doors.', 'The principal bedroom has a bay window over the hill gardens. The floorplan is below.'],
-      extra: { plans: pictures([['hh-plan-p2', 'Hillside Villa, all floors']]) }
+      extra: { action: 'Book a viewing', plans: pictures([['hh-plan-p2', 'Hillside Villa, all floors', 'Ground floor: the hall leads to the kitchen and diner, the sitting room, a study, a utility room and a WC. First floor: the main bedroom with its en-suite, three more bedrooms, the bathroom and a linen store off the landing.']]) }
     },
     1
   ),
@@ -64,7 +65,8 @@ const PROPERTIES = [
       priceNote: NOTE,
       status: 'Under offer',
       facts: [['Type', 'Apartment'], ['Bedrooms', '2'], ['Bathrooms', '1'], ['Floor area', '74 m²'], ['Tenure', 'Leasehold']],
-      gallery: ['hh-p3-1', 'hh-p3-2', 'hh-p3-3'],
+      gallery: ['hh-p3-1', 'hh-p3-3'],
+      extra: { action: 'Book a viewing' },
       body: ['An open-plan living room opens to a balcony that looks over the harbour. The building has a lift and secure entry.']
     },
     2
@@ -82,6 +84,7 @@ const PROPERTIES = [
       status: 'Available',
       facts: [['Type', 'Converted mill'], ['Bedrooms', '5'], ['Bathrooms', '3'], ['Floor area', '240 m²'], ['Tenure', 'Freehold']],
       gallery: ['hh-p4-1', 'hh-p4-2', 'hh-p4-3'],
+      extra: { action: 'Book a viewing' },
       body: ['The mill keeps its arched windows and its beams. The living space rises through two floors, and the bedrooms look onto the stream.']
     },
     3
@@ -99,6 +102,7 @@ const PROPERTIES = [
       status: 'Available',
       facts: [['Type', 'Detached bungalow'], ['Bedrooms', '3'], ['Bathrooms', '2'], ['Floor area', '165 m²'], ['Tenure', 'Freehold']],
       gallery: ['hh-p6-1', 'hh-p6-2', 'hh-p6-3'],
+      extra: { action: 'Book a viewing' },
       body: ['Orchard House is on one level, with an open-plan kitchen and living space that looks to the orchard.']
     },
     4
@@ -111,11 +115,12 @@ const PROPERTIES = [
       excerpt: 'A bright three-bedroom terrace on a sloping street, with a small yard behind.',
       image: 'hh-p5-1',
       card: ['3 bedrooms', '1 bathroom', '110 m²'],
-      price: '',
+      price: 'No longer for sale',
       priceNote: '',
       status: 'Sold',
       facts: [['Type', 'Terraced house'], ['Bedrooms', '3'], ['Bathrooms', '1'], ['Floor area', '110 m²']],
       gallery: ['hh-p5-1', 'hh-p5-2', 'hh-p5-3'],
+      extra: { action: 'Ask about similar homes' },
       body: ['A sold example from our recent work: a three-bedroom terrace with a bright kitchen and a small yard.']
     },
     5
@@ -135,7 +140,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         b.place('hero.panorama', {
           eyebrow: 'Independent estate agents',
-          heading: 'Homes in the harbour town and the hills above it',
+          heading: 'Homes by the harbour and hill',
           headingLevel: 'h1',
           lead: 'We sell a small number of properties at a time, and know each of them well.',
           image: sampleImage('hh-hero'),
@@ -143,7 +148,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           primaryLink: pageLink('properties'),
           secondaryLabel: 'Book a viewing',
           secondaryLink: pageLink('book'),
-          note: ''
+          note: 'Guide prices are illustrative. A viewing request is not an offer.'
         }),
         b.place(
           'facts.band',
@@ -164,21 +169,18 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           'properties',
           { limit: 6 }
         ),
-        b.place(
-          'content.pages',
-          {
-            eyebrow: 'The areas',
-            heading: 'Know the street before you view it',
-            headingLevel: 'h2',
-            lead: '',
-            items: [
-              { id: 'ar1', pageLink: pageLink('properties'), title: 'Harbour', description: 'Quayside cottages and modern apartments within a short walk of the boats.', image: sampleImage('hh-area-harbour'), group: '' },
-              { id: 'ar2', pageLink: pageLink('properties'), title: 'Hill', description: 'Tree-lined streets, larger gardens and views over the town.', image: sampleImage('hh-area-hill'), group: '' },
-              { id: 'ar3', pageLink: pageLink('properties'), title: 'Village', description: 'A green, a church and a stream, ten minutes inland.', image: sampleImage('hh-area-village'), group: '' }
-            ]
-          },
-          { variant: { tone: 'muted' } }
-        ),
+        // The areas are local knowledge, not three routes: they read as a short guide, and the listing above is the way in.
+        b.place('features.grid', {
+          eyebrow: 'The areas',
+          heading: 'Know the street before you view it',
+          headingLevel: 'h2',
+          lead: 'Every property page says which of the three it is in.',
+          items: [
+            { id: 'ar1', icon: 'ship', image: sampleImage('hh-area-harbour'), group: '', title: 'Harbour', description: 'Quayside cottages and modern apartments within a short walk of the boats.', linkLabel: '', link: NONE },
+            { id: 'ar2', icon: 'trees', image: sampleImage('hh-area-hill'), group: '', title: 'Hill', description: 'Tree-lined streets, larger gardens and views over the town.', linkLabel: '', link: NONE },
+            { id: 'ar3', icon: 'house', image: sampleImage('hh-area-village'), group: '', title: 'Village', description: 'A green, a church and a stream, ten minutes inland.', linkLabel: '', link: NONE }
+          ]
+        }, { variant: { tone: 'muted' } }),
         b.place('booking.panel', {
           eyebrow: 'Viewings',
           heading: 'Book a viewing',
@@ -187,7 +189,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           primaryLink: pageLink('book'),
           secondaryLabel: 'Sell with us',
           secondaryLink: pageLink('sell'),
-          details: [],
+          details: [{ id: 'd1', label: 'You send', value: 'The property and the times that suit' }, { id: 'd2', label: 'We reply', value: 'By phone or email to agree a time' }, { id: 'd3', label: 'Then', value: 'An agent shows you round' }],
           phone: '',
           email: '',
           note: 'A viewing request is not an offer.'
@@ -248,12 +250,22 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'book', title: 'Contact', route: '/contact/', description: 'Book a viewing or talk to {siteName} about selling.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Contact', heading: 'Book a viewing, or talk about selling', headingLevel: 'h1', lead: 'Send us a note. An agent replies and confirms a time. A viewing request is not an offer.', showBreadcrumbs: false }),
+        b.place('contact.details', {
+          eyebrow: '', heading: 'Prefer to call or write?', headingLevel: 'h2', lead: 'Call or call in, or use the form below.',
+          items: [
+            { id: 'c1', icon: 'mail', label: 'Email', value: 'office@harbourandhill.example', link: { type: 'email', target: 'office@harbourandhill.example' } },
+            { id: 'c2', icon: 'phone', label: 'Phone', value: '01632 960482', link: { type: 'tel', target: '+441632960482' } },
+            { id: 'c3', icon: 'map-pin', label: 'Office', value: '4 Quay Street, The Harbour', link: { type: 'none', target: '' } },
+            { id: 'c4', icon: 'clock', label: 'Office hours', value: 'Monday to Friday 9am to 5:30pm, Saturday 9am to 1pm', link: { type: 'none', target: '' } }
+          ],
+          actionLabel: '', actionLink: { type: 'none', target: '' }
+        }, { variant: { tone: 'muted' } }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Your request',
           lead: '',
           fields: [
-            { id: 'f1', label: 'I would like to', name: 'purpose', type: 'select', required: true, placeholder: '', hint: '', options: [{ id: 'o1', label: 'Book a viewing' }, { id: 'o2', label: 'Talk about selling' }, { id: 'o3', label: 'Ask something else' }] },
+            { id: 'f1', label: 'I would like to', name: 'purpose', type: 'select', required: true, placeholder: '', hint: '', options: [{ id: 'o1', label: 'Book a viewing' }, { id: 'o2', label: 'Hear about similar homes' }, { id: 'o4', label: 'Talk about selling' }, { id: 'o3', label: 'Ask something else' }] },
             { id: 'f2', label: 'Property', name: 'property', type: 'text', required: false, placeholder: '', hint: 'The property you want to see, if any' },
             { id: 'f3', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f4', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
@@ -277,7 +289,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           route: '/properties/',
           kind: 'structured',
           pages: { detail: true, archive: false },
-          fields: listingFields({ plans: pictureList('Floorplans') })
+          fields: listingFields({ action: { type: 'string', label: 'Action', default: 'Book a viewing', description: 'The words on this property’s request button, for example Ask about similar homes once it has sold.' }, plans: pictureList('Floorplans') })
         },
         entryLayout: 'property',
         entries: PROPERTIES
@@ -306,6 +318,12 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           { id: 'f2', label: 'Sell with us', link: pageLink('sell'), column: '1' },
           { id: 'f3', label: 'Team', link: pageLink('team'), column: '1' },
           { id: 'f4', label: 'Contact', link: pageLink('book'), column: '1' }
+        ],
+        contactHeading: 'Contact',
+        contact: [
+          { id: 'c1', label: 'office@harbourandhill.example', link: { type: 'email', target: 'office@harbourandhill.example' } },
+          { id: 'c2', label: '01632 960482', link: { type: 'tel', target: '+441632960482' } },
+          { id: 'c3', label: '4 Quay Street, The Harbour', link: { type: 'none', target: '' } }
         ],
         copyright: '© {year} {siteName}.'
       })

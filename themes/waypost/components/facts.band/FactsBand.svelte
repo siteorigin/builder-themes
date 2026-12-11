@@ -200,6 +200,11 @@
 		.facts__item:where(:last-child:nth-child(odd)) {
 			grid-column: auto;
 		}
+		/* The lifted band keeps no padding of its own at any width, so it always meets the title panel's lower edge and
+		   the next section keeps its own full padding below it (the base styles never join a section to it). */
+		.facts:where(.facts--layout-overlap) {
+			padding-block: 0;
+		}
 		:where(.facts--layout-overlap) .facts__list {
 			border-block-start: 0;
 		}

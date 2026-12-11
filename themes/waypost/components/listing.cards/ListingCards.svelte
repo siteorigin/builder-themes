@@ -18,6 +18,7 @@
 		lead = 'Fourteen rooms across the main house, the loft and the gatehouse. Rates shown are illustrative.',
 		columns = '3',
 		cardCue = 'View details',
+		imageLabel = '',
 		items,
 		variant_layout = 'grid',
 		variant_tone = 'default',
@@ -78,6 +79,7 @@
 							<div class={['listing__media', so_o?.media, so_oi?.[item.id]?.media]}>
 								{#if has(item.image)}
 									<SoImage image={item.image} sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw" class={['listing__image', so_o?.image, so_oi?.[item.id]?.image]} />
+									{#if has(imageLabel)}<span class="listing__image-label">{imageLabel}</span>{/if}
 								{:else}
 									{@render contour()}
 								{/if}
@@ -219,13 +221,25 @@
 	@supports (grid-template-rows: subgrid) {
 		:where(.listing--layout-grid) .listing__item {
 			display: grid;
-			grid-row: span 3;
+			grid-row: span 4;
 			grid-template-rows: subgrid;
 		}
 		:where(.listing--layout-grid) :where(.listing__item) :global(.listing__card) {
 			display: grid;
-			grid-row: span 3;
+			grid-row: span 4;
 			grid-template-rows: subgrid;
+		}
+		/* The facts and the price take rows of their own, so every card's facts rule and price rule meet one line. */
+		:where(.listing--layout-grid) .listing__aside {
+			display: contents;
+		}
+		:where(.listing--layout-grid) .listing__facts {
+			grid-row: 3;
+		}
+		:where(.listing--layout-grid) .listing__foot {
+			grid-row: 4;
+			align-content: flex-start;
+			margin-block-start: 0;
 		}
 	}
 
@@ -242,6 +256,20 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+	}
+	/* A label that travels with every picture, such as "Illustrative rendering": solid, in the top corner. */
+	.listing__image-label {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-end: 0;
+		max-width: 80%;
+		padding: var(--so-space-2xs) var(--so-space-sm);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
 	}
 	.listing__contour {
 		position: absolute;

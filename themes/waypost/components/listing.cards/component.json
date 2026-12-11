@@ -302,6 +302,12 @@
 			"default": "View details",
 			"description": "The visible words at the foot of each card that has a link. Empty hides them."
 		},
+		"imageLabel": {
+			"type": "string",
+			"label": "Picture label",
+			"default": "",
+			"description": "Optional words shown on every card's picture, such as Illustrative rendering. Empty shows none."
+		},
 		"items": {
 			"type": "list",
 			"label": "Entries",

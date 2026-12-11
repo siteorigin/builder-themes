@@ -24,10 +24,10 @@
 					"id": "item-2",
 					"icon": "phone",
 					"label": "Phone",
-					"value": "+1 555 0134 extension 2025",
+					"value": "01632 960134, extension 25",
 					"link": {
 						"type": "tel",
-						"target": "+15550134"
+						"target": "+441632960134"
 					}
 				},
 				{
@@ -70,20 +70,20 @@
 					"id": "item-2",
 					"icon": "phone",
 					"label": "Phone",
-					"value": "+1 555 0134",
+					"value": "01632 960134",
 					"link": {
 						"type": "tel",
-						"target": "+15550134"
+						"target": "+441632960134"
 					}
 				},
 				{
 					"id": "item-3",
 					"icon": "phone",
 					"label": "Second phone",
-					"value": "+1 555 0178",
+					"value": "01632 960178",
 					"link": {
 						"type": "tel",
-						"target": "+15550178"
+						"target": "+441632960178"
 					}
 				},
 				{

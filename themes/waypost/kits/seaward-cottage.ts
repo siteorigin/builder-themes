@@ -26,7 +26,7 @@ const COTTAGE = listing(
     priceNote: '',
     status: '',
     facts: [['Sleeps', '5 guests'], ['Bedrooms', '3'], ['Bathrooms', '1'], ['Dogs', 'Up to two welcome']],
-    gallery: ['sw-exterior', 'sw-living', 'sw-kitchen', 'sw-terrace', 'sw-view'],
+    gallery: ['sw-exterior', 'sw-living', 'sw-kitchen', 'sw-bedroom-main', 'sw-view'],
     body: [
       'Seaward Cottage sits on a grassy headland, a few minutes’ walk from a pebble bay. The front door opens onto a living room with a wood stove, and the kitchen, dining table and terrace all face the sea.',
       'The three bedrooms sleep five: a double, a twin and a single under the eaves. There is one bathroom, with a roll-top bath.'
@@ -76,7 +76,30 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
           points: [{ text: 'Sleeps five in three bedrooms' }, { text: 'Wood stove, logs provided' }, { text: 'Two dogs welcome' }],
           image: sampleImage('sw-living'), actionLabel: 'See every room', actionLink: pageLink('accommodation'), linkLabel: '', link: NONE
         }, { variant: { layout: 'media-end' } }),
-        b.place('media.gallery', { eyebrow: '', heading: 'A look around', lead: '', images: [g('sw-exterior', 'The front door'), g('sw-kitchen', 'The kitchen'), g('sw-terrace', 'The terrace'), g('sw-view', 'The headland path')] }, { variant: { tone: 'muted' } }),
+        b.place('data.table', {
+          eyebrow: 'Who sleeps where', heading: 'Three bedrooms, sleeps five', headingLevel: 'h2', lead: 'Every bed in the cottage, from the ground floor to the eaves.', caption: 'Beds in each room',
+          table: table(['Room', 'Beds'], [['Main bedroom', '1 double, sleeps 2'], ['Twin bedroom', '2 singles, sleeps 2'], ['Attic bedroom', '1 single, sleeps 1'], ['In all', 'Sleeps 5']]),
+          rowHeaders: true
+        }, { variant: { tone: 'muted' } }),
+        b.place('media.gallery', { eyebrow: '', heading: 'A look around', lead: '', images: [g('sw-exterior', 'The front door'), g('sw-kitchen', 'The kitchen'), g('sw-bedroom-main', 'The main bedroom'), g('sw-garden', 'The garden')] }),
+        b.place('area.guide', {
+          eyebrow: 'Nearby', heading: 'From the front door', headingLevel: 'h2', lead: '',
+          items: [
+            { id: 'n1', name: 'The pebble bay', kind: 'Beach', distance: '3 min walk', text: 'A sheltered bay with a stream running onto the pebbles.', link: NONE },
+            { id: 'n2', name: 'The harbour village', kind: 'Food', distance: '15 min walk', text: 'A pub, a bakery and a fish counter near the quay.', link: NONE },
+            { id: 'n3', name: 'The market town', kind: 'Town', distance: '25 min by car', text: 'A supermarket, a pharmacy and a station.', link: NONE }
+          ],
+          note: 'Distances are owner-supplied.'
+        }, { variant: { tone: 'muted' } }),
+        b.place('faq.list', {
+          eyebrow: 'Practical', heading: 'Arriving and staying', headingLevel: 'h2', lead: '',
+          items: [
+            { id: 'q1', question: 'When can we arrive and leave?', answer: ['Check-in is from 4pm and check-out is by 10am. The owner sends the key safe code before you travel.'] },
+            { id: 'q2', question: 'Are dogs welcome?', answer: ['Up to two well-behaved dogs are welcome. They are not allowed upstairs or on the furniture.'] },
+            { id: 'q3', question: 'Is there parking?', answer: ['There is room for one car beside the cottage and more in the lane.'] }
+          ],
+          structuredData: false
+        }),
         b.place('booking.panel', {
           eyebrow: 'Stay here',
           heading: 'Ask the owner about your dates',
@@ -104,7 +127,7 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
           table: table(['Room', 'Beds', '>Sleeps'], [['Main bedroom', '1 double', '2'], ['Twin bedroom', '2 singles', '2'], ['Attic bedroom', '1 single', '1'], ['Total', '', '5']]),
           rowHeaders: true
         }, { variant: { tone: 'muted' } }),
-        b.place('booking.panel', { eyebrow: '', heading: 'Ask about dates', lead: '', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' })
+        b.place('booking.panel', { eyebrow: '', heading: 'Ask about dates', lead: 'Write with the dates you have in mind. The owner replies with what is free and the price.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'Sleeps', value: '5 in three bedrooms' }, { id: 'd2', label: 'Check-in', value: 'From 4pm' }, { id: 'd3', label: 'Check-out', value: 'By 10am' }], phone: '', email: '', note: 'An enquiry is not a reservation.' })
       ]),
       kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Pictures of {siteName}, inside and out.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Gallery', heading: 'Inside and out', headingLevel: 'h1', lead: 'Pictures are illustrative samples. A rental would show its own.', showBreadcrumbs: false }),
@@ -169,6 +192,14 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'book', title: 'Book', route: '/book/', description: 'Ask the owner of {siteName} about dates.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Book', heading: 'Ask about dates', headingLevel: 'h1', lead: 'Send the dates you have in mind. This is an enquiry, not a reservation: the owner replies with what is free and the price, and confirms once you agree.', showBreadcrumbs: false }),
+        b.place('contact.details', {
+          eyebrow: '', heading: 'Prefer to call or write?', headingLevel: 'h2', lead: 'I answer enquiries myself, usually the same day.',
+          items: [
+            { id: 'c1', icon: 'mail', label: 'Email', value: 'owner@seawardcottage.example', link: { type: 'email', target: 'owner@seawardcottage.example' } },
+            { id: 'c2', icon: 'phone', label: 'Phone', value: '01632 960245', link: { type: 'tel', target: '+441632960245' } }
+          ],
+          actionLabel: '', actionLink: NONE
+        }, { variant: { tone: 'muted' } }),
         b.place('contact.form', {
           eyebrow: '', heading: 'Your enquiry', lead: '',
           fields: [
@@ -180,8 +211,7 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
             { id: 'f6', label: 'Message', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Dogs, a cot, or anything else' }
           ],
           endpoint: '', accessKey: '', submitLabel: 'Send enquiry', successMessage: 'Thank you. The owner will reply with dates and the price. This is not yet a reservation.', errorMessage: 'Sorry, your enquiry was not sent. Please try again.'
-        }),
-        b.place('contact.details', { eyebrow: '', heading: 'Or write to the owner', headingLevel: 'h2', lead: 'Contact details come from the site’s owner.', items: [], actionLabel: '', actionLink: NONE }, { variant: { tone: 'muted' } })
+        })
       ])
     ],
     collections: [
@@ -195,7 +225,7 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
           pages: { detail: true, archive: false },
           fields: listingFields({ details: { type: 'richtext', label: 'What the cottage has', default: [] } })
         },
-        entryLayout: 'stay',
+        entryLayout: 'rental',
         entries: [COTTAGE]
       }
     ]
@@ -225,6 +255,12 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
           { id: 'f3', label: 'Area guide', link: pageLink('area-guide'), column: '1' },
           { id: 'f4', label: 'FAQs', link: pageLink('faqs'), column: '1' },
           { id: 'f5', label: 'Book', link: pageLink('book'), column: '1' }
+        ],
+        contactHeading: 'Contact',
+        contact: [
+          { id: 'c1', label: 'owner@seawardcottage.example', link: { type: 'email', target: 'owner@seawardcottage.example' } },
+          { id: 'c2', label: '01632 960245', link: { type: 'tel', target: '+441632960245' } },
+          { id: 'c3', label: 'The Headland, Pebble Bay', link: { type: 'none', target: '' } }
         ],
         copyright: '© {year} {siteName}.'
       })

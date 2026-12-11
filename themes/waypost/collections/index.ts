@@ -13,18 +13,23 @@ import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/cont
 const e = (field: string, fields?: Record<string, string>) => ({ $entry: field, ...(fields ? { fields } : {}) });
 const FACTS = e('field.facts', { label: 'label', value: 'value' });
 const PICTURES = e('field.gallery', { image: 'image', caption: 'caption' });
-const PLANS = e('field.plans', { image: 'image', label: 'caption' });
+const PLANS = e('field.plans', { image: 'image', label: 'caption', caption: 'description' });
+
+type Bound = ReturnType<typeof e>;
 
 interface Cues {
-  action: string;
+  /** The action's words, or a binding to the entry's own (so a sold property can ask about similar homes instead). */
+  action: string | Bound;
   note: string;
   about: string;
-  bookHeading: string;
+  bookHeading: string | Bound;
   bookLead: string;
+  /** What happens after the visitor asks, as label and value rows beside the closing action. */
+  next: Array<[string, string]>;
   caption?: string;
 }
 
-function opening(b: ContentBuilder, c: Cues, status?: 'owner' | 'illustrative'): string[] {
+function opening(b: ContentBuilder, c: Cues): string[] {
   const hero = b.place(
     'hero.panorama',
     {
@@ -41,10 +46,14 @@ function opening(b: ContentBuilder, c: Cues, status?: 'owner' | 'illustrative'):
     { variant: { layout: 'panel-overlap' } }
   );
   const facts = b.place('facts.band', { label: 'At a glance', items: FACTS, note: '' }, { variant: { layout: 'overlap' } });
-  const out = [hero, facts];
-  if (status)
-    out.push(b.place('notice.status', { kind: status, label: e('field.status'), text: e('field.priceNote'), updated: '', linkLabel: '', link: { type: 'none', target: '' } }));
-  return out;
+  // The price the card showed comes with the visitor, set as a figure with its basis beside it, under the status where
+  // there is one. With no price the basis goes too; with no price and no status the line is not drawn.
+  const price = b.place(
+    'notice.status',
+    { kind: 'owner', label: e('field.status'), text: e('field.price'), updated: e('field.priceNote'), linkLabel: '', link: { type: 'none', target: '' } },
+    { variant: { emphasis: 'figure' } }
+  );
+  return [hero, facts, price];
 }
 
 function closing(b: ContentBuilder, c: Cues): string[] {
@@ -56,7 +65,7 @@ function closing(b: ContentBuilder, c: Cues): string[] {
       primaryLabel: c.action,
       primaryLink: pageLink('book'),
       secondaryLabel: '',
-      details: [],
+      details: c.next.map(([label, value], i) => ({ id: `n${i + 1}`, label, value })),
       phone: '',
       email: '',
       note: c.note
@@ -78,7 +87,8 @@ export const STAY_LAYOUT = layout(
       note: 'A request is not a confirmed booking.',
       about: 'About this stay',
       bookHeading: 'Ask about these dates',
-      bookLead: 'Tell us when you would like to stay and we will reply with what is available.'
+      bookLead: 'Tell us when you would like to stay and we will reply with what is available.',
+      next: [['You send', 'Your dates and who is coming'], ['We reply', 'With what is free and the rate, within a day'], ['Then', 'Nothing is booked until you confirm']]
     };
     return [
       ...opening(b, c),
@@ -90,26 +100,51 @@ export const STAY_LAYOUT = layout(
   }
 );
 
+export const RENTAL_LAYOUT = layout(
+  'rental',
+  'Holiday home',
+  'One whole place to stay: a panorama and the name, the fact band (guests, bedrooms, bathrooms), the description, what is in it and its pictures, then an enquiry about dates that the owner answers.',
+  ['cottage', 'holiday home', 'rental', 'villa', 'self-catering'],
+  (b) => {
+    const c: Cues = {
+      action: 'Ask about dates',
+      note: 'An enquiry is not a reservation.',
+      about: 'About the cottage',
+      bookHeading: 'Ask the owner about your dates',
+      bookLead: 'Write with the dates you have in mind and who is coming. The owner replies with what is free and the price.',
+      next: [['You send', 'Your dates and who is coming'], ['The owner replies', 'With what is free and the price'], ['Then', 'Nothing is reserved until you agree']]
+    };
+    return [
+      ...opening(b, c),
+      b.place('content.text', { eyebrow: '', heading: c.about, headingLevel: 'h2', body: e('body') }),
+      b.place('content.text', { eyebrow: '', heading: 'What is in it', headingLevel: 'h2', body: e('field.details') }, { variant: { tone: 'muted' } }),
+      b.place('media.gallery', { eyebrow: '', heading: 'Pictures', lead: '', images: PICTURES }),
+      ...closing(b, c)
+    ];
+  }
+);
+
 export const TOUR_LAYOUT = layout(
   'tour',
   'Tour or experience',
-  'A panorama, the trip summary band, the story of the day, an itinerary on a time rail, what is and is not included, who it suits, then an enquiry.',
+  'A panorama, the trip summary band and the price, the itinerary on a time rail, the story of the day, what is and is not included, who it suits, then an enquiry.',
   ['tour', 'trip', 'walk', 'experience', 'itinerary'],
   (b) => {
     const c: Cues = {
       action: 'Ask about this tour',
       note: 'An enquiry is not a booking. We reply with dates and what happens next.',
       about: 'About this tour',
-      bookHeading: 'Ask about this tour',
-      bookLead: 'Tell us who is coming and when. We will reply with the dates we run it and what happens next.'
+      bookHeading: 'Plan your day out',
+      bookLead: 'Tell us who is coming and when. We will reply with the dates we run it and what happens next.',
+      next: [['You send', 'The tour, your dates and who is coming'], ['We reply', 'With the dates we run it and the price'], ['Then', 'Your place is held once you confirm']]
     };
     return [
       ...opening(b, c),
-      b.place('content.text', { eyebrow: '', heading: c.about, headingLevel: 'h2', body: e('body') }),
       b.place('trip.itinerary', { eyebrow: '', heading: 'The day, step by step', headingLevel: 'h2', lead: '', items: e('field.itinerary', { time: 'time', title: 'title', place: 'place', text: 'text' }), note: '' }, { variant: { tone: 'muted' } }),
-      b.place('content.text', { eyebrow: '', heading: 'Included', headingLevel: 'h2', body: e('field.included') }),
-      b.place('content.text', { eyebrow: '', heading: 'Not included, and what to bring', headingLevel: 'h2', body: e('field.notIncluded') }, { variant: { tone: 'muted' } }),
-      b.place('content.text', { eyebrow: '', heading: 'Who it suits', headingLevel: 'h2', body: e('field.suitability') }),
+      b.place('content.text', { eyebrow: '', heading: c.about, headingLevel: 'h2', body: e('body') }),
+      b.place('content.text', { eyebrow: '', heading: 'Included', headingLevel: 'h2', body: e('field.included') }, { variant: { tone: 'muted' } }),
+      b.place('content.text', { eyebrow: '', heading: 'Not included, and what to bring', headingLevel: 'h2', body: e('field.notIncluded') }),
+      b.place('content.text', { eyebrow: '', heading: 'Who it suits', headingLevel: 'h2', body: e('field.suitability') }, { variant: { tone: 'muted' } }),
       b.place('media.gallery', { eyebrow: '', heading: 'On the trail', lead: '', images: PICTURES }),
       ...closing(b, c)
     ];
@@ -123,14 +158,15 @@ export const PROPERTY_LAYOUT = layout(
   ['property', 'house', 'for sale', 'agent', 'listing'],
   (b) => {
     const c: Cues = {
-      action: 'Book a viewing',
-      note: 'A viewing request is not an offer. We confirm a time by phone or email.',
+      action: e('field.action'),
+      note: 'A request is not an offer. We reply by phone or email.',
       about: 'About the property',
-      bookHeading: 'Book a viewing',
-      bookLead: 'Tell us which property and when suits. An agent will confirm a time with you.'
+      bookHeading: 'Talk to an agent',
+      bookLead: 'Tell us which property, and whether you would like to see it or hear about homes like it. An agent replies to arrange it.',
+      next: [['You send', 'The property and the times that suit'], ['We reply', 'By phone or email, within a working day'], ['Then', 'A viewing, or homes like it if it has sold']]
     };
     return [
-      ...opening(b, c, 'owner'),
+      ...opening(b, c),
       b.place('content.text', { eyebrow: '', heading: c.about, headingLevel: 'h2', body: e('body') }),
       b.place('floorplan.sheet', { eyebrow: '', heading: 'Floorplans', headingLevel: 'h2', lead: '', items: PLANS, note: 'Plans are for guidance only and are not to scale.' }, { variant: { tone: 'muted' } }),
       b.place('media.gallery', { eyebrow: '', heading: 'Pictures', lead: '', images: PICTURES }),
@@ -150,11 +186,12 @@ export const UNIT_LAYOUT = layout(
       note: 'An enquiry is not a reservation. Pictures are illustrative renderings.',
       about: 'About this home',
       caption: 'Illustrative rendering',
-      bookHeading: 'Enquire about this home',
-      bookLead: 'Tell us what you would like to know and we will reply with the current details.'
+      bookHeading: 'Ask the sales team',
+      bookLead: 'Tell us what you would like to know and we will reply with the current details.',
+      next: [['You send', 'The home and what you would like to know'], ['We reply', 'With the current price and plans'], ['Then', 'A visit to the sales suite, if you would like one']]
     };
     return [
-      ...opening(b, c, 'illustrative'),
+      ...opening(b, c),
       b.place('content.text', { eyebrow: '', heading: c.about, headingLevel: 'h2', body: e('body') }),
       b.place('floorplan.sheet', { eyebrow: '', heading: 'Floorplans', headingLevel: 'h2', lead: '', items: PLANS, note: 'Plans are illustrative, not to scale, and may change.' }, { variant: { tone: 'muted' } }),
       b.place('media.gallery', { eyebrow: '', heading: 'Illustrative renderings', lead: '', images: PICTURES }),
@@ -176,4 +213,4 @@ export const UPDATE_LAYOUT = layout(
   'editorial'
 );
 
-export const WAYPOST_COLLECTION_LAYOUTS: CollectionLayout[] = [STAY_LAYOUT, TOUR_LAYOUT, PROPERTY_LAYOUT, UNIT_LAYOUT, UPDATE_LAYOUT];
+export const WAYPOST_COLLECTION_LAYOUTS: CollectionLayout[] = [STAY_LAYOUT, RENTAL_LAYOUT, TOUR_LAYOUT, PROPERTY_LAYOUT, UNIT_LAYOUT, UPDATE_LAYOUT];

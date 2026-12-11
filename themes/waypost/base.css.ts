@@ -45,9 +45,10 @@ const SURFACES = `:where(
 /**
  * A section's root (any component's, in any copy of it) whose tone paints the whole band, untouched by the placement's
  * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
- * never taken for a neighbour on the same ground.
+ * never taken for a neighbour on the same ground; nor is a fact band lifted onto the section above it, which keeps no
+ * padding of its own, so the section after it keeps its full padding.
  */
-const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
+const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta, .facts--layout-overlap)`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
@@ -316,6 +317,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */
 .so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; }
+/* On a touch screen a text action keeps its look and gains a 44px target, centred on its line. */
+@media (pointer: coarse) { .so-btn--text, .so-btn--text:not(:has(.so-link__icon)) { min-height: 44px; display: inline-flex; align-items: center; } }
 .so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
 :is(a, button).so-btn--text:hover::after { inset-inline-start: 3px; }
 /* Right to left, the arrow points the way the text runs and moves that way. */

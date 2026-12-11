@@ -110,5 +110,15 @@
 				"target": "https://example.com/rates"
 			}
 		}
+	},
+	"figure-price": {
+		"props": {
+			"label": "Rate",
+			"text": "From £165 a night",
+			"updated": "Breakfast included"
+		},
+		"variants": {
+			"emphasis": "figure"
+		}
 	}
 }

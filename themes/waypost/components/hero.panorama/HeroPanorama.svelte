@@ -102,7 +102,12 @@
 				{/if}
 				{#if hasDetails}
 					<div class="hero__details">
-						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+						{#if has(lead) || has(note)}
+							<div class="hero__copy">
+								{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+								{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
+							</div>
+						{/if}
 						{#if hasActions}
 							<div class={['hero__actions', so_o?.actions]}>
 								{#if primaryShown}
@@ -113,7 +118,6 @@
 								{/if}
 							</div>
 						{/if}
-						{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
 					</div>
 				{/if}
 			</div>
@@ -222,6 +226,17 @@
 		align-content: start;
 		min-width: 0;
 	}
+	/* The lead and the note are one block of copy beside the title on a wide screen; in a single column they read
+	   lead, actions, note, so the note sits under the button it qualifies. */
+	.hero__copy {
+		display: contents;
+	}
+	.hero__actions {
+		order: 1;
+	}
+	.hero__note {
+		order: 2;
+	}
 
 	.hero__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -317,6 +332,10 @@
 			margin-inline-start: max(0px, calc((100% - var(--so-container-content)) / 2));
 			box-shadow: var(--so-shadow-md);
 		}
+		/* The panel rises over the picture's lower edge, so a label there would be covered: it moves to the top corner. */
+		:where(.hero--layout-panel-overlap) .hero__caption {
+			inset-block: 0 auto;
+		}
 		:where(.hero--layout-panel-below) .hero__panel {
 			margin-block-start: 0;
 		}
@@ -338,18 +357,48 @@
 		:where(.hero--layout-panel-overlap) .hero__panel {
 			width: min(calc(100% - 9rem), 76rem);
 		}
-		/* The title at the start, the copy and actions in a ruled column at the end. */
+		/* Two columns from a desktop up: three parts title, two parts copy. */
 		.hero__panel:where(:has(.hero__title, .hero__details)) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 			column-gap: var(--so-space-2xl);
 			align-items: stretch;
 		}
 		.hero__panel:where(:not(:has(.hero__title)), :not(:has(.hero__details))) {
 			grid-template-columns: minmax(0, 1fr);
 		}
+		/* The title with its actions under it, and the copy (lead, then note) in a ruled column beside them. Each column
+		   is its own stack, so neither leaves a gap inside the other; spare height falls below the actions. */
+		.hero__panel:where(:has(.hero__title):has(.hero__copy)) {
+			grid-template-areas: 'title copy' 'actions copy';
+			grid-template-rows: auto 1fr;
+			row-gap: 0;
+		}
 		:where(.hero__panel:has(.hero__title)) .hero__details {
+			display: contents;
+		}
+		:where(.hero__panel:has(.hero__title)) .hero__title {
+			grid-area: title;
+			padding-block-end: var(--so-space-lg);
+		}
+		:where(.hero__panel:has(.hero__title)) .hero__actions {
+			grid-area: actions;
+			align-self: start;
+		}
+		:where(.hero__panel:has(.hero__title)) .hero__copy {
+			grid-area: copy;
+			display: grid;
+			gap: var(--so-space-md);
+			align-content: start;
 			padding-inline-start: var(--so-space-xl);
 			border-inline-start: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+		}
+		:where(.hero__panel:has(.hero__title)) :is(.hero__lead, .hero__note) {
+			max-width: none;
+		}
+		/* Only the actions beside the title: one column, the actions under it. */
+		.hero__panel:where(:has(.hero__title):not(:has(.hero__copy))) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas: 'title' 'actions';
 		}
 
 		/* Sequence: the pictures lead, the second one a column of its own, offset below the first's top edge. */

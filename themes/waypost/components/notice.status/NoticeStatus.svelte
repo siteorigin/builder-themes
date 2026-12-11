@@ -4,7 +4,9 @@
 	 * where the information comes from said in words (the kind: the owner, the booking provider, or an illustration).
 	 * It starts at the content edge and is never a coloured alert box: a small square mark, hollow, solid or dashed by
 	 * kind, sits beside the label so the source is not told by shape alone. The freshness line and the link show only
-	 * when they are supplied, and a link without a label is not drawn.
+	 * when they are supplied, and a link without a label is not drawn. The figure emphasis is for a price under a
+	 * status: the figure is set as a heading with its basis beside it (in the freshness line's place), the source line
+	 * is left out, and the basis is never drawn without the figure.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -17,29 +19,42 @@
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',
+		variant_emphasis = 'statement',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
 	} = $props();
 
-	const SOURCES = { owner: 'Maintained by the owner', provider: 'From the booking provider', illustrative: 'Illustrative' };
+	const SOURCES = { owner: 'Set by us', provider: 'From the booking provider', illustrative: 'Illustrative' };
 	const source = $derived(SOURCES[kind] ?? SOURCES.owner);
-	const shown = $derived(has(label) || has(text) || has(updated) || has(linkLabel));
+	// A figure (a price) carries its basis beside it and no source line: the basis goes with the figure, and neither is
+	// drawn without the figure. A figure note with neither a label nor a figure is not drawn.
+	const figure = $derived(variant_emphasis === 'figure');
+	const shown = $derived(figure ? has(label) || has(text) : has(label) || has(text) || has(updated) || has(linkLabel));
 </script>
 
 {#if shown}
-	<section class={['notice', 'so-section', `notice--tone-${variant_tone}`, `notice--kind-${kind}`, so_o?.root, className]} id={so_id} aria-label={has(label) ? label : source}>
+	<section class={['notice', 'so-section', `notice--tone-${variant_tone}`, `notice--emphasis-${variant_emphasis}`, `notice--kind-${kind}`, so_o?.root, className]} id={so_id} aria-label={has(label) ? label : figure ? undefined : source}>
 		<div class={['notice__inner', so_o?.inner]}>
-			<div class="notice__head">
-				<span class={['notice__mark', so_o?.mark]} aria-hidden="true"></span>
-				<div class="notice__titles">
-					{#if has(label)}<p data-so-text={so_text?.('label')} class={['notice__label', so_o?.label]}>{label}</p>{/if}
-					<p class="notice__source">{source}</p>
+			{#if !figure || has(label)}
+				<div class="notice__head">
+					<span class={['notice__mark', so_o?.mark]} aria-hidden="true"></span>
+					<div class="notice__titles">
+						{#if has(label)}<p data-so-text={so_text?.('label')} class={['notice__label', so_o?.label]}>{label}</p>{/if}
+						{#if !figure}<p class="notice__source">{source}</p>{/if}
+					</div>
 				</div>
-			</div>
-			{#if has(text)}<p data-so-text={so_text?.('text')} class={['notice__text', so_o?.text]}>{text}</p>{/if}
-			{#if has(updated) || has(linkLabel)}
+			{/if}
+			{#if figure}
+				{#if has(text)}
+					<p class="notice__figure">
+						<span data-so-text={so_text?.('text')} class={['notice__text', so_o?.text]}>{text}</span>
+						{#if has(updated)}<span data-so-text={so_text?.('updated')} class={['notice__updated', so_o?.updated]}>{updated}</span>{/if}
+					</p>
+				{/if}
+			{:else if has(text)}<p data-so-text={so_text?.('text')} class={['notice__text', so_o?.text]}>{text}</p>{/if}
+			{#if !figure && (has(updated) || has(linkLabel))}
 				<div class="notice__meta">
 					{#if has(updated)}<p data-so-text={so_text?.('updated')} class={['notice__updated', so_o?.updated]}>{updated}</p>{/if}
 					{#if has(linkLabel)}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="plain" class={['notice__link', so_o?.link]}>{linkLabel}</SoLink>{/if}
@@ -133,6 +148,24 @@
 		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-body-weight);
 	}
+	/* A figure (a price, a date) is the note's point, so it is set as a heading and given room from what is above. */
+	.notice:where(.notice--emphasis-figure) {
+		padding-block-start: var(--so-space-lg);
+	}
+	.notice__figure {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var(--so-space-2xs) var(--so-space-md);
+	}
+	:where(.notice--emphasis-figure) .notice__text {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		font-variant-numeric: lining-nums tabular-nums;
+	}
 	.notice__meta {
 		display: flex;
 		flex-wrap: wrap;
@@ -166,7 +199,8 @@
 			grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr);
 			align-items: baseline;
 		}
-		.notice__meta {
+		.notice__meta,
+		.notice__figure {
 			grid-column: 2;
 		}
 	}

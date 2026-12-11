@@ -199,6 +199,10 @@ no styles of their own). Waypost sells no goods; they stay so a site can place t
 `logos.strip` no longer has a ticker: nothing in Waypost moves. This changes that component's contract from Foundation's;
 it is Waypost's own component.
 
+`content.steps-media` keeps one step open at all times, as Foundation's does: choosing the open step changes nothing.
+The site audit's disclosure check expects every choice to toggle, so it reports the showcase's `/features/` page (two
+failures, at 360 and 1280). That is the component's design, reviewed and kept, not a defect to fix.
+
 ## Progress
 
 Bar: 8 (not scored: `/recursive-design-improvement` was not run in this stage; the captures were read and fixed by the
@@ -209,7 +213,7 @@ author of the stage instead)
 | Gate A1: brief | approved by the supplied specification | 2026-12-11 | |
 | Scaffold | done | 2026-12-11 | |
 | Gate A2: foundations | approved by the supplied specification | 2026-12-11 | |
-| Content | done: 5 kits, 10 layouts, 5 patterns, 3 variations, 5 collection layouts | 2026-12-11 | |
+| Content | done: 5 kits, 10 layouts, 5 patterns, 3 variations, 6 collection layouts | 2026-12-11 | |
 | Gate B: showcase and kits | approved by the supplied specification | 2026-12-11 | |
 | Handover | done; `builder:check` skipped (no Builder checkout) | 2026-12-11 | |
 

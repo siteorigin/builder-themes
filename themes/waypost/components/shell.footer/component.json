@@ -155,15 +155,15 @@
 				},
 				{
 					"id": "item-2",
-					"label": "+1 555 0134",
+					"label": "01632 960134",
 					"link": {
 						"type": "tel",
-						"target": "+15550134"
+						"target": "+441632960134"
 					}
 				},
 				{
 					"id": "item-3",
-					"label": "Street address, Town",
+					"label": "River Lane, The Valley",
 					"link": {
 						"type": "none",
 						"target": ""
