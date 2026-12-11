@@ -1,0 +1,480 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "A week in the kitchen",
+			"heading": "A long look at everything that came out of the oven, off the stove and across the pass this spring",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more words than its defaults give. The long table, the walk-in, the window seats and the first loaves of the morning all wrap as they should.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Saturday's long table for twenty-two, set the night before with the good linen, candles lit at six and the first bread on the board by quarter past",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A caption for the second picture",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/second"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The pastry case",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Fennel and orange, shaved thin",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"many-slides": {
+		"props": {
+			"heading": "Twelve slides",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Brown butter loaf, out of the oven at seven",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The corner table by the window",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Saturday market tomatoes, sliced thick",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Rye starter, fed twice a day",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "An oat milk cortado, poured slowly",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Cardamom buns",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The back garden",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Pickles, a week in",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Opening day",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Lunch counter",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Flour, by the sack",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Cold brew, on tap",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"linked": {
+		"props": {
+			"heading": "Each slide links to a page",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Brown butter loaf, out of the oven at seven",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The corner table by the window",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Saturday market tomatoes, sliced thick",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Rye starter, fed twice a day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "An oat milk cortado, poured slowly",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					}
+				}
+			],
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"no-captions": {
+		"props": {
+			"heading": "Pictures without captions",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"two-items": {
+		"props": {
+			"heading": "Two slides",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Brown butter loaf, out of the oven at seven",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The corner table by the window",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"one-item": {
+		"props": {
+			"heading": "One slide",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Brown butter loaf, out of the oven at seven",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"no-heading": {
+		"props": {
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Brown butter loaf, out of the oven at seven",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The corner table by the window",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Saturday market tomatoes, sliced thick",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Rye starter, fed twice a day",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "Nothing here yet",
+			"slides": [],
+			"eyebrow": "",
+			"lead": ""
+		}
+	}
+}

@@ -1,0 +1,223 @@
+{
+	"componentId": "intro.page",
+	"contractVersion": 1,
+	"name": "Page introduction",
+	"description": "A publication page header: an optional breadcrumb trail, a kicker, a plain title and a serif deck, start-aligned and ruled underneath. It opens inner pages (a topic archive, About, Contributors) without becoming a banner.",
+	"category": "hero",
+	"tags": [
+		"intro",
+		"title",
+		"page header",
+		"heading",
+		"inner page",
+		"breadcrumb",
+		"breadcrumbs"
+	],
+	"icon": "heading-1",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Kicker",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What the bus shelter taught the town",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Deck",
+			"default": "A deck says in a sentence or two what the page covers and why it is worth the time.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"showBreadcrumbs": {
+			"type": "boolean",
+			"label": "Show breadcrumb",
+			"default": false,
+			"description": "A small trail of links back up to Home above the kicker (Home / Topics / Objects), from the pages this one sits under. Nothing shows on Home."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft ground"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "The header of a topic archive page, with its breadcrumb",
+			"props": {
+				"eyebrow": "Topic",
+				"heading": "Objects",
+				"lead": "Chairs, kettles, door handles and the other things a household touches every day, and the reasons they look the way they do.",
+				"showBreadcrumbs": true
+			}
+		},
+		{
+			"description": "An About page for a small publication",
+			"props": {
+				"eyebrow": "About",
+				"heading": "A small publication about everyday design and places",
+				"lead": "Field Notes Quarterly is written by a handful of contributors and published four times a year."
+			}
+		},
+		{
+			"description": "A newsletter's archive page, with a title alone",
+			"props": {
+				"eyebrow": "",
+				"heading": "Every edition so far",
+				"lead": ""
+			}
+		},
+		{
+			"description": "A podcast's guest list",
+			"props": {
+				"eyebrow": "The Open Notebook",
+				"heading": "Guests",
+				"lead": "The people who have sat down with us, newest first, with the episode each one is in."
+			}
+		}
+	]
+}
