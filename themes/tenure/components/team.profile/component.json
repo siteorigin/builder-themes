@@ -276,7 +276,7 @@
 			"label": "Layout",
 			"styleControls": [
 				"columns",
-				"gap"
+				"rowGap"
 			]
 		},
 		"portrait": {
@@ -291,9 +291,7 @@
 		"identity": {
 			"nodeId": "identity",
 			"label": "Name and role",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",

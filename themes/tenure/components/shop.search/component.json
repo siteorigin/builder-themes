@@ -227,7 +227,6 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
 				"maxWidth"
 			]
 		},
@@ -240,7 +239,7 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns",
-				"gap"
+				"rowGap"
 			]
 		},
 		"card": {

@@ -3,7 +3,9 @@
 	 * A documents list: a serif heading, then the documents as ruled rows under a one-pixel ink rule, each its serif
 	 * title over a line on what it is for, with its format and size at the end edge. A row with a document behind it is
 	 * one link (the whole row) that downloads it under its own file name, its title turning to the link colour on
-	 * hover; a row with none shows its words only. A narrow column puts the format and size under the title. A block:
+	 * hover; a row with none is a plain ruled row of words, its format and size under its title rather than in the
+	 * download column at the end edge, so nothing in it asks to be clicked. A narrow column puts the format and size
+	 * under the title too. A block:
 	 * it takes the ground it is placed on, and paints one of its own only in the sand or deep tone.
 	 */
 	import { has } from '../runtime/util.js';
@@ -35,7 +37,7 @@
 	{#if has(files)}
 		<ul class={['download__list', so_o?.list]}>
 			{#each files as item (item.id)}
-				<li class="download__item">
+				<li class={['download__item', !item.file?.href && 'download__item--plain']}>
 					<SoLink link={item.file} card="div" class="download__row">
 						{#if has(item.title)}<p data-so-text={so_text?.('files.title', item.id)} class={['download__title', so_o?.title]}>{item.title}</p>{/if}
 						{#if has(item.format)}<p data-so-text={so_text?.('files.format', item.id)} class={['download__tile', so_o?.tile]}>{item.format}</p>{/if}
@@ -67,6 +69,10 @@
 	:where(.download--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+	}
+	/* In a sand section the list lies on the sand itself, flush with the section's edges: no paper panel on it. */
+	:where([class*='--tone-muted']) :where(.download--tone-default) {
+		background-color: transparent;
 	}
 	:where(.download--tone-muted) {
 		padding: var(--so-space-lg);
@@ -194,6 +200,18 @@
 			min-width: 4.5em;
 			margin-block-start: 0;
 			text-align: end;
+		}
+		/* A row with no document keeps the narrow layout: nothing stands in the download column. */
+		:where(.download__item--plain) :global(.download__row) {
+			grid-template-columns: auto minmax(0, 1fr);
+			grid-template-areas: 'title title' 'description description' 'format size';
+			column-gap: var(--so-space-xs);
+		}
+		:where(.download__item--plain) .download__tile,
+		:where(.download__item--plain) .download__size {
+			min-width: 0;
+			margin-block-start: var(--so-space-xs);
+			text-align: start;
 		}
 	}
 </style>

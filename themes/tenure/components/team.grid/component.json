@@ -529,8 +529,7 @@
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
 			]
 		},
 		"heading": {
@@ -559,8 +558,7 @@
 				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
-				"gridAutoColumns",
-				"gap"
+				"gridAutoColumns"
 			]
 		},
 		"roster": {
@@ -569,7 +567,7 @@
 			"styleControls": [
 				"maxWidth",
 				"columns",
-				"columnGap"
+				"rowGap"
 			]
 		},
 		"card": {
@@ -582,7 +580,7 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
+				"rowGap",
 				"translateX",
 				"translateY",
 				"scale",

@@ -1,7 +1,8 @@
 <script>
 	/**
 	 * Services as a ruled list: an ink rule at its head, hairlines between the rows, each row a serif title, one
-	 * sentence and an "Advised by" line naming the people who advise on it. No icons in boxes: with Show marks on, each
+	 * sentence and an "Advised by" line naming the people who advise on it, linked to the row's own page for them or,
+	 * failing that, the section's (the People page). No icons in boxes: with Show marks on, each
 	 * row's icon sits small beside the title as a mark, and a picture of a photograph's shape sits above it.
 	 *
 	 * A row with a link is one target: its arrow link (or, with no label, its title) stretches over the row, and the
@@ -19,6 +20,7 @@
 		headingLevel = 'h2',
 		lead = 'Most families come to us with one question and find the others follow. Each area is led by the people named under it, and you will meet them in person.',
 		advisedByLabel = 'Advised by',
+		advisersLink = { type: 'none', target: '' },
 		showIcons = false,
 		items,
 		variant_tone = 'default',
@@ -32,9 +34,15 @@
 		class: className = ''
 	} = $props();
 
-	/** Each row's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	/** Where a row's Advised by names go: the row's own link, else the section's (the People page), else nowhere. */
+	const advisersTo = (item) => (item?.advisersLink?.href ? item.advisersLink : advisersLink?.href ? advisersLink : null);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** Each title sits one level below the section's heading (Heading 6 at most), or takes its level when the section
+	   shows none, so the outline skips none. */
+	const itemHeading = $derived.by(() => {
+		const level = Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2);
+		return `h${Math.min(has(heading) ? level + 1 : level, 6)}`;
+	});
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -75,8 +83,8 @@
 						{#if has(item.advisers)}
 							<p class="features__advisers">
 								{#if has(advisedByLabel)}<span data-so-text={so_text?.('advisedByLabel')} class="features__advisers-label">{advisedByLabel}</span>{/if}
-								{#if has(item.advisersLink)}
-									<SoLink data-so-text={so_text?.('items.advisers', item.id)} link={item.advisersLink} appearance="plain" class="features__advisers-names features__advisers-link">{item.advisers}</SoLink>
+								{#if advisersTo(item)}
+									<SoLink data-so-text={so_text?.('items.advisers', item.id)} link={advisersTo(item)} appearance="plain" class="features__advisers-names features__advisers-link">{item.advisers}</SoLink>
 								{:else}
 									<span data-so-text={so_text?.('items.advisers', item.id)} class="features__advisers-names">{item.advisers}</span>
 								{/if}

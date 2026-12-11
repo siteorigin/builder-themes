@@ -345,7 +345,6 @@
 			"nodeId": "points",
 			"label": "Points",
 			"styleControls": [
-				"gap",
 				"textStyle",
 				"color",
 				"maxWidth"

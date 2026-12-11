@@ -53,6 +53,18 @@ export const adviserQuestion = (names: string[]) => ({
   options: [...names, 'Whoever is free first']
 });
 
+/** The line under the contact form, its privacy notice linked to the Disclosures page that lists it. */
+export const PRIVACY_LINE = [
+  {
+    type: 'p',
+    spans: [
+      { text: 'We use your details only to reply to you. Our ' },
+      { text: 'privacy notice', link: pageLink('disclosures') },
+      { text: ' says more.' }
+    ]
+  }
+];
+
 /** Contact details as contact.details reads them. */
 export function contactItems(o: { email: string; phone: string; office: string; hours: string }) {
   return [
@@ -137,8 +149,11 @@ export const SERVICE_FIELDS = { title: 'title', description: 'excerpt', advisers
 
 type Link = { label: string; link: unknown; sub?: boolean };
 
-/** The header: the regulatory bar, the wordmark, four or five links, a quiet client login and one action. */
-export function header(b: ContentBuilder, o: { links: Link[]; ctaLabel: string; ctaLink?: unknown; phone: string; email: string; loginLabel?: string }) {
+/**
+ * The header: the regulatory bar, the wordmark, four or five links and one action. No kit sets the quiet client login:
+ * a starter cannot know the portal's address, so the owner gives its words and address together in the header.
+ */
+export function header(b: ContentBuilder, o: { links: Link[]; ctaLabel: string; ctaLink?: unknown; phone: string; email: string }) {
   return [
     b.place('shell.header', {
       siteName: '{siteName}',
@@ -148,8 +163,7 @@ export function header(b: ContentBuilder, o: { links: Link[]; ctaLabel: string; 
       ctaStyle: 'secondary',
       regulatory: REGULATORY.bar,
       phone: o.phone,
-      email: o.email,
-      ...(o.loginLabel ? { loginLabel: o.loginLabel, loginLink: { type: 'url', target: 'https://example.com/client-login' } } : {})
+      email: o.email
     })
   ];
 }

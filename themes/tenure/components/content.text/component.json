@@ -182,9 +182,7 @@
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"heading": {
 			"nodeId": "heading",

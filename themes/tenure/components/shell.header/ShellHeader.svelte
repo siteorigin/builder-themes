@@ -870,8 +870,15 @@
 			flex-wrap: wrap;
 			justify-content: space-between;
 		}
+		/* Every link in the menu is a whole row from the start edge: beside a submenu's button it takes all the room the
+		   button leaves, so a short label is as easy to hit as a long one and every label starts on one line. */
 		:where(.so-header__item) :global(.so-header__link) {
+			display: flex;
+			flex: 1 1 0;
+			justify-content: flex-start;
+			min-width: 0;
 			min-height: 3rem;
+			text-align: start;
 			color: var(--so-color-text);
 			font-family: var(--so-font-display);
 			font-size: var(--so-text-h3-size);
@@ -901,6 +908,7 @@
 			font-size: var(--so-text-body-size);
 		}
 		:global(.hdr__login) {
+			display: flex;
 			min-height: 3rem;
 			color: var(--so-color-muted);
 			border-block-end: 1px solid var(--so-color-border);

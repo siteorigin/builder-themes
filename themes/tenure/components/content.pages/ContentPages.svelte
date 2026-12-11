@@ -2,8 +2,9 @@
 	/**
 	 * An index of pages: a ruled list under an ink top rule, one row a page, its serif title on one line with its
 	 * description beside it on wide screens and a quiet arrow at the end. A page with a picture shows it as a small
-	 * thumbnail at the row's start. Two columns sets the same rows in two ruled columns. The whole row is the title's
-	 * link, so hover lands anywhere on it and turns the title and arrow claret. No cards.
+	 * thumbnail at the row's start. Two columns sets the same rows in two ruled columns as doors, the arrow closing the
+	 * title itself rather than waiting at the column's far edge. The whole row is the title's link, so hover lands
+	 * anywhere on it and turns the title and arrow claret, as keyboard focus does. No cards.
 	 *
 	 * A row shows once it links somewhere and has a title. Once the rows name two categories or more, a row of filter
 	 * buttons above them shows one category at a time: the rows of the others stay in the page with `so-state-off`,
@@ -221,7 +222,7 @@
 		text-underline-offset: 0.18em;
 	}
 	/* The title's link covers the whole row. */
-	:where(.page-list__card) :global(.page-list__title)::after {
+	:where(.page-list__card) :global(.page-list__title::before) {
 		content: '';
 		position: absolute;
 		inset: 0;
@@ -258,6 +259,13 @@
 			transition: color 150ms cubic-bezier(0.2, 0, 0, 1), translate 150ms cubic-bezier(0.2, 0, 0, 1);
 		}
 	}
+	/* Keyboard focus on the row's link turns the title and arrow claret, as the pointer does. */
+	:where(.page-list__card) :global(.page-list__title:where(:focus-visible)) {
+		color: var(--page-list-hover);
+	}
+	.page-list__arrow:where(.page-list__card:has(:global(:focus-visible)) > *) {
+		color: var(--page-list-hover);
+	}
 	@media (hover: hover) {
 		:where(.page-list__card:hover) :global(.page-list__title) {
 			color: var(--page-list-hover);
@@ -272,11 +280,50 @@
 		}
 	}
 
-	/* Two pages side by side are two doors, on phones too: each picture a band across its column, the title under it. */
+	/* Two pages side by side are two doors, on phones too: each picture a band across its column, the title under it.
+	   The arrow closes the title, joined to its last word, rather than standing at the far edge of a wide column. */
+	:where(.page-list--layout-two-columns) .page-list__card {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: 'title' 'text';
+	}
 	:where(.page-list--layout-two-columns) .page-list__card:where(.page-list__card--pictured) {
-		grid-template-columns: minmax(0, 1fr) auto;
-		grid-template-areas: 'image image' 'title arrow' 'text text';
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: 'image' 'title' 'text';
 		row-gap: var(--so-space-sm);
+	}
+	:where(.page-list--layout-two-columns) .page-list__arrow {
+		display: none;
+	}
+	:where(.page-list--layout-two-columns .page-list__card) :global(.page-list__title::after) {
+		content: '\00a0\2192';
+		content: '\00a0\2192' / '';
+		display: inline-block;
+		color: var(--page-list-soft);
+		font-family: var(--so-text-small-family);
+		font-size: 0.8em;
+		font-style: normal;
+		text-decoration: none;
+	}
+	:where(.page-list--layout-two-columns .page-list__card:dir(rtl)) :global(.page-list__title::after) {
+		content: '\00a0\2190';
+		content: '\00a0\2190' / '';
+	}
+	:where(.page-list--layout-two-columns .page-list__card) :global(.page-list__title:where(:focus-visible)::after) {
+		color: var(--page-list-hover);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:where(.page-list--layout-two-columns .page-list__card) :global(.page-list__title::after) {
+			transition: color 150ms cubic-bezier(0.2, 0, 0, 1), translate 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+	}
+	@media (hover: hover) {
+		:where(.page-list--layout-two-columns .page-list__card:hover) :global(.page-list__title::after) {
+			color: var(--page-list-hover);
+			translate: 3px 0;
+		}
+		:where(.page-list--layout-two-columns .page-list__card:hover:dir(rtl)) :global(.page-list__title::after) {
+			translate: -3px 0;
+		}
 	}
 	:where(.page-list--layout-two-columns .page-list__card--pictured) :global(.page-list__image) {
 		aspect-ratio: 3 / 2;
@@ -293,9 +340,6 @@
 			font-size: var(--so-text-h2-size);
 			line-height: var(--so-text-h2-line-height);
 			letter-spacing: var(--so-text-h2-tracking);
-		}
-		:where(.page-list--layout-two-columns) .page-list__arrow {
-			align-self: center;
 		}
 	}
 	/* The index from desktop up: title, description and arrow on one line of the row. */

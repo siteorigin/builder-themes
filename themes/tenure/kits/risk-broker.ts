@@ -30,7 +30,8 @@ import type { SiteKit } from '@catalogue/content';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { table } from '../defaults';
-import { connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion } from './shared';
+import { clientDocument, disclosures } from '../layouts/index';
+import { connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, PRIVACY_LINE } from './shared';
 
 const PHONE = '+44 20 7946 0587';
 const EMAIL = 'cover@fairwater.example';
@@ -91,9 +92,10 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
   {
     id: 'risk-broker',
     name: 'Insurance broker',
-    description: 'A protection and risk broker: a plaque on a family porch, needs by life stage, a page for each kind of cover, what happens when you claim as a cycle, business protection explained, and broker or insurer set side by side.',
+    description:
+      'An insurance broker for life cover, income protection, critical illness and business protection. Leads with cover by life stage and the broker who handles each, then what happens when you claim as timed steps; with a page per kind of cover, key person and shareholder protection, broker or insurer explained, how the broker is paid, broker profiles and a cover review form.',
     siteTypes: ['business'],
-    tags: ['insurance', 'broker', 'protection', 'risk', 'private-client', 'professional-services'],
+    tags: ['insurance broker', 'life insurance', 'income protection', 'critical illness', 'business protection', 'key person insurance', 'mortgage protection', 'claims', 'insurance'],
     variation: 'spruce',
     siteDescription: '{siteName} is an independent insurance broker arranging life, income and business protection for families and owner-managed businesses.',
     pages: [
@@ -157,7 +159,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
         );
         const cover = connect(
           b,
-          b.place('features.grid', { eyebrow: 'Cover we arrange', heading: 'The kinds of cover, explained one at a time', lead: '' }, { variant: { layout: 'default' } }),
+          b.place('features.grid', { eyebrow: 'Cover we arrange', heading: 'The kinds of cover, explained one at a time', lead: '', advisersLink: collectionLink('people') }, { variant: { layout: 'default' } }),
           'items',
           'cover',
           SERVICE_FIELDS,
@@ -389,7 +391,16 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
         ];
       }),
 
-      kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', layout: 'tenure-disclosures', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }),
+      kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) =>
+      disclosures(b, {
+        notice: { label: 'About the cover we arrange', text: 'Every policy has its own terms, conditions and exclusions, and an insurer pays a claim only within them. We explain them before you agree to anything. [Say whether you act for your clients or for insurers, which insurers you can place cover with, and how you are paid.]' },
+        documents: [
+          clientDocument('Terms of business', 'What we do for you, who we act for, how we are paid and how either of us can end the arrangement.'),
+          clientDocument('How we are paid', 'The fees and commission we receive, and when we tell you about each.'),
+          clientDocument('Privacy notice', 'What we keep about you, why we keep it, who we share it with to arrange cover and for how long.')
+        ]
+      })
+      ),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask {siteName} to review your cover, or call about a claim.' }, (b) => {
         return [
@@ -411,7 +422,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             ],
             submitLabel: 'Send',
             nextSteps: 'A broker replies within one working day to arrange a time to go through your cover, by telephone or at our office.',
-            privacyNotice: 'We use your details only to reply to you. See our privacy notice for more.'
+            privacyNotice: PRIVACY_LINE
           }, { ...muted, anchor: 'enquiry', name: 'Enquiry form' })
         ];
       })

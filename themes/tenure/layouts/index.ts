@@ -23,6 +23,50 @@ const muted = { variant: { tone: 'muted' } };
 const conversation = (b: ContentBuilder, props: Record<string, unknown> = {}) =>
   b.place('cta.banner', { primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null, contacts: [], ...props }, muted);
 
+/** A document a firm gives its clients, listed until the owner adds the file: its size a placeholder, no link. */
+export const clientDocument = (title: string, description: string) => ({ title, format: 'PDF', size: '[size]', description, file: null });
+
+/**
+ * The Disclosures page: registration, how to complain and the notice the firm's work needs, then the documents clients
+ * are given. Each kit gives the notice and documents of its own profession; the layout's are a financial adviser's.
+ */
+export function disclosures(
+  b: ContentBuilder,
+  o: { notice?: { label: string; text: string }; documents?: Array<ReturnType<typeof clientDocument>>; documentsHeading?: string } = {}
+): string[] {
+  return [
+    intro(b, { lead: 'The information our regulator asks us to publish, in one place. Please ask if anything here is unclear.' }),
+    b.place('layout.split', {}, {
+      slots: {
+        primary: [b.place('block.registration', { links: [{ label: 'Check the public register', link: { type: 'none', target: '' } }] })],
+        secondary: [
+          b.place('block.disclosure', { label: 'How to complain', text: 'If you are unhappy with our service, tell us first and we will respond in writing within [number] days. If you are still unhappy you can refer your complaint to [the independent complaints service]. [Replace with your complaints procedure.]' }),
+          b.place('block.disclosure', o.notice ? { label: o.notice.label, text: o.notice.text } : {})
+        ]
+      },
+      name: 'Registration, complaints and notices'
+    }),
+    // The block sits flush in the sand section, which gives it its ground and its edges.
+    b.place('layout.section', {}, {
+      variant: { tone: 'muted' },
+      slots: {
+        content: [
+          b.place('block.download', {
+            heading: o.documentsHeading ?? 'Documents to read before we meet',
+            headingLevel: 'h2',
+            files: o.documents ?? [
+              clientDocument('Client agreement', 'How we work together, what we charge and how either of us can end the arrangement.'),
+              clientDocument('Guide to our fees', 'Every fee we charge, with worked examples.'),
+              clientDocument('Privacy notice', 'What we keep about you, why we keep it and for how long.')
+            ]
+          })
+        ]
+      },
+      name: 'Documents'
+    })
+  ];
+}
+
 export const TENURE_LAYOUTS: PageLayout[] = [
   // The page starters every theme offers.
   pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title on its own, ready for the sections you add.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
@@ -46,7 +90,7 @@ export const TENURE_LAYOUTS: PageLayout[] = [
   ]),
   pageLayout({ id: 'pricing', name: 'Fees', description: 'An introduction, how the firm is paid as a ruled schedule, worked examples in a table, and the questions people ask about fees.', category: 'pricing', tags: ['pricing', 'fees', 'charges', 'how we are paid'] }, (b) => [
     intro(b, { lead: 'By you, and by no one else. [Say how you are paid: every fee agreed in writing before we begin, and whether anyone else pays you for what you recommend.]' }),
-    b.place('pricing.plans', { eyebrow: '', heading: 'What each stage costs', lead: '', noteLabel: 'Not included in our fees', note: 'Charges paid to others, such as platform and fund charges, are not ours. We show them in pounds before you agree to anything. [Say whether VAT is added to your fees.]' }),
+    b.place('pricing.plans', { eyebrow: '', heading: 'What each stage costs', lead: '', noteLabel: 'Not included in our fees', note: 'Charges paid to others, such as platform and fund charges, are not ours. We show them as amounts before you agree to anything. [Say whether VAT is added to your fees.]' }),
     b.place('data.table', { eyebrow: 'A worked example', heading: 'What one client might pay', lead: 'From a first conversation to the second year, with the amounts in brackets for the firm to replace with its own.', caption: 'One client’s fees, stage by stage', table: feeTable(), levelColumn: '', totals: true, note: 'Charges paid to others are on top of these, and shown before you agree to anything.' }, { variant: { tone: 'muted', narrow: 'rows', measure: 'reading' } }),
     b.place('faq.list', {
       eyebrow: '',
@@ -54,7 +98,7 @@ export const TENURE_LAYOUTS: PageLayout[] = [
       items: [
         { question: 'What if I stop?', answer: '[Say what happens: for example, ongoing advice stops at the end of the month you tell us, and you pay nothing after it.]' },
         { question: 'Does anyone else pay you?', answer: '[Say whether you take commission or any payment from product providers. If you take none, say so plainly.]' },
-        { question: 'Is VAT added?', answer: '[Say whether your fees include VAT, or have VAT added at [rate].]' }
+        { question: 'Is [VAT] added?', answer: '[Say whether your fees include VAT, or have VAT added at [rate].]' }
       ]
     }),
     conversation(b, {
@@ -127,20 +171,7 @@ export const TENURE_LAYOUTS: PageLayout[] = [
   // The regulatory page every firm needs, with every regulated fact a placeholder.
   pageLayout(
     { id: 'tenure-disclosures', name: 'Disclosures', description: 'The firm’s registration, the notices its regulator requires, the documents clients are given and how to complain.', category: 'other', tags: ['disclosures', 'regulatory', 'legal', 'complaints', 'documents'] },
-    (b) => [
-      intro(b, { lead: 'The information our regulator asks us to publish, in one place. Please ask if anything here is unclear.' }),
-      b.place('layout.split', {}, {
-        slots: {
-          primary: [b.place('block.registration', { links: [{ label: 'Check the public register', link: { type: 'none', target: '' } }] })],
-          secondary: [
-            b.place('block.disclosure', { label: 'How to complain', text: 'If you are unhappy with our service, tell us first and we will respond in writing within [number] days. If you are still unhappy you can refer your complaint to [the independent complaints service]. [Replace with your complaints procedure.]' }),
-            b.place('block.disclosure', {})
-          ]
-        },
-        name: 'Registration, complaints and notices'
-      }),
-      b.place('layout.section', {}, { variant: { tone: 'muted' }, slots: { content: [b.place('block.download', {}, muted)] }, name: 'Documents' })
-    ]
+    (b) => disclosures(b)
   ),
 
   // For an estate practice: a calm page for the family of someone who has died.
@@ -173,7 +204,7 @@ export const TENURE_LAYOUTS: PageLayout[] = [
             { icon: 'circle-check', title: 'Finding out what there is', timing: 'The first weeks', description: 'Writing to banks, pensions and insurers to value everything the person owned, and anything they owed.' },
             { icon: 'circle-check', title: 'Applying for the grant', timing: 'Once the value is known', description: 'The legal permission for the executors to deal with the estate, with any tax account the estate needs.' },
             { icon: 'circle-check', title: 'Settling debts and tax', timing: 'Once the grant is issued', description: 'Paying what the estate owes, and any tax, before anything is passed on.' },
-            { icon: 'circle-check', title: 'Passing it on', timing: 'When the debts and tax are settled', description: 'Distributing the estate as the will directs, with accounts showing every pound in and out.' }
+            { icon: 'circle-check', title: 'Passing it on', timing: 'When the debts and tax are settled', description: 'Distributing the estate as the will directs, with accounts showing every sum in and out.' }
           ]
         },
         { variant: { tone: 'muted' } }

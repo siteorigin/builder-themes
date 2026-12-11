@@ -13,7 +13,7 @@ export const TENURE = createPack({
   version: '0.1.0',
   license: 'MIT-0',
   description:
-    'A warm, established theme for the private-client professions: independent financial planners, wealth managers, insurance and risk brokers, and estate, wills and trusts practices. A serif voice, paper and sand grounds, and the people who give the advice at the centre.',
+    'A warm, editorial serif theme for private-client firms: financial planners and advisers, wealth managers and family offices, insurance brokers, and wills, trusts and probate practices. Newsreader headings at regular weight over Inter, flat paper and sand grounds ruled by hairlines, a deep claret photo hero and footer, and the advisers themselves at the centre of every page.',
   tokens: TENURE_TOKENS,
   contrastPairs: TENURE_CONTRAST_PAIRS,
   baseCss: TENURE_BASE_CSS,

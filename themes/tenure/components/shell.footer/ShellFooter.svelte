@@ -1,7 +1,8 @@
 <script>
 	/**
 	 * Tenure's footer: the deep ground the page ends on. Its first line is the firm's regulatory disclosure, set as a
-	 * serif standfirst beside the wordmark rather than hidden in small print; then up to four columns of page links,
+	 * serif standfirst beside the wordmark and its tagline (under them on narrow screens) rather than hidden in small
+	 * print; then up to four columns of page links,
 	 * each under its heading (a link shows in the column its Column names), and the contact details under theirs; then
 	 * a bottom row with the copyright, the registration line and the policy links. With One row, every page link is in
 	 * one list, in list order, with no column headings or contact details. A Signup form in the Newsletter sign-up slot
@@ -211,12 +212,22 @@
 		line-height: 1.45;
 	}
 
+	/* The columns share each line, wrapping when they no longer fit. The contact column starts as wide as its longest
+	   line, so an email address stays whole: it shares a line with the link columns only where it fits there whole,
+	   and otherwise takes a line of its own. */
 	.footer__columns {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+		display: flex;
+		flex-wrap: wrap;
 		gap: var(--so-space-xl) var(--so-space-lg);
 		padding-block: var(--so-space-xl) var(--so-space-2xl);
 		border-block-start: 1px solid var(--footer-rule);
+	}
+	.footer__column {
+		flex: 1 1 8.5rem;
+		min-width: 0;
+	}
+	.footer__column:where(.footer__column--contact) {
+		flex-basis: auto;
 	}
 	.footer__heading {
 		margin-block-end: var(--so-space-sm);
@@ -243,12 +254,6 @@
 	}
 	:where(.footer__contact) :global(.footer__link) {
 		font-variant-numeric: tabular-nums;
-	}
-	/* On phones the contact column takes a row of its own, so an email address never breaks. */
-	@media (max-width: 47.99rem) {
-		.footer__column--contact {
-			grid-column: 1 / -1;
-		}
 	}
 	:where(.footer) :global(.footer__link:where([aria-current='page'])) {
 		text-decoration: underline;
@@ -320,23 +325,16 @@
 		gap: 0 var(--so-space-lg);
 	}
 
-	/* Stacked, the disclosure follows the name directly and the tagline comes after it: the disclosure leads the footer. */
-	@media (max-width: 899.98px) {
-		.footer__brand {
-			display: contents;
-		}
-		.footer__tagline {
-			order: 1;
-		}
-	}
-
 	@media (min-width: 900px) {
 		.footer__lead {
 			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
 			gap: var(--so-grid-gutter);
 		}
-		.footer__columns {
-			grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+		.footer__column {
+			flex-basis: 10rem;
+		}
+		.footer__column:where(.footer__column--contact) {
+			flex-basis: auto;
 		}
 	}
 </style>

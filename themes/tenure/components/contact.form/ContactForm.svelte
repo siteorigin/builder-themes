@@ -791,9 +791,38 @@
 	.so-form__status:where(.so-form__status--error) {
 		color: var(--form-error);
 	}
-	/* A form that cannot send yet says so before its fields. */
+	/* A form that cannot send yet says so before its fields, as a notice set apart from them: a faint panel of the
+	   text colour behind it (so it reads on paper, sand and the dark ground alike), the brand's bar at its start. */
 	.so-form__messages:where(.so-form__messages--setup) {
 		margin-block-end: var(--so-space-lg);
+	}
+	/* Stacked, it stands where the form would start, and the fields follow it closely. */
+	.so-form__status:where(.so-form__status--setup) {
+		margin-block-start: var(--so-space-2xl);
+		padding: var(--so-space-sm) var(--so-space-md);
+		border-block-start: 0;
+		border-inline-start: 2px solid var(--form-mark);
+		background-color: color-mix(in srgb, currentColor 6%, transparent);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+
+	:where(.so-form__inner:has(.so-form__messages--setup)) .so-form__form {
+		margin-block-start: 0;
+	}
+
+	/* Unconnected, the button cannot send, and looks it: a faint fill of the text colour with quiet words and no shadow,
+	   the same at a pointer's touch. The colours go through the button's own properties, so its hover keeps them. */
+	.so-form__send:where(:disabled) {
+		--so-btn-bg: color-mix(in srgb, currentColor 8%, transparent);
+		--so-btn-bg-hover: var(--so-btn-bg);
+		--so-btn-fg: var(--form-quiet);
+		border-color: var(--form-edge);
+		box-shadow: none;
+		cursor: not-allowed;
 	}
 
 	@media (max-width: 767.98px) {
@@ -822,6 +851,9 @@
 		}
 		.so-form__messages:where(.so-form__messages--setup) {
 			grid-row: 1;
+		}
+		.so-form__status:where(.so-form__status--setup) {
+			margin-block-start: 0;
 		}
 		:where(.so-form__inner:has(.so-form__messages--setup)) .so-form__form {
 			grid-row: 2 / 6;

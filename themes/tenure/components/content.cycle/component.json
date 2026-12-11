@@ -205,7 +205,7 @@
 			"nodeId": "stages",
 			"label": "Stages",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			]
 		},
 		"stage": {

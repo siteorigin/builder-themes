@@ -6,6 +6,11 @@
 	 * link back to the directory already filtered, and a polite live line says how many are shown. Without scripts the
 	 * filter stays disabled and everyone is listed.
 	 *
+	 * When anyone in the list has no portrait, every entry is a ruled row instead: a small 4:5 plate (the portrait, or
+	 * the person's initials on the quiet mat) beside the words, so a firm with photographs still to come reads as
+	 * finished rather than as a wall of empty frames. With nobody to list, the section stays in the editor's Edit and
+	 * out of the published page.
+	 *
 	 * Areas are written per person as text, separated by commas ("Retirement, Pensions"); the filter offers each area
 	 * once, in the order people first name it. Connected to a People collection, each person is an entry.
 	 */
@@ -48,6 +53,14 @@
 		const level = Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2);
 		return `h${Math.min(has(heading) ? level + 1 : level, 6)}`;
 	});
+	/** One missing portrait turns every entry into a ruled row with a small plate, so no large frame stands empty. */
+	const plates = $derived(list.some((person) => !has(person?.portrait)));
+	/** With no portrait at all the plates hold only initials, so they step down a size. */
+	const bare = $derived(list.length > 0 && !list.some((person) => has(person?.portrait)));
+	/** With nobody to show, the section keeps its heading in the editor's Edit, where it is the owner's handle, and
+	   stays out of the published page, giving up its section and tone hooks so the sections either side keep their
+	   own spacing. */
+	const unseen = $derived(!list.length && !so_editing);
 	const keyOf = (label) => label.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
 	const areasOf = (person) =>
 		(typeof person?.areas === 'string' ? person.areas : '')
@@ -99,10 +112,11 @@
 </script>
 
 <section
-	class={['dir', 'so-section', `dir--tone-${variant_tone}`, so_o?.root, className]}
+	class={['dir', !unseen && 'so-section', !unseen && `dir--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
+	hidden={unseen}
 >
 	<div class={['dir__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
@@ -139,12 +153,12 @@
 		{/if}
 
 		{#if list.length}
-			<ul class={['dir__people', so_o?.people]}>
+			<ul class={['dir__people', plates && 'dir__people--plates', bare && 'dir__people--bare', so_o?.people]}>
 				{#each list as person (person.id)}
 					<li class={['dir__person', so_o?.person]} hidden={!shown.includes(person)}>
 						<div class={['dir__portrait', so_o?.portrait]}>
 							{#if has(person.portrait)}
-								<SoImage image={person.portrait} sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 100vw" class="dir__image" fallbackAlt={person.name} />
+								<SoImage image={person.portrait} sizes={plates ? '(min-width: 768px) 88px, 80px' : '(min-width: 1024px) 280px, (min-width: 640px) 45vw, 100vw'} class="dir__image" fallbackAlt={person.name} />
 							{:else}
 								<span class="dir__initials" aria-hidden="true">{initials(person.name)}</span>
 							{/if}
@@ -180,6 +194,9 @@
 		padding-block: var(--so-space-section);
 		background-color: var(--dir-ground);
 		color: var(--so-color-text);
+	}
+	.dir:where([hidden]) {
+		display: none;
 	}
 	.dir--tone-muted {
 		--dir-ground: var(--so-color-surface-alt);
@@ -390,6 +407,49 @@
 		color: var(--dir-quiet);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
+	}
+
+	/* Plates: an ink rule over the list, a hairline under each entry, and in each a small 4:5 plate beside the words. */
+	.dir__people:where(.dir__people--plates) {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 0;
+		border-block-start: 1px solid currentColor;
+	}
+	:where(.dir__people--plates) .dir__person {
+		grid-template-columns: 5rem minmax(0, 1fr);
+		align-items: start;
+		column-gap: var(--so-space-md);
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--dir-rule);
+	}
+	:where(.dir__people--bare) .dir__person {
+		grid-template-columns: 4rem minmax(0, 1fr);
+	}
+	/* The initials in the serif at heading size, the plate edged with a hairline so it holds its shape on a ground
+	   the mat is close to. */
+	:where(.dir__people--plates) .dir__portrait {
+		outline: 1px solid var(--dir-rule);
+		outline-offset: -1px;
+	}
+	:where(.dir__people--plates) .dir__initials {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	:where(.dir__people--plates) .dir__areas {
+		margin-block-start: var(--so-space-xs);
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	@media (min-width: 768px) {
+		.dir__people:where(.dir__people--plates) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.dir__people--plates) .dir__person {
+			grid-template-columns: 5.5rem minmax(0, 1fr);
+			padding-block: var(--so-space-lg);
+		}
 	}
 	@media (min-width: 1024px) {
 		.dir__people {

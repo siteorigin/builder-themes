@@ -372,7 +372,7 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight",
-				"gap"
+				"rowGap"
 			]
 		},
 		"content": {
@@ -444,7 +444,7 @@
 			"label": "Contact ledger",
 			"styleControls": [
 				"maxWidth",
-				"columnGap"
+				"rowGap"
 			]
 		},
 		"ledgerRow": {

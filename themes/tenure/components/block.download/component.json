@@ -269,9 +269,7 @@
 		"list": {
 			"nodeId": "list",
 			"label": "Files",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"tile": {
 			"nodeId": "tile",

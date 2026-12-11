@@ -263,7 +263,7 @@
 			"nodeId": "people",
 			"label": "People",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			]
 		},
 		"person": {
@@ -403,7 +403,23 @@
 											"text": {
 												"$item": "name"
 											},
-											"itemHeading": true
+											"itemHeading": true,
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "name-alone",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$item": "name"
+											},
+											"unless": {
+												"$prop": "heading"
+											}
 										},
 										{
 											"kind": "text",

@@ -456,8 +456,8 @@
 	:where(.team__name, .team__row-name) :global(.team__link:where(:focus-visible)) {
 		outline: none;
 	}
-	.team__member:where(:has(:focus-visible)),
-	.team__row:where(:has(:focus-visible)) {
+	.team__member:where(:has(:global(:focus-visible))),
+	.team__row:where(:has(:global(:focus-visible))) {
 		outline: 2px solid var(--team-focus);
 		outline-offset: var(--so-space-2xs);
 		border-radius: var(--so-radius-sm);

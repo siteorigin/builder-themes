@@ -72,6 +72,15 @@
 			"default": "Advised by",
 			"description": "The words before each row's names, such as \"Advised by\" or \"Led by\"."
 		},
+		"advisersLink": {
+			"type": "link",
+			"label": "Advised by link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Where every item's Advised by names go when the item gives no link of its own, such as the People page."
+		},
 		"showIcons": {
 			"type": "boolean",
 			"label": "Show marks",
@@ -124,7 +133,7 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Where the names lead: the adviser's profile, or the people page filtered to this area. Leave it empty for plain names."
+					"description": "Where the names lead: the adviser's profile, or the people page filtered to this area. Left empty, they go where the section's Advised by link goes, or stay plain names without one."
 				},
 				"linkLabel": {
 					"type": "string",
@@ -329,7 +338,23 @@
 													"text": {
 														"$item": "title"
 													},
-													"itemHeading": true
+													"itemHeading": true,
+													"when": {
+														"$prop": "heading"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "cardTitle-alone",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$item": "title"
+													},
+													"unless": {
+														"$prop": "heading"
+													}
 												},
 												{
 													"kind": "text",
@@ -443,9 +468,7 @@
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"heading": {
 			"nodeId": "heading",

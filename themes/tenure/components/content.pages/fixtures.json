@@ -383,5 +383,43 @@
 			"heading": "A heading for this section",
 			"items": []
 		}
+	},
+	"doors": {
+		"props": {
+			"heading": "What brings you here?",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"title": "I want to plan ahead",
+					"description": "Wills, lasting powers of attorney and trusts, written so the people you leave know what you wanted.",
+					"image": {
+						"assetId": "@media:family-porch",
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/after-a-death"
+					},
+					"title": "Someone has died",
+					"description": "What needs doing in the first days, what can wait, and how we can help the executors.",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns"
+		}
 	}
 }

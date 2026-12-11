@@ -361,5 +361,86 @@
 		"variants": {
 			"layout": "sticky-split"
 		}
+	},
+	"advisers-to-people": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"advisersLink": {
+				"type": "url",
+				"target": "https://example.com/people"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Retirement planning",
+					"description": "When you can stop work, what you can spend each year, and how to make it last as long as you do.",
+					"advisers": "Eleanor Harrow and Samuel Lane",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pensions and retirement income",
+					"description": "Bringing old pensions together and drawing an income from them in a sensible order.",
+					"advisers": "Samuel Lane",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Investment management",
+					"description": "A portfolio built around your plan, reviewed with you each year, its costs set out in writing.",
+					"advisers": "Eleanor Harrow and Owen Price",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Protection",
+					"description": "Life, income and illness cover sized to what your family would actually need.",
+					"advisers": "Grace Adeyemi",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }

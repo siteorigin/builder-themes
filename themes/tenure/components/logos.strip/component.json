@@ -191,7 +191,7 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"heading": {
@@ -208,7 +208,7 @@
 			"nodeId": "row",
 			"label": "Register",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"justify"
 			]
 		},

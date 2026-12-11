@@ -19,9 +19,10 @@
  *                                                           documents
  *   /contact/                  Contact                      static page: the ledger, the form, its notice
  *
- * Linked from: the header (Services, with Investment management under it; How we work; People; Fees; Insights; a
- * quiet Client login; the action "Arrange a conversation"), the footer (grouped, plus Disclosures and Privacy), Home
- * (the people and services lists are connected to their collections, so a new entry appears without editing Home).
+ * Linked from: the header (Services, with Investment management under it; How we work; People; Fees; Insights; the
+ * action "Arrange a conversation"; the owner adds a client login with its address), the footer (grouped, plus
+ * Disclosures and Privacy), Home (the people and services lists are connected to their collections, so a new entry
+ * appears without editing Home).
  *
  * Honest content: the figures describe how the firm works (meetings, reviews), never results; no client counts,
  * assets, returns, awards, testimonials or provider names. Every regulated fact is a bracketed placeholder.
@@ -30,6 +31,7 @@ import type { SiteKit } from '@catalogue/content';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { investmentTable, table } from '../defaults';
+import { clientDocument, disclosures } from '../layouts/index';
 import {
   connect,
   contactItems,
@@ -45,7 +47,8 @@ import {
   NO_LINK,
   personDetails,
   underFirm,
-  adviserQuestion
+  adviserQuestion,
+  PRIVACY_LINE
 } from './shared';
 
 const PHONE = '+44 20 7946 0321';
@@ -99,9 +102,10 @@ export const PLANNER_KIT: SiteKit = siteKit(
   {
     id: 'planner',
     name: 'Financial planner',
-    description: 'An independent financial planning firm: a plaque on a photograph, the people as the proposition, services with who advises on each, an investment page with its risk notice, plain fees, an adviser directory and a disclosures page.',
+    description:
+      'An independent financial planner or financial adviser firm for families, retirement and business owners. Leads with a photo hero, figures that link to the process and fees, the planners by name, services with who advises on each, and the yearly review; then how we work, investment portfolios with a risk notice, a fee schedule with a worked bill, an adviser directory with profiles, an insights blog, disclosures and an enquiry form.',
     siteTypes: ['business'],
-    tags: ['financial-planner', 'wealth', 'advice', 'private-client', 'professional-services'],
+    tags: ['financial planner', 'financial adviser', 'financial advisor', 'retirement planning', 'pensions', 'investments', 'independent advice', 'fee schedule', 'adviser profiles', 'blog'],
     siteDescription: '{siteName} is an independent financial planning firm for families, people approaching retirement and business owners.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: independent financial planning, from a named planner who stays with you.' }, (b) => {
@@ -159,7 +163,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
         );
         const services = connect(
           b,
-          b.place('features.grid', { eyebrow: 'How we help', heading: 'Three things we do, and do thoroughly', lead: '' }, { variant: { tone: 'muted', layout: 'default' } }),
+          b.place('features.grid', { eyebrow: 'How we help', heading: 'Three things we do, and do thoroughly', lead: '', advisersLink: collectionLink('people') }, { variant: { tone: 'muted', layout: 'default' } }),
           'items',
           'services',
           SERVICE_FIELDS,
@@ -280,7 +284,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
             { name: 'Ongoing advice', pricePrefix: '', price: '[amount]', period: 'a year', priceNote: 'Shown in every review; stop at any time', description: 'A full review at least once a year, and your planner when you need them.', badge: '', features: ['Yearly review meeting', 'Six-monthly reports', 'Client login'], actionLabel: '', actionLink: null }
           ],
           noteLabel: 'Not included in our fees',
-          note: 'Platform and fund charges are paid to those providers, not to us. We show them in pounds in your plan and in every review. [Say whether VAT is added to your fees.]'
+          note: 'Platform and fund charges are paid to those providers, not to us. We show them as amounts, not only percentages, in your plan and in every review. [Say whether VAT is added to your fees.]'
         }),
         b.place(
           'data.table',
@@ -303,7 +307,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
             ),
             levelColumn: '',
             totals: true,
-            note: 'Platform and fund charges are on top of these, paid to those providers, and shown in pounds before you agree to anything.'
+            note: 'Platform and fund charges are on top of these, paid to those providers, and shown as amounts before you agree to anything.'
           },
           { variant: { tone: 'muted', narrow: 'rows', measure: 'reading' } }
         ),
@@ -314,13 +318,22 @@ export const PLANNER_KIT: SiteKit = siteKit(
           items: [
             { question: 'What if I stop ongoing advice?', answer: 'You can stop at any time with [notice period]. You pay for advice up to that date and nothing after it. Your investments stay in your name, and we will help you move them if you wish.' },
             { question: 'Can I pay from my investments?', answer: 'You can, if you prefer, but it is your choice, and we will show you what it would cost either way.' },
-            { question: 'Is VAT added?', answer: '[Say whether VAT or another tax is added to your fees, and when.]' }
+            { question: 'Is [VAT] added?', answer: '[Say whether VAT or another tax is added to your fees, and when.]' }
           ]
         }),
         b.place('cta.banner', { eyebrow: 'Start with a conversation', heading: 'Ask us for a quote', lead: 'After a first conversation we send you the fee for your plan in writing within [number] working days. Nothing is charged until you agree it.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, muted)
       ]),
 
-      kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', layout: 'tenure-disclosures', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }),
+      kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) =>
+      disclosures(b, {
+        notice: { label: 'Investment risk', text: 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns. [Replace with the wording your regulator requires.]' },
+        documents: [
+          clientDocument('Client agreement', 'How we work together, what we charge and how either of us can end the arrangement.'),
+          clientDocument('Guide to our fees', 'Every fee we charge, with a worked example from first meeting to second year.'),
+          clientDocument('Privacy notice', 'What we keep about you, why we keep it and for how long.')
+        ]
+      })
+      ),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange a first conversation with {siteName}.' }, (b) => {
         return [
@@ -341,7 +354,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
               { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '' }
             ],
             submitLabel: 'Send',
-            privacyNotice: 'We use your details only to reply to you. See our privacy notice for more.'
+            privacyNotice: PRIVACY_LINE
           }, { ...muted, anchor: 'enquiry', name: 'Enquiry form' })
         ];
       })
@@ -502,8 +515,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
         ],
         ctaLabel: 'Arrange a conversation',
         phone: PHONE,
-        email: EMAIL,
-        loginLabel: 'Client login'
+        email: EMAIL
       }),
     footer: (b) =>
       footer(b, {

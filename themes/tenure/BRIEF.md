@@ -99,7 +99,7 @@ The rail and numbered rows (Bramwell's move) may appear inside sections; they ar
 | `testimonials.grid` | One quotation large in serif italic, two smaller beside, each with name and context, and a **required disclosure line** under the set. Kits ship it unused. |
 | `faq.list` | A rail heading beside ruled questions, each a disclosure with a thin plus. |
 | `data.table` | A ruled table with an optional **level** column (one to three filled bars plus the word) and a notes line beneath for the disclaimer. As a **worked bill** (a fee page's example) it keeps to the reading width, an "In all" group heading stands on an ink rule over the totals, whose amounts are heavier; on phones each row is a ruled entry with its amount on the title's line. |
-| `block.download` | **Documents list**: title, purpose, format and size at the end edge, whole row clickable. |
+| `block.download` | **Documents list**: title, purpose, format and size at the end edge, whole row clickable once a file is attached; until then a plain ruled row with a `[size]` placeholder. Each kit lists its own profession's documents. |
 | `block.facts`, `contact.details` | **The ledger** (ink top rule, label above value, large serif value for phone and email). |
 | `contact.form` | Labels above, square fields, "what happens next" line and a privacy line under the button. |
 | `block.disclosure` (new) | A placeable **notice**: general-advice, risk, past-performance, not-a-client-relationship. A label and 15px text under a hairline, adjacent to what it qualifies. |
@@ -128,7 +128,7 @@ them) is a question for the coordinator; they are built here as Tenure's.
   names them, credentials), then their colleagues on sand. Each kit's Contact form asks who the visitor would like to
   speak to. Archive: `team.directory`.
 - **Services** (structured, where a kit has them): who it suits, what it covers, how it begins, advised by.
-- **Insights** (editorial): articles with an author.
+- **Insights** (editorial): articles with an author. Archive: a ruled list looped over the page's own entries, so a topic's archive lists that topic alone; each article links back to every article and to its topic.
 - **Documents** are pages with `block.download`, not a collection (the files are owner uploads).
 
 ## Kits
@@ -139,7 +139,7 @@ provider logos or counts. Route plans are written at the top of each kit file.
 | Kit | Firm | Distinct structure | Primary action |
 | --- | --- | --- | --- |
 | `planner` (flagship, default) | Harrow & Lane Planning | Plaque, figures, why-independent rail, principals and roster, services with Advised by, process, contact ledger; adviser directory and profiles; an investment page with a level table and the cycle; fees; disclosures | Arrange a first conversation |
-| `private-office` | Calder Private Office | Fewer services, more depth: philosophy, how we are paid (fee schedule), who we are right for (minimums owner-supplied), reporting and review cadence, the cycle, client login | Request an introduction |
+| `private-office` | Calder Private Office | Its home leads with who the office is for (the families, each with the principal they start with), then the people, the year and the philosophy; fewer services, more depth: philosophy, how we are paid (fee schedule), who we are right for (minimums owner-supplied), reporting and review cadence, client login | Request an introduction |
 | `risk-broker` | Fairwater Cover | Needs by life stage, cover types, what happens when you claim (a timed sequence that ends on reviewing the cover), business assurance (key person, buy-and-sell), broker versus a single insurer | Review my cover |
 | `estate-practice` | Ashby Estates & Trusts | Two doors (plan ahead / someone has died), wills, trusts and administration as steps, executor services, documents to gather, a gentle after-a-death page, fixed fees, a not-a-client-relationship notice on the form | Book a consultation |
 

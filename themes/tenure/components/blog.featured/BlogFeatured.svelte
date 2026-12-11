@@ -131,10 +131,8 @@
 	}
 
 	/* The entry: picture and words, the headline's link stretched over both. */
-	:where(.featured-post__card) {
-		--featured-split: 7;
-	}
 	.featured-post__card {
+		--featured-split: 7;
 		position: relative;
 		display: flex;
 		flex-direction: column;

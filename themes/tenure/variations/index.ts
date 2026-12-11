@@ -16,7 +16,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'claret',
     name: 'Claret',
-    description: 'Paper and sand, warm ink and a deep claret for actions, the plaque and the footer: the theme as designed.',
+    description: 'Light and warm: off-white paper and warm cream-sand sections, brown-black ink and a deep claret (oxblood red) for buttons, links, the photo hero panel and a dark footer, with Newsreader serif headings over Inter; the theme as designed.',
     tags: ['warm', 'claret', 'oxblood', 'default'],
     tokens: {
       'color.background': '#fafaf9',
@@ -37,7 +37,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'spruce',
     name: 'Spruce',
-    description: 'A soft grey-green paper and a deep spruce, nearly black, for actions and the deep ground: calm and rooted.',
+    description: 'Light and calm: soft grey-green paper and sage sections with a deep spruce green, nearly black, for buttons, links, the hero panel and a dark green footer; the same Newsreader serif headings over Inter.',
     tags: ['green', 'spruce', 'calm', 'natural'],
     tokens: {
       'color.background': '#f8f9f7',
@@ -58,7 +58,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'graphite',
     name: 'Graphite',
-    description: 'White and stone with a warm charcoal for actions and the deep ground, and brass kept for small marks: formal and quiet.',
+    description: 'Light and monochrome: white paper and warm stone-grey sections with a charcoal for buttons, links, the hero panel and a dark charcoal footer, and a brass gold for small marks; the same Newsreader serif headings over Inter, formal and quiet.',
     tags: ['neutral', 'charcoal', 'formal', 'brass'],
     tokens: {
       'color.background': '#ffffff',
@@ -79,7 +79,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'oxford-ink',
     name: 'Oxford ink',
-    description: 'A lilac-stone paper and a deep plum ink for actions and the deep ground: an alternative to claret that is still not navy.',
+    description: 'Light and cool: pale lilac-grey paper and sections with a deep plum, almost aubergine, for buttons, links, the hero panel and a dark plum footer; the same Newsreader serif headings over Inter, traditional without navy.',
     tags: ['plum', 'ink', 'cool', 'traditional'],
     tokens: {
       'color.background': '#fafaf8',

@@ -380,8 +380,7 @@
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
 			]
 		},
 		"heading": {
@@ -408,7 +407,7 @@
 			"styleControls": [
 				"columns",
 				"gridAutoFlow",
-				"gap"
+				"rowGap"
 			]
 		},
 		"featured": {

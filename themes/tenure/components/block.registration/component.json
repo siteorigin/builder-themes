@@ -124,9 +124,7 @@
 		"details": {
 			"nodeId": "details",
 			"label": "Details",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"value": {
 			"nodeId": "value",

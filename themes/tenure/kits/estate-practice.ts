@@ -23,7 +23,7 @@
  *   /contact/                  Contact                      static page: the ledger, the form, the notice that it
  *                                                           makes no client relationship
  *
- * Linked from: the header (Planning ahead; When someone has died, with Executor services and Documents to gather under
+ * Linked from: the header (Services; When someone has died, with Executor services and Documents to gather under
  * it; Fixed fees; People; the action "Book a consultation"), the footer (grouped, plus Disclosures), Home (the two
  * doors; the services and people lists are connected to their collections).
  *
@@ -33,8 +33,9 @@
 import type { SiteKit } from '@catalogue/content';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion } from './shared';
+import { connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, PRIVACY_LINE } from './shared';
 import { table } from '../defaults';
+import { clientDocument, disclosures } from '../layouts/index';
 
 const PHONE = '+44 20 7946 0735';
 const EMAIL = 'enquiries@ashbyestates.example';
@@ -95,9 +96,10 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
   {
     id: 'estate-practice',
     name: 'Wills and estates practice',
-    description: 'A wills, trusts and estates practice: a plaque on a walled garden, two doors (planning ahead, or someone has died), a calm page for the first days after a death, executor services, documents to gather, fixed fees with what they include, and a notice beside the form.',
+    description:
+      'A wills, trusts and probate practice or estate planning solicitor. Leads with two pictured doors (planning ahead, or someone has died) and how a will is made; with a calm page for the first days after a death, executor and estate administration services, documents to gather, fixed fees compared level by level, solicitor profiles and a consultation form.',
     siteTypes: ['business'],
-    tags: ['wills', 'trusts', 'estates', 'probate', 'private-client', 'professional-services'],
+    tags: ['wills', 'probate', 'estate planning', 'trusts', 'lasting power of attorney', 'estate administration', 'executor', 'solicitor', 'law firm'],
     variation: 'oxford-ink',
     siteDescription: '{siteName} is a wills, trusts and estates practice helping people plan ahead and helping families settle an estate after a death.',
     pages: [
@@ -142,7 +144,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         );
         const services = connect(
           b,
-          b.place('features.grid', { eyebrow: 'What we do', heading: 'Four kinds of work, each at a fixed fee', lead: '' }),
+          b.place('features.grid', { eyebrow: 'What we do', heading: 'Four kinds of work, each at a fixed fee', lead: '', advisersLink: collectionLink('people') }),
           'items',
           'services',
           SERVICE_FIELDS,
@@ -239,7 +241,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
               step('Finding out what there is', 'Writing to banks, pensions and insurers to value everything the person owned, and anything they owed.', 'The first weeks'),
               step('Applying for the grant', 'The legal permission for the executors to deal with the estate, with any tax account the estate needs.', 'Once the value is known'),
               step('Settling debts and tax', 'Paying what the estate owes, and any tax, before anything is passed on.', 'Once the grant is issued'),
-              step('Passing it on', 'Distributing the estate as the will directs, with accounts showing every pound in and out.', 'When the debts and tax are settled')
+              step('Passing it on', 'Distributing the estate as the will directs, with accounts showing every sum in and out.', 'When the debts and tax are settled')
             ],
             actionLabel: 'Executor services',
             actionLink: pageLink('executors')
@@ -345,17 +347,23 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           actionLabel: '',
           actionLink: null
         }, { variant: { numbering: 'plain' } }),
-        b.place(
-          'block.download',
-          {
-            heading: 'Checklists to print',
-            files: [
-              { title: 'Planning-ahead checklist', format: 'PDF', size: '[size]', description: 'What to bring to your first meeting about a will or lasting power of attorney.', file: null },
-              { title: 'Executor’s checklist', format: 'PDF', size: '[size]', description: 'The documents to look for after a death, and who to tell.', file: null }
+        // The checklists sit in a sand section, which gives them the page's edges and the sand ending.
+        b.place('layout.section', {}, {
+          variant: { tone: 'muted' },
+          slots: {
+            content: [
+              b.place('block.download', {
+                heading: 'Checklists to print',
+                headingLevel: 'h2',
+                files: [
+                  clientDocument('Planning-ahead checklist', 'What to bring to your first meeting about a will or lasting power of attorney.'),
+                  clientDocument('Executor’s checklist', 'The documents to look for after a death, and who to tell.')
+                ]
+              })
             ]
           },
-          muted
-        )
+          name: 'Checklists'
+        })
       ]),
 
       kitPage({ key: 'fees', title: 'Fixed fees', route: '/fees/', description: 'The fixed fees of {siteName} for wills, lasting powers of attorney and estate administration, with what each includes.' }, (b) => [
@@ -395,7 +403,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           ],
           includedLabel: 'Included',
           excludedLabel: 'Not included',
-          note: 'VAT: our fees at every level are shown before VAT, which is added at [rate]. [Or say that they include it.]\nPaid to others from the estate, at cost, with no VAT from us: the probate application fee, [amount]; copies of the grant, [amount] each; searches, usually [amount]; and a surveyor’s valuation of a home, if one is needed, usually [amount] plus any VAT the surveyor charges. Valuing the estate, where a level includes it, is our work gathering values from banks and others. [Say which of these charges carry VAT.] Each charge is listed in your engagement letter.\nHow long it takes: a grant usually takes [number] weeks; a full administration, [number] months.'
+          note: '[VAT]: our fees at every level are shown before [VAT], which is added at [rate]. [Or say that they include it.]\nPaid to others from the estate, at cost, with no [VAT] from us: the probate application fee, [amount]; copies of the grant, [amount] each; searches, usually [amount]; and a surveyor’s valuation of a home, if one is needed, usually [amount] plus any [VAT] the surveyor charges. Valuing the estate, where a level includes it, is our work gathering values from banks and others. [Say which of these charges carry VAT.] Each charge is listed in your engagement letter.\nHow long it takes: a grant usually takes [number] weeks; a full administration, [number] months.'
         }, { variant: { highlight: 'none' } }),
         b.place(
           'data.table',
@@ -407,11 +415,11 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             table: table(
               [{ label: 'Charge' }, { label: 'Paid to' }, { label: 'Amount', align: 'end' }],
               [
-                ['Our fixed fee, before VAT', 'Us', '[amount]'],
-                ['VAT on our fee, at [rate]', 'Us, passed on to [the tax authority]', '[amount]'],
+                ['Our fixed fee, before [VAT]', 'Us', '[amount]'],
+                ['[VAT] on our fee, at [rate]', 'Us, passed on to [the tax authority]', '[amount]'],
                 ['Probate application fee', 'The court', '[amount]'],
                 ['Copies of the grant, [number] at [amount] each', 'The court', '[amount]'],
-                ['A surveyor’s valuation of the home', 'The surveyor, at cost, with any VAT they charge', '[amount]'],
+                ['A surveyor’s valuation of the home', 'The surveyor, at cost, with any [VAT] they charge', '[amount]'],
                 { group: 'In all' },
                 ['Paid from the estate', 'The estate', '[amount]']
               ]
@@ -436,7 +444,16 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         b.place('cta.banner', consult('Ask for a fixed quote', 'Tell us what you need. We confirm the fee in writing within [number] working days, and nothing is charged until you agree it.'), muted)
       ]),
 
-      kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', layout: 'tenure-disclosures', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }),
+      kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) =>
+      disclosures(b, {
+        notice: { label: 'What we are regulated for', text: 'Some of our work is regulated and some is not. [Say which of your services your regulator covers, such as the legal work on an estate, and which it does not, such as will writing where that is unregulated in [country], and what protection a client has for each.]' },
+        documents: [
+          clientDocument('Client care letter', 'Who is responsible for your matter, what we will do, what it costs and how to raise a concern.'),
+          clientDocument('Guide to our fixed fees', 'What each fixed fee includes, and the charges paid to others that are not ours.'),
+          clientDocument('Privacy notice', 'What we keep about you and your family, why we keep it and for how long.')
+        ]
+      })
+      ),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Book a consultation with {siteName}, or call to talk through what you need.' }, (b) => {
         return [
@@ -458,7 +475,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             ],
             submitLabel: 'Send',
             nextSteps: 'We reply within one working day to arrange a consultation, at our office, by telephone or at your home.',
-            privacyNotice: 'We use your details only to reply to you. See our privacy notice for more.'
+            privacyNotice: PRIVACY_LINE
           }, { ...muted, anchor: 'enquiry', name: 'Enquiry form' })
         ];
       })
@@ -558,7 +575,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
     header: (b) =>
       header(b, {
         links: [
-          { label: 'Planning ahead', link: collectionLink('services') },
+          { label: 'Services', link: collectionLink('services') },
           { label: 'When someone has died', link: pageLink('after-a-death') },
           { label: 'Executor services', link: pageLink('executors'), sub: true },
           { label: 'Documents to gather', link: pageLink('documents'), sub: true },
@@ -574,7 +591,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         tagline: 'Wills, lasting powers of attorney, trusts and estate administration, at fixed fees.',
         disclosure: '[Firm legal name] is [authorised and regulated] by [regulator]. The information on this site is general information, not legal advice. [Replace with the wording your regulator requires.]',
         columns: [
-          ['Planning ahead', [{ label: 'Wills and trusts', link: collectionLink('services') }, { label: 'Documents to gather', link: pageLink('documents') }, { label: 'Fixed fees', link: pageLink('fees') }]],
+          ['Planning ahead', [{ label: 'Services', link: collectionLink('services') }, { label: 'Documents to gather', link: pageLink('documents') }, { label: 'Fixed fees', link: pageLink('fees') }]],
           ['After a death', [{ label: 'When someone has died', link: pageLink('after-a-death') }, { label: 'Executor services', link: pageLink('executors') }, { label: 'People', link: collectionLink('people') }, { label: 'Contact', link: pageLink('contact') }]]
         ],
         phone: PHONE,

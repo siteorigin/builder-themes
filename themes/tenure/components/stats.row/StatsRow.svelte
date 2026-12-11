@@ -314,8 +314,9 @@
 	:where(.stats__figure:dir(rtl)) :global(.stats__link::after) {
 		content: '\00a0\2190';
 	}
-	/* Focus rings the whole figure, the target it stands for, rather than the few words of its link. */
-	.stats__figure:where(:has(:focus-visible)) {
+	/* Focus rings the whole figure, the target it stands for, rather than the few words of its link. The focus is the
+	   runtime link's, which carries no scoping class, so :has() looks for it unscoped. */
+	.stats__figure:where(:has(:global(:focus-visible))) {
 		outline: 2px solid var(--stats-focus);
 		outline-offset: var(--so-space-xs);
 		border-radius: var(--so-radius-sm);
