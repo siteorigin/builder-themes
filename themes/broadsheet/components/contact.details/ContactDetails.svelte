@@ -285,7 +285,7 @@
 		}
 		.contact__list:where(:not(.contact__list--styled)) {
 			grid-template-columns: fit-content(12rem) minmax(0, 1fr);
-			column-gap: var(--so-space-sm);
+			column-gap: var(--so-space-md);
 		}
 		.contact__method:where(.contact__list:not(.contact__list--styled) > *) {
 			display: grid;

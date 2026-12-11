@@ -211,13 +211,13 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             excerpt: 'Asking rents within half a mile of the container terminal rose by more than three quarters, the most of any distance band we measured. Ten years of listings, matched to the streets they came from.',
             body: [
               'In 2016 the streets closest to the container terminal were the cheapest place to rent a one-bedroom apartment in Harbor City. Ten years later they are the most expensive.',
-              '### What we did',
+              '## What we did',
               'We collected every one-bedroom listing on three rental sites in the first week of January, each year from 2016 to 2026, and matched each to its street. We then grouped the streets by their distance from the terminal gate and took the median of each group.',
               'Listings are asking rents, not what tenants pay. They show the price a new tenant meets, which is where a rise shows first.',
-              '### What we found',
+              '## What we found',
               markdownTable(RENTS_HEAD, RENTS),
               'Rents in the band closest to the terminal rose by more than three quarters over the decade. In the rest of the city they rose by about a quarter.',
-              '### What it means',
+              '## What it means',
               'The streets nearest the port are where most of its shift workers have lived. If the rise continues at the same pace, a one-bedroom apartment there will cost more than a week’s pay at the terminal’s starting wage by 2029.'
             ].join('\n\n')
           },

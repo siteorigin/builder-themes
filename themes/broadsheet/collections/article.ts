@@ -3,7 +3,7 @@
  *
  * - Article, the entry layout a new blog starts with: the story's front (its department as the kicker, the headline at
  *   display size, the excerpt as an italic standfirst and the date as the dateline), then the text on the reading
- *   measure with the writer's name in the start rail and a drop cap on the first paragraph. A quote block in the text
+ *   measure with the writer's name over it and a drop cap on the first paragraph. A quote block in the text
  *   is an extract that stays in the article's column (content.text, REVIEW.md D15). The featured picture, when there
  *   is one, is a captioned plate between them; the tags and the previous and next entries close the page. The front
  *   keeps its department as its label: an article head is a lead, not a statement (D12).
@@ -11,8 +11,8 @@
  *   column, read from the collection's own `pullQuote` field (a kit's essays have one), and left out for an entry
  *   without one.
  * - Index, the archive layout: the entries as a newspaper index, a dateline column at the start and the headline,
- *   standfirst and meta line (the department and the byline) on the reading measure beside it, rows parted by space
- *   and no boxes. The department rides in the meta line, never as a kicker over each headline (D11).
+ *   department, headline, standfirst and byline on the reading measure beside it, rows parted by space and no boxes.
+ *   The department is a muted label over each headline, as blog.posts' indexes set it (D58).
  *
  * Every node reads the entry it is shown for through `{ $entry: field }` (an index's rows through `{ $item: field }`),
  * so a new collection starts with a finished page that the author then edits like any page.
@@ -49,7 +49,7 @@ const plate = (b: ContentBuilder) =>
     b.image('image', { $entry: 'featuredImage' }, { name: 'Featured image', styles: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.md') } })
   ]);
 
-/** The text on the reading measure, the writer's name in the start rail, a drop cap on the first paragraph. */
+/** The text on the reading measure, the writer's name over it (D37), a drop cap on the first paragraph. */
 const text = (b: ContentBuilder) =>
   b.place('content.text', { eyebrow: { $entry: 'author' }, heading: '', body: { $entry: 'body' } }, { overrides: { root: { base: { paddingBlockStart: tok('space.xl') } } } });
 
@@ -76,7 +76,7 @@ export const ARTICLE_LAYOUT = collectionLayout(
   {
     id: 'article',
     name: 'Article',
-    description: 'The story’s front (department, headline, italic standfirst and dateline), then the text on the reading measure with the byline in the margin and a drop cap, and links to the previous and next entries.',
+    description: 'The story’s front (department, headline, italic standfirst and dateline), then the text on the reading measure with the byline over it and a drop cap, and links to the previous and next entries.',
     tags: ['blog', 'post', 'article', 'news', 'journal', 'newsletter', 'report'],
     target: 'entry',
     kind: 'editorial'
@@ -94,8 +94,9 @@ export const ESSAY_LAYOUT = collectionLayout(
     kind: 'editorial'
   },
   (b) => {
-    // A line from the piece and its source, from the collection's own fields; nothing for an entry that leaves it empty.
-    const quote = b.place('content.pullquote', { quote: { $entry: 'field.pullQuote' }, source: { $entry: 'author' } }, {
+    // A line from the piece, from the collection's own field; nothing for an entry that leaves it empty. It carries no
+    // source: the writer's name stands over the text just under it.
+    const quote = b.place('content.pullquote', { quote: { $entry: 'field.pullQuote' }, source: '' }, {
       // Part of the same story: closer to the front above it and the text below than a section of its own would be.
       overrides: { root: { base: { paddingBlock: tok('space.xl') } } }
     });
@@ -108,36 +109,41 @@ export const INDEX_LAYOUT = collectionLayout(
   {
     id: 'index',
     name: 'Index',
-    description: 'The entries as a newspaper index: a dateline column, then each entry’s headline, standfirst, department and byline on the reading measure, rows parted by space.',
+    description: 'The entries as a newspaper index: a dateline column, then each entry’s department, headline, standfirst and byline on the reading measure, rows parted by space.',
     tags: ['blog', 'archive', 'index', 'contents', 'list'],
     target: 'archive',
     kind: 'editorial'
   },
   (b) => {
     const label = { textStyle: tok('text.eyebrow') };
-    /** The headline's link fills a 44px tap target (WCAG 2.5.5) however short the title is. */
-    const headlineTarget = 'display: inline-flex; align-items: center; min-height: 44px';
+    /** The headline's link is a fingertip tall (WCAG 2.5.5's 44px) however short the title is: its box grows into the
+     *  space around it and gives that space back, as blog.posts' headlines do, so a one-line headline keeps its rhythm.
+     *  Its focus ring is drawn on that box, so it clears the department over it. */
+    const headlineTarget = 'display: inline-block; padding-block: max(0px, calc((44px - 1lh) / 2)); margin-block: min(0px, calc((1lh - 44px) / 2)); outline-offset: 0';
     const date = b.text('date', 'p', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' }, styles: { ...label, color: tok('color.muted') } });
-    // The meta line under the standfirst, as blog.posts sets it: the department in red, then the byline.
-    const meta = b.el('meta', 'div', { name: 'Meta line', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, gap: tok('space.sm'), ...label } } }, [
-      b.rich('categories', { $item: 'categories.links' }, { name: 'Department', when: { $item: 'categories' }, styles: { ...label, color: tok('color.brand') } }),
-      b.text('author', 'p', { $item: 'author' }, { name: 'Byline', when: { $item: 'author' }, styles: { ...label } })
-    ]);
+    // Each row reads as blog.posts' index does (REVIEW.md D58): the department over the headline in the muted ink, a
+    // label every row repeats (D32) and plain words as there, the standfirst in the reading face, and the writer's name under it in plain small
+    // type in the headline's ink. Nothing in the row is red.
+    const department = b.text('categories', 'p', { $item: 'categories' }, { name: 'Department', when: { $item: 'categories' }, styles: { ...label, color: tok('color.muted') } });
+    const byline = b.text('author', 'p', { $item: 'author' }, { name: 'Byline', when: { $item: 'author' }, styles: { textStyle: tok('text.small') } });
     const words = b.el('words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xs'), maxWidth: '40rem', minWidth: '0' } } }, [
+      department,
       b.el('headline', 'div', { name: 'Headline', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } } }, [
         b.link('title', { $item: 'entryLink' }, { $item: 'title' }, 'plain', { name: 'Title', styles: { customCss: headlineTarget } })
       ]),
-      b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Standfirst', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body'), fontStyle: 'italic' } }),
-      meta
+      b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Standfirst', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body') } }),
+      byline
     ]);
-    // A dateline column at the start from tablet up; on a phone the date sits over the headline.
-    const row = b.el('entry', 'article', { name: 'Entry', styles: { base: { layout: 'grid', gridTemplate: '10rem minmax(0, 1fr)', columnGap: tok('space.xl'), rowGap: tok('space.xs'), align: 'start' }, phone: { layout: 'stack', gap: tok('space.xs') } } }, [
+    // A dateline column at the start from tablet up, as wide as blog.posts gives its dates, so the longest month's date
+    // keeps one line; on a phone the date sits over the headline.
+    const row = b.el('entry', 'article', { name: 'Entry', styles: { base: { layout: 'grid', gridTemplate: '12rem minmax(0, 1fr)', columnGap: tok('space.xl'), rowGap: tok('space.xs'), align: 'start' }, phone: { layout: 'stack', gap: tok('space.xs') } } }, [
       date,
       words
     ]);
     // The loop draws no element of its own: the column around it sets the rows one under another, parted by space.
     (b.nodes as Record<string, GraphNode>).loop = { id: 'loop', kind: 'repeat', name: 'Entries on this page', list: { $archive: true }, children: [row] } as GraphNode;
     const column = b.el('index-column', 'div', { name: 'Column', styles: { base: { ...COLUMN, gap: tok('space.2xl') } } }, ['loop']);
-    return [b.el('index', 'section', { name: 'Index', styles: { base: { ...PAGE, paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.section') } } }, [column])];
+    // The archive's heading over it already ends with a section's gap, so the rows start straight under that.
+    return [b.el('index', 'section', { name: 'Index', styles: { base: { ...PAGE, paddingBlockEnd: tok('space.section') } } }, [column])];
   }
 );

@@ -111,6 +111,10 @@
 	 * Where the browser sets initial letters it fits them to the lines; elsewhere a floated letter comes close, its size
 	 * worked from the body's line height (three lines of 1.6 and a cap height), not a type step.
 	 */
+	/* The opening paragraph holds its letter, so a short one never pushes the next paragraph's first line in. */
+	:where(.text--opening) :global(.text__body > p:where(:first-child)) {
+		display: flow-root;
+	}
 	:where(.text--opening) :global(.text__body > p:where(:first-child)::first-letter) {
 		float: inline-start;
 		margin-block-start: 0.04em;

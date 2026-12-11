@@ -237,7 +237,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
       ]),
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
-        b.place('site.search', { eyebrow: '', heading: 'Search the Review', headingLevel: 'h1', lead: 'Every essay, dispatch and letter the Review has published. Search by title, by a writer or by a line you remember.', placeholder: 'A title, a writer or a line' })
+        b.place('site.search', { eyebrow: '', heading: 'Search the Review', headingLevel: 'h1', lead: 'Every essay, dispatch and review the magazine has published. Search by title, by a writer or by a line you remember.', placeholder: 'A title, a writer or a line' })
       ])
     ],
     collections: [
@@ -275,10 +275,10 @@ export const REVIEW_KIT: SiteKit = siteKit(
               'The river is lowest in October, and that is when the volunteers come down to the bank. They arrive in ones and twos from half past seven, park on the verge by the old pumping station, and carry the tools down the steps in the order they will need them: the stakes first, then the mallets, then the bundles of willow cut the afternoon before.',
               'Nobody is in charge, exactly. A retired surveyor named Alan keeps the tide table and decides which stretch to work on, and a woman who runs the bakery on the high street brings a flask and a tin of something, and between them the morning gets organized. By nine there are usually eleven or twelve people standing in the shallows.',
               'The willow has to go in within a few days of cutting. Left longer, it dries and will not root.',
-              '### A wall that grows',
+              '## A wall that grows',
               'The method is older than anyone on the bank. Stakes go in a foot apart along the line of the old edge, and the green rods are woven between them, low and tight, like the side of a basket. The river does the rest: silt settles behind the weave, the stakes root, and by the second summer the bank has a living face again.',
               'It is slow work, and it is never finished. Every winter flood takes a little back. The volunteers keep a notebook, sealed in a plastic bag, in which they record what they rebuilt and what the river took, and the two columns have been close to even for nine years.',
-              '### Who comes back',
+              '## Who comes back',
               'I asked almost everyone why they did it, and almost nobody gave the same answer twice. Some came for the river, some for the company, one man because his doctor told him to get out of the house. What they had in common was that they came back, week after week, to a job that would need doing again next year.',
               'The council pays for the willow and the insurance. Everything else is given: the tools, the flasks, the lifts from the station, the mornings. When the river rose in February and took forty yards of the new weave, the notebook records the loss in one line, and the next entry is dated the following Saturday.'
             ].join('\n\n')

@@ -160,7 +160,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
               'Cold air is heavy. On a still, clear night the ground gives up its heat to the sky, the air just above it chills, and that chilled air slides downhill like water, pooling in every hollow it finds. Gardeners call these hollows frost pockets, and most gardens have one.',
               'Mine is the corner by the compost bins, where the fence stops the cold from draining any further.',
               'You can find yours without a thermometer. Go out early on the next clear, still morning after a cold night and look for the place where the frost lies longest. That is where the cold collects, and that is where the tender plants should not go.',
-              '### What to do this weekend',
+              '## What to do this weekend',
               'If a frost pocket is where you have put the fuchsias, the lemon verbena or anything else that sulks below freezing, lift them into pots and move them up the slope, or under the eaves of the house, before the next clear night.',
               'And if you are planning a hedge, think about where it stops. A hedge across the bottom of a slope makes a dam for cold air. Leave a gap at the lowest point and the cold will drain through it and away.',
               'Next week: the seed catalogs are in, and the three pages of each I read before anything else.'

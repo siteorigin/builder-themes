@@ -111,6 +111,10 @@
 	const current = $derived(page.route.id);
 	const route = (href) => (href.length > 1 && href.endsWith('/') ? href.slice(0, -1) : href);
 	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && route(link.href) === current;
+	// A section's link stays marked on the pages under it (an archive's entries), as its current link; only the page
+	// itself is announced as the current page.
+	const inSection = (link) =>
+		isCurrent(link) || (!!link?.href?.startsWith('/') && !link.href.includes('#') && route(link.href) !== '/' && !!current?.startsWith(route(link.href) + '/'));
 
 	// The visible name, when there is one to show. Beside it the logo is decorative, so the brand is announced once; a
 	// logo shown alone names the link by its own alternative text.
@@ -497,7 +501,7 @@
 							{#if children.length}
 								<!-- A link with others under it keeps going to its own page; the button beside it shows and hides them. -->
 								<li
-									class={['so-header__item', 'so-header__group', (isCurrent(item.link) || children.some((c) => isCurrent(c.link))) && 'so-header__item--current']}
+									class={['so-header__item', 'so-header__group', (inSection(item.link) || children.some((c) => inSection(c.link))) && 'so-header__item--current']}
 									onfocusout={(e) => onGroupFocusout(e, item.id)}
 								>
 									{@render menuLink(item)}
@@ -517,12 +521,12 @@
 									</button>
 									<ul id={subId(item.id)} class="so-header__sub" hidden={live ? openSub !== item.id : undefined} inert={live ? openSub !== item.id : undefined}>
 										{#each children as child (child.id)}
-											<li class={['so-header__item', isCurrent(child.link) && 'so-header__item--current']}>{@render menuLink(child)}</li>
+											<li class={['so-header__item', inSection(child.link) && 'so-header__item--current']}>{@render menuLink(child)}</li>
 										{/each}
 									</ul>
 								</li>
 							{:else}
-								<li class={['so-header__item', isCurrent(item.link) && 'so-header__item--current']}>{@render menuLink(item)}</li>
+								<li class={['so-header__item', inSection(item.link) && 'so-header__item--current']}>{@render menuLink(item)}</li>
 							{/if}
 						{/each}
 					</ul>

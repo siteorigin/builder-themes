@@ -772,6 +772,7 @@
 		text-transform: none;
 	}
 	.so-form__required {
+		margin-inline-start: 0.2em;
 		color: var(--so-form-quiet);
 	}
 
