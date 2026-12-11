@@ -6,7 +6,10 @@
 	 *
 	 * Layouts: Grid (two to four across), Masonry (each picture keeps its own shape), Featured first (the first entry
 	 * large with its details beside it, the rest in the grid), Standard (a single journal column), Image left, Image
-	 * right and Alternating (a row each: picture and details), and Text only (a ruled index of titles).
+	 * right and Alternating (a row each: picture and details), and Text only (a ruled index of titles). Masonry with no
+	 * more entries than columns is one row at one picture height, like a contact sheet. On a phone the pictures stack,
+	 * or, with Compact rows, each entry is a row with its picture small beside its title (more of the work under an
+	 * entry, where the list leads on rather than showing the work again).
 	 *
 	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
 	 * nothing when there are none. The Read more cue follows the title's link too, but is left out of the Tab order
@@ -36,6 +39,7 @@
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'grid',
+		variant_phone = 'stacked',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -45,6 +49,8 @@
 	} = $props();
 
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	// A picture's width over its height, for a masonry row that sets its pictures to one height.
+	const ratio = (image) => (Number(image?.width) > 0 && Number(image?.height) > 0 ? Number(image.width) / Number(image.height) : undefined);
 	const pictured = $derived(variant_layout !== 'text');
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
@@ -68,6 +74,7 @@
 		`posts--layout-${variant_layout}`,
 		`posts--columns-${columns}`,
 		`posts--shape-${String(imageShape).replace('/', '-')}`,
+		`posts--phone-${variant_phone}`,
 		so_o?.root,
 		className
 	]}
@@ -86,7 +93,7 @@
 		{#if entries.length > 0}
 			<ul class={['posts__list', so_o?.list]}>
 				{#each entries as item (item.id)}
-					<li class="posts__item">
+					<li class="posts__item" style:--post-ratio={variant_layout === 'masonry' ? ratio(item.image) : undefined}>
 						<article class={['posts__card', so_o?.card]}>
 							{#if pictured && has(item.image)}<SoImage image={item.image} {sizes} class={['posts__image', so_o?.cardImage]} />{/if}
 							<div class={['posts__body', so_o?.cardBody]}>
@@ -471,6 +478,65 @@
 			font-size: var(--so-text-h3-size);
 			line-height: var(--so-text-h3-line-height);
 			font-weight: var(--so-text-h3-weight);
+		}
+	}
+
+	/* Masonry with no more entries than it has columns is one row, set like a contact sheet: every picture at one
+	   height, none cropped, each entry as wide as that height and its proportions make it. The row is a preview, so
+	   the height is 20rem at most; when the entries are wider than the row together they shrink in step, keeping the
+	   one height. Balanced into columns, three entries would stack two in the first and leave the last empty; at equal
+	   widths a panorama and a portrait would step down in height card by card. An entry is never narrower than 7.5rem,
+	   so its title has room, and its picture is still held to the row's height. */
+	@media (min-width: 768px) {
+		:where(.posts--layout-masonry.posts--columns-2) .posts__list:where(:not(:has(> :nth-child(3)))),
+		:where(.posts--layout-masonry.posts--columns-3) .posts__list:where(:not(:has(> :nth-child(4)))),
+		:where(.posts--layout-masonry.posts--columns-4) .posts__list:where(:not(:has(> :nth-child(5)))) {
+			display: flex;
+			align-items: start;
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.posts--layout-masonry.posts--columns-2 .posts__list:not(:has(> :nth-child(3)))) > .posts__item,
+		:where(.posts--layout-masonry.posts--columns-3 .posts__list:not(:has(> :nth-child(4)))) > .posts__item,
+		:where(.posts--layout-masonry.posts--columns-4 .posts__list:not(:has(> :nth-child(5)))) > .posts__item {
+			flex: 0 1 calc(var(--post-ratio, 1.5) * 20rem);
+			min-width: 7.5rem;
+			margin-block-end: 0;
+		}
+		:where(.posts--layout-masonry.posts--columns-2 .posts__list:not(:has(> :nth-child(3)))) :global(.posts__image),
+		:where(.posts--layout-masonry.posts--columns-3 .posts__list:not(:has(> :nth-child(4)))) :global(.posts__image),
+		:where(.posts--layout-masonry.posts--columns-4 .posts__list:not(:has(> :nth-child(5)))) :global(.posts__image) {
+			align-self: start;
+			width: auto;
+			max-width: 100%;
+			max-height: 20rem;
+		}
+	}
+	/* Stacked on a phone, a masonry preview is held to 20rem high, at its own proportions, so an upright picture
+	   doesn't take a whole screen. Compact rows (the phone option) make the list a list of links rather than a second
+	   gallery, as more of the work under an entry: each entry a row, its picture whole within an 8.5rem square beside
+	   its title. */
+	@media (max-width: 767.98px) {
+		:where(.posts--layout-masonry .posts__card) :global(.posts__image) {
+			align-self: start;
+			width: auto;
+			max-width: 100%;
+			max-height: 20rem;
+		}
+		:where(.posts--phone-rows) .posts__list {
+			row-gap: var(--so-space-lg);
+		}
+		:where(.posts--phone-rows) .posts__card:where(:has(:global(.posts__image))) {
+			display: grid;
+			grid-template-columns: 8.5rem minmax(0, 1fr);
+			column-gap: var(--so-space-md);
+			align-items: start;
+		}
+		:where(.posts--phone-rows .posts__card) :global(.posts__image) {
+			align-self: start;
+			width: auto;
+			max-width: 100%;
+			max-height: 8.5rem;
+			aspect-ratio: auto;
 		}
 	}
 </style>

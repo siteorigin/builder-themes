@@ -176,7 +176,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               place: 'A garden flat (fictional)',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept interior'], ['Rooms', 'Living room'], ['Materials', 'Limewash, linen, oak, wool'], ['Palette', 'Chalk, oatmeal, oak'], ['Role', 'Interior design: Stillform']]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Living room'], ['Materials', 'Limewash, linen, oak, wool'], ['Palette', 'Chalk, oatmeal, oak'], ['Role', 'Interior design: Stillform']]),
               pictures: shots([
                 ['in-flat-1', 'The living room, looking to the garden doors.'],
                 ['in-flat-2', 'A low oak table and a ceramic lamp.'],
@@ -196,7 +196,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               place: 'A family kitchen (fictional)',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept interior'], ['Rooms', 'Kitchen'], ['Materials', 'Oak, honed limestone, brass'], ['Palette', 'Oak and stone'], ['Role', 'Interior design: Stillform']]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Kitchen'], ['Materials', 'Oak, honed limestone, brass'], ['Palette', 'Oak and stone'], ['Role', 'Interior design: Stillform']]),
               pictures: shots([
                 ['in-kitchen-1', 'The kitchen in morning light.'],
                 ['in-kitchen-2', 'An oak door with a brass pull, beside the stone worktop.']
@@ -215,7 +215,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               place: 'A reading room (fictional)',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept interior'], ['Rooms', 'Reading room'], ['Materials', 'Oak, wool, ceramic'], ['Role', 'Interior design: Stillform']]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Materials', 'Oak, wool, ceramic'], ['Role', 'Interior design: Stillform']]),
               pictures: shots([
                 ['in-reading-1', 'The room in the evening.'],
                 ['in-reading-2', 'Books and a ceramic bowl on the shelves.'],
@@ -235,7 +235,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               place: 'A small studio (fictional)',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept interior'], ['Rooms', 'Studio office'], ['Materials', 'Oak, plaster, linen'], ['Role', 'Interior design: Stillform']]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Materials', 'Oak, plaster, linen'], ['Role', 'Interior design: Stillform']]),
               pictures: shots([
                 ['in-office-1', 'The desk under the window.'],
                 ['in-office-2', 'A lamp, a notebook and a cup.']
@@ -254,7 +254,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               place: 'A guest bedroom (fictional)',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept interior'], ['Rooms', 'Bedroom'], ['Materials', 'Limewash, linen, wool, oak'], ['Role', 'Interior design: Stillform']]),
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Bedroom'], ['Materials', 'Limewash, linen, wool, oak'], ['Role', 'Interior design: Stillform']]),
               pictures: shots([
                 ['in-bedroom-1', 'The bed against the limewashed wall.'],
                 ['in-bedroom-2', 'A bedside table with a lamp.']

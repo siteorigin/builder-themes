@@ -2,7 +2,8 @@
 	/**
 	 * Key facts: the details a project page opens with (place, year, status, role) as a description list in ruled
 	 * rows, the label in the quiet ink at the start and its value beside it. A value links somewhere when it has a
-	 * link and shows a dash when it is empty. Layouts: labels beside values, labels above values, or pairs in columns.
+	 * link and shows a dash when it is empty. Layouts: labels beside values, labels above values, pairs in columns, or
+ * compact rows (a narrow label column beside the value at every width, tight rows: the facts under a project's title).
 	 * It sits in whatever column it is placed in and answers to that column's width, not the screen's.
 	 */
 	import { has } from '../runtime/util.js';
@@ -140,6 +141,22 @@
 	:where(.facts--layout-grid) .facts__row {
 		border-block-start: 1px solid var(--facts-rule);
 		border-block-end: 0;
+	}
+
+	/* Compact rows: a narrow label column beside the value at every width and tight rows, so a project's facts stay a
+	   short block beside or under its title instead of pushing the first picture down. Long values wrap in place. */
+	:where(.facts--layout-compact) .facts__row {
+		display: grid;
+		grid-template-columns: minmax(0, 4.75rem) minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		align-items: baseline;
+		padding-block: var(--so-space-2xs);
+	}
+	@container facts (min-width: 30rem) {
+		:where(.facts--layout-compact) .facts__row {
+			grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr);
+			padding-block: var(--so-space-xs);
+		}
 	}
 
 	/* A column wide enough sets the label beside its value; every row's value starts on one edge. */

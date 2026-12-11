@@ -1,20 +1,26 @@
 /**
- * Mullion's layouts for a collection of projects, works and services: the title and one line over a ruled row of the
- * project's facts, then the pictures, the text, and the links to the previous and next entry. Every section
- * reads the entry it is shown for through `{ $entry: field }`, so a new entry only needs its words and pictures.
+ * Mullion's layouts for a collection of projects, works and services, hung like a monograph spread: a title block with
+ * the facts beside the title, the pictures at their own proportions straight after it, the notes, then the previous and
+ * next entry and more of the work. Every section reads the
+ * entry it is shown for through `{ $entry: field }`, so a new entry only needs its words and pictures.
  *
- * Two entry layouts share one structure. A project shows its pictures cropped to one ratio; an artwork shows each
- * whole, on a quiet ground, because cropping a painting changes it. Both read the same custom fields: `pictures` (the
- * pictures and their captions) and `facts` (rows of a label and a value).
+ * Two entry layouts share one structure. A project's pictures run as a sequence of plates and pairs; an artwork is
+ * shown whole on a quiet ground with its note beside it, because cropping a painting changes it. Both read the same
+ * custom fields: `pictures` (the pictures and their captions) and `facts` (rows of a label and a value).
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 
 /** A link that fills a 44px tap target (WCAG 2.5.5), its words centred in it. */
-const TAP_TARGET = 'display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px';
+const TAP_TARGET = 'display: inline-flex; align-items: center; min-height: 44px; min-width: 44px';
 
-/** The previous and next links, ruled off at the foot of the page. */
+/** The share of twelve columns the title takes beside the facts. */
+const TITLE_SHARE = 6;
+/** The share an artwork takes beside its note. */
+const WORK_SHARE = 8;
+
+/** The previous and next links: the entry's last line, ruled off, before more of the work. */
 function neighbours(b: ContentBuilder): string {
   const row = b.el(
     'more-row',
@@ -31,78 +37,132 @@ function neighbours(b: ContentBuilder): string {
           width: 'fill',
           maxWidth: tok('container.content'),
           marginInline: 'auto',
-          paddingBlock: tok('space.lg'),
+          paddingBlockStart: tok('space.md'),
           borderBlockStart: tok('border.default')
         }
       }
     },
     [
       b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous entry', when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } }),
-      // Next keeps to the end of the row even when there is no previous entry before it.
-      b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next entry', when: { $entry: 'nextEntry' }, styles: { customCss: `${TAP_TARGET}; margin-inline-start: auto` } })
+      // Alone, or wrapped under Previous on a phone, Next starts the line rather than hanging at its far end.
+      b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next entry', when: { $entry: 'nextEntry' }, styles: { customCss: TAP_TARGET } })
     ]
   );
-  return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.xl') } } }, [row]);
+  return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter') } } }, [row]);
 }
 
 /**
- * The shared structure; `fit` is how the pictures sit in their frames. The facts open the page as one ruled row under
- * the title, so status, place and year are read before the pictures; the text follows the pictures at a reading
- * measure. The site's footer carries the enquiry prompt.
+ * The title block: the category, title and one line in the first half of the row, and the facts in the second as
+ * compact ruled rows, as a gallery label or a drawing's title block. Phones stack them, title first, with less room
+ * above, so the first picture still shows in the first screen.
  */
-function entry(b: ContentBuilder, fit: 'crop' | 'contain'): string[] {
-  // The title's own space below is dropped: the facts band's space is the one gap between the title's rule and the facts.
-  const intro = b.place('intro.page', {
-    eyebrow: { $entry: 'categories' },
-    heading: { $entry: 'title' },
-    headingLevel: 'h1',
-    lead: { $entry: 'excerpt' },
-    showBreadcrumbs: false
-  }, { overrides: { root: { base: { paddingBlockEnd: '0px' } } } });
-  const facts = b.place('block.facts', { heading: '', headingLevel: 'h2', items: { $entry: 'field.facts' } }, { name: 'Facts', variant: { layout: 'grid' } });
-  const factsBand = b.place('layout.section', {}, { name: 'Facts band', slots: { content: [facts] }, variant: { spacing: 'compact' } });
-  const pictures = b.place(
+function header(b: ContentBuilder): string {
+  const intro = b.place(
+    'intro.page',
+    { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, showBreadcrumbs: false },
+    // The facts' firm rule is the block's one line here, so the title block's own closing rule and room go.
+    { overrides: { content: { base: { borderBlockEnd: 'none', paddingBlockEnd: '0px' } } } }
+  );
+  const facts = b.place('block.facts', { heading: '', headingLevel: 'h2', items: { $entry: 'field.facts' } }, { name: 'Facts', variant: { layout: 'compact' } });
+  return b.place('layout.split', {}, {
+    name: 'Title and facts',
+    slots: { primary: [intro], secondary: [facts] },
+    variant: { side: 'start', divider: 'none' },
+    overrides: {
+      root: {
+        base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl') },
+        phone: { paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.lg') }
+      },
+      container: { base: { 'var:primaryShare': TITLE_SHARE }, phone: { rowGap: tok('space.md') } }
+    }
+  });
+}
+
+/** The pictures, straight after the title block; the notes after them bring their own room. */
+function pictures(b: ContentBuilder, fit: 'crop' | 'contain'): string {
+  return b.place(
     'media.gallery',
     { eyebrow: '', heading: '', lead: '', images: { $entry: 'field.pictures' } },
-    { variant: { layout: 'sequence', fit }, name: 'Pictures' }
+    { variant: { layout: 'sequence', fit }, name: 'Pictures', overrides: { root: { base: { paddingBlockStart: '0px', paddingBlockEnd: '0px' } } } }
   );
-  const text = b.place('content.text', { eyebrow: '', heading: '', body: { $entry: 'body' } }, { name: 'Text', variant: { layout: 'stacked' } });
-  return [intro, factsBand, pictures, text, neighbours(b)];
+}
+
+/** The entry's text under its label, on the start edge with the title, at a reading measure. */
+function notes(b: ContentBuilder): string {
+  return b.place('content.text', { eyebrow: 'Notes', heading: '', body: { $entry: 'body' } }, { name: 'Notes', variant: { layout: 'stacked' } });
+}
+
+/**
+ * The way on: the previous and next links first, then up to three other entries as captioned pictures at their own
+ * proportions (the list leaves out the entry it is on). A collection of one shows neither.
+ */
+function more(b: ContentBuilder): string[] {
+  const list = b.place(
+    'blog.posts',
+    {
+      eyebrow: '',
+      heading: 'More work',
+      headingLevel: 'h2',
+      lead: '',
+      collection: '',
+      count: 3,
+      columns: '3',
+      imageShape: 'auto',
+      showExcerpt: false,
+      showDate: false,
+      showAuthor: false,
+      showCategories: true
+    },
+    { name: 'More work', variant: { layout: 'masonry', phone: 'rows' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } } } }
+  );
+  (b.nodes[list] as { when?: unknown }).when = { $entry: 'entryNavLabel' };
+  return [neighbours(b), list];
+}
+
+/** A project: title and facts, the pictures, the notes, more work. */
+function entry(b: ContentBuilder): string[] {
+  return [header(b), pictures(b, 'crop'), notes(b), ...more(b)];
 }
 
 /**
  * An artwork: the work shown whole with its note beside it, as a label hangs beside a picture on a wall, so a tall
- * work does not leave the rest of the row empty. The facts still open the page under the title.
+ * work does not leave the rest of the row empty; the other works follow at their own proportions. A work with no
+ * picture yet shows its note alone, on the title's edge at a reading measure, rather than beside an empty bay.
  */
 function artwork(b: ContentBuilder): string[] {
-  const [intro, factsBand, pictures, text, more] = entry(b, 'contain');
-  // The work takes half the row, so a tall print's note sits a gutter from its edge rather than across an empty column.
+  const work = pictures(b, 'contain');
+  const note = b.place('content.text', { eyebrow: '', heading: '', body: { $entry: 'body' } }, { name: 'Note', variant: { layout: 'stacked' } });
+  const alone = b.place('content.text', { eyebrow: '', heading: '', body: { $entry: 'body' } }, { name: 'Note', variant: { layout: 'stacked' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } });
+  (b.nodes[alone] as { unless?: unknown }).unless = { $entry: 'field.pictures' };
+  // The work takes two thirds of the row, so a wide piece is shown large; an upright one stands in the middle of its
+  // bay, the note beside it like a label on the wall.
   const pair = b.place('layout.split', {}, {
     name: 'Work and note',
-    slots: { primary: [pictures], secondary: [text] },
+    slots: { primary: [work], secondary: [note] },
     variant: { side: 'start', divider: 'none' },
-    overrides: { container: { base: { 'var:primaryShare': 6 } } }
+    overrides: { root: { base: { paddingBlockStart: '0px' } }, container: { base: { 'var:primaryShare': WORK_SHARE } } }
   });
-  return [intro, factsBand, pair, more];
+  (b.nodes[pair] as { when?: unknown }).when = { $entry: 'field.pictures' };
+  return [header(b), pair, alone, ...more(b)];
 }
 
 export const PROJECT_LAYOUT = collectionLayout(
   {
     id: 'project',
     name: 'Project',
-    description: 'The title and one line over a ruled row of the project’s facts, then a sequence of pictures with captions, the text, and the previous and next projects.',
+    description: 'The title and one line beside the project’s facts across a hairline, then its pictures as plates and pairs at their own proportions with captions, the notes, more work, and the previous and next projects.',
     tags: ['project', 'portfolio', 'case study', 'work', 'photography', 'architecture', 'interior', 'service'],
     target: 'entry',
     kind: 'structured'
   },
-  (b) => entry(b, 'crop')
+  (b) => entry(b)
 );
 
 export const ARTWORK_LAYOUT = collectionLayout(
   {
     id: 'artwork',
     name: 'Artwork',
-    description: 'The title and series over a ruled row of the work’s medium, size and availability, then the work shown whole with its note beside it, and the previous and next works.',
+    description: 'The title and series beside the work’s medium, size and availability across a hairline, then the work shown whole with its note beside it, more works, and the previous and next works.',
     tags: ['artwork', 'artist', 'illustration', 'painting', 'print', 'series', 'work'],
     target: 'entry',
     kind: 'structured'

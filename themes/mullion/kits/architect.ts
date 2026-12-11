@@ -199,7 +199,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
               place: 'A meadow site (fictional)',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept study, unbuilt'], ['Type', 'New house'], ['Site', 'A sloping meadow'], ['Materials', 'Larch cladding, timber frame, zinc roof'], ['Area', 'About 180 square metres'], ['Role', 'Architect, concept design: Fieldline']]),
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'New house'], ['Site', 'A sloping meadow'], ['Materials', 'Larch cladding, timber frame, zinc roof'], ['Area', 'About 180 square metres'], ['Role', 'Architect, concept design: Fieldline']]),
               pictures: shots([
                 ['ar-long-1', 'The house from the meadow at dusk.'],
                 ['ar-long-2', 'The main room, looking out across the meadow.']
@@ -218,7 +218,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
               place: 'A brick terrace (fictional)',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept study, unbuilt'], ['Type', 'Extension'], ['Materials', 'Brick, lime plaster, steel-framed glazing'], ['Area', 'About 28 square metres'], ['Role', 'Architect, concept design: Fieldline']]),
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'Extension'], ['Materials', 'Brick, lime plaster, steel-framed glazing'], ['Area', 'About 28 square metres'], ['Role', 'Architect, concept design: Fieldline']]),
               pictures: shots([
                 ['ar-court-1', 'The extension from the garden.'],
                 ['ar-court-2', 'Inside the courtyard room.'],
@@ -238,7 +238,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
               place: 'A hillside (fictional)',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept study, unbuilt'], ['Type', 'New house'], ['Site', 'A steep south-facing slope'], ['Materials', 'Board-formed concrete, timber, planted roofs'], ['Role', 'Architect, concept design: Fieldline']]),
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'New house'], ['Site', 'A steep south-facing slope'], ['Materials', 'Board-formed concrete, timber, planted roofs'], ['Role', 'Architect, concept design: Fieldline']]),
               pictures: shots([
                 ['ar-terrace-1', 'The house stepping down the slope.'],
                 ['ar-terrace-2', 'The main stair and terrace, late afternoon.']
@@ -257,7 +257,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
               place: 'A street corner (fictional)',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept study, unbuilt'], ['Type', 'Shopfront and interior'], ['Materials', 'Oak, lime plaster, brass'], ['Role', 'Architect, concept design: Fieldline']]),
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'Shopfront and interior'], ['Materials', 'Oak, lime plaster, brass'], ['Role', 'Architect, concept design: Fieldline']]),
               pictures: shots([
                 ['ar-corner-1', 'The corner shopfront at dusk.'],
                 ['ar-corner-2', 'The counter and shelves.']
@@ -276,7 +276,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
               place: 'A workshop yard (fictional)',
               year: '2026',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept study, unbuilt'], ['Type', 'Studio building'], ['Materials', 'Timber frame, plywood lining, zinc roof'], ['Role', 'Architect, concept design: Fieldline']]),
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'Studio building'], ['Materials', 'Timber frame, plywood lining, zinc roof'], ['Role', 'Architect, concept design: Fieldline']]),
               pictures: shots([
                 ['ar-studio-1', 'The studio above the yard.'],
                 ['ar-studio-2', 'The long worktable under the rooflight.']
@@ -295,7 +295,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
               place: 'A village orchard (fictional)',
               year: '2025',
               status: CONCEPT,
-              facts: facts([['Status', 'Concept study, unbuilt'], ['Type', 'Community pavilion'], ['Materials', 'Oak frame, timber roof, gravel floor'], ['Role', 'Architect, concept design: Fieldline']]),
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2025'], ['Type', 'Community pavilion'], ['Materials', 'Oak frame, timber roof, gravel floor'], ['Role', 'Architect, concept design: Fieldline']]),
               pictures: shots([
                 ['ar-orchard-1', 'The pavilion in the orchard, evening.'],
                 ['ar-orchard-2', 'A pegged joint at the top of a column.']

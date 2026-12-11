@@ -572,6 +572,19 @@
 					"label": "Text only"
 				}
 			}
+		},
+		"phone": {
+			"label": "On a phone",
+			"prop": "variant_phone",
+			"default": "stacked",
+			"options": {
+				"stacked": {
+					"label": "Pictures stacked"
+				},
+				"rows": {
+					"label": "Compact rows"
+				}
+			}
 		}
 	}
 }

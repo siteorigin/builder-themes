@@ -336,6 +336,9 @@
 				},
 				"grid": {
 					"label": "Grid of pairs"
+				},
+				"compact": {
+					"label": "Compact rows"
 				}
 			}
 		}

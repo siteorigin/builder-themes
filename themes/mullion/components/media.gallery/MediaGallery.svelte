@@ -2,12 +2,16 @@
 	/**
 	 * Gallery: the pictures of one body of work, each followed by its caption (never shown on hover alone).
 	 *
-	 * Layout is the way they are hung: a plain grid, a sequence (the first picture on a row of its own at its own
-	 * proportions, the rest in pairs, each caption directly under its picture) or staggered (large and small pictures placed asymmetrically on twelve columns). Fit is how a
-	 * picture sits in its slot: cropped to a fixed ratio, or contained so artwork and plans show whole on a quiet
-	 * ground (in a sequence, at their own proportions). Every picture keeps its ratio, so nothing moves as files load.
-	 *
-	 * What a click does is the runtime Action's: open the picture in the page's image viewer (a native dialog with a
+	 * Layout is the way they are hung: a plain grid, a sequence, or staggered (large and small pictures placed
+ * asymmetrically on twelve columns). A sequence hangs them like a book's spreads, never cropped: a landscape opener as a
+ * plate across the row, then the rest in pairs set to one height, each picture as wide as its own proportions make it,
+ * so no row ends with a hole; an upright opener pairs with the picture after it, and a picture with no partner, or one
+ * too unlike its neighbour to share a height, becomes a plate. Fit is how a picture sits in the grid and staggered
+ * layouts' fixed slots: cropped to the slot, or contained so artwork and plans show whole on a quiet ground; in a
+ * sequence, a contained upright plate stands in the middle of its row, as a work hangs in its bay.
+ * Every picture keeps its ratio, so nothing moves as files load.
+ *
+ * What a click does is the runtime Action's: open the picture in the page's image viewer (a native dialog with a
 	 * labelled Close button, arrow keys through the gallery, focus back on the picture that opened it), follow the
 	 * picture's link, or nothing. With the Settle in entrance each picture comes in the first time it scrolls into
 	 * view, the ones that arrive together one after another.
@@ -42,6 +46,36 @@
 	// Its width over its height, so a picture held to the screen's height is sized from the full file, not from the
 	// smaller copy a lightbox picture shows in the page.
 	const ratio = (image) => (Number(image?.width) > 0 && Number(image?.height) > 0 ? Number(image.width) / Number(image.height) : undefined);
+	// A sequence's rows: each picture's place (a plate across the row, or one of a pair) and, in a pair, its share of
+	// the row. A pair shares one height, so each picture's share is its ratio over the pair's, and neither is cropped.
+	// Two pictures pair only while each keeps at least 28% of the row (a portrait beside a panorama would shrink to a
+	// sliver): otherwise the first becomes a plate and the second tries the next.
+	const rows = $derived.by(() => {
+		const list = Array.isArray(images) ? images : [];
+		const out = new Map();
+		const own = (item) => ratio(item?.image) ?? 3 / 2;
+		const shareOf = (a, b) => own(a) / (own(a) + own(b));
+		const pairs = (a, b) => !!b && shareOf(a, b) >= 0.28 && shareOf(a, b) <= 0.72;
+		let i = 0;
+		// A landscape opener is a plate; an upright one pairs with the picture after it.
+		if (list.length && !(tall(list[0].image) && pairs(list[0], list[1]))) {
+			out.set(list[0].id, { pair: false });
+			i = 1;
+		}
+		while (i < list.length) {
+			if (i + 1 < list.length && pairs(list[i], list[i + 1])) {
+				const share = shareOf(list[i], list[i + 1]);
+				out.set(list[i].id, { pair: true, share });
+				out.set(list[i + 1].id, { pair: true, share: 1 - share });
+				i += 2;
+			} else {
+				out.set(list[i].id, { pair: false });
+				i += 1;
+			}
+		}
+		return out;
+	});
+	const sequence = $derived(variant_layout === 'sequence');
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	// With a title and a lead, the lead takes the second half of the row; alone it starts the row.
 	const split = $derived((has(eyebrow) || has(heading)) && has(lead));
@@ -80,8 +114,13 @@
 		{#if has(images)}
 			<ul class={['gallery__grid', so_o?.grid]}>
 				{#each images as item (item.id)}
-					<!-- A picture taller than it is wide is marked, so a sequence can pair it rather than give it a row alone. -->
-					<li class={['gallery__item', tall(item.image) && 'gallery__item--tall']} style:--gallery-own={ratio(item.image)}>
+					{@const row = sequence ? rows.get(item.id) : undefined}
+					<!-- In a sequence each picture is a plate or one of a pair; a pair's share of the row and shown ratio ride along. -->
+					<li
+						class={['gallery__item', tall(item.image) && 'gallery__item--tall', row && (row.pair ? 'gallery__item--pair' : 'gallery__item--plate')]}
+						style:--gallery-own={ratio(item.image)}
+						style:--gallery-share={row?.pair ? row.share : undefined}
+					>
 						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
 								<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
@@ -189,7 +228,7 @@
 	.gallery__figure {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-xs);
+		gap: var(--so-space-sm);
 		min-width: 0;
 	}
 
@@ -204,30 +243,32 @@
 		object-fit: contain;
 		background: var(--so-color-surface-alt);
 	}
-	/* In a sequence a picture on a row of its own (the opening one, or a last one left without a partner), and every
-	   whole work, shows at its own proportions with no painted slot around it. A landscape fills its row edge to edge,
-	   on the grid; an upright picture or a whole work is held to the screen's height and as wide as that makes it, so
-	   a tall print is not pillarboxed into a landscape frame. Only pictures in pairs after a cropped opening share
-	   one ratio. */
-	:where(.gallery--layout-sequence .gallery__item:first-child, .gallery--layout-sequence:not(:has(.gallery__item--tall:first-child:not(:last-child))) .gallery__item:nth-child(even):last-child, .gallery--layout-sequence:has(.gallery__item--tall:first-child:not(:last-child)) .gallery__item:nth-child(odd):last-child:not(:first-child), .gallery--layout-sequence.gallery--fit-contain .gallery__item) :global(.gallery__image) {
-		aspect-ratio: auto;
+	/* In a sequence nothing is cropped to a house ratio. A plate shows at its own proportions: a landscape fills its row
+	   edge to edge, an upright picture is held to the screen's height and as wide as that makes it, so a tall print is
+	   not pillarboxed into a landscape frame. A picture in a pair shows at its own ratio too, so a pair shares one height. */
+	:where(.gallery--layout-sequence .gallery__item--plate, .gallery--layout-sequence .gallery__item--pair) :global(.gallery__image) {
+		aspect-ratio: var(--gallery-own, auto);
 		width: 100%;
 		height: auto;
-		background: none;
 	}
-	:where(.gallery--layout-sequence .gallery__item--tall:first-child, .gallery--layout-sequence:not(:has(.gallery__item--tall:first-child:not(:last-child))) .gallery__item--tall:nth-child(even):last-child, .gallery--layout-sequence:has(.gallery__item--tall:first-child:not(:last-child)) .gallery__item--tall:nth-child(odd):last-child:not(:first-child), .gallery--layout-sequence.gallery--fit-contain .gallery__item--tall) :global(.gallery__image) {
-		aspect-ratio: var(--gallery-own, auto);
+	:where(.gallery--layout-sequence .gallery__item--plate.gallery__item--tall) :global(.gallery__image) {
 		width: min(100%, calc(min(80vh, 52rem) * var(--gallery-own, 1)));
 		max-height: min(80vh, 52rem);
 	}
-	:where(.gallery--layout-sequence .gallery__item--tall:first-child, .gallery--layout-sequence:not(:has(.gallery__item--tall:first-child:not(:last-child))) .gallery__item--tall:nth-child(even):last-child, .gallery--layout-sequence:has(.gallery__item--tall:first-child:not(:last-child)) .gallery__item--tall:nth-child(odd):last-child:not(:first-child), .gallery--layout-sequence.gallery--fit-contain .gallery__item--tall) .gallery__figure {
+	:where(.gallery--layout-sequence .gallery__item--plate.gallery__item--tall) .gallery__figure {
 		align-items: start;
 	}
+	:where(.gallery--layout-sequence.gallery--fit-contain .gallery__item--plate.gallery__item--tall) .gallery__figure {
+		align-items: center;
+	}
 	/* The link or button around such a picture is as wide as the picture, so its badge sits on the picture's corner. */
-	:where(.gallery--layout-sequence .gallery__item--tall:first-child, .gallery--layout-sequence:not(:has(.gallery__item--tall:first-child:not(:last-child))) .gallery__item--tall:nth-child(even):last-child, .gallery--layout-sequence:has(.gallery__item--tall:first-child:not(:last-child)) .gallery__item--tall:nth-child(odd):last-child:not(:first-child), .gallery--layout-sequence.gallery--fit-contain .gallery__item--tall) > :global(.so-action--image) {
+	:where(.gallery--layout-sequence .gallery__item--plate.gallery__item--tall) > :global(.so-action--image) {
 		display: block;
 		width: fit-content;
 		max-width: 100%;
+	}
+	:where(.gallery--layout-sequence.gallery--fit-contain .gallery__item--plate.gallery__item--tall) > :global(.so-action--image) {
+		margin-inline: auto;
 	}
 	:where(.gallery--fit-contain.gallery--tone-muted .gallery__figure) :global(.gallery__image) {
 		background: var(--so-color-background);
@@ -284,10 +325,6 @@
 			grid-column: 8 / -1;
 			justify-self: stretch;
 		}
-		/* Sequence on a tablet: the picture, then its caption beneath. */
-		:where(.gallery--layout-sequence) .gallery__item {
-			grid-column: 1 / -1;
-		}
 	}
 
 	@media (min-width: 1024px) {
@@ -335,36 +372,20 @@
 			--gallery-ratio: 3 / 2;
 			grid-column: 7 / span 6;
 		}
+	}
 
-		/* Sequence: the first picture on a row of its own, then the rest in pairs, each caption directly under its
-		   picture. A last picture left without a partner takes the whole row too, so no row ends half empty. */
+	/* Sequence from tablet up: plates across the row, pairs side by side at one height, each as wide as its share. */
+	@media (min-width: 768px) {
 		:where(.gallery--layout-sequence) .gallery__grid {
+			display: flex;
+			flex-wrap: wrap;
 			align-items: start;
 		}
 		:where(.gallery--layout-sequence) .gallery__item {
-			grid-column: span 6;
+			flex: 0 0 100%;
 		}
-		:where(.gallery--layout-sequence) .gallery__item:where(:first-child, :nth-child(even):last-child) {
-			grid-column: 1 / -1;
-		}
-		/* An upright opening picture takes five columns and the next picture the other seven, at the top, so a
-		   portrait never leaves half a row empty beside it; the pairs after it shift by one. */
-		:where(.gallery--layout-sequence) .gallery__item:where(.gallery__item--tall:first-child:not(:last-child)) {
-			grid-column: span 5;
-		}
-		/* Paired, the upright opener fills its five columns: the pair reads as one spread, a gutter apart. */
-		:where(.gallery--layout-sequence .gallery__item--tall:first-child:not(:last-child)) :global(.gallery__image) {
-			width: 100%;
-			max-height: none;
-		}
-		:where(.gallery--layout-sequence:has(.gallery__item--tall:first-child:not(:last-child))) .gallery__item:where(:nth-child(even):last-child) {
-			grid-column: span 6;
-		}
-		:where(.gallery--layout-sequence:has(.gallery__item--tall:first-child:not(:last-child))) .gallery__item:where(:nth-child(2)) {
-			grid-column: span 7;
-		}
-		:where(.gallery--layout-sequence:has(.gallery__item--tall:first-child:not(:last-child))) .gallery__item:where(:nth-child(odd):last-child:not(:first-child)) {
-			grid-column: 1 / -1;
+		:where(.gallery--layout-sequence) .gallery__item:where(.gallery__item--pair) {
+			flex-basis: calc((100% - var(--so-grid-gutter)) * var(--gallery-share, 0.5));
 		}
 	}
 </style>

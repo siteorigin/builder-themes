@@ -3,7 +3,7 @@
 	 * Page introduction, Mullion's title block: the title in the first columns of the grid and its description in the
 	 * last five, the two sitting over one closing hairline like a drawing's title block, with the breadcrumb above them
 	 * as small muted text. With Breadcrumbs on, the trail runs from Home to the page, the page itself unlinked.
-	 * Stacked on a phone, title first.
+	 * Stacked, title first, on a phone or in a column narrower than about 42rem (a split's, beside a project's facts).
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -73,8 +73,8 @@
 		--intro-muted: var(--so-color-muted);
 		/* Compact: a title block, not a hero. The closing hairline sits inside the container, so the section's own
 		   bottom padding is the room under it. */
-		padding-block: var(--so-space-3xl) var(--so-space-2xl);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-3xl)) var(--nested-band, var(--so-space-2xl));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
@@ -88,13 +88,15 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The title block answers to the width it is given, not the screen's: in a column of a split it stays one stack. */
 	.intro__inner {
+		container: intro / inline-size;
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
 
-	/* The Copy part: a column on a phone, title first; from tablet up the site's twelve columns, the title across the
+	/* The Copy part: a column on a phone (or in a narrow column), title first; from 42rem wide the site's twelve columns, the title across the
 	   first seven and the description across the last five, level with the title's last line. The hairline closes it. */
 	.intro__content {
 		display: flex;
@@ -185,7 +187,7 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	@media (min-width: 768px) {
+	@container intro (min-width: 42rem) {
 		.intro__content {
 			--intro-columns: max(2, var(--so-grid-columns));
 			--intro-span: round(max(1, min(var(--intro-columns) - 1, var(--intro-columns) * 7 / 12)), 1);

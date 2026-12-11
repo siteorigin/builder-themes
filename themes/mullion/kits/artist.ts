@@ -251,7 +251,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
               facts: tombstone('Gouache and linocut on paper', '60 × 25 cm', '2026', 'Enquiry only'),
               pictures: shots([['ac-tide-2', 'Strata, 2026.']])
             },
-            body: 'A tall, narrow piece, made to hang in a hall or beside a door. It is not offered for sale as it stands; ask about a commission in the same vein.'
+            body: 'A tall, narrow piece, made to hang in a hall or beside a door. Ask about it, or about a commission in the same vein.'
           },
           {
             title: 'Long Shore',
