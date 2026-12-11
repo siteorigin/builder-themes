@@ -429,6 +429,27 @@ ${ALL_PANELS()}
 /* Japanese prose, like its headings, breaks between phrases where the browser can find them. */
 :lang(ja) .so-rich :is(p, li, blockquote) { word-break: auto-phrase; }
 
+/* An entry's own text (the Builder's so-article-body, styled again by each entry route: hence body as the context).
+   Octavo's entry layouts set the measure on the whole column (collections/parts.ts MEASURE), so every block fills it
+   and the headline, cover, text and colophon share both edges. The text opens straight under the cover or the facts,
+   its section headings take room above and sit close to what they introduce, and its last paragraph ends on a small
+   square end mark in the text's own ink, the publication's sign that the piece is over. */
+body .so-rich.so-article-body > :is(p, h2, h3, h4, blockquote, ul, ol) { max-inline-size: none; }
+body .so-rich.so-article-body > :first-child { margin-top: 0; }
+body .so-rich.so-article-body > * + h2 { margin-top: 1.4em; }
+body .so-rich.so-article-body > * + :is(h3, h4) { margin-top: 1.5em; }
+body .so-rich.so-article-body > :is(h2, h3, h4) + * { margin-top: 0.55em; }
+body .so-rich.so-article-body > blockquote { margin-block: 1.6em; padding-inline-start: 1em; border-inline-start: 2px solid var(--so-surface-ink, var(--so-color-text)); font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
+body .so-rich.so-article-body > blockquote + * { margin-top: 0; }
+body .so-rich.so-article-body > :is(p, blockquote):last-child::after,
+body .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child::after { content: ''; display: inline-block; inline-size: 0.5em; block-size: 0.5em; margin-inline-start: 0.4em; background: currentColor; vertical-align: 0.02em; }
+body .so-rich.so-article-body .so-rich__table th { font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); font-weight: 650; line-height: 1.35; vertical-align: bottom; }
+body .so-rich.so-article-body .so-rich__table :is(th, td):first-child { padding-inline-start: 0; }
+@media (min-width: 48rem) { body .so-rich.so-article-body .so-rich__table td:first-child { white-space: nowrap; } }
+/* The entry's people and topics, in the header's credit and the colophon under the text, are links on their own
+   rather than words in a sentence: each takes a full fingertip, its words centred in it. */
+body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; }
+
 /* A row of tabs that look like links (from PageSugar's content tabs, with the Tabbed showcase). Each tab is padded by
    the small space on both sides, and a 2px bar spans its label at its foot, where a component sets the row's hairline.
    The tab chosen takes the ground's ink (whatever quieter tone its component rests it in) and its bar in the brand

@@ -5,40 +5,58 @@
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
-import { column, entryHeader, figure, metaLine, neighbours, reading, related, wide } from './parts';
+import { editionSignup, entryHeader, figure, measure, metaLine, neighbours, reading, related, wide } from './parts';
 
-export const ARTICLE_LAYOUT = collectionLayout(
-  {
-    id: 'article',
-    name: 'Article',
-    description: 'A ruled header with the topic, headline, deck, byline, date and reading time, an optional cover, the text in one reading column, topic links, more stories and previous and next links.',
-    tags: ['article', 'essay', 'blog', 'magazine', 'news', 'journal', 'story'],
-    target: 'entry',
-    kind: 'editorial'
-  },
-  (b) => [
-    b.el('article', 'article', { name: 'Article' }, [
-      entryHeader(b, {
-        kicker: 'categories',
-        meta: [
-          { id: 'author', field: 'author', name: 'Author' },
-          { id: 'date', field: 'publishedAt', name: 'Date', datetime: true },
-          { id: 'reading-time', field: 'readingTime', name: 'Reading time' }
-        ]
-      }),
-      figure(b),
-      reading(b, 'More by'),
-      neighbours(b),
+/**
+ * The article, in two forms that differ only in what the colophon calls the entry's tags: plain tags ("Tagged"), or
+ * a publication's contributors ("More by"), where the collection's tags are the people who write for it.
+ */
+function article(id: string, name: string, tagLabel: string, about: string, tags: string[]) {
+  return collectionLayout(
+    {
+      id,
+      name,
+      description: `A header with the topic, headline, deck and a ruled line of byline, date and reading time, an optional cover on the same measure, the text ending on an end mark, a colophon with ${about} and the topic, previous and next, and more stories that repeat neither.`,
+      tags,
+      target: 'entry',
+      kind: 'editorial'
+    },
+    (b) => [
+      b.el('article', 'article', { name: 'Article' }, [
+        entryHeader(b, {
+          kicker: 'categories',
+          meta: [
+            { id: 'author', field: 'authors.links', name: 'Author', rich: true },
+            [
+              { id: 'date', field: 'publishedAt', name: 'Date', datetime: true },
+              { id: 'reading-time', field: 'readingTime', name: 'Reading time' }
+            ]
+          ]
+        }),
+        figure(b),
+        reading(b, { tags: tagLabel, topics: true }),
+        neighbours(b)
+      ]),
       related(b, 'More stories')
-    ])
-  ]
+    ]
+  );
+}
+
+export const ARTICLE_LAYOUT = article('article', 'Article', 'Tagged', 'the tags', ['article', 'essay', 'blog', 'magazine', 'news', 'journal', 'story']);
+
+export const CONTRIBUTED_ARTICLE_LAYOUT = article(
+  'contributed-article',
+  'Article with contributors',
+  'More by',
+  'links to more by each contributor (the collection\'s tags)',
+  ['article', 'magazine', 'publication', 'contributors', 'story']
 );
 
 export const EPISODE_LAYOUT = collectionLayout(
   {
     id: 'episode',
     name: 'Episode',
-    description: 'A header with the episode artwork as a small square beside the topic, title, summary, date and length, then the show notes and transcript in one reading column, the guests as links, and more episodes.',
+    description: 'A header with the topic, title and summary, then the episode artwork as a small square beside the date, length, number and guests, the show notes and transcript in one reading column, the topic links, previous and next, and more episodes.',
     tags: ['podcast', 'episode', 'show notes', 'transcript', 'audio'],
     target: 'entry',
     kind: 'editorial'
@@ -52,12 +70,13 @@ export const EPISODE_LAYOUT = collectionLayout(
           { id: 'length', field: 'field.length', name: 'Length' },
           { id: 'number', field: 'field.number', name: 'Episode number' }
         ],
-        figure: { field: 'featuredImage', shape: 'square' }
+        sleeve: 'featuredImage',
+        credit: { label: 'With', field: 'tags.links' }
       }),
-      reading(b, 'With'),
-      neighbours(b),
-      related(b, 'More episodes', 'rows', 3, false)
-    ])
+      reading(b, { topics: true }),
+      neighbours(b)
+    ]),
+    related(b, 'More episodes', 'rows', 3, false)
   ]
 );
 
@@ -65,7 +84,7 @@ export const EDITION_LAYOUT = collectionLayout(
   {
     id: 'edition',
     name: 'Edition',
-    description: 'A newsletter edition as a page: the issue number, title, summary and date, then the full text in one reading column, topics and more editions.',
+    description: 'A newsletter edition as a page: the issue number, title, summary, writer and date, the full text in one reading column, its topics, then the signup the sample has earned, previous and next, and more editions.',
     tags: ['newsletter', 'edition', 'issue', 'archive'],
     target: 'entry',
     kind: 'editorial'
@@ -75,15 +94,19 @@ export const EDITION_LAYOUT = collectionLayout(
       entryHeader(b, {
         kicker: 'field.issue',
         meta: [
-          { id: 'author', field: 'author', name: 'Writer' },
-          { id: 'date', field: 'publishedAt', name: 'Date', datetime: true },
-          { id: 'reading-time', field: 'readingTime', name: 'Reading time' }
+          { id: 'topic', field: 'categories', name: 'Topic' },
+          { id: 'author', field: 'authors.links', name: 'Writer', rich: true },
+          [
+            { id: 'date', field: 'publishedAt', name: 'Date', datetime: true },
+            { id: 'reading-time', field: 'readingTime', name: 'Reading time' }
+          ]
         ]
       }),
-      reading(b, 'Topics'),
-      neighbours(b),
-      related(b, 'More editions', 'ledger', 3, false)
-    ])
+      reading(b, { topics: true }),
+      editionSignup(b),
+      neighbours(b)
+    ]),
+    related(b, 'More editions', 'ledger', 3, false)
   ]
 );
 
@@ -144,7 +167,7 @@ export const EVENT_LAYOUT = collectionLayout(
       }),
       reading(b),
       b.el('event-link', 'div', { name: 'Link', collapseEmpty: true, styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-        b.el('event-link-column', 'div', { name: 'Column', collapseEmpty: true, styles: { base: column() } }, [
+        b.el('event-link-column', 'div', { name: 'Column', collapseEmpty: true, styles: { base: measure() } }, [
           b.link('details', { $entry: 'field.link' }, 'Event details', 'primary', { name: 'Event details', when: { $entry: 'field.link' }, styles: { customCss: 'align-self: flex-start' } })
         ])
       ]),
@@ -165,7 +188,7 @@ export const PERSON_LAYOUT = collectionLayout(
   (b) => [
     b.el('person', 'article', { name: 'Contributor' }, [
       b.el('person-band', 'header', { name: 'Header', styles: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.lg'), paddingInline: tok('container.gutter') } } }, [
-        b.el('person-grid', 'div', { name: 'Portrait and name', styles: { base: column({ layout: 'row', wrap: true, gap: tok('space.lg'), align: 'center' }) } }, [
+        b.el('person-grid', 'div', { name: 'Portrait and name', styles: { base: measure({ layout: 'row', wrap: true, gap: tok('space.lg'), align: 'center' }) } }, [
           b.image('portrait', { $entry: 'featuredImage' }, { name: 'Portrait', when: { $entry: 'featuredImage' }, styles: { width: '160px', aspectRatio: '1 / 1', customCss: 'max-width: 100%; flex: 0 0 auto' } }),
           b.el('person-text', 'div', { name: 'Name and role', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'flex: 1 1 14rem; min-width: 0' } } }, [
             b.text('role', 'p', { $entry: 'field.role' }, { name: 'Role', when: { $entry: 'field.role' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),

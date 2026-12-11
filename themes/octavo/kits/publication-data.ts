@@ -23,7 +23,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         tags: { label: 'Contributors', terms: { 'nell-okafor': { label: 'Nell Okafor' }, 'tomas-reyes': { label: 'Tomas Reyes' }, 'dara-quill': { label: 'Dara Quill' } } }
       }
     },
-    entryLayout: 'article',
+    entryLayout: 'contributed-article',
     inMenu: true,
     entries: [
       {

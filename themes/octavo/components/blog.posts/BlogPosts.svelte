@@ -27,6 +27,10 @@
 		tag = '',
 		count = 6,
 		skip = 0,
+		limit = 0,
+		leaveOut = undefined,
+		leaveOutAlso = undefined,
+		hideWhenEmpty = false,
 		columns = '3',
 		showExcerpt = true,
 		showDate = true,
@@ -47,8 +51,18 @@
 	} = $props();
 
 	const uid = $props.id();
-	// `skip` leaves out the newest entries, for a list placed under a section that already features them.
-	const entries = $derived(items.filter((item) => has(item.pageLink) && has(item.title)).slice(Math.max(0, Math.floor(Number(skip) || 0))));
+	// `skip` leaves out the newest entries, for a list placed under a section that already features them; `leaveOut`
+	// and `leaveOutAlso` leave out entries the page already links to (an entry page's previous and next), and `limit`
+	// keeps the most shown after them, so a list can ask for a few more than it shows and still show that many.
+	const hrefOf = (link) => (link && typeof link === 'object' && typeof link.href === 'string' ? link.href : '');
+	const leftOut = $derived(new Set([hrefOf(leaveOut), hrefOf(leaveOutAlso)].filter(Boolean)));
+	const entries = $derived.by(() => {
+		const kept = items
+			.filter((item) => has(item.pageLink) && has(item.title) && !leftOut.has(hrefOf(item.pageLink)))
+			.slice(Math.max(0, Math.floor(Number(skip) || 0)));
+		const most = Math.floor(Number(limit) || 0);
+		return most > 0 ? kept.slice(0, most) : kept;
+	});
 	/**
 	 * Each story's headline sits one level below the section's heading (Heading 6 at most), so the outline skips none;
 	 * with no heading shown, the stories' headlines take the heading's own level.
@@ -123,6 +137,9 @@
 	</article>
 {/snippet}
 
+<!-- A list that asks to be hidden while empty (more from a collection with nothing more in it, or every entry already
+     linked from the page) is left out whole; otherwise it keeps its heading and empty state. -->
+{#if entries.length > 0 || !hideWhenEmpty}
 <section
 	class={[
 		'posts',
@@ -179,6 +196,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/*

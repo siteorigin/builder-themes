@@ -343,6 +343,7 @@
 			data-field={i}
 			data-draft-field={field.id ?? i}
 			required={field.required}
+			disabled={!connected}
 			readonly={status === 'sending'}
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={problems[i] ? uid + '-' + i + '-error' : undefined}
@@ -358,7 +359,7 @@
 			data-field={i}
 			data-draft-field={field.id ?? i}
 			required={field.required}
-			disabled={status === 'sending'}
+			disabled={status === 'sending' || !connected}
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={problems[i] ? uid + '-' + i + '-error' : undefined}
 			oninput={(event) => edited(i, event)}
@@ -378,7 +379,7 @@
 			data-field={i}
 			accept={String(field.accept ?? '').trim() || undefined}
 			required={field.required}
-			disabled={status === 'sending'}
+			disabled={status === 'sending' || !connected}
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={describedBy(field, i)}
 			oninput={(event) => edited(i, event)}
@@ -393,6 +394,7 @@
 			data-field={i}
 			data-draft-field={field.id ?? i}
 			required={field.required}
+			disabled={!connected}
 			readonly={status === 'sending'}
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={problems[i] ? uid + '-' + i + '-error' : undefined}
@@ -436,6 +438,7 @@
 			data-netlify={provider === 'netlify' ? 'true' : undefined}
 			netlify-honeypot={provider === 'netlify' ? honeypot : undefined}
 			aria-labelledby={has(heading) ? uid + '-heading' : undefined}
+			aria-describedby={ready ? undefined : uid + '-status'}
 			aria-busy={status === 'sending'}
 			novalidate={live || undefined}
 			data-keep-draft
@@ -450,7 +453,7 @@
 					<!-- Radio buttons are a radio group, so it can say its answer is missing; a group of checkboxes is a group by
 					     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
 					     group is required: a required checkbox would have to be ticked itself. -->
-					<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
+					<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending' || !connected}>
 						<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
 						{#each choicesOf(field) as choice, j (choice.key)}
 							<label class="so-form__option">
@@ -486,7 +489,7 @@
 								data-field={i}
 								data-draft-field={field.id ?? i}
 								required={field.required}
-								disabled={status === 'sending'}
+								disabled={status === 'sending' || !connected}
 								aria-invalid={problems[i] ? 'true' : undefined}
 								aria-describedby={problems[i] ? uid + '-' + i + '-error' : undefined}
 								oninput={(event) => edited(i, event)}
@@ -523,9 +526,10 @@
 			{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
 		</form>
 		<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
-		     yet or how sending goes, and an error. Empty, they show nothing. -->
+		     yet or how sending goes, and an error. Empty, they show nothing. A form that cannot send names the first as its
+		     description, so the reason is read on reaching the form, though it comes after it. -->
 		<div class="so-form__messages">
-			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
+			<p class={['so-form__status', `so-form__status--${noticeKind}`]} id={uid + '-status'} role="status">{notice}</p>
 			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
 		</div>
 	</div>
