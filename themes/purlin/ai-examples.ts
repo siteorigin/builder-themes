@@ -142,16 +142,21 @@ export const PURLIN_EXAMPLES: AiExample[] = [
     variants: { emphasis: 'lead' }
   },
   {
-    id: 'block-facts-area',
-    componentId: 'block.facts',
-    keywords: ['facts', 'service area', 'areas', 'suburbs', 'coverage', 'hours', 'at a glance'],
-    description: 'A short list of practical facts: where the business works, its hours and how to ask',
+    id: 'contact-areas-board',
+    componentId: 'contact.areas',
+    keywords: ['service area', 'areas', 'suburbs', 'coverage', 'where we work', 'towns', 'hours'],
+    description: 'The places the business works, as a ruled list with the base marked, beside the phone and hours',
     props: {
-      heading: 'At a glance',
-      items: [
-        { label: 'Service area', value: 'The town centre and the north side' },
-        { label: 'Hours', value: 'Monday to Friday, 8:00 to 17:00' },
-        { label: 'Quotes', value: 'Written, before the work starts' }
+      eyebrow: 'Where we work',
+      heading: 'The areas we cover',
+      lead: 'Just outside them? Call and we will check.',
+      areas: [
+        { name: 'Town centre', base: true, note: 'Where we are based.' },
+        { name: 'North side', note: 'The streets north of the river.' }
+      ],
+      facts: [
+        { icon: 'phone', label: 'Phone', value: '(555) 010-0100', link: 'tel:5550100100' },
+        { icon: 'clock', label: 'Hours', value: 'Monday to Friday, 8:00 to 17:00' }
       ]
     }
   },
@@ -165,9 +170,9 @@ export const PURLIN_EXAMPLES: AiExample[] = [
       heading: 'Grooming packages',
       lead: 'Prices depend on size and coat. The owner fills these in.',
       items: [
-        { category: 'Wash and tidy', name: 'Small dog', price: '', description: 'Bath, dry, brush and a neat tidy.', tags: [] },
-        { category: 'Wash and tidy', name: 'Medium dog', price: '', description: 'Bath, dry, brush and a neat tidy.', tags: [] },
-        { category: 'Full groom', name: 'Large dog', price: '', description: 'Bath, dry, brush, trim and nails.', tags: [] }
+        { category: 'Wash and tidy', name: 'Small dog', price: '', description: 'Bath, dry, brush and a neat tidy.', tags: '' },
+        { category: 'Wash and tidy', name: 'Medium dog', price: '', description: 'Bath, dry, brush and a neat tidy.', tags: '' },
+        { category: 'Full groom', name: 'Large dog', price: '', description: 'Bath, dry, brush, trim and nails.', tags: '' }
       ]
     }
   },
@@ -177,12 +182,5 @@ export const PURLIN_EXAMPLES: AiExample[] = [
     keywords: ['cta', 'call to action', 'quote', 'contact', 'get in touch', 'closing', 'footer'],
     description: 'A closing banner asking for the next step',
     props: { eyebrow: 'Next step', heading: 'Tell us about the job', lead: 'Send a few details or call. We will come back with a clear quote.', primaryLabel: 'Request a quote', primaryLink: '/contact/', secondaryLabel: 'Call us', secondaryLink: 'tel:5550100100' }
-  },
-  {
-    id: 'block-callout-note',
-    componentId: 'block.callout',
-    keywords: ['callout', 'notice', 'note', 'important', 'closing', 'holiday', 'warning'],
-    description: 'A short note to stand out from the page, such as a change to opening hours',
-    props: { eyebrow: 'Please note', heading: 'Changed opening hours', text: 'This week we open at 9:00. The enquiry form is always available.', actionLabel: 'Contact us', actionLink: '/contact/' }
   }
 ];

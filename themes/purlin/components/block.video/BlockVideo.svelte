@@ -72,4 +72,9 @@
 		text-wrap: pretty;
 	}
 	:where(.video-block--tone-inverse) .video-block__caption { border-block-start-color: color-mix(in srgb, currentColor 22%, transparent); color: color-mix(in srgb, currentColor 78%, transparent); }
+	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
+	   placement's own layout would otherwise bring the box back. */
+	:global(:where(html:not([data-so-editing]))) .video-block--empty {
+		display: none !important;
+	}
 </style>

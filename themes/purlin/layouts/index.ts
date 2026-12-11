@@ -21,7 +21,7 @@ export const PURLIN_LAYOUTS: PageLayout[] = [
 
   pageLayout({ id: 'about', name: 'About', description: 'Who is behind the business, how it works and where it works, with the people and a way to get in touch.', category: 'about', tags: ['about', 'team', 'company', 'who we are', 'local'] }, (b) => [
     b.place('intro.page', { eyebrow: 'About', heading: '{pageTitle}', lead: 'Who you will deal with, how we work and the area we cover.' }),
-    b.place('content.media', { eyebrow: 'How we work', heading: 'A local business, run plainly', points: [{ text: 'You deal with the people who do the work.' }, { text: 'We explain the job and the cost before we start.' }, { text: 'We tidy up when we are done.' }] }),
+    b.place('content.media', { eyebrow: 'How we work', heading: 'A local business, run plainly', body: ['A short paragraph about who runs the business, where it is based and the kind of work it takes on.'], points: [{ text: 'You deal with the people who do the work.' }, { text: 'We explain the job and the cost before we start.' }, { text: 'We tidy up when we are done.' }] }),
     b.place('team.grid', { eyebrow: 'The people', heading: 'Who you will meet', lead: '' }, { variant: { tone: 'muted' } }),
     b.place('cta.banner', { primaryLabel: 'Get in touch', primaryLink: pageLink('contact') })
   ]),
@@ -51,13 +51,28 @@ export const PURLIN_LAYOUTS: PageLayout[] = [
 
   pageLayout({ id: 'pricing', name: 'Pricing', description: 'Packages or a price list the owner supplies, what each includes, and a note on what changes a price.', category: 'pricing', tags: ['pricing', 'prices', 'packages', 'rates', 'quote'] }, (b) => [
     b.place('intro.page', { eyebrow: 'Prices', heading: '{pageTitle}', lead: 'What a job costs, what is included and what can change it.' }),
-    b.place('pricing.plans', { eyebrow: '', heading: 'Packages', lead: '' }),
-    b.place('faq.list', { eyebrow: 'Before you book', heading: 'About our prices' }, { variant: { tone: 'muted' } })
+    b.place('pricing.plans', {
+      eyebrow: '',
+      heading: 'Packages',
+      lead: 'Each package is quoted for the job. Add your own prices when you have set them.',
+      plans: [
+        { name: 'Standard visit', pricePrefix: '', price: 'Quoted', period: '', priceNote: 'After we have seen the job', description: 'One visit for one job.', badge: '', features: 'What the visit covers\nWhat it leaves out', actionLabel: 'Ask for a quote', actionLink: pageLink('contact') },
+        { name: 'Larger job', pricePrefix: '', price: 'Quoted', period: '', priceNote: 'After we have seen the job', description: 'Work that takes more than one visit.', badge: '', features: 'What the work covers\nHow it is staged', actionLabel: 'Ask for a quote', actionLink: pageLink('contact') }
+      ]
+    }),
+    b.place('faq.list', { eyebrow: 'Before you book', heading: 'About our prices', items: [
+      { question: 'How is a price worked out?', answer: 'Say how you price the work: by the job, by the hour or by size.' },
+      { question: 'What can change a price?', answer: 'Name the things that change it, such as access, materials or extra work found on the day.' }
+    ] }, { variant: { tone: 'muted' } })
   ]),
 
   pageLayout({ id: 'faq', name: 'FAQ', description: 'Questions customers ask before they book, answered plainly, with a way to ask another.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [
     b.place('intro.page', { eyebrow: 'Questions', heading: '{pageTitle}', lead: 'The things people ask before they book.' }),
-    b.place('faq.list', { eyebrow: '', heading: 'Common questions' }),
+    b.place('faq.list', { eyebrow: '', heading: 'Common questions', items: [
+      { question: 'How do I book?', answer: 'Call or send a request with what you need and where. We confirm a time with you.' },
+      { question: 'Which areas do you cover?', answer: 'Name the towns and areas you work in.' },
+      { question: 'What should I have ready?', answer: 'Clear access to the job, and anything you have noticed about it.' }
+    ] }),
     b.place('cta.banner', { heading: 'Another question?', primaryLabel: 'Contact us', primaryLink: pageLink('contact') })
   ])
 ];

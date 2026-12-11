@@ -735,19 +735,23 @@
 			align-items: stretch;
 			justify-content: flex-start;
 			gap: var(--so-space-lg);
-			max-height: calc(100dvh - 100% + var(--so-header-notice, 0px));
+			max-height: calc(100dvh - 100% - var(--so-header-notice, 0px));
 			overflow-y: auto;
 			padding-block: var(--so-space-sm) var(--so-space-lg);
 			padding-inline: var(--so-container-gutter);
 			border-block-start: 1px solid var(--so-color-border);
 			border-block-end: 1px solid var(--so-color-border);
-			/* The header's own ground, named: the inner row it hangs from is transparent. */
-			background: var(--so-color-surface);
+			/* The header's own ground, whatever its surface or an owner's own background: the row passes it down. */
+			background: inherit;
 			box-shadow: var(--so-shadow-md);
 		}
-		:where(.so-header--surface-background) .so-header__nav { background: var(--so-color-background); }
-		:where(.so-header--surface-subtle) .so-header__nav { background: var(--so-color-surface-alt); }
-		:where(.so-header--surface-inverse) .so-header__nav { border-color: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent); background: var(--so-color-inverse); }
+		.so-header__inner { background: inherit; }
+		:where(.so-header--surface-inverse) .so-header__nav { border-color: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent); }
+		/* Folded, a submenu's rows sit on the header's own ground, so their tint follows its text, light or dark. */
+		:where(.so-header__sub .so-header__item--current) > :global(.so-header__link) { background: color-mix(in srgb, currentColor 10%, transparent); }
+		@media (hover: hover) {
+			:where(.so-header__sub) :global(.so-header__link):where(:hover) { background: color-mix(in srgb, currentColor 10%, transparent); }
+		}
 		:where(.so-header__menu[open]) ~ .so-header__nav { display: flex; }
 		.so-header__list { flex-direction: column; align-items: stretch; }
 		.so-header__item { flex-wrap: wrap; border-block-end: 1px solid color-mix(in srgb, currentColor 12%, transparent); }

@@ -54,8 +54,10 @@
 			<ul class={['alternating__rows', so_o?.rows]}>
 				{#each items as item (item.id)}
 					{@const pictureFirst = item.side === 'start'}
-					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
-						{#if pictureFirst}
+					<!-- A visitor sees a row's picture only when one is chosen; the editor keeps its placeholder so one can be. -->
+					{@const pictured = Boolean(item.image?.src || so_text)}
+					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, !pictured && 'alternating__row--bare', so_o?.row, so_oi?.[item.id]?.row]}>
+						{#if pictureFirst && pictured}
 							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 						{/if}
 						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
@@ -66,7 +68,7 @@
 								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
 							{/if}
 						</div>
-						{#if !pictureFirst}
+						{#if !pictureFirst && pictured}
 							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 						{/if}
 					</li>
@@ -166,6 +168,8 @@
 	@media (min-width: 768px) {
 		.alternating__row { display: flex; align-items: center; column-gap: var(--so-space-2xl); }
 		:where(.alternating__row) > .alternating__copy { flex: var(--alternating-split) 1 0; min-width: 0; }
+		/* With no picture the copy keeps a reading measure at the start edge rather than the whole row. */
+		:where(.alternating__row--bare) > .alternating__copy { max-width: 48rem; }
 		:where(.alternating__row) :global(.alternating__picture) { flex: calc(12 - var(--alternating-split)) 1 0; min-width: 0; width: auto; }
 	}
 </style>

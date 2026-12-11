@@ -20,10 +20,14 @@ export const PURLIN_PATTERNS: Pattern[] = [
     b.place('content.steps', { eyebrow: 'How a job runs', heading: 'From first call to finished work' }, { variant: { tone: 'muted' } })
   ]),
 
-  pattern({ id: 'service-area', name: 'Service area', description: 'Where the business works, as a plain list of areas beside a map, with the hours and phone.', category: 'content', tags: ['area', 'location', 'suburbs', 'map', 'hours'] }, (b) => [
+  pattern({ id: 'service-area', name: 'Service area', description: 'Where the business works, with the hours and phone, beside a map that shows once a location is set.', category: 'content', tags: ['area', 'location', 'suburbs', 'map', 'hours'] }, (b) => [
     b.place('layout.split', {}, {
       slots: {
-        primary: [b.place('block.facts', { heading: 'Where we work' })],
+        primary: [b.place('block.facts', { heading: 'Where we work', items: [
+          { label: 'Areas', value: 'The towns you cover' },
+          { label: 'Hours', value: 'Mon to Fri, 8:00 to 17:00' },
+          { label: 'Phone', value: '(555) 010-0100', link: { type: 'tel', target: '+15550100100' } }
+        ] })],
         secondary: [b.place('block.map', {})]
       }
     })

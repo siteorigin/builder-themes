@@ -82,7 +82,7 @@ export function serviceFields(kit: { action: string; note: string; ask: { headin
     askText: text('Closing line', { default: kit.ask.text, multiline: true }),
     stepsHeading: text('Steps heading', { default: kit.steps ?? 'How a job runs', description: 'The heading over how a job runs.' }),
     othersHeading: text('Others heading', { default: kit.others ?? 'Other services', description: 'The heading over the collection\'s other entries at the foot of the page.' }),
-    urgentHeading: text('If it is happening now', { description: 'A heading for what to do first, such as "If water is running now". Leave it empty to leave the note out.' }),
+    urgentHeading: text('If it is happening now', { description: 'A heading for what to do first, such as "If water is running now". To leave the note out, leave "What to do first" empty.' }),
     urgent: text('What to do first', { multiline: true }),
     card: {
       type: 'list' as const,

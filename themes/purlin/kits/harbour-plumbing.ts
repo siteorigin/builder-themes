@@ -145,7 +145,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             heading: 'Before you get in touch',
             lead: '',
             items: [
-              { question: 'How do you price a job?', answer: 'We quote each job after we have seen it, and explain what is included before any work starts.' },
+              { question: 'How do you price a job?', answer: 'We quote repairs and fitting after we have seen the job, and explain what is included before any work starts. A maintenance check is priced when you book it.' },
               { question: 'Which areas do you cover?', answer: `${AREAS}. Ask us if you are close to those.` },
               { question: 'What should I tell you?', answer: 'What is wrong, where in the house, when it started and whether the water is still running. Photos help, and you can describe them in the form.' },
               { question: 'Do you repair as well as install?', answer: 'Yes. We fix what is there where it makes sense, and we say so when replacing it is the better choice.' },
@@ -240,7 +240,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
           intro: {
             eyebrow: 'Request a quote',
             heading: 'Tell us about the job',
-            lead: 'Describe what is wrong or what you want fitted, and where it is. We quote each job after we have seen it.'
+            lead: 'Describe what is wrong or what you want fitted, and where it is. We quote repairs and fitting after we have seen the job; a maintenance check is priced when you book it.'
           },
           call: {
             heading: 'Rather call?',

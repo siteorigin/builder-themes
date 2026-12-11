@@ -121,8 +121,8 @@
 	:where(.data-table__inner) :global(.data-table__cell) { border-block-end-color: var(--data-table-rule, var(--so-color-border)); }
 	/* A link that fills its cell keeps a fingertip's reach without moving the row. */
 	:where(.data-table__inner) :global(.so-table__cell-link) { display: inline-block; padding-block: var(--so-space-sm); margin-block: calc(-1 * var(--so-space-sm)); }
-	/* On a phone the cells pack closer and the column heads wrap, so a three-column sheet fits the screen instead of
-	 * hiding its last column behind the scroll edge; a wider table still scrolls in its region. */
+	/* On a phone the cells pack closer and the column heads wrap, so less of a sheet sits past the scroll edge; the
+	 * runtime keeps each column at least 8em, so a three-column sheet still scrolls a little in its region. */
 	@media (max-width: 479.98px) {
 		.data-table__inner { --so-table-cell-padding-inline: var(--so-space-xs); --so-table-cell-padding-block: var(--so-space-sm); }
 		:where(.data-table__inner) :global(.data-table__head) { white-space: normal; }

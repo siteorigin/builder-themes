@@ -90,7 +90,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           items: [
             { question: 'How big a job do you take on?', answer: 'From a single room to an extension or a loft conversion. If it is bigger or odder than that, ask.' },
             { question: 'Do you do the design and the drawings?', answer: 'We can work from your plans or help you get them drawn. Tell us where you are in the process.' },
-            { question: 'Can I see a finished job?', answer: 'The projects page shows some of our work. Ask us about others when we talk.' },
+            { question: 'Can I see a finished job?', answer: 'The projects page shows examples of the kinds of job we take on. Ask us about work near you when we talk.' },
             { question: 'How do I get a quote?', answer: 'Send the project form. We will talk it through and arrange a visit to the site.' },
             { question: 'Do you handle permissions and building control?', answer: 'We tell you what a project needs, and help you with the paperwork where you want us to.' },
             { question: 'Can we live in the house while you work?', answer: 'Often, depending on the job. We explain what to expect for yours before we begin.' }
@@ -149,7 +149,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
         })
       ]),
 
-      kitPage({ key: 'projects', title: 'Projects', route: '/projects/', description: 'Finished building and renovation projects by Oakline Build, with before and after pictures.' }, (b) => [
+      kitPage({ key: 'projects', title: 'Projects', route: '/projects/', description: 'Examples of the building and renovation projects {siteName} takes on, with before and after pictures.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Example work',
           heading: 'Our projects',

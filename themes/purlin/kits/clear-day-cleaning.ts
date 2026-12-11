@@ -115,7 +115,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
             { question: 'Do I need to be home during a clean?', answer: 'No. Tell us how to get in and where to leave things.' },
             { question: 'Do you bring your own supplies?', answer: 'Yes. If you want us to use a product of yours, say so in your request.' },
             { question: 'How is a quote worked out?', answer: 'From the property type, its size, how often you want a clean and the area. We ask if we need more.' },
-            { question: 'What if something is missed?', answer: 'Tell us. We will come back and put it right.' },
+            { question: 'What if something is missed?', answer: 'Tell us what was missed and where, and we will talk it through with you.' },
             { question: 'Can I change or stop a regular clean?', answer: 'Yes. Tell us before the next visit and we will adjust it.' }
           ]
         }),

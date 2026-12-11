@@ -52,9 +52,9 @@
 	:where(.section--tone-brand) { background-color: var(--so-color-brand); color: var(--so-color-on-brand); }
 
 	.section { padding-block: var(--so-space-section); }
-	:where(.section--spacing-compact) { padding-block: var(--so-space-2xl); }
-	:where(.section--spacing-spacious) { padding-block: calc(var(--so-space-section) * 1.4); }
-	:where(.section--spacing-none) { padding-block: 0; }
+	.section:where(.section--spacing-compact) { padding-block: var(--so-space-2xl); }
+	.section:where(.section--spacing-spacious) { padding-block: calc(var(--so-space-section) * 1.4); }
+	.section:where(.section--spacing-none) { padding-block: 0; }
 	.section { display: grid; }
 	:where(.section--height-medium) { min-height: 28rem; }
 	:where(.section--height-tall) { min-height: 40rem; }

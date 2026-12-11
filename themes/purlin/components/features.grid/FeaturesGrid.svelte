@@ -162,7 +162,7 @@
 	/* On a phone an icon card is a ruled row: the icon at the start, the title and text beside it, a third shorter. */
 	@media (max-width: 767.98px) {
 		/* A card with a picture keeps it on top; grid placement below means nothing to its flex column. */
-		.features__card:where(:not(:has(> :global(.features__image)))) { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); justify-items: start; column-gap: var(--so-space-sm); }
+		.features__card:where(:not(:has(:global(.features__image)))) { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); justify-items: start; column-gap: var(--so-space-sm); }
 		.features__title, .features__text { grid-column: 2; }
 		:where(.features__card) > :global(.features__icon) { grid-column: 1; grid-row: 1 / span 3; margin-block-start: var(--so-space-2xs); }
 		:where(.features__card) > :global(.features__link) { grid-column: 2; }
@@ -191,7 +191,7 @@
 		:where(.features--layout-sticky-split) .features__title,
 		:where(.features--layout-sticky-split) .features__text { grid-column: 2; }
 		:where(.features--layout-sticky-split .features__card) > :global(.features__icon) { grid-column: 1; grid-row: 1 / span 3; margin-block-end: 0; }
-		:where(.features--layout-sticky-split .features__card) > :global(.features__image) { grid-column: 1 / -1; max-width: 28rem; }
+		:where(.features--layout-sticky-split .features__card) > :global(:is(.features__image, picture)) { grid-column: 1 / -1; max-width: 28rem; }
 		:where(.features--layout-sticky-split .features__card) > :global(.features__link) { grid-column: 2; margin-block-start: 0; }
 	}
 	@media (min-width: 1024px) {

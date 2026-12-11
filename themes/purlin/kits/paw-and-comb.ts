@@ -80,7 +80,7 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
   {
     id: 'paw-and-comb',
     name: 'Paw & Comb',
-    description: 'A dog grooming salon’s website: it leads with the salon’s hours and grooms by size and coat, then a services list, priced packages, a photo gallery, preparation FAQs and an appointment request form.',
+    description: 'A dog grooming salon’s website: it leads with the salon’s hours and grooms by size and coat, then a services list, packages quoted by size and coat, a photo gallery, preparation FAQs and an appointment request form.',
     siteTypes: ['business'],
     tags: ['dog groomer', 'dog grooming', 'pet grooming', 'grooming salon', 'pets', 'packages', 'price list', 'gallery', 'appointments'],
     siteDescription: DESCRIPTION,
@@ -543,7 +543,7 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
                   type: 'select',
                   required: true,
                   placeholder: 'Choose one',
-                  options: choices('Bath and brush', 'Full groom, long coat', 'Full groom, short coat', 'De-shedding treatment', 'Nails and tidy-up', 'Not sure'),
+                  options: choices('Bath and brush', 'Full groom, long coat', 'Full groom, short coat', 'De-shedding treatment', 'Nails and tidy-up', 'Package: Fresh-up', 'Package: Full groom', 'Package: Groom and de-shed', 'Not sure'),
                   hint: ''
                 },
                 {
