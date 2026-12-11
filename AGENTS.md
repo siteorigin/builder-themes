@@ -173,8 +173,9 @@ npm test
 output and builds the fixture from the commit of this repository it was built from, and records that commit in its
 `resources/packs.lock.json`.
 
-Heavy checks run on remote runners with spotexec (`sx`; `.spotexec.toml`, `.spotexec/Dockerfile`), which is what pull
-request CI checked: `sx test <files>` (the tests a change reaches, never the whole suite), `sx typecheck`, `sx build-fast`,
+**Run tests, the type check and the fast build through spotexec (`sx`) wherever it is available** (`spotexec supported`
+prints `true`), and locally only when it is not. They run on remote runners (`.spotexec.toml`, `.spotexec/Dockerfile`),
+which is what pull request CI checked: `sx test <files>` (the tests a change reaches, never the whole suite), `sx typecheck`, `sx build-fast`,
 `sx verify` (both of those at once), and `sx test-all` (the whole suite: the stabilization pass after merging only). The
 `builder` submodule is not synced to a runner: `scripts/sx-setup.sh`, the project's `[setup]`, fetches the pinned commit
 there on each run, and `builder/` never comes back. Select the tests a change reaches here (`npx vitest list --filesOnly
