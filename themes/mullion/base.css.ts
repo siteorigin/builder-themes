@@ -260,6 +260,12 @@ html:has(.so-viewer[open]) { overflow: hidden; }
    control's edge, the text at 60% as the contact form's fields do, rather than the hairline every rule on the site is
    drawn in, so the field can be found at rest. */
 .so-browse, .so-browse__more-band { --so-border-default: 1px solid color-mix(in srgb, var(--so-color-text) 60%, transparent); }
+/* Its labels in the theme's one heading weight (never bold), and its checkboxes ticked in the ink rather than the
+   browser's blue, a little larger than the browser's so they read as controls beside the 13.5px options. */
+.so-browse__label { font-weight: 500; }
+.so-browse input[type='checkbox'] { accent-color: var(--so-color-text); inline-size: 1.0625rem; block-size: 1.0625rem; }
+/* A collection index's title keeps a title's measure, however long the owner names the collection. */
+.so-archive__heading { max-width: 16em; }
 /* On a phone the index's heading band is drawn tighter (48px around it, 24 between the heading and the filters), so the
    first work comes up into the first screen. Only the band's own spacing reads these two; its filters use smaller steps. */
 @media (max-width: 767.98px) {

@@ -81,11 +81,11 @@ function header(b: ContentBuilder): string {
 }
 
 /** The pictures, straight after the title block; the notes after them bring their own room. */
-function pictures(b: ContentBuilder, fit: 'crop' | 'contain'): string {
+function pictures(b: ContentBuilder, fit: 'crop' | 'contain', layout: 'sequence' | 'staggered' = 'sequence'): string {
   return b.place(
     'media.gallery',
     { eyebrow: '', heading: '', lead: '', images: { $entry: 'field.pictures' } },
-    { variant: { layout: 'sequence', fit }, name: 'Pictures', overrides: { root: { base: { paddingBlockStart: '0px', paddingBlockEnd: '0px' } } } }
+    { variant: { layout, fit }, name: 'Pictures', overrides: { root: { base: { paddingBlockStart: '0px', paddingBlockEnd: '0px' } } } }
   );
 }
 
@@ -99,7 +99,12 @@ const SERVICE: Wording = { notes: 'How it works', more: 'Other services' };
 
 /** The entry's text under its label, on the start edge with the title, at a reading measure; left out with no text. */
 function notes(b: ContentBuilder, label: string): string {
-  const id = b.place('content.text', { eyebrow: label, heading: '', body: { $entry: 'body' } }, { name: 'Notes', variant: { layout: 'stacked' } });
+  // A few lines under a label: a band a little narrower than a section's, so they stay with the pictures above.
+  const id = b.place('content.text', { eyebrow: label, heading: '', body: { $entry: 'body' } }, {
+    name: 'Notes',
+    variant: { layout: 'stacked' },
+    overrides: { root: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.2xl') }, phone: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl') } } }
+  });
   // An entry with no text of its own shows no Notes label over nothing.
   (b.nodes[id] as { when?: unknown }).when = { $entry: 'body' };
   return id;
@@ -135,6 +140,14 @@ function more(b: ContentBuilder, heading: string): string[] {
 /** A project (or a service): title and facts, the pictures, the notes, more of the same. */
 function entry(b: ContentBuilder, words: Wording): string[] {
   return [header(b), pictures(b, 'crop'), notes(b, words.notes), ...more(b, words.more)];
+}
+
+/**
+ * A room: title and facts, then the room and its details hung large and small on alternate sides (the staggered
+ * gallery), as an interior is shown: the whole room, then what it is made of up close. Then the notes and more rooms.
+ */
+function room(b: ContentBuilder): string[] {
+  return [header(b), pictures(b, 'crop', 'staggered'), notes(b, WORK.notes), ...more(b, WORK.more)];
 }
 
 /**
@@ -194,4 +207,16 @@ export const ARTWORK_LAYOUT = collectionLayout(
     kind: 'structured'
   },
   (b) => artwork(b)
+);
+
+export const ROOM_LAYOUT = collectionLayout(
+  {
+    id: 'room',
+    name: 'Room',
+    description: 'The title and one line beside the room’s facts across a hairline, then the room and its details as large and small pictures on alternate sides, the notes, more rooms, and the previous and next projects.',
+    tags: ['interior', 'interiors', 'room', 'project', 'portfolio', 'materials', 'details'],
+    target: 'entry',
+    kind: 'structured'
+  },
+  (b) => room(b)
 );

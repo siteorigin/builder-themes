@@ -18,7 +18,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
   {
     id: 'mullion-interiors',
     name: 'Interior designer',
-    description: 'For an interior designer or decorator: opens on a room, then a grid of interiors with a page for each project and its materials, services with a page each, the approach in four steps, an about page and an enquiry form.',
+    description: 'For an interior designer or decorator: opens on a room, then a featured interior and three more with a page for each showing the room and its details, the materials up close, services with a page each, the approach in four steps, an about page and an enquiry form.',
     siteTypes: ['portfolio', 'business'],
     tags: ['interior designer', 'interior design', 'interiors', 'decorator', 'home renovation', 'kitchen design', 'residential', 'portfolio'],
     siteDescription: DESCRIPTION,
@@ -35,6 +35,24 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           image: sampleImage('in-flat-2', 'A corner of a living room with a low oak table, a ceramic lamp and a linen-covered sofa against a limewashed wall'),
           caption: 'Garden Flat, concept interior. A corner of the living room in oak, linen and limewash.'
         }),
+        // The rooms come straight after the opening room: one large, its details in the margin, then three more.
+        b.place('blog.posts', {
+          eyebrow: '',
+          heading: 'Concept interiors',
+          lead: 'Rooms we have designed on paper, each with the materials it is made from.',
+          collection: '@collection:projects',
+          count: 4,
+          columns: '3',
+          imageShape: '4/3',
+          showExcerpt: false,
+          showCategories: true,
+          showDate: false,
+          showAuthor: false,
+          linkLabel: 'All projects',
+          link: collectionLink('projects')
+        }, { variant: { layout: 'featured' } }),
+        // Then the materials up close, on the soft ground: a smaller picture than the rooms, so the page goes from the
+        // room to what it is made of.
         b.place('content.media', {
           points: [],
           eyebrow: 'Materials first',
@@ -45,28 +63,31 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           actionLink: NO_LINK,
           linkLabel: 'Our approach',
           link: pageLink('approach')
-        }, { variant: { layout: 'default' } }),
+        }, { variant: { tone: 'muted', layout: 'default' }, overrides: { container: { base: { 'var:pictureShare': 5 } } } }),
+        // The three ways of working as a ruled index, each leading to its own page.
         b.place('blog.posts', {
           eyebrow: '',
-          heading: 'Concept interiors',
-          lead: 'Rooms we have designed on paper, each with the materials it is made from.',
-          collection: '@collection:projects',
-          count: 4,
-          columns: '2',
+          heading: 'Ways of working',
+          lead: '',
+          collection: '@collection:services',
+          count: 3,
+          columns: '3',
           imageShape: '3/2',
-          showExcerpt: false,
-          showCategories: true,
+          showExcerpt: true,
+          showCategories: false,
           showDate: false,
           showAuthor: false,
-          linkLabel: 'All projects',
-          link: collectionLink('projects')
-        }, { variant: { layout: 'grid' } })
+          linkLabel: 'Services',
+          link: pageLink('services')
+        }, { variant: { layout: 'text' } })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Full interior design, single-room design and consultations.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Services', lead: 'Three ways of working, from a single conversation to a whole home.' }),
         b.place('blog.posts', {
           eyebrow: '',
           heading: '',
+          // No section heading: the page title above is its heading, so each service's name is the next level down.
+          headingLevel: 'h1',
           lead: '',
           collection: '@collection:services',
           count: 6,
@@ -85,6 +106,8 @@ export const INTERIORS_KIT: SiteKit = siteKit(
         b.place('content.steps', {
           eyebrow: '',
           heading: '',
+          // No section heading: the page title above is its heading, so each step's title is the next level down.
+          headingLevel: 'h1',
           lead: '',
           steps: [
             { id: 'st-1', title: 'Listen', description: 'A visit and a long conversation about how the room is used, and what you would happily leave behind.' },
@@ -122,7 +145,22 @@ export const INTERIORS_KIT: SiteKit = siteKit(
         }, {
           // A portrait is upright, so it is shown upright and uncut, the picture and the copy in equal halves.
           overrides: { container: { base: { 'var:pictureShare': 5 } }, media: { base: { aspectRatio: '4/5' } } }
-        })
+        }),
+        b.place('blog.posts', {
+          eyebrow: '',
+          heading: 'Recent rooms',
+          lead: '',
+          collection: '@collection:projects',
+          count: 3,
+          columns: '3',
+          imageShape: 'auto',
+          showExcerpt: false,
+          showCategories: true,
+          showDate: false,
+          showAuthor: false,
+          linkLabel: 'All projects',
+          link: collectionLink('projects')
+        }, { variant: { layout: 'masonry' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange a consultation with Stillform Interiors.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Arrange a consultation', lead: 'Tell us about the room and what you would like to change. We reply within three working days.' }),
@@ -167,8 +205,8 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           browse: { search: false, filters: ['terms.categories'] },
           pageSize: 12
         },
-        entryLayout: 'project',
-        archiveLayout: 'project-index',
+        entryLayout: 'room',
+        archiveLayout: 'room-index',
         inMenu: true,
         entries: [
           {

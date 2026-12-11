@@ -115,6 +115,8 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
         b.place('features.grid', {
           eyebrow: '',
           heading: '',
+          // No section heading: the page title above is its heading, so each row's title is the next level down.
+          headingLevel: 'h1',
           lead: '',
           items: [
             { id: 's-1', icon: 'compass', image: { assetId: null, alt: '' }, title: 'Feasibility and brief', description: 'A survey of the site, a conversation about how you live, and a written brief with a realistic range of cost and time.', linkLabel: '', link: NO_LINK },
@@ -140,6 +142,8 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
         b.place('content.steps', {
           eyebrow: '',
           heading: '',
+          // No section heading: the page title above is its heading, so each row's title is the next level down.
+          headingLevel: 'h1',
           lead: '',
           steps: [
             { id: 'st-1', title: 'Brief', description: 'We visit the site, listen, and write down what the building has to do. You receive a short brief and a range for cost and time.' },

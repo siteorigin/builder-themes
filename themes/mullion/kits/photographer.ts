@@ -75,6 +75,8 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
         b.place('pricing.plans', {
           eyebrow: '',
           heading: '',
+          // No section heading: the page title above is its heading, so each row's title is the next level down.
+          headingLevel: 'h1',
           lead: '',
           plans: [
             {

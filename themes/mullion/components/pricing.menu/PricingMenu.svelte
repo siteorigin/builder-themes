@@ -178,6 +178,10 @@
 			align-self: end;
 			margin-block-start: 0;
 		}
+		/* With no eyebrow the heading is the only row beside it, so the lead ends on the heading's last line. */
+		.menu__lead:where(.menu__intro:not(:has(.menu__eyebrow)) *) {
+			grid-row: 1;
+		}
 	}
 
 	/* The groups run on from one another: each group's first hairline is the one that divides it from the last. */
@@ -314,6 +318,10 @@
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-2xl);
 			border-block-end: none;
+		}
+		/* One category alone takes the whole measure, as the default layout does, rather than half of it. */
+		:where(.menu--layout-columns) .menu__groups:where(.menu__groups--single) {
+			grid-template-columns: minmax(0, 1fr);
 		}
 		:where(.menu--layout-columns) .menu__group {
 			grid-template-columns: minmax(0, 1fr);

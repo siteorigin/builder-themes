@@ -65,6 +65,9 @@ export const ARTIST_KIT: SiteKit = siteKit(
           image: sampleImage('ac-garden-3', 'An illustration of a moonlit greenhouse full of plants in ink blue and sage'),
           caption: 'The Greenhouse at Night, 2025. Gouache and linocut on paper, 48 × 36 cm. A sample work, invented for this site.'
         }, {
+          // The work on the start edge, so the page opens on it and the studio section below (picture last) answers
+          // from the other side.
+          variant: { layout: 'media-start' },
           // An artwork is shown whole: a work of another shape sits on the frame's quiet ground rather than being cut.
           overrides: { media: { base: { objectFit: 'contain' } } }
         }),
@@ -117,6 +120,8 @@ export const ARTIST_KIT: SiteKit = siteKit(
         b.place('content.steps', {
           eyebrow: '',
           heading: '',
+          // No section heading: the page title above is its heading, so each row's title is the next level down.
+          headingLevel: 'h1',
           lead: '',
           steps: [
             { id: 'st-1', title: 'Tell me what you have in mind', description: 'A subject, a size, and where it will hang. A few lines is enough.' },

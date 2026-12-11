@@ -60,22 +60,23 @@
 	const pictured = $derived(variant_layout !== 'text');
 	// Masonry sets each row of entries to one height, as wide as the row: an entry's width is its picture's width over
 	// its height (its share) times the row's height, so a row of shares adding up to S at H high fills the measure when
-	// H = (measure - gutters) / S. A share is held between 2:3 and 2:1, so a panorama can't take most of a row and a tall
-	// work keeps room for its title; a chosen shape gives every entry that shape's share, and an entry with no picture
-	// a landscape's. A short last row keeps the height of the row above it rather than growing, except that a lone
+	// H = (measure - gutters) / S. A share is held between 2:3 and 3:1, so a panorama fills its place at the row's
+	// height (it can't take most of a row of three) and a tall work keeps room for its title; a chosen shape gives
+	// every entry that shape's share, and an entry with no picture a square's, as narrow a gap as its caption allows.
+	// A short last row keeps the height of the row above it rather than growing, except that a lone
 	// upright entry is never set lower than 18rem. The last entry of every other row closes its row, so the rows break
 	// where they were counted even when a held-down row leaves room at its end. Rows are counted at the columns set
-	// from desktop up, and at two on a tablet.
+	// from desktop up, and at two on a tablet, except that a contact sheet of three stays one row of three.
 	const SHAPES = { '16/9': 16 / 9, '3/2': 3 / 2, '4/3': 4 / 3, '1/1': 1, '3/4': 3 / 4 };
-	const share = (item) => Math.min(2, Math.max(2 / 3, SHAPES[imageShape] ?? ratio(item.image) ?? 1.5));
-	const rowsOf = (list, size) => {
+	const share = (item) => Math.min(3, Math.max(2 / 3, SHAPES[imageShape] ?? ratio(item.image) ?? (has(item.image) ? 1.5 : 1)));
+	const rowsOf = (list, size, first = size) => {
 		const out = new Map();
 		let above;
-		for (let i = 0; i < list.length; i += size) {
-			const row = list.slice(i, i + size);
+		for (let i = 0, n = first; i < list.length; i += n, n = size) {
+			const row = list.slice(i, i + n);
 			const sum = row.reduce((total, item) => total + share(item), 0);
 			const short = !!above && row.length < size && sum < above.sum;
-			const last = i + size >= list.length;
+			const last = i + n >= list.length;
 			const fit = {
 				n: short ? above.n : row.length,
 				sum: short ? above.sum : sum,
@@ -89,11 +90,24 @@
 	};
 	const masonry = $derived(variant_layout === 'masonry');
 	const wide = $derived(masonry ? rowsOf(entries, Math.max(1, Number(columns) || 3)) : new Map());
-	const narrow = $derived(masonry ? rowsOf(entries, Math.min(2, Math.max(1, Number(columns) || 3))) : new Map());
 	// A list of no more entries than columns is one row, a contact sheet: a preview, so its height is held lower; a
 	// sheet of one or two is a pair of works shown together, so it may stand taller.
 	const sheet = $derived(masonry && entries.length <= (Number(columns) || 3));
+	// A tablet's rows take two, but a sheet of three stays one row rather than leaving its third alone under a pair,
+	// unless that row would leave its narrowest entry under a fifth of it (a panorama beside an upright): then a widest
+	// first entry takes a row of its own and the other two pair under it.
+	const trio = $derived.by(() => {
+		if (!sheet || entries.length !== 3) return null;
+		const shares = entries.map(share);
+		const sum = shares.reduce((total, value) => total + value, 0);
+		if (Math.min(...shares) / sum >= 0.2) return [3, 3];
+		return shares[0] === Math.max(...shares) ? [2, 1] : null;
+	});
+	const narrow = $derived(masonry ? (trio ? rowsOf(entries, trio[0], trio[1]) : rowsOf(entries, Math.min(2, Math.max(1, Number(columns) || 3)))) : new Map());
 	const pair = $derived(sheet && entries.length <= 2);
+	// Featured first with fewer entries after the opener than its columns sets them on that many columns, and a single
+	// one answers the opener from the other side, so two or three entries never leave a row two thirds empty.
+	const rest = $derived(variant_layout === 'featured' && entries.length > 1 && entries.length <= 4 ? entries.length - 1 : 0);
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
 	const sorted = (item) => showCategories && has(item.category);
@@ -141,7 +155,7 @@
 			</div>
 		{/if}
 		{#if entries.length > 0}
-			<ul class={['posts__list', sheet && 'posts__list--sheet', pair && 'posts__list--pair', so_o?.list]}>
+			<ul class={['posts__list', sheet && 'posts__list--sheet', pair && 'posts__list--pair', rest > 0 && `posts__list--rest-${rest}`, so_o?.list]}>
 				{#each entries as item, i (item.id)}
 					<li
 						class="posts__item"
@@ -396,12 +410,12 @@
 	}
 	/* A Text only entry has no picture to say it leads somewhere, so its title carries the same arrow, as does every
 	   entry of a Masonry or Grid list with no pictures at all (drawn as a ruled list). */
-	:where(.posts--layout-sequence .posts__body, .posts--layout-text .posts__body, .posts--layout-masonry .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-grid .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__title)::after {
+	:where(.posts--layout-sequence .posts__body, .posts--layout-text .posts__body, .posts--layout-masonry .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-masonry .posts__card:not(:has(:global(.posts__image))) .posts__body, .posts--layout-grid .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-featured .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__title)::after {
 		content: '→';
 		content: '→' / '';
 		margin-inline-start: var(--so-space-xs);
 	}
-	:where(.posts--layout-sequence .posts__body, .posts--layout-text .posts__body, .posts--layout-masonry .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-grid .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__title:where(:dir(rtl)))::after {
+	:where(.posts--layout-sequence .posts__body, .posts--layout-text .posts__body, .posts--layout-masonry .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-masonry .posts__card:not(:has(:global(.posts__image))) .posts__body, .posts--layout-grid .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-featured .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__title:where(:dir(rtl)))::after {
 		content: '←';
 		content: '←' / '';
 	}
@@ -453,6 +467,14 @@
 	@media (min-width: 768px) {
 		:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		/* Featured first leads on a tablet too: the opener across the measure, the rest under it (three in a row of
+		   three, a lone second across as well). */
+		:where(.posts--layout-featured) .posts__item:where(:first-child, .posts__list--rest-1 > *) {
+			grid-column: 1 / -1;
+		}
+		:where(.posts--layout-featured) .posts__list:where(.posts__list--rest-3) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 		:where(.posts--layout-masonry) .posts__list {
 			--posts-cap: 24rem;
@@ -657,6 +679,12 @@
 		:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
 			grid-template-columns: repeat(var(--posts-cols), minmax(0, 1fr));
 		}
+		:where(.posts--layout-featured) .posts__list:where(.posts__list--rest-2) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.posts--layout-featured) .posts__list:where(.posts__list--rest-3) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 		:where(.posts--layout-masonry) .posts__item {
 			--posts-row-n: var(--posts-n, 1);
 			--posts-row-sum: var(--posts-sum, 1.5);
@@ -698,21 +726,30 @@
 		:where(.posts--layout-featured) .posts__item:where(:first-child) {
 			grid-column: 1 / -1;
 		}
-		:where(.posts--layout-featured .posts__item:first-child) .posts__card {
+		/* The details hang from a hairline level with the picture's top, as a hero's words do. A lone second entry
+		   answers the opener from the other side, a little smaller. */
+		:where(.posts--layout-featured) .posts__card:where(.posts__item:first-child > *, .posts__list--rest-1 > * > *) {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
-			align-items: end;
+			align-items: start;
 		}
 		:where(.posts--layout-featured .posts__item:first-child .posts__card) :global(.posts__image) {
 			grid-column: 1 / span 8;
 			grid-row: 1;
 		}
-		:where(.posts--layout-featured .posts__item:first-child) .posts__body {
+		:where(.posts--layout-featured .posts__list--rest-1 > :last-child .posts__card) :global(.posts__image) {
+			grid-column: 6 / -1;
+			grid-row: 1;
+		}
+		:where(.posts--layout-featured) .posts__body:where(.posts__item:first-child *, .posts__list--rest-1 > :last-child *) {
 			grid-column: 10 / -1;
 			grid-row: 1;
 			padding-block-start: var(--so-space-xs);
 			border-block-start: 1px solid var(--posts-rule, var(--so-color-border));
+		}
+		:where(.posts--layout-featured) .posts__body:where(.posts__list--rest-1 > :last-child *) {
+			grid-column: 1 / span 3;
 		}
 		:where(.posts--layout-featured .posts__item:first-child .posts__body) :global(.posts__title) {
 			font-family: var(--so-text-h3-family);
@@ -764,7 +801,7 @@
 	/* A Sequence, Masonry or Grid with no pictures at all has no plates to set out: its entries become one ruled list
 	   across the measure, each title and caption on its own hairline, as Text only is, rather than captions scattered
 	   in the places pictures would have taken. */
-	:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid) .posts__list:where(:not(:has(:global(.posts__image)))) {
+	:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) .posts__list:where(:not(:has(:global(.posts__image)))) {
 		display: flex;
 		flex-direction: column;
 		flex-wrap: nowrap;
@@ -772,15 +809,66 @@
 		gap: 0;
 		border-block-end: 1px solid var(--posts-rule, var(--so-color-border));
 	}
-	:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__item {
+	:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__item {
 		width: auto;
 		margin: 0;
 	}
-	:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__card {
+	:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__card {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xs);
 		padding-block: var(--so-space-md);
 		border-block-start: 1px solid var(--posts-rule, var(--so-color-border));
+	}
+	/* From a tablet up, those ruled entries read across as Text only's do: the title, then its caption at the far side,
+	   so a list without pictures uses the measure rather than stacking every line in its first third. */
+	@media (min-width: 768px) {
+		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__body {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: baseline;
+			max-width: none;
+		}
+		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__name {
+			grid-column: 1 / span 7;
+		}
+		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) :is(.posts__category, .posts__meta) {
+			grid-row: 1;
+			grid-column: 8 / -1;
+		}
+		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__category:where(:has(+ .posts__meta)) {
+			grid-column: 8 / span 3;
+		}
+		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__category:where(:has(+ .posts__meta))::after {
+			content: none;
+		}
+		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__meta:where(.posts__category + .posts__meta) {
+			grid-column: 11 / -1;
+		}
+		:where(.posts--layout-sequence .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-masonry .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-grid .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-featured .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__more) {
+			grid-column: 1 / span 7;
+			justify-self: start;
+		}
+		:where(.posts--layout-sequence, .posts--layout-masonry, .posts--layout-grid, .posts--layout-featured) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__text {
+			grid-column: 1 / span 6;
+			grid-row: 2;
+		}
+		/* Featured first with no pictures has no opener to set apart: its first entry is a row like the others. */
+		:where(.posts--layout-featured) .posts__body:where(.posts__list:not(:has(:global(.posts__image))) *) {
+			padding-block-start: 0;
+			border-block-start: 0;
+		}
+		:where(.posts--layout-featured .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__title) {
+			font-family: var(--so-text-body-family);
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+		}
+		/* An entry with no picture in a Masonry row of pictures keeps its caption on the captions' line, hung from a
+		   hairline with the title's arrow, so it reads as an entry to open rather than a gap where a picture failed. */
+		:where(.posts--layout-masonry .posts__list:has(:global(.posts__image)) .posts__card:not(:has(:global(.posts__image)))) .posts__body {
+			padding-block-start: var(--so-space-sm);
+			border-block-start: 1px solid var(--posts-rule, var(--so-color-border));
+		}
 	}
 </style>

@@ -121,6 +121,10 @@
 		text-transform: var(--so-text-body-transform, none);
 	}
 
+	/* A label alone (an eyebrow with no heading) sits close over its text, as a caption over what it names. */
+	.text__inner:where(:has(.text__eyebrow):not(:has(.text__heading))) {
+		row-gap: var(--so-space-sm);
+	}
 	@media (min-width: 768px) {
 		.text__inner {
 			flex-direction: row;
@@ -136,6 +140,11 @@
 		:where(.text--layout-stacked) .text__inner {
 			flex-direction: column;
 			row-gap: var(--so-space-xl);
+		}
+		/* A label alone (an eyebrow with no heading, as a project's Notes) sits close over its text, as a caption over
+		   what it names, rather than a heading's distance away. */
+		:where(.text--layout-stacked) .text__inner:where(:has(.text__eyebrow):not(:has(.text__heading))) {
+			row-gap: var(--so-space-sm);
 		}
 	}
 </style>

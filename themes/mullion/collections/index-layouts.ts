@@ -79,14 +79,14 @@ function entry(b: ContentBuilder, hang: Hang): string {
         ? { width: 'fill', aspectRatio: hang.ratio, objectFit: 'cover', objectPosition: '50% 40%', alignSelf: 'end', pointerEvents: 'auto', transition: 'opacity' }
         : // Its own proportions at the row's one height, as wide as that makes it.
           // Its width is the picture's own, never a share of the entry's (which takes its width from the picture),
-          // up to a 12:5 panorama; a wider one is shown whole inside that, from its start edge.
-          { alignSelf: 'start', pointerEvents: 'auto', transition: 'opacity', customCss: `width: auto; height: ${LINE_HEIGHT.base}; max-width: min(100%, ${LINE_HEIGHT.base} * 2.4); object-fit: contain; object-position: 0% 100%` },
+          // up to a 3:1 panorama; a wider one is shown whole inside that, from its start edge.
+          { alignSelf: 'start', pointerEvents: 'auto', transition: 'opacity', customCss: `width: auto; height: ${LINE_HEIGHT.base}; max-width: min(100%, ${LINE_HEIGHT.base} * 3); object-fit: contain; object-position: 0% 100%` },
       // One to a row on a phone, an upright picture may be as tall as it needs to fill the column (a 2:3 picture at
       // the phone's measure), so it is not shrunk beside the full-width landscapes above and below it.
       ...(hang.ratio
         ? {}
         : {
-            tablet: { customCss: `height: ${LINE_HEIGHT.tablet}; max-width: min(100%, ${LINE_HEIGHT.tablet} * 2.4)` },
+            tablet: { customCss: `height: ${LINE_HEIGHT.tablet}; max-width: min(100%, ${LINE_HEIGHT.tablet} * 3)` },
             phone: { maxHeight: '36rem', customCss: 'height: auto; max-width: 100%' }
           }),
       'base:groupHover': { opacity: 0.88 }
@@ -140,8 +140,8 @@ function entry(b: ContentBuilder, hang: Hang): string {
             phone: { customCss: 'display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0px; margin-block-end: var(--so-space-2xl)' }
           }
         : {
-            base: { pointerEvents: 'none', customCss: `display: flex; flex-direction: column; width: fit-content; min-width: 11rem; max-width: min(100%, ${LINE_HEIGHT.base} * 2.4); margin-block-end: var(--so-space-3xl)` },
-            tablet: { customCss: `max-width: min(100%, ${LINE_HEIGHT.tablet} * 2.4)` },
+            base: { pointerEvents: 'none', customCss: `display: flex; flex-direction: column; width: fit-content; min-width: 11rem; max-width: min(100%, ${LINE_HEIGHT.base} * 3); margin-block-end: var(--so-space-3xl)` },
+            tablet: { customCss: `max-width: min(100%, ${LINE_HEIGHT.tablet} * 3)` },
             phone: { customCss: 'width: 100%; max-width: 100%; margin-block-end: var(--so-space-2xl)' }
           }
     },
@@ -198,8 +198,9 @@ function index(b: ContentBuilder, hang: Hang): string[] {
         name: 'Entries',
         styles: {
           base: {
+            // The last row's own margin is the room before the footer's prompt, so the section adds none.
             paddingBlockStart: '0px',
-            paddingBlockEnd: tok('space.xl'),
+            paddingBlockEnd: '0px',
             paddingInline: tok('container.gutter'),
             customCss: 'margin-block-start: calc(var(--so-space-lg) * -1)'
           },
@@ -222,6 +223,18 @@ export const PROJECT_INDEX_LAYOUT = collectionLayout(
     kind: 'structured'
   },
   (b) => index(b, { columns: 2, ratio: '3/2', caption: ['place', 'status'] })
+);
+
+export const ROOM_INDEX_LAYOUT = collectionLayout(
+  {
+    id: 'room-index',
+    name: 'Room plates',
+    description: 'Each room as a plate in three columns, every picture cropped to one 4:3 shape, with its title and a small line of category, place and status under it.',
+    tags: ['rooms', 'interiors', 'interior design', 'portfolio', 'index', 'archive', 'plates'],
+    target: 'archive',
+    kind: 'structured'
+  },
+  (b) => index(b, { columns: 3, ratio: '4/3', caption: ['place', 'status'] })
 );
 
 export const WORK_INDEX_LAYOUT = collectionLayout(

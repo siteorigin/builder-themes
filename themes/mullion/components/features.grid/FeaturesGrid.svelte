@@ -218,6 +218,20 @@
 		:where(.features--layout-default) .features__text {
 			padding-inline-end: var(--so-grid-gutter);
 		}
+		/* Each part keeps its own column, so a row without a mark, a line or a link leaves that column empty rather
+		   than shifting its other parts into the wrong ones. */
+		:where(.features--layout-default) :global(:is(.features__icon, .features__image)) {
+			grid-column: 1;
+		}
+		:where(.features--layout-default) .features__title {
+			grid-column: 2;
+		}
+		:where(.features--layout-default) .features__text {
+			grid-column: 3;
+		}
+		:where(.features--layout-default) :global(.features__link) {
+			grid-column: 4;
+		}
 	}
 
 	/* Two and four columns: each item hangs from its own hairline, so the columns read as short separate lists. */

@@ -61,8 +61,9 @@
 		const shareOf = (a, b) => own(a) / (own(a) + own(b));
 		const pairs = (a, b) => !!b && shareOf(a, b) >= 0.28 && shareOf(a, b) <= 0.72;
 		let i = 0;
-		// A landscape opener is a plate; an upright one pairs with the picture after it.
-		if (list.length && !(tall(list[0].image) && pairs(list[0], list[1]))) {
+		// A landscape opener is a plate; an upright one pairs with the picture after it, and so does any opener of a
+		// set of two (a room and its detail), so the second is never left alone in a row of its own.
+		if (list.length && !((tall(list[0].image) || list.length === 2) && pairs(list[0], list[1]))) {
 			out.set(list[0].id, { pair: false });
 			i = 1;
 		}
@@ -379,6 +380,12 @@
 			--gallery-ratio: 3 / 2;
 			grid-column: 7 / span 6;
 		}
+		/* A third picture that ends the set has no partner beside it, so it takes the opener's size on the other
+		   side, and the set zigzags (large, small, large) rather than ending on a small picture in an empty row. */
+		:where(.gallery--layout-staggered) .gallery__item:where(:nth-child(4n + 3):last-child) {
+			--gallery-ratio: 3 / 2;
+			grid-column: 6 / span 7;
+		}
 	}
 
 	/* Sequence from tablet up: plates across the row, pairs side by side at one height, each as wide as its share. */
@@ -391,11 +398,12 @@
 		:where(.gallery--layout-sequence) .gallery__item {
 			flex: 0 0 100%;
 		}
-		/* A pair's bases leave 8rem of the row over, and each grows and shrinks by its share, so the two divide
-		   whatever the gap leaves exactly in proportion (one height, none cropped) for any gap the owner sets up to
-		   8rem, while the next picture never fits on their line. */
+		/* A pair's bases leave a fifth of the row over, and each grows and shrinks by its share, so the two divide
+		   whatever the gap leaves exactly in proportion (one height, none cropped) for any gap the owner sets up to a
+		   fifth of the row, while the next picture (whose basis is never under 22% of it) never fits on their line,
+		   however narrow the column the gallery stands in. */
 		:where(.gallery--layout-sequence) .gallery__item:where(.gallery__item--pair) {
-			flex: var(--gallery-share, 0.5) 1 calc((100% - 8rem) * var(--gallery-share, 0.5));
+			flex: var(--gallery-share, 0.5) 1 calc(80% * var(--gallery-share, 0.5));
 		}
 		/* A pair of upright pictures is held to the screen's height, as an upright plate is: each picture is no wider
 		   than its ratio makes it at that height, so both stop at the same height, while the pair still fills its row

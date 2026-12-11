@@ -60,10 +60,12 @@
 				{/if}
 			</div>
 		{/if}
+		<!-- No ways in yet draws no list (and no stray hairline); a way in with no icon gives its words the icon's room. -->
+		{#if has(items)}
 		<ul class={['contact__list', so_o?.list]}>
 			{#each items as item (item.id)}
 				<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-					<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
+					{#if has(item.icon)}<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>{/if}
 					<div class="contact__text">
 						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
 						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{@render value(item.value)}</SoLink>
@@ -71,6 +73,7 @@
 				</li>
 			{/each}
 		</ul>
+		{/if}
 	</div>
 </section>
 
@@ -164,6 +167,9 @@
 		column-gap: var(--so-space-md);
 		padding-block: var(--so-space-md);
 		border-block-start: 1px solid var(--contact-rule);
+	}
+	.contact__method:where(:not(:has(.contact__icon))) {
+		grid-template-columns: minmax(0, 1fr);
 	}
 	/* A small icon, muted, one line of the label tall so it sits level with it; no box around it. */
 	.contact__icon {
