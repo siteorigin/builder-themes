@@ -1,0 +1,218 @@
+/**
+ * Field Notes Quarterly's sample collections: a small specialist publication about everyday design and places. Every
+ * person, article and place is fictional and written for this kit; none claims a credential, a readership or an award.
+ */
+import type { KitCollection } from '@catalogue/content';
+import { sampleRef } from '@catalogue/content-dsl';
+
+const md = (...blocks: string[]) => blocks.join('\n\n');
+
+export const PUBLICATION_COLLECTIONS: KitCollection[] = [
+  {
+    key: 'articles',
+    settings: {
+      name: 'Articles',
+      singularName: 'Article',
+      kind: 'editorial',
+      route: '/articles/',
+      pageSize: 9,
+      archivePreset: { layout: 'image-right', show: { excerpt: true, date: true, author: true, categories: true } },
+      rss: true,
+      taxonomies: {
+        categories: { label: 'Topics', terms: { objects: { label: 'Objects' }, streets: { label: 'Streets' }, rooms: { label: 'Rooms' } } },
+        tags: { label: 'Contributors', terms: { 'nell-okafor': { label: 'Nell Okafor' }, 'tomas-reyes': { label: 'Tomas Reyes' }, 'dara-quill': { label: 'Dara Quill' } } }
+      }
+    },
+    entryLayout: 'article',
+    inMenu: true,
+    entries: [
+      {
+        title: 'What the bus shelter taught the town',
+        terms: { categories: ['streets'], tags: ['nell-okafor'] },
+        publishedAt: '2026-11-20',
+        draft: false,
+        authors: [{ credit: 'Nell Okafor' }],
+        excerpt: 'A shelter with a bench, a roof and a lamp changed where people stood. A walk along one road to see what else it changed.',
+        featuredImage: sampleRef('bus-shelter'),
+        body: md(
+          'Nobody planned the bench. The shelter was meant to keep rain off the timetable, and the bench was an afterthought, added to a drawing on a Friday.',
+          'Within a month the stop had a regular. Not a person, exactly, but an arrangement: two neighbours who sat at the same hour, a boy who did his homework on the arm, a dog that waited for a bus it never boarded.',
+          '## The edges of a stop',
+          'A stop is a small room with no walls. What makes it feel like a room is a roof to look up at, a seat to settle into and some light after dark. Take any one away and people stand at the kerb again, half-turned toward the road.',
+          '## What a lamp is for',
+          'The lamp was an accident of the electrical supply. It also made the shelter the one place on the road where you could read a page at five in the afternoon in November, and people did.',
+          'This is not an argument for more furniture. It is an argument for noticing which small additions carry the most weight, and for asking the people who stand there before taking them away.'
+        )
+      },
+      {
+        title: 'Door handles, ranked by how they feel at the end of a long day',
+        terms: { categories: ['objects'], tags: ['tomas-reyes'] },
+        publishedAt: '2026-11-06',
+        draft: false,
+        authors: [{ credit: 'Tomas Reyes' }],
+        excerpt: 'Three kinds of handle, one carried bag and an afternoon of opening the same door. A field test with a table.',
+        featuredImage: sampleRef('door-handles'),
+        body: md(
+          'A door handle is the part of a building you touch most often and think about least. This is a test of three of them, done the slow way: one door, one carried bag, forty openings each.',
+          '## How we tested',
+          'We fitted each handle to the same unlatched door and opened it with a full shopping bag in one hand and a cold wrist in the other. Afterwards we wrote down what we noticed, in order:',
+          '- Whether the hand found the handle without looking.',
+          '- Whether it could be worked with an elbow.',
+          '- Whether it felt warm or cold when first touched.',
+          '- Whether it was still pleasant on the fortieth opening.',
+          '## The results',
+          '| Handle | Found without looking | Works with an elbow | Feel on the fortieth opening |\n| --- | --- | --- | --- |\n| Lever | Yes | Yes | Neutral |\n| Round knob | Mostly | No | Tiring on a wet hand |\n| Long pull | Yes | Yes | Pleasant |',
+          '## What we would choose',
+          'The long pull, for doors that open often and for people who are carrying something. The lever is a close second and cheaper to fit. The round knob is lovely to look at and the hardest to use with a full hand, and we would keep it for cupboards.',
+          'None of this is a rule. It is a reminder that a handle is judged by the forty-first opening, not the first.'
+        )
+      },
+      {
+        title: 'A map you are allowed to write on',
+        terms: { categories: ['objects'], tags: ['dara-quill'] },
+        publishedAt: '2026-10-23',
+        draft: false,
+        authors: [{ credit: 'Dara Quill' }],
+        excerpt: 'Why a paper map on the wall changes how a household plans a weekend, and what to draw on it first.',
+        featuredImage: sampleRef('map-desk'),
+        body: md(
+          'A phone shows you where you are. A paper map shows you where everything else is, and that is a different kind of help.',
+          'Pin a map of the neighbourhood to a wall near the door and give it a pencil on a string. Within a week it will have a life: a circle round the bakery that opens early, a dotted line along the quiet way home, a question mark by the field nobody has walked.',
+          '## Start with three marks',
+          'Mark where you live, mark one place you go every week and mark one place you have always meant to visit. The rest will follow, and you will find that the map is better when it is a little untidy.'
+        )
+      },
+      {
+        title: 'The quiet argument for benches',
+        terms: { categories: ['streets'], tags: ['tomas-reyes'] },
+        publishedAt: '2026-10-09',
+        draft: false,
+        authors: [{ credit: 'Tomas Reyes' }],
+        excerpt: 'A bench asks nothing of you, which is why it is rare. A short defence of sitting in public.',
+        body: md(
+          'A bench is the cheapest invitation a street can make. It says you may stop here without buying anything, and that is more unusual than it sounds.',
+          'Walk any high street and count the places where you can sit for ten minutes without a purchase. In most towns the answer is a handful, and they are often angled to face the traffic rather than each other.',
+          'The best benches I know share three things: a back to lean on, a view of something that changes, and a neighbour within speaking distance. Take away any of them and the seat is for waiting, not for being.'
+        )
+      },
+      {
+        title: 'Why every kitchen has a drawer nobody planned',
+        terms: { categories: ['rooms'], tags: ['dara-quill'] },
+        publishedAt: '2026-09-25',
+        draft: false,
+        authors: [{ credit: 'Dara Quill' }],
+        excerpt: 'Batteries, string, a key to nothing. The unplanned drawer is a sign the room is working.',
+        body: md(
+          'Every designed kitchen has a drawer that was meant for cutlery and became something else. It holds string, a torch, three keys to doors nobody can name and a screwdriver that belongs to the garage.',
+          'Architects tend to treat this drawer as a failure of storage planning. I think it is the opposite: the one place in the room that belongs to the household rather than the plan.',
+          'If you are designing a kitchen for someone else, leave them one drawer with no divider. They will thank you in the way people thank you for a good chair, which is by not mentioning it.'
+        )
+      },
+      {
+        title: 'A very long headline about the slow, unglamorous and surprisingly stubborn business of repainting every window frame on one terraced street',
+        terms: { categories: ['streets'], tags: ['nell-okafor'] },
+        publishedAt: '2026-09-11',
+        draft: false,
+        authors: [{ credit: 'Nell Okafor' }],
+        excerpt: 'Twenty-two frames, four colours and a street meeting that nearly ended in a vote. A story about neighbours and a paint chart.',
+        body: md(
+          'It started with one green frame. Within a fortnight the house next door had asked what the colour was called, and by the autumn the whole terrace was talking about a shared chart.',
+          'The disagreement, when it came, was not about taste. It was about who gets to decide what a street looks like, and whether a window belongs to the house or to the road.',
+          '## A chart on the corner shop wall',
+          'The compromise was a pinned chart with six approved colours and a rule that nobody had to use one. Nine households did.'
+        )
+      },
+      {
+        title: 'Notes on a market before it opens',
+        terms: { categories: ['streets'], tags: ['nell-okafor'] },
+        publishedAt: '2026-08-28',
+        draft: false,
+        authors: [{ credit: 'Nell Okafor' }],
+        excerpt: 'An hour in a market square at six in the morning, when the crates are stacked and the awnings are not yet up.',
+        featuredImage: sampleRef('market-morning'),
+        body: md(
+          'At six the square belongs to the pigeons and the people who set up. They move in a pattern that looks accidental and is not: crates first, then poles, then the striped cloth that makes the place look like itself.',
+          'It is worth getting up for. A market is a building made of people and canvas, and you can only see how it is put together before it is finished.'
+        )
+      },
+      {
+        title: 'The pencil on the desk',
+        terms: { categories: ['objects'], tags: ['dara-quill'] },
+        publishedAt: '2026-08-14',
+        draft: false,
+        authors: [{ credit: 'Dara Quill' }],
+        excerpt: 'A short note on the oldest writing tool in most houses, and the one drawer where it always turns up.',
+        body: md(
+          'Look under the sofa cushions of almost any house and you will find a pencil. It is the most frequently lost and most reliably replaced object in domestic life.',
+          'What it offers is permission to be wrong. A pen commits; a pencil says you may change your mind.'
+        )
+      },
+      {
+        title: 'Rooms that are only used once a year',
+        terms: { categories: ['rooms'], tags: ['tomas-reyes'] },
+        publishedAt: '2026-07-31',
+        draft: false,
+        authors: [{ credit: 'Tomas Reyes' }],
+        excerpt: 'The spare room, the best dining room, the attic. What it costs to keep a room waiting, and what it gives back.',
+        body: md(
+          'Most houses have a room that is kept for an occasion. It is dusted, it is warm in December and it is entered, on average, a few times a year.',
+          'I used to think this was wasteful. After visiting a dozen of them I changed my mind: a room kept for an occasion changes how a household talks about its own life.'
+        )
+      }
+    ]
+  },
+  {
+    key: 'contributors',
+    settings: {
+      name: 'Contributors',
+      singularName: 'Contributor',
+      kind: 'structured',
+      route: '/contributors/',
+      pageSize: 12,
+      hasBody: true,
+      fields: {
+        role: { type: 'string', label: 'Role' }
+      }
+    },
+    entryLayout: 'person',
+    inMenu: true,
+    entries: [
+      {
+        title: 'Nell Okafor',
+        publishedAt: '2026-01-10',
+        draft: false,
+        excerpt: 'Writes about streets and the small things that change how a place feels.',
+        featuredImage: sampleRef('portrait-nell'),
+        values: { role: 'Contributing writer' },
+        body: md(
+          'Nell writes about streets: stops, markets, frontages and the arrangements neighbours make without meaning to.',
+          '[Read her stories](/articles/tag/nell-okafor/)'
+        )
+      },
+      {
+        title: 'Tomas Reyes',
+        publishedAt: '2026-01-10',
+        draft: false,
+        excerpt: 'Tests ordinary objects the slow way and writes down what he finds.',
+        featuredImage: sampleRef('portrait-tomas'),
+        values: { role: 'Contributing writer' },
+        body: md(
+          'Tomas tests ordinary objects, handles, benches, chairs, by living with them and noting what he notices on the fortieth try.',
+          '[Read his stories](/articles/tag/tomas-reyes/)'
+        )
+      },
+      {
+        title: 'Dara Quill',
+        publishedAt: '2026-01-10',
+        draft: false,
+        excerpt: 'Writes short notes about rooms, drawers and the things households keep.',
+        featuredImage: sampleRef('portrait-dara'),
+        values: { role: 'Contributing writer' },
+        body: md(
+          'Dara writes short notes about rooms and the objects that collect in them.',
+          '[Read her stories](/articles/tag/dara-quill/)'
+        )
+      }
+    ]
+  }
+];

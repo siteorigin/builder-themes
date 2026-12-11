@@ -44,6 +44,32 @@ cards, clickbait density.
 | Podcast sites: latest episode first, per-episode pages with notes, chapters, guests, transcript, 3 to 6 episodes then archive; platforms prominent but not all of them | Episode pages with show notes, transcript and guests; listening links limited to RSS and two platforms | A play button without a source, a link-in-bio page |
 | Metadata set small in muted sans with tabular figures, kickers as plain tracked text (no pills), bylines on one line with a separator, image-free cards held by rules and type | `text.small` / `text.eyebrow` tokens, byline `Name, date`, ruled story rows | Avatars in lists, coloured tag pills |
 
+## Trend research (`.tmp/trends/`, 11 December 2026) and how each recommendation was classified
+
+The package is design input; the specification and the one-way overlap contract win where they differ. None of it
+changed Octavo's ownership against Foundation, Bramwell, Mullion or Cruet.
+
+| Recommendation | Class | What Octavo did |
+|---|---|---|
+| 2.1 A clear editorial point of view (masthead, topic labels, a consistent lead-story presentation) | adopt | Compact masthead, `nav.topics`, `blog.posts` Lead layout. Expression stays in the type and one rust accent, with no fake window chrome. |
+| 2.1 A bolder treatment for special issues or a featured series | experiment | Not built into the default. The Modern and Evening variations are the bounded colour experiments; a series treatment is left to a site that has a series. |
+| 2.2 Homepage structure that matches the amount of content | adopt | Four different first screens: a lead group with topic strip (publication), promise, sample edition and ledger (newsletter), the featured book (author), the premise and latest episode (podcast). Every `blog.posts` layout is complete with 1 to 3 entries. |
+| 2.3 Dense discovery on the home page, a quiet reading column on the article page | adopt | Discovery surfaces carry titles, decks, topics and dates; the article layout has no sidebar, no interruption and a 720 px measure. Related reading sits after the text. |
+| 2.3 Keep the 19 to 21 px / 62 to 72 character reading target | already satisfied | Lora 19 px at 1.7 on a 720 px column. |
+| 2.4 Authorship visible; a subscription promise in plain language | adopt | Bylines on every article, a contributors collection with real archives, a writer note and cadence in the newsletter promise. |
+| 2.4 A useful sample before the signup request, an archive route, a real provider | adopt | `edition.preview` before `block.signup`; the archive needs no address; no signup claims success unless a provider is configured. |
+| 2.4 No invented counts, endorsements or qualifications | already satisfied | Fictional names only; every sample is labelled as a sample; no counts, quotes or credentials. |
+| 2.5 An episode as an addressable item with premise, date, notes and transcript | adopt | The episode layout shows topic, title, summary, date, length, artwork, notes and transcript, guests as archive links and more episodes. |
+| 2.5 Do not imply hosted audio or a podcast-directory feed | adopt | No player is placed without an audio source. The Listen page says that the site's feed lists episode pages and carries no audio, and that platform links appear when the owner adds them. |
+| 2.6 Books and archives as catalogues; no fake reviews or retailers | adopt | A books collection with cover, facts and a buy button that exists only when a link does; appearances are labelled examples; editions are browsed by issue, date and topic. |
+| 2.7 Restraint in reading; personality on discovery surfaces | adopt | Paper, ink and one rust; kickers are plain tracked text, never coloured pills; no large rounded cards. |
+| 2.7 Personalised feeds, compulsory dark mode, automatic summaries, "live" badges | defer | Evening exists only as an optional variation that was verified against every contrast pair. |
+| Cross-theme 3.3 Staged information; 3.6 spend design effort on the detail page | adopt | Detail layouts for article, episode, edition, book, appearance and person; each shows a fact only while the entry has it. |
+| Cross-theme 3.5 Motion as a chosen part of a composition | already satisfied | None beyond a 120 to 180 ms tone change; reduced motion respected; no auto-cycling. |
+| Cross-theme 5 baselines (contrast, 320 px reflow, 44 px targets, focus not obscured) | adopt | All 38 contrast pairs pass in each variation; the header is not sticky by default; tap targets are 44 px; every component is captured at 360 px with no overflow. |
+| Advanced search, memberships, paywalls, automatic podcast distribution | defer | Separate capabilities; the Builder's `site.search` is used only where a site has search. |
+| Reconcile bylines and profiles on a Redesign (author directory records are not carried) | defer (Builder) | Recorded in the Builder gaps: Octavo credits authors by name and models people as a tag grouping. |
+
 ## Materials
 
 - **Faces:** Inter (the bundled stand-in for the preferred Source Sans 3) for the masthead, headlines, navigation,
@@ -136,7 +162,15 @@ specification and are recorded here as approved by it.
 | Gate A1: brief | approved by the specification | 2026-12-11 | |
 | Scaffold | done | 2026-12-11 | |
 | Gate A2: foundations | approved by the specification (38 of 38 contrast pairs pass) | 2026-12-11 | |
-| Components | in progress | | |
-| Content | in progress | | |
-| Gate B: showcase and kits | approved by the specification | | |
-| Handover | pending | | |
+| Components | done: 62 scaffold components redesigned, plus `nav.topics`, `book.feature`, `edition.preview` | 2026-12-11 | see git log |
+| Content | done: 4 kits, 14 layouts, 18 patterns, 6 entry layouts, 3 variations, 15 sample pictures | 2026-12-11 | see git log |
+| Gate B: showcase and kits | approved by the specification; kit pages, entry pages and the Evening and Modern variations captured and read | 2026-12-11 | |
+| Handover | done: `.tmp/handoff/` holds the report, the THEMES.md entry and the Builder gaps | 2026-12-11 | |
+
+### Open notes
+
+- `builder:check` was skipped: no Builder checkout was beside the worktrees.
+- Kit entries cannot seed typed relationships, so people are tag archives (`/<collection>/tag/<person>/`).
+- No archive layouts: the content DSL has no archive loop. Kits use the Builder's ready-made archive presets.
+- Carousel buttons, the open phone menu and live error states were not exercised in captures.
+- The shop family had a lighter-touch restyle than the editorial families.

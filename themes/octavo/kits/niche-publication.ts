@@ -1,0 +1,67 @@
+/**
+ * Field Notes Quarterly: a small specialist publication about everyday design and places. The home page opens with
+ * the topic routes and a lead-story group, then two topic sections and the contributors; articles, contributors,
+ * About and Contact are the rest. The route plan is:
+ *   /                      Home (page)
+ *   /articles/             Articles (collection index), with /articles/category/<topic>/ and /articles/tag/<person>/
+ *   /articles/<slug>/      Article detail (entry)
+ *   /contributors/         Contributors (collection index)
+ *   /contributors/<slug>/  Contributor detail (entry)
+ *   /about/  /contact/     About and Contact (pages)
+ */
+import type { SiteKit } from '@catalogue/content';
+import { collectionLink, kitPage, pageLink, siteKit } from '@catalogue/content-dsl';
+import { PUBLICATION_COLLECTIONS } from './publication-data';
+import { colophon, masthead, navLink, termLink } from './helpers';
+import { signupSection } from '../sections';
+import { sampleImage } from '@catalogue/content-dsl';
+
+const ARTICLES = '@collection:articles';
+
+const topics = [
+  navLink('topic-objects', 'Objects', termLink('articles', 'categories', 'objects')),
+  navLink('topic-streets', 'Streets', termLink('articles', 'categories', 'streets')),
+  navLink('topic-rooms', 'Rooms', termLink('articles', 'categories', 'rooms'))
+];
+
+const person = (id: string, name: string, role: string, bio: string, picture: string) => ({ id, portrait: sampleImage(picture, `Portrait of ${name}`), name, role, bio, link: collectionLink('contributors') });
+
+const CONTRIBUTORS = [
+  person('p1', 'Nell Okafor', 'Contributing writer', 'Writes about streets: stops, markets, frontages and the arrangements neighbours make without meaning to.', 'portrait-nell'),
+  person('p2', 'Tomas Reyes', 'Contributing writer', 'Tests ordinary objects, handles, benches, chairs, by living with them.', 'portrait-tomas'),
+  person('p3', 'Dara Quill', 'Contributing writer', 'Writes short notes about rooms and the objects that collect in them.', 'portrait-dara')
+];
+
+export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
+  {
+    id: 'niche-publication',
+    name: 'Field Notes Quarterly',
+    description: 'A niche magazine: topic routes and a lead-story group on Home, topic sections, articles, contributors, About and Contact.',
+    siteTypes: ['publication'],
+    tags: ['magazine', 'blog', 'journal', 'articles', 'editorial', 'reading'],
+    siteDescription: '{siteName}: short, careful writing about everyday design and the places we share.',
+    pages: [
+      kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
+        b.place('nav.topics', { links: topics, allLabel: 'All stories', allLink: collectionLink('articles') }),
+        b.place('blog.posts', { collection: ARTICLES, heading: 'Latest stories', eyebrow: '', railLabel: 'Latest', count: 8 }, { variant: { layout: 'lead' } }),
+        b.place('blog.posts', { collection: ARTICLES, category: 'streets', heading: 'Streets', eyebrow: 'Topic', count: 3 }, { variant: { layout: 'grid', tone: 'muted' } }),
+        b.place('blog.posts', { collection: ARTICLES, category: 'objects', heading: 'Objects', eyebrow: 'Topic', count: 3 }, { variant: { layout: 'rows' } }),
+        b.place('team.grid', { eyebrow: 'Contributors', heading: 'Who writes here', lead: 'Three writers, each on their own beat.', people: CONTRIBUTORS }, { variant: { tone: 'muted' } }),
+        signupSection(b, { eyebrow: 'Stay in touch', heading: 'A short note when there is something new', lead: 'Add your address and we will write when a new issue is out.', endpoint: '', accessKey: '' })
+      ]),
+      kitPage({ key: 'about', title: 'About', route: '/about/', layout: 'about', description: 'What {siteName} is and who writes it.' }),
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', layout: 'contact', description: 'Write to {siteName}.' })
+    ],
+    collections: PUBLICATION_COLLECTIONS
+  },
+  {
+    header: (b) => masthead(b, { links: [navLink('n1', 'Articles', collectionLink('articles')), navLink('n2', 'Contributors', collectionLink('contributors')), navLink('n3', 'About', pageLink('about')), navLink('n4', 'Contact', pageLink('contact'))] }),
+    footer: (b) => colophon(b, { tagline: 'Short, careful writing about everyday design and the places we share.', linksHeading: 'Topics', links2Heading: 'The publication', links: [
+      { id: 'f1', label: 'Objects', link: termLink('articles', 'categories', 'objects'), column: '1' },
+      { id: 'f2', label: 'Streets', link: termLink('articles', 'categories', 'streets'), column: '1' },
+      { id: 'f3', label: 'Rooms', link: termLink('articles', 'categories', 'rooms'), column: '1' },
+      { id: 'f4', label: 'Contributors', link: collectionLink('contributors'), column: '2' },
+      { id: 'f5', label: 'About', link: pageLink('about'), column: '2' }
+    ], contactHeading: 'Write to us', contact: [{ id: 'c1', label: 'Contact the editors', link: pageLink('contact') }], legal: [] })
+  }
+);
