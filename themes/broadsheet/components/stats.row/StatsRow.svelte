@@ -1,0 +1,373 @@
+<script>
+	/**
+	 * Broadsheet's "By the numbers": under an opening centred from tablet, large figures side by side in ruled columns,
+	 * each over its unit in small capitals and the sentence that explains it (the label), with an optional second line
+	 * (the context) as body text in full ink (REVIEW.md D8, D40). The sentences of a row start on one line, whether or not each
+	 * figure has a unit. A unit that is only a sign (%) is part of the figure. On a phone the entries stand one under another, the unit
+	 * beside its figure. The note on where the figures come from closes the section as small print.
+	 *
+	 * Layouts: "Four across" (the default) and "Three across" set that many columns from desktop and two from tablet, or
+	 * as many as there are figures when there are fewer; "Heading beside figures" holds the introduction in a start rail
+	 * beside a ledger, one row a figure: the figure and its unit in a start track, its sentence in the wide column.
+	 */
+	import { has } from '../runtime/util.js';
+
+	let {
+		eyebrow = '',
+		heading = 'What fourteen issues add up to',
+		headingLevel = 'h2',
+		lead = '',
+		items,
+		note = 'Counted from the archive, winter issue.',
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** How many figures stand side by side from desktop: none in the ledger. */
+	const across = $derived(variant_layout === 'split' ? 0 : Math.min(items?.length ?? 0, variant_layout === 'three-columns' ? 3 : 4));
+	/** A figure too long for a narrow column at the large size: the whole section takes the smaller one. */
+	const long = $derived(Boolean(items?.some((item) => String(item.value ?? '').length > 6)));
+	/** A unit with no letter in it, such as %, belongs to its figure. */
+	const isSign = (unit) => !/\p{L}/u.test(unit);
+	/** A figure with a unit under it: every figure keeps that line, so the sentences start level. */
+	const units = $derived(Boolean(items?.some((item) => has(item.unit) && !isSign(item.unit))));
+</script>
+
+<section
+	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, across > 0 && `stats--across stats--across-${across}`, units && 'stats--units', long && 'stats--long', so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['stats__inner', so_o?.container]}>
+		{#if hasIntro}
+			<div class={['stats__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="stats__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['stats__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="stats__lead">{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if has(items) || has(note)}
+			<div class={['stats__body', so_o?.body]}>
+				{#if has(items)}
+					<dl class={['stats__grid', so_o?.grid]}>
+						{#each items as item (item.id)}
+							<div class="stats__figure">
+								<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+								<dd class="stats__amount">
+									<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
+									{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class={isSign(item.unit) ? 'stats__sign' : 'stats__unit'}>{item.unit}</span>{/if}
+								</dd>
+								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
+							</div>
+						{/each}
+					</dl>
+				{/if}
+				{#if has(note)}<p data-so-text={so_text?.('note')} class="stats__note">{note}</p>{/if}
+			</div>
+		{/if}
+	</div>
+</section>
+
+<style>
+	/* A taller section than its content (the Section part's minimum height) holds the content on its middle. */
+	.stats {
+		align-content: center;
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.stats:where(.stats--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	.stats:where(.stats--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	/* The opening over what it introduces at `space.xl`, under the item tier (`space.2xl`) its entries keep, so the
+	   heading reads as theirs (REVIEW.md D1). */
+	/* The Container part. Its split is how many of twelve columns the heading takes beside the figures in the ledger
+	 * layout from desktop up; the column gap between them is the layout's own, so the owner's gap is the rows'. */
+	.stats__inner {
+		--stats-split: 4;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
+	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
+	.stats__eyebrow {
+		margin-block-end: var(--so-space-lg);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.stats--tone-inverse) .stats__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.stats__heading {
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		text-wrap: balance;
+	}
+	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
+	.stats__lead {
+		max-width: var(--so-container-reading);
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		font-style: italic;
+		text-wrap: pretty;
+	}
+
+	/* One entry under another on a phone, parted by space. */
+	.stats__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-2xl);
+		margin: 0;
+	}
+	/* Each entry there is one full-width track: the figure and unit, then the sentence, then its context. */
+	.stats__figure {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-xs);
+		align-items: baseline;
+		min-width: 0;
+	}
+	.stats__amount {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--so-space-xs);
+		grid-row: 1;
+		margin: 0;
+		min-width: 0;
+	}
+	/* The figure a step over the section's heading, so it is what the eye finds first (REVIEW.md D40). */
+	.stats__value,
+	.stats__sign {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+		font-variant-numeric: lining-nums tabular-nums;
+		overflow-wrap: anywhere;
+	}
+	/* In the ledger, and where a figure is too long for a narrow column, the heading's own size. */
+	.stats__value:where(.stats--layout-split *, .stats--long *),
+	.stats__sign:where(.stats--layout-split *, .stats--long *) {
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	/* A sign stands against its figure. */
+	.stats__sign {
+		margin-inline-start: calc(var(--so-grid-gutter) / -7);
+	}
+	.stats__unit {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-muted);
+	}
+	.stats__label {
+		grid-row: 2;
+		max-width: var(--so-container-reading);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+		text-wrap: pretty;
+	}
+	/* The context is a sentence the reader reads, like the label over it: body text in full ink (REVIEW.md D8). */
+	.stats__context {
+		grid-row: 3;
+		max-width: var(--so-container-reading);
+		margin: 0;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+		text-wrap: pretty;
+	}
+	/* The note closes the section as small print. */
+	.stats__note {
+		max-width: min(var(--so-container-reading), 50ch);
+		margin-block-start: var(--so-space-2xl);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		font-style: italic;
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	.stats__note:where(:only-child) {
+		margin-block-start: 0;
+	}
+	:where(.stats--tone-inverse) .stats__unit,
+	:where(.stats--tone-inverse) .stats__note {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	/* From tablet the figures stand side by side under the centred opening, a column rule between them, a little nearer the text before
+	 * it (REVIEW.md D44). */
+	@media (min-width: 768px) {
+		.stats__inner:where(.stats--across *) {
+			row-gap: var(--so-space-2xl);
+		}
+		.stats__intro:where(.stats--across *) {
+			display: grid;
+			justify-items: center;
+			text-align: center;
+		}
+		.stats__grid:where(.stats--across *) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		.stats__figure:where(.stats--across *) {
+			position: relative;
+			row-gap: 0;
+			align-content: start;
+		}
+		/* Where any figure has a unit under it, every figure keeps the room for one. */
+		.stats__amount:where(.stats--across.stats--units *) {
+			align-content: start;
+			min-block-size: calc(var(--so-text-h1-size) * var(--so-text-h1-line-height) + var(--so-space-xs) + var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height));
+		}
+		.stats__amount:where(.stats--across.stats--units.stats--long *) {
+			min-block-size: calc(var(--so-text-h2-size) * var(--so-text-h2-line-height) + var(--so-space-xs) + var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height));
+		}
+		.stats__unit:where(.stats--across *) {
+			flex-basis: 100%;
+			margin-block-start: var(--so-space-xs);
+		}
+		.stats__label:where(.stats--across *) {
+			margin-block-start: var(--so-space-md);
+		}
+		.stats__context:where(.stats--across *) {
+			margin-block-start: var(--so-space-xs);
+		}
+		.stats__note:where(.stats--across *) {
+			margin-inline: auto;
+			text-align: center;
+		}
+		.stats__figure:where(.stats--across *)::after {
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);
+			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		}
+		.stats__figure:where(.stats--across *:nth-child(2n))::after {
+			content: '';
+		}
+		/* One figure alone stands on the opening's axis. */
+		.stats__grid:where(.stats--across-1 *) {
+			grid-template-columns: minmax(0, var(--so-container-reading));
+			justify-content: center;
+			text-align: center;
+		}
+		.stats__amount:where(.stats--across-1 *) {
+			justify-content: center;
+		}
+
+		/* The ledger: every figure shares one start track sized to the widest figure and unit (a quarter of the measure at
+		 * most), the sentence beside it on the same baseline and its context under that. The note sits on the sentence
+		 * track. */
+		.stats__body:where(.stats--layout-split *) {
+			display: grid;
+			grid-template-columns: fit-content(25%) minmax(0, 1fr);
+			column-gap: var(--so-space-xl);
+		}
+		.stats__grid:where(.stats--layout-split *),
+		.stats__figure:where(.stats--layout-split *) {
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+		}
+		.stats__label:where(.stats--layout-split *) {
+			grid-column: 2;
+			grid-row: 1;
+		}
+		.stats__context:where(.stats--layout-split *) {
+			grid-column: 2;
+			grid-row: 2;
+		}
+		.stats__note:where(.stats--layout-split *) {
+			grid-column: 2;
+		}
+		.stats__note:where(.stats--layout-split *):where(:only-child) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.stats__grid:where(.stats--across-3 *) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.stats__grid:where(.stats--across-4 *) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		.stats__figure:where(.stats--across-3 *, .stats--across-4 *)::after {
+			content: '';
+		}
+		.stats__figure:where(.stats--across-3 *:nth-child(3n + 1), .stats--across-4 *:nth-child(4n + 1))::after {
+			content: none;
+		}
+
+		/* Heading beside figures: the introduction in a start rail, its share of twelve (a third by default), the ledger in
+		 * the wide column beside it. */
+		.stats__inner:where(.stats--layout-split *) {
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-3xl)) * var(--stats-split) / 12)) minmax(0, 1fr);
+			column-gap: var(--so-space-3xl);
+			align-items: start;
+		}
+		.stats__body:where(.stats--layout-split *) {
+			grid-column: 2;
+		}
+		.stats__body:where(.stats--layout-split *):where(:only-child) {
+			grid-column: 1 / -1;
+		}
+		.stats__heading:where(.stats--layout-split *) {
+			max-width: 12em;
+		}
+	}
+</style>

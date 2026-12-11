@@ -1,0 +1,94 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "Everything a contributor needs before sending us a first draft, in one place",
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Notes for contributors, with our style sheet, a sample contract and the fees we pay for essays and dispatches",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "How we spell, cite and punctuate, what we pay and when, and what to send with a first draft. We revise it every January, and this copy is the one we use now. Read it before you pitch: most of the questions we are asked are answered in its first two pages.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/contributors.pdf"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Sample contract",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "The contract we send with an acceptance.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Pictures for the press",
+					"format": "ZIP",
+					"size": "24 MB",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-file": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Index of issues 1 to 14",
+					"format": "",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"files": []
+		}
+	},
+	"other-business": {
+		"props": {
+			"heading": "Forms for new patients",
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Registration form",
+					"format": "PDF",
+					"size": "220 KB",
+					"description": "Bring it filled in to your first appointment, or fill it in at the desk.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/registration.pdf"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Medical history",
+					"format": "PDF",
+					"size": "310 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/history.pdf"
+					}
+				}
+			]
+		}
+	}
+}

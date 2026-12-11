@@ -1,0 +1,244 @@
+{
+	"componentId": "logos.strip",
+	"contractVersion": 1,
+	"name": "Logo strip",
+	"description": "The names or logos of clients, partners or stockists under a short label, still or moving past as a slow ticker. A name without a logo is set in the reading face; names with no logos among them are a list, one name a line, in columns from the seventh name, under either layout: only a row with a logo in it moves as a ticker.",
+	"category": "social-proof",
+	"tags": [
+		"logos",
+		"clients",
+		"partners",
+		"brands",
+		"trusted by",
+		"press",
+		"stockists",
+		"ticker",
+		"marquee"
+	],
+	"icon": "gallery-horizontal",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Stocked at",
+			"sampleDefault": true
+		},
+		"logos": {
+			"type": "list",
+			"label": "Logos",
+			"itemLabel": "Logo",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Gull & Gable Books",
+					"sampleDefault": true
+				},
+				"logo": {
+					"type": "image",
+					"label": "Logo image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"name": "Marginalia Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Lamplight Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Halfpenny Lane Bookshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Ferryman & Daughters Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The Long Table Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"max": 12,
+			"titleField": "name",
+			"sampleDefault": true
+		},
+		"speed": {
+			"type": "enum",
+			"label": "Ticker speed",
+			"default": "standard",
+			"options": [
+				{
+					"value": "slow",
+					"label": "Slow"
+				},
+				{
+					"value": "standard",
+					"label": "Standard"
+				}
+			]
+		},
+		"direction": {
+			"type": "enum",
+			"label": "Ticker direction",
+			"default": "start",
+			"options": [
+				{
+					"value": "start",
+					"label": "Toward the start"
+				},
+				{
+					"value": "end",
+					"label": "Toward the end"
+				}
+			]
+		}
+	},
+	"copyFields": [
+		"heading",
+		"logos.logo"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": "p",
+					"text": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "row",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-logos",
+							"list": "logos",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-logo",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "wordmark",
+											"tag": "span",
+											"text": {
+												"$item": "name"
+											},
+											"unless": {
+												"$item": "logo"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"textAlign"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Logo row",
+			"styleControls": [
+				"rowGap",
+				"justify"
+			]
+		},
+		"wordmark": {
+			"nodeId": "wordmark",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"fontFamily"
+			],
+			"list": "logos"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "wrap",
+			"options": {
+				"wrap": {
+					"label": "Wrapping row"
+				},
+				"ticker": {
+					"label": "Ticker"
+				}
+			}
+		}
+	}
+}
