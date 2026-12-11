@@ -59,7 +59,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
         const hero = b.place(
           'hero.split',
           {
-            eyebrow: 'Solicitors for people and owner-run businesses',
+            eyebrow: 'Solicitors for people and businesses',
             heading: 'Legal advice on property, work, estates and business, in plain words',
             lead: '{siteName} is a small firm. We act for individuals, families and owner-run businesses, explain each step before we take it, and tell you early whether we are the right firm for your matter.',
             primaryLabel: 'Contact the firm',
@@ -68,13 +68,13 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             secondaryLink: collectionLink('practice-areas'),
             factsHeading: 'How we work',
             facts: [
-              { label: 'Practice areas', value: 'Property and tenancy, employment, wills and estates, business agreements' },
-              { label: 'Who we act for', value: 'Individuals, families and owner-run businesses' },
               { label: 'First step', value: 'A short conversation to see whether we can help' },
+              { label: 'Practice areas', value: 'Property and tenancy, employment, wills and estates, business agreements' },
+              { label: 'Who we act for', value: 'Individuals, families and businesses run by their owners' },
               { label: 'Before work starts', value: 'What we will do and how it is charged, agreed in writing' }
             ]
           },
-          { variant: { tone: 'muted', panel: 'open' } }
+          { variant: { tone: 'muted' } }
         );
         const areas = connect(
           b,

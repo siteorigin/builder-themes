@@ -55,14 +55,14 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: 'Managed IT and technology projects',
           heading: 'Managed IT for businesses without an IT team of their own',
-          lead: 'Or with one or two people who have other jobs too. {siteName} looks after the devices, accounts, networks and backups you run on, and plans the bigger changes: a move to the cloud, a new office network, a system past its best.',
-          primaryLabel: 'Discuss your business needs',
+          lead: '{siteName} looks after the devices, accounts, networks and backups you run on, and plans the bigger changes with you when they come.',
+          primaryLabel: 'Discuss your needs',
           primaryLink: CONTACT,
-          secondaryLabel: 'See our services',
+          secondaryLabel: 'Our services',
           secondaryLink: SERVICES_INDEX,
-          image: sampleImage('support-desk'),
           factsHeading: 'How we work',
           facts: [
+            { label: 'First step', value: 'A conversation about how the business runs and what is in place' },
             { label: 'Delivered as', value: 'Ongoing support, or a defined project' },
             { label: 'You get', value: 'A named team that has your setup written down' }
           ]

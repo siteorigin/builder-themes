@@ -15,7 +15,7 @@ export const BRAMWELL_EXAMPLES: AiExample[] = [
     id: 'hero-split-accountant',
     componentId: 'hero.split',
     keywords: ['hero', 'home', 'homepage', 'accountant', 'accounting', 'bookkeeping', 'tax', 'landing', 'site', 'website'],
-    description: 'Home page opening for an accounting practice, with a ruled facts panel and no picture',
+    description: 'Home page opening for an accounting practice: the heading across the top, the facts ledger beside the lead, no picture',
     props: {
       eyebrow: 'Accounting and bookkeeping',
       heading: 'Accounting support for growing independent businesses',

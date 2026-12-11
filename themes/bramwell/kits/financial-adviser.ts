@@ -56,7 +56,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
         const hero = b.place('hero.split', {
           eyebrow: 'Financial planning and advice',
           heading: 'Financial planning for the big decisions in family, work and retirement',
-          lead: '{siteName} helps people and owner-managed businesses understand where they stand, weigh their options and make a plan they can keep to. We start by listening, and we explain the reason for every recommendation.',
+          lead: '{siteName} helps people and owner-managed businesses understand where they stand, weigh their options and make a plan they can keep to.',
           primaryLabel: 'Arrange an introduction',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'How we help',
@@ -65,9 +65,9 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           factsHeading: 'How it begins',
           facts: [
             { label: 'First', value: 'An introductory conversation about your goals and circumstances' },
-            { label: 'Then', value: 'A written summary of what we heard, before any product is discussed' }
+            { label: 'If you go further', value: 'A written summary of what we heard, before any product is discussed' }
           ]
-        }, { variant: { layout: 'media-start' } });
+        });
         // Four starting points, each a way into the page that says how that situation is usually approached.
         const situations = b.place(
           'content.pages',

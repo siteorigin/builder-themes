@@ -77,7 +77,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           'hero.split',
           {
             eyebrow: 'Operations and strategy advisory',
-            heading: 'Operations advice for owner-run businesses that have outgrown the way they work',
+            heading: 'Operations advice for firms that have outgrown the way they work',
             lead: 'We help owners and leadership teams look hard at how the business runs, decide what to change, and put the change in place with their own people.',
             primaryLabel: 'Discuss your needs',
             primaryLink: pageLink('contact'),
@@ -85,10 +85,10 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             secondaryLink: collectionLink('services'),
             factsHeading: 'At a glance',
             facts: [
+              { label: 'First step', value: 'A short introductory conversation' },
               { label: 'Works with', value: 'Owners and leadership teams of small and mid-sized firms' },
               { label: 'Typical work', value: 'A defined engagement, scoped and agreed in writing before it starts' },
-              { label: 'Format', value: 'On site or remote: working sessions, then a written report' },
-              { label: 'First step', value: 'A short introductory conversation' }
+              { label: 'Format', value: 'On site or remote: working sessions, then a written report' }
             ]
           }
         ),

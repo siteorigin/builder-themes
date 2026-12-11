@@ -1,11 +1,12 @@
 <script>
 	/**
-	 * The expertise split: text-first copy takes seven of twelve columns and a ruled facts panel (label and value rows
-	 * the owner fills in) and/or a framed picture hangs from the other five. With neither, the copy takes the wide
-	 * measure on its own, so the opening is as good with no picture and no facts as with both. The copy always comes
-	 * first in the document; the media-start layout only swaps the columns from desktop up. The panel is a flat white
-	 * box in a hairline, or, open, no box at all: rows hung from one ink rule like the ledger rows further down the page.
-	 * A row with a link is a route (employers, candidates): the whole row goes there, with an arrow after its value.
+	 * The ledger masthead. The eyebrow and heading run wide across the top and close on an ink rule; under the rule the
+	 * page's own 4/8 rail begins: the supporting text and the actions in the start rail, and the facts ledger (label and
+	 * value cells the owner fills in, each hung from a hairline) with an optional picture in the eight columns beside it,
+	 * the same columns the service index below starts on. So the first screen reads as the first page of a brief: what
+	 * the firm does, then what to do and what to expect, side by side. With no facts and no picture the text keeps the
+	 * start of the grid on its own; every part is optional. On phones it is one column: heading, rule, text, actions,
+	 * facts, then the picture. A fact with a link is a route (employers, candidates): the whole cell goes there.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -26,7 +27,6 @@
 		facts = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
-		variant_panel = 'ruled',
 		so_text,
 		so_o = undefined,
 		so_oi = undefined,
@@ -41,15 +41,27 @@
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 	// A secondary action that stands alone is the hero's one action, so it is drawn as the primary.
 	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
-	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
+	const hasMasthead = $derived(has(eyebrow) || has(heading));
+	const hasContent = $derived(has(lead) || hasActions);
 	// A row with no value is dead weight, so it never shows; a value with no label still does.
 	const rows = $derived((facts ?? []).filter((fact) => has(fact.value)));
 	const hasPanel = $derived(rows.length > 0);
 	const hasPicture = $derived(has(image));
 	const aside = $derived(hasPanel && hasPicture ? 'both' : hasPanel ? 'panel' : hasPicture ? 'picture' : 'none');
+	// How many cells the ledger sets across when it has the eight columns to itself: two, three, or two rows of two or three.
+	const across = $derived(rows.length <= 3 ? rows.length : rows.length === 4 ? 2 : 3);
 	/** A row goes somewhere when its link has a destination. */
+	// The picture's width at each screen, for the browser to choose its file: beside the facts it takes four of the
+	// twelve columns (half the aside on a tablet); alone it takes the eight.
+	const pictureSizes = $derived(
+		aside === 'both' ? '(min-width: 1280px) 400px, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, 100vw' : '(min-width: 1280px) 800px, (min-width: 1024px) 64vw, 100vw'
+	);
 	const goes = (link) => typeof link?.href === 'string' && /^(https?:|mailto:|tel:|#|\/)/i.test(link.href);
 </script>
+
+{#snippet factValue(fact, tag)}
+	<svelte:element this={tag} data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{#if goes(fact.link)}<SoLink link={fact.link} appearance="plain" class="hero__fact-link" aria-label={has(fact.label) ? `${fact.label}: ${fact.value}` : undefined}>{fact.value}</SoLink>{:else}{fact.value}{/if}</svelte:element>
+{/snippet}
 
 <section
 	class={[
@@ -58,15 +70,15 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--aside-${aside}`,
-		`hero--panel-${variant_panel}`,
+		!hasContent && 'hero--no-content',
 		so_o?.root,
 		className
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__inner', so_o?.container]}>
-		{#if hasContent}
-			<div class={['hero__content', so_o?.content]}>
+		{#if hasMasthead}
+			<div class={['hero__masthead', (hasContent || aside !== 'none') && 'hero__masthead--ruled', so_o?.masthead]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element
@@ -76,6 +88,10 @@
 						class={['hero__heading', so_o?.heading]}
 					>{heading}</svelte:element>
 				{/if}
+			</div>
+		{/if}
+		{#if hasContent}
+			<div class={['hero__content', so_o?.content]}>
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if hasActions}
 					<div class={['hero__actions', so_o?.actions]}>
@@ -91,24 +107,29 @@
 		{/if}
 		{#if aside !== 'none'}
 			<div class={['hero__aside', so_o?.aside]}>
+				{#if hasPanel}
+					<div class={['hero__panel', so_o?.panel]}>
+						{#if has(factsHeading)}<p data-so-text={so_text?.('factsHeading')} class={['hero__panel-title', so_o?.panelTitle]}>{factsHeading}</p>{/if}
+						<!-- Each cell is a term and its description; a value with no label is a plain line of its own. -->
+						<div class={['hero__facts', `hero__facts--across-${across}`]}>
+							{#each rows as fact (fact.id)}
+								{@const cell = ['hero__fact', goes(fact.link) && 'hero__fact--linked', !has(fact.label) && 'hero__fact--bare', so_o?.fact, so_oi?.[fact.id]?.fact]}
+								{#if has(fact.label)}
+									<dl class={cell}>
+										<dt data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{fact.label}</dt>
+										{@render factValue(fact, 'dd')}
+									</dl>
+								{:else}
+									<div class={cell}>{@render factValue(fact, 'p')}</div>
+								{/if}
+							{/each}
+						</div>
+					</div>
+				{/if}
 				{#if hasPicture}
 					<figure class={['hero__figure', so_o?.figure]}>
-						<!-- Five of the grid's twelve columns from desktop up (the default split), capped by the 1200px container. -->
-						<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 480px, (min-width: 1024px) 42vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+						<SoImage {image} eager={so_eager} sizes={pictureSizes} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 					</figure>
-				{/if}
-				{#if hasPanel}
-					<div class={['hero__panel', has(factsHeading) && 'hero__panel--titled', so_o?.panel]}>
-						{#if has(factsHeading)}<p data-so-text={so_text?.('factsHeading')} class={['hero__panel-title', so_o?.panelTitle]}>{factsHeading}</p>{/if}
-						<dl class="hero__facts">
-							{#each rows as fact (fact.id)}
-								<div class={['hero__fact', goes(fact.link) && 'hero__fact--linked', so_o?.fact, so_oi?.[fact.id]?.fact]}>
-									{#if has(fact.label)}<dt data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{fact.label}</dt>{/if}
-									<dd data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{#if goes(fact.link)}<SoLink link={fact.link} appearance="plain" class="hero__fact-link" aria-label={has(fact.label) ? `${fact.label}: ${fact.value}` : undefined}>{fact.value}</SoLink>{:else}{fact.value}{/if}</dd>
-								</div>
-							{/each}
-						</dl>
-					</div>
 				{/if}
 			</div>
 		{/if}
@@ -116,9 +137,11 @@
 </section>
 
 <style>
-	/* Each tone paints its ground from the core tokens. */
+	/* Each tone paints its ground from the core tokens. The hero sits right under the header, so it opens closer than a
+	   section does and closes closer still, leaving the next band in view. */
 	.hero {
-		padding-block: var(--so-space-section);
+		--hero-hairline: var(--so-color-border);
+		padding-block: var(--so-space-2xl);
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
@@ -126,36 +149,46 @@
 		color: var(--so-color-text);
 	}
 	.hero:where(.hero--tone-muted) {
+		--hero-hairline: color-mix(in srgb, currentColor 18%, transparent);
 		background: var(--so-color-surface-alt);
 	}
 	.hero:where(.hero--tone-inverse) {
+		--hero-hairline: color-mix(in srgb, currentColor 24%, transparent);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The Container part: the copy, then the picture and panel, a column until desktop. Its split is how many of
-	   twelve columns the copy takes beside them from desktop up. */
+	/* The Container part: masthead, then the text and the facts, one column until desktop. Its split is how many of
+	   twelve columns the text takes beside the facts and picture from desktop up. */
+	/* Japanese and other unspaced scripts break between phrases, never inside a word. */
+	.hero:where(:lang(ja)) {
+		word-break: auto-phrase;
+	}
 	.hero__inner {
-		--hero-split: 7;
+		--hero-split: 4;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
 
-	.hero__content {
+	/* The masthead: eyebrow and heading across the top, closed by an ink rule when anything follows it. */
+	.hero__masthead {
 		display: flex;
 		flex-direction: column;
 		align-items: start;
 		min-width: 0;
 	}
+	.hero__masthead:where(.hero__masthead--ruled) {
+		padding-block-end: var(--so-space-lg);
+		border-block-end: 1px solid currentColor;
+	}
 
 	/* A small gold square marks the start of the eyebrow: decoration, never the only signal. */
 	.hero__eyebrow {
 		display: flex;
-		align-items: center;
+		align-items: start;
 		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -165,11 +198,13 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
+	/* The square centres on the first line, so a label that wraps keeps it beside its first word. */
 	.hero__eyebrow::before {
 		content: '';
 		flex: none;
 		width: 7px;
 		height: 7px;
+		margin-block: calc((1lh - 7px) / 2);
 		background: var(--so-color-accent);
 	}
 	:where(.hero--tone-inverse) .hero__eyebrow {
@@ -179,7 +214,7 @@
 
 	.hero__heading {
 		margin-block-start: var(--so-space-md);
-		max-width: 16em;
+		max-width: 18em;
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
 		line-height: var(--so-text-display-line-height);
@@ -189,9 +224,20 @@
 		/* Lines of even length, so a phrase is not left alone on the last line or broken from its noun. */
 		text-wrap: balance;
 	}
+	.hero__eyebrow:where(:only-child),
+	.hero__heading:where(:first-child) {
+		margin-block-start: 0;
+	}
 
+	/* The Copy part: the supporting text and the actions, under the rule. */
+	.hero__content {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		min-width: 0;
+		padding-block-start: var(--so-space-lg);
+	}
 	.hero__lead {
-		margin-block-start: var(--so-space-lg);
 		max-width: 34em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -200,6 +246,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
+		text-wrap: pretty;
 	}
 	:where(.hero--tone-inverse) .hero__lead {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
@@ -212,6 +259,8 @@
 		align-items: stretch;
 		gap: var(--so-space-sm);
 		width: 100%;
+	}
+	.hero__actions:where(.hero__lead + *) {
 		margin-block-start: var(--so-space-lg);
 	}
 	:where(.hero__actions) :global(.hero__primary),
@@ -219,23 +268,24 @@
 		width: 100%;
 	}
 
-	/* The picture and the panel hang in one column, the picture above the panel. */
+	/* The facts, then the picture. */
 	.hero__aside {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
 		min-width: 0;
+		padding-block-start: var(--so-space-xl);
+	}
+	:where(.hero--no-content) .hero__aside {
+		padding-block-start: var(--so-space-lg);
 	}
 
 	/* The Image container part: its ratio is the picture's, which fills it. */
 	.hero__figure {
 		width: 100%;
 		max-width: 100%;
-		aspect-ratio: 4 / 3;
-		object-fit: cover;
-	}
-	:where(.hero--aside-both) .hero__figure {
 		aspect-ratio: 3 / 2;
+		object-fit: cover;
 	}
 	:where(.hero__figure) :global(.hero__media) {
 		width: 100%;
@@ -245,30 +295,21 @@
 		object-fit: inherit;
 		object-position: inherit;
 		border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
-		border-radius: var(--so-radius-lg);
+		border-radius: var(--so-radius-md);
 	}
 	:where(.hero__figure) :global(.hero__media:where(:not(.so-img--placeholder))) {
 		background: color-mix(in srgb, currentColor 5%, transparent);
 	}
 
-	/* The facts panel: a ruled definition list on a flat surface, hairlines between its rows. */
+	/* The facts panel: no box, a short label over a ledger of cells, each hung from a hairline. */
 	.hero__panel {
-		border: 1px solid var(--so-color-border);
-		border-radius: var(--so-radius-md);
-		background: var(--so-color-surface);
-		color: var(--so-color-text);
-	}
-	:where(.hero--tone-inverse) .hero__panel {
-		border-color: color-mix(in srgb, currentColor 22%, transparent);
-		background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
-		color: var(--so-color-on-inverse);
+		min-width: 0;
 	}
 	.hero__panel-title {
 		display: flex;
 		align-items: center;
 		gap: var(--so-space-xs);
-		padding: var(--so-space-md) var(--so-space-lg);
-		border-block-end: 1px solid var(--so-color-border);
+		padding-block-end: var(--so-space-sm);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -276,33 +317,24 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
-	.hero__panel-title::before {
-		content: '';
-		flex: none;
-		width: 6px;
-		height: 6px;
-		background: var(--so-color-accent);
-	}
-	:where(.hero--tone-inverse) .hero__panel-title {
-		border-block-end-color: color-mix(in srgb, currentColor 22%, transparent);
-	}
 	.hero__facts {
+		display: grid;
+		align-content: start;
+		column-gap: var(--so-grid-gutter);
 		margin: 0;
 		font-variant-numeric: tabular-nums;
 	}
-	/* The label stacks over its value on a phone, and sits beside it from 480px. */
 	.hero__fact {
-		display: grid;
-		gap: var(--so-space-xs);
-		padding: var(--so-space-md) var(--so-space-lg);
-	}
-	.hero__fact:where(:not(:last-child)) {
-		border-block-end: 1px solid var(--so-color-border);
-	}
-	:where(.hero--tone-inverse) .hero__fact:where(:not(:last-child)) {
-		border-block-end-color: color-mix(in srgb, currentColor 22%, transparent);
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		min-width: 0;
+		margin: 0;
+		padding-block: var(--so-space-sm) var(--so-space-md);
+		border-block-start: 1px solid var(--hero-hairline);
 	}
 	.hero__fact-label {
+		margin: 0;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -311,9 +343,9 @@
 		color: var(--so-color-muted);
 	}
 	:where(.hero--tone-inverse) .hero__fact-label {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 	}
-	/* A value's weight sits between its label's 400 and a title's 600, so the row reads as a pair. */
+	/* A value's weight sits between its label's 400 and a title's 600, so the cell reads as a pair. */
 	/* design-lint-allow literal-font-weight: the fact value's 500 sits between its label's 400 and a title's 600 */
 	.hero__fact-value {
 		margin: 0;
@@ -322,44 +354,18 @@
 		line-height: var(--so-text-body-line-height);
 		font-weight: 500;
 		letter-spacing: var(--so-text-body-tracking);
+		text-wrap: pretty;
 	}
 
-	/* Open: no box, the rows hung from one ink rule, as the service and process rows below it are. */
-	:where(.hero--panel-open) .hero__panel {
-		border-width: 1px 0 0;
-		border-color: currentColor;
-		border-radius: 0;
-		background: none;
-		color: inherit;
-	}
-	:where(.hero--panel-open) .hero__panel-title,
-	:where(.hero--panel-open) .hero__fact {
-		padding-inline: 0;
-	}
-	:where(.hero--panel-open) .hero__fact:where(:last-child) {
-		border-block-end: 1px solid var(--so-color-border);
-	}
-	:where(.hero--panel-open.hero--tone-muted) .hero__panel-title,
-	:where(.hero--panel-open.hero--tone-muted) .hero__fact {
-		border-color: color-mix(in srgb, currentColor 18%, transparent);
-	}
-	:where(.hero--panel-open.hero--tone-inverse) .hero__fact:where(:last-child) {
-		border-block-end-color: color-mix(in srgb, currentColor 22%, transparent);
-	}
-
-	/* A route: the whole row is the link. Its label is the choice, set as a title in ink with an arrow in the action
-	   colour at the row's end; its value says what happens next, in the quiet colour. */
+	/* A route: the whole cell is the link. Its label is the choice, set as a title in ink with an arrow in the action
+	   colour after it; its value says what happens next, in the quiet colour. */
 	.hero__fact:where(.hero__fact--linked) {
 		position: relative;
-		padding-inline-end: calc(2 * var(--so-space-lg) + 1.25em);
-	}
-	:where(.hero--panel-open) .hero__fact:where(.hero__fact--linked) {
-		padding-inline-end: calc(var(--so-space-lg) + 1.25em);
-	}
-	:where(.hero--panel-open .hero__fact--linked) .hero__fact-value::after {
-		inset-inline-end: 0;
 	}
 	:where(.hero__fact--linked) .hero__fact-label {
+		display: flex;
+		align-items: baseline;
+		gap: var(--so-space-xs);
 		color: inherit;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-body-size);
@@ -367,11 +373,30 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-body-tracking);
 	}
-	:where(.hero__fact--linked) .hero__fact-value {
+	:where(.hero__fact--linked) .hero__fact-label::after,
+	:where(.hero__fact--linked.hero__fact--bare) .hero__fact-value::after {
+		content: '→';
+		content: '→' / '';
+		color: var(--so-surface-ink, var(--so-color-brand));
+		pointer-events: none;
+	}
+	:where(.hero--tone-inverse .hero__fact--linked) .hero__fact-label::after,
+	:where(.hero--tone-inverse .hero__fact--linked.hero__fact--bare) .hero__fact-value::after {
+		color: inherit;
+	}
+	:where(.hero__fact--linked.hero__fact--bare) .hero__fact-value::after {
+		margin-inline-start: var(--so-space-xs);
+	}
+	:where(.hero__fact--linked) .hero__fact-label:where(:dir(rtl))::after,
+	:where(.hero__fact--linked.hero__fact--bare) .hero__fact-value:where(:dir(rtl))::after {
+		content: '←';
+		content: '←' / '';
+	}
+	:where(.hero__fact--linked:not(.hero__fact--bare)) .hero__fact-value {
 		font-weight: var(--so-text-body-weight);
 		color: var(--so-color-muted);
 	}
-	:where(.hero--tone-inverse .hero__fact--linked) .hero__fact-value {
+	:where(.hero--tone-inverse .hero__fact--linked:not(.hero__fact--bare)) .hero__fact-value {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 	:where(.hero__fact-value) :global(.hero__fact-link) {
@@ -380,6 +405,7 @@
 		letter-spacing: inherit;
 		text-decoration: none;
 	}
+	/* The link's own box stretches over the whole cell, so the label, the arrow and the space around them all go there. */
 	:where(.hero__fact-value) :global(.hero__fact-link)::after {
 		content: '';
 		position: absolute;
@@ -392,56 +418,34 @@
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
-	:where(.hero__fact--linked) .hero__fact-value::after {
-		content: '→';
-		content: '→' / '';
-		position: absolute;
-		inset-block-start: var(--so-space-md);
-		inset-inline-end: var(--so-space-lg);
-		color: var(--so-surface-ink, var(--so-color-brand));
-		font-weight: var(--so-text-h3-weight);
-	}
-	:where(.hero__fact--linked) .hero__fact-value:where(:dir(rtl))::after {
-		content: '←';
-		content: '←' / '';
-	}
 	@media (hover: hover) {
-		:where(.hero__fact--linked:hover) :global(.hero__fact-link) {
+		:where(.hero__fact--linked:hover) .hero__fact-label,
+		:where(.hero__fact--linked.hero__fact--bare:hover) :global(.hero__fact-link) {
 			text-decoration: underline;
 			text-decoration-thickness: 1px;
 			text-underline-offset: 0.2em;
 		}
 	}
 	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		:where(.hero__fact--linked) .hero__fact-value::after {
+		:where(.hero__fact--linked) .hero__fact-label::after {
 			transition: translate 150ms cubic-bezier(0.2, 0, 0, 1);
 		}
-		:where(.hero__fact--linked:hover) .hero__fact-value::after {
+		:where(.hero__fact--linked:hover) .hero__fact-label::after {
 			translate: 3px 0;
 		}
-		:where(.hero__fact--linked:hover) .hero__fact-value:where(:dir(rtl))::after {
+		:where(.hero__fact--linked:hover) .hero__fact-label:where(:dir(rtl))::after {
 			translate: -3px 0;
 		}
 	}
-	/* A route row is a fingertip tall on a touch screen. */
+	/* A route is a fingertip tall on a touch screen. */
 	@media (pointer: coarse) {
 		.hero__fact:where(.hero__fact--linked) {
 			min-height: 44px;
 		}
 	}
 
-	@media (min-width: 480px) {
-		.hero__fact {
-			grid-template-columns: minmax(6rem, 34%) minmax(0, 1fr);
-			column-gap: var(--so-space-md);
-			align-items: baseline;
-		}
-		.hero__fact:where(:not(:has(.hero__fact-label))) {
-			grid-template-columns: minmax(0, 1fr);
-		}
-	}
-
-	/* From tablet up the actions sit in a row; a picture with a panel puts the two side by side while stacked. */
+	/* From tablet the actions sit in a row, the ledger sets its cells two across, and a picture with facts sits beside
+	   them in the second column. */
 	@media (min-width: 768px) {
 		.hero__actions {
 			flex-direction: row;
@@ -453,21 +457,57 @@
 		:where(.hero__actions) :global(.hero__secondary) {
 			width: fit-content;
 		}
+		.hero__facts:where(:not(.hero__facts--across-1)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		/* Three facts with the width to themselves set three across, so none is left alone on a second row. */
+		:where(.hero--aside-panel) .hero__facts:where(.hero__facts--across-3) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		/* Beside facts, the picture hangs from the facts' first hairline, below their label: the two share rows. */
 		:where(.hero--aside-both) .hero__aside {
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: var(--so-space-lg);
+			grid-template-rows: auto auto;
+			gap: 0 var(--so-grid-gutter);
 			align-items: start;
 		}
+		:where(.hero--aside-both) .hero__panel {
+			display: grid;
+			grid-row: 1 / span 2;
+			grid-template-rows: subgrid;
+		}
+		:where(.hero--aside-both) .hero__panel-title {
+			grid-row: 1;
+		}
+		:where(.hero--aside-both) .hero__facts {
+			grid-row: 2;
+			grid-template-columns: minmax(0, 1fr);
+		}
 		:where(.hero--aside-both) .hero__figure {
-			aspect-ratio: 4 / 5;
+			grid-row: 2;
+		}
+		/* Picture first: it takes the first of the two columns and the facts the second; on a phone the facts still
+		   come first, beside the actions they explain. */
+		:where(.hero--aside-both.hero--layout-media-start) .hero__figure {
+			grid-column: 1;
+		}
+		:where(.hero--aside-both.hero--layout-media-start) .hero__panel {
+			grid-column: 2;
+		}
+		:where(.hero--aside-picture) .hero__figure {
+			aspect-ratio: 21 / 9;
 		}
 	}
 
-	/* From desktop the copy and the aside sit on the site's grid, the copy's share of twelve scaled to its column
-	   count and rounded once: seven and five by default. The media-start layout gives the aside the start columns. With
-	   no picture and no facts the copy takes the first ten columns and the heading its own measure. */
+	/* From desktop the masthead spans the site's grid and the rail begins under its rule: the text takes its share of
+	   the columns (four of twelve by default, rounded once to the grid's count) and the facts and picture take the
+	   rest, the columns the service index below starts on. Three cells set three across, four two by two, five or six
+	   three across. */
 	@media (min-width: 1024px) {
+		.hero {
+			padding-block: var(--so-space-3xl) var(--so-space-2xl);
+		}
 		.hero__inner {
 			--hero-columns: max(2, var(--so-grid-columns));
 			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
@@ -477,38 +517,37 @@
 			align-items: start;
 			column-gap: var(--so-grid-gutter);
 		}
-		:where(.hero--layout-media-start) .hero__inner {
-			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
+		.hero__masthead {
+			grid-row: 1;
+			grid-column: 1 / -1;
 		}
 		.hero__content {
-			grid-row: 1;
+			grid-row: 2;
 			grid-column: 1 / var(--hero-line);
 		}
 		.hero__aside {
-			grid-row: 1;
+			grid-row: 2;
 			grid-column: var(--hero-line) / -1;
+			padding-block-start: var(--so-space-lg);
 		}
-		:where(.hero--layout-media-start) .hero__content {
-			grid-column: var(--hero-line) / -1;
-		}
-		:where(.hero--layout-media-start) .hero__aside {
-			grid-column: 1 / var(--hero-line);
-		}
+		/* With nothing beside it the text keeps the start of the grid at its reading measure. */
 		:where(.hero--aside-none) .hero__content {
-			grid-column: 1 / span 10;
+			grid-column: 1 / -1;
 		}
-		/* A picture and a panel together stay within the copy's height: a wider picture and a closer panel. */
-		:where(.hero--aside-both) .hero__aside {
-			display: flex;
-			flex-direction: column;
-			gap: var(--so-space-md);
+		/* In the rail the actions share its width, and take a row each when they do not fit side by side. */
+		:where(.hero__actions) :global(.hero__primary),
+		:where(.hero__actions) :global(.hero__secondary) {
+			flex: 1 1 auto;
 		}
-		:where(.hero--aside-both) .hero__figure {
-			aspect-ratio: 16 / 9;
+		:where(.hero--aside-none) :where(.hero__actions) :global(:is(.hero__primary, .hero__secondary)) {
+			flex: 0 1 auto;
 		}
-		:where(.hero--aside-both) .hero__fact,
-		:where(.hero--aside-both) .hero__panel-title {
-			padding-block: var(--so-space-sm);
+		/* With no text under the rule the facts take the whole width. */
+		:where(.hero--no-content) .hero__aside {
+			grid-column: 1 / -1;
+		}
+		:where(.hero--aside-panel) .hero__facts:where(.hero__facts--across-1) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 

@@ -33,7 +33,7 @@ import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } fr
 import type { ContentBuilder } from '@catalogue/content-dsl';
 
 const NO_LINK = { type: 'none', target: '' };
-const DESCRIPTION = '{siteName} machines, fabricates, assembles and inspects parts for equipment builders, from a single prototype to repeat orders.';
+const DESCRIPTION = '{siteName} machines, fabricates, assembles and inspects parts for equipment builders, in metal and engineering plastics.';
 
 const muted = { variant: { tone: 'muted' } };
 
@@ -312,7 +312,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           b.place('hero.split', {
             eyebrow: 'Contract machining and fabrication',
             heading: 'Machined and fabricated parts, made to your drawings',
-            lead: 'We machine, fabricate, assemble and inspect parts for equipment builders, from a single prototype to repeat orders. Send a drawing and the quantity you need, and we reply with a quotation by email.',
+            lead: 'We machine, fabricate, assemble and inspect parts for equipment builders, in metal and engineering plastics.',
             primaryLabel: 'Request a quotation',
             primaryLink: pageLink('quote'),
             secondaryLabel: 'See our capabilities',
@@ -320,11 +320,10 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             factsHeading: 'What we work with',
             // Facts the owner can edit: material families and process types, and the files a quotation starts from.
             facts: [
+              { label: 'We quote from', value: 'A PDF drawing and the quantity, with a STEP model or DXF where you have one' },
               { label: 'Material families', value: 'Aluminum, carbon and stainless steel, engineering plastics' },
-              { label: 'Processes', value: 'CNC milling and turning, laser cutting, press-brake forming, welding' },
-              { label: 'Also in the shop', value: 'Assembly, inspection, and finishing arranged with partners' },
-              { label: 'Order pattern', value: 'One-off prototypes through to repeat orders' },
-              { label: 'We quote from', value: 'A PDF drawing, with a STEP model or DXF where you have one' }
+              { label: 'Processes', value: 'CNC milling and turning, laser cutting, brake forming, welding' },
+              { label: 'Order pattern', value: 'One-off prototypes through to repeat orders' }
             ]
           }, { variant: { tone: 'inverse' } }),
           rows,

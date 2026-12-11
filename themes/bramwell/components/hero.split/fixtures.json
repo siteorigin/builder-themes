@@ -13,6 +13,19 @@
 			}
 		}
 	},
+	"primary-unlinked": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "none"
+			},
+			"secondaryLabel": "How we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		}
+	},
 	"picture-only": {
 		"props": {
 			"primaryLabel": "Discuss your needs",
@@ -28,7 +41,7 @@
 			"facts": [],
 			"image": {
 				"assetId": "@media:meeting-room",
-				"alt": "Two advisers and a client around a table with printed accounts"
+				"alt": "A meeting room with a long oak table, notebooks and a teapot"
 			}
 		}
 	},
@@ -46,7 +59,7 @@
 			},
 			"image": {
 				"assetId": "@media:meeting-room",
-				"alt": "Two advisers and a client around a table with printed accounts"
+				"alt": "A meeting room with a long oak table, notebooks and a teapot"
 			}
 		}
 	},
@@ -89,7 +102,7 @@
 				{
 					"id": "item-1",
 					"label": "Works with",
-					"value": "Owner-managed firms of 5 to 80 people"
+					"value": "Owner-managed firms and their leadership teams"
 				}
 			]
 		}
@@ -110,7 +123,7 @@
 				{
 					"id": "item-1",
 					"label": "Works with",
-					"value": "Owner-managed firms of 5 to 80 people"
+					"value": "Owner-managed firms and their leadership teams"
 				},
 				{
 					"id": "item-2",
@@ -125,7 +138,7 @@
 				{
 					"id": "item-4",
 					"label": "Reply",
-					"value": "By the end of the next working day"
+					"value": "By email, with a question or two"
 				},
 				{
 					"id": "item-5",
@@ -156,7 +169,7 @@
 				{
 					"id": "item-1",
 					"label": "",
-					"value": "Owner-managed firms of 5 to 80 people"
+					"value": "Owner-managed firms and their leadership teams"
 				},
 				{
 					"id": "item-2",
@@ -166,7 +179,7 @@
 				{
 					"id": "item-3",
 					"label": "Reply",
-					"value": "By the end of the next working day"
+					"value": "By email, with a question or two"
 				}
 			]
 		}
@@ -205,7 +218,7 @@
 				{
 					"id": "item-4",
 					"label": "Reply",
-					"value": "By the end of the next working day, from the adviser who would lead your engagement"
+					"value": "By email, from the adviser who would lead your engagement"
 				}
 			]
 		}
@@ -253,8 +266,8 @@
 	"engineering": {
 		"props": {
 			"eyebrow": "Stonebridge Engineering",
-			"heading": "CNC machined parts for regulated industries, made to drawing",
-			"lead": "Short and medium production runs in aluminium, stainless steel and engineering plastics, with inspection records supplied with every batch.",
+			"heading": "CNC machined parts, made to your drawing",
+			"lead": "Short and medium production runs in aluminium, stainless steel and engineering plastics, machined and inspected to your drawing.",
 			"primaryLabel": "Request a quotation",
 			"primaryLink": {
 				"type": "url",
@@ -274,18 +287,18 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Tolerance",
-					"value": "Down to ±0.01 mm on request"
+					"label": "Inspection",
+					"value": "Measured against your drawing; what the report covers is agreed with the quote"
 				},
 				{
 					"id": "item-3",
 					"label": "Runs",
-					"value": "From 5 to 5,000 parts"
+					"value": "Prototypes through to repeat orders"
 				},
 				{
 					"id": "item-4",
-					"label": "Quotes",
-					"value": "Within three working days"
+					"label": "We quote from",
+					"value": "A PDF drawing and the quantity you need"
 				}
 			]
 		}
@@ -294,7 +307,7 @@
 		"props": {
 			"eyebrow": "Bridgefield Talent",
 			"heading": "Finance and operations hires for businesses that are still growing",
-			"lead": "We recruit controllers, bookkeepers and operations managers for owner-led firms, and we tell candidates what the job is really like.",
+			"lead": "We recruit controllers, bookkeepers and operations managers for firms their owners still run, and we tell candidates what the job is really like.",
 			"primaryLabel": "Register a vacancy",
 			"primaryLink": {
 				"type": "url",
@@ -386,7 +399,7 @@
 		"overrides": {
 			"container": {
 				"base": {
-					"var:copyShare": 8
+					"var:copyShare": 6
 				}
 			}
 		}
@@ -405,13 +418,13 @@
 			},
 			"image": {
 				"assetId": "@media:meeting-room",
-				"alt": "Two advisers and a client around a table"
+				"alt": "A meeting room with a long oak table, notebooks and a teapot"
 			}
 		},
 		"overrides": {
 			"container": {
 				"base": {
-					"var:copyShare": 4
+					"var:copyShare": 3
 				}
 			}
 		}
@@ -437,7 +450,7 @@
 			"layout": "media-start"
 		}
 	},
-	"panel-start": {
+	"picture-before-facts": {
 		"props": {
 			"primaryLabel": "Discuss your needs",
 			"primaryLink": {
@@ -448,10 +461,21 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/approach"
+			},
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": "A meeting room with a long oak table, notebooks and a teapot"
 			}
 		},
 		"variants": {
 			"layout": "media-start"
+		}
+	},
+	"facts-no-copy": {
+		"props": {
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": ""
 		}
 	},
 	"inverse-picture": {
@@ -468,14 +492,14 @@
 			},
 			"image": {
 				"assetId": "@media:meeting-room",
-				"alt": "Two advisers and a client around a table"
+				"alt": "A meeting room with a long oak table, notebooks and a teapot"
 			}
 		},
 		"variants": {
 			"tone": "inverse"
 		}
 	},
-	"open-ledger-routes": {
+	"routes": {
 		"props": {
 			"eyebrow": "Specialist recruitment",
 			"heading": "Permanent and contract hires in finance, technology and engineering",
@@ -510,12 +534,9 @@
 					}
 				}
 			]
-		},
-		"variants": {
-			"panel": "open"
 		}
 	},
-	"open-ledger-soft": {
+	"tone-muted-one-action": {
 		"props": {
 			"primaryLabel": "Discuss your needs",
 			"primaryLink": {
@@ -524,7 +545,6 @@
 			}
 		},
 		"variants": {
-			"panel": "open",
 			"tone": "muted"
 		}
 	}

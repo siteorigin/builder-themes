@@ -84,9 +84,12 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See our services',
           secondaryLink: collectionLink('services'),
-          image: sampleImage('ledger-desk'),
-          factsHeading: '',
-          facts: []
+          factsHeading: 'How it starts',
+          facts: [
+            { label: 'Works with', value: 'Freelancers, small firms and businesses in their first year' },
+            { label: 'First conversation', value: 'About half an hour on how the business runs and what you need' },
+            { label: 'Then', value: 'An agreement in writing: what we do, how often and what it costs' }
+          ]
         }),
         connected(
           b,

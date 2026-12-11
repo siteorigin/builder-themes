@@ -62,9 +62,9 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} recruits for finance and operations, technology, engineering and healthcare administration. Employers register a vacancy; candidates send their details.' }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'Permanent, contract and interim',
-          heading: 'Specialist recruitment for finance, technology, engineering and healthcare',
-          lead: 'Employers and candidates want different things from a recruiter, so each side has its own page, form and consultant. Choose yours.',
+          eyebrow: 'Specialist recruitment',
+          heading: 'Recruiters who know the work in your sector',
+          lead: 'Permanent, contract and interim roles in finance, technology, engineering and healthcare. Employers and candidates each have their own page, form and consultant.',
           primaryLabel: 'Register a vacancy',
           primaryLink: EMPLOYERS_ROUTE,
           secondaryLabel: 'Browse open roles',
@@ -75,7 +75,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             { label: 'I am hiring', value: 'Brief us on the role and we send a shortlist with our notes', link: pageLink('employers') },
             { label: 'I am looking', value: 'Send your details; we introduce you only with your agreement', link: pageLink('candidates') }
           ]
-        }, { variant: { panel: 'open' } }),
+        }),
         b.place(
           'blog.posts',
           {
