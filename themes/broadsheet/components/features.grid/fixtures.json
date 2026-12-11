@@ -156,5 +156,31 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"split-least": {
+		"props": {},
+		"variants": {
+			"layout": "sticky-split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {},
+		"variants": {
+			"layout": "sticky-split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
 	}
 }

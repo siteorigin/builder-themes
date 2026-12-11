@@ -45,9 +45,9 @@
 	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, across > 0 && `stats--across stats--across-${across}`, units && 'stats--units', long && 'stats--long', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="stats__inner">
+	<div class={['stats__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="stats__intro">
+			<div class={['stats__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="stats__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['stats__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -56,7 +56,7 @@
 			</div>
 		{/if}
 		{#if has(items) || has(note)}
-			<div class="stats__body">
+			<div class={['stats__body', so_o?.body]}>
 				{#if has(items)}
 					<dl class={['stats__grid', so_o?.grid]}>
 						{#each items as item (item.id)}
@@ -78,7 +78,9 @@
 </section>
 
 <style>
+	/* A taller section than its content (the Section part's minimum height) holds the content on its middle. */
 	.stats {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
@@ -94,7 +96,10 @@
 
 	/* The opening over what it introduces at `space.xl`, under the item tier (`space.2xl`) its entries keep, so the
 	   heading reads as theirs (REVIEW.md D1). */
+	/* The Container part. Its split is how many of twelve columns the heading takes beside the figures in the ledger
+	 * layout from desktop up; the column gap between them is the layout's own, so the owner's gap is the rows'. */
 	.stats__inner {
+		--stats-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-xl);
@@ -348,9 +353,10 @@
 			content: none;
 		}
 
-		/* Heading beside figures: the introduction in a start rail, the ledger in the wide column beside it. */
+		/* Heading beside figures: the introduction in a start rail, its share of twelve (a third by default), the ledger in
+		 * the wide column beside it. */
 		.stats__inner:where(.stats--layout-split *) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-3xl)) * var(--stats-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-space-3xl);
 			align-items: start;
 		}

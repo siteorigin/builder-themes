@@ -44,42 +44,46 @@
 	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow) || has(heading) || has(lead)}
-		<div class="features__intro">
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class="features__lead">{lead}</p>{/if}
-		</div>
-	{/if}
-	{#if has(items)}
-		<ul class={['features__grid', so_o?.grid]}>
-			{#each items as item (item.id)}
-				<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
-					{#if has(item.image) && wide(item.image)}
-						<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class="features__photo" />
-					{/if}
-					<div class="features__mark">
-						{#if has(item.image) && !wide(item.image)}
-							<SoImage image={item.image} sizes="auto, 4rem" class="features__logo" />
+	<div class={['features__container', so_o?.container]}>
+		{#if has(eyebrow) || has(heading) || has(lead)}
+			<div class={['features__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="features__lead">{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if has(items)}
+			<ul class={['features__grid', so_o?.grid]}>
+				{#each items as item (item.id)}
+					<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
+						{#if has(item.image) && wide(item.image)}
+							<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class="features__photo" />
 						{/if}
-					</div>
-					<div class="features__copy">
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="features__text">{@render prose(item.description)}</p>{/if}
-					</div>
-					{#if has(item.linkLabel)}
-						<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
-					{/if}
-				</li>
-			{/each}
-		</ul>
-	{/if}
+						<div class="features__mark">
+							{#if has(item.image) && !wide(item.image)}
+								<SoImage image={item.image} sizes="auto, 4rem" class="features__logo" />
+							{/if}
+						</div>
+						<div class="features__copy">
+							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+							{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="features__text">{@render prose(item.description)}</p>{/if}
+						</div>
+						{#if has(item.linkLabel)}
+							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
+						{/if}
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
 </section>
 
 <style>
+	/* A taller section than its content (the Section part's minimum height) holds the content on its middle. */
 	.features {
+		align-content: center;
 		counter-reset: features-item;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
@@ -92,6 +96,16 @@
 	.features:where(.features--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* The Container part: the opening over the columns, one track wide, so the owner's row gap adds to the space under
+	 * the opening. Its split is how many of twelve columns the pinned opening takes beside the columns in "Heading pinned
+	 * beside cards", from desktop up. */
+	.features__container {
+		--features-split: 4;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		margin-inline: auto;
 	}
 
 	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
@@ -276,10 +290,10 @@
 			padding-inline-end: 0;
 		}
 
-		/* Heading pinned beside the columns: the introduction holds a start rail while the columns run beside it. */
-		.features:where(.features--layout-sticky-split) {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		/* Heading pinned beside the columns: the introduction holds a start rail, its share of twelve (a third by default),
+		 * while the columns run beside it. */
+		:where(.features--layout-sticky-split) .features__container {
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-3xl)) * var(--features-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-space-3xl);
 			align-items: start;
 		}

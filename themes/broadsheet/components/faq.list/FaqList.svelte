@@ -37,7 +37,7 @@
 </script>
 
 <section class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="faq__inner">
+	<div class={['faq__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class="faq__intro">
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="faq__eyebrow">{eyebrow}</p>{/if}
@@ -66,7 +66,9 @@
 </section>
 
 <style>
+	/* A taller section than its content (the Section part's minimum height) holds the content on its middle. */
 	.faq {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);

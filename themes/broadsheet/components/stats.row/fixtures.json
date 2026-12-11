@@ -143,5 +143,99 @@
 			"eyebrow": "By the numbers",
 			"heading": ""
 		}
+	},
+	"split-least": {
+		"props": {
+			"lead": "The Review is paid for by its subscribers. This is how the 2026 budget was divided, as we published it in the winter issue.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "41",
+					"unit": "%",
+					"label": "Paid to writers, illustrators and photographers",
+					"context": "At $0.40 a word for essays"
+				},
+				{
+					"id": "item-2",
+					"value": "27",
+					"unit": "%",
+					"label": "Printing and paper, from a press in the same county",
+					"context": "Recycled stock, 90 gsm"
+				},
+				{
+					"id": "item-3",
+					"value": "19",
+					"unit": "%",
+					"label": "Postage to 31 countries",
+					"context": "Sent second class, except in December"
+				},
+				{
+					"id": "item-4",
+					"value": "13",
+					"unit": "%",
+					"label": "Rent, the website and three part-time editors",
+					"context": "Figures for 2026"
+				}
+			],
+			"note": "Shares of the 2026 budget, as published in the winter issue.",
+			"heading": "Where the subscription budget goes"
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"lead": "The Review is paid for by its subscribers. This is how the 2026 budget was divided, as we published it in the winter issue.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "41",
+					"unit": "%",
+					"label": "Paid to writers, illustrators and photographers",
+					"context": "At $0.40 a word for essays"
+				},
+				{
+					"id": "item-2",
+					"value": "27",
+					"unit": "%",
+					"label": "Printing and paper, from a press in the same county",
+					"context": "Recycled stock, 90 gsm"
+				},
+				{
+					"id": "item-3",
+					"value": "19",
+					"unit": "%",
+					"label": "Postage to 31 countries",
+					"context": "Sent second class, except in December"
+				},
+				{
+					"id": "item-4",
+					"value": "13",
+					"unit": "%",
+					"label": "Rent, the website and three part-time editors",
+					"context": "Figures for 2026"
+				}
+			],
+			"note": "Shares of the 2026 budget, as published in the winter issue.",
+			"heading": "Where the subscription budget goes"
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
 	}
 }
