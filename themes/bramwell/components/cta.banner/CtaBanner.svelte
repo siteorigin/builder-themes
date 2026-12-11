@@ -1,0 +1,258 @@
+<script>
+	/**
+	 * The closing ask: start-aligned copy, one primary action, a direct line (a phone or email link) beside it and a
+	 * line of microcopy saying what happens next. Beside layout, the actions hang from a hairline in their own
+	 * columns; stacked, they sit under the copy. The soft and default tones are a flat white panel in a hairline; the
+	 * dark tone is the navy band itself, its content ruled from the top.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		eyebrow = 'Northline Advisory',
+		heading = 'Tell us what is happening in the business',
+		headingLevel = 'h2',
+		lead = 'A first conversation takes about forty-five minutes. We listen, ask what we need to, and tell you plainly whether we can help.',
+		primaryLabel = '',
+		primaryLink = null,
+		secondaryLabel = '',
+		secondaryLink = null,
+		note = 'We reply by the end of the next working day.',
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_o = undefined,
+		so_px = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
+	const hasButtons = $derived(has(primaryLabel) || has(secondaryLabel));
+	const hasActions = $derived(hasButtons || has(note));
+	// A direct line that stands alone is the section's one action, so it is drawn as the button.
+	const lineAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'text' : 'primary');
+</script>
+
+<section
+	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['cta__inner', so_o?.container]}>
+		<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel]}>
+			{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
+			{#if hasCopy}
+				<div class={['cta__copy', so_o?.content]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['cta__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if hasActions}
+				<div class={['cta__actions', so_o?.actions]}>
+					{#if has(primaryLabel)}
+						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
+					{/if}
+					{#if has(secondaryLabel)}
+						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={lineAppearance} class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
+					{/if}
+					{#if has(note)}<p data-so-text={so_text?.('note')} class={['cta__note', so_o?.note]}>{note}</p>{/if}
+				</div>
+			{/if}
+		</div>
+	</div>
+</section>
+
+<style>
+	/* The band is the page's ground, or the soft ground, or the navy one: whatever the tone, the base stylesheet sets
+	   the colours drawn on it (buttons, links, focus rings) from the tone class on this root. */
+	.cta {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the panel centres it in the band; with none set, this does nothing. */
+		align-content: center;
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.cta:where(.cta--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.cta:where(.cta--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.cta__inner {
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	/* The panel part: a flat white box in a hairline, copy then actions, a column until desktop. */
+	.cta__panel {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		/* A minimum height taller than the copy and actions centres them in the panel. */
+		justify-content: center;
+		gap: var(--so-space-xl);
+		padding-block: var(--so-space-xl);
+		padding-inline: var(--so-space-lg);
+		border: 1px solid var(--so-color-border);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+		text-align: start;
+	}
+	/* The dark tone is the band itself: no box, one hairline ruling the content from the top. */
+	:where(.cta--tone-inverse) .cta__panel {
+		padding-inline: 0;
+		padding-block: var(--so-space-lg) 0;
+		border-width: 1px 0 0;
+		border-color: color-mix(in srgb, currentColor 28%, transparent);
+		border-radius: 0;
+		background: none;
+		color: inherit;
+	}
+
+	.cta__copy {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		min-width: 0;
+	}
+	.cta__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	.cta__eyebrow::before {
+		content: '';
+		flex: none;
+		width: 7px;
+		height: 7px;
+		background: var(--so-color-accent);
+	}
+	:where(.cta--tone-inverse) .cta__eyebrow {
+		color: var(--so-color-accent);
+	}
+
+	.cta__heading {
+		margin-block-start: var(--so-space-sm);
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.cta__lead {
+		margin-block-start: var(--so-space-sm);
+		max-width: 34em;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.cta--tone-inverse) .cta__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	/* The button, the direct line and the microcopy: stacked and full width on a phone. */
+	.cta__actions {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--so-space-sm);
+		min-width: 0;
+	}
+	:where(.cta__actions) :global(.cta__action) {
+		width: 100%;
+	}
+	:where(.cta__actions) :global(.cta__link) {
+		align-self: start;
+		min-height: 44px;
+		display: inline-flex;
+		align-items: center;
+	}
+	.cta__note {
+		max-width: 34em;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.cta--tone-inverse) .cta__note {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+	}
+
+	@media (min-width: 768px) {
+		.cta__panel {
+			padding-block: var(--so-space-2xl);
+			padding-inline: var(--so-space-2xl);
+		}
+		:where(.cta--tone-inverse) .cta__panel {
+			padding-inline: 0;
+			padding-block: var(--so-space-xl) 0;
+		}
+		.cta__actions {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+			column-gap: var(--so-space-lg);
+		}
+		:where(.cta__actions) :global(.cta__action) {
+			width: fit-content;
+		}
+		.cta__note {
+			flex-basis: 100%;
+		}
+	}
+
+	/* From desktop the Beside layout puts the copy in the first seven columns of the site's grid and hangs the actions
+	   from a hairline in the last five, resting on the copy's last line. */
+	@media (min-width: 1024px) {
+		:where(.cta--layout-default) .cta__panel {
+			display: grid;
+			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: end;
+		}
+		:where(.cta--layout-default) .cta__copy {
+			grid-column: 1 / span 7;
+		}
+		:where(.cta--layout-default) .cta__actions {
+			grid-column: 9 / -1;
+			padding-inline-start: var(--so-space-lg);
+			border-inline-start: 1px solid var(--so-color-border);
+		}
+		:where(.cta--layout-default.cta--tone-inverse) .cta__actions {
+			border-inline-start-color: color-mix(in srgb, currentColor 28%, transparent);
+		}
+		/* With no copy beside it, the actions keep the first columns. */
+		:where(.cta--layout-default) .cta__actions:where(:first-child) {
+			grid-column: 1 / span 7;
+			padding-inline-start: 0;
+			border-inline-start: 0;
+		}
+		:where(.cta--layout-default) .cta__copy:where(:only-child) {
+			grid-column: 1 / span 9;
+		}
+	}
+</style>

@@ -1,0 +1,478 @@
+{
+	"with-actions": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		}
+	},
+	"picture-only": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"facts": [],
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": "Two advisers and a client around a table with printed accounts"
+			}
+		}
+	},
+	"picture-and-panel": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": "Two advisers and a client around a table with printed accounts"
+			}
+		}
+	},
+	"copy-only": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"facts": []
+		}
+	},
+	"no-actions-no-eyebrow": {
+		"props": {
+			"eyebrow": "",
+			"primaryLabel": "",
+			"secondaryLabel": ""
+		}
+	},
+	"one-fact": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Works with",
+					"value": "Owner-managed firms of 5 to 80 people"
+				}
+			]
+		}
+	},
+	"max-facts": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Works with",
+					"value": "Owner-managed firms of 5 to 80 people"
+				},
+				{
+					"id": "item-2",
+					"label": "Based in",
+					"value": "Leeds, working across the UK"
+				},
+				{
+					"id": "item-3",
+					"label": "First step",
+					"value": "A 45-minute conversation, no fee"
+				},
+				{
+					"id": "item-4",
+					"label": "Reply",
+					"value": "By the end of the next working day"
+				},
+				{
+					"id": "item-5",
+					"label": "Engagements",
+					"value": "Fixed scope, agreed in writing before we begin"
+				},
+				{
+					"id": "item-6",
+					"label": "Reviews",
+					"value": "A written review at the end of every engagement"
+				}
+			]
+		}
+	},
+	"value-only-and-empty-rows": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "",
+					"value": "Owner-managed firms of 5 to 80 people"
+				},
+				{
+					"id": "item-2",
+					"label": "Dropped row",
+					"value": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Reply",
+					"value": "By the end of the next working day"
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"eyebrow": "Northline Advisory, independent business advisers",
+			"heading": "Practical, independent advice for owner-managed businesses that are growing faster than their systems, their cash and their people can comfortably follow",
+			"lead": "We work alongside owners of established firms through the decisions that growth puts in front of them: how to price new work, when to hire, how much cash to hold and which services to stop offering. Every engagement has a fixed scope, a named adviser and a written summary at the end, so you always know what you are paying for and what you have got.",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Works with",
+					"value": "Owner-managed firms of five to eighty people across professional services, retail, hospitality and the construction trades"
+				},
+				{
+					"id": "item-2",
+					"label": "Based in",
+					"value": "Leeds, with advisers working across the whole of the United Kingdom and by video"
+				},
+				{
+					"id": "item-3",
+					"label": "First step",
+					"value": "A forty-five minute conversation about what is happening in the business, at no charge and with no obligation"
+				},
+				{
+					"id": "item-4",
+					"label": "Reply",
+					"value": "By the end of the next working day, from the adviser who would lead your engagement"
+				}
+			]
+		}
+	},
+	"law-firm": {
+		"props": {
+			"eyebrow": "Alder Practice",
+			"heading": "Wills, property and family law, explained in plain English",
+			"lead": "A small firm of solicitors in Bristol. We tell you what the process involves, how long it usually takes and what it will cost before you decide to instruct us.",
+			"primaryLabel": "Contact the firm",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"factsHeading": "Before you instruct us",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Areas",
+					"value": "Wills and probate, conveyancing, family"
+				},
+				{
+					"id": "item-2",
+					"label": "First call",
+					"value": "Fifteen minutes, no charge"
+				},
+				{
+					"id": "item-3",
+					"label": "Fees",
+					"value": "Fixed quote in writing before work starts"
+				},
+				{
+					"id": "item-4",
+					"label": "Office",
+					"value": "Clifton, Bristol, and by video"
+				}
+			],
+			"image": {
+				"assetId": "@media:law-library",
+				"alt": "Shelves of bound law reports in a quiet library"
+			}
+		}
+	},
+	"engineering": {
+		"props": {
+			"eyebrow": "Stonebridge Engineering",
+			"heading": "CNC machined parts for regulated industries, made to drawing",
+			"lead": "Short and medium production runs in aluminium, stainless steel and engineering plastics, with inspection records supplied with every batch.",
+			"primaryLabel": "Request a quotation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"secondaryLabel": "Capabilities",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/capabilities"
+			},
+			"factsHeading": "Capability",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Materials",
+					"value": "Aluminium, stainless steel, brass, acetal"
+				},
+				{
+					"id": "item-2",
+					"label": "Tolerance",
+					"value": "Down to ±0.01 mm on request"
+				},
+				{
+					"id": "item-3",
+					"label": "Runs",
+					"value": "From 5 to 5,000 parts"
+				},
+				{
+					"id": "item-4",
+					"label": "Quotes",
+					"value": "Within three working days"
+				}
+			]
+		}
+	},
+	"recruitment-no-panel": {
+		"props": {
+			"eyebrow": "Bridgefield Talent",
+			"heading": "Finance and operations hires for businesses that are still growing",
+			"lead": "We recruit controllers, bookkeepers and operations managers for owner-led firms, and we tell candidates what the job is really like.",
+			"primaryLabel": "Register a vacancy",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/employers"
+			},
+			"secondaryLabel": "Send your CV",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/candidates"
+			},
+			"facts": []
+		}
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "ノースライン・アドバイザリー",
+			"heading": "成長する中小企業のための、実務に根ざした経営助言",
+			"lead": "価格設定、採用、資金繰り、やめるべき事業の見極めなど、成長が突きつける判断を、小さなチームが明快な言葉で支援します。",
+			"primaryLabel": "ご相談はこちら",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"factsHeading": "概要",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "対象",
+					"value": "従業員5名から80名の経営者主導の企業"
+				},
+				{
+					"id": "item-2",
+					"label": "所在地",
+					"value": "リーズ、全国対応"
+				},
+				{
+					"id": "item-3",
+					"label": "最初の一歩",
+					"value": "45分の面談、無料"
+				}
+			]
+		},
+		"lang": "ja"
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "نورثلاين للاستشارات",
+			"heading": "نصائح عملية للشركات المستقلة التي تنمو",
+			"lead": "نساعد أصحاب الشركات الراسخة على اتخاذ القرارات التي يفرضها النمو: التسعير والتوظيف والسيولة وما يجب التوقف عنه.",
+			"primaryLabel": "ناقش احتياجاتك",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"factsHeading": "نظرة سريعة",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "نعمل مع",
+					"value": "شركات يملكها أصحابها من 5 إلى 80 موظفاً"
+				},
+				{
+					"id": "item-2",
+					"label": "المقر",
+					"value": "ليدز، ونعمل في أنحاء المملكة المتحدة"
+				},
+				{
+					"id": "item-3",
+					"label": "الخطوة الأولى",
+					"value": "محادثة لمدة 45 دقيقة دون رسوم"
+				}
+			]
+		},
+		"lang": "ar"
+	},
+	"split-wide-copy": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"split-wide-aside": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": "Two advisers and a client around a table"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"picture-start": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"image": {
+				"assetId": "@media:strategy-desk",
+				"alt": "A desk with a notebook, laptop and a cup of tea"
+			}
+		},
+		"variants": {
+			"layout": "media-start"
+		}
+	},
+	"panel-start": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		},
+		"variants": {
+			"layout": "media-start"
+		}
+	},
+	"inverse-picture": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": "Two advisers and a client around a table"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

@@ -1,0 +1,592 @@
+{
+	"componentId": "features.bento",
+	"contractVersion": 1,
+	"name": "Ruled feature grid",
+	"description": "A feature grid with no boxes: one featured cell with a framed picture, two columns and two rows wide, among smaller cells that each hang from a hairline. Use for reasons to choose a firm, principles or a few capabilities of unequal weight.",
+	"category": "content",
+	"tags": [
+		"features",
+		"bento",
+		"grid",
+		"ruled",
+		"hairline",
+		"featured",
+		"capabilities",
+		"principles",
+		"why us"
+	],
+	"icon": "layout-grid",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Why Northline",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "A small firm, set up to stay close to the work",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "We keep the team small on purpose, so the person who advises you is the person who knows your business.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"featured": {
+			"type": "object",
+			"label": "Featured cell",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "One adviser from the first call to the last meeting",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": {
+				"title": "One adviser from the first call to the last meeting",
+				"description": "You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"description": "The cell the grid leads with, before the others, with its picture."
+		},
+		"items": {
+			"type": "list",
+			"label": "Cells",
+			"itemLabel": "Cell",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Feature",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "Say what this is and who it is for, in a sentence or two.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "A written scope",
+					"description": "Before we start you receive one page saying what we will do, what we need from you and what you will have at the end.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Reports you can use",
+					"description": "Findings are written for the people who will act on them, with the decisions that need you marked at the top.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Fixed fee options",
+					"description": "Where the work can be scoped, we quote a fixed fee, so the cost is known before the first meeting.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "No lock-in",
+					"description": "Projects end when the scope is done. Ongoing advisory is month to month, and you can stop whenever you like.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 8,
+			"titleField": "title",
+			"min": 2,
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.title",
+		"items.description",
+		"items.image",
+		"items.linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "element",
+									"id": "featured",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-featured-title",
+											"tag": "h3",
+											"text": {
+												"$prop": "featured",
+												"field": "title"
+											},
+											"itemHeading": true,
+											"when": {
+												"$prop": "featured",
+												"field": "title"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-featured-description",
+											"tag": "p",
+											"text": {
+												"$prop": "featured",
+												"field": "description"
+											},
+											"when": {
+												"$prop": "featured",
+												"field": "description"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "md-featured-link",
+											"link": {
+												"$prop": "featured",
+												"field": "link"
+											},
+											"label": {
+												"$prop": "featured",
+												"field": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "featured",
+												"field": "linkLabel"
+											}
+										}
+									]
+								},
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "card",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "cardTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "md-description",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													},
+													"when": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "md-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Grid",
+			"styleControls": [
+				"columns",
+				"gridAutoFlow",
+				"gap"
+			]
+		},
+		"featured": {
+			"nodeId": "featured",
+			"label": "Featured cell",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"border",
+				"radius"
+			]
+		},
+		"featuredBody": {
+			"nodeId": "featuredBody",
+			"label": "Featured text",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"featuredImage": {
+			"nodeId": "featuredImage",
+			"label": "Featured picture",
+			"styleControls": [
+				"objectPosition",
+				"aspectRatio",
+				"radius"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Cell",
+			"styleControls": [
+				"rowSpan",
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"border",
+				"radius"
+			],
+			"list": "items"
+		},
+		"cardBody": {
+			"nodeId": "cardBody",
+			"label": "Cell text",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "items"
+		},
+		"cardTitle": {
+			"nodeId": "cardTitle",
+			"label": "Cell title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"cardImage": {
+			"nodeId": "cardImage",
+			"label": "Cell picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition",
+				"radius"
+			],
+			"list": "items"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Featured cell first"
+				},
+				"featured-end": {
+					"label": "Featured cell on the end side"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "What an IT support firm offers, its response approach leading",
+			"props": {
+				"eyebrow": "Northpoint Technology",
+				"heading": "IT support that explains itself",
+				"lead": "For offices of ten to a hundred people who want their systems to work and want to know why.",
+				"featured": {
+					"title": "A named engineer for your office",
+					"description": "The engineer who sets up your network is the one who answers your calls, so you never explain your setup twice."
+				},
+				"items": [
+					{
+						"title": "Plain-language tickets",
+						"description": "Every request gets a reply that says what was wrong and what we did."
+					},
+					{
+						"title": "Planned upgrades",
+						"description": "Laptops and licences are reviewed once a year, with the costs set out ahead of time."
+					},
+					{
+						"title": "Security basics first",
+						"description": "Backups, updates and account protection are set up and tested before anything fancier."
+					},
+					{
+						"title": "No call-centre queue",
+						"description": "You phone or email the same small team, during the hours we have agreed with you."
+					}
+				]
+			}
+		}
+	]
+}

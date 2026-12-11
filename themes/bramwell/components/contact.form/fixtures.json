@@ -1,0 +1,388 @@
+{
+	"connected": {
+		"props": {
+			"provider": "endpoint",
+			"endpoint": "https://forms.example.com/f/abc123",
+			"submitLabel": "Send enquiry",
+			"whatNext": "A partner replies within one working day. Your details are used only to answer your message."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"provider": "endpoint",
+			"endpoint": "https://forms.example.com/f/abc123",
+			"eyebrow": "A short label that runs longer than most",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"submitLabel": "Send your enquiry to the firm today",
+			"whatNext": "A partner replies within one working day, usually sooner. Your details are used only to answer your message, are never passed to anyone outside the firm, and you can ask us to delete them at any time.",
+			"privacyNotice": [
+				{
+					"type": "paragraph",
+					"spans": [
+						{
+							"text": "By sending this form you agree to our "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": ", which says how the firm keeps and uses what you send."
+						}
+					]
+				}
+			]
+		}
+	},
+	"one-field": {
+		"props": {
+			"provider": "endpoint",
+			"endpoint": "https://forms.example.com/f/abc123",
+			"fields": [
+				{
+					"id": "f1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"submitLabel": "Send",
+			"lead": ""
+		}
+	},
+	"no-intro": {
+		"props": {
+			"provider": "endpoint",
+			"endpoint": "https://forms.example.com/f/abc123",
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"whatNext": "We reply within one working day."
+		}
+	},
+	"all-fields": {
+		"props": {
+			"provider": "endpoint",
+			"endpoint": "https://forms.example.com/f/abc123",
+			"submitLabel": "Send enquiry",
+			"whatNext": "A partner replies within one working day.",
+			"fields": [
+				{
+					"id": "f1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f2",
+					"label": "Work email",
+					"name": "work",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional."
+				},
+				{
+					"id": "f4",
+					"label": "Website",
+					"name": "website",
+					"type": "url",
+					"required": false,
+					"placeholder": "https://"
+				},
+				{
+					"id": "f5",
+					"label": "Company size",
+					"name": "company",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "s1",
+							"label": "1 to 9 people"
+						},
+						{
+							"id": "s2",
+							"label": "10 to 49 people"
+						},
+						{
+							"id": "s3",
+							"label": "50 or more"
+						}
+					]
+				},
+				{
+					"id": "f6",
+					"label": "Preferred date",
+					"name": "preferred",
+					"type": "date",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "f7",
+					"label": "Services",
+					"name": "services",
+					"type": "checkboxes",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "c1",
+							"label": "Annual accounts"
+						},
+						{
+							"id": "c2",
+							"label": "Tax planning"
+						},
+						{
+							"id": "c3",
+							"label": "Payroll"
+						}
+					],
+					"hint": "Choose any that apply."
+				},
+				{
+					"id": "f8",
+					"label": "How would you like us to reply?",
+					"name": "how",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "r1",
+							"label": "By email"
+						},
+						{
+							"id": "r2",
+							"label": "By phone"
+						}
+					]
+				},
+				{
+					"id": "f9",
+					"label": "Document",
+					"name": "document",
+					"type": "file",
+					"required": false,
+					"placeholder": "",
+					"accept": ".pdf",
+					"hint": "PDF, up to 5 MB."
+				},
+				{
+					"id": "f10",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f11",
+					"label": "I agree to be contacted about this enquiry",
+					"name": "i",
+					"type": "checkbox",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "paragraph",
+					"spans": [
+						{
+							"text": "We keep what you send only to answer it. See the "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		}
+	},
+	"not-connected": {
+		"props": {}
+	},
+	"engineering": {
+		"props": {
+			"provider": "endpoint",
+			"endpoint": "https://forms.example.com/f/abc123",
+			"eyebrow": "Quotations",
+			"heading": "Request a quotation",
+			"lead": "Send material, quantity and timescale and we quote from your drawings.",
+			"submitLabel": "Request quotation",
+			"whatNext": "An estimator replies within two working days. Drawings stay confidential.",
+			"fields": [
+				{
+					"id": "f1",
+					"label": "Company",
+					"name": "company",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f3",
+					"label": "Material",
+					"name": "material",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "f4",
+					"label": "Quantity",
+					"name": "quantity",
+					"type": "number",
+					"required": false,
+					"placeholder": "",
+					"minNumber": "1"
+				},
+				{
+					"id": "f5",
+					"label": "Drawings",
+					"name": "drawings",
+					"type": "file",
+					"required": false,
+					"placeholder": "",
+					"accept": ".pdf,.dwg,.step",
+					"hint": "PDF, DWG or STEP."
+				},
+				{
+					"id": "f6",
+					"label": "Anything else we should know?",
+					"name": "anything",
+					"type": "textarea",
+					"required": false,
+					"placeholder": ""
+				}
+			]
+		}
+	},
+	"japanese": {
+		"props": {
+			"provider": "endpoint",
+			"endpoint": "https://forms.example.com/f/abc123",
+			"eyebrow": "お問い合わせ",
+			"heading": "まずはご相談ください",
+			"lead": "事業の状況を簡単にお知らせください。担当者が1営業日以内にご連絡いたします。",
+			"submitLabel": "送信する",
+			"whatNext": "1営業日以内に担当者がご返信します。",
+			"fields": [
+				{
+					"id": "f1",
+					"label": "お名前",
+					"name": "お名前",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f2",
+					"label": "メールアドレス",
+					"name": "メールアドレス",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f3",
+					"label": "電話番号",
+					"name": "電話番号",
+					"type": "tel",
+					"required": false,
+					"placeholder": "",
+					"hint": "任意です。"
+				},
+				{
+					"id": "f4",
+					"label": "ご相談内容",
+					"name": "ご相談内容",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			]
+		}
+	},
+	"rtl": {
+		"props": {
+			"provider": "endpoint",
+			"endpoint": "https://forms.example.com/f/abc123",
+			"eyebrow": "اتصل بنا",
+			"heading": "أرسل لنا رسالة",
+			"lead": "أخبرنا باختصار عن عملك وما تحتاج إليه، وسيرد عليك أحد الشركاء خلال يوم عمل واحد.",
+			"submitLabel": "إرسال",
+			"whatNext": "سيرد عليك أحد الشركاء خلال يوم عمل واحد.",
+			"fields": [
+				{
+					"id": "f1",
+					"label": "الاسم",
+					"name": "الاسم",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f2",
+					"label": "البريد الإلكتروني",
+					"name": "البريد",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f3",
+					"label": "الهاتف",
+					"name": "الهاتف",
+					"type": "tel",
+					"required": false,
+					"placeholder": "",
+					"hint": "اختياري."
+				},
+				{
+					"id": "f4",
+					"label": "كيف يمكننا مساعدتك؟",
+					"name": "كيف",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			]
+		}
+	}
+}

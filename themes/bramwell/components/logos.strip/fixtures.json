@@ -1,0 +1,672 @@
+{
+	"names-only": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Professional services",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Independent retail",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Hospitality",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Construction trades",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Health practices",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Light manufacturing",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"five-items": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Professional services",
+					"detail": "Accountants, solicitors and architects",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Independent retail",
+					"detail": "Shops with one to five sites",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Hospitality",
+					"detail": "Restaurants, cafes and small hotels",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Construction trades",
+					"detail": "Contractors and specialist trades",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Health practices",
+					"detail": "Dental, physiotherapy and veterinary",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Professional services",
+					"detail": "Accountants, solicitors and architects",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"two-items": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Professional services",
+					"detail": "Accountants, solicitors and architects",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Independent retail",
+					"detail": "Shops with one to five sites",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"max-items": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Sector number 1",
+					"detail": "A short line about who is in it, number 1",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Sector number 2",
+					"detail": "A short line about who is in it, number 2",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Sector number 3",
+					"detail": "A short line about who is in it, number 3",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Sector number 4",
+					"detail": "A short line about who is in it, number 4",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Sector number 5",
+					"detail": "A short line about who is in it, number 5",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Sector number 6",
+					"detail": "A short line about who is in it, number 6",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Sector number 7",
+					"detail": "A short line about who is in it, number 7",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "Sector number 8",
+					"detail": "A short line about who is in it, number 8",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Sector number 9",
+					"detail": "A short line about who is in it, number 9",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "Sector number 10",
+					"detail": "A short line about who is in it, number 10",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "Sector number 11",
+					"detail": "A short line about who is in it, number 11",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Sector number 12",
+					"detail": "A short line about who is in it, number 12",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"tone-inverse-ticker": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Professional services",
+					"detail": "Accountants, solicitors and architects",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Independent retail",
+					"detail": "Shops with one to five sites",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Hospitality",
+					"detail": "Restaurants, cafes and small hotels",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Construction trades",
+					"detail": "Contractors and specialist trades",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Health practices",
+					"detail": "Dental, physiotherapy and veterinary",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Light manufacturing",
+					"detail": "Workshops and small production",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "ticker"
+		}
+	},
+	"ticker-names-only": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Professional services",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Independent retail",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Hospitality",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Construction trades",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Health practices",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Light manufacturing",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ticker"
+		}
+	},
+	"no-items": {
+		"props": {
+			"logos": []
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": ""
+		}
+	},
+	"nothing": {
+		"props": {
+			"heading": "",
+			"logos": []
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Sectors and specialisms across which we have advised owner-managed businesses in the last decade",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Independent professional services firms and the practices that support them",
+					"detail": "Accountants, solicitors, architects, surveyors and consultants of every size from sole practitioner upwards",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Retail and hospitality businesses with a small number of sites",
+					"detail": "Shops, cafes, restaurants and small hotels",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Construction and the specialist trades that serve it",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Supercalifragilisticexpialidocious-length-sector-name-without-spaces",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Health practices",
+					"detail": "Dental, physiotherapy and veterinary",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"recruitment": {
+		"props": {
+			"heading": "Roles we recruit",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Finance",
+					"detail": "Controllers, bookkeepers and analysts",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Operations",
+					"detail": "Operations and office managers",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Sales support",
+					"detail": "Account managers and coordinators",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Technical",
+					"detail": "Engineers and technicians",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"it-services": {
+		"props": {
+			"heading": "Who we support",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Accountancy practices",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Legal practices",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Architects and surveyors",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Charities",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Care providers",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"with-pictures": {
+		"props": {
+			"heading": "Our professional bodies",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Workshop table",
+					"detail": "Picture standing in for a name",
+					"logo": {
+						"assetId": "@media:workshop-table",
+						"alt": "Workshop table"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Meeting room",
+					"detail": "",
+					"logo": {
+						"assetId": "@media:meeting-room",
+						"alt": "Meeting room"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Plain text item",
+					"detail": "No picture",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"japanese": {
+		"props": {
+			"heading": "対応している業種",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "専門サービス",
+					"detail": "会計士、弁護士、建築士",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "小売",
+					"detail": "店舗数が1〜5の事業者",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "飲食",
+					"detail": "レストラン、カフェ、小規模ホテル",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "建設",
+					"detail": "請負業者と専門職",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"lang": "ja"
+	},
+	"rtl": {
+		"props": {
+			"heading": "القطاعات التي نعمل فيها",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "الخدمات المهنية",
+					"detail": "محاسبون ومحامون ومعماريون",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "التجزئة المستقلة",
+					"detail": "متاجر من موقع إلى خمسة مواقع",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "الضيافة",
+					"detail": "مطاعم ومقاهٍ وفنادق صغيرة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"lang": "ar"
+	}
+}

@@ -1,0 +1,506 @@
+<script>
+	/**
+	 * Services index. The move: the services are numbered rows hung from one strong rule in the wide column, the
+	 * heading group standing in a rail beside them (title, tag, summary, and an arrow when the whole row is a link).
+	 * The other layouts keep the same rules and hairlines: two or three hairline-celled columns, or the heading
+	 * pinned beside a single column of cells. A card's own picture is a thumbnail in the index and a mark in a cell.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		eyebrow = 'What we do',
+		heading = 'Advice built around how your business actually runs',
+		headingLevel = 'h2',
+		lead = 'Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.',
+		items = [],
+		variant_tone = 'default',
+		variant_layout = 'index',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Each row's title sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const index = $derived(variant_layout === 'index');
+	const split = $derived(variant_layout === 'sticky-split');
+	/** How many columns a hairline-celled layout has on a wide screen (the compact one fits three). */
+	const columns = $derived(variant_layout === 'two-columns' ? 2 : 3);
+	/** The index reserves a column for thumbnails only when a row has a picture. */
+	const hasPictures = $derived(index && Array.isArray(items) && items.some((item) => has(item.image)));
+	const pad = (n) => String(n).padStart(2, '0');
+	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
+	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+	/**
+	 * A picture of a photo's shape (from 4:3 to 5:2) runs across a cell at its own shape; any other (a square logo, a
+	 * portrait, a wordmark) stands as a mark of one height in every cell.
+	 */
+	const wide = (image) => Number(image?.width) >= Number(image?.height) * 1.3 && Number(image?.width) <= Number(image?.height) * 2.5;
+</script>
+
+{#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
+
+<section
+	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['features__inner', so_o?.container]}>
+		{#if hasIntro}
+			<div class={['features__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if has(items)}
+			<ul class={['features__grid', !index && !split && (columns === 2 ? 'features__grid--columns-2' : 'features__grid--columns-3'), hasPictures && 'features__grid--pictures', so_o?.grid]}>
+				{#each items as item, i (item.id)}
+					{@const linked = has(item.linkLabel)}
+					<li class={['features__card', linked && 'features__card--linked', has(item.image) && wide(item.image) && 'features__card--wide', so_o?.card, so_oi?.[item.id]?.card]}>
+						{#if index}
+							<span class="features__num" aria-hidden="true">{pad(i + 1)}</span>
+							{#if has(item.image)}
+								<SoImage image={item.image} sizes="auto, 6rem" class={['features__thumb', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+							{/if}
+						{:else}
+							<div class={['features__mark', has(item.image) && wide(item.image) && 'features__mark--wide']}>
+								{#if has(item.image)}
+									{#if wide(item.image)}
+										<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+									{:else}
+										<SoImage image={item.image} sizes="auto, 4rem" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+									{/if}
+								{:else}
+									<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+								{/if}
+							</div>
+						{/if}
+						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+						{#if has(item.tag)}<p data-so-text={so_text?.('items.tag', item.id)} class={['features__tag', so_o?.cardTag, so_oi?.[item.id]?.cardTag]}>{item.tag}</p>{/if}
+						{#if has(item.description) || linked}
+							<div class="features__more">
+								{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
+								{#if linked}
+									<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance={index ? 'plain' : 'text'} class="features__link">{item.linkLabel}</SoLink>
+								{/if}
+							</div>
+						{/if}
+						{#if index && linked}<SoIcon name="arrow-right" class="features__arrow" />{/if}
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
+</section>
+
+<style>
+	/*
+	 * Each tone paints its ground at no specificity. The quiet text colour (the muted ink, or a softer white on the
+	 * dark band) and the rules are read from the section, so every tone draws the same hairlines.
+	 */
+	:where(.features--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	:where(.features--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+	:where(.features--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	.features {
+		--features-quiet: var(--so-color-muted);
+		--features-rule: color-mix(in srgb, currentColor 14%, transparent);
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
+	}
+	.features:where(.features--tone-inverse) {
+		--features-quiet: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+	}
+
+	/* The Container part. Its split is how many of twelve columns the heading rail takes beside the rows (the index and
+	   the pinned layout), from desktop up. */
+	.features__inner {
+		--features-split: 4;
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.features__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	/* The gold square before the eyebrow is a mark, never text. */
+	.features__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	.features__eyebrow::before {
+		content: '';
+		flex: none;
+		width: 0.5em;
+		height: 0.5em;
+		background: var(--so-color-accent);
+	}
+	:where(.features--tone-inverse) .features__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.features__heading {
+		max-width: 20em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.features__lead {
+		max-width: 32em;
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--features-quiet);
+	}
+
+	/* The list hangs from one strong rule, the colour of the text, and each row ends on a hairline. */
+	.features__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		min-width: 0;
+		border-block-start: 1px solid currentColor;
+	}
+	.features__card {
+		position: relative;
+		min-width: 0;
+		border-block-end: 1px solid var(--features-rule);
+	}
+	.features__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.features__tag {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		font-variant-numeric: tabular-nums;
+		color: var(--features-quiet);
+	}
+	.features__text {
+		max-width: 34em;
+		color: var(--features-quiet);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+
+	/* ---- The index: a number, the title and tag, the summary, an arrow ---- */
+	:where(.features--layout-index) .features__card {
+		display: grid;
+		grid-template-columns: 2rem minmax(0, 1fr) auto;
+		grid-template-areas:
+			'num title arrow'
+			'num tag arrow'
+			'num more more'
+			'num thumb thumb';
+		column-gap: var(--so-space-md);
+		align-items: start;
+		padding-block: var(--so-space-lg);
+	}
+	.features__num {
+		grid-area: num;
+		align-self: baseline;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		font-variant-numeric: tabular-nums;
+		color: var(--features-quiet);
+	}
+	:where(.features--layout-index) .features__title {
+		grid-area: title;
+		align-self: baseline;
+	}
+	:where(.features--layout-index) .features__tag {
+		grid-area: tag;
+	}
+	:where(.features--layout-index) .features__more {
+		grid-area: more;
+		margin-block-start: var(--so-space-md);
+	}
+	.features__more > * + * {
+		margin-block-start: var(--so-space-xs);
+	}
+	:where(.features__card) :global(.features__thumb) {
+		grid-area: thumb;
+		width: 7.5rem;
+		aspect-ratio: 3 / 2;
+		margin-block-start: var(--so-space-md);
+		border: 1px solid var(--features-rule);
+		border-radius: var(--so-radius-sm);
+		object-fit: cover;
+	}
+	:where(.features__card) :global(.features__arrow) {
+		grid-area: arrow;
+		align-self: start;
+		margin-block-start: var(--so-space-2xs);
+		font-size: 1.25em;
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	/* The whole row is the link: its label's box is stretched over the row, and the ring is drawn round the row. */
+	:where(.features__card--linked) :global(.features__link) {
+		display: flex;
+		align-items: center;
+		justify-content: start;
+		width: fit-content;
+		/* A 44px target that takes no more room than its label. */
+		min-width: 44px;
+		padding-block: var(--so-space-md);
+		margin-block: calc(var(--so-space-xs) - var(--so-space-md)) calc(-1 * var(--so-space-md));
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-button-weight);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:where(.features--layout-index .features__card--linked) :global(.features__link)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	:where(.features--layout-index .features__card--linked) :global(.features__link:where(:focus-visible)) {
+		outline: none;
+	}
+	:where(.features--layout-index .features__card--linked) :global(.features__link:where(:focus-visible))::after {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: -2px;
+	}
+	@media (hover: hover) {
+		.features__title {
+			text-decoration: underline 1px transparent;
+			text-underline-offset: 0.25em;
+			transition: text-decoration-color 160ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		:where(.features--layout-index .features__card--linked:hover) .features__title {
+			text-decoration-color: currentColor;
+		}
+		:where(.features--layout-index .features__card--linked:hover) .features__num {
+			color: inherit;
+		}
+	}
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		:where(.features__card) :global(.features__arrow) {
+			transition: translate 160ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		:where(.features--layout-index .features__card--linked:hover) :global(.features__arrow) {
+			translate: 0.25rem 0;
+		}
+		:where(.features--layout-index .features__card--linked:hover:dir(rtl)) :global(.features__arrow) {
+			translate: -0.25rem 0;
+		}
+	}
+	:where(.features__card) :global(.features__arrow:where(:dir(rtl))) {
+		scale: -1 1;
+	}
+
+	/* ---- A cell: a mark, the title and tag, the text and a link (the hairline grids and the pinned layout) ---- */
+	:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns, .features--layout-sticky-split) .features__card {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		padding-block: var(--so-space-xl);
+	}
+	.features__mark {
+		display: flex;
+		align-items: center;
+		margin-block-end: var(--so-space-md);
+		font-size: 1.5em;
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	/* A card's own picture keeps its colours: a mark stands 2.5rem tall at its own width, a wide picture runs the cell. */
+	:where(.features__mark) :global(.features__image) {
+		width: auto;
+		max-width: 100%;
+		height: 2.5rem;
+		object-fit: contain;
+	}
+	.features__mark--wide {
+		width: 100%;
+	}
+	:where(.features__mark) :global(.features__image--wide) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border: 1px solid var(--features-rule);
+		border-radius: var(--so-radius-md);
+	}
+	:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns, .features--layout-sticky-split) .features__more {
+		margin-block-start: var(--so-space-xs);
+	}
+	:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns, .features--layout-sticky-split) :global(.features__link) {
+		min-height: 44px;
+		margin-block-start: var(--so-space-xs);
+	}
+	:where(.features--layout-four-columns) .features__card {
+		padding-block: var(--so-space-lg);
+	}
+	:where(.features--layout-four-columns) .features__text {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+
+	/* ---- Sizes ---- */
+	@media (min-width: 640px) {
+		/* Two cells across: the second of each pair takes a hairline on its start side. */
+		.features__grid:where(.features__grid--columns-2, .features__grid--columns-3) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.features__grid--columns-2, .features__grid--columns-3) .features__card:where(:nth-child(2n + 1)) {
+			padding-inline-end: var(--so-space-lg);
+		}
+		:where(.features__grid--columns-2, .features__grid--columns-3) .features__card:where(:nth-child(2n)) {
+			padding-inline-start: var(--so-space-lg);
+			border-inline-start: 1px solid var(--features-rule);
+		}
+	}
+	@media (min-width: 768px) {
+		:where(.features--layout-index) .features__card {
+			grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 1.35fr) 1.5rem;
+			grid-template-rows: auto 1fr;
+			grid-template-areas:
+				'num title more arrow'
+				'num tag more arrow';
+			column-gap: var(--so-space-lg);
+			padding-block: var(--so-space-xl);
+		}
+		:where(.features--layout-index) .features__more {
+			margin-block-start: 0;
+			align-self: start;
+		}
+		:where(.features--layout-index .features__grid--pictures) .features__card {
+			grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 1.35fr) 5.5rem 1.5rem;
+			grid-template-areas:
+				'num title more thumb arrow'
+				'num tag more thumb arrow';
+		}
+		:where(.features__card) :global(.features__thumb) {
+			width: 5.5rem;
+			margin-block-start: 0;
+		}
+		:where(.features--layout-sticky-split) .features__card {
+			display: grid;
+			grid-template-columns: 3rem minmax(0, 1fr);
+			column-gap: var(--so-space-lg);
+			align-items: start;
+		}
+		:where(.features--layout-sticky-split) .features__mark {
+			grid-row: 1 / span 3;
+			grid-column: 1;
+			margin-block-end: 0;
+		}
+		:where(.features--layout-sticky-split) .features__mark--wide {
+			grid-row: auto;
+			grid-column: 1 / -1;
+			margin-block-end: var(--so-space-md);
+		}
+		:where(.features--layout-sticky-split) :is(.features__title, .features__tag, .features__more) {
+			grid-column: 2;
+		}
+		:where(.features--layout-sticky-split .features__card--wide) :is(.features__title, .features__tag, .features__more) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	/* From desktop the heading is a rail beside the rows, on the site's grid: the rail takes its share of twelve columns
+	   (four by default) rounded to whole columns, never all of them, and the rows start on the line after it. */
+	@media (min-width: 1024px) {
+		:where(.features--layout-index, .features--layout-sticky-split) .features__inner {
+			--features-columns: max(2, var(--so-grid-columns));
+			--features-span: round(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)), 1);
+			--features-line: calc(var(--features-span) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--features-columns), minmax(0, 1fr));
+			align-items: start;
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.features--layout-index, .features--layout-sticky-split) .features__intro {
+			grid-column: 1 / var(--features-line);
+		}
+		:where(.features--layout-index, .features--layout-sticky-split) .features__grid {
+			grid-column: var(--features-line) / -1;
+		}
+		/* With the heading cleared, the rows take the whole width. */
+		:where(.features--layout-index, .features--layout-sticky-split) .features__grid:where(:only-child) {
+			grid-column: 1 / -1;
+		}
+		:where(.features--layout-sticky-split) .features__intro {
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
+		}
+
+		/* Three cells across in the default and the compact grid. */
+		.features__grid:where(.features__grid--columns-3) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.features__grid--columns-3) .features__card:where(:nth-child(n)) {
+			padding-inline: var(--so-space-lg);
+			border-inline-start: 1px solid var(--features-rule);
+		}
+		:where(.features__grid--columns-3) .features__card:where(:nth-child(3n + 1)) {
+			padding-inline-start: 0;
+			border-inline-start: 0;
+		}
+		:where(.features__grid--columns-3) .features__card:where(:nth-child(3n)) {
+			padding-inline-end: 0;
+		}
+	}
+
+	/* Printed, the pinned heading takes its place above the rows. */
+	@media print {
+		:where(.features--layout-sticky-split) .features__intro {
+			position: static;
+		}
+	}
+</style>

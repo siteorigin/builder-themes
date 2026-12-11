@@ -1,0 +1,380 @@
+{
+	"componentId": "block.download",
+	"contractVersion": 1,
+	"name": "Downloads",
+	"description": "A ruled list of documents to download, each a row with a format tag, name, short description and size, and an arrow when a file stands behind it. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"category": "content",
+	"tags": [
+		"download",
+		"file",
+		"document",
+		"pdf",
+		"brochure",
+		"menu",
+		"price list",
+		"form",
+		"block"
+	],
+	"icon": "file-down",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Before we meet",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h3",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"files": {
+			"type": "list",
+			"label": "Files",
+			"itemLabel": "File",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Name",
+					"default": "Document name",
+					"required": true,
+					"sampleDefault": true
+				},
+				"format": {
+					"type": "string",
+					"label": "Format",
+					"default": "PDF",
+					"description": "Shown in the file’s tag, such as PDF, DOCX or ZIP. A few letters fit."
+				},
+				"size": {
+					"type": "string",
+					"label": "Size",
+					"default": "",
+					"description": "As it should read, such as 240 KB or 2.4 MB."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"file": {
+					"type": "link",
+					"label": "File",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Choose a document from the library, so it downloads under its own file name."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "Engagement terms",
+					"format": "PDF",
+					"size": "210 KB",
+					"description": "What we do, what it costs and how either side can end it.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Information request",
+					"format": "DOCX",
+					"size": "58 KB",
+					"description": "The documents it helps to have to hand before our first working session.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "How we handle your records",
+					"format": "PDF",
+					"size": "96 KB",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 12,
+			"titleField": "title",
+			"min": 1,
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"files.title",
+		"files.format",
+		"files.size",
+		"files.description"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "div",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-files",
+							"list": "files",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-file",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-card",
+											"tag": "div",
+											"link": {
+												"$item": "file"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "tile",
+													"tag": "p",
+													"text": {
+														"$item": "format"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "title",
+													"tag": "p",
+													"text": {
+														"$item": "title"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-description",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-size",
+													"tag": "p",
+													"text": {
+														"$item": "size"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing",
+				"gap",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Files",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"tile": {
+			"nodeId": "tile",
+			"label": "File tile",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing",
+				"width",
+				"height"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "File name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Card"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"insertAs": "element",
+	"examples": [
+		{
+			"description": "An accountancy practice’s onboarding documents",
+			"props": {
+				"heading": "Starting with us",
+				"files": [
+					{
+						"id": "item-1",
+						"title": "Letter of engagement",
+						"format": "PDF",
+						"size": "140 KB",
+						"description": "The services, fees and responsibilities we agree at the start.",
+						"file": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "item-2",
+						"title": "Records checklist",
+						"format": "XLSX",
+						"size": "42 KB",
+						"description": "What we ask for, by month, and in what form.",
+						"file": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		},
+		{
+			"description": "An engineering firm’s capability pack",
+			"props": {
+				"heading": "For your quotation",
+				"files": [
+					{
+						"id": "item-1",
+						"title": "Capability statement",
+						"format": "PDF",
+						"size": "1.8 MB",
+						"description": "Machines, materials and tolerances we work to.",
+						"file": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "item-2",
+						"title": "Drawing submission guide",
+						"format": "PDF",
+						"size": "320 KB",
+						"description": "",
+						"file": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			},
+			"variants": {
+				"tone": "muted"
+			}
+		}
+	]
+}

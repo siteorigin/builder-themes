@@ -1,0 +1,318 @@
+<script>
+	/**
+	 * Pricing plans: the strong move is ruled plan rows hung from one ink rule beside the heading rail, each row a name,
+	 * description and price in a start column and its inclusions and action in the next, with the one recommended plan
+	 * lifted onto the navy ground (onto white when the section itself is navy). No cards, no resting shadow.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
+	import SoRichText from '../runtime/RichText.svelte';
+
+	let {
+		eyebrow = 'Fees',
+		heading = 'Fixed fees, agreed before work begins',
+		headingLevel = 'h2',
+		lead = 'Each engagement has a fee agreed in writing first. Nothing is added without your say-so.',
+		plans,
+		variant_tone = 'default',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	/** Each plan's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
+	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+</script>
+
+{#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
+
+<section
+	class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['pricing__inner', !hasIntro && 'pricing__inner--bare', so_o?.container]}>
+		{#if hasIntro}
+			<div class={['pricing__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="pricing__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['pricing__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['pricing__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if has(plans)}
+			<ul class={['pricing__plans', so_o?.grid]}>
+				{#each plans as plan (plan.id)}
+					{@const featured = has(plan.badge)}
+					<li class={['pricing__plan', featured && 'pricing__plan--featured', featured && variant_tone === 'inverse' && 'so-surface', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+						<div class="pricing__summary">
+							<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
+							{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
+							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{@render prose(plan.description)}</p>{/if}
+							<p class="pricing__price-row">
+								{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
+								<span data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</span>
+								{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
+								{#if has(plan.priceNote)}<span data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</span>{/if}
+							</p>
+						</div>
+						{#if has(plan.features) || has(plan.actionLabel)}
+							<div class="pricing__detail">
+								{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="pricing__features" />{/if}
+								{#if has(plan.actionLabel)}
+									<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
+								{/if}
+							</div>
+						{/if}
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
+</section>
+
+<style>
+	/* Each tone paints its ground from the core tokens, at no specificity. */
+	:where(.pricing--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	:where(.pricing--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+	:where(.pricing--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.pricing {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
+	}
+	.pricing__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	/* The rail. */
+	.pricing__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		max-width: 34rem;
+	}
+	.pricing__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	.pricing__eyebrow::before {
+		content: '';
+		flex: none;
+		width: var(--so-space-xs);
+		height: var(--so-space-xs);
+		background: var(--so-color-accent);
+	}
+	:where(.pricing--tone-inverse) .pricing__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.pricing__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.pricing__lead {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.pricing--tone-inverse) .pricing__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	/* The plans hang from one ink rule; each row is ruled below with a hairline. The list is the container its rows lay
+	   themselves out against, so a row is two columns wherever the column has room, not only at a wide screen. */
+	.pricing__plans {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		container-type: inline-size;
+		border-block-start: 1px solid currentColor;
+		font-variant-numeric: tabular-nums;
+	}
+	.pricing__plan {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-lg);
+		padding-block: var(--so-space-lg);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+	}
+	@container (min-width: 34rem) {
+		.pricing__plan {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+			column-gap: var(--so-space-lg);
+			align-items: start;
+		}
+	}
+
+	/* The recommended plan: the navy ground, set a step out so its text keeps the rows' edge. On a navy section it is
+	   white instead, and its buttons take the white ground's colours through so-surface. */
+	.pricing__plan:where(.pricing__plan--featured:not(.so-surface)) {
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+	}
+	.pricing__plan:where(.pricing__plan--featured) {
+		margin-inline: calc(var(--so-space-md) * -1);
+		padding-inline: var(--so-space-md);
+		border-block-end-color: transparent;
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	.pricing__plan:where(.pricing__plan--featured.so-surface) {
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	@media (min-width: 1024px) {
+		.pricing__plan:where(.pricing__plan--featured) {
+			margin-inline: calc(var(--so-space-lg) * -1);
+			padding-inline: var(--so-space-lg);
+		}
+	}
+
+	.pricing__summary {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-sm);
+		min-width: 0;
+	}
+	.pricing__name {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	/* The badge reads above the name, as a small label: gold on the navy ground, the brand colour on the light ones. */
+	.pricing__badge {
+		order: -1;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-accent);
+	}
+	:where(.pricing__plan--featured.so-surface) .pricing__badge {
+		color: var(--so-color-brand);
+	}
+	.pricing__description {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.pricing--tone-inverse) .pricing__description {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	:where(.pricing__plan--featured) .pricing__description {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	:where(.pricing__plan--featured.so-surface) .pricing__description {
+		color: var(--so-color-muted);
+	}
+
+	/* The price: a display figure in tabular numerals, its words around it small. */
+	.pricing__price-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--so-space-xs);
+		margin-block-start: var(--so-space-xs);
+	}
+	.pricing__price {
+		font-family: var(--so-text-stat-family);
+		font-size: var(--so-text-stat-size);
+		line-height: var(--so-text-stat-line-height);
+		font-weight: var(--so-text-stat-weight);
+		letter-spacing: var(--so-text-stat-tracking);
+		font-variant-numeric: tabular-nums;
+	}
+	.pricing__prefix,
+	.pricing__period,
+	.pricing__price-note {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.pricing--tone-inverse) :is(.pricing__prefix, .pricing__period, .pricing__price-note),
+	:where(.pricing__plan--featured) :is(.pricing__prefix, .pricing__period, .pricing__price-note) {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	:where(.pricing__plan--featured.so-surface) :is(.pricing__prefix, .pricing__period, .pricing__price-note) {
+		color: var(--so-color-muted);
+	}
+
+	.pricing__detail {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-lg);
+		min-width: 0;
+	}
+	:where(.pricing__detail) :global(.pricing__features) {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+
+	/* From desktop the rail takes four of twelve columns and the plans the wide column beside it. */
+	@media (min-width: 1024px) {
+		.pricing__inner {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			column-gap: var(--so-space-2xl);
+			align-items: start;
+		}
+		/* Plans with no rail keep to the container rather than the wide column. */
+		.pricing__inner:where(.pricing__inner--bare) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

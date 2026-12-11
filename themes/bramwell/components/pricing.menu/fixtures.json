@@ -1,0 +1,384 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "A short label that runs longer than most",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"note": "A longer note under the list, to show how small print wraps after a long schedule and that it never outgrows the column it hangs in. Prices exclude taxes.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "An item with a rather long name that runs over two lines on a phone",
+					"price": "$12,250 plus expenses at cost",
+					"description": "A longer description that runs to three or four sentences, to show how a row holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"tags": "First badge, Second badge, A longer third badge, 45 min"
+				},
+				{
+					"id": "item-2",
+					"category": "A category with a rather long name",
+					"name": "Second item",
+					"price": "From $85",
+					"description": "A sentence or two about the second item.",
+					"tags": "Online"
+				},
+				{
+					"id": "item-3",
+					"category": "A category with a rather long name",
+					"name": "Third item",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "Business review",
+					"price": "$1,800",
+					"description": "Two sessions and a written report.",
+					"tags": "Fixed fee"
+				}
+			]
+		}
+	},
+	"one-category": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Reviews",
+					"name": "Business review",
+					"price": "$1,800",
+					"description": "A sentence about this service.",
+					"tags": ""
+				},
+				{
+					"id": "item-2",
+					"category": "Reviews",
+					"name": "Cash-flow review",
+					"price": "$950",
+					"description": "A sentence about this service.",
+					"tags": ""
+				},
+				{
+					"id": "item-3",
+					"category": "Reviews",
+					"name": "Tax health check",
+					"price": "$600",
+					"description": "A sentence about this service.",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"no-categories": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "Business review",
+					"price": "$1,800",
+					"description": "A sentence about this service.",
+					"tags": "Fixed fee"
+				},
+				{
+					"id": "item-2",
+					"category": "",
+					"name": "Cash-flow review",
+					"price": "$950",
+					"description": "A sentence about this service.",
+					"tags": "Fixed fee"
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "Tax health check",
+					"price": "$600",
+					"description": "A sentence about this service.",
+					"tags": "Fixed fee"
+				}
+			]
+		}
+	},
+	"many-items": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Reviews",
+					"name": "Reviews service 1",
+					"price": "$150",
+					"description": "A sentence or two about what is included.",
+					"tags": "Fixed fee"
+				},
+				{
+					"id": "item-2",
+					"category": "Reviews",
+					"name": "Reviews service 2",
+					"price": "$300",
+					"description": "A sentence or two about what is included.",
+					"tags": ""
+				},
+				{
+					"id": "item-3",
+					"category": "Reviews",
+					"name": "Reviews service 3",
+					"price": "$450",
+					"description": "A sentence or two about what is included.",
+					"tags": ""
+				},
+				{
+					"id": "item-4",
+					"category": "Advisory",
+					"name": "Advisory service 1",
+					"price": "$300",
+					"description": "A sentence or two about what is included.",
+					"tags": "Fixed fee"
+				},
+				{
+					"id": "item-5",
+					"category": "Advisory",
+					"name": "Advisory service 2",
+					"price": "$600",
+					"description": "A sentence or two about what is included.",
+					"tags": ""
+				},
+				{
+					"id": "item-6",
+					"category": "Advisory",
+					"name": "Advisory service 3",
+					"price": "$900",
+					"description": "A sentence or two about what is included.",
+					"tags": ""
+				},
+				{
+					"id": "item-7",
+					"category": "Projects",
+					"name": "Projects service 1",
+					"price": "$450",
+					"description": "A sentence or two about what is included.",
+					"tags": "Fixed fee"
+				},
+				{
+					"id": "item-8",
+					"category": "Projects",
+					"name": "Projects service 2",
+					"price": "$900",
+					"description": "A sentence or two about what is included.",
+					"tags": ""
+				},
+				{
+					"id": "item-9",
+					"category": "Projects",
+					"name": "Projects service 3",
+					"price": "$1,350",
+					"description": "A sentence or two about what is included.",
+					"tags": ""
+				},
+				{
+					"id": "item-10",
+					"category": "Training",
+					"name": "Training service 1",
+					"price": "$600",
+					"description": "A sentence or two about what is included.",
+					"tags": "Fixed fee"
+				},
+				{
+					"id": "item-11",
+					"category": "Training",
+					"name": "Training service 2",
+					"price": "$1,200",
+					"description": "A sentence or two about what is included.",
+					"tags": ""
+				},
+				{
+					"id": "item-12",
+					"category": "Training",
+					"name": "Training service 3",
+					"price": "$1,800",
+					"description": "A sentence or two about what is included.",
+					"tags": ""
+				},
+				{
+					"id": "item-13",
+					"category": "Support",
+					"name": "Support service 1",
+					"price": "$750",
+					"description": "A sentence or two about what is included.",
+					"tags": "Fixed fee"
+				},
+				{
+					"id": "item-14",
+					"category": "Support",
+					"name": "Support service 2",
+					"price": "$1,500",
+					"description": "A sentence or two about what is included.",
+					"tags": ""
+				},
+				{
+					"id": "item-15",
+					"category": "Support",
+					"name": "Support service 3",
+					"price": "$2,250",
+					"description": "A sentence or two about what is included.",
+					"tags": ""
+				},
+				{
+					"id": "item-16",
+					"category": "Group work",
+					"name": "Group work service 1",
+					"price": "$900",
+					"description": "A sentence or two about what is included.",
+					"tags": "Fixed fee"
+				},
+				{
+					"id": "item-17",
+					"category": "Group work",
+					"name": "Group work service 2",
+					"price": "$1,800",
+					"description": "A sentence or two about what is included.",
+					"tags": ""
+				},
+				{
+					"id": "item-18",
+					"category": "Group work",
+					"name": "Group work service 3",
+					"price": "$2,700",
+					"description": "A sentence or two about what is included.",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"no-prices": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Services",
+					"name": "Business review",
+					"price": "",
+					"description": "A sentence about this service.",
+					"tags": ""
+				},
+				{
+					"id": "item-2",
+					"category": "Services",
+					"name": "Cash-flow review",
+					"price": "",
+					"description": "A sentence about this service.",
+					"tags": ""
+				},
+				{
+					"id": "item-3",
+					"category": "Services",
+					"name": "Tax health check",
+					"price": "",
+					"description": "A sentence about this service.",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"with-note": {
+		"props": {
+			"note": "All prices exclude taxes. Fees are confirmed in writing before any work begins."
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"engineering": {
+		"props": {
+			"eyebrow": "Capabilities",
+			"heading": "Machining rates",
+			"lead": "Indicative rates by process. Every job is quoted from the drawing.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Turning",
+					"name": "CNC turning, up to 200 mm",
+					"price": "$62 per hour",
+					"description": "Bar and chuck work, materials certified on request.",
+					"tags": "Batch 1 to 5,000"
+				},
+				{
+					"id": "item-2",
+					"category": "Turning",
+					"name": "Swiss-type turning, up to 32 mm",
+					"price": "$74 per hour",
+					"description": "Small precision parts in volume.",
+					"tags": "Batch 500+"
+				},
+				{
+					"id": "item-3",
+					"category": "Milling",
+					"name": "3-axis milling",
+					"price": "$68 per hour",
+					"description": "Plate and block, tolerances to 0.02 mm.",
+					"tags": "Prototype to batch"
+				},
+				{
+					"id": "item-4",
+					"category": "Milling",
+					"name": "5-axis milling",
+					"price": "$96 per hour",
+					"description": "Complex geometry in one set-up.",
+					"tags": "Prototype to batch"
+				},
+				{
+					"id": "item-5",
+					"category": "Finishing",
+					"name": "Inspection report",
+					"price": "$140 per report",
+					"description": "First-article and batch reports against the drawing.",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "料金",
+			"heading": "サービスと料金",
+			"lead": "各案件は着手前に料金をお見積りします。",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "レビュー",
+					"name": "事業レビュー",
+					"price": "¥280,000",
+					"description": "パートナーとの面談2回と書面による報告。",
+					"tags": "固定料金, 2回"
+				},
+				{
+					"id": "item-2",
+					"category": "レビュー",
+					"name": "資金繰りレビュー",
+					"price": "¥150,000",
+					"description": "13週間の資金繰り予測を含みます。",
+					"tags": "固定料金"
+				},
+				{
+					"id": "item-3",
+					"category": "顧問",
+					"name": "四半期アドバイザリー",
+					"price": "四半期 ¥390,000",
+					"description": "四半期ごとの計画セッションと月次の通話。",
+					"tags": "オンライン"
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,604 @@
+{
+	"componentId": "features.grid",
+	"contractVersion": 1,
+	"name": "Services index",
+	"description": "A services section: a heading rail beside numbered rows (title, tag, summary and an arrow when the whole row links), or the same services as hairline-celled columns. Use for services, practice areas, capabilities or offers.",
+	"category": "content",
+	"tags": [
+		"services",
+		"features",
+		"index",
+		"rows",
+		"numbered",
+		"hairline",
+		"grid",
+		"practice areas",
+		"capabilities",
+		"what we do"
+	],
+	"icon": "list",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "What we do",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Advice built around how your business actually runs",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Services",
+			"itemLabel": "Service",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "sparkles",
+					"description": "Shown above the title in the grid layouts. The service index shows a number instead."
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "A small picture: a thumbnail beside the row in the service index, and in the grid layouts a mark (a logo, icon or wordmark) or, for a photo shape, a picture across the cell."
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Service",
+					"sampleDefault": true
+				},
+				"tag": {
+					"type": "string",
+					"label": "Tag",
+					"default": "",
+					"description": "A short label under the title, such as the kind of engagement or how it is delivered."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "Describe what this service includes and who it is for.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"description": "When set with a link, the whole row of the service index links to it, and this label is the row's link text."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver, and set prices that still hold when the work doubles.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns, how their work is judged and how it is handed over from you.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "Retainer",
+					"description": "A standing monthly session with the same adviser, for owners who want a second view on decisions as they come.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 12,
+			"titleField": "title",
+			"sampleDefault": true,
+			"min": 1
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.image",
+		"items.title",
+		"items.tag",
+		"items.description",
+		"items.linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "card",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "cardTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "cardTag",
+													"tag": "p",
+													"text": {
+														"$item": "tag"
+													},
+													"when": {
+														"$item": "tag"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "cardText",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													},
+													"when": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "md-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--features-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading rail takes beside the rows in the service index and the pinned layout, from desktop up; the rows take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Widest rows"
+						},
+						{
+							"value": 4,
+							"label": "Wide rows"
+						},
+						{
+							"value": 5,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Rows",
+			"styleControls": [
+				"columns",
+				"gridTemplateRows",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gridAutoColumns"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Row or cell",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"border",
+				"radius",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"cardTitle": {
+			"nodeId": "cardTitle",
+			"label": "Title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"cardTag": {
+			"nodeId": "cardTag",
+			"label": "Tag",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Summary",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"cardImage": {
+			"nodeId": "cardImage",
+			"label": "Picture",
+			"styleControls": [
+				"height"
+			],
+			"list": "items"
+		},
+		"cardIcon": {
+			"nodeId": "cardIcon",
+			"label": "Card icon",
+			"styleControls": [
+				"color",
+				"width",
+				"height"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and cards",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"grid"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "index",
+			"options": {
+				"index": {
+					"label": "Service index"
+				},
+				"default": {
+					"label": "Three columns"
+				},
+				"two-columns": {
+					"label": "Two columns"
+				},
+				"four-columns": {
+					"label": "Compact grid"
+				},
+				"sticky-split": {
+					"label": "Heading pinned beside the services",
+					"fullListingOnly": true
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "The practice areas of a small law firm, as a service index with links",
+			"props": {
+				"eyebrow": "Practice areas",
+				"heading": "Advice for people and businesses in the county",
+				"lead": "Four areas of law, each handled by one partner from the first call to the last letter.",
+				"items": [
+					{
+						"title": "Residential property",
+						"tag": "Buying, selling, leases",
+						"description": "Conveyancing explained at each stage, with one fixed fee quoted before we start.",
+						"linkLabel": "Property services",
+						"link": {
+							"type": "url",
+							"target": "https://example.com/property"
+						}
+					},
+					{
+						"title": "Wills and estates",
+						"tag": "Wills, probate, trusts",
+						"description": "Wills written around your family, and the practical steps after a death.",
+						"linkLabel": "Wills and estates",
+						"link": {
+							"type": "url",
+							"target": "https://example.com/estates"
+						}
+					},
+					{
+						"title": "Employment",
+						"tag": "Employers and employees",
+						"description": "Contracts, policies and difficult conversations, handled before they become disputes.",
+						"linkLabel": "Employment law",
+						"link": {
+							"type": "url",
+							"target": "https://example.com/employment"
+						}
+					},
+					{
+						"title": "Commercial contracts",
+						"tag": "Small and medium firms",
+						"description": "Supplier, customer and lease agreements written in language both sides can read.",
+						"linkLabel": "Commercial work",
+						"link": {
+							"type": "url",
+							"target": "https://example.com/commercial"
+						}
+					}
+				]
+			}
+		},
+		{
+			"description": "The capabilities of a machining shop, as hairline columns",
+			"props": {
+				"eyebrow": "Capabilities",
+				"heading": "Parts made to drawing, in the volumes you need",
+				"lead": "Milling, turning and sheet-metal work under one roof, with inspection reports on request.",
+				"items": [
+					{
+						"icon": "wrench",
+						"title": "CNC milling",
+						"description": "Aluminium, steel and plastics from prototype runs to repeat orders."
+					},
+					{
+						"icon": "ruler",
+						"title": "Turned parts",
+						"description": "Round and hex parts from bar, with secondary operations in house."
+					},
+					{
+						"icon": "layers",
+						"title": "Sheet metal",
+						"description": "Laser cutting, bending and welding for enclosures and brackets."
+					}
+				]
+			}
+		}
+	]
+}

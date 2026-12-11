@@ -1,0 +1,80 @@
+{
+	"no-badge": {
+		"props": {
+			"badge": ""
+		}
+	},
+	"image": {
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": ""
+			},
+			"linkLabel": "Read about the process",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/process"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"title": "A much longer title that runs over two or three lines on a phone, to show how the section holds it",
+			"badge": "Limited availability this quarter",
+			"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"linkLabel": "Find out more",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/more"
+			}
+		}
+	},
+	"no-media": {
+		"props": {
+			"icon": "",
+			"linkLabel": "Find out more",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/more"
+			}
+		}
+	},
+	"missing-image": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"icon": ""
+		}
+	},
+	"title-only": {
+		"props": {
+			"badge": "",
+			"description": "",
+			"icon": ""
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"icon": "file-text",
+			"title": "書面での業務範囲と固定報酬",
+			"badge": "固定報酬",
+			"description": "初回のご相談のあと、業務範囲・報酬・スケジュールを一枚にまとめてお送りします。"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"title": "نطاق مكتوب وأتعاب ثابتة",
+			"badge": "أتعاب ثابتة",
+			"description": "بعد الاستشارة الأولى نرسل لك نطاق العمل والأتعاب والجدول الزمني في صفحة واحدة.",
+			"linkLabel": "اعرف المزيد",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/more"
+			}
+		}
+	}
+}

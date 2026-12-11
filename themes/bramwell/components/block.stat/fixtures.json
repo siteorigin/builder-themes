@@ -1,0 +1,41 @@
+{
+	"no-label": {
+		"props": {
+			"label": "",
+			"value": "1,250",
+			"unit": "",
+			"footnote": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"label": "A much longer label that runs over two or three lines on a phone, to show how the section holds it",
+			"value": "£1,250,000",
+			"unit": "a very long unit that wraps",
+			"footnote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+		}
+	},
+	"no-footnote": {
+		"props": {
+			"footnote": ""
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"label": "初回のご相談",
+			"value": "45",
+			"unit": "分",
+			"footnote": "費用はかかりません。継続のご契約を前提としません。"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"label": "الاستشارة الأولى",
+			"value": "٤٥",
+			"unit": "دقيقة",
+			"footnote": "بدون رسوم ودون أي التزام بالمتابعة."
+		}
+	}
+}

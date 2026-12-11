@@ -1,0 +1,328 @@
+<script>
+	/**
+	 * Team: a people directory on the ruled rail. The section's heading group sits in the start rail and the people
+	 * hang from one ink rule each in the wide column: a 4:5 portrait (or, with no picture, an initials tile in the soft
+	 * ground), a name, a role and a one-line specialism. A profile link makes the whole entry the click target.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		eyebrow = 'People',
+		heading = 'The advisers you will work with',
+		headingLevel = 'h2',
+		lead = 'Each engagement is led by a named adviser, from the first conversation to the final review.',
+		people = [],
+		variant_tone = 'default',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** How many people sit across the wide column: a small team keeps its portraits a sensible size instead of stretching. */
+	const across = $derived(people.length <= 2 ? Math.max(people.length, 1) : people.length === 4 ? 2 : 3);
+	/** The letters on a portrait's tile: the first of the first and last words of a name, or the first two of an unspaced one. */
+	const initials = (name) => {
+		const words = String(name ?? '')
+			.trim()
+			.split(/\s+/)
+			.filter(Boolean);
+		if (words.length === 0) return '';
+		const letters = words.length > 1 ? [words[0], words[words.length - 1]].map((w) => Array.from(w)[0]) : Array.from(words[0]).slice(0, 2);
+		return letters.join('').toLocaleUpperCase();
+	};
+</script>
+
+<section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class={['team__inner', so_o?.container]}>
+		{#if hasIntro}
+			<div class={['team__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="team__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['team__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['team__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if has(people)}
+			<ul class={['team__grid', people.length <= 4 && 'team__grid--few', so_o?.grid]} style:--team-cols={across}>
+				{#each people as person (person.id)}
+					<li class={['team__member', has(person.link) && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
+						{#if has(person.portrait)}
+							<SoImage
+								image={person.portrait}
+								sizes="(min-width: 1024px) 272px, (min-width: 600px) 33vw, 96px"
+								class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]}
+							/>
+						{:else}
+							<div class={['team__portrait', 'team__initials', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initials(person.name)}</div>
+						{/if}
+						<div class="team__text">
+							<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
+								{#if has(person.link)}
+									<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
+								{:else}
+									<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+								{/if}
+							</svelte:element>
+							{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class={['team__role', so_o?.role, so_oi?.[person.id]?.role]}>{person.role}</p>{/if}
+							{#if has(person.specialism)}<p data-so-text={so_text?.('people.specialism', person.id)} class={['team__specialism', so_o?.specialism, so_oi?.[person.id]?.specialism]}>{person.specialism}</p>{/if}
+							{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
+						</div>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
+</section>
+
+<style>
+	/* Each tone option paints its ground, from the core tokens and at no specificity, so a placement's own colours win. */
+	:where(.team--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	:where(.team--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+	:where(.team--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.team {
+		--team-quiet: var(--so-color-muted);
+		--team-tile: var(--so-color-surface-alt);
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
+	}
+	.team:where(.team--tone-muted) {
+		--team-tile: var(--so-color-surface);
+	}
+	.team:where(.team--tone-inverse) {
+		--team-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--team-tile: color-mix(in srgb, var(--so-color-on-inverse) 10%, var(--so-color-inverse));
+	}
+
+	/* The Container part. Its split is how many of twelve columns the heading rail takes beside the people, from
+	   desktop up; stacked, the heading sits above them. */
+	.team__inner {
+		--team-split: 4;
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.team__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	.team__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	/* The gold mark: a small square before the eyebrow, decoration only. */
+	.team__eyebrow::before {
+		content: '';
+		display: inline-block;
+		width: 0.55em;
+		height: 0.55em;
+		margin-inline-end: var(--so-space-xs);
+		background: var(--so-color-accent);
+	}
+	:where(.team--tone-inverse) .team__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.team__heading {
+		max-width: 16em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.team__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 30em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--team-quiet);
+	}
+
+	/* The people: a row of entries, each hung from its own ink rule. */
+	.team__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: var(--so-space-lg);
+		row-gap: var(--so-space-lg);
+		min-width: 0;
+	}
+	.team__member {
+		position: relative;
+		display: grid;
+		grid-template-columns: 5.5rem minmax(0, 1fr);
+		align-items: start;
+		column-gap: var(--so-space-md);
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid currentColor;
+	}
+	:where(.team__member) :global(.team__portrait) {
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		border-radius: var(--so-radius-md);
+	}
+	/* No picture: a soft tile with the initials set at its foot, ruled like a mounted print so it reads as chosen. */
+	.team__initials {
+		display: flex;
+		align-items: flex-end;
+		padding: var(--so-space-xs);
+		background: var(--team-tile);
+		border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+		color: var(--team-quiet);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: 1;
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		user-select: none;
+	}
+	.team__text {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	.team__name {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	:where(.team__name) :global(.team__link) {
+		display: inline-block;
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		text-decoration: none;
+	}
+	/* A profile link covers the whole entry, so a fingertip anywhere on it lands. */
+	:where(.team__name) :global(a.team__link)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	:where(.team__name) :global(.team__link):where(:focus-visible) {
+		outline: none;
+	}
+	:where(.team__name) :global(.team__link):where(:focus-visible)::after {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 3px;
+	}
+	/* The arrow says the name is a link before anything is pointed at. */
+	:where(.team__member--linked) .team__name::after {
+		content: '→';
+		content: '→' / '';
+		position: relative;
+		inset-inline-start: 0;
+		margin-inline-start: var(--so-space-xs);
+		font-weight: var(--so-text-small-weight);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:where(.team__member--linked) .team__name::after {
+			transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+	}
+	:where(.team__member--linked) .team__name:where(:dir(rtl))::after {
+		content: '←';
+		content: '←' / '';
+	}
+	@media (hover: hover) {
+		:where(.team__member--linked:hover) .team__name::after {
+			inset-inline-start: 3px;
+		}
+		:where(.team__member--linked:hover) :global(a.team__link) {
+			text-decoration: underline;
+			text-decoration-thickness: 2px;
+			text-underline-offset: 0.2em;
+		}
+	}
+	.team__role {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.team__specialism,
+	.team__bio {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--team-quiet);
+	}
+
+	/* From 600px the portraits stand above their names, across as many columns as the team fills. */
+	@media (min-width: 600px) {
+		.team__grid {
+			grid-template-columns: repeat(var(--team-cols), minmax(0, 1fr));
+		}
+		.team__grid:where(.team__grid--few) {
+			grid-template-columns: repeat(var(--team-cols), minmax(0, 17rem));
+		}
+		.team__member {
+			display: flex;
+			flex-direction: column;
+			gap: var(--so-space-md);
+		}
+	}
+	/* On a touch screen a linked name is a fingertip tall, whatever the width (the entry's own link covers all of it). */
+	@media (pointer: coarse) {
+		:where(.team__name) :global(a.team__link) {
+			min-height: 44px;
+			align-content: center;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.team__inner {
+			flex-direction: row;
+			align-items: flex-start;
+			column-gap: var(--so-space-2xl);
+		}
+		.team__intro {
+			flex: var(--team-split) 1 0;
+		}
+		.team__grid {
+			flex: calc(12 - var(--team-split)) 1 0;
+		}
+	}
+</style>

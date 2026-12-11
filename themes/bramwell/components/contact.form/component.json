@@ -1,0 +1,590 @@
+{
+	"componentId": "contact.form",
+	"contractVersion": 1,
+	"name": "Contact form",
+	"description": "A contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), laid out as a heading rail beside a ruled form with labels above, square fields, a visible required mark, clear error, sent and failed messages, and an optional line under the button on what happens next. Spam protection included. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"category": "conversion",
+	"tags": [
+		"contact",
+		"form",
+		"enquiry",
+		"inquiry",
+		"message",
+		"email",
+		"get in touch",
+		"formspree",
+		"netlify",
+		"web3forms"
+	],
+	"icon": "mail",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Contact",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Send us a message",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Tell us a little about your business and what you would like help with. A partner replies within one working day.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"fields": {
+			"type": "list",
+			"label": "Fields",
+			"itemLabel": "Field",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Field",
+					"sampleDefault": true
+				},
+				"name": {
+					"type": "string",
+					"label": "Field name",
+					"default": "",
+					"description": "The name this answer is sent under. Changing the label keeps it; clear it to make a new one from the label."
+				},
+				"type": {
+					"type": "enum",
+					"label": "Type",
+					"default": "text",
+					"options": [
+						{
+							"value": "text",
+							"label": "Short text"
+						},
+						{
+							"value": "email",
+							"label": "Email address"
+						},
+						{
+							"value": "tel",
+							"label": "Telephone"
+						},
+						{
+							"value": "url",
+							"label": "Web address"
+						},
+						{
+							"value": "number",
+							"label": "Number"
+						},
+						{
+							"value": "textarea",
+							"label": "Long text"
+						},
+						{
+							"value": "date",
+							"label": "Date"
+						},
+						{
+							"value": "time",
+							"label": "Time"
+						},
+						{
+							"value": "choice",
+							"label": "Single choice"
+						},
+						{
+							"value": "checkboxes",
+							"label": "Multiple choice"
+						},
+						{
+							"value": "select",
+							"label": "Dropdown"
+						},
+						{
+							"value": "checkbox",
+							"label": "Checkbox"
+						},
+						{
+							"value": "file",
+							"label": "File upload"
+						},
+						{
+							"value": "hidden",
+							"label": "Hidden value"
+						}
+					]
+				},
+				"options": {
+					"type": "choices",
+					"label": "Choices",
+					"default": [],
+					"description": "The answers a visitor picks from. Each is sent as the label it was first given, so renaming it keeps its answers together."
+				},
+				"required": {
+					"type": "boolean",
+					"label": "Required",
+					"default": false
+				},
+				"placeholder": {
+					"type": "string",
+					"label": "Placeholder",
+					"default": ""
+				},
+				"minDate": {
+					"type": "string",
+					"label": "Earliest date",
+					"default": "",
+					"description": "The first date a visitor can choose, written like 2026-03-14, or today for the day they fill in the form. Today needs JavaScript in the visitor’s browser. Empty: no earliest date."
+				},
+				"maxDate": {
+					"type": "string",
+					"label": "Latest date",
+					"default": "",
+					"format": "date",
+					"description": "The last date a visitor can choose. Empty: no latest date."
+				},
+				"minNumber": {
+					"type": "string",
+					"label": "Minimum",
+					"default": "",
+					"description": "The smallest number a visitor can enter, such as 1 or 0.5. Empty: no minimum."
+				},
+				"maxNumber": {
+					"type": "string",
+					"label": "Maximum",
+					"default": "",
+					"description": "The largest number a visitor can enter, such as 12. Empty: no maximum."
+				},
+				"accept": {
+					"type": "string",
+					"label": "Accepted files",
+					"default": "",
+					"description": "The kinds of file the chooser offers, such as .pdf, .docx or image/*. Empty: any file. Files need a form service that takes them, such as Netlify Forms, or a Formspree, Basin, Getform or Web3Forms plan with uploads."
+				},
+				"hint": {
+					"type": "string",
+					"label": "Hint",
+					"default": "",
+					"description": "Shown under the field and read with it, such as “Weekdays only” or “We’ll text to confirm”. For a file, what it takes, such as “PDF or Word, up to 5 MB”: the form service sets the real limit."
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "",
+					"description": "Sent with every message and never shown. Leave it empty to send the path of the page the form was sent from, such as /properties/oak-house/."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional. Only if you would like a call back."
+				},
+				{
+					"id": "item-4",
+					"label": "How can we help?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"max": 12,
+			"titleField": "label"
+		},
+		"provider": {
+			"type": "enum",
+			"label": "Form service",
+			"default": "endpoint",
+			"options": [
+				{
+					"value": "endpoint",
+					"label": "Form endpoint (Formspree, Basin, Getform…)"
+				},
+				{
+					"value": "web3forms",
+					"label": "Web3Forms"
+				},
+				{
+					"value": "netlify",
+					"label": "Netlify Forms (Netlify hosting only)"
+				}
+			],
+			"group": "Sending"
+		},
+		"endpoint": {
+			"type": "string",
+			"label": "Form endpoint URL",
+			"default": "",
+			"description": "The HTTPS address your form service gives you, such as https://formspree.io/f/abc123, or one of the site’s own API endpoints, such as /api/contact, on a Node.js server.",
+			"group": "Sending"
+		},
+		"accessKey": {
+			"type": "string",
+			"label": "Web3Forms access key",
+			"default": "",
+			"description": "Only used with Web3Forms.",
+			"group": "Sending"
+		},
+		"formName": {
+			"type": "string",
+			"label": "Form name",
+			"default": "contact",
+			"description": "Names the form: the site’s analytics count its submissions by it, and Netlify Forms lists its messages under it. Give each form on the site its own.",
+			"group": "Sending"
+		},
+		"turnstileSiteKey": {
+			"type": "string",
+			"label": "Cloudflare Turnstile site key",
+			"maxLength": 32,
+			"default": "",
+			"description": "The public site key of a Cloudflare Turnstile widget, for a form that sends to a form service’s HTTPS endpoint or Web3Forms. Its secret key goes in the form service’s settings, never here. Empty: no check.",
+			"group": "Sending"
+		},
+		"submitLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
+			"group": "Messages"
+		},
+		"successMessage": {
+			"type": "string",
+			"label": "Sent message",
+			"default": "",
+			"multiline": true,
+			"description": "Empty: the sent message of the site’s visitor text, in the page’s language.",
+			"group": "Messages"
+		},
+		"errorMessage": {
+			"type": "string",
+			"label": "Error message",
+			"default": "",
+			"multiline": true,
+			"description": "Empty: the not-sent message of the site’s visitor text, in the page’s language.",
+			"group": "Messages"
+		},
+		"privacyNotice": {
+			"type": "richtext",
+			"label": "Privacy notice",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
+			"group": "Messages"
+		},
+		"redirect": {
+			"type": "link",
+			"label": "After sending, go to",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "A page of the site or a web address visitors go to once their message is sent, such as a thank-you page. It opens in the same tab. None: they stay and read the sent message.",
+			"group": "Messages"
+		},
+		"whatNext": {
+			"type": "string",
+			"label": "What happens next",
+			"default": "",
+			"multiline": true,
+			"group": "Messages",
+			"description": "One truthful line under the send button, such as when you reply and what happens to the message. Empty: nothing is shown."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"whatNext"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Form section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"form": {
+			"nodeId": "form",
+			"label": "Form",
+			"styleControls": [
+				"rowGap",
+				"columnGap"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Field labels",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"field": {
+			"nodeId": "field",
+			"label": "Fields",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"next": {
+			"nodeId": "next",
+			"label": "What happens next",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"submit": {
+			"nodeId": "submit",
+			"label": "Send button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A law practice’s enquiry form with a confidentiality line",
+			"props": {
+				"eyebrow": "Contact the firm",
+				"heading": "Tell us about your matter",
+				"lead": "A solicitor reads every enquiry and replies within one working day.",
+				"submitLabel": "Send enquiry",
+				"whatNext": "We reply within one working day. Please leave out confidential detail: sending this does not create a client relationship.",
+				"fields": [
+					{
+						"id": "f1",
+						"label": "Name",
+						"name": "name",
+						"type": "text",
+						"required": true
+					},
+					{
+						"id": "f2",
+						"label": "Email",
+						"name": "email",
+						"type": "email",
+						"required": true
+					},
+					{
+						"id": "f3",
+						"label": "Area of law",
+						"name": "area",
+						"type": "select",
+						"required": true,
+						"options": [
+							{
+								"id": "o1",
+								"label": "Employment"
+							},
+							{
+								"id": "o2",
+								"label": "Property"
+							},
+							{
+								"id": "o3",
+								"label": "Business"
+							},
+							{
+								"id": "o4",
+								"label": "Other"
+							}
+						]
+					},
+					{
+						"id": "f4",
+						"label": "Briefly, what is it about?",
+						"name": "matter",
+						"type": "textarea",
+						"required": true
+					}
+				]
+			}
+		},
+		{
+			"description": "An engineering firm’s request for a quotation",
+			"props": {
+				"eyebrow": "Quotations",
+				"heading": "Request a quotation",
+				"lead": "Send material, quantity and timescale and we quote from your drawings.",
+				"submitLabel": "Request quotation",
+				"whatNext": "An estimator replies within two working days. Drawings stay confidential.",
+				"fields": [
+					{
+						"id": "f1",
+						"label": "Company",
+						"name": "company",
+						"type": "text",
+						"required": true
+					},
+					{
+						"id": "f2",
+						"label": "Email",
+						"name": "email",
+						"type": "email",
+						"required": true
+					},
+					{
+						"id": "f3",
+						"label": "Material",
+						"name": "material",
+						"type": "text",
+						"required": false
+					},
+					{
+						"id": "f4",
+						"label": "Quantity",
+						"name": "quantity",
+						"type": "number",
+						"required": false,
+						"minNumber": "1"
+					},
+					{
+						"id": "f5",
+						"label": "Drawings",
+						"name": "drawings",
+						"type": "file",
+						"required": false,
+						"accept": ".pdf,.dwg,.step",
+						"hint": "PDF, DWG or STEP. The form service sets the size limit."
+					},
+					{
+						"id": "f6",
+						"label": "Anything else we should know?",
+						"name": "notes",
+						"type": "textarea",
+						"required": false
+					}
+				]
+			}
+		}
+	]
+}

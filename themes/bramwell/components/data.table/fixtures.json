@@ -1,0 +1,1634 @@
+{
+	"wide-seven-columns": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Engagement"
+					},
+					{
+						"id": "b",
+						"label": "Scope"
+					},
+					{
+						"id": "c",
+						"label": "Typical length",
+						"align": "end"
+					},
+					{
+						"id": "d",
+						"label": "Fee basis"
+					},
+					{
+						"id": "e",
+						"label": "Reporting"
+					},
+					{
+						"id": "f",
+						"label": "Review cadence"
+					},
+					{
+						"id": "g",
+						"label": "Hours per month",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"a": [
+								{
+									"text": "Diagnostic review"
+								}
+							],
+							"b": [
+								{
+									"text": "Where the business stands and what to do first"
+								}
+							],
+							"c": [
+								{
+									"text": "2 weeks"
+								}
+							],
+							"d": [
+								{
+									"text": "Fixed fee"
+								}
+							],
+							"e": [
+								{
+									"text": "Written report"
+								}
+							],
+							"f": [
+								{
+									"text": "At close"
+								}
+							],
+							"g": [
+								{
+									"text": "24"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "Quarterly planning"
+								}
+							],
+							"b": [
+								{
+									"text": "A plan for the next three months"
+								}
+							],
+							"c": [
+								{
+									"text": "3 months"
+								}
+							],
+							"d": [
+								{
+									"text": "Fixed fee"
+								}
+							],
+							"e": [
+								{
+									"text": "Plan and a review"
+								}
+							],
+							"f": [
+								{
+									"text": "Monthly"
+								}
+							],
+							"g": [
+								{
+									"text": "16"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "Finance function support"
+								}
+							],
+							"b": [
+								{
+									"text": "Monthly reporting and a standing call"
+								}
+							],
+							"c": [
+								{
+									"text": "Ongoing"
+								}
+							],
+							"d": [
+								{
+									"text": "Retainer"
+								}
+							],
+							"e": [
+								{
+									"text": "Monthly pack"
+								}
+							],
+							"f": [
+								{
+									"text": "Monthly"
+								}
+							],
+							"g": [
+								{
+									"text": "12"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"a": [
+								{
+									"text": "Board support, "
+								},
+								{
+									"text": "see terms",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/terms"
+									}
+								}
+							],
+							"b": [
+								{
+									"text": "Preparing and attending quarterly board meetings"
+								}
+							],
+							"c": [
+								{
+									"text": "Ongoing"
+								}
+							],
+							"d": [
+								{
+									"text": "Day rate"
+								}
+							],
+							"e": [
+								{
+									"text": "Board papers"
+								}
+							],
+							"f": [
+								{
+									"text": "Quarterly"
+								}
+							],
+							"g": [
+								{
+									"text": "8"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"no-row-headings": {
+		"props": {
+			"rowHeaders": false,
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Engagement"
+					},
+					{
+						"id": "b",
+						"label": "Scope"
+					},
+					{
+						"id": "c",
+						"label": "Typical length",
+						"align": "end"
+					},
+					{
+						"id": "d",
+						"label": "Fee basis"
+					},
+					{
+						"id": "e",
+						"label": "Reporting"
+					},
+					{
+						"id": "f",
+						"label": "Review cadence"
+					},
+					{
+						"id": "g",
+						"label": "Hours per month",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"a": [
+								{
+									"text": "Diagnostic review"
+								}
+							],
+							"b": [
+								{
+									"text": "Where the business stands and what to do first"
+								}
+							],
+							"c": [
+								{
+									"text": "2 weeks"
+								}
+							],
+							"d": [
+								{
+									"text": "Fixed fee"
+								}
+							],
+							"e": [
+								{
+									"text": "Written report"
+								}
+							],
+							"f": [
+								{
+									"text": "At close"
+								}
+							],
+							"g": [
+								{
+									"text": "24"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "Quarterly planning"
+								}
+							],
+							"b": [
+								{
+									"text": "A plan for the next three months"
+								}
+							],
+							"c": [
+								{
+									"text": "3 months"
+								}
+							],
+							"d": [
+								{
+									"text": "Fixed fee"
+								}
+							],
+							"e": [
+								{
+									"text": "Plan and a review"
+								}
+							],
+							"f": [
+								{
+									"text": "Monthly"
+								}
+							],
+							"g": [
+								{
+									"text": "16"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "Finance function support"
+								}
+							],
+							"b": [
+								{
+									"text": "Monthly reporting and a standing call"
+								}
+							],
+							"c": [
+								{
+									"text": "Ongoing"
+								}
+							],
+							"d": [
+								{
+									"text": "Retainer"
+								}
+							],
+							"e": [
+								{
+									"text": "Monthly pack"
+								}
+							],
+							"f": [
+								{
+									"text": "Monthly"
+								}
+							],
+							"g": [
+								{
+									"text": "12"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"a": [
+								{
+									"text": "Board support, "
+								},
+								{
+									"text": "see terms",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/terms"
+									}
+								}
+							],
+							"b": [
+								{
+									"text": "Preparing and attending quarterly board meetings"
+								}
+							],
+							"c": [
+								{
+									"text": "Ongoing"
+								}
+							],
+							"d": [
+								{
+									"text": "Day rate"
+								}
+							],
+							"e": [
+								{
+									"text": "Board papers"
+								}
+							],
+							"f": [
+								{
+									"text": "Quarterly"
+								}
+							],
+							"g": [
+								{
+									"text": "8"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"grouped": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Step"
+					},
+					{
+						"id": "b",
+						"label": "Who"
+					},
+					{
+						"id": "c",
+						"label": "By",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "g1",
+						"groupColumnId": "a",
+						"cells": {
+							"a": [
+								{
+									"text": "Preparing"
+								}
+							],
+							"b": [],
+							"c": []
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "Records to us"
+								}
+							],
+							"b": [
+								{
+									"text": "You"
+								}
+							],
+							"c": [
+								{
+									"text": "30 April"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "Draft accounts"
+								}
+							],
+							"b": [
+								{
+									"text": "We prepare"
+								}
+							],
+							"c": [
+								{
+									"text": "31 May"
+								}
+							]
+						}
+					},
+					{
+						"id": "g2",
+						"groupColumnId": "a",
+						"cells": {
+							"a": [
+								{
+									"text": "Filing"
+								}
+							],
+							"b": [],
+							"c": []
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"a": [
+								{
+									"text": "Sign-off and filing"
+								}
+							],
+							"b": [
+								{
+									"text": "Together"
+								}
+							],
+							"c": [
+								{
+									"text": "30 June"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"one-row": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Item"
+					},
+					{
+						"id": "b",
+						"label": "Detail",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"a": [
+								{
+									"text": "Only row"
+								}
+							],
+							"b": [
+								{
+									"text": "£0.00"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"fourteen-rows": {
+		"props": {
+			"caption": "A long list of references",
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Reference"
+					},
+					{
+						"id": "b",
+						"label": "Description"
+					},
+					{
+						"id": "c",
+						"label": "Days",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"a": [
+								{
+									"text": "REF-100"
+								}
+							],
+							"b": [
+								{
+									"text": "Row 1 of a long list"
+								}
+							],
+							"c": [
+								{
+									"text": "2"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "REF-101"
+								}
+							],
+							"b": [
+								{
+									"text": "Row 2 of a long list"
+								}
+							],
+							"c": [
+								{
+									"text": "5"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "REF-102"
+								}
+							],
+							"b": [
+								{
+									"text": "Row 3 of a long list"
+								}
+							],
+							"c": [
+								{
+									"text": "8"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"a": [
+								{
+									"text": "REF-103"
+								}
+							],
+							"b": [
+								{
+									"text": "Row 4 of a long list"
+								}
+							],
+							"c": [
+								{
+									"text": "11"
+								}
+							]
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"a": [
+								{
+									"text": "REF-104"
+								}
+							],
+							"b": [
+								{
+									"text": "Row 5 of a long list"
+								}
+							],
+							"c": [
+								{
+									"text": "14"
+								}
+							]
+						}
+					},
+					{
+						"id": "r5",
+						"cells": {
+							"a": [
+								{
+									"text": "REF-105"
+								}
+							],
+							"b": [
+								{
+									"text": "Row 6 of a long list"
+								}
+							],
+							"c": [
+								{
+									"text": "17"
+								}
+							]
+						}
+					},
+					{
+						"id": "r6",
+						"cells": {
+							"a": [
+								{
+									"text": "REF-106"
+								}
+							],
+							"b": [
+								{
+									"text": "Row 7 of a long list"
+								}
+							],
+							"c": [
+								{
+									"text": "20"
+								}
+							]
+						}
+					},
+					{
+						"id": "r7",
+						"cells": {
+							"a": [
+								{
+									"text": "REF-107"
+								}
+							],
+							"b": [
+								{
+									"text": "Row 8 of a long list"
+								}
+							],
+							"c": [
+								{
+									"text": "23"
+								}
+							]
+						}
+					},
+					{
+						"id": "r8",
+						"cells": {
+							"a": [
+								{
+									"text": "REF-108"
+								}
+							],
+							"b": [
+								{
+									"text": "Row 9 of a long list"
+								}
+							],
+							"c": [
+								{
+									"text": "26"
+								}
+							]
+						}
+					},
+					{
+						"id": "r9",
+						"cells": {
+							"a": [
+								{
+									"text": "REF-109"
+								}
+							],
+							"b": [
+								{
+									"text": "Row 10 of a long list"
+								}
+							],
+							"c": [
+								{
+									"text": "29"
+								}
+							]
+						}
+					},
+					{
+						"id": "r10",
+						"cells": {
+							"a": [
+								{
+									"text": "REF-110"
+								}
+							],
+							"b": [
+								{
+									"text": "Row 11 of a long list"
+								}
+							],
+							"c": [
+								{
+									"text": "32"
+								}
+							]
+						}
+					},
+					{
+						"id": "r11",
+						"cells": {
+							"a": [
+								{
+									"text": "REF-111"
+								}
+							],
+							"b": [
+								{
+									"text": "Row 12 of a long list"
+								}
+							],
+							"c": [
+								{
+									"text": "35"
+								}
+							]
+						}
+					},
+					{
+						"id": "r12",
+						"cells": {
+							"a": [
+								{
+									"text": "REF-112"
+								}
+							],
+							"b": [
+								{
+									"text": "Row 13 of a long list"
+								}
+							],
+							"c": [
+								{
+									"text": "38"
+								}
+							]
+						}
+					},
+					{
+						"id": "r13",
+						"cells": {
+							"a": [
+								{
+									"text": "REF-113"
+								}
+							],
+							"b": [
+								{
+									"text": "Row 14 of a long list"
+								}
+							],
+							"c": [
+								{
+									"text": "41"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over several lines on a phone to show how the rail holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"caption": "A long caption that runs to two lines on a phone to show how it sits above the table",
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "A long column name that wraps"
+					},
+					{
+						"id": "b",
+						"label": "Detail"
+					},
+					{
+						"id": "c",
+						"label": "Figure",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"a": [
+								{
+									"text": "A much longer row heading that runs over two or three lines on a phone, to show how the pinned column holds it"
+								}
+							],
+							"b": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how a cell holds more text than its defaults give. Nothing here is about any one business."
+								}
+							],
+							"c": [
+								{
+									"text": "1,250.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "Short"
+								}
+							],
+							"b": [
+								{
+									"text": "Short"
+								}
+							],
+							"c": [
+								{
+									"text": "3"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"no-caption-no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"caption": ""
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Engagement"
+					},
+					{
+						"id": "b",
+						"label": "Scope"
+					},
+					{
+						"id": "c",
+						"label": "Typical length",
+						"align": "end"
+					},
+					{
+						"id": "d",
+						"label": "Fee basis"
+					},
+					{
+						"id": "e",
+						"label": "Reporting"
+					},
+					{
+						"id": "f",
+						"label": "Review cadence"
+					},
+					{
+						"id": "g",
+						"label": "Hours per month",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"a": [
+								{
+									"text": "Diagnostic review"
+								}
+							],
+							"b": [
+								{
+									"text": "Where the business stands and what to do first"
+								}
+							],
+							"c": [
+								{
+									"text": "2 weeks"
+								}
+							],
+							"d": [
+								{
+									"text": "Fixed fee"
+								}
+							],
+							"e": [
+								{
+									"text": "Written report"
+								}
+							],
+							"f": [
+								{
+									"text": "At close"
+								}
+							],
+							"g": [
+								{
+									"text": "24"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "Quarterly planning"
+								}
+							],
+							"b": [
+								{
+									"text": "A plan for the next three months"
+								}
+							],
+							"c": [
+								{
+									"text": "3 months"
+								}
+							],
+							"d": [
+								{
+									"text": "Fixed fee"
+								}
+							],
+							"e": [
+								{
+									"text": "Plan and a review"
+								}
+							],
+							"f": [
+								{
+									"text": "Monthly"
+								}
+							],
+							"g": [
+								{
+									"text": "16"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "Finance function support"
+								}
+							],
+							"b": [
+								{
+									"text": "Monthly reporting and a standing call"
+								}
+							],
+							"c": [
+								{
+									"text": "Ongoing"
+								}
+							],
+							"d": [
+								{
+									"text": "Retainer"
+								}
+							],
+							"e": [
+								{
+									"text": "Monthly pack"
+								}
+							],
+							"f": [
+								{
+									"text": "Monthly"
+								}
+							],
+							"g": [
+								{
+									"text": "12"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"a": [
+								{
+									"text": "Board support, "
+								},
+								{
+									"text": "see terms",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/terms"
+									}
+								}
+							],
+							"b": [
+								{
+									"text": "Preparing and attending quarterly board meetings"
+								}
+							],
+							"c": [
+								{
+									"text": "Ongoing"
+								}
+							],
+							"d": [
+								{
+									"text": "Day rate"
+								}
+							],
+							"e": [
+								{
+									"text": "Board papers"
+								}
+							],
+							"f": [
+								{
+									"text": "Quarterly"
+								}
+							],
+							"g": [
+								{
+									"text": "8"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"inverse-wide": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Engagement"
+					},
+					{
+						"id": "b",
+						"label": "Scope"
+					},
+					{
+						"id": "c",
+						"label": "Typical length",
+						"align": "end"
+					},
+					{
+						"id": "d",
+						"label": "Fee basis"
+					},
+					{
+						"id": "e",
+						"label": "Reporting"
+					},
+					{
+						"id": "f",
+						"label": "Review cadence"
+					},
+					{
+						"id": "g",
+						"label": "Hours per month",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"a": [
+								{
+									"text": "Diagnostic review"
+								}
+							],
+							"b": [
+								{
+									"text": "Where the business stands and what to do first"
+								}
+							],
+							"c": [
+								{
+									"text": "2 weeks"
+								}
+							],
+							"d": [
+								{
+									"text": "Fixed fee"
+								}
+							],
+							"e": [
+								{
+									"text": "Written report"
+								}
+							],
+							"f": [
+								{
+									"text": "At close"
+								}
+							],
+							"g": [
+								{
+									"text": "24"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "Quarterly planning"
+								}
+							],
+							"b": [
+								{
+									"text": "A plan for the next three months"
+								}
+							],
+							"c": [
+								{
+									"text": "3 months"
+								}
+							],
+							"d": [
+								{
+									"text": "Fixed fee"
+								}
+							],
+							"e": [
+								{
+									"text": "Plan and a review"
+								}
+							],
+							"f": [
+								{
+									"text": "Monthly"
+								}
+							],
+							"g": [
+								{
+									"text": "16"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "Finance function support"
+								}
+							],
+							"b": [
+								{
+									"text": "Monthly reporting and a standing call"
+								}
+							],
+							"c": [
+								{
+									"text": "Ongoing"
+								}
+							],
+							"d": [
+								{
+									"text": "Retainer"
+								}
+							],
+							"e": [
+								{
+									"text": "Monthly pack"
+								}
+							],
+							"f": [
+								{
+									"text": "Monthly"
+								}
+							],
+							"g": [
+								{
+									"text": "12"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"a": [
+								{
+									"text": "Board support, "
+								},
+								{
+									"text": "see terms",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/terms"
+									}
+								}
+							],
+							"b": [
+								{
+									"text": "Preparing and attending quarterly board meetings"
+								}
+							],
+							"c": [
+								{
+									"text": "Ongoing"
+								}
+							],
+							"d": [
+								{
+									"text": "Day rate"
+								}
+							],
+							"e": [
+								{
+									"text": "Board papers"
+								}
+							],
+							"f": [
+								{
+									"text": "Quarterly"
+								}
+							],
+							"g": [
+								{
+									"text": "8"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"engineering": {
+		"props": {
+			"eyebrow": "Capability",
+			"heading": "What we can machine",
+			"lead": "Limits for standard quotations. Tell us if your part needs more.",
+			"caption": "Standard machining limits",
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Feature"
+					},
+					{
+						"id": "b",
+						"label": "Aluminium",
+						"align": "end"
+					},
+					{
+						"id": "c",
+						"label": "Steel",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"a": [
+								{
+									"text": "Standard tolerance"
+								}
+							],
+							"b": [
+								{
+									"text": "±0.01 mm"
+								}
+							],
+							"c": [
+								{
+									"text": "±0.02 mm"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "Largest part, longest side"
+								}
+							],
+							"b": [
+								{
+									"text": "650 mm"
+								}
+							],
+							"c": [
+								{
+									"text": "500 mm"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "Batch size"
+								}
+							],
+							"b": [
+								{
+									"text": "1 to 500"
+								}
+							],
+							"c": [
+								{
+									"text": "1 to 250"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "料金",
+			"heading": "業務の進め方",
+			"caption": "業務メニュー",
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "業務"
+					},
+					{
+						"id": "b",
+						"label": "内容"
+					},
+					{
+						"id": "c",
+						"label": "期間",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"a": [
+								{
+									"text": "現状診断"
+								}
+							],
+							"b": [
+								{
+									"text": "事業の現状と最初に行うべきことを文書でまとめます"
+								}
+							],
+							"c": [
+								{
+									"text": "2週間"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "四半期計画"
+								}
+							],
+							"b": [
+								{
+									"text": "今後三か月の計画を作成します"
+								}
+							],
+							"c": [
+								{
+									"text": "3か月"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "経理支援"
+								}
+							],
+							"b": [
+								{
+									"text": "月次報告と定例の打ち合わせ"
+								}
+							],
+							"c": [
+								{
+									"text": "継続"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "الارتباطات",
+			"heading": "كيف تُنظَّم الارتباطات",
+			"caption": "خيارات الارتباط",
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "الارتباط"
+					},
+					{
+						"id": "b",
+						"label": "ما تتلقاه"
+					},
+					{
+						"id": "c",
+						"label": "المدة",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"a": [
+								{
+									"text": "مراجعة تشخيصية"
+								}
+							],
+							"b": [
+								{
+									"text": "تقرير مكتوب عن وضع النشاط"
+								}
+							],
+							"c": [
+								{
+									"text": "2 أسبوعان"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "تخطيط ربع سنوي"
+								}
+							],
+							"b": [
+								{
+									"text": "خطة للأشهر الثلاثة القادمة"
+								}
+							],
+							"c": [
+								{
+									"text": "3 أشهر"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "دعم الوظيفة المالية"
+								}
+							],
+							"b": [
+								{
+									"text": "تقارير شهرية ومكالمة دورية"
+								}
+							],
+							"c": [
+								{
+									"text": "مستمر"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"no-rows": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Item"
+					},
+					{
+						"id": "b",
+						"label": "Detail"
+					}
+				],
+				"rows": []
+			}
+		}
+	}
+}

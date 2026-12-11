@@ -1,0 +1,1136 @@
+{
+	"note": {
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Initial meeting",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "What happens in the first conversation",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We spend an hour on your figures, your plans and what is getting in the way. You leave with a written summary and a fixed fee for the next step, or a plain no if we are not the right firm.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em",
+							"color": {
+								"token": "color.muted"
+							}
+						}
+					}
+				},
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "row",
+							"gap": {
+								"token": "space.sm"
+							},
+							"wrap": true,
+							"align": "center"
+						}
+					},
+					"children": [
+						{
+							"kind": "link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/contact"
+							},
+							"label": "Discuss your needs",
+							"appearance": "primary"
+						},
+						{
+							"kind": "link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/how-we-work"
+							},
+							"label": "How we work",
+							"appearance": "secondary"
+						}
+					]
+				}
+			]
+		}
+	},
+	"muted-compact": {
+		"variants": {
+			"tone": "muted",
+			"spacing": "compact"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Fees",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "Fixed fees, agreed before work starts",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h3"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Every engagement has a written scope and a fee we both sign. If the scope changes, we say so and agree it before we do more.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				},
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "row",
+							"gap": {
+								"token": "space.sm"
+							},
+							"wrap": true,
+							"align": "center"
+						}
+					},
+					"children": [
+						{
+							"kind": "link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/fees"
+							},
+							"label": "See how fees work",
+							"appearance": "secondary"
+						}
+					]
+				}
+			]
+		}
+	},
+	"dark-spacious": {
+		"variants": {
+			"tone": "inverse",
+			"spacing": "spacious"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Next step",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.accent"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "A first conversation costs nothing",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Tell us what you are working on. We reply within one working day.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em"
+						}
+					}
+				},
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "row",
+							"gap": {
+								"token": "space.sm"
+							},
+							"wrap": true,
+							"align": "center"
+						}
+					},
+					"children": [
+						{
+							"kind": "link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/contact"
+							},
+							"label": "Contact the firm",
+							"appearance": "light"
+						}
+					]
+				}
+			]
+		}
+	},
+	"brand": {
+		"variants": {
+			"tone": "brand"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Clients",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "Independent businesses with between five and fifty people",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "That is who we work for, and it is the only kind of work we take on.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em"
+						}
+					}
+				}
+			]
+		}
+	},
+	"reading": {
+		"variants": {
+			"width": "reading"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Notes",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "Reading a management letter",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A management letter is the short list of things your accountant noticed while preparing your accounts. Most are housekeeping. A few matter. This note shows how to tell which is which.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Start with anything that mentions cash, tax or a deadline. Those are the points with a cost if they are left.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"full": {
+		"variants": {
+			"width": "full"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "image",
+					"image": {
+						"assetId": "@media:open-office",
+						"alt": "A quiet open-plan office with desks and a long window"
+					},
+					"styles": {
+						"base": {
+							"aspectRatio": "21/9",
+							"objectFit": "cover",
+							"radius": {
+								"token": "radius.lg"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"tall-middle": {
+		"variants": {
+			"height": "tall",
+			"position": "center",
+			"tone": "muted"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Tall band",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "Content in the middle of a taller band",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A band with a named height keeps its content where the position says.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em",
+							"color": {
+								"token": "color.muted"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"screen-end": {
+		"variants": {
+			"height": "screen",
+			"position": "end"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Screen band",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "Content at the foot of a full-height band",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "row",
+							"gap": {
+								"token": "space.sm"
+							},
+							"wrap": true,
+							"align": "center"
+						}
+					},
+					"children": [
+						{
+							"kind": "link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/contact"
+							},
+							"label": "Discuss your needs",
+							"appearance": "primary"
+						}
+					]
+				}
+			]
+		}
+	},
+	"same-tone-neighbours": {
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "First",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "Two sections on one tone read as one band",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				}
+			]
+		},
+		"after": [
+			{
+				"component": "layout.section",
+				"slots": {
+					"content": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "The second drops its top padding, so the room between the two is one section’s padding rather than two.",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.body"
+									},
+									"maxWidth": "40em"
+								}
+							}
+						}
+					]
+				}
+			}
+		]
+	},
+	"long-copy": {
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Our approach",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "A much longer heading that runs over two or three lines on a phone, to show how the band holds it without a break in the measure",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the band holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em",
+							"color": {
+								"token": "color.muted"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A second paragraph follows, in body text, to show the rhythm between a lead and the text under it. Nothing here is about any one business; it only has to wrap.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A third paragraph with a reference such as Section 4.2(b) and a date, 14 March 2027, so numbers and punctuation sit as they will in a real page.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				}
+			]
+		}
+	},
+	"sparse": {
+		"slots": {
+			"content": []
+		}
+	},
+	"another-business": {
+		"variants": {
+			"tone": "muted"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Engineering",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "Parts to drawing, in batches from 25 to 5,000",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Send a drawing and the material. We quote on tolerances, finish and the quantity you need, and say where we would change the design to save you cost.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em",
+							"color": {
+								"token": "color.muted"
+							}
+						}
+					}
+				},
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "row",
+							"gap": {
+								"token": "space.sm"
+							},
+							"wrap": true,
+							"align": "center"
+						}
+					},
+					"children": [
+						{
+							"kind": "link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/rfq"
+							},
+							"label": "Request a quotation",
+							"appearance": "primary"
+						}
+					]
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "الاجتماع الأول",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "ماذا يحدث في المحادثة الأولى",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "نقضي ساعة مع أرقامك وخططك وما يعيقك، ثم تعود بملخص مكتوب وأجر ثابت للخطوة التالية.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em",
+							"color": {
+								"token": "color.muted"
+							}
+						}
+					}
+				},
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "row",
+							"gap": {
+								"token": "space.sm"
+							},
+							"wrap": true,
+							"align": "center"
+						}
+					},
+					"children": [
+						{
+							"kind": "link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/contact"
+							},
+							"label": "ناقش احتياجاتك",
+							"appearance": "primary"
+						}
+					]
+				}
+			]
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "最初の相談",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "初回の面談で行うこと",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "最初の1時間で、数字と計画、課題をお聞きします。その後、書面のまとめと次のステップの固定料金をお送りします。",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em",
+							"color": {
+								"token": "color.muted"
+							}
+						}
+					}
+				},
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "row",
+							"gap": {
+								"token": "space.sm"
+							},
+							"wrap": true,
+							"align": "center"
+						}
+					},
+					"children": [
+						{
+							"kind": "link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/contact"
+							},
+							"label": "ご相談はこちら",
+							"appearance": "primary"
+						}
+					]
+				}
+			]
+		}
+	},
+	"photo-band": {
+		"variants": {
+			"tone": "inverse",
+			"height": "tall",
+			"position": "end"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"backgroundImage": {
+						"assetId": "@media:meeting-room",
+						"scrim": "linear-gradient(to top, rgba(23, 42, 58, 0.94) 0%, rgba(23, 42, 58, 0.86) 45%, rgba(23, 42, 58, 0.62) 80%, rgba(23, 42, 58, 0.4) 100%)",
+						"position": "50% 50%"
+					}
+				},
+				"phone": {
+					"backgroundImage": {
+						"assetId": "@media:meeting-room",
+						"scrim": "linear-gradient(to top, rgba(23, 42, 58, 0.94) 0%, rgba(23, 42, 58, 0.86) 60%, rgba(23, 42, 58, 0.7) 100%)",
+						"position": "50% 50%"
+					}
+				}
+			}
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Meet the team",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "Seven people, one office",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Come and see where we work.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em"
+						}
+					}
+				},
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "row",
+							"gap": {
+								"token": "space.sm"
+							},
+							"wrap": true,
+							"align": "center"
+						}
+					},
+					"children": [
+						{
+							"kind": "link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/contact"
+							},
+							"label": "Visit the firm",
+							"appearance": "light"
+						}
+					]
+				}
+			]
+		}
+	}
+}

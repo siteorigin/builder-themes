@@ -1,0 +1,157 @@
+/**
+ * Bramwell's examples for the site assistant: one of its components filled in for one kind of request, found by the
+ * words in it. Each names a component of this theme, its props as the inspector would hold them, and the variant
+ * options it suits. They are written for kinds of firm other than the theme's house business, and offer no proof the
+ * owner has not supplied: no clients, results, ratings or credentials.
+ */
+import type { AiExample } from '@catalogue/pack';
+
+export type { AiExample };
+
+const NO_IMAGE = { assetId: null, alt: '' };
+
+export const BRAMWELL_EXAMPLES: AiExample[] = [
+  {
+    id: 'hero-split-accountant',
+    componentId: 'hero.split',
+    keywords: ['hero', 'home', 'homepage', 'accountant', 'accounting', 'bookkeeping', 'tax', 'landing', 'site', 'website'],
+    description: 'Home page opening for an accounting practice, with a ruled facts panel and no picture',
+    props: {
+      eyebrow: 'Accounting and bookkeeping',
+      heading: 'Accounting support for growing independent businesses',
+      lead: 'We keep your books, run your payroll and prepare your accounts, so you can get on with running the business.',
+      primaryLabel: 'Request a consultation',
+      primaryLink: '/contact/',
+      secondaryLabel: 'See our services',
+      secondaryLink: '/services/',
+      image: NO_IMAGE,
+      factsHeading: 'At a glance',
+      facts: [
+        { label: 'Works with', value: 'Freelancers, owner-managed businesses and new companies' },
+        { label: 'First step', value: 'A short introductory conversation' }
+      ]
+    }
+  },
+  {
+    id: 'hero-split-engineering',
+    componentId: 'hero.split',
+    keywords: ['hero', 'engineering', 'manufacturing', 'machining', 'fabrication', 'industrial', 'b2b', 'quote'],
+    description: 'Opening for a manufacturer: the proposition beside the facts a buyer scans first',
+    variant: 'muted',
+    props: {
+      eyebrow: 'Precision machining',
+      heading: 'Machined parts, made to your drawings',
+      lead: 'Send a drawing and the quantity you need, and we reply with a quotation by email.',
+      primaryLabel: 'Request a quotation',
+      primaryLink: '/request-a-quote/',
+      image: NO_IMAGE,
+      factsHeading: 'What we work with',
+      facts: [
+        { label: 'Materials', value: 'Aluminium, steel and engineering plastics' },
+        { label: 'Processes', value: 'CNC milling and turning, fabrication, finishing' },
+        { label: 'Order pattern', value: 'One-off prototypes through to repeat orders' }
+      ]
+    }
+  },
+  {
+    id: 'intro-page-practice',
+    componentId: 'intro.page',
+    keywords: ['intro', 'inner', 'page', 'practice', 'services', 'law', 'legal', 'about', 'approach'],
+    description: 'Opening section for an inner page of a law firm',
+    props: { eyebrow: 'Our approach', heading: 'How we work with you from the first call', lead: 'Four steps, the same for every matter, so you know what comes next.' }
+  },
+  {
+    id: 'features-service-index',
+    componentId: 'features.grid',
+    keywords: ['services', 'practice', 'areas', 'capabilities', 'offer', 'what', 'we', 'do', 'index', 'list', 'site', 'website'],
+    description: 'A numbered index of services, each row linking to a page of its own',
+    variant: 'index',
+    props: {
+      eyebrow: 'Practice areas',
+      heading: 'Four areas, each with its own page',
+      lead: 'Every page says what we do, who we act for and how we usually begin.',
+      items: [
+        { title: 'Property and tenancy', description: 'Buying or selling a home, leases, and disagreements between landlords and tenants.', linkLabel: 'Property and tenancy', link: { type: 'url', target: '/practice-areas/' } },
+        { title: 'Employment', description: 'Contracts, changes to terms and disagreements at work, for employees and small employers.', linkLabel: 'Employment', link: { type: 'url', target: '/practice-areas/' } },
+        { title: 'Wills and estates', description: 'Planning ahead with a will or a power of attorney, and practical help with an estate.', linkLabel: 'Wills and estates', link: { type: 'url', target: '/practice-areas/' } }
+      ]
+    }
+  },
+  {
+    id: 'steps-engagement',
+    componentId: 'content.steps',
+    keywords: ['process', 'approach', 'steps', 'how', 'works', 'onboarding', 'engagement', 'getting', 'started', 'adviser', 'financial'],
+    description: 'Four stages of an engagement, on the dark ground, each saying what you receive',
+    variant: 'inverse',
+    props: {
+      eyebrow: 'How we work',
+      heading: 'From first conversation to a plan you can use',
+      steps: [
+        { title: 'First conversation', description: 'We hear what has changed in your life or business and what you want to be settled.', duration: '', outcome: '' },
+        { title: 'Fact-finding', description: 'We agree what documents we need and how we will keep them safe.', duration: '', outcome: '' },
+        { title: 'A written plan', description: 'We set out what we recommend and why, and you decide what to take forward.', duration: '', outcome: '' },
+        { title: 'Review', description: 'We meet at the intervals you choose and change the plan when your situation does.', duration: '', outcome: '' }
+      ]
+    }
+  },
+  {
+    id: 'team-directory',
+    componentId: 'team.grid',
+    keywords: ['team', 'people', 'staff', 'partners', 'consultants', 'advisers', 'about', 'who'],
+    description: 'Two or three named people, each with a role and what they work on',
+    variant: 'muted',
+    props: {
+      eyebrow: 'People',
+      heading: 'The people you will deal with',
+      people: [
+        { portrait: NO_IMAGE, name: 'Alex Morgan', role: 'Partner', specialism: 'Employment and workplace disputes', bio: 'Advises employees and owners of small businesses on contracts and changes to terms.' },
+        { portrait: NO_IMAGE, name: 'Sam Rivera', role: 'Associate', specialism: 'Wills and estates', bio: 'Helps families plan ahead and administer an estate.' }
+      ]
+    }
+  },
+  {
+    id: 'faq-first-contact',
+    componentId: 'faq.list',
+    keywords: ['faq', 'questions', 'answers', 'help', 'support', 'accountant', 'it', 'services', 'recruitment'],
+    description: 'Practical questions a new client asks before getting in touch',
+    props: {
+      eyebrow: 'Questions',
+      heading: 'Before you get in touch',
+      items: [
+        { question: 'What happens after I send an enquiry?', answer: 'Someone reads it and replies by email to arrange a short call.' },
+        { question: 'Do you work with businesses of my size?', answer: 'Tell us how many people you employ and what you need; we will say plainly whether we are the right fit.' }
+      ]
+    }
+  },
+  {
+    id: 'contact-details-firm',
+    componentId: 'contact.details',
+    keywords: ['contact', 'details', 'address', 'phone', 'email', 'hours', 'location', 'office'],
+    description: 'How to reach the firm: email, phone, office and hours as a ruled list',
+    props: {
+      eyebrow: 'Contact',
+      heading: 'Write to us or call',
+      items: [
+        { icon: 'mail', label: 'Email', value: 'hello@example.com', link: { type: 'url', target: 'mailto:hello@example.com' } },
+        { icon: 'phone', label: 'Phone', value: '+1 555 010 0100', link: { type: 'url', target: 'tel:+15550100100' } },
+        { icon: 'map-pin', label: 'Office', value: '12 Market Street', link: { type: 'none', target: '' } }
+      ]
+    }
+  },
+  {
+    id: 'cta-enquiry',
+    componentId: 'cta.banner',
+    keywords: ['cta', 'contact', 'enquiry', 'inquiry', 'consultation', 'quote', 'call', 'action', 'end', 'close'],
+    description: 'The closing invitation of a page: one clear first step and a truthful note about what follows',
+    variant: 'inverse',
+    props: {
+      eyebrow: 'Get in touch',
+      heading: 'Tell us what you are dealing with',
+      lead: 'A first conversation is a chance to see whether we can help.',
+      primaryLabel: 'Discuss your needs',
+      primaryLink: '/contact/',
+      secondaryLabel: '',
+      note: 'We reply by email.'
+    }
+  }
+];
