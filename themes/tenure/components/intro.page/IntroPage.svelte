@@ -122,7 +122,6 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		color: var(--intro-quiet);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-small-weight);
@@ -140,14 +139,13 @@
 		margin-inline: var(--so-space-xs);
 		color: var(--intro-rule);
 	}
-	:where(.intro__crumb:last-child) {
-		color: inherit;
-	}
+	/* The pages above are quiet links; the page you are on stands in the section's ink. */
 	.intro__crumb-link {
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
-		color: inherit;
+		min-width: 2.75rem;
+		color: var(--intro-quiet);
 		text-decoration: none;
 		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}

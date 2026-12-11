@@ -231,7 +231,9 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as across the theme. */
 	:where(.profile--tone-muted) {
+		--profile-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 		--profile-mat: var(--so-color-background);
@@ -257,7 +259,6 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		color: var(--profile-quiet);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-small-weight);
@@ -280,7 +281,8 @@
 		align-items: center;
 		min-height: 2.75rem;
 		min-width: 2.75rem;
-		color: inherit;
+		/* The pages above are quiet links; the person's own page stands in the ink, as on every page's breadcrumb. */
+		color: var(--profile-quiet);
 		text-decoration: none;
 		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}

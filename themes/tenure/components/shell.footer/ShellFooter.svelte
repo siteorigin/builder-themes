@@ -182,6 +182,12 @@
 		gap: var(--so-space-lg);
 		padding-block-end: var(--so-space-2xl);
 	}
+	/* Stacked, the disclosure still opens the footer, as it does beside the wordmark on a wide screen. */
+	@media (max-width: 899.98px) {
+		.footer__disclosure {
+			order: -1;
+		}
+	}
 	.footer__brand {
 		display: grid;
 		align-content: start;
@@ -223,7 +229,7 @@
 		border-block-start: 1px solid var(--footer-rule);
 	}
 	.footer__column {
-		flex: 1 1 8.5rem;
+		flex: 1 1 10rem;
 		min-width: 0;
 	}
 	.footer__column:where(.footer__column--contact) {
@@ -245,12 +251,16 @@
 		padding: 0;
 		list-style: none;
 	}
+	/* A link that wraps keeps the same air above and below it as one that fits, so the columns keep their rhythm. */
 	:where(.footer__list) :global(.footer__link) {
 		display: inline-flex;
 		align-items: center;
+		min-width: 2.75rem;
 		min-height: 2.75rem;
+		padding-block: 0.6875rem;
 		color: inherit;
 		font-size: var(--so-text-body-size);
+		line-height: 1.3;
 	}
 	:where(.footer__contact) :global(.footer__link) {
 		font-variant-numeric: tabular-nums;

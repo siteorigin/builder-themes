@@ -527,10 +527,19 @@
 		position: sticky;
 		inset-block-start: calc(-1 * var(--so-header-notice, 0px));
 	}
+	/* The bar above slides away once the page scrolls; a keyboard visitor tabbing into it brings it back into view. */
+	.so-header:where(.so-header--sticky:has(:is(.hdr__bar, .so-header__notice) :focus-visible)) {
+		inset-block-start: 0;
+	}
 
 	/* The regulatory bar: the deep ground, small, one line, desktop only (phones carry it in the menu's fold). */
 	.hdr__bar {
 		display: none;
+		/* What is drawn on the deep bar takes its text colour, as on any dark section: focus rings, and a secondary button's
+		   ink and edge. */
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		font-family: var(--so-font-body);
@@ -544,7 +553,9 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
+	/* A long regulatory line that wraps keeps air above and below it. */
 	.hdr__bar-inner {
+		padding-block: var(--so-space-2xs);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -580,6 +591,12 @@
 	}
 
 	.so-header__notice {
+		/* On sand whatever the bar's ground, so a deep header's light focus ring does not reach it. */
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
@@ -606,21 +623,25 @@
 		align-items: center;
 		gap: var(--so-space-md);
 		min-height: 4.5rem;
+		padding-block: var(--so-space-xs);
 	}
 	.so-header__brand {
 		display: inline-flex;
 		align-items: center;
 		gap: var(--so-space-sm);
+		min-width: 0;
 		min-height: 2.75rem;
 		margin-inline-end: auto;
 		color: inherit;
 		text-decoration: none;
 	}
+	/* A long firm name wraps to a balanced second line; it is the name that gives way, never the actions beside it. */
 	.so-header__name {
 		font-family: var(--so-font-display);
 		font-size: var(--so-text-h3-size);
 		font-weight: 400;
 		line-height: 1.1;
+		text-wrap: balance;
 			}
 	:where(.so-header__brand) :global(.so-header__logo) {
 		width: auto;
@@ -698,6 +719,12 @@
 	.so-header__sub-toggle:where([hidden]) {
 		display: none;
 	}
+	/* Where touch is available, at any width, the submenu's button is a full fingertip wide. */
+	@media (any-pointer: coarse) {
+		.so-header__sub-toggle {
+			width: 2.75rem;
+		}
+	}
 	.hdr__chevron {
 		fill: none;
 		stroke: currentColor;
@@ -714,6 +741,16 @@
 		transform: rotate(180deg);
 	}
 	.so-header__sub {
+		/* A submenu opens on a light ground whatever the bar's: it takes that ground's ink, accent and focus ring, so a
+		   deep header's light ring and accent never land on it. */
+		--hdr-ink: var(--so-color-text);
+		--hdr-quiet: var(--so-color-muted);
+		--hdr-mark: var(--so-color-brand);
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -757,6 +794,18 @@
 		.so-header__menu {
 			display: none;
 		}
+		/* A little air each side of a top-level label, taken back from the gap, so its focus ring stands clear of the
+		   word without moving the row. */
+		.so-header__list {
+			gap: calc(var(--so-space-lg) - 2 * var(--so-space-xs));
+		}
+		:where(.so-header__list > .so-header__item) :global(.so-header__link) {
+			padding-inline: var(--so-space-xs);
+		}
+		/* A submenu's chevron sits against its own label, not half-way to the next one. */
+		.so-header__sub-toggle {
+			margin-inline-start: calc(-1 * var(--so-space-xs));
+		}
 		.so-header__sub {
 			position: absolute;
 			inset-block-start: calc(100% + var(--so-space-xs));
@@ -782,7 +831,9 @@
 		}
 		:where(.so-header__sub) :global(.so-header__link) {
 			display: flex;
+			justify-content: flex-start;
 			padding-inline: var(--so-space-md);
+			text-align: start;
 		}
 		:where(.so-header__sub .so-header__item + .so-header__item) {
 			border-block-start: 1px solid var(--so-color-border);
@@ -797,10 +848,16 @@
 	@media (max-width: 1023.98px) {
 		.so-header__menu {
 			display: block;
+			flex: none;
 			order: 3;
 		}
 		.hdr__call {
 			display: inline-flex;
+			flex: none;
+			justify-content: center;
+			min-width: 2.75rem;
+			white-space: nowrap;
+			overflow-wrap: normal;
 			order: 2;
 			align-items: center;
 			min-height: 2.75rem;
@@ -821,14 +878,23 @@
 			color: var(--hdr-ink);
 			font-size: var(--so-text-small-size);
 			font-weight: 600;
+			white-space: nowrap;
+			overflow-wrap: normal;
 			list-style: none;
 			cursor: pointer;
 		}
 		.so-header__toggle::-webkit-details-marker {
 			display: none;
 		}
+		@media (forced-colors: active) {
+			.so-header__toggle::after {
+				forced-color-adjust: none;
+				color: CanvasText;
+			}
+		}
 		.so-header__toggle::after {
 			content: '';
+			flex: none;
 			width: 0.875rem;
 			height: 0.5625rem;
 			background: linear-gradient(currentColor 0 0) top / 100% 1.5px no-repeat, linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat, linear-gradient(currentColor 0 0) bottom / 100% 1.5px no-repeat;
@@ -845,9 +911,18 @@
 			flex-direction: column;
 			align-items: stretch;
 			gap: 0;
-			/* The open menu fills the window below the bar, so nothing of the page reads as part of it. */
-			min-height: calc(100svh - 4.5rem);
-			max-height: calc(100svh - 4.5rem);
+			/* The open menu fills the window below the bar (taller when a long name wraps it), so nothing of the page reads
+			   as part of it. It is a paper sheet whatever the bar's ground, with that ground's ink, accent and focus ring. */
+			--hdr-ink: var(--so-color-text);
+			--hdr-quiet: var(--so-color-muted);
+			--hdr-mark: var(--so-color-brand);
+			--so-surface-ink: initial;
+			--so-surface-ink-text: initial;
+			--so-surface-ink-hover: initial;
+			--so-surface-ink-secondary: initial;
+			--so-surface-ink-secondary-edge: initial;
+			min-height: calc(100svh - max(4.5rem, var(--so-header-offset, 0px)));
+			max-height: calc(100svh - max(4.5rem, var(--so-header-offset, 0px)));
 			overflow-y: auto;
 			padding: var(--so-space-sm) var(--so-container-gutter) var(--so-space-xl);
 			background-color: var(--so-color-background);
@@ -934,20 +1009,20 @@
 			font-size: var(--so-text-h3-size);
 			font-variant-numeric: tabular-nums;
 		}
+		/* The number and address are links at rest, underlined as every direct contact in the theme is. */
 		.hdr__fold-reach a {
 			display: inline-flex;
 			align-items: center;
 			min-height: 2.75rem;
 			color: var(--so-color-brand);
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+			text-underline-offset: 0.2em;
 		}
 		.hdr__fold-regulatory {
 			margin-block-start: var(--so-space-md);
 			color: var(--so-color-text);
-		}
-	}
-	@media (max-width: 479.98px) {
-		.so-header__name {
-			font-size: var(--so-text-h3-size);
 		}
 	}
 </style>

@@ -101,9 +101,10 @@ body {
 }
 h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
 /* A word too long for its line (a German compound in a display heading) hyphenates where the page's language allows,
-   in browsers with a dictionary for it. Only words of 12 letters or more, at least 5 from either end, so a shorter
-   word still moves to the next line whole; the body's overflow-wrap stays the last resort. */
-h1, h2, h3, h4, h5, h6 { font-weight: inherit; font-size: inherit; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+   in browsers with a dictionary for it. Only words of 15 letters or more, at least 6 from either end, so an everyday
+   word ("conversation", "relationship") still moves to the next line whole and only a long compound breaks; the body's
+   overflow-wrap stays the last resort. */
+h1, h2, h3, h4, h5, h6 { font-weight: inherit; font-size: inherit; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 15 6 6; }
 /* Narrow boxes that hold a word or two, a submenu link or a table cell, hyphenate long words on the same terms. */
 nav, th, td { hyphens: auto; hyphenate-limit-chars: 12 5 5; }
 /* WebKit (the only engine with the prefixed hyphenation limits) breaks at a word's first hyphenation point even when
@@ -475,13 +476,18 @@ body { font-variant-numeric: proportional-nums; }
 ::selection { background: color-mix(in srgb, var(--so-color-brand) 14%, var(--so-color-background)); color: var(--so-color-text); }
 .so-btn:where(:not(.so-btn--text)) { min-height: 48px; }
 /* A standalone arrow link is a whole action on a phone: its touch target reaches 44px without changing how it reads. */
-@media (pointer: coarse) { .so-btn--text { padding-block: max(0.2em, calc((2.75rem - 1lh) / 2)); } }
+@media (any-pointer: coarse) { .so-btn--text { padding-block: max(0.2em, calc((2.75rem - 1lh) / 2)); } }
 .so-btn--primary { box-shadow: none; }
+/* The focus ring follows the theme's 2px corners, like the buttons and fields it rings. */
+:focus-visible { border-radius: var(--so-radius-sm); }
 
 .so-filter__pill { border-radius: var(--so-radius-sm); }
 .so-link { text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); }
 .so-rich blockquote { font-family: var(--so-font-display); font-style: italic; font-size: 1.2em; line-height: 1.45; padding-inline-start: 1em; border-inline-start: 1px solid currentColor; }
 .so-rich hr { border: 0; border-block-start: var(--so-border-default); }
+/* An article's own section headings are subheads inside one reading column, a step under the page's h2 so they never
+   rival the article's title (the Builder sets them in the h2 style, which it reads from here). */
+.so-article-body { --so-text-h2-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem); --so-text-h2-line-height: 1.2; }
 `;
 
 /** Tenure's base stylesheet: the shared reset and primitives, then the theme's own. */
