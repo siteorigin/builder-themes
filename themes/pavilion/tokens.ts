@@ -45,7 +45,7 @@ export const PAVILION_TOKENS: TokenDef[] = [
   // Text styles
   { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.5rem, 1.35rem + 3.6vw, 4rem)', lineHeight: '1.08', weight: 680, tracking: '-0.025em' } },
   { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.4rem + 3vw, 3.75rem)', lineHeight: '1.1', weight: 680, tracking: '-0.022em' } },
-  { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.75rem, 1.2rem + 1.7vw, 2.5rem)', lineHeight: '1.16', weight: 670, tracking: '-0.018em' } },
+  { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.75rem, 1.2rem + 1.7vw, 2.5rem)', lineHeight: '1.16', weight: 680, tracking: '-0.018em' } },
   { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)', lineHeight: '1.28', weight: 650, tracking: '-0.012em' } },
   // A subheading inside text (posts, text blocks): a step above the text around it, so its size is in em, and its
   // font, leading, spacing and case are the surrounding text's until a site sets its own.
@@ -57,14 +57,14 @@ export const PAVILION_TOKENS: TokenDef[] = [
   },
   { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem)', lineHeight: '1.55', weight: 400, tracking: '-0.01em' } },
   { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1.125rem', lineHeight: '1.65', weight: 400, tracking: '-0.008em' } },
-  { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '0.9375rem', lineHeight: '1.5', weight: 450, tracking: '0em' } },
+  { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '0.9375rem', lineHeight: '1.5', weight: 400, tracking: '0em' } },
   { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: body, size: '0.9375rem', lineHeight: '1.35', weight: 650, tracking: '0em', transform: 'none' } },
   { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2rem, 1.6rem + 1.4vw, 2.75rem)', lineHeight: '1.05', weight: 680, tracking: '-0.025em' } },
   {
     id: 'text.button',
     label: 'Button label',
     group: 'text',
-    value: { family: body, size: '1rem', lineHeight: '1.2', weight: 620, tracking: '-0.005em', transform: 'none' },
+    value: { family: body, size: '1rem', lineHeight: '1.2', weight: 650, tracking: '-0.005em', transform: 'none' },
     description: "The label of every button the theme draws. Its size sets the button's size too: the padding is in em."
   },
 

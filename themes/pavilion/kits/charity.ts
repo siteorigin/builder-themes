@@ -402,7 +402,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
                 link: entryLink(PROGRAMME.garden)
               },
               {
-                audience: 'For anyone who would like a meal and company',
+                audience: 'For anyone who wants a meal',
                 title: 'Shared table',
                 description: 'A midweek meal at one long table. Tell us you are coming so we can plan the cooking.',
                 linkLabel: 'View the programme',

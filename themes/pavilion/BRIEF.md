@@ -176,3 +176,6 @@ Route plans are in each kit file's header comment and in the handoff report.
 - Gate A1 (brief): approved as supplied by the specification package.
 - Gate A2 (foundations): approved as supplied; sheet drawn from the committed tokens, every contrast pair passes.
 - Gate B (showcase and kits): approved as supplied; reviewers should look at the first three sections of each kit.
+- Built: 64 components, 19 layouts, 20 patterns, 3 variations, 5 kits (38 sample pictures), generic detail and listing layouts, AI examples.
+- Verified: build:fast, typecheck, Pavilion-scoped content, portability, sample-defaults, style-controls, compile, site-grid and design-lint tests; all kits captured at 360 and 1280 with no overflow; showcase and mix built. `builder:check` skipped (no Builder checkout).
+- Open: Builder gaps in `.tmp/handoff/builder-gaps.md` (feed ordering by date field, reverse relations, kit entry IDs); demo dates anchor in `kits/dates.ts` to refresh before release.
