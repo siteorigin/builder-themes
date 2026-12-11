@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "First-visit steps",
-	"description": "Three or four numbered stages of a first visit, joined by a hairline: a title, a short description and, when a stage needs one, a preparation note such as “Bring a list of medicines” or “Allow an hour”. A row from tablet up, a vertical timeline on a phone, with a closing action. Use to tell a new client what happens before they come.",
+	"description": "The first visit set out like an itinerary: three or four numbered stages on a timeline, each with an optional “when” (“Before you come”, “On the day”), a title, a short description and, when a stage needs one, a “Good to know” note such as “Bring a list of medicines” or “Allow an hour”, in a small tinted cell. Where there is room the notes stand in a column beside the stages, so that column reads as the list of what to prepare. Rows, Beside the heading, or Across (three or four short stages side by side from desktop). A closing action follows. Use to tell a new client what happens before they come.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -13,7 +13,9 @@
 		"timeline",
 		"preparation",
 		"stages",
-		"appointment"
+		"appointment",
+		"itinerary",
+		"good to know"
 	],
 	"icon": "list-ordered",
 	"properties": {
@@ -87,6 +89,12 @@
 					"default": "",
 					"description": "Optional. Without one the step shows its number."
 				},
+				"when": {
+					"type": "string",
+					"label": "When",
+					"default": "",
+					"description": "Optional. A few words on when this stage happens, such as “Before you come”, “On the day” or “Afterwards”: in a column of times before the line when the rows have the page’s width, otherwise over the title."
+				},
 				"title": {
 					"type": "string",
 					"label": "Title",
@@ -102,38 +110,42 @@
 				},
 				"note": {
 					"type": "string",
-					"label": "Preparation note",
+					"label": "Good to know",
 					"default": "",
-					"description": "Optional. A short line about what to bring or how long to allow, shown in a tinted note under the step."
+					"description": "Optional. A short practical line: what to bring, how long to allow, what the visitor can ask for or say no to. Shown in a small tinted cell, beside the step where there is room."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
 					"icon": "",
-					"title": "Tell us what has been going on",
-					"description": "We start with a conversation: what brought you in, what you have tried, and what you would like to be able to do again.",
-					"note": "Bring any referral letters or scan results you have."
+					"when": "Before you come",
+					"title": "Ask for an appointment",
+					"description": "Send a short request or call. We reply to agree a time and tell you who you will see.",
+					"note": "Bring any referral letters, scan reports and a list of your medicines."
 				},
 				{
 					"id": "item-2",
 					"icon": "",
-					"title": "A gentle look at how you move",
-					"description": "We watch how you stand, bend and walk, and test the area that is troubling you. Nothing is done without explaining it first.",
-					"note": "Wear loose clothing you can move in."
+					"when": "On the day",
+					"title": "Arrive and settle in",
+					"description": "Come a few minutes early. There is a quiet place to wait and somewhere private to change.",
+					"note": "Wear clothes you can move in."
 				},
 				{
 					"id": "item-3",
 					"icon": "",
-					"title": "Agree a plan together",
-					"description": "We explain what we found in plain words and suggest what to do next. You decide what feels right.",
-					"note": "Allow about an hour in total."
+					"when": "In the room",
+					"title": "Talk, then a gentle look",
+					"description": "We ask what has been happening and what you would like to be able to do, then look at the area that is troubling you, explaining each step first.",
+					"note": "You can stop or ask a question at any point."
 				},
 				{
 					"id": "item-4",
 					"icon": "",
-					"title": "Go home with something to try",
-					"description": "You leave with a short written plan, so you know what to do before we meet again.",
+					"when": "Before you leave",
+					"title": "Agree a plan together",
+					"description": "We explain what we found in plain words and suggest what to do next. You leave with a short written plan.",
 					"note": ""
 				}
 			],
@@ -141,6 +153,13 @@
 			"min": 2,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"noteLabel": {
+			"type": "string",
+			"label": "Label for notes",
+			"default": "Good to know",
+			"description": "The small label over each step’s note, such as “Good to know” or “Before you come”. Reword it for the site’s own voice, or in another language; clear it to show the notes alone.",
+			"group": "Text"
 		},
 		"actionLabel": {
 			"type": "string",
@@ -179,8 +198,10 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"steps.when",
 		"steps.title",
 		"steps.description",
+		"noteLabel",
 		"steps.note",
 		"actionLabel"
 	],
@@ -250,6 +271,17 @@
 											"children": [
 												{
 													"kind": "text",
+													"id": "stepWhen",
+													"tag": "p",
+													"text": {
+														"$item": "when"
+													},
+													"when": {
+														"$item": "when"
+													}
+												},
+												{
+													"kind": "text",
 													"id": "stepTitle",
 													"tag": "h3",
 													"text": {
@@ -269,15 +301,33 @@
 													}
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "stepNote",
 													"tag": "p",
-													"text": {
-														"$item": "note"
-													},
 													"when": {
 														"$item": "note"
-													}
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-note-label",
+															"tag": "span",
+															"text": {
+																"$prop": "noteLabel"
+															},
+															"when": {
+																"$prop": "noteLabel"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-note-text",
+															"tag": "span",
+															"text": {
+																"$item": "note"
+															}
+														}
+													]
 												}
 											]
 										}
@@ -391,6 +441,15 @@
 			],
 			"list": "steps"
 		},
+		"stepWhen": {
+			"nodeId": "stepWhen",
+			"label": "When",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
 		"stepTitle": {
 			"nodeId": "stepTitle",
 			"label": "Step title",
@@ -411,7 +470,7 @@
 		},
 		"stepNote": {
 			"nodeId": "stepNote",
-			"label": "Preparation note",
+			"label": "Good to know note",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -477,10 +536,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Row"
+					"label": "Rows, notes beside"
 				},
 				"split": {
 					"label": "Beside the heading"
+				},
+				"row": {
+					"label": "Across"
 				}
 			}
 		}
@@ -492,16 +554,19 @@
 				"heading": "Your first check-up",
 				"steps": [
 					{
-						"title": "A chat about your teeth",
-						"description": "We ask about any worries and about your last visit, then answer your questions.",
-						"note": "Bring a list of any medicines you take."
+						"when": "Before you come",
+						"title": "Ask for a check-up",
+						"description": "Send a short request or call. We agree a time and answer any questions about your last visit.",
+						"note": "Allow about 30 minutes, and bring a list of any medicines you take."
 					},
 					{
+						"when": "In the chair",
 						"title": "A careful examination",
 						"description": "We look at your teeth and gums and explain what we see as we go.",
-						"note": "Allow 30 minutes."
+						"note": "Raise a hand if you would like a pause."
 					},
 					{
+						"when": "Before you leave",
 						"title": "Your plan",
 						"description": "We talk through what, if anything, needs doing and write it down for you.",
 						"note": ""

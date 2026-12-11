@@ -1,9 +1,13 @@
 <script>
 	/**
-	 * The first-visit steps: three or four numbered stages joined by a hairline, each with a title, a short description
-	 * and, when it has one, a preparation note ("Bring a list of medicines", "Allow an hour"). A row at desktop, a vertical
-	 * timeline on a phone, and in the Beside the heading layout. A closing action follows. The numbers are the list's own
-	 * (an ordered list), drawn in a marker; a step may give an icon instead.
+	 * The first-visit steps, set out like an itinerary: each stage a row on a timeline, its number on the line, a short
+	 * "when" ("Before you come", "On the day"), a title and a sentence or two, and, when the stage has one, a "Good to
+	 * know" note in a small tinted cell: what to bring, how long to allow, what you can say no to. Where the steps have
+	 * room the notes stand in a column of their own beside them, so reading down that column alone is the list of what to
+	 * prepare; across a page's width the whens take a column of their own before the line, like an itinerary's times.
+	 * Beside the heading puts the introduction in a rail at the start; Across sets three or four short stages side by side
+	 * from desktop, their notes on one line at the foot. A closing action follows the last stage. The numbers are the
+	 * list's own (an ordered list), drawn in a marker; a step may give an icon instead.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -15,6 +19,7 @@
 		headingLevel = 'h2',
 		lead = 'Knowing what happens can make the first visit easier. Here is how it goes.',
 		steps,
+		noteLabel = 'Good to know',
 		showIcons = false,
 		actionLabel = '',
 		actionLink = null,
@@ -57,21 +62,28 @@
 		{#if has(steps) || has(actionLabel)}
 			<div class={['steps__body', so_o?.body]}>
 				{#if has(steps)}
-					<ol class="steps__list">
+					<!-- role="list": the reset's list-style: none would otherwise cost the list its count in Safari. -->
+					<ol role="list" class={['steps__list', steps.some((step) => has(step.note)) && 'steps__list--noted', steps.some((step) => has(step.when)) && 'steps__list--timed']}>
 						{#each steps as step, i (step.id)}
-							<li class="steps__step">
+							<li class={['steps__step', has(step.note) && 'steps__step--noted']}>
 								<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>
 									{#if showIcons && has(step.icon)}<SoIcon name={step.icon} />{:else}<span class="steps__number" aria-hidden="true">{i + 1}</span>{/if}
 								</span>
 								<div class="steps__copy">
+									{#if has(step.when)}
+										<p data-so-text={so_text?.('steps.when', step.id)} class={['steps__when', so_o?.stepWhen, so_oi?.[step.id]?.stepWhen]}>{@render prose(step.when)}</p>
+									{/if}
 									<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
 									{#if has(step.description)}
 										<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
 									{/if}
-									{#if has(step.note)}
-										<p data-so-text={so_text?.('steps.note', step.id)} class={['steps__note', so_o?.stepNote, so_oi?.[step.id]?.stepNote]}>{@render prose(step.note)}</p>
-									{/if}
 								</div>
+								{#if has(step.note)}
+									<p class={['steps__note', so_o?.stepNote, so_oi?.[step.id]?.stepNote]}>
+										{#if has(noteLabel)}<span data-so-text={so_text?.('noteLabel')} class="steps__note-label">{noteLabel}</span>{/if}
+										<span data-so-text={so_text?.('steps.note', step.id)} class="steps__note-text">{@render prose(step.note)}</span>
+									</p>
+								{/if}
 							</li>
 						{/each}
 					</ol>
@@ -101,6 +113,9 @@
 		color: var(--so-color-on-inverse);
 	}
 	.steps__inner {
+		--steps-split: 4;
+		--steps-marker: 2.5rem;
+		--steps-when: 9.5rem;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -134,6 +149,7 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
+		text-wrap: balance;
 	}
 	.steps__lead {
 		font-family: var(--so-text-lead-family);
@@ -150,7 +166,10 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
 
+	/* The steps and the action. The body is a size container, so the notes move beside the steps when the steps have
+	   room, whichever layout and screen they are in. */
 	.steps__body {
+		container: steps-body / inline-size;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -158,8 +177,8 @@
 		min-width: 0;
 	}
 
-	/* The steps are a vertical timeline on a phone (and in the Beside the heading layout): a marker at the start of each
-	   step, a hairline running down from it to the next. */
+	/* The timeline: each stage a row, its marker at the start and a hairline running down from it to the next marker.
+	   The stage's words sit beside the marker, and its note under them. */
 	.steps__list {
 		display: flex;
 		flex-direction: column;
@@ -167,7 +186,11 @@
 	}
 	.steps__step {
 		position: relative;
-		padding-inline-start: calc(2.5rem + var(--so-space-md));
+		display: grid;
+		grid-template-columns: var(--steps-marker) minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		row-gap: var(--so-space-sm);
+		align-content: start;
 	}
 	.steps__step:where(:not(:last-child)) {
 		padding-block-end: var(--so-space-xl);
@@ -175,19 +198,19 @@
 	.steps__step:where(:not(:last-child))::after {
 		content: '';
 		position: absolute;
-		inset-inline-start: calc(1.25rem - 0.5px);
-		inset-block: calc(2.5rem + var(--so-space-xs)) var(--so-space-xs);
+		inset-inline-start: calc(var(--steps-marker) / 2 - 0.5px);
+		inset-block: calc(var(--steps-marker) + var(--so-space-xs)) var(--so-space-xs);
 		width: 1px;
-		background: color-mix(in srgb, currentColor 24%, transparent);
+		background: color-mix(in srgb, currentColor 30%, transparent);
 	}
 	.steps__marker {
-		position: absolute;
-		inset-block-start: 0;
-		inset-inline-start: 0;
+		grid-column: 1;
+		grid-row: 1;
+		align-self: start;
 		display: grid;
 		place-items: center;
-		width: 2.5rem;
-		height: 2.5rem;
+		width: var(--steps-marker);
+		height: var(--steps-marker);
 		/* The same accent wash as the hero's fact tiles: the steps and the practical strip read as one family. */
 		color: var(--so-color-brand-strong);
 		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
@@ -208,12 +231,27 @@
 	}
 
 	.steps__copy {
+		grid-column: 2;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 		gap: var(--so-space-xs);
-		padding-block-start: var(--so-space-2xs);
+		/* The title's first line on the marker's middle. */
+		padding-block-start: calc((var(--steps-marker) - var(--so-text-h3-size) * var(--so-text-h3-line-height)) / 2);
 		min-width: 0;
+	}
+	/* When it happens: a short time-of-visit line over the title, the itinerary's clock. */
+	.steps__when {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		color: var(--so-color-brand);
+	}
+	:where(.steps--tone-inverse) .steps__when {
+		color: var(--so-color-accent);
+	}
+	.steps__copy:where(:has(.steps__when)) {
+		padding-block-start: 0;
 	}
 	.steps__title {
 		font-family: var(--so-text-h3-family);
@@ -222,57 +260,179 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
+		text-wrap: balance;
 	}
 	.steps__text {
-		max-width: 30em;
+		max-width: 34em;
 		color: var(--so-color-muted);
 	}
 	:where(.steps--tone-inverse) .steps__text {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
-	/* The preparation note: a small line set off by a short rule at its start, so "bring" and "allow" are found without
-	   reading the description, and it reads as a note rather than a box. */
+
+	/* Good to know: the stage's practical note in a small tinted cell, its label in the brand colour above it, so what to
+	   bring and how long to allow are found without reading the descriptions. White on a soft ground, a soft tint on a
+	   plain one, a faint lift on a dark one. */
 	.steps__note {
-		max-width: 30em;
-		margin-block-start: var(--so-space-xs);
-		padding-inline-start: var(--so-space-sm);
+		grid-column: 2;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 34em;
+		padding: var(--so-space-sm) var(--so-space-md);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		border-inline-start: 2px solid color-mix(in srgb, var(--so-color-brand) 55%, transparent);
+		background: color-mix(in srgb, var(--so-color-surface-alt) 75%, var(--so-color-surface));
+		border-radius: var(--so-radius-sm);
+	}
+	:where(.steps--tone-muted) .steps__note {
+		background: var(--so-color-surface);
 	}
 	:where(.steps--tone-inverse) .steps__note {
-		border-inline-start-color: color-mix(in srgb, var(--so-color-on-inverse) 45%, transparent);
+		background: color-mix(in srgb, var(--so-color-on-inverse) 9%, var(--so-color-inverse));
+	}
+	.steps__note-label {
+		font-weight: var(--so-text-eyebrow-weight);
+		color: var(--so-color-brand);
+	}
+	:where(.steps--tone-inverse) .steps__note-label {
+		color: var(--so-color-accent);
 	}
 
-	/* From desktop the steps run in a row, the hairline passing through the markers from one step to the next. Five steps
-	   or more stay a timeline: a row of them is too narrow to read. */
-	@media (min-width: 1024px) {
-		:where(.steps--layout-default) .steps__list:where(:not(:has(.steps__step:nth-child(5)))) {
+	/* The action starts on the stages' words, where the eye finishes reading. */
+	:where(.steps__body) :global(.steps__action) {
+		margin-inline-start: calc(var(--steps-marker) + var(--so-space-md));
+	}
+
+	/* Room enough: the notes stand in a column of their own beside the stages, level with each stage's start, so the
+	   column reads as the list of what to prepare. Across does the same wherever it falls back to a timeline (below
+	   desktop, or with two stages or more than four). The columns are the list's, shared by every stage through a subgrid:
+	   the words take the width of the longest stage up to a reading measure, the notes a third of the rest at most, and
+	   the two sit together at the start rather than at opposite edges. */
+	@container steps-body (min-width: 40rem) {
+		:where(.steps--layout-default, .steps--layout-split, .steps--layout-row) .steps__list:where(.steps__list--noted) {
 			display: grid;
-			grid-auto-flow: column;
-			grid-auto-columns: minmax(0, 1fr);
+			grid-template-columns: var(--steps-marker) fit-content(32em) minmax(11rem, min(20rem, 32%));
+			justify-content: start;
 			column-gap: var(--so-space-xl);
 		}
-		:where(.steps--layout-default .steps__list:not(:has(.steps__step:nth-child(5)))) .steps__step {
-			padding-inline-start: 0;
-			padding-block-end: 0;
-			padding-block-start: calc(2.5rem + var(--so-space-md));
+		:where(.steps--layout-default .steps__list--noted, .steps--layout-split .steps__list--noted, .steps--layout-row .steps__list--noted) .steps__step {
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+			column-gap: var(--so-space-xl);
 		}
-		:where(.steps--layout-default .steps__list:not(:has(.steps__step:nth-child(5)))) .steps__step:where(:not(:last-child))::after {
-			inset-block: calc(1.25rem - 0.5px) auto;
-			inset-inline: calc(2.5rem + var(--so-space-xs)) calc(var(--so-space-xl) * -1 + var(--so-space-xs));
-			width: auto;
-			height: 1px;
+		:where(.steps--layout-default .steps__list--noted, .steps--layout-split .steps__list--noted, .steps--layout-row .steps__list--noted) .steps__note {
+			grid-column: 3;
+			grid-row: 1;
+			align-self: start;
 		}
-		:where(.steps--layout-default .steps__list:not(:has(.steps__step:nth-child(5)))) .steps__copy {
-			padding-block-start: 0;
+		:where(.steps--layout-default .steps__body:has(.steps__list--noted), .steps--layout-split .steps__body:has(.steps__list--noted), .steps--layout-row .steps__body:has(.steps__list--noted)) :global(.steps__action) {
+			margin-inline-start: calc(var(--steps-marker) + var(--so-space-xl));
 		}
 	}
 
-	/* Beside the heading: from desktop the introduction is a rail and the timeline stays vertical beside it. */
-	.steps__inner {
-		--steps-split: 4;
+	/* Wide, with times: each stage's "when" moves out to a column of its own before the line, set against it, so
+	   Rows reads like an itinerary across the page's width: when, the stage, what to know. The stage's words join the
+	   list's grid (their box is display: contents) so the title stays on the marker's middle and the when beside it. */
+	@container steps-body (min-width: 60rem) {
+		:where(.steps--layout-default) .steps__list:where(.steps__list--timed) {
+			display: grid;
+			grid-template-columns: var(--steps-when) var(--steps-marker) fit-content(32em) minmax(11rem, min(20rem, 30%));
+			justify-content: start;
+			column-gap: var(--so-space-xl);
+		}
+		:where(.steps--layout-default .steps__list--timed) .steps__step {
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+			/* A taller note or when takes its extra height from the last row, never from between title and words. */
+			grid-template-rows: auto auto 1fr;
+			column-gap: var(--so-space-xl);
+			row-gap: var(--so-space-xs);
+		}
+		:where(.steps--layout-default .steps__list--timed) .steps__copy {
+			display: contents;
+		}
+		:where(.steps--layout-default .steps__list--timed) .steps__when {
+			grid-column: 1;
+			grid-row: 1 / span 3;
+			padding-block-start: calc((var(--steps-marker) - var(--so-text-small-size) * var(--so-text-small-line-height)) / 2);
+			text-align: end;
+		}
+		:where(.steps--layout-default .steps__list--timed) .steps__marker {
+			grid-column: 2;
+			grid-row: 1 / span 3;
+		}
+		:where(.steps--layout-default .steps__list--timed) .steps__title {
+			grid-column: 3;
+			grid-row: 1;
+			padding-block-start: calc((var(--steps-marker) - var(--so-text-h3-size) * var(--so-text-h3-line-height)) / 2);
+		}
+		:where(.steps--layout-default .steps__list--timed) .steps__text {
+			grid-column: 3;
+			grid-row: 2;
+		}
+		:where(.steps--layout-default .steps__list--timed) .steps__note {
+			grid-column: 4;
+			grid-row: 1 / span 3;
+			align-self: start;
+		}
+		:where(.steps--layout-default .steps__list--timed) .steps__step:where(:not(:last-child))::after {
+			inset-inline-start: calc(var(--steps-when) + var(--so-space-xl) + var(--steps-marker) / 2 - 0.5px);
+		}
+		:where(.steps--layout-default .steps__body:has(.steps__list--timed)) :global(.steps__action) {
+			margin-inline-start: calc(var(--steps-when) + var(--steps-marker) + var(--so-space-xl) * 2);
+		}
 	}
+
+	/* Across: from desktop, and when the steps have the room (about 12rem a stage), three or four stages run in a row, the hairline passing
+	   through the markers from one stage to the next, and the notes start on one line under the longest description.
+	   Two stages, or five and more, stay a timeline: two read better as rows, more are too narrow to read. */
+	@media (min-width: 1024px) {
+		@container steps-body (min-width: 50rem) {
+			:where(.steps--layout-row) .steps__list:where(:has(> :nth-child(3)):not(:has(> :nth-child(5)))) {
+				display: grid;
+				grid-auto-flow: column;
+				grid-template-columns: none;
+				grid-auto-columns: minmax(0, 1fr);
+				grid-template-rows: auto auto auto;
+				justify-content: normal;
+				column-gap: var(--so-space-xl);
+			}
+			:where(.steps--layout-row .steps__list:has(> :nth-child(3)):not(:has(> :nth-child(5)))) .steps__step {
+				grid-column: auto;
+				grid-row: span 3;
+				grid-template-rows: subgrid;
+				grid-template-columns: minmax(0, 1fr);
+				padding-block-end: 0;
+				row-gap: var(--so-space-md);
+			}
+			:where(.steps--layout-row .steps__list:has(> :nth-child(3)):not(:has(> :nth-child(5)))) .steps__marker {
+				grid-column: 1;
+				grid-row: 1;
+			}
+			:where(.steps--layout-row .steps__list:has(> :nth-child(3)):not(:has(> :nth-child(5)))) .steps__copy {
+				grid-column: 1;
+				grid-row: 2;
+				padding-block-start: 0;
+			}
+			:where(.steps--layout-row .steps__list:has(> :nth-child(3)):not(:has(> :nth-child(5)))) .steps__note {
+				grid-column: 1;
+				grid-row: 3;
+				align-self: start;
+			}
+			:where(.steps--layout-row .steps__list:has(> :nth-child(3)):not(:has(> :nth-child(5)))) .steps__step:where(:not(:last-child))::after {
+				inset-block: calc(var(--steps-marker) / 2 - 0.5px) auto;
+				inset-inline: calc(var(--steps-marker) + var(--so-space-xs)) calc(var(--so-space-xl) * -1 + var(--so-space-xs));
+				width: auto;
+				height: 1px;
+			}
+			:where(.steps--layout-row .steps__body:has(> .steps__list > :nth-child(3)):not(:has(> .steps__list > :nth-child(5)))) :global(.steps__action) {
+				margin-inline-start: 0;
+			}
+		}
+	}
+
+	/* Beside the heading: from desktop the introduction is a rail and the timeline runs beside it. */
 	@media (min-width: 1024px) {
 		:where(.steps--layout-split) .steps__inner {
 			flex-direction: row;
@@ -285,7 +445,6 @@
 		}
 		:where(.steps--layout-split) .steps__body {
 			flex: 1 1 0;
-			padding-inline-start: var(--so-space-xl);
 		}
 	}
 </style>

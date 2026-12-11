@@ -451,7 +451,7 @@ export const SALON_KIT: SiteKit = siteKit(
           successMessage: 'Thank you. Your request has been sent. Nothing is booked yet: we will reply to confirm a time.',
           errorMessage: `Your request did not send. Please call ${SALON_PHONE} or email ${SALON_EMAIL} instead.`,
           note: 'This is a request, not a booking, and we will reply to confirm a time. Please do not send card details here.'
-        }),
+        }, { anchor: 'request' }),
         b.place(
           'contact.details',
           {
@@ -474,13 +474,15 @@ export const SALON_KIT: SiteKit = siteKit(
             heading: 'What happens next',
             lead: 'From asking to leaving, so there are no surprises on the day.',
             steps: [
-              { id: 's-1', icon: 'send', title: 'You send a request', description: 'Tell us what you would like and which days suit you. A rough idea is enough.', note: 'A picture of the look you like helps.' },
-              { id: 's-2', icon: 'calendar-check', title: 'We reply to confirm a time', description: 'We write back with a time and a stylist, and say if we need to know anything first, such as a patch test for colour.', note: 'Nothing is booked until you have our reply.' },
-              { id: 's-3', icon: 'message-circle', title: 'We start with a conversation', description: 'Your stylist asks about your hair and what you want, and agrees the price with you before they begin.', note: 'Arrive five minutes early if you can.' },
-              { id: 's-4', icon: 'credit-card', title: 'You pay and leave', description: 'You pay at the end by card or cash, and we are happy to tell you how to look after the result at home.', note: '' }
-            ]
-          },
-          { variant: { layout: 'split' } }
+              { id: 's-1', when: 'Before your visit', icon: 'send', title: 'You send a request', description: 'Tell us what you would like and which days suit you. A rough idea is enough.', note: 'A picture of the look you like helps.' },
+              { id: 's-2', when: 'Within one working day', icon: 'calendar-check', title: 'We reply to confirm a time', description: 'We write back with a time and a stylist, and say if we need to know anything first, such as a patch test for colour.', note: 'Nothing is booked until you have our reply.' },
+              { id: 's-3', when: 'When you arrive', icon: 'message-circle', title: 'We start with a conversation', description: 'Your stylist asks about your hair and what you want, and agrees the price with you before they begin.', note: 'Arrive five minutes early if you can.' },
+              { id: 's-4', when: 'At the end', icon: 'credit-card', title: 'You pay and leave', description: 'You pay at the end by card or cash, and we are happy to tell you how to look after the result at home.', note: '' }
+            ],
+            actionLabel: 'Back to your request',
+            actionLink: { ...pageLink('book'), anchor: 'request' },
+            actionStyle: 'primary'
+          }
         )
       ])
     ],

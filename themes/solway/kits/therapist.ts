@@ -116,29 +116,36 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             steps: [
               {
                 icon: 'phone',
+                when: 'After you get in touch',
                 title: 'A short introductory call',
                 description: `You send an enquiry and I reply to arrange a ${CALL_LENGTH} call. It is a chance to say what you are looking for, ask me anything and see whether it feels right.`,
                 note: 'There is no charge and no obligation to book.'
               },
               {
                 icon: 'calendar',
+                when: 'Before we meet',
                 title: 'Choose how and when we meet',
                 description: 'We agree whether you would rather come to the room or meet by video, and find a regular time that works for you.',
-                note: 'Online sessions need a private space and a steady connection.'
+                note: 'Online sessions need a private space and a steady connection. In person, arrive a few minutes early.'
               },
               {
                 icon: 'message-circle',
+                when: 'In the first session',
                 title: 'The first session',
                 description: `We spend ${SESSION_LENGTH} talking about what brought you here, at whatever level of detail you choose. I explain how confidentiality and notes work and answer any questions.`,
-                note: 'There is nothing to prepare. Arrive a few minutes early if you are coming in person.'
+                note: 'There is nothing to prepare, and you choose how much to say.'
               },
               {
                 icon: 'door-open',
+                when: 'At the end of it',
                 title: 'Decide what comes next',
                 description: 'At the end we talk about whether and how to carry on. You can book another session, take some time to think, or leave it there.',
                 note: ''
               }
-            ]
+            ],
+            actionLabel: 'Request an introductory call',
+            actionLink: pageLink('contact'),
+            actionStyle: 'primary'
           },
           { variant: { layout: 'split' } }
         ),

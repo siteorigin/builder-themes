@@ -352,28 +352,40 @@ const services: KitCollection = {
 const STEPS = [
   {
     icon: 'calendar-check',
+    when: 'Before you come',
     title: 'Ask for an appointment',
     description: 'Send a short request or call. We reply to agree a time and tell you who you will see.',
-    note: 'Tell us about any access needs when you ask.'
+    note: 'Have referral letters, scan reports and a list of your medicines ready to bring. Tell us about any access needs when you ask.'
   },
   {
     icon: 'door-open',
+    when: 'When you arrive',
     title: 'Arrive and settle in',
     description: 'Come a few minutes early. Reception has a bench, and there is a private space to change if you need one.',
     note: 'Wear clothes you can move in comfortably.'
   },
   {
     icon: 'messages-square',
+    when: 'During the appointment',
     title: 'Talk, then look at how you move',
     description: 'Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step first.',
-    note: 'Bring referral letters, scan reports and a list of your medicines.'
+    note: 'Say if anything is uncomfortable. You can stop or ask a question at any point.'
   },
   {
     icon: 'clipboard-check',
+    when: 'Before you leave',
     title: 'Agree what comes next',
     description: 'We explain what we found in plain words, talk through your options and agree a plan with you, with any exercises written down to take home.',
     note: 'You choose what to go ahead with. Ask as many questions as you like.'
   }
+];
+
+/** The same four stages in a sentence each, for Home; the first-appointment page has them in full. */
+const HOME_STEPS = [
+  { ...STEPS[0], description: 'Send a short request or call. We reply to agree a time and tell you who you will see.', note: 'Bring referral letters, scan reports and a list of your medicines, if you have them.' },
+  { ...STEPS[1], description: 'Come a few minutes early. There is a private space to change.' },
+  { ...STEPS[2], description: 'Your physiotherapist listens first, then looks at how you move, explaining each step.' },
+  { ...STEPS[3], description: 'We explain what we found and agree a plan, with exercises written down.' }
 ];
 
 /** The practical facts beside the first-appointment sequence and on Home. */
@@ -514,10 +526,10 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           eyebrow: 'Your first appointment',
           heading: 'What to expect at your first appointment',
           lead: 'It can help to know what happens before you come. This is how it goes, step by step.',
-          steps: STEPS,
+          steps: HOME_STEPS,
           actionLabel: 'Read the full guide',
           actionLink: pageLink('first-appointment')
-        }, { variant: { tone: 'muted', layout: 'split' } }),
+        }, { variant: { tone: 'muted', layout: 'row' } }),
         b.place('layout.split', {}, { slots: { primary: [homeFacts], secondary: [homeMap] } }),
         b.place('pricing.menu', {
           eyebrow: 'Fees',
@@ -573,7 +585,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           heading: 'Four steps, from asking to a plan',
           lead: 'Nothing is done to you without being explained first, and you can stop at any time.',
           steps: STEPS
-        }, { variant: { layout: 'split' } }),
+        }),
         b.place('layout.split', {}, { slots: { primary: [prepareFacts], secondary: [supportCallout] }, variant: { tone: 'muted' } }),
         b.place('content.media', {
           eyebrow: 'In the room',

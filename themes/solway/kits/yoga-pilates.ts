@@ -69,24 +69,28 @@ const checks = (rows: string[]): string => rows.map((r) => `- [x] ${r}`).join('\
 const FIRST_CLASS_STEPS = [
   {
     icon: 'message-circle',
+    when: 'Before you come',
     title: 'Tell us you are coming',
     description: 'Send an enquiry or call the studio. We will suggest a beginner class that fits your week and confirm a place with you.',
     note: 'Say if you have an injury or anything else you would like the teacher to know.'
   },
   {
     icon: 'door-open',
+    when: 'On the day',
     title: 'Arrive ten minutes early',
     description: 'Say hello at the desk. We will show you the changing room and where to leave your bag, and introduce you to the teacher.',
-    note: 'Bring a water bottle. We provide everything else.'
+    note: 'Wear comfortable clothes you can move in and bring a water bottle. Mats are provided.'
   },
   {
     icon: 'user',
+    when: 'When the class starts',
     title: 'Settle in and ask',
     description: 'Choose a space near the teacher if you like. They explain each shape or movement before you try it, and there is always a gentler way in.',
-    note: 'Bare feet or socks. Comfortable clothes you can move in.'
+    note: 'Bare feet or socks on the mat, whichever you prefer.'
   },
   {
     icon: 'heart-handshake',
+    when: 'During the class',
     title: 'Move at your own pace',
     description: 'You choose how much to do. Resting is part of every class, and nobody checks that you keep up.',
     note: 'After class, tell us what you thought and we will suggest what to try next.'
@@ -329,7 +333,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
               lead: 'Knowing what to expect makes it easier to walk in. This is how a first class goes.',
               steps: FIRST_CLASS_STEPS
             },
-            { anchor: 'first-class' }
+            { variant: { layout: 'row' }, anchor: 'first-class' }
           );
           const facts = b.place(
             'layout.section',

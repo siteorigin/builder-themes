@@ -435,24 +435,28 @@ export const DENTAL_KIT: SiteKit = siteKit(
             steps: rows('step', [
               {
                 icon: 'send',
+                when: 'Before your visit',
                 title: 'Send a request',
                 description: 'Tell us who the appointment is for and what kind of visit you would like. You do not need to describe symptoms.',
                 note: 'Prefer to talk? Call the team.'
               },
               {
                 icon: 'calendar-check',
+                when: 'When we reply',
                 title: 'We agree a time with you',
                 description: 'The team gets back to you to agree a time. Nothing is booked until you have heard from us.',
                 note: ''
               },
               {
                 icon: 'door-open',
+                when: 'On the day',
                 title: 'Your first visit',
                 description: 'You meet your dentist, talk through your teeth and your general health, and have your examination. It is a little longer than a regular check-up.',
                 note: 'Allow about 40 minutes, and arrive five minutes early.'
               },
               {
                 icon: 'clipboard-list',
+                when: 'Before you leave',
                 title: 'Your plan, explained',
                 description: 'Your dentist explains what they found and what the options are, and gives you a written estimate before any treatment starts.',
                 note: ''
@@ -460,8 +464,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
             ]),
             actionLabel: 'Read the new patient guide',
             actionLink: pageLink('new-patients')
-          },
-          { variant: { layout: 'split' } }
+          }
         ),
         // 5. The environment: a quiet look at the rooms.
         b.place(
@@ -588,24 +591,28 @@ export const DENTAL_KIT: SiteKit = siteKit(
           steps: rows('step', [
             {
               icon: 'send',
+              when: 'Before your visit',
               title: 'Send a request',
               description: 'Use the form on the Location and booking page, or call the practice. Say who the appointment is for and which kind of visit you would like.',
               note: 'There is no need to describe symptoms in the form.'
             },
             {
               icon: 'calendar-check',
+              when: 'When we reply',
               title: 'We agree a time with you',
               description: 'The team gets back to you by phone or email. Nothing is booked until you have a confirmed time.',
               note: ''
             },
             {
               icon: 'door-open',
+              when: 'On the day',
               title: 'Your first visit',
               description: 'Your dentist asks about your teeth, your general health and anything you would like help with, then examines your teeth, gums and mouth.',
               note: 'Allow about 40 minutes. Arrive five minutes early to say hello.'
             },
             {
               icon: 'clipboard-list',
+              when: 'Before you leave',
               title: 'Your plan, explained',
               description: 'You are told what was found, what the options are and what each would involve. Any treatment is explained in writing, with an estimate, before it starts.',
               note: ''

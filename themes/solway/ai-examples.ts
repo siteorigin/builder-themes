@@ -163,20 +163,22 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
     id: 'steps-first-appointment',
     componentId: 'content.steps',
     keywords: ['first', 'visit', 'appointment', 'steps', 'process', 'expect', 'how', 'works', 'new', 'patients'],
-    description: 'A first appointment in four steps, each with an optional practical note',
+    description: 'A first appointment in four steps, each with when it happens and an optional Good to know note',
     props: {
       eyebrow: '',
       heading: 'How your first appointment goes',
       lead: 'Knowing what happens can make the first visit easier.',
       showIcons: false,
+      noteLabel: 'Good to know',
       steps: [
-        { icon: 'message-circle', title: 'Tell us what has been going on', description: 'We start with a conversation: what brought you in, what you have tried and what you would like to be able to do.', note: 'Bring any referral letters you have.' },
-        { icon: 'user', title: 'A gentle look', description: 'We watch how you move and test the area that is troubling you. Nothing is done without explaining it first.', note: 'Wear clothes you can move in.' },
-        { icon: 'check', title: 'Agree a plan together', description: 'We explain what we found in plain words and suggest what to do next. You decide what feels right.', note: 'Allow about an hour in total.' },
-        { icon: 'file-text', title: 'Go home with something to try', description: 'You leave with a short written plan, so you know what to do before we meet again.', note: '' }
+        { icon: 'send', when: 'Before you come', title: 'Ask for an appointment', description: 'Send a short request or call. We reply to agree a time and tell you who you will see.', note: 'Bring any referral letters and a list of your medicines.' },
+        { icon: 'door-open', when: 'On the day', title: 'Arrive and settle in', description: 'Come a few minutes early. There is a quiet place to wait and somewhere private to change.', note: 'Wear clothes you can move in.' },
+        { icon: 'message-circle', when: 'In the room', title: 'Talk, then a gentle look', description: 'We ask what brought you in, then look at the area that is troubling you. Nothing is done without explaining it first.', note: 'You can stop or ask a question at any point.' },
+        { icon: 'file-text', when: 'Before you leave', title: 'Agree a plan together', description: 'We explain what we found in plain words and suggest what to do next. You leave with a short written plan.', note: '' }
       ],
       actionLabel: 'Request an appointment',
-      actionLink: '/contact/'
+      actionLink: '/contact/',
+      actionStyle: 'primary'
     }
   },
   {

@@ -126,6 +126,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               steps: [
                 {
                   icon: 'phone',
+                  when: 'Before you start',
                   title: 'A short call or message',
                   description:
                     'Tell me what you would like to do, what you have tried and anything I should know about. We work out together whether this suits you.',
@@ -133,6 +134,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                 },
                 {
                   icon: 'footprints',
+                  when: 'Your first session',
                   title: 'A first session to find your starting point',
                   description:
                     'We try some basic movements, talk through any injuries or worries and choose the first few exercises. You leave with a plan for the week.',
@@ -140,6 +142,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                 },
                 {
                   icon: 'clipboard-list',
+                  when: 'From week one',
                   title: 'A programme written for you',
                   description:
                     'Your plan fits your week, the equipment you have and what you enjoy, and it sits in a simple shared document you can open on your phone.',
@@ -147,14 +150,16 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                 },
                 {
                   icon: 'refresh-cw',
+                  when: 'Every four to six weeks',
                   title: 'Regular check-ins',
                   description:
-                    'Every four to six weeks we look back over what has been working and change the plan if it needs it.',
+                    'We look back over what has been working, and change the plan if it needs it.',
                   note: 'You can pause or change format at any time.'
                 }
               ],
               actionLabel: 'Request a consultation',
-              actionLink: pageLink('contact')
+              actionLink: pageLink('contact'),
+              actionStyle: 'primary'
             },
             { variant: { layout: 'split' }, anchor: 'how-it-works' }
           ),
@@ -379,33 +384,37 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               steps: [
                 {
                   icon: 'message-circle',
+                  when: 'About 5 minutes',
                   title: 'Check-in',
                   description: 'How has the week been, and how are you feeling today? Sleep, stress and sore knees all change what we do.',
-                  note: 'About 5 minutes.'
+                  note: ''
                 },
                 {
                   icon: 'flame',
+                  when: 'About 10 minutes',
                   title: 'Warm-up',
                   description: 'A few simple mobility drills and light sets of the movements we will use, so your body is ready for them.',
-                  note: 'About 10 minutes.'
+                  note: ''
                 },
                 {
                   icon: 'dumbbell',
+                  when: '30 to 40 minutes',
                   title: 'The main work',
                   description: 'The part of the plan for today: usually three or four exercises, with time to rest and ask questions between sets.',
-                  note: '30 to 40 minutes.'
+                  note: ''
                 },
                 {
                   icon: 'wind',
+                  when: 'About 5 minutes',
                   title: 'Wind-down and notes',
                   description: 'We slow down, I write up what you did, and we agree what, if anything, to do before we next meet.',
-                  note: 'About 5 minutes.'
+                  note: ''
                 }
               ],
               actionLabel: '',
               actionLink: NO_LINK
             },
-            { variant: { tone: 'muted' } }
+            { variant: { tone: 'muted', layout: 'row' } }
           ),
           b.place('data.table', {
             eyebrow: 'Programme structure',
@@ -671,25 +680,29 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               steps: [
                 {
                   icon: 'footprints',
-                  title: 'Week one: we find a starting point',
+                  when: 'Week one',
+                  title: 'We find a starting point',
                   description: 'We meet, talk about what you want and what worries you, and try some basic movements. I write your first plan and we agree when you will train.',
                   note: 'Allow an hour for the first session.'
                 },
                 {
                   icon: 'target',
-                  title: 'Week two: we learn the movements',
+                  when: 'Week two',
+                  title: 'We learn the movements',
                   description: 'Light loads and plenty of repetition of the main patterns: squatting, hinging, pushing, pulling and carrying. I mostly watch and make small adjustments.',
                   note: 'Expect to feel it a little the day after.'
                 },
                 {
                   icon: 'trending-up',
-                  title: 'Week three: the plan gets a little harder',
+                  when: 'Week three',
+                  title: 'The plan gets a little harder',
                   description: 'If the movements feel steady, we add a little weight or a few more repetitions. If they do not, we stay where we are.',
                   note: 'Tell me what has been easy and what has not.'
                 },
                 {
                   icon: 'notebook-pen',
-                  title: 'Week four: we look back together',
+                  when: 'Week four',
+                  title: 'We look back together',
                   description: 'We go through my notes and yours, decide what is working, and plan the next four weeks, or change format if another would suit you better.',
                   note: 'You can pause or stop at any review.'
                 }
@@ -697,7 +710,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               actionLabel: '',
               actionLink: NO_LINK
             },
-            { variant: { tone: 'muted', layout: 'split' } }
+            { variant: { tone: 'muted' } }
           ),
           b.place(
             'layout.section',
