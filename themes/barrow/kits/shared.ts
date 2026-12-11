@@ -78,8 +78,8 @@ export function deliveryPage(b: ContentBuilder, what: { intro: string; items: Ar
       eyebrow: '',
       heading: 'How delivery and returns work',
       body: [
-        'Delivery options, prices and times for your address are shown at checkout, before you pay, so the cost and the time you see there are the ones that apply to your order.',
-        '**Returns** are handled by email: tell us the order and what you would like to send back, and we will reply with what to do next. Our returns policy, shown at checkout and on your order confirmation, says how long you have.'
+        'Delivery options and prices for your address are shown at checkout, before you pay, so the cost you see there is the one that applies to your order.',
+        '**Returns** are handled by email: tell us the order and what you would like to send back, and we will reply with what to do next. Our returns policy, shown at checkout, says how long you have.'
       ]
     }),
     b.place('faq.list', { eyebrow: '', heading: 'Delivery, returns and orders', lead: '', items: what.items.map((i) => ({ question: i.question, answer: para(i.answer) })) }, muted)
@@ -146,7 +146,7 @@ export function productBody(
 ): string[] {
   const facts = b.place('block.facts', { heading: 'Details', headingLevel: 'h2', items: what.facts.map((f) => ({ ...f, link: f.link ?? NO_LINK })) });
   const notes = [
-    { id: 'note-delivery', title: 'Delivery', body: 'You choose how your order is delivered at checkout, where the options, cost and expected time for your address are shown before you pay.', linkLabel: '', link: NO_LINK },
+    { id: 'note-delivery', title: 'Delivery', body: 'You choose how your order is delivered at checkout, where the options and their cost for your address are shown before you pay.', linkLabel: '', link: NO_LINK },
     { id: 'note-returns', title: 'Returns', body: 'Email us with your order number and what you would like to send back, and we will reply with how to return it. Our returns policy, shown at checkout, says how long you have.', linkLabel: 'Delivery and returns', link: pageLink('delivery-and-returns') },
     ...(what.care ? [{ id: 'note-care', title: what.careTitle ?? 'Care', body: what.care, linkLabel: '', link: NO_LINK }] : [])
   ];

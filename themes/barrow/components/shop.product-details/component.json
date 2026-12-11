@@ -260,7 +260,7 @@
 				{
 					"id": "note-delivery",
 					"title": "Delivery",
-					"body": "You choose how your order is delivered at checkout, where the options, cost and expected time for your address are shown before you pay."
+					"body": "You choose how your order is delivered at checkout, where the options and their cost for your address are shown before you pay."
 				},
 				{
 					"id": "note-returns",

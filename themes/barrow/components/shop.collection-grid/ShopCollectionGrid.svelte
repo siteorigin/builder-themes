@@ -41,8 +41,8 @@
 	// When some routes have a picture, one without keeps their measure with a quiet square holding its initial.
 	const pictured = $derived(collections_.some((item) => picture(item.image, '64px')));
 	// The collection this page shows: the storefront's /collections/[handle] template names it in its parameters, a
-	// collection's own page in its address.
-	const here = $derived(page.params?.handle ?? /\/collections\/([^/[\]]+)\/?$/.exec(page.route?.id ?? '')?.[1]);
+	// collection's own page in its address. A product's handle (/products/[handle]) names no collection.
+	const here = $derived(/\/collections\/\[handle\]/.test(page.route?.id ?? '') ? page.params?.handle : /\/collections\/([^/[\]]+)\/?$/.exec(page.route?.id ?? '')?.[1]);
 </script>
 
 <!-- With no store connected and no samples to show (a published site before its store is connected), the section

@@ -66,10 +66,15 @@
 		}
 		const first = Object.values(value)[0];
 		if (typeof first === 'string' || typeof first === 'number') return String(first);
-		const inner = first && typeof first === 'object' ? Object.values(first).find((v) => typeof v === 'string' || typeof v === 'number') : undefined;
+		if (!first || typeof first !== 'object') return input;
+		// An option or a metafield the store no longer offers: its name and value both, so two of them are told apart.
+		const label = first.name ?? first.key;
+		if (label && (typeof first.value === 'string' || typeof first.value === 'number')) return `${label}: ${first.value}`;
+		const inner = Object.values(first).find((v) => typeof v === 'string' || typeof v === 'number');
 		return inner === undefined ? input : String(inner);
 	}
-	const applied = $derived(showFilters ? (grid?.view.filters ?? []).map((input) => ({ input, name: nameOf(input) })) : []);
+	// Every filter in force can be taken off, even with the filter controls hidden: a filtered address still narrows the list.
+	const applied = $derived((grid?.view.filters ?? []).map((input) => ({ input, name: nameOf(input) })));
 	/** Nothing matches: the grid's own message offers Clear all beside it, so this row doesn't repeat it. */
 	const nothing = $derived(grid?.status === 'ready' && !grid.unreached && grid.products.length === 0);
 
@@ -136,7 +141,7 @@
 			{#if showFilters && many}
 				<button type="button" class={['collection-filters__toggle', so_o?.toggle]} aria-expanded={open} aria-controls="{uid}-panel" onclick={() => (open = !open)}>
 					<svg class="collection-filters__toggle-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 4.5h12M4.5 8h7M6.5 11.5h3" /></svg>
-					<span>{toggleLabel}</span>{#if applied.length}<span class="collection-filters__toggle-count">{applied.length}</span>{/if}
+					<span>{toggleLabel || 'Filters'}</span>{#if applied.length}<span class="collection-filters__toggle-count">{applied.length}</span>{/if}
 				</button>
 			{/if}
 			{#if showFilters}<div class="collection-filters__panel" id="{uid}-panel"><ShopFilters showSort={false} rootClass={['collection-filters__controls', so_o?.filters]} groupClass={so_o?.group} legendClass={so_o?.legend} optionClass={so_o?.option} clearClass="collection-filters__runtime-clear" /></div>{/if}

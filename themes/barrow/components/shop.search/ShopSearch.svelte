@@ -57,7 +57,7 @@
 	const outcome = $derived(short ? text().searchShort : !settled ? '' : total === 0 ? emptyMessage || text().browseNone : total === 1 ? text().browseOne : fill(text().browseMany, { count: counted }));
 
 	// Back from a product brings the search back, with what it found.
-	onMount(() => rememberSearch(input, search.history));
+	onMount(() => (input ? rememberSearch(input, search.history) : undefined));
 
 	function submit(event) {
 		event.preventDefault();
@@ -68,6 +68,7 @@
 		// Escape while an input method is composing belongs to the input method.
 		if (event.isComposing || event.key !== 'Escape' || !search.typed) return;
 		event.preventDefault();
+		short = false;
 		search.clear();
 	}
 </script>

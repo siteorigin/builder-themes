@@ -42,7 +42,7 @@
 		buyLink = undefined,
 		soldOutLabel = '',
 		notes = [
-			{ id: 'note-delivery', title: 'Delivery', body: 'You choose how your order is delivered at checkout, where the options, cost and expected time for your address are shown before you pay.' },
+			{ id: 'note-delivery', title: 'Delivery', body: 'You choose how your order is delivered at checkout, where the options and their cost for your address are shown before you pay.' },
 			{ id: 'note-returns', title: 'Returns', body: 'Email us with your order number to start a return. Our returns policy, shown at checkout, says how long you have.' }
 		],
 		emptyMessage = '',
@@ -65,8 +65,9 @@
 
 	const shop = productDetails(() => ({ product }));
 	const steps = $derived((Array.isArray(trail) ? trail : []).filter((step) => has(step?.label)));
-	// The way on when the chosen option cannot be bought: the last step of the trail, the product's own category.
-	const way = $derived([...steps].reverse().find((step) => has(step.link)));
+	// The way on when the chosen option cannot be bought: the last step of the trail, the product's own category, and
+	// only while it links somewhere (an earlier step would lead somewhere the label doesn't name).
+	const way = $derived(has(steps.at(-1)?.link) ? steps.at(-1) : undefined);
 	const soldOut = $derived(shop.state === 'sold-out');
 	const built = $derived(variant_content !== 'blocks');
 </script>
@@ -490,13 +491,14 @@
 		color: inherit;
 	}
 
-	/* With no picture the gallery steps aside: no empty frame, and the name and the details take one reading column. */
-	:where(.product-details__columns:has(.product-details__column--gallery :global(div.shop-gallery__image))) > .product-details__column--gallery {
+	/* With no picture the built-in gallery steps aside: no empty frame, and the name and the details take one reading
+	   column. Only the built-in one: the author's own gallery column may hold more than a gallery. */
+	:where(.product-details__columns:has(.product-details__column--gallery > :global(.shop-gallery > .shop-gallery__frame > div.shop-gallery__image))) > .product-details__column--gallery {
 		display: none;
 	}
 	@media (min-width: 768px) {
-		:where(.product-details--layout-split .product-details__columns:has(.product-details__column--gallery :global(div.shop-gallery__image))) > .product-details__head,
-		:where(.product-details--layout-split .product-details__columns:has(.product-details__column--gallery :global(div.shop-gallery__image))) > .product-details__column--details {
+		:where(.product-details--layout-split .product-details__columns:has(.product-details__column--gallery > :global(.shop-gallery > .shop-gallery__frame > div.shop-gallery__image))) > .product-details__head,
+		:where(.product-details--layout-split .product-details__columns:has(.product-details__column--gallery > :global(.shop-gallery > .shop-gallery__frame > div.shop-gallery__image))) > .product-details__column--details {
 			grid-column: 1 / -1;
 			max-width: 40rem;
 			padding-inline-start: 0;

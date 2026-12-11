@@ -68,10 +68,10 @@ export const BARROW_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'shop-product', name: 'Shop: product', description: 'A product page: gallery, price, options and purchase with the delivery line under it, the facts, delivery and returns as rows that open, and the categories to keep browsing. Place it at /products/<handle>/ to show that product.', category: 'other', tags: ['product', 'details', 'purchase', 'buy'] }, (b) => {
     const facts = b.place('block.facts', { heading: 'Details', headingLevel: 'h2' });
     return [
-      b.place('shop.product-details', { trail: [{ id: 'step-shop', label: 'Shop', link: pageLink('shop') }], buyLinkLabel: 'Delivery and returns', buyLink: pageLink('delivery'), soldOutLabel: 'Browse the shop',
+      b.place('shop.product-details', { trail: [{ id: 'step-shop', label: 'Shop', link: pageLink('shop') }], buyLinkLabel: 'Delivery and returns', buyLink: pageLink('delivery-and-returns'), soldOutLabel: 'Browse the shop',
         notes: [
-          { id: 'note-delivery', title: 'Delivery', body: 'You choose how your order is delivered at checkout, where the options, cost and expected time for your address are shown before you pay.', linkLabel: '', link: { type: 'none', target: '' } },
-          { id: 'note-returns', title: 'Returns', body: 'Email us with your order number to start a return. Our returns policy, shown at checkout, says how long you have.', linkLabel: 'Delivery and returns', link: pageLink('delivery') }
+          { id: 'note-delivery', title: 'Delivery', body: 'You choose how your order is delivered at checkout, where the options and their cost for your address are shown before you pay.', linkLabel: '', link: { type: 'none', target: '' } },
+          { id: 'note-returns', title: 'Returns', body: 'Email us with your order number to start a return. Our returns policy, shown at checkout, says how long you have.', linkLabel: 'Delivery and returns', link: pageLink('delivery-and-returns') }
         ] }, { slots: { details: [facts] } }),
       b.place('shop.collection-grid', { heading: 'Keep browsing', lead: '' })
     ];
@@ -85,7 +85,7 @@ export const BARROW_LAYOUTS: PageLayout[] = [
       eyebrow: '',
       heading: 'How it works',
       body: [
-        'Delivery options, prices and times for your address are shown at checkout, before you pay, so the cost and the time you see there are the ones that apply to your order.',
+        'Delivery options and prices for your address are shown at checkout, before you pay, so the cost you see there is the one that applies to your order.',
         'To send something back, email us with your order number. Our returns policy, shown at checkout, says how long you have.'
       ]
     }),

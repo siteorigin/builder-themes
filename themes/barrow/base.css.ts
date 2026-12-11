@@ -269,6 +269,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-filter__pill[aria-pressed='true'] {
   border-color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-surface-ink, var(--so-color-brand)); color: var(--so-surface-ink-text, var(--so-color-on-brand));
 }
+/* Forced colours flatten the fill, so the chosen pill keeps a heavier edge there. */
+@media (forced-colors: active) { .so-filter__pill[aria-pressed='true'] { border: 3px solid SelectedItem; font-weight: 600; } }
 
 .so-btn {
   /* None of a secondary button's heavier edge to give, unless it is one: never inherited from a button around it. */
@@ -489,21 +491,22 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 @media (hover: hover) { .shop-card__link.shop-card__link.shop-card__link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } }
 .shop-card__link.shop-card__link.shop-card__link:focus-visible { outline: none; }
 .shop-card:has(.shop-card__link:focus-visible) .shop-card__image { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
-.shop-card__vendor.shop-card__vendor.shop-card__vendor { color: var(--so-color-muted); font-size: var(--so-text-small-size); }
-.shop-card__status.shop-card__status.shop-card__status { color: var(--so-color-muted); font-size: var(--so-text-small-size); }
+.shop-card__vendor.shop-card__vendor.shop-card__vendor { color: var(--so-surface-ink-secondary, var(--so-color-muted)); font-size: var(--so-text-small-size); }
+.shop-card__status.shop-card__status.shop-card__status { color: var(--so-surface-ink-secondary, var(--so-color-muted)); font-size: var(--so-text-small-size); }
 /* A card's price a step above its name, in the theme's price style. */
 .shop-card .shop-price { font-family: var(--so-text-price-family, inherit); font-size: var(--so-text-price-size, var(--so-text-body-size)); line-height: var(--so-text-price-line-height, 1.3); font-weight: var(--so-text-price-weight, 600); letter-spacing: var(--so-text-price-tracking, normal); }
 /* Prices line up figure under figure wherever they are drawn: in a grid, on a product page, in the cart. */
 .shop-price.shop-price.shop-price { font-variant-numeric: tabular-nums; }
 .shop-card .shop-price__now { font-weight: 600; }
-.shop-price__was.shop-price__was.shop-price__was { color: var(--so-color-muted); font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px; }
+.shop-price__was.shop-price__was.shop-price__was { color: var(--so-surface-ink-secondary, var(--so-color-muted)); font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px; }
 .shop-card__badge.shop-card__badge.shop-card__badge {
   inset-block-start: var(--so-space-xs); inset-inline-start: var(--so-space-xs); padding: 0.2em 0.55em; border: 1px solid var(--so-color-border);
   border-radius: var(--so-radius-sm); background: var(--so-color-text); color: var(--so-color-background); border-color: var(--so-color-text);
   font-size: var(--so-text-eyebrow-size); font-weight: 500; letter-spacing: 0.02em; line-height: 1.3;
 }
 .shop-card__add.shop-card__add.shop-card__add { position: relative; z-index: 1; width: 100%; min-height: 44px; }
-.shop-card__add.shop-card__add.shop-card__add.so-btn--secondary { border-color: var(--so-color-text); color: var(--so-color-text); }
+/* On a dark or brand section the colours drawn on it apply, as for every secondary button. */
+.shop-card__add.shop-card__add.shop-card__add.so-btn--secondary { border-color: var(--so-surface-ink-secondary-edge, var(--so-color-text)); color: var(--so-surface-ink-secondary, var(--so-color-text)); }
 
 /* Options: exposed buttons, never hidden in a dropdown. The chosen one is filled and heavier, so it never relies on colour. */
 .shop-options__legend.shop-options__legend.shop-options__legend { font-size: var(--so-text-small-size); font-weight: 600; }
@@ -553,7 +556,8 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
    just outside it, inside the rail's padding. */
 @media (forced-colors: active) {
   .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true'] { outline: none; border: 3px solid SelectedItem; }
-  .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail:focus-visible { outline: 2px solid Highlight; outline-offset: 1px; }
+  .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail:focus-visible,
+  .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true']:focus-visible { outline: 2px solid Highlight; outline-offset: 1px; }
 }
 /* An option's focus ring is drawn in the section's ink, so it shows on a dark product page as on a light one. */
 .shop-options__value.shop-options__value.shop-options__value:has(input:focus-visible) { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
@@ -617,7 +621,7 @@ const CART_SKIN = `.so-cart-page {
 .so-cart__notice { border-radius: var(--so-radius-sm); border-inline-start-width: 2px; font-size: var(--so-text-small-size); }
 .so-cart__retry {
   align-self: start; min-height: 44px; padding-inline: var(--so-space-md); border: var(--so-space-button-secondary-edge, 1px) solid var(--so-color-button-secondary-edge, var(--so-color-text)); border-radius: var(--so-radius-button, var(--so-radius-sm));
-  background: var(--so-color-button-secondary, transparent); color: inherit; font: inherit; font-size: var(--so-text-small-size); font-weight: 600; cursor: pointer;
+  background: transparent; color: var(--so-surface-ink-secondary, var(--so-color-button-secondary, currentColor)); font: inherit; font-size: var(--so-text-small-size); font-weight: 600; cursor: pointer;
 }
 .so-cart__retry:focus-visible { outline: 2px solid var(--so-color-focus); outline-offset: 2px; }
 .so-cart__code { padding-block: 0; border-radius: var(--so-radius-sm); border: 1px solid var(--so-color-border); background: var(--so-color-surface-alt); font-size: var(--so-text-small-size); font-weight: 500; }
@@ -631,8 +635,8 @@ const CART_SKIN = `.so-cart-page {
 /**
  * The archive page of a collection of guides or stories, which the Builder draws with its own scoped rules (two to four
  * classes, so these name theirs more often): Barrow's flat index, as on its home pages. The cards after the lead have
- * no box; they take as many columns as there are of them, up to three, and one alone lies beside its picture like the
- * lead. Every picture stands whole in its frame on the quiet product ground, so a portrait product shot is never cut.
+ * no box; they take as many columns as there are of them, up to three, and one alone lies beside its picture (when it
+ * has one) like the lead. Every picture stands whole in its frame on the quiet product ground, so a portrait product shot is never cut.
  */
 const ARCHIVE_SKIN = `.so-archive__grid.so-archive__grid .so-archive__card.so-archive__card.so-archive__card { padding: 0; border: 0; border-radius: 0; }
 .so-archive__card .so-archive__image.so-archive__image.so-archive__image { object-fit: contain; background: var(--so-color-surface-alt); border-radius: var(--so-radius-sm); }
@@ -641,7 +645,7 @@ const ARCHIVE_SKIN = `.so-archive__grid.so-archive__grid .so-archive__card.so-ar
 }
 @media (min-width: 768px) {
   .so-archive__grid.so-archive__grid.so-archive__grid:has(> li:only-child) { grid-template-columns: minmax(0, 1fr); }
-  .so-archive__grid.so-archive__grid > li:only-child > .so-archive__card.so-archive__card.so-archive__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--so-space-xl); }
+  .so-archive__grid.so-archive__grid > li:only-child > .so-archive__card.so-archive__card.so-archive__card:has(.so-archive__image) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--so-space-xl); }
 }
 `;
 

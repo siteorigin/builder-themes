@@ -5,14 +5,17 @@
  * its own storefront pages, so they take those pages' place until a store is connected):
  *   /                              Home: opening, categories, new arrivals, the material, size and care, newsletter
  *   /shop/                         Shop: every category, then the filtered catalogue (the storefront's shop page)
- *   /collections/workwear/         Collection: the sample category page (other handles come from the store's template)
+ *   /collections/workwear/         Collections: the three sample categories (Workwear, Knitwear, Accessories); other
+ *   /collections/knitwear/         handles come from the store's template
+ *   /collections/accessories/
  *   /products/field-overshirt/     Product: the sample product page (other handles come from the store's template)
  *   /about/                        The label: how the clothes are made and what they are made of
  *   /size-and-care/                Size and care: the size chart, then how to look after each fibre
  *   /delivery-and-returns/         Delivery and returns: how it works; the store's own policy supplies the figures
  *   /contact/                      Contact
- * The cart (/cart/) and search (/search/) are the Builder's storefront pages: a link to them needs a connected store, so
- * the kit leaves them out until the merchant connects one.
+ *   /search/                       Search: the product search, at the storefront's own address for it
+ * The cart (/cart/) is the Builder's storefront page: a link to it needs a connected store, so the kit leaves it out
+ * until the merchant connects one.
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
@@ -191,7 +194,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
             { question: 'Where do you deliver?', answer: 'Every place we deliver to is listed at checkout: enter your address there to see the options and what they cost.' },
             { question: 'How do I track my order?', answer: 'When an order ships, the store sends a confirmation email with the carrier’s tracking link.' },
             { question: 'How do I return something?', answer: 'Email us with your order number and what you would like to send back, and we will reply with what to do next.' },
-            { question: 'Who pays for returns?', answer: 'Our returns policy says, and it is shown at checkout and on your order confirmation. If you are unsure, ask us before you send anything.' }
+            { question: 'Who pays for returns?', answer: 'Our returns policy says, and it is shown at checkout. If you are unsure, ask us before you send anything.' }
           ]
         })
       ),

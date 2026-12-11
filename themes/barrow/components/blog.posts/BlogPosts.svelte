@@ -66,7 +66,7 @@
 </script>
 
 <section
-	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, so_o?.root, className]}
+	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, imageShape === 'auto' && 'posts--shape-auto', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -437,8 +437,11 @@
 			width: 5.5rem;
 		}
 		:where(.posts--layout-grid .posts__card) :global(.posts__image) {
-			aspect-ratio: 1 / 1;
 			border-radius: var(--so-radius-sm);
+		}
+		/* The compact list's thumbnails are square unless the author chose a shape. */
+		:where(.posts--layout-grid.posts--shape-auto .posts__card) :global(.posts__image) {
+			aspect-ratio: 1 / 1;
 		}
 		:where(.posts--layout-grid) .posts__body {
 			flex: 1 1 auto;

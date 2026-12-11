@@ -210,7 +210,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           items: [
             { question: 'How do larger pieces arrive?', answer: 'Larger pieces have their own delivery options, including any room-of-choice or assembly service we offer, shown at checkout with their cost once you enter your address.' },
             { question: 'Can I return furniture?', answer: 'Yes: email us with your order number. Our returns policy, shown at checkout, gives the window and any conditions for furniture.' },
-            { question: 'What if something arrives damaged?', answer: 'Photograph the packaging and the damage and email us the same day, and we will reply with what to do next.' }
+            { question: 'What if something arrives damaged?', answer: 'Photograph the packaging and the damage and email us, and we will reply with what to do next.' }
           ]
         })
       ),

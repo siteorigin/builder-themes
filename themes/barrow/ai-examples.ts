@@ -68,17 +68,10 @@ export const BARROW_EXAMPLES: AiExample[] = [
     }
   },
   {
-    id: 'product-facts',
-    componentId: 'block.facts',
-    keywords: ['facts', 'specifications', 'dimensions', 'materials', 'ingredients', 'origin', 'details', 'size'],
-    description: 'The facts a buyer needs, each on its own row: dimensions and material for homeware, ingredients and size for skin care, origin and roast for coffee',
-    props: { heading: 'Details', items: [{ label: 'Material', value: 'Solid oak, oiled', link: { type: 'none', target: '' } }, { label: 'Dimensions', value: '120 cm wide, 60 cm deep, 40 cm high', link: { type: 'none', target: '' } }, { label: 'Care', value: 'Wipe with a damp cloth; re-oil once a year', link: { type: 'none', target: '' } }] }
-  },
-  {
     id: 'delivery-returns-faq',
     componentId: 'faq.list',
     keywords: ['delivery', 'shipping', 'returns', 'refunds', 'faq', 'help', 'policy'],
-    description: 'Questions about delivery and returns, answered from the store’s settings, with no figures invented',
+    description: 'Questions about delivery and returns, answered with what checkout shows, with no figures invented',
     props: {
       eyebrow: 'Help',
       heading: 'Delivery and returns',
@@ -106,16 +99,9 @@ export const BARROW_EXAMPLES: AiExample[] = [
     id: 'story-media',
     componentId: 'content.media',
     keywords: ['about', 'story', 'brand', 'materials', 'craft', 'process', 'picture', 'image'],
-    description: 'A short brand or material story beside a picture, ending at the products',
+    description: 'A short brand or material story beside a picture, ending at the products; the body says what it is made of, where and how, in plain words',
     variant: 'media-end',
-    props: { eyebrow: 'The materials', heading: 'Made from what lasts', body: ['Say what it is made of, where, and how, in plain words you can stand behind.'], points: [{ text: 'Where it is made' }, { text: 'What it is made of' }], image: NO_IMAGE, actionLabel: 'See the shop', actionLink: '/shop/', linkLabel: '' }
-  },
-  {
-    id: 'signup-newsletter',
-    componentId: 'block.signup',
-    keywords: ['newsletter', 'signup', 'subscribe', 'email', 'updates', 'list'],
-    description: 'A newsletter sign-up, not connected to a form service until the author connects it',
-    props: { eyebrow: '', heading: 'New products, by email', lead: 'A short note when something new arrives.', endpoint: '', accessKey: '', submitLabel: 'Subscribe' }
+    props: { eyebrow: 'The materials', heading: 'Made from what lasts', body: ['Cotton and linen, chosen to wear well and wash well.'], points: [{ text: 'Where it is made' }, { text: 'What it is made of' }], image: NO_IMAGE, actionLabel: 'See the shop', actionLink: '/shop/', linkLabel: '' }
   },
   {
     id: 'cta-contact-shop',

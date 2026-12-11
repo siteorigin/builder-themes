@@ -189,7 +189,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         deliveryPage(b, {
           intro: 'How orders arrive, and what to do if something is not right.',
           items: [
-            { question: 'How is my order delivered?', answer: 'Choose a delivery option at checkout, where the cost and expected time for your address are shown.' },
+            { question: 'How is my order delivered?', answer: 'Choose a delivery option at checkout, where the cost for your address is shown.' },
             { question: 'Can I return a product I have opened?', answer: 'Our returns policy, shown at checkout, says whether opened skin care can come back. If something does not suit you, email us and we will help.' },
             { question: 'What if something arrives damaged?', answer: 'Email us a photograph and your order number and we will reply with what to do next.' }
           ]

@@ -178,7 +178,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
         deliveryPage(b, {
           intro: 'How coffee arrives, and what to do if it is not right.',
           items: [
-            { question: 'How is coffee delivered?', answer: 'Choose a delivery option at checkout, where the cost and expected time for your address are shown. The roast date is printed on each bag.' },
+            { question: 'How is coffee delivered?', answer: 'Choose a delivery option at checkout, where the cost for your address is shown. The roast date is printed on each bag.' },
             { question: 'Can I return coffee?', answer: 'Coffee is food, so our returns policy, shown at checkout, says what we can take back. If something is wrong with your order, email us and we will reply with what to do.' },
             { question: 'What if my bag arrives damaged?', answer: 'Email us a photograph and your order number, and we will reply with what to do next.' }
           ]
