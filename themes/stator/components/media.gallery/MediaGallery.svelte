@@ -37,7 +37,7 @@
 	const uid = $props.id();
 	const settle = $derived(imageEntrance === 'settle');
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const shown = $derived(so_editing ? (images ?? []) : (images ?? []).filter((item) => has(item.image)));
+	const anyShown = $derived(!!so_editing || (images ?? []).some((item) => has(item.image)));
 </script>
 
 <section
@@ -54,9 +54,10 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(shown)}
+		{#if has(images) && anyShown}
 			<ul class={['gallery__grid', so_o?.grid]}>
-				{#each shown as item (item.id)}
+				{#each images as item (item.id)}
+					{#if so_editing || has(item.image)}
 					<li class="gallery__item">
 						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
@@ -71,6 +72,7 @@
 							</figure>
 						</SoAction>
 					</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}

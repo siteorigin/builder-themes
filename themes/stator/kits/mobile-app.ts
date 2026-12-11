@@ -73,7 +73,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
           eyebrow: 'Offline maps',
           heading: 'Save the area, then leave the signal behind',
           body: ['Choose an area before you set out and {siteName} saves its map to your phone.'],
-          points: [{ text: 'Saves over Wi-Fi only, if you choose' }, { text: 'Notes and photos work without a signal' }, { text: 'Shared walks update the next time you are online' }],
+          points: [{ text: 'Saves over Wi-Fi only, if you choose' }, { text: 'Notes and photos work without a signal' }, { text: 'Share a walk once you are back online' }],
           image: sampleImage('trailnote-offline'),
           actionLabel: '',
           actionLink: NO_LINK,
@@ -160,7 +160,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
             { question: 'Which phones does it run on?', answer: paragraphs('iPhones with iOS 16 or newer and Android phones with Android 10 or newer.') },
             { question: 'Is there a version for my computer?', answer: paragraphs('No. It is a phone app. You can export a walk as a PDF to read on a computer.') },
             { question: 'What does it cost?', answer: paragraphs('It is free to download and use, with no purchases inside the app and no adverts. These are sample terms: replace them with your own.') },
-            { question: 'What does it do with my location?', answer: paragraphs('Only while the map is open or a walk is recording, and only if you allow it. Your locations stay on your phone unless you share a walk. These are sample terms: replace them with your own.') },
+            { question: 'What does it do with my location?', answer: paragraphs('Only while the map is open or a walk is recording, and only if you allow it. Your walks are kept on your phone, and in its backup if you have backups on; they go nowhere else unless you share one. These are sample terms: replace them with your own.') },
             { question: 'Can I export my notes?', answer: paragraphs('Yes. Export a walk with its notes as a PDF or a route file.') }
           ],
           structuredData: true

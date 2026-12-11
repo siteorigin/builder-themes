@@ -53,9 +53,9 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
   {
     id: 'developer-tool',
     name: 'Developer tool',
-    description: 'For a command line tool, library or open-source project: leads with a copyable install command beside its terminal output, then features with real output, a getting started guide, documentation guides, a changelog, a community page and contact.',
+    description: 'For a command line tool, library or open-source project: leads with a copyable install command beside its terminal output, then features with their output as selectable text, a getting started guide, documentation guides, a changelog, a community page and contact.',
     siteTypes: ['product', 'community', 'other'],
-    tags: ['developer tool', 'cli', 'open source', 'library', 'documentation', 'changelog', 'terminal', 'npm', 'github'],
+    tags: ['developer tool', 'cli', 'open source', 'library', 'documentation', 'changelog', 'terminal', 'npm', 'git'],
     siteDescription: DESCRIPTION,
     variation: 'neutral',
     pages: [

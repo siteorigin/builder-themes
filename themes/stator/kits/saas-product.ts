@@ -202,7 +202,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
             { question: 'Can I import from a spreadsheet?', answer: paragraphs('Yes. Import a CSV file with a title, an owner, a due date and a status for each task.') },
             { question: 'Can people outside the team see a project?', answer: paragraphs('On the Team and Business plans, you can invite guests to a project. They see only what you share with them.') },
             { question: 'Where is my data kept?', answer: paragraphs('In data centres in the EU. Export any project as a CSV file at any time; deleting your workspace deletes its data within 30 days. These are sample terms: replace them with your own.') },
-            { question: 'How do I reach support?', answer: linked('Write to us from the ', { text: 'contact page', link: pageLink('contact') }, '. Business plan members get a priority queue.') }
+            { question: 'How do I reach support?', answer: linked('Starter has the help centre, Team has email support and Business has priority email. Write to us from the ', { text: 'contact page', link: pageLink('contact') }, '.') }
           ],
           structuredData: true
         }),
