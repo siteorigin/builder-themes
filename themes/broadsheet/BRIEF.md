@@ -260,6 +260,8 @@ Bar: 8
 | Owner review step 6 | the map applied to every component, kit, layout and pattern; D18 (the site grid) and the 20/18 px body added to the map after A2's approval, not yet before the author at a gate; measured at 360/768/1280 (`REVIEW.md`, Step 6); review landed on its third pass; re-scored with round 5 below | 2026-12-08 | 7c9799a to 90ba72f |
 | Gate B: showcase and kits | Change, round 5 (`REVIEW.md`): nine questions, reopening A1 (D13) and A2 (D1, D2, D3, D7, D8, D13; new roles for an opening's parts, a form label, the footer's type); next: synthesis, apply, design-loop re-score, back to Gate B | 2026-12-08 | a5ba5b8 shown; intake fa98617 |
 | Round 5 applied and re-scored | decisions from the pool (0c41ab4); design-loop re-score of the whole theme, 8.6 → 8.8 at the bar of 8 (Theme review, below), reopening D3 (44 px footer rows for touch); next: back to Gate B | 2026-12-09 | 0c41ab4; re-score in the next commit |
+| Gate B, round 6 | the author through every showcase page, each part benchmarked and approved before it was built (`REVIEW.md` D21 to D61; Round 6); then the whole-theme re-score at 86467bc (with the other author's commits 798d007 to 86467bc), 8.6 → 8.8, its fixes chosen by the author (D62) | 2026-12-09 to 2026-12-11 | 0c41ab4 to ee572fe |
+| Gate B: showcase and kits | **approved** (D50 to D60 reopened A1's family moves; shown in each page's decision as it was made) | 2026-12-11 | ee572fe |
 | Handover | pending | | |
 
 | Family | Status | Score | Rounds | Send-backs | Distinctness | Commit | Notes |
@@ -287,6 +289,24 @@ Bar: 8
 | block | done | 8.4 | 15 in two halves (callout, stat, feature, facts, testimonial, download: 7.4, 7.8, 8.1, 8.3, 8.4; audio, video, map, embed, table, signup: 6.2, 6.6, 7.0, 7.3, 7.6, 7.8, 8.0, 8.1, 8.3, 8.4) | 4 (facts: kicker rail; testimonial: signature rail; audio: listening sidebar; signup: one reading column; then distinct) | distinct (all twelve) | e37ea46, 9218433, b4dc224, 116c76c | Audio carries its own "Listen" translations (no visitor-text key); focus rings checked in source; example.com media not served in captures; long posterless video titles sit slightly off centre (CSS cannot shrink-wrap a wrapped title) |
 
 ### Theme review
+
+2026-12-11, after round 6, at the bar of 8: 8.6 (diagnosis at 86467bc, max effort; two gates in source: shelf targets,
+the current shelf by colour alone), 8.8 (confirming re-score at 6492998; two gates in source: the audio players' focus
+on dark, fixed in ee572fe and checked in source). Every kit page at the bar in both looks.
+
+```
+theme broadsheet                 8.6 → 8.8   (the author chose each fix: D62)
+├── kit review       home 9.3, about 9.0, issues 8.9, letters 9.0, search 8.8, subscribe 9.0 (late edition the same, home 9.2)
+├── kit newsletter   home 9.0, about 8.9, questions 8.9, search 8.8, sponsor 8.9 (late edition the same)
+├── kit institute    home 9.1, contact 8.9, data 9.2, people 8.9, search 8.8 (late edition within 0.1)
+├── showcase         home 9.2, shop 9.2, contact 9.1, blog 9.1, content 8.9, features 8.8, proof 8.7, pricing 8.6,
+│                    heroes 8.5, blocks 8.3, more 8.0; under the bar: media 7.8 (the carousel's first case has no
+│                    pictures; the author left it)
+├── foreign:foundation 8.5, thumbnails 7.6 (the Builder's Insert crop of the product card; blank source tiles)
+└── blog.posts 9.0, blog.featured 9.2
+```
+
+Before round 6:
 
 2026-12-09, after round 5, one outer pass at the bar of 8: 8.6 (diagnosis, max effort), 8.7 (re-score), 8.8 (final
 re-score, one touch-target gate in source), 8.8 (regression re-score, final; one more touch-target gate in source,
