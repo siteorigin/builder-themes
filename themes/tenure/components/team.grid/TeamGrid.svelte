@@ -289,7 +289,7 @@
 		font-size: var(--so-text-h3-size);
 		font-weight: var(--so-text-h3-weight);
 		line-height: 1;
-		letter-spacing: 0.02em;
+		letter-spacing: var(--so-text-h3-tracking);
 	}
 	.team__head {
 		grid-area: head;
@@ -387,7 +387,7 @@
 		font-size: var(--so-text-lead-size);
 		font-weight: var(--so-text-h3-weight);
 		line-height: 1;
-		letter-spacing: 0.02em;
+		letter-spacing: var(--so-text-h3-tracking);
 	}
 	.team__row-text {
 		display: grid;
