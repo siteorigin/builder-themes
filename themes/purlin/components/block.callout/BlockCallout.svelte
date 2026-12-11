@@ -69,7 +69,7 @@
 	}
 	/* Placed straight on a page, the note lines up with the page's container; inside a column it fills the column. */
 	.callout { margin-block: var(--so-space-xl); margin-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2)); }
-	.callout:where(.split__primary > *, .split__secondary > *, .section__container > *) { margin: 0; }
+	.callout:where(:global(.split__primary > *, .split__secondary > *, .section__container > *)) { margin: 0; }
 	.callout--tone-inverse { border-color: color-mix(in srgb, currentColor 24%, transparent); border-inline-start-color: var(--callout-edge); }
 	:where(.callout) :global(.callout__icon) { grid-column: 1; grid-row: 1 / span 2; width: 1.5rem; height: 1.5rem; margin-inline-end: var(--so-space-md); color: var(--so-color-brand); }
 	:where(.callout--tone-inverse) :global(.callout__icon), :where(.callout--tone-muted) :global(.callout__icon) { color: currentColor; }

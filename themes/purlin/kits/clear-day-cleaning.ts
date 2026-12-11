@@ -7,10 +7,10 @@
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 
-const PHONE = '(555) 010-0171';
-const PHONE_LINK = { type: 'tel', target: '+15550100171' };
+const PHONE = '(555) 010-0157';
+const PHONE_LINK = { type: 'tel', target: '+15550100157' };
 const EMAIL = 'hello@clearday.example';
-const HOURS = 'Mon-Sat 8:00-17:00';
+const HOURS = 'Mon to Sat, 8:00 to 17:00';
 const AREAS = ['Brightwater', 'Old Mill', 'Cranmore', 'Seaview'];
 const NO_LINK = { type: 'none', target: '' };
 
@@ -40,28 +40,18 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     tags: ['cleaning', 'house cleaning', 'office cleaning', 'domestic', 'commercial', 'local', 'service'],
     siteDescription: '{siteName} cleans homes and small workplaces in Brightwater, Old Mill, Cranmore and Seaview.',
+    variation: 'blue-service',
     pages: [
-      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: home and workplace cleaning in Brightwater, Old Mill, Cranmore and Seaview.' }, (b) => [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: home and workplace cleaning in Brightwater, Old Mill, Cranmore and Seaview.', inMenu: false }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Cleaning in Brightwater',
           heading: 'Home and workplace cleaning in Brightwater',
           lead: 'One-off, regular or deep cleans, with a written list of what each one covers.',
           primaryLabel: 'Get a cleaning quote',
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'See what is included',
-          secondaryLink: pageLink('service-options'),
+          secondaryLabel: '',
           image: sampleImage('clearday-hero')
         }),
-        FACTS(b),
-        b.place('features.grid', {
-          eyebrow: 'Choose your route',
-          heading: 'Cleaning for homes and workplaces',
-          lead: 'Tell us which you need and we will show you what a clean covers.',
-          items: [
-            { icon: 'house', title: 'Home cleaning', description: 'Houses and flats, cleaned room by room against a list you can read first.', linkLabel: 'See home cleaning', link: pageLink('home-cleaning') },
-            { icon: 'building', title: 'Commercial cleaning', description: 'Offices, shops and studios, cleaned outside your opening hours where you like.', linkLabel: 'See commercial cleaning', link: pageLink('commercial-cleaning') }
-          ]
-        }, { variant: { layout: 'two-columns' } }),
         b.place('content.media', {
           eyebrow: 'What is included',
           heading: 'A clean you can check',
@@ -73,6 +63,15 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           linkLabel: '',
           link: NO_LINK
         }, { variant: { tone: 'muted', layout: 'media-end' } }),
+        b.place('features.grid', {
+          eyebrow: 'Choose your route',
+          heading: 'Cleaning for homes and workplaces',
+          lead: 'Tell us which you need and we will show you what a clean covers.',
+          items: [
+            { icon: 'house', title: 'Home cleaning', description: 'Houses and flats, cleaned room by room against a list you can read first.', linkLabel: 'See home cleaning', link: pageLink('home-cleaning') },
+            { icon: 'building', title: 'Commercial cleaning', description: 'Offices, shops and studios, cleaned outside your opening hours where you like.', linkLabel: 'See commercial cleaning', link: pageLink('commercial-cleaning') }
+          ]
+        }, { variant: { layout: 'two-columns' } }),
         b.place('content.steps', {
           eyebrow: 'How it works',
           heading: 'From quote to clean',
@@ -82,39 +81,29 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
             { icon: 'calendar', title: 'We agree a day', description: 'You choose the day and time that suits you, and we confirm it.' },
             { icon: 'sparkles', title: 'We clean to the list', description: 'We work through the written list and tell you if anything needs more.' }
           ]
-        }),
-        b.place('content.media', {
-          eyebrow: 'Where we work',
-          heading: 'Four areas we cover',
-          body: ['We clean in these areas. If you are close by, ask.'],
-          points: points(...AREAS),
-          image: sampleImage('clearday-living'),
-          actionLabel: 'See the service areas',
-          actionLink: pageLink('service-areas'),
-          linkLabel: '',
-          link: NO_LINK
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { tone: 'inverse' } }),
+        FACTS(b),
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'Before you ask for a quote',
+          lead: '',
           items: [
             { question: 'Do I need to be home during a clean?', answer: 'No. Many customers are out. Tell us how to get in and where to leave things.' },
             { question: 'Do you bring your own supplies?', answer: 'Yes. If you want us to use a product of yours, say so in your request.' },
             { question: 'How is a quote worked out?', answer: 'From the property type, its size, how often you want a clean and the area. We ask if we need more.' },
-            { question: 'Can I change the list?', answer: 'Yes. Tell us what to add or leave out and we will quote for that.' },
             { question: 'What if something is missed?', answer: 'Tell us. We will come back and put it right.' },
-            { question: 'Do you clean after building work?', answer: 'Ask us. Say how big the job is and we will tell you if we can do it.' },
             { question: 'Can I change or stop a regular clean?', answer: 'Yes. Tell us before the next visit and we will adjust it.' }
           ]
         }),
         b.place('cta.banner', {
           eyebrow: 'Next step',
-          heading: 'Get a cleaning quote',
-          lead: 'Send the details of the property and we will quote for it.',
-          primaryLabel: 'Request a quote',
+          heading: 'Tell us about the property',
+          lead: 'Send the type, rough size and how often, and we will quote for it.',
+          primaryLabel: 'Get a cleaning quote',
           primaryLink: pageLink('contact'),
-          secondaryLabel: ''
-        }, { variant: { tone: 'inverse' } })
+          secondaryLabel: `Call ${PHONE}`,
+          secondaryLink: PHONE_LINK
+        }, { variant: { layout: 'start' } })
       ]),
 
       kitPage({ key: 'home-cleaning', title: 'Home cleaning', route: '/home-cleaning/', description: 'Regular, deep and move-out cleaning for houses and flats in Brightwater and nearby.' }, (b) => [
@@ -160,7 +149,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See the options',
           secondaryLink: pageLink('service-options')
-        }, { variant: { tone: 'inverse' } })
+        })
       ]),
 
       kitPage({ key: 'commercial-cleaning', title: 'Commercial cleaning', route: '/commercial-cleaning/', description: 'Office, shop and studio cleaning in Brightwater and nearby, on a schedule that suits the workplace.' }, (b) => [
@@ -202,7 +191,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           lead: 'Send the details and we will quote for it.',
           primaryLabel: 'Get a cleaning quote',
           primaryLink: pageLink('contact')
-        }, { variant: { tone: 'inverse' } })
+        })
       ]),
 
       kitPage({ key: 'service-options', title: 'Service options', route: '/service-options/', description: 'One-off, regular and deep cleaning options, how often each runs and what it includes.' }, (b) => [
@@ -241,8 +230,8 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           icon: 'info',
           heading: 'Prices come with the quote',
           text: 'We do not use a price calculator. Send the property details and we quote for that property.',
-          actionLabel: 'Get a cleaning quote',
-          actionLink: pageLink('contact')
+          actionLabel: '',
+          actionLink: NO_LINK
         }),
         b.place('cta.banner', {
           eyebrow: '',
@@ -250,7 +239,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           lead: 'Tell us which option you want, or ask us to suggest one.',
           primaryLabel: 'Get a cleaning quote',
           primaryLink: pageLink('contact')
-        }, { variant: { tone: 'inverse' } })
+        })
       ]),
 
       kitPage({ key: 'service-areas', title: 'Service areas', route: '/service-areas/', description: 'The four areas {siteName} cleans in: Brightwater, Old Mill, Cranmore and Seaview.' }, (b) => [
@@ -276,10 +265,10 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           lead: 'Say where you are in your request and we will confirm.',
           primaryLabel: 'Get a cleaning quote',
           primaryLink: pageLink('contact')
-        }, { variant: { tone: 'inverse' } })
+        })
       ]),
 
-      kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Request a cleaning quote from {siteName}: property, size, how often and where.' }, (b) => [
+      kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Request a cleaning quote from {siteName}: property, size, how often and where.', inMenu: false }, (b) => [
         b.place('intro.page', { eyebrow: 'Request a quote', heading: 'Get a cleaning quote', lead: 'Tell us about the property and how often you want it cleaned. We quote from that.' }),
         b.place('layout.split', {}, {
           slots: {
@@ -336,8 +325,9 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
         siteName: '{siteName}',
         ctaLabel: 'Get a cleaning quote',
         ctaLink: pageLink('contact'),
-        notice: 'Serving Brightwater, Old Mill, Cranmore and Seaview. Mon-Sat 8:00-17:00.',
-        noticeLabel: 'Call (555) 010-0171',
+        ctaStyle: 'home-secondary',
+        notice: `Brightwater and nearby · ${HOURS}`,
+        noticeLabel: `Call ${PHONE}`,
         noticeLink: PHONE_LINK
       })
     ],

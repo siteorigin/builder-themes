@@ -413,6 +413,9 @@
 				},
 				"media-start": {
 					"label": "Image first on wide screens"
+				},
+				"stacked": {
+					"label": "Wide photo under the heading"
 				}
 			}
 		}

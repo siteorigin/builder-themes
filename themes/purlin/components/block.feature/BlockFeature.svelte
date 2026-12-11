@@ -62,7 +62,7 @@
 	.feature { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-sm); min-width: 0; padding: var(--so-space-lg); border-radius: var(--so-radius-md); }
 	.feature--tone-default { border: 1px solid var(--so-color-border); }
 	.feature--tone-inverse { border: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
-	.feature__image { order: -2; display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--so-radius-sm); }
+	:where(.feature) :global(.feature__image) { order: -2; display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--so-radius-sm); }
 	:where(.feature) :global(.so-img--placeholder) { aspect-ratio: 3 / 2; border-radius: var(--so-radius-sm); }
 	:where(.feature) :global(.feature__icon) {
 		order: -2;

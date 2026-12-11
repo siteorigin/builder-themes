@@ -128,13 +128,15 @@
 		flex: none;
 		display: grid;
 		place-items: center;
-		width: 1.5rem;
-		height: 1.5rem;
-		margin-block-start: calc((1lh - 1.5rem) / 2);
-		border: 1px solid currentColor;
+		width: 1.375rem;
+		height: 1.375rem;
+		margin-block-start: calc((1lh - 1.375rem) / 2);
+		/* The tinted square every Purlin tick list uses (rich text's check lists too): a mark, not an empty box to tick. */
 		border-radius: var(--so-radius-sm);
+		background: color-mix(in srgb, var(--so-surface-ink, var(--so-color-brand)) 16%, transparent);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
+	@media (forced-colors: active) { .media__mark { border: 1px solid CanvasText; } }
 	:where(.media__mark) :global(.so-icon) { width: 0.95rem; height: 0.95rem; }
 	.media__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--so-space-sm) var(--so-space-md); margin-block-start: var(--so-space-xs); }
 	:where(.media__actions) :global(.media__link) { padding-block: var(--so-space-sm); padding-inline: 0; }

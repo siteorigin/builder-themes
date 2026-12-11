@@ -71,29 +71,33 @@
 		border-radius: 0;
 		border-inline: 0;
 	}
-	.facts:where(.split__primary > *, .split__secondary > *, .section__container > *) {
+	.facts:where(:global(.split__primary > *, .split__secondary > *, .section__container > *)) {
 		padding: var(--so-space-lg);
 		border-radius: var(--so-radius-md);
 		border-inline: 1px solid var(--so-color-border);
 	}
-	.facts--tone-muted:where(.split__primary > *, .split__secondary > *, .section__container > *), .facts--tone-inverse:where(.split__primary > *, .split__secondary > *, .section__container > *) { border-inline-color: transparent; }
+	.facts--tone-muted:where(:global(.split__primary > *, .split__secondary > *, .section__container > *)), .facts--tone-inverse:where(:global(.split__primary > *, .split__secondary > *, .section__container > *)) { border-inline-color: transparent; }
 	.facts--tone-inverse { --facts-rule: color-mix(in srgb, currentColor 24%, transparent); }
+	/* The heading is set as Purlin's eyebrow (an amber square, then small capitals), the one marker grammar the
+	 * theme uses for a label over content, so a facts strip under a hero does not read as a second kind of heading. */
 	.facts__heading {
 		display: flex;
-		align-items: baseline;
+		align-items: center;
 		gap: var(--so-space-xs);
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-h3-weight);
-		line-height: var(--so-text-h3-line-height);
-		letter-spacing: var(--so-text-h3-tracking);
-		text-wrap: balance;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	.facts__heading::before { content: ''; flex: none; width: 0.4em; height: 0.4em; background: var(--so-color-accent); }
+	:where(.facts--tone-inverse) .facts__heading { color: var(--so-color-accent); }
+	.facts__heading::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-color-accent); }
 	.facts__list { display: grid; margin: 0; min-width: 0; }
 	.facts__row {
 		display: grid;
-		grid-template-columns: minmax(5.5rem, 32%) minmax(0, 1fr);
+		grid-template-columns: minmax(5.5rem, 12rem) minmax(0, 1fr);
 		align-items: baseline;
 		gap: var(--so-space-2xs) var(--so-space-md);
 		padding-block: var(--so-space-sm);
@@ -121,7 +125,9 @@
 	:where(.facts--layout-grid) .facts__list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); column-gap: var(--so-space-lg); }
 	:where(.facts--layout-grid) .facts__row { grid-template-columns: minmax(0, 1fr); align-content: start; }
 	@media (max-width: 479.98px) {
-		.facts { padding: var(--so-space-md); }
+		/* A strip keeps the page's gutter; a boxed list tightens its own padding. */
+		.facts { padding-block: var(--so-space-lg); }
+		.facts:where(:global(.split__primary > *, .split__secondary > *, .section__container > *)) { padding: var(--so-space-md); }
 		.facts__row { grid-template-columns: minmax(0, 1fr); }
 	}
 </style>

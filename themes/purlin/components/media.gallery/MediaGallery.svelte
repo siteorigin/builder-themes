@@ -132,6 +132,11 @@
 	:where(.gallery__figure) :global(.gallery__image) { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--so-radius-sm); }
 	:where(.gallery__figure) :global(.so-img--placeholder) { min-height: 0; align-content: center; border-radius: var(--so-radius-sm); }
 	.gallery__caption { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--gallery-quiet); text-wrap: pretty; }
-	@media (min-width: 768px) { .gallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+	@media (min-width: 768px) {
+		.gallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		/* Two pictures (a before and an after) or four share the width in pairs rather than leaving a third column
+		   empty. */
+		.gallery__grid:where(:has(> :last-child:nth-child(2)), :has(> :last-child:nth-child(4))) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-md); }
+	}
 	@media (forced-colors: active) { .gallery__eyebrow::before { background: Highlight; } }
 </style>

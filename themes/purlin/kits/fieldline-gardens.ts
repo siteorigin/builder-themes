@@ -13,7 +13,7 @@ const NOTES = '@collection:seasonal-notes';
 const PHONE = '(555) 010-0163';
 const PHONE_LINK = { type: 'tel', target: '+15550100163' };
 const EMAIL = 'hello@fieldline.example';
-const HOURS = 'Mon-Fri 7:30-16:30';
+const HOURS = 'Mon to Fri, 7:30 to 16:30';
 const AREAS = ['Meadowvale', 'Corbin Heath', 'Alder Bank', 'Southfield'];
 const NO_LINK = { type: 'none', target: '' };
 
@@ -43,18 +43,18 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
     tags: ['landscaper', 'garden design', 'garden maintenance', 'lawns', 'patios', 'local', 'trade'],
     siteDescription: '{siteName} designs, builds and looks after gardens in Meadowvale, Corbin Heath, Alder Bank and Southfield.',
     pages: [
-      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: garden design, building and upkeep in Meadowvale, Corbin Heath, Alder Bank and Southfield.' }, (b) => [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: garden design, building and upkeep in Meadowvale, Corbin Heath, Alder Bank and Southfield.', inMenu: false }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Landscaping in Meadowvale',
           heading: 'Gardens built and kept in Meadowvale',
           lead: 'We design and build patios, walls, lawns and planting, then look after them through the year.',
           primaryLabel: 'Request a site visit',
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'See our projects',
-          secondaryLink: collectionLink('projects'),
+          secondaryLabel: 'Garden maintenance',
+          secondaryLink: pageLink('maintenance'),
           image: sampleImage('fieldline-hero')
-        }),
-        FACTS(b),
+        }, { variant: { tone: 'muted', layout: 'media-start' } }),
+        b.place('blog.posts', { collection: PROJECTS, eyebrow: 'Example work', heading: 'A garden like yours', lead: '', count: 1, columns: '2', imageShape: '3/2', showDate: false, showAuthor: false, showCategories: true, showReadMore: true, readMoreLabel: 'See the garden' }, { variant: { layout: 'featured' } }),
         b.place('features.grid', {
           eyebrow: 'Two ways we work',
           heading: 'Build it, or keep it',
@@ -63,10 +63,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
             { icon: 'trees', title: 'Design and installation', description: 'A plan for your garden, then the paving, walls, lawns and planting built to it.', linkLabel: 'See design and installation', link: pageLink('design-and-installation') },
             { icon: 'sprout', title: 'Maintenance', description: 'Mowing, hedges, borders and clear-ups on a rhythm that suits the garden.', linkLabel: 'See maintenance', link: pageLink('maintenance') }
           ]
-        }, { variant: { layout: 'two-columns' } }),
-        b.place('blog.posts', { collection: PROJECTS, eyebrow: 'Finished work', heading: 'Recent transformations', lead: '', count: 3, columns: '3', imageShape: '3/2', showDate: false, showAuthor: false, showCategories: true }, { variant: { tone: 'muted' } }),
-        b.place('blog.posts', { collection: NOTES, eyebrow: 'Through the year', heading: 'Seasonal notes', lead: 'What the garden needs next, in a few plain lines.', count: 3, columns: '3', imageShape: '3/2', showAuthor: false, showCategories: false })
-        ,
+        }, { variant: { tone: 'inverse', layout: 'two-columns' } }),
         b.place('content.steps', {
           eyebrow: 'The site visit',
           heading: 'How a site visit works',
@@ -79,13 +76,14 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
           ],
           actionLabel: 'Request a site visit',
           actionLink: pageLink('contact')
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { layout: 'split' } }),
+        b.place('blog.posts', { collection: NOTES, eyebrow: 'Through the year', heading: 'Seasonal notes', lead: 'What the garden needs next, in a few plain lines.', count: 3, showAuthor: false, showCategories: false, showReadMore: true, readMoreLabel: 'Read the note' }, { variant: { tone: 'muted', layout: 'text' } }),
         b.place('content.media', {
           eyebrow: 'Where we work',
           heading: 'Four areas, one team',
           body: ['We work in these areas and nowhere else, so we can get to a garden quickly and know the soil.', 'If you are just outside them, ask. We will say plainly whether we can come.'],
           points: AREAS.map((text) => ({ text })),
-          image: sampleImage('fieldline-lawn'),
+          image: sampleImage('fieldline-seasonal'),
           actionLabel: 'See the service areas',
           actionLink: pageLink('service-areas'),
           linkLabel: '',
@@ -97,8 +95,9 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
           lead: 'Send a few details and we will arrange a site visit.',
           primaryLabel: 'Request a site visit',
           primaryLink: pageLink('contact'),
-          secondaryLabel: ''
-        }, { variant: { tone: 'inverse' } })
+          secondaryLabel: `Call ${PHONE}`,
+          secondaryLink: PHONE_LINK
+        }, { variant: { tone: 'muted', layout: 'start' } })
       ]),
 
       kitPage({ key: 'design-and-installation', title: 'Design and installation', route: '/design-and-installation/', description: 'Garden design, paving, walls, lawns and planting built to a plan, in Meadowvale and nearby.' }, (b) => [
@@ -142,7 +141,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See finished projects',
           secondaryLink: collectionLink('projects')
-        }, { variant: { tone: 'inverse' } })
+        })
       ]),
 
       kitPage({ key: 'maintenance', title: 'Maintenance', route: '/maintenance/', description: 'Regular lawn, hedge and border care, and seasonal clear-ups, in Meadowvale and nearby.' }, (b) => [
@@ -194,7 +193,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
           lead: 'Request a site visit and we will suggest a plan for it.',
           primaryLabel: 'Request a site visit',
           primaryLink: pageLink('contact')
-        }, { variant: { tone: 'inverse' } })
+        })
       ]),
 
       kitPage({ key: 'service-areas', title: 'Service areas', route: '/service-areas/', description: 'The four areas {siteName} works in: Meadowvale, Corbin Heath, Alder Bank and Southfield.' }, (b) => [
@@ -220,10 +219,10 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
           lead: 'Say where you are in your request and we will confirm.',
           primaryLabel: 'Request a site visit',
           primaryLink: pageLink('contact')
-        }, { variant: { tone: 'inverse' } })
+        })
       ]),
 
-      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Request a site visit from {siteName}, or call us.' }, (b) => [
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Request a site visit from {siteName}, or call us.', inMenu: false }, (b) => [
         b.place('intro.page', { eyebrow: 'Contact', heading: 'Request a site visit', lead: 'Tell us about the garden and what you want done. We will come and look.' }),
         b.place('layout.split', {}, {
           slots: {
@@ -264,6 +263,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: 'Before you ask',
           heading: 'Common questions',
+          lead: '',
           items: [
             { question: 'Do I have to be there for the site visit?', answer: 'It helps if you can be, so we can hear what you want. If not, tell us how to reach the garden and we will talk by phone.' },
             { question: 'Do you charge for a site visit?', answer: 'Ask when you request it. We tell you before we come.' },
@@ -404,8 +404,9 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
         siteName: '{siteName}',
         ctaLabel: 'Request a site visit',
         ctaLink: pageLink('contact'),
-        notice: 'Serving Meadowvale, Corbin Heath, Alder Bank and Southfield. Mon-Fri 7:30-16:30.',
-        noticeLabel: 'Call (555) 010-0163',
+        ctaStyle: 'home-secondary',
+        notice: `Meadowvale and nearby · ${HOURS}`,
+        noticeLabel: `Call ${PHONE}`,
         noticeLink: PHONE_LINK
       })
     ],

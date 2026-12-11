@@ -83,13 +83,15 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     tags: ['pet grooming', 'dog groomer', 'grooming salon', 'pets', 'local'],
     siteDescription: DESCRIPTION,
+    variation: 'neighbourhood',
     pages: [
       kitPage(
         {
           key: 'home',
           title: 'Home',
           route: '/',
-          description: 'Dog grooming in Birchfield at {siteName}. Baths, trims and tidy-ups for every coat, by appointment request.'
+          description: 'Dog grooming in Birchfield at {siteName}. Baths, trims and tidy-ups for every coat, by appointment request.',
+          inMenu: false
         },
         (b) => [
           b.place('hero.split', {
@@ -101,7 +103,7 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
             secondaryLabel: 'See prices and packages',
             secondaryLink: pageLink('prices'),
             image: sampleImage('paw-hero')
-          }),
+          }, { variant: { layout: 'media-start' } }),
           b.place(
             'block.facts',
             {
@@ -115,37 +117,30 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
             },
             { variant: { tone: 'muted', layout: 'grid' } }
           ),
+          b.place('block.callout', {
+            icon: 'paw-print',
+            eyebrow: 'Size and coat',
+            heading: 'Size and coat set the time and price',
+            text: 'Small dogs are up to about 10 kg, medium about 10 to 25 kg and large over about 25 kg. A long, curly coat takes longer than a short, smooth one. We use both to suggest a groom and agree a price with you.',
+            actionLabel: '',
+            actionLink: NO_LINK
+          }),
           b.place('features.grid', {
             eyebrow: 'Grooming',
             heading: 'Choose the groom your dog needs',
             lead: 'Not sure which one? Choose “Not sure” on the form and describe the coat.',
             items: [
-              card('droplet', 'Bath and brush', 'A bath, blow-dry and brush-out for any coat.', 'Details', pageLink('services')),
-              card('scissors', 'Full groom, long coat', 'Bath, dry, trim and finish for long, curly and double coats.', 'Details', pageLink('services')),
-              card('brush', 'Full groom, short coat', 'Bath, dry, a tidy trim and finish for short and smooth coats.', 'Details', pageLink('services')),
-              card('wind', 'De-shedding treatment', 'Extra brushing and a de-shedding bath for dogs that shed heavily.', 'Details', pageLink('services')),
-              card('paw-print', 'Nails and tidy-up', 'Nail trim, ear clean and a tidy around the eyes and paws, between full grooms.', 'Details', pageLink('services'))
+              card('droplet', 'Bath and brush', 'A bath, blow-dry and brush-out for any coat.', '', NO_LINK),
+              card('scissors', 'Full groom, long coat', 'Bath, dry, trim and finish for long, curly and double coats.', '', NO_LINK),
+              card('brush', 'Full groom, short coat', 'Bath, dry, a tidy trim and finish for short and smooth coats.', '', NO_LINK),
+              card('wind', 'De-shedding treatment', 'Extra brushing and a de-shedding bath for dogs that shed heavily.', '', NO_LINK),
+              card('paw-print', 'Nails and tidy-up', 'Nail trim, ear clean and a tidy around the eyes and paws, between full grooms.', '', NO_LINK)
             ]
-          }),
-          b.place(
-            'content.media',
-            {
-              eyebrow: 'Size and coat',
-              heading: 'Size and coat set the time and price',
-              body: ['A long, curly coat takes longer than a short, smooth one, and a large dog takes longer than a small one. We use size and coat to suggest a groom and agree a price with you.'],
-              points: [{ text: 'Small: up to about 10 kg' }, { text: 'Medium: about 10 to 25 kg' }, { text: 'Large: over about 25 kg' }],
-              image: sampleImage('paw-large'),
-              actionLabel: 'See sizes and packages',
-              actionLink: pageLink('prices'),
-              linkLabel: '',
-              link: NO_LINK
-            },
-            { variant: { tone: 'muted' } }
-          ),
+          }, { variant: { tone: 'muted', layout: 'sticky-split' } }),
           b.place('media.gallery', {
             eyebrow: 'The salon',
             heading: 'Freshly groomed',
-            images: [photo('paw-small', 'A small dog after a groom'), photo('paw-finished', 'A curly coat, neatly trimmed'), photo('paw-tub', 'Bath time')]
+            images: [photo('paw-large', 'A large dog, brushed out'), photo('paw-small', 'A small dog after a groom'), photo('paw-table', 'Tools laid out for a groom'), photo('paw-tub', 'Bath time')]
           }),
           b.place(
             'content.steps',
@@ -167,9 +162,10 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
           b.place('faq.list', {
             eyebrow: 'Questions',
             heading: 'Before you request',
+            lead: '',
             items: [
               question('Is the form a confirmed appointment?', 'No. It is a request. We reply to agree a time, and the appointment is confirmed when we have agreed it with you.'),
-              question('I am not sure which groom to choose.', 'Choose “Not sure” on the form and tell us about the coat. We suggest a groom when we reply.'),
+              question('What if I am not sure which groom to choose?', 'Choose “Not sure” on the form and tell us about the coat. We suggest a groom when we reply.'),
               question('How is the price set?', 'By your dog’s size and coat, and what the groom involves. We agree it with you before we start.'),
               question('Do I need to share health details?', 'No. The form does not ask for them. Tell us only what we need to know to handle your dog.')
             ]
@@ -440,6 +436,7 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
           b.place('faq.list', {
             eyebrow: '',
             heading: 'Common questions',
+            lead: '',
             items: [
               question('How do I request an appointment?', 'Use the form on the Contact and booking page, or call us. We reply to agree a time, and the appointment is confirmed when we have agreed it.'),
               question('What should I do before the visit?', 'Take your dog for a short walk so it can use the toilet first, and tell us anything that matters for handling.'),
@@ -607,6 +604,7 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
         siteName: '{siteName}',
         ctaLabel: 'Request an appointment',
         ctaLink: pageLink('contact'),
+        ctaStyle: 'home-secondary',
         notice: 'Birchfield · Tue to Sat 9:00 to 17:00',
         noticeLabel: 'Call ' + PHONE,
         noticeLink: PHONE_LINK
@@ -621,6 +619,7 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
           { label: PHONE, link: PHONE_LINK },
           { label: EMAIL, link: EMAIL_LINK },
           { label: '6 Alder Row, Birchfield', link: pageLink('contact') },
+          { label: 'Tue to Sat 9:00 to 17:00', link: pageLink('contact') },
           { label: 'Request an appointment', link: pageLink('contact') }
         ],
         copyright: '© {year} {siteName}. All rights reserved.'

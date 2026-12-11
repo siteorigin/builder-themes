@@ -114,8 +114,13 @@
 				{
 					"value": "secondary",
 					"label": "Outlined button"
+				},
+				{
+					"value": "home-secondary",
+					"label": "Outlined on the home page"
 				}
 			],
+			"description": "Outlined on the home page leaves the hero's button the one filled action on the first screen there.",
 			"group": "Action"
 		},
 		"showSearch": {

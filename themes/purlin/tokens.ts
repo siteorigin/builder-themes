@@ -119,7 +119,7 @@ export const PURLIN_TOKENS: TokenDef[] = [
     id: 'space.button-secondary-edge',
     label: 'Secondary button edge width',
     group: 'space',
-    value: '1px',
+    value: '1.5px',
     description: 'How thick the edge of every secondary button is. The button keeps its size: its padding gives way.'
   },
 

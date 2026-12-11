@@ -124,10 +124,10 @@
 	.steps__step {
 		position: relative;
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-columns: auto minmax(0, 1fr);
 		align-content: start;
 		align-items: start;
-		row-gap: var(--so-space-xs);
+		gap: var(--so-space-xs) var(--so-space-sm);
 		min-width: 0;
 		padding-block: var(--so-space-lg);
 		padding-inline-end: var(--so-space-lg);
@@ -147,7 +147,8 @@
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	.steps__step::after { content: ''; position: absolute; inset-block-start: -1px; inset-inline-start: 0; width: 2.5rem; height: 3px; background: var(--so-surface-ink, var(--so-color-brand)); }
-	.steps__marker { grid-column: 2; grid-row: 1; display: grid; place-items: center; width: 2rem; height: 2rem; color: var(--so-surface-ink, var(--so-color-brand)); }
+	/* The step's icon sits right after its numeral, so it reads as part of that step, not as a mark on the next. */
+	.steps__marker { grid-column: 2; grid-row: 1; align-self: center; justify-self: start; display: grid; place-items: center; width: 2rem; height: 2rem; margin-block-end: var(--so-space-sm); color: var(--so-surface-ink, var(--so-color-brand)); }
 	:where(.steps__marker) :global(.so-icon) { width: 1.5rem; height: 1.5rem; }
 	.steps__title {
 		font-family: var(--so-text-h3-family);
@@ -167,6 +168,14 @@
 		max-width: 30em;
 	}
 	:where(.steps__inner) :global(.steps__action) { justify-self: start; }
+	/* On a phone the numeral sits beside the title, as a ruled row, instead of a line of its own over it. */
+	@media (max-width: 599.98px) {
+		.steps__step { grid-template-columns: 3rem minmax(0, 1fr) auto; column-gap: var(--so-space-sm); padding-inline-end: 0; }
+		.steps__step::before { grid-column: 1; grid-row: 1 / span 2; margin-block-end: 0; font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); }
+		.steps__title { grid-column: 2; grid-row: 1; align-self: center; }
+		.steps__marker { grid-column: 3; grid-row: 1; margin-block-end: 0; }
+		.steps__text { grid-column: 2 / -1; grid-row: 2; }
+	}
 
 	@media (min-width: 1024px) {
 		:where(.steps--layout-split) .steps__inner {
@@ -177,13 +186,14 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		:where(.steps--layout-split) .steps__intro { grid-row: 1 / span 2; grid-column: 1 / var(--steps-line); position: sticky; inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg)); }
+		:where(.steps--layout-split) .steps__intro { grid-row: 1; grid-column: 1 / var(--steps-line); position: sticky; inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg)); }
 		:where(.steps--layout-split) .steps__list { grid-column: var(--steps-line) / -1; grid-template-columns: minmax(0, 1fr); }
-		:where(.steps--layout-split) .steps__action { grid-column: var(--steps-line) / -1; }
-		:where(.steps--layout-split) .steps__step { grid-template-columns: 5.5rem minmax(0, 1fr) auto; column-gap: var(--so-space-md); padding-inline-end: 0; }
+		:where(.steps--layout-split) :global(.steps__action) { grid-row: 2; grid-column: var(--steps-line) / -1; margin-block-start: calc(var(--so-space-lg) - var(--so-space-2xl)); }
+		/* The icon sits just before the title it belongs to, not out at the row's far edge. */
+		:where(.steps--layout-split) .steps__step { grid-template-columns: 5.5rem auto minmax(0, 1fr); column-gap: 0; padding-inline-end: 0; }
 		:where(.steps--layout-split) .steps__step::before { grid-column: 1; grid-row: 1 / span 2; margin-block-end: 0; }
-		:where(.steps--layout-split) .steps__title { grid-column: 2; grid-row: 1; }
-		:where(.steps--layout-split) .steps__marker { grid-column: 3; grid-row: 1; }
+		:where(.steps--layout-split) .steps__title { grid-column: 3; grid-row: 1; }
+		:where(.steps--layout-split) .steps__marker { grid-column: 2; grid-row: 1; align-self: center; margin-block-end: 0; margin-inline-end: var(--so-space-sm); }
 		:where(.steps--layout-split) .steps__text { grid-column: 2 / -1; grid-row: 2; }
 	}
 	@media (forced-colors: active) { .steps__eyebrow::before, .steps__step::after { background: Highlight; } }

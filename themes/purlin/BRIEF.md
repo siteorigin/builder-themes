@@ -9,7 +9,7 @@ A well-run local business, drawn plainly. The first screen answers what you do, 
 Signature moves (the things that make a Purlin site recognisable):
 
 1. **The utility line.** `shell.header` carries a dark strip above the bar with the service area and hours (the header's notice) and a phone link at the end, then one flat bar of brand, links and a single squared action. On phones the links fold into a "Menu" disclosure.
-2. **The service hero.** `hero.split` states the service and the area in a marked eyebrow, a heavy Space Grotesk heading, one plain sentence and at most two actions, beside a real work photograph (4:5 on desktop, 3:2 on phones). Without a picture the copy takes the width.
+2. **The service hero.** `hero.split` states the service and the area in a marked eyebrow, a heavy Space Grotesk heading, one plain sentence and at most two actions, beside a real work photograph (5:4 on desktop, 3:2 on phones), or with the Wide photo layout under the heading as a 21:8 band, so kits for project work open on the work itself. Without a picture the copy takes the width.
 3. **Ruled rows.** Services, steps, FAQs, prices and contact lines are rows with a hairline above, a number or small marker at the start edge and the action at the end edge.
 4. **Squared amber markers.** Eyebrows begin with a small amber square; amber is never a large fill or body-size text on a light ground.
 5. **A dark footer with a highlight rule**, putting hours, phone and area in the same columns as the page links.

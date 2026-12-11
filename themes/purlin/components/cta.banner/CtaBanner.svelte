@@ -109,7 +109,7 @@
 		--so-surface-ink-secondary-edge: initial;
 	}
 	.cta__copy { display: grid; gap: var(--so-space-sm); min-width: 0; max-width: 40rem; }
-		.cta__eyebrow {
+	.cta__eyebrow {
 		display: flex;
 		align-items: center;
 		gap: var(--so-space-xs);
@@ -118,10 +118,13 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--so-color-accent);
+		color: currentColor;
 	}
+	/* The amber square marks the eyebrow; its words take the panel's own ink (amber text on a brand panel fails contrast
+	 * in the warmer palettes). On the dark panel amber clears 4.5:1 in every palette, so the words take it there. */
+	:where(.cta--tone-inverse) .cta__eyebrow { color: var(--so-color-accent); }
 	:where(.cta--tone-muted) .cta__eyebrow { color: var(--so-color-brand); }
-	.cta__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-color-accent); }
+	.cta__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
 	.cta__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
@@ -133,6 +136,8 @@
 	.cta__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); color: color-mix(in srgb, currentColor 84%, transparent); }
 	:where(.cta--tone-muted) .cta__lead { color: var(--so-color-muted); }
 	.cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--so-space-sm) var(--so-space-lg); }
+	/* The call link starts on the button's edge, not inset by a text button's padding. */
+	:where(.cta__actions) :global(.cta__link) { padding-inline: 0; }
 	@media (max-width: 599.98px) {
 		.cta__panel { padding: var(--so-space-lg); }
 		.cta__actions { flex-direction: column; align-items: stretch; }
@@ -141,7 +146,7 @@
 	@media (min-width: 900px) {
 		.cta__panel { grid-template-columns: minmax(0, 1fr) auto; gap: var(--so-space-2xl); padding: var(--so-space-2xl); }
 		.cta__actions { flex-direction: column; align-items: flex-start; }
-		:where(.cta--layout-start) .cta__panel { grid-template-columns: minmax(0, 1fr); }
+		:where(.cta--layout-start) .cta__panel { grid-template-columns: minmax(0, 1fr); row-gap: var(--so-space-lg); }
 		:where(.cta--layout-start) .cta__actions { flex-direction: row; align-items: center; }
 	}
 </style>

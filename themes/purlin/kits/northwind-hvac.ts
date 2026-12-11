@@ -14,7 +14,8 @@ const PHONE = '(555) 010-0171';
 const PHONE_LINK = { type: 'tel', target: '+15550100171' };
 const EMAIL = 'hello@northwind.example';
 const AREAS = 'Northfield, Elm Park, Lakeside and Hartley';
-const HOURS = 'Mon–Fri, 8:00–17:00';
+const HOURS = 'Mon to Fri, 8:00 to 17:00';
+const AREA_SHORT = 'Northfield and nearby';
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} installs, repairs and services heat pumps, boilers, air conditioning and ventilation for homes in Northfield, Elm Park, Lakeside and Hartley.';
 
@@ -36,27 +37,19 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     tags: ['hvac', 'heating', 'cooling', 'heat pump', 'boiler', 'air conditioning', 'installer', 'trade', 'local'],
     siteDescription: DESCRIPTION,
+    variation: 'blue-service',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: heating and cooling installed, repaired and serviced in Northfield, Elm Park, Lakeside and Hartley.', inMenu: false }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'Heating and cooling',
+          eyebrow: 'Heating and cooling · Northfield',
           heading: 'Heating and cooling for Northfield homes',
           lead: 'We install, repair and service heat pumps, boilers and air conditioning in Northfield, Elm Park, Lakeside and Hartley.',
           primaryLabel: 'Request an estimate',
           primaryLink: page('contact'),
-          secondaryLabel: 'See the systems',
-          secondaryLink: page('systems'),
+          secondaryLabel: `Call ${PHONE}`,
+          secondaryLink: PHONE_LINK,
           image: sampleImage('northwind-hero')
-        }),
-        b.place('block.facts', {
-          heading: 'At a glance',
-          items: [
-            { label: 'Service area', value: AREAS, link: page('areas') },
-            { label: 'Hours', value: HOURS, link: NO_LINK },
-            { label: 'Phone', value: PHONE, link: PHONE_LINK },
-            { label: 'We work on', value: 'Heat pumps, boilers, air conditioning, ventilation', link: NO_LINK }
-          ]
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { tone: 'inverse', layout: 'media-start' } }),
         b.place('features.grid', {
           eyebrow: 'Start here',
           heading: 'New system, or fixing what you have?',
@@ -65,7 +58,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
             { icon: 'hammer', title: 'Install a new system', description: 'Replacing old heating, adding cooling or fitting a heat pump. We survey first, then write the estimate down.', linkLabel: 'How installation works', link: page('installation') },
             { icon: 'wrench', title: 'Repair or service one', description: 'Something stopped working, or you want it checked before the season. Tell us the make and what it is doing.', linkLabel: 'Repairs and maintenance', link: page('repairs') }
           ]
-        }, { variant: { layout: 'two-columns' } }),
+        }, { variant: { tone: 'muted', layout: 'two-columns' } }),
         b.place('blog.posts', {
           eyebrow: 'Systems',
           heading: 'The systems we work on',
@@ -77,7 +70,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           showAuthor: false,
           showCategories: true,
           showReadMore: true,
-          readMoreLabel: 'Read more'
+          readMoreLabel: 'What we check'
         }, { variant: { layout: 'grid' } }),
         b.place('content.steps', {
           eyebrow: 'Installation',
@@ -91,7 +84,16 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           ],
           actionLabel: 'Installation in detail',
           actionLink: page('installation')
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { tone: 'muted', layout: 'split' } }),
+        b.place('block.facts', {
+          heading: 'Where and when',
+          items: [
+            { label: 'Service area', value: AREAS, link: page('areas') },
+            { label: 'Hours', value: HOURS, link: NO_LINK },
+            { label: 'Phone', value: PHONE, link: PHONE_LINK },
+            { label: 'We work on', value: 'Heat pumps, boilers, air conditioning, ventilation', link: NO_LINK }
+          ]
+        }),
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'Before you ask us',
@@ -104,16 +106,16 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
             { question: 'Do you service air conditioning?', answer: 'Yes. We check cooling systems as well as heating, and can do both in one visit.' },
             { question: 'What is in a maintenance visit?', answer: 'It depends on the system. The options are listed on the repairs and maintenance page.' }
           ]
-        }),
+        }, { variant: { tone: 'muted' } }),
         b.place('cta.banner', {
           eyebrow: 'Request an estimate',
           heading: 'Tell us what you need',
           lead: 'Say whether it is an installation or a repair, and what system you have if you know.',
           primaryLabel: 'Request an estimate',
           primaryLink: page('contact'),
-          secondaryLabel: PHONE,
+          secondaryLabel: `Call ${PHONE}`,
           secondaryLink: PHONE_LINK
-        }, { variant: { tone: 'inverse' } })
+        })
       ]),
 
       kitPage({ key: 'installation', title: 'Installation', route: '/installation/', description: 'New heating and cooling systems installed in Northfield, Elm Park, Lakeside and Hartley: survey, written estimate, installation and handover.' }, (b) => [
@@ -169,7 +171,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           primaryLink: page('contact'),
           secondaryLabel: 'Browse the systems',
           secondaryLink: page('systems')
-        }, { variant: { tone: 'inverse' } })
+        })
       ]),
 
       kitPage({ key: 'repairs', title: 'Repairs and maintenance', route: '/repairs-and-maintenance/', description: 'Heating and cooling repairs and maintenance visits in Northfield, Elm Park, Lakeside and Hartley.' }, (b) => [
@@ -196,9 +198,9 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           heading: 'Maintenance options',
           lead: 'A yearly visit finds small problems before they become a breakdown. Each is quoted for your system.',
           items: [
-            { category: 'Yearly visits', name: 'Heating service', price: '', description: 'We check the boiler or heat pump, controls and radiators, and report what we find.', tags: 'Once a year' },
-            { category: 'Yearly visits', name: 'Cooling check', price: '', description: 'We clean and inspect the indoor and outdoor units and test the system before summer.', tags: 'Once a year' },
-            { category: 'Yearly visits', name: 'Heating and cooling together', price: '', description: 'Both of the above in one visit, for a house with both systems.', tags: 'Once a year' }
+            { category: 'Yearly visits', name: 'Heating service', price: '', description: 'We check the boiler or heat pump, controls and radiators, and report what we find.', tags: 'Before winter' },
+            { category: 'Yearly visits', name: 'Cooling check', price: '', description: 'We clean and inspect the indoor and outdoor units and test the system before summer.', tags: 'Before summer' },
+            { category: 'Yearly visits', name: 'Heating and cooling together', price: '', description: 'Both of the above in one visit, for a house with both systems.', tags: 'One visit' }
           ],
           note: 'We quote each job after we have seen the system. Ask what a visit costs for yours.'
         }, { variant: { tone: 'muted' } }),
@@ -219,9 +221,9 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           lead: 'Tell us the make if you know it, and what the system is doing.',
           primaryLabel: 'Request a visit',
           primaryLink: page('contact'),
-          secondaryLabel: PHONE,
+          secondaryLabel: `Call ${PHONE}`,
           secondaryLink: PHONE_LINK
-        }, { variant: { tone: 'inverse' } })
+        })
       ]),
 
       kitPage({ key: 'systems', title: 'Systems', route: '/systems/', description: 'The heating, cooling and ventilation systems Northwind installs and services, and what each one suits.' }, (b) => [
@@ -241,7 +243,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           showAuthor: false,
           showCategories: true,
           showReadMore: true,
-          readMoreLabel: 'Read more'
+          readMoreLabel: 'What we check'
         }, { variant: { layout: 'grid' } }),
         b.place('block.callout', {
           icon: 'info',
@@ -259,7 +261,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           primaryLink: page('contact'),
           secondaryLabel: 'Installation',
           secondaryLink: page('installation')
-        }, { variant: { tone: 'inverse' } })
+        })
       ]),
 
       kitPage({ key: 'areas', title: 'Service areas', route: '/service-areas/', description: 'Northwind works in Northfield, Elm Park, Lakeside and Hartley.' }, (b) => [
@@ -290,9 +292,9 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           lead: 'Put your area in the request and we will confirm whether we can come.',
           primaryLabel: 'Request an estimate',
           primaryLink: page('contact'),
-          secondaryLabel: PHONE,
+          secondaryLabel: `Call ${PHONE}`,
           secondaryLink: PHONE_LINK
-        }, { variant: { tone: 'inverse' } })
+        })
       ]),
 
       kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Ask Northwind for an installation estimate or a repair visit.', inMenu: false }, (b) => [
@@ -465,7 +467,8 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
         siteName: '{siteName}',
         ctaLabel: 'Request an estimate',
         ctaLink: page('contact'),
-        notice: `Serving ${AREAS} · ${HOURS}`,
+        ctaStyle: 'home-secondary',
+        notice: `${AREA_SHORT} · ${HOURS}`,
         noticeLabel: `Call ${PHONE}`,
         noticeLink: PHONE_LINK
       })
@@ -478,6 +481,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
         contact: [
           { label: PHONE, link: PHONE_LINK },
           { label: EMAIL, link: { type: 'email', target: EMAIL } },
+          { label: HOURS, link: NO_LINK },
           { label: `Serving ${AREAS}`, link: NO_LINK }
         ]
       })

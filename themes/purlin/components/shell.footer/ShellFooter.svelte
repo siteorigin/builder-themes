@@ -201,8 +201,6 @@
 	}
 	:where(.footer__contact) :global(.footer__link) { min-height: 44px; }
 	@media (hover: hover) { :global(.footer__link):where(:hover) { text-decoration: underline; text-underline-offset: 3px; } }
-	/* A contact line with no link is plain text: hours, an address. */
-	.footer__contact > li { padding-block: var(--so-space-2xs); }
 	.footer__copyright { font-size: var(--so-text-small-size); color: color-mix(in srgb, currentColor 72%, transparent); padding-block-start: var(--so-space-lg); border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
 	:where(.footer--tone-light) .footer__copyright { color: var(--so-color-muted); }
 	.footer__legal { display: flex; flex-wrap: wrap; gap: 0 var(--so-space-lg); font-size: var(--so-text-small-size); }

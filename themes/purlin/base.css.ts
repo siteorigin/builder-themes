@@ -57,7 +57,10 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
-  .join(',\n');
+  .join(',\n') +
+  /* A Call to action's band is the page's own ground (except a Soft background one, which tints its band), so after a
+     section on the default tone it shares that band too. */
+  `,\n${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}) + section.so-section.cta:not([class*='so-o-'], ${ends('--tone-muted')}):not(${EXPLICIT_SPACING})`;
 
 /**
  * Every tab's panel shown at once, each under its tab's label, without the row of tabs: in print, and on screen inside
@@ -474,7 +477,7 @@ const PURLIN_RULES = `
 /* Buttons: squared, a little taller and heavier than a soft theme's, with no resting shadow. Hover changes the tone. */
 .so-btn { min-height: 48px; padding: 0.72em 1.4em; letter-spacing: var(--so-text-button-tracking); }
 .so-btn--primary { box-shadow: none; }
-.so-btn--secondary { padding: max(0px, calc(0.72em - var(--so-btn-edge-give))) max(0px, calc(1.4em - var(--so-btn-edge-give))); border-width: max(1.5px, var(--so-space-button-secondary-edge, 1.5px)); }
+.so-btn--secondary { padding: max(0px, calc(0.72em - var(--so-btn-edge-give))) max(0px, calc(1.4em - var(--so-btn-edge-give))); }
 .so-btn--text { font-weight: 600; }
 :focus-visible { border-radius: var(--so-radius-sm); outline-offset: 2px; }
 
@@ -487,6 +490,13 @@ const PURLIN_RULES = `
 
 /* Where a component draws an eyebrow it may borrow this marker: a small amber square, the highlight's one habitual use. */
 :root { --so-eyebrow-mark: var(--so-color-accent); }
+/* On the brand colour the square is lifted towards that ground's text colour, so it shows in every palette (a deep ochre
+   on terracotta would all but vanish). */
+:where(${ends('--tone-brand')}) { --so-eyebrow-mark: color-mix(in srgb, var(--so-color-accent), var(--so-color-on-brand) 45%); }
+
+/* The shared primitives drawn round elsewhere (the zoom badge on a gallery photo, a carousel's steps, a filter's pills)
+   take Purlin's squared corners, so no circle or pill sits among 2-4px rectangles. */
+.so-action--image::after, .so-carousel__step, .so-filter__pill { border-radius: var(--so-radius-md); }
 
 /* The placeholder frame for a missing picture: squared, hatched very lightly, so an empty slot reads as a frame to fill. */
 .so-img--placeholder { border-radius: var(--so-radius-md); background-image: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, currentColor 5%, transparent) 14px 15px); }

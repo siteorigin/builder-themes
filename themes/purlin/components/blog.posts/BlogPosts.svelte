@@ -216,6 +216,12 @@
 		:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__list { grid-template-columns: repeat(var(--posts-n), minmax(0, 1fr)); }
 		/* Featured: the newest entry runs across the whole width, its picture beside it, the rest below in columns. */
 		:where(.posts--layout-featured) .posts__item:where(:first-child) { grid-column: 1 / -1; --posts-cols: minmax(0, 7fr) minmax(0, 5fr); }
+		/* The lead project's text sits level with the middle of its picture, not stranded at the top of a tall row. */
+		:where(.posts--layout-featured .posts__item:first-child) .posts__card { align-items: center; }
+		/* Text rows use the width: the title and its details at the start, the excerpt beside them. */
+		:where(.posts--layout-text) .posts__body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(3, auto) 1fr; column-gap: var(--so-space-xl); }
+		:where(.posts--layout-text .posts__body) > :global(*) { grid-column: 1; }
+		:where(.posts--layout-text .posts__body) > .posts__text { grid-column: 2; grid-row: 1 / -1; }
 	}
 	@media (forced-colors: active) { .posts__eyebrow::before { background: Highlight; } }
 </style>

@@ -11,11 +11,12 @@ import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 
 const PROJECTS = '@collection:projects';
-const PHONE = '(555) 010-0188';
-const PHONE_LINK = { type: 'tel', target: '+15550100188' };
+const PHONE = '(555) 010-0124';
+const PHONE_LINK = { type: 'tel', target: '+15550100124' };
 const EMAIL = 'hello@oakline.example';
 const AREAS = 'Oakline, Stonebridge, Westmere and Kingsford';
-const HOURS = 'Mon–Fri, 7:30–16:30';
+const HOURS = 'Mon to Fri, 7:30 to 16:30';
+const AREA_SHORT = 'Oakline and nearby';
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} builds extensions and loft conversions and renovates kitchens, bathrooms and whole houses across Oakline Valley.';
 
@@ -31,8 +32,8 @@ const contactItems = [
 
 /** Two labelled pictures of one job: how it was, and how it is. Never a slider. */
 const beforeAfter = (job: string, before: string, after: string) => [
-  { image: sampleImage(before), caption: `${job}: before`, action: 'image' },
-  { image: sampleImage(after), caption: `${job}: after`, action: 'image' }
+  { image: sampleImage(before), caption: `${job}, example: before`, action: 'image' },
+  { image: sampleImage(after), caption: `${job}, example: after`, action: 'image' }
 ];
 
 export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
@@ -43,6 +44,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     tags: ['builder', 'building', 'renovation', 'extension', 'loft conversion', 'kitchen', 'bathroom', 'contractor', 'trade', 'local'],
     siteDescription: DESCRIPTION,
+    variation: 'neighbourhood',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: extensions, loft conversions and renovations in Oakline, Stonebridge, Westmere and Kingsford.', inMenu: false }, (b) => [
         b.place('hero.split', {
@@ -54,34 +56,25 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           secondaryLabel: 'See our projects',
           secondaryLink: page('projects'),
           image: sampleImage('oakline-hero')
+        }, { variant: { tone: 'muted', layout: 'stacked' } }),
+        b.place('media.gallery', {
+          eyebrow: 'Example: before and after',
+          heading: 'A kitchen renovation',
+          lead: 'An illustration of the kind of change we make: one room, seen from the same corner before and after.',
+          images: beforeAfter('Kitchen, Westmere', 'oakline-kitchen-before', 'oakline-kitchen-after')
         }),
-        b.place('block.facts', {
-          heading: 'At a glance',
-          items: [
-            { label: 'Area', value: AREAS, link: NO_LINK },
-            { label: 'Hours', value: HOURS, link: NO_LINK },
-            { label: 'Phone', value: PHONE, link: PHONE_LINK },
-            { label: 'We build', value: 'Extensions, lofts, kitchens, bathrooms, refurbishments', link: page('services') }
-          ]
-        }, { variant: { tone: 'muted' } }),
         b.place('features.grid', {
           eyebrow: 'What we build',
           heading: 'Five kinds of building work',
-          lead: 'Tell us which is closest to your project. If it is somewhere between two, say so.',
+          lead: 'Tell us which is closest to your project. If it is somewhere between two, say so. Services has a section on each.',
           items: [
-            { icon: 'house', title: 'House extensions', description: 'More room at the back or the side, tied into the house you have.', linkLabel: 'Services', link: page('services') },
-            { icon: 'hammer', title: 'Loft conversions', description: 'An unused roof space turned into a bedroom or an office.', linkLabel: 'Services', link: page('services') },
-            { icon: 'layout-grid', title: 'Kitchen renovation', description: 'New layout, units and finishes, with the trades arranged for you.', linkLabel: 'Services', link: page('services') },
-            { icon: 'bath', title: 'Bathroom renovation', description: 'Strip out, rebuild and tile, finished the way you chose it.', linkLabel: 'Services', link: page('services') },
-            { icon: 'wrench', title: 'General refurbishment', description: 'Walls, floors, windows and everything else that does not fit above.', linkLabel: 'Services', link: page('services') }
+            { icon: 'house', title: 'House extensions', description: 'More room at the back or the side, tied into the house you have.', linkLabel: 'More on extensions', link: pageLink('services') },
+            { icon: 'hammer', title: 'Loft conversions', description: 'An unused roof space turned into a bedroom or an office.', linkLabel: 'More on lofts', link: pageLink('services') },
+            { icon: 'layout-grid', title: 'Kitchen renovation', description: 'New layout, units and finishes, with the trades arranged for you.', linkLabel: 'More on kitchens', link: pageLink('services') },
+            { icon: 'bath', title: 'Bathroom renovation', description: 'Strip out, rebuild and tile, finished the way you chose it.', linkLabel: 'More on bathrooms', link: pageLink('services') },
+            { icon: 'wrench', title: 'General refurbishment', description: 'Walls, floors, windows and everything else that does not fit above.', linkLabel: 'More on refurbishment', link: pageLink('services') }
           ]
-        }, { variant: { layout: 'sticky-split' } }),
-        b.place('media.gallery', {
-          eyebrow: 'Selected work',
-          heading: 'Before and after',
-          lead: 'A kitchen in Westmere, photographed from the same corner before we started and after we finished.',
-          images: beforeAfter('Kitchen, Westmere', 'oakline-kitchen-before', 'oakline-kitchen-after')
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { tone: 'muted', layout: 'sticky-split' } }),
         b.place('content.steps', {
           eyebrow: 'How we work',
           heading: 'From brief to handover',
@@ -94,7 +87,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           ],
           actionLabel: 'The process in full',
           actionLink: page('process')
-        }),
+        }, { variant: { tone: 'inverse' } }),
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'Before you get in touch',
@@ -107,16 +100,16 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
             { question: 'Do you handle permissions and building control?', answer: 'We tell you what a project needs, and help you with the paperwork where you want us to.' },
             { question: 'Can we live in the house while you work?', answer: 'Often, depending on the job. We explain what to expect for yours before we begin.' }
           ]
-        }, { variant: { tone: 'muted' } }),
+        }),
         b.place('cta.banner', {
           eyebrow: 'Start here',
           heading: 'Tell us about your project',
           lead: 'A few lines on what you want built and where is enough to start the conversation.',
           primaryLabel: 'Discuss a project',
           primaryLink: page('contact'),
-          secondaryLabel: PHONE,
+          secondaryLabel: `Call ${PHONE}`,
           secondaryLink: PHONE_LINK
-        }, { variant: { tone: 'inverse' } })
+        })
       ]),
 
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Extensions, loft conversions, kitchens, bathrooms and refurbishments built by Oakline Build.' }, (b) => [
@@ -158,18 +151,18 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           primaryLink: page('contact'),
           secondaryLabel: 'See our projects',
           secondaryLink: page('projects')
-        }, { variant: { tone: 'inverse' } })
+        })
       ]),
 
       kitPage({ key: 'projects', title: 'Projects', route: '/projects/', description: 'Finished building and renovation projects by Oakline Build, with before and after pictures.' }, (b) => [
         b.place('intro.page', {
-          eyebrow: 'Projects',
-          heading: 'Finished work',
-          lead: 'A few recent jobs, from a single room to a larger rebuild.'
+          eyebrow: 'Example work',
+          heading: 'Our projects',
+          lead: 'Illustrative examples of the work we take on, from a single room to a larger rebuild.'
         }),
         b.place('blog.posts', {
           eyebrow: '',
-          heading: 'Recent projects',
+          heading: 'Example projects',
           lead: '',
           collection: PROJECTS,
           count: 12,
@@ -181,13 +174,13 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           readMoreLabel: 'See the project'
         }, { variant: { layout: 'grid' } }),
         b.place('media.gallery', {
-          eyebrow: 'Before and after',
+          eyebrow: 'Example: before and after',
           heading: 'Kitchen, Westmere',
-          lead: 'Each pair is taken from the same corner of the room.',
+          lead: 'Each example pairs a before and an after view of the same room.',
           images: beforeAfter('Kitchen, Westmere', 'oakline-kitchen-before', 'oakline-kitchen-after')
         }, { variant: { tone: 'muted' } }),
         b.place('media.gallery', {
-          eyebrow: '',
+          eyebrow: 'Example: before and after',
           heading: 'Loft, Stonebridge',
           lead: '',
           images: beforeAfter('Loft, Stonebridge', 'oakline-loft-before', 'oakline-loft-after')
@@ -200,7 +193,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           primaryLink: page('contact'),
           secondaryLabel: 'How we work',
           secondaryLink: page('process')
-        }, { variant: { tone: 'inverse' } })
+        })
       ]),
 
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How an Oakline Build project runs, from the first conversation to handover.' }, (b) => [
@@ -246,7 +239,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           lead: 'Start with the project form. Include what you can; leave out what you do not know yet.',
           primaryLabel: 'Discuss a project',
           primaryLink: page('contact')
-        }, { variant: { tone: 'inverse' } })
+        })
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The people behind Oakline Build and where we work.' }, (b) => [
@@ -287,9 +280,9 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           lead: 'Call or send the project form.',
           primaryLabel: 'Discuss a project',
           primaryLink: page('contact'),
-          secondaryLabel: PHONE,
+          secondaryLabel: `Call ${PHONE}`,
           secondaryLink: PHONE_LINK
-        }, { variant: { tone: 'inverse' } })
+        })
       ]),
 
       kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Tell Oakline Build about your project.', inMenu: false }, (b) => [
@@ -407,7 +400,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
               '## What we did',
               '- Removed the old units, worktop and floor covering\n- Made good the walls and levelled the floor\n- Fitted new oak units, a pale worktop and tiled flooring\n- Arranged the plumber and electrician for the new layout',
               '## Before and after',
-              'The pictures of the room from the same corner, before and after, are on the projects page.',
+              'Example before-and-after pictures are on the projects page.',
               '## Scope',
               'A small refurbishment: one room, no structural work. The scale here is illustrative; every project is quoted after we have seen it.'
             ].join('\n\n')
@@ -474,7 +467,8 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
         siteName: '{siteName}',
         ctaLabel: 'Discuss a project',
         ctaLink: page('contact'),
-        notice: `Building in ${AREAS} · ${HOURS}`,
+        ctaStyle: 'home-secondary',
+        notice: `${AREA_SHORT} · ${HOURS}`,
         noticeLabel: `Call ${PHONE}`,
         noticeLink: PHONE_LINK
       })
@@ -487,6 +481,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
         contact: [
           { label: PHONE, link: PHONE_LINK },
           { label: EMAIL, link: { type: 'email', target: EMAIL } },
+          { label: HOURS, link: NO_LINK },
           { label: `Building in ${AREAS}`, link: NO_LINK }
         ]
       })

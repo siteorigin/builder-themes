@@ -62,8 +62,9 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	/* What sits in a column starts on the column's edge: a section placed here has no gutter of its own. */
-	.split__primary, .split__secondary { --so-container-gutter: 0px; display: flex; flex-direction: column; gap: var(--so-space-lg); min-width: 0; }
+	/* What sits in a column starts on the column's edge and at the column's top: a section placed here has no gutter
+	   and no section padding of its own, so two columns' first lines start together. */
+	.split__primary, .split__secondary { --so-container-gutter: 0px; --so-space-section: 0px; display: flex; flex-direction: column; gap: var(--so-space-lg); min-width: 0; }
 	:where(.split--divider-line) .split__secondary { padding-block-start: var(--so-space-xl); border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
 	@media (min-width: 1024px) {
 		.split__container {

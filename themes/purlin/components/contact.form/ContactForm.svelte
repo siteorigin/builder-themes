@@ -643,7 +643,10 @@
 		text-wrap: balance;
 	}
 	.so-form__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--so-form-muted); text-wrap: pretty; }
-	.so-form__body { min-width: 0; max-width: 40rem; }
+	.so-form__body { display: flex; flex-direction: column; min-width: 0; max-width: 40rem; }
+	/* A form that cannot send yet says so before its first field, so nobody fills it in first; how sending goes is
+	   still said under the button. */
+	.so-form__messages:where(:has(.so-form__status--setup:not(:empty))) { order: -1; margin-block: 0 var(--so-space-lg); }
 
 	/* Labels above their controls, the control, then what it takes and what is wrong, each field a group of its own. */
 	.so-form__form { display: grid; gap: var(--so-space-lg); }

@@ -166,7 +166,7 @@
 		color: var(--so-color-muted);
 	}
 	.hero__frame-title::before { content: ''; flex: none; width: 0.55em; height: 0.55em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
-	.hero__media { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+	:where(.hero__frame) :global(.hero__media) { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 	:where(.hero__frame) :global(.so-img--placeholder) { aspect-ratio: 16 / 10; border: 0; border-radius: 0; }
 	.hero__caption {
 		max-width: 44em;
@@ -186,7 +186,7 @@
 	@media (max-width: 599.98px) {
 		.hero__actions { flex-direction: column; align-items: stretch; justify-self: stretch; }
 		:where(.hero__actions) :global(.so-btn) { width: 100%; }
-		.hero__media, :where(.hero__frame) :global(.so-img--placeholder) { aspect-ratio: 4 / 3; }
+		:where(.hero__frame) :global(.hero__media), :where(.hero__frame) :global(.so-img--placeholder) { aspect-ratio: 4 / 3; }
 	}
 	@media (min-width: 1024px) {
 		.hero { padding-block: var(--so-space-3xl); }

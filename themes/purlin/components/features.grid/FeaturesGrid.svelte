@@ -122,7 +122,9 @@
 		color: var(--features-quiet, var(--so-color-muted));
 	}
 
-	.features__grid { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--so-space-lg); margin: 0; padding: 0; list-style: none; border-block-end: 1px solid var(--features-rule, var(--so-color-border)); }
+	.features__grid { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--so-space-lg); margin: 0; padding: 0; list-style: none; }
+	/* Ruled rows close on a rule; a grid of cards ends with its last card, not an empty row. */
+	:where(.features--layout-sticky-split) .features__grid { border-block-end: 1px solid var(--features-rule, var(--so-color-border)); }
 	.features__card {
 		position: relative;
 		display: flex;
@@ -130,9 +132,13 @@
 		align-items: flex-start;
 		gap: var(--so-space-xs);
 		min-width: 0;
-		padding-block: var(--so-space-lg) var(--so-space-xl);
+		padding-block: var(--so-space-lg);
 		border-block-start: 1px solid var(--features-rule, var(--so-color-border));
 	}
+	/* Cards in columns end on their own content: the grid's row gap parts the rows, so the last row adds no pause of its
+	   own to the section's closing padding. Ruled rows keep their padding, since a rule closes them. */
+	.features__grid:where(:not(.features--layout-sticky-split *)) { row-gap: var(--so-space-lg); }
+	.features__card:where(:not(.features--layout-sticky-split *)) { padding-block-end: 0; }
 	.features__card::before { content: ''; position: absolute; inset-block-start: -1px; inset-inline-start: 0; width: 2.5rem; height: 3px; background: var(--so-surface-ink, var(--so-color-brand)); }
 	:where(.features__card) :global(.features__icon) { width: 1.75rem; height: 1.75rem; margin-block-end: var(--so-space-xs); color: var(--so-surface-ink, var(--so-color-brand)); }
 	:where(.features__card) :global(.features__image) { width: 100%; aspect-ratio: 3 / 2; margin-block-end: var(--so-space-xs); object-fit: cover; border-radius: var(--so-radius-md); }
@@ -153,6 +159,14 @@
 	}
 	:where(.features__card) :global(.features__link) { padding-block: var(--so-space-sm); padding-inline: 0; margin-block-start: auto; }
 
+	/* On a phone an icon card is a ruled row: the icon at the start, the title and text beside it, a third shorter. */
+	@media (max-width: 767.98px) {
+		/* A card with a picture keeps it on top; grid placement below means nothing to its flex column. */
+		.features__card:where(:not(:has(> :global(.features__image)))) { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); justify-items: start; column-gap: var(--so-space-sm); }
+		.features__title, .features__text { grid-column: 2; }
+		:where(.features__card) > :global(.features__icon) { grid-column: 1; grid-row: 1 / span 3; margin-block-start: var(--so-space-2xs); }
+		:where(.features__card) > :global(.features__link) { grid-column: 2; }
+	}
 	@media (min-width: 768px) {
 		.features__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		:where(.features--layout-sticky-split) .features__inner {
@@ -166,6 +180,7 @@
 		:where(.features--layout-sticky-split) .features__intro { grid-row: 1; grid-column: 1 / var(--features-line); position: sticky; inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg)); }
 		:where(.features--layout-sticky-split) .features__grid { grid-row: 1; grid-column: var(--features-line) / -1; grid-template-columns: minmax(0, 1fr); }
 		:where(.features--layout-sticky-split) .features__card {
+			padding-block: var(--so-space-md) var(--so-space-lg);
 			display: grid;
 			grid-template-columns: 3rem minmax(0, 1fr);
 			align-items: start;

@@ -94,6 +94,9 @@
 	const noticeText = $derived(typeof notice === 'string' ? notice.trim() : '');
 	const noticeLinked = $derived(!!noticeText && has(noticeLabel) && !!noticeLink?.href);
 	const ctaShown = $derived(has(ctaLabel) && !!ctaLink?.href);
+	// "Outlined on the home page" leaves the home page's hero the one filled button on its first screen, and quietens the
+	// action on the page it leads to; every other page keeps the filled header action.
+	const ctaOutlined = $derived(ctaStyle === 'secondary' || (ctaStyle === 'home-secondary' && (current === '/' || isCurrent(ctaLink))));
 	// Only a header with links or an action has a menu: a button that opens nothing is left out.
 	const hasMenu = $derived(groups.length > 0 || ctaShown);
 
@@ -416,7 +419,7 @@
 					<SoLink
 						data-so-text={so_text?.('ctaLabel')}
 						link={ctaLink}
-						appearance={ctaStyle === 'secondary' ? 'secondary' : 'primary'}
+						appearance={ctaOutlined ? 'secondary' : 'primary'}
 						data-siteorigin-event={ctaLink.event}
 						onclick={chose}
 						class={['so-header__cta', so_o?.action]}>{ctaLabel}</SoLink
@@ -515,6 +518,10 @@
 	@media (hover: hover) {
 		:global(.so-header__notice-link):where(:hover) { text-decoration: underline; text-underline-offset: 3px; }
 	}
+	/* On a phone the link wraps under the text, and its own 44px target is the strip's bottom edge. */
+	@media (max-width: 767.98px) {
+		.so-header__notice:where(:has(:global(.so-header__notice-link))) { padding-block-end: 0; }
+	}
 	@media (min-width: 768px) {
 		:global(.so-header__notice-link) { margin-inline-start: auto; }
 	}
@@ -541,10 +548,11 @@
 		color: inherit;
 		text-decoration: none;
 	}
+	/* The business name is set at the display weight: for a trade the name on the van is the brand. */
 	.so-header__name {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-display-weight);
 		line-height: 1.1;
 		letter-spacing: var(--so-text-h3-tracking);
 	}

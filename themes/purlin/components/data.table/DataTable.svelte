@@ -99,12 +99,13 @@
 		color: var(--data-table-quiet, var(--so-color-muted));
 	}
 
+	/* The caption names the table under the section's heading: a quiet line of small text, not a second title. */
 	:where(.data-table__inner) :global(.so-table__caption) {
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-h3-weight);
-		line-height: var(--so-text-h3-line-height);
-		letter-spacing: var(--so-text-h3-tracking);
+		padding-block-end: var(--so-space-sm);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-align: start;
+		color: var(--data-table-quiet, var(--so-color-muted));
 	}
 	:where(.data-table__inner) :global(.data-table__head) {
 		border-block-end: 2px solid currentColor;
